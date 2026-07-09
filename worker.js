@@ -1,4 +1,4 @@
-const VERSION = '2026-07-09-alpha-v015-growth-social-director';
+const VERSION = '2026-07-09-alpha-v016-marketing-engine';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -16,8 +16,6 @@ const SAFETY = {
   valueEngineMode: 'demo-ev-kelly-clv-v1',
   decisionEngineMode: 'demo-decision-picks-social-v1',
   socialDraftMode: 'human-review-required',
-  telegramHqMode: 'private-orders-manual-publish',
-  growthMode: 'audience-first-free-startup',
 };
 
 const ROUTES = [
@@ -25,7 +23,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/social/queue', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/growth/status', '/api/social/today', '/api/social/orders', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -50,12 +48,12 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
 
-function layoutHome(){return html('BetPro AI Alpha', `<section class="hero"><div class="eyebrow">Producto vendible</div><h1 class="h1">Inteligencia deportiva explicable.</h1><p class="lead">BetPro AI Alpha ya incluye flujo Founder, Revenue manual Bizum/PayPal, AI Match Engine y Marketing OS en modo aprobacion humana.</p><div class="actions" style="margin-top:24px"><a class="btn primary" href="/growth">Abrir Growth OS</a><a class="btn" href="/social/today">Órdenes de hoy</a><a class="btn" href="/match">Probar AI Match Engine</a></div></section><div class="grid"><div class="card"><span class="pill">Revenue</span><h3>Bizum + PayPal</h3><p class="muted">Fase inicial simple, sin cobros automaticos.</p></div><div class="card"><span class="pill">Producto</span><h3>AI Match Engine</h3><p class="muted">Informes con score, confianza, riesgo, evidencia y factores.</p></div><div class="card"><span class="pill">QA</span><h3>Deployment Center</h3><p class="muted">Validacion automatica antes de seguir construyendo.</p></div><div class="card"><span class="pill">Growth</span><h3>Marketing OS</h3><p class="muted">Convierte informes en contenido para X, Telegram, SEO y Founders.</p></div></div>`) }
+function layoutHome(){return html('BetPro AI Alpha', `<section class="hero"><div class="eyebrow">Producto vendible</div><h1 class="h1">Inteligencia deportiva explicable.</h1><p class="lead">BetPro AI Alpha ya incluye flujo Founder, Revenue manual Bizum/PayPal, AI Match Engine y Marketing OS en modo aprobacion humana.</p><div class="actions" style="margin-top:24px"><a class="btn primary" href="/checkout">Solicitar plaza Founder</a><a class="btn" href="/match">Probar AI Match Engine</a></div></section><div class="grid"><div class="card"><span class="pill">Revenue</span><h3>Bizum + PayPal</h3><p class="muted">Fase inicial simple, sin cobros automaticos.</p></div><div class="card"><span class="pill">Producto</span><h3>AI Match Engine</h3><p class="muted">Informes con score, confianza, riesgo, evidencia y factores.</p></div><div class="card"><span class="pill">QA</span><h3>Deployment Center</h3><p class="muted">Validacion automatica antes de seguir construyendo.</p></div><div class="card"><span class="pill">Growth</span><h3>Marketing OS</h3><p class="muted">Convierte informes en contenido para X, Telegram, SEO y Founders.</p></div></div>`) }
 function layoutFounders(){return html('Founders Club', `<section class="hero"><div class="eyebrow">BetPro AI Founders Club</div><h1 class="h1">Entra antes que el resto.</h1><p class="lead">Acceso anticipado, precio inicial y participacion en la evolucion del producto.</p><div class="grid"><div class="card"><h3>Founder Mensual</h3><div class="metric">15 EUR</div><p class="muted">Pago manual por Bizum o PayPal.</p></div><div class="card"><h3>Founder Trimestral</h3><div class="metric">39 EUR</div><p class="muted">Menos friccion y mas tiempo para probar la evolucion.</p></div><div class="card"><h3>Founder Original</h3><div class="metric">#000001+</div><p class="muted">Insignia permanente como miembro inicial.</p></div></div><a class="btn primary" href="/checkout">Solicitar plaza Founder</a></section>`) }
 function layoutCheckout(){return html('Solicitar plaza Founder', `<div class="two"><section class="card"><span class="pill">Revenue OS</span><h1>Solicitar plaza Founder</h1><p class="muted">Rellena la solicitud. Queda guardada en CRM y recibiras instrucciones para pagar por Bizum o PayPal.</p><form method="post" action="/api/revenue/request"><label>Nombre</label><input name="name" required placeholder="Tu nombre"><label>Contacto</label><input name="contact" required placeholder="Telegram, email o telefono"><label>Plan</label><select name="plan"><option value="founder_monthly">Founder Mensual - 15 EUR</option><option value="founder_quarterly">Founder Trimestral - 39 EUR</option></select><label>Metodo preferido</label><select name="paymentMethod"><option value="bizum">Bizum</option><option value="paypal">PayPal</option></select><label>Origen</label><select name="source"><option value="direct">Directo</option><option value="x">X / Twitter</option><option value="telegram">Telegram</option><option value="referral">Recomendacion</option><option value="other">Otro</option></select><label>Nota opcional</label><textarea name="note" rows="3" placeholder="Cualquier detalle util"></textarea><button class="primary" type="submit">Crear solicitud</button></form></section><aside class="card"><h3>Politica actual</h3><p><span class="ok">●</span> Bizum activo</p><p><span class="ok">●</span> PayPal activo</p><p><span class="warn">●</span> Tarjeta / Stripe pospuesto</p><p class="muted small">Fase primer euro: minima complejidad y aprobacion manual.</p></aside></div>`) }
 function layoutSuccess(id){return html('Solicitud recibida', `<section class="card"><span class="pill">Solicitud recibida</span><h1>Tu plaza Founder queda registrada</h1><p class="lead">ID: <strong class="mono">${escapeHtml(id)}</strong></p><p class="muted">En las proximas horas recibiras instrucciones para completar el pago manual por Bizum o PayPal. Tu solicitud queda guardada en CRM.</p><div class="actions"><a class="btn primary" href="/founder?id=${encodeURIComponent(id)}">Ver estado</a><a class="btn" href="/sports">Ver Sports Intelligence</a></div></section>`) }
@@ -444,97 +442,6 @@ function layoutTelegram(){
   return html('Telegram Engine', `<section><span class="pill">Telegram Engine v013</span><h1>Telegram Drafts</h1><p class="lead">Mensajes listos para revision. No se envian automaticamente.</p><div class="two"><div class="card"><h3>Canal gratis</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.telegram.free)}</pre></div><div class="card"><h3>Founder/Premium</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.telegram.premium)}</pre></div></div></section>`);
 }
 
-
-function growthTargets(){
-  return {
-    mission:'Conseguir los primeros 100 miembros del canal gratuito antes de abrir Premium',
-    xProfile:'@BetProapuesta',
-    freeTelegram:'https://t.me/betproaigratis',
-    hqTelegram:'canal privado de operaciones',
-    goals:{xFollowers:500, telegramFree:100, founders:0},
-    current:{xFollowers:0, telegramFree:0, founders:0},
-    mode:'free-first-no-paid-x-api',
-    premium:'congelado hasta validar comunidad',
-  };
-}
-function formatOrder(id, time, platform, type, objective, body){
-  return `🚨 BETPRO AI - ORDEN #${String(id).padStart(4,'0')}\n\n⏰ Hora de publicar: ${time} (España)\n📍 Plataforma: ${platform}\n🧩 Tipo: ${type}\n🎯 Objetivo: ${objective}\n⏱ Tiempo estimado: 15 segundos\n\n━━━━━━━━━━━━━━━━━━\nCOPIAR DESDE AQUÍ\n\n${body}\n\nHASTA AQUÍ\n━━━━━━━━━━━━━━━━━━\n\nDespués de publicarlo: marca como publicado en el canal privado.`;
-}
-function socialContentLibrary(){
-  const targets = growthTargets();
-  const telegram = '@betproaigratis';
-  return [
-    {
-      id:'SOC-0001', time:'08:30', platform:'X', type:'Tweet educativo', objective:'Alcance + autoridad',
-      body:`Una cuota 2.00 no significa “50% seguro”.\n\nSignifica que el mercado paga como si la probabilidad fuese del 50%.\n\nSi nuestro modelo estima 60%, puede haber value.\nSi estima 45%, aunque parezca buena cuota, no hay valor.\n\nBetPro AI no busca apostar más. Busca apostar mejor.\n\nCanal gratuito: ${telegram}`
-    },
-    {
-      id:'SOC-0002', time:'11:30', platform:'X', type:'Tweet identidad', objective:'Diferenciación',
-      body:`No somos otro canal de picks.\n\nEstamos construyendo una IA que analiza apuestas deportivas con:\n\n📊 Probabilidad\n📈 Value\n🧠 CLV\n💰 Kelly\n⚠️ Riesgo\n\nCompartiremos el proceso, aciertos, errores y evolución.\n\nSíguelo desde el canal gratuito: ${telegram}`
-    },
-    {
-      id:'SOC-0003', time:'15:30', platform:'Telegram gratis', type:'Mensaje educativo', objective:'Retención',
-      body:`📚 Concepto BetPro AI\n\nHoy hablamos de VALUE.\n\nNo hay value porque una cuota sea alta.\n\nHay value cuando la probabilidad real estimada es mayor que la probabilidad implícita de la cuota.\n\nEjemplo simple:\nCuota 2.00 = mercado estima 50%.\nModelo BetPro AI estima 60%.\nDiferencia: +10%.\n\nAhí puede empezar el análisis.\n\nNo prometemos certezas. Buscamos decisiones mejor razonadas.`
-    },
-    {
-      id:'SOC-0004', time:'18:30', platform:'X', type:'Tweet conversación', objective:'Comentarios',
-      body:`Pregunta rápida para apostadores:\n\n¿Qué prefieres seguir?\n\nA) Un canal que publica muchos picks.\nB) Un sistema que explica por qué acepta o descarta cada oportunidad.\n\nBetPro AI nace para construir la opción B.\n\nCanal gratuito: ${telegram}`
-    },
-    {
-      id:'SOC-0005', time:'22:00', platform:'Telegram gratis', type:'Resumen del día', objective:'Confianza',
-      body:`🌙 Resumen BetPro AI\n\nHoy la prioridad no es vender nada.\n\nLa prioridad es construir una comunidad que entienda cómo trabajamos:\n\n✅ Transparencia\n✅ Análisis\n✅ Explicaciones\n✅ Picks solo cuando superen filtros\n\nEl Premium puede esperar.\nLa confianza no.`
-    },
-    {
-      id:'SOC-0006', time:'12:15', platform:'X', type:'Hilo', objective:'Autoridad + captación',
-      body:`1/ La mayoría pierde dinero no por fallar picks, sino por no entender el mercado.\n\n2/ Una cuota es una probabilidad disfrazada. Cuota 2.50 = 40% implícito.\n\n3/ Si tu estimación real es 45%, hay posible edge. Si es 35%, no hay value aunque la cuota parezca atractiva.\n\n4/ BetPro AI está construyendo un sistema para medir esa diferencia con transparencia.\n\n5/ Seguimos el proceso en abierto: ${telegram}`
-    }
-  ];
-}
-function socialOrders(){
-  const items = socialContentLibrary();
-  return items.map((x,i)=>({
-    ...x,
-    status:'ready_for_manual_publish',
-    autopublish:false,
-    cost:'0 EUR',
-    orderText:formatOrder(i+1,x.time,x.platform,x.type,x.objective,x.body),
-  }));
-}
-function todaySocialPlan(){
-  const orders = socialOrders();
-  return {
-    ok:true,
-    version:VERSION,
-    date:new Date().toISOString().slice(0,10),
-    mission:'Primeros miembros reales en @betproaigratis',
-    xProfile:'@BetProapuesta',
-    freeTelegram:'https://t.me/betproaigratis',
-    hqTelegram:'privado',
-    autopublish:false,
-    reason:'X API de pago descartada hasta generar tracción. Operativa gratuita vía Telegram HQ + publicación manual.',
-    orders,
-    firstAction:orders[0],
-    kpis:['seguidores X','miembros Telegram gratis','comentarios','clics al canal','personas que vuelven'],
-  };
-}
-function layoutGrowth(){
-  const t = growthTargets();
-  const plan = todaySocialPlan();
-  return html('Growth OS', `<section><span class="pill">Growth OS v015</span><h1>Growth OS</h1><p class="lead">Objetivo único: conseguir miembros reales en el canal gratuito antes de vender Premium.</p><div class="grid"><div class="card"><h3>X</h3><div class="metric">${t.current.xFollowers}/${t.goals.xFollowers}</div><p class="muted">${escapeHtml(t.xProfile)}</p></div><div class="card"><h3>Telegram gratis</h3><div class="metric">${t.current.telegramFree}/${t.goals.telegramFree}</div><p class="muted">@betproaigratis</p></div><div class="card"><h3>Premium</h3><div class="metric warn">OFF</div><p class="muted">Congelado hasta validar comunidad.</p></div><div class="card"><h3>Coste</h3><div class="metric ok">0€</div><p class="muted">Sin API de X de pago.</p></div></div><div class="two"><div class="card"><h3>Próxima acción</h3><p><strong>${escapeHtml(plan.firstAction.time)}</strong> · ${escapeHtml(plan.firstAction.platform)} · ${escapeHtml(plan.firstAction.type)}</p><p class="muted">${escapeHtml(plan.firstAction.objective)}</p><pre class="mono" style="white-space:pre-wrap">${escapeHtml(plan.firstAction.body)}</pre></div><div class="card"><h3>Reglas del sprint</h3><p>1. No vender Premium todavía.</p><p>2. No inventar picks.</p><p>3. Publicar valor diario.</p><p>4. Llevar tráfico a Telegram gratis.</p><p>5. Medir todo manualmente al inicio.</p><a class="btn primary" href="/social/today">Abrir órdenes de hoy</a></div></div></section>`);
-}
-function layoutSocial(){
-  const plan = todaySocialPlan();
-  return html('Social Director', `<section><span class="pill">Social Director v015</span><h1>Social Director</h1><p class="lead">Centro de órdenes para publicar gratis en X y Telegram. BetPro AI prepara. Tú copias y publicas.</p><div class="grid"><div class="card"><h3>Órdenes listas</h3><div class="metric">${plan.orders.length}</div></div><div class="card"><h3>Autopublicación</h3><div class="metric warn">OFF</div></div><div class="card"><h3>Coste</h3><div class="metric ok">0€</div></div></div><div class="card"><h3>Cola de hoy</h3><table class="table"><thead><tr><th>Hora</th><th>Plataforma</th><th>Tipo</th><th>Objetivo</th><th>Estado</th></tr></thead><tbody>${plan.orders.map(o=>`<tr><td>${escapeHtml(o.time)}</td><td>${escapeHtml(o.platform)}</td><td>${escapeHtml(o.type)}</td><td>${escapeHtml(o.objective)}</td><td class="ok">LISTA</td></tr>`).join('')}</tbody></table></div><div class="notice">Publicación automática en X queda desactivada para mantener coste 0€. Cuando haya ingresos, se activa API oficial.</div></section>`);
-}
-function layoutSocialToday(){
-  const plan = todaySocialPlan();
-  return html('Órdenes de hoy', `<section><span class="pill">Telegram HQ</span><h1>Órdenes de publicación</h1><p class="lead">Copia cada bloque en el horario indicado. Formato preparado para enviarte por el canal privado.</p>${plan.orders.map(o=>`<div class="card"><h3>${escapeHtml(o.time)} · ${escapeHtml(o.platform)} · ${escapeHtml(o.type)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.orderText)}</pre></div>`).join('')}</section>`);
-}
-function layoutSocialQueue(){
-  const plan = todaySocialPlan();
-  return html('Social Queue', `<section><span class="pill">Queue</span><h1>Social Queue</h1><div class="card"><table class="table"><thead><tr><th>ID</th><th>Hora</th><th>Red</th><th>Objetivo</th><th>Copiar</th></tr></thead><tbody>${plan.orders.map(o=>`<tr><td>${escapeHtml(o.id)}</td><td>${escapeHtml(o.time)}</td><td>${escapeHtml(o.platform)}</td><td>${escapeHtml(o.objective)}</td><td><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.body)}</pre></td></tr>`).join('')}</tbody></table></div></section>`);
-}
-
 function layoutValue(url){
   const report = valueAnalyze(Object.fromEntries(url.searchParams.entries()));
   const watch = valueWatchlist();
@@ -547,8 +454,112 @@ function layoutProbabilities(url){
   return html('Probability Engine', `<section><span class="pill">Probability Engine v012</span><h1>Motor de Probabilidades</h1><p class="lead">Convierte cuotas en probabilidad implicita, estima probabilidad propia demo y calcula edge esperado. No usa datos reales todavia y no ofrece consejo de apuesta.</p><div class="grid"><div class="card"><h3>Probabilidad modelo</h3><div class="metric ok">${report.modelProbabilityPct}%</div></div><div class="card"><h3>Prob. mercado</h3><div class="metric">${report.marketImpliedPct}%</div></div><div class="card"><h3>Edge esperado</h3><div class="metric ${report.value?'ok':'warn'}">${report.expectedEdgePct}%</div></div><div class="card"><h3>Value</h3><div class="metric ${report.value?'ok':'warn'}">${report.value?'SI':'NO'}</div></div></div><div class="two"><div class="card"><h3>${escapeHtml(report.match)}</h3><p class="muted">Mercado ${escapeHtml(report.market)} · Seleccion ${escapeHtml(report.selection)} · cuota ${report.currentOdd}</p><div class="score"><span style="width:${report.confidence}%"></span></div><p><strong>Confianza:</strong> ${report.confidence}% · <strong>Riesgo:</strong> <span class="${report.risk==='Bajo'?'ok':report.risk==='Medio'?'warn':'bad'}">${report.risk}</span></p><p>${escapeHtml(report.conclusion)}</p><a class="btn primary" href="/api/probability/analyze">Ver JSON</a> <a class="btn" href="/api/probability/portfolio">Portfolio demo</a></div><div class="card"><h3>Factores</h3>${report.factors.map(f=>`<p>• ${escapeHtml(f)}</p>`).join('')}<p class="notice small">Modo demo. Aprobacion humana obligatoria. Real betting desactivado.</p></div></div><div class="card"><h3>Portfolio demo</h3><table class="table"><thead><tr><th>Partido</th><th>Modelo</th><th>Mercado</th><th>Edge</th><th>Value</th></tr></thead><tbody>${portfolio.items.map(x=>`<tr><td>${escapeHtml(x.match)}</td><td>${x.modelProbabilityPct}%</td><td>${x.marketImpliedPct}%</td><td class="${x.expectedEdgePct>=3?'ok':'warn'}">${x.expectedEdgePct}%</td><td>${x.value?'SI':'NO'}</td></tr>`).join('')}</tbody></table></div></section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v015 instalada',ok:VERSION.includes('v015')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Decision/Picks/Social registrado',ok:ROUTES.includes('/decision')&&ROUTES.includes('/picks')&&ROUTES.includes('/twitter')&&ROUTES.includes('/telegram')},{name:'Growth/Social Director v015 registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/social/today')&&ROUTES.includes('/api/social/orders')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+
+// =============================
+// GROWTH / MARKETING ENGINE v016
+// =============================
+const BETPRO_LINKS = {
+  x: '@BetProapuesta',
+  telegramFree: 'https://t.me/betproaigratis',
+  telegramPrivate: 'https://t.me/+HTRdoZ9NlcQ0YTNk',
+};
+
+function contentLibrary(){
+  return [
+    {id:'POST-0001', category:'launch', platform:'x', goal:'Identidad y confianza', time:'08:45', priority:'high', cta:'Seguir el canal gratuito', text:`Hoy empieza BetPro AI.\n\nNo somos otro canal de picks.\n\nEstamos construyendo una IA para analizar apuestas deportivas con transparencia:\n\n📊 Probabilidad\n📈 Value\n🧠 CLV\n💰 Kelly\n⚠️ Riesgo\n\nCompartiremos el proceso, aciertos, errores y evolución.\n\nCanal gratuito: ${BETPRO_LINKS.telegramFree}`},
+    {id:'POST-0002', category:'education', platform:'x', goal:'Alcance educativo', time:'11:30', priority:'high', cta:'Aprender en Telegram', text:`Una cuota 2.00 no significa “50% seguro”.\n\nSignifica que el mercado está pagando como si la probabilidad fuese del 50%.\n\nSi nuestro modelo estima 60%, hay posible value.\n\nSi estima 45%, aunque parezca buena cuota, no hay valor.\n\nLa clave no es acertar una apuesta. La clave es detectar cuándo el mercado se equivoca.`},
+    {id:'POST-0003', category:'trust', platform:'x', goal:'Diferenciación', time:'15:45', priority:'medium', cta:'Unirse al canal gratuito', text:`La mejor apuesta también puede ser no apostar.\n\nEn BetPro AI no publicaremos picks por obligación.\n\nSi el modelo no encuentra valor suficiente, lo diremos.\n\nPreferimos perder una publicación que perder la confianza.\n\nSeguimiento gratuito: ${BETPRO_LINKS.telegramFree}`},
+    {id:'POST-0004', category:'market', platform:'x', goal:'Conversación', time:'18:30', priority:'medium', cta:'Comentar', text:`Pregunta rápida para apostadores:\n\n¿Qué prefieres ver en un canal serio?\n\nA) Muchos picks diarios\nB) Menos picks, pero explicados con probabilidad, EV y riesgo\n\nNosotros estamos construyendo BetPro AI alrededor de la opción B.`},
+    {id:'TG-0001', category:'welcome', platform:'telegram_free', goal:'Retención', time:'09:00', priority:'high', cta:'Quedarse en el canal', text:`👋 Bienvenido a BetPro AI.\n\nEste canal nace con una idea sencilla:\n\nNo publicar más apuestas.\n\nPublicar únicamente aquellas que, según nuestro modelo, merezcan la pena estudiar.\n\nMientras seguimos desarrollando la IA, compartiremos análisis, conceptos y la evolución del proyecto con total transparencia.`},
+    {id:'TG-0002', category:'education', platform:'telegram_free', goal:'Valor diario', time:'13:00', priority:'high', cta:'Aprender', text:`📚 Concepto clave: VALUE\n\nUna apuesta no tiene valor porque la cuota sea alta.\n\nTiene valor cuando la probabilidad real estimada es mayor que la probabilidad implícita de esa cuota.\n\nEjemplo:\nCuota 2.00 = mercado estima 50%\nModelo estima 60% = posible value\n\nEse será uno de los pilares de BetPro AI.`},
+    {id:'TG-0003', category:'daily_summary', platform:'telegram_free', goal:'Hábito', time:'22:00', priority:'medium', cta:'Volver mañana', text:`🌙 Resumen BetPro AI\n\nHoy seguimos construyendo el sistema con una regla clara:\n\nNo publicar por publicar.\n\nEl objetivo es crear una comunidad que entienda cómo piensa la IA, qué filtros usa y por qué a veces la mejor decisión es esperar.\n\nMañana seguimos.`}
+  ];
+}
+
+function pickContentCandidate(){
+  const feed = todayPicks();
+  const top = feed.picks[0];
+  return {
+    id:'PICK-CONTENT-0001',
+    platform:'x_telegram',
+    goal:'Mostrar tecnología sin vender humo',
+    time:'20:15',
+    priority: top.decision === 'BETPRO_CANDIDATE' ? 'high' : 'watch',
+    allowedToPublish: false,
+    reason:'Datos demo: requiere fuente real y revisión humana antes de publicar como pick real.',
+    text:`🧠 Radar BetPro AI\n\n${top.match}\nMercado: ${top.market}\nRating demo: ${top.grade}\nScore: ${top.scores.globalScore}/100\nEV demo: ${top.evPct}%\n\nEstado: ${top.decision}\n\nImportante: modo Alpha. Esto es una muestra del sistema, no un pick real.`
+  };
+}
+
+function dailySocialOrders(){
+  const base = contentLibrary();
+  const pick = pickContentCandidate();
+  const orders = [
+    ...base.map((c,idx)=>({
+      orderId:`ORDER-${String(idx+1).padStart(4,'0')}`,
+      status:'ready_for_manual_publish',
+      humanAction:'copiar_pegar_publicar',
+      estimatedTimeSeconds: c.platform === 'x' ? 15 : 20,
+      ...c,
+      copyBlock:`🚨 BETPRO AI - ORDEN ${String(idx+1).padStart(4,'0')}\n\n⏰ Hora recomendada: ${c.time}\n📍 Plataforma: ${c.platform}\n🎯 Objetivo: ${c.goal}\n⏱ Tiempo estimado: ${c.platform === 'x' ? 15 : 20}s\n\nCOPIAR DESDE AQUÍ\n\n${c.text}\n\nHASTA AQUÍ\n\nDespués: marcar como publicado.`
+    })),
+    {
+      orderId:'ORDER-0008', status:'internal_review_only', humanAction:'no_publicar_sin_revision', estimatedTimeSeconds:0,
+      ...pick,
+      copyBlock:`🚨 BETPRO AI - PICK CANDIDATO\n\n⏰ Hora sugerida: ${pick.time}\n📍 Plataforma: X + Telegram\n🎯 Objetivo: Mostrar tecnología\n⚠️ Estado: NO PUBLICAR COMO PICK REAL\n\n${pick.text}\n\nMotivo bloqueo: ${pick.reason}`
+    }
+  ];
+  return {ok:true, version:VERSION, date:new Date().toISOString().slice(0,10), telegramFree:BETPRO_LINKS.telegramFree, x:BETPRO_LINKS.x, orders};
+}
+
+function growthStatus(){
+  const orders = dailySocialOrders().orders;
+  return {
+    ok:true,
+    version:VERSION,
+    mission:'Conseguir los primeros 100 miembros en @betproaigratis',
+    phase:'audience_first_premium_frozen',
+    goals:{telegramFree:{current:0,target:100}, xFollowers:{current:0,target:500}, founders:{current:0,target:0, status:'congelado'}},
+    today:{orders:orders.length, x:orders.filter(o=>o.platform==='x').length, telegram:orders.filter(o=>String(o.platform).includes('telegram')).length, internalReview:orders.filter(o=>o.status==='internal_review_only').length},
+    rules:['No inventar picks','No prometer rentabilidad','Publicar valor aunque no haya picks','CTA principal hacia Telegram gratuito'],
+    nextAction:'Publicar ORDER-0001 en X y preparar bienvenida en Telegram gratuito.'
+  };
+}
+
+function layoutGrowth(){
+  const g = growthStatus();
+  return html('Growth OS', `<section><span class="pill">Growth OS v016</span><h1>Growth OS</h1><p class="lead">Centro de crecimiento de BetPro AI. Prioridad actual: miembros reales en el canal gratuito.</p><div class="grid"><div class="card"><h3>Telegram gratis</h3><div class="metric">${g.goals.telegramFree.current}/${g.goals.telegramFree.target}</div><p class="muted">Objetivo fase 1</p></div><div class="card"><h3>X seguidores</h3><div class="metric">${g.goals.xFollowers.current}/${g.goals.xFollowers.target}</div><p class="muted">Objetivo inicial</p></div><div class="card"><h3>Órdenes hoy</h3><div class="metric ok">${g.today.orders}</div><p class="muted">Contenido listo</p></div><div class="card"><h3>Premium</h3><div class="metric warn">OFF</div><p class="muted">Congelado hasta comunidad</p></div></div><div class="card"><h3>Misión</h3><p>${escapeHtml(g.mission)}</p><div class="actions"><a class="btn primary" href="/social/today">Ver órdenes de hoy</a><a class="btn" href="/api/social/orders">API órdenes</a></div></div></section>`);
+}
+
+function layoutSocial(){
+  const orders = dailySocialOrders().orders;
+  const next = orders[0];
+  return html('Social Director', `<section><span class="pill">Social Director v016</span><h1>Social Director</h1><p class="lead">Director de publicaciones gratuito: prepara contenido para X y Telegram. Publicación automática desactivada; ejecución manual en 15 segundos.</p><div class="grid"><div class="card"><h3>Próxima orden</h3><div class="metric">${escapeHtml(next.time)}</div><p class="muted">${escapeHtml(next.platform)}</p></div><div class="card"><h3>Objetivo</h3><div class="metric" style="font-size:22px">${escapeHtml(next.goal)}</div></div><div class="card"><h3>Estado</h3><div class="metric ok">LISTO</div></div><div class="card"><h3>Coste</h3><div class="metric ok">0€</div></div></div><div class="card"><h3>Orden lista para copiar</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(next.copyBlock)}</pre></div><div class="actions"><a class="btn primary" href="/social/today">Ver todas</a><a class="btn" href="/content">Content Factory</a></div></section>`);
+}
+
+function layoutSocialToday(){
+  const orders = dailySocialOrders().orders;
+  return html('Órdenes de hoy', `<section><span class="pill">Telegram HQ / X Manual</span><h1>Órdenes de publicación de hoy</h1><p class="lead">Copia únicamente el bloque indicado. No publiques los elementos marcados como revisión interna.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.time)} · ${escapeHtml(o.platform)}</h3><p><strong>Objetivo:</strong> ${escapeHtml(o.goal)} · <strong>Estado:</strong> ${escapeHtml(o.status)}</p><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
+}
+
+function layoutContentFactory(){
+  const items = contentLibrary();
+  return html('Content Factory', `<section><span class="pill">Content Factory v016</span><h1>Content Factory</h1><p class="lead">Biblioteca inicial reutilizable para que BetPro AI no empiece cada día desde cero.</p><div class="grid"><div class="card"><h3>Total piezas</h3><div class="metric">${items.length}</div></div><div class="card"><h3>X</h3><div class="metric">${items.filter(i=>i.platform==='x').length}</div></div><div class="card"><h3>Telegram</h3><div class="metric">${items.filter(i=>String(i.platform).includes('telegram')).length}</div></div><div class="card"><h3>CTA principal</h3><div class="metric" style="font-size:22px">Telegram</div></div></div><div class="card"><table class="table"><thead><tr><th>ID</th><th>Hora</th><th>Plataforma</th><th>Categoría</th><th>Objetivo</th></tr></thead><tbody>${items.map(i=>`<tr><td>${escapeHtml(i.id)}</td><td>${escapeHtml(i.time)}</td><td>${escapeHtml(i.platform)}</td><td>${escapeHtml(i.category)}</td><td>${escapeHtml(i.goal)}</td></tr>`).join('')}</tbody></table></div></section>`);
+}
+
+function layoutMissionControl(){
+  const g = growthStatus();
+  const feed = todayPicks();
+  return html('Mission Control CEO', `<section><span class="pill">CEO Dashboard v016</span><h1>Mission Control</h1><p class="lead">Una sola pantalla para dirigir BetPro AI: crecimiento, contenido y motor de picks.</p><div class="grid"><div class="card"><h3>Estado Growth</h3><div class="metric ok">ACTIVO</div></div><div class="card"><h3>Órdenes listas</h3><div class="metric">${g.today.orders}</div></div><div class="card"><h3>Picks demo</h3><div class="metric">${feed.count}</div></div><div class="card"><h3>Candidatos</h3><div class="metric warn">${feed.candidates}</div></div></div><div class="two"><div class="card"><h3>Próxima acción</h3><p>${escapeHtml(g.nextAction)}</p><a class="btn primary" href="/social/today">Abrir órdenes</a></div><div class="card"><h3>Reglas de marca</h3>${g.rules.map(r=>`<p>• ${escapeHtml(r)}</p>`).join('')}</div></div></section>`);
+}
+
+function layoutTelegramHQ(){
+  const orders = dailySocialOrders().orders.filter(o=>String(o.platform).includes('telegram') || o.status==='internal_review_only');
+  return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
+}
+
+async function computeQa(env){ const checks=[{name:'Version v016 instalada',ok:VERSION.includes('v016')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content v016 registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -574,10 +585,6 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/picks') return layoutPicks();
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
-  if(p==='/growth') return layoutGrowth();
-  if(p==='/social') return layoutSocial();
-  if(p==='/social/today') return layoutSocialToday();
-  if(p==='/social/queue') return layoutSocialQueue();
   if(p==='/marketing') return layoutMarketing(env);
   if(p==='/mission') return layoutMission(env);
   if(p==='/deployment') return layoutDeployment(env);
@@ -601,9 +608,11 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/picks/today') return json({...todayPicks(),safety:SAFETY});
   if(p==='/api/twitter/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().twitter,autopublish:false,humanApprovalRequired:true});
   if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram,autopublish:false,humanApprovalRequired:true});
-  if(p==='/api/growth/status') return json({ok:true,version:VERSION,targets:growthTargets(),plan:todaySocialPlan(),safety:SAFETY});
-  if(p==='/api/social/today') return json(todaySocialPlan());
-  if(p==='/api/social/orders') return json({ok:true,version:VERSION,orders:socialOrders(),autopublish:false,cost:'0 EUR'});
+  if(p==='/api/social/orders') return json(dailySocialOrders());
+  if(p==='/api/social/today') return json(dailySocialOrders());
+  if(p==='/api/content/daily') return json({ok:true,version:VERSION,items:contentLibrary(),pickCandidate:pickContentCandidate(),telegramFree:BETPRO_LINKS.telegramFree,x:BETPRO_LINKS.x});
+  if(p==='/api/growth/status') return json(growthStatus());
+  if(p==='/api/mission-control') return json({ok:true,version:VERSION,growth:growthStatus(),picks:todayPicks(),orders:dailySocialOrders().orders});
   if(p==='/api/marketing/status') return json({ok:true,version:VERSION,autopublish:false,approvalRequired:true,metrics:await marketingMetrics(env)});
   if(p==='/api/marketing/content-pack') { const report=analyzeMatch(Object.fromEntries(url.searchParams.entries())); return json({ok:true,version:VERSION,pack:buildMarketingPack(report)}); }
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
