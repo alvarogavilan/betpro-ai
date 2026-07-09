@@ -1,4 +1,4 @@
-const VERSION = '2026-07-09-alpha-v016.1-route-fix';
+const VERSION = '2026-07-09-alpha-v017-operating-state';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -512,17 +512,82 @@ function dailySocialOrders(){
   return {ok:true, version:VERSION, date:new Date().toISOString().slice(0,10), telegramFree:BETPRO_LINKS.telegramFree, x:BETPRO_LINKS.x, orders};
 }
 
-function growthStatus(){
+
+function operatingState(){
   const orders = dailySocialOrders().orders;
+  const content = contentLibrary();
+  const picks = todayPicks();
+  const xOrders = orders.filter(o => o.platform === 'x');
+  const tgOrders = orders.filter(o => String(o.platform).includes('telegram'));
+  const internal = orders.filter(o => o.status === 'internal_review_only');
+  const next = orders.find(o => o.status === 'ready_manual_publish') || orders[0];
   return {
     ok:true,
     version:VERSION,
-    mission:'Conseguir los primeros 100 miembros en @betproaigratis',
-    phase:'audience_first_premium_frozen',
-    goals:{telegramFree:{current:0,target:100}, xFollowers:{current:0,target:500}, founders:{current:0,target:0, status:'congelado'}},
-    today:{orders:orders.length, x:orders.filter(o=>o.platform==='x').length, telegram:orders.filter(o=>String(o.platform).includes('telegram')).length, internalReview:orders.filter(o=>o.status==='internal_review_only').length},
-    rules:['No inventar picks','No prometer rentabilidad','Publicar valor aunque no haya picks','CTA principal hacia Telegram gratuito'],
-    nextAction:'Publicar ORDER-0001 en X y preparar bienvenida en Telegram gratuito.'
+    date:new Date().toISOString().slice(0,10),
+    system:'BetPro AI Operating State',
+    phase:'Audience first / Premium frozen',
+    primaryGoal:'Conseguir miembros reales en @betproaigratis',
+    links:BETPRO_LINKS,
+    metrics:{
+      telegramFree:{current:0,target:100,label:'Fase 1'},
+      xFollowers:{current:0,target:500,label:'Awareness'},
+      founders:{current:0,target:0,label:'Congelado'},
+      premiumStatus:'OFF'
+    },
+    workload:{
+      ordersTotal:orders.length,
+      ordersX:xOrders.length,
+      ordersTelegram:tgOrders.length,
+      internalReview:internal.length,
+      contentPieces:content.length,
+      pickCandidates:picks.candidates || 0
+    },
+    nextAction:next ? {
+      id:next.orderId,
+      time:next.time,
+      platform:next.platform,
+      goal:next.goal,
+      status:next.status,
+      copyBlock:next.copyBlock
+    } : null,
+    rules:['No inventar picks','No prometer rentabilidad','Prioridad: audiencia y confianza','X se publica manualmente coste 0€','Telegram gratuito debe tener vida diaria']
+  };
+}
+
+function layoutState(){
+  const st = operatingState();
+  const n = st.nextAction;
+  return html('Operating State', `<section><span class="pill">Operating State v017</span><h1>Estado único BetPro AI</h1><p class="lead">Fuente central del sistema: Growth, Social, Content y CEO leen el mismo estado operativo.</p><div class="grid"><div class="card"><h3>Telegram gratis</h3><div class="metric">${st.metrics.telegramFree.current}/${st.metrics.telegramFree.target}</div></div><div class="card"><h3>X seguidores</h3><div class="metric">${st.metrics.xFollowers.current}/${st.metrics.xFollowers.target}</div></div><div class="card"><h3>Órdenes</h3><div class="metric ok">${st.workload.ordersTotal}</div></div><div class="card"><h3>Premium</h3><div class="metric warn">${st.metrics.premiumStatus}</div></div></div><div class="card"><h3>Próxima acción</h3><p><strong>${escapeHtml(n?.time||'-')}</strong> · ${escapeHtml(n?.platform||'-')} · ${escapeHtml(n?.goal||'-')}</p><pre class="mono" style="white-space:pre-wrap">${escapeHtml(n?.copyBlock||'Sin orden')}</pre></div><div class="card"><h3>Reglas activas</h3>${st.rules.map(r=>`<p>• ${escapeHtml(r)}</p>`).join('')}</div></section>`);
+}
+
+function operatingTasks(){
+  const st = operatingState();
+  const tasks = [
+    {id:'TASK-001', area:'Growth', priority:'alta', status:'ready', action:'Publicar primera orden X', route:'/social/today', expected:'Primer movimiento público hacia Telegram gratuito'},
+    {id:'TASK-002', area:'Telegram', priority:'alta', status:'ready', action:'Publicar bienvenida y reglas en canal gratuito', route:'/telegram-hq', expected:'Evitar canal vacío'},
+    {id:'TASK-003', area:'CEO', priority:'media', status:'review', action:'Revisar Mission Control antes del día operativo', route:'/mission-control', expected:'Validar que Growth está activo'},
+    {id:'TASK-004', area:'Producto', priority:'media', status:'blocked_until_data', action:'No publicar pick real hasta tener datos/revisión humana', route:'/picks', expected:'Proteger reputación'}
+  ];
+  return {ok:true, version:VERSION, date:st.date, tasks, nextAction:st.nextAction};
+}
+
+function layoutTasks(){
+  const data = operatingTasks();
+  return html('Operating Tasks', `<section><span class="pill">Tasks v017</span><h1>Tareas operativas</h1><p class="lead">Lista clara de ejecución. Prioridad actual: que X y Telegram empiecen a tener vida sin coste.</p>${data.tasks.map(t=>`<div class="card"><h3>${escapeHtml(t.id)} · ${escapeHtml(t.area)} · ${escapeHtml(t.priority)}</h3><p><strong>Estado:</strong> ${escapeHtml(t.status)}</p><p><strong>Acción:</strong> ${escapeHtml(t.action)}</p><p class="muted">Resultado esperado: ${escapeHtml(t.expected)}</p><a class="btn" href="${escapeHtml(t.route)}">Abrir módulo</a></div>`).join('')}</section>`);
+}
+
+function growthStatus(){
+  const st = operatingState();
+  return {
+    ok:true,
+    version:VERSION,
+    mission:st.primaryGoal,
+    phase:st.phase,
+    goals:{telegramFree:st.metrics.telegramFree, xFollowers:st.metrics.xFollowers, founders:st.metrics.founders},
+    today:{orders:st.workload.ordersTotal, x:st.workload.ordersX, telegram:st.workload.ordersTelegram, internalReview:st.workload.internalReview},
+    rules:st.rules,
+    nextAction:st.nextAction ? `${st.nextAction.id} · ${st.nextAction.time} · ${st.nextAction.platform}` : 'Sin orden'
   };
 }
 
@@ -558,8 +623,8 @@ function layoutTelegramHQ(){
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v016 instalada',ok:VERSION.includes('v016')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content v016 registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+async function computeQa(env){ const checks=[{name:'Version v017 instalada',ok:VERSION.includes('v017')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State v017 registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -591,6 +656,8 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/content') return layoutContentFactory();
   if(p==='/telegram-hq') return layoutTelegramHQ();
   if(p==='/mission-control' || p==='/ceo') return layoutMissionControl();
+  if(p==='/state') return layoutState();
+  if(p==='/tasks') return layoutTasks();
   if(p==='/marketing') return layoutMarketing(env);
   if(p==='/mission') return layoutMission(env);
   if(p==='/deployment') return layoutDeployment(env);
@@ -618,7 +685,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/social/today') return json(dailySocialOrders());
   if(p==='/api/content/daily') return json({ok:true,version:VERSION,items:contentLibrary(),pickCandidate:pickContentCandidate(),telegramFree:BETPRO_LINKS.telegramFree,x:BETPRO_LINKS.x});
   if(p==='/api/growth/status') return json(growthStatus());
-  if(p==='/api/mission-control') return json({ok:true,version:VERSION,growth:growthStatus(),picks:todayPicks(),orders:dailySocialOrders().orders});
+  if(p==='/api/mission-control') return json({ok:true,version:VERSION,state:operatingState(),growth:growthStatus(),picks:todayPicks(),orders:dailySocialOrders().orders});
+  if(p==='/api/state') return json(operatingState());
+  if(p==='/api/tasks') return json(operatingTasks());
   if(p==='/api/marketing/status') return json({ok:true,version:VERSION,autopublish:false,approvalRequired:true,metrics:await marketingMetrics(env)});
   if(p==='/api/marketing/content-pack') { const report=analyzeMatch(Object.fromEntries(url.searchParams.entries())); return json({ok:true,version:VERSION,pack:buildMarketingPack(report)}); }
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
