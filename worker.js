@@ -1,4 +1,4 @@
-const VERSION = '2026-07-09-alpha-v010-data-hub';
+const VERSION = '2026-07-09-alpha-v011-probability-engine';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -11,14 +11,16 @@ const SAFETY = {
   humanApprovalRequiredForContent: true,
   externalSportsApisDisabled: true,
   dataHubMode: 'demo-normalized',
+  probabilityEngineMode: 'demo-transparent-v1',
+  valueDetectionMode: 'demo-only-no-betting',
 };
 
 const ROUTES = [
   '/', '/founders', '/checkout', '/success', '/revenue', '/admin/revenue', '/founder',
-  '/sports', '/match', '/data', '/marketing', '/mission', '/deployment', '/qa', '/health',
+  '/sports', '/match', '/data', '/probabilities', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -43,7 +45,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/marketing">Marketing</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/marketing">Marketing</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -173,8 +175,92 @@ function layoutDataHub(){
   return html('Data Hub', `<section><span class="pill">Data Hub v010</span><h1>Data Hub</h1><p class="lead">Capa central de datos normalizados. En esta fase usa dataset demo/manual y deja preparadas las conexiones futuras a cuotas, partidos, xG, lesiones y mercado.</p><div class="grid"><div class="card"><h3>Estado</h3><div class="metric ok">ONLINE</div></div><div class="card"><h3>Partidos demo</h3><div class="metric">${status.matches}</div></div><div class="card"><h3>Calidad media</h3><div class="metric ok">${status.averageDataQuality}%</div></div><div class="card"><h3>APIs externas</h3><div class="metric warn">OFF</div></div></div><div class="two"><div class="card"><h3>Fuentes</h3>${dataSources().map(s=>`<p><strong>${escapeHtml(s.name)}</strong><br><span class="${s.status==='online'?'ok':'warn'}">${escapeHtml(s.status)}</span> · ${escapeHtml(s.mode)}</p>`).join('')}</div><div class="card"><h3>Esquema normalizado</h3><p class="muted">Cada partido se guarda con ID, competición, cuotas, implied probability, liquidez, casas, xG, lesiones, presión de mercado y calidad del dato.</p><a class="btn primary" href="/api/data/status">Ver status JSON</a> <a class="btn" href="/api/data/matches">Ver partidos JSON</a></div></div><div class="card"><h3>Partidos normalizados</h3><table class="table"><thead><tr><th>Partido</th><th>Mercado</th><th>Cuota</th><th>Liquidez</th><th>Calidad</th></tr></thead><tbody>${matches.map(m=>`<tr><td>${escapeHtml(m.home)} vs ${escapeHtml(m.away)}<br><span class="muted small">${escapeHtml(m.competition)}</span></td><td>${escapeHtml(m.market)}</td><td>${m.currentOdd}</td><td>${m.liquidity}</td><td class="${m.dataQuality>=80?'ok':'warn'}">${m.dataQuality}%</td></tr>`).join('')}</tbody></table></div><div class="notice">Data Hub no conecta todavía APIs externas. Queda preparado para enchufarlas después sin rehacer AI Match, Sports ni Marketing.</div></section>`)
 }
 
+
+function clamp(n,min,max){ return Math.max(min, Math.min(max, Number(n)||0)); }
+function round2(n){ return Math.round((Number(n)||0)*100)/100; }
+function impliedProbability(odd){ return round2(100/(Number(odd)||1)); }
+function decimalFromProbability(pct){ const p=clamp(pct,1,99); return round2(100/p); }
+function normalizeMatchInput(input={}){
+  const base = demoMatches()[0];
+  return {
+    match: input.match || `${base.home} vs ${base.away}`,
+    home: input.home || base.home,
+    away: input.away || base.away,
+    market: input.market || base.market || '1X2',
+    selection: input.selection || 'Home',
+    currentOdd: Number(input.odd || input.currentOdd || base.currentOdd || 1.92),
+    openingOdd: Number(input.openingOdd || base.openingOdd || 2.10),
+    dataQuality: Number(input.dataQuality || base.dataQuality || 76),
+    liquidity: Number(input.liquidity || base.liquidity || 72),
+    bookmakerCount: Number(input.bookmakerCount || base.bookmakerCount || 8),
+    formHome: Number(input.formHome || base.formHome || 74),
+    formAway: Number(input.formAway || base.formAway || 68),
+    xgHome: Number(input.xgHome || base.xgHome || 1.82),
+    xgAway: Number(input.xgAway || base.xgAway || 1.21),
+    injuriesHome: Number(input.injuriesHome || base.injuriesHome || 1),
+    injuriesAway: Number(input.injuriesAway || base.injuriesAway || 2),
+  };
+}
+function probabilityAnalyze(input={}){
+  const m = normalizeMatchInput(input);
+  const marketImplied = impliedProbability(m.currentOdd);
+  const openImplied = impliedProbability(m.openingOdd);
+  const oddsMovePct = round2(((m.currentOdd - m.openingOdd) / m.openingOdd) * 100);
+  const formEdge = m.formHome - m.formAway;
+  const xgEdge = round2((m.xgHome - m.xgAway) * 10);
+  const injuryEdge = (m.injuriesAway - m.injuriesHome) * 2;
+  const dataComponent = (m.dataQuality - 50) * 0.18;
+  const liquidityComponent = (m.liquidity - 50) * 0.10;
+  const bookmakerComponent = Math.min(m.bookmakerCount, 12) * 0.35;
+  const modelProbability = clamp(50 + formEdge*0.16 + xgEdge*0.9 + injuryEdge + dataComponent + liquidityComponent + bookmakerComponent, 5, 95);
+  const fairOdd = decimalFromProbability(modelProbability);
+  const expectedEdge = round2(modelProbability - marketImplied);
+  const value = expectedEdge >= 3.0 && m.dataQuality >= 70 && m.liquidity >= 55;
+  const confidence = clamp(Math.round(50 + Math.abs(expectedEdge)*3 + (m.dataQuality-60)*0.35 + (m.liquidity-50)*0.2), 1, 99);
+  const risk = confidence >= 78 && m.dataQuality >= 75 ? 'Bajo' : confidence >= 62 ? 'Medio' : 'Alto';
+  const stakeSignal = value ? (risk === 'Bajo' ? 'observacion-fuerte' : 'observacion-moderada') : 'no-value';
+  return {
+    match: m.match,
+    market: m.market,
+    selection: m.selection,
+    currentOdd: m.currentOdd,
+    openingOdd: m.openingOdd,
+    marketImpliedPct: marketImplied,
+    openingImpliedPct: openImplied,
+    modelProbabilityPct: round2(modelProbability),
+    fairOdd,
+    expectedEdgePct: expectedEdge,
+    value,
+    confidence,
+    risk,
+    stakeSignal,
+    demoOnly: true,
+    noBettingAdvice: true,
+    factors: [
+      `Probabilidad mercado: ${marketImplied}%`,
+      `Probabilidad modelo demo: ${round2(modelProbability)}%`,
+      `Edge estimado: ${expectedEdge}%`,
+      `Calidad de datos: ${m.dataQuality}/100`,
+      `Liquidez: ${m.liquidity}/100`,
+      `Movimiento de cuota: ${oddsMovePct}%`,
+    ],
+    conclusion: value ? 'El motor detecta posible valor estadistico demo. Requiere revision humana y datos reales antes de cualquier decision.' : 'El motor no detecta edge suficiente. Mantener en observacion.',
+    generatedAt: new Date().toISOString(),
+    version: VERSION,
+  };
+}
+function probabilityPortfolio(){
+  const items = demoMatches().map(m => probabilityAnalyze({ match:`${m.home} vs ${m.away}`, home:m.home, away:m.away, currentOdd:m.currentOdd, openingOdd:m.openingOdd, dataQuality:m.dataQuality, liquidity:m.liquidity, bookmakerCount:m.bookmakerCount, formHome:m.formHome, formAway:m.formAway, xgHome:m.xgHome, xgAway:m.xgAway, injuriesHome:m.injuriesHome, injuriesAway:m.injuriesAway }));
+  return { version: VERSION, mode:'demo-portfolio-no-betting', count: items.length, valueCount: items.filter(x=>x.value).length, avgConfidence: Math.round(items.reduce((a,x)=>a+x.confidence,0)/items.length), items };
+}
+function layoutProbabilities(url){
+  const report = probabilityAnalyze(Object.fromEntries(url.searchParams.entries()));
+  const portfolio = probabilityPortfolio();
+  return html('Probability Engine', `<section><span class="pill">Probability Engine v011</span><h1>Motor de Probabilidades</h1><p class="lead">Convierte cuotas en probabilidad implicita, estima probabilidad propia demo y calcula edge esperado. No usa datos reales todavia y no ofrece consejo de apuesta.</p><div class="grid"><div class="card"><h3>Probabilidad modelo</h3><div class="metric ok">${report.modelProbabilityPct}%</div></div><div class="card"><h3>Prob. mercado</h3><div class="metric">${report.marketImpliedPct}%</div></div><div class="card"><h3>Edge esperado</h3><div class="metric ${report.value?'ok':'warn'}">${report.expectedEdgePct}%</div></div><div class="card"><h3>Value</h3><div class="metric ${report.value?'ok':'warn'}">${report.value?'SI':'NO'}</div></div></div><div class="two"><div class="card"><h3>${escapeHtml(report.match)}</h3><p class="muted">Mercado ${escapeHtml(report.market)} · Seleccion ${escapeHtml(report.selection)} · cuota ${report.currentOdd}</p><div class="score"><span style="width:${report.confidence}%"></span></div><p><strong>Confianza:</strong> ${report.confidence}% · <strong>Riesgo:</strong> <span class="${report.risk==='Bajo'?'ok':report.risk==='Medio'?'warn':'bad'}">${report.risk}</span></p><p>${escapeHtml(report.conclusion)}</p><a class="btn primary" href="/api/probability/analyze">Ver JSON</a> <a class="btn" href="/api/probability/portfolio">Portfolio demo</a></div><div class="card"><h3>Factores</h3>${report.factors.map(f=>`<p>• ${escapeHtml(f)}</p>`).join('')}<p class="notice small">Modo demo. Aprobacion humana obligatoria. Real betting desactivado.</p></div></div><div class="card"><h3>Portfolio demo</h3><table class="table"><thead><tr><th>Partido</th><th>Modelo</th><th>Mercado</th><th>Edge</th><th>Value</th></tr></thead><tbody>${portfolio.items.map(x=>`<tr><td>${escapeHtml(x.match)}</td><td>${x.modelProbabilityPct}%</td><td>${x.marketImpliedPct}%</td><td class="${x.expectedEdgePct>=3?'ok':'warn'}">${x.expectedEdgePct}%</td><td>${x.value?'SI':'NO'}</td></tr>`).join('')}</tbody></table></div></section>`);
+}
+
 async function computeQa(env){ const checks=[{name:'Version v010 instalada',ok:VERSION.includes('v010')},{name:'BETPRO_MEMORY conectado',ok:!!env.BETPRO_MEMORY},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -194,6 +280,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/sports') return layoutSports();
   if(p==='/match') return layoutMatch(url);
   if(p==='/data') return layoutDataHub();
+  if(p==='/probabilities') return layoutProbabilities(url);
   if(p==='/marketing') return layoutMarketing(env);
   if(p==='/mission') return layoutMission(env);
   if(p==='/deployment') return layoutDeployment(env);
@@ -208,6 +295,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/data/sources') return json({ok:true,version:VERSION,sources:dataSources()});
   if(p==='/api/match/demo') return json({ok:true,version:VERSION,report:analyzeMatch({})});
   if(p==='/api/match/analyze') return json({ok:true,version:VERSION,report:analyzeMatch(Object.fromEntries(url.searchParams.entries()))});
+  if(p==='/api/probability/analyze') return json({ok:true,version:VERSION,analysis:probabilityAnalyze(Object.fromEntries(url.searchParams.entries())),safety:SAFETY});
+  if(p==='/api/probability/value') return json({ok:true,version:VERSION,value:probabilityAnalyze(Object.fromEntries(url.searchParams.entries()))});
+  if(p==='/api/probability/portfolio') return json({ok:true,...probabilityPortfolio(),safety:SAFETY});
   if(p==='/api/marketing/status') return json({ok:true,version:VERSION,autopublish:false,approvalRequired:true,metrics:await marketingMetrics(env)});
   if(p==='/api/marketing/content-pack') { const report=analyzeMatch(Object.fromEntries(url.searchParams.entries())); return json({ok:true,version:VERSION,pack:buildMarketingPack(report)}); }
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});

@@ -1,1 +1,1 @@
-{"scripts":{"deploy":"wrangler deploy","check":"echo betpro-ai-v010-data-hub"},"dependencies":{"wrangler":"latest"},"devDependencies":{}}
+{"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev"},"dependencies":{"wrangler":"latest"},"devDependencies":{}}
