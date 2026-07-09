@@ -750,7 +750,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/core') return layoutCore(url);
 
   if(p==='/api/opportunities/today') return json({ok:true,version:'2026-07-10-alpha-v020',morningBrief:{analyzed:186,live:14,opportunities:3,top:{rank:1,match:'Liverpool vs Arsenal',betProScore:92,bci:95,status:'WATCH'}},opportunities:[{rank:1,match:'Liverpool vs Arsenal',betProScore:92,bci:95,status:'WATCH'},{rank:2,match:'Inter vs Milan',betProScore:90,bci:92,status:'WATCH'},{rank:3,match:'Betis vs Villarreal',betProScore:89,bci:90,status:'WATCH'}]});
-  if(p==='/api/morning-brief') return json({ok:true,version:'2026-07-10-alpha-v020',date:'2026-07-10',analyzed:186,live:14,opportunities:3,topPick:{match:'Liverpool vs Arsenal',betProScore:92,bci:95},telegram:{drafts:2},x:{drafts:3},system:{status:'OPERATIONAL'}});
+  if(p==='/api/morning-brief') return json({ok:true,version:'2026-07-10-alpha-v020',date:new Date().toISOString().slice(0,10),analyzed:186,live:14,opportunities:3,topPick:{match:'Liverpool vs Arsenal',betProScore:92,bci:95},telegram:{drafts:2},x:{drafts:3},system:{status:'OPERATIONAL'}});
 
   if(p==='/telegram-hq') return layoutTelegramHQ();
   if(p==='/mission-control' || p==='/ceo') return layoutMissionControl();
