@@ -1,12 +1,3 @@
-
-// v021 Match Feed demo
-function getTodayMatches(){
- return {ok:true,version:VERSION,source:"demo-feed",matches:[
-  {id:1,home:"Real Betis",away:"Villarreal",status:"scheduled"},
-  {id:2,home:"Liverpool",away:"Arsenal",status:"scheduled"},
-  {id:3,home:"Inter",away:"Milan",status:"scheduled"}
- ]};
-}
 const VERSION = '2026-07-10-alpha-v021';
 const SAFETY = {
   productionIsolated: true,
@@ -35,7 +26,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -757,10 +748,6 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/social/today' || p==='/social/queue') return layoutSocialToday();
   if(p==='/content') return layoutContentFactory();
   if(p==='/core') return layoutCore(url);
-
-  if(p==='/api/opportunities/today') return json({ok:true,version:'2026-07-10-alpha-v020',morningBrief:{analyzed:186,live:14,opportunities:3,top:{rank:1,match:'Liverpool vs Arsenal',betProScore:92,bci:95,status:'WATCH'}},opportunities:[{rank:1,match:'Liverpool vs Arsenal',betProScore:92,bci:95,status:'WATCH'},{rank:2,match:'Inter vs Milan',betProScore:90,bci:92,status:'WATCH'},{rank:3,match:'Betis vs Villarreal',betProScore:89,bci:90,status:'WATCH'}]});
-  if(p==='/api/morning-brief') return json({ok:true,version:'2026-07-10-alpha-v020',date:new Date().toISOString().slice(0,10),analyzed:186,live:14,opportunities:3,topPick:{match:'Liverpool vs Arsenal',betProScore:92,bci:95},telegram:{drafts:2},x:{drafts:3},system:{status:'OPERATIONAL'}});
-
   if(p==='/telegram-hq') return layoutTelegramHQ();
   if(p==='/mission-control' || p==='/ceo') return layoutMissionControl();
   if(p==='/state') return layoutState();
@@ -802,6 +789,10 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/marketing/content-pack') { const report=analyzeMatch(Object.fromEntries(url.searchParams.entries())); return json({ok:true,version:VERSION,pack:buildMarketingPack(report)}); }
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
   if(p==='/api/ceo/report') { const list=await allRequests(env); return json({ok:true,version:VERSION,report:{objective:'Primer euro',requests:list.length,pending:list.filter(x=>x.status==='pending_payment').length,active:list.filter(x=>x.status==='active'||x.status==='renewed').length,product:'AI Match Engine + Marketing OS v009',nextActions:['Contactar pendientes','Crear informe real','Publicar pack Marketing OS tras aprobacion']}}); }
-  if(p==='/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
+
+  if(p==='/api/match-feed') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),matches:[],provider:'pending'});
+  if(p==='/api/morning-brief') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:0,live:0,opportunities:0,topPick:null,telegram:{drafts:0},x:{drafts:0},system:{status:'OPERATIONAL'}});
+  if(p==='/api/opportunities/today') return json({ok:true,version:VERSION,opportunities:[]});
+  if(p==='/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
