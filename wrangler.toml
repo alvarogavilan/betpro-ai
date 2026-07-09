@@ -1,10 +1,8 @@
 name = "betpro-ai-os-dev"
 main = "worker.js"
-compatibility_date = "2026-07-09"
+compatibility_date = "2025-08-01"
 
-# Modo iPhone v002:
-# Proyecto simplificado para poder mantener BetPro AI desde iPhone.
-# Si quieres persistencia completa en KV desde despliegues GitHub, añade aquí el KV real:
-# [[kv_namespaces]]
-# binding = "BETPRO_MEMORY"
-# id = "TU_KV_NAMESPACE_ID"
+[[kv_namespaces]]
+binding = "BETPRO_MEMORY"
+id = "BETPRO_MEMORY"
+preview_id = "BETPRO_MEMORY"

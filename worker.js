@@ -1,4 +1,4 @@
-const VERSION = '2026-07-09-alpha-v009-marketing-os';
+const VERSION = '2026-07-09-alpha-v010-data-hub';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -9,13 +9,15 @@ const SAFETY = {
   demoDataMode: true,
   marketingAutoPublishDisabled: true,
   humanApprovalRequiredForContent: true,
+  externalSportsApisDisabled: true,
+  dataHubMode: 'demo-normalized',
 };
 
 const ROUTES = [
   '/', '/founders', '/checkout', '/success', '/revenue', '/admin/revenue', '/founder',
-  '/sports', '/match', '/marketing', '/mission', '/deployment', '/qa', '/health',
+  '/sports', '/match', '/data', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
-  '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports',
+  '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
   '/api/match/analyze', '/api/match/demo', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
 ];
 
@@ -41,7 +43,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/marketing">Marketing</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/marketing">Marketing</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -143,7 +145,36 @@ async function layoutMarketing(env){
   return html('Marketing OS', `<section><span class="pill">Marketing OS v009</span><h1>Marketing OS</h1><p class="lead">Departamento responsable de convertir informes en crecimiento. Nada se publica sin aprobacion humana.</p><div class="grid"><div class="card"><h3>Leads</h3><div class="metric">${metrics.leads}</div></div><div class="card"><h3>Founders activos</h3><div class="metric ok">${metrics.activeFounders}</div></div><div class="card"><h3>MRR estimado</h3><div class="metric">${metrics.estimatedMrr} EUR</div></div><div class="card"><h3>Auto-publicacion</h3><div class="metric warn">OFF</div></div></div><div class="two"><div class="card"><h3>Plan de hoy</h3><ol><li>Publicar una pieza educativa basada en Sports Intelligence.</li><li>Enviar resumen a Telegram con CTA a Founders.</li><li>Probar un hilo en X explicando evidencia y riesgo.</li><li>Medir solicitudes por origen.</li></ol><a class="btn primary" href="/api/marketing/content-pack">Ver pack JSON</a></div><div class="card"><h3>Origen de solicitudes</h3>${Object.keys(metrics.bySource).length?Object.entries(metrics.bySource).map(([k,v])=>`<p><strong>${escapeHtml(k)}</strong>: ${v}</p>`).join(''):'<p class="muted">Sin datos todavia. El checkout ya recoge origen.</p>'}</div></div><div class="card"><h3>Contenido preparado</h3><p class="muted small">X corto</p><p>${escapeHtml(pack.channels.x_short)}</p><p class="muted small">Telegram</p><p>${escapeHtml(pack.channels.telegram)}</p><div class="notice">Pendiente de aprobacion del CEO. Marketing OS no publica automaticamente.</div></div></section>`)
 }
 
-async function computeQa(env){ const checks=[{name:'Version v009 instalada',ok:VERSION.includes('v009')},{name:'BETPRO_MEMORY conectado',ok:!!env.BETPRO_MEMORY},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+
+function demoMatches(){
+  return [
+    {id:'MATCH-0001', competition:'LaLiga', kickoff:'2026-07-09T20:00:00Z', home:'Real Madrid', away:'Barcelona', market:'1X2', openingOdd:2.10, currentOdd:1.92, impliedOpenPct:47.62, impliedNowPct:52.08, liquidity:72, bookmakerCount:8, dataQuality:76, xgHome:1.82, xgAway:1.21, injuriesHome:1, injuriesAway:2, marketPressure:'positive'},
+    {id:'MATCH-0002', competition:'LaLiga', kickoff:'2026-07-10T19:30:00Z', home:'Betis', away:'Sevilla', market:'Over 2.5', openingOdd:2.04, currentOdd:1.98, impliedOpenPct:49.02, impliedNowPct:50.51, liquidity:64, bookmakerCount:6, dataQuality:72, xgHome:1.41, xgAway:1.18, injuriesHome:2, injuriesAway:3, marketPressure:'neutral'},
+    {id:'MATCH-0003', competition:'Premier League', kickoff:'2026-07-10T18:00:00Z', home:'Arsenal', away:'Chelsea', market:'BTTS', openingOdd:1.86, currentOdd:1.79, impliedOpenPct:53.76, impliedNowPct:55.87, liquidity:81, bookmakerCount:10, dataQuality:83, xgHome:1.67, xgAway:1.33, injuriesHome:1, injuriesAway:1, marketPressure:'positive'}
+  ];
+}
+function dataSources(){
+  return [
+    {name:'Manual/Demo Dataset', status:'online', mode:'active', risk:'low'},
+    {name:'Odds API', status:'planned', mode:'external-disabled', risk:'pending-keys'},
+    {name:'Football fixtures API', status:'planned', mode:'external-disabled', risk:'pending-keys'},
+    {name:'xG provider', status:'planned', mode:'external-disabled', risk:'provider-selection'},
+    {name:'Injuries provider', status:'planned', mode:'external-disabled', risk:'provider-selection'}
+  ];
+}
+function dataHubStatus(){
+  const matches = demoMatches();
+  const avgQuality = Math.round(matches.reduce((a,m)=>a+m.dataQuality,0)/matches.length);
+  return {version:VERSION, mode:'demo-normalized', externalApis:false, matches:matches.length, competitions:[...new Set(matches.map(m=>m.competition))].length, bookmakersObserved:Math.max(...matches.map(m=>m.bookmakerCount)), averageDataQuality:avgQuality, normalizedSchema:true, lastSync:new Date().toISOString(), readyForFeatureFactory:true};
+}
+function layoutDataHub(){
+  const status = dataHubStatus();
+  const matches = demoMatches();
+  return html('Data Hub', `<section><span class="pill">Data Hub v010</span><h1>Data Hub</h1><p class="lead">Capa central de datos normalizados. En esta fase usa dataset demo/manual y deja preparadas las conexiones futuras a cuotas, partidos, xG, lesiones y mercado.</p><div class="grid"><div class="card"><h3>Estado</h3><div class="metric ok">ONLINE</div></div><div class="card"><h3>Partidos demo</h3><div class="metric">${status.matches}</div></div><div class="card"><h3>Calidad media</h3><div class="metric ok">${status.averageDataQuality}%</div></div><div class="card"><h3>APIs externas</h3><div class="metric warn">OFF</div></div></div><div class="two"><div class="card"><h3>Fuentes</h3>${dataSources().map(s=>`<p><strong>${escapeHtml(s.name)}</strong><br><span class="${s.status==='online'?'ok':'warn'}">${escapeHtml(s.status)}</span> · ${escapeHtml(s.mode)}</p>`).join('')}</div><div class="card"><h3>Esquema normalizado</h3><p class="muted">Cada partido se guarda con ID, competición, cuotas, implied probability, liquidez, casas, xG, lesiones, presión de mercado y calidad del dato.</p><a class="btn primary" href="/api/data/status">Ver status JSON</a> <a class="btn" href="/api/data/matches">Ver partidos JSON</a></div></div><div class="card"><h3>Partidos normalizados</h3><table class="table"><thead><tr><th>Partido</th><th>Mercado</th><th>Cuota</th><th>Liquidez</th><th>Calidad</th></tr></thead><tbody>${matches.map(m=>`<tr><td>${escapeHtml(m.home)} vs ${escapeHtml(m.away)}<br><span class="muted small">${escapeHtml(m.competition)}</span></td><td>${escapeHtml(m.market)}</td><td>${m.currentOdd}</td><td>${m.liquidity}</td><td class="${m.dataQuality>=80?'ok':'warn'}">${m.dataQuality}%</td></tr>`).join('')}</tbody></table></div><div class="notice">Data Hub no conecta todavía APIs externas. Queda preparado para enchufarlas después sin rehacer AI Match, Sports ni Marketing.</div></section>`)
+}
+
+async function computeQa(env){ const checks=[{name:'Version v010 instalada',ok:VERSION.includes('v010')},{name:'BETPRO_MEMORY conectado',ok:!!env.BETPRO_MEMORY},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -162,6 +193,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/founder') return layoutFounder(env,url);
   if(p==='/sports') return layoutSports();
   if(p==='/match') return layoutMatch(url);
+  if(p==='/data') return layoutDataHub();
   if(p==='/marketing') return layoutMarketing(env);
   if(p==='/mission') return layoutMission(env);
   if(p==='/deployment') return layoutDeployment(env);
@@ -171,6 +203,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/revenue/requests') return json({ok:true,count:(await allRequests(env)).length,requests:await allRequests(env)});
   if(p==='/api/founder/status') { const id=url.searchParams.get('id'); const found=(await allRequests(env)).find(x=>x.id===id); return json({ok:!!found,founder:found||null}); }
   if(p==='/api/sports/reports') return json({ok:true,version:VERSION,reports:[analyzeMatch({})]});
+  if(p==='/api/data/status') return json({ok:true,status:dataHubStatus(),safety:SAFETY});
+  if(p==='/api/data/matches') return json({ok:true,version:VERSION,matches:demoMatches()});
+  if(p==='/api/data/sources') return json({ok:true,version:VERSION,sources:dataSources()});
   if(p==='/api/match/demo') return json({ok:true,version:VERSION,report:analyzeMatch({})});
   if(p==='/api/match/analyze') return json({ok:true,version:VERSION,report:analyzeMatch(Object.fromEntries(url.searchParams.entries()))});
   if(p==='/api/marketing/status') return json({ok:true,version:VERSION,autopublish:false,approvalRequired:true,metrics:await marketingMetrics(env)});
