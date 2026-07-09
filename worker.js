@@ -1,4 +1,4 @@
-const VERSION = '2026-07-09-alpha-v016-marketing-engine';
+const VERSION = '2026-07-09-alpha-v016.1-route-fix';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -585,6 +585,12 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/picks') return layoutPicks();
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
+  if(p==='/growth') return layoutGrowth();
+  if(p==='/social') return layoutSocial();
+  if(p==='/social/today' || p==='/social/queue') return layoutSocialToday();
+  if(p==='/content') return layoutContentFactory();
+  if(p==='/telegram-hq') return layoutTelegramHQ();
+  if(p==='/mission-control' || p==='/ceo') return layoutMissionControl();
   if(p==='/marketing') return layoutMarketing(env);
   if(p==='/mission') return layoutMission(env);
   if(p==='/deployment') return layoutDeployment(env);
