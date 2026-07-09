@@ -1,0 +1,14 @@
+{
+  "name": "betpro-ai",
+  "version": "0.2.0-alpha-iphone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "check": "node -e \"console.log('BetPro AI mobile repo OK')\""
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}

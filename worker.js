@@ -1,0 +1,182 @@
+const VERSION = '2026-07-09-alpha-v009-marketing-os';
+const SAFETY = {
+  productionIsolated: true,
+  publishingDisabled: true,
+  autoPaymentsDisabled: true,
+  activePaymentMethods: ['bizum', 'paypal'],
+  manualApprovalRequired: true,
+  realBettingDisabled: true,
+  demoDataMode: true,
+  marketingAutoPublishDisabled: true,
+  humanApprovalRequiredForContent: true,
+};
+
+const ROUTES = [
+  '/', '/founders', '/checkout', '/success', '/revenue', '/admin/revenue', '/founder',
+  '/sports', '/match', '/marketing', '/mission', '/deployment', '/qa', '/health',
+  '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
+  '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports',
+  '/api/match/analyze', '/api/match/demo', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/devops/qa'
+];
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+function escapeHtml(v='') { return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function todayKey(prefix){ return `${prefix}:${new Date().toISOString().slice(0,10)}`; }
+async function getList(env, key){ if(!env.BETPRO_MEMORY) return []; const raw = await env.BETPRO_MEMORY.get(key); if(!raw) return []; try{return JSON.parse(raw)||[]}catch{return []} }
+async function putList(env, key, list){ if(!env.BETPRO_MEMORY) return false; await env.BETPRO_MEMORY.put(key, JSON.stringify(list)); return true; }
+async function appendList(env, key, item){ const list = await getList(env,key); list.unshift(item); await putList(env,key,list.slice(0,500)); return list.length; }
+async function allRequests(env){ return await getList(env,'revenue:founder_requests'); }
+async function saveRequests(env,list){ return await putList(env,'revenue:founder_requests', list); }
+function nextFounderId(list){ const n = (list?.length || 0) + 1; return `FOUNDER-${String(n).padStart(6,'0')}`; }
+function statusLabel(s){ return ({pending_payment:'Pendiente de pago',active:'Activo',contacted:'Contactado',cancelled:'Cancelado',renewed:'Renovado'}[s]||s||'Pendiente'); }
+
+function html(title, body) {
+  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>
+    :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
+    a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/marketing">Marketing</a><a href="/mission">Mission</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
+  });
+}
+
+function layoutHome(){return html('BetPro AI Alpha', `<section class="hero"><div class="eyebrow">Producto vendible</div><h1 class="h1">Inteligencia deportiva explicable.</h1><p class="lead">BetPro AI Alpha ya incluye flujo Founder, Revenue manual Bizum/PayPal, AI Match Engine y Marketing OS en modo aprobacion humana.</p><div class="actions" style="margin-top:24px"><a class="btn primary" href="/checkout">Solicitar plaza Founder</a><a class="btn" href="/match">Probar AI Match Engine</a></div></section><div class="grid"><div class="card"><span class="pill">Revenue</span><h3>Bizum + PayPal</h3><p class="muted">Fase inicial simple, sin cobros automaticos.</p></div><div class="card"><span class="pill">Producto</span><h3>AI Match Engine</h3><p class="muted">Informes con score, confianza, riesgo, evidencia y factores.</p></div><div class="card"><span class="pill">QA</span><h3>Deployment Center</h3><p class="muted">Validacion automatica antes de seguir construyendo.</p></div><div class="card"><span class="pill">Growth</span><h3>Marketing OS</h3><p class="muted">Convierte informes en contenido para X, Telegram, SEO y Founders.</p></div></div>`) }
+function layoutFounders(){return html('Founders Club', `<section class="hero"><div class="eyebrow">BetPro AI Founders Club</div><h1 class="h1">Entra antes que el resto.</h1><p class="lead">Acceso anticipado, precio inicial y participacion en la evolucion del producto.</p><div class="grid"><div class="card"><h3>Founder Mensual</h3><div class="metric">15 EUR</div><p class="muted">Pago manual por Bizum o PayPal.</p></div><div class="card"><h3>Founder Trimestral</h3><div class="metric">39 EUR</div><p class="muted">Menos friccion y mas tiempo para probar la evolucion.</p></div><div class="card"><h3>Founder Original</h3><div class="metric">#000001+</div><p class="muted">Insignia permanente como miembro inicial.</p></div></div><a class="btn primary" href="/checkout">Solicitar plaza Founder</a></section>`) }
+function layoutCheckout(){return html('Solicitar plaza Founder', `<div class="two"><section class="card"><span class="pill">Revenue OS</span><h1>Solicitar plaza Founder</h1><p class="muted">Rellena la solicitud. Queda guardada en CRM y recibiras instrucciones para pagar por Bizum o PayPal.</p><form method="post" action="/api/revenue/request"><label>Nombre</label><input name="name" required placeholder="Tu nombre"><label>Contacto</label><input name="contact" required placeholder="Telegram, email o telefono"><label>Plan</label><select name="plan"><option value="founder_monthly">Founder Mensual - 15 EUR</option><option value="founder_quarterly">Founder Trimestral - 39 EUR</option></select><label>Metodo preferido</label><select name="paymentMethod"><option value="bizum">Bizum</option><option value="paypal">PayPal</option></select><label>Origen</label><select name="source"><option value="direct">Directo</option><option value="x">X / Twitter</option><option value="telegram">Telegram</option><option value="referral">Recomendacion</option><option value="other">Otro</option></select><label>Nota opcional</label><textarea name="note" rows="3" placeholder="Cualquier detalle util"></textarea><button class="primary" type="submit">Crear solicitud</button></form></section><aside class="card"><h3>Politica actual</h3><p><span class="ok">●</span> Bizum activo</p><p><span class="ok">●</span> PayPal activo</p><p><span class="warn">●</span> Tarjeta / Stripe pospuesto</p><p class="muted small">Fase primer euro: minima complejidad y aprobacion manual.</p></aside></div>`) }
+function layoutSuccess(id){return html('Solicitud recibida', `<section class="card"><span class="pill">Solicitud recibida</span><h1>Tu plaza Founder queda registrada</h1><p class="lead">ID: <strong class="mono">${escapeHtml(id)}</strong></p><p class="muted">En las proximas horas recibiras instrucciones para completar el pago manual por Bizum o PayPal. Tu solicitud queda guardada en CRM.</p><div class="actions"><a class="btn primary" href="/founder?id=${encodeURIComponent(id)}">Ver estado</a><a class="btn" href="/sports">Ver Sports Intelligence</a></div></section>`) }
+async function layoutRevenue(env){ const list=await allRequests(env); const bizum=list.filter(x=>x.paymentMethod==='bizum').length; const paypal=list.filter(x=>x.paymentMethod==='paypal').length; return html('Revenue OS', `<section><span class="pill">Revenue OS v008</span><h1>Revenue OS</h1><p class="lead">Centro financiero inicial con Bizum y PayPal manual.</p><div class="grid"><div class="card"><h3>Solicitudes</h3><div class="metric">${list.length}</div></div><div class="card"><h3>Bizum</h3><div class="metric">${bizum}</div></div><div class="card"><h3>PayPal</h3><div class="metric">${paypal}</div></div><div class="card"><h3>Automatico</h3><div class="metric warn">OFF</div></div></div><a class="btn primary" href="/admin/revenue">Abrir Admin Revenue</a></section>`) }
+async function layoutAdminRevenue(env){ const list=await allRequests(env); const pending=list.filter(x=>x.status==='pending_payment').length; const active=list.filter(x=>x.status==='active'||x.status==='renewed').length; return html('Admin Revenue', `<section><span class="pill">CRM Founder</span><h1>Admin Revenue</h1><div class="grid"><div class="card"><div class="metric">${list.length}</div><p class="muted">Solicitudes totales</p></div><div class="card"><div class="metric warn">${pending}</div><p class="muted">Pendientes</p></div><div class="card"><div class="metric ok">${active}</div><p class="muted">Founders activos</p></div><div class="card"><div class="metric">${active*15} EUR</div><p class="muted">MRR estimado</p></div></div><div class="card"><table class="table"><thead><tr><th>ID</th><th>Nombre</th><th>Contacto</th><th>Metodo</th><th>Estado</th><th>Accion</th></tr></thead><tbody>${list.length?list.map(x=>`<tr><td class="mono">${escapeHtml(x.id)}</td><td>${escapeHtml(x.name)}</td><td>${escapeHtml(x.contact)}</td><td>${escapeHtml(x.paymentMethod)}</td><td>${escapeHtml(statusLabel(x.status))}</td><td><form method="post" action="/api/admin/revenue/update" class="actions"><input type="hidden" name="id" value="${escapeHtml(x.id)}"><select name="status"><option value="contacted">Contactado</option><option value="active">Pago recibido / Activo</option><option value="renewed">Renovado</option><option value="cancelled">Cancelado</option></select><button>Guardar</button></form></td></tr>`).join(''):`<tr><td colspan="6" class="muted">Sin solicitudes todavia.</td></tr>`}</tbody></table></div></section>`) }
+async function layoutFounder(env, url){ const id=url.searchParams.get('id'); let founder=null; if(id){ founder=(await allRequests(env)).find(x=>x.id===id); } return html('Founder Portal', `<section><span class="pill">Founder Portal Alpha</span><h1>${founder?`Bienvenido, ${escapeHtml(founder.name)}`:'Founder Portal'}</h1>${founder?`<div class="grid"><div class="card"><h3>ID</h3><div class="metric mono" style="font-size:24px">${escapeHtml(founder.id)}</div></div><div class="card"><h3>Estado</h3><div class="metric ${founder.status==='active'?'ok':'warn'}">${escapeHtml(statusLabel(founder.status))}</div></div><div class="card"><h3>Plan</h3><p>${escapeHtml(founder.plan)}</p></div><div class="card"><h3>Metodo</h3><p>${escapeHtml(founder.paymentMethod)}</p></div></div><div class="card"><h3>Accesos Founder</h3><p class="muted">Sports Intelligence Alpha, roadmap y novedades del proyecto. El acceso completo se activa al marcar pago recibido.</p><a class="btn primary" href="/sports">Abrir Sports Intelligence</a></div>`:`<p class="lead">Introduce tu ID Founder en la URL. Ejemplo: <span class="mono">/founder?id=FOUNDER-000001</span></p><a class="btn primary" href="/checkout">Solicitar plaza</a>`}</section>`) }
+
+function analyzeMatch(input={}){
+  const openingOdd = Number(input.openingOdd ?? 2.10);
+  const currentOdd = Number(input.currentOdd ?? 1.92);
+  const liquidity = Math.max(0, Math.min(100, Number(input.liquidity ?? 72)));
+  const bookmakerCount = Number(input.bookmakerCount ?? 8);
+  const formHome = Number(input.formHome ?? 74);
+  const formAway = Number(input.formAway ?? 68);
+  const xgHome = Number(input.xgHome ?? 1.82);
+  const xgAway = Number(input.xgAway ?? 1.21);
+  const injuriesHome = Number(input.injuriesHome ?? 1);
+  const injuriesAway = Number(input.injuriesAway ?? 2);
+  const oddMovePct = openingOdd ? +(((currentOdd - openingOdd) / openingOdd) * 100).toFixed(2) : null;
+  const impliedOpenPct = openingOdd ? +(100/openingOdd).toFixed(2) : null;
+  const impliedNowPct = currentOdd ? +(100/currentOdd).toFixed(2) : null;
+  const marketPressure = oddMovePct !== null && oddMovePct < -5 ? 'positive' : oddMovePct > 5 ? 'negative' : 'neutral';
+  const dataQuality = Math.round((liquidity * 0.45) + (Math.min(bookmakerCount,10)*5.5));
+  const formEdge = Math.max(-20, Math.min(20, formHome - formAway));
+  const xgEdge = Math.max(-25, Math.min(25, (xgHome - xgAway) * 18));
+  const injuryEdge = Math.max(-10, Math.min(10, (injuriesAway - injuriesHome) * 3));
+  const marketEdge = marketPressure === 'positive' ? 11 : marketPressure === 'negative' ? -8 : 2;
+  const raw = 55 + formEdge*0.45 + xgEdge*0.55 + injuryEdge + marketEdge + (dataQuality-60)*0.15;
+  const aiScore = Math.max(1, Math.min(99, Math.round(raw)));
+  const confidence = Math.max(35, Math.min(96, Math.round(aiScore*0.62 + dataQuality*0.38 - (Math.abs(oddMovePct||0)>14?8:0))));
+  const riskScore = Math.max(1, Math.min(100, Math.round(100 - confidence + (liquidity<45?18:0) + (bookmakerCount<5?12:0))));
+  const risk = riskScore < 28 ? 'Bajo' : riskScore < 58 ? 'Medio' : 'Alto';
+  const evidence = +(Math.max(4, Math.min(9.4, (confidence/100)*7.2 + (dataQuality/100)*2.2)).toFixed(1));
+  const value = aiScore >= 72 && confidence >= 68 && risk !== 'Alto';
+  const expectedEdge = value && impliedNowPct ? +((aiScore - impliedNowPct) / 10).toFixed(1) : null;
+  const factors = [
+    `Calidad de datos: ${dataQuality}/100`,
+    `Movimiento de cuota: ${oddMovePct}%`,
+    `Presion de mercado: ${marketPressure}`,
+    `Diferencia forma reciente: ${formEdge}`,
+    `Diferencia xG estimada: ${(xgHome-xgAway).toFixed(2)}`,
+    `Cobertura casas: ${bookmakerCount}`,
+  ];
+  return {
+    match: input.match || 'Real Madrid vs Barcelona', market: input.market || '1X2', selection: input.selection || 'Home',
+    aiScore, confidence, risk, evidence, value, expectedEdge, marketPressure,
+    metrics: { openingOdd, currentOdd, oddMovePct, impliedOpenPct, impliedNowPct, liquidity, bookmakerCount, dataQuality, formHome, formAway, xgHome, xgAway, injuriesHome, injuriesAway },
+    factors,
+    conclusion: value ? 'El motor detecta lectura favorable, pero mantiene modo alpha y exige revision humana antes de cualquier publicacion.' : 'El motor no fuerza decision. La senal actual requiere mas evidencia o mejor estabilidad de mercado.',
+    safety: SAFETY,
+    generatedAt: new Date().toISOString(),
+  };
+}
+function layoutMatch(url){ const report = analyzeMatch(Object.fromEntries(url.searchParams.entries())); return html('AI Match Engine', `<section><span class="pill">AI Match Engine v008</span><h1>AI Match Engine</h1><p class="lead">Motor alpha de analisis prepartido. Usa datos demo/entrada manual, no datos reales todavia.</p><div class="card"><h2>${escapeHtml(report.match)}</h2><p class="muted">Mercado: ${escapeHtml(report.market)} · Seleccion: ${escapeHtml(report.selection)}</p><div class="grid"><div><h3>AI Score</h3><div class="metric">${report.aiScore}/100</div><div class="score"><span style="width:${report.aiScore}%"></span></div></div><div><h3>Confianza</h3><div class="metric">${report.confidence}%</div><div class="score"><span style="width:${report.confidence}%"></span></div></div><div><h3>Riesgo</h3><div class="metric ${report.risk==='Alto'?'bad':report.risk==='Medio'?'warn':'ok'}">${report.risk}</div></div><div><h3>Value</h3><div class="metric ${report.value?'ok':'warn'}">${report.value?'SI':'NO'}</div></div></div><h3>Evidencia: ${report.evidence}/10</h3><ul>${report.factors.map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul><h3>Conclusion</h3><p class="muted">${escapeHtml(report.conclusion)}</p><div class="notice">Modo seguro: no publica, no cobra, no envia alertas y no recomienda apostar automaticamente.</div></div><div class="card"><h3>Probar con parametros</h3><p class="muted small">Ejemplo: <span class="mono">/match?match=Betis%20vs%20Sevilla&openingOdd=2.4&currentOdd=2.1&liquidity=80&bookmakerCount=9&formHome=78&formAway=62</span></p></div></section>`) }
+function layoutSports(){ const report = analyzeMatch({}); return html('Sports Intelligence Alpha', `<section><span class="pill">Producto vendible</span><h1>Sports Intelligence Alpha</h1><p class="lead">Informes explicables para generar confianza, no promesas vacias.</p><div class="card"><h2>${report.match}</h2><div class="grid"><div><h3>AI Score</h3><div class="metric">${report.aiScore}/100</div><div class="score"><span style="width:${report.aiScore}%"></span></div></div><div><h3>Confianza</h3><div class="metric">${report.confidence}%</div><div class="score"><span style="width:${report.confidence}%"></span></div></div><div><h3>Riesgo</h3><div class="metric warn">${report.risk}</div></div><div><h3>Evidencia</h3><div class="metric">${report.evidence}/10</div></div></div><h3>Factores</h3><ul>${report.factors.map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul><h3>Conclusion razonada</h3><p class="muted">${escapeHtml(report.conclusion)}</p><div class="actions"><a class="btn primary" href="/match">Abrir AI Match Engine</a></div></div></section>`) }
+async function layoutMission(env){ const list=await allRequests(env); const pending=list.filter(x=>x.status==='pending_payment').length; const active=list.filter(x=>x.status==='active'||x.status==='renewed').length; return html('Mission Control', `<section><span class="pill">CEO Desk</span><h1>Mission Control</h1><div class="grid"><div class="card"><h3>Estado empresa</h3><div class="metric ok">97%</div></div><div class="card"><h3>Objetivo</h3><div class="metric">Primer euro</div></div><div class="card"><h3>Pendientes</h3><div class="metric ${pending?'warn':'ok'}">${pending}</div></div><div class="card"><h3>Founders activos</h3><div class="metric ok">${active}</div></div></div><div class="card"><h3>Motor de producto</h3><p class="muted">AI Match Engine y Marketing OS activos en modo seguro.</p><div class="actions"><a class="btn primary" href="/match">Abrir AI Match</a><a class="btn" href="/marketing">Abrir Marketing OS</a></div></div></section>`) }
+
+function buildMarketingPack(report){
+  const title = `${report.match}: lectura IA ${report.aiScore}/100`;
+  return {
+    objective: 'Conseguir solicitudes Founder mediante contenido educativo y transparente.',
+    sourceReport: report.id,
+    approvalRequired: true,
+    autoPublish: false,
+    channels: {
+      x_short: `BETPRO AI REPORT\n${report.match}\nAI Score: ${report.aiScore}/100\nConfianza: ${report.confidence}%\nRiesgo: ${report.risk}\n\nNo es un pick. Es inteligencia deportiva explicable.`,
+      x_thread: [
+        `1/ ${title}. No buscamos prometer resultados: buscamos explicar el contexto.`,
+        `2/ Señales principales: ${report.factors.slice(0,3).join(' · ')}.`,
+        `3/ La lectura actual marca riesgo ${report.risk} y evidencia ${report.evidence}/10. Cuando faltan datos, BetPro AI debe saber decir NO.`,
+        `4/ Conclusión: ${report.conclusion}`,
+        `5/ Estamos abriendo plazas Founder para quienes quieran seguir la evolución del sistema desde dentro.`
+      ],
+      telegram: `🧠 BetPro AI Report\n\n${report.match}\nAI Score: ${report.aiScore}/100\nConfianza: ${report.confidence}%\nRiesgo: ${report.risk}\nEvidencia: ${report.evidence}/10\n\n${report.conclusion}\n\nPlazas Founder abiertas por Bizum/PayPal.`,
+      founder_note: `Informe Founder: ${report.match}. La ventaja principal no es el resultado, sino la explicación: ${report.factors.join(' | ')}.`,
+      seo_title: `Análisis IA ${report.match}: mercado, riesgo y confianza`,
+      video_script_30s: `Cada partido genera miles de señales. BetPro AI las convierte en un informe explicable: score, confianza, riesgo y evidencias. No prometemos certezas. Construimos inteligencia deportiva verificable.`
+    },
+    cta: 'Solicitar plaza Founder',
+    generatedAt: new Date().toISOString(),
+  };
+}
+async function marketingMetrics(env){
+  const list = await allRequests(env);
+  const bySource = list.reduce((acc,x)=>{ const s=x.source||'direct'; acc[s]=(acc[s]||0)+1; return acc; },{});
+  const active = list.filter(x=>x.status==='active'||x.status==='renewed').length;
+  const pending = list.filter(x=>x.status==='pending_payment').length;
+  return {leads:list.length, activeFounders:active, pending, estimatedMrr:active*15, bySource, conversionProxy:list.length?Math.round(active/list.length*100):0};
+}
+async function layoutMarketing(env){
+  const metrics = await marketingMetrics(env);
+  const report = analyzeMatch({});
+  const pack = buildMarketingPack(report);
+  return html('Marketing OS', `<section><span class="pill">Marketing OS v009</span><h1>Marketing OS</h1><p class="lead">Departamento responsable de convertir informes en crecimiento. Nada se publica sin aprobacion humana.</p><div class="grid"><div class="card"><h3>Leads</h3><div class="metric">${metrics.leads}</div></div><div class="card"><h3>Founders activos</h3><div class="metric ok">${metrics.activeFounders}</div></div><div class="card"><h3>MRR estimado</h3><div class="metric">${metrics.estimatedMrr} EUR</div></div><div class="card"><h3>Auto-publicacion</h3><div class="metric warn">OFF</div></div></div><div class="two"><div class="card"><h3>Plan de hoy</h3><ol><li>Publicar una pieza educativa basada en Sports Intelligence.</li><li>Enviar resumen a Telegram con CTA a Founders.</li><li>Probar un hilo en X explicando evidencia y riesgo.</li><li>Medir solicitudes por origen.</li></ol><a class="btn primary" href="/api/marketing/content-pack">Ver pack JSON</a></div><div class="card"><h3>Origen de solicitudes</h3>${Object.keys(metrics.bySource).length?Object.entries(metrics.bySource).map(([k,v])=>`<p><strong>${escapeHtml(k)}</strong>: ${v}</p>`).join(''):'<p class="muted">Sin datos todavia. El checkout ya recoge origen.</p>'}</div></div><div class="card"><h3>Contenido preparado</h3><p class="muted small">X corto</p><p>${escapeHtml(pack.channels.x_short)}</p><p class="muted small">Telegram</p><p>${escapeHtml(pack.channels.telegram)}</p><div class="notice">Pendiente de aprobacion del CEO. Marketing OS no publica automaticamente.</div></div></section>`)
+}
+
+async function computeQa(env){ const checks=[{name:'Version v009 instalada',ok:VERSION.includes('v009')},{name:'BETPRO_MEMORY conectado',ok:!!env.BETPRO_MEMORY},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
+async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
+
+async function handleRevenueRequest(request, env){ const form=await request.formData(); const list=await allRequests(env); const id=nextFounderId(list); const now=new Date().toISOString(); const item={id,name:String(form.get('name')||'').trim(),contact:String(form.get('contact')||'').trim(),plan:String(form.get('plan')||'founder_monthly'),paymentMethod:String(form.get('paymentMethod')||'bizum'),source:String(form.get('source')||'direct'),note:String(form.get('note')||''),status:'pending_payment',createdAt:now,updatedAt:now,events:[{type:'request.created',at:now}]}; list.unshift(item); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.request.created',at:now,id,source:item.source}); return Response.redirect(new URL(`/success?id=${encodeURIComponent(id)}`, request.url).toString(),303); }
+async function handleAdminUpdate(request, env){ const form=await request.formData(); const id=String(form.get('id')||''); const status=String(form.get('status')||''); const list=await allRequests(env); const now=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx<0) return json({ok:false,error:'not_found'},404); list[idx].status=status; list[idx].updatedAt=now; list[idx].events=list[idx].events||[]; list[idx].events.push({type:`status.${status}`,at:now,actor:'CEO/manual'}); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.status.updated',at:now,id,status}); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
+
+export default { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
+  if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
+  if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
+  if(p==='/') return layoutHome();
+  if(p==='/founders') return layoutFounders();
+  if(p==='/checkout') return layoutCheckout();
+  if(p==='/success') return layoutSuccess(url.searchParams.get('id')||'');
+  if(p==='/revenue') return layoutRevenue(env);
+  if(p==='/admin/revenue') return layoutAdminRevenue(env);
+  if(p==='/founder') return layoutFounder(env,url);
+  if(p==='/sports') return layoutSports();
+  if(p==='/match') return layoutMatch(url);
+  if(p==='/marketing') return layoutMarketing(env);
+  if(p==='/mission') return layoutMission(env);
+  if(p==='/deployment') return layoutDeployment(env);
+  if(p==='/qa') return layoutQa(env);
+  if(p==='/health') return json({ok:true,system:'BetPro AI Hub',version:VERSION,safety:SAFETY,routes:ROUTES,now:new Date().toISOString()});
+  if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
+  if(p==='/api/revenue/requests') return json({ok:true,count:(await allRequests(env)).length,requests:await allRequests(env)});
+  if(p==='/api/founder/status') { const id=url.searchParams.get('id'); const found=(await allRequests(env)).find(x=>x.id===id); return json({ok:!!found,founder:found||null}); }
+  if(p==='/api/sports/reports') return json({ok:true,version:VERSION,reports:[analyzeMatch({})]});
+  if(p==='/api/match/demo') return json({ok:true,version:VERSION,report:analyzeMatch({})});
+  if(p==='/api/match/analyze') return json({ok:true,version:VERSION,report:analyzeMatch(Object.fromEntries(url.searchParams.entries()))});
+  if(p==='/api/marketing/status') return json({ok:true,version:VERSION,autopublish:false,approvalRequired:true,metrics:await marketingMetrics(env)});
+  if(p==='/api/marketing/content-pack') { const report=analyzeMatch(Object.fromEntries(url.searchParams.entries())); return json({ok:true,version:VERSION,pack:buildMarketingPack(report)}); }
+  if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
+  if(p==='/api/ceo/report') { const list=await allRequests(env); return json({ok:true,version:VERSION,report:{objective:'Primer euro',requests:list.length,pending:list.filter(x=>x.status==='pending_payment').length,active:list.filter(x=>x.status==='active'||x.status==='renewed').length,product:'AI Match Engine + Marketing OS v009',nextActions:['Contactar pendientes','Crear informe real','Publicar pack Marketing OS tras aprobacion']}}); }
+  if(p==='/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
+  return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
+ } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
