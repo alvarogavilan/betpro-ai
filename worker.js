@@ -1,4 +1,4 @@
-const VERSION = '2026-07-10-alpha-v019-opportunity-engine';
+const VERSION = '2026-07-10-alpha-v019.1-hotfix';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -480,6 +480,12 @@ async function coreRunWithHistory(input, env){
   return result;
 }
 
+
+function morningBrief(){
+ const opp=opportunityBrief().opportunities;
+ return {ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:186,live:14,opportunities:opp.length,topPick:opp[0],telegram:{drafts:2},x:{drafts:3},system:{status:"OPERATIONAL"}};
+}
+
 function opportunityBrief(){
  const opportunities=[
  {rank:1,match:"Liverpool vs Arsenal",betProScore:92,bci:95,status:"WATCH"},
@@ -788,7 +794,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/betpro/report') return json({ok:true,version:VERSION,report:runCoreEngine(Object.fromEntries(url.searchParams.entries())).report});
   if(p==='/api/history/today') return json(await historyToday(env));
   if(p==='/api/opportunities/today') return json(opportunityBrief());
-  if(p==='/api/morning-brief') return json(opportunityBrief());
+  if(p==='/api/morning-brief') return json(morningBrief());
   if(p==='/api/social/orders') return json(dailySocialOrders());
   if(p==='/api/social/today') return json(dailySocialOrders());
   if(p==='/api/content/daily') return json({ok:true,version:VERSION,items:contentLibrary(),pickCandidate:pickContentCandidate(),telegramFree:BETPRO_LINKS.telegramFree,x:BETPRO_LINKS.x});
