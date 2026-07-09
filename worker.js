@@ -1,4 +1,13 @@
-const VERSION = '2026-07-10-alpha-v020';
+
+// v021 Match Feed demo
+function getTodayMatches(){
+ return {ok:true,version:VERSION,source:"demo-feed",matches:[
+  {id:1,home:"Real Betis",away:"Villarreal",status:"scheduled"},
+  {id:2,home:"Liverpool",away:"Arsenal",status:"scheduled"},
+  {id:3,home:"Inter",away:"Milan",status:"scheduled"}
+ ]};
+}
+const VERSION = '2026-07-10-alpha-v021';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
