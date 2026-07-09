@@ -1,7 +1,3 @@
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
-
-[[kv_namespaces]]
-binding = "BETPRO_MEMORY"
-id = "BETPRO_MEMORY"
