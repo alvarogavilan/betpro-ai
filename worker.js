@@ -696,52 +696,48 @@ function teamInitials(name){
   return aliases[name] || String(name||'FC').split(/\s+/).map(x=>x[0]).join('').slice(0,3).toUpperCase();
 }
 function clubBadge(name, mode){
-  const initials = teamInitials(name);
   const big = mode !== 'mini';
-  const w = big ? 96 : 42;
-  const h = big ? 108 : 46;
-  const font = big ? 26 : 12;
-  const crown = big ? '<div style="position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:28px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))">♛</div>' : '';
-  const styles = {
+  const w = big ? 104 : 44;
+  const h = big ? 118 : 50;
+  const profiles = {
     'Real Madrid': {
-      bg:'radial-gradient(circle at 50% 35%,#ffffff 0,#f8fafc 48%,#dbeafe 100%)',
-      border:'#d6b44a',
-      color:'#123c7c',
-      accent:'#d6b44a',
-      crown
+      base:'linear-gradient(145deg,#ffffff 0%,#eef4ff 58%,#cbd5e1 100%)',
+      line:'#d8b94f',
+      accent:'#1d4ed8',
+      accent2:'#f8d86a',
+      symbol:'♛',
+      pattern:'linear-gradient(135deg,transparent 0 42%,rgba(29,78,216,.95) 42% 52%,transparent 52% 100%)',
+      glow:'rgba(248,216,106,.22)'
     },
     'Barcelona': {
-      bg:'linear-gradient(90deg,#004d98 0 33%,#a50044 33% 66%,#004d98 66% 100%)',
-      border:'#fbbf24',
-      color:'#fef3c7',
+      base:'linear-gradient(90deg,#004d98 0 25%,#a50044 25% 50%,#004d98 50% 75%,#a50044 75% 100%)',
+      line:'#fbbf24',
       accent:'#fbbf24',
-      crown:''
+      accent2:'#fde68a',
+      symbol:'✦',
+      pattern:'linear-gradient(180deg,rgba(251,191,36,.92) 0 22%,transparent 22% 100%)',
+      glow:'rgba(251,191,36,.20)'
     },
     'Betis': {
-      bg:'repeating-linear-gradient(90deg,#0f9f6e 0 12px,#ffffff 12px 24px)',
-      border:'#16a34a',
-      color:'#06351e',
-      accent:'#16a34a',
-      crown:''
+      base:'repeating-linear-gradient(90deg,#0f9f6e 0 13px,#ffffff 13px 26px)',
+      line:'#16a34a', accent:'#16a34a', accent2:'#bbf7d0', symbol:'✦',
+      pattern:'linear-gradient(180deg,rgba(255,255,255,.65) 0 18%,transparent 18% 100%)', glow:'rgba(22,163,74,.20)'
     },
     'Sevilla': {
-      bg:'linear-gradient(135deg,#ffffff 0 45%,#dc2626 45% 100%)',
-      border:'#dc2626',
-      color:'#7f1d1d',
-      accent:'#dc2626',
-      crown:''
+      base:'linear-gradient(135deg,#ffffff 0 48%,#dc2626 48% 100%)',
+      line:'#dc2626', accent:'#dc2626', accent2:'#fecaca', symbol:'✦',
+      pattern:'linear-gradient(180deg,rgba(220,38,38,.18) 0 28%,transparent 28% 100%)', glow:'rgba(220,38,38,.20)'
     },
-    'Arsenal': {bg:'linear-gradient(135deg,#dc2626,#7f1d1d)',border:'#fbbf24',color:'#fff7ed',accent:'#fbbf24',crown:''},
-    'Chelsea': {bg:'linear-gradient(135deg,#1d4ed8,#60a5fa)',border:'#bfdbfe',color:'#eff6ff',accent:'#bfdbfe',crown:''},
-    'Liverpool': {bg:'linear-gradient(135deg,#dc2626,#991b1b)',border:'#34d399',color:'#fff',accent:'#34d399',crown:''},
-    'Inter': {bg:'linear-gradient(90deg,#1d4ed8 0 50%,#020617 50% 100%)',border:'#60a5fa',color:'#e0f2fe',accent:'#60a5fa',crown:''},
-    'Milan': {bg:'linear-gradient(90deg,#dc2626 0 50%,#020617 50% 100%)',border:'#ef4444',color:'#fff',accent:'#ef4444',crown:''}
+    'Arsenal': {base:'linear-gradient(135deg,#dc2626,#7f1d1d)',line:'#fbbf24',accent:'#fbbf24',accent2:'#fff7ed',symbol:'⚡',pattern:'linear-gradient(135deg,transparent 0 48%,rgba(251,191,36,.75) 48% 58%,transparent 58% 100%)',glow:'rgba(251,191,36,.18)'},
+    'Chelsea': {base:'linear-gradient(135deg,#1d4ed8,#60a5fa)',line:'#bfdbfe',accent:'#bfdbfe',accent2:'#eff6ff',symbol:'✦',pattern:'radial-gradient(circle at 50% 45%,rgba(255,255,255,.34),transparent 35%)',glow:'rgba(96,165,250,.18)'},
+    'Liverpool': {base:'linear-gradient(135deg,#dc2626,#991b1b)',line:'#34d399',accent:'#34d399',accent2:'#dcfce7',symbol:'✦',pattern:'linear-gradient(135deg,transparent 0 45%,rgba(52,211,153,.75) 45% 55%,transparent 55% 100%)',glow:'rgba(52,211,153,.18)'},
+    'Inter': {base:'repeating-linear-gradient(90deg,#1d4ed8 0 14px,#020617 14px 28px)',line:'#60a5fa',accent:'#60a5fa',accent2:'#dbeafe',symbol:'✦',pattern:'radial-gradient(circle at 50% 40%,rgba(96,165,250,.30),transparent 42%)',glow:'rgba(96,165,250,.18)'},
+    'Milan': {base:'repeating-linear-gradient(90deg,#dc2626 0 14px,#020617 14px 28px)',line:'#ef4444',accent:'#ef4444',accent2:'#fee2e2',symbol:'✦',pattern:'radial-gradient(circle at 50% 40%,rgba(239,68,68,.30),transparent 42%)',glow:'rgba(239,68,68,.18)'}
   };
-  const st = styles[name] || {bg:'linear-gradient(135deg,#0f172a,#334155)',border:'#7dd3fc',color:'#e5f6ff',accent:'#7dd3fc',crown:''};
-  if(!big){
-    return `<span title="${escapeHtml(name)}" style="display:inline-grid;place-items:center;width:${w}px;height:${h}px;border-radius:14px 14px 18px 18px;background:${st.bg};border:2px solid ${st.border};box-shadow:0 10px 26px rgba(0,0,0,.28);color:${st.color};font-size:${font}px;font-weight:950;letter-spacing:.2px;vertical-align:middle;text-shadow:0 1px 5px rgba(0,0,0,.45)">${escapeHtml(initials)}</span>`;
-  }
-  return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:118px"><div style="position:relative;width:${w}px;height:${h}px;border-radius:26px 26px 36px 36px;background:${st.bg};border:3px solid ${st.border};box-shadow:0 22px 60px rgba(0,0,0,.42),0 0 42px rgba(125,211,252,.10);display:grid;place-items:center;overflow:visible">${st.crown}<div style="position:absolute;inset:10px;border-radius:18px 18px 26px 26px;border:2px solid rgba(255,255,255,.36)"></div><div style="z-index:1;text-align:center;color:${st.color};font-size:${font}px;font-weight:950;letter-spacing:-.7px;text-shadow:0 2px 10px rgba(0,0,0,.55)">${escapeHtml(initials)}</div><div style="position:absolute;bottom:13px;left:22px;right:22px;height:4px;border-radius:999px;background:${st.accent};box-shadow:0 0 12px ${st.accent}"></div></div><div class="muted small" style="text-align:center;font-weight:900;max-width:118px;line-height:1.15">${escapeHtml(name)}</div></div>`;
+  const st = profiles[name] || {base:'linear-gradient(135deg,#0f172a,#334155)',line:'#7dd3fc',accent:'#7dd3fc',accent2:'#e0f2fe',symbol:'✦',pattern:'radial-gradient(circle at 50% 50%,rgba(125,211,252,.28),transparent 42%)',glow:'rgba(125,211,252,.18)'};
+  const crest = `<span title="${escapeHtml(name)}" style="position:relative;display:inline-grid;place-items:center;width:${w}px;height:${h}px;filter:drop-shadow(0 18px 32px rgba(0,0,0,.40)) drop-shadow(0 0 22px ${st.glow});vertical-align:middle"><span style="position:absolute;inset:0;background:${st.base};clip-path:polygon(10% 0,90% 0,100% 58%,50% 100%,0 58%);border:2px solid ${st.line};box-shadow:inset 0 0 0 2px rgba(255,255,255,.20),inset 0 -20px 38px rgba(0,0,0,.20)"></span><span style="position:absolute;inset:0;background:${st.pattern};clip-path:polygon(10% 0,90% 0,100% 58%,50% 100%,0 58%);opacity:.96"></span><span style="position:absolute;inset:${big?12:6}px;clip-path:polygon(13% 0,87% 0,98% 57%,50% 100%,2% 57%);border:1px solid rgba(255,255,255,.42)"></span><span style="position:absolute;top:${big?12:6}px;font-size:${big?24:12}px;color:${st.accent2};text-shadow:0 2px 10px rgba(0,0,0,.55);font-weight:950">${st.symbol}</span><span style="position:absolute;bottom:${big?24:11}px;left:${big?24:10}px;right:${big?24:10}px;height:${big?5:3}px;border-radius:999px;background:${st.accent};box-shadow:0 0 14px ${st.accent}"></span></span>`;
+  if(!big) return crest;
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:124px">${crest}<div class="muted small" style="text-align:center;font-weight:950;max-width:124px;line-height:1.15;color:#dbeafe">${escapeHtml(name)}</div></div>`;
 }
 function shield(name, visual){
   return clubBadge(name, 'large');
@@ -766,7 +762,7 @@ function layoutPicks(){
   const tw = socialDrafts();
   const status = statusMeta(top?.status || 'WATCH');
   const watch = picks.filter(p=>p.status==='WATCH');
-  return html('BetPro AI Alpha — Picks', `<section><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px"><span class="pill">BETPRO AI ALPHA · ESCUDOS FIX</span><span class="pill">Sports Intelligence · Mobile First</span></div><h1 style="font-size:clamp(34px,6vw,66px);line-height:.95;margin:0 0 12px;font-weight:950">Centro de mando<br>de oportunidades</h1><p class="lead">El motor filtra ruido, prioriza valor y prepara el contenido para X y Telegram. Bet365 es casa de referencia; una cuota solo será “verificada” tras revisión manual.</p>
+  return html('BetPro AI Alpha — Picks', `<section><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px"><span class="pill">BETPRO AI ALPHA · VISUAL IDENTITY</span><span class="pill">Sports Intelligence · Mobile First</span></div><h1 style="font-size:clamp(34px,6vw,66px);line-height:.95;margin:0 0 12px;font-weight:950">Centro de mando<br>de oportunidades</h1><p class="lead">El motor filtra ruido, prioriza valor y prepara el contenido para X y Telegram. Bet365 es casa de referencia; una cuota solo será “verificada” tras revisión manual.</p>
   ${top ? `<div class="card" style="padding:0;overflow:hidden;border-color:${status.border};box-shadow:0 35px 120px rgba(52,211,153,.13);margin-top:24px"><div style="padding:18px 20px;background:linear-gradient(135deg,rgba(52,211,153,.23),rgba(125,211,252,.08),rgba(167,139,250,.10));display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">⭐ TOP PICK DEL DÍA</span>${valueBadge(top.status)}</div><span class="mono small muted">${escapeHtml(top.id)}</span></div><div style="padding:24px"><div style="display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center"><div><div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px;flex-wrap:wrap">${shield(top.home, top.homeLogo)}<div style="font-size:28px;font-weight:950;color:#7dd3fc">VS</div>${shield(top.away, top.awayLogo)}</div><h2 style="font-size:clamp(28px,6vw,52px);line-height:1;margin:8px 0;text-align:center">${escapeHtml(top.match)}</h2><p class="muted" style="text-align:center;margin:0 0 18px">${escapeHtml(top.competition)} · ${escapeHtml(top.type)} · ${escapeHtml(top.bookmaker)}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px"><div class="card" style="padding:16px;text-align:center"><span class="muted small">Mercado</span><div style="font-size:23px;font-weight:950;margin-top:4px">${escapeHtml(top.market)}</div><p class="muted small" style="margin:6px 0 0">${escapeHtml(top.selection)}</p></div><div class="card" style="padding:16px;text-align:center"><span class="muted small">Cuota trabajo</span><div style="font-size:36px;font-weight:950;margin-top:4px">${top.odd}</div><p class="muted small" style="margin:6px 0 0">🏦 ${escapeHtml(top.bookmaker)}</p></div><div class="card" style="padding:16px;text-align:center"><span class="muted small">Stake</span><div style="font-size:36px;font-weight:950;margin-top:4px">${top.stake}/5</div><p class="muted small" style="margin:6px 0 0">Riesgo ${escapeHtml(top.risk)}</p></div></div></div><div class="card" style="text-align:center;background:radial-gradient(circle at top,rgba(52,211,153,.12),rgba(255,255,255,.03));border-color:rgba(52,211,153,.35)">${scoreRing(top.betProScore)}<h3 style="font-size:28px;margin:18px 0 6px">Confianza ${top.confidence}%</h3><p class="ok" style="font-weight:950;margin:0;font-size:18px">${escapeHtml(top.confidenceLabel)}</p><div class="score" style="margin-top:16px"><span style="width:${top.confidence}%"></span></div></div></div><h3 style="margin-top:24px">Motivos del radar</h3><div class="grid">${top.reasons.map(r=>`<div class="card" style="padding:15px"><span class="ok" style="font-weight:950">✔</span> ${escapeHtml(r)}</div>`).join('')}</div><div class="notice"><strong>Control de publicación:</strong> ${escapeHtml(top.publishBlocker)}</div></div></div>`:''}
   <div class="grid" style="margin-top:18px"><div class="card"><span class="pill">📊 MARKET PULSE</span><h3>Analizados hoy</h3><div class="metric">${feed.analyzed}</div></div><div class="card" style="border-color:#34d399"><h3>🟢 High Value</h3><div class="metric ok">${mp.highValue}</div></div><div class="card" style="border-color:#fbbf24"><h3>🟡 Value</h3><div class="metric warn">${mp.value}</div></div><div class="card"><h3>🔴 Descartados</h3><div class="metric">${mp.noBet}</div></div></div>
   <div class="two"><div class="card"><h3>🔥 Ranking BetPro AI</h3><div style="display:grid;gap:12px">${picks.map(compactPickCard).join('')}</div></div><div><div class="card"><h3>👀 Watchlist</h3>${watch.length ? watch.map(p=>`<div style="padding:13px 0;border-bottom:1px solid var(--line)"><strong style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${clubBadge(p.home,'mini')} <span>${escapeHtml(p.match)}</span> ${clubBadge(p.away,'mini')}</strong><br><span class="muted small">${escapeHtml(p.market)} · ${p.odd} · Score ${p.betProScore}/100</span></div>`).join('') : '<p class="muted">Sin partidos en vigilancia.</p>'}</div><div class="card"><h3>📈 Rendimiento preview</h3><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px"><div><span class="muted small">ROI 30d</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.roi30}</div></div><div><span class="muted small">Yield</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.yield30}</div></div><div><span class="muted small">Acierto</span><div style="font-size:24px;font-weight:950">${feed.performance.hitRate}</div></div></div><p class="muted small">Preparado para histórico real y ROI auditado.</p></div></div></div>
