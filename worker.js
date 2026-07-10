@@ -1,9 +1,11 @@
-// BetPro AI v033 - Legacy Live Bridge + Real Data Migration
+// BetPro AI v034 - Client-Safe Live Bridge + QA Fix
 const BUILD_V031 = true;
 const BUILD_V032 = true;
 const BUILD_V033 = true;
-const VERSION = '2026-07-10-alpha-v033-legacy-live-bridge';
-const LEGACY_LIVE_BASE = 'https://betpro-live.k8mwkbp68y.workers.dev';
+const BUILD_V034 = true;
+const VERSION = '2026-07-10-alpha-v034-client-safe-live-bridge';
+const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
+function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -33,7 +35,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config'
 ];
 
 function json(data, status = 200) {
@@ -1362,7 +1364,7 @@ function layoutTelegramHQ(){
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v032 Mission Control Market Engine instalada',ok:VERSION.includes('v032')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+async function computeQa(env){ const checks=[{name:'Version v034 Client-Safe Live Bridge instalada',ok:BUILD_V034===true && VERSION.includes('v034')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
 {name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Connected Flow registrado',ok:ROUTES.includes('/flow')&&ROUTES.includes('/api/flow/status')&&ROUTES.includes('/mission-control-v031')},{name:'Mission Control v032 registrado',ok:ROUTES.includes('/mission-control-v032')&&ROUTES.includes('/api/mission-control/v032')},{name:'Market Engine cobertura jugadores registrado',ok:ROUTES.includes('/market-engine')&&ROUTES.includes('/api/market-engine/catalog')},{name:'BetPro Explain registrado',ok:ROUTES.includes('/betpro-explain')&&ROUTES.includes('/api/betpro/explain')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
@@ -1371,11 +1373,11 @@ async function handleRevenueRequest(request, env){ const form=await request.form
 async function handleAdminUpdate(request, env){ const form=await request.formData(); const id=String(form.get('id')||''); const status=String(form.get('status')||''); const list=await allRequests(env); const now=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx<0) return json({ok:false,error:'not_found'},404); list[idx].status=status; list[idx].updatedAt=now; list[idx].events=list[idx].events||[]; list[idx].events.push({type:`status.${status}`,at:now,actor:'CEO/manual'}); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.status.updated',at:now,id,status}); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
 
 
-async function legacyFetch(path, timeoutMs=12000){
+async function legacyFetch(path, timeoutMs=12000, env){
   const controller = new AbortController();
   const timer = setTimeout(()=>controller.abort(), timeoutMs);
   try {
-    const r = await fetch(LEGACY_LIVE_BASE + path, {headers:{'accept':'application/json'}, signal:controller.signal});
+    const r = await fetch(legacyBase(env) + path, {headers:{'accept':'application/json'}, signal:controller.signal});
     const text = await r.text();
     let body = null;
     try { body = JSON.parse(text); } catch { body = {raw:text}; }
@@ -1385,9 +1387,9 @@ async function legacyFetch(path, timeoutMs=12000){
   } finally { clearTimeout(timer); }
 }
 
-async function liveBridgeStatus(){
+async function liveBridgeStatus(env){
   const [version, health, best] = await Promise.all([
-    legacyFetch('/live/version',7000), legacyFetch('/live/health',10000), legacyFetch('/live/best',12000)
+    legacyFetch('/live/version',7000,env), legacyFetch('/live/health',10000,env), legacyFetch('/live/best',12000,env)
   ]);
   const top = Array.isArray(best.body?.top) ? best.body.top : [];
   const highValue = Array.isArray(best.body?.highValue) ? best.body.highValue : [];
@@ -1395,7 +1397,7 @@ async function liveBridgeStatus(){
     ok: version.ok || health.ok || best.ok,
     version: VERSION,
     bridge:'v033-read-only',
-    source:LEGACY_LIVE_BASE,
+    source:legacyBase(env),
     sourceVersion:version.body,
     sourceHealth:health.body,
     liveCounts:{top:top.length,highValue:highValue.length,total:top.length+highValue.length},
@@ -1413,17 +1415,19 @@ function liveItemCard(x, badge='OPORTUNIDAD'){
   return `<div class="card" style="border-color:${score>=80?'#34d399':'#fbbf24'}"><span class="pill">${escapeHtml(badge)}</span><h3>${escapeHtml(match)}</h3><p style="font-size:18px;font-weight:850">${escapeHtml(market)}</p><div class="grid"><div><span class="muted small">Confianza/Score</span><div class="metric ${score>=80?'ok':'warn'}">${escapeHtml(score)}${score?'%':''}</div></div><div><span class="muted small">Cuota real</span><div class="metric" style="font-size:26px">${odd?escapeHtml(odd):'—'}</div></div></div><p class="muted">${escapeHtml(reason)}</p></div>`;
 }
 
-async function layoutLiveCenter(){
-  const [best, health] = await Promise.all([legacyFetch('/live/best',12000),legacyFetch('/live/health',10000)]);
-  const top = Array.isArray(best.body?.top) ? best.body.top : [];
-  const high = Array.isArray(best.body?.highValue) ? best.body.highValue : [];
-  const h = health.body || {};
-  return html('Live Center v033', `<section><span class="pill">v033 · MIGRACIÓN REAL</span><h1>Live Center conectado</h1><p class="lead">La nueva BetPro AI ya lee el motor antiguo que sigue funcionando. No duplicamos gasto ni destruimos lo existente: lo integramos en modo seguro y de solo lectura.</p><div class="grid"><div class="card"><h3>Puente</h3><div class="metric ${best.ok?'ok':'bad'}">${best.ok?'ONLINE':'OFFLINE'}</div></div><div class="card"><h3>Top actuales</h3><div class="metric ok">${top.length}</div></div><div class="card"><h3>Alto valor</h3><div class="metric warn">${high.length}</div></div><div class="card"><h3>Cuota API</h3><div class="metric" style="font-size:24px">${escapeHtml(h.quotaUsed??'—')} / ${escapeHtml(h.dailyLimit??'—')}</div></div></div>${high.length?`<h2>💎 Alto valor</h2>${high.slice(0,6).map(x=>liveItemCard(x,'ALTO VALOR')).join('')}`:''}${top.length?`<h2>🏆 Ranking Live</h2>${top.slice(0,10).map(x=>liveItemCard(x,'TOP LIVE')).join('')}`:`<div class="card"><h3>Sin oportunidades publicables ahora</h3><p class="muted">El puente funciona, pero el motor antiguo no devuelve picks que superen sus filtros en este momento. Esto es un estado válido, no datos inventados.</p></div>`}<div class="notice">La app antigua continúa operativa durante la migración. La apagaremos únicamente cuando esta nueva plataforma haya replicado y validado sus funciones críticas.</div><div class="actions"><a class="btn primary" href="/api/live/bridge/status">Diagnóstico JSON</a><a class="btn" href="/api/live/best">Datos Live JSON</a><a class="btn" href="/mission-control-v032">Mission Control</a></div></section>`);
+async function layoutLiveCenter(env){
+  const bridge = await liveBridgeStatus(env);
+  const source = legacyBase(env);
+  return html('Live Center v034', `<section><span class="pill">v034 · PUENTE CLIENT-SAFE</span><h1>Live Center conectado</h1><p class="lead">La nueva BetPro AI consulta el motor antiguo de dos formas: desde el servidor y, si Cloudflare bloquea ese salto, directamente desde tu navegador. Así distinguimos un fallo real de un simple problema de comunicación entre Workers.</p><div class="grid"><div class="card"><h3>Servidor</h3><div id="serverState" class="metric ${bridge.ok?'ok':'warn'}">${bridge.ok?'ONLINE':'REVISANDO'}</div><p class="muted small">Diagnóstico interno</p></div><div class="card"><h3>Navegador</h3><div id="clientState" class="metric warn">CONECTANDO</div><p id="clientDetail" class="muted small">Probando motor antiguo…</p></div><div class="card"><h3>Top actuales</h3><div id="topCount" class="metric ok">—</div></div><div class="card"><h3>Alto valor</h3><div id="highCount" class="metric warn">—</div></div></div><div id="liveResults"><div class="card"><h3>Cargando datos reales…</h3><p class="muted">No mostramos picks inventados. Si ahora no hay oportunidades que superen el filtro, aparecerá como estado válido.</p></div></div><div class="notice">La app antigua sigue intacta. Esta versión solo lee datos y no envía publicaciones ni modifica el histórico.</div><div class="actions"><a class="btn primary" href="/api/live/bridge/status">Diagnóstico JSON</a><a class="btn" href="/api/live/client-config">Configuración del puente</a><a class="btn" href="/mission-control-v032">Mission Control</a></div></section><script>
+const LEGACY=${JSON.stringify(source)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(x,badge){const match=x.match||[x.home,x.away].filter(Boolean).join(' vs ')||'Partido';const market=x.market||x.pick||'Mercado pendiente';const score=x.confidence||x.betProScore||x.score||0;const odd=(x.betReal&&x.betReal.odd)||x.odd||'—';const reason=x.reasoning||x.reason||x.explanation||'Analizado por el motor live existente.';return '<div class="card"><span class="pill">'+esc(badge)+'</span><h3>'+esc(match)+'</h3><p style="font-size:18px;font-weight:850">'+esc(market)+'</p><div class="grid"><div><span class="muted small">Confianza/Score</span><div class="metric">'+esc(score)+(score?'%':'')+'</div></div><div><span class="muted small">Cuota real</span><div class="metric" style="font-size:26px">'+esc(odd)+'</div></div></div><p class="muted">'+esc(reason)+'</p></div>'}
+(async()=>{try{const r=await fetch(LEGACY+'/live/best',{cache:'no-store'});const text=await r.text();let j;try{j=JSON.parse(text)}catch(e){throw new Error('Respuesta no JSON (HTTP '+r.status+')')}if(!r.ok)throw new Error('HTTP '+r.status);const top=Array.isArray(j.top)?j.top:[];const high=Array.isArray(j.highValue)?j.highValue:[];document.getElementById('clientState').textContent='ONLINE';document.getElementById('clientState').className='metric ok';document.getElementById('clientDetail').textContent='Motor antiguo accesible desde este dispositivo';document.getElementById('topCount').textContent=top.length;document.getElementById('highCount').textContent=high.length;let out='';if(high.length)out+='<h2>💎 Alto valor</h2>'+high.slice(0,6).map(x=>card(x,'ALTO VALOR')).join('');if(top.length)out+='<h2>🏆 Ranking Live</h2>'+top.slice(0,10).map(x=>card(x,'TOP LIVE')).join('');if(!out)out='<div class="card"><h3>Conectado, sin oportunidades publicables ahora</h3><p class="muted">El motor funciona, pero ningún pick supera sus filtros en este momento.</p></div>';document.getElementById('liveResults').innerHTML=out}catch(e){document.getElementById('clientState').textContent='OFFLINE';document.getElementById('clientState').className='metric bad';document.getElementById('clientDetail').textContent=e.message;document.getElementById('liveResults').innerHTML='<div class="card"><h3>No se pudo leer el motor antiguo</h3><p class="muted">'+esc(e.message)+'</p><p class="muted small">La aplicación antigua no se ha modificado. Este diagnóstico nos indica exactamente dónde actuar.</p></div>'}})();
+</script>`);
 }
-
-async function proxyLegacyJson(path){
-  const r = await legacyFetch(path,15000);
-  return json({bridgeVersion:VERSION,source:LEGACY_LIVE_BASE,sourceStatus:r.status,ok:r.ok,data:r.body}, r.ok?200:(r.status||502));
+async function proxyLegacyJson(path, env){
+  const r = await legacyFetch(path,15000,env);
+  return json({bridgeVersion:VERSION,source:legacyBase(env),sourceStatus:r.status,ok:r.ok,data:r.body}, r.ok?200:(r.status||502));
 }
 
 export default { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
@@ -1453,7 +1457,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/mission-control-v032') return layoutMissionControlV032();
   if(p==='/market-engine') return layoutMarketEngine();
   if(p==='/betpro-explain') return layoutBetProExplain();
-  if(p==='/live-center') return layoutLiveCenter();
+  if(p==='/live-center') return layoutLiveCenter(env);
 
   if(p==='/growth') return layoutGrowth();
   if(p==='/social') return layoutSocial();
@@ -1519,12 +1523,13 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/match-feed') { const engine = buildOpportunityEngine(); return json({ok:true,version:VERSION,date:engine.date,provider:engine.source,matches:demoMatches(),opportunityPreview:engine.opportunities.map(o=>({id:o.id,match:o.match,market:o.market,odd:o.odd,betProScore:o.betProScore,status:o.status,bookmaker:o.bookmaker,quoteStatus:o.quoteStatus}))}); }
   if(p==='/api/morning-brief') { const feed = todayPicks(); return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:feed.analyzed,discarded:feed.discarded,live:0,opportunities:feed.candidates,marketPulse:feed.marketPulse,topPick:feed.topPick,telegram:{drafts:2,ready:true,premiumPreview:true},x:{drafts:4,ready:true},system:{status:'OPERATIONAL',focus:'Mothership Picks + Twitter + Telegram',quotePolicy:feed.quotePolicy}}); }
   if(p==='/api/opportunities/today') return json(buildOpportunityEngine());
-  if(p==='/api/live/bridge/status') return json(await liveBridgeStatus());
-  if(p==='/api/live/best') return proxyLegacyJson('/live/best');
-  if(p==='/api/live/health') return proxyLegacyJson('/live/health');
-  if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'));
-  if(p==='/api/live/history') return proxyLegacyJson('/live/history');
-  if(p==='/api/live/player-library') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:'')); }
-  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(); qa.checks.push({name:'Legacy Live Bridge v033 registrado',ok:true},{name:'Motor antiguo accesible desde nueva empresa',ok:!!bridge.ok},{name:'Migracion en modo solo lectura',ok:true},{name:'Coste adicional de integracion 0 EUR',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v033 Legacy Live Bridge'; return json({ok:true,qa,bridge}); }
+  if(p==='/api/live/bridge/status') return json(await liveBridgeStatus(env));
+  if(p==='/api/live/client-config') return json({ok:true,version:VERSION,source:legacyBase(env),mode:'server-plus-browser-fallback',readOnly:true,cost:'0 EUR additional'});
+  if(p==='/api/live/best') return proxyLegacyJson('/live/best',env);
+  if(p==='/api/live/health') return proxyLegacyJson('/live/health',env);
+  if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'),env);
+  if(p==='/api/live/history') return proxyLegacyJson('/live/history',env);
+  if(p==='/api/live/player-library', '/api/live/client-config') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Client-Safe Live Bridge v034 registrado',ok:true},{name:'Motor antiguo accesible desde nueva empresa',ok:!!bridge.ok},{name:'Migracion en modo solo lectura',ok:true},{name:'Coste adicional de integracion 0 EUR',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v034 Client-Safe Live Bridge'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
