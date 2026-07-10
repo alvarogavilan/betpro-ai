@@ -1,6 +1,6 @@
-// BetPro AI v028 - Operational Engine Publisher Dashboard
+// BetPro AI v029 - Connected Nervous System
 const BUILD_V028 = true;
-const VERSION = '2026-07-10-alpha-v028-operational-engine';
+const VERSION = '2026-07-10-alpha-v029-connected-system';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -28,7 +28,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/nervous-system', '/api/system/flow', '/api/pick/timeline', '/api/publish/queue', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -53,7 +53,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/nervous-system">Sistema</a><a href="/publisher">Publisher</a><a href="/dashboard-ceo">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -1198,8 +1198,82 @@ function layoutTelegramHQ(){
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v028 Operational Engine instalada',ok:VERSION.includes('v028')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+
+function systemFlow(){
+  const feed = todayPicks();
+  const pack = buildPublishPack();
+  const top = pack.topPick;
+  return {
+    ok:true,
+    version:VERSION,
+    name:'BetPro Connected Nervous System',
+    objective:'Conectar módulos para que un Pick alimente Web, X, Telegram, Historial y Dashboard CEO.',
+    updatedAt:new Date().toISOString(),
+    flow:[
+      {step:1, module:'Sports/Data Hub', status:'READY_DEMO', output:'Partidos normalizados'},
+      {step:2, module:'AI Match', status:'READY_DEMO', output:'Contexto del partido'},
+      {step:3, module:'Probability Engine', status:'READY_DEMO', output:'Probabilidad estimada'},
+      {step:4, module:'Value Engine', status:'READY_DEMO', output:'Edge y value'},
+      {step:5, module:'BetPro Intelligence Engine', status:'ONLINE', output:'Objeto Pick único'},
+      {step:6, module:'Publisher', status:'MANUAL_REVIEW', output:'X + Telegram + Web'},
+      {step:7, module:'Dashboard CEO', status:'ONLINE', output:'Control editorial y métricas'},
+      {step:8, module:'History', status:'PREPARED', output:'Trazabilidad y ROI'}
+    ],
+    kpis:{analyzed:feed.analyzed, discarded:feed.discarded, highValue:feed.marketPulse.highValue, watch:feed.marketPulse.watch, topPickId:top.id},
+    publishLock:{locked:true, reason:'Cuota pendiente de verificación manual en bet365.', autoPublish:false},
+    nextMilestone:'Primer Pick real: datos reales + cuota verificada + aprobación CEO.'
+  };
+}
+
+function pickTimeline(){
+  const pack = buildPublishPack();
+  const p = pack.topPick;
+  const now = new Date().toISOString();
+  return {
+    ok:true,
+    version:VERSION,
+    pickId:p.id,
+    match:p.fixture.label,
+    timeline:[
+      {state:'DETECTED', at:now, ok:true, description:'El motor detecta candidato con BetPro Score alto.'},
+      {state:'NORMALIZED', at:now, ok:true, description:'Objeto Pick único creado para web, X, Telegram e historial.'},
+      {state:'WAITING_ODDS_VERIFICATION', at:null, ok:false, description:'Pendiente de verificar cuota real en bet365.'},
+      {state:'CEO_REVIEW', at:null, ok:false, description:'Pendiente de revisión humana antes de publicar.'},
+      {state:'PUBLISHED', at:null, ok:false, description:'Bloqueado hasta aprobación.'},
+      {state:'RESULT_SETTLED', at:null, ok:false, description:'Se completará tras finalizar el evento.'}
+    ],
+    rule:'Nunca se publica oficialmente sin cuota verificada y revisión humana.'
+  };
+}
+
+function publishQueue(){
+  const pack = buildPublishPack();
+  const status = engineOperationalStatus();
+  return {
+    ok:true,
+    version:VERSION,
+    mode:'manual-review-only',
+    queue:[
+      {channel:'web', status:'READY_PREVIEW', pickId:pack.topPick.id, action:'Mostrar ficha en /picks'},
+      {channel:'x', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Revisar tweet antes de publicar'},
+      {channel:'telegram_free', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Publicar radar, no pick oficial'},
+      {channel:'telegram_premium', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Preparar ficha completa para Premium'},
+      {channel:'history', status:'WAITING_RESULT', pickId:pack.topPick.id, action:'Registrar resultado al cierre'}
+    ],
+    blockers:[status.pipeline.blocker || 'Cuota pendiente de verificación manual'],
+    autoPublish:false
+  };
+}
+
+function layoutNervousSystem(){
+  const f = systemFlow();
+  const q = publishQueue();
+  const tl = pickTimeline();
+  return html('Sistema Nervioso BetPro', `<section><span class="pill">v029 · SISTEMA NERVIOSO</span><h1>BetPro Connected System</h1><p class="lead">Los módulos ya no son pantallas aisladas: el flujo conecta datos, motor, publisher, dashboard e historial alrededor de un único Pick.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${f.kpis.analyzed}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${f.kpis.highValue}</div></div><div class="card"><h3>Watch</h3><div class="metric warn">${f.kpis.watch}</div></div><div class="card"><h3>Autopublicación</h3><div class="metric bad" style="font-size:24px">OFF</div></div></div><div class="card"><h3>Flujo conectado</h3><table class="table"><thead><tr><th>#</th><th>Módulo</th><th>Estado</th><th>Salida</th></tr></thead><tbody>${f.flow.map(x=>`<tr><td>${x.step}</td><td>${escapeHtml(x.module)}</td><td>${escapeHtml(x.status)}</td><td>${escapeHtml(x.output)}</td></tr>`).join('')}</tbody></table></div><div class="two"><div class="card"><h3>Cola de publicación</h3>${q.queue.map(x=>`<p><strong>${escapeHtml(x.channel)}</strong> · ${escapeHtml(x.status)}<br><span class="muted">${escapeHtml(x.action)}</span></p>`).join('')}</div><div class="card"><h3>Timeline Pick</h3>${tl.timeline.map(x=>`<p>${x.ok?'✅':'⏳'} <strong>${escapeHtml(x.state)}</strong><br><span class="muted">${escapeHtml(x.description)}</span></p>`).join('')}<div class="notice">${escapeHtml(tl.rule)}</div></div></div><div class="actions"><a class="btn primary" href="/api/system/flow">JSON Sistema</a><a class="btn" href="/api/publish/queue">JSON Queue</a><a class="btn" href="/dashboard-ceo">Dashboard CEO</a></div></section>`);
+}
+
+async function computeQa(env){ const checks=[{name:'Version v029 Connected System instalada',ok:VERSION.includes('v029')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Sistema nervioso registrado',ok:ROUTES.includes('/nervous-system')&&ROUTES.includes('/api/system/flow')},{name:'Cola Publisher registrada',ok:ROUTES.includes('/api/publish/queue')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -1226,6 +1300,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
   if(p==='/engine') return layoutEngine();
+  if(p==='/nervous-system') return layoutNervousSystem();
   if(p==='/publisher') return layoutPublisher();
   if(p==='/dashboard-ceo') return layoutDashboardCeo();
 
@@ -1265,6 +1340,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/engine/status') return json(engineOperationalStatus());
   if(p==='/api/publisher/preview') return json(buildPublishPack());
   if(p==='/api/dashboard/ceo') return json(dashboardCeoData());
+  if(p==='/api/system/flow') return json(systemFlow());
+  if(p==='/api/pick/timeline') return json(pickTimeline());
+  if(p==='/api/publish/queue') return json(publishQueue());
   if(p==='/api/twitter/launch-pack') return json(xLaunchPack());
   if(p==='/api/telegram/launch-pack') return json(telegramLaunchPack());
   if(p==='/api/publish/pack') return json(buildPublishPack());
