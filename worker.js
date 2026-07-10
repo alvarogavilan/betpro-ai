@@ -1,7 +1,6 @@
-// BUILD_V022_REAL
 // v022 working branch
 const BUILD_V022 = true;
-const VERSION = '2026-07-10-alpha-v021';
+const VERSION = '2026-07-10-alpha-v022-product-preview';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -398,12 +397,175 @@ function explainDecision(v, globalScore, grade, decision){
   }
   return `El motor descarta la publicacion: la combinacion de edge, EV, confianza y riesgo no supera los filtros minimos de BetPro AI.`;
 }
-function todayPicks(){
-  const inputs = demoMatches().map(m=>({match:`${m.home} vs ${m.away}`, home:m.home, away:m.away, market:m.market, currentOdd:m.currentOdd, openingOdd:m.openingOdd, dataQuality:m.dataQuality, liquidity:m.liquidity, bookmakerCount:m.bookmakerCount, xgHome:m.xgHome, xgAway:m.xgAway, injuriesHome:m.injuriesHome, injuriesAway:m.injuriesAway}));
-  const picks = inputs.map(decisionAnalyze).sort((a,b)=>b.scores.globalScore-a.scores.globalScore);
-  return {ok:true,version:VERSION,mode:'demo-picks-no-real-data',count:picks.length,candidates:picks.filter(p=>p.decision==='BETPRO_CANDIDATE').length,watchlist:picks.filter(p=>p.decision==='WATCHLIST').length,picks};
+function opportunitySeedMatches(){
+  return demoMatches().map((m, index) => {
+    const names = `${m.home} vs ${m.away}`;
+    return {
+      ...m,
+      match: names,
+      selection: m.market === 'Over 2.5' ? 'Over 2.5 goles' : m.market === 'BTTS' ? 'Ambos marcan' : 'Home',
+      status: index === 0 ? 'HIGH_VALUE' : index === 1 ? 'VALUE' : 'WATCH',
+      liveState: index === 0 ? 'PREMATCH_PRIORITY' : index === 1 ? 'WATCHLIST' : 'OBSERVATION',
+    };
+  });
 }
-
+function opportunityStatus(score, evPct, risk){
+  if(score >= 86 && evPct >= 8 && risk === 'Bajo') return 'HIGH_VALUE';
+  if(score >= 76 && evPct > 3) return 'VALUE';
+  return 'WATCH';
+}
+function bciFromDecision(d){
+  return clamp(Math.round((d.scores.globalScore * 0.46) + (d.confidence * 0.34) + ((d.risk === 'Bajo' ? 95 : d.risk === 'Medio' ? 72 : 45) * 0.20)), 1, 99);
+}
+function buildOpportunity(match, index=0){
+  const input = {
+    match: match.match || `${match.home} vs ${match.away}`,
+    home: match.home,
+    away: match.away,
+    market: match.market,
+    selection: match.selection,
+    currentOdd: match.currentOdd,
+    openingOdd: match.openingOdd,
+    dataQuality: match.dataQuality,
+    liquidity: match.liquidity,
+    bookmakerCount: match.bookmakerCount,
+    xgHome: match.xgHome,
+    xgAway: match.xgAway,
+    injuriesHome: match.injuriesHome,
+    injuriesAway: match.injuriesAway,
+  };
+  const d = decisionAnalyze(input);
+  const score = d.scores.globalScore;
+  const status = opportunityStatus(score, d.evPct, d.risk);
+  const bci = bciFromDecision(d);
+  const shortReasons = [
+    `BetPro Score ${score}/100`,
+    `BCI ${bci}/100`,
+    `EV demo ${d.evPct}%`,
+    `Riesgo ${d.risk}`,
+    d.expectedEdgePct > 0 ? `Edge ${d.expectedEdgePct}%` : 'Sin edge suficiente',
+  ];
+  return {
+    id: `OPP-${String(index+1).padStart(4,'0')}`,
+    matchId: match.id || `MATCH-${String(index+1).padStart(4,'0')}`,
+    competition: match.competition || 'Demo League',
+    kickoff: match.kickoff || new Date().toISOString(),
+    match: d.match,
+    market: d.market,
+    selection: d.selection,
+    odd: d.odd,
+    fairOdd: d.fairOdd,
+    betProScore: score,
+    grade: d.grade,
+    bci,
+    confidence: d.confidence,
+    risk: d.risk,
+    evPct: d.evPct,
+    expectedEdgePct: d.expectedEdgePct,
+    status,
+    publishable: false,
+    requiresHumanReview: true,
+    liveState: match.liveState || 'PREMATCH',
+    reasons: shortReasons,
+    explanation: d.explanation,
+    decision: d.decision,
+    generatedAt: new Date().toISOString(),
+  };
+}
+function opportunityEngine(){
+  const matches = opportunitySeedMatches();
+  const opportunities = matches.map(buildOpportunity).sort((a,b)=>(b.betProScore + b.bci/10) - (a.betProScore + a.bci/10));
+  const topPick = opportunities[0] || null;
+  return {
+    ok:true,
+    version:VERSION,
+    mode:'demo-opportunity-engine-v1-product-preview',
+    date:new Date().toISOString().slice(0,10),
+    source:'demo-normalized-feed-ready-for-real-provider',
+    analyzed:matches.length,
+    live:0,
+    count:opportunities.length,
+    highValue:opportunities.filter(o=>o.status==='HIGH_VALUE').length,
+    value:opportunities.filter(o=>o.status==='VALUE').length,
+    watch:opportunities.filter(o=>o.status==='WATCH').length,
+    topPick,
+    opportunities,
+    safety:{demoOnly:true, noBettingAdvice:true, humanApprovalRequired:true, realBettingDisabled:true}
+  };
+}
+function matchFeed(){
+  return {
+    ok:true,
+    version:VERSION,
+    date:new Date().toISOString().slice(0,10),
+    provider:'demo-normalized-feed',
+    providerStatus:'ready_for_real_provider',
+    matches: opportunitySeedMatches().map(m=>({
+      id:m.id,
+      competition:m.competition,
+      kickoff:m.kickoff,
+      home:m.home,
+      away:m.away,
+      match:m.match,
+      market:m.market,
+      selection:m.selection,
+      currentOdd:m.currentOdd,
+      openingOdd:m.openingOdd,
+      liquidity:m.liquidity,
+      dataQuality:m.dataQuality,
+      bookmakerCount:m.bookmakerCount,
+      liveState:m.liveState
+    }))
+  };
+}
+function morningBrief(){
+  const engine = opportunityEngine();
+  return {
+    ok:true,
+    version:VERSION,
+    date:engine.date,
+    title:'BetPro AI Morning Brief',
+    analyzed:engine.analyzed,
+    live:engine.live,
+    opportunities:engine.count,
+    highValue:engine.highValue,
+    watch:engine.watch,
+    topPick: engine.topPick ? {
+      match:engine.topPick.match,
+      market:engine.topPick.market,
+      selection:engine.topPick.selection,
+      odd:engine.topPick.odd,
+      betProScore:engine.topPick.betProScore,
+      bci:engine.topPick.bci,
+      status:engine.topPick.status,
+      risk:engine.topPick.risk,
+      reasons:engine.topPick.reasons
+    } : null,
+    telegram:{drafts: engine.topPick ? 2 : 0, ready: !!engine.topPick, autopublish:false},
+    x:{drafts: engine.topPick ? 3 : 0, ready: !!engine.topPick, autopublish:false},
+    system:{status:'OPERATIONAL', mode:'product-preview', realData:'pending_provider'},
+    nextActions: engine.topPick ? ['Revisar Top Pick', 'Validar datos reales antes de publicar', 'Preparar Telegram y X'] : ['Conectar proveedor de partidos reales']
+  };
+}
+function todayPicks(){
+  const engine = opportunityEngine();
+  const picks = engine.opportunities.map(o=>({
+    ...o,
+    scores:{globalScore:o.betProScore},
+    candidate:o.status === 'HIGH_VALUE' || o.status === 'VALUE'
+  }));
+  return {
+    ok:true,
+    version:VERSION,
+    mode:'opportunity-engine-product-preview',
+    count:picks.length,
+    candidates:picks.filter(p=>p.status==='HIGH_VALUE'||p.status==='VALUE').length,
+    watchlist:picks.filter(p=>p.status==='WATCH').length,
+    topPick:picks[0] || null,
+    picks,
+    safety:engine.safety
+  };
+}
 
 function makeTraceId(prefix='TRACE'){
   return `${prefix}-${new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14)}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
@@ -494,32 +656,50 @@ function layoutCore(url){
 }
 
 function socialDrafts(){
-  const picks = todayPicks().picks;
-  const top = picks[0];
-  const approvedOnly = false;
+  const feed = todayPicks();
+  const top = feed.topPick;
+  const fallback = 'BetPro AI está preparando el radar de oportunidades. Publicación automática desactivada.';
+  const twitterShort = top ? `🚨 BetPro AI Radar\n\n${top.match}\n🎯 ${top.selection}\n📊 BetPro Score: ${top.betProScore}/100\n⭐ BCI: ${top.bci}/100\n💰 Cuota demo: ${top.odd}\n⚠️ Riesgo: ${top.risk}\n\nEstado: ${top.status}\n\nModo Alpha: requiere revisión humana. No es consejo de apuesta.` : fallback;
+  const telegramPremium = top ? `🔥 BETPRO AI - TOP OPPORTUNITY\n\n⚽ ${top.match}\n🏆 ${top.competition}\n🎯 Mercado: ${top.market}\n✅ Selección: ${top.selection}\n💰 Cuota demo: ${top.odd}\n📊 BetPro Score: ${top.betProScore}/100\n⭐ BCI: ${top.bci}/100\n⚠️ Riesgo: ${top.risk}\n📈 EV demo: ${top.evPct}%\n\n🧠 Motivos:\n${top.reasons.map(r=>`• ${r}`).join('\n')}\n\n📌 Estado: ${top.status}\n\nRevisión humana obligatoria. Modo Alpha, sin apuesta real automática.` : fallback;
   return {
     ok:true,
     version:VERSION,
     autopublish:false,
     humanApprovalRequired:true,
-    approvedOnly,
+    approvedOnly:false,
+    source:'opportunityEngine',
+    topPick:top,
     twitter:{
-      short:`📊 BetPro AI Radar\n\n${top.match}\nMercado: ${top.market}\nRating demo: ${top.grade}\nScore: ${top.scores.globalScore}/100\nEV demo: ${top.evPct}%\n\nModo alpha: analisis estadistico, no consejo de apuesta.`,
-      thread:[
-        `1/ BetPro AI acaba de generar un informe demo sobre ${top.match}.`,
-        `2/ Probabilidad modelo: ${top.modelProbabilityPct}%. Probabilidad mercado: ${top.marketImpliedPct}%.`,
-        `3/ Edge estimado: ${top.expectedEdgePct}%. EV demo: ${top.evPct}%.`,
-        `4/ Rating: ${top.grade}. Decision interna: ${top.decision}.`,
-        `5/ Importante: modo Alpha. Requiere datos reales y revision humana antes de publicar picks reales.`
-      ],
-      educational:`¿Que es el value betting?\n\nUna cuota puede tener valor cuando la probabilidad real estimada es mayor que la probabilidad implicita del mercado. BetPro AI calcula esa diferencia antes de decidir si merece revision.`
+      short: twitterShort,
+      thread: top ? [
+        `1/ Radar BetPro AI: ${top.match}. El motor lo coloca como prioridad ${top.status}.`,
+        `2/ Score: ${top.betProScore}/100. BCI: ${top.bci}/100. Riesgo: ${top.risk}.`,
+        `3/ Señales: ${top.reasons.slice(0,3).join(' · ')}.`,
+        `4/ Importante: esto sigue en modo Alpha. No hay autopublicación ni apuesta real sin revisión humana.`,
+        `5/ Objetivo de BetPro AI: detectar oportunidades antes, explicarlas mejor y descartar ruido.`
+      ] : [fallback],
+      educational:`📚 BetPro AI explica:\n\nNo buscamos publicar más picks. Buscamos detectar cuándo una oportunidad merece revisión.\n\nScore alto + BCI alto + riesgo controlado = prioridad para el comité.`
     },
     telegram:{
-      free:`🧠 BetPro AI Alpha\n\nHoy el radar demo ha detectado ${picks.length} analisis y ${picks.filter(p=>p.decision==='BETPRO_CANDIDATE').length} candidatos de alta calidad.\n\nContenido educativo. Sin picks reales automaticos todavia.`,
-      premium:`🔥 BETPRO AI PREMIUM DEMO\n\n${top.match}\nMercado: ${top.market}\nCuota: ${top.odd}\nFair: ${top.fairOdd}\nEV demo: ${top.evPct}%\nKelly 1/4 demo: ${top.kellyQuarterPct}%\nRating: ${top.grade}\nDecision: ${top.decision}\n\n${top.explanation}`
+      free: top ? `🧠 BetPro AI Radar\n\nHoy el motor ha analizado ${feed.count} oportunidades demo.\n\n⭐ Top del día:\n${top.match}\nScore: ${top.betProScore}/100\nBCI: ${top.bci}/100\nEstado: ${top.status}\n\nSeguimos en modo Alpha: contenido educativo y revisión humana.` : fallback,
+      premium: telegramPremium
     },
     generatedAt:new Date().toISOString()
   };
+}
+function layoutPicks(){
+  const feed = todayPicks();
+  const top = feed.topPick;
+  const statusClass = (s)=>s==='HIGH_VALUE'?'ok':s==='VALUE'?'warn':'muted';
+  return html('Picks', `<section><span class="pill">Picks v022</span><h1>BetPro AI Picks</h1><p class="lead">Radar de oportunidades alimentado por el Opportunity Engine. Modo Alpha: revisión humana obligatoria antes de publicar.</p>${top?`<div class="card" style="border-color:#3b82f6"><span class="pill">⭐ TOP PICK DEL DÍA</span><h2>${escapeHtml(top.match)}</h2><p class="muted">${escapeHtml(top.competition)} · ${escapeHtml(top.market)} · ${escapeHtml(top.selection)} · cuota demo ${top.odd}</p><div class="grid"><div><h3>BetPro Score</h3><div class="metric ok">${top.betProScore}/100</div><div class="score"><span style="width:${top.betProScore}%"></span></div></div><div><h3>BCI</h3><div class="metric ok">${top.bci}/100</div><div class="score"><span style="width:${top.bci}%"></span></div></div><div><h3>Riesgo</h3><div class="metric ${top.risk==='Bajo'?'ok':top.risk==='Medio'?'warn':'bad'}">${escapeHtml(top.risk)}</div></div><div><h3>Estado</h3><div class="metric ${statusClass(top.status)}" style="font-size:28px">${escapeHtml(top.status)}</div></div></div><h3>Motivos</h3><ul>${top.reasons.map(r=>`<li>${escapeHtml(r)}</li>`).join('')}</ul><div class="notice">No es consejo de apuesta. Es un candidato demo para revisión humana.</div></div>`:`<div class="card"><h2>Sin oportunidades</h2><p class="muted">Conecta un proveedor real para alimentar el radar.</p></div>`}<div class="grid"><div class="card"><h3>Analizadas</h3><div class="metric">${feed.count}</div></div><div class="card"><h3>Candidatas</h3><div class="metric ok">${feed.candidates}</div></div><div class="card"><h3>Watchlist</h3><div class="metric warn">${feed.watchlist}</div></div></div><div class="card"><h3>Ranking de oportunidades</h3><table class="table"><thead><tr><th>Partido</th><th>Mercado</th><th>Score</th><th>BCI</th><th>Riesgo</th><th>Estado</th></tr></thead><tbody>${feed.picks.map(p=>`<tr><td><strong>${escapeHtml(p.match)}</strong><br><span class="muted small">${escapeHtml(p.competition)}</span></td><td>${escapeHtml(p.selection)}<br><span class="muted small">${escapeHtml(p.market)} @${p.odd}</span></td><td>${p.betProScore}</td><td>${p.bci}</td><td>${escapeHtml(p.risk)}</td><td class="${statusClass(p.status)}">${escapeHtml(p.status)}</td></tr>`).join('')}</tbody></table></div></section>`);
+}
+function layoutTwitter(){
+  const s = socialDrafts();
+  return html('Twitter Engine', `<section><span class="pill">X/Twitter v022</span><h1>Twitter Drafts</h1><p class="lead">Borradores generados desde el Opportunity Engine. Listos para revisar, no autopublicar.</p><div class="card"><h3>Post principal</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.twitter.short)}</pre></div><div class="card"><h3>Hilo sugerido</h3>${s.twitter.thread.map(x=>`<p>${escapeHtml(x)}</p>`).join('')}</div><div class="card"><h3>Post educativo</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.twitter.educational)}</pre></div></section>`);
+}
+function layoutTelegram(){
+  const s = socialDrafts();
+  return html('Telegram Engine', `<section><span class="pill">Telegram v022</span><h1>Telegram Drafts</h1><p class="lead">Mensajes preparados para canal gratuito y privado. Copiar, revisar y publicar manualmente.</p><div class="two"><div class="card"><h3>Canal gratis</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.telegram.free)}</pre></div><div class="card"><h3>Canal privado / Premium</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(s.telegram.premium)}</pre></div></div></section>`);
 }
 function layoutDecision(url){
   const d = decisionAnalyze(Object.fromEntries(url.searchParams.entries()));
@@ -719,7 +899,7 @@ function layoutTelegramHQ(){
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v018 instalada',ok:VERSION.includes('v018')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+async function computeQa(env){ const checks=[{name:'Version v022 instalada',ok:VERSION.includes('v022')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
 {name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
@@ -793,9 +973,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
   if(p==='/api/ceo/report') { const list=await allRequests(env); return json({ok:true,version:VERSION,report:{objective:'Primer euro',requests:list.length,pending:list.filter(x=>x.status==='pending_payment').length,active:list.filter(x=>x.status==='active'||x.status==='renewed').length,product:'AI Match Engine + Marketing OS v009',nextActions:['Contactar pendientes','Crear informe real','Publicar pack Marketing OS tras aprobacion']}}); }
 
-  if(p==='/api/match-feed') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),matches:[],provider:'pending'});
-  if(p==='/api/morning-brief') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:0,live:0,opportunities:0,topPick:null,telegram:{drafts:0},x:{drafts:0},system:{status:'OPERATIONAL'}});
-  if(p==='/api/opportunities/today') return json({ok:true,version:VERSION,opportunities:[]});
+  if(p==='/api/match-feed') return json(matchFeed());
+  if(p==='/api/morning-brief') return json(morningBrief());
+  if(p==='/api/opportunities/today') return json(opportunityEngine());
   if(p==='/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
