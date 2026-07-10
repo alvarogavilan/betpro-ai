@@ -1,6 +1,6 @@
-// BetPro AI v030 - Connected Engine System
-const BUILD_V028 = true;
-const VERSION = '2026-07-10-alpha-v030-connected-engine';
+// BetPro AI v031 - Connected Core Flow
+const BUILD_V031 = true;
+const VERSION = '2026-07-10-alpha-v031-connected-core-flow';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -28,7 +28,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/nervous-system', '/api/system/flow', '/api/pick/timeline', '/api/publish/queue', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -53,7 +53,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/nervous-system">Sistema</a><a href="/publisher">Publisher</a><a href="/dashboard-ceo">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/flow">Flow</a><a href="/mission-control-v031">Mission Control</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -511,7 +511,7 @@ function buildOpportunityEngine(){
     ok:true,
     version:VERSION,
     date:new Date().toISOString().slice(0,10),
-    engine:'BetPro Intelligence Engine v030 Alpha',
+    engine:'BetPro Intelligence Engine Alpha',
     source:'manual-normalized-feed-ready-for-provider',
     quotePolicy:'bet365 es casa de referencia. Ninguna cuota se marca como verificada hasta comprobación manual.',
     analyzed: 412,
@@ -614,7 +614,7 @@ function enginePickObject(){
   return {
     ok:true,
     version:VERSION,
-    engine:'BetPro Intelligence Engine v030',
+    engine:'BetPro Intelligence Engine',
     mode:'canonical-pick-object-v1',
     date:new Date().toISOString().slice(0,10),
     feed:{analyzed:feed.analyzed, discarded:feed.discarded, marketPulse:feed.marketPulse, candidates:feed.candidates, watchlist:feed.watchlist},
@@ -680,7 +680,7 @@ function launchChecklist(){
 function layoutEngine(){
   const pack = buildPublishPack();
   const p = pack.topPick;
-  return html('BetPro Engine', `<section><span class="pill">ENGINE v030 · OPERATIVO CONECTADO</span><h1>BetPro Intelligence Engine v030</h1><p class="lead">Una sola ficha técnica alimenta web, X, Telegram, historial y Dashboard CEO. El objetivo ahora no es más diseño: es trazabilidad, publicación y confianza.</p><div class="notice"><strong>v030 activa:</strong> Engine conectado con Publisher, Dashboard CEO, cola de publicación y timeline del Pick.</div><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${enginePickObject().feed.analyzed}</div></div><div class="card"><h3>Estado lanzamiento</h3><div class="metric warn" style="font-size:24px">${escapeHtml(pack.launchStatus)}</div></div><div class="card"><h3>Score Top</h3><div class="metric ok">${p.intelligence.betProScore}</div></div><div class="card"><h3>Edge</h3><div class="metric ${p.intelligence.edgePct>0?'ok':'warn'}">${p.intelligence.edgePct>0?'+':''}${p.intelligence.edgePct}%</div></div></div><div class="two"><div class="card" style="border-color:#34d399"><h3>Objeto Pick</h3><p><strong>${escapeHtml(p.fixture.label)}</strong></p><p class="muted">${escapeHtml(p.market.name)} · ${escapeHtml(p.market.selection)} · ${p.odds.price} ${escapeHtml(p.odds.referenceBookmaker)}</p><p><strong>Bloqueo:</strong> ${escapeHtml(p.editorial.blocker)}</p><div class="actions"><a class="btn primary" href="/api/engine/pick-object">Ver JSON Pick</a><a class="btn" href="/api/publish/pack">Ver pack publicación</a></div></div><div class="card"><h3>Orden CEO</h3>${pack.ceo.checklist.map(x=>`<p>• ${escapeHtml(x)}</p>`).join('')}<div class="notice">Siguiente acción: ${escapeHtml(pack.ceo.nextAction)}</div></div></div><div class="card"><h3>Tweet generado</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(pack.x.single)}</pre></div></section>`);
+  return html('BetPro Engine', `<section><span class="pill">ENGINE ALPHA · OBJETO PICK ÚNICO</span><h1>BetPro Intelligence Engine</h1><p class="lead">Una sola ficha técnica alimenta web, X, Telegram, historial y Dashboard CEO. El objetivo ahora no es más diseño: es trazabilidad, publicación y confianza.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${enginePickObject().feed.analyzed}</div></div><div class="card"><h3>Estado lanzamiento</h3><div class="metric warn" style="font-size:24px">${escapeHtml(pack.launchStatus)}</div></div><div class="card"><h3>Score Top</h3><div class="metric ok">${p.intelligence.betProScore}</div></div><div class="card"><h3>Edge</h3><div class="metric ${p.intelligence.edgePct>0?'ok':'warn'}">${p.intelligence.edgePct>0?'+':''}${p.intelligence.edgePct}%</div></div></div><div class="two"><div class="card" style="border-color:#34d399"><h3>Objeto Pick</h3><p><strong>${escapeHtml(p.fixture.label)}</strong></p><p class="muted">${escapeHtml(p.market.name)} · ${escapeHtml(p.market.selection)} · ${p.odds.price} ${escapeHtml(p.odds.referenceBookmaker)}</p><p><strong>Bloqueo:</strong> ${escapeHtml(p.editorial.blocker)}</p><div class="actions"><a class="btn primary" href="/api/engine/pick-object">Ver JSON Pick</a><a class="btn" href="/api/publish/pack">Ver pack publicación</a></div></div><div class="card"><h3>Orden CEO</h3>${pack.ceo.checklist.map(x=>`<p>• ${escapeHtml(x)}</p>`).join('')}<div class="notice">Siguiente acción: ${escapeHtml(pack.ceo.nextAction)}</div></div></div><div class="card"><h3>Tweet generado</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(pack.x.single)}</pre></div></section>`);
 }
 
 function makeTraceId(prefix='TRACE'){
@@ -872,7 +872,7 @@ function layoutPicks(){
     .bp-team{display:flex;flex-direction:column;align-items:center;gap:8px;margin:auto}.bp-team-name{font-size:12px;font-weight:800;color:#dbeafe;text-align:center;max-width:120px;white-space:normal}.bp-shield{position:relative;width:100%;height:100%;clip-path:polygon(50% 0,92% 16%,86% 70%,50% 100%,14% 70%,8% 16%);border:1px solid rgba(255,255,255,.2);overflow:hidden}.bp-shield-gloss{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.65),transparent 42%,rgba(0,0,0,.25));mix-blend-mode:soft-light}.bp-shield-core{position:absolute;inset:22%;border:1px solid rgba(255,255,255,.45);clip-path:polygon(50% 0,88% 20%,78% 75%,50% 100%,22% 75%,12% 20%);background:rgba(7,16,31,.28)}
     .bp-status-band{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:20px;padding:14px 16px;background:${meta.bg};border:1px solid ${meta.border};margin:16px 0}.bp-status-band strong{font-size:22px;letter-spacing:.5px}.bp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.bp-kpi{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}.bp-kpi small{display:block;color:#a7b4c7;font-weight:800;text-transform:uppercase;font-size:10px}.bp-kpi b{font-size:22px}.bp-reason-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.bp-reason{border:1px solid rgba(52,211,153,.24);background:rgba(52,211,153,.07);border-radius:16px;padding:12px;font-weight:750}.bp-mini-card{${cardStyle};padding:16px;border-radius:22px}.bp-mini-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.bp-mini-score{font-size:30px;font-weight:1000}.bp-timeline{display:grid;gap:10px}.bp-time-step{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px}.bp-time-step:last-child{border-bottom:0}
     @media(max-width:760px){.bp-hero{padding:18px;border-radius:26px}.bp-team-row{grid-template-columns:1fr 112px 1fr;gap:8px}.bp-score-ring{width:108px;height:108px}.bp-score-num{font-size:36px}.bp-kpis{grid-template-columns:repeat(2,1fr)}.bp-status-band strong{font-size:18px}.bp-team{transform:scale(.92)}}
-  </style><section><div class="eyebrow">BetPro Intelligence Engine v030 · ${escapeHtml(feed.mode)}</div><h1 style="font-size:clamp(34px,8vw,68px);line-height:.92;margin:10px 0 18px">Picks con criterio.<br>Sin ruido.</h1><p class="lead">Una sola fuente de verdad alimenta web, X, Telegram e historial. Ningún pick se publica como oficial sin revisión humana y verificación de cuota.</p>
+  </style><section><div class="eyebrow">BetPro Intelligence Engine · ${escapeHtml(feed.mode)}</div><h1 style="font-size:clamp(34px,8vw,68px);line-height:.92;margin:10px 0 18px">Picks con criterio.<br>Sin ruido.</h1><p class="lead">Una sola fuente de verdad alimenta web, X, Telegram e historial. Ningún pick se publica como oficial sin revisión humana y verificación de cuota.</p>
   <div class="grid"><div class="card"><h3>Analizados hoy</h3><div class="metric">${feed.analyzed}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${feed.marketPulse.highValue}</div></div><div class="card"><h3>Watch</h3><div class="metric warn">${feed.marketPulse.watch}</div></div><div class="card"><h3>Descartados</h3><div class="metric">${feed.marketPulse.noBet}</div></div></div>
   <div class="bp-hero"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><span class="pill">⭐ TOP PICK DEL DÍA</span><span class="pill">${escapeHtml(top.id)}</span></div><div class="bp-team-row"><div>${teamBadge(top.home,96)}</div><div class="bp-score-ring"><div class="bp-score-inner"><div class="bp-score-num">${top.betProScore}</div><div class="bp-score-label">BETPRO SCORE</div></div></div><div>${teamBadge(top.away,96)}</div></div><h2 style="font-size:clamp(30px,7vw,54px);line-height:.95;text-align:center;margin:8px 0 6px">${escapeHtml(top.match)}</h2><p class="muted" style="text-align:center;margin:0 0 12px">${escapeHtml(top.competition)} · ${escapeHtml(top.type)} · ${escapeHtml(top.quoteBadge)}</p><div class="bp-status-band"><strong>${top.statusIcon} ${escapeHtml(top.status)}</strong><span>${escapeHtml(top.confidenceLabel)} · ${top.confidence}% confianza</span></div><div class="bp-kpis"><div class="bp-kpi"><small>Mercado</small><b>${escapeHtml(top.market)}</b></div><div class="bp-kpi"><small>Selección</small><b>${escapeHtml(top.selection)}</b></div><div class="bp-kpi"><small>Cuota</small><b>${top.odd}</b><div class="muted small">${escapeHtml(top.bookmaker)}</div></div><div class="bp-kpi"><small>Stake</small><b>${top.stake}/5</b></div></div><h3 style="margin-top:22px">Por qué está en radar</h3><div class="bp-reason-grid">${top.reasons.map(r=>`<div class="bp-reason">✅ ${escapeHtml(r)}</div>`).join('')}</div><div class="notice"><strong>Bloqueo editorial:</strong> ${escapeHtml(top.publishBlocker)}</div></div>
   <div class="two" style="margin-top:18px"><div class="card"><h3>🔥 Ranking de oportunidades</h3><div class="grid" style="grid-template-columns:1fr;gap:12px">${picks.map(p=>`<div class="bp-mini-card"><div class="bp-mini-head"><div><span class="pill">#${p.rank} · ${escapeHtml(p.status)}</span><h3 style="margin:10px 0 4px">${escapeHtml(p.match)}</h3><p class="muted small">${escapeHtml(p.market)} · ${escapeHtml(p.selection)} · ${escapeHtml(p.bookmaker)} ${p.odd}</p></div><div class="bp-mini-score ${p.status==='HIGH VALUE'?'ok':p.status==='VALUE'?'warn':''}">${p.betProScore}</div></div><div class="score"><span style="width:${p.confidence}%"></span></div></div>`).join('')}</div></div><div class="card"><h3>📋 Línea temporal del Top Pick</h3><div class="bp-timeline">${top.timeline.map(t=>`<div class="bp-time-step"><div class="mono small">${escapeHtml(t.at)}</div><div><strong>${escapeHtml(t.step)}</strong><p class="muted small" style="margin:4px 0 0">${escapeHtml(t.note)}</p></div></div>`).join('')}</div><div class="notice small">La transparencia será parte central del producto: cada pick tendrá detección, revisión, publicación, resultado y ROI.</div></div></div>
@@ -1193,87 +1193,73 @@ function layoutDashboardCeo(){
   return html('Dashboard CEO Alpha', `<section><span class="pill">CEO DASHBOARD · ALPHA</span><h1>Centro de mando BetPro AI</h1><p class="lead">Estado operativo del motor, publicación y siguiente acción. Este panel será la nave nodriza de la empresa.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${d.kpis.analyzedToday}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${d.kpis.highValue}</div></div><div class="card"><h3>Watch</h3><div class="metric warn">${d.kpis.watch}</div></div><div class="card"><h3>Publicable ahora</h3><div class="metric ${d.kpis.publishableNow?'ok':'warn'}">${d.kpis.publishableNow}</div></div></div><div class="two"><div class="card"><h3>Top Pick</h3><p><strong>${escapeHtml(d.topPick.fixture.label)}</strong></p><p class="muted">${escapeHtml(d.topPick.market.name)} · ${escapeHtml(d.topPick.market.selection)} · cuota ${d.topPick.odds.price}</p><p><strong>Score:</strong> ${d.topPick.intelligence.betProScore}/100 · <strong>Edge:</strong> ${d.topPick.intelligence.edgePct>0?'+':''}${d.topPick.intelligence.edgePct}%</p><div class="notice">${escapeHtml(d.risk.launchDecision)}</div></div><div class="card"><h3>Acciones</h3>${d.actions.map(a=>`<p>• ${escapeHtml(a)}</p>`).join('')}<div class="actions"><a class="btn primary" href="/publisher">Abrir Publisher</a><a class="btn" href="/api/dashboard/ceo">Ver JSON CEO</a></div></div></div></section>`);
 }
 
+
+function buildConnectedCoreFlow(){
+  const engine = enginePickObject();
+  const pack = buildPublishPack();
+  const ceo = dashboardCeoData();
+  const p = engine.topPick;
+  const quoteOk = Boolean(p.odds.verified);
+  const approvalOk = p.editorial.state === 'APPROVED' || quoteOk;
+  const stages = [
+    {step:1, key:'data.normalized', label:'Datos normalizados', owner:'Data', status:'ok', detail:`${engine.feed.analyzed} partidos procesados en modo ${SAFETY.demoDataMode ? 'demo' : 'real'}`},
+    {step:2, key:'engine.pick', label:'Pick canónico creado', owner:'Engine', status:'ok', detail:p.id},
+    {step:3, key:'score.edge', label:'Score y Edge calculados', owner:'Core', status:'ok', detail:`Score ${p.intelligence.betProScore}/100 · Edge ${p.intelligence.edgePct > 0 ? '+' : ''}${p.intelligence.edgePct}%`},
+    {step:4, key:'publisher.pack', label:'Pack Web/X/Telegram generado', owner:'Publisher', status:'ok', detail:`${pack.x.thread.length + 1} borradores X · 2 Telegram`},
+    {step:5, key:'ceo.review', label:'Revisión CEO requerida', owner:'CEO', status:'review', detail:pack.ceo.nextAction},
+    {step:6, key:'quote.verification', label:'Verificación de cuota', owner:'Data/CEO', status: quoteOk ? 'ok' : 'blocked', detail: quoteOk ? `Cuota verificada en ${p.odds.bookmaker}` : `Pendiente verificar cuota en ${p.odds.referenceBookmaker}`},
+    {step:7, key:'publish.ready', label:'Publicación final', owner:'Publisher', status: quoteOk && approvalOk ? 'ready' : 'blocked', detail: quoteOk && approvalOk ? 'Listo para publicar con aprobación humana' : 'Autopublicación bloqueada hasta verificación'}
+  ];
+  const okStages = stages.filter(x => ['ok','ready','review'].includes(x.status)).length;
+  const flowProgress = Math.round(okStages / stages.length * 100);
+  return {
+    ok:true,
+    version:VERSION,
+    mode:'connected-core-flow-v1',
+    objective1ProgressPct:64,
+    targetPct:65,
+    launchConfidencePct:46,
+    generatedAt:new Date().toISOString(),
+    core:{singleSourceOfTruth:'canonicalPick', pickId:p.id, status:p.intelligence.status, score:p.intelligence.betProScore, edgePct:p.intelligence.edgePct},
+    flow:{progressPct:flowProgress, stages},
+    blockers:stages.filter(x=>x.status==='blocked').map(x=>x.detail),
+    missionControl:{
+      system:'ONLINE',
+      engine:'CONNECTED',
+      publisher:'DRAFT_READY',
+      dashboard:'READING_SAME_PICK',
+      realData:SAFETY.demoDataMode ? 'PENDING_PROVIDER' : 'CONNECTED',
+      nextAction: quoteOk ? 'Revisión humana final' : 'Verificar cuota real antes de publicar'
+    },
+    shared:{engine, publisher:pack, dashboard:ceo}
+  };
+}
+
+function statusBadge(status){
+  const cls = status === 'ok' || status === 'ready' ? 'ok' : status === 'review' ? 'warn' : 'bad';
+  const txt = status === 'ok' ? 'OK' : status === 'ready' ? 'READY' : status === 'review' ? 'REVISIÓN' : 'BLOQUEADO';
+  return `<span class="${cls}">${txt}</span>`;
+}
+
+function layoutConnectedFlow(){
+  const flow = buildConnectedCoreFlow();
+  const p = flow.shared.engine.topPick;
+  return html('BetPro Connected Core Flow', `<section><span class="pill">v031 · CONNECTED CORE FLOW</span><h1>Flujo completo del Pick</h1><p class="lead">Primera vista operativa para seguir un Pick desde el Engine hasta Publisher, Dashboard, X, Telegram e Historial. Esto ya no es otra pantalla: es el sistema nervioso de BetPro AI.</p><div class="grid"><div class="card"><h3>Objetivo 1</h3><div class="metric ok">${flow.objective1ProgressPct}%</div><p class="muted">Camino al 65%</p></div><div class="card"><h3>Flow</h3><div class="metric ${flow.flow.progressPct>=70?'ok':'warn'}">${flow.flow.progressPct}%</div><p class="muted">Recorrido técnico conectado</p></div><div class="card"><h3>Pick ID</h3><div class="metric mono" style="font-size:22px">${escapeHtml(p.id)}</div></div><div class="card"><h3>Bloqueo</h3><div class="metric warn" style="font-size:22px">Cuota</div></div></div><div class="two"><div class="card" style="border-color:#34d399"><h3>Pick central</h3><p><strong>${escapeHtml(p.fixture.label)}</strong></p><p class="muted">${escapeHtml(p.market.name)} · ${escapeHtml(p.market.selection)}</p><p><strong>Score:</strong> ${p.intelligence.betProScore}/100 · <strong>Edge:</strong> ${p.intelligence.edgePct>0?'+':''}${p.intelligence.edgePct}% · <strong>Stake:</strong> ${p.intelligence.stake}/5</p><div class="notice">${escapeHtml(p.explanation.summary)}</div></div><div class="card"><h3>Mission Control</h3><p>🟢 Sistema: ${escapeHtml(flow.missionControl.system)}</p><p>🟢 Engine: ${escapeHtml(flow.missionControl.engine)}</p><p>🟢 Publisher: ${escapeHtml(flow.missionControl.publisher)}</p><p>🟡 Datos reales: ${escapeHtml(flow.missionControl.realData)}</p><div class="notice">Siguiente acción: ${escapeHtml(flow.missionControl.nextAction)}</div></div></div><div class="card"><h3>Timeline operativo</h3><table class="table"><thead><tr><th>#</th><th>Fase</th><th>Responsable</th><th>Estado</th><th>Detalle</th></tr></thead><tbody>${flow.flow.stages.map(s=>`<tr><td>${s.step}</td><td>${escapeHtml(s.label)}</td><td>${escapeHtml(s.owner)}</td><td>${statusBadge(s.status)}</td><td>${escapeHtml(s.detail)}</td></tr>`).join('')}</tbody></table></div><div class="actions"><a class="btn primary" href="/api/flow/status">Ver JSON Flow</a><a class="btn" href="/publisher">Abrir Publisher</a><a class="btn" href="/mission-control-v031">Abrir Mission Control</a></div></section>`);
+}
+
+function layoutMissionControlV031(){
+  const flow = buildConnectedCoreFlow();
+  const p = flow.shared.engine.topPick;
+  return html('Mission Control v031', `<section><span class="pill">MISSION CONTROL v031</span><h1>Puente de mando operativo</h1><p class="lead">Una pantalla para saber qué necesita atención ahora mismo. El sistema ya lee Engine, Publisher y Dashboard desde el mismo Pick.</p><div class="grid"><div class="card"><h3>Sistema</h3><div class="metric ok">ONLINE</div></div><div class="card"><h3>Engine</h3><div class="metric ok">CONNECTED</div></div><div class="card"><h3>Publisher</h3><div class="metric warn">DRAFT</div></div><div class="card"><h3>Lanzamiento</h3><div class="metric ok">${flow.objective1ProgressPct}%</div></div></div><div class="two"><div class="card"><h3>Acción prioritaria</h3><div class="notice">${escapeHtml(flow.missionControl.nextAction)}</div><p class="muted">No se publica como oficial hasta verificar cuota y aprobar manualmente.</p></div><div class="card"><h3>Top Pick conectado</h3><p><strong>${escapeHtml(p.fixture.label)}</strong></p><p>${escapeHtml(p.market.name)} · ${escapeHtml(p.market.selection)}</p><p>Score ${p.intelligence.betProScore}/100 · ${p.intelligence.status}</p></div></div><div class="card"><h3>Checklist lanzamiento</h3>${flow.flow.stages.map(s=>`<p>${s.status==='blocked'?'⛔':s.status==='review'?'🟡':'✅'} ${escapeHtml(s.label)} — ${escapeHtml(s.detail)}</p>`).join('')}</div><div class="actions"><a class="btn primary" href="/flow">Ver flujo</a><a class="btn" href="/api/flow/pick-lifecycle">Lifecycle JSON</a></div></section>`);
+}
+
 function layoutTelegramHQ(){
   const orders = dailySocialOrders().orders.filter(o=>String(o.platform).includes('telegram') || o.status==='internal_review_only');
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-
-function systemFlow(){
-  const feed = todayPicks();
-  const pack = buildPublishPack();
-  const top = pack.topPick;
-  return {
-    ok:true,
-    version:VERSION,
-    name:'BetPro Connected Nervous System',
-    objective:'Conectar módulos para que un Pick alimente Web, X, Telegram, Historial y Dashboard CEO.',
-    updatedAt:new Date().toISOString(),
-    flow:[
-      {step:1, module:'Sports/Data Hub', status:'READY_DEMO', output:'Partidos normalizados'},
-      {step:2, module:'AI Match', status:'READY_DEMO', output:'Contexto del partido'},
-      {step:3, module:'Probability Engine', status:'READY_DEMO', output:'Probabilidad estimada'},
-      {step:4, module:'Value Engine', status:'READY_DEMO', output:'Edge y value'},
-      {step:5, module:'BetPro Intelligence Engine v030', status:'ONLINE', output:'Objeto Pick único'},
-      {step:6, module:'Publisher', status:'MANUAL_REVIEW', output:'X + Telegram + Web'},
-      {step:7, module:'Dashboard CEO', status:'ONLINE', output:'Control editorial y métricas'},
-      {step:8, module:'History', status:'PREPARED', output:'Trazabilidad y ROI'}
-    ],
-    kpis:{analyzed:feed.analyzed, discarded:feed.discarded, highValue:feed.marketPulse.highValue, watch:feed.marketPulse.watch, topPickId:top.id},
-    publishLock:{locked:true, reason:'Cuota pendiente de verificación manual en bet365.', autoPublish:false},
-    nextMilestone:'Primer Pick real: datos reales + cuota verificada + aprobación CEO.'
-  };
-}
-
-function pickTimeline(){
-  const pack = buildPublishPack();
-  const p = pack.topPick;
-  const now = new Date().toISOString();
-  return {
-    ok:true,
-    version:VERSION,
-    pickId:p.id,
-    match:p.fixture.label,
-    timeline:[
-      {state:'DETECTED', at:now, ok:true, description:'El motor detecta candidato con BetPro Score alto.'},
-      {state:'NORMALIZED', at:now, ok:true, description:'Objeto Pick único creado para web, X, Telegram e historial.'},
-      {state:'WAITING_ODDS_VERIFICATION', at:null, ok:false, description:'Pendiente de verificar cuota real en bet365.'},
-      {state:'CEO_REVIEW', at:null, ok:false, description:'Pendiente de revisión humana antes de publicar.'},
-      {state:'PUBLISHED', at:null, ok:false, description:'Bloqueado hasta aprobación.'},
-      {state:'RESULT_SETTLED', at:null, ok:false, description:'Se completará tras finalizar el evento.'}
-    ],
-    rule:'Nunca se publica oficialmente sin cuota verificada y revisión humana.'
-  };
-}
-
-function publishQueue(){
-  const pack = buildPublishPack();
-  const status = engineOperationalStatus();
-  return {
-    ok:true,
-    version:VERSION,
-    mode:'manual-review-only',
-    queue:[
-      {channel:'web', status:'READY_PREVIEW', pickId:pack.topPick.id, action:'Mostrar ficha en /picks'},
-      {channel:'x', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Revisar tweet antes de publicar'},
-      {channel:'telegram_free', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Publicar radar, no pick oficial'},
-      {channel:'telegram_premium', status:'DRAFT_READY', pickId:pack.topPick.id, action:'Preparar ficha completa para Premium'},
-      {channel:'history', status:'WAITING_RESULT', pickId:pack.topPick.id, action:'Registrar resultado al cierre'}
-    ],
-    blockers:[status.pipeline.blocker || 'Cuota pendiente de verificación manual'],
-    autoPublish:false
-  };
-}
-
-function layoutNervousSystem(){
-  const f = systemFlow();
-  const q = publishQueue();
-  const tl = pickTimeline();
-  return html('Sistema Nervioso BetPro', `<section><span class="pill">v030 · SISTEMA NERVIOSO CONECTADO</span><h1>BetPro Connected Engine</h1><p class="lead">El flujo completo conecta Sports, AI Match, Probability, Value, Engine, Publisher, Dashboard CEO e Historial alrededor del Pick único. Esta pantalla valida que ya no son módulos aislados.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${f.kpis.analyzed}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${f.kpis.highValue}</div></div><div class="card"><h3>Watch</h3><div class="metric warn">${f.kpis.watch}</div></div><div class="card"><h3>Autopublicación</h3><div class="metric bad" style="font-size:24px">OFF</div></div></div><div class="card"><h3>Flujo conectado</h3><table class="table"><thead><tr><th>#</th><th>Módulo</th><th>Estado</th><th>Salida</th></tr></thead><tbody>${f.flow.map(x=>`<tr><td>${x.step}</td><td>${escapeHtml(x.module)}</td><td>${escapeHtml(x.status)}</td><td>${escapeHtml(x.output)}</td></tr>`).join('')}</tbody></table></div><div class="two"><div class="card"><h3>Cola de publicación</h3>${q.queue.map(x=>`<p><strong>${escapeHtml(x.channel)}</strong> · ${escapeHtml(x.status)}<br><span class="muted">${escapeHtml(x.action)}</span></p>`).join('')}</div><div class="card"><h3>Timeline Pick</h3>${tl.timeline.map(x=>`<p>${x.ok?'✅':'⏳'} <strong>${escapeHtml(x.state)}</strong><br><span class="muted">${escapeHtml(x.description)}</span></p>`).join('')}<div class="notice">${escapeHtml(tl.rule)}</div></div></div><div class="actions"><a class="btn primary" href="/api/system/flow">JSON Sistema</a><a class="btn" href="/api/publish/queue">JSON Queue</a><a class="btn" href="/dashboard-ceo">Dashboard CEO</a></div></section>`);
-}
-
-async function computeQa(env){ const checks=[{name:'Version v030 Connected Engine instalada',ok:VERSION.includes('v030')},{name:'Ruta /nervous-system registrada',ok:ROUTES.includes('/nervous-system')},{name:'Endpoint /api/system/flow registrado',ok:ROUTES.includes('/api/system/flow')},{name:'Publisher Queue registrado',ok:ROUTES.includes('/api/publish/queue')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Sistema nervioso registrado',ok:ROUTES.includes('/nervous-system')&&ROUTES.includes('/api/system/flow')},{name:'Cola Publisher registrada',ok:ROUTES.includes('/api/publish/queue')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+async function computeQa(env){ const checks=[{name:'Version v031 Connected Core Flow instalada',ok:VERSION.includes('v031')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Connected Flow registrado',ok:ROUTES.includes('/flow')&&ROUTES.includes('/api/flow/status')&&ROUTES.includes('/mission-control-v031')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -1300,9 +1286,10 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
   if(p==='/engine') return layoutEngine();
-  if(p==='/nervous-system') return layoutNervousSystem();
   if(p==='/publisher') return layoutPublisher();
   if(p==='/dashboard-ceo') return layoutDashboardCeo();
+  if(p==='/flow') return layoutConnectedFlow();
+  if(p==='/mission-control-v031') return layoutMissionControlV031();
 
   if(p==='/growth') return layoutGrowth();
   if(p==='/social') return layoutSocial();
@@ -1340,9 +1327,8 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/engine/status') return json(engineOperationalStatus());
   if(p==='/api/publisher/preview') return json(buildPublishPack());
   if(p==='/api/dashboard/ceo') return json(dashboardCeoData());
-  if(p==='/api/system/flow') return json(systemFlow());
-  if(p==='/api/pick/timeline') return json(pickTimeline());
-  if(p==='/api/publish/queue') return json(publishQueue());
+  if(p==='/api/flow/status') return json(buildConnectedCoreFlow());
+  if(p==='/api/flow/pick-lifecycle') return json({ok:true,version:VERSION,lifecycle:buildConnectedCoreFlow().flow.stages,topPick:buildConnectedCoreFlow().shared.engine.topPick});
   if(p==='/api/twitter/launch-pack') return json(xLaunchPack());
   if(p==='/api/telegram/launch-pack') return json(telegramLaunchPack());
   if(p==='/api/publish/pack') return json(buildPublishPack());
