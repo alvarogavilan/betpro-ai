@@ -1,6 +1,6 @@
 // BetPro AI v027 - Publisher Engine Alpha
 const BUILD_V027 = true;
-const VERSION = '2026-07-10-alpha-v027-publisher-engine';
+const VERSION = '2026-07-10-alpha-v027.1-publisher-engine-fix';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -588,7 +588,6 @@ function pickLifecycle(p){
     ]
   };
 }
-function impliedProbability(odd){ return Number((100 / Number(odd)).toFixed(2)); }
 function canonicalPick(p){
   const modelProbability = Math.max(1, Math.min(99, Math.round((Number(p.confidence)||75) * 0.67 + (Number(p.betProScore)||80) * 0.33)));
   const implied = impliedProbability(p.odd);
