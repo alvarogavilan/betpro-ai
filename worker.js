@@ -691,18 +691,60 @@ function layoutDecision(url){
   return html('Decision Engine', `<section><span class="pill">Decision Engine v013</span><h1>BetPro Decision Engine</h1><p class="lead">Unifica Probability + Value + Kelly + CLV + Risk para generar una decision interna revisable.</p><div class="grid"><div class="card"><h3>Global Score</h3><div class="metric ${d.scores.globalScore>=84?'ok':d.scores.globalScore>=68?'warn':'bad'}">${d.scores.globalScore}/100</div></div><div class="card"><h3>Rating</h3><div class="metric">${d.grade}</div></div><div class="card"><h3>Decision</h3><div class="metric ${d.decision==='BETPRO_CANDIDATE'?'ok':d.decision==='WATCHLIST'?'warn':'bad'}">${d.decision}</div></div><div class="card"><h3>Revision humana</h3><div class="metric warn">SI</div></div></div><div class="two"><div class="card"><h2>${escapeHtml(d.match)}</h2><p class="muted">${escapeHtml(d.market)} · ${escapeHtml(d.selection)} · cuota ${d.odd}</p><p><strong>Fair:</strong> ${d.fairOdd} · <strong>EV:</strong> ${d.evPct}% · <strong>Kelly 1/4:</strong> ${d.kellyQuarterPct}%</p><p>${escapeHtml(d.explanation)}</p><a class="btn primary" href="/api/decision/analyze">Ver JSON</a></div><div class="card"><h3>Scores</h3>${Object.entries(d.scores).map(([k,v])=>`<p><strong>${escapeHtml(k)}</strong>: ${v}</p>`).join('')}<div class="notice">Modo seguro: no publica, no recomienda apostar y requiere aprobacion humana.</div></div></div></section>`);
 }
 function statusClass(status){ return status === 'HIGH VALUE' ? 'ok' : status === 'VALUE' ? 'warn' : status === 'WATCH' ? 'warn' : 'bad'; }
-function shield(name, visual){
-  const initials = String(name||'FC').split(/\s+/).map(x=>x[0]).join('').slice(0,3).toUpperCase();
-  const gradients = {
-    'Real Madrid':'linear-gradient(135deg,#f8fafc,#facc15)',
-    'Barcelona':'linear-gradient(135deg,#1d4ed8,#be123c)',
-    'Betis':'linear-gradient(135deg,#16a34a,#f8fafc)',
-    'Sevilla':'linear-gradient(135deg,#dc2626,#f8fafc)',
-    'Arsenal':'linear-gradient(135deg,#dc2626,#f8fafc)',
-    'Chelsea':'linear-gradient(135deg,#1d4ed8,#60a5fa)',
+function teamInitials(name){
+  const aliases = {'Real Madrid':'RM','Barcelona':'FCB','Betis':'BET','Sevilla':'SFC','Arsenal':'ARS','Chelsea':'CHE','Liverpool':'LIV','Inter':'INT','Milan':'MIL'};
+  return aliases[name] || String(name||'FC').split(/\s+/).map(x=>x[0]).join('').slice(0,3).toUpperCase();
+}
+function clubBadge(name, mode){
+  const initials = teamInitials(name);
+  const big = mode !== 'mini';
+  const w = big ? 96 : 42;
+  const h = big ? 108 : 46;
+  const font = big ? 26 : 12;
+  const crown = big ? '<div style="position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:28px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))">♛</div>' : '';
+  const styles = {
+    'Real Madrid': {
+      bg:'radial-gradient(circle at 50% 35%,#ffffff 0,#f8fafc 48%,#dbeafe 100%)',
+      border:'#d6b44a',
+      color:'#123c7c',
+      accent:'#d6b44a',
+      crown
+    },
+    'Barcelona': {
+      bg:'linear-gradient(90deg,#004d98 0 33%,#a50044 33% 66%,#004d98 66% 100%)',
+      border:'#fbbf24',
+      color:'#fef3c7',
+      accent:'#fbbf24',
+      crown:''
+    },
+    'Betis': {
+      bg:'repeating-linear-gradient(90deg,#0f9f6e 0 12px,#ffffff 12px 24px)',
+      border:'#16a34a',
+      color:'#06351e',
+      accent:'#16a34a',
+      crown:''
+    },
+    'Sevilla': {
+      bg:'linear-gradient(135deg,#ffffff 0 45%,#dc2626 45% 100%)',
+      border:'#dc2626',
+      color:'#7f1d1d',
+      accent:'#dc2626',
+      crown:''
+    },
+    'Arsenal': {bg:'linear-gradient(135deg,#dc2626,#7f1d1d)',border:'#fbbf24',color:'#fff7ed',accent:'#fbbf24',crown:''},
+    'Chelsea': {bg:'linear-gradient(135deg,#1d4ed8,#60a5fa)',border:'#bfdbfe',color:'#eff6ff',accent:'#bfdbfe',crown:''},
+    'Liverpool': {bg:'linear-gradient(135deg,#dc2626,#991b1b)',border:'#34d399',color:'#fff',accent:'#34d399',crown:''},
+    'Inter': {bg:'linear-gradient(90deg,#1d4ed8 0 50%,#020617 50% 100%)',border:'#60a5fa',color:'#e0f2fe',accent:'#60a5fa',crown:''},
+    'Milan': {bg:'linear-gradient(90deg,#dc2626 0 50%,#020617 50% 100%)',border:'#ef4444',color:'#fff',accent:'#ef4444',crown:''}
   };
-  const bg = gradients[name] || 'linear-gradient(135deg,#0f172a,#334155)';
-  return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:92px"><div style="width:82px;height:82px;border-radius:26px;background:${bg};display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22)"><div style="width:64px;height:64px;border-radius:22px;background:rgba(7,11,20,.62);display:grid;place-items:center;text-align:center"><div style="font-size:23px;font-weight:950;letter-spacing:-1px">${escapeHtml(initials)}</div></div></div><div class="muted small" style="text-align:center;font-weight:800">${escapeHtml(name)}</div></div>`;
+  const st = styles[name] || {bg:'linear-gradient(135deg,#0f172a,#334155)',border:'#7dd3fc',color:'#e5f6ff',accent:'#7dd3fc',crown:''};
+  if(!big){
+    return `<span title="${escapeHtml(name)}" style="display:inline-grid;place-items:center;width:${w}px;height:${h}px;border-radius:14px 14px 18px 18px;background:${st.bg};border:2px solid ${st.border};box-shadow:0 10px 26px rgba(0,0,0,.28);color:${st.color};font-size:${font}px;font-weight:950;letter-spacing:.2px;vertical-align:middle;text-shadow:0 1px 5px rgba(0,0,0,.45)">${escapeHtml(initials)}</span>`;
+  }
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:118px"><div style="position:relative;width:${w}px;height:${h}px;border-radius:26px 26px 36px 36px;background:${st.bg};border:3px solid ${st.border};box-shadow:0 22px 60px rgba(0,0,0,.42),0 0 42px rgba(125,211,252,.10);display:grid;place-items:center;overflow:visible">${st.crown}<div style="position:absolute;inset:10px;border-radius:18px 18px 26px 26px;border:2px solid rgba(255,255,255,.36)"></div><div style="z-index:1;text-align:center;color:${st.color};font-size:${font}px;font-weight:950;letter-spacing:-.7px;text-shadow:0 2px 10px rgba(0,0,0,.55)">${escapeHtml(initials)}</div><div style="position:absolute;bottom:13px;left:22px;right:22px;height:4px;border-radius:999px;background:${st.accent};box-shadow:0 0 12px ${st.accent}"></div></div><div class="muted small" style="text-align:center;font-weight:900;max-width:118px;line-height:1.15">${escapeHtml(name)}</div></div>`;
+}
+function shield(name, visual){
+  return clubBadge(name, 'large');
 }
 function scoreRing(score){
   const s = clamp(score,0,100);
@@ -714,7 +756,7 @@ function valueBadge(status){
 }
 function compactPickCard(p){
   const meta = statusMeta(p.status);
-  return `<div class="card" style="padding:16px;border-color:${meta.border};background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022))"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div class="muted small">#${p.rank} · ${escapeHtml(p.competition||'Football')}</div><h3 style="margin:5px 0 4px">${escapeHtml(p.homeLogo)} ${escapeHtml(p.match)} ${escapeHtml(p.awayLogo)}</h3><p class="muted" style="margin:0">${escapeHtml(p.market)} · ${escapeHtml(p.selection)}</p></div>${valueBadge(p.status)}</div><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0"><div><span class="muted small">Score</span><div style="font-size:24px;font-weight:950" class="${p.betProScore>=90?'ok':'warn'}">${p.betProScore}</div></div><div><span class="muted small">Cuota</span><div style="font-size:24px;font-weight:950">${p.odd}</div></div><div><span class="muted small">Stake</span><div style="font-size:24px;font-weight:950">${p.stake}/5</div></div><div><span class="muted small">Conf.</span><div style="font-size:24px;font-weight:950">${p.confidence}%</div></div></div></div>`;
+  return `<div class="card" style="padding:16px;border-color:${meta.border};background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022))"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div class="muted small">#${p.rank} · ${escapeHtml(p.competition||'Football')}</div><h3 style="margin:5px 0 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">${clubBadge(p.home,'mini')} <span>${escapeHtml(p.match)}</span> ${clubBadge(p.away,'mini')}</h3><p class="muted" style="margin:0">${escapeHtml(p.market)} · ${escapeHtml(p.selection)}</p></div>${valueBadge(p.status)}</div><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0"><div><span class="muted small">Score</span><div style="font-size:24px;font-weight:950" class="${p.betProScore>=90?'ok':'warn'}">${p.betProScore}</div></div><div><span class="muted small">Cuota</span><div style="font-size:24px;font-weight:950">${p.odd}</div></div><div><span class="muted small">Stake</span><div style="font-size:24px;font-weight:950">${p.stake}/5</div></div><div><span class="muted small">Conf.</span><div style="font-size:24px;font-weight:950">${p.confidence}%</div></div></div></div>`;
 }
 function layoutPicks(){
   const feed = todayPicks();
@@ -724,10 +766,10 @@ function layoutPicks(){
   const tw = socialDrafts();
   const status = statusMeta(top?.status || 'WATCH');
   const watch = picks.filter(p=>p.status==='WATCH');
-  return html('BetPro AI Alpha — Picks', `<section><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px"><span class="pill">BETPRO AI ALPHA</span><span class="pill">Sports Intelligence · Mobile First</span></div><h1 style="font-size:clamp(34px,6vw,66px);line-height:.95;margin:0 0 12px;font-weight:950">Centro de mando<br>de oportunidades</h1><p class="lead">El motor filtra ruido, prioriza valor y prepara el contenido para X y Telegram. Bet365 es casa de referencia; una cuota solo será “verificada” tras revisión manual.</p>
+  return html('BetPro AI Alpha — Picks', `<section><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px"><span class="pill">BETPRO AI ALPHA · ESCUDOS FIX</span><span class="pill">Sports Intelligence · Mobile First</span></div><h1 style="font-size:clamp(34px,6vw,66px);line-height:.95;margin:0 0 12px;font-weight:950">Centro de mando<br>de oportunidades</h1><p class="lead">El motor filtra ruido, prioriza valor y prepara el contenido para X y Telegram. Bet365 es casa de referencia; una cuota solo será “verificada” tras revisión manual.</p>
   ${top ? `<div class="card" style="padding:0;overflow:hidden;border-color:${status.border};box-shadow:0 35px 120px rgba(52,211,153,.13);margin-top:24px"><div style="padding:18px 20px;background:linear-gradient(135deg,rgba(52,211,153,.23),rgba(125,211,252,.08),rgba(167,139,250,.10));display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">⭐ TOP PICK DEL DÍA</span>${valueBadge(top.status)}</div><span class="mono small muted">${escapeHtml(top.id)}</span></div><div style="padding:24px"><div style="display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center"><div><div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px;flex-wrap:wrap">${shield(top.home, top.homeLogo)}<div style="font-size:28px;font-weight:950;color:#7dd3fc">VS</div>${shield(top.away, top.awayLogo)}</div><h2 style="font-size:clamp(28px,6vw,52px);line-height:1;margin:8px 0;text-align:center">${escapeHtml(top.match)}</h2><p class="muted" style="text-align:center;margin:0 0 18px">${escapeHtml(top.competition)} · ${escapeHtml(top.type)} · ${escapeHtml(top.bookmaker)}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px"><div class="card" style="padding:16px;text-align:center"><span class="muted small">Mercado</span><div style="font-size:23px;font-weight:950;margin-top:4px">${escapeHtml(top.market)}</div><p class="muted small" style="margin:6px 0 0">${escapeHtml(top.selection)}</p></div><div class="card" style="padding:16px;text-align:center"><span class="muted small">Cuota trabajo</span><div style="font-size:36px;font-weight:950;margin-top:4px">${top.odd}</div><p class="muted small" style="margin:6px 0 0">🏦 ${escapeHtml(top.bookmaker)}</p></div><div class="card" style="padding:16px;text-align:center"><span class="muted small">Stake</span><div style="font-size:36px;font-weight:950;margin-top:4px">${top.stake}/5</div><p class="muted small" style="margin:6px 0 0">Riesgo ${escapeHtml(top.risk)}</p></div></div></div><div class="card" style="text-align:center;background:radial-gradient(circle at top,rgba(52,211,153,.12),rgba(255,255,255,.03));border-color:rgba(52,211,153,.35)">${scoreRing(top.betProScore)}<h3 style="font-size:28px;margin:18px 0 6px">Confianza ${top.confidence}%</h3><p class="ok" style="font-weight:950;margin:0;font-size:18px">${escapeHtml(top.confidenceLabel)}</p><div class="score" style="margin-top:16px"><span style="width:${top.confidence}%"></span></div></div></div><h3 style="margin-top:24px">Motivos del radar</h3><div class="grid">${top.reasons.map(r=>`<div class="card" style="padding:15px"><span class="ok" style="font-weight:950">✔</span> ${escapeHtml(r)}</div>`).join('')}</div><div class="notice"><strong>Control de publicación:</strong> ${escapeHtml(top.publishBlocker)}</div></div></div>`:''}
   <div class="grid" style="margin-top:18px"><div class="card"><span class="pill">📊 MARKET PULSE</span><h3>Analizados hoy</h3><div class="metric">${feed.analyzed}</div></div><div class="card" style="border-color:#34d399"><h3>🟢 High Value</h3><div class="metric ok">${mp.highValue}</div></div><div class="card" style="border-color:#fbbf24"><h3>🟡 Value</h3><div class="metric warn">${mp.value}</div></div><div class="card"><h3>🔴 Descartados</h3><div class="metric">${mp.noBet}</div></div></div>
-  <div class="two"><div class="card"><h3>🔥 Ranking BetPro AI</h3><div style="display:grid;gap:12px">${picks.map(compactPickCard).join('')}</div></div><div><div class="card"><h3>👀 Watchlist</h3>${watch.length ? watch.map(p=>`<div style="padding:13px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(p.homeLogo)} ${escapeHtml(p.match)} ${escapeHtml(p.awayLogo)}</strong><br><span class="muted small">${escapeHtml(p.market)} · ${p.odd} · Score ${p.betProScore}/100</span></div>`).join('') : '<p class="muted">Sin partidos en vigilancia.</p>'}</div><div class="card"><h3>📈 Rendimiento preview</h3><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px"><div><span class="muted small">ROI 30d</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.roi30}</div></div><div><span class="muted small">Yield</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.yield30}</div></div><div><span class="muted small">Acierto</span><div style="font-size:24px;font-weight:950">${feed.performance.hitRate}</div></div></div><p class="muted small">Preparado para histórico real y ROI auditado.</p></div></div></div>
+  <div class="two"><div class="card"><h3>🔥 Ranking BetPro AI</h3><div style="display:grid;gap:12px">${picks.map(compactPickCard).join('')}</div></div><div><div class="card"><h3>👀 Watchlist</h3>${watch.length ? watch.map(p=>`<div style="padding:13px 0;border-bottom:1px solid var(--line)"><strong style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${clubBadge(p.home,'mini')} <span>${escapeHtml(p.match)}</span> ${clubBadge(p.away,'mini')}</strong><br><span class="muted small">${escapeHtml(p.market)} · ${p.odd} · Score ${p.betProScore}/100</span></div>`).join('') : '<p class="muted">Sin partidos en vigilancia.</p>'}</div><div class="card"><h3>📈 Rendimiento preview</h3><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px"><div><span class="muted small">ROI 30d</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.roi30}</div></div><div><span class="muted small">Yield</span><div style="font-size:24px;font-weight:950" class="ok">${feed.performance.yield30}</div></div><div><span class="muted small">Acierto</span><div style="font-size:24px;font-weight:950">${feed.performance.hitRate}</div></div></div><p class="muted small">Preparado para histórico real y ROI auditado.</p></div></div></div>
   <div class="two"><div class="card"><h3>🐦 X listo para publicar</h3><pre class="mono" style="white-space:pre-wrap;font-size:13px">${escapeHtml(tw.twitter.short)}</pre></div><div class="card" style="border-color:#34d399"><h3>💎 Telegram Premium</h3><pre class="mono" style="white-space:pre-wrap;font-size:13px">${escapeHtml(tw.telegram.premium)}</pre></div></div></section>`);
 }
 function layoutTwitter(){
