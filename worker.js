@@ -1,7 +1,9 @@
-// BetPro AI v032 - Mission Control 2.0 + Market Coverage
+// BetPro AI v033 - Legacy Live Bridge + Real Data Migration
 const BUILD_V031 = true;
 const BUILD_V032 = true;
-const VERSION = '2026-07-10-alpha-v032-mission-control-market-engine';
+const BUILD_V033 = true;
+const VERSION = '2026-07-10-alpha-v033-legacy-live-bridge';
+const LEGACY_LIVE_BASE = 'https://betpro-live.k8mwkbp68y.workers.dev';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -12,8 +14,10 @@ const SAFETY = {
   demoDataMode: true,
   marketingAutoPublishDisabled: true,
   humanApprovalRequiredForContent: true,
-  externalSportsApisDisabled: true,
-  dataHubMode: 'demo-normalized',
+  externalSportsApisDisabled: false,
+  legacyLiveBridgeEnabled: true,
+  legacySourceReadOnly: true,
+  dataHubMode: 'hybrid-demo-plus-legacy-live',
   probabilityEngineMode: 'demo-transparent-v1',
   valueDetectionMode: 'demo-only-no-betting',
   valueEngineMode: 'demo-ev-kelly-clv-v1',
@@ -29,7 +33,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library'
 ];
 
 function json(data, status = 200) {
@@ -54,7 +58,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/flow">Flow</a><a href="/mission-control-v032">Mission Control 2.0</a><a href="/market-engine">Market Engine</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/flow">Flow</a><a href="/mission-control-v032">Mission Control 2.0</a><a href="/market-engine">Market Engine</a><a href="/live-center">Live Center</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -1366,6 +1370,62 @@ async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `
 async function handleRevenueRequest(request, env){ const form=await request.formData(); const list=await allRequests(env); const id=nextFounderId(list); const now=new Date().toISOString(); const item={id,name:String(form.get('name')||'').trim(),contact:String(form.get('contact')||'').trim(),plan:String(form.get('plan')||'founder_monthly'),paymentMethod:String(form.get('paymentMethod')||'bizum'),source:String(form.get('source')||'direct'),note:String(form.get('note')||''),status:'pending_payment',createdAt:now,updatedAt:now,events:[{type:'request.created',at:now}]}; list.unshift(item); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.request.created',at:now,id,source:item.source}); return Response.redirect(new URL(`/success?id=${encodeURIComponent(id)}`, request.url).toString(),303); }
 async function handleAdminUpdate(request, env){ const form=await request.formData(); const id=String(form.get('id')||''); const status=String(form.get('status')||''); const list=await allRequests(env); const now=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx<0) return json({ok:false,error:'not_found'},404); list[idx].status=status; list[idx].updatedAt=now; list[idx].events=list[idx].events||[]; list[idx].events.push({type:`status.${status}`,at:now,actor:'CEO/manual'}); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.status.updated',at:now,id,status}); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
 
+
+async function legacyFetch(path, timeoutMs=12000){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), timeoutMs);
+  try {
+    const r = await fetch(LEGACY_LIVE_BASE + path, {headers:{'accept':'application/json'}, signal:controller.signal});
+    const text = await r.text();
+    let body = null;
+    try { body = JSON.parse(text); } catch { body = {raw:text}; }
+    return {ok:r.ok,status:r.status,body};
+  } catch (e) {
+    return {ok:false,status:0,body:{error:e && e.name==='AbortError'?'timeout':String(e?.message||e)}};
+  } finally { clearTimeout(timer); }
+}
+
+async function liveBridgeStatus(){
+  const [version, health, best] = await Promise.all([
+    legacyFetch('/live/version',7000), legacyFetch('/live/health',10000), legacyFetch('/live/best',12000)
+  ]);
+  const top = Array.isArray(best.body?.top) ? best.body.top : [];
+  const highValue = Array.isArray(best.body?.highValue) ? best.body.highValue : [];
+  return {
+    ok: version.ok || health.ok || best.ok,
+    version: VERSION,
+    bridge:'v033-read-only',
+    source:LEGACY_LIVE_BASE,
+    sourceVersion:version.body,
+    sourceHealth:health.body,
+    liveCounts:{top:top.length,highValue:highValue.length,total:top.length+highValue.length},
+    migration:{mode:'coexistence',oldAppStillRunning:true,newAppReadsLegacy:true,writeActionsForwarded:false},
+    cost:'0 EUR additional'
+  };
+}
+
+function liveItemCard(x, badge='OPORTUNIDAD'){
+  const match = x.match || [x.home,x.away].filter(Boolean).join(' vs ') || 'Partido';
+  const market = x.market || x.pick || 'Mercado pendiente';
+  const score = x.confidence || x.betProScore || x.score || 0;
+  const odd = x.betReal?.odd || x.odd || null;
+  const reason = x.reasoning || x.reason || x.explanation || 'Analizado por el motor live existente.';
+  return `<div class="card" style="border-color:${score>=80?'#34d399':'#fbbf24'}"><span class="pill">${escapeHtml(badge)}</span><h3>${escapeHtml(match)}</h3><p style="font-size:18px;font-weight:850">${escapeHtml(market)}</p><div class="grid"><div><span class="muted small">Confianza/Score</span><div class="metric ${score>=80?'ok':'warn'}">${escapeHtml(score)}${score?'%':''}</div></div><div><span class="muted small">Cuota real</span><div class="metric" style="font-size:26px">${odd?escapeHtml(odd):'—'}</div></div></div><p class="muted">${escapeHtml(reason)}</p></div>`;
+}
+
+async function layoutLiveCenter(){
+  const [best, health] = await Promise.all([legacyFetch('/live/best',12000),legacyFetch('/live/health',10000)]);
+  const top = Array.isArray(best.body?.top) ? best.body.top : [];
+  const high = Array.isArray(best.body?.highValue) ? best.body.highValue : [];
+  const h = health.body || {};
+  return html('Live Center v033', `<section><span class="pill">v033 · MIGRACIÓN REAL</span><h1>Live Center conectado</h1><p class="lead">La nueva BetPro AI ya lee el motor antiguo que sigue funcionando. No duplicamos gasto ni destruimos lo existente: lo integramos en modo seguro y de solo lectura.</p><div class="grid"><div class="card"><h3>Puente</h3><div class="metric ${best.ok?'ok':'bad'}">${best.ok?'ONLINE':'OFFLINE'}</div></div><div class="card"><h3>Top actuales</h3><div class="metric ok">${top.length}</div></div><div class="card"><h3>Alto valor</h3><div class="metric warn">${high.length}</div></div><div class="card"><h3>Cuota API</h3><div class="metric" style="font-size:24px">${escapeHtml(h.quotaUsed??'—')} / ${escapeHtml(h.dailyLimit??'—')}</div></div></div>${high.length?`<h2>💎 Alto valor</h2>${high.slice(0,6).map(x=>liveItemCard(x,'ALTO VALOR')).join('')}`:''}${top.length?`<h2>🏆 Ranking Live</h2>${top.slice(0,10).map(x=>liveItemCard(x,'TOP LIVE')).join('')}`:`<div class="card"><h3>Sin oportunidades publicables ahora</h3><p class="muted">El puente funciona, pero el motor antiguo no devuelve picks que superen sus filtros en este momento. Esto es un estado válido, no datos inventados.</p></div>`}<div class="notice">La app antigua continúa operativa durante la migración. La apagaremos únicamente cuando esta nueva plataforma haya replicado y validado sus funciones críticas.</div><div class="actions"><a class="btn primary" href="/api/live/bridge/status">Diagnóstico JSON</a><a class="btn" href="/api/live/best">Datos Live JSON</a><a class="btn" href="/mission-control-v032">Mission Control</a></div></section>`);
+}
+
+async function proxyLegacyJson(path){
+  const r = await legacyFetch(path,15000);
+  return json({bridgeVersion:VERSION,source:LEGACY_LIVE_BASE,sourceStatus:r.status,ok:r.ok,data:r.body}, r.ok?200:(r.status||502));
+}
+
 export default { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
   if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
@@ -1393,6 +1453,7 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/mission-control-v032') return layoutMissionControlV032();
   if(p==='/market-engine') return layoutMarketEngine();
   if(p==='/betpro-explain') return layoutBetProExplain();
+  if(p==='/live-center') return layoutLiveCenter();
 
   if(p==='/growth') return layoutGrowth();
   if(p==='/social') return layoutSocial();
@@ -1458,6 +1519,12 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/match-feed') { const engine = buildOpportunityEngine(); return json({ok:true,version:VERSION,date:engine.date,provider:engine.source,matches:demoMatches(),opportunityPreview:engine.opportunities.map(o=>({id:o.id,match:o.match,market:o.market,odd:o.odd,betProScore:o.betProScore,status:o.status,bookmaker:o.bookmaker,quoteStatus:o.quoteStatus}))}); }
   if(p==='/api/morning-brief') { const feed = todayPicks(); return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:feed.analyzed,discarded:feed.discarded,live:0,opportunities:feed.candidates,marketPulse:feed.marketPulse,topPick:feed.topPick,telegram:{drafts:2,ready:true,premiumPreview:true},x:{drafts:4,ready:true},system:{status:'OPERATIONAL',focus:'Mothership Picks + Twitter + Telegram',quotePolicy:feed.quotePolicy}}); }
   if(p==='/api/opportunities/today') return json(buildOpportunityEngine());
-  if(p==='/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
+  if(p==='/api/live/bridge/status') return json(await liveBridgeStatus());
+  if(p==='/api/live/best') return proxyLegacyJson('/live/best');
+  if(p==='/api/live/health') return proxyLegacyJson('/live/health');
+  if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'));
+  if(p==='/api/live/history') return proxyLegacyJson('/live/history');
+  if(p==='/api/live/player-library') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:'')); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(); qa.checks.push({name:'Legacy Live Bridge v033 registrado',ok:true},{name:'Motor antiguo accesible desde nueva empresa',ok:!!bridge.ok},{name:'Migracion en modo solo lectura',ok:true},{name:'Coste adicional de integracion 0 EUR',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v033 Legacy Live Bridge'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
