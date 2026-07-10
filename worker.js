@@ -1,6 +1,6 @@
-// BetPro AI v027 - Publisher Engine Alpha
-const BUILD_V027 = true;
-const VERSION = '2026-07-10-alpha-v027.1-publisher-engine-fix';
+// BetPro AI v028 - Operational Engine Publisher Dashboard
+const BUILD_V028 = true;
+const VERSION = '2026-07-10-alpha-v028-operational-engine';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -28,7 +28,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -1069,13 +1069,137 @@ function layoutMissionControl(){
   return html('CEO Dashboard', `<section><span class="pill">CEO COMMAND CENTER · ALPHA</span><h1>Buenos días, Álvaro.</h1><p class="lead">Centro de mando para revisar el radar, aprobar publicaciones y preparar el canal gratuito antes del lanzamiento público.</p><div class="grid"><div class="card"><h3>Partidos analizados</h3><div class="metric">${feed.analyzed}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${feed.marketPulse.highValue}</div></div><div class="card"><h3>Contenido X</h3><div class="metric ok">${feed.content.xReady}</div><p class="muted small">borradores listos</p></div><div class="card"><h3>Telegram</h3><div class="metric warn">${feed.content.telegramReady}</div><p class="muted small">piezas para revisar</p></div></div><div class="two"><div class="card" style="border-color:#34d399"><h3>⭐ Top Pick pendiente</h3><p><strong>${escapeHtml(top.match)}</strong></p><p class="muted">${escapeHtml(top.market)} · ${escapeHtml(top.selection)} · ${top.odd} ${escapeHtml(top.bookmaker)}</p><div class="metric ok">${top.betProScore}/100</div><p>${escapeHtml(top.publishBlocker)}</p><div class="actions"><a class="btn primary" href="/picks">Abrir Picks</a><a class="btn" href="/twitter">Revisar X</a><a class="btn" href="/telegram">Revisar Telegram</a></div></div><div class="card"><h3>Orden editorial</h3><ol><li>Verificar cuota en bet365.</li><li>Aprobar o bloquear Top Pick.</li><li>Publicar pieza educativa en X.</li><li>Enviar radar al canal gratuito.</li><li>Guardar resultado en historial cuando termine.</li></ol></div></div><div class="card"><h3>Tweet recomendado</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(social.twitter.short)}</pre></div></section>`);
 }
 
+
+function engineOperationalStatus(){
+  const feed = todayPicks();
+  const pack = buildPublishPack();
+  const top = pack.topPick;
+  const blocked = pack.launchStatus !== 'READY_FOR_CEO_REVIEW';
+  const now = new Date().toISOString();
+  return {
+    ok:true,
+    version:VERSION,
+    mode:'engine-operational-alpha',
+    updatedAt:now,
+    system:{status:'OPERATIONAL', dataMode:SAFETY.demoDataMode?'DEMO_NORMALIZED':'REAL_DATA', publishing:SAFETY.publishingDisabled?'MANUAL_REVIEW_ONLY':'LIVE'},
+    pipeline:{
+      analyzed:feed.analyzed,
+      discarded:feed.discarded,
+      highValue:feed.marketPulse.highValue,
+      value:feed.marketPulse.value,
+      watch:feed.marketPulse.watch,
+      candidates:feed.candidates,
+      topPickId:top.id,
+      launchStatus:pack.launchStatus,
+      blocker:blocked ? pack.blocker : null
+    },
+    editorial:{
+      pendingReview: feed.picks.length,
+      readyForX: blocked ? 0 : 1,
+      readyForTelegramFree: blocked ? 0 : 1,
+      readyForPremium: 1,
+      rule:'No se publica como oficial sin cuota verificada y aprobación humana.'
+    },
+    nextActions:[
+      'Verificar cuota en bet365',
+      'Aprobar texto X',
+      'Aprobar Telegram gratuito',
+      'Guardar pick en historial',
+      'Preparar primer post público solo si la cuota queda verificada'
+    ]
+  };
+}
+
+function xLaunchPack(){
+  const pack = buildPublishPack();
+  const p = pack.topPick;
+  return {
+    ok:true,
+    version:VERSION,
+    channel:'x',
+    autopublish:false,
+    status:pack.launchStatus,
+    accountMission:'Construir autoridad y llevar usuarios al Telegram gratuito.',
+    pinnedTweet:`No damos más picks.\n\nAnalizamos el mercado para filtrar ruido, explicar decisiones y publicar solo cuando el modelo encuentra valor.\n\nMenos apuestas. Más criterio.\n\nBienvenido a BetPro AI.`,
+    launchSequence:[
+      {slot:'Día 1 · Presentación', copy:'BetPro AI nace con una idea simple: no publicar más, publicar mejor. El objetivo es ayudarte a decidir con menos ruido y más criterio.'},
+      {slot:'Día 1 · Radar', copy:pack.x.single},
+      {slot:'Día 1 · Transparencia', copy:'Cada pick tendrá trazabilidad: cuota, casa de referencia, score, stake, estado y resultado. Si falla, se verá. Si acierta, también.'},
+      {slot:'Día 2 · Método', copy:'Un día sin pick también puede ser un buen día. Si el modelo no encuentra valor suficiente, BetPro AI no fuerza publicaciones.'}
+    ],
+    thread:pack.x.thread,
+    checklist:pack.ceo.checklist
+  };
+}
+
+function telegramLaunchPack(){
+  const pack = buildPublishPack();
+  return {
+    ok:true,
+    version:VERSION,
+    channel:'telegram',
+    autopublish:false,
+    freeChannelObjective:'Demostrar criterio y llevar al usuario a confiar antes de vender Premium.',
+    premiumObjective:'Ahorrar tiempo con fichas técnicas completas, seguimiento y alertas.',
+    freeMessage:pack.telegram.free,
+    premiumMessage:pack.telegram.premium,
+    launchRules:[
+      'El canal gratuito no mostrará todo el análisis.',
+      'El Premium incluirá ficha completa, edge, stake, motivos y seguimiento.',
+      'Nunca se publicará cuota como verificada si no se ha revisado manualmente.',
+      'Cada pick queda preparado para historial y resultado final.'
+    ]
+  };
+}
+
+function dashboardCeoData(){
+  const feed = todayPicks();
+  const status = engineOperationalStatus();
+  const pack = buildPublishPack();
+  return {
+    ok:true,
+    version:VERSION,
+    name:'Dashboard CEO Alpha',
+    updatedAt:new Date().toISOString(),
+    kpis:{
+      analyzedToday:feed.analyzed,
+      highValue:feed.marketPulse.highValue,
+      value:feed.marketPulse.value,
+      watch:feed.marketPulse.watch,
+      discarded:feed.marketPulse.noBet,
+      xDrafts:pack.x.thread.length + 1,
+      telegramDrafts:2,
+      premiumDrafts:1,
+      publishableNow:pack.launchStatus === 'READY_FOR_CEO_REVIEW' ? 1 : 0
+    },
+    system:status.system,
+    editorial:status.editorial,
+    topPick:pack.topPick,
+    actions:status.nextActions,
+    risk:{
+      main:'Cuotas pendientes de verificación manual.',
+      launchDecision:pack.launchStatus === 'READY_FOR_CEO_REVIEW' ? 'Puede pasar a revisión final.' : 'No publicar todavía como pick oficial.'
+    }
+  };
+}
+
+function layoutPublisher(){
+  const pack = buildPublishPack();
+  return html('BetPro Publisher', `<section><span class="pill">PUBLISHER ALPHA · X + TELEGRAM</span><h1>BetPro Publisher</h1><p class="lead">Una sola ficha Pick genera el contenido para web, X, Telegram gratuito y Premium. Autopublicación desactivada: todo queda en revisión CEO.</p><div class="grid"><div class="card"><h3>Estado</h3><div class="metric ${pack.launchStatus==='READY_FOR_CEO_REVIEW'?'ok':'warn'}" style="font-size:25px">${escapeHtml(pack.launchStatus)}</div></div><div class="card"><h3>Top Pick</h3><div class="metric" style="font-size:25px">${escapeHtml(pack.topPick.fixture.label)}</div></div><div class="card"><h3>X drafts</h3><div class="metric ok">${pack.x.thread.length+1}</div></div><div class="card"><h3>Telegram</h3><div class="metric ok">2</div></div></div><div class="two"><div class="card"><h3>Tweet principal</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(pack.x.single)}</pre></div><div class="card"><h3>Telegram Premium</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(pack.telegram.premium)}</pre></div></div><div class="card"><h3>Checklist CEO</h3>${pack.ceo.checklist.map(x=>`<p>✅ ${escapeHtml(x)}</p>`).join('')}<div class="notice">Siguiente acción: ${escapeHtml(pack.ceo.nextAction)}</div><div class="actions"><a class="btn primary" href="/api/publisher/preview">Ver JSON Publisher</a><a class="btn" href="/api/twitter/launch-pack">Launch Pack X</a><a class="btn" href="/api/telegram/launch-pack">Launch Pack Telegram</a></div></div></section>`);
+}
+
+function layoutDashboardCeo(){
+  const d = dashboardCeoData();
+  return html('Dashboard CEO Alpha', `<section><span class="pill">CEO DASHBOARD · ALPHA</span><h1>Centro de mando BetPro AI</h1><p class="lead">Estado operativo del motor, publicación y siguiente acción. Este panel será la nave nodriza de la empresa.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${d.kpis.analyzedToday}</div></div><div class="card"><h3>High Value</h3><div class="metric ok">${d.kpis.highValue}</div></div><div class="card"><h3>Watch</h3><div class="metric warn">${d.kpis.watch}</div></div><div class="card"><h3>Publicable ahora</h3><div class="metric ${d.kpis.publishableNow?'ok':'warn'}">${d.kpis.publishableNow}</div></div></div><div class="two"><div class="card"><h3>Top Pick</h3><p><strong>${escapeHtml(d.topPick.fixture.label)}</strong></p><p class="muted">${escapeHtml(d.topPick.market.name)} · ${escapeHtml(d.topPick.market.selection)} · cuota ${d.topPick.odds.price}</p><p><strong>Score:</strong> ${d.topPick.intelligence.betProScore}/100 · <strong>Edge:</strong> ${d.topPick.intelligence.edgePct>0?'+':''}${d.topPick.intelligence.edgePct}%</p><div class="notice">${escapeHtml(d.risk.launchDecision)}</div></div><div class="card"><h3>Acciones</h3>${d.actions.map(a=>`<p>• ${escapeHtml(a)}</p>`).join('')}<div class="actions"><a class="btn primary" href="/publisher">Abrir Publisher</a><a class="btn" href="/api/dashboard/ceo">Ver JSON CEO</a></div></div></div></section>`);
+}
+
 function layoutTelegramHQ(){
   const orders = dailySocialOrders().orders.filter(o=>String(o.platform).includes('telegram') || o.status==='internal_review_only');
   return html('Telegram HQ', `<section><span class="pill">Telegram HQ v016</span><h1>Telegram HQ</h1><p class="lead">Centro de operaciones para canal gratuito y canal privado. Coste 0€.</p>${orders.map(o=>`<div class="card"><h3>${escapeHtml(o.orderId)} · ${escapeHtml(o.platform)}</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(o.copyBlock)}</pre></div>`).join('')}</section>`);
 }
 
-async function computeQa(env){ const checks=[{name:'Version v026 Intelligence Engine instalada',ok:VERSION.includes('v026')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
-{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
+async function computeQa(env){ const checks=[{name:'Version v028 Operational Engine instalada',ok:VERSION.includes('v028')},{name:'KV opcional no requerida',ok:true},{name:'Pagos automaticos desactivados',ok:SAFETY.autoPaymentsDisabled},{name:'Solo Bizum + PayPal activos',ok:SAFETY.activePaymentMethods.length===2 && SAFETY.activePaymentMethods.includes('bizum') && SAFETY.activePaymentMethods.includes('paypal')},{name:'AI Match Engine registrado',ok:ROUTES.includes('/match')&&ROUTES.includes('/api/match/analyze')},{name:'Marketing OS registrado',ok:ROUTES.includes('/marketing')&&ROUTES.includes('/api/marketing/content-pack')},
+{name:'Data Hub registrado',ok:ROUTES.includes('/data')&&ROUTES.includes('/api/data/status')&&ROUTES.includes('/api/data/matches')},{name:'Probability Engine registrado',ok:ROUTES.includes('/probabilities')&&ROUTES.includes('/api/probability/analyze')&&ROUTES.includes('/api/probability/portfolio')},{name:'Value Engine registrado',ok:ROUTES.includes('/value')&&ROUTES.includes('/api/value/analyze')&&ROUTES.includes('/api/value/watchlist')},{name:'Growth/Social/Content/State registrado',ok:ROUTES.includes('/growth')&&ROUTES.includes('/social')&&ROUTES.includes('/content')&&ROUTES.includes('/mission-control')&&ROUTES.includes('/state')&&ROUTES.includes('/tasks')},{name:'Core Engine v018 registrado',ok:ROUTES.includes('/core')&&ROUTES.includes('/api/core/run')&&ROUTES.includes('/api/betpro/report')&&ROUTES.includes('/api/history/today')},{name:'Marketing autopublicacion desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Publisher registrado',ok:ROUTES.includes('/publisher')&&ROUTES.includes('/api/publisher/preview')},{name:'Dashboard CEO registrado',ok:ROUTES.includes('/dashboard-ceo')&&ROUTES.includes('/api/dashboard/ceo')},{name:'Datos reales desactivados',ok:SAFETY.demoDataMode},{name:'Produccion aislada',ok:SAFETY.productionIsolated}]; const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100); return {score,checks,ready:score===100};}
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
@@ -1102,6 +1226,8 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
   if(p==='/engine') return layoutEngine();
+  if(p==='/publisher') return layoutPublisher();
+  if(p==='/dashboard-ceo') return layoutDashboardCeo();
 
   if(p==='/growth') return layoutGrowth();
   if(p==='/social') return layoutSocial();
@@ -1136,6 +1262,11 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/twitter/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().twitter,autopublish:false,humanApprovalRequired:true});
   if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram,autopublish:false,humanApprovalRequired:true});
   if(p==='/api/engine/pick-object') return json(enginePickObject());
+  if(p==='/api/engine/status') return json(engineOperationalStatus());
+  if(p==='/api/publisher/preview') return json(buildPublishPack());
+  if(p==='/api/dashboard/ceo') return json(dashboardCeoData());
+  if(p==='/api/twitter/launch-pack') return json(xLaunchPack());
+  if(p==='/api/telegram/launch-pack') return json(telegramLaunchPack());
   if(p==='/api/publish/pack') return json(buildPublishPack());
   if(p==='/api/launch/checklist') return json(launchChecklist());
   if(p==='/api/core/run') return json(await coreRunWithHistory(Object.fromEntries(url.searchParams.entries()), env));
