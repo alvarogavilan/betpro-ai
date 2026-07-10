@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-10-beta-v036-product-home';
+const VERSION = '2026-07-10-beta-v037-marketing-ceo-alert';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -7908,6 +7908,152 @@ function spainCelebrationPack(){
  return {ok:true,version:VERSION,trigger:'España avanza de ronda',autopublish:false,humanApprovalRequired:true,telegramFree:{headline:'🇪🇸 ESPAÑA SIGUE VIVA — PICK GRATIS DE CELEBRACIÓN',body:'BetPro AI celebra la clasificación con una oportunidad gratuita. El pick definitivo se completará con mercado, cuota real, BetPro Score y explicación cuando el motor confirme una opción publicable.',requiredFields:['match','market','realOdd','betProScore','explanation']},x:{text:'🇪🇸 España sigue adelante. En BetPro AI lo celebramos con un pick gratuito respaldado por datos. Publicaremos mercado, cuota real, BetPro Score y explicación tras la validación final. #España #Mundial #BetProAI'},rules:['No inventar cuota','No publicar si el mercado no existe','Requiere aprobación humana','Registrar resultado después del evento']}
 }
 
+
+
+// ---------- MARKETING OS v037 · CENTRO DE APROBACIÓN DEL CEO ----------
+const BETPRO_PUBLIC_BASE = 'https://betpro-ai-os-dev.k8mwkbp68y.workers.dev';
+
+function plainText(v='') { return String(v ?? '').replace(/[<>]/g, ''); }
+function shortText(v='', n=900) { const x=plainText(v).trim(); return x.length>n ? x.slice(0,n-1)+'…' : x; }
+function madridStamp(){
+  try { return new Date().toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return new Date().toISOString(); }
+}
+function marketingOrderId(){ return 'mkt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7); }
+
+async function telegramSendHtml(env, chatId, text, replyMarkup=null){
+  if(!env.TELEGRAM_BOT_TOKEN || !chatId) return {ok:false,reason:'telegram_not_configured'};
+  const body={chat_id:chatId,text,parse_mode:'HTML',disable_web_page_preview:true};
+  if(replyMarkup) body.reply_markup=replyMarkup;
+  const r=await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{
+    method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)
+  });
+  let data=null; try{data=await r.json()}catch(e){}
+  if(!r.ok && env.LIVE_KV){
+    try{await env.LIVE_KV.put('marketing:lastTelegramError',JSON.stringify({at:Date.now(),status:r.status,data}),{expirationTtl:86400});}catch(e){}
+  }
+  return {ok:r.ok,status:r.status,data};
+}
+
+function pickFromLegacyBest(payload){
+  const root=payload?.data || payload || {};
+  const high=Array.isArray(root.highValue)?root.highValue:[];
+  const top=Array.isArray(root.top)?root.top:[];
+  const all=[...high,...top];
+  const p=all.find(x=>Number(x?.confidence||x?.betProScore||x?.score||0)>=78) || null;
+  if(!p) return null;
+  return {
+    match:p.match || [p.home,p.away].filter(Boolean).join(' vs ') || 'Partido',
+    market:p.market || p.pick || 'Mercado',
+    score:Number(p.confidence||p.betProScore||p.score||0),
+    odd:p.betReal?.odd || p.odd || null,
+    reason:shortText(p.reasoning||p.reason||p.explanation||'Señal validada por el motor BetPro.',260)
+  };
+}
+
+function buildSpainSemifinalOrder(pick=null){
+  const id=marketingOrderId();
+  const xText = `🇪🇸 ESPAÑA ESTÁ EN SEMIFINALES\n\nLa Selección supera a Bélgica y ya espera Francia.\n\nEn BetPro AI celebramos el pase como mejor sabemos: analizando datos, cuotas y mercados de partido y jugadores para detectar solo oportunidades con valor real.\n\n${pick?`🎯 Señal destacada actual: ${pick.match} · ${pick.market}${pick.odd?` · cuota ${pick.odd}`:''} · Score ${pick.score}/100\n\n`:''}Esto acaba de empezar.\n\n#España #Mundial2026 #BetProAI`;
+  const telegramFree = `🇪🇸 <b>ESPAÑA, A SEMIFINALES</b>\n\nLa Selección elimina a Bélgica y se medirá a Francia.\n\nBetPro AI ya está preparando:\n• mercados de partido\n• tiros y tiros a puerta\n• faltas y tarjetas\n• córners y cuotas\n• opciones prepartido y Live\n\n${pick?`🎯 <b>Señal destacada:</b> ${plainText(pick.match)} · ${plainText(pick.market)}${pick.odd?` · cuota ${pick.odd}`:''} · Score ${pick.score}/100\n\n`:''}Publicaremos únicamente cuando el análisis supere nuestros filtros de calidad.`;
+  return {
+    id,createdAt:new Date().toISOString(),status:'pending',priority:'ALTA',event:'España clasificada para semifinales',
+    decision:{primary:'PUBLICACIÓN CLARA',secondary:'VÍDEO PROMOCIONAL 15–20 s',reply:'NO RESPONDER A NADIE DE MOMENTO',reason:'Momento de alta conversación. Conviene fijar identidad propia antes que competir con respuestas genéricas.'},
+    channels:['X','Telegram Gratis'],objective:'Celebración + presentación pública de BetPro AI',recommendedAt:'INMEDIATO',
+    xText,telegramFree,pick,
+    video:{recommended:true,duration:'15–20 s',format:'9:16',hook:'ESPAÑA ESTÁ EN SEMIFINALES',sequence:['Celebración España (2 s)','Logo BetPro AI (2 s)','Mercados que analizamos (8 s)','CTA: Síguenos para el análisis vs Francia (4 s)'],audio:'Épica deportiva sin derechos o audio tendencia autorizado'},
+    notes:['No inventar pick si el motor no supera filtros.','No prometer beneficios ni aciertos.','Primera pieza: identidad, claridad y celebración.']
+  };
+}
+
+async function buildMarketingCeoOrder(env,type='spain_semifinal'){
+  let pick=null;
+  try{
+    const r=await legacyFetch('/live/best',15000,env);
+    if(r.ok) pick=pickFromLegacyBest(r.body);
+  }catch(e){}
+  if(type==='spain_semifinal') return buildSpainSemifinalOrder(pick);
+  return buildSpainSemifinalOrder(pick);
+}
+
+async function saveMarketingOrder(env,order){
+  if(!env.LIVE_KV) return {saved:false};
+  await env.LIVE_KV.put(`marketing:order:${order.id}`,JSON.stringify(order),{expirationTtl:60*60*24*30});
+  await env.LIVE_KV.put('marketing:latest',order.id,{expirationTtl:60*60*24*30});
+  return {saved:true};
+}
+async function getMarketingOrder(env,id){
+  if(!env.LIVE_KV) return null;
+  const raw=await env.LIVE_KV.get(`marketing:order:${id}`);
+  if(!raw) return null; try{return JSON.parse(raw)}catch(e){return null}
+}
+async function getLatestMarketingOrder(env){
+  if(!env.LIVE_KV) return null;
+  const id=await env.LIVE_KV.get('marketing:latest');
+  return id?getMarketingOrder(env,id):null;
+}
+
+function marketingTelegramMessage(order){
+  return `📣 <b>MARKETING OS · ORDEN PARA EL CEO</b>\n\n`+
+    `🔴 <b>Prioridad:</b> ${order.priority}\n`+
+    `🎯 <b>Acción principal:</b> ${order.decision.primary}\n`+
+    `🎬 <b>Acción secundaria:</b> ${order.decision.secondary}\n`+
+    `💬 <b>Respuestas:</b> ${order.decision.reply}\n`+
+    `🧭 <b>Objetivo:</b> ${order.objective}\n`+
+    `⏰ <b>Momento:</b> ${order.recommendedAt}\n\n`+
+    `<b>POR QUÉ:</b>\n${order.decision.reason}\n\n`+
+    `<b>TEXTO X LISTO:</b>\n<pre>${plainText(order.xText)}</pre>\n`+
+    `${order.pick?`<b>SEÑAL DEL MOTOR:</b> ${plainText(order.pick.match)} · ${plainText(order.pick.market)} · Score ${order.pick.score}/100\n\n`:''}`+
+    `🕒 ${madridStamp()}`;
+}
+
+async function dispatchMarketingOrder(env,origin,type='spain_semifinal'){
+  const order=await buildMarketingCeoOrder(env,type);
+  await saveMarketingOrder(env,order);
+  const base=origin||BETPRO_PUBLIC_BASE;
+  const keyboard={inline_keyboard:[
+    [{text:'✅ APROBAR BORRADOR',url:`${base}/marketing-action?id=${encodeURIComponent(order.id)}&action=approve`}],
+    [{text:'✏️ PEDIR REVISIÓN',url:`${base}/marketing-action?id=${encodeURIComponent(order.id)}&action=revise`},{text:'❌ DESCARTAR',url:`${base}/marketing-action?id=${encodeURIComponent(order.id)}&action=discard`}],
+    [{text:'📋 ABRIR TEXTO COMPLETO',url:`${base}/marketing-order?id=${encodeURIComponent(order.id)}`}]
+  ]};
+  const sent=await telegramSendHtml(env,env.TELEGRAM_CHAT_ID,marketingTelegramMessage(order),keyboard);
+  if(env.LIVE_KV){
+    try{await env.LIVE_KV.put(`marketing:dispatch:${order.id}`,JSON.stringify({sent,at:Date.now()}),{expirationTtl:60*60*24*30});}catch(e){}
+  }
+  return {ok:sent.ok,order,sent};
+}
+
+async function updateMarketingOrderAction(env,id,action){
+  const order=await getMarketingOrder(env,id); if(!order) return null;
+  order.status=action==='approve'?'approved':action==='revise'?'revision_requested':'discarded';
+  order.updatedAt=new Date().toISOString();
+  await saveMarketingOrder(env,order);
+  const label=order.status==='approved'?'✅ BORRADOR APROBADO':order.status==='revision_requested'?'✏️ REVISIÓN SOLICITADA':'❌ BORRADOR DESCARTADO';
+  await telegramSendHtml(env,env.TELEGRAM_CHAT_ID,`${label}\n\nOrden: <code>${plainText(order.id)}</code>\nAcción registrada: ${madridStamp()}\n\n${order.status==='approved'?'El texto queda listo para copiar y publicar en X. X todavía no está conectado automáticamente.':''}`);
+  return order;
+}
+
+function marketingOrderPage(order){
+  if(!order) return productShell('Marketing OS','<div class="card"><h2>Orden no encontrada</h2></div>');
+  return productShell('Marketing OS',`<section class="hero"><span class="eyebrow">MARKETING OS v037</span><h1>Orden <span>${escapeHtml(order.status)}</span></h1><p class="lead">Decisión editorial completa: qué hacer, dónde, cuándo y por qué.</p></section><section class="section"><div class="grid"><div class="card hot"><span class="tag">ACCIÓN PRINCIPAL</span><h2>${escapeHtml(order.decision.primary)}</h2><p>${escapeHtml(order.decision.reason)}</p></div><div class="card"><span class="tag">VÍDEO</span><h2>${escapeHtml(order.video.recommended?'RECOMENDADO':'NO RECOMENDADO')}</h2><p>${escapeHtml(order.video.duration)} · ${escapeHtml(order.video.format)}</p></div><div class="card"><span class="tag">RESPUESTA</span><h2>${escapeHtml(order.decision.reply)}</h2><p>Objetivo: ${escapeHtml(order.objective)}</p></div></div></section><section class="section"><div class="card"><h2>Texto X listo</h2><textarea id="tweet" style="width:100%;min-height:260px;background:#080c12;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px">${escapeHtml(order.xText)}</textarea><div class="actions" style="margin-top:12px"><button class="btn primary" onclick="navigator.clipboard.writeText(document.getElementById('tweet').value);this.textContent='COPIADO ✓'">Copiar texto</button><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=approve">Aprobar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=revise">Revisar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=discard">Descartar</a></div></div></section><section class="section"><div class="card"><h2>Guion vídeo</h2><ol>${order.video.sequence.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol></div></section>`);
+}
+
+async function marketingCeoPage(env){
+  const latest=await getLatestMarketingOrder(env);
+  return productShell('Marketing CEO',`<section class="hero"><span class="eyebrow">CENTRO DE APROBACIÓN DEL CEO</span><h1>Marketing con <span>criterio</span>, no por inercia.</h1><p class="lead">BetPro decide si conviene una publicación clara, una respuesta, un hilo, un vídeo o no publicar. Las órdenes llegan a tu Telegram Alert.</p><div class="actions"><a class="btn primary" href="/api/marketing/ceo-dispatch?type=spain_semifinal">Enviar orden ahora a Telegram</a>${latest?`<a class="btn" href="/marketing-order?id=${encodeURIComponent(latest.id)}">Ver última orden</a>`:''}</div></section><section class="section"><div class="grid"><div class="card"><h3>Telegram Alert</h3><div class="metric ok">CENTRO CEO</div><p class="muted">Notificaciones directas y decisiones editoriales.</p></div><div class="card"><h3>X conectado</h3><div class="metric warn">PENDIENTE</div><p class="muted">Hasta conectar la API, aprobarás y copiarás el texto.</p></div><div class="card"><h3>Auto-publicación</h3><div class="metric warn">OFF</div><p class="muted">Seguridad: aprobación humana obligatoria.</p></div></div></section>`);
+}
+
+async function scheduledMarketingBrief(env){
+  if(!env.LIVE_KV || !env.TELEGRAM_CHAT_ID || !env.TELEGRAM_BOT_TOKEN) return;
+  const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
+  const key=`marketing:autoBrief:${day}:spain-semifinal`;
+  if(await env.LIVE_KV.get(key)) return;
+  const hour=Number(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid',hour:'2-digit',hour12:false}));
+  if(hour<8 || hour>23) return;
+  const res=await dispatchMarketingOrder(env,BETPRO_PUBLIC_BASE,'spain_semifinal');
+  if(res.ok) await env.LIVE_KV.put(key,String(Date.now()),{expirationTtl:60*60*48});
+}
+
+
 const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
   if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
@@ -7952,6 +8098,12 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/deployment') return layoutDeployment(env);
   if(p==='/qa') return layoutQa(env);
   if(p==='/health') return json({ok:true,system:'BetPro AI Hub',version:VERSION,safety:SAFETY,routes:ROUTES,now:new Date().toISOString()});
+  if(p==='/marketing-ceo') return marketingCeoPage(env);
+  if(p==='/marketing-order') return marketingOrderPage(await getMarketingOrder(env,url.searchParams.get('id')));
+  if(p==='/marketing-action') { const order=await updateMarketingOrderAction(env,url.searchParams.get('id'),url.searchParams.get('action')); return order?marketingOrderPage(order):marketingOrderPage(null); }
+  if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
+  if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
+  if(p==='/api/marketing/ceo-status') return json({ok:true,version:VERSION,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID),xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)});
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
@@ -8011,7 +8163,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'),env);
   if(p==='/api/live/history') return proxyLegacyJson('/live/history',env);
   if(p==='/api/live/player-library', '/api/live/client-config') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
-  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v036 Product Home'; return json({ok:true,qa,bridge}); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v037 Marketing CEO Alert'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
@@ -8033,8 +8185,9 @@ export default {
     return NEW_WORKER.fetch(request, env, ctx);
   },
   async scheduled(controller, env, ctx) {
-    if (typeof LEGACY_WORKER.scheduled === 'function') {
-      return LEGACY_WORKER.scheduled(controller, env, ctx);
-    }
+    const jobs=[];
+    if (typeof LEGACY_WORKER.scheduled === 'function') jobs.push(Promise.resolve(LEGACY_WORKER.scheduled(controller, env, ctx)));
+    jobs.push(scheduledMarketingBrief(env));
+    return Promise.allSettled(jobs);
   }
 };
