@@ -1,6 +1,6 @@
-// BetPro AI v026 - Intelligence Engine Alpha
-const BUILD_V026 = true;
-const VERSION = '2026-07-10-alpha-v026-engine-alpha';
+// BetPro AI v027 - Publisher Engine Alpha
+const BUILD_V027 = true;
+const VERSION = '2026-07-10-alpha-v027-publisher-engine';
 const SAFETY = {
   productionIsolated: true,
   publishingDisabled: true,
@@ -28,7 +28,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/api/devops/qa'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/api/devops/qa'
 ];
 
 function json(data, status = 200) {
@@ -53,7 +53,7 @@ function html(title, body) {
     :root{--bg:#070b14;--panel:#0d1424;--panel2:#101a2e;--text:#edf4ff;--muted:#a7b4c7;--line:#22314c;--brand:#7dd3fc;--brand2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
     *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,Arial,sans-serif;background:radial-gradient(circle at top,#17233c 0,#070b14 42%,#050812 100%);color:var(--text)}
     a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px}.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-weight:900;letter-spacing:.4px}.links{display:flex;gap:10px;flex-wrap:wrap}.links a,.btn,button{padding:10px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.035);color:var(--text);font-weight:650}.btn.primary,button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;border:0}.hero{padding:42px 0}.eyebrow{color:var(--brand);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}.h1,h1{font-size:clamp(36px,7vw,72px);line-height:.95;margin:12px 0 18px;font-weight:950}.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:34px;font-weight:950}.pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#11233a;border:1px solid #24456b;color:#bde7ff;font-weight:700;font-size:12px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#08101f;color:var(--text);margin:7px 0 14px;font-size:16px}label{font-weight:750}.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left}.table th{color:#cfe6ff;background:#0b1527}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:13px}.score{height:10px;background:#15223a;border-radius:99px;overflow:hidden}.score span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px}.small{font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.notice{border-left:4px solid var(--brand);padding:14px 16px;background:#0d1729;border-radius:14px;margin:18px 0}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:760px){.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 0}}
-  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
+  </style></head><body><div class="wrap"><div class="nav"><div class="logo">BETPRO AI</div><div class="links"><a href="/">Inicio</a><a href="/founders">Founders</a><a href="/checkout">Solicitar plaza</a><a href="/sports">Sports</a><a href="/match">AI Match</a><a href="/data">Data Hub</a><a href="/probabilities">Probabilidades</a><a href="/value">Value</a><a href="/marketing">Marketing</a><a href="/growth">Growth</a><a href="/social">Social</a><a href="/content">Content</a><a href="/core">Core</a><a href="/engine">Engine</a><a href="/mission-control">CEO</a><a href="/deployment">Deploy</a></div></div>${body}<div class="footer">BetPro AI Alpha - ${VERSION} - Pagos automaticos OFF - Marketing auto OFF - Produccion aislada</div></div></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }
   });
 }
@@ -572,6 +572,118 @@ function todayPicks(){
   return {ok:true,version:VERSION,mode:'betpro-intelligence-engine-alpha',count:picks.length,analyzed:engine.analyzed,discarded:engine.discarded,candidates:picks.filter(p=>p.status==='HIGH VALUE'||p.status==='VALUE').length,watchlist:picks.filter(p=>p.status==='WATCH').length,topPick:picks[0]||null,quotePolicy:engine.quotePolicy,marketPulse:engine.marketPulse,performance:engine.performance,content:engine.content,picks};
 }
 
+
+function pickLifecycle(p){
+  return {
+    state: p.quoteStatus === 'VERIFICADA' ? 'READY_FOR_REVIEW' : 'DRAFT_REVIEW',
+    nextAction: p.quoteStatus === 'VERIFICADA' ? 'Revisión editorial final' : 'Verificar cuota en bet365',
+    allowedTransitions: ['DRAFT_REVIEW','QUOTE_VERIFIED','CEO_APPROVED','PUBLISHED','SETTLED','ARCHIVED'],
+    blockers: p.quoteStatus === 'VERIFICADA' ? [] : ['quote_not_verified','human_review_required'],
+    auditTrail: [
+      {at:new Date().toISOString(), step:'ENGINE_GENERATED', status:'ok'},
+      {at:null, step:'QUOTE_VERIFIED', status:p.quoteStatus === 'VERIFICADA' ? 'ok' : 'pending'},
+      {at:null, step:'CEO_APPROVED', status:'pending'},
+      {at:null, step:'PUBLISHED', status:'pending'},
+      {at:null, step:'SETTLED', status:'pending'}
+    ]
+  };
+}
+function impliedProbability(odd){ return Number((100 / Number(odd)).toFixed(2)); }
+function canonicalPick(p){
+  const modelProbability = Math.max(1, Math.min(99, Math.round((Number(p.confidence)||75) * 0.67 + (Number(p.betProScore)||80) * 0.33)));
+  const implied = impliedProbability(p.odd);
+  const edge = Number((modelProbability - implied).toFixed(2));
+  return {
+    id:p.id,
+    version:VERSION,
+    sport:'football',
+    competition:p.competition,
+    fixture:{home:p.home, away:p.away, label:p.match, kickoff:p.kickoff || null, status:p.type, minute:p.minute, scoreline:p.scoreline},
+    market:{name:p.market, raw:p.rawMarket, selection:p.selection},
+    odds:{bookmaker:p.bookmaker, referenceBookmaker:'bet365', price:p.odd, fair:p.fairOdd, impliedProbabilityPct:implied, verified:p.quoteStatus === 'VERIFICADA', quoteStatus:p.quoteStatus, capturedAt:p.capturedAt},
+    intelligence:{betProScore:p.betProScore, confidencePct:p.confidence, confidenceLabel:p.confidenceLabel, stake:p.stake, status:p.status, rating:p.rating, modelProbabilityPct:modelProbability, edgePct:edge, risk:p.risk},
+    explanation:{summary:p.explanation, reasons:p.reasons},
+    editorial:{publishable:false, state:p.editorialState, blocker:p.publishBlocker, humanApprovalRequired:true, realBettingDisabled:true},
+    lifecycle:pickLifecycle(p),
+    generatedAt:new Date().toISOString()
+  };
+}
+function enginePickObject(){
+  const feed = todayPicks();
+  const top = feed.topPick;
+  const canonical = canonicalPick(top);
+  return {
+    ok:true,
+    version:VERSION,
+    engine:'BetPro Intelligence Engine',
+    mode:'canonical-pick-object-v1',
+    date:new Date().toISOString().slice(0,10),
+    feed:{analyzed:feed.analyzed, discarded:feed.discarded, marketPulse:feed.marketPulse, candidates:feed.candidates, watchlist:feed.watchlist},
+    topPick:canonical,
+    picks:feed.picks.map(canonicalPick),
+    safety:{...SAFETY, publishableOnlyAfterQuoteVerification:true, humanApprovalRequired:true}
+  };
+}
+function buildPublishPack(){
+  const engine = enginePickObject();
+  const p = engine.topPick;
+  const reasons = p.explanation.reasons.slice(0,4).map(r=>`• ${r}`).join('\n');
+  const quoteLine = p.odds.verified
+    ? `Cuota verificada: ${p.odds.price} (${p.odds.bookmaker})`
+    : `Cuota pendiente de verificar · Casa referencia: ${p.odds.referenceBookmaker}`;
+  const commonHeader = `${p.fixture.home} vs ${p.fixture.away}\n${p.market.name} · ${p.market.selection}`;
+  return {
+    ok:true,
+    version:VERSION,
+    generatedAt:new Date().toISOString(),
+    autopublish:false,
+    humanApprovalRequired:true,
+    launchStatus:p.odds.verified ? 'READY_FOR_CEO_REVIEW' : 'BLOCKED_BY_QUOTE_VERIFICATION',
+    blocker:p.editorial.blocker,
+    topPick:p,
+    web:{title:'Top Pick del día', score:p.intelligence.betProScore, status:p.intelligence.status, cta:'Ver análisis completo'},
+    x:{
+      single:`🧠 BETPRO AI RADAR\n\n${commonHeader}\n\n📊 BetPro Score: ${p.intelligence.betProScore}/100\n📈 Edge estimado: ${p.intelligence.edgePct > 0 ? '+' : ''}${p.intelligence.edgePct}%\n🎯 Stake: ${p.intelligence.stake}/5\n🏦 ${quoteLine}\n\n${p.odds.verified ? 'Estado: listo para revisión final.' : 'No se publica como pick oficial hasta verificar cuota.'}\n\nMenos picks. Más criterio.`,
+      thread:[
+        `1/ Hoy BetPro AI ha analizado ${engine.feed.analyzed} partidos y ha descartado ${engine.feed.discarded}. Publicar poco también es una decisión.`,
+        `2/ Radar principal: ${commonHeader}. Score ${p.intelligence.betProScore}/100. Estado: ${p.intelligence.status}.`,
+        `3/ Motivos detectados:\n${reasons}`,
+        `4/ Política de confianza: si la cuota no está verificada en ${p.odds.referenceBookmaker}, no se publica como pick oficial.`,
+        `5/ BetPro AI no busca más apuestas. Busca mejores decisiones.`
+      ]
+    },
+    telegram:{
+      free:`🧠 BETPRO AI RADAR\n\nHoy hemos analizado ${engine.feed.analyzed} partidos.\n\n🟢 High Value: ${engine.feed.marketPulse.highValue}\n🟡 Value: ${engine.feed.marketPulse.value}\n🔵 Watch: ${engine.feed.marketPulse.watch}\n⚫ Descartados: ${engine.feed.marketPulse.noBet}\n\nRadar principal:\n${commonHeader}\nScore: ${p.intelligence.betProScore}/100\n\nRegla: no publicamos como oficial sin cuota verificada.`,
+      premium:`💎 BETPRO AI PREMIUM · FICHA TÉCNICA\n\nID: ${p.id}\n⚽ ${commonHeader}\n🏆 ${p.competition}\n⏱ Tipo: ${p.fixture.status}\n\n🏦 Casa referencia: ${p.odds.referenceBookmaker}\n💰 Cuota: ${p.odds.price}\n📌 Estado cuota: ${p.odds.quoteStatus}\n\n📊 BetPro Score: ${p.intelligence.betProScore}/100\n📈 Edge estimado: ${p.intelligence.edgePct > 0 ? '+' : ''}${p.intelligence.edgePct}%\n🎯 Stake: ${p.intelligence.stake}/5\n🟢 Estado: ${p.intelligence.status}\n\nMotivos:\n${reasons}\n\nBloqueo editorial:\n${p.editorial.blocker}`
+    },
+    ceo:{checklist:['Verificar cuota en bet365','Confirmar mercado y selección','Revisar explicación','Aprobar publicación X','Aprobar Telegram gratuito','Guardar en historial'], nextAction:p.lifecycle.nextAction}
+  };
+}
+function launchChecklist(){
+  const pack = buildPublishPack();
+  return {
+    ok:true,
+    version:VERSION,
+    ready:false,
+    reason:'Aún falta proveedor real/verificación de cuota antes de publicar picks reales.',
+    checklist:[
+      {item:'Web Alpha presentable', status:'done'},
+      {item:'Objeto Pick canónico', status:'done'},
+      {item:'Pack X/Telegram generado desde el mismo Pick', status:'done'},
+      {item:'Cuota real verificada', status:'blocked'},
+      {item:'Proveedor de partidos/cuotas conectado', status:'blocked'},
+      {item:'Aprobación CEO antes de publicar', status:'required'}
+    ],
+    nextSprint:['Conectar proveedor de partidos','Conectar fuente de cuotas o flujo manual de verificación','Crear histórico de picks publicados'],
+    publishPackPreview:pack
+  };
+}
+function layoutEngine(){
+  const pack = buildPublishPack();
+  const p = pack.topPick;
+  return html('BetPro Engine', `<section><span class="pill">ENGINE ALPHA · OBJETO PICK ÚNICO</span><h1>BetPro Intelligence Engine</h1><p class="lead">Una sola ficha técnica alimenta web, X, Telegram, historial y Dashboard CEO. El objetivo ahora no es más diseño: es trazabilidad, publicación y confianza.</p><div class="grid"><div class="card"><h3>Analizados</h3><div class="metric">${enginePickObject().feed.analyzed}</div></div><div class="card"><h3>Estado lanzamiento</h3><div class="metric warn" style="font-size:24px">${escapeHtml(pack.launchStatus)}</div></div><div class="card"><h3>Score Top</h3><div class="metric ok">${p.intelligence.betProScore}</div></div><div class="card"><h3>Edge</h3><div class="metric ${p.intelligence.edgePct>0?'ok':'warn'}">${p.intelligence.edgePct>0?'+':''}${p.intelligence.edgePct}%</div></div></div><div class="two"><div class="card" style="border-color:#34d399"><h3>Objeto Pick</h3><p><strong>${escapeHtml(p.fixture.label)}</strong></p><p class="muted">${escapeHtml(p.market.name)} · ${escapeHtml(p.market.selection)} · ${p.odds.price} ${escapeHtml(p.odds.referenceBookmaker)}</p><p><strong>Bloqueo:</strong> ${escapeHtml(p.editorial.blocker)}</p><div class="actions"><a class="btn primary" href="/api/engine/pick-object">Ver JSON Pick</a><a class="btn" href="/api/publish/pack">Ver pack publicación</a></div></div><div class="card"><h3>Orden CEO</h3>${pack.ceo.checklist.map(x=>`<p>• ${escapeHtml(x)}</p>`).join('')}<div class="notice">Siguiente acción: ${escapeHtml(pack.ceo.nextAction)}</div></div></div><div class="card"><h3>Tweet generado</h3><pre class="mono" style="white-space:pre-wrap">${escapeHtml(pack.x.single)}</pre></div></section>`);
+}
+
 function makeTraceId(prefix='TRACE'){
   return `${prefix}-${new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14)}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
 }
@@ -662,32 +774,16 @@ function layoutCore(url){
 
 
 function socialDrafts(){
-  const feed = todayPicks();
-  const picks = feed.picks;
-  const top = feed.topPick || picks[0];
-  const reasonLine = top?.reasons?.slice(0,3).map(x=>`• ${x}`).join('\n') || '';
+  const pack = buildPublishPack();
   return {
     ok:true,
     version:VERSION,
     autopublish:false,
     humanApprovalRequired:true,
     approvedOnly:false,
-    twitter:{
-      short:`🚨 BETPRO AI RADAR\n\n${top.match}\nMercado: ${top.market}\nSelección: ${top.selection}\nCuota referencia: ${top.odd} (${top.bookmaker})\nBetPro Score: ${top.betProScore}/100\nConfianza: ${top.confidence}%\nEstado: ${top.status}\n\n${top.quoteStatus === 'PENDIENTE_VERIFICACION' ? 'Pendiente de verificación manual de cuota antes de publicar como pick oficial.' : 'Cuota verificada.'}`,
-      cta:`Hoy el radar de BetPro AI ha analizado ${feed.analyzed} partidos y solo mantiene ${feed.candidates} candidatos publicables.\n\nMenos picks. Más criterio.\n\nPróximo paso: canal gratuito con análisis revisados.`,
-      thread:[
-        `1/ Hoy BetPro AI ha analizado ${feed.analyzed} partidos y ha descartado ${feed.discarded}. Publicar poco también es una decisión.`,
-        `2/ Top radar: ${top.match}. Mercado: ${top.market}. Score: ${top.betProScore}/100. No se publica hasta verificar cuota en ${top.bookmaker}.`,
-        `3/ Motivos principales:\n${reasonLine}`,
-        `4/ Nuestra regla: si la cuota no está verificada, el pick no se marca como oficial. Transparencia antes que ruido.`,
-        `5/ Estamos construyendo inteligencia deportiva: menos apuestas, mejores decisiones.`
-      ],
-      educational:`Una cuota no es una predicción. Es una probabilidad implícita.\n\nBetPro AI compara esa probabilidad con la estimación del modelo, filtra riesgo y solo eleva oportunidades que superan nuestros estándares.`
-    },
-    telegram:{
-      free:`🧠 BetPro AI Radar\n\nHoy el motor ha analizado ${feed.analyzed} partidos.\n\n🟢 High Value: ${feed.marketPulse.highValue}\n🟡 Value: ${feed.marketPulse.value}\n🔵 Watch: ${feed.marketPulse.watch}\n⚫ Descartados: ${feed.marketPulse.noBet}\n\nRegla: si no hay cuota verificada, no se publica como pick oficial.`,
-      premium:`💎 BETPRO AI PREMIUM · PICK EN REVISIÓN\n\nID: ${top.id}\n⚽ ${top.match}\n🏆 ${top.competition}\n⏱ Tipo: ${top.type}\n\nMercado: ${top.market}\nSelección: ${top.selection}\nCasa referencia: ${top.bookmaker}\nCuota: ${top.odd}\nEstado cuota: ${top.quoteStatus}\n\nBetPro Score: ${top.betProScore}/100\nConfianza: ${top.confidence}% (${top.confidenceLabel})\nStake sugerido: ${top.stake}/5\nEstado: ${top.status}\n\nMotivos:\n${reasonLine}\n\nBloqueo editorial: ${top.publishBlocker}`
-    },
+    twitter:{short:pack.x.single, cta:`Hoy BetPro AI no busca publicar más. Busca publicar mejor.\n\nEl radar ya genera web, X y Telegram desde un único objeto Pick.\n\nSiguiente paso: verificar cuota real antes de publicar.`, thread:pack.x.thread, educational:`¿Qué es el Edge?\n\nEs la diferencia entre la probabilidad estimada por el modelo y la probabilidad implícita de la cuota.\n\nSi el modelo estima más que el mercado, puede existir valor.\n\nBetPro AI no publica como oficial sin cuota verificada y revisión humana.`},
+    telegram:pack.telegram,
+    publishPack:pack,
     generatedAt:new Date().toISOString()
   };
 }
@@ -1006,6 +1102,8 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/picks') return layoutPicks();
   if(p==='/twitter') return layoutTwitter();
   if(p==='/telegram') return layoutTelegram();
+  if(p==='/engine') return layoutEngine();
+
   if(p==='/growth') return layoutGrowth();
   if(p==='/social') return layoutSocial();
   if(p==='/social/today' || p==='/social/queue') return layoutSocialToday();
@@ -1038,6 +1136,9 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/picks/today') return json({...todayPicks(),safety:SAFETY});
   if(p==='/api/twitter/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().twitter,autopublish:false,humanApprovalRequired:true});
   if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram,autopublish:false,humanApprovalRequired:true});
+  if(p==='/api/engine/pick-object') return json(enginePickObject());
+  if(p==='/api/publish/pack') return json(buildPublishPack());
+  if(p==='/api/launch/checklist') return json(launchChecklist());
   if(p==='/api/core/run') return json(await coreRunWithHistory(Object.fromEntries(url.searchParams.entries()), env));
   if(p==='/api/betpro/report') return json({ok:true,version:VERSION,report:runCoreEngine(Object.fromEntries(url.searchParams.entries())).report});
   if(p==='/api/history/today') return json(await historyToday(env));
