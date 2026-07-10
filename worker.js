@@ -793,6 +793,6 @@ export default { async fetch(request, env, ctx) { const url=new URL(request.url)
   if(p==='/api/match-feed') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),matches:[],provider:'pending'});
   if(p==='/api/morning-brief') return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:0,live:0,opportunities:0,topPick:null,telegram:{drafts:0},x:{drafts:0},system:{status:'OPERATIONAL'}});
   if(p==='/api/opportunities/today') return json({ok:true,version:VERSION,opportunities:[]});
-  if(p==='/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
+  if(p==='/api/devops/qa') return json({ok:true,qa:await computeQa(env)});
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
