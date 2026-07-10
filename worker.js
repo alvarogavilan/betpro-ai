@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-10-beta-v037-marketing-ceo-alert';
+const VERSION = '2026-07-10-beta-v038-legacy-telegram-recovery';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -7910,7 +7910,72 @@ function spainCelebrationPack(){
 
 
 
-// ---------- MARKETING OS v037 · CENTRO DE APROBACIÓN DEL CEO ----------
+
+
+// ---------- TELEGRAM LEGACY RECOVERY v038 ----------
+async function resolveTelegramAlertChatId(env){
+  const direct = env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || null;
+  if(direct) return String(direct);
+  if(env.LIVE_KV){
+    try{
+      const saved = await env.LIVE_KV.get('config:telegram:alertChatId');
+      if(saved) return String(saved);
+    }catch(e){}
+  }
+  return null;
+}
+
+async function telegramApi(env, method, payload={}){
+  if(!env.TELEGRAM_BOT_TOKEN) return {ok:false,reason:'telegram_bot_token_missing'};
+  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`,{
+    method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)
+  });
+  let data=null; try{data=await r.json()}catch(e){}
+  return {ok:r.ok && !!data?.ok,status:r.status,data};
+}
+
+async function discoverLegacyTelegramAlert(env){
+  if(!env.TELEGRAM_BOT_TOKEN) return {ok:false,reason:'TELEGRAM_BOT_TOKEN no configurado'};
+  if(!env.LIVE_KV) return {ok:false,reason:'LIVE_KV no configurado'};
+  const webhook = await telegramApi(env,'getWebhookInfo',{});
+  if(webhook.ok && webhook.data?.result?.url){
+    return {ok:false,reason:'El bot tiene un webhook activo. No se puede usar getUpdates hasta quitarlo.',webhook:webhook.data.result.url};
+  }
+  const updates = await telegramApi(env,'getUpdates',{limit:100,timeout:0,allowed_updates:['message','channel_post']});
+  if(!updates.ok) return {ok:false,reason:'No se pudieron leer actualizaciones de Telegram',details:updates.data||updates.status};
+  const rows = Array.isArray(updates.data?.result)?updates.data.result:[];
+  const candidates=[];
+  for(const u of rows){
+    const m=u.message||u.channel_post||null;
+    if(!m?.chat?.id) continue;
+    candidates.push({
+      chatId:String(m.chat.id),
+      type:m.chat.type||'unknown',
+      title:m.chat.title||[m.chat.first_name,m.chat.last_name].filter(Boolean).join(' ')||m.chat.username||'Sin nombre',
+      username:m.chat.username||null,
+      date:Number(m.date||0),
+      text:shortText(m.text||m.caption||'',120)
+    });
+  }
+  candidates.sort((a,b)=>b.date-a.date);
+  const preferred = candidates.find(x=>x.type==='private') || candidates[0] || null;
+  if(!preferred){
+    return {ok:false,reason:'No hay mensajes recientes para identificar tu chat. Envía ahora cualquier mensaje al bot y vuelve a intentarlo.',candidates:[]};
+  }
+  await env.LIVE_KV.put('config:telegram:alertChatId',preferred.chatId);
+  await env.LIVE_KV.put('config:telegram:alertChatMeta',JSON.stringify(preferred));
+  const test = await telegramSendHtml(env,preferred.chatId,`✅ <b>BETPRO AI · TELEGRAM ALERT RECUPERADO</b>\n\nTu Centro de Aprobación del CEO ya está conectado.\n\nChat: <code>${plainText(preferred.chatId)}</code>\nNombre: ${plainText(preferred.title)}\n\nYa puedes recibir órdenes de Marketing OS.`);
+  return {ok:test.ok,configured:true,chat:preferred,test};
+}
+
+async function telegramAlertSetupPage(env){
+  const chatId=await resolveTelegramAlertChatId(env);
+  const metaRaw=env.LIVE_KV?await env.LIVE_KV.get('config:telegram:alertChatMeta'):null;
+  let meta=null; try{meta=metaRaw?JSON.parse(metaRaw):null}catch(e){}
+  return productShell('Telegram Alert Setup',`<section class="hero"><span class="eyebrow">RECUPERACIÓN LEGACY TELEGRAM</span><h1>Conecta tu <span>Alert personal</span>.</h1><p class="lead">Usamos el bot ya existente. No necesitas crear otro ni copiar IDs manualmente.</p></section><section class="section"><div class="card"><h2>Estado actual</h2><p>${chatId?`✅ Conectado al chat <code>${escapeHtml(chatId)}</code>${meta?.title?` · ${escapeHtml(meta.title)}`:''}`:'⚠️ Aún no conectado'}</p></div><div class="card"><h2>Paso único</h2><ol><li>Abre Telegram y envía cualquier mensaje al bot de BetPro.</li><li>Vuelve aquí y pulsa el botón.</li></ol><div class="actions"><a class="btn primary" href="/api/telegram/alert-discover">Detectar y conectar automáticamente</a><a class="btn" href="/api/telegram/alert-test">Enviar prueba</a></div></div></section>`);
+}
+
+// ---------- MARKETING OS v038 · CENTRO DE APROBACIÓN DEL CEO ----------
 const BETPRO_PUBLIC_BASE = 'https://betpro-ai-os-dev.k8mwkbp68y.workers.dev';
 
 function plainText(v='') { return String(v ?? '').replace(/[<>]/g, ''); }
@@ -8015,7 +8080,8 @@ async function dispatchMarketingOrder(env,origin,type='spain_semifinal'){
     [{text:'✏️ PEDIR REVISIÓN',url:`${base}/marketing-action?id=${encodeURIComponent(order.id)}&action=revise`},{text:'❌ DESCARTAR',url:`${base}/marketing-action?id=${encodeURIComponent(order.id)}&action=discard`}],
     [{text:'📋 ABRIR TEXTO COMPLETO',url:`${base}/marketing-order?id=${encodeURIComponent(order.id)}`}]
   ]};
-  const sent=await telegramSendHtml(env,env.TELEGRAM_CHAT_ID,marketingTelegramMessage(order),keyboard);
+  const alertChatId=await resolveTelegramAlertChatId(env);
+  const sent=await telegramSendHtml(env,alertChatId,marketingTelegramMessage(order),keyboard);
   if(env.LIVE_KV){
     try{await env.LIVE_KV.put(`marketing:dispatch:${order.id}`,JSON.stringify({sent,at:Date.now()}),{expirationTtl:60*60*24*30});}catch(e){}
   }
@@ -8028,13 +8094,13 @@ async function updateMarketingOrderAction(env,id,action){
   order.updatedAt=new Date().toISOString();
   await saveMarketingOrder(env,order);
   const label=order.status==='approved'?'✅ BORRADOR APROBADO':order.status==='revision_requested'?'✏️ REVISIÓN SOLICITADA':'❌ BORRADOR DESCARTADO';
-  await telegramSendHtml(env,env.TELEGRAM_CHAT_ID,`${label}\n\nOrden: <code>${plainText(order.id)}</code>\nAcción registrada: ${madridStamp()}\n\n${order.status==='approved'?'El texto queda listo para copiar y publicar en X. X todavía no está conectado automáticamente.':''}`);
+  await telegramSendHtml(env,await resolveTelegramAlertChatId(env),`${label}\n\nOrden: <code>${plainText(order.id)}</code>\nAcción registrada: ${madridStamp()}\n\n${order.status==='approved'?'El texto queda listo para copiar y publicar en X. X todavía no está conectado automáticamente.':''}`);
   return order;
 }
 
 function marketingOrderPage(order){
   if(!order) return productShell('Marketing OS','<div class="card"><h2>Orden no encontrada</h2></div>');
-  return productShell('Marketing OS',`<section class="hero"><span class="eyebrow">MARKETING OS v037</span><h1>Orden <span>${escapeHtml(order.status)}</span></h1><p class="lead">Decisión editorial completa: qué hacer, dónde, cuándo y por qué.</p></section><section class="section"><div class="grid"><div class="card hot"><span class="tag">ACCIÓN PRINCIPAL</span><h2>${escapeHtml(order.decision.primary)}</h2><p>${escapeHtml(order.decision.reason)}</p></div><div class="card"><span class="tag">VÍDEO</span><h2>${escapeHtml(order.video.recommended?'RECOMENDADO':'NO RECOMENDADO')}</h2><p>${escapeHtml(order.video.duration)} · ${escapeHtml(order.video.format)}</p></div><div class="card"><span class="tag">RESPUESTA</span><h2>${escapeHtml(order.decision.reply)}</h2><p>Objetivo: ${escapeHtml(order.objective)}</p></div></div></section><section class="section"><div class="card"><h2>Texto X listo</h2><textarea id="tweet" style="width:100%;min-height:260px;background:#080c12;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px">${escapeHtml(order.xText)}</textarea><div class="actions" style="margin-top:12px"><button class="btn primary" onclick="navigator.clipboard.writeText(document.getElementById('tweet').value);this.textContent='COPIADO ✓'">Copiar texto</button><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=approve">Aprobar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=revise">Revisar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=discard">Descartar</a></div></div></section><section class="section"><div class="card"><h2>Guion vídeo</h2><ol>${order.video.sequence.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol></div></section>`);
+  return productShell('Marketing OS',`<section class="hero"><span class="eyebrow">MARKETING OS v038</span><h1>Orden <span>${escapeHtml(order.status)}</span></h1><p class="lead">Decisión editorial completa: qué hacer, dónde, cuándo y por qué.</p></section><section class="section"><div class="grid"><div class="card hot"><span class="tag">ACCIÓN PRINCIPAL</span><h2>${escapeHtml(order.decision.primary)}</h2><p>${escapeHtml(order.decision.reason)}</p></div><div class="card"><span class="tag">VÍDEO</span><h2>${escapeHtml(order.video.recommended?'RECOMENDADO':'NO RECOMENDADO')}</h2><p>${escapeHtml(order.video.duration)} · ${escapeHtml(order.video.format)}</p></div><div class="card"><span class="tag">RESPUESTA</span><h2>${escapeHtml(order.decision.reply)}</h2><p>Objetivo: ${escapeHtml(order.objective)}</p></div></div></section><section class="section"><div class="card"><h2>Texto X listo</h2><textarea id="tweet" style="width:100%;min-height:260px;background:#080c12;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px">${escapeHtml(order.xText)}</textarea><div class="actions" style="margin-top:12px"><button class="btn primary" onclick="navigator.clipboard.writeText(document.getElementById('tweet').value);this.textContent='COPIADO ✓'">Copiar texto</button><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=approve">Aprobar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=revise">Revisar</a><a class="btn" href="/marketing-action?id=${encodeURIComponent(order.id)}&action=discard">Descartar</a></div></div></section><section class="section"><div class="card"><h2>Guion vídeo</h2><ol>${order.video.sequence.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol></div></section>`);
 }
 
 async function marketingCeoPage(env){
@@ -8043,7 +8109,7 @@ async function marketingCeoPage(env){
 }
 
 async function scheduledMarketingBrief(env){
-  if(!env.LIVE_KV || !env.TELEGRAM_CHAT_ID || !env.TELEGRAM_BOT_TOKEN) return;
+  if(!env.LIVE_KV || !(await resolveTelegramAlertChatId(env)) || !env.TELEGRAM_BOT_TOKEN) return;
   const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
   const key=`marketing:autoBrief:${day}:spain-semifinal`;
   if(await env.LIVE_KV.get(key)) return;
@@ -8098,12 +8164,15 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/deployment') return layoutDeployment(env);
   if(p==='/qa') return layoutQa(env);
   if(p==='/health') return json({ok:true,system:'BetPro AI Hub',version:VERSION,safety:SAFETY,routes:ROUTES,now:new Date().toISOString()});
+  if(p==='/telegram-alert-setup') return telegramAlertSetupPage(env);
+  if(p==='/api/telegram/alert-discover') return json(await discoverLegacyTelegramAlert(env));
+  if(p==='/api/telegram/alert-test') { const chatId=await resolveTelegramAlertChatId(env); return json(await telegramSendHtml(env,chatId,'🧪 <b>BETPRO AI · PRUEBA TELEGRAM ALERT</b>\n\nLa conexión funciona correctamente.')); }
   if(p==='/marketing-ceo') return marketingCeoPage(env);
   if(p==='/marketing-order') return marketingOrderPage(await getMarketingOrder(env,url.searchParams.get('id')));
   if(p==='/marketing-action') { const order=await updateMarketingOrderAction(env,url.searchParams.get('id'),url.searchParams.get('action')); return order?marketingOrderPage(order):marketingOrderPage(null); }
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
-  if(p==='/api/marketing/ceo-status') return json({ok:true,version:VERSION,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID),xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)});
+  if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId?'kv_recovered':'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
