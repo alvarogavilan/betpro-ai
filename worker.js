@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-10-beta-v038-legacy-telegram-recovery';
+const VERSION = '2026-07-11-beta-v039-telegram-no-kv-fallback';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -7912,19 +7912,7 @@ function spainCelebrationPack(){
 
 
 
-// ---------- TELEGRAM LEGACY RECOVERY v038 ----------
-async function resolveTelegramAlertChatId(env){
-  const direct = env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || null;
-  if(direct) return String(direct);
-  if(env.LIVE_KV){
-    try{
-      const saved = await env.LIVE_KV.get('config:telegram:alertChatId');
-      if(saved) return String(saved);
-    }catch(e){}
-  }
-  return null;
-}
-
+// ---------- TELEGRAM LEGACY RECOVERY v039 · NO-KV FALLBACK ----------
 async function telegramApi(env, method, payload={}){
   if(!env.TELEGRAM_BOT_TOKEN) return {ok:false,reason:'telegram_bot_token_missing'};
   const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`,{
@@ -7934,12 +7922,11 @@ async function telegramApi(env, method, payload={}){
   return {ok:r.ok && !!data?.ok,status:r.status,data};
 }
 
-async function discoverLegacyTelegramAlert(env){
+async function getRecentTelegramCandidate(env){
   if(!env.TELEGRAM_BOT_TOKEN) return {ok:false,reason:'TELEGRAM_BOT_TOKEN no configurado'};
-  if(!env.LIVE_KV) return {ok:false,reason:'LIVE_KV no configurado'};
   const webhook = await telegramApi(env,'getWebhookInfo',{});
   if(webhook.ok && webhook.data?.result?.url){
-    return {ok:false,reason:'El bot tiene un webhook activo. No se puede usar getUpdates hasta quitarlo.',webhook:webhook.data.result.url};
+    return {ok:false,reason:'El bot tiene un webhook activo y Telegram bloquea getUpdates.',webhook:webhook.data.result.url};
   }
   const updates = await telegramApi(env,'getUpdates',{limit:100,timeout:0,allowed_updates:['message','channel_post']});
   if(!updates.ok) return {ok:false,reason:'No se pudieron leer actualizaciones de Telegram',details:updates.data||updates.status};
@@ -7959,20 +7946,50 @@ async function discoverLegacyTelegramAlert(env){
   }
   candidates.sort((a,b)=>b.date-a.date);
   const preferred = candidates.find(x=>x.type==='private') || candidates[0] || null;
-  if(!preferred){
-    return {ok:false,reason:'No hay mensajes recientes para identificar tu chat. Envía ahora cualquier mensaje al bot y vuelve a intentarlo.',candidates:[]};
+  if(!preferred) return {ok:false,reason:'No hay mensajes recientes. Envía ahora “Hola BetPro” al bot y vuelve a abrir este enlace.',candidates:[]};
+  return {ok:true,chat:preferred,candidates:candidates.slice(0,10)};
+}
+
+async function resolveTelegramAlertChatId(env, allowDynamic=true){
+  const direct = env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || null;
+  if(direct) return String(direct);
+  if(env.LIVE_KV){
+    try{
+      const saved = await env.LIVE_KV.get('config:telegram:alertChatId');
+      if(saved) return String(saved);
+    }catch(e){}
   }
-  await env.LIVE_KV.put('config:telegram:alertChatId',preferred.chatId);
-  await env.LIVE_KV.put('config:telegram:alertChatMeta',JSON.stringify(preferred));
-  const test = await telegramSendHtml(env,preferred.chatId,`✅ <b>BETPRO AI · TELEGRAM ALERT RECUPERADO</b>\n\nTu Centro de Aprobación del CEO ya está conectado.\n\nChat: <code>${plainText(preferred.chatId)}</code>\nNombre: ${plainText(preferred.title)}\n\nYa puedes recibir órdenes de Marketing OS.`);
-  return {ok:test.ok,configured:true,chat:preferred,test};
+  if(allowDynamic){
+    const found=await getRecentTelegramCandidate(env);
+    if(found.ok && found.chat?.chatId) return String(found.chat.chatId);
+  }
+  return null;
+}
+
+async function discoverLegacyTelegramAlert(env){
+  if(!env.TELEGRAM_BOT_TOKEN) return {ok:false,reason:'TELEGRAM_BOT_TOKEN no configurado'};
+  const found=await getRecentTelegramCandidate(env);
+  if(!found.ok) return found;
+  const preferred=found.chat;
+  let persisted=false;
+  if(env.LIVE_KV){
+    try{
+      await env.LIVE_KV.put('config:telegram:alertChatId',preferred.chatId);
+      await env.LIVE_KV.put('config:telegram:alertChatMeta',JSON.stringify(preferred));
+      persisted=true;
+    }catch(e){}
+  }
+  const test = await telegramSendHtml(env,preferred.chatId,`✅ <b>BETPRO AI · TELEGRAM ALERT CONECTADO</b>\n\nEl Centro de Aprobación del CEO ya puede enviarte órdenes.\n\nChat: <code>${plainText(preferred.chatId)}</code>\nNombre: ${plainText(preferred.title)}\n\nPersistencia KV: ${persisted?'activa':'pendiente, pero el envío ya funciona'}.`);
+  return {ok:test.ok,configured:true,persisted,chat:preferred,test,kvConfigured:!!env.LIVE_KV};
 }
 
 async function telegramAlertSetupPage(env){
-  const chatId=await resolveTelegramAlertChatId(env);
-  const metaRaw=env.LIVE_KV?await env.LIVE_KV.get('config:telegram:alertChatMeta'):null;
-  let meta=null; try{meta=metaRaw?JSON.parse(metaRaw):null}catch(e){}
-  return productShell('Telegram Alert Setup',`<section class="hero"><span class="eyebrow">RECUPERACIÓN LEGACY TELEGRAM</span><h1>Conecta tu <span>Alert personal</span>.</h1><p class="lead">Usamos el bot ya existente. No necesitas crear otro ni copiar IDs manualmente.</p></section><section class="section"><div class="card"><h2>Estado actual</h2><p>${chatId?`✅ Conectado al chat <code>${escapeHtml(chatId)}</code>${meta?.title?` · ${escapeHtml(meta.title)}`:''}`:'⚠️ Aún no conectado'}</p></div><div class="card"><h2>Paso único</h2><ol><li>Abre Telegram y envía cualquier mensaje al bot de BetPro.</li><li>Vuelve aquí y pulsa el botón.</li></ol><div class="actions"><a class="btn primary" href="/api/telegram/alert-discover">Detectar y conectar automáticamente</a><a class="btn" href="/api/telegram/alert-test">Enviar prueba</a></div></div></section>`);
+  const chatId=await resolveTelegramAlertChatId(env,true);
+  let meta=null;
+  if(env.LIVE_KV){
+    try{const raw=await env.LIVE_KV.get('config:telegram:alertChatMeta');meta=raw?JSON.parse(raw):null}catch(e){}
+  }
+  return productShell('Telegram Alert Setup',`<section class="hero"><span class="eyebrow">RECUPERACIÓN LEGACY TELEGRAM v039</span><h1>Conecta tu <span>Alert personal</span>.</h1><p class="lead">Ahora funciona incluso aunque Cloudflare no entregue temporalmente la KV. Primero hacemos llegar el mensaje; después consolidamos la persistencia.</p></section><section class="section"><div class="card"><h2>Estado actual</h2><p>Token: ${env.TELEGRAM_BOT_TOKEN?'✅':'❌'} · KV: ${env.LIVE_KV?'✅':'⚠️'} · Chat: ${chatId?'✅ '+escapeHtml(chatId):'⚠️ pendiente'}</p></div><div class="card"><h2>Paso único</h2><ol><li>Envía “Hola BetPro” al bot antiguo.</li><li>Pulsa el botón inferior.</li></ol><div class="actions"><a class="btn primary" href="/api/telegram/alert-discover">Detectar y enviar prueba ahora</a><a class="btn" href="/api/telegram/alert-test">Enviar otra prueba</a></div></div></section>`);
 }
 
 // ---------- MARKETING OS v038 · CENTRO DE APROBACIÓN DEL CEO ----------
@@ -8172,7 +8189,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/marketing-action') { const order=await updateMarketingOrderAction(env,url.searchParams.get('id'),url.searchParams.get('action')); return order?marketingOrderPage(order):marketingOrderPage(null); }
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
-  if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId?'kv_recovered':'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
+  if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!env.TELEGRAM_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
