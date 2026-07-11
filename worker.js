@@ -6458,7 +6458,8 @@ const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
 const BUILD_V046 = true;
-const VERSION = '2026-07-11-beta-v046-legacy-delegated-publishing';
+const BUILD_V047 = true;
+const VERSION = '2026-07-11-beta-v047-real-pipeline';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -6468,21 +6469,21 @@ const SAFETY = {
   activePaymentMethods: ['bizum', 'paypal'],
   manualApprovalRequired: true,
   realBettingDisabled: true,
-  demoDataMode: true,
+  demoDataMode: false,
   marketingAutoPublishDisabled: true,
   humanApprovalRequiredForContent: true,
   externalSportsApisDisabled: false,
-  legacyLiveBridgeEnabled: false,
+  legacyLiveBridgeEnabled: true,
   legacyCoreIntegrated: true,
   legacySourceReadOnly: true,
-  dataHubMode: 'hybrid-demo-plus-integrated-live-core',
+  dataHubMode: 'integrated-live-core-with-demo-fallback',
   probabilityEngineMode: 'demo-transparent-v1',
   valueDetectionMode: 'demo-only-no-betting',
   valueEngineMode: 'demo-ev-kelly-clv-v1',
   decisionEngineMode: 'demo-decision-picks-social-v1',
   coreEngineMode: 'demo-traceable-pipeline-v1',
   betproReportMode: 'demo-explainable-report-v1',
-  historicalMode: 'kv-optional-demo-history-v1',
+  historicalMode: 'kv-persistent-real-history-v2',
   socialDraftMode: 'human-review-required',
 };
 
@@ -6491,8 +6492,98 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history'
 ];
+
+
+
+// ---------- BETPRO AI v047: PIPELINE REAL SOBRE LEGACY v84 ----------
+// Lee el historial real que ya genera Legacy v84, aplica Quality + Risk y deja una cola
+// preparada para Premium/Free. La publicación sigue protegida: esta versión NO envía mensajes.
+function clamp047(n,min,max){ return Math.max(min,Math.min(max,n)); }
+function num047(v,fallback=0){ const n=Number(v); return Number.isFinite(n)?n:fallback; }
+function normalizePipelineCandidate047(x){
+  const confidence=clamp047(num047(x?.confidence,0),0,100);
+  const odd=num047(x?.odd || x?.betReal?.odd,0);
+  const market=String(x?.market || x?.forecast?.market || '');
+  const qualityBase = confidence*0.72 + (odd>=1.30 && odd<=3.50 ? 15 : odd>0 ? 7 : 0) + (market ? 8 : 0);
+  const qualityScore=clamp047(Math.round(qualityBase),0,100);
+  let riskScore=100-confidence;
+  if(!market) riskScore+=20;
+  if(!odd || odd<1.12 || odd>6) riskScore+=20;
+  if(x?.graded===true && x?.hit===false) riskScore+=10;
+  if(x?.push===true) riskScore+=5;
+  riskScore=clamp047(Math.round(riskScore),0,100);
+  const tier = qualityScore>=82 && riskScore<=28 ? 'premium-green'
+    : qualityScore>=70 && riskScore<=42 ? 'premium-yellow'
+    : qualityScore>=62 && riskScore<=50 ? 'free-candidate'
+    : 'discarded';
+  return {
+    id:String(x?.pickNum || x?.id || `${x?.home||'home'}-${x?.away||'away'}-${x?.loggedAt||Date.now()}`),
+    fixtureId:x?.id || null,
+    match:[x?.home,x?.away].filter(Boolean).join(' vs ') || x?.match || 'Partido',
+    league:x?.league || null,
+    market,
+    odd:odd || null,
+    confidence,
+    qualityScore,
+    riskScore,
+    tier,
+    graded:x?.graded===true,
+    hit:x?.hit===true ? true : x?.hit===false ? false : null,
+    loggedAt:x?.loggedAt || null,
+    source:'legacy-v84-forecastlog'
+  };
+}
+async function runPipeline047(env, opts={}){
+  const startedAt=Date.now();
+  if(!env.LIVE_KV) return {ok:false,version:VERSION,error:'LIVE_KV_missing'};
+  let raw=[];
+  try { const s=await env.LIVE_KV.get('forecastlog'); raw=s?JSON.parse(s):[]; } catch(e) { return {ok:false,version:VERSION,error:'forecastlog_invalid',detail:String(e?.message||e)}; }
+  const recent=[...raw].sort((a,b)=>(b?.loggedAt||0)-(a?.loggedAt||0)).slice(0,250);
+  const candidates=recent.map(normalizePipelineCandidate047);
+  const queues={
+    premium:candidates.filter(x=>x.tier==='premium-green'||x.tier==='premium-yellow'),
+    free:candidates.filter(x=>x.tier==='free-candidate'),
+    discarded:candidates.filter(x=>x.tier==='discarded')
+  };
+  const snapshot={
+    ok:true,
+    version:VERSION,
+    pipeline:'Legacy → Intelligence → Quality → Risk → Premium → Free → Historial → Learning',
+    sourceCount:raw.length,
+    analyzed:candidates.length,
+    queues:{premium:queues.premium.length,free:queues.free.length,discarded:queues.discarded.length},
+    premium:queues.premium.slice(0,25),
+    free:queues.free.slice(0,25),
+    learning:{graded:candidates.filter(x=>x.graded).length,hits:candidates.filter(x=>x.hit===true).length,misses:candidates.filter(x=>x.hit===false).length},
+    publishing:{enabled:false,reason:'human approval gate'},
+    generatedAt:new Date().toISOString(),
+    durationMs:Date.now()-startedAt
+  };
+  try {
+    await env.LIVE_KV.put('betpro:pipeline:latest',JSON.stringify(snapshot));
+    let history=[];
+    const h=await env.LIVE_KV.get('betpro:pipeline:history');
+    if(h) history=JSON.parse(h);
+    history.unshift({generatedAt:snapshot.generatedAt,queues:snapshot.queues,learning:snapshot.learning,sourceCount:snapshot.sourceCount});
+    if(history.length>100) history=history.slice(0,100);
+    await env.LIVE_KV.put('betpro:pipeline:history',JSON.stringify(history));
+  } catch(e) { snapshot.persistenceWarning=String(e?.message||e); }
+  return snapshot;
+}
+async function pipelineStatus047(env){
+  if(!env.LIVE_KV) return {ok:false,version:VERSION,kv:false,error:'LIVE_KV_missing'};
+  let latest=null;
+  try { const s=await env.LIVE_KV.get('betpro:pipeline:latest'); if(s) latest=JSON.parse(s); } catch(e) {}
+  return {ok:true,version:VERSION,kv:true,legacyCoreIntegrated:true,bridgeEnabled:true,publishingEnabled:false,latest};
+}
+async function pipelineHistory047(env){
+  if(!env.LIVE_KV) return {ok:false,version:VERSION,error:'LIVE_KV_missing'};
+  let history=[];
+  try { const s=await env.LIVE_KV.get('betpro:pipeline:history'); if(s) history=JSON.parse(s); } catch(e) {}
+  return {ok:true,version:VERSION,count:history.length,history};
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data, null, 2), {
@@ -8400,6 +8491,9 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/ops/run-now') return json(await operationalRun(env,url.origin,{force:url.searchParams.get('force')==='1'}));
   if(p==='/api/ops/status') return json(await operationalStatus(env));
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
+  if(p==='/api/pipeline/status') return json(await pipelineStatus047(env));
+  if(p==='/api/pipeline/run') return json(await runPipeline047(env,{manual:true}));
+  if(p==='/api/pipeline/history') return json(await pipelineHistory047(env));
   if(p==='/api/setup/runtime') {
     const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
     // v046: Premium y Free siguen publicados por Legacy v84, que conserva sus secretos cifrados.
@@ -8418,7 +8512,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
         ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))
       },
       requiredMissing,
-      nextAction:requiredMissing.length?'Restaurar LIVE_KV → BETPRO_MEMORY.':'Runtime listo. Premium y Free permanecen bajo Legacy v84; continuar con /api/ops/status.'
+      nextAction:requiredMissing.length?'Restaurar LIVE_KV → BETPRO_MEMORY.':'Runtime listo. Ejecutar /api/pipeline/run y validar /api/pipeline/status.'
     });
   }
   if(p==='/api/setup/test-premium') return json({ok:true,version:VERSION,mode:'delegated-to-legacy-v84',destination:'premium',note:'La publicación Premium usa TELEGRAM_CHANNEL_ID cifrado en el Worker Legacy; no se duplica en BetPro AI OS.'});
@@ -8482,7 +8576,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'),env);
   if(p==='/api/live/history') return proxyLegacyJson('/live/history',env);
   if(p==='/api/live/player-library') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
-  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.checks.push({name:'Operational Launch Flow v043 registrado',ok:true},{name:'Publicación Premium protegida por umbrales',ok:true},{name:'Informe matinal automático al CEO',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v045 Binding Bootstrap'; return json({ok:true,qa,bridge}); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.checks.push({name:'Operational Launch Flow v043 registrado',ok:true},{name:'Publicación Premium protegida por umbrales',ok:true},{name:'Informe matinal automático al CEO',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v047 Real Pipeline'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
