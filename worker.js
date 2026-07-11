@@ -6459,7 +6459,7 @@ const BUILD_V034 = true;
 const BUILD_V035 = true;
 const BUILD_V046 = true;
 const BUILD_V047 = true;
-const VERSION = '2026-07-11-beta-v0471-kv-independent-pipeline';
+const VERSION = '2026-07-11-beta-v0472-legacy-feed-recovery';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -6537,43 +6537,101 @@ function normalizePipelineCandidate047(x){
 }
 let PIPELINE_MEMORY_0471 = { latest: null, history: [] };
 
-async function readLegacyForecastLog0471(env){
-  // Primary path: call the already-running Legacy v84 Worker, which owns the real KV binding.
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    const r = await fetch(`${legacyBase(env)}/live/history`, {
-      headers: { 'accept': 'application/json' },
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-    if (r.ok) {
-      const body = await r.json();
-      if (Array.isArray(body?.log)) return { ok:true, log:body.log, source:'legacy-v84-http' };
-    }
-  } catch (e) {}
+async function fetchLegacyJson0472(path, env, timeoutMs=12000){
+  const attempts=[];
+  const bases=[legacyBase(env)];
+  for(const base of bases){
+    const url=`${base}${path}`;
+    try{
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),timeoutMs);
+      const r=await fetch(url,{headers:{accept:'application/json','cache-control':'no-cache'},signal:controller.signal});
+      clearTimeout(timer);
+      const text=await r.text();
+      let body=null; try{body=JSON.parse(text);}catch(e){}
+      attempts.push({url,status:r.status,ok:r.ok,json:!!body});
+      if(r.ok && body) return {ok:true,body,attempts,url};
+    }catch(e){ attempts.push({url,ok:false,error:String(e?.message||e)}); }
+  }
+  return {ok:false,body:null,attempts};
+}
 
-  // Secondary path: use local KV only when Cloudflare has preserved the binding.
-  if (env.LIVE_KV) {
-    try {
-      const raw = await env.LIVE_KV.get('forecastlog');
-      return { ok:true, log:raw ? JSON.parse(raw) : [], source:'shared-kv' };
-    } catch (e) {
-      return { ok:false, log:[], source:'shared-kv', error:String(e?.message||e) };
+function candidateFromBest0472(x, bucket){
+  const forecast=x?.forecast||x?.detail?.forecast||{};
+  const betReal=forecast?.betReal||x?.betReal||{};
+  return {
+    id:x?.pickNum||x?.id||x?.fixtureId||null,
+    home:x?.home||x?.match?.teams?.home?.name||x?.match?.home||null,
+    away:x?.away||x?.match?.teams?.away?.name||x?.match?.away||null,
+    league:x?.league||x?.match?.league?.name||null,
+    market:x?.market||forecast?.market||null,
+    odd:x?.odd||betReal?.odd||null,
+    confidence:x?.confidence||forecast?.confidence||0,
+    loggedAt:x?.loggedAt||x?.generatedAt||Date.now(),
+    graded:x?.graded,
+    hit:x?.hit,
+    sourceBucket:bucket
+  };
+}
+
+async function readLegacyForecastLog0471(env){
+  // Recovery order: published Telegram log -> complete history -> current ranked opportunities.
+  // This avoids treating an empty historical KV as proof that Legacy has no usable data.
+  const diagnostics={attempts:[],counts:{telegram:0,history:0,best:0,highValue:0}};
+  const merged=[];
+  const seen=new Set();
+  const add=(x,bucket)=>{
+    const c=bucket==='history'||bucket==='telegram' ? x : candidateFromBest0472(x,bucket);
+    const key=String(c?.pickNum||c?.id||`${c?.home||''}|${c?.away||''}|${c?.market||''}|${c?.loggedAt||''}`);
+    if(!seen.has(key)){seen.add(key);merged.push(c);}
+  };
+
+  for(const spec of [
+    {path:'/live/telegram-log',bucket:'telegram',pick:b=>Array.isArray(b?.log)?b.log:[]},
+    {path:'/live/history',bucket:'history',pick:b=>Array.isArray(b?.log)?b.log:[]},
+    {path:'/live/best',bucket:'best',pick:b=>Array.isArray(b?.top)?b.top:[]},
+    {path:'/live/best',bucket:'highValue',pick:b=>Array.isArray(b?.highValue)?b.highValue:[]}
+  ]){
+    const r=await fetchLegacyJson0472(spec.path,env);
+    diagnostics.attempts.push(...(r.attempts||[]));
+    if(r.ok){
+      const items=spec.pick(r.body);
+      diagnostics.counts[spec.bucket]=items.length;
+      items.forEach(x=>add(x,spec.bucket));
     }
   }
 
-  // Final path: integrated Legacy core. This keeps the endpoint available even if the external
-  // Worker is temporarily unreachable; it never blocks startup on a missing KV binding.
-  try {
-    const legacy = await legacyFetch('/live/history', 12000, env);
-    if (legacy.ok && Array.isArray(legacy.body?.log)) {
-      return { ok:true, log:legacy.body.log, source:'integrated-legacy-core' };
-    }
-  } catch (e) {}
-  return { ok:false, log:[], source:'unavailable', error:'legacy_history_unavailable' };
-}
+  // Shared KV remains useful when Cloudflare preserves the binding.
+  if(env.LIVE_KV){
+    try{
+      const raw=await env.LIVE_KV.get('forecastlog');
+      const local=raw?JSON.parse(raw):[];
+      if(Array.isArray(local)) local.forEach(x=>add(x,'history'));
+      diagnostics.localKvCount=Array.isArray(local)?local.length:0;
+    }catch(e){diagnostics.localKvError=String(e?.message||e);}
+  }
 
+  // Integrated core fallback. It can be empty without KV, but still provides a final diagnostic.
+  if(!merged.length){
+    try{
+      const legacy=await legacyFetch('/live/best',12000,env);
+      diagnostics.integratedBestOk=legacy.ok;
+      const top=Array.isArray(legacy.body?.top)?legacy.body.top:[];
+      const high=Array.isArray(legacy.body?.highValue)?legacy.body.highValue:[];
+      top.forEach(x=>add(x,'best'));
+      high.forEach(x=>add(x,'highValue'));
+    }catch(e){diagnostics.integratedError=String(e?.message||e);}
+  }
+
+  const reachable=diagnostics.attempts.some(a=>a.ok);
+  return {
+    ok: reachable || merged.length>0,
+    log: merged,
+    source: merged.length ? 'legacy-v84-multi-feed' : (reachable?'legacy-v84-reachable-empty':'legacy-unavailable'),
+    warning: merged.length ? null : (reachable?'Legacy responde, pero ahora mismo no devuelve picks publicados, históricos ni oportunidades clasificadas.':'No se pudo contactar con el Legacy.'),
+    diagnostics
+  };
+}
 async function runPipeline047(env, opts={}){
   const startedAt=Date.now();
   const sourceResult = await readLegacyForecastLog0471(env);
@@ -6591,7 +6649,8 @@ async function runPipeline047(env, opts={}){
     pipeline:'Legacy → Intelligence → Quality → Risk → Premium → Free → Historial → Learning',
     source:sourceResult.source,
     sourceAvailable:sourceResult.ok,
-    sourceWarning:sourceResult.ok?null:sourceResult.error,
+    sourceWarning:sourceResult.warning || (sourceResult.ok?null:sourceResult.error),
+    sourceDiagnostics:sourceResult.diagnostics || null,
     sourceCount:raw.length,
     analyzed:candidates.length,
     queues:{premium:queues.premium.length,free:queues.free.length,discarded:queues.discarded.length},
