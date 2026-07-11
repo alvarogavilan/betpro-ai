@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-11-beta-v041-official-betpro-alert-bot';
+const VERSION = '2026-07-11-beta-v042-telegram-token-fix';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -8024,7 +8024,7 @@ async function telegramSendHtml(env, chatId, text, replyMarkup=null){
   if(!token || !chatId) return {ok:false,reason:'telegram_not_configured'};
   const body={chat_id:chatId,text,parse_mode:'HTML',disable_web_page_preview:true};
   if(replyMarkup) body.reply_markup=replyMarkup;
-  const r=await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{
+  const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
     method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)
   });
   let data=null; try{data=await r.json()}catch(e){}
