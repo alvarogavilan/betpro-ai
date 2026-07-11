@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-11-beta-v042-telegram-token-fix';
+const VERSION = '2026-07-11-beta-v044-runtime-compatibility';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -8157,7 +8157,37 @@ async function scheduledMarketingBrief(env){
 
 
 // ============================================================================
-// BETPRO OPERATIONAL LAUNCH FLOW v043
+
+// Runtime compatibility: reutiliza nombres heredados sin duplicar configuración.
+function normalizeRuntimeEnv(env){
+  if(!env||typeof env!=="object") return env;
+  // KV aliases observed across previous BetPro deployments.
+  env.LIVE_KV = env.LIVE_KV || env.BETPRO_MEMORY || env.BETPRO_KV || env.PICKS_KV || env.FUNDING_KV || null;
+  // Premium/client channel aliases.
+  env.TELEGRAM_CHANNEL_ID = env.TELEGRAM_CHANNEL_ID || env.TELEGRAM_PREMIUM_CHANNEL_ID || env.PREMIUM_CHANNEL_ID || env.TELEGRAM_PRIVATE_CHANNEL_ID || null;
+  // Free channel aliases.
+  env.TELEGRAM_FREE_CHANNEL_ID = env.TELEGRAM_FREE_CHANNEL_ID || env.FREE_CHANNEL_ID || env.TELEGRAM_GRATIS_CHANNEL_ID || null;
+  // Keep the official BetPro alert bot isolated from Legacy/Smart Money.
+  env.BETPRO_ALERT_CHAT_ID = env.BETPRO_ALERT_CHAT_ID || env.TELEGRAM_CHAT_ID || null;
+  return env;
+}
+
+async function testConfiguredDestination(env, kind){
+  normalizeRuntimeEnv(env);
+  const map={
+    premium:{id:env.TELEGRAM_CHANNEL_ID,label:'CANAL PREMIUM'},
+    free:{id:env.TELEGRAM_FREE_CHANNEL_ID,label:'CANAL GRATUITO'},
+    ceo:{id:betproAlertChatId(env),label:'CEO ALERT'}
+  };
+  const target=map[kind];
+  if(!target) return {ok:false,error:'Destino desconocido'};
+  if(!target.id) return {ok:false,error:`${target.label} no configurado`};
+  const text=`✅ <b>BETPRO AI · PRUEBA ${target.label}</b>\n\nConexión verificada correctamente.`;
+  const sent=await telegramSendHtml(env,target.id,text);
+  return {ok:!!sent.ok,kind,chatId:String(target.id),telegram:sent};
+}
+
+// BETPRO OPERATIONAL LAUNCH FLOW v044
 // Primer ciclo operativo real: Legacy -> Calidad -> CEO Alert -> Telegram.
 // Mantiene la autopublicación de picks apagada por defecto. Para activarla de
 // forma deliberada: BETPRO_TELEGRAM_AUTOPUBLISH=true. El contenido gratuito
@@ -8302,7 +8332,7 @@ async function scheduledOperationalLaunch(env){
 }
 
 
-const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
+const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
   if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
   if(p==='/') return layoutProductHome();
@@ -8359,6 +8389,9 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/api/ops/run-now') return json(await operationalRun(env,url.origin,{force:url.searchParams.get('force')==='1'}));
   if(p==='/api/ops/status') return json(await operationalStatus(env));
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
+  if(p==='/api/setup/runtime') return json({ok:true,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource:env.LIVE_KV?'resolved':'missing',premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing:[!env.LIVE_KV?'LIVE_KV (o alias compatible)':null,!env.TELEGRAM_CHANNEL_ID?'TELEGRAM_CHANNEL_ID':null,!env.TELEGRAM_FREE_CHANNEL_ID?'TELEGRAM_FREE_CHANNEL_ID':null].filter(Boolean)});
+  if(p==='/api/setup/test-premium') return json(await testConfiguredDestination(env,'premium'));
+  if(p==='/api/setup/test-free') return json(await testConfiguredDestination(env,'free'));
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
@@ -8440,6 +8473,7 @@ export default {
     return NEW_WORKER.fetch(request, env, ctx);
   },
   async scheduled(controller, env, ctx) {
+    normalizeRuntimeEnv(env);
     const jobs=[];
     if (typeof LEGACY_WORKER.scheduled === 'function') jobs.push(Promise.resolve(LEGACY_WORKER.scheduled(controller, env, ctx)));
     jobs.push(scheduledMarketingBrief(env));
