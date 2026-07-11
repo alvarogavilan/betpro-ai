@@ -6459,7 +6459,7 @@ const BUILD_V034 = true;
 const BUILD_V035 = true;
 const BUILD_V046 = true;
 const BUILD_V047 = true;
-const VERSION = '2026-07-11-beta-v0472-legacy-feed-recovery';
+const VERSION = '2026-07-11-beta-v0473-integrated-legacy-core';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -6539,20 +6539,39 @@ let PIPELINE_MEMORY_0471 = { latest: null, history: [] };
 
 async function fetchLegacyJson0472(path, env, timeoutMs=12000){
   const attempts=[];
-  const bases=[legacyBase(env)];
-  for(const base of bases){
-    const url=`${base}${path}`;
-    try{
-      const controller=new AbortController();
-      const timer=setTimeout(()=>controller.abort(),timeoutMs);
-      const r=await fetch(url,{headers:{accept:'application/json','cache-control':'no-cache'},signal:controller.signal});
-      clearTimeout(timer);
-      const text=await r.text();
-      let body=null; try{body=JSON.parse(text);}catch(e){}
-      attempts.push({url,status:r.status,ok:r.ok,json:!!body});
-      if(r.ok && body) return {ok:true,body,attempts,url};
-    }catch(e){ attempts.push({url,ok:false,error:String(e?.message||e)}); }
+
+  // Primary source: the real Legacy v109 core already embedded in this same worker.
+  // This avoids network DNS/routes, keeps the existing KV/secrets, and cannot return a
+  // false 404 caused by calling the wrong external deployment.
+  try{
+    const internalUrl=`https://legacy.internal${path}`;
+    const r=await LEGACY_WORKER.fetch(
+      new Request(internalUrl,{headers:{accept:'application/json','cache-control':'no-cache'}}),
+      env,
+      {waitUntil(){},passThroughOnException(){}}
+    );
+    const text=await r.text();
+    let body=null; try{body=JSON.parse(text);}catch(e){}
+    attempts.push({url:internalUrl,status:r.status,ok:r.ok,json:!!body,source:'integrated-core'});
+    if(r.ok && body) return {ok:true,body,attempts,url:internalUrl,source:'integrated-core'};
+  }catch(e){
+    attempts.push({url:`https://legacy.internal${path}`,ok:false,error:String(e?.message||e),source:'integrated-core'});
   }
+
+  // Secondary fallback: external Legacy deployment, only if the integrated core failed.
+  const base=legacyBase(env);
+  const url=`${base}${path}`;
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeoutMs);
+    const r=await fetch(url,{headers:{accept:'application/json','cache-control':'no-cache'},signal:controller.signal});
+    clearTimeout(timer);
+    const text=await r.text();
+    let body=null; try{body=JSON.parse(text);}catch(e){}
+    attempts.push({url,status:r.status,ok:r.ok,json:!!body,source:'external-fallback'});
+    if(r.ok && body) return {ok:true,body,attempts,url,source:'external-fallback'};
+  }catch(e){ attempts.push({url,ok:false,error:String(e?.message||e),source:'external-fallback'}); }
+
   return {ok:false,body:null,attempts};
 }
 
