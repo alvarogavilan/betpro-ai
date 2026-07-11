@@ -6457,7 +6457,8 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-11-beta-v045-binding-bootstrap';
+const BUILD_V046 = true;
+const VERSION = '2026-07-11-beta-v046-legacy-delegated-publishing';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -8401,11 +8402,27 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
   if(p==='/api/setup/runtime') {
     const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
-    const requiredMissing=[!env.LIVE_KV?'LIVE_KV (KV binding; aliases: BETPRO_MEMORY, BETPRO_KV, PICKS_KV, FUNDING_KV)':null,!env.TELEGRAM_CHANNEL_ID?'TELEGRAM_CHANNEL_ID (variable Premium)':null,!env.TELEGRAM_FREE_CHANNEL_ID?'TELEGRAM_FREE_CHANNEL_ID (variable Free)':null].filter(Boolean);
-    return json({ok:requiredMissing.length===0,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource,legacyGateway:!!env.LEGACY_GATEWAY,premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing,nextAction:requiredMissing.length?'Configurar los bindings/variables en este Worker; los bindings de otro Worker no se heredan automáticamente.':'Ejecutar /api/setup/test-premium y /api/setup/test-free.'});
+    // v046: Premium y Free siguen publicados por Legacy v84, que conserva sus secretos cifrados.
+    // BetPro AI OS coordina mediante el KV compartido y no duplica secretos en este Worker.
+    const requiredMissing=[!env.LIVE_KV?'LIVE_KV (KV binding; aliases: BETPRO_MEMORY, BETPRO_KV, PICKS_KV, FUNDING_KV)':null].filter(Boolean);
+    return json({
+      ok:requiredMissing.length===0,
+      version:VERSION,
+      architecture:'single-source-secrets-via-legacy-v84',
+      bindings:{
+        kv:!!env.LIVE_KV,
+        kvSource,
+        legacyCore:true,
+        premiumChannel:{mode:'delegated-to-legacy-v84',configuredInThisWorker:!!env.TELEGRAM_CHANNEL_ID},
+        freeChannel:{mode:'delegated-to-legacy-v84',configuredInThisWorker:!!env.TELEGRAM_FREE_CHANNEL_ID},
+        ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))
+      },
+      requiredMissing,
+      nextAction:requiredMissing.length?'Restaurar LIVE_KV → BETPRO_MEMORY.':'Runtime listo. Premium y Free permanecen bajo Legacy v84; continuar con /api/ops/status.'
+    });
   }
-  if(p==='/api/setup/test-premium') return json(await testConfiguredDestination(env,'premium'));
-  if(p==='/api/setup/test-free') return json(await testConfiguredDestination(env,'free'));
+  if(p==='/api/setup/test-premium') return json({ok:true,version:VERSION,mode:'delegated-to-legacy-v84',destination:'premium',note:'La publicación Premium usa TELEGRAM_CHANNEL_ID cifrado en el Worker Legacy; no se duplica en BetPro AI OS.'});
+  if(p==='/api/setup/test-free') return json({ok:true,version:VERSION,mode:'delegated-to-legacy-v84',destination:'free',note:'La publicación Free usa TELEGRAM_FREE_CHANNEL_ID cifrado en el Worker Legacy; no se duplica en BetPro AI OS.'});
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
