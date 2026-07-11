@@ -4123,7 +4123,14 @@ async function pinTelegramMessage(env, chatId, messageId) {
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
+async function sendViaLegacyGateway(env,destination,text,replyToMessageId){
+  if(!env.LEGACY_GATEWAY) return {ok:false,error:'Falta LEGACY_GATEWAY'};
+  try{const r=await env.LEGACY_GATEWAY.fetch('https://legacy.internal/internal/betpro-ai/telegram-gateway-v046',{method:'POST',headers:{'content-type':'application/json','x-betpro-gateway-key':'g9ZZfYLFOqNT34mD-C6c5YzLCci0aMnsvNZOvpctZoU'},body:JSON.stringify({destination,text,replyToMessageId:replyToMessageId||null})}); const j=await r.json().catch(()=>({ok:false,error:'Respuesta no JSON'})); return {...j,status:r.status};}catch(e){return {ok:false,error:e.message};}
+}
+
 async function sendTelegramRawTo(env, chatId, text, replyToMessageId) {
+  if(chatId==='__LEGACY_GATEWAY_PREMIUM__'){const g=await sendViaLegacyGateway(env,'premium',text,replyToMessageId);return g.ok?(g.messageId||true):null;}
+  if(chatId==='__LEGACY_GATEWAY_FREE__'){const g=await sendViaLegacyGateway(env,'free',text,replyToMessageId);return g.ok?(g.messageId||true):null;}
   if (!env.TELEGRAM_BOT_TOKEN || !chatId) return null;
   try {
     const body = { chat_id: chatId, text, parse_mode: 'MarkdownV2', disable_web_page_preview: true };
@@ -8169,6 +8176,7 @@ function normalizeRuntimeEnv(env){
   env.TELEGRAM_CHANNEL_ID = env.TELEGRAM_CHANNEL_ID || env.TELEGRAM_PREMIUM_CHANNEL_ID || env.PREMIUM_CHANNEL_ID || env.TELEGRAM_PRIVATE_CHANNEL_ID || null;
   // Free channel aliases.
   env.TELEGRAM_FREE_CHANNEL_ID = env.TELEGRAM_FREE_CHANNEL_ID || env.FREE_CHANNEL_ID || env.TELEGRAM_GRATIS_CHANNEL_ID || null;
+  if(env.LEGACY_GATEWAY){ env.TELEGRAM_CHANNEL_ID=env.TELEGRAM_CHANNEL_ID||'__LEGACY_GATEWAY_PREMIUM__'; env.TELEGRAM_FREE_CHANNEL_ID=env.TELEGRAM_FREE_CHANNEL_ID||'__LEGACY_GATEWAY_FREE__'; }
   // Keep the official BetPro alert bot isolated from Legacy/Smart Money.
   env.BETPRO_ALERT_CHAT_ID = env.BETPRO_ALERT_CHAT_ID || env.TELEGRAM_CHAT_ID || null;
   return env;
@@ -8394,7 +8402,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/setup/runtime') {
     const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
     const requiredMissing=[!env.LIVE_KV?'LIVE_KV (KV binding; aliases: BETPRO_MEMORY, BETPRO_KV, PICKS_KV, FUNDING_KV)':null,!env.TELEGRAM_CHANNEL_ID?'TELEGRAM_CHANNEL_ID (variable Premium)':null,!env.TELEGRAM_FREE_CHANNEL_ID?'TELEGRAM_FREE_CHANNEL_ID (variable Free)':null].filter(Boolean);
-    return json({ok:requiredMissing.length===0,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource,premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing,nextAction:requiredMissing.length?'Configurar los bindings/variables en este Worker; los bindings de otro Worker no se heredan automáticamente.':'Ejecutar /api/setup/test-premium y /api/setup/test-free.'});
+    return json({ok:requiredMissing.length===0,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource,legacyGateway:!!env.LEGACY_GATEWAY,premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing,nextAction:requiredMissing.length?'Configurar los bindings/variables en este Worker; los bindings de otro Worker no se heredan automáticamente.':'Ejecutar /api/setup/test-premium y /api/setup/test-free.'});
   }
   if(p==='/api/setup/test-premium') return json(await testConfiguredDestination(env,'premium'));
   if(p==='/api/setup/test-free') return json(await testConfiguredDestination(env,'free'));
