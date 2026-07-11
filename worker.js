@@ -6459,7 +6459,7 @@ const BUILD_V034 = true;
 const BUILD_V035 = true;
 const BUILD_V046 = true;
 const BUILD_V047 = true;
-const VERSION = '2026-07-11-beta-v047-real-pipeline';
+const VERSION = '2026-07-11-beta-v0471-kv-independent-pipeline';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -6535,11 +6535,49 @@ function normalizePipelineCandidate047(x){
     source:'legacy-v84-forecastlog'
   };
 }
+let PIPELINE_MEMORY_0471 = { latest: null, history: [] };
+
+async function readLegacyForecastLog0471(env){
+  // Primary path: call the already-running Legacy v84 Worker, which owns the real KV binding.
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    const r = await fetch(`${legacyBase(env)}/live/history`, {
+      headers: { 'accept': 'application/json' },
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (r.ok) {
+      const body = await r.json();
+      if (Array.isArray(body?.log)) return { ok:true, log:body.log, source:'legacy-v84-http' };
+    }
+  } catch (e) {}
+
+  // Secondary path: use local KV only when Cloudflare has preserved the binding.
+  if (env.LIVE_KV) {
+    try {
+      const raw = await env.LIVE_KV.get('forecastlog');
+      return { ok:true, log:raw ? JSON.parse(raw) : [], source:'shared-kv' };
+    } catch (e) {
+      return { ok:false, log:[], source:'shared-kv', error:String(e?.message||e) };
+    }
+  }
+
+  // Final path: integrated Legacy core. This keeps the endpoint available even if the external
+  // Worker is temporarily unreachable; it never blocks startup on a missing KV binding.
+  try {
+    const legacy = await legacyFetch('/live/history', 12000, env);
+    if (legacy.ok && Array.isArray(legacy.body?.log)) {
+      return { ok:true, log:legacy.body.log, source:'integrated-legacy-core' };
+    }
+  } catch (e) {}
+  return { ok:false, log:[], source:'unavailable', error:'legacy_history_unavailable' };
+}
+
 async function runPipeline047(env, opts={}){
   const startedAt=Date.now();
-  if(!env.LIVE_KV) return {ok:false,version:VERSION,error:'LIVE_KV_missing'};
-  let raw=[];
-  try { const s=await env.LIVE_KV.get('forecastlog'); raw=s?JSON.parse(s):[]; } catch(e) { return {ok:false,version:VERSION,error:'forecastlog_invalid',detail:String(e?.message||e)}; }
+  const sourceResult = await readLegacyForecastLog0471(env);
+  const raw = Array.isArray(sourceResult.log) ? sourceResult.log : [];
   const recent=[...raw].sort((a,b)=>(b?.loggedAt||0)-(a?.loggedAt||0)).slice(0,250);
   const candidates=recent.map(normalizePipelineCandidate047);
   const queues={
@@ -6551,6 +6589,9 @@ async function runPipeline047(env, opts={}){
     ok:true,
     version:VERSION,
     pipeline:'Legacy → Intelligence → Quality → Risk → Premium → Free → Historial → Learning',
+    source:sourceResult.source,
+    sourceAvailable:sourceResult.ok,
+    sourceWarning:sourceResult.ok?null:sourceResult.error,
     sourceCount:raw.length,
     analyzed:candidates.length,
     queues:{premium:queues.premium.length,free:queues.free.length,discarded:queues.discarded.length},
@@ -6558,31 +6599,41 @@ async function runPipeline047(env, opts={}){
     free:queues.free.slice(0,25),
     learning:{graded:candidates.filter(x=>x.graded).length,hits:candidates.filter(x=>x.hit===true).length,misses:candidates.filter(x=>x.hit===false).length},
     publishing:{enabled:false,reason:'human approval gate'},
+    persistence:{mode:env.LIVE_KV?'kv-plus-memory':'memory-fallback',kvAvailable:!!env.LIVE_KV},
     generatedAt:new Date().toISOString(),
     durationMs:Date.now()-startedAt
   };
-  try {
-    await env.LIVE_KV.put('betpro:pipeline:latest',JSON.stringify(snapshot));
-    let history=[];
-    const h=await env.LIVE_KV.get('betpro:pipeline:history');
-    if(h) history=JSON.parse(h);
-    history.unshift({generatedAt:snapshot.generatedAt,queues:snapshot.queues,learning:snapshot.learning,sourceCount:snapshot.sourceCount});
-    if(history.length>100) history=history.slice(0,100);
-    await env.LIVE_KV.put('betpro:pipeline:history',JSON.stringify(history));
-  } catch(e) { snapshot.persistenceWarning=String(e?.message||e); }
+
+  PIPELINE_MEMORY_0471.latest=snapshot;
+  PIPELINE_MEMORY_0471.history.unshift({generatedAt:snapshot.generatedAt,queues:snapshot.queues,learning:snapshot.learning,sourceCount:snapshot.sourceCount,source:snapshot.source});
+  if(PIPELINE_MEMORY_0471.history.length>100) PIPELINE_MEMORY_0471.history=PIPELINE_MEMORY_0471.history.slice(0,100);
+
+  if(env.LIVE_KV){
+    try {
+      await env.LIVE_KV.put('betpro:pipeline:latest',JSON.stringify(snapshot));
+      let history=[];
+      const h=await env.LIVE_KV.get('betpro:pipeline:history');
+      if(h) history=JSON.parse(h);
+      history.unshift({generatedAt:snapshot.generatedAt,queues:snapshot.queues,learning:snapshot.learning,sourceCount:snapshot.sourceCount,source:snapshot.source});
+      if(history.length>100) history=history.slice(0,100);
+      await env.LIVE_KV.put('betpro:pipeline:history',JSON.stringify(history));
+    } catch(e) { snapshot.persistenceWarning=String(e?.message||e); }
+  }
   return snapshot;
 }
 async function pipelineStatus047(env){
-  if(!env.LIVE_KV) return {ok:false,version:VERSION,kv:false,error:'LIVE_KV_missing'};
-  let latest=null;
-  try { const s=await env.LIVE_KV.get('betpro:pipeline:latest'); if(s) latest=JSON.parse(s); } catch(e) {}
-  return {ok:true,version:VERSION,kv:true,legacyCoreIntegrated:true,bridgeEnabled:true,publishingEnabled:false,latest};
+  let latest=PIPELINE_MEMORY_0471.latest;
+  if(env.LIVE_KV){
+    try { const s=await env.LIVE_KV.get('betpro:pipeline:latest'); if(s) latest=JSON.parse(s); } catch(e) {}
+  }
+  return {ok:true,version:VERSION,kv:!!env.LIVE_KV,kvRequired:false,legacyCoreIntegrated:true,bridgeEnabled:true,publishingEnabled:false,persistenceMode:env.LIVE_KV?'kv-plus-memory':'memory-fallback',latest};
 }
 async function pipelineHistory047(env){
-  if(!env.LIVE_KV) return {ok:false,version:VERSION,error:'LIVE_KV_missing'};
-  let history=[];
-  try { const s=await env.LIVE_KV.get('betpro:pipeline:history'); if(s) history=JSON.parse(s); } catch(e) {}
-  return {ok:true,version:VERSION,count:history.length,history};
+  let history=PIPELINE_MEMORY_0471.history;
+  if(env.LIVE_KV){
+    try { const s=await env.LIVE_KV.get('betpro:pipeline:history'); if(s) history=JSON.parse(s); } catch(e) {}
+  }
+  return {ok:true,version:VERSION,kv:!!env.LIVE_KV,kvRequired:false,count:history.length,history};
 }
 
 function json(data, status = 200) {
@@ -8498,9 +8549,10 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
     const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
     // v046: Premium y Free siguen publicados por Legacy v84, que conserva sus secretos cifrados.
     // BetPro AI OS coordina mediante el KV compartido y no duplica secretos en este Worker.
-    const requiredMissing=[!env.LIVE_KV?'LIVE_KV (KV binding; aliases: BETPRO_MEMORY, BETPRO_KV, PICKS_KV, FUNDING_KV)':null].filter(Boolean);
+    const requiredMissing=[];
+    const warnings=[!env.LIVE_KV?'LIVE_KV no disponible: pipeline operativo mediante Legacy v84 HTTP + memoria temporal; persistencia KV pendiente.':null].filter(Boolean);
     return json({
-      ok:requiredMissing.length===0,
+      ok:true,
       version:VERSION,
       architecture:'single-source-secrets-via-legacy-v84',
       bindings:{
@@ -8512,7 +8564,8 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
         ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))
       },
       requiredMissing,
-      nextAction:requiredMissing.length?'Restaurar LIVE_KV → BETPRO_MEMORY.':'Runtime listo. Ejecutar /api/pipeline/run y validar /api/pipeline/status.'
+      warnings,
+      nextAction:'Runtime listo. Ejecutar /api/pipeline/run y validar /api/pipeline/status.'
     });
   }
   if(p==='/api/setup/test-premium') return json({ok:true,version:VERSION,mode:'delegated-to-legacy-v84',destination:'premium',note:'La publicación Premium usa TELEGRAM_CHANNEL_ID cifrado en el Worker Legacy; no se duplica en BetPro AI OS.'});
