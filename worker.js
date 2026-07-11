@@ -8045,6 +8045,34 @@ async function computeQa(env){ const checks=[{name:'Version v034 Client-Safe Liv
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
+
+function adminAuthToken(env) {
+  return String(env.BETPRO_ADMIN_TOKEN || env.ADMIN_TOKEN || env.CEO_ADMIN_TOKEN || '').trim();
+}
+
+function extractAdminCredential(request) {
+  const url = new URL(request.url);
+  const bearer = request.headers.get('Authorization') || '';
+  if (bearer.toLowerCase().startsWith('bearer ')) return bearer.slice(7).trim();
+  const headerToken = request.headers.get('X-BetPro-Admin-Token') || request.headers.get('X-Admin-Token') || '';
+  if (headerToken) return headerToken.trim();
+  return (url.searchParams.get('admin_token') || url.searchParams.get('token') || '').trim();
+}
+
+function requireAdminAuth(request, env) {
+  const expected = adminAuthToken(env);
+  if (!expected) return null; // compatibilidad: instalaciones existentes sin token mantienen comportamiento actual
+  const received = extractAdminCredential(request);
+  if (received && received === expected) return null;
+  return json({ ok:false, error:'admin_auth_required', message:'Admin token requerido para acceder a recursos internos.' }, 401);
+}
+
+async function withAdminAuth(request, env, handler) {
+  const denied = requireAdminAuth(request, env);
+  if (denied) return denied;
+  return handler();
+}
+
 async function handleRevenueRequest(request, env){ const form=await request.formData(); const list=await allRequests(env); const id=nextFounderId(list); const now=new Date().toISOString(); const item={id,name:String(form.get('name')||'').trim(),contact:String(form.get('contact')||'').trim(),plan:String(form.get('plan')||'founder_monthly'),paymentMethod:String(form.get('paymentMethod')||'bizum'),source:String(form.get('source')||'direct'),note:String(form.get('note')||''),status:'pending_payment',createdAt:now,updatedAt:now,events:[{type:'request.created',at:now}]}; list.unshift(item); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.request.created',at:now,id,source:item.source}); return Response.redirect(new URL(`/success?id=${encodeURIComponent(id)}`, request.url).toString(),303); }
 async function handleAdminUpdate(request, env){ const form=await request.formData(); const id=String(form.get('id')||''); const status=String(form.get('status')||''); const list=await allRequests(env); const now=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx<0) return json({ok:false,error:'not_found'},404); list[idx].status=status; list[idx].updatedAt=now; list[idx].events=list[idx].events||[]; list[idx].events.push({type:`status.${status}`,at:now,actor:'CEO/manual'}); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.status.updated',at:now,id,status}); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
 
@@ -8565,14 +8593,14 @@ async function scheduledOperationalLaunch(env){
 
 const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
-  if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
+  if(request.method==='POST' && p==='/api/admin/revenue/update') return withAdminAuth(request,env,()=>handleAdminUpdate(request,env));
   if(p==='/') return layoutProductHome();
   if(p==='/players-center') return layoutPlayersCenter();
   if(p==='/founders') return layoutFounders();
   if(p==='/checkout') return layoutCheckout();
   if(p==='/success') return layoutSuccess(url.searchParams.get('id')||'');
   if(p==='/revenue') return layoutRevenue(env);
-  if(p==='/admin/revenue') return layoutAdminRevenue(env);
+  if(p==='/admin/revenue') return withAdminAuth(request,env,()=>layoutAdminRevenue(env));
   if(p==='/founder') return layoutFounder(env,url);
   if(p==='/sports') return layoutSports();
   if(p==='/match') return layoutMatch(url);
@@ -8651,7 +8679,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
-  if(p==='/api/revenue/requests') return json({ok:true,count:(await allRequests(env)).length,requests:await allRequests(env)});
+  if(p==='/api/revenue/requests') return withAdminAuth(request,env,async()=>{ const requests=await allRequests(env); return json({ok:true,count:requests.length,requests}); });
   if(p==='/api/founder/status') { const id=url.searchParams.get('id'); const found=(await allRequests(env)).find(x=>x.id===id); return json({ok:!!found,founder:found||null}); }
   if(p==='/api/sports/reports') return json({ok:true,version:VERSION,reports:[analyzeMatch({})]});
   if(p==='/api/data/status') return json({ok:true,status:dataHubStatus(),safety:SAFETY});
