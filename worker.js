@@ -1,3 +1,4 @@
+import { requireRole, forbiddenResponse, ROLES } from './auth.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -8565,7 +8566,11 @@ async function scheduledOperationalLaunch(env){
 
 const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
-  if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
+  if(request.method==='POST' && p==='/api/admin/revenue/update') {
+    const auth = requireRole(request, env, ROLES.ADMIN);
+    if (!auth.ok) return forbiddenResponse(ROLES.ADMIN);
+    return handleAdminUpdate(request,env);
+  }
   if(p==='/') return layoutProductHome();
   if(p==='/players-center') return layoutPlayersCenter();
   if(p==='/founders') return layoutFounders();
