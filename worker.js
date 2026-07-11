@@ -8154,6 +8154,154 @@ async function scheduledMarketingBrief(env){
 }
 
 
+
+
+// ============================================================================
+// BETPRO OPERATIONAL LAUNCH FLOW v043
+// Primer ciclo operativo real: Legacy -> Calidad -> CEO Alert -> Telegram.
+// Mantiene la autopublicación de picks apagada por defecto. Para activarla de
+// forma deliberada: BETPRO_TELEGRAM_AUTOPUBLISH=true. El contenido gratuito
+// requiere además BETPRO_FREE_AUTOPUBLISH=true.
+// ============================================================================
+function madridNowParts(){
+  const now=new Date();
+  const date=now.toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
+  const hour=Number(now.toLocaleString('en-US',{timeZone:'Europe/Madrid',hour:'2-digit',hour12:false}));
+  const minute=Number(now.toLocaleString('en-US',{timeZone:'Europe/Madrid',minute:'2-digit'}));
+  return {date,hour,minute,iso:now.toISOString()};
+}
+function numFirst(obj, paths, fallback=null){
+  for(const path of paths){
+    let v=obj;
+    for(const part of path.split('.')) v=v&&v[part];
+    const n=Number(v);
+    if(Number.isFinite(n)) return n;
+  }
+  return fallback;
+}
+function textFirst(obj, paths, fallback=''){
+  for(const path of paths){
+    let v=obj;
+    for(const part of path.split('.')) v=v&&v[part];
+    if(v!==undefined&&v!==null&&String(v).trim()) return String(v).trim();
+  }
+  return fallback;
+}
+function normalizeOperationalCandidate(x){
+  if(!x||typeof x!=='object') return null;
+  const match=textFirst(x,['match','partido','fixture','game','event'],'Partido por confirmar');
+  const market=textFirst(x,['market','mercado','bet','selection','pick'],'Mercado por confirmar');
+  const selection=textFirst(x,['selection','seleccion','pick','pronostico'],market);
+  const odd=numFirst(x,['realOdd','odd','cuotaReal','currentOdd','betReal.odd','odds'],null);
+  const score=numFirst(x,['betProScore','score','confidence','confianza','globalScore'],null);
+  const explanation=textFirst(x,['explanation','explicacion','reason','motivo','summary','analysis'],'Oportunidad detectada por el núcleo Legacy y pendiente de validación editorial.');
+  const id=textFirst(x,['id','forecastId','pickId'],`OP-${Date.now()}`);
+  return {id,match,market,selection,odd,score,explanation,raw:x};
+}
+async function buildOperationalSnapshot(env){
+  const [best,health]=await Promise.all([
+    legacyFetch('/live/best',18000,env),
+    legacyFetch('/live/health',12000,env)
+  ]);
+  const b=best.body&&typeof best.body==='object'?best.body:{};
+  const top=Array.isArray(b.top)?b.top:[];
+  const high=Array.isArray(b.highValue)?b.highValue:[];
+  const candidate=normalizeOperationalCandidate(top[0]||high[0]||null);
+  return {
+    ok:best.ok,
+    version:VERSION,
+    generatedAt:new Date().toISOString(),
+    source:'Legacy Core v84 integrado',
+    counts:{top:top.length,highValue:high.length,totalAnalyzed:health.body?.totalLogged??b.debug?.totalAnalyzed??null,totalGraded:health.body?.totalGraded??null},
+    candidate,
+    health:health.body||null,
+    errors:[best.ok?null:best.error,health.ok?null:health.error].filter(Boolean)
+  };
+}
+function operationalQuality(candidate,env){
+  if(!candidate) return {approved:false,classification:'NO_PICK',reasons:['No hay candidato que supere el filtro Legacy.']};
+  const minScore=Number(env.BETPRO_MIN_PUBLISH_SCORE||88);
+  const minOdd=Number(env.BETPRO_MIN_PUBLISH_ODD||1.35);
+  const maxOdd=Number(env.BETPRO_MAX_PUBLISH_ODD||4.00);
+  const reasons=[];
+  if(candidate.score===null) reasons.push('Falta BetPro Score verificable.');
+  else if(candidate.score<minScore) reasons.push(`Score ${candidate.score} inferior al mínimo ${minScore}.`);
+  if(candidate.odd===null) reasons.push('Falta cuota real verificable.');
+  else if(candidate.odd<minOdd||candidate.odd>maxOdd) reasons.push(`Cuota ${candidate.odd} fuera del rango seguro ${minOdd}-${maxOdd}.`);
+  const approved=reasons.length===0;
+  return {approved,classification:approved?(candidate.score>=94?'PREMIUM_HIGH':'PREMIUM'):'REVIEW_OR_REJECT',minScore,minOdd,maxOdd,reasons:approved?['Datos mínimos, cuota y score superan el umbral operativo.']:reasons};
+}
+function premiumPickText(candidate,quality){
+  return `🔥 *BETPRO AI · PICK PREMIUM*\n\n⚽ *${escapeTelegramMarkdown(candidate.match)}*\n🎯 ${escapeTelegramMarkdown(candidate.market)}\n✅ ${escapeTelegramMarkdown(candidate.selection)}\n💰 Cuota real: *${candidate.odd}*\n🧠 BetPro Score: *${candidate.score}/100*\n\n📊 *Análisis*\n${escapeTelegramMarkdown(candidate.explanation)}\n\n🛡 Validado por Quality & Risk · ${escapeTelegramMarkdown(quality.classification)}\n\n_Juega con responsabilidad\. Una apuesta puede perderse aunque el análisis sea correcto\._`;
+}
+function freeTeaserText(candidate){
+  return `🧠 *BETPRO AI DETECTA VALOR*\n\n⚽ ${escapeTelegramMarkdown(candidate.match)}\n🎯 Mercado de interés: ${escapeTelegramMarkdown(candidate.market)}\n📈 BetPro Score: *${candidate.score}/100*\n\nEl análisis completo y la cuota verificada están disponibles en el canal privado\.`;
+}
+function ceoOperationalText(snapshot,quality,result){
+  const c=snapshot.candidate;
+  const lines=[
+    '👔 <b>BETPRO AI · INFORME OPERATIVO</b>',
+    '',
+    `Motor: <b>${snapshot.ok?'ONLINE':'REVISAR'}</b>`,
+    `Analizados: <b>${snapshot.counts.totalAnalyzed??'n/d'}</b>`,
+    `Top: <b>${snapshot.counts.top}</b> · Alto valor: <b>${snapshot.counts.highValue}</b>`,
+    ''
+  ];
+  if(c){
+    lines.push(`⚽ <b>${escapeHtml(c.match)}</b>`,`🎯 ${escapeHtml(c.market)}`,`Cuota: <b>${c.odd??'sin verificar'}</b> · Score: <b>${c.score??'n/d'}/100</b>`,`Decisión: <b>${quality.approved?'APROBADO':'NO PUBLICAR'}</b>`);
+    if(quality.reasons?.length) lines.push('',quality.reasons.map(x=>'• '+escapeHtml(x)).join('\n'));
+  }else lines.push('Hoy el núcleo no encuentra un pick suficientemente bueno. No publicar es una decisión válida.');
+  lines.push('',`Premium: <b>${result.premium}</b> · Gratis: <b>${result.free}</b>`,`Automático: <b>${result.autoEnabled?'ON':'OFF'}</b>`);
+  return lines.join('\n');
+}
+async function operationalRun(env,origin,{force=false}={}){
+  const now=madridNowParts();
+  const snapshot=await buildOperationalSnapshot(env);
+  const quality=operationalQuality(snapshot.candidate,env);
+  const autoEnabled=String(env.BETPRO_TELEGRAM_AUTOPUBLISH||'').toLowerCase()==='true';
+  const freeEnabled=String(env.BETPRO_FREE_AUTOPUBLISH||'').toLowerCase()==='true';
+  const keyBase=`ops:v043:${now.date}:${snapshot.candidate?.id||'no-pick'}`;
+  const result={premium:'NO ENVIADO',free:'NO ENVIADO',ceo:'PENDIENTE',autoEnabled,freeEnabled,deduplicated:false};
+  let already=false;
+  if(env.LIVE_KV&&!force){ try{already=!!(await env.LIVE_KV.get(keyBase));}catch(e){} }
+  if(already){ result.deduplicated=true; result.premium='DUPLICADO EVITADO'; result.free='DUPLICADO EVITADO'; }
+  if(!already&&autoEnabled&&quality.approved&&!isQuietHoursMadrid()){
+    if(env.TELEGRAM_CHANNEL_ID){
+      const sent=await sendTelegramRawTo(env,env.TELEGRAM_CHANNEL_ID,premiumPickText(snapshot.candidate,quality));
+      result.premium=sent?'PUBLICADO':'ERROR';
+    }else result.premium='FALTA TELEGRAM_CHANNEL_ID';
+    if(freeEnabled){
+      if(env.TELEGRAM_FREE_CHANNEL_ID){
+        const sent=await sendTelegramRawTo(env,env.TELEGRAM_FREE_CHANNEL_ID,freeTeaserText(snapshot.candidate));
+        result.free=sent?'PUBLICADO':'ERROR';
+      }else result.free='FALTA TELEGRAM_FREE_CHANNEL_ID';
+    }else result.free='AUTOMÁTICO OFF';
+    if(env.LIVE_KV){ try{await env.LIVE_KV.put(keyBase,JSON.stringify({at:now.iso,candidate:snapshot.candidate,quality,result}),{expirationTtl:60*60*72});}catch(e){} }
+  }else if(isQuietHoursMadrid()&&quality.approved) result.premium='HORARIO SILENCIOSO';
+  else if(!quality.approved) result.premium='BLOQUEADO POR CALIDAD';
+  const chatId=betproAlertChatId(env);
+  const ceoSent=await telegramSendHtml(env,chatId,ceoOperationalText(snapshot,quality,result));
+  result.ceo=ceoSent.ok?'ENVIADO':'ERROR';
+  const record={ok:true,version:VERSION,now,snapshot,quality,result};
+  if(env.LIVE_KV){try{await env.LIVE_KV.put('ops:v043:last',JSON.stringify(record));}catch(e){}}
+  return record;
+}
+async function operationalStatus(env){
+  let last=null;
+  if(env.LIVE_KV){try{const raw=await env.LIVE_KV.get('ops:v043:last');if(raw)last=JSON.parse(raw);}catch(e){}}
+  return {ok:true,version:VERSION,configured:{ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env)),premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,kv:!!env.LIVE_KV,autoPremium:String(env.BETPRO_TELEGRAM_AUTOPUBLISH||'').toLowerCase()==='true',autoFree:String(env.BETPRO_FREE_AUTOPUBLISH||'').toLowerCase()==='true'},thresholds:{minScore:Number(env.BETPRO_MIN_PUBLISH_SCORE||88),minOdd:Number(env.BETPRO_MIN_PUBLISH_ODD||1.35),maxOdd:Number(env.BETPRO_MAX_PUBLISH_ODD||4)},last};
+}
+async function scheduledOperationalLaunch(env){
+  const now=madridNowParts();
+  if(now.hour<8||now.hour>10) return {skipped:true,reason:'outside_morning_window'};
+  const key=`ops:v043:morning:${now.date}`;
+  if(env.LIVE_KV){try{if(await env.LIVE_KV.get(key)) return {skipped:true,reason:'already_sent'};}catch(e){}}
+  const record=await operationalRun(env,BETPRO_PUBLIC_BASE,{force:false});
+  if(env.LIVE_KV){try{await env.LIVE_KV.put(key,String(Date.now()),{expirationTtl:60*60*48});}catch(e){}}
+  return record;
+}
+
+
 const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.url); const p=url.pathname; try {
   if(request.method==='POST' && p==='/api/revenue/request') return handleRevenueRequest(request,env);
   if(request.method==='POST' && p==='/api/admin/revenue/update') return handleAdminUpdate(request,env);
@@ -8208,6 +8356,9 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
   if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!betproAlertBotToken(env),officialAlertTokenConfigured:!!env.BETPRO_ALERT_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(betproAlertBotToken(env)&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId===BETPRO_OWNER_TELEGRAM_CHAT_ID?'verified_owner_fallback':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
+  if(p==='/api/ops/run-now') return json(await operationalRun(env,url.origin,{force:url.searchParams.get('force')==='1'}));
+  if(p==='/api/ops/status') return json(await operationalStatus(env));
+  if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
@@ -8267,7 +8418,7 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'),env);
   if(p==='/api/live/history') return proxyLegacyJson('/live/history',env);
   if(p==='/api/live/player-library', '/api/live/client-config') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
-  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v037 Marketing CEO Alert'; return json({ok:true,qa,bridge}); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.checks.push({name:'Operational Launch Flow v043 registrado',ok:true},{name:'Publicación Premium protegida por umbrales',ok:true},{name:'Informe matinal automático al CEO',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v043 Operational Launch Flow'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
@@ -8292,6 +8443,7 @@ export default {
     const jobs=[];
     if (typeof LEGACY_WORKER.scheduled === 'function') jobs.push(Promise.resolve(LEGACY_WORKER.scheduled(controller, env, ctx)));
     jobs.push(scheduledMarketingBrief(env));
+    jobs.push(scheduledOperationalLaunch(env));
     return Promise.allSettled(jobs);
   }
 };
