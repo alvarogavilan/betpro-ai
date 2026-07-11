@@ -1112,7 +1112,7 @@ async function sendTelegramRaw(env, text) {
   // explícitamente: avisos del autogestor y los mensajes de banca personal (ver sendPersonalStakeAlert).
   for (const chatId of targets) {
     try {
-      const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-11-beta-v040-direct-telegram-alert';
+const VERSION = '2026-07-11-beta-v041-official-betpro-alert-bot';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -7952,8 +7952,15 @@ async function getRecentTelegramCandidate(env){
 
 const BETPRO_OWNER_TELEGRAM_CHAT_ID = '7283932068';
 
+function betproAlertBotToken(env){
+  return env.BETPRO_ALERT_BOT_TOKEN || env.TELEGRAM_BOT_TOKEN || null;
+}
+function betproAlertChatId(env){
+  return String(env.BETPRO_ALERT_CHAT_ID || env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || BETPRO_OWNER_TELEGRAM_CHAT_ID);
+}
+
 async function resolveTelegramAlertChatId(env, allowDynamic=true){
-  const direct = env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || null;
+  const direct = env.BETPRO_ALERT_CHAT_ID || env.TELEGRAM_CHAT_ID || env.TELEGRAM_ALERT_CHAT_ID || env.CEO_TELEGRAM_CHAT_ID || null;
   if(direct) return String(direct);
   if(env.LIVE_KV){
     try{
@@ -8013,7 +8020,8 @@ function madridStamp(){
 function marketingOrderId(){ return 'mkt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7); }
 
 async function telegramSendHtml(env, chatId, text, replyMarkup=null){
-  if(!env.TELEGRAM_BOT_TOKEN || !chatId) return {ok:false,reason:'telegram_not_configured'};
+  const token=betproAlertBotToken(env);
+  if(!token || !chatId) return {ok:false,reason:'telegram_not_configured'};
   const body={chat_id:chatId,text,parse_mode:'HTML',disable_web_page_preview:true};
   if(replyMarkup) body.reply_markup=replyMarkup;
   const r=await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{
@@ -8193,13 +8201,13 @@ const NEW_WORKER = { async fetch(request, env, ctx) { const url=new URL(request.
   if(p==='/telegram-alert-setup') return telegramAlertSetupPage(env);
   if(p==='/api/telegram/alert-discover') return json(await discoverLegacyTelegramAlert(env));
   if(p==='/api/telegram/alert-test') { const chatId=await resolveTelegramAlertChatId(env); return json(await telegramSendHtml(env,chatId,'🧪 <b>BETPRO AI · PRUEBA TELEGRAM ALERT</b>\n\nLa conexión funciona correctamente.')); }
-  if(p==='/api/telegram/direct-fix') { const chatId=BETPRO_OWNER_TELEGRAM_CHAT_ID; const me=env.TELEGRAM_BOT_TOKEN?await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getMe`).then(async r=>({ok:r.ok,status:r.status,data:await r.json().catch(()=>null)})).catch(e=>({ok:false,error:String(e)})):{ok:false,reason:'TELEGRAM_BOT_TOKEN no configurado'}; const sent=await telegramSendHtml(env,chatId,'✅ <b>BETPRO AI · CONEXIÓN DIRECTA RESTAURADA</b>\n\nEl canal personal de Álvaro vuelve a estar operativo.\n\nChat ID: <code>'+chatId+'</code>'); return json({ok:!!sent.ok,version:VERSION,chatId,bot:me,sent}); }
+  if(p==='/api/telegram/direct-fix') { const chatId=betproAlertChatId(env); const token=betproAlertBotToken(env); const me=token?await fetch(`https://api.telegram.org/bot${token}/getMe`).then(async r=>({ok:r.ok,status:r.status,data:await r.json().catch(()=>null)})).catch(e=>({ok:false,error:String(e)})):{ok:false,reason:'BETPRO_ALERT_BOT_TOKEN no configurado'}; const sent=await telegramSendHtml(env,chatId,'✅ <b>BETPRO AI · CONEXIÓN OFICIAL RESTAURADA</b>\n\nMarketing OS ya puede enviarte órdenes al chat personal.\n\nChat ID: <code>'+chatId+'</code>'); return json({ok:!!sent.ok,version:VERSION,chatId,bot:me,sent,tokenSource:env.BETPRO_ALERT_BOT_TOKEN?'BETPRO_ALERT_BOT_TOKEN':'legacy_fallback'}); }
   if(p==='/marketing-ceo') return marketingCeoPage(env);
   if(p==='/marketing-order') return marketingOrderPage(await getMarketingOrder(env,url.searchParams.get('id')));
   if(p==='/marketing-action') { const order=await updateMarketingOrderAction(env,url.searchParams.get('id'),url.searchParams.get('action')); return order?marketingOrderPage(order):marketingOrderPage(null); }
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
-  if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!env.TELEGRAM_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(env.TELEGRAM_BOT_TOKEN&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId===BETPRO_OWNER_TELEGRAM_CHAT_ID?'verified_owner_fallback':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
+  if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!betproAlertBotToken(env),officialAlertTokenConfigured:!!env.BETPRO_ALERT_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(betproAlertBotToken(env)&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId===BETPRO_OWNER_TELEGRAM_CHAT_ID?'verified_owner_fallback':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
   if(p==='/api/social/spain-celebration') return json(spainCelebrationPack());
   if(p==='/api/revenue/payment-policy') return json({ok:true,version:VERSION,policy:{active:['bizum','paypal'],postponed:['stripe','card','apple_pay','google_pay','crypto'],reason:'Fase inicial: validar ingresos con minima complejidad. Aprobacion manual obligatoria.',autoCharge:false}});
