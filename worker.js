@@ -1,6 +1,6 @@
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
-// Variable de entorno necesaria: API_SPORTS_KEY = 7c31f6d0b6dace70b8598c2c2fadeaa7
+// Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
 
 // MARCADOR DE VERSIÓN — clave para acabar con la duda de "¿esto está desplegado de verdad?".
 // Súbelo cada vez que subas una versión nueva y consúltalo en /live/version tras el despliegue:
@@ -6450,7 +6450,7 @@ const BUILD_V032 = true;
 const BUILD_V033 = true;
 const BUILD_V034 = true;
 const BUILD_V035 = true;
-const VERSION = '2026-07-11-beta-v044-runtime-compatibility';
+const VERSION = '2026-07-11-beta-v045-binding-bootstrap';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -8163,6 +8163,8 @@ function normalizeRuntimeEnv(env){
   if(!env||typeof env!=="object") return env;
   // KV aliases observed across previous BetPro deployments.
   env.LIVE_KV = env.LIVE_KV || env.BETPRO_MEMORY || env.BETPRO_KV || env.PICKS_KV || env.FUNDING_KV || null;
+  // Internal modules historically use BETPRO_MEMORY; keep both names pointing to the same KV.
+  env.BETPRO_MEMORY = env.BETPRO_MEMORY || env.LIVE_KV || null;
   // Premium/client channel aliases.
   env.TELEGRAM_CHANNEL_ID = env.TELEGRAM_CHANNEL_ID || env.TELEGRAM_PREMIUM_CHANNEL_ID || env.PREMIUM_CHANNEL_ID || env.TELEGRAM_PRIVATE_CHANNEL_ID || null;
   // Free channel aliases.
@@ -8389,7 +8391,11 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/ops/run-now') return json(await operationalRun(env,url.origin,{force:url.searchParams.get('force')==='1'}));
   if(p==='/api/ops/status') return json(await operationalStatus(env));
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
-  if(p==='/api/setup/runtime') return json({ok:true,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource:env.LIVE_KV?'resolved':'missing',premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing:[!env.LIVE_KV?'LIVE_KV (o alias compatible)':null,!env.TELEGRAM_CHANNEL_ID?'TELEGRAM_CHANNEL_ID':null,!env.TELEGRAM_FREE_CHANNEL_ID?'TELEGRAM_FREE_CHANNEL_ID':null].filter(Boolean)});
+  if(p==='/api/setup/runtime') {
+    const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
+    const requiredMissing=[!env.LIVE_KV?'LIVE_KV (KV binding; aliases: BETPRO_MEMORY, BETPRO_KV, PICKS_KV, FUNDING_KV)':null,!env.TELEGRAM_CHANNEL_ID?'TELEGRAM_CHANNEL_ID (variable Premium)':null,!env.TELEGRAM_FREE_CHANNEL_ID?'TELEGRAM_FREE_CHANNEL_ID (variable Free)':null].filter(Boolean);
+    return json({ok:requiredMissing.length===0,version:VERSION,bindings:{kv:!!env.LIVE_KV,kvSource,premiumChannel:!!env.TELEGRAM_CHANNEL_ID,freeChannel:!!env.TELEGRAM_FREE_CHANNEL_ID,ceoAlert:!!(betproAlertBotToken(env)&&betproAlertChatId(env))},requiredMissing,nextAction:requiredMissing.length?'Configurar los bindings/variables en este Worker; los bindings de otro Worker no se heredan automáticamente.':'Ejecutar /api/setup/test-premium y /api/setup/test-free.'});
+  }
   if(p==='/api/setup/test-premium') return json(await testConfiguredDestination(env,'premium'));
   if(p==='/api/setup/test-free') return json(await testConfiguredDestination(env,'free'));
   if(p==='/api/product/home') { const [best,health]=await Promise.all([legacyFetch('/live/best',15000,env),legacyFetch('/live/health',15000,env)]); return json({ok:best.ok&&health.ok,version:VERSION,best:best.body,health:health.body}); }
@@ -8450,8 +8456,8 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/live/health') return proxyLegacyJson('/live/health',env);
   if(p==='/api/live/list') return proxyLegacyJson('/live/list?sport='+(url.searchParams.get('sport')||'football'),env);
   if(p==='/api/live/history') return proxyLegacyJson('/live/history',env);
-  if(p==='/api/live/player-library', '/api/live/client-config') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
-  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.checks.push({name:'Operational Launch Flow v043 registrado',ok:true},{name:'Publicación Premium protegida por umbrales',ok:true},{name:'Informe matinal automático al CEO',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v043 Operational Launch Flow'; return json({ok:true,qa,bridge}); }
+  if(p==='/api/live/player-library') { const qs=url.searchParams.toString(); return proxyLegacyJson('/live/player-library'+(qs?'?'+qs:''),env); }
+  if(p==='/api/devops/qa') { const qa=await computeQa(env); const bridge=await liveBridgeStatus(env); qa.checks.push({name:'Núcleo Live v84 integrado',ok:true},{name:'Núcleo Live interno accesible',ok:!!bridge.ok},{name:'Home comercial v036 registrada',ok:true},{name:'Player Intelligence Center registrado',ok:true},{name:'Pack España Telegram + X preparado',ok:true},{name:'Autopublicación sigue desactivada',ok:SAFETY.marketingAutoPublishDisabled},{name:'Coste adicional 0 EUR',ok:true},{name:'Marketing OS v037 registrado',ok:true},{name:'Centro CEO por Telegram registrado',ok:true},{name:'Aprobación humana de publicaciones activa',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.checks.push({name:'Operational Launch Flow v043 registrado',ok:true},{name:'Publicación Premium protegida por umbrales',ok:true},{name:'Informe matinal automático al CEO',ok:true}); qa.score=Math.round(qa.checks.filter(x=>x.ok).length/qa.checks.length*100); qa.ready=qa.score===100; qa.version='v045 Binding Bootstrap'; return json({ok:true,qa,bridge}); }
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
