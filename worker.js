@@ -7338,6 +7338,91 @@ function buildPublishPack(){
     ceo:{checklist:['Verificar cuota en bet365','Confirmar mercado y selección','Revisar explicación','Aprobar publicación X','Aprobar Telegram gratuito','Guardar en historial'], nextAction:p.lifecycle.nextAction}
   };
 }
+
+const X_PUBLISH_CONFIRMATION = 'BETPRO_PUBLISH_X';
+const X_MAX_CHARS = 280;
+
+function xCharLength(text){ return Array.from(String(text||'')).length; }
+function xTrimToLimit(text, max=X_MAX_CHARS){
+  const chars = Array.from(String(text||'').normalize('NFC'));
+  if(chars.length<=max) return chars.join('');
+  return chars.slice(0, Math.max(0,max-1)).join('').trimEnd() + '…';
+}
+async function sha256Hex(input){
+  const bytes = new TextEncoder().encode(String(input));
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function canonicalXPick(){
+  const engine = enginePickObject();
+  return engine.topPick;
+}
+function composeXPublishText(pick=canonicalXPick()){
+  const reasons = Array.isArray(pick.explanation?.reasons) ? pick.explanation.reasons.slice(0,2).join(' · ') : pick.explanation?.summary || '';
+  const text = `🧠 BetPro AI Radar\n\n${pick.fixture?.home} vs ${pick.fixture?.away}\n${pick.market?.name} · ${pick.market?.selection}\n\nScore: ${pick.intelligence?.betProScore}/100 · Edge: ${pick.intelligence?.edgePct > 0 ? '+' : ''}${pick.intelligence?.edgePct}%\nCuota ref: ${pick.odds?.price} (${pick.odds?.referenceBookmaker})\n\n${reasons}\n\nJuego responsable. #BetProAI`;
+  return xTrimToLimit(text);
+}
+function readAdminToken(request, env){
+  const auth = request.headers.get('authorization') || '';
+  if(auth.toLowerCase().startsWith('bearer ')) return auth.slice(7).trim();
+  return request.headers.get('x-admin-token') || '';
+}
+function hasValidXAdminToken(request, env){ return !!env.BETPRO_ADMIN_TOKEN && readAdminToken(request,env) === env.BETPRO_ADMIN_TOKEN; }
+function hasValidXOAuthToken(env){ return !!(env.X_OAUTH2_BEARER_TOKEN || env.BETPRO_X_OAUTH2_TOKEN || env.TWITTER_OAUTH2_BEARER_TOKEN); }
+async function auditXPublish(env, event){
+  const entry = { at:new Date().toISOString(), ...event };
+  if(env.LIVE_KV){
+    const key = `x:publish:audit:${entry.at}:${Math.random().toString(36).slice(2)}`;
+    try { await env.LIVE_KV.put(key, JSON.stringify(entry), { expirationTtl: 60*60*24*180 }); } catch(e) {}
+    try { await env.LIVE_KV.put('x:publish:last-audit', JSON.stringify(entry), { expirationTtl: 60*60*24*180 }); } catch(e) {}
+  }
+  return entry;
+}
+async function buildXPublishPreview(env){
+  const pick = canonicalXPick();
+  const text = composeXPublishText(pick);
+  const fingerprint = await sha256Hex(JSON.stringify({ pickId:pick.id, text }));
+  return { ok:true, version:VERSION, dryRun:true, autopublish:false, endpoint:'/api/twitter/publish', maxChars:X_MAX_CHARS, chars:xCharLength(text), withinLimit:xCharLength(text)<=X_MAX_CHARS, fingerprint, text, pick };
+}
+async function handleXPublishStatus(env){
+  let lastAudit=null;
+  if(env.LIVE_KV){ try { const raw=await env.LIVE_KV.get('x:publish:last-audit'); if(raw) lastAudit=JSON.parse(raw); } catch(e) {} }
+  return json({ ok:true, version:VERSION, enabled:env.BETPRO_X_PUBLISH_ENABLED === 'true', dryRunDefault:true, kvConfigured:!!env.LIVE_KV, oauthConfigured:hasValidXOAuthToken(env), lastAudit });
+}
+async function handleXPublish(request, env){
+  if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+  let body={}; try { body=await request.json(); } catch(e) {}
+  const preview = await buildXPublishPreview(env);
+  const dryRun = body.dryRun !== false;
+  const adminOk = hasValidXAdminToken(request,env);
+  const enabled = env.BETPRO_X_PUBLISH_ENABLED === 'true';
+  const oauthOk = hasValidXOAuthToken(env);
+  const explicitConfirm = body.action === 'publish' && body.confirm === X_PUBLISH_CONFIRMATION;
+  await auditXPublish(env,{type:'attempt',dryRun,fingerprint:preview.fingerprint,adminOk,enabled,oauthOk,explicitConfirm});
+  if(dryRun){
+    await auditXPublish(env,{type:'dry_run',fingerprint:preview.fingerprint});
+    return json({...preview, published:false, dryRun:true, audit:true});
+  }
+  const blockers=[];
+  if(!explicitConfirm) blockers.push('explicit_confirmation_required');
+  if(!enabled) blockers.push('BETPRO_X_PUBLISH_ENABLED_not_true');
+  if(!adminOk) blockers.push('admin_token_invalid');
+  if(!oauthOk) blockers.push('x_oauth2_token_missing');
+  if(blockers.length){
+    await auditXPublish(env,{type:'error',fingerprint:preview.fingerprint,error:'publish_blocked',blockers});
+    return json({...preview, ok:false, published:false, dryRun:false, error:'publish_blocked', blockers},403);
+  }
+  const dedupKey=`x:publish:fingerprint:${preview.fingerprint}`;
+  if(env.LIVE_KV){ const existing=await env.LIVE_KV.get(dedupKey).catch(()=>null); if(existing){ await auditXPublish(env,{type:'error',fingerprint:preview.fingerprint,error:'duplicate'}); return json({...preview, ok:false, published:false, dryRun:false, error:'duplicate', duplicate:true},409); } }
+  const token = env.X_OAUTH2_BEARER_TOKEN || env.BETPRO_X_OAUTH2_TOKEN || env.TWITTER_OAUTH2_BEARER_TOKEN;
+  const r = await fetch('https://api.twitter.com/2/tweets',{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({text:preview.text})});
+  const data = await r.json().catch(()=>null);
+  if(!r.ok){ await auditXPublish(env,{type:'error',fingerprint:preview.fingerprint,error:'x_api_error',status:r.status}); return json({...preview, ok:false, published:false, dryRun:false, error:'x_api_error', status:r.status, details:data},502); }
+  if(env.LIVE_KV) await env.LIVE_KV.put(dedupKey, JSON.stringify({at:new Date().toISOString(), tweet:data}), { expirationTtl: 60*60*24*365 });
+  await auditXPublish(env,{type:'success',fingerprint:preview.fingerprint,tweetId:data?.data?.id});
+  return json({...preview, published:true, dryRun:false, tweet:data});
+}
+
 function launchChecklist(){
   const pack = buildPublishPack();
   return {
@@ -8664,6 +8749,9 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/decision/analyze') return json({ok:true,analysis:decisionAnalyze(Object.fromEntries(url.searchParams.entries())),safety:SAFETY});
   if(p==='/api/picks/today') return json({...todayPicks(),safety:SAFETY});
   if(p==='/api/twitter/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().twitter,autopublish:false,humanApprovalRequired:true});
+  if(p==='/api/twitter/publish-preview') return json(await buildXPublishPreview(env));
+  if(p==='/api/twitter/publish-status') return handleXPublishStatus(env);
+  if(p==='/api/twitter/publish') return handleXPublish(request, env);
   if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram,autopublish:false,humanApprovalRequired:true});
   if(p==='/api/engine/pick-object') return json(enginePickObject());
   if(p==='/api/engine/status') return json(engineOperationalStatus());
