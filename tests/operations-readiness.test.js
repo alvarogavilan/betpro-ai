@@ -1,0 +1,82 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const readiness = require('../src/operations/readiness-service');
+
+class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } async list({prefix}={}){ return { keys: [...this.map.keys()].filter(k => !prefix || k.startsWith(prefix)).map(name => ({ name })) }; } }
+const env = (extra={}) => ({ BETPRO_ADMIN_TOKEN:'test', LIVE_KV:new MemoryKV(), ...extra });
+function futureFeed(extra={}){ const t=new Date(Date.now()+86400000).toISOString(); return { source:'generic', fetchedAt:new Date().toISOString(), events:[{ id:'e1', sport:'football', competition:'Liga', startsAt:t, homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString(), expectedValue:8, confidence:80 }, ...(extra.odds||[]) ] }] }; }
+function fetchJson(data){ return async () => ({ ok:true, json: async () => data }); }
+
+async function loadWorker(){ return (await import('../worker.js')).default; }
+function req(path, init={}) { return new Request(`https://betpro.test${path}`, { headers: { 'x-admin-token': 'test', ...(init.headers || {}) }, ...init }); }
+async function body(res){ return res.json(); }
+
+test('readiness fixture is ready with best pick, previews, audit and no external effects', async () => {
+  const report = await readiness.buildReadinessReport({ env: env(), body:{} });
+  assert.equal(report.ready, true);
+  assert.equal(report.dryRun, true);
+  assert.ok(report.bestPick);
+  assert.ok(report.previews.x);
+  assert.ok(report.previews.telegram);
+  assert.deepEqual(report.externalEffects, readiness.EXTERNAL_EFFECTS);
+  assert.equal(report.audit.kvWritten, true);
+  assert.doesNotThrow(() => JSON.stringify(report));
+});
+
+test('remote is blocked without explicit confirmation', async () => {
+  let calls=0;
+  const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' }), body:{ provider:'generic' }, fetchImpl: async()=>{ calls++; } });
+  assert.equal(calls, 0);
+  assert.equal(report.ready, false);
+  assert.ok(report.blockers.includes('REMOTE_NOT_CONFIRMED'));
+});
+
+test('remote without credentials is blocked and secrets are redacted', async () => {
+  const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true' }), body:{ provider:'generic', confirmRemote:true } });
+  assert.equal(report.ready, false);
+  assert.ok(report.blockers.includes('PROVIDER_CREDENTIALS_MISSING'));
+  assert.equal(JSON.stringify(report).includes('dummy'), false);
+});
+
+test('primary provider healthy supports full remote run', async () => {
+  const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' }), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed()) });
+  assert.equal(report.ready, true);
+  assert.equal(report.provider.selected, 'generic');
+});
+
+test('fallback to secondary provider is observed', async () => {
+  let calls=0;
+  const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }), body:{ provider:'the-odds-api', confirmRemote:true }, fetchImpl: async()=>{ calls++; if(calls===1) throw new Error('provider_http_500'); return { ok:true, json: async()=>({ response:[{ fixture:{ id:'af1', date:new Date(Date.now()+86400000).toISOString() }, league:{ name:'Liga' }, teams:{ home:{ name:'A' }, away:{ name:'B' } }, update:new Date().toISOString(), bookmakers:[{ name:'Book', bets:[{ name:'match_winner', values:[{ value:'A', odd:'2.1' }] }] }] }] }) }; } });
+  assert.equal(report.ready, true);
+  assert.equal(report.provider.fallbackUsed, true);
+  assert.equal(report.provider.selected, 'api-football');
+});
+
+test('all providers fail, empty, stale, duplicate, no valid and blocked cases produce blockers', async () => {
+  const base = { BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' };
+  const empty = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson({ source:'generic', events:[] }) });
+  assert.ok(empty.blockers.includes('ALL_PROVIDERS_FAILED'));
+  const staleFeed = futureFeed(); staleFeed.events[0].odds[0].timestamp = new Date(Date.now()-3600_000).toISOString();
+  const stale = await readiness.buildReadinessReport({ env: env({ ...base, BETPRO_PROVIDER_FRESHNESS_SECONDS:'1' }), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(staleFeed) });
+  assert.ok(stale.blockers.includes('ALL_PROVIDERS_FAILED'));
+  const dup = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed({ odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString() }] })) });
+  assert.equal(dup.deduplication.duplicates, 1);
+  const invalid = futureFeed(); invalid.events[0].odds[0].market='unknown';
+  const noValid = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(invalid) });
+  assert.ok(noValid.blockers.includes('NO_VALID_OPPORTUNITIES'));
+  const blockedFeed = futureFeed(); blockedFeed.events[0].odds[0].ruleStatus='BLOCKED';
+  const blocked = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(blockedFeed) });
+  assert.ok(blocked.blockers.includes('ALL_PICKS_BLOCKED'));
+});
+
+test('readiness endpoints are admin protected and suppress publication parameters', async () => {
+  const worker = await loadWorker();
+  const denied = await worker.fetch(new Request('https://betpro.test/api/operations/readiness'), { BETPRO_ADMIN_TOKEN:'test' }, {});
+  assert.equal(denied.status, 403);
+  const status = await body(await worker.fetch(req('/api/operations/readiness'), env(), {}));
+  assert.equal(status.dryRun, true);
+  const run = await body(await worker.fetch(req('/api/operations/readiness/run', { method:'POST', body:JSON.stringify({ publish:true, telegramSend:true }) }), env({ TELEGRAM_BOT_TOKEN:'dummy', TELEGRAM_CHAT_ID:'chat' }), {}));
+  assert.equal(run.dryRun, true);
+  assert.deepEqual(run.externalEffects, readiness.EXTERNAL_EFFECTS);
+  assert.equal(JSON.stringify(run).includes('dummy'), false);
+});
