@@ -37,3 +37,32 @@ test('api-football adapter maps nested bookmaker odds into canonical raw feed', 
   assert.equal(raw.events[0].homeTeam, 'Real Madrid');
   assert.equal(raw.events[0].odds[0].market, 'match_winner');
 });
+
+test('api-football fetch enriches odds rows with batched fixture metadata', async () => {
+  const env = {
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_API_FOOTBALL_KEY: 'fake-key',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2099-08-12'
+  };
+  const seen = [];
+  const feed = await fetchProviderFeed(env, async (url) => {
+    seen.push(url);
+    if (url.includes('/fixtures?')) {
+      return { ok: true, json: async () => ({ response: [{ fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } } }] }) };
+    }
+    return { ok: true, json: async () => ({ response: [{ fixture: { id: 10 }, league: { name: 'La Liga' }, update: '2099-08-12T12:00:00.000Z', bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '1.8' }] }] }] }] }) };
+  });
+
+  assert.equal(seen.length, 2);
+  assert.match(seen[1], /\/fixtures\?ids=10/);
+  assert.equal(feed.events.length, 1);
+  assert.equal(feed.events[0].homeTeam, 'Real Madrid');
+  assert.equal(feed.events[0].awayTeam, 'Valencia');
+  assert.equal(feed.events[0].startsAt, '2099-08-12T18:00:00.000Z');
+});
+
+test('api-football adapter drops rows still missing required fixture metadata', () => {
+  const raw = fromApiFootball({ response: [{ fixture: { id: 10 }, update: '2099-08-12T12:00:00.000Z', bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '1.8' }] }] }] }] });
+  assert.deepEqual(raw.events, []);
+});
