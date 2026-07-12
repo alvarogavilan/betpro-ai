@@ -12,6 +12,7 @@ function buildOpportunityResult(fields) {
     confidence: fields.confidence,
     risk: fields.risk,
     expectedEdge: fields.expectedEdge,
+    expectedValue: fields.expectedValue,
     dataQuality: fields.dataQuality,
     ruleStatus: fields.ruleStatus,
     blocked: fields.blocked,

@@ -1,4 +1,4 @@
-const { firstValue, normalizeScore, normalizePriority } = require('./opportunity-score');
+const { firstValue, finiteNumber, normalizeScore, normalizePriority } = require('./opportunity-score');
 const { evaluateOpportunitySafety } = require('./opportunity-safety');
 const { buildOpportunityExplanation } = require('./opportunity-explanation');
 const { buildOpportunityResult } = require('./opportunity-result');
@@ -12,6 +12,11 @@ function text(value, fallback) {
 function normalizeRadarState(value) {
   const state = String(value || '').toUpperCase();
   return RADAR_STATES.includes(state) ? state : 'WATCH';
+}
+
+function normalizeDecimalOdd(input) {
+  const odd = finiteNumber(firstValue(input, ['odd', 'entryOdd', 'currentOdd', 'odds.current', 'price'], NaN), NaN);
+  return Number.isFinite(odd) ? odd : null;
 }
 
 function normalizeRuleStatus(input) {
@@ -43,6 +48,25 @@ function normalizeOpportunity(input, index = 0) {
     reasonCodes.push('RULE_STATUS_BLOCKED');
     blockedReasons.push('RULE_STATUS_BLOCKED');
   }
+  const odd = normalizeDecimalOdd(source);
+  const hasExplicitOdd = odd !== null;
+  const insufficientData = missingData.length > 0 || scores.dataQuality < 40 || scores.confidence < 20;
+  if (insufficientData) {
+    reasonCodes.push('INSUFFICIENT_DATA');
+    blockedReasons.push('INSUFFICIENT_DATA');
+  }
+  if (hasExplicitOdd && odd <= 1) {
+    reasonCodes.push('INVALID_ODD');
+    blockedReasons.push('INVALID_ODD');
+  }
+  if (scores.expectedValue <= 0) {
+    reasonCodes.push('NON_POSITIVE_EXPECTED_VALUE');
+    blockedReasons.push('NON_POSITIVE_EXPECTED_VALUE');
+  }
+  if (scores.risk >= 85) {
+    reasonCodes.push('EXCESSIVE_RISK');
+    blockedReasons.push('EXCESSIVE_RISK');
+  }
   if (radarState === 'IGNORED' && scores.dataQuality <= 0 && scores.confidence <= 0) {
     reasonCodes.push('IGNORED_INSUFFICIENT_EVIDENCE');
     blockedReasons.push('IGNORED_INSUFFICIENT_EVIDENCE');
@@ -50,8 +74,8 @@ function normalizeOpportunity(input, index = 0) {
   for (const field of missingData) reasonCodes.push(`MISSING_${field.toUpperCase()}`);
 
   const base = {
-    opportunityId, eventId, market, selection, radarState, ...scores, ruleStatus,
-    blocked: safety.blocked || ruleBlocked || blockedReasons.includes('IGNORED_INSUFFICIENT_EVIDENCE'),
+    opportunityId, eventId, market, selection, radarState, ...scores, odd, ruleStatus,
+    blocked: safety.blocked || blockedReasons.length > 0,
     blockedReasons: [...new Set(blockedReasons)],
     reasonCodes: [...new Set(reasonCodes)],
     createdAt: text(firstValue(source, ['createdAt', 'created_at', 'timestamp'], null), null)
@@ -61,4 +85,4 @@ function normalizeOpportunity(input, index = 0) {
   return buildOpportunityResult(base);
 }
 
-module.exports = { RADAR_STATES, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus };
+module.exports = { RADAR_STATES, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus, normalizeDecimalOdd };
