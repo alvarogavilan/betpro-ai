@@ -8,6 +8,9 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "ci": "npm test && npm run check && npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js && npx wrangler deploy --dry-run"
   },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
     "wrangler": "latest"
   },
