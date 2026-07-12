@@ -1,0 +1,40 @@
+function finiteNumber(value, fallback = 0) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function clamp(value, min = 0, max = 100) {
+  return Math.max(min, Math.min(max, finiteNumber(value, min)));
+}
+
+function firstValue(source, paths, fallback = null) {
+  for (const path of paths) {
+    const value = path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), source);
+    if (value !== undefined && value !== null && value !== '') return value;
+  }
+  return fallback;
+}
+
+function normalizeScore(input) {
+  const overallScore = clamp(firstValue(input, ['overallScore', 'betProScore', 'score', 'globalScore', 'intelligence.betProScore', 'forecast.confidence', 'confidence'], 0));
+  const confidence = clamp(firstValue(input, ['confidence', 'confianza', 'forecast.confidence', 'intelligence.confidence', 'probability.confidence'], overallScore));
+  const riskRaw = firstValue(input, ['risk', 'riskScore', 'risk.score', 'risk.level'], null);
+  const risk = typeof riskRaw === 'string'
+    ? ({ bajo: 25, low: 25, medio: 50, medium: 50, alto: 75, high: 75 }[riskRaw.toLowerCase()] ?? 100 - confidence)
+    : (riskRaw === null ? clamp(100 - confidence) : clamp(riskRaw, 0, 100));
+  const expectedEdge = finiteNumber(firstValue(input, ['expectedEdge', 'edge', 'edgePct', 'value.expectedEdge', 'intelligence.edgePct'], 0));
+  const dataQuality = clamp(firstValue(input, ['dataQuality', 'quality', 'qualityScore', 'readinessPct', 'publishGate.dataQuality'], confidence > 0 ? confidence : 0));
+
+  return { overallScore, confidence, risk, expectedEdge, dataQuality };
+}
+
+function normalizePriority({ blocked, radarState, overallScore, confidence, dataQuality }) {
+  if (blocked) return 'REJECTED';
+  if (radarState === 'IGNORED' && dataQuality <= 0 && confidence <= 0) return 'REJECTED';
+  if (overallScore >= 85) return 'CRITICAL';
+  if (overallScore >= 70) return 'HIGH';
+  if (overallScore >= 45) return 'MEDIUM';
+  return 'LOW';
+}
+
+module.exports = { finiteNumber, clamp, firstValue, normalizeScore, normalizePriority };
