@@ -1,0 +1,105 @@
+const DEFAULT_TIMEOUT_MS = 3000;
+const PROVIDERS = Object.freeze({
+  generic: 'generic',
+  theOddsApi: 'the-odds-api',
+  apiFootball: 'api-football'
+});
+
+function nowIso() { return new Date().toISOString(); }
+function envFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
+function clean(value) { return String(value || '').trim(); }
+function configuredProvider(env = {}) { return clean(env.BETPRO_FEED_PROVIDER || env.BETPRO_ODDS_PROVIDER || PROVIDERS.generic).toLowerCase(); }
+function redact(value) { return value ? '[REDACTED]' : null; }
+function requireSecret(env, key) { const value = clean(env[key]); if (!value) throw new Error(`provider_missing_env_${key}`); return value; }
+function requireUrl(env, key = 'BETPRO_FEED_PROVIDER_URL') { const value = clean(env[key]); if (!value) throw new Error(`provider_missing_env_${key}`); return value; }
+function withQuery(url, params = {}) {
+  const u = new URL(url);
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') u.searchParams.set(key, value);
+  return u.toString();
+}
+function timeoutMs(env = {}) { const n = Number(env.BETPRO_FEED_TIMEOUT_MS || DEFAULT_TIMEOUT_MS); return Number.isFinite(n) && n > 0 ? n : DEFAULT_TIMEOUT_MS; }
+async function fetchJson(url, { headers = {}, timeout = DEFAULT_TIMEOUT_MS, fetchImpl = fetch } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const res = await fetchImpl(url, { signal: controller.signal, headers: { accept: 'application/json', ...headers } });
+    if (!res || !res.ok) throw new Error(`provider_http_${res?.status || 'unknown'}`);
+    return await res.json().catch(() => { throw new Error('provider_invalid_json'); });
+  } finally { clearTimeout(timer); }
+}
+function marketName(key = '') {
+  const k = clean(key).toLowerCase();
+  if (['h2h', 'match_winner', 'match winner', 'winner'].includes(k)) return 'match_winner';
+  if (['totals', 'over_under', 'total_goals_over_2_5'].includes(k)) return 'total_goals_over_2_5';
+  if (['btts', 'both_teams_to_score'].includes(k)) return 'both_teams_to_score';
+  return k;
+}
+function normalizeSelection(market, outcome = {}) {
+  const name = clean(outcome.name || outcome.value || outcome.selection);
+  if (market === 'total_goals_over_2_5') return /^over/i.test(name) ? 'Over 2.5' : name;
+  if (market === 'both_teams_to_score') return /^yes|^sí|^si/i.test(name) ? 'Yes' : name;
+  return name;
+}
+function fromGeneric(data, meta = {}) {
+  if (!data || !Array.isArray(data.events)) throw new Error('provider_invalid_response');
+  return { ...data, source: data.source || meta.provider || PROVIDERS.generic, fetchedAt: data.fetchedAt || nowIso() };
+}
+function fromTheOddsApi(data, meta = {}) {
+  if (!Array.isArray(data)) throw new Error('provider_invalid_response');
+  const fetchedAt = nowIso();
+  const events = data.map((event) => ({
+    id: clean(event.id), sport: clean(event.sport_key || event.sport_title || 'football').toLowerCase(), competition: clean(event.sport_title || event.league || event.sport_key),
+    startsAt: event.commence_time, homeTeam: clean(event.home_team), awayTeam: clean(event.away_team), status: 'scheduled',
+    odds: (Array.isArray(event.bookmakers) ? event.bookmakers : []).flatMap(book => (Array.isArray(book.markets) ? book.markets : []).flatMap(market => {
+      const normalizedMarket = marketName(market.key);
+      return (Array.isArray(market.outcomes) ? market.outcomes : []).map(outcome => ({
+        market: normalizedMarket, selection: normalizeSelection(normalizedMarket, outcome), decimalOdd: Number(outcome.price), bookmaker: clean(book.title || book.key || meta.provider), timestamp: book.last_update || market.last_update || fetchedAt
+      }));
+    }))
+  }));
+  return { source: PROVIDERS.theOddsApi, fetchedAt, events };
+}
+function fromApiFootball(data, meta = {}) {
+  const rows = Array.isArray(data?.response) ? data.response : null;
+  if (!rows) throw new Error('provider_invalid_response');
+  const fetchedAt = nowIso();
+  const events = rows.map((row) => {
+    const fixture = row.fixture || {}; const league = row.league || {}; const teams = row.teams || {};
+    return {
+      id: clean(fixture.id || row.id), sport: 'football', competition: clean(league.name || row.league?.name), startsAt: fixture.date || row.update, homeTeam: clean(teams.home?.name), awayTeam: clean(teams.away?.name), status: 'scheduled',
+      odds: (Array.isArray(row.bookmakers) ? row.bookmakers : []).flatMap(book => (Array.isArray(book.bets) ? book.bets : []).flatMap(bet => {
+        const normalizedMarket = marketName(bet.name || bet.label);
+        return (Array.isArray(bet.values) ? bet.values : []).map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt }));
+      }))
+    };
+  });
+  return { source: PROVIDERS.apiFootball, fetchedAt, events };
+}
+function providerConfig(env = {}) {
+  const provider = configuredProvider(env);
+  if (!envFlag(env.BETPRO_FEED_PROVIDER_ENABLED)) throw new Error('remote_provider_not_configured');
+  if (provider === PROVIDERS.theOddsApi) {
+    const apiKey = requireSecret(env, 'BETPRO_THE_ODDS_API_KEY');
+    const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/soccer_epl/odds';
+    return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal' }), headers: {}, secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
+  }
+  if (provider === PROVIDERS.apiFootball) {
+    const apiKey = requireSecret(env, 'BETPRO_API_FOOTBALL_KEY');
+    const url = requireUrl(env, 'BETPRO_API_FOOTBALL_URL');
+    return { provider, url, headers: { 'x-apisports-key': apiKey }, secretEnv: ['BETPRO_API_FOOTBALL_KEY'] };
+  }
+  return { provider: PROVIDERS.generic, url: requireUrl(env), headers: env.BETPRO_FEED_PROVIDER_TOKEN ? { authorization: `Bearer ${env.BETPRO_FEED_PROVIDER_TOKEN}` } : {}, secretEnv: env.BETPRO_FEED_PROVIDER_TOKEN ? ['BETPRO_FEED_PROVIDER_TOKEN'] : [] };
+}
+async function fetchProviderFeed(env = {}, fetchImpl = fetch) {
+  const cfg = providerConfig(env);
+  const data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: timeoutMs(env), fetchImpl });
+  if (cfg.provider === PROVIDERS.theOddsApi) return fromTheOddsApi(data, cfg);
+  if (cfg.provider === PROVIDERS.apiFootball) return fromApiFootball(data, cfg);
+  return fromGeneric(data, cfg);
+}
+function providerStatus(env = {}) {
+  let cfg = null; let error = null;
+  try { cfg = providerConfig(env); } catch (e) { error = String(e?.message || e); }
+  return { enabled: envFlag(env.BETPRO_FEED_PROVIDER_ENABLED), provider: configuredProvider(env), configured: !!cfg, error, timeoutMs: timeoutMs(env), secrets: cfg?.secretEnv?.map(key => ({ key, value: redact(env[key]) })) || [] };
+}
+module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, marketName };
