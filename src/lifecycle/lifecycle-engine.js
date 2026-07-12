@@ -15,6 +15,18 @@ function defaultIdFactory() {
   return 'transition-static';
 }
 
+function normalizeClock(clock) {
+  if (typeof clock === 'function') return clock;
+  if (clock && typeof clock.now === 'function') return () => clock.now();
+  return defaultClock;
+}
+
+function normalizeIdFactory(idFactory) {
+  if (typeof idFactory === 'function') return idFactory;
+  if (idFactory && typeof idFactory.create === 'function') return (input) => idFactory.create('transition', input);
+  return defaultIdFactory;
+}
+
 function makeAttempt(result) {
   return {
     transitionId: result.transitionId,
@@ -32,8 +44,8 @@ function makeAttempt(result) {
 
 function createLifecycleEngine(dependencies) {
   const deps = dependencies || {};
-  const clock = deps.clock || defaultClock;
-  const idFactory = deps.idFactory || defaultIdFactory;
+  const clock = normalizeClock(deps.clock);
+  const idFactory = normalizeIdFactory(deps.idFactory);
   const historyRepository = deps.historyRepository || new MemoryHistoryRepository();
   const auditLogger = deps.auditLogger || { log: () => undefined };
 
