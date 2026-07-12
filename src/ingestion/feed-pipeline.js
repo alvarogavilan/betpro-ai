@@ -68,20 +68,20 @@ async function fetchRemoteFeed(env, fetchImpl = fetch) {
 }
 
 
-async function getRawFeed({ env = {}, source = 'fixture', fetchImpl, requestedProvider, allowRemote } = {}) {
+async function getRawFeed({ env = {}, source = 'fixture', fetchImpl, requestedProvider, allowRemote, fixtureFeed } = {}) {
   if (source === 'remote') {
     const orchestrated = await orchestrateProviderFetch({ env, requestedProvider, allowRemote, fetchImpl });
     return { raw: orchestrated.raw || { source: 'blocked', fetchedAt: nowIso(), events: [] }, orchestration: orchestrated };
   }
-  return { raw: buildFixtureFeed(), orchestration: null };
+  return { raw: fixtureFeed || buildFixtureFeed(), orchestration: null };
 }
 
-async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl, requestedProvider = 'auto', allowRemote = false } = {}) {
+async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl, requestedProvider = 'auto', allowRemote = false, fixtureFeed } = {}) {
   const fetchedAt = nowIso();
   await audit(env, 'ingestion_started', { source });
   let raw, providerError = null;
   let orchestration = null;
-  try { const got = await getRawFeed({ env, source, fetchImpl, requestedProvider, allowRemote }); raw = got.raw; orchestration = got.orchestration; if (orchestration?.blocked) providerError = orchestration.errorType || 'provider_blocked'; }
+  try { const got = await getRawFeed({ env, source, fetchImpl, requestedProvider, allowRemote, fixtureFeed }); raw = got.raw; orchestration = got.orchestration; if (orchestration?.blocked) providerError = orchestration.errorType || 'provider_blocked'; }
   catch (e) { providerError = String(e?.message || e); await audit(env, 'provider_error', { source, error: providerError }); raw = { source, fetchedAt, events: [] }; }
   const { accepted, rejected } = normalizeFeed(raw);
   await audit(env, 'data_accepted', { count: accepted.length });
