@@ -85,3 +85,18 @@ test('readiness endpoints are admin protected and suppress publication parameter
   assert.equal(JSON.stringify(run).includes('dummy'), false);
   assert.equal(JSON.stringify(run).includes('[REDACTED]'), false);
 });
+
+test('readiness environment metadata is safe when process is unavailable in Workers runtime', () => {
+  const { runtimeEnvironment } = require('../src/operations/readiness-service');
+  const originalProcess = globalThis.process;
+
+  try {
+    globalThis.process = undefined;
+    assert.deepEqual(runtimeEnvironment(), {
+      runtime: 'cloudflare-worker',
+      node: 'unavailable'
+    });
+  } finally {
+    globalThis.process = originalProcess;
+  }
+});
