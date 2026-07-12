@@ -1,4 +1,5 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
+const cronScheduler = require('../orchestration/cron-scheduler');
 const { registry } = require('../ingestion/provider-orchestrator');
 
 const EXTERNAL_EFFECTS = Object.freeze({ xPublished: false, telegramSent: false, betPlaced: false, paymentExecuted: false });
@@ -6,11 +7,36 @@ const SECRET_KEYS = ['BETPRO_THE_ODDS_API_KEY','BETPRO_API_FOOTBALL_KEY','BETPRO
 function nowIso(){ return new Date().toISOString(); }
 function flag(v){ return v === true || String(v || '').toLowerCase() === 'true'; }
 function has(v){ return String(v || '').trim().length > 0; }
-function boolStatus(v){ return { configured: !!v, value: v ? '[REDACTED]' : null }; }
+function presence(v){ return { present: has(v) }; }
 function ms(start){ return Date.now() - start; }
 function stableHash(value){ const text=JSON.stringify(value); let h=2166136261; for(let i=0;i<text.length;i++){ h^=text.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(16).padStart(8,'0'); }
 function configuration(env={}, provider='auto'){
-  return { adminToken: boolStatus(env.BETPRO_ADMIN_TOKEN), feedProviderEnabled: flag(env.BETPRO_FEED_PROVIDER_ENABLED), selectedProvider: provider === 'auto' ? (env.BETPRO_FEED_PROVIDER || 'auto') : provider, credentials: SECRET_KEYS.map(key => ({ key, present: has(env[key]), value: has(env[key]) ? '[REDACTED]' : null })), genericProviderUrl: { present: has(env.BETPRO_FEED_PROVIDER_URL), value: has(env.BETPRO_FEED_PROVIDER_URL) ? '[REDACTED]' : null }, kvAvailable: !!env.LIVE_KV, schedulerEnabled: flag(env.BETPRO_CRON_ENABLED), xPublishingEnabled: flag(env.BETPRO_X_PUBLISH_ENABLED || env.X_PUBLISH_ENABLED || env.TWITTER_PUBLISH_ENABLED), telegramEnabled: has(env.TELEGRAM_BOT_TOKEN) && (has(env.TELEGRAM_CHAT_ID) || has(env.TELEGRAM_CHANNEL_ID)), dryRunForced: true, fixtureDefault: true };
+  return { adminToken: presence(env.BETPRO_ADMIN_TOKEN), feedProviderEnabled: flag(env.BETPRO_FEED_PROVIDER_ENABLED), selectedProvider: provider === 'auto' ? (env.BETPRO_FEED_PROVIDER || 'auto') : provider, credentials: SECRET_KEYS.map(key => ({ key, present: has(env[key]) })), genericProviderUrl: presence(env.BETPRO_FEED_PROVIDER_URL), kvAvailable: !!env.LIVE_KV, schedulerEnabled: flag(env.BETPRO_CRON_ENABLED || env.BETPRO_SCHEDULER_ENABLED), xPublishingEnabled: flag(env.BETPRO_X_PUBLISH_ENABLED || env.X_PUBLISH_ENABLED || env.TWITTER_PUBLISH_ENABLED), telegramEnabled: has(env.TELEGRAM_BOT_TOKEN) && (has(env.TELEGRAM_CHAT_ID) || has(env.TELEGRAM_CHANNEL_ID)), dryRunForced: true, fixtureDefault: true };
+}
+function safeProviderStatus(providerHealth=[]){
+  return providerHealth.map(p => ({ providerId:p.providerId, enabled:!!p.enabled, configured:!!p.configured, healthStatus:p.healthStatus || null, error:p.error || null, quota:p.quota || null, freshness:p.freshness || null, secrets:Array.isArray(p.secrets) ? p.secrets.map(s => ({ key:s.key, present: has(s.value) })) : [] }));
+}
+async function operationalReadinessStatus(env={}, base={}){
+  const providerHealth = base.providerHealth || await registry(env);
+  const scheduler = base.schedulerStatus || await cronScheduler.schedulerStatus(env);
+  const cfg = base.configuration || configuration(env);
+  const blockers = [...new Set(base.blockers || [])];
+  const warnings = [...new Set(base.warnings || [])];
+  if (!cfg.adminToken.present) blockers.push('ADMIN_TOKEN_MISSING');
+  if (!cfg.dryRunForced) blockers.push('DRY_RUN_NOT_FORCED');
+  return {
+    ready: blockers.length === 0,
+    blockers:[...new Set(blockers)],
+    warnings,
+    providerStatus: { enabled:cfg.feedProviderEnabled, selectedProvider:cfg.selectedProvider, providers:safeProviderStatus(providerHealth), credentials:cfg.credentials, genericProviderUrl:cfg.genericProviderUrl },
+    schedulerStatus: { enabled:!!scheduler.enabled, dryRunDefault:scheduler.dryRunDefault !== false, kvConfigured:!!scheduler.kvConfigured, statePresent:!!scheduler.state, metricsPresent:!!scheduler.metrics, auditPresent:!!scheduler.auditLast },
+    kvStatus: { configured:cfg.kvAvailable, auditWritable:!!env?.LIVE_KV?.put },
+    xStatus: { enabled:cfg.xPublishingEnabled, token:presence(env.X_BEARER_TOKEN || env.TWITTER_BEARER_TOKEN || env.X_ACCESS_TOKEN), publishSuppressed:true },
+    telegramStatus: { enabled:cfg.telegramEnabled, botToken:presence(env.TELEGRAM_BOT_TOKEN), chat:presence(env.TELEGRAM_CHAT_ID || env.TELEGRAM_CHANNEL_ID), sendSuppressed:true },
+    adminStatus: { token:cfg.adminToken },
+    dryRunStatus: { forced:true, enabled:true },
+    externalEffects:{...EXTERNAL_EFFECTS}
+  };
 }
 function phase(durationMs=0, extra={}){ return { ok: true, durationMs, ...extra }; }
 function blockersFrom(result, cfg, opts){
@@ -34,9 +60,10 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   const cfg = configuration(env, provider); const healthStart=Date.now(); const providerHealth = await registry(env); const healthMs=ms(healthStart); const runStart=Date.now(); const result = await feedPipeline.runFeedPickPipeline({ env, source, requestedProvider: provider, allowRemote: source === 'remote' && confirmRemote, fetchImpl }); const runMs=ms(runStart);
   const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
   const fingerprint = stableHash({ timestamp, source, provider, selectedProvider: result.selectedProvider, bestPick: result.bestPick?.id || null, blockers });
-  const report = { ready: blockers.length === 0, dryRun: true, timestamp, environment: { runtime: 'cloudflare-worker/node-compatible', node: process.version }, configuration: cfg, provider: { requested: provider, selected: result.selectedProvider, source, fallbackUsed: !!result.fallbackUsed, attempts: result.attempts || [] }, providerHealth, ingestion: phase(runMs, { eventsReceived: result.eventsReceived || 0, source: result.source, providerError: result.metrics?.providerError || null }), normalization: phase(0, { accepted: result.opportunitiesAccepted || 0, rejected: result.opportunitiesRejected || 0, rejectionReasons: result.rejectionReasons || {} }), deduplication: phase(0, { duplicates: result.rejectionReasons?.duplicate_opportunity || 0 }), scoring: phase(0, { opportunitiesGenerated: result.metrics?.total || 0, opportunitiesBlocked: result.blocked?.length || 0, reasonCodes: result.blocked?.map(x=>x.reasonCodes || x.blockers || []).flat() || [] }), clv: clv || { ok:false, reason:'no_pick' }, kelly: kelly || { ok:false, reason:'no_pick' }, ranking: { ok: !!result.bestPick, picksGenerated: result.picks?.length || 0, bestPickId: result.bestPick?.id || null, blocked: result.blocked?.length || 0 }, bestPick: result.bestPick || null, canonicalPick: result.bestPick || null, previews: { x: result.twitterPreview || '', telegram: result.telegramPreview || '' }, blockers: [...new Set(blockers)], warnings, metrics: { totalDurationMs: ms(started), providerHealthDurationMs: healthMs, pipelineDurationMs: runMs, eventsReceived: result.eventsReceived || 0, accepted: result.opportunitiesAccepted || 0, discarded: result.opportunitiesRejected || 0, duplicates: result.rejectionReasons?.duplicate_opportunity || 0, picksGenerated: result.picks?.length || 0, fallbackUsed: !!result.fallbackUsed, selectedProvider: result.selectedProvider || null }, audit: { fingerprint, kvWritten:false, entries:['ingestion_started','data_accepted','data_discarded','pipeline_execution','final_result'] }, externalEffects: { ...EXTERNAL_EFFECTS } };
+  const status = await operationalReadinessStatus(env, { configuration:cfg, providerHealth, blockers, warnings });
+  const report = { ...status, dryRun: true, timestamp, environment: { runtime: 'cloudflare-worker/node-compatible', node: process.version }, configuration: cfg, provider: { requested: provider, selected: result.selectedProvider, source, fallbackUsed: !!result.fallbackUsed, attempts: result.attempts || [] }, providerHealth:safeProviderStatus(providerHealth), ingestion: phase(runMs, { eventsReceived: result.eventsReceived || 0, source: result.source, providerError: result.metrics?.providerError || null }), normalization: phase(0, { accepted: result.opportunitiesAccepted || 0, rejected: result.opportunitiesRejected || 0, rejectionReasons: result.rejectionReasons || {} }), deduplication: phase(0, { duplicates: result.rejectionReasons?.duplicate_opportunity || 0 }), scoring: phase(0, { opportunitiesGenerated: result.metrics?.total || 0, opportunitiesBlocked: result.blocked?.length || 0, reasonCodes: result.blocked?.map(x=>x.reasonCodes || x.blockers || []).flat() || [] }), clv: clv || { ok:false, reason:'no_pick' }, kelly: kelly || { ok:false, reason:'no_pick' }, ranking: { ok: !!result.bestPick, picksGenerated: result.picks?.length || 0, bestPickId: result.bestPick?.id || null, blocked: result.blocked?.length || 0 }, bestPick: result.bestPick || null, canonicalPick: result.bestPick || null, previews: { x: result.twitterPreview || '', telegram: result.telegramPreview || '' }, metrics: { totalDurationMs: ms(started), providerHealthDurationMs: healthMs, pipelineDurationMs: runMs, eventsReceived: result.eventsReceived || 0, accepted: result.opportunitiesAccepted || 0, discarded: result.opportunitiesRejected || 0, duplicates: result.rejectionReasons?.duplicate_opportunity || 0, picksGenerated: result.picks?.length || 0, fallbackUsed: !!result.fallbackUsed, selectedProvider: result.selectedProvider || null }, audit: { fingerprint, kvWritten:false, entries:['ingestion_started','data_accepted','data_discarded','pipeline_execution','final_result'] } };
   try { report.audit = { ...report.audit, ...(await writeAudit(env, report)) }; } catch(e) { report.warnings.push('AUDIT_KV_WRITE_FAILED'); }
   return report;
 }
-async function readinessStatus(env={}){ return { ok:true, dryRun:true, ready:false, timestamp:nowIso(), configuration:configuration(env), providerHealth:await registry(env), externalEffects:{...EXTERNAL_EFFECTS}, note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
-module.exports={ buildReadinessReport, readinessStatus, configuration, EXTERNAL_EFFECTS };
+async function readinessStatus(env={}){ return { ok:true, dryRun:true, timestamp:nowIso(), ...(await operationalReadinessStatus(env)), note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
+module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, EXTERNAL_EFFECTS };

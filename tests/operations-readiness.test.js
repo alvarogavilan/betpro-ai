@@ -19,6 +19,8 @@ test('readiness fixture is ready with best pick, previews, audit and no external
   assert.ok(report.previews.x);
   assert.ok(report.previews.telegram);
   assert.deepEqual(report.externalEffects, readiness.EXTERNAL_EFFECTS);
+  for (const key of ['providerStatus','schedulerStatus','kvStatus','xStatus','telegramStatus','adminStatus','dryRunStatus']) assert.ok(Object.hasOwn(report, key), key);
+  assert.equal(report.providerStatus.credentials.every(item => Object.hasOwn(item, 'present') && !Object.hasOwn(item, 'value')), true);
   assert.equal(report.audit.kvWritten, true);
   assert.doesNotThrow(() => JSON.stringify(report));
 });
@@ -31,11 +33,12 @@ test('remote is blocked without explicit confirmation', async () => {
   assert.ok(report.blockers.includes('REMOTE_NOT_CONFIRMED'));
 });
 
-test('remote without credentials is blocked and secrets are redacted', async () => {
+test('remote without credentials is blocked and secret values are omitted', async () => {
   const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true' }), body:{ provider:'generic', confirmRemote:true } });
   assert.equal(report.ready, false);
   assert.ok(report.blockers.includes('PROVIDER_CREDENTIALS_MISSING'));
   assert.equal(JSON.stringify(report).includes('dummy'), false);
+  assert.equal(JSON.stringify(report).includes('[REDACTED]'), false);
 });
 
 test('primary provider healthy supports full remote run', async () => {
@@ -75,8 +78,10 @@ test('readiness endpoints are admin protected and suppress publication parameter
   assert.equal(denied.status, 403);
   const status = await body(await worker.fetch(req('/api/operations/readiness'), env(), {}));
   assert.equal(status.dryRun, true);
+  for (const key of ['ready','blockers','warnings','providerStatus','schedulerStatus','kvStatus','xStatus','telegramStatus','adminStatus','dryRunStatus','externalEffects']) assert.ok(Object.hasOwn(status, key), key);
   const run = await body(await worker.fetch(req('/api/operations/readiness/run', { method:'POST', body:JSON.stringify({ publish:true, telegramSend:true }) }), env({ TELEGRAM_BOT_TOKEN:'dummy', TELEGRAM_CHAT_ID:'chat' }), {}));
   assert.equal(run.dryRun, true);
   assert.deepEqual(run.externalEffects, readiness.EXTERNAL_EFFECTS);
   assert.equal(JSON.stringify(run).includes('dummy'), false);
+  assert.equal(JSON.stringify(run).includes('[REDACTED]'), false);
 });
