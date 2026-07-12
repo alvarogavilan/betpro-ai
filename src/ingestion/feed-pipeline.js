@@ -1,5 +1,6 @@
 const { orchestratePickPipeline } = require('../orchestration/pick-pipeline-orchestrator');
 const { buildFixtureFeed } = require('./feed-fixtures');
+const { fetchProviderFeed, providerStatus } = require('./provider-adapters');
 
 const ALLOWED_MARKETS = new Set(['match_winner', 'total_goals_over_2_5', 'both_teams_to_score']);
 const ALLOWED_STATUS = new Set(['scheduled', 'not_started', 'pre_match']);
@@ -62,20 +63,9 @@ function normalizeFeed(raw) {
 }
 
 async function fetchRemoteFeed(env, fetchImpl = fetch) {
-  if (!env?.BETPRO_FEED_PROVIDER_URL || !env?.BETPRO_FEED_PROVIDER_ENABLED || env.BETPRO_FEED_PROVIDER_ENABLED !== 'true') {
-    throw new Error('remote_provider_not_configured');
-  }
-  const timeoutMs = Number(env.BETPRO_FEED_TIMEOUT_MS || 3000);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetchImpl(env.BETPRO_FEED_PROVIDER_URL, { signal: controller.signal, headers: { accept: 'application/json' } });
-    if (!res.ok) throw new Error(`provider_http_${res.status}`);
-    const data = await res.json().catch(() => { throw new Error('provider_invalid_json'); });
-    if (!data || !Array.isArray(data.events)) throw new Error('provider_invalid_response');
-    return { ...data, source: data.source || 'remote' };
-  } finally { clearTimeout(timer); }
+  return fetchProviderFeed(env, fetchImpl);
 }
+
 
 async function getRawFeed({ env = {}, source = 'fixture', fetchImpl } = {}) {
   if (source === 'remote') return fetchRemoteFeed(env, fetchImpl);
@@ -104,6 +94,6 @@ async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl } =
   return result;
 }
 function rejectionReasons(rejected) { return rejected.reduce((acc, r) => { acc[r.reason] = (acc[r.reason] || 0) + 1; return acc; }, {}); }
-async function feedStatus(env = {}) { return { ok: true, sourceDefault: 'fixture', dryRun: true, kvConfigured: !!env.LIVE_KV, remoteConfigured: !!(env.BETPRO_FEED_PROVIDER_URL && env.BETPRO_FEED_PROVIDER_ENABLED === 'true'), allowedMarkets: [...ALLOWED_MARKETS], cacheKey: CACHE_KEY }; }
+async function feedStatus(env = {}) { return { ok: true, sourceDefault: 'fixture', dryRun: true, kvConfigured: !!env.LIVE_KV, remoteConfigured: providerStatus(env).configured, provider: providerStatus(env), allowedMarkets: [...ALLOWED_MARKETS], cacheKey: CACHE_KEY }; }
 
 module.exports = { ALLOWED_MARKETS, normalizeFeed, runFeedPickPipeline, feedStatus, fetchRemoteFeed, buildFixtureFeed, dedupKey };
