@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { orchestrateIntelligence } = require('../../src/orchestration/intelligence-orchestrator');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { orchestrateIntelligence } from '../../src/orchestration/intelligence-orchestrator.js';
 
 function deps(overrides = {}) {
   let tick = 0;
