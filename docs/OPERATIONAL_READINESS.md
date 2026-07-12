@@ -47,7 +47,7 @@ Todas se reportan como booleanos o redactadas; nunca se devuelve el valor real.
 - `BETPRO_THE_ODDS_API_KEY`: credencial para The Odds API.
 - `BETPRO_API_FOOTBALL_KEY`: credencial para API-Football.
 - `BETPRO_API_FOOTBALL_URL`: endpoint de API-Football.
-- `LIVE_KV`: KV para auditoría y métricas.
+- `LIVE_KV`: KV para auditoría y métricas. El binding queda declarado en `wrangler.toml`; antes del despliegue real hay que asociarlo a un namespace existente de Cloudflare KV (por ejemplo completando el `id`/namespace en la configuración de despliegue o heredándolo desde la configuración remota).
 - `BETPRO_CRON_ENABLED`: estado del scheduler.
 - Variables X/Telegram existentes: solo se detectan para advertir que están configuradas pero su uso queda suprimido en readiness.
 
@@ -105,7 +105,7 @@ La operación no despliega, no publica en X, no envía Telegram, no apuesta, no 
 ## Checklist exacto para la primera prueba real posterior
 
 1. Configurar `BETPRO_ADMIN_TOKEN` en el entorno real.
-2. Configurar el binding `LIVE_KV` para auditoría persistente; si falta, readiness devolverá `KV_BINDING_MISSING` y `ready:false`.
+2. Crear/asociar un namespace Cloudflare KV al binding `LIVE_KV` declarado en `wrangler.toml`; si Cloudflare no entrega ese binding en runtime, readiness devolverá `KV_BINDING_MISSING` y `ready:false`.
 3. Elegir proveedor real en `BETPRO_FEED_PROVIDER`.
 4. Activar `BETPRO_FEED_PROVIDER_ENABLED=true`.
 5. Configurar únicamente las credenciales necesarias del proveedor elegido.
