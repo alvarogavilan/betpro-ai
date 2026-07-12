@@ -1,3 +1,4 @@
+import { createBetProWorker } from './src/runtime/worker-router.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -8712,28 +8713,10 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
 
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const p = url.pathname;
-    // Expose the original Live API unchanged inside the new company Worker.
-    if (p.startsWith('/live/')) {
-      return LEGACY_WORKER.fetch(request, env, ctx);
-    }
-    // The new UI consumes /api/live/*; map these calls directly to the integrated v84 core.
-    if (p.startsWith('/api/live/') && !['/api/live/client-config','/api/live/bridge/status'].includes(p)) {
-      const mapped = new URL(request.url);
-      mapped.pathname = p.replace(/^\/api/, '');
-      return LEGACY_WORKER.fetch(new Request(mapped.toString(), request), env, ctx);
-    }
-    return NEW_WORKER.fetch(request, env, ctx);
-  },
-  async scheduled(controller, env, ctx) {
-    normalizeRuntimeEnv(env);
-    const jobs=[];
-    if (typeof LEGACY_WORKER.scheduled === 'function') jobs.push(Promise.resolve(LEGACY_WORKER.scheduled(controller, env, ctx)));
-    jobs.push(scheduledMarketingBrief(env));
-    jobs.push(scheduledOperationalLaunch(env));
-    return Promise.allSettled(jobs);
-  }
-};
+export default createBetProWorker({
+  legacyWorker: LEGACY_WORKER,
+  newWorker: NEW_WORKER,
+  normalizeRuntimeEnv,
+  scheduledMarketingBrief,
+  scheduledOperationalLaunch
+});
