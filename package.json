@@ -1,1 +1,11 @@
-{"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev"},"dependencies":{"wrangler":"latest"},"devDependencies":{}}
+{
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "dependencies": {
+    "wrangler": "latest"
+  },
+  "devDependencies": {}
+}
