@@ -1,3 +1,7 @@
+import { matchPipelineAdapter, valuePipelineAdapter } from './src/pipeline/signal-pipeline.js';
+import { buildFeedFromOpportunities, todayPicksFromFeed } from './src/domain/feed/feed-engine.js';
+import { buildAlertDraft } from './src/domain/alert/alert-engine.js';
+
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -8657,17 +8661,17 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/data/status') return json({ok:true,status:dataHubStatus(),safety:SAFETY});
   if(p==='/api/data/matches') return json({ok:true,version:VERSION,matches:demoMatches()});
   if(p==='/api/data/sources') return json({ok:true,version:VERSION,sources:dataSources()});
-  if(p==='/api/match/demo') return json({ok:true,version:VERSION,report:analyzeMatch({})});
-  if(p==='/api/match/analyze') return json({ok:true,version:VERSION,report:analyzeMatch(Object.fromEntries(url.searchParams.entries()))});
+  if(p==='/api/match/demo') return json({ok:true,version:VERSION,report:matchPipelineAdapter({}, { version: VERSION })});
+  if(p==='/api/match/analyze') return json({ok:true,version:VERSION,report:matchPipelineAdapter(Object.fromEntries(url.searchParams.entries()), { version: VERSION })});
   if(p==='/api/probability/analyze') return json({ok:true,version:VERSION,analysis:probabilityAnalyze(Object.fromEntries(url.searchParams.entries())),safety:SAFETY});
   if(p==='/api/probability/value') return json({ok:true,version:VERSION,value:probabilityAnalyze(Object.fromEntries(url.searchParams.entries()))});
   if(p==='/api/probability/portfolio') return json({ok:true,...probabilityPortfolio(),safety:SAFETY});
-  if(p==='/api/value/analyze') return json({ok:true,version:VERSION,value:valueAnalyze(Object.fromEntries(url.searchParams.entries())),safety:SAFETY});
+  if(p==='/api/value/analyze') return json({ok:true,version:VERSION,value:valuePipelineAdapter(Object.fromEntries(url.searchParams.entries()), { version: VERSION }),safety:SAFETY});
   if(p==='/api/value/watchlist') return json({ok:true,...valueWatchlist(),safety:SAFETY});
   if(p==='/api/decision/analyze') return json({ok:true,analysis:decisionAnalyze(Object.fromEntries(url.searchParams.entries())),safety:SAFETY});
   if(p==='/api/picks/today') return json({...todayPicks(),safety:SAFETY});
   if(p==='/api/twitter/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().twitter,autopublish:false,humanApprovalRequired:true});
-  if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram,autopublish:false,humanApprovalRequired:true});
+  if(p==='/api/telegram/drafts') return json({ok:true,version:VERSION,drafts:socialDrafts().telegram.map(d=>buildAlertDraft({title:'Telegram draft',body:d,destination:'telegram'})),autopublish:false,humanApprovalRequired:true});
   if(p==='/api/engine/pick-object') return json(enginePickObject());
   if(p==='/api/engine/status') return json(engineOperationalStatus());
   if(p==='/api/publisher/preview') return json(buildPublishPack());
@@ -8697,8 +8701,8 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/marketing/plan') return json({ok:true,version:VERSION,plan:{objective:'Primeros 100 Founders',today:['Convertir informe demo en hilo X','Publicar resumen Telegram tras aprobacion','Revisar origen de solicitudes','Contactar pendientes de pago'],budget:'0 EUR',paidAds:'not_recommended_yet'}});
   if(p==='/api/ceo/report') { const list=await allRequests(env); return json({ok:true,version:VERSION,report:{objective:'Primer euro',requests:list.length,pending:list.filter(x=>x.status==='pending_payment').length,active:list.filter(x=>x.status==='active'||x.status==='renewed').length,product:'AI Match Engine + Marketing OS v009',nextActions:['Contactar pendientes','Crear informe real','Publicar pack Marketing OS tras aprobacion']}}); }
 
-  if(p==='/api/match-feed') { const engine = buildOpportunityEngine(); return json({ok:true,version:VERSION,date:engine.date,provider:engine.source,matches:demoMatches(),opportunityPreview:engine.opportunities.map(o=>({id:o.id,match:o.match,market:o.market,odd:o.odd,betProScore:o.betProScore,status:o.status,bookmaker:o.bookmaker,quoteStatus:o.quoteStatus}))}); }
-  if(p==='/api/morning-brief') { const feed = todayPicks(); return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:feed.analyzed,discarded:feed.discarded,live:0,opportunities:feed.candidates,marketPulse:feed.marketPulse,topPick:feed.topPick,telegram:{drafts:2,ready:true,premiumPreview:true},x:{drafts:4,ready:true},system:{status:'OPERATIONAL',focus:'Mothership Picks + Twitter + Telegram',quotePolicy:feed.quotePolicy}}); }
+  if(p==='/api/match-feed') { const legacyEngine = buildOpportunityEngine(); const engine = buildFeedFromOpportunities({ opportunities: legacyEngine.opportunities, version: VERSION, date: legacyEngine.date, analyzed: legacyEngine.analyzed, discarded: legacyEngine.discarded, source: legacyEngine.source }); return json({ok:true,version:VERSION,date:engine.date,provider:engine.source,matches:demoMatches(),opportunityPreview:engine.opportunities.map(o=>({id:o.id,match:o.match,market:o.market,odd:o.odd,betProScore:o.betProScore,status:o.status,bookmaker:o.bookmaker,quoteStatus:o.quoteStatus}))}); }
+  if(p==='/api/morning-brief') { const engine = buildOpportunityEngine(); const feed = todayPicksFromFeed(engine, VERSION); return json({ok:true,version:VERSION,date:new Date().toISOString().slice(0,10),analyzed:feed.analyzed,discarded:feed.discarded,live:0,opportunities:feed.candidates,marketPulse:feed.marketPulse,topPick:feed.topPick,telegram:{drafts:2,ready:true,premiumPreview:true},x:{drafts:4,ready:true},system:{status:'OPERATIONAL',focus:'Mothership Picks + Twitter + Telegram',quotePolicy:feed.quotePolicy}}); }
   if(p==='/api/opportunities/today') return json(buildOpportunityEngine());
   if(p==='/api/live/bridge/status') return json(await liveBridgeStatus(env));
   if(p==='/api/live/client-config') return json({ok:true,version:VERSION,source:legacyBase(env),mode:'server-plus-browser-fallback',readOnly:true,cost:'0 EUR additional'});
