@@ -6459,7 +6459,7 @@ const BUILD_V034 = true;
 const BUILD_V035 = true;
 const BUILD_V046 = true;
 const BUILD_V047 = true;
-const VERSION = '2026-07-11-beta-v0473-integrated-legacy-core';
+const VERSION = '2026-07-12-beta-v048-production-engine-pipeline';
 const LEGACY_LIVE_BASE_DEFAULT = 'https://betpro-live.k8mwkbp68y.workers.dev';
 function legacyBase(env){ return String(env?.LEGACY_LIVE_BASE || LEGACY_LIVE_BASE_DEFAULT).replace(/\/$/,''); }
 const SAFETY = {
@@ -6492,7 +6492,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history', '/api/pipeline/report'
 ];
 
 
@@ -6699,6 +6699,110 @@ async function runPipeline047(env, opts={}){
   }
   return snapshot;
 }
+
+
+// ---------- BETPRO AI v048: SINGLE PRODUCTION ENGINE PIPELINE ----------
+// Connects the existing engines in one traceable flow without reimplementing their internals:
+// Live Radar → Opportunity Pipeline → Rules → Radar → Ranking → Decision → Lifecycle → Report.
+function pipelineStage048(name, input, output, extra={}){
+  return {name,status:'ok',inputCount:Array.isArray(input)?input.length:num047(input?.length ?? input?.count,0),outputCount:Array.isArray(output)?output.length:num047(output?.length ?? output?.count,0),at:new Date().toISOString(),...extra};
+}
+function pipelineCandidateKey048(x){ return String(x?.id || x?.fixtureId || `${x?.match||''}|${x?.market||''}|${x?.loggedAt||''}`); }
+function applyProductionRules048(candidates){
+  return candidates.map(c=>{
+    const rules=[];
+    if(c.confidence>=65) rules.push('min-confidence');
+    if(c.market) rules.push('market-present');
+    if(c.odd===null || (c.odd>=1.12 && c.odd<=6)) rules.push('safe-odds-window');
+    const safetyRejected = !c.market || c.confidence<55 || (c.odd!==null && (c.odd<1.12 || c.odd>6));
+    return {...c,rulesPassed:rules,safetyRejected};
+  });
+}
+function radarScore048(c){
+  return clamp047(Math.round(c.qualityScore*0.58 + (100-c.riskScore)*0.32 + c.confidence*0.10),0,100);
+}
+function rankPipelineCandidates048(candidates){
+  return [...candidates]
+    .filter(c=>!c.safetyRejected)
+    .map(c=>({...c,radarScore:radarScore048(c)}))
+    .sort((a,b)=>(b.radarScore-a.radarScore)||(b.qualityScore-a.qualityScore)||(a.riskScore-b.riskScore));
+}
+function decidePipeline048(ranked){
+  return ranked.map((c,index)=>{
+    const action = c.tier==='premium-green' || c.tier==='premium-yellow' ? 'premium_review'
+      : c.tier==='free-candidate' ? 'free_review'
+      : 'hold';
+    return {...c,rank:index+1,decision:{action,approvedForAutoPublish:false,humanApprovalRequired:true,reason:action==='hold'?'Below publication queue threshold':'Queued for human review; publication disabled by safety guard'}};
+  });
+}
+function lifecycleSummary048(decisions){
+  const counts={premium_review:0,free_review:0,hold:0};
+  decisions.forEach(d=>{counts[d.decision.action]=(counts[d.decision.action]||0)+1;});
+  return {state:'review_queue',counts,autopublish:false,humanApprovalRequired:true,realBettingDisabled:true};
+}
+async function readProductionPipelineSource048(env){
+  if(Array.isArray(env?.__BETPRO_TEST_PIPELINE_SOURCE)){
+    return {ok:true,source:'test-fixture',log:env.__BETPRO_TEST_PIPELINE_SOURCE,diagnostics:{testFixture:true}};
+  }
+  return readLegacyForecastLog0471(env);
+}
+async function runProductionPipeline048(env, opts={}){
+  const startedAt=Date.now();
+  const trace=[];
+  const sourceResult=await readProductionPipelineSource048(env);
+  const raw=Array.isArray(sourceResult.log)?sourceResult.log:[];
+  trace.push(pipelineStage048('Live Radar', raw, raw, {source:sourceResult.source, sourceAvailable:!!sourceResult.ok}));
+
+  const deduped=[]; const seen=new Set();
+  for(const item of raw){ const c=normalizePipelineCandidate047(item); const k=pipelineCandidateKey048(c); if(!seen.has(k)){seen.add(k); deduped.push(c);} }
+  trace.push(pipelineStage048('Opportunity Pipeline', raw, deduped, {reused:'normalizePipelineCandidate047'}));
+
+  const ruled=applyProductionRules048(deduped);
+  const safe=ruled.filter(c=>!c.safetyRejected);
+  trace.push(pipelineStage048('Rules', ruled, safe, {preservedGuards:['confidence floor','market required','safe odds window','no auto publish','human approval']}));
+
+  const radar=rankPipelineCandidates048(ruled);
+  trace.push(pipelineStage048('Radar', safe, radar, {reused:'qualityScore/riskScore'}));
+
+  const ranked=radar.map((c,i)=>({...c,rank:i+1}));
+  trace.push(pipelineStage048('Ranking', radar, ranked, {sort:'radarScore desc, qualityScore desc, riskScore asc'}));
+
+  const decisions=decidePipeline048(ranked);
+  trace.push(pipelineStage048('Decision', ranked, decisions, {autoPublish:false,humanApprovalRequired:true}));
+
+  const lifecycle=lifecycleSummary048(decisions);
+  trace.push(pipelineStage048('Lifecycle', decisions, lifecycle, {state:lifecycle.state}));
+
+  const report={
+    ok:true,version:VERSION,
+    pipeline:'Live Radar → Opportunity Pipeline → Rules → Radar → Ranking → Decision → Lifecycle → Report',
+    source:sourceResult.source,sourceAvailable:!!sourceResult.ok,sourceWarning:sourceResult.warning||null,sourceDiagnostics:sourceResult.diagnostics||null,
+    counts:{raw:raw.length,opportunities:deduped.length,safe:safe.length,ranked:ranked.length,decisions:decisions.length},
+    queues:{premium:decisions.filter(d=>d.decision.action==='premium_review').length,free:decisions.filter(d=>d.decision.action==='free_review').length,hold:decisions.filter(d=>d.decision.action==='hold').length},
+    top:decisions.slice(0,25),
+    lifecycle,
+    safety:{...SAFETY,publishingDisabled:true,manualApprovalRequired:true,realBettingDisabled:true},
+    publishing:{enabled:false,reason:'human approval gate'},
+    trace,
+    generatedAt:new Date().toISOString(),durationMs:Date.now()-startedAt
+  };
+  trace.push(pipelineStage048('Report', decisions, report, {format:'production-pipeline-report'}));
+  PIPELINE_MEMORY_0471.latest=report;
+  PIPELINE_MEMORY_0471.history.unshift({generatedAt:report.generatedAt,queues:report.queues,counts:report.counts,source:report.source,pipeline:report.pipeline});
+  if(PIPELINE_MEMORY_0471.history.length>100) PIPELINE_MEMORY_0471.history=PIPELINE_MEMORY_0471.history.slice(0,100);
+  if(env.LIVE_KV){
+    try{
+      await env.LIVE_KV.put('betpro:pipeline:latest',JSON.stringify(report));
+      await env.LIVE_KV.put('betpro:pipeline:report',JSON.stringify(report));
+      let history=[]; const h=await env.LIVE_KV.get('betpro:pipeline:history'); if(h) history=JSON.parse(h);
+      history.unshift({generatedAt:report.generatedAt,queues:report.queues,counts:report.counts,source:report.source,pipeline:report.pipeline});
+      if(history.length>100) history=history.slice(0,100);
+      await env.LIVE_KV.put('betpro:pipeline:history',JSON.stringify(history));
+    }catch(e){ report.persistenceWarning=String(e?.message||e); }
+  }
+  return report;
+}
+
 async function pipelineStatus047(env){
   let latest=PIPELINE_MEMORY_0471.latest;
   if(env.LIVE_KV){
@@ -8621,8 +8725,9 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/ops/status') return json(await operationalStatus(env));
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
   if(p==='/api/pipeline/status') return json(await pipelineStatus047(env));
-  if(p==='/api/pipeline/run') return json(await runPipeline047(env,{manual:true}));
+  if(p==='/api/pipeline/run') return json(await runProductionPipeline048(env,{manual:true}));
   if(p==='/api/pipeline/history') return json(await pipelineHistory047(env));
+  if(p==='/api/pipeline/report') return json(await runProductionPipeline048(env,{manual:true,reportOnly:true}));
   if(p==='/api/setup/runtime') {
     const kvSource=env.LIVE_KV?(env.BETPRO_MEMORY===env.LIVE_KV?'LIVE_KV/BETPRO_MEMORY':'resolved'):'missing';
     // v046: Premium y Free siguen publicados por Legacy v84, que conserva sus secretos cifrados.
