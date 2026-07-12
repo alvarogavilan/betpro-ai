@@ -38,6 +38,17 @@ test('api-football adapter maps nested bookmaker odds into canonical raw feed', 
   assert.equal(raw.events[0].odds[0].market, 'match_winner');
 });
 
+
+test('api-football adapter maps live odds endpoint response without bookmaker filters', () => {
+  const raw = fromApiFootball({ response: [{ fixture: { id: 20 }, league: { name: 'Live Cup' }, update: '2026-07-12T18:30:00.000Z', odds: [{ name: 'Over/Under', values: [{ value: 'Over', handicap: '2.5', odd: '1.95', suspended: false }, { value: 'Under', handicap: '2.5', odd: '1.85', suspended: true }] }] }] });
+  assert.equal(raw.source, 'api-football');
+  assert.equal(raw.events[0].status, 'in_progress');
+  assert.equal(raw.events[0].odds.length, 1);
+  assert.equal(raw.events[0].odds[0].market, 'total_goals_over_2_5');
+  assert.equal(raw.events[0].odds[0].selection, 'Over 2.5');
+  assert.equal(raw.events[0].odds[0].bookmaker, 'API-Football live odds');
+});
+
 test('api-football fetch enriches odds rows with batched fixture metadata', async () => {
   const env = {
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
