@@ -1,6 +1,7 @@
 const { orchestratePickPipeline } = require('../orchestration/pick-pipeline-orchestrator');
 const { buildFixtureFeed } = require('./feed-fixtures');
 const { fetchProviderFeed, providerStatus } = require('./provider-adapters');
+const { registry, orchestrateProviderFetch } = require('./provider-orchestrator');
 
 const ALLOWED_MARKETS = new Set(['match_winner', 'total_goals_over_2_5', 'both_teams_to_score']);
 const ALLOWED_STATUS = new Set(['scheduled', 'not_started', 'pre_match']);
@@ -67,33 +68,41 @@ async function fetchRemoteFeed(env, fetchImpl = fetch) {
 }
 
 
-async function getRawFeed({ env = {}, source = 'fixture', fetchImpl } = {}) {
-  if (source === 'remote') return fetchRemoteFeed(env, fetchImpl);
-  return buildFixtureFeed();
+async function getRawFeed({ env = {}, source = 'fixture', fetchImpl, requestedProvider, allowRemote } = {}) {
+  if (source === 'remote') {
+    const orchestrated = await orchestrateProviderFetch({ env, requestedProvider, allowRemote, fetchImpl });
+    return { raw: orchestrated.raw || { source: 'blocked', fetchedAt: nowIso(), events: [] }, orchestration: orchestrated };
+  }
+  return { raw: buildFixtureFeed(), orchestration: null };
 }
 
-async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl } = {}) {
+async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl, requestedProvider = 'auto', allowRemote = false } = {}) {
   const fetchedAt = nowIso();
   await audit(env, 'ingestion_started', { source });
   let raw, providerError = null;
-  try { raw = await getRawFeed({ env, source, fetchImpl }); }
+  let orchestration = null;
+  try { const got = await getRawFeed({ env, source, fetchImpl, requestedProvider, allowRemote }); raw = got.raw; orchestration = got.orchestration; if (orchestration?.blocked) providerError = orchestration.errorType || 'provider_blocked'; }
   catch (e) { providerError = String(e?.message || e); await audit(env, 'provider_error', { source, error: providerError }); raw = { source, fetchedAt, events: [] }; }
   const { accepted, rejected } = normalizeFeed(raw);
   await audit(env, 'data_accepted', { count: accepted.length });
   await audit(env, 'data_discarded', { count: rejected.length, reasons: rejectionReasons(rejected) });
   await audit(env, 'pipeline_execution', { opportunities: accepted.length });
   const pipeline = await orchestratePickPipeline(accepted);
+  const completedAt = nowIso();
   const result = {
-    ok: !providerError, source: raw.source || source, fetchedAt, eventsReceived: Array.isArray(raw.events) ? raw.events.length : 0,
+    ok: !providerError, source: raw.source || source, fetchedAt, dryRun: true, requestedProvider, selectedProvider: orchestration?.selectedProvider || (source === 'fixture' ? 'fixture' : null), fallbackUsed: !!orchestration?.fallbackUsed, attempts: orchestration?.attempts || [], providerHealth: orchestration?.providerHealth || null, startedAt: fetchedAt, completedAt, durationMs: Date.parse(completedAt) - Date.parse(fetchedAt), quota: orchestration?.providerHealth?.find(p => p.providerId === orchestration?.selectedProvider)?.quota || null, freshness: orchestration?.freshness || null, eventsReceived: Array.isArray(raw.events) ? raw.events.length : 0,
     opportunitiesAccepted: accepted.length, opportunitiesRejected: rejected.length, rejectionReasons: rejectionReasons(rejected),
     bestPick: pipeline.bestPick, picks: pipeline.picks, blocked: pipeline.discarded, metrics: { ...pipeline.metrics, providerError },
-    twitterPreview: pipeline.tweetPreview, telegramPreview: pipeline.telegramPreview, dryRun: true, safety: pipeline.safety
+    twitterPreview: pipeline.tweetPreview, telegramPreview: pipeline.telegramPreview, safety: pipeline.safety, externalEffects: { xPublished: false, telegramSent: false, betPlaced: false, paymentExecuted: false }
   };
   if (env?.LIVE_KV?.put) { try { await env.LIVE_KV.put(CACHE_KEY, JSON.stringify(result), { expirationTtl: 300 }); } catch (e) {} }
   await audit(env, 'final_result', { bestPickId: result.bestPick?.id || null, dryRun: true });
   return result;
 }
 function rejectionReasons(rejected) { return rejected.reduce((acc, r) => { acc[r.reason] = (acc[r.reason] || 0) + 1; return acc; }, {}); }
-async function feedStatus(env = {}) { return { ok: true, sourceDefault: 'fixture', dryRun: true, kvConfigured: !!env.LIVE_KV, remoteConfigured: providerStatus(env).configured, provider: providerStatus(env), allowedMarkets: [...ALLOWED_MARKETS], cacheKey: CACHE_KEY }; }
+async function feedStatus(env = {}) { return { ok: true, sourceDefault: 'fixture', dryRun: true, kvConfigured: !!env.LIVE_KV, remoteConfigured: providerStatus(env).configured, provider: providerStatus(env), providers: await registry(env), allowedMarkets: [...ALLOWED_MARKETS], cacheKey: CACHE_KEY }; }
+async function providersStatus(env = {}) { return { ok: true, dryRun: true, providers: await registry(env) }; }
+async function providersTest({ env = {}, body = {}, fetchImpl } = {}) { const remote = body.source === 'remote' || body.provider || body.requestedProvider; const allowRemote = body.confirmRemote === true && body.dryRun !== false; return runFeedPickPipeline({ env, source: remote ? 'remote' : 'fixture', requestedProvider: body.provider || body.requestedProvider || 'auto', allowRemote, fetchImpl }); }
+async function runProvidersDry({ env = {}, body = {}, fetchImpl } = {}) { const remote = body.source === 'remote' || body.provider || body.requestedProvider; const allowRemote = body.confirmRemote === true && body.dryRun !== false; return runFeedPickPipeline({ env, source: remote ? 'remote' : 'fixture', requestedProvider: body.provider || body.requestedProvider || 'auto', allowRemote, fetchImpl }); }
 
-module.exports = { ALLOWED_MARKETS, normalizeFeed, runFeedPickPipeline, feedStatus, fetchRemoteFeed, buildFixtureFeed, dedupKey };
+module.exports = { ALLOWED_MARKETS, normalizeFeed, runFeedPickPipeline, feedStatus, providersStatus, providersTest, runProvidersDry, fetchRemoteFeed, buildFixtureFeed, dedupKey };

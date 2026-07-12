@@ -56,14 +56,16 @@ test('remote provider is blocked without explicit configuration', async () => {
 });
 
 test('handles HTTP provider errors without throwing from the high-level pipeline', async () => {
-  const result = await runFeedPickPipeline({ source: 'remote', env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed' }, fetchImpl: async () => ({ ok: false, status: 502 }) });
+  const result = await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed' }, fetchImpl: async () => ({ ok: false, status: 502 }) });
   assert.equal(result.ok, false);
-  assert.equal(result.metrics.providerError, 'provider_http_502');
+  assert.equal(result.metrics.providerError, 'ALL_PROVIDERS_FAILED');
+  assert.equal(result.attempts[0].errorType, 'NETWORK_ERROR');
   assert.equal(result.dryRun, true);
 });
 
 test('handles provider timeout/abort without external effects', async () => {
-  const result = await runFeedPickPipeline({ source: 'remote', env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', BETPRO_FEED_TIMEOUT_MS: '1' }, fetchImpl: (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted')))) });
+  const result = await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', BETPRO_FEED_TIMEOUT_MS: '1' }, fetchImpl: (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted')))) });
   assert.equal(result.ok, false);
-  assert.equal(result.metrics.providerError, 'aborted');
+  assert.equal(result.metrics.providerError, 'ALL_PROVIDERS_FAILED');
+  assert.equal(result.attempts[0].errorType, 'TIMEOUT');
 });
