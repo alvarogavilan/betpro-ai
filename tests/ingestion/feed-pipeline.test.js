@@ -1,0 +1,69 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { normalizeFeed, runFeedPickPipeline, fetchRemoteFeed, buildFixtureFeed } = require('../../src/ingestion/feed-pipeline');
+
+class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } async list({prefix}={}){ return { keys: [...this.map.keys()].filter(k => !prefix || k.startsWith(prefix)).map(name => ({ name })) }; } }
+
+test('normalizes valid fixture events and odds', () => {
+  const { accepted } = normalizeFeed(buildFixtureFeed());
+  assert.equal(accepted.length, 3);
+  assert.equal(accepted[0].eventId, 'fx-1001');
+  assert.equal(accepted[0].market, 'match_winner');
+  assert.equal(accepted[0].odd, 1.92);
+  assert.equal(accepted[0].quoteStatus, 'VERIFICADA');
+});
+
+test('rejects invalid decimal odds', () => {
+  const { rejected } = normalizeFeed(buildFixtureFeed());
+  assert.equal(rejected.some(r => r.reason === 'invalid_decimal_odd'), true);
+});
+
+test('rejects incomplete data', () => {
+  const { rejected } = normalizeFeed(buildFixtureFeed());
+  assert.equal(rejected.some(r => r.reason === 'missing_required_fields'), true);
+});
+
+test('deduplicates by event market selection provider', () => {
+  const { rejected } = normalizeFeed(buildFixtureFeed());
+  assert.equal(rejected.filter(r => r.reason === 'duplicate_opportunity').length, 1);
+});
+
+test('sorts opportunities and selects the best pick', async () => {
+  const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
+  assert.equal(result.bestPick.eventId, 'fx-1001');
+  assert.equal(result.bestPick.market.name, 'match_winner');
+  assert.equal(result.picks[0].id, result.bestPick.id);
+});
+
+test('integrates with orchestratePickPipeline and returns complete dry-run output', async () => {
+  const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
+  assert.equal(result.dryRun, true);
+  assert.equal(result.opportunitiesAccepted, 3);
+  assert.equal(result.opportunitiesRejected, 5);
+  assert.ok(result.twitterPreview);
+  assert.ok(result.telegramPreview);
+  assert.ok(result.metrics.bestPickId);
+});
+
+test('fixture mode is the default', async () => {
+  const result = await runFeedPickPipeline({ env: {} });
+  assert.equal(result.source, 'fixture');
+  assert.equal(result.eventsReceived, 5);
+});
+
+test('remote provider is blocked without explicit configuration', async () => {
+  await assert.rejects(() => fetchRemoteFeed({}), /remote_provider_not_configured/);
+});
+
+test('handles HTTP provider errors without throwing from the high-level pipeline', async () => {
+  const result = await runFeedPickPipeline({ source: 'remote', env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed' }, fetchImpl: async () => ({ ok: false, status: 502 }) });
+  assert.equal(result.ok, false);
+  assert.equal(result.metrics.providerError, 'provider_http_502');
+  assert.equal(result.dryRun, true);
+});
+
+test('handles provider timeout/abort without external effects', async () => {
+  const result = await runFeedPickPipeline({ source: 'remote', env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', BETPRO_FEED_TIMEOUT_MS: '1' }, fetchImpl: (url, init) => new Promise((resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted')))) });
+  assert.equal(result.ok, false);
+  assert.equal(result.metrics.providerError, 'aborted');
+});

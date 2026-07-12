@@ -2,6 +2,7 @@ import { appendList, getList, putList, todayKey } from './src/services/memory-se
 import { allRequests, createFounderRequest, saveRequests, updateFounderStatus } from './src/services/revenue-service.js';
 
 import { createBetProWorker } from './src/runtime/worker-router.js';
+import feedPipeline from './src/ingestion/feed-pipeline.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -6496,7 +6497,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history', '/api/feed/status', '/api/feed/preview', '/api/feed/run-pipeline'
 ];
 
 
@@ -8699,6 +8700,22 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
   if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!betproAlertBotToken(env),officialAlertTokenConfigured:!!env.BETPRO_ALERT_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(betproAlertBotToken(env)&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId===BETPRO_OWNER_TELEGRAM_CHAT_ID?'verified_owner_fallback':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
+  if(p==='/api/feed/status') {
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    return json(await feedPipeline.feedStatus(env));
+  }
+  if(p==='/api/feed/preview') {
+    if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    return json(await feedPipeline.runFeedPickPipeline({env, source:'fixture'}));
+  }
+  if(p==='/api/feed/run-pipeline') {
+    if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    let body={}; try { body=await request.json(); } catch(e) {}
+    const requestedSource = body.source === 'remote' ? 'remote' : 'fixture';
+    return json(await feedPipeline.runFeedPickPipeline({env, source:requestedSource}));
+  }
   if(p==='/api/ops/run-now') return json(await operationalRun(env,url.origin,{force:url.searchParams.get('force')==='1'}));
   if(p==='/api/ops/status') return json(await operationalStatus(env));
   if(p==='/api/ops/snapshot') return json(await buildOperationalSnapshot(env));
