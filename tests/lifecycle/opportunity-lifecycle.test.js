@@ -194,3 +194,15 @@ test('24. safe error has no stack trace', () => {
   assert.equal(result.transitionStatus, 'REJECTED');
   assert.equal(Object.prototype.hasOwnProperty.call(result.errors[0], 'stack'), false);
 });
+
+test('25. object clock and idFactory dependencies are supported', () => {
+  const api = createLifecycleEngine({
+    clock: { now: () => '2026-07-12T12:53:00.000Z' },
+    idFactory: { create: (value) => `transition-${value.requestId}` },
+  });
+  const result = api.transition(deterministicInput({ timestamp: undefined, requestId: 'object-deps' }));
+  assert.equal(result.timestamp, '2026-07-12T12:53:00.000Z');
+  assert.equal(result.transitionId, 'transition-object-deps');
+  assert.equal(result.currentState, LIFECYCLE_STATES.NORMALIZED);
+  assert.equal(result.transitionStatus, TRANSITION_STATUS.APPLIED);
+});
