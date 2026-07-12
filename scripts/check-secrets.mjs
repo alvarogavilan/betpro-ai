@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { extname, basename } from 'node:path';
+
+const trackedFiles = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
+  .split('\n')
+  .filter(Boolean);
+
+const textExtensions = new Set([
+  '.js', '.mjs', '.cjs', '.json', '.md', '.yml', '.yaml', '.toml', '.txt', '.ts', '.tsx', '.jsx', '.html', '.css'
+]);
+
+const envFilePattern = /(^|\/)(\.env(?:\..*)?)$/i;
+const privateCredentialFilePattern = /(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519|.*\.(?:pem|p12|pfx|key))$/i;
+const fakeValuePattern = /^(?:example|sample|dummy|fake|test|testing|placeholder|changeme|replace_me|your[_-]?(?:token|key|secret|api[_-]?key)|xxx+|\*+|<[^>]+>)$/i;
+const docsOnlyPattern = /^(?:README(?:-.*)?\.md|docs\/.*\.md)$/i;
+
+const findings = [];
+
+function addFinding(file, line, rule) {
+  findings.push({ file, line, rule });
+}
+
+function isLikelyFake(value, file) {
+  const normalized = value.trim().replace(/^['"]|['"]$/g, '');
+  return normalized.length < 12 || fakeValuePattern.test(normalized) ||
+    (docsOnlyPattern.test(file) && /(?:example|sample|dummy|fake|placeholder|your-|your_|xxxx|\*\*)/i.test(normalized));
+}
+
+const assignmentPattern = /\b([A-Z0-9_]*(?:TOKEN|SECRET|API[_-]?KEY|PRIVATE[_-]?KEY|PASSWORD|AUTHORIZATION)[A-Z0-9_-]*)\b\s*[:=]\s*['"]([^'"\n]{8,})['"]/gi;
+const authHeaderPattern = /\b(?:authorization|x-api-key|api-key)\b['"]?\s*[:=]\s*['"](Bearer\s+)?([^'"\n]{12,})['"]/gi;
+const telegramBotPattern = /\b\d{8,10}:[A-Za-z0-9_-]{30,}\b/g;
+const privateKeyBlockPattern = /-----BEGIN (?:RSA |DSA |EC |OPENSSH |)PRIVATE KEY-----/;
+const cloudflareTokenPattern = /\b(?:CF|CLOUDFLARE)[A-Z0-9_]*(?:TOKEN|KEY|SECRET)\b\s*[:=]\s*['"]([^'"\n]{20,})['"]/gi;
+
+for (const file of trackedFiles) {
+  const base = basename(file);
+  if (envFilePattern.test(file)) addFinding(file, 1, 'versioned env file');
+  if (privateCredentialFilePattern.test(file)) addFinding(file, 1, 'versioned private credential file');
+
+  const extension = extname(file);
+  if (!textExtensions.has(extension) && !base.startsWith('.env')) continue;
+
+  let content;
+  try {
+    content = readFileSync(file, 'utf8');
+  } catch {
+    continue;
+  }
+
+  const lines = content.split(/\r?\n/);
+  lines.forEach((lineText, index) => {
+    const lineNumber = index + 1;
+    const trimmed = lineText.trim();
+    if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('#')) return;
+
+    for (const pattern of [assignmentPattern, authHeaderPattern, cloudflareTokenPattern]) {
+      pattern.lastIndex = 0;
+      let match;
+      while ((match = pattern.exec(lineText)) !== null) {
+        const value = match[2] ?? match[1] ?? '';
+        if (!isLikelyFake(value, file)) addFinding(file, lineNumber, 'literal secret-like value');
+      }
+    }
+
+    telegramBotPattern.lastIndex = 0;
+    if (telegramBotPattern.test(lineText) && !/fake|dummy|example|sample|test/i.test(lineText)) {
+      addFinding(file, lineNumber, 'telegram bot token pattern');
+    }
+
+    if (privateKeyBlockPattern.test(lineText)) addFinding(file, lineNumber, 'private key block');
+  });
+}
+
+if (findings.length > 0) {
+  console.error('Potential committed secrets found. Values are intentionally redacted:');
+  for (const finding of findings) {
+    console.error(`- ${finding.file}:${finding.line} (${finding.rule})`);
+  }
+  process.exit(1);
+}
+
+console.log('No committed secret patterns detected.');
