@@ -1,6 +1,7 @@
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
+keep_vars = true
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
