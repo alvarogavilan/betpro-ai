@@ -2,6 +2,10 @@
 // This module owns only the Cloudflare Worker adapter/routing boundary.
 // Legacy Core and product handlers are injected unchanged from worker.js.
 
+function enabledFlag(value) {
+  return value === true || String(value || '').toLowerCase() === 'true';
+}
+
 export function createBetProWorker({
   legacyWorker,
   newWorker,
@@ -29,9 +33,15 @@ export function createBetProWorker({
     async scheduled(controller, env, ctx) {
       normalizeRuntimeEnv(env);
       const jobs=[];
-      if (typeof legacyWorker.scheduled === 'function') jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
-      jobs.push(scheduledMarketingBrief(env));
-      jobs.push(scheduledOperationalLaunch(env));
+      if (enabledFlag(env.BETPRO_LEGACY_CRON_ENABLED) && typeof legacyWorker.scheduled === 'function') {
+        jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
+      }
+      if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) {
+        jobs.push(scheduledMarketingBrief(env));
+      }
+      if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) {
+        jobs.push(scheduledOperationalLaunch(env));
+      }
       if (typeof scheduledFeedOrchestrator === 'function') jobs.push(scheduledFeedOrchestrator({ env, controller }));
       return Promise.allSettled(jobs);
     }
