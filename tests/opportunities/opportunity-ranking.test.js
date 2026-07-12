@@ -26,8 +26,8 @@ test('OPPORTUNITY ranks before ANALYZE when otherwise equivalent', () => {
 
 test('blocked opportunity ranks behind allowed opportunity', () => {
   assert.deepEqual(ids([
-    { id: 'blocked', score: 99, confidence: 99, risk: 1, dataQuality: 99, realBettingEnabled: true },
-    { id: 'allowed', score: 1, confidence: 1, risk: 99, dataQuality: 1 }
+    { id: 'blocked', eventId: 'E', market: 'M', selection: 'S', score: 99, confidence: 99, risk: 1, dataQuality: 99, expectedValue: 10, realBettingEnabled: true },
+    { id: 'allowed', eventId: 'E', market: 'M', selection: 'S', score: 60, confidence: 60, risk: 20, dataQuality: 80, expectedValue: 4 }
   ]), ['allowed', 'blocked']);
 });
 
@@ -99,4 +99,54 @@ test('main fields do not contain NaN Infinity or undefined', () => {
 test('rule blocked and ignored insufficient evidence are rejected', () => {
   assert.equal(normalizeOpportunity({ id: 'rule', ruleStatus: 'BLOCKED', score: 90 }).priority, 'REJECTED');
   assert.equal(normalizeOpportunity({ id: 'ignored', radarState: 'IGNORED' }).reasonCodes.includes('IGNORED_INSUFFICIENT_EVIDENCE'), true);
+});
+
+test('normalizer emits deterministic 0-100 scoring fields including expectedValue and priority', () => {
+  const result = normalizeOpportunity({
+    id: 'scoring', eventId: 'E', market: 'M', selection: 'S', radarState: 'OPPORTUNITY',
+    score: 90, confidence: 80, dataQuality: 85, risk: 20, expectedValue: 9, odd: 2.05
+  });
+  assert.equal(Number.isInteger(result.overallScore), true);
+  assert.equal(result.overallScore >= 0 && result.overallScore <= 100, true);
+  assert.equal(result.confidence, 80);
+  assert.equal(result.dataQuality, 85);
+  assert.equal(result.risk, 20);
+  assert.equal(result.expectedValue, 9);
+  assert.equal(result.priority, 'CRITICAL');
+  assert.equal(result.blocked, false);
+  assert.equal(result.reasonCodes.includes('NON_POSITIVE_EXPECTED_VALUE'), false);
+});
+
+test('blocks insufficient data deterministically', () => {
+  const result = normalizeOpportunity({ id: 'insufficient', score: 90, confidence: 80, dataQuality: 39, risk: 20, expectedValue: 5, odd: 2 });
+  assert.equal(result.blocked, true);
+  assert.equal(result.priority, 'REJECTED');
+  assert.equal(result.reasonCodes.includes('INSUFFICIENT_DATA'), true);
+  assert.equal(result.reasonCodes.includes('MISSING_EVENTID'), true);
+  assert.equal(result.explanation.negativeFactors.includes('INSUFFICIENT_DATA_QUALITY'), true);
+});
+
+test('blocks invalid decimal odds', () => {
+  const result = normalizeOpportunity({ id: 'bad-odd', eventId: 'E', market: 'M', selection: 'S', confidence: 80, dataQuality: 80, risk: 20, expectedValue: 5, odd: 1 });
+  assert.equal(result.blocked, true);
+  assert.equal(result.reasonCodes.includes('INVALID_ODD'), true);
+});
+
+test('blocks non-positive expected value', () => {
+  const result = normalizeOpportunity({ id: 'no-ev', eventId: 'E', market: 'M', selection: 'S', confidence: 80, dataQuality: 80, risk: 20, expectedValue: 0, odd: 2 });
+  assert.equal(result.blocked, true);
+  assert.equal(result.reasonCodes.includes('NON_POSITIVE_EXPECTED_VALUE'), true);
+  assert.equal(result.explanation.negativeFactors.includes('NON_POSITIVE_EXPECTED_VALUE'), true);
+});
+
+test('blocks excessive risk', () => {
+  const result = normalizeOpportunity({ id: 'risk', eventId: 'E', market: 'M', selection: 'S', confidence: 80, dataQuality: 80, risk: 90, expectedValue: 8, odd: 2 });
+  assert.equal(result.blocked, true);
+  assert.equal(result.reasonCodes.includes('EXCESSIVE_RISK'), true);
+});
+
+test('blocked rule status remains a deterministic blocker', () => {
+  const result = normalizeOpportunity({ id: 'rule-issue-14', eventId: 'E', market: 'M', selection: 'S', confidence: 80, dataQuality: 80, risk: 20, expectedValue: 8, odd: 2, ruleStatus: 'BLOCKED' });
+  assert.equal(result.blocked, true);
+  assert.equal(result.reasonCodes.includes('RULE_STATUS_BLOCKED'), true);
 });
