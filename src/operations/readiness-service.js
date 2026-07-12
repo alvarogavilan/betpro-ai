@@ -27,6 +27,7 @@ async function operationalReadinessStatus(env={}, base={}){
   const blockers = [...new Set(base.blockers || [])];
   const warnings = [...new Set(base.warnings || [])];
   if (!cfg.adminToken.present) blockers.push('ADMIN_TOKEN_MISSING');
+  if (!cfg.kvAvailable) blockers.push('KV_BINDING_MISSING');
   if (!cfg.dryRunForced) blockers.push('DRY_RUN_NOT_FORCED');
   return {
     ready: blockers.length === 0,
@@ -52,7 +53,7 @@ function blockersFrom(result, cfg, opts){
   if (!result?.opportunitiesAccepted) blockers.push('NO_VALID_OPPORTUNITIES');
   if (!result?.bestPick && Array.isArray(result?.blocked) && result.blocked.length) blockers.push('ALL_PICKS_BLOCKED');
   if (!result?.bestPick) blockers.push('NO_BEST_PICK');
-  if (!cfg.kvAvailable) warnings.push('KV_UNAVAILABLE_AUDIT_VOLATILE');
+  if (!cfg.kvAvailable) blockers.push('KV_BINDING_MISSING');
   if (cfg.xPublishingEnabled) warnings.push('X_PUBLISH_CONFIGURED_BUT_SUPPRESSED');
   if (cfg.telegramEnabled) warnings.push('TELEGRAM_CONFIGURED_BUT_SUPPRESSED');
   if (opts.publishRequested) blockers.push('EXTERNAL_EFFECTS_REQUESTED');
