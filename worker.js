@@ -6498,7 +6498,7 @@ const ROUTES = [
   '/sports', '/match', '/data', '/probabilities', '/value', '/marketing', '/mission', '/deployment', '/qa', '/health',
   '/api/revenue/request', '/api/revenue/requests', '/api/admin/revenue/update',
   '/api/revenue/payment-policy', '/api/founder/status', '/api/sports/reports', '/api/data/status', '/api/data/matches', '/api/data/sources',
-  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history', '/api/feed/status', '/api/feed/preview', '/api/feed/run-pipeline'
+  '/api/match/analyze', '/api/match/demo', '/api/probability/analyze', '/api/probability/value', '/api/probability/portfolio', '/api/value/analyze', '/api/value/watchlist', '/decision', '/picks', '/twitter', '/telegram', '/growth', '/social', '/social/today', '/content', '/telegram-hq', '/mission-control', '/ceo', '/state', '/tasks', '/api/state', '/api/tasks', '/api/decision/analyze', '/api/picks/today', '/api/twitter/drafts', '/api/telegram/drafts', '/api/social/orders', '/core', '/api/core/run', '/api/betpro/report', '/api/history/today', '/api/social/today', '/api/content/daily', '/api/growth/status', '/api/mission-control', '/api/marketing/status', '/api/marketing/content-pack', '/api/marketing/plan', '/api/ceo/report', '/api/match-feed', '/api/morning-brief', '/api/opportunities/today', '/engine', '/api/engine/pick-object', '/api/publish/pack', '/api/launch/checklist', '/publisher', '/dashboard-ceo', '/api/engine/status', '/api/publisher/preview', '/api/dashboard/ceo', '/api/twitter/launch-pack', '/api/telegram/launch-pack', '/flow', '/mission-control-v031', '/mission-control-v032', '/market-engine', '/betpro-explain', '/api/flow/status', '/api/flow/pick-lifecycle', '/api/mission-control/v032', '/api/market-engine/catalog', '/api/betpro/explain', '/api/picks/queue', '/api/devops/qa', '/live-center', '/api/live/bridge/status', '/api/live/best', '/api/live/health', '/api/live/list', '/api/live/history', '/api/live/player-library', '/api/live/client-config', '/api/pipeline/status', '/api/pipeline/run', '/api/pipeline/history', '/api/feed/status', '/api/feed/preview', '/api/feed/run-pipeline', '/api/providers/status', '/api/providers/test', '/api/providers/run-dry'
 ];
 
 
@@ -8710,6 +8710,23 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
     if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
     let body={}; try { body=await request.json(); } catch(e) {}
     return json(await cronScheduler.runCronScheduler({env, source:body.source, force:body.force===true, dryRun:body.dryRun, controller:{cron:'manual-api'}}));
+  }
+
+  if(p==='/api/providers/status') {
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    return json(await feedPipeline.providersStatus(env));
+  }
+  if(p==='/api/providers/test') {
+    if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    let body={}; try { body=await request.json(); } catch(e) {}
+    return json(await feedPipeline.providersTest({env, body}));
+  }
+  if(p==='/api/providers/run-dry') {
+    if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    let body={}; try { body=await request.json(); } catch(e) {}
+    return json(await feedPipeline.runProvidersDry({env, body}));
   }
   if(p==='/api/feed/status') {
     if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);

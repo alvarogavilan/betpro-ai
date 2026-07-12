@@ -67,3 +67,31 @@ test('feed scheduler manual run stays dry-run and persists metrics', async () =>
   const status = await body(await worker.fetch(req('/api/feed/scheduler/status'), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }, {}));
   assert.equal(status.metrics.bestPickId, data.metrics.bestPickId);
 });
+
+test('provider endpoints are protected by admin token', async () => {
+  const worker = await loadWorker();
+  const res = await worker.fetch(new Request('https://betpro.test/api/providers/status'), { BETPRO_ADMIN_TOKEN: 'test' }, {});
+  assert.equal(res.status, 403);
+});
+
+test('providers test defaults to fixture and blocks remote without confirmation', async () => {
+  const worker = await loadWorker();
+  let calls = 0;
+  const oldFetch = globalThis.fetch;
+  globalThis.fetch = async () => { calls++; throw new Error('remote blocked'); };
+  try {
+    const fixture = await body(await worker.fetch(req('/api/providers/test', { method: 'POST', body: JSON.stringify({}) }), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: new MemoryKV() }, {}));
+    assert.equal(fixture.dryRun, true);
+    assert.equal(fixture.selectedProvider, 'fixture');
+    const blocked = await body(await worker.fetch(req('/api/providers/test', { method: 'POST', body: JSON.stringify({ provider: 'generic' }) }), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: new MemoryKV(), BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://generic.test' }, {}));
+    assert.equal(blocked.ok, false);
+    assert.equal(blocked.metrics.providerError, 'REMOTE_NOT_CONFIRMED');
+    assert.equal(calls, 0);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('providers run-dry confirms no external publication effects', async () => {
+  const worker = await loadWorker();
+  const data = await body(await worker.fetch(req('/api/providers/run-dry', { method: 'POST', body: JSON.stringify({}) }), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: new MemoryKV(), TELEGRAM_BOT_TOKEN: 'x', X_OAUTH2_BEARER_TOKEN: 'x' }, {}));
+  assert.deepEqual(data.externalEffects, { xPublished: false, telegramSent: false, betPlaced: false, paymentExecuted: false });
+});
