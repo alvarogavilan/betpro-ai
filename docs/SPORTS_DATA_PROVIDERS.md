@@ -33,7 +33,7 @@ BetPro AI mantiene `fixture` como fuente por defecto y ejecuta toda la ingesta e
 ### API-Football
 
 - `BETPRO_API_FOOTBALL_KEY`: clave obligatoria enviada en `x-apisports-key`.
-- `BETPRO_API_FOOTBALL_URL`: endpoint completo de odds.
+- `BETPRO_API_FOOTBALL_URL`: endpoint completo de odds. Para pre-match usa `/odds` con filtros de API-Football que tengan cobertura real (por ejemplo `date=YYYY-MM-DD` y, si se quiere acotar, `league`/`season`/`bookmaker`/`bet`). Para cuotas en vivo usa `/odds/live?fixture=<id>`; este endpoint no acepta `date` ni filtro `bookmaker` y devuelve una cuota agregada sin casa identificable.
 
 ## Seguridad y resiliencia
 
@@ -41,7 +41,7 @@ BetPro AI mantiene `fixture` como fuente por defecto y ejecuta toda la ingesta e
 - `/api/feed/status` informa proveedor, configuración y secretos redactados (`[REDACTED]`).
 - Las credenciales ausentes fallan con errores explícitos `provider_missing_env_*`.
 - Errores HTTP, JSON inválido, timeouts y payloads incompatibles quedan capturados por `runFeedPickPipeline`; el resultado sigue siendo `dryRun: true`, `ok: false`, sin publicación ni apuestas.
-- La normalización existente conserva validación de campos requeridos, mercados permitidos, eventos no empezados, odds decimales válidas y deduplicación.
+- La normalización existente conserva validación de campos requeridos, mercados permitidos, odds decimales válidas y deduplicación. En API-Football, una respuesta vacía de `/odds?date=...` indica ausencia de cobertura pre-match para esa fecha/filtro; no debe confundirse con `/odds/live`, que requiere `fixture` y solo aplica a partidos en juego.
 
 ## Ejecución manual segura
 

@@ -31,7 +31,7 @@ async function fetchJson(url, { headers = {}, timeout = DEFAULT_TIMEOUT_MS, fetc
 function marketName(key = '') {
   const k = clean(key).toLowerCase();
   if (['h2h', 'match_winner', 'match winner', 'winner'].includes(k)) return 'match_winner';
-  if (['totals', 'over_under', 'total_goals_over_2_5'].includes(k)) return 'total_goals_over_2_5';
+  if (['totals', 'over_under', 'over/under', 'goals over/under', 'total_goals_over_2_5'].includes(k)) return 'total_goals_over_2_5';
   if (['btts', 'both_teams_to_score'].includes(k)) return 'both_teams_to_score';
   return k;
 }
@@ -105,20 +105,32 @@ async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
     })
   };
 }
+function apiFootballPreMatchOdds(row, meta, fetchedAt) {
+  return (Array.isArray(row.bookmakers) ? row.bookmakers : []).flatMap(book => (Array.isArray(book.bets) ? book.bets : []).flatMap(bet => {
+    const normalizedMarket = marketName(bet.name || bet.label);
+    return (Array.isArray(bet.values) ? bet.values : []).map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt }));
+  }));
+}
+function apiFootballLiveOdds(row, meta, fetchedAt) {
+  return (Array.isArray(row.odds) ? row.odds : []).flatMap(bet => {
+    const normalizedMarket = marketName(bet.name || bet.label);
+    return (Array.isArray(bet.values) ? bet.values : [])
+      .filter(value => value?.suspended !== true && value?.odd !== undefined && value?.odd !== null)
+      .map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(meta.bookmaker || 'API-Football live odds'), timestamp: row.update || fetchedAt }));
+  });
+}
 function fromApiFootball(data, meta = {}) {
   const rows = Array.isArray(data?.response) ? data.response : null;
   if (!rows) throw new Error('provider_invalid_response');
   const fetchedAt = nowIso();
   const events = rows.map((row) => {
     const fixture = row.fixture || {}; const league = row.league || {}; const teams = row.teams || {};
+    const live = Array.isArray(row.odds) && !Array.isArray(row.bookmakers);
     return {
-      id: clean(fixture.id || row.id), sport: 'football', competition: clean(league.name || row.league?.name), startsAt: fixture.date || row.update, homeTeam: clean(teams.home?.name), awayTeam: clean(teams.away?.name), status: 'scheduled',
-      odds: (Array.isArray(row.bookmakers) ? row.bookmakers : []).flatMap(book => (Array.isArray(book.bets) ? book.bets : []).flatMap(bet => {
-        const normalizedMarket = marketName(bet.name || bet.label);
-        return (Array.isArray(bet.values) ? bet.values : []).map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt }));
-      }))
+      id: clean(fixture.id || row.fixture || row.id), sport: 'football', competition: clean(league.name || row.league?.name || 'Live'), startsAt: fixture.date || row.update || fetchedAt, homeTeam: clean(teams.home?.name || row.teams?.home?.name), awayTeam: clean(teams.away?.name || row.teams?.away?.name), status: live ? 'in_progress' : 'scheduled',
+      odds: live ? apiFootballLiveOdds(row, meta, fetchedAt) : apiFootballPreMatchOdds(row, meta, fetchedAt)
     };
-  }).filter(event => event.id && event.startsAt && event.homeTeam && event.awayTeam && event.odds.length > 0);
+  }).filter(event => event.id && event.startsAt && event.odds.length > 0 && (event.status === 'in_progress' || (event.homeTeam && event.awayTeam)));
   return { source: PROVIDERS.apiFootball, fetchedAt, events };
 }
 function providerConfig(env = {}) {
