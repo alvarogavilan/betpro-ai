@@ -1,9 +1,10 @@
-'use strict';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import lifecycleEngine from '../../src/lifecycle/lifecycle-engine.js';
+import lifecycleStates from '../../src/lifecycle/lifecycle-states.js';
 
-const assert = require('node:assert/strict');
-const test = require('node:test');
-const { createLifecycleEngine } = require('../../src/lifecycle/lifecycle-engine');
-const { LIFECYCLE_STATES, TRANSITION_STATUS } = require('../../src/lifecycle/lifecycle-states');
+const { createLifecycleEngine } = lifecycleEngine;
+const { LIFECYCLE_STATES, TRANSITION_STATUS } = lifecycleStates;
 
 function engine() {
   let counter = 0;
@@ -16,6 +17,15 @@ function engine() {
       auditLogger: { log: (record) => audits.push(record) },
     }),
   };
+}
+
+function objectDependencyEngine() {
+  let counter = 0;
+  return createLifecycleEngine({
+    clock: { now: () => '2026-07-12T00:00:00.000Z' },
+    idFactory: { create: () => `transition-object-${++counter}` },
+    auditLogger: { log: () => undefined },
+  });
 }
 
 function input(overrides = {}) {
@@ -177,6 +187,14 @@ test('20. deterministic with same dependencies and input', () => {
   const a = createLifecycleEngine(deps).transition(deterministicInput());
   const b = createLifecycleEngine(deps).transition(deterministicInput());
   assert.deepEqual(a, b);
+});
+
+test('21. supports object-shaped clock and idFactory dependencies', () => {
+  const api = objectDependencyEngine();
+  const result = api.transition(deterministicInput({ timestamp: undefined }));
+  assert.equal(result.timestamp, '2026-07-12T00:00:00.000Z');
+  assert.equal(result.transitionId, 'transition-object-1');
+  assert.equal(result.transitionStatus, TRANSITION_STATUS.APPLIED);
 });
 
 for (const state of ['REJECTED', 'BLOCKED', 'SETTLED']) {

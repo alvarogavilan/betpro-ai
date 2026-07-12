@@ -1,7 +1,10 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { rankOpportunities } = require('../../src/opportunities/opportunity-ranking');
-const { normalizeOpportunity } = require('../../src/opportunities/opportunity-normalizer');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import opportunityRanking from '../../src/opportunities/opportunity-ranking.js';
+import opportunityNormalizer from '../../src/opportunities/opportunity-normalizer.js';
+
+const { rankOpportunities } = opportunityRanking;
+const { normalizeOpportunity } = opportunityNormalizer;
 
 function ids(items) { return rankOpportunities(items).map((item) => item.opportunityId); }
 

@@ -7,7 +7,7 @@ BetPro AI validates pull requests with a GitHub Actions workflow in `.github/wor
 The CI job runs on `ubuntu-latest` with Node.js 22 and validates:
 
 1. Repository checkout.
-2. Node.js 22 setup with npm cache enabled.
+2. Node.js 22 setup with npm cache enabled. Cloudflare Workers Builds also read the committed `.node-version`/`.nvmrc` files so their build image uses the same Node.js major required by Wrangler.
 3. Dependency installation with `npm ci` when `package-lock.json` is present. If the lockfile is missing, the workflow falls back to `npm install` and prints a warning because that path is less reproducible.
 4. `npm test`.
 5. `node --check worker.js`.
@@ -19,7 +19,7 @@ The CI job runs on `ubuntu-latest` with Node.js 22 and validates:
 
 ## Why Node.js 22
 
-Node.js 22 is the current CI baseline for the project. Using one explicit major version keeps pull-request validation consistent and avoids differences between contributor machines, local Node versions, and GitHub Actions.
+Node.js 22 is the current CI baseline for the project. Using one explicit major version keeps pull-request validation consistent and avoids differences between contributor machines, local Node versions, GitHub Actions, and Cloudflare Workers Builds. Wrangler 4 requires Node.js 22+, so `.node-version` and `.nvmrc` must stay committed with an exact Node.js 22 version.
 
 ## Run CI checks locally
 
