@@ -25,6 +25,15 @@ test('readiness fixture is ready with best pick, previews, audit and no external
   assert.doesNotThrow(() => JSON.stringify(report));
 });
 
+
+test('readiness blocks Cloudflare launch without persistent KV binding', async () => {
+  const report = await readiness.buildReadinessReport({ env: { BETPRO_ADMIN_TOKEN:'test' }, body:{} });
+  assert.equal(report.ready, false);
+  assert.ok(report.blockers.includes('KV_BINDING_MISSING'));
+  assert.equal(report.kvStatus.configured, false);
+  assert.equal(report.audit.kvWritten, false);
+});
+
 test('remote is blocked without explicit confirmation', async () => {
   let calls=0;
   const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' }), body:{ provider:'generic' }, fetchImpl: async()=>{ calls++; } });

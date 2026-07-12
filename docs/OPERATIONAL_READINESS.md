@@ -81,8 +81,8 @@ Sin `confirmRemote: true`, remoto queda bloqueado. Aunque se envíen parámetros
 ## Interpretación
 
 - `ready: true`: el recorrido dry-run encontró proveedor/fuente, datos válidos, oportunidades, pick y previews sin blockers.
-- `ready: false`: existe al menos un blocker.
-- `warnings`: condiciones no bloqueantes, por ejemplo KV ausente o X/Telegram configurados pero suprimidos.
+- `ready: false`: existe al menos un blocker. Para Cloudflare, `KV_BINDING_MISSING` es bloqueante porque la primera ejecución segura necesita auditoría persistente en `LIVE_KV`; sin ese binding el recorrido puede calcular picks, pero no se considera listo para lanzamiento.
+- `warnings`: condiciones no bloqueantes, por ejemplo X/Telegram configurados pero suprimidos.
 - `blockers`: condiciones que impiden considerar lista la prueba: proveedor no configurado, remoto sin confirmar, credenciales ausentes, datos vacíos/obsoletos, ninguna oportunidad válida, todos los picks bloqueados, errores de pipeline o intento de activar efectos externos.
 
 ## Garantías de seguridad
@@ -105,7 +105,7 @@ La operación no despliega, no publica en X, no envía Telegram, no apuesta, no 
 ## Checklist exacto para la primera prueba real posterior
 
 1. Configurar `BETPRO_ADMIN_TOKEN` en el entorno real.
-2. Configurar `LIVE_KV` para auditoría persistente.
+2. Configurar el binding `LIVE_KV` para auditoría persistente; si falta, readiness devolverá `KV_BINDING_MISSING` y `ready:false`.
 3. Elegir proveedor real en `BETPRO_FEED_PROVIDER`.
 4. Activar `BETPRO_FEED_PROVIDER_ENABLED=true`.
 5. Configurar únicamente las credenciales necesarias del proveedor elegido.
