@@ -1,7 +1,9 @@
-import assert from 'node:assert/strict';
-import test from 'node:test';
-import { createLifecycleEngine } from '../../src/lifecycle/lifecycle-engine.js';
-import { LIFECYCLE_STATES, TRANSITION_STATUS } from '../../src/lifecycle/lifecycle-states.js';
+'use strict';
+
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { createLifecycleEngine } = require('../../src/lifecycle/lifecycle-engine');
+const { LIFECYCLE_STATES, TRANSITION_STATUS } = require('../../src/lifecycle/lifecycle-states');
 
 function engine() {
   let counter = 0;
