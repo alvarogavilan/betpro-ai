@@ -3,6 +3,7 @@ import { allRequests, createFounderRequest, saveRequests, updateFounderStatus } 
 
 import { createBetProWorker } from './src/runtime/worker-router.js';
 import feedPipeline from './src/ingestion/feed-pipeline.js';
+import cronScheduler from './src/orchestration/cron-scheduler.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -8700,6 +8701,16 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   if(p==='/api/marketing/ceo-dispatch') return json(await dispatchMarketingOrder(env,url.origin,url.searchParams.get('type')||'spain_semifinal'));
   if(p==='/api/marketing/ceo-latest') return json({ok:true,version:VERSION,order:await getLatestMarketingOrder(env)});
   if(p==='/api/marketing/ceo-status') { const alertChatId=await resolveTelegramAlertChatId(env); return json({ok:true,version:VERSION,tokenConfigured:!!betproAlertBotToken(env),officialAlertTokenConfigured:!!env.BETPRO_ALERT_BOT_TOKEN,kvConfigured:!!env.LIVE_KV,telegramAlertConfigured:!!(betproAlertBotToken(env)&&alertChatId),telegramAlertSource:env.TELEGRAM_CHAT_ID?'legacy_env':env.TELEGRAM_ALERT_CHAT_ID?'alias_env':alertChatId===BETPRO_OWNER_TELEGRAM_CHAT_ID?'verified_owner_fallback':alertChatId?(env.LIVE_KV?'kv_or_dynamic':'dynamic_no_kv'):'missing',xConnected:false,autoPublish:false,humanApprovalRequired:true,latest:await getLatestMarketingOrder(env)}); }
+  if(p==='/api/feed/scheduler/status') {
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    return json(await cronScheduler.schedulerStatus(env));
+  }
+  if(p==='/api/feed/scheduler/run') {
+    if(request.method !== 'POST') return json({ok:false,error:'method_not_allowed'},405);
+    if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
+    let body={}; try { body=await request.json(); } catch(e) {}
+    return json(await cronScheduler.runCronScheduler({env, source:body.source, force:body.force===true, dryRun:body.dryRun, controller:{cron:'manual-api'}}));
+  }
   if(p==='/api/feed/status') {
     if(!hasValidXAdminToken(request, env)) return json({ok:false,error:'admin_token_required'},403);
     return json(await feedPipeline.feedStatus(env));
@@ -8819,5 +8830,6 @@ export default createBetProWorker({
   newWorker: NEW_WORKER,
   normalizeRuntimeEnv,
   scheduledMarketingBrief,
-  scheduledOperationalLaunch
+  scheduledOperationalLaunch,
+  scheduledFeedOrchestrator: cronScheduler.runCronScheduler
 });

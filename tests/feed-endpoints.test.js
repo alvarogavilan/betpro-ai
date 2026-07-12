@@ -47,3 +47,23 @@ test('run-pipeline defaults to fixture and does not call X or Telegram publicati
     assert.equal(externalCalls.some(u => u.includes('api.twitter.com') || u.includes('api.telegram.org')), false);
   } finally { globalThis.fetch = oldFetch; }
 });
+
+test('feed scheduler endpoints are protected and expose dry-run status', async () => {
+  const worker = await loadWorker();
+  const blocked = await worker.fetch(new Request('https://betpro.test/api/feed/scheduler/status'), { BETPRO_ADMIN_TOKEN: 'test' }, {});
+  assert.equal(blocked.status, 403);
+  const data = await body(await worker.fetch(req('/api/feed/scheduler/status'), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: new MemoryKV(), BETPRO_CRON_ENABLED: 'true' }, {}));
+  assert.equal(data.enabled, true);
+  assert.equal(data.dryRunDefault, true);
+});
+
+test('feed scheduler manual run stays dry-run and persists metrics', async () => {
+  const worker = await loadWorker();
+  const kv = new MemoryKV();
+  const data = await body(await worker.fetch(req('/api/feed/scheduler/run', { method: 'POST', body: JSON.stringify({ force: true, source: 'fixture' }) }), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }, {}));
+  assert.equal(data.skipped, false);
+  assert.equal(data.dryRun, true);
+  assert.equal(data.metrics.opportunitiesAccepted, 3);
+  const status = await body(await worker.fetch(req('/api/feed/scheduler/status'), { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }, {}));
+  assert.equal(status.metrics.bestPickId, data.metrics.bestPickId);
+});
