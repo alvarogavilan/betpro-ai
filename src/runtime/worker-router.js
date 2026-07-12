@@ -7,7 +7,8 @@ export function createBetProWorker({
   newWorker,
   normalizeRuntimeEnv,
   scheduledMarketingBrief,
-  scheduledOperationalLaunch
+  scheduledOperationalLaunch,
+  scheduledFeedOrchestrator
 }) {
   return {
     async fetch(request, env, ctx) {
@@ -31,6 +32,7 @@ export function createBetProWorker({
       if (typeof legacyWorker.scheduled === 'function') jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
       jobs.push(scheduledMarketingBrief(env));
       jobs.push(scheduledOperationalLaunch(env));
+      if (typeof scheduledFeedOrchestrator === 'function') jobs.push(scheduledFeedOrchestrator({ env, controller }));
       return Promise.allSettled(jobs);
     }
   };
