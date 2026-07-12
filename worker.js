@@ -1,7 +1,9 @@
-import { matchPipelineAdapter, valuePipelineAdapter } from './src/pipeline/signal-pipeline.js';
-import { buildFeedFromOpportunities, todayPicksFromFeed } from './src/domain/feed/feed-engine.js';
-import { buildAlertDraft } from './src/domain/alert/alert-engine.js';
-
+import { appendList, getList, putList } from "./memory.js";
+import { allRequests, createFoundationRevenueEngine } from "./revenue.js";
+import { createBetProWorker } from "./engine.js";
+import { matchPipelineAdapter, validateDomainEngine } from "./domain-engine.js";
+import { buildFeedFromOpportunities } from "./pipeline.js";
+import { buildAlertDraft } from "./rules-framework.js";
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -6726,13 +6728,6 @@ function json(data, status = 200) {
 }
 
 function escapeHtml(v='') { return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function todayKey(prefix){ return `${prefix}:${new Date().toISOString().slice(0,10)}`; }
-async function getList(env, key){ if(!env.BETPRO_MEMORY) return []; const raw = await env.BETPRO_MEMORY.get(key); if(!raw) return []; try{return JSON.parse(raw)||[]}catch{return []} }
-async function putList(env, key, list){ if(!env.BETPRO_MEMORY) return false; await env.BETPRO_MEMORY.put(key, JSON.stringify(list)); return true; }
-async function appendList(env, key, item){ const list = await getList(env,key); list.unshift(item); await putList(env,key,list.slice(0,500)); return list.length; }
-async function allRequests(env){ return await getList(env,'revenue:founder_requests'); }
-async function saveRequests(env,list){ return await putList(env,'revenue:founder_requests', list); }
-function nextFounderId(list){ const n = (list?.length || 0) + 1; return `FOUNDER-${String(n).padStart(6,'0')}`; }
 function statusLabel(s){ return ({pending_payment:'Pendiente de pago',active:'Activo',contacted:'Contactado',cancelled:'Cancelado',renewed:'Renovado'}[s]||s||'Pendiente'); }
 
 function html(title, body) {
@@ -8049,8 +8044,8 @@ async function computeQa(env){ const checks=[{name:'Version v034 Client-Safe Liv
 async function layoutDeployment(env){ const qa=await computeQa(env); return html('Deployment Center', `<section><span class="pill">DevOps AI</span><h1>Deployment Center</h1><div class="grid"><div class="card"><h3>Version</h3><p class="mono">${VERSION}</p></div><div class="card"><h3>QA</h3><div class="metric ${qa.score===100?'ok':'warn'}">${qa.score}/100</div></div><div class="card"><h3>Estado</h3><div class="metric ok">${qa.ready?'READY':'CHECK'}</div></div></div><div class="card"><h3>Checks</h3><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 async function layoutQa(env){ const qa=await computeQa(env); return html('QA', `<section><span class="pill">QA Center</span><h1>QA Score: ${qa.score}/100</h1><div class="card"><table class="table"><tbody>${qa.checks.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td class="${c.ok?'ok':'bad'}">${c.ok?'OK':'FAIL'}</td></tr>`).join('')}</tbody></table></div></section>`) }
 
-async function handleRevenueRequest(request, env){ const form=await request.formData(); const list=await allRequests(env); const id=nextFounderId(list); const now=new Date().toISOString(); const item={id,name:String(form.get('name')||'').trim(),contact:String(form.get('contact')||'').trim(),plan:String(form.get('plan')||'founder_monthly'),paymentMethod:String(form.get('paymentMethod')||'bizum'),source:String(form.get('source')||'direct'),note:String(form.get('note')||''),status:'pending_payment',createdAt:now,updatedAt:now,events:[{type:'request.created',at:now}]}; list.unshift(item); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.request.created',at:now,id,source:item.source}); return Response.redirect(new URL(`/success?id=${encodeURIComponent(id)}`, request.url).toString(),303); }
-async function handleAdminUpdate(request, env){ const form=await request.formData(); const id=String(form.get('id')||''); const status=String(form.get('status')||''); const list=await allRequests(env); const now=new Date().toISOString(); const idx=list.findIndex(x=>x.id===id); if(idx<0) return json({ok:false,error:'not_found'},404); list[idx].status=status; list[idx].updatedAt=now; list[idx].events=list[idx].events||[]; list[idx].events.push({type:`status.${status}`,at:now,actor:'CEO/manual'}); await saveRequests(env,list); await appendList(env,todayKey('events'),{type:'founder.status.updated',at:now,id,status}); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
+async function handleRevenueRequest(request, env){ const form=await request.formData(); const item=await createFounderRequest(env, form); return Response.redirect(new URL(`/success?id=${encodeURIComponent(item.id)}`, request.url).toString(),303); }
+async function handleAdminUpdate(request, env){ const form=await request.formData(); const result=await updateFounderStatus(env, form); if(!result.found) return json({ok:false,error:'not_found'},404); return Response.redirect(new URL('/admin/revenue', request.url).toString(),303); }
 
 
 async function legacyFetch(path, timeoutMs=12000, env, ctx){
@@ -8716,28 +8711,10 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
 
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const p = url.pathname;
-    // Expose the original Live API unchanged inside the new company Worker.
-    if (p.startsWith('/live/')) {
-      return LEGACY_WORKER.fetch(request, env, ctx);
-    }
-    // The new UI consumes /api/live/*; map these calls directly to the integrated v84 core.
-    if (p.startsWith('/api/live/') && !['/api/live/client-config','/api/live/bridge/status'].includes(p)) {
-      const mapped = new URL(request.url);
-      mapped.pathname = p.replace(/^\/api/, '');
-      return LEGACY_WORKER.fetch(new Request(mapped.toString(), request), env, ctx);
-    }
-    return NEW_WORKER.fetch(request, env, ctx);
-  },
-  async scheduled(controller, env, ctx) {
-    normalizeRuntimeEnv(env);
-    const jobs=[];
-    if (typeof LEGACY_WORKER.scheduled === 'function') jobs.push(Promise.resolve(LEGACY_WORKER.scheduled(controller, env, ctx)));
-    jobs.push(scheduledMarketingBrief(env));
-    jobs.push(scheduledOperationalLaunch(env));
-    return Promise.allSettled(jobs);
-  }
-};
+export default createBetProWorker({
+  legacyWorker: LEGACY_WORKER,
+  newWorker: NEW_WORKER,
+  normalizeRuntimeEnv,
+  scheduledMarketingBrief,
+  scheduledOperationalLaunch
+});
