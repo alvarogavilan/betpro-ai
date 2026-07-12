@@ -1,4 +1,5 @@
 const DEFAULT_TIMEOUT_MS = 3000;
+const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
 const PROVIDERS = Object.freeze({
   generic: 'generic',
   theOddsApi: 'the-odds-api',
@@ -59,6 +60,51 @@ function fromTheOddsApi(data, meta = {}) {
   }));
   return { source: PROVIDERS.theOddsApi, fetchedAt, events };
 }
+function apiFootballFixtureId(row = {}) { return clean(row.fixture?.id || row.id); }
+function hasApiFootballTeams(row = {}) { return !!clean(row.teams?.home?.name) && !!clean(row.teams?.away?.name); }
+function apiFootballFixturesUrl(oddsUrl, ids) {
+  const u = new URL(oddsUrl);
+  u.pathname = u.pathname.replace(/\/odds\/?$/i, '/fixtures');
+  u.search = '';
+  u.searchParams.set('ids', ids.join('-'));
+  return u.toString();
+}
+function chunk(values, size) {
+  const groups = [];
+  for (let i = 0; i < values.length; i += size) groups.push(values.slice(i, i + size));
+  return groups;
+}
+async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
+  const rows = Array.isArray(data?.response) ? data.response : null;
+  if (!rows) throw new Error('provider_invalid_response');
+  const missingIds = [...new Set(rows.filter(row => !hasApiFootballTeams(row)).map(apiFootballFixtureId).filter(Boolean))];
+  if (!missingIds.length) return data;
+
+  const lookup = new Map();
+  for (const ids of chunk(missingIds, API_FOOTBALL_FIXTURE_BATCH_SIZE)) {
+    const fixtureData = await fetchJson(apiFootballFixturesUrl(cfg.url, ids), { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
+    const fixtures = Array.isArray(fixtureData?.response) ? fixtureData.response : [];
+    for (const fixtureRow of fixtures) {
+      const id = apiFootballFixtureId(fixtureRow);
+      if (id) lookup.set(id, fixtureRow);
+    }
+  }
+
+  return {
+    ...data,
+    response: rows.map(row => {
+      if (hasApiFootballTeams(row)) return row;
+      const fixtureRow = lookup.get(apiFootballFixtureId(row));
+      if (!fixtureRow) return row;
+      return {
+        ...row,
+        fixture: { ...(fixtureRow.fixture || {}), ...(row.fixture || {}) },
+        league: row.league || fixtureRow.league,
+        teams: fixtureRow.teams || row.teams
+      };
+    })
+  };
+}
 function fromApiFootball(data, meta = {}) {
   const rows = Array.isArray(data?.response) ? data.response : null;
   if (!rows) throw new Error('provider_invalid_response');
@@ -72,7 +118,7 @@ function fromApiFootball(data, meta = {}) {
         return (Array.isArray(bet.values) ? bet.values : []).map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt }));
       }))
     };
-  });
+  }).filter(event => event.id && event.startsAt && event.homeTeam && event.awayTeam && event.odds.length > 0);
   return { source: PROVIDERS.apiFootball, fetchedAt, events };
 }
 function providerConfig(env = {}) {
@@ -81,20 +127,23 @@ function providerConfig(env = {}) {
   if (provider === PROVIDERS.theOddsApi) {
     const apiKey = requireSecret(env, 'BETPRO_THE_ODDS_API_KEY');
     const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/soccer_epl/odds';
-    return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal' }), headers: {}, secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
+    return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal' }), headers: {}, timeout: timeoutMs(env), secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
   }
   if (provider === PROVIDERS.apiFootball) {
     const apiKey = requireSecret(env, 'BETPRO_API_FOOTBALL_KEY');
     const url = requireUrl(env, 'BETPRO_API_FOOTBALL_URL');
-    return { provider, url, headers: { 'x-apisports-key': apiKey }, secretEnv: ['BETPRO_API_FOOTBALL_KEY'] };
+    return { provider, url, headers: { 'x-apisports-key': apiKey }, timeout: timeoutMs(env), secretEnv: ['BETPRO_API_FOOTBALL_KEY'] };
   }
-  return { provider: PROVIDERS.generic, url: requireUrl(env), headers: env.BETPRO_FEED_PROVIDER_TOKEN ? { authorization: `Bearer ${env.BETPRO_FEED_PROVIDER_TOKEN}` } : {}, secretEnv: env.BETPRO_FEED_PROVIDER_TOKEN ? ['BETPRO_FEED_PROVIDER_TOKEN'] : [] };
+  return { provider: PROVIDERS.generic, url: requireUrl(env), headers: env.BETPRO_FEED_PROVIDER_TOKEN ? { authorization: `Bearer ${env.BETPRO_FEED_PROVIDER_TOKEN}` } : {}, timeout: timeoutMs(env), secretEnv: env.BETPRO_FEED_PROVIDER_TOKEN ? ['BETPRO_FEED_PROVIDER_TOKEN'] : [] };
 }
 async function fetchProviderFeed(env = {}, fetchImpl = fetch) {
   const cfg = providerConfig(env);
-  const data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: timeoutMs(env), fetchImpl });
+  let data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
   if (cfg.provider === PROVIDERS.theOddsApi) return fromTheOddsApi(data, cfg);
-  if (cfg.provider === PROVIDERS.apiFootball) return fromApiFootball(data, cfg);
+  if (cfg.provider === PROVIDERS.apiFootball) {
+    data = await enrichApiFootballRows(data, cfg, fetchImpl);
+    return fromApiFootball(data, cfg);
+  }
   return fromGeneric(data, cfg);
 }
 function providerStatus(env = {}) {
@@ -102,4 +151,4 @@ function providerStatus(env = {}) {
   try { cfg = providerConfig(env); } catch (e) { error = String(e?.message || e); }
   return { enabled: envFlag(env.BETPRO_FEED_PROVIDER_ENABLED), provider: configuredProvider(env), configured: !!cfg, error, timeoutMs: timeoutMs(env), secrets: cfg?.secretEnv?.map(key => ({ key, value: redact(env[key]) })) || [] };
 }
-module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, marketName };
+module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, enrichApiFootballRows, apiFootballFixturesUrl, marketName };
