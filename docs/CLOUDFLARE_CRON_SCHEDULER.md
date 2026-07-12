@@ -11,12 +11,20 @@ BetPro AI incluye un orquestador seguro para Cloudflare Cron que ejecuta periód
 crons = ["*/15 * * * *"]
 ```
 
-El scheduler solo se ejecuta cuando se habilita explícitamente una de estas variables del Worker:
+El evento programado del Worker arranca únicamente el orquestador seguro de feed. Ese orquestador solo ejecuta el pipeline cuando se habilita explícitamente una de estas variables del Worker:
 
 - `BETPRO_CRON_ENABLED=true`
 - `BETPRO_SCHEDULER_ENABLED=true`
 
 Si no están presentes, el evento Cron queda auditado como `scheduler_disabled` y no dispara el pipeline. El modo seguro por defecto es dry-run; para cualquier prueba real debe mantenerse `BETPRO_CRON_DRY_RUN` sin configurar o distinto de `false`.
+
+Los trabajos heredados con efectos externos potenciales quedan apagados por defecto en Cloudflare y requieren flags separados antes de volver a activarse:
+
+- `BETPRO_LEGACY_CRON_ENABLED=true`: permite el `scheduled` heredado del núcleo Live.
+- `BETPRO_MARKETING_CRON_ENABLED=true`: permite el brief automático de Marketing OS.
+- `BETPRO_OPERATIONAL_CRON_ENABLED=true`: permite el informe operativo matinal automático.
+
+Para la primera ejecución real en Cloudflare, deja esos tres flags sin configurar y valida primero `/api/operations/readiness/run`.
 
 ## Flujo automático
 

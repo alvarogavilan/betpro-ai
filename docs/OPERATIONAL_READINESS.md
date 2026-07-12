@@ -109,9 +109,10 @@ La operación no despliega, no publica en X, no envía Telegram, no apuesta, no 
 3. Elegir proveedor real en `BETPRO_FEED_PROVIDER`.
 4. Activar `BETPRO_FEED_PROVIDER_ENABLED=true`.
 5. Configurar únicamente las credenciales necesarias del proveedor elegido.
-6. Verificar `GET /api/operations/readiness` con token admin.
-7. Ejecutar fixture con `POST /api/operations/readiness/run` y confirmar `ready: true`.
-8. Ejecutar remoto con `confirmRemote: true` y revisar `providerHealth`, `freshness`, `blockers`, `warnings`, `bestPick` y previews.
-9. Confirmar que `externalEffects` sigue todo en `false`.
-10. Revisar auditoría en KV: `operations:readiness:last`.
-11. No activar publicación/apuestas/pagos hasta una autorización explícita en una tarea posterior.
+6. Mantener sin configurar `BETPRO_LEGACY_CRON_ENABLED`, `BETPRO_MARKETING_CRON_ENABLED` y `BETPRO_OPERATIONAL_CRON_ENABLED` durante la primera validación para evitar efectos externos automáticos.
+7. Verificar `GET /api/operations/readiness` con token admin.
+8. Ejecutar fixture con `POST /api/operations/readiness/run` y confirmar `ready: true`.
+9. Ejecutar remoto con `confirmRemote: true` y revisar `providerHealth`, `freshness`, `blockers`, `warnings`, `bestPick` y previews.
+10. Confirmar que `externalEffects` sigue todo en `false`.
+11. Revisar auditoría en KV: `operations:readiness:last`.
+12. No activar publicación/apuestas/pagos hasta una autorización explícita en una tarea posterior.
