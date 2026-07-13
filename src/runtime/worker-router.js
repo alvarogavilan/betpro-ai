@@ -3,6 +3,7 @@
 // Legacy Core and product handlers are injected unchanged from worker.js.
 
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
+import { handleInternalPickProposalAdmin } from '../operations/internal-pick-proposal-admin.js';
 
 function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
@@ -25,6 +26,12 @@ export function createBetProWorker({
       // publishing and betting paths. Every route requires BETPRO_ADMIN_TOKEN.
       if (p.startsWith('/api/admin/history/')) {
         return handleHistoricalBackfillAdmin(request, env);
+      }
+
+      // Internal pick proposals are protected, non-persistent and incapable of
+      // publishing or execution. Human review remains mandatory.
+      if (p.startsWith('/api/admin/picks/')) {
+        return handleInternalPickProposalAdmin(request, env);
       }
 
       // Browser-safe administrative readiness bridge. It reuses the existing
