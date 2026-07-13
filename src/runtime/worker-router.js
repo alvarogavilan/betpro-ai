@@ -18,6 +18,40 @@ export function createBetProWorker({
     async fetch(request, env, ctx) {
       const url = new URL(request.url);
       const p = url.pathname;
+
+      // Browser-safe administrative readiness bridge. It reuses the existing
+      // protected POST endpoint and always forces a dry run with no external effects.
+      if (p === '/live/readiness') {
+        if (request.method !== 'GET') {
+          return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
+            status:405,
+            headers:{ 'content-type':'application/json; charset=utf-8' }
+          });
+        }
+        const token = url.searchParams.get('token') || url.searchParams.get('admin_token') || url.searchParams.get('adminToken') || '';
+        const target = new URL(request.url);
+        target.pathname = '/api/operations/readiness/run';
+        target.search = '';
+        const headers = new Headers(request.headers);
+        if (token) headers.set('x-admin-token', token);
+        headers.set('content-type', 'application/json');
+        const body = {
+          source: url.searchParams.get('source') || (enabledFlag(url.searchParams.get('confirmRemote')) ? 'remote' : 'fixture'),
+          provider: url.searchParams.get('provider') || undefined,
+          confirmRemote: enabledFlag(url.searchParams.get('confirmRemote')),
+          dryRun: true,
+          publish: false,
+          autopublish: false,
+          telegramSend: false,
+          xPublish: false
+        };
+        return newWorker.fetch(new Request(target.toString(), {
+          method:'POST',
+          headers,
+          body:JSON.stringify(body)
+        }), env, ctx);
+      }
+
       // Expose the original Live API unchanged inside the new company Worker.
       if (p.startsWith('/live/')) {
         return legacyWorker.fetch(request, env, ctx);
