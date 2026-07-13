@@ -49,7 +49,20 @@ jobs:
         run: node --test tests/config/historical-safe-defaults.test.js
 
       - name: Run full test suite
-        run: npm test
+        shell: bash
+        run: |
+          set +e
+          npm test > /tmp/betpro-full-tests.log 2>&1
+          status=$?
+          set -e
+          if [[ $status -ne 0 ]]; then
+            echo "Full suite failed. Concise diagnostics:"
+            grep -n -E 'not ok|AssertionError|ERR_ASSERTION|expected:|actual:|error:|\.test\.js:[0-9]+' /tmp/betpro-full-tests.log | tail -n 100 || true
+            echo "Final summary:"
+            tail -n 25 /tmp/betpro-full-tests.log
+            exit $status
+          fi
+          tail -n 25 /tmp/betpro-full-tests.log
 
       - name: Check worker syntax
         run: node --check worker.js
