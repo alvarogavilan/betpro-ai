@@ -1,6 +1,7 @@
 const MODEL = 'data-reliability-engine-v1';
 
 function number(value, fallback = null) {
+  if (value === null || value === undefined || String(value).trim() === '') return fallback;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
@@ -36,8 +37,8 @@ export function evaluateDataReliability(input = {}) {
   const liveMode = snapshot.liveMode === true;
   const maximumLiveAgeSeconds = Math.max(1, Math.floor(number(input.maximumLiveAgeSeconds, 120) ?? 120));
   const minimumReliabilityScore = clamp(number(input.minimumReliabilityScore, 75) ?? 75);
-  const providerAgreement = clamp(number(input.providerAgreementScore, 100) ?? 100);
-  const historicalQuality = clamp(number(input.historicalQualityScore, 100) ?? 100);
+  const providerAgreement = clamp(number(input.providerAgreementScore, 0) ?? 0);
+  const historicalQuality = clamp(number(input.historicalQualityScore, 0) ?? 0);
   const dataQuality = clamp(number(input.dataQualityScore, snapshot.dataQualityScore ?? 0) ?? 0);
   const observedAgeSeconds = observedAt ? (now.getTime() - observedAt.getTime()) / 1000 : null;
 
