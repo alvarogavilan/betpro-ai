@@ -16,3 +16,37 @@ test('wrangler config declares the persistent LIVE_KV binding required by readin
 
   assert.ok(liveKv, 'wrangler.toml must bind LIVE_KV so Cloudflare can provide persistent readiness audit storage');
 });
+
+
+function parseVars(config) {
+  const lines = config.split('\n');
+  const start = lines.findIndex((line) => line.trim() === '[vars]');
+  if (start === -1) return null;
+  const vars = {};
+  for (const line of lines.slice(start + 1)) {
+    if (/^\s*\[/.test(line)) break;
+    const entry = line.match(/^\s*([A-Z0-9_]+)\s*=\s*"([^"]*)"\s*$/);
+    if (entry) vars[entry[1]] = entry[2];
+  }
+  return vars;
+}
+
+test('wrangler config is the source of truth for non-secret feed runtime vars', () => {
+  const config = fs.readFileSync('wrangler.toml', 'utf8');
+  const vars = parseVars(config);
+
+  assert.deepEqual(vars, {
+    BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2026-07-13',
+    BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
+  });
+  assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote secrets are preserved');
+});
+
+test('production deploy command uses the root wrangler config explicitly', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+
+  assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler.toml');
+  assert.match(pkg.scripts.ci, /wrangler deploy --config wrangler\.toml --dry-run/);
+});
