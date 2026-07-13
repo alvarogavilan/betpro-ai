@@ -21,7 +21,21 @@ async function audit(env, type, data = {}) {
 
 function reject(rejections, reason, item) { rejections.push({ reason, item }); }
 
-function normalizeFeed(raw) {
+function metricSource(value, presentSource) {
+  return value === undefined || value === null || value === '' ? 'missing' : presentSource;
+}
+
+function hasRealModelMetrics(q = {}) {
+  return q.modelProbabilityPct !== undefined && q.modelProbabilityPct !== null && q.modelProbabilityPct !== '' &&
+    q.confidence !== undefined && q.confidence !== null && q.confidence !== '' &&
+    q.expectedValue !== undefined && q.expectedValue !== null && q.expectedValue !== '' &&
+    q.expectedEdge !== undefined && q.expectedEdge !== null && q.expectedEdge !== '' &&
+    q.dataQuality !== undefined && q.dataQuality !== null && q.dataQuality !== '' &&
+    q.risk !== undefined && q.risk !== null && q.risk !== '';
+}
+
+function normalizeFeed(raw, options = {}) {
+  const requireRealMetrics = options.requireRealMetrics === true;
   const accepted = [], rejected = [], seen = new Set();
   const events = Array.isArray(raw?.events) ? raw.events : [];
   for (const ev of events) {
@@ -45,15 +59,35 @@ function normalizeFeed(raw) {
       if (!Number.isFinite(decimalOdd) || decimalOdd <= 1) { reject(rejected, 'invalid_decimal_odd', { ev, q }); continue; }
       if (!ALLOWED_STATUS.has(status) || started) { reject(rejected, 'event_not_allowed_or_started', { eventId, status, startsAt }); continue; }
       if (!ALLOWED_MARKETS.has(market)) { reject(rejected, 'unknown_market', { eventId, market }); continue; }
+      const realMetrics = hasRealModelMetrics(q);
+      const missingRealMetrics = requireRealMetrics && !realMetrics;
+      const reasonCodes = missingRealMetrics ? ['MODEL_METRICS_MISSING', 'DEMO_METRICS_BLOCKED'] : [];
+      const blockedReasons = [...reasonCodes];
       const normalized = {
         opportunityId: `INGEST-${eventId}-${market}-${selection}-${bookmaker}`.replace(/[^A-Za-z0-9_-]+/g, '-'),
         eventId, sport, competition, startTime: startsAt, kickoff: startsAt,
         homeTeam, awayTeam, market, selection, odd: decimalOdd, entryOdd: decimalOdd, currentOdd: decimalOdd,
         bookmaker, provider: bookmaker, quoteTimestamp, status: 'PRE_MATCH', quoteStatus: 'VERIFICADA',
-        radarState: q.radarState || 'OPPORTUNITY', confidence: q.confidence ?? 70, expectedValue: q.expectedValue ?? 4,
-        expectedEdge: q.expectedEdge ?? 3, dataQuality: q.dataQuality ?? 75, risk: q.risk ?? 40,
+        radarState: missingRealMetrics ? 'BLOCKED' : (q.radarState || (requireRealMetrics ? 'ANALYZE' : 'OPPORTUNITY')),
+        confidence: missingRealMetrics ? 0 : (requireRealMetrics ? q.confidence : (q.confidence ?? 70)),
+        expectedValue: missingRealMetrics ? 0 : (requireRealMetrics ? q.expectedValue : (q.expectedValue ?? 4)),
+        expectedEdge: missingRealMetrics ? 0 : (requireRealMetrics ? q.expectedEdge : (q.expectedEdge ?? 3)),
+        dataQuality: missingRealMetrics ? 0 : (requireRealMetrics ? q.dataQuality : (q.dataQuality ?? 75)),
+        risk: missingRealMetrics ? 100 : (requireRealMetrics ? q.risk : (q.risk ?? 40)),
         projectedClosingOdd: q.projectedClosingOdd, fairOdd: q.fairOdd, modelProbabilityPct: q.modelProbabilityPct,
-        ruleStatus: q.ruleStatus || 'PASSED', odds: { current: decimalOdd, market: q.marketOdd || decimalOdd, verified: true }
+        ruleStatus: missingRealMetrics ? 'BLOCKED' : (q.ruleStatus || (requireRealMetrics ? 'UNKNOWN' : 'PASSED')),
+        reasonCodes, blockedReasons,
+        metricsSource: {
+          odds: 'provider',
+          modelProbabilityPct: metricSource(q.modelProbabilityPct, requireRealMetrics ? 'model' : 'demo'),
+          confidence: metricSource(q.confidence, requireRealMetrics ? 'model' : 'demo'),
+          expectedValue: metricSource(q.expectedValue, requireRealMetrics ? 'model' : 'demo'),
+          expectedEdge: metricSource(q.expectedEdge, requireRealMetrics ? 'model' : 'demo'),
+          dataQuality: metricSource(q.dataQuality, requireRealMetrics ? 'model' : 'demo'),
+          risk: metricSource(q.risk, requireRealMetrics ? 'model' : 'demo'),
+          mode: missingRealMetrics ? 'blocked_missing_model_metrics' : (requireRealMetrics ? 'real_model_metrics' : 'demo_or_fixture_metrics')
+        },
+        odds: { current: decimalOdd, market: q.marketOdd || decimalOdd, verified: true }
       };
       const key = dedupKey(normalized);
       if (seen.has(key)) { reject(rejected, 'duplicate_opportunity', normalized); continue; }
@@ -83,7 +117,7 @@ async function runFeedPickPipeline({ env = {}, source = 'fixture', fetchImpl, re
   let orchestration = null;
   try { const got = await getRawFeed({ env, source, fetchImpl, requestedProvider, allowRemote }); raw = got.raw; orchestration = got.orchestration; if (orchestration?.blocked) providerError = orchestration.errorType || 'provider_blocked'; }
   catch (e) { providerError = String(e?.message || e); await audit(env, 'provider_error', { source, error: providerError }); raw = { source, fetchedAt, events: [] }; }
-  const { accepted, rejected } = normalizeFeed(raw);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: source === 'remote' });
   await audit(env, 'data_accepted', { count: accepted.length });
   await audit(env, 'data_discarded', { count: rejected.length, reasons: rejectionReasons(rejected) });
   await audit(env, 'pipeline_execution', { opportunities: accepted.length });

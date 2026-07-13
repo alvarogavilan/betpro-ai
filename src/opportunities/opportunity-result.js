@@ -18,6 +18,7 @@ function buildOpportunityResult(fields) {
     blocked: fields.blocked,
     blockedReasons: fields.blockedReasons,
     reasonCodes: fields.reasonCodes,
+    metricsSource: fields.metricsSource,
     explanation: fields.explanation,
     ...SAFE_FLAGS,
     createdAt: fields.createdAt

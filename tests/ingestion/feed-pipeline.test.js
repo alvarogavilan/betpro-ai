@@ -69,3 +69,48 @@ test('handles provider timeout/abort without external effects', async () => {
   assert.equal(result.metrics.providerError, 'ALL_PROVIDERS_FAILED');
   assert.equal(result.attempts[0].errorType, 'TIMEOUT');
 });
+
+test('remote odds without explicit model metrics are blocked and never become picks', async () => {
+  const remoteFeed = {
+    source: 'generic',
+    fetchedAt: new Date().toISOString(),
+    events: [{
+      id: 'remote-1',
+      sport: 'football',
+      competition: 'Remote League',
+      startsAt: new Date(Date.now() + 86400000).toISOString(),
+      homeTeam: 'Home',
+      awayTeam: 'Away',
+      status: 'scheduled',
+      odds: [{ market: 'match_winner', selection: 'Home', decimalOdd: 11, bookmaker: 'RemoteBook', timestamp: new Date().toISOString() }]
+    }]
+  };
+  const result = await runFeedPickPipeline({
+    source: 'remote',
+    allowRemote: true,
+    env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed' },
+    fetchImpl: async () => ({ ok: true, json: async () => remoteFeed })
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.bestPick, null);
+  assert.equal(result.twitterPreview, '');
+  assert.equal(result.telegramPreview, '');
+  assert.equal(result.picks.length, 0);
+  assert.equal(result.blocked.length, 1);
+  assert.equal(result.blocked[0].radarState, 'BLOCKED');
+  assert.equal(result.blocked[0].ruleStatus, 'BLOCKED');
+  assert.equal(result.blocked[0].confidence, 0);
+  assert.equal(result.blocked[0].expectedValue, 0);
+  assert.equal(result.blocked[0].expectedEdge, 0);
+  assert.equal(result.blocked[0].dataQuality, 0);
+  assert.equal(result.blocked[0].risk, 100);
+  assert.equal(result.blocked[0].reasonCodes.includes('MODEL_METRICS_MISSING'), true);
+  assert.equal(result.blocked[0].reasonCodes.includes('DEMO_METRICS_BLOCKED'), true);
+  assert.equal(result.blocked[0].metricsSource.odds, 'provider');
+  assert.equal(result.blocked[0].metricsSource.modelProbabilityPct, 'missing');
+  assert.equal(result.externalEffects.telegramSent, false);
+  assert.equal(result.externalEffects.xPublished, false);
+  assert.equal(result.externalEffects.betPlaced, false);
+  assert.equal(result.externalEffects.paymentExecuted, false);
+});
