@@ -4,6 +4,9 @@ const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportuniti
 
 const MODE = 'event-to-publishable-pick-orchestrator-v1';
 const X_MAX_CHARS = 280;
+const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
+const MAX_REFERENCE_QUOTE_AGE_MS = 15 * 60 * 1000;
+const REFERENCE_BOOKMAKER = 'Bet365';
 
 function asEvents(input) {
   if (Array.isArray(input)) return input;
@@ -37,8 +40,89 @@ function fixtureFrom(event) {
   };
 }
 
-function buildCanonicalPick(event, opportunity, clv, kelly) {
+function normalizedBookmaker(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function isBet365(value) {
+  return normalizedBookmaker(value) === 'bet365';
+}
+
+function selectionLabel(event, selection) {
+  if (selection === 'home') return event.homeTeam || event.home || event.fixture?.home || 'Equipo local';
+  if (selection === 'away') return event.awayTeam || event.away || event.fixture?.away || 'Equipo visitante';
+  if (selection === 'draw') return 'Empate';
+  if (selection === 'over') return 'Más de 2.5 goles';
+  if (selection === 'under') return 'Menos de 2.5 goles';
+  if (selection === 'yes') return 'Ambos equipos marcan: Sí';
+  if (selection === 'no') return 'Ambos equipos marcan: No';
+  return selection;
+}
+
+function realMetrics(event = {}) {
+  return event.metricsSource?.mode === 'market_consensus_v1';
+}
+
+function referenceQuote(event = {}, nowMs = Date.now()) {
+  const quotes = Array.isArray(event.availableOdds) ? event.availableOdds : [];
+  return quotes.find(quote => isBet365(quote.bookmaker)) || null;
+}
+
+function publishabilityGate(event = {}, nowMs = Date.now()) {
+  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null };
+
+  const blockers = [];
+  const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
+  const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
+  const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY'].includes(status);
+
+  if (!live) {
+    const untilKickoff = kickoff - nowMs;
+    if (!Number.isFinite(kickoff) || untilKickoff < 0 || untilKickoff > MAX_PREMATCH_HORIZON_MS) blockers.push('OUTSIDE_SAME_DAY_WINDOW');
+  }
+
+  const ref = referenceQuote(event, nowMs);
+  if (!ref) {
+    blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');
+  } else {
+    const ageMs = nowMs - Date.parse(ref.quoteTimestamp || '');
+    if (!Number.isFinite(ageMs) || ageMs < 0 || ageMs > MAX_REFERENCE_QUOTE_AGE_MS) blockers.push('REFERENCE_BOOKMAKER_ODD_STALE');
+    if (!Number.isFinite(Number(ref.decimalOdd)) || Number(ref.decimalOdd) <= 1) blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');
+  }
+
+  if (live) {
+    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
+    const hasStats = stats && Object.keys(stats).length > 0;
+    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
+    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
+    if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
+  }
+
+  return { allowed: blockers.length === 0, blockers, referenceQuote: ref };
+}
+
+function applyGate(opportunity, gate) {
+  if (gate.allowed) return opportunity;
+  const blockers = [...new Set([...(opportunity.reasonCodes || []), ...(opportunity.blockedReasons || []), ...gate.blockers])];
+  return {
+    ...opportunity,
+    blocked: true,
+    radarState: 'BLOCKED',
+    ruleStatus: 'BLOCKED',
+    reasonCodes: blockers,
+    blockedReasons: blockers
+  };
+}
+
+function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilityGate(event)) {
   const fixture = fixtureFrom(event);
+  const remoteReal = realMetrics(event);
+  const ref = gate.referenceQuote;
+  const referenceOdd = Number(ref?.decimalOdd);
+  const bestAvailable = Array.isArray(event.availableOdds)
+    ? event.availableOdds.reduce((best, quote) => !best || Number(quote.decimalOdd) > Number(best.decimalOdd) ? quote : best, null)
+    : null;
+
   return {
     id: opportunity.opportunityId,
     mode: 'canonical-pick-v1',
@@ -46,14 +130,20 @@ function buildCanonicalPick(event, opportunity, clv, kelly) {
     competition: event.competition || event.league || null,
     eventId: opportunity.eventId,
     fixture,
-    market: { name: opportunity.market, selection: opportunity.selection },
+    market: { name: opportunity.market, selection: selectionLabel(event, opportunity.selection) },
     odds: {
-      price: clv.entryOdd,
-      referenceBookmaker: event.bookmaker || event.referenceBookmaker || 'bet365',
-      currentMarketOdd: clv.currentMarketOdd,
-      projectedClosingOdd: clv.projectedClosingOdd,
-      fair: clv.fairOdd,
-      verified: event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true
+      price: remoteReal ? referenceOdd : clv?.entryOdd,
+      referenceBookmaker: REFERENCE_BOOKMAKER,
+      referenceBookmakerOdd: remoteReal ? referenceOdd : clv?.entryOdd,
+      referenceBookmakerOddTimestamp: ref?.quoteTimestamp || null,
+      referenceBookmakerVerified: remoteReal ? !!ref && gate.allowed : (event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true),
+      bestAvailableOdd: Number(bestAvailable?.decimalOdd) || null,
+      bestAvailableBookmaker: bestAvailable?.bookmaker || null,
+      availableOdds: Array.isArray(event.availableOdds) ? event.availableOdds : [],
+      currentMarketOdd: remoteReal ? referenceOdd : clv?.currentMarketOdd,
+      projectedClosingOdd: remoteReal ? null : clv?.projectedClosingOdd,
+      fair: event.fairOdd ?? clv?.fairOdd,
+      verified: remoteReal ? !!ref && gate.allowed : (event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true)
     },
     intelligence: {
       betProScore: opportunity.overallScore,
@@ -62,10 +152,10 @@ function buildCanonicalPick(event, opportunity, clv, kelly) {
       riskPct: opportunity.risk,
       expectedValuePct: opportunity.expectedValue,
       expectedEdgePct: opportunity.expectedEdge,
-      clvPct: clv.clvPct,
-      clvGrade: clv.grade,
-      kellyRecommendedPct: kelly.recommendedPct,
-      kellyRecommendedStake: kelly.recommendedStake
+      clvPct: remoteReal ? null : clv?.clvPct,
+      clvGrade: remoteReal ? null : clv?.grade,
+      kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
+      kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
     },
     explanation: opportunity.explanation,
     editorial: {
@@ -77,19 +167,21 @@ function buildCanonicalPick(event, opportunity, clv, kelly) {
       autoPublishEnabled: false,
       telegramAutoSend: false
     },
-    source: { opportunity, clv, kelly },
+    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace } : { opportunity, clv, kelly },
     generatedAt: new Date().toISOString()
   };
 }
 
 function composeTweetPreview(pick) {
   if (!pick) return '';
-  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}% · CLV: ${pick.intelligence.clvPct >= 0 ? '+' : ''}${pick.intelligence.clvPct}%\nStake demo Kelly: ${pick.intelligence.kellyRecommendedPct}%\n\nDraft para revisión humana. No se publica automáticamente.`);
+  const odds = pick.odds.referenceBookmakerVerified ? ` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
+  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana. No se publica automáticamente.`);
 }
 
 function composeTelegramPreview(pick) {
   if (!pick) return '';
-  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}\n\nScore: ${pick.intelligence.betProScore}/100\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\nCLV: ${pick.intelligence.clvPct >= 0 ? '+' : ''}${pick.intelligence.clvPct}% (${pick.intelligence.clvGrade})\nKelly demo: ${pick.intelligence.kellyRecommendedPct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
+  const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
+  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
 }
 
 function metricsFrom(processed, picks) {
@@ -109,10 +201,13 @@ function metricsFrom(processed, picks) {
 async function orchestratePickPipeline(input = {}) {
   const events = asEvents(input);
   const processed = events.map((event, index) => {
-    const opportunity = normalizeOpportunity(event, index);
-    const clv = calculateClv(event);
-    const kelly = calculateKelly(event);
-    return { event, opportunity, clv, kelly };
+    const gate = publishabilityGate(event);
+    const normalized = normalizeOpportunity(event, index);
+    const opportunity = applyGate(normalized, gate);
+    const remoteReal = realMetrics(event);
+    const clv = remoteReal ? null : calculateClv(event);
+    const kelly = remoteReal ? null : calculateKelly(event);
+    return { event, opportunity, clv, kelly, gate };
   });
   const ranked = rankOpportunities(processed.map(item => item.opportunity));
   const byId = new Map(processed.map(item => [item.opportunity.opportunityId, item]));
@@ -120,7 +215,7 @@ async function orchestratePickPipeline(input = {}) {
     .filter(opportunity => !opportunity.blocked)
     .map(opportunity => {
       const item = byId.get(opportunity.opportunityId);
-      return buildCanonicalPick(item.event, opportunity, item.clv, item.kelly);
+      return buildCanonicalPick(item.event, opportunity, item.clv, item.kelly, item.gate);
     });
   const bestPick = picks[0] || null;
   return {
@@ -137,4 +232,4 @@ async function orchestratePickPipeline(input = {}) {
   };
 }
 
-module.exports = { MODE, orchestratePickPipeline, buildCanonicalPick, composeTweetPreview, composeTelegramPreview };
+module.exports = { MODE, orchestratePickPipeline, buildCanonicalPick, composeTweetPreview, composeTelegramPreview, publishabilityGate, referenceQuote, isBet365, selectionLabel };
