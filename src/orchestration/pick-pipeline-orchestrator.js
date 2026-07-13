@@ -79,6 +79,14 @@ function publishabilityGate(event = {}, nowMs = Date.now()) {
     if (!Number.isFinite(Number(ref.decimalOdd)) || Number(ref.decimalOdd) <= 1) blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');
   }
 
+  if (live) {
+    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
+    const hasStats = stats && typeof stats === 'object' && Object.keys(stats).length > 0;
+    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
+    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
+    if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
+  }
+
   const dossier = buildMatchDossier(event);
   if (!dossier.committee.approved) {
     blockers.push('COMMITTEE_REJECTED');
