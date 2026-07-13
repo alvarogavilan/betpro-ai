@@ -11,15 +11,24 @@ function text(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function timestamp(value) {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
 function hoursUntil(kickoffAt, now = new Date()) {
-  const kickoff = new Date(kickoffAt);
-  if (Number.isNaN(kickoff.getTime())) return null;
+  const kickoff = timestamp(kickoffAt);
+  if (!kickoff) return null;
   return (kickoff.getTime() - now.getTime()) / 3600000;
 }
 
 export function buildAuditablePickProposal(input = {}) {
   const candidate = input.candidate || {};
   const now = input.now ? new Date(input.now) : new Date();
+  const observedAt = timestamp(candidate.observedAt);
+  const observedAgeSeconds = observedAt ? (now.getTime() - observedAt.getTime()) / 1000 : null;
+  const maximumLiveAgeSeconds = Math.max(1, Math.floor(number(input.maximumLiveAgeSeconds, 120)));
+
   const committee = evaluateMemoryCommitteeEvidence({
     query: candidate,
     memories: input.memories,
@@ -33,22 +42,31 @@ export function buildAuditablePickProposal(input = {}) {
   });
 
   const untilKickoff = candidate.liveMode === true ? null : hoursUntil(candidate.kickoffAt, now);
+  const liveMinute = number(candidate.minute, -1);
   const blockers = [
     ...committee.blockers,
     ...(text(candidate.fixtureId) ? [] : ['FIXTURE_ID_REQUIRED']),
     ...(text(candidate.market) ? [] : ['MARKET_REQUIRED']),
     ...(text(candidate.selection) ? [] : ['SELECTION_REQUIRED']),
     ...(number(candidate.odds, 0) > 1 ? [] : ['VALID_ODDS_REQUIRED']),
-    ...(candidate.liveMode === true ? [] : (
-      untilKickoff !== null && untilKickoff >= 0 && untilKickoff <= 24
-        ? []
-        : ['PREMATCH_WINDOW_EXCEEDED']
-    ))
+    ...(observedAt && observedAgeSeconds !== null && observedAgeSeconds >= 0 ? [] : ['OBSERVED_AT_REQUIRED']),
+    ...(candidate.liveMode === true
+      ? [
+          ...(liveMinute >= 1 && liveMinute <= 130 ? [] : ['LIVE_MINUTE_REQUIRED']),
+          ...(observedAgeSeconds !== null && observedAgeSeconds <= maximumLiveAgeSeconds
+            ? []
+            : ['LIVE_EVIDENCE_STALE'])
+        ]
+      : (
+          untilKickoff !== null && untilKickoff >= 0 && untilKickoff <= 24
+            ? []
+            : ['PREMATCH_WINDOW_EXCEEDED']
+        ))
   ];
 
   const readyForHumanReview = blockers.length === 0;
   const proposalId = readyForHumanReview
-    ? `${candidate.fixtureId}:${candidate.market}:${candidate.selection}`
+    ? `${candidate.fixtureId}:${candidate.market}:${candidate.selection}:${candidate.liveMode === true ? 'live' : 'prematch'}:${observedAt.toISOString()}`
     : null;
 
   return {
@@ -59,6 +77,8 @@ export function buildAuditablePickProposal(input = {}) {
     competitionId: candidate.competitionId || null,
     liveMode: candidate.liveMode === true,
     kickoffAt: candidate.kickoffAt || null,
+    observedAt: observedAt ? observedAt.toISOString() : null,
+    observedAgeSeconds: observedAgeSeconds === null ? null : Math.round(observedAgeSeconds * 100) / 100,
     hoursUntilKickoff: untilKickoff === null ? null : Math.round(untilKickoff * 100) / 100,
     market: candidate.market || null,
     selection: candidate.selection || null,
