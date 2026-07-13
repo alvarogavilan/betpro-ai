@@ -1,6 +1,7 @@
 const { normalizeOpportunity } = require('../opportunities/opportunity-normalizer');
 const { rankOpportunities } = require('../opportunities/opportunity-ranking');
 const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportunities/clv-kelly-engine');
+const { evaluateLiveEvidence } = require('./live-evidence-engine');
 
 const MODE = 'event-to-publishable-pick-orchestrator-v1';
 const X_MAX_CHARS = 280;
@@ -63,13 +64,13 @@ function realMetrics(event = {}) {
   return event.metricsSource?.mode === 'market_consensus_v1';
 }
 
-function referenceQuote(event = {}, nowMs = Date.now()) {
+function referenceQuote(event = {}) {
   const quotes = Array.isArray(event.availableOdds) ? event.availableOdds : [];
   return quotes.find(quote => isBet365(quote.bookmaker)) || null;
 }
 
-function publishabilityGate(event = {}, nowMs = Date.now()) {
-  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null };
+function publishabilityGate(event = {}, opportunity = {}, nowMs = Date.now()) {
+  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, liveEvidence: null };
 
   const blockers = [];
   const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
@@ -81,7 +82,7 @@ function publishabilityGate(event = {}, nowMs = Date.now()) {
     if (!Number.isFinite(kickoff) || untilKickoff < 0 || untilKickoff > MAX_PREMATCH_HORIZON_MS) blockers.push('OUTSIDE_SAME_DAY_WINDOW');
   }
 
-  const ref = referenceQuote(event, nowMs);
+  const ref = referenceQuote(event);
   if (!ref) {
     blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');
   } else {
@@ -90,15 +91,13 @@ function publishabilityGate(event = {}, nowMs = Date.now()) {
     if (!Number.isFinite(Number(ref.decimalOdd)) || Number(ref.decimalOdd) <= 1) blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');
   }
 
+  let liveEvidence = null;
   if (live) {
-    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
-    const hasStats = stats && Object.keys(stats).length > 0;
-    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
-    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
-    if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
+    liveEvidence = evaluateLiveEvidence(event, opportunity, nowMs);
+    blockers.push(...liveEvidence.blockers);
   }
 
-  return { allowed: blockers.length === 0, blockers, referenceQuote: ref };
+  return { allowed: blockers.length === 0, blockers: [...new Set(blockers)], referenceQuote: ref, liveEvidence };
 }
 
 function applyGate(opportunity, gate) {
@@ -114,7 +113,7 @@ function applyGate(opportunity, gate) {
   };
 }
 
-function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilityGate(event)) {
+function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilityGate(event, opportunity)) {
   const fixture = fixtureFrom(event);
   const remoteReal = realMetrics(event);
   const ref = gate.referenceQuote;
@@ -157,6 +156,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
       kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
     },
+    liveEvidence: gate.liveEvidence,
     explanation: opportunity.explanation,
     editorial: {
       publishable: false,
@@ -167,7 +167,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       autoPublishEnabled: false,
       telegramAutoSend: false
     },
-    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace } : { opportunity, clv, kelly },
+    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, liveEvidence: gate.liveEvidence } : { opportunity, clv, kelly },
     generatedAt: new Date().toISOString()
   };
 }
@@ -181,7 +181,8 @@ function composeTweetPreview(pick) {
 function composeTelegramPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
+  const evidence = pick.liveEvidence?.facts?.length ? `\n\nEvidencia live:\n• ${pick.liveEvidence.facts.join('\n• ')}` : '';
+  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%${evidence}\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
 }
 
 function metricsFrom(processed, picks) {
@@ -201,8 +202,8 @@ function metricsFrom(processed, picks) {
 async function orchestratePickPipeline(input = {}) {
   const events = asEvents(input);
   const processed = events.map((event, index) => {
-    const gate = publishabilityGate(event);
     const normalized = normalizeOpportunity(event, index);
+    const gate = publishabilityGate(event, normalized);
     const opportunity = applyGate(normalized, gate);
     const remoteReal = realMetrics(event);
     const clv = remoteReal ? null : calculateClv(event);
