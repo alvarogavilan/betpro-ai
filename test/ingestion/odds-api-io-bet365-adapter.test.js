@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import adapter from '../../src/ingestion/odds-api-io-bet365-adapter.js';
+
+const { fetchBet365PrematchFeed, normalizeMoneyline, insidePrematchWindow, providerStatus } = adapter;
+const NOW = Date.parse('2026-07-14T10:00:00.000Z');
+
+function response(body, status = 200) {
+  return { ok: status >= 200 && status < 300, status, json: async () => body };
+}
+
+test('accepts only events inside the next 24 hours', () => {
+  assert.equal(insidePrematchWindow({ date:'2026-07-15T09:59:00.000Z' }, NOW), true);
+  assert.equal(insidePrematchWindow({ date:'2026-07-15T10:01:00.000Z' }, NOW), false);
+  assert.equal(insidePrematchWindow({ date:'2026-07-14T09:59:00.000Z' }, NOW), false);
+});
+
+test('normalizes fresh Bet365 moneyline and rejects stale quotes', () => {
+  const event = { id:1 };
+  const fresh = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:55:00.000Z', odds:[{ home:'2.10', draw:'3.40', away:'3.20' }] }] } }, NOW);
+  assert.equal(fresh.length, 3);
+  assert.deepEqual(fresh[0], { market:'match_winner', selection:'home', decimalOdd:2.1, bookmaker:'Bet365', timestamp:'2026-07-14T09:55:00.000Z' });
+  const stale = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:40:00.000Z', odds:[{ home:'2.10' }] }] } }, NOW);
+  assert.deepEqual(stale, []);
+});
+
+test('fetches upcoming football events and requests Bet365 only', async () => {
+  const urls = [];
+  const fetchImpl = async url => {
+    urls.push(url);
+    if (url.includes('/events?')) return response([{ id:123, home:'Betis', away:'Sevilla', date:'2026-07-14T20:00:00.000Z', status:'pending', league:{ name:'Friendly' } }]);
+    return response({ id:123, bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ home:'2.00', draw:'3.20', away:'3.60' }] }] } });
+  };
+  const feed = await fetchBet365PrematchFeed({ BETPRO_ODDS_API_IO_KEY:'secret-key' }, fetchImpl, NOW);
+  assert.equal(feed.source, 'odds-api-io-bet365');
+  assert.equal(feed.events.length, 1);
+  assert.equal(feed.events[0].odds.every(quote => quote.bookmaker === 'Bet365'), true);
+  assert.match(urls[0], /sport=football/);
+  assert.match(urls[1], /bookmakers=Bet365/);
+});
+
+test('status exposes configuration without exposing the key', () => {
+  const status = providerStatus({ BETPRO_ODDS_API_IO_KEY:'secret-key' });
+  assert.equal(status.configured, true);
+  assert.equal(JSON.stringify(status).includes('secret-key'), false);
+  assert.equal(status.externalEffects, false);
+});
