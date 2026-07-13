@@ -6,6 +6,7 @@ const EXTERNAL_EFFECTS = Object.freeze({ xPublished: false, telegramSent: false,
 const SECRET_KEYS = ['BETPRO_THE_ODDS_API_KEY','BETPRO_API_FOOTBALL_KEY','BETPRO_FEED_PROVIDER_TOKEN'];
 function nowIso(){ return new Date().toISOString(); }
 function flag(v){ return v === true || String(v || '').toLowerCase() === 'true'; }
+function explicitConfirmation(v){ return v === true || v === 1 || String(v ?? '').trim().toLowerCase() === 'true'; }
 function has(v){ return String(v || '').trim().length > 0; }
 function presence(v){ return { present: has(v) }; }
 function ms(start){ return Date.now() - start; }
@@ -61,7 +62,7 @@ function blockersFrom(result, cfg, opts){
 }
 async function writeAudit(env, report){ const entry={ at:report.timestamp, fingerprint:report.audit.fingerprint, ready:report.ready, blockers:report.blockers }; if(env?.LIVE_KV?.put){ await env.LIVE_KV.put('operations:readiness:last', JSON.stringify(entry), { expirationTtl:60*60*24*30 }); } return { kvWritten: !!env?.LIVE_KV?.put, ...entry }; }
 async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
-  const started=Date.now(); const timestamp=nowIso(); const source = body.source === 'remote' || body.remote === true || body.provider ? 'remote' : 'fixture'; const provider = body.provider || body.requestedProvider || 'auto'; const confirmRemote = body.confirmRemote === true; const publishRequested = !!(body.publish || body.autopublish || body.telegramSend || body.xPublish || body.externalEffects);
+  const started=Date.now(); const timestamp=nowIso(); const source = body.source === 'remote' || body.remote === true || body.provider ? 'remote' : 'fixture'; const provider = body.provider || body.requestedProvider || 'auto'; const confirmRemote = explicitConfirmation(body.confirmRemote); const publishRequested = !!(body.publish || body.autopublish || body.telegramSend || body.xPublish || body.externalEffects);
   const cfg = configuration(env, provider); const healthStart=Date.now(); const providerHealth = await registry(env); const healthMs=ms(healthStart); const runStart=Date.now(); const result = await feedPipeline.runFeedPickPipeline({ env, source, requestedProvider: provider, allowRemote: source === 'remote' && confirmRemote, fetchImpl }); const runMs=ms(runStart);
   const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
   const fingerprint = stableHash({ timestamp, source, provider, selectedProvider: result.selectedProvider, bestPick: result.bestPick?.id || null, blockers });
@@ -71,4 +72,4 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   return report;
 }
 async function readinessStatus(env={}){ return { ok:true, dryRun:true, timestamp:nowIso(), ...(await operationalReadinessStatus(env)), note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
-module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS };
+module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation };
