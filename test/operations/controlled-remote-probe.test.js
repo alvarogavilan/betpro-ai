@@ -11,11 +11,8 @@ function env(overrides = {}) {
   };
 }
 
-function response(status = 200, body = '{"ok":true}') {
-  return new Response(body, {
-    status,
-    headers: { 'content-type': 'application/json' }
-  });
+function response(status = 200, body = '{"ok":true}', headers = { 'content-type': 'application/json' }) {
+  return new Response(body, { status, headers });
 }
 
 test('remote confirmation is mandatory', async () => {
@@ -45,12 +42,14 @@ test('successful api-football probe is auditable and has no effects', async () =
   assert.equal(result.remote.called, true);
   assert.equal(result.remote.ok, true);
   assert.equal(result.remote.status, 200);
+  assert.equal(result.remote.redirected, false);
+  assert.equal(result.remote.errorType, null);
   assert.equal(result.kvWritten, false);
   assert.equal(result.externalEffectsExecuted, false);
   assert.equal(result.secretsExposed, false);
   assert.equal(requestUrl, 'https://v3.football.api-sports.io/status');
   assert.equal(requestOptions.method, 'GET');
-  assert.equal(requestOptions.redirect, 'error');
+  assert.equal(requestOptions.redirect, 'manual');
   assert.equal(result.safety.telegram, false);
   assert.equal(result.safety.betting, false);
 });
@@ -62,6 +61,29 @@ test('provider rejection is an explicit blocker', async () => {
   assert.equal(result.ready, false);
   assert.equal(result.remote.status, 401);
   assert.ok(result.blockers.includes('REMOTE_PROVIDER_REJECTED'));
+});
+
+test('redirect is observable without following it', async () => {
+  const result = await runControlledRemoteProbe(env(), { confirmRemote: true }, {
+    fetcher: async () => response(302, '', { location: 'https://example.com/elsewhere' })
+  });
+  assert.equal(result.ready, false);
+  assert.equal(result.remote.status, 302);
+  assert.equal(result.remote.redirected, true);
+  assert.ok(result.blockers.includes('REMOTE_PROVIDER_REDIRECTED'));
+});
+
+test('network failure returns a safe diagnostic type', async () => {
+  const result = await runControlledRemoteProbe(env(), { confirmRemote: true }, {
+    fetcher: async () => {
+      throw new TypeError('fetch failed: network connection reset');
+    }
+  });
+  assert.equal(result.ready, false);
+  assert.equal(result.remote.status, null);
+  assert.equal(result.remote.errorType, 'NETWORK');
+  assert.ok(result.blockers.includes('REMOTE_PROVIDER_UNREACHABLE'));
+  assert.equal(JSON.stringify(result).includes('connection reset'), false);
 });
 
 test('disabled provider prevents any network call', async () => {

@@ -1,4 +1,4 @@
-const MODEL = 'controlled-remote-probe-v1';
+const MODEL = 'controlled-remote-probe-v2';
 
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -46,6 +46,20 @@ function safeUrl(value) {
   }
 }
 
+function classifyFetchError(error) {
+  const name = text(error?.name).toLowerCase();
+  const message = text(error?.message).toLowerCase();
+  const cause = text(error?.cause?.message).toLowerCase();
+  const combined = `${name} ${message} ${cause}`;
+
+  if (name === 'aborterror' || combined.includes('aborted')) return 'TIMEOUT';
+  if (combined.includes('dns') || combined.includes('name resolution') || combined.includes('getaddrinfo')) return 'DNS';
+  if (combined.includes('tls') || combined.includes('certificate') || combined.includes('ssl')) return 'TLS';
+  if (combined.includes('redirect')) return 'REDIRECT';
+  if (combined.includes('network') || combined.includes('connection') || combined.includes('fetch failed')) return 'NETWORK';
+  return 'UNKNOWN';
+}
+
 export async function runControlledRemoteProbe(env = {}, input = {}, dependencies = {}) {
   const fetcher = dependencies.fetcher || globalThis.fetch;
   const blockers = [];
@@ -65,7 +79,15 @@ export async function runControlledRemoteProbe(env = {}, input = {}, dependencie
     provider: request.provider || null,
     endpoint: safeUrl(request.url),
     confirmed,
-    remote: { called: false, ok: false, status: null, contentType: null, responseBytes: 0 },
+    remote: {
+      called: false,
+      ok: false,
+      status: null,
+      contentType: null,
+      responseBytes: 0,
+      redirected: false,
+      errorType: null
+    },
     secretsExposed: false,
     kvWritten: false,
     externalEffectsExecuted: false,
@@ -82,21 +104,27 @@ export async function runControlledRemoteProbe(env = {}, input = {}, dependencie
       method: 'GET',
       headers: { accept: 'application/json', ...request.headers },
       signal: controller.signal,
-      redirect: 'error'
+      redirect: 'manual'
     });
     const body = await response.text();
+    const redirected = response.status >= 300 && response.status < 400;
     result.remote = {
       called: true,
       ok: response.ok,
       status: response.status,
       contentType: text(response.headers.get('content-type')) || null,
-      responseBytes: new TextEncoder().encode(body.slice(0, 65536)).byteLength
+      responseBytes: new TextEncoder().encode(body.slice(0, 65536)).byteLength,
+      redirected,
+      errorType: null
     };
-    if (!response.ok) result.blockers.push('REMOTE_PROVIDER_REJECTED');
+    if (redirected) result.blockers.push('REMOTE_PROVIDER_REDIRECTED');
+    else if (!response.ok) result.blockers.push('REMOTE_PROVIDER_REJECTED');
     if (body.length > 65536) result.blockers.push('REMOTE_RESPONSE_TOO_LARGE');
   } catch (error) {
+    const errorType = classifyFetchError(error);
     result.remote.called = true;
-    result.blockers.push(error?.name === 'AbortError' ? 'REMOTE_PROVIDER_TIMEOUT' : 'REMOTE_PROVIDER_UNREACHABLE');
+    result.remote.errorType = errorType;
+    result.blockers.push(errorType === 'TIMEOUT' ? 'REMOTE_PROVIDER_TIMEOUT' : 'REMOTE_PROVIDER_UNREACHABLE');
   } finally {
     clearTimeout(timer);
   }
