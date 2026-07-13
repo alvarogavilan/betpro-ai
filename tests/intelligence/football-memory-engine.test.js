@@ -41,7 +41,8 @@ const query = {
   shotsOnTargetAway: 2,
   xgHome: 1.52,
   xgAway: 0.66,
-  odds: 1.9
+  odds: 1.9,
+  bet365Verified: true
 };
 
 test('memory records preserve mandatory safety fields', () => {
@@ -51,10 +52,29 @@ test('memory records preserve mandatory safety fields', () => {
   assert.equal(record.outcome, 'won');
 });
 
+test('missing numeric evidence remains null instead of becoming a false zero', () => {
+  const record = buildFootballMemoryRecord({ fixtureId: 'missing', bet365Verified: true });
+  assert.equal(record.xgHome, null);
+  assert.equal(record.shotsOnTargetHome, null);
+  assert.equal(record.odds, null);
+});
+
 test('similarity rejects memories without verified Bet365 evidence', () => {
   const result = footballSimilarityScore(query, memory({ bet365Verified: false }));
   assert.equal(result.score, 0);
-  assert.deepEqual(result.blockers, ['BET365_MEMORY_REQUIRED']);
+  assert.ok(result.blockers.includes('BET365_MEMORY_REQUIRED'));
+});
+
+test('similarity rejects a query without verified Bet365 evidence', () => {
+  const result = footballSimilarityScore({ ...query, bet365Verified: false }, memory());
+  assert.equal(result.score, 0);
+  assert.ok(result.blockers.includes('BET365_QUERY_REQUIRED'));
+});
+
+test('similarity rejects incomplete live evidence instead of treating it as zero', () => {
+  const result = footballSimilarityScore({ ...query, xgHome: null }, memory());
+  assert.equal(result.score, 0);
+  assert.ok(result.blockers.includes('QUERY_STATE_INCOMPLETE'));
 });
 
 test('closely matching live state receives a high similarity score', () => {
@@ -75,8 +95,15 @@ test('memory search filters weak and unverified records', () => {
   assert.equal(result.sampleSize, 1);
   assert.equal(result.winRate, 100);
   assert.equal(result.insufficientSample, false);
+  assert.deepEqual(result.blockers, []);
   assert.equal(result.humanReviewRequired, true);
   assert.equal(result.safety.betting, false);
+});
+
+test('memory search exposes query blockers and returns no evidence', () => {
+  const result = findSimilarFootballMemories({ ...query, bet365Verified: false }, [memory()]);
+  assert.deepEqual(result.matches, []);
+  assert.ok(result.blockers.includes('BET365_QUERY_REQUIRED'));
 });
 
 test('small historical samples are explicitly marked insufficient', () => {
