@@ -9,6 +9,36 @@ function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
 }
 
+function explicitConfirmation(value) {
+  return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true';
+}
+
+function normalizedField(body, expectedName) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
+  const expected = String(expectedName).replace(/[^a-z0-9]/gi, '').toLowerCase();
+  for (const [key, value] of Object.entries(body)) {
+    const normalized = String(key).replace(/[^a-z0-9]/gi, '').toLowerCase();
+    if (normalized === expected) return value;
+  }
+  return undefined;
+}
+
+async function normalizeReadinessRequest(request) {
+  if (request.method !== 'POST') return request;
+  let body = {};
+  try { body = await request.clone().json(); } catch (_) {}
+  const bodyConfirmation = normalizedField(body, 'confirmRemote');
+  const headerConfirmation = request.headers.get('x-confirm-remote');
+  const confirmRemote = explicitConfirmation(bodyConfirmation) || explicitConfirmation(headerConfirmation);
+  const headers = new Headers(request.headers);
+  headers.set('content-type', 'application/json');
+  return new Request(request.url, {
+    method: request.method,
+    headers,
+    body: JSON.stringify({ ...body, confirmRemote })
+  });
+}
+
 export function createBetProWorker({
   legacyWorker,
   newWorker,
@@ -32,6 +62,13 @@ export function createBetProWorker({
       // can only build a PENDING_HUMAN_REVIEW response and never executes effects.
       if (p.startsWith('/api/admin/picks/')) {
         return handleInternalPickAdmin(request, env);
+      }
+
+      // Normalize explicit remote confirmation at the HTTP boundary. iOS
+      // Shortcuts can serialize field names/values inconsistently; only an
+      // explicit true/"true"/1 in the body or x-confirm-remote header is accepted.
+      if (p === '/api/operations/readiness/run') {
+        return newWorker.fetch(await normalizeReadinessRequest(request), env, ctx);
       }
 
       // Browser-safe administrative readiness bridge. It reuses the existing
