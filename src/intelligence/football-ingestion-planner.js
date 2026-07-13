@@ -1,8 +1,10 @@
 import { historicalKnowledgeScore } from './football-knowledge-score.js';
+import { evaluateInformationValue } from './information-value-engine.js';
 
-const MODEL = 'football-ingestion-planner-v1';
+const MODEL = 'football-ingestion-planner-v2';
 
 function number(value, fallback = 0) {
+  if (value === null || value === undefined || String(value).trim() === '') return fallback;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
@@ -81,6 +83,12 @@ function capabilityKey(kind) {
   return kind;
 }
 
+function decisionRelevance(kind) {
+  return ['odds', 'statistics', 'lineups', 'injuries', 'players'].includes(kind)
+    ? DATA_VALUE[kind]
+    : Math.max(40, DATA_VALUE[kind] - 10);
+}
+
 export function planCompetitionIngestion(competition = {}, coverage = {}, options = {}) {
   const availableRequests = Math.max(0, Math.floor(number(options.availableHistoricalRequests, 0)));
   const maxTasks = Math.max(0, Math.floor(number(options.maxTasks, availableRequests)));
@@ -100,22 +108,36 @@ export function planCompetitionIngestion(competition = {}, coverage = {}, option
 
   const bet365Verified = hasVerifiedBet365Coverage(competition);
   const quotaAvailable = availableRequests > 0;
+  const operationalReserveProtected = options.operationalReserveProtected !== false;
   const blocker = !bet365Verified
     ? 'BET365_COVERAGE_REQUIRED'
-    : (!quotaAvailable ? 'HISTORICAL_QUOTA_UNAVAILABLE' : null);
+    : (!operationalReserveProtected
+        ? 'OPERATIONAL_QUOTA_RESERVE_NOT_CONFIRMED'
+        : (!quotaAvailable ? 'HISTORICAL_QUOTA_UNAVAILABLE' : null));
 
   const tasks = [];
-  if (bet365Verified && quotaAvailable) {
+  if (bet365Verified && quotaAvailable && operationalReserveProtected) {
     for (const kind of Object.keys(DATA_VALUE)) {
       const capability = capabilityKey(kind);
       if (competition.capabilities && competition.capabilities[capability] === false) continue;
       const current = metricValue(coverage, kind);
       const target = targetValue(targets, kind);
-      const gap = clamp(((target - current) / target) * 100);
-      if (gap <= 0) continue;
-      const minorLeagueBonus = competition.tier === 'minor' ? 12 : 0;
-      const operationalRelevance = ['odds', 'statistics', 'lineups', 'injuries', 'players'].includes(kind) ? 10 : 0;
-      const priorityScore = Math.round(gap * 0.5 + DATA_VALUE[kind] * 0.3 + 15 + minorLeagueBonus + operationalRelevance);
+      const informationValue = evaluateInformationValue({
+        kind,
+        current,
+        target,
+        requestCost: REQUEST_COST[kind],
+        dataValue: DATA_VALUE[kind],
+        freshnessScore: coverage.freshnessScore ?? 50,
+        diversityScore: coverage.diversityScores?.[kind] ?? coverage.diversityScore ?? 50,
+        competitionScarcityScore: coverage.competitionScarcityScore ?? (competition.tier === 'minor' ? 80 : 45),
+        decisionRelevanceScore: decisionRelevance(kind),
+        minorLeague: competition.tier === 'minor',
+        bet365Verified,
+        operationalReserveProtected,
+        minimumInformationValueScore: options.minimumInformationValueScore ?? 35
+      });
+      if (!informationValue.eligible) continue;
       tasks.push({
         model: MODEL,
         competitionId: competition.competitionId,
@@ -124,21 +146,18 @@ export function planCompetitionIngestion(competition = {}, coverage = {}, option
         requestCost: REQUEST_COST[kind],
         current,
         target,
-        gap,
+        gap: informationValue.gap,
         dataValue: DATA_VALUE[kind],
-        priorityScore,
+        informationValue,
+        informationValueScore: informationValue.informationValueScore,
+        priorityScore: informationValue.informationValueScore,
         tier: priorityTier(competition),
-        reasons: [
-          'BET365_VERIFIED',
-          ...(competition.tier === 'minor' ? ['MINOR_LEAGUE_OPPORTUNITY'] : []),
-          ...(gap >= 75 ? ['LARGE_KNOWLEDGE_GAP'] : []),
-          ...(['odds', 'statistics', 'lineups', 'injuries', 'players'].includes(kind) ? ['HIGH_DECISION_VALUE'] : [])
-        ]
+        reasons: ['BET365_VERIFIED', ...informationValue.reasons]
       });
     }
   }
 
-  tasks.sort((a, b) => a.tier - b.tier || b.priorityScore - a.priorityScore || a.kind.localeCompare(b.kind));
+  tasks.sort((a, b) => b.informationValueScore - a.informationValueScore || a.tier - b.tier || a.kind.localeCompare(b.kind));
   let remaining = availableRequests;
   const selected = [];
   for (const task of tasks) {
@@ -159,7 +178,7 @@ export function planCompetitionIngestion(competition = {}, coverage = {}, option
     deferred: tasks.filter(task => !selected.includes(task)),
     blocked: blocker !== null,
     blocker,
-    safety: { operationalReserveProtected: true, telegram: false, x: false, betting: false, payments: false }
+    safety: { operationalReserveProtected, telegram: false, x: false, betting: false, payments: false }
   };
 }
 
@@ -174,7 +193,7 @@ export function planGlobalIngestion(catalog = {}, coverageByCompetition = {}, op
   ));
 
   const flattened = candidates.flatMap(plan => plan.tasks);
-  flattened.sort((a, b) => a.tier - b.tier || b.priorityScore - a.priorityScore || String(a.competitionId).localeCompare(String(b.competitionId)));
+  flattened.sort((a, b) => b.informationValueScore - a.informationValueScore || a.tier - b.tier || String(a.competitionId).localeCompare(String(b.competitionId)));
   let remaining = available;
   const selected = [];
   for (const task of flattened) {
@@ -183,9 +202,12 @@ export function planGlobalIngestion(catalog = {}, coverageByCompetition = {}, op
     remaining -= task.requestCost;
   }
 
-  const blocker = available <= 0
-    ? 'HISTORICAL_QUOTA_UNAVAILABLE'
-    : (verifiedCompetitions.length === 0 ? 'BET365_COVERAGE_REQUIRED' : null);
+  const operationalReserveProtected = options.operationalReserveProtected !== false;
+  const blocker = !operationalReserveProtected
+    ? 'OPERATIONAL_QUOTA_RESERVE_NOT_CONFIRMED'
+    : (available <= 0
+        ? 'HISTORICAL_QUOTA_UNAVAILABLE'
+        : (verifiedCompetitions.length === 0 ? 'BET365_COVERAGE_REQUIRED' : null));
 
   return {
     model: MODEL,
@@ -202,6 +224,8 @@ export function planGlobalIngestion(catalog = {}, coverageByCompetition = {}, op
       requireVerifiedBet365Coverage: true,
       prioritizeBet365VerifiedMinorLeagues: true,
       maximizeInformationValue: true,
+      avoidSaturatedKnowledge: true,
+      rewardKnowledgeDiversity: true,
       protectOperationalQuota: true,
       historicalScoreIsNotLiveVeto: true
     }
