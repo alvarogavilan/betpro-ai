@@ -4,6 +4,7 @@
 
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
+import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 
 function enabledFlag(value) {
@@ -63,6 +64,12 @@ export function createBetProWorker({
       // can only build a PENDING_HUMAN_REVIEW response and never executes effects.
       if (p.startsWith('/api/admin/picks/')) {
         return handleInternalPickAdmin(request, env);
+      }
+
+      // Protected, read-only verification of the Bet365 reference provider.
+      // It never builds picks or invokes publishing, payments or betting paths.
+      if (p === '/api/admin/providers/odds-api-io/verify') {
+        return handleOddsApiIoVerifyAdmin(request, env);
       }
 
       // Normalize explicit remote confirmation at the HTTP boundary. iOS
