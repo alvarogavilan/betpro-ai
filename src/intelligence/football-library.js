@@ -108,21 +108,22 @@ export async function upsertLibraryEntity(env, input = {}) {
     for (const playerId of list(merged.data.playerIds)) await appendUnique(store, indexKey('player-fixtures', playerId), merged.canonicalId, 10000);
     if (merged.data.refereeId) await appendUnique(store, indexKey('referee-fixtures', merged.data.refereeId), merged.canonicalId, 10000);
   }
-  await updateCoverage(store, merged);
+  await updateCoverage(store, merged, !existing);
   return merged;
 }
 
-async function updateCoverage(store, entity) {
+async function updateCoverage(store, entity, isNew) {
   const key = 'library:v1:coverage';
   const coverage = await readJson(store, key, {
     model: MODEL,
+    available: true,
     entities: {},
     seasons: [],
     competitions: [],
     firstObservedAt: null,
     lastUpdatedAt: null
   });
-  coverage.entities[entity.type] = Number(coverage.entities[entity.type] || 0) + 1;
+  if (isNew) coverage.entities[entity.type] = Number(coverage.entities[entity.type] || 0) + 1;
   if (entity.season) coverage.seasons = [...new Set([...coverage.seasons, entity.season])].sort();
   if (entity.competitionId) coverage.competitions = [...new Set([...coverage.competitions, entity.competitionId])].sort();
   coverage.firstObservedAt = coverage.firstObservedAt || entity.source.observedAt;
