@@ -40,22 +40,28 @@ const baseCandidate = {
   xgAway: 0.66,
   odds: 1.9,
   bet365Verified: true,
-  liveMode: true
+  liveMode: true,
+  observedAt: '2026-07-13T17:29:30.000Z'
 };
 
 const memories = [memory('1'), memory('2'), memory('3'), memory('4'), memory('5', 'lost')];
 const thesis = 'El ritmo ofensivo, los tiros a puerta y el xG sostienen una expectativa razonable de otro gol.';
 
-test('strong evidence creates only a pending human-review proposal', () => {
-  const result = buildAuditablePickProposal({
+function build(overrides = {}) {
+  return buildAuditablePickProposal({
     candidate: baseCandidate,
     memories,
     sportsThesis: thesis,
     dataQualityScore: 90,
     minimumSample: 5,
     minimumWinRate: 60,
-    now: '2026-07-13T17:30:00.000Z'
+    now: '2026-07-13T17:30:00.000Z',
+    ...overrides
   });
+}
+
+test('strong evidence creates only a pending human-review proposal', () => {
+  const result = build();
 
   assert.equal(result.status, 'PENDING_HUMAN_REVIEW');
   assert.equal(result.readyForHumanReview, true);
@@ -65,15 +71,11 @@ test('strong evidence creates only a pending human-review proposal', () => {
   assert.equal(result.executionAuthorized, false);
   assert.equal(result.safety.telegram, false);
   assert.equal(result.safety.betting, false);
+  assert.match(result.proposalId, /:live:2026-07-13T17:29:30.000Z$/);
 });
 
 test('committee veto keeps proposal blocked', () => {
-  const result = buildAuditablePickProposal({
-    candidate: { ...baseCandidate, bet365Verified: false },
-    memories,
-    sportsThesis: thesis,
-    dataQualityScore: 90
-  });
+  const result = build({ candidate: { ...baseCandidate, bet365Verified: false } });
 
   assert.equal(result.status, 'BLOCKED');
   assert.ok(result.blockers.includes('BET365_MARKET_REQUIRED'));
@@ -81,17 +83,12 @@ test('committee veto keeps proposal blocked', () => {
 });
 
 test('prematch proposals outside 24 hours are blocked', () => {
-  const result = buildAuditablePickProposal({
+  const result = build({
     candidate: {
       ...baseCandidate,
       liveMode: false,
       kickoffAt: '2026-07-15T18:00:00.000Z'
-    },
-    memories,
-    sportsThesis: thesis,
-    dataQualityScore: 90,
-    minimumSample: 5,
-    now: '2026-07-13T17:30:00.000Z'
+    }
   });
 
   assert.ok(result.blockers.includes('PREMATCH_WINDOW_EXCEEDED'));
@@ -99,34 +96,52 @@ test('prematch proposals outside 24 hours are blocked', () => {
 });
 
 test('prematch proposals inside 24 hours may reach human review', () => {
-  const result = buildAuditablePickProposal({
+  const result = build({
     candidate: {
       ...baseCandidate,
       liveMode: false,
       kickoffAt: '2026-07-14T16:00:00.000Z'
-    },
-    memories,
-    sportsThesis: thesis,
-    dataQualityScore: 90,
-    minimumSample: 5,
-    minimumWinRate: 60,
-    now: '2026-07-13T17:30:00.000Z'
+    }
   });
 
   assert.equal(result.status, 'PENDING_HUMAN_REVIEW');
   assert.ok(result.hoursUntilKickoff <= 24);
+  assert.match(result.proposalId, /:prematch:/);
 });
 
 test('invalid market identity and odds are blocked', () => {
-  const result = buildAuditablePickProposal({
-    candidate: { ...baseCandidate, market: '', selection: '', odds: 1 },
-    memories,
-    sportsThesis: thesis,
-    dataQualityScore: 90
+  const result = build({
+    candidate: { ...baseCandidate, market: '', selection: '', odds: 1 }
   });
 
   assert.ok(result.blockers.includes('MARKET_REQUIRED'));
   assert.ok(result.blockers.includes('SELECTION_REQUIRED'));
   assert.ok(result.blockers.includes('VALID_ODDS_REQUIRED'));
   assert.equal(result.status, 'BLOCKED');
+});
+
+test('live proposals require a current observed snapshot and valid minute', () => {
+  const stale = build({
+    candidate: { ...baseCandidate, observedAt: '2026-07-13T17:20:00.000Z' }
+  });
+  assert.ok(stale.blockers.includes('LIVE_EVIDENCE_STALE'));
+
+  const missingSnapshot = build({
+    candidate: { ...baseCandidate, observedAt: null }
+  });
+  assert.ok(missingSnapshot.blockers.includes('OBSERVED_AT_REQUIRED'));
+
+  const invalidMinute = build({
+    candidate: { ...baseCandidate, minute: 0 }
+  });
+  assert.ok(invalidMinute.blockers.includes('LIVE_MINUTE_REQUIRED'));
+});
+
+test('different observed snapshots produce different auditable proposal identities', () => {
+  const first = build();
+  const second = build({
+    candidate: { ...baseCandidate, observedAt: '2026-07-13T17:29:45.000Z' }
+  });
+
+  assert.notEqual(first.proposalId, second.proposalId);
 });
