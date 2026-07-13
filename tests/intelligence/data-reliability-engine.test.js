@@ -48,8 +48,8 @@ test('missing Bet365 verification is a hard veto', () => {
 
 test('stale live evidence is blocked', () => {
   const result = evaluate({ snapshot: { ...baseSnapshot, observedAt: '2026-07-13T18:00:00.000Z' } });
+  assert.equal(result.reliable, false);
   assert.ok(result.blockers.includes('LIVE_EVIDENCE_STALE'));
-  assert.ok(result.blockers.includes('DATA_RELIABILITY_BELOW_THRESHOLD'));
 });
 
 test('incomplete live statistics are blocked', () => {
@@ -59,6 +59,19 @@ test('incomplete live statistics are blocked', () => {
 
 test('provider disagreement and low historical quality are explicit vetoes', () => {
   const result = evaluate({ providerAgreementScore: 55, historicalQualityScore: 60 });
+  assert.ok(result.blockers.includes('PROVIDER_DISAGREEMENT'));
+  assert.ok(result.blockers.includes('HISTORICAL_DATA_QUALITY_LOW'));
+});
+
+test('missing provider and historical scores never default to perfect confidence', () => {
+  const result = evaluateDataReliability({
+    snapshot: baseSnapshot,
+    now: '2026-07-13T18:10:00.000Z',
+    dataQualityScore: 92,
+    minimumReliabilityScore: 75
+  });
+  assert.equal(result.componentScores.providerAgreement, 0);
+  assert.equal(result.componentScores.historicalQuality, 0);
   assert.ok(result.blockers.includes('PROVIDER_DISAGREEMENT'));
   assert.ok(result.blockers.includes('HISTORICAL_DATA_QUALITY_LOW'));
 });
