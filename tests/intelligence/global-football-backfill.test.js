@@ -46,6 +46,7 @@ test('normalizes minor-league coverage without requiring a major-league flag', (
   assert.equal(item.coverage.players, true);
   assert.equal(item.coverage.fixtureStatistics, true);
   assert.equal(item.coverage.dataCoverageScore, 83);
+  assert.equal(item.majorLeague, false);
 });
 
 test('merges seasons and retains first Bet365 observation', () => {
@@ -63,23 +64,25 @@ test('targets at least two most recent seasons', () => {
 
 test('global plan includes every eligible Bet365-covered competition and does not privilege major leagues', () => {
   const minor = normalizeCompetitionCoverage(competition());
-  const major = normalizeCompetitionCoverage(competition({ externalId: 39, name: 'Premier League', country: 'England' }));
-  major.majorLeague = true;
+  const major = normalizeCompetitionCoverage(competition({ externalId: 39, name: 'Premier League', country: 'England', majorLeague: true }));
   const noBet365 = normalizeCompetitionCoverage(competition({ externalId: 1001, name: 'Regional League', bookmakers: [], bet365Observed: false }));
   const noStats = normalizeCompetitionCoverage(competition({ externalId: 1002, name: 'Sparse League', coverage: { players: true, statistics: false }, bookmakers: ['Bet365'] }));
+  const oneSeason = normalizeCompetitionCoverage(competition({ externalId: 1003, name: 'New League', seasons: [2026] }));
   const plan = buildGlobalBackfillPlan({ competitions: {
     [minor.competitionId]: minor,
     [major.competitionId]: major,
     [noBet365.competitionId]: noBet365,
-    [noStats.competitionId]: noStats
+    [noStats.competitionId]: noStats,
+    [oneSeason.competitionId]: oneSeason
   } }, { prioritizeMinorLeagues: true, minimumSeasons: 2 });
   assert.equal(plan.eligibleCompetitions, 2);
-  assert.equal(plan.excludedCompetitions, 2);
+  assert.equal(plan.excludedCompetitions, 3);
   assert.equal(plan.tasks.length, 4);
   assert.equal(plan.tasks[0].competition, 'Ireland First Division');
   assert.equal(plan.policy.majorLeagueAutomaticPriority, false);
   assert.ok(plan.tasks.every(task => task.resources.includes('players')));
   assert.ok(plan.tasks.every(task => task.resources.includes('referees-when-available')));
+  assert.deepEqual(plan.exclusions.find(item => item.competition === 'New League').reasons, ['HISTORICAL_SEASONS_INSUFFICIENT']);
 });
 
 test('catalog persists through LIVE_KV and backfill progress is resumable', async () => {
