@@ -55,8 +55,8 @@ const body = {
   now: '2026-07-13T17:30:00.000Z'
 };
 
-function request(token = 'test', payload = body, method = 'POST') {
-  return new Request('https://example.com/api/admin/picks/proposals/build', {
+function request(token = 'test', payload = body, method = 'POST', path = '/api/admin/picks/proposals/build') {
+  return new Request(`https://example.com${path}`, {
     method,
     headers: {
       'content-type': 'application/json',
@@ -115,7 +115,43 @@ test('committee blockers return an auditable 422 response', async () => {
   assert.equal(result.externalEffectsExecuted, false);
 });
 
-test('GET cannot build proposals', async () => {
-  const response = await handleInternalPickAdmin(request('test', body, 'GET'), { BETPRO_ADMIN_TOKEN: 'test' });
-  assert.equal(response.status, 405);
+test('protected fixture route runs the full pipeline without external effects', async () => {
+  const fixtureBody = { ...body, historicalRows: body.memories };
+  delete fixtureBody.memories;
+  const response = await handleInternalPickAdmin(
+    request('test', fixtureBody, 'POST', '/api/admin/picks/proposals/run-fixture'),
+    { BETPRO_ADMIN_TOKEN: 'test' }
+  );
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.ok, true);
+  assert.equal(result.run.ready, true);
+  assert.equal(result.run.stages.memoriesNormalized, 5);
+  assert.equal(result.run.trace.externalProviderCalled, false);
+  assert.equal(result.run.trace.kvWritten, false);
+  assert.equal(result.externalEffectsExecuted, false);
+});
+
+test('fixture route returns 422 with full trace when a veto occurs', async () => {
+  const fixtureBody = { ...body, historicalRows: body.memories, providerAgreementScore: 30 };
+  delete fixtureBody.memories;
+  const response = await handleInternalPickAdmin(
+    request('test', fixtureBody, 'POST', '/api/admin/picks/proposals/run-fixture'),
+    { BETPRO_ADMIN_TOKEN: 'test' }
+  );
+  const result = await response.json();
+  assert.equal(response.status, 422);
+  assert.equal(result.ok, false);
+  assert.ok(result.run.blockers.includes('PROVIDER_DISAGREEMENT'));
+  assert.equal(result.run.externalEffectsExecuted, false);
+});
+
+test('GET cannot build or run proposals', async () => {
+  const buildResponse = await handleInternalPickAdmin(request('test', body, 'GET'), { BETPRO_ADMIN_TOKEN: 'test' });
+  const runResponse = await handleInternalPickAdmin(
+    request('test', body, 'GET', '/api/admin/picks/proposals/run-fixture'),
+    { BETPRO_ADMIN_TOKEN: 'test' }
+  );
+  assert.equal(buildResponse.status, 405);
+  assert.equal(runResponse.status, 405);
 });

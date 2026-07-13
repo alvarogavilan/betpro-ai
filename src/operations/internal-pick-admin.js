@@ -1,4 +1,5 @@
 import { buildAuditablePickProposal } from '../intelligence/auditable-pick-proposal.js';
+import { runControlledPickPipeline } from '../intelligence/controlled-pick-runner.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -50,7 +51,11 @@ export async function handleInternalPickAdmin(request, env = {}) {
     humanReviewRequired: true
   };
 
-  if (url.pathname !== '/api/admin/picks/proposals/build') {
+  const supported = new Set([
+    '/api/admin/picks/proposals/build',
+    '/api/admin/picks/proposals/run-fixture'
+  ]);
+  if (!supported.has(url.pathname)) {
     return json({ ok: false, error: 'not_found', safety }, 404);
   }
   if (request.method !== 'POST') {
@@ -62,6 +67,11 @@ export async function handleInternalPickAdmin(request, env = {}) {
 
   const body = await readJson(request);
   if (!body) return json({ ok: false, error: 'invalid_json', safety }, 400);
+
+  if (url.pathname === '/api/admin/picks/proposals/run-fixture') {
+    const run = runControlledPickPipeline({ ...body, mode: 'fixture' });
+    return json({ ok: run.ready, run, safety, externalEffectsExecuted: false }, run.ready ? 200 : 422);
+  }
 
   const proposal = buildAuditablePickProposal(body);
   return json({
