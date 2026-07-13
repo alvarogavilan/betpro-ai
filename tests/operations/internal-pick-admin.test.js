@@ -52,7 +52,7 @@ const body = {
   now: '2026-07-13T17:30:00.000Z'
 };
 
-function request(token = 'admin-secret', payload = body, method = 'POST') {
+function request(token = 'test', payload = body, method = 'POST') {
   return new Request('https://example.com/api/admin/picks/proposals/build', {
     method,
     headers: {
@@ -64,7 +64,7 @@ function request(token = 'admin-secret', payload = body, method = 'POST') {
 }
 
 test('admin token is mandatory', async () => {
-  const response = await handleInternalPickAdmin(request('wrong'), { BETPRO_ADMIN_TOKEN: 'admin-secret' });
+  const response = await handleInternalPickAdmin(request('wrong'), { BETPRO_ADMIN_TOKEN: 'test' });
   const result = await response.json();
   assert.equal(response.status, 401);
   assert.equal(result.error, 'unauthorized');
@@ -72,7 +72,7 @@ test('admin token is mandatory', async () => {
 });
 
 test('valid evidence returns only a pending human-review proposal', async () => {
-  const response = await handleInternalPickAdmin(request(), { BETPRO_ADMIN_TOKEN: 'admin-secret' });
+  const response = await handleInternalPickAdmin(request(), { BETPRO_ADMIN_TOKEN: 'test' });
   const result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.ok, true);
@@ -88,7 +88,7 @@ test('valid evidence returns only a pending human-review proposal', async () => 
 test('committee blockers return an auditable 422 response', async () => {
   const blocked = structuredClone(body);
   blocked.candidate.bet365Verified = false;
-  const response = await handleInternalPickAdmin(request('admin-secret', blocked), { BETPRO_ADMIN_TOKEN: 'admin-secret' });
+  const response = await handleInternalPickAdmin(request('test', blocked), { BETPRO_ADMIN_TOKEN: 'test' });
   const result = await response.json();
   assert.equal(response.status, 422);
   assert.equal(result.ok, false);
@@ -98,6 +98,6 @@ test('committee blockers return an auditable 422 response', async () => {
 });
 
 test('GET cannot build proposals', async () => {
-  const response = await handleInternalPickAdmin(request('admin-secret', body, 'GET'), { BETPRO_ADMIN_TOKEN: 'admin-secret' });
+  const response = await handleInternalPickAdmin(request('test', body, 'GET'), { BETPRO_ADMIN_TOKEN: 'test' });
   assert.equal(response.status, 405);
 });
