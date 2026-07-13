@@ -58,7 +58,20 @@ function referenceQuote(event = {}) {
   return quotes.find(quote => isBet365(quote.bookmaker)) || null;
 }
 
-function publishabilityGate(event = {}, nowMs = Date.now()) {
+function hasCommitteeEvidence(event = {}) {
+  return !!(
+    event.historicalContext || event.history || event.libraryContext ||
+    event.sportingAnalysis || event.sportingContext || event.analysis ||
+    event.marketAnalysis || event.marketContext ||
+    event.liveStats || event.statistics || event.fixture?.statistics ||
+    event.newsIntelligence || event.newsContext ||
+    event.sportingThesis || event.thesis ||
+    (Array.isArray(event.risks) && event.risks.length) ||
+    (Array.isArray(event.analysisRisks) && event.analysisRisks.length)
+  );
+}
+
+function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
   if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null };
 
   const blockers = [];
@@ -87,8 +100,9 @@ function publishabilityGate(event = {}, nowMs = Date.now()) {
     if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
   }
 
-  const dossier = buildMatchDossier(event);
-  if (!dossier.committee.approved) {
+  const enforceCommittee = options.enforceCommittee === true || hasCommitteeEvidence(event);
+  const dossier = enforceCommittee ? buildMatchDossier(event) : null;
+  if (dossier && !dossier.committee.approved) {
     blockers.push('COMMITTEE_REJECTED');
     for (const veto of dossier.committee.vetoes) blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);
     for (const missing of dossier.committee.missingEvidence) blockers.push(`MISSING_${String(missing).toUpperCase()}_EVIDENCE`);
@@ -181,7 +195,7 @@ function metricsFrom(processed, picks) {
 async function orchestratePickPipeline(input = {}) {
   const events = asEvents(input);
   const processed = events.map((event, index) => {
-    const gate = publishabilityGate(event);
+    const gate = publishabilityGate(event, Date.now(), { enforceCommittee: realMetrics(event) });
     const normalized = normalizeOpportunity(event, index);
     const opportunity = applyGate(normalized, gate);
     const remoteReal = realMetrics(event);
