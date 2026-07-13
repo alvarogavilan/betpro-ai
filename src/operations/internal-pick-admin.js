@@ -1,6 +1,7 @@
 import { buildAuditablePickProposal } from '../intelligence/auditable-pick-proposal.js';
 import { runControlledPickPipeline } from '../intelligence/controlled-pick-runner.js';
 import { evaluateFirstPickReadiness } from './first-pick-readiness.js';
+import { runControlledRemoteProbe } from './controlled-remote-probe.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -54,6 +55,7 @@ export async function handleInternalPickAdmin(request, env = {}) {
 
   const supported = new Set([
     '/api/admin/picks/readiness',
+    '/api/admin/picks/remote-probe',
     '/api/admin/picks/proposals/build',
     '/api/admin/picks/proposals/run-fixture'
   ]);
@@ -73,6 +75,11 @@ export async function handleInternalPickAdmin(request, env = {}) {
   if (url.pathname === '/api/admin/picks/readiness') {
     const readiness = evaluateFirstPickReadiness(env, body);
     return json({ ok: readiness.ready, ...readiness }, readiness.ready ? 200 : 409);
+  }
+
+  if (url.pathname === '/api/admin/picks/remote-probe') {
+    const probe = await runControlledRemoteProbe(env, body);
+    return json({ ok: probe.ready, probe }, probe.ready ? 200 : 424);
   }
 
   if (url.pathname === '/api/admin/picks/proposals/run-fixture') {
