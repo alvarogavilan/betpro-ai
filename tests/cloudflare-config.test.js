@@ -30,18 +30,18 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler config is the source of truth for safe non-secret feed runtime vars', () => {
+test('wrangler commits only stable non-secret feed defaults', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
 
   assert.deepEqual(vars, {
     BETPRO_FEED_PROVIDER: 'api-football',
-    BETPRO_FEED_PROVIDER_ENABLED: 'false',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
     BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '0',
   });
+  assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, undefined, 'the environment-specific enable flag must be preserved from Cloudflare instead of overwritten on deploy');
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
-  assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote secrets are preserved');
+  assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote variables and secrets are preserved');
 });
 
 test('production deploy command uses the root wrangler config explicitly', () => {
