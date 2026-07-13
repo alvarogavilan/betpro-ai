@@ -6,7 +6,7 @@ function env(overrides = {}) {
   return {
     BETPRO_FEED_PROVIDER: 'api-football',
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
-    BETPRO_API_FOOTBALL_KEY: 'test-key',
+    BETPRO_API_FOOTBALL_KEY: 'EXAMPLE_ONLY_NON_SECRET',
     ...overrides
   };
 }
@@ -78,18 +78,19 @@ test('generic provider requires an endpoint', async () => {
   const result = await runControlledRemoteProbe(env({
     BETPRO_FEED_PROVIDER: 'generic',
     BETPRO_GENERIC_FEED_URL: '',
-    BETPRO_GENERIC_FEED_TOKEN: 'token'
+    BETPRO_GENERIC_FEED_TOKEN: 'EXAMPLE_ONLY_NON_SECRET'
   }), { confirmRemote: true }, { fetcher: async () => response() });
   assert.equal(result.ready, false);
   assert.ok(result.blockers.includes('FEED_PROVIDER_ENDPOINT_MISSING'));
 });
 
 test('secrets are not exposed in the result endpoint', async () => {
+  const exampleCredential = 'EXAMPLE_ONLY_NON_SECRET';
   const result = await runControlledRemoteProbe(env({
     BETPRO_FEED_PROVIDER: 'the-odds-api',
-    BETPRO_THE_ODDS_API_KEY: 'very-secret-value'
+    BETPRO_THE_ODDS_API_KEY: exampleCredential
   }), { confirmRemote: true }, { fetcher: async () => response() });
   assert.equal(result.ready, true);
   assert.equal(result.endpoint, 'https://api.the-odds-api.com/v4/sports/');
-  assert.equal(JSON.stringify(result).includes('very-secret-value'), false);
+  assert.equal(JSON.stringify(result).includes(exampleCredential), false);
 });
