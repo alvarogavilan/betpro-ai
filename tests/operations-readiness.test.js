@@ -98,6 +98,15 @@ test('readiness endpoints are admin protected and suppress publication parameter
   assert.equal(JSON.stringify(run).includes('[REDACTED]'), false);
 });
 
+test('browser readiness bridge is admin protected and always dry-run', async () => {
+  const worker = await loadWorker();
+  const denied = await worker.fetch(new Request('https://betpro.test/live/readiness'), env(), {});
+  assert.equal(denied.status, 403);
+  const run = await body(await worker.fetch(new Request('https://betpro.test/live/readiness?token=test'), env(), {}));
+  assert.equal(run.dryRun, true);
+  assert.deepEqual(run.externalEffects, readiness.EXTERNAL_EFFECTS);
+});
+
 test('readiness environment metadata is safe when process is unavailable in Workers runtime', () => {
   const { runtimeEnvironment } = require('../src/operations/readiness-service');
   const originalProcess = globalThis.process;
