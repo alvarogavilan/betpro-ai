@@ -12,6 +12,7 @@ function text(value) {
 }
 
 function timestamp(value) {
+  if (value === null || value === undefined || value === '') return null;
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
@@ -24,7 +25,8 @@ function hoursUntil(kickoffAt, now = new Date()) {
 
 export function buildAuditablePickProposal(input = {}) {
   const candidate = input.candidate || {};
-  const now = input.now ? new Date(input.now) : new Date();
+  const parsedNow = timestamp(input.now);
+  const now = parsedNow || new Date();
   const observedAt = timestamp(candidate.observedAt);
   const observedAgeSeconds = observedAt ? (now.getTime() - observedAt.getTime()) / 1000 : null;
   const maximumLiveAgeSeconds = Math.max(1, Math.floor(number(input.maximumLiveAgeSeconds, 120)));
