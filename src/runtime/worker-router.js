@@ -2,6 +2,8 @@
 // This module owns only the Cloudflare Worker adapter/routing boundary.
 // Legacy Core and product handlers are injected unchanged from worker.js.
 
+import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
+
 function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
 }
@@ -18,6 +20,12 @@ export function createBetProWorker({
     async fetch(request, env, ctx) {
       const url = new URL(request.url);
       const p = url.pathname;
+
+      // Historical intelligence administration is deliberately isolated from
+      // publishing and betting paths. Every route requires BETPRO_ADMIN_TOKEN.
+      if (p.startsWith('/api/admin/history/')) {
+        return handleHistoricalBackfillAdmin(request, env);
+      }
 
       // Browser-safe administrative readiness bridge. It reuses the existing
       // protected POST endpoint and always forces a dry run with no external effects.
