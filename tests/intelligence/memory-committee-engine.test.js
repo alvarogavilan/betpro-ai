@@ -43,6 +43,13 @@ const query = {
 };
 
 const thesis = 'La presión ofensiva y el xG sostienen una probabilidad elevada de otro gol.';
+const reliableData = {
+  model: 'data-reliability-engine-v1',
+  reliable: true,
+  reliabilityScore: 91,
+  minimumReliabilityScore: 75,
+  blockers: []
+};
 
 function strongInput(overrides = {}) {
   return {
@@ -52,20 +59,35 @@ function strongInput(overrides = {}) {
     dataQualityScore: 90,
     minimumSample: 5,
     minimumWinRate: 60,
+    dataReliability: reliableData,
     ...overrides
   };
 }
 
-test('strong historical evidence reaches human review but never bypasses it', () => {
+test('strong historical and reliability evidence reaches human review but never bypasses it', () => {
   const result = evaluateMemoryCommitteeEvidence(strongInput());
 
   assert.equal(result.vetoed, false);
   assert.equal(result.readyForHumanReview, true);
   assert.equal(result.humanReviewRequired, true);
+  assert.equal(result.votes.dataReliabilityOfficer, 'APPROVE');
   assert.equal(result.votes.historicalAnalyst, 'APPROVE');
   assert.equal(result.sportsThesis, thesis);
   assert.equal(result.safety.telegram, false);
   assert.equal(result.safety.betting, false);
+});
+
+test('missing or failed reliability evidence triggers a committee veto', () => {
+  const missing = evaluateMemoryCommitteeEvidence(strongInput({ dataReliability: null }));
+  assert.ok(missing.blockers.includes('DATA_RELIABILITY_REQUIRED'));
+  assert.ok(missing.blockers.includes('DATA_RELIABILITY_VETO'));
+  assert.equal(missing.votes.dataReliabilityOfficer, 'VETO');
+
+  const failed = evaluateMemoryCommitteeEvidence(strongInput({
+    dataReliability: { ...reliableData, reliable: false, blockers: ['PROVIDER_DISAGREEMENT'] }
+  }));
+  assert.ok(failed.blockers.includes('PROVIDER_DISAGREEMENT'));
+  assert.ok(failed.blockers.includes('DATA_RELIABILITY_VETO'));
 });
 
 test('missing Bet365 evidence triggers a real veto', () => {
