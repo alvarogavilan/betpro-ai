@@ -1,8 +1,9 @@
 import { findSimilarFootballMemories } from './football-memory-engine.js';
 
-const MODEL = 'memory-committee-engine-v1';
+const MODEL = 'memory-committee-engine-v2';
 
 function number(value, fallback = 0) {
+  if (value === null || value === undefined || String(value).trim() === '') return fallback;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
@@ -28,6 +29,10 @@ function deduplicateMemories(memories = []) {
   return unique;
 }
 
+function uniqueBlockers(values = []) {
+  return [...new Set(values.filter((value) => typeof value === 'string' && value.trim()))];
+}
+
 export function evaluateMemoryCommitteeEvidence(input = {}) {
   const query = input.query || {};
   const memories = deduplicateMemories(input.memories);
@@ -36,6 +41,9 @@ export function evaluateMemoryCommitteeEvidence(input = {}) {
   const minimumWinRate = clamp(input.minimumWinRate ?? 55);
   const minimumDataQuality = clamp(input.minimumDataQuality ?? 60);
   const sportsThesis = normalizedText(input.sportsThesis);
+  const dataReliability = input.dataReliability && typeof input.dataReliability === 'object'
+    ? input.dataReliability
+    : null;
 
   const search = findSimilarFootballMemories(query, memories, {
     minimumScore: minimumSimilarity,
@@ -43,13 +51,19 @@ export function evaluateMemoryCommitteeEvidence(input = {}) {
     limit: input.limit ?? 20
   });
 
-  const blockers = [
+  const reliabilityBlockers = dataReliability
+    ? (Array.isArray(dataReliability.blockers) ? dataReliability.blockers : [])
+    : ['DATA_RELIABILITY_REQUIRED'];
+
+  const blockers = uniqueBlockers([
     ...(query.bet365Verified === true ? [] : ['BET365_MARKET_REQUIRED']),
     ...(sportsThesis.length >= 20 ? [] : ['SPORTS_THESIS_REQUIRED']),
     ...(number(input.dataQualityScore, 0) >= minimumDataQuality ? [] : ['DATA_QUALITY_TOO_LOW']),
     ...(search.insufficientSample ? ['HISTORICAL_SAMPLE_INSUFFICIENT'] : []),
-    ...(search.winRate !== null && search.winRate >= minimumWinRate ? [] : ['HISTORICAL_EDGE_NOT_CONFIRMED'])
-  ];
+    ...(search.winRate !== null && search.winRate >= minimumWinRate ? [] : ['HISTORICAL_EDGE_NOT_CONFIRMED']),
+    ...reliabilityBlockers,
+    ...(dataReliability?.reliable === true ? [] : ['DATA_RELIABILITY_VETO'])
+  ]);
 
   const historicalConfidence = search.sampleSize > 0 && search.winRate !== null
     ? Math.round(clamp(search.winRate) * 0.6 + clamp(search.matches[0]?.similarity?.score ?? 0) * 0.4)
@@ -63,6 +77,15 @@ export function evaluateMemoryCommitteeEvidence(input = {}) {
     sportsThesis,
     historicalEvidence: search,
     historicalConfidence,
+    dataReliability: dataReliability
+      ? {
+          model: dataReliability.model || null,
+          reliable: dataReliability.reliable === true,
+          reliabilityScore: number(dataReliability.reliabilityScore, 0),
+          minimumReliabilityScore: number(dataReliability.minimumReliabilityScore, 0),
+          blockers: Array.isArray(dataReliability.blockers) ? [...dataReliability.blockers] : []
+        }
+      : null,
     thresholds: {
       minimumSample,
       minimumSimilarity,
@@ -71,6 +94,7 @@ export function evaluateMemoryCommitteeEvidence(input = {}) {
       minimumSportsThesisLength: 20
     },
     votes: {
+      dataReliabilityOfficer: dataReliability?.reliable === true ? 'APPROVE' : 'VETO',
       historicalAnalyst: vetoed ? 'REJECT' : 'APPROVE',
       devilAdvocate: vetoed ? 'VETO' : 'NO_VETO'
     },

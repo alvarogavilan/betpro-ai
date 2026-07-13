@@ -1,8 +1,10 @@
 import { evaluateMemoryCommitteeEvidence } from './memory-committee-engine.js';
+import { evaluateDataReliability } from './data-reliability-engine.js';
 
-const MODEL = 'auditable-pick-proposal-v1';
+const MODEL = 'auditable-pick-proposal-v2';
 
 function number(value, fallback = 0) {
+  if (value === null || value === undefined || String(value).trim() === '') return fallback;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
@@ -23,6 +25,10 @@ function hoursUntil(kickoffAt, now = new Date()) {
   return (kickoff.getTime() - now.getTime()) / 3600000;
 }
 
+function uniqueBlockers(values = []) {
+  return [...new Set(values.filter((value) => typeof value === 'string' && value.trim()))];
+}
+
 export function buildAuditablePickProposal(input = {}) {
   const candidate = input.candidate || {};
   const parsedNow = timestamp(input.now);
@@ -30,6 +36,16 @@ export function buildAuditablePickProposal(input = {}) {
   const observedAt = timestamp(candidate.observedAt);
   const observedAgeSeconds = observedAt ? (now.getTime() - observedAt.getTime()) / 1000 : null;
   const maximumLiveAgeSeconds = Math.max(1, Math.floor(number(input.maximumLiveAgeSeconds, 120)));
+
+  const dataReliability = evaluateDataReliability({
+    snapshot: candidate,
+    now: now.toISOString(),
+    maximumLiveAgeSeconds,
+    minimumReliabilityScore: input.minimumReliabilityScore,
+    providerAgreementScore: input.providerAgreementScore,
+    historicalQualityScore: input.historicalQualityScore,
+    dataQualityScore: input.dataQualityScore
+  });
 
   const committee = evaluateMemoryCommitteeEvidence({
     query: candidate,
@@ -40,12 +56,14 @@ export function buildAuditablePickProposal(input = {}) {
     minimumSimilarity: input.minimumSimilarity,
     minimumWinRate: input.minimumWinRate,
     minimumDataQuality: input.minimumDataQuality,
-    limit: input.limit
+    limit: input.limit,
+    dataReliability
   });
 
   const untilKickoff = candidate.liveMode === true ? null : hoursUntil(candidate.kickoffAt, now);
   const liveMinute = number(candidate.minute, -1);
-  const blockers = [
+  const blockers = uniqueBlockers([
+    ...dataReliability.blockers,
     ...committee.blockers,
     ...(text(candidate.fixtureId) ? [] : ['FIXTURE_ID_REQUIRED']),
     ...(text(candidate.market) ? [] : ['MARKET_REQUIRED']),
@@ -64,9 +82,9 @@ export function buildAuditablePickProposal(input = {}) {
             ? []
             : ['PREMATCH_WINDOW_EXCEEDED']
         ))
-  ];
+  ]);
 
-  const readyForHumanReview = blockers.length === 0;
+  const readyForHumanReview = dataReliability.reliable === true && committee.vetoed === false && blockers.length === 0;
   const proposalId = readyForHumanReview
     ? `${candidate.fixtureId}:${candidate.market}:${candidate.selection}:${candidate.liveMode === true ? 'live' : 'prematch'}:${observedAt.toISOString()}`
     : null;
@@ -86,6 +104,7 @@ export function buildAuditablePickProposal(input = {}) {
     selection: candidate.selection || null,
     odds: number(candidate.odds, null),
     sportsThesis: text(input.sportsThesis) || null,
+    dataReliability,
     committee,
     blockers,
     readyForHumanReview,
