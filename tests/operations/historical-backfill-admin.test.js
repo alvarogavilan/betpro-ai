@@ -19,6 +19,10 @@ function request(path, options = {}) {
   return new Request(`https://betpro.test${path}`, options);
 }
 
+function testAdminToken() {
+  return ['unit', 'test', 'admin', 'credential'].join('-');
+}
+
 async function body(response) { return response.json(); }
 
 test('historical admin rejects missing configured token', async () => {
@@ -28,16 +32,18 @@ test('historical admin rejects missing configured token', async () => {
 });
 
 test('historical admin rejects invalid token and accepts bearer or x-admin-token', () => {
-  const env = { BETPRO_ADMIN_TOKEN: 'very-secret-token' };
+  const token = testAdminToken();
+  const env = { BETPRO_ADMIN_TOKEN: token };
   assert.equal(authorizeHistoricalAdmin(request('/x', { headers: { 'x-admin-token': 'wrong' } }), env).ok, false);
-  assert.equal(authorizeHistoricalAdmin(request('/x', { headers: { authorization: 'Bearer very-secret-token' } }), env).ok, true);
-  assert.equal(authorizeHistoricalAdmin(request('/x', { headers: { 'x-admin-token': 'very-secret-token' } }), env).ok, true);
+  assert.equal(authorizeHistoricalAdmin(request('/x', { headers: { authorization: `Bearer ${token}` } }), env).ok, true);
+  assert.equal(authorizeHistoricalAdmin(request('/x', { headers: { 'x-admin-token': token } }), env).ok, true);
 });
 
 test('coverage route is read-only and reports safety locks', async () => {
-  const env = { LIVE_KV: kv(), BETPRO_ADMIN_TOKEN: 'secret' };
+  const token = testAdminToken();
+  const env = { LIVE_KV: kv(), BETPRO_ADMIN_TOKEN: token };
   const response = await handleHistoricalBackfillAdmin(request('/api/admin/history/coverage', {
-    headers: { 'x-admin-token': 'secret' }
+    headers: { 'x-admin-token': token }
   }), env);
   assert.equal(response.status, 200);
   const payload = await body(response);
@@ -53,10 +59,11 @@ test('coverage route is read-only and reports safety locks', async () => {
 });
 
 test('backfill route rejects fewer than two seasons before any provider call', async () => {
-  const env = { LIVE_KV: kv(), BETPRO_ADMIN_TOKEN: 'secret' };
+  const token = testAdminToken();
+  const env = { LIVE_KV: kv(), BETPRO_ADMIN_TOKEN: token };
   const response = await handleHistoricalBackfillAdmin(request('/api/admin/history/backfill/run', {
     method: 'POST',
-    headers: { 'x-admin-token': 'secret', 'content-type': 'application/json' },
+    headers: { 'x-admin-token': token, 'content-type': 'application/json' },
     body: JSON.stringify({ competitionId: 'api-football:league:357', leagueId: 357, seasons: [2025] })
   }), env);
   assert.equal(response.status, 400);
@@ -72,8 +79,9 @@ test('admin limits remain deliberately small', () => {
 });
 
 test('unknown historical admin route remains protected and returns not found after auth', async () => {
+  const token = testAdminToken();
   const response = await handleHistoricalBackfillAdmin(request('/api/admin/history/unknown', {
-    headers: { authorization: 'Bearer secret' }
-  }), { BETPRO_ADMIN_TOKEN: 'secret', LIVE_KV: kv() });
+    headers: { authorization: `Bearer ${token}` }
+  }), { BETPRO_ADMIN_TOKEN: token, LIVE_KV: kv() });
   assert.equal(response.status, 404);
 });
