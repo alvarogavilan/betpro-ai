@@ -17,7 +17,6 @@ test('wrangler config declares the persistent LIVE_KV binding required by readin
   assert.ok(liveKv, 'wrangler.toml must bind LIVE_KV so Cloudflare can provide persistent readiness audit storage');
 });
 
-
 function parseVars(config) {
   const lines = config.split('\n');
   const start = lines.findIndex((line) => line.trim() === '[vars]');
@@ -31,17 +30,17 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler config is the source of truth for non-secret feed runtime vars', () => {
+test('wrangler config is the source of truth for safe non-secret feed runtime vars', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
 
   assert.deepEqual(vars, {
     BETPRO_FEED_PROVIDER: 'api-football',
-    BETPRO_FEED_PROVIDER_ENABLED: 'true',
-    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2026-07-13',
+    BETPRO_FEED_PROVIDER_ENABLED: 'false',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
     BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '0',
   });
+  assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote secrets are preserved');
 });
 
