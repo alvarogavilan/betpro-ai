@@ -45,8 +45,8 @@ jobs:
           if npm test > /tmp/betpro-tests.log 2>&1; then
             cat /tmp/betpro-tests.log
           else
-            echo "Tests failed. Showing the final diagnostic lines:"
-            tail -n 200 /tmp/betpro-tests.log
+            echo "Tests failed. Showing concise diagnostics:"
+            grep -n -E 'not ok|AssertionError|ERR_ASSERTION|error:|failureType:|location:|expected:|actual:|operator:' /tmp/betpro-tests.log || true
             exit 1
           fi
 
