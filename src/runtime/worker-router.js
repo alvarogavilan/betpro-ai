@@ -4,6 +4,7 @@
 
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
+import { readinessConsoleResponse } from './readiness-console.js';
 
 function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
@@ -69,6 +70,18 @@ export function createBetProWorker({
       // explicit true/"true"/1 in the body or x-confirm-remote header is accepted.
       if (p === '/api/operations/readiness/run') {
         return newWorker.fetch(await normalizeReadinessRequest(request), env, ctx);
+      }
+
+      // Same-origin iPhone console. It keeps the token out of URLs and invokes
+      // only the protected readiness dry-run endpoint.
+      if (p === '/live/readiness-console') {
+        if (request.method !== 'GET') {
+          return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
+            status:405,
+            headers:{ 'content-type':'application/json; charset=utf-8' }
+          });
+        }
+        return readinessConsoleResponse();
       }
 
       // Browser-safe administrative readiness bridge. It reuses the existing
