@@ -40,7 +40,15 @@ jobs:
           fi
 
       - name: Run tests
-        run: npm test
+        shell: bash
+        run: |
+          if npm test > /tmp/betpro-tests.log 2>&1; then
+            cat /tmp/betpro-tests.log
+          else
+            echo "Tests failed. Showing the final diagnostic lines:"
+            tail -n 200 /tmp/betpro-tests.log
+            exit 1
+          fi
 
       - name: Check worker syntax
         run: node --check worker.js
