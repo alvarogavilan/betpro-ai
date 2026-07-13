@@ -50,10 +50,12 @@ test('remote without credentials is blocked and secret values are omitted', asyn
   assert.equal(JSON.stringify(report).includes('[REDACTED]'), false);
 });
 
-test('primary provider healthy supports full remote run', async () => {
+test('primary provider healthy blocks remote run without three complete bookmakers', async () => {
   const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' }), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed()) });
-  assert.equal(report.ready, true);
+  assert.equal(report.ready, false);
   assert.equal(report.provider.selected, 'generic');
+  assert.ok(report.blockers.includes('ALL_PICKS_BLOCKED'));
+  assert.ok(report.metrics.blockedInsufficientBookmakers > 0 || report.metrics.blockedIncompleteMarket > 0);
 });
 
 test('fallback to secondary provider is observed', async () => {

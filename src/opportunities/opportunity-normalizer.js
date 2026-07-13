@@ -81,6 +81,11 @@ function normalizeOpportunity(input, index = 0) {
     blockedReasons: [...new Set(blockedReasons)],
     reasonCodes: [...new Set(reasonCodes)],
     metricsSource: source.metricsSource || null,
+    availableOdds: Array.isArray(source.availableOdds) ? source.availableOdds : [],
+    consensusTrace: source.consensusTrace || null,
+    bookmaker: source.bookmaker || source.provider || null,
+    modelProbabilityPct: source.modelProbabilityPct ?? null,
+    fairOdd: source.fairOdd ?? null,
     createdAt: text(firstValue(source, ['createdAt', 'created_at', 'timestamp'], null), null)
   };
   base.priority = normalizePriority(base);

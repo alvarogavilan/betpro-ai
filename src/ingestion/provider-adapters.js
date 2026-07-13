@@ -9,6 +9,7 @@ const PROVIDERS = Object.freeze({
 function nowIso() { return new Date().toISOString(); }
 function envFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function clean(value) { return String(value || '').trim(); }
+function comparable(value) { return clean(value).toLocaleLowerCase(); }
 function configuredProvider(env = {}) { return clean(env.BETPRO_FEED_PROVIDER || env.BETPRO_ODDS_PROVIDER || PROVIDERS.generic).toLowerCase(); }
 function redact(value) { return value ? '[REDACTED]' : null; }
 function requireSecret(env, key) { const value = clean(env[key]); if (!value) throw new Error(`provider_missing_env_${key}`); return value; }
@@ -30,16 +31,46 @@ async function fetchJson(url, { headers = {}, timeout = DEFAULT_TIMEOUT_MS, fetc
 }
 function marketName(key = '') {
   const k = clean(key).toLowerCase();
-  if (['h2h', 'match_winner', 'match winner', 'winner'].includes(k)) return 'match_winner';
+  if (['h2h', 'match_winner', 'match winner', 'winner', '1x2'].includes(k)) return 'match_winner';
   if (['totals', 'over_under', 'over/under', 'goals over/under', 'total_goals_over_2_5'].includes(k)) return 'total_goals_over_2_5';
-  if (['btts', 'both_teams_to_score'].includes(k)) return 'both_teams_to_score';
+  if (['btts', 'both_teams_to_score', 'both teams score'].includes(k)) return 'both_teams_to_score';
   return k;
 }
-function normalizeSelection(market, outcome = {}) {
+function totalLine(outcome = {}) {
+  const point = Number(outcome.point ?? outcome.handicap ?? outcome.line);
+  if (Number.isFinite(point)) return point;
   const name = clean(outcome.name || outcome.value || outcome.selection);
-  if (market === 'total_goals_over_2_5') return /^over/i.test(name) ? 'Over 2.5' : name;
-  if (market === 'both_teams_to_score') return /^yes|^sí|^si/i.test(name) ? 'Yes' : name;
-  return name;
+  const match = name.match(/(?:over|under)\s*([0-9]+(?:\.[0-9]+)?)/i);
+  return match ? Number(match[1]) : null;
+}
+function normalizeSelection(market, outcome = {}, context = {}) {
+  const name = clean(outcome.name || outcome.value || outcome.selection);
+  const normalized = comparable(name);
+  if (market === 'match_winner') {
+    if (context.homeTeam && normalized === comparable(context.homeTeam)) return 'home';
+    if (context.awayTeam && normalized === comparable(context.awayTeam)) return 'away';
+    if (['home', '1', 'local'].includes(normalized)) return 'home';
+    if (['away', '2', 'visitor', 'visitante'].includes(normalized)) return 'away';
+    if (['draw', 'x', 'tie', 'empate'].includes(normalized)) return 'draw';
+    return null;
+  }
+  if (market === 'total_goals_over_2_5') {
+    if (totalLine(outcome) !== 2.5) return null;
+    if (/^over\b/i.test(name)) return 'over';
+    if (/^under\b/i.test(name)) return 'under';
+    return null;
+  }
+  if (market === 'both_teams_to_score') {
+    if (['yes', 'sí', 'si', 'true'].includes(normalized)) return 'yes';
+    if (['no', 'false'].includes(normalized)) return 'no';
+    return null;
+  }
+  return null;
+}
+function canonicalQuote(market, outcome, context, fields) {
+  const selection = normalizeSelection(market, outcome, context);
+  if (!selection) return null;
+  return { market, selection, ...fields };
 }
 function fromGeneric(data, meta = {}) {
   if (!data || !Array.isArray(data.events)) throw new Error('provider_invalid_response');
@@ -48,16 +79,19 @@ function fromGeneric(data, meta = {}) {
 function fromTheOddsApi(data, meta = {}) {
   if (!Array.isArray(data)) throw new Error('provider_invalid_response');
   const fetchedAt = nowIso();
-  const events = data.map((event) => ({
-    id: clean(event.id), sport: clean(event.sport_key || event.sport_title || 'football').toLowerCase(), competition: clean(event.sport_title || event.league || event.sport_key),
-    startsAt: event.commence_time, homeTeam: clean(event.home_team), awayTeam: clean(event.away_team), status: 'scheduled',
-    odds: (Array.isArray(event.bookmakers) ? event.bookmakers : []).flatMap(book => (Array.isArray(book.markets) ? book.markets : []).flatMap(market => {
-      const normalizedMarket = marketName(market.key);
-      return (Array.isArray(market.outcomes) ? market.outcomes : []).map(outcome => ({
-        market: normalizedMarket, selection: normalizeSelection(normalizedMarket, outcome), decimalOdd: Number(outcome.price), bookmaker: clean(book.title || book.key || meta.provider), timestamp: book.last_update || market.last_update || fetchedAt
-      }));
-    }))
-  }));
+  const events = data.map((event) => {
+    const context = { homeTeam: clean(event.home_team), awayTeam: clean(event.away_team) };
+    return {
+      id: clean(event.id), sport: clean(event.sport_key || event.sport_title || 'football').toLowerCase(), competition: clean(event.sport_title || event.league || event.sport_key),
+      startsAt: event.commence_time, homeTeam: context.homeTeam, awayTeam: context.awayTeam, status: 'scheduled',
+      odds: (Array.isArray(event.bookmakers) ? event.bookmakers : []).flatMap(book => (Array.isArray(book.markets) ? book.markets : []).flatMap(market => {
+        const normalizedMarket = marketName(market.key);
+        return (Array.isArray(market.outcomes) ? market.outcomes : []).map(outcome => canonicalQuote(normalizedMarket, outcome, context, {
+          decimalOdd: Number(outcome.price), bookmaker: clean(book.title || book.key || meta.provider), timestamp: book.last_update || market.last_update || fetchedAt
+        })).filter(Boolean);
+      }))
+    };
+  });
   return { source: PROVIDERS.theOddsApi, fetchedAt, events };
 }
 function apiFootballFixtureId(row = {}) { return clean(row.fixture?.id || row.id); }
@@ -79,7 +113,6 @@ async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
   if (!rows) throw new Error('provider_invalid_response');
   const missingIds = [...new Set(rows.filter(row => !hasApiFootballTeams(row)).map(apiFootballFixtureId).filter(Boolean))];
   if (!missingIds.length) return data;
-
   const lookup = new Map();
   for (const ids of chunk(missingIds, API_FOOTBALL_FIXTURE_BATCH_SIZE)) {
     const fixtureData = await fetchJson(apiFootballFixturesUrl(cfg.url, ids), { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
@@ -89,7 +122,6 @@ async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
       if (id) lookup.set(id, fixtureRow);
     }
   }
-
   return {
     ...data,
     response: rows.map(row => {
@@ -106,17 +138,23 @@ async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
   };
 }
 function apiFootballPreMatchOdds(row, meta, fetchedAt) {
+  const context = { homeTeam: clean(row.teams?.home?.name), awayTeam: clean(row.teams?.away?.name) };
   return (Array.isArray(row.bookmakers) ? row.bookmakers : []).flatMap(book => (Array.isArray(book.bets) ? book.bets : []).flatMap(bet => {
     const normalizedMarket = marketName(bet.name || bet.label);
-    return (Array.isArray(bet.values) ? bet.values : []).map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt }));
+    return (Array.isArray(bet.values) ? bet.values : []).map(value => canonicalQuote(normalizedMarket, value, context, {
+      decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt
+    })).filter(Boolean);
   }));
 }
 function apiFootballLiveOdds(row, meta, fetchedAt) {
+  const context = { homeTeam: clean(row.teams?.home?.name), awayTeam: clean(row.teams?.away?.name) };
   return (Array.isArray(row.odds) ? row.odds : []).flatMap(bet => {
     const normalizedMarket = marketName(bet.name || bet.label);
     return (Array.isArray(bet.values) ? bet.values : [])
       .filter(value => value?.suspended !== true && value?.odd !== undefined && value?.odd !== null)
-      .map(value => ({ market: normalizedMarket, selection: normalizeSelection(normalizedMarket, value), decimalOdd: Number(value.odd), bookmaker: clean(meta.bookmaker || 'API-Football live odds'), timestamp: row.update || fetchedAt }));
+      .map(value => canonicalQuote(normalizedMarket, value, context, {
+        decimalOdd: Number(value.odd), bookmaker: clean(meta.bookmaker || 'API-Football live odds'), timestamp: row.update || fetchedAt
+      })).filter(Boolean);
   });
 }
 function fromApiFootball(data, meta = {}) {
@@ -163,4 +201,4 @@ function providerStatus(env = {}) {
   try { cfg = providerConfig(env); } catch (e) { error = String(e?.message || e); }
   return { enabled: envFlag(env.BETPRO_FEED_PROVIDER_ENABLED), provider: configuredProvider(env), configured: !!cfg, error, timeoutMs: timeoutMs(env), secrets: cfg?.secretEnv?.map(key => ({ key, value: redact(env[key]) })) || [] };
 }
-module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, enrichApiFootballRows, apiFootballFixturesUrl, marketName };
+module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, enrichApiFootballRows, apiFootballFixturesUrl, marketName, normalizeSelection };

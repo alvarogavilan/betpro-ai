@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fetchProviderFeed, providerConfig, providerStatus, fromTheOddsApi, fromApiFootball } = require('../../src/ingestion/provider-adapters');
+const { fetchProviderFeed, providerConfig, providerStatus, fromTheOddsApi, fromApiFootball, normalizeSelection } = require('../../src/ingestion/provider-adapters');
 
 test('generic provider uses env URL and bearer token without requiring code changes', async () => {
   const env = { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://provider.test/feed', BETPRO_FEED_PROVIDER_TOKEN: 'fake' };
@@ -24,28 +24,42 @@ test('the-odds-api config requires API key from environment', () => {
   assert.throws(() => providerConfig({ BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER: 'the-odds-api' }), /provider_missing_env_BETPRO_THE_ODDS_API_KEY/);
 });
 
-test('the-odds-api adapter maps bookmakers and markets into canonical raw feed', () => {
-  const raw = fromTheOddsApi([{ id: 'evt1', sport_key: 'soccer_epl', sport_title: 'Premier League', commence_time: '2099-08-12T18:00:00.000Z', home_team: 'Arsenal', away_team: 'Chelsea', bookmakers: [{ key: 'b1', title: 'Book One', last_update: '2026-07-12T00:00:00.000Z', markets: [{ key: 'h2h', outcomes: [{ name: 'Arsenal', price: 1.9 }] }] }] }]);
-  assert.equal(raw.source, 'the-odds-api');
-  assert.equal(raw.events[0].odds[0].market, 'match_winner');
-  assert.equal(raw.events[0].odds[0].decimalOdd, 1.9);
+test('the-odds-api canonicalizes h2h team names and draw', () => {
+  const raw = fromTheOddsApi([{ id: 'evt1', sport_key: 'soccer_epl', sport_title: 'Premier League', commence_time: '2099-08-12T18:00:00.000Z', home_team: 'Arsenal', away_team: 'Chelsea', bookmakers: [{ key: 'b1', title: 'Book One', last_update: '2099-08-12T12:00:00.000Z', markets: [{ key: 'h2h', outcomes: [{ name: 'Arsenal', price: 1.9 }, { name: 'Draw', price: 3.4 }, { name: 'Chelsea', price: 4.1 }] }] }] }]);
+  assert.deepEqual(raw.events[0].odds.map(odd => odd.selection), ['home', 'draw', 'away']);
+  assert.equal(raw.events[0].odds[0].bookmaker, 'Book One');
 });
 
-test('api-football adapter maps nested bookmaker odds into canonical raw feed', () => {
-  const raw = fromApiFootball({ response: [{ fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } }, bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }] }] }] }] });
-  assert.equal(raw.source, 'api-football');
-  assert.equal(raw.events[0].homeTeam, 'Real Madrid');
-  assert.equal(raw.events[0].odds[0].market, 'match_winner');
+test('the-odds-api canonicalizes only totals line 2.5', () => {
+  const raw = fromTheOddsApi([{ id: 'evt1', sport_key: 'soccer_epl', commence_time: '2099-08-12T18:00:00.000Z', home_team: 'Arsenal', away_team: 'Chelsea', bookmakers: [{ title: 'Book One', markets: [{ key: 'totals', outcomes: [{ name: 'Over', point: 2.5, price: 1.95 }, { name: 'Under', point: 2.5, price: 1.85 }, { name: 'Over', point: 3.5, price: 2.7 }] }] }] }]);
+  assert.deepEqual(raw.events[0].odds.map(odd => odd.selection), ['over', 'under']);
 });
 
+test('api-football canonicalizes 1X2, totals and BTTS selections', () => {
+  const raw = fromApiFootball({ response: [{ fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } }, bookmakers: [{ name: 'Book Two', bets: [
+    { name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }, { value: 'Draw', odd: '3.6' }, { value: 'Valencia', odd: '4.5' }] },
+    { name: 'Over/Under', values: [{ value: 'Over 2.5', odd: '1.9' }, { value: 'Under 2.5', odd: '1.9' }, { value: 'Over 3.5', odd: '2.6' }] },
+    { name: 'Both Teams Score', values: [{ value: 'Sí', odd: '1.7' }, { value: 'No', odd: '2.1' }] }
+  ] }] }] });
+  assert.deepEqual(raw.events[0].odds.map(odd => `${odd.market}:${odd.selection}`), [
+    'match_winner:home', 'match_winner:draw', 'match_winner:away',
+    'total_goals_over_2_5:over', 'total_goals_over_2_5:under',
+    'both_teams_to_score:yes', 'both_teams_to_score:no'
+  ]);
+});
+
+test('unknown or unsafe outcomes are omitted instead of invented', () => {
+  assert.equal(normalizeSelection('match_winner', { name: 'Special Boost' }, { homeTeam: 'Home', awayTeam: 'Away' }), null);
+  assert.equal(normalizeSelection('total_goals_over_2_5', { name: 'Over 3.5' }), null);
+});
 
 test('api-football adapter maps live odds endpoint response without bookmaker filters', () => {
-  const raw = fromApiFootball({ response: [{ fixture: { id: 20 }, league: { name: 'Live Cup' }, update: '2026-07-12T18:30:00.000Z', odds: [{ name: 'Over/Under', values: [{ value: 'Over', handicap: '2.5', odd: '1.95', suspended: false }, { value: 'Under', handicap: '2.5', odd: '1.85', suspended: true }] }] }] });
+  const raw = fromApiFootball({ response: [{ fixture: { id: 20 }, league: { name: 'Live Cup' }, update: '2099-08-12T18:30:00.000Z', odds: [{ name: 'Over/Under', values: [{ value: 'Over', handicap: '2.5', odd: '1.95', suspended: false }, { value: 'Under', handicap: '2.5', odd: '1.85', suspended: true }] }] }] });
   assert.equal(raw.source, 'api-football');
   assert.equal(raw.events[0].status, 'in_progress');
   assert.equal(raw.events[0].odds.length, 1);
   assert.equal(raw.events[0].odds[0].market, 'total_goals_over_2_5');
-  assert.equal(raw.events[0].odds[0].selection, 'Over 2.5');
+  assert.equal(raw.events[0].odds[0].selection, 'over');
   assert.equal(raw.events[0].odds[0].bookmaker, 'API-Football live odds');
 });
 
@@ -71,6 +85,7 @@ test('api-football fetch enriches odds rows with batched fixture metadata', asyn
   assert.equal(feed.events[0].homeTeam, 'Real Madrid');
   assert.equal(feed.events[0].awayTeam, 'Valencia');
   assert.equal(feed.events[0].startsAt, '2099-08-12T18:00:00.000Z');
+  assert.equal(feed.events[0].odds[0].selection, 'home');
 });
 
 test('api-football adapter drops rows still missing required fixture metadata', () => {
