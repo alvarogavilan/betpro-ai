@@ -50,6 +50,8 @@ test('accepts object with events and exposes metrics', async () => {
     blockedOpportunities: 1,
     discardedOpportunities: 1,
     picksReadyForReview: 2,
+    committeeApproved: 0,
+    committeeRejected: 0,
     averageScore: 83.5,
     averageExpectedValuePct: 8,
     bestPickId: 'evt-best'

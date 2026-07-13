@@ -1,0 +1,69 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { buildMatchDossier, buildCommitteeDecision } = require('../../src/intelligence/match-dossier');
+const { publishabilityGate } = require('../../src/orchestration/pick-pipeline-orchestrator');
+
+function baseEvent(overrides = {}) {
+  const now = Date.now();
+  return {
+    eventId: 'evt-committee-1',
+    sport: 'football',
+    competition: 'La Liga',
+    homeTeam: 'Real Betis',
+    awayTeam: 'Villarreal',
+    kickoff: new Date(now + 4 * 60 * 60 * 1000).toISOString(),
+    status: 'PRE_MATCH',
+    market: 'total_goals_over_2_5',
+    selection: 'over',
+    metricsSource: { mode: 'market_consensus_v1' },
+    availableOdds: [{ bookmaker: 'Bet365', decimalOdd: 1.92, quoteTimestamp: new Date(now - 30_000).toISOString() }],
+    historicalContext: { homeLast10: 7, awayLast10: 6, sampleSize: 20 },
+    sportingAnalysis: { homeXg: 1.78, awayXg: 1.41, stylesCompatible: true },
+    marketAnalysis: { referenceBookmaker: 'Bet365', marketMedian: 1.88, movement: 'stable' },
+    sportingThesis: 'Ambos equipos generan volumen ofensivo sostenido y el contexto táctico favorece un partido abierto.',
+    risks: ['Una alineación conservadora podría reducir el ritmo inicial.'],
+    ...overrides
+  };
+}
+
+test('committee vetoes a remote pick without persistent historical evidence', () => {
+  const decision = buildCommitteeDecision(baseEvent({ historicalContext: null }));
+  assert.equal(decision.approved, false);
+  assert.ok(decision.vetoes.includes('historical'));
+  assert.ok(decision.missingEvidence.includes('historical'));
+});
+
+test('committee vetoes a candidate that does not document material risks', () => {
+  const decision = buildCommitteeDecision(baseEvent({ risks: [] }));
+  assert.equal(decision.approved, false);
+  assert.ok(decision.vetoes.includes('devils_advocate'));
+});
+
+test('same-day prematch candidate passes only with full evidence and Bet365 quote', () => {
+  const event = baseEvent();
+  const gate = publishabilityGate(event);
+  assert.equal(gate.allowed, true);
+  assert.equal(gate.dossier.committee.approved, true);
+  assert.equal(gate.dossier.mode, 'PRE_MATCH');
+});
+
+test('live candidate requires current live evidence in addition to all other departments', () => {
+  const rejected = publishabilityGate(baseEvent({ status: 'IN_PROGRESS', liveStats: null }));
+  assert.equal(rejected.allowed, false);
+  assert.ok(rejected.blockers.includes('COMMITTEE_VETO_LIVE'));
+
+  const approved = publishabilityGate(baseEvent({
+    status: 'IN_PROGRESS',
+    liveStats: { minute: 64, shots: [15, 5], shotsOnTarget: [7, 2], corners: [8, 1], momentum: 'home' }
+  }));
+  assert.equal(approved.allowed, true);
+  assert.equal(approved.dossier.committee.mode, 'LIVE');
+});
+
+test('match dossier preserves auditable departmental evidence', () => {
+  const dossier = buildMatchDossier(baseEvent());
+  assert.equal(dossier.model, 'match-dossier-v1');
+  assert.equal(dossier.committee.model, 'betpro-committee-v1');
+  assert.equal(dossier.committee.votes.length, 5);
+  assert.equal(dossier.evidence.historical.sampleSize, 20);
+});
