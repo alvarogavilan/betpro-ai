@@ -25,9 +25,7 @@ async function readJson(store, key, fallback) {
 }
 async function writeJson(store, key, value) { await store.put(key, JSON.stringify(value)); }
 
-export function isBet365(value) {
-  return BET365_NAMES.has(text(value).toLowerCase());
-}
+export function isBet365(value) { return BET365_NAMES.has(text(value).toLowerCase()); }
 
 export function normalizeCompetitionCoverage(input = {}) {
   const provider = text(input.provider || 'api-football');
@@ -60,6 +58,7 @@ export function normalizeCompetitionCoverage(input = {}) {
     name: name || null,
     country: country || null,
     type: text(input.type || input.league?.type) || null,
+    majorLeague: bool(input.majorLeague),
     seasons,
     coverage: {
       players: playerCoverage,
@@ -92,6 +91,7 @@ export function mergeCompetitionCoverage(existing = {}, incoming = {}) {
     ...incoming,
     name: incoming.name || existing.name,
     country: incoming.country || existing.country,
+    majorLeague: bool(existing.majorLeague) || bool(incoming.majorLeague),
     seasons: unique([...list(existing.seasons), ...list(incoming.seasons)]).sort(),
     coverage: Object.fromEntries(unique([...Object.keys(object(existing.coverage)), ...Object.keys(object(incoming.coverage))])
       .map(key => [key, key === 'dataCoverageScore'
@@ -141,10 +141,25 @@ export function targetSeasons(competition = {}, minimum = DEFAULT_MIN_SEASONS) {
   return seasons.slice(0, Math.max(DEFAULT_MIN_SEASONS, Number(minimum) || DEFAULT_MIN_SEASONS));
 }
 
+function exclusionReasons(competition, minimumSeasons) {
+  const reasons = [];
+  if (competition.bet365?.observed !== true) reasons.push('BET365_NOT_OBSERVED');
+  if (competition.coverage?.fixtureStatistics !== true) reasons.push('FIXTURE_STATISTICS_UNAVAILABLE');
+  if (targetSeasons(competition, minimumSeasons).length < minimumSeasons) reasons.push('HISTORICAL_SEASONS_INSUFFICIENT');
+  return reasons;
+}
+
 export function buildGlobalBackfillPlan(catalog = {}, options = {}) {
   const minimumSeasons = Math.max(DEFAULT_MIN_SEASONS, Number(options.minimumSeasons || DEFAULT_MIN_SEASONS));
   const competitions = Object.values(object(catalog.competitions));
-  const eligible = competitions.filter(item => item.bet365?.observed === true && item.coverage?.fixtureStatistics === true);
+  const evaluated = competitions.map(competition => ({ competition, reasons: exclusionReasons(competition, minimumSeasons) }));
+  const eligible = evaluated.filter(item => item.reasons.length === 0).map(item => item.competition);
+  const excluded = evaluated.filter(item => item.reasons.length > 0).map(item => ({
+    competitionId: item.competition.competitionId,
+    competition: item.competition.name,
+    country: item.competition.country,
+    reasons: item.reasons
+  }));
   const tasks = eligible.flatMap(competition => targetSeasons(competition, minimumSeasons).map(season => ({
     taskId: `${competition.competitionId}:${season}`,
     competitionId: competition.competitionId,
@@ -177,7 +192,8 @@ export function buildGlobalBackfillPlan(catalog = {}, options = {}) {
       prioritizeMinorLeagues: bool(options.prioritizeMinorLeagues)
     },
     eligibleCompetitions: eligible.length,
-    excludedCompetitions: competitions.length - eligible.length,
+    excludedCompetitions: excluded.length,
+    exclusions: excluded,
     tasks
   };
 }
