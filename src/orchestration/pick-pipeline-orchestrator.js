@@ -1,6 +1,7 @@
 const { normalizeOpportunity } = require('../opportunities/opportunity-normalizer');
 const { rankOpportunities } = require('../opportunities/opportunity-ranking');
 const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportunities/clv-kelly-engine');
+const { buildMatchDossier } = require('../intelligence/match-dossier');
 
 const MODE = 'event-to-publishable-pick-orchestrator-v1';
 const X_MAX_CHARS = 280;
@@ -16,9 +17,7 @@ function asEvents(input) {
   return [];
 }
 
-function round2(value) {
-  return Math.round(Number(value || 0) * 100) / 100;
-}
+function round2(value) { return Math.round(Number(value || 0) * 100) / 100; }
 
 function trimText(text, max = X_MAX_CHARS) {
   const chars = Array.from(String(text || '').normalize('NFC'));
@@ -30,9 +29,7 @@ function fixtureFrom(event) {
   const home = event.home || event.homeTeam || event.fixture?.home || event.match?.home || event.teams?.home || 'Equipo local';
   const away = event.away || event.awayTeam || event.fixture?.away || event.match?.away || event.teams?.away || 'Equipo visitante';
   return {
-    home: String(home),
-    away: String(away),
-    label: event.match || event.fixture?.label || `${home} vs ${away}`,
+    home: String(home), away: String(away), label: event.match || event.fixture?.label || `${home} vs ${away}`,
     kickoff: event.kickoff || event.startTime || event.fixture?.kickoff || null,
     status: event.type || event.status || event.fixture?.status || 'PRE_MATCH',
     minute: event.minute || event.fixture?.minute || null,
@@ -40,13 +37,8 @@ function fixtureFrom(event) {
   };
 }
 
-function normalizedBookmaker(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-}
-
-function isBet365(value) {
-  return normalizedBookmaker(value) === 'bet365';
-}
+function normalizedBookmaker(value) { return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function isBet365(value) { return normalizedBookmaker(value) === 'bet365'; }
 
 function selectionLabel(event, selection) {
   if (selection === 'home') return event.homeTeam || event.home || event.fixture?.home || 'Equipo local';
@@ -59,17 +51,15 @@ function selectionLabel(event, selection) {
   return selection;
 }
 
-function realMetrics(event = {}) {
-  return event.metricsSource?.mode === 'market_consensus_v1';
-}
+function realMetrics(event = {}) { return event.metricsSource?.mode === 'market_consensus_v1'; }
 
-function referenceQuote(event = {}, nowMs = Date.now()) {
+function referenceQuote(event = {}) {
   const quotes = Array.isArray(event.availableOdds) ? event.availableOdds : [];
   return quotes.find(quote => isBet365(quote.bookmaker)) || null;
 }
 
 function publishabilityGate(event = {}, nowMs = Date.now()) {
-  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null };
+  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null };
 
   const blockers = [];
   const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
@@ -81,37 +71,28 @@ function publishabilityGate(event = {}, nowMs = Date.now()) {
     if (!Number.isFinite(kickoff) || untilKickoff < 0 || untilKickoff > MAX_PREMATCH_HORIZON_MS) blockers.push('OUTSIDE_SAME_DAY_WINDOW');
   }
 
-  const ref = referenceQuote(event, nowMs);
-  if (!ref) {
-    blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');
-  } else {
+  const ref = referenceQuote(event);
+  if (!ref) blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');
+  else {
     const ageMs = nowMs - Date.parse(ref.quoteTimestamp || '');
     if (!Number.isFinite(ageMs) || ageMs < 0 || ageMs > MAX_REFERENCE_QUOTE_AGE_MS) blockers.push('REFERENCE_BOOKMAKER_ODD_STALE');
     if (!Number.isFinite(Number(ref.decimalOdd)) || Number(ref.decimalOdd) <= 1) blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');
   }
 
-  if (live) {
-    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
-    const hasStats = stats && Object.keys(stats).length > 0;
-    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
-    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
-    if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
+  const dossier = buildMatchDossier(event);
+  if (!dossier.committee.approved) {
+    blockers.push('COMMITTEE_REJECTED');
+    for (const veto of dossier.committee.vetoes) blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);
+    for (const missing of dossier.committee.missingEvidence) blockers.push(`MISSING_${String(missing).toUpperCase()}_EVIDENCE`);
   }
 
-  return { allowed: blockers.length === 0, blockers, referenceQuote: ref };
+  return { allowed: blockers.length === 0, blockers: [...new Set(blockers)], referenceQuote: ref, dossier };
 }
 
 function applyGate(opportunity, gate) {
   if (gate.allowed) return opportunity;
   const blockers = [...new Set([...(opportunity.reasonCodes || []), ...(opportunity.blockedReasons || []), ...gate.blockers])];
-  return {
-    ...opportunity,
-    blocked: true,
-    radarState: 'BLOCKED',
-    ruleStatus: 'BLOCKED',
-    reasonCodes: blockers,
-    blockedReasons: blockers
-  };
+  return { ...opportunity, blocked: true, radarState: 'BLOCKED', ruleStatus: 'BLOCKED', reasonCodes: blockers, blockedReasons: blockers };
 }
 
 function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilityGate(event)) {
@@ -146,28 +127,20 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       verified: remoteReal ? !!ref && gate.allowed : (event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true)
     },
     intelligence: {
-      betProScore: opportunity.overallScore,
-      priority: opportunity.priority,
-      confidencePct: opportunity.confidence,
-      riskPct: opportunity.risk,
-      expectedValuePct: opportunity.expectedValue,
-      expectedEdgePct: opportunity.expectedEdge,
-      clvPct: remoteReal ? null : clv?.clvPct,
-      clvGrade: remoteReal ? null : clv?.grade,
+      betProScore: opportunity.overallScore, priority: opportunity.priority, confidencePct: opportunity.confidence,
+      riskPct: opportunity.risk, expectedValuePct: opportunity.expectedValue, expectedEdgePct: opportunity.expectedEdge,
+      clvPct: remoteReal ? null : clv?.clvPct, clvGrade: remoteReal ? null : clv?.grade,
       kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
       kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
     },
     explanation: opportunity.explanation,
+    committee: gate.dossier?.committee || null,
+    dossier: gate.dossier || null,
     editorial: {
-      publishable: false,
-      state: 'DRAFT_REVIEW',
-      blocker: 'human_review_required',
-      humanApprovalRequired: true,
-      realBettingDisabled: true,
-      autoPublishEnabled: false,
-      telegramAutoSend: false
+      publishable: false, state: 'DRAFT_REVIEW', blocker: 'human_review_required', humanApprovalRequired: true,
+      realBettingDisabled: true, autoPublishEnabled: false, telegramAutoSend: false
     },
-    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace } : { opportunity, clv, kelly },
+    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier } : { opportunity, clv, kelly },
     generatedAt: new Date().toISOString()
   };
 }
@@ -187,11 +160,10 @@ function composeTelegramPreview(pick) {
 function metricsFrom(processed, picks) {
   const blocked = processed.filter(item => item.opportunity.blocked);
   return {
-    receivedEvents: processed.length,
-    normalizedEvents: processed.length,
-    blockedOpportunities: blocked.length,
-    discardedOpportunities: blocked.length,
-    picksReadyForReview: picks.length,
+    receivedEvents: processed.length, normalizedEvents: processed.length, blockedOpportunities: blocked.length,
+    discardedOpportunities: blocked.length, picksReadyForReview: picks.length,
+    committeeApproved: processed.filter(item => item.gate.dossier?.committee?.approved).length,
+    committeeRejected: processed.filter(item => item.gate.dossier && !item.gate.dossier.committee.approved).length,
     averageScore: round2(picks.reduce((sum, pick) => sum + pick.intelligence.betProScore, 0) / (picks.length || 1)),
     averageExpectedValuePct: round2(picks.reduce((sum, pick) => sum + pick.intelligence.expectedValuePct, 0) / (picks.length || 1)),
     bestPickId: picks[0]?.id || null
@@ -211,24 +183,16 @@ async function orchestratePickPipeline(input = {}) {
   });
   const ranked = rankOpportunities(processed.map(item => item.opportunity));
   const byId = new Map(processed.map(item => [item.opportunity.opportunityId, item]));
-  const picks = ranked
-    .filter(opportunity => !opportunity.blocked)
-    .map(opportunity => {
-      const item = byId.get(opportunity.opportunityId);
-      return buildCanonicalPick(item.event, opportunity, item.clv, item.kelly, item.gate);
-    });
+  const picks = ranked.filter(opportunity => !opportunity.blocked).map(opportunity => {
+    const item = byId.get(opportunity.opportunityId);
+    return buildCanonicalPick(item.event, opportunity, item.clv, item.kelly, item.gate);
+  });
   const bestPick = picks[0] || null;
   return {
-    ok: true,
-    mode: MODE,
-    bestPick,
-    picks,
-    tweetPreview: composeTweetPreview(bestPick),
-    telegramPreview: composeTelegramPreview(bestPick),
-    metrics: metricsFrom(processed, picks),
-    discarded: processed.filter(item => item.opportunity.blocked).map(item => item.opportunity),
-    safety: { ...DEFAULT_SAFETY, autopublish: false, telegramPublish: false },
-    generatedAt: new Date().toISOString()
+    ok: true, mode: MODE, bestPick, picks, tweetPreview: composeTweetPreview(bestPick), telegramPreview: composeTelegramPreview(bestPick),
+    metrics: metricsFrom(processed, picks), discarded: processed.filter(item => item.opportunity.blocked).map(item => item.opportunity),
+    dossiers: processed.map(item => item.gate.dossier).filter(Boolean),
+    safety: { ...DEFAULT_SAFETY, autopublish: false, telegramPublish: false }, generatedAt: new Date().toISOString()
   };
 }
 
