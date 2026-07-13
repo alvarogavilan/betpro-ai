@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildFootballMemoryRecord } from '../../src/intelligence/football-memory-engine.js';
+import { handleInternalPickAdmin } from '../../src/operations/internal-pick-admin.js';
+
+function memory(id, outcome = 'won') {
+  return buildFootballMemoryRecord({
+    fixtureId: id,
+    competitionId: 'api-football:league:357',
+    market: 'over-2.5',
+    minute: 62,
+    scoreHome: 1,
+    scoreAway: 0,
+    shotsHome: 12,
+    shotsAway: 7,
+    shotsOnTargetHome: 5,
+    shotsOnTargetAway: 2,
+    xgHome: 1.45,
+    xgAway: 0.62,
+    odds: 1.92,
+    outcome,
+    bet365Verified: true,
+    dataQualityScore: 92
+  });
+}
+
+const body = {
+  candidate: {
+    fixtureId: 'fixture-1',
+    competitionId: 'api-football:league:357',
+    market: 'over-2.5',
+    selection: 'over-2.5',
+    minute: 64,
+    scoreHome: 1,
+    scoreAway: 0,
+    shotsHome: 13,
+    shotsAway: 7,
+    shotsOnTargetHome: 5,
+    shotsOnTargetAway: 2,
+    xgHome: 1.52,
+    xgAway: 0.66,
+    odds: 1.9,
+    bet365Verified: true,
+    liveMode: true,
+    observedAt: '2026-07-13T17:29:30.000Z'
+  },
+  memories: [memory('1'), memory('2'), memory('3'), memory('4'), memory('5', 'lost')],
+  sportsThesis: 'El ritmo ofensivo, los tiros a puerta y el xG sostienen una expectativa razonable de otro gol.',
+  dataQualityScore: 90,
+  minimumSample: 5,
+  minimumWinRate: 60,
+  now: '2026-07-13T17:30:00.000Z'
+};
+
+function request(token = 'test', payload = body, method = 'POST') {
+  return new Request('https://example.com/api/admin/picks/proposals/build', {
+    method,
+    headers: {
+      'content-type': 'application/json',
+      'x-admin-token': token
+    },
+    body: method === 'POST' ? JSON.stringify(payload) : undefined
+  });
+}
+
+test('admin token is mandatory', async () => {
+  const response = await handleInternalPickAdmin(request('wrong'), { BETPRO_ADMIN_TOKEN: 'test' });
+  const result = await response.json();
+  assert.equal(response.status, 401);
+  assert.equal(result.error, 'unauthorized');
+  assert.equal(result.externalEffectsExecuted, undefined);
+});
+
+test('valid evidence returns only a pending human-review proposal', async () => {
+  const response = await handleInternalPickAdmin(request(), { BETPRO_ADMIN_TOKEN: 'test' });
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.ok, true);
+  assert.equal(result.proposal.status, 'PENDING_HUMAN_REVIEW');
+  assert.equal(result.proposal.humanDecision, null);
+  assert.equal(result.proposal.publicationAuthorized, false);
+  assert.equal(result.proposal.executionAuthorized, false);
+  assert.equal(result.externalEffectsExecuted, false);
+  assert.equal(result.safety.telegram, false);
+  assert.equal(result.safety.betting, false);
+});
+
+test('committee blockers return an auditable 422 response', async () => {
+  const blocked = structuredClone(body);
+  blocked.candidate.bet365Verified = false;
+  const response = await handleInternalPickAdmin(request('test', blocked), { BETPRO_ADMIN_TOKEN: 'test' });
+  const result = await response.json();
+  assert.equal(response.status, 422);
+  assert.equal(result.ok, false);
+  assert.equal(result.proposal.status, 'BLOCKED');
+  assert.ok(result.proposal.blockers.includes('BET365_MARKET_REQUIRED'));
+  assert.equal(result.externalEffectsExecuted, false);
+});
+
+test('GET cannot build proposals', async () => {
+  const response = await handleInternalPickAdmin(request('test', body, 'GET'), { BETPRO_ADMIN_TOKEN: 'test' });
+  assert.equal(response.status, 405);
+});
