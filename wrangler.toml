@@ -5,9 +5,10 @@ keep_vars = true
 
 [vars]
 BETPRO_FEED_PROVIDER = "api-football"
-BETPRO_FEED_PROVIDER_ENABLED = "true"
-BETPRO_API_FOOTBALL_URL = "https://v3.football.api-sports.io/odds?date=2026-07-13"
+BETPRO_FEED_PROVIDER_ENABLED = "false"
+BETPRO_API_FOOTBALL_BASE_URL = "https://v3.football.api-sports.io"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "86400"
+BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "0"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
