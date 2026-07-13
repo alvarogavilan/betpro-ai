@@ -47,6 +47,9 @@ const body = {
   memories: [memory('1'), memory('2'), memory('3'), memory('4'), memory('5', 'lost')],
   sportsThesis: 'El ritmo ofensivo, los tiros a puerta y el xG sostienen una expectativa razonable de otro gol.',
   dataQualityScore: 90,
+  providerAgreementScore: 90,
+  historicalQualityScore: 88,
+  minimumReliabilityScore: 75,
   minimumSample: 5,
   minimumWinRate: 60,
   now: '2026-07-13T17:30:00.000Z'
@@ -77,12 +80,27 @@ test('valid evidence returns only a pending human-review proposal', async () => 
   assert.equal(response.status, 200);
   assert.equal(result.ok, true);
   assert.equal(result.proposal.status, 'PENDING_HUMAN_REVIEW');
+  assert.equal(result.proposal.dataReliability.reliable, true);
+  assert.equal(result.proposal.committee.votes.dataReliabilityOfficer, 'APPROVE');
   assert.equal(result.proposal.humanDecision, null);
   assert.equal(result.proposal.publicationAuthorized, false);
   assert.equal(result.proposal.executionAuthorized, false);
   assert.equal(result.externalEffectsExecuted, false);
   assert.equal(result.safety.telegram, false);
   assert.equal(result.safety.betting, false);
+});
+
+test('data reliability blockers return an auditable 422 response', async () => {
+  const blocked = structuredClone(body);
+  blocked.providerAgreementScore = 40;
+  const response = await handleInternalPickAdmin(request('test', blocked), { BETPRO_ADMIN_TOKEN: 'test' });
+  const result = await response.json();
+  assert.equal(response.status, 422);
+  assert.equal(result.ok, false);
+  assert.equal(result.proposal.status, 'BLOCKED');
+  assert.ok(result.proposal.blockers.includes('PROVIDER_DISAGREEMENT'));
+  assert.ok(result.proposal.blockers.includes('DATA_RELIABILITY_VETO'));
+  assert.equal(result.externalEffectsExecuted, false);
 });
 
 test('committee blockers return an auditable 422 response', async () => {
