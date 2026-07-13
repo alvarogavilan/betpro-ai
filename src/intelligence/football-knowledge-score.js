@@ -116,7 +116,14 @@ export function marketReliabilityScore(input = {}) {
   const priceDepth = clamp(input.priceDepth ?? 0);
   const movementTraceability = clamp(input.movementTraceability ?? 0);
   const score = Math.round(bet365Observed * 0.35 + marketFreshness * 0.3 + priceDepth * 0.2 + movementTraceability * 0.15);
-  return { model: MODEL, type: 'market', score, parts: { bet365Observed, marketFreshness, priceDepth, movementTraceability } };
+  return {
+    model: MODEL,
+    type: 'market',
+    score,
+    bet365Observed: bet365Observed === 100,
+    parts: { bet365Observed, marketFreshness, priceDepth, movementTraceability },
+    blockers: bet365Observed === 100 ? [] : ['BET365_MARKET_REQUIRED']
+  };
 }
 
 export function footballDecisionContext(input = {}) {
@@ -129,6 +136,7 @@ export function footballDecisionContext(input = {}) {
     ? Math.round(historical.score * 0.2 + live.score * 0.45 + dataQuality.score * 0.2 + market.score * 0.15)
     : Math.round(historical.score * 0.45 + live.score * 0.05 + dataQuality.score * 0.25 + market.score * 0.25);
   const blockers = [
+    ...market.blockers,
     ...(dataQuality.score < 50 ? ['DATA_QUALITY_TOO_LOW'] : []),
     ...(liveMode && live.score < 55 ? ['LIVE_CONTEXT_TOO_WEAK'] : []),
     ...(!liveMode && !historical.sufficientBaseline ? ['HISTORICAL_BASELINE_INCOMPLETE'] : [])
