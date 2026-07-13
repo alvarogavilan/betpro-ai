@@ -33,6 +33,19 @@ test('planner does not schedule historical work without historical quota', () =>
   assert.deepEqual(plan.tasks, []);
 });
 
+test('planner rejects competitions without verified Bet365 coverage', () => {
+  const plan = planCompetitionIngestion(
+    competition({ bet365: { verified: false } }),
+    {},
+    { availableHistoricalRequests: 5 }
+  );
+  assert.equal(plan.blocked, true);
+  assert.equal(plan.blocker, 'BET365_COVERAGE_REQUIRED');
+  assert.equal(plan.bet365Verified, false);
+  assert.deepEqual(plan.tasks, []);
+  assert.equal(plan.selectedRequestCost, 0);
+});
+
 test('planner prioritizes high-value missing data for Bet365-covered minor league', () => {
   const plan = planCompetitionIngestion(competition(), {
     seasonsObserved: 2,
@@ -66,6 +79,37 @@ test('global planner never exceeds historical request allowance', () => {
   assert.equal(plan.remainingHistoricalRequests, 0);
   assert.equal(plan.tasks.length, 4);
   assert.equal(plan.policy.protectOperationalQuota, true);
+  assert.equal(plan.policy.requireVerifiedBet365Coverage, true);
+});
+
+test('global planner excludes unverified Bet365 competitions from ingestion', () => {
+  const catalog = {
+    competitions: [
+      competition(),
+      competition({
+        competitionId: 'api-football:league:777',
+        externalId: '777',
+        name: 'Unverified League',
+        bet365: { verified: false }
+      })
+    ]
+  };
+  const plan = planGlobalIngestion(catalog, {}, { availableHistoricalRequests: 12 });
+  assert.equal(plan.competitionsConsidered, 2);
+  assert.equal(plan.competitionsEligible, 1);
+  assert.ok(plan.tasks.length > 0);
+  assert.ok(plan.tasks.every(task => task.competitionId === 'api-football:league:357'));
+});
+
+test('global planner blocks when no competition has verified Bet365 coverage', () => {
+  const catalog = {
+    competitions: [competition({ bet365: { verified: false } })]
+  };
+  const plan = planGlobalIngestion(catalog, {}, { availableHistoricalRequests: 4 });
+  assert.equal(plan.blocked, true);
+  assert.equal(plan.blocker, 'BET365_COVERAGE_REQUIRED');
+  assert.equal(plan.competitionsEligible, 0);
+  assert.deepEqual(plan.tasks, []);
 });
 
 test('verified minor league outranks an equivalent major league', () => {
