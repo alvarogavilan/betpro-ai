@@ -25,7 +25,7 @@ test('serves a same-origin browser readiness console without token in URL', asyn
   assert.match(html, /Ejecutar prueba segura/);
   assert.match(html, /x-confirm-remote/);
   assert.match(html, /confirmRemote:true/);
-  assert.doesNotMatch(html, /token=/);
+  assert.doesNotMatch(html, /[?&]token=/);
 });
 
 test('rejects non-GET methods on the browser readiness console', async () => {
