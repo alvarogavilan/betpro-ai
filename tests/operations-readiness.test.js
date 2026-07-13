@@ -4,7 +4,7 @@ const readiness = require('../src/operations/readiness-service');
 
 class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } async list({prefix}={}){ return { keys: [...this.map.keys()].filter(k => !prefix || k.startsWith(prefix)).map(name => ({ name })) }; } }
 const env = (extra={}) => ({ BETPRO_ADMIN_TOKEN:'test', LIVE_KV:new MemoryKV(), ...extra });
-function futureFeed(extra={}){ const t=new Date(Date.now()+86400000).toISOString(); return { source:'generic', fetchedAt:new Date().toISOString(), events:[{ id:'e1', sport:'football', competition:'Liga', startsAt:t, homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString(), expectedValue:8, confidence:80 }, ...(extra.odds||[]) ] }] }; }
+function futureFeed(extra={}){ const t=new Date(Date.now()+86400000).toISOString(); return { source:'generic', fetchedAt:new Date().toISOString(), events:[{ id:'e1', sport:'football', competition:'Liga', startsAt:t, homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString(), modelProbabilityPct:58, expectedValue:8, expectedEdge:6, confidence:80, dataQuality:85, risk:25 }, ...(extra.odds||[]) ] }] }; }
 function fetchJson(data){ return async () => ({ ok:true, json: async () => data }); }
 
 async function loadWorker(){ return (await import('../worker.js')).default; }
@@ -59,7 +59,8 @@ test('primary provider healthy supports full remote run', async () => {
 test('fallback to secondary provider is observed', async () => {
   let calls=0;
   const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }), body:{ provider:'the-odds-api', confirmRemote:true }, fetchImpl: async()=>{ calls++; if(calls===1) throw new Error('provider_http_500'); return { ok:true, json: async()=>({ response:[{ fixture:{ id:'af1', date:new Date(Date.now()+86400000).toISOString() }, league:{ name:'Liga' }, teams:{ home:{ name:'A' }, away:{ name:'B' } }, update:new Date().toISOString(), bookmakers:[{ name:'Book', bets:[{ name:'match_winner', values:[{ value:'A', odd:'2.1' }] }] }] }] }) }; } });
-  assert.equal(report.ready, true);
+  assert.equal(report.ready, false);
+  assert.ok(report.blockers.includes('ALL_PICKS_BLOCKED'));
   assert.equal(report.provider.fallbackUsed, true);
   assert.equal(report.provider.selected, 'api-football');
 });

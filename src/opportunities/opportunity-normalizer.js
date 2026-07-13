@@ -3,7 +3,7 @@ const { evaluateOpportunitySafety } = require('./opportunity-safety');
 const { buildOpportunityExplanation } = require('./opportunity-explanation');
 const { buildOpportunityResult } = require('./opportunity-result');
 
-const RADAR_STATES = ['OPPORTUNITY', 'ANALYZE', 'WATCH', 'IGNORED'];
+const RADAR_STATES = ['OPPORTUNITY', 'ANALYZE', 'WATCH', 'IGNORED', 'BLOCKED'];
 
 function text(value, fallback) {
   return value === undefined || value === null || value === '' ? fallback : String(value);
@@ -42,8 +42,10 @@ function normalizeOpportunity(input, index = 0) {
   const safety = evaluateOpportunitySafety(source);
   const ruleStatus = normalizeRuleStatus(source);
   const ruleBlocked = ruleStatus === 'BLOCKED';
-  const reasonCodes = [...safety.reasonCodes];
-  const blockedReasons = [...safety.blockedReasons];
+  const sourceReasonCodes = Array.isArray(source.reasonCodes) ? source.reasonCodes.filter(Boolean).map(String) : [];
+  const sourceBlockedReasons = Array.isArray(source.blockedReasons) ? source.blockedReasons.filter(Boolean).map(String) : [];
+  const reasonCodes = [...safety.reasonCodes, ...sourceReasonCodes];
+  const blockedReasons = [...safety.blockedReasons, ...sourceBlockedReasons];
   if (ruleBlocked) {
     reasonCodes.push('RULE_STATUS_BLOCKED');
     blockedReasons.push('RULE_STATUS_BLOCKED');
@@ -78,6 +80,7 @@ function normalizeOpportunity(input, index = 0) {
     blocked: safety.blocked || blockedReasons.length > 0,
     blockedReasons: [...new Set(blockedReasons)],
     reasonCodes: [...new Set(reasonCodes)],
+    metricsSource: source.metricsSource || null,
     createdAt: text(firstValue(source, ['createdAt', 'created_at', 'timestamp'], null), null)
   };
   base.priority = normalizePriority(base);

@@ -65,6 +65,17 @@ test('Kelly analysis returns no stake for negative edge probabilities', () => {
   assert.equal(result.decision, 'NO_STAKE');
 });
 
+test('Kelly analysis does not infer model probability from confidence or defaults', () => {
+  const result = calculateKelly({ ...baseOpportunity, modelProbabilityPct: undefined, confidence: 99 });
+  assert.equal(result.modelProbabilityPct, null);
+  assert.equal(result.fullKellyPct, 0);
+  assert.equal(result.recommendedPct, 0);
+  assert.equal(result.recommendedStake, 0);
+  assert.equal(result.decision, 'NO_STAKE');
+  assert.equal(result.reasonCodes.includes('MODEL_PROBABILITY_MISSING'), true);
+  assert.equal(result.metricsSource.kelly, 'blocked_missing_model_probability');
+});
+
 test('combined CLV/Kelly result is JSON serializable and safe by default', () => {
   const result = analyzeClvKelly(baseOpportunity);
   assert.deepEqual(JSON.parse(JSON.stringify(result)).safety, result.safety);

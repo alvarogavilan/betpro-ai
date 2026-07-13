@@ -35,6 +35,19 @@ function modelProbabilityPct(input) {
   ], input.confidence ?? input.score ?? 50), 0, 100);
 }
 
+function explicitModelProbabilityPct(input = {}) {
+  const value = firstValue(input, [
+    'modelProbabilityPct',
+    'probabilityPct',
+    'model.probabilityPct',
+    'probability.modelPct',
+    'forecast.probabilityPct'
+  ], null);
+  if (value === null) return null;
+  const probability = Number(value);
+  return Number.isFinite(probability) ? clamp(probability, 0, 100) : null;
+}
+
 function calculateClv(input = {}) {
   const opportunity = normalizeOpportunity(input);
   const normalizedBlocked = opportunity.blocked;
@@ -74,7 +87,34 @@ function calculateClv(input = {}) {
 function calculateKelly(input = {}) {
   const opportunity = normalizeOpportunity(input);
   const decimalOdd = normalizeDecimalOdd(firstValue(input, ['odd', 'entryOdd', 'currentOdd', 'odds.current'], 2));
-  const probability = modelProbabilityPct(input) / 100;
+  const explicitProbabilityPct = explicitModelProbabilityPct(input);
+  if (explicitProbabilityPct === null) {
+    return {
+      ok: true,
+      mode: 'demo-kelly-staking-v1',
+      opportunityId: opportunity.opportunityId,
+      eventId: opportunity.eventId,
+      market: opportunity.market,
+      selection: opportunity.selection,
+      bankroll: Math.max(0, finiteNumber(firstValue(input, ['bankroll', 'bankrollAmount'], 1000), 1000)),
+      decimalOdd,
+      modelProbabilityPct: null,
+      fullKellyPct: 0,
+      halfKellyPct: 0,
+      quarterKellyPct: 0,
+      eighthKellyPct: 0,
+      fraction: clamp(firstValue(input, ['kellyFraction', 'fraction'], 0.25), 0, 1),
+      capPct: clamp(firstValue(input, ['maxStakePct', 'capPct'], 1.25), 0, 5),
+      recommendedPct: 0,
+      recommendedStake: 0,
+      decision: 'NO_STAKE',
+      reasonCodes: ['MODEL_PROBABILITY_MISSING'],
+      metricsSource: { modelProbabilityPct: 'missing', kelly: 'blocked_missing_model_probability' },
+      safety: { ...DEFAULT_SAFETY },
+      generatedAt: new Date().toISOString()
+    };
+  }
+  const probability = explicitProbabilityPct / 100;
   const netOdds = decimalOdd - 1;
   const fullKellyPct = netOdds > 0 ? Math.max(0, ((netOdds * probability - (1 - probability)) / netOdds) * 100) : 0;
   const fraction = clamp(firstValue(input, ['kellyFraction', 'fraction'], 0.25), 0, 1);
