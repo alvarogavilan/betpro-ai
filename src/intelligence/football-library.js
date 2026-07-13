@@ -32,8 +32,7 @@ export function canonicalEntity(input = {}) {
   const providerKey = providerIdentity(provider, externalId);
   const season = text(input.season);
   const competitionId = text(input.competitionId);
-  const canonicalId = text(input.canonicalId) || [type, providerKey, season || null]
-    .filter(Boolean).join(':');
+  const canonicalId = text(input.canonicalId) || `${type}:${providerKey}`;
 
   return {
     model: MODEL,
