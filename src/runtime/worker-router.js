@@ -6,6 +6,7 @@ import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
 import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
+import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
 
 function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
@@ -89,6 +90,18 @@ export function createBetProWorker({
           });
         }
         return readinessConsoleResponse();
+      }
+
+      // Same-origin Bet365 capability console. It keeps all credentials out of
+      // URLs and calls only the protected, read-only verification endpoint.
+      if (p === '/live/bet365-verify-console') {
+        if (request.method !== 'GET') {
+          return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
+            status:405,
+            headers:{ 'content-type':'application/json; charset=utf-8' }
+          });
+        }
+        return oddsApiIoVerifyConsoleResponse();
       }
 
       // Browser-safe administrative readiness bridge. It reuses the existing
