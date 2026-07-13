@@ -25,6 +25,10 @@ test('serves a same-origin browser readiness console without token in URL', asyn
   assert.match(html, /Ejecutar prueba segura/);
   assert.match(html, /x-confirm-remote/);
   assert.match(html, /confirmRemote:true/);
+  assert.match(html, /value="the-odds-api" selected/);
+  assert.match(html, /value="api-football"/);
+  assert.match(html, /\['the-odds-api','api-football'\]\.includes\(provider\)/);
+  assert.match(html, /JSON\.stringify\(\{source:'remote',provider,confirmRemote:true\}\)/);
   assert.doesNotMatch(html, /[?&]token=/);
 });
 
