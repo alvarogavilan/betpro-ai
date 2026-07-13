@@ -40,6 +40,7 @@ test('wrangler config is the source of truth for non-secret feed runtime vars', 
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
     BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2026-07-13',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
+    BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '0',
   });
   assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote secrets are preserved');
 });
