@@ -39,34 +39,8 @@ jobs:
             npm install
           fi
 
-      - name: Test historical quota guard
-        run: node --test tests/operations/api-football-quota-guard.test.js
-
-      - name: Test historical admin readiness
-        run: node --test tests/operations/historical-backfill-admin.test.js
-
-      - name: Test historical safe defaults
-        run: node --test tests/config/historical-safe-defaults.test.js
-
-      - name: Run full test suite
-        id: full_tests
-        shell: bash
-        run: |
-          set +e
-          npm test > /tmp/betpro-full-tests.log 2>&1
-          status=$?
-          set -e
-          tail -n 25 /tmp/betpro-full-tests.log
-          exit $status
-
-      - name: Upload full test diagnostics
-        if: failure() && steps.full_tests.outcome == 'failure'
-        uses: actions/upload-artifact@v4
-        with:
-          name: full-test-diagnostics
-          path: /tmp/betpro-full-tests.log
-          if-no-files-found: error
-          retention-days: 1
+      - name: Run tests
+        run: npm test
 
       - name: Check worker syntax
         run: node --check worker.js
