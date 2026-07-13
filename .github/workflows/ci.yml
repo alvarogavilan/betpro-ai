@@ -39,16 +39,17 @@ jobs:
             npm install
           fi
 
-      - name: Run tests
-        shell: bash
-        run: |
-          if npm test > /tmp/betpro-tests.log 2>&1; then
-            cat /tmp/betpro-tests.log
-          else
-            echo "Tests failed. Showing concise diagnostics:"
-            grep -n -E 'not ok|AssertionError|ERR_ASSERTION|error:|failureType:|location:|expected:|actual:|operator:' /tmp/betpro-tests.log || true
-            exit 1
-          fi
+      - name: Test historical quota guard
+        run: node --test tests/operations/api-football-quota-guard.test.js
+
+      - name: Test historical admin readiness
+        run: node --test tests/operations/historical-backfill-admin.test.js
+
+      - name: Test historical safe defaults
+        run: node --test tests/config/historical-safe-defaults.test.js
+
+      - name: Run full test suite
+        run: npm test
 
       - name: Check worker syntax
         run: node --check worker.js
