@@ -5,6 +5,7 @@ import {
   runCompetitionBackfill
 } from '../intelligence/global-football-backfill.js';
 import { getLibraryCoverage } from '../intelligence/football-library.js';
+import { claimHistoricalApiRequest, historicalQuotaStatus } from './api-football-quota-guard.js';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const MAX_REQUESTS_PER_RUN = 10;
@@ -17,6 +18,7 @@ function json(body, status = 200) {
 
 function text(value) { return String(value ?? '').trim(); }
 function list(value) { return Array.isArray(value) ? value : []; }
+function enabled(value) { return value === true || text(value).toLowerCase() === 'true'; }
 
 function timingSafeEqualText(left, right) {
   const a = text(left); const b = text(right);
@@ -55,6 +57,41 @@ function safeBackfillInput(body = {}) {
   };
 }
 
+function guardedProviderFetch(env) {
+  return async (...args) => {
+    await claimHistoricalApiRequest(env);
+    return fetch(...args);
+  };
+}
+
+async function readiness(env = {}) {
+  const quota = await historicalQuotaStatus(env);
+  const checks = {
+    kv: !!(env.LIVE_KV || env.BETPRO_MEMORY),
+    adminToken: !!text(env.BETPRO_ADMIN_TOKEN),
+    apiFootballKey: !!text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY),
+    providerEnabled: enabled(env.BETPRO_FEED_PROVIDER_ENABLED),
+    historicalQuotaEnabled: quota.policy.enabled,
+    historicalRequestsAvailable: quota.availableForHistory > 0
+  };
+  const blockers = [
+    ...(!checks.kv ? ['FOOTBALL_LIBRARY_KV_MISSING'] : []),
+    ...(!checks.adminToken ? ['BETPRO_ADMIN_TOKEN_MISSING'] : []),
+    ...(!checks.apiFootballKey ? ['API_FOOTBALL_KEY_MISSING'] : []),
+    ...(!checks.providerEnabled ? ['FEED_PROVIDER_DISABLED'] : []),
+    ...(!checks.historicalQuotaEnabled ? ['HISTORICAL_QUOTA_NOT_EXPLICITLY_ENABLED'] : []),
+    ...(checks.historicalQuotaEnabled && !checks.historicalRequestsAvailable ? [quota.reason || 'HISTORICAL_QUOTA_BLOCKED'] : [])
+  ];
+  return {
+    ready: blockers.length === 0,
+    blockers,
+    checks,
+    quota,
+    secretsExposed: false,
+    safety: { publish: false, telegram: false, x: false, betting: false, payments: false, humanReviewRequired: true }
+  };
+}
+
 export async function handleHistoricalBackfillAdmin(request, env = {}) {
   const url = new URL(request.url);
   const auth = authorizeHistoricalAdmin(request, env);
@@ -63,8 +100,13 @@ export async function handleHistoricalBackfillAdmin(request, env = {}) {
   const safety = { publish: false, telegram: false, x: false, betting: false, payments: false, humanReviewRequired: true };
 
   try {
+    if (request.method === 'GET' && url.pathname === '/api/admin/history/readiness') {
+      return json({ ok: true, ...(await readiness(env)) });
+    }
     if (request.method === 'POST' && url.pathname === '/api/admin/history/catalog/build') {
-      const catalog = await buildCompetitionCatalog(env);
+      const state = await readiness(env);
+      if (!state.ready) return json({ ok: false, error: 'historical_readiness_blocked', ...state }, 409);
+      const catalog = await buildCompetitionCatalog(env, { fetchImpl: guardedProviderFetch(env) });
       return json({ ok: true, catalog, safety });
     }
     if (request.method === 'GET' && url.pathname === '/api/admin/history/catalog') {
@@ -73,7 +115,9 @@ export async function handleHistoricalBackfillAdmin(request, env = {}) {
     if (request.method === 'POST' && url.pathname === '/api/admin/history/backfill/run') {
       const input = safeBackfillInput(await bodyJson(request));
       if (input.seasons.length < 2) return json({ ok: false, error: 'at_least_two_seasons_required', safety }, 400);
-      const result = await runCompetitionBackfill(env, input);
+      const state = await readiness(env);
+      if (!state.ready) return json({ ok: false, error: 'historical_readiness_blocked', ...state }, 409);
+      const result = await runCompetitionBackfill(env, input, { fetchImpl: guardedProviderFetch(env) });
       return json({ ok: true, result, enforcedLimits: { maxRequests: MAX_REQUESTS_PER_RUN, pageSize: MAX_PAGE_SIZE, seasons: MAX_SEASONS_PER_RUN }, safety });
     }
     if (request.method === 'GET' && url.pathname === '/api/admin/history/backfill/progress') {
