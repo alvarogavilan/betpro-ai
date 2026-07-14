@@ -29,6 +29,7 @@ function opportunity(selection, odd) {
   };
 }
 
+// Regression coverage for the first real ready=true response: shared fixture data must never reuse another selection's thesis or Bet365 price.
 test('builds separate market evidence and thesis for each selection while caching shared fixture evidence', async () => {
   const fixture = fixtureRow(1523197, 100, 'Hangzhou Greentown', 200, 'Qingdao Jonoon');
   const recentHome = [1,2,3,4,5].map((id, index) => fixtureRow(id, 100, 'Hangzhou Greentown', 300 + id, `Other ${id}`, 2, index % 2, 'FT', `2026-07-${String(13-index).padStart(2,'0')}T10:00:00.000Z`));
