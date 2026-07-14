@@ -3,8 +3,8 @@ const { fromTheOddsApi } = require('./provider-adapters');
 const BASE_URL = 'https://api.the-odds-api.com/v4';
 const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
-const DEFAULT_SPORT_SCAN_LIMIT = 24;
-const DEFAULT_ODDS_SPORT_LIMIT = 3;
+const DEFAULT_SPORT_SCAN_LIMIT = 40;
+const DEFAULT_ODDS_SPORT_LIMIT = 5;
 const DEFAULT_DISCOVERY_DELAY_MS = 200;
 const DEFAULT_DISCOVERY_CONCURRENCY = 4;
 const CLUB_NOISE = /\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
@@ -39,14 +39,23 @@ function canonicalTeam(value) {
     .trim()
     .replace(/\s+/g, ' ');
 }
+function distinctiveTokens(value) { return canonicalTeam(value).split(' ').filter(token => token.length >= 5); }
+function teamCompatible(left, right) {
+  const a = canonicalTeam(left), b = canonicalTeam(right);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const aTokens = distinctiveTokens(a), bTokens = distinctiveTokens(b);
+  if (!aTokens.length || !bTokens.length) return false;
+  return aTokens.every(token => bTokens.includes(token)) || bTokens.every(token => aTokens.includes(token));
+}
 function sameFixture(event = {}, target = {}) {
-  const eventHome = canonicalTeam(event.home_team || event.homeTeam || event.home);
-  const eventAway = canonicalTeam(event.away_team || event.awayTeam || event.away);
-  const targetHome = canonicalTeam(target.homeTeam || target.home || target.home_team);
-  const targetAway = canonicalTeam(target.awayTeam || target.away || target.away_team);
+  const eventHome = event.home_team || event.homeTeam || event.home;
+  const eventAway = event.away_team || event.awayTeam || event.away;
+  const targetHome = target.homeTeam || target.home || target.home_team;
+  const targetAway = target.awayTeam || target.away || target.away_team;
   const eventKickoff = Date.parse(event.commence_time || event.startsAt || event.date || '');
   const targetKickoff = Date.parse(target.startsAt || target.kickoff || target.date || '');
-  return !!eventHome && !!eventAway && eventHome === targetHome && eventAway === targetAway && Number.isFinite(eventKickoff) && Number.isFinite(targetKickoff) && Math.abs(eventKickoff - targetKickoff) <= MAX_KICKOFF_SKEW_MS;
+  return teamCompatible(eventHome, targetHome) && teamCompatible(eventAway, targetAway) && Number.isFinite(eventKickoff) && Number.isFinite(targetKickoff) && Math.abs(eventKickoff - targetKickoff) <= MAX_KICKOFF_SKEW_MS;
 }
 function overlapCount(events = [], targets = []) {
   if (!Array.isArray(targets) || !targets.length) return 0;
@@ -148,9 +157,11 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
       guidedByBet365:overlappingRows.length>0,
       requestMode:'bounded_parallel_event_discovery_sequential_odds_window_fallback',
       discoveryDelayMs,
-      discoveryConcurrency
+      discoveryConcurrency,
+      scanLimit,
+      oddsSportLimit
     }
   };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, CLUB_NOISE, footballSport, withinWindow, canonicalTeam, sameFixture, overlapCount, mapWithConcurrency, fetchOddsForSport, fetchActiveTheOddsApiFootball };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_SPORT_SCAN_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, CLUB_NOISE, footballSport, withinWindow, canonicalTeam, distinctiveTokens, teamCompatible, sameFixture, overlapCount, mapWithConcurrency, fetchOddsForSport, fetchActiveTheOddsApiFootball };
