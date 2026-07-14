@@ -2,15 +2,22 @@ const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const RECENT_MATCH_LIMIT = 5;
 const H2H_LIMIT = 10;
 const GENERIC_TEAM_TOKENS = new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
+const VERIFIED_TEAM_ALIASES = new Map([
+  ['zhejiang', 'zhejiang professional'],
+  ['hangzhou greentown', 'zhejiang professional'],
+  ['qingdao hainiu', 'qingdao hainiu'],
+  ['qingdao jonoon', 'qingdao hainiu']
+]);
 
 function text(value) { return String(value || '').trim(); }
 function list(value) { return Array.isArray(value) ? value : []; }
 function finite(value) { if (value === null || value === undefined || value === '') return null; const n = Number(value); return Number.isFinite(n) ? n : null; }
 function round2(value) { return Math.round(Number(value || 0) * 100) / 100; }
 function canonicalTeam(value) {
-  return text(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const normalized = text(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  return VERIFIED_TEAM_ALIASES.get(normalized) || normalized;
 }
 function teamTokens(value) { return canonicalTeam(value).split(' ').filter(Boolean); }
 function compatibleTeam(left, right) {
@@ -165,4 +172,4 @@ async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl 
   return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, fixtureDiagnostics, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
+module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, VERIFIED_TEAM_ALIASES, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, fixtureDiagnostics, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
