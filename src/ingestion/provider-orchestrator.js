@@ -12,6 +12,8 @@ const PROVIDER_META = Object.freeze({
 function nowIso(){ return new Date().toISOString(); }
 function n(v,d){ const x=Number(v); return Number.isFinite(x) ? x : d; }
 function flag(v){ return v === true || String(v || '').toLowerCase() === 'true'; }
+function explicitlyFalse(v){ return v === false || String(v || '').trim().toLowerCase() === 'false'; }
+function activeDiscoveryEnabled(env={}){ return !explicitlyFalse(env.BETPRO_THE_ODDS_API_ACTIVE_DISCOVERY); }
 function csv(v){ return String(v || '').split(',').map(x=>x.trim()).filter(Boolean); }
 function kv(env){ return env?.LIVE_KV || env?.BETPRO_MEMORY || null; }
 function today(){ return new Date().toISOString().slice(0,10); }
@@ -40,9 +42,22 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   raw.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
   return raw;
 }
+async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
+  if(!activeDiscoveryEnabled(runtimeEnv)) return fetchProviderFeed(runtimeEnv,fetchImpl);
+  try{
+    const raw=await activeDiscoveryFeed(runtimeEnv,fetchImpl);
+    if(Array.isArray(raw?.events) && raw.events.length) return raw;
+    throw new Error('active_discovery_empty_response');
+  }catch(error){
+    if(!String(runtimeEnv.BETPRO_THE_ODDS_API_URL||'').trim()) throw error;
+    const legacy=await fetchProviderFeed(runtimeEnv,fetchImpl);
+    legacy.discoveryFallback={ used:true, reason:redactText(error?.message||error), mode:'legacy_configured_url' };
+    return legacy;
+  }
+}
 async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allowRemote=false, fetchImpl=fetch }={}){ const startedAt=nowIso(); const attempts=[]; if(!allowRemote) return { ok:false, blocked:true, errorType:'REMOTE_NOT_CONFIRMED', selectedProvider:null, attempts, raw:null, startedAt, completedAt:nowIso(), fallbackUsed:false };
   let selected=await selectProvider(env,requestedProvider); const tried=new Set(); let fallbackUsed=false;
-  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const useActiveDiscovery=selected.providerId===PROVIDERS.theOddsApi && flag(runtimeEnv.BETPRO_THE_ODDS_API_ACTIVE_DISCOVERY) && !String(runtimeEnv.BETPRO_THE_ODDS_API_URL || '').trim(); const raw=useActiveDiscovery ? await activeDiscoveryFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
+  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[]}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed };
