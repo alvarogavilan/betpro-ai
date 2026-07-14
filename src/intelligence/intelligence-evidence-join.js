@@ -66,6 +66,12 @@ async function recentRowsForTeam(teamId, fixture, env, fetchImpl = fetch) {
   }
   const season = finite(fixture?.league?.season);
   if (!rows.length && season !== null) rows = completedRows(await run({ team: teamId, season, timezone: 'UTC' }));
+  if (!rows.length && season !== null && season > 1900) rows = completedRows(await run({ team: teamId, season: season - 1, timezone: 'UTC' }));
+  if (!rows.length && Number.isFinite(kickoff.getTime())) {
+    const from = utcDateWithOffset(kickoff, -740);
+    const to = utcDateWithOffset(kickoff, -1);
+    rows = completedRows(await run({ team: teamId, from, to, timezone: 'UTC' }));
+  }
   return { rows: rows.slice(0, RECENT_MATCH_LIMIT), attempts };
 }
 function summarizeForm(rows = [], teamId) { const results = rows.map(row => resultForTeam(row, teamId)).filter(Boolean).slice(0, RECENT_MATCH_LIMIT); const wins = results.filter(item => item.result === 'W').length, draws = results.filter(item => item.result === 'D').length, losses = results.filter(item => item.result === 'L').length; const goalsFor = results.reduce((sum, item) => sum + item.scored, 0), goalsAgainst = results.reduce((sum, item) => sum + item.conceded, 0); return { matches: results.length, wins, draws, losses, goalsFor, goalsAgainst, averageGoalsFor: results.length ? round2(goalsFor / results.length) : null, averageGoalsAgainst: results.length ? round2(goalsAgainst / results.length) : null }; }
