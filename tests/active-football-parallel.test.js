@@ -5,7 +5,8 @@ const {
   DEFAULT_ODDS_SPORT_LIMIT,
   mapWithConcurrency,
   teamCompatible,
-  sameFixture
+  sameFixture,
+  resolveDiscoveryLimits
 } = require('../src/ingestion/the-odds-api-active-football');
 
 test('mapWithConcurrency preserves input order and enforces the concurrency limit', async () => {
@@ -33,6 +34,28 @@ test('mapWithConcurrency handles an empty list without spawning workers', async 
 test('expanded radar defaults remain bounded', () => {
   assert.equal(DEFAULT_SPORT_SCAN_LIMIT, 40);
   assert.equal(DEFAULT_ODDS_SPORT_LIMIT, 5);
+});
+
+test('Bet365 catalog forces full bounded discovery despite stale lower remote limits', () => {
+  assert.deepEqual(resolveDiscoveryLimits({
+    BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'24',
+    BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'1'
+  }, [{ id:'bet365-event' }]), {
+    scanLimit:40,
+    oddsSportLimit:5,
+    guidedByBet365Catalog:true
+  });
+});
+
+test('configured limits remain available without a Bet365 catalog', () => {
+  assert.deepEqual(resolveDiscoveryLimits({
+    BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'24',
+    BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'2'
+  }, []), {
+    scanLimit:24,
+    oddsSportLimit:2,
+    guidedByBet365Catalog:false
+  });
 });
 
 test('teamCompatible accepts conservative organization aliases', () => {
