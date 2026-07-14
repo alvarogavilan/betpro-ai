@@ -18,9 +18,25 @@ function baseEvent(overrides = {}) {
     metricsSource: { mode: 'market_consensus_v1' },
     availableOdds: [{ bookmaker: 'Bet365', decimalOdd: 1.92, quoteTimestamp: new Date(now - 30_000).toISOString() }],
     historicalContext: { homeLast10: 7, awayLast10: 6, sampleSize: 20 },
-    sportingAnalysis: { homeXg: 1.78, awayXg: 1.41, stylesCompatible: true },
-    marketAnalysis: { referenceBookmaker: 'Bet365', marketMedian: 1.88, movement: 'stable' },
-    sportingThesis: 'Ambos equipos generan volumen ofensivo sostenido y el contexto táctico favorece un partido abierto.',
+    sportingAnalysis: {
+      source: 'api-football',
+      homeForm: { matches: 5, wins: 3, draws: 1, losses: 1 },
+      awayForm: { matches: 5, wins: 2, draws: 2, losses: 1 }
+    },
+    marketAnalysis: {
+      source: 'observable_market_consensus_and_bet365',
+      market: 'total_goals_over_2_5',
+      selection: 'over',
+      bookmakerCount: 8,
+      consensusProbabilityPct: 56,
+      fairOdd: 1.79,
+      bet365Reference: {
+        bookmaker: 'Bet365',
+        decimalOdd: 1.92,
+        quoteTimestamp: new Date(now - 30_000).toISOString()
+      }
+    },
+    sportingThesis: 'La selección over 2,5 goles se apoya en cinco partidos recientes de cada equipo y un contexto táctico favorable a un partido abierto.',
     risks: ['Una alineación conservadora podría reducir el ritmo inicial.'],
     ...overrides
   };
@@ -39,7 +55,7 @@ test('committee vetoes a candidate that does not document material risks', () =>
   assert.ok(decision.vetoes.includes('devils_advocate'));
 });
 
-test('same-day prematch candidate passes only with full evidence and Bet365 quote', () => {
+test('same-day prematch candidate passes only with full aligned evidence and Bet365 quote', () => {
   const event = baseEvent();
   const gate = publishabilityGate(event);
   assert.equal(gate.allowed, true);
@@ -60,10 +76,12 @@ test('live candidate requires current live evidence in addition to all other dep
   assert.equal(approved.dossier.committee.mode, 'LIVE');
 });
 
-test('match dossier preserves auditable departmental evidence', () => {
+test('match dossier preserves auditable selection-specific departmental evidence', () => {
   const dossier = buildMatchDossier(baseEvent());
-  assert.equal(dossier.model, 'match-dossier-v1');
-  assert.equal(dossier.committee.model, 'betpro-committee-v1');
+  assert.equal(dossier.model, 'match-dossier-v2');
+  assert.equal(dossier.committee.model, 'betpro-committee-v2');
   assert.equal(dossier.committee.votes.length, 5);
   assert.equal(dossier.evidence.historical.sampleSize, 20);
+  assert.equal(dossier.market, 'total_goals_over_2_5');
+  assert.equal(dossier.selection, 'over');
 });

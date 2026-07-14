@@ -4,6 +4,7 @@ const REQUIRED_LIVE_EVIDENCE = ['historical', 'sporting', 'market', 'live'];
 function text(value) { return String(value || '').trim(); }
 function list(value) { return Array.isArray(value) ? value.filter(Boolean) : []; }
 function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : null; }
+function finite(value) { const number = Number(value); return Number.isFinite(number) ? number : null; }
 
 function eventMode(event = {}) {
   const status = text(event.status || event.type || event.fixture?.status).toUpperCase();
@@ -24,6 +25,48 @@ function hasEvidence(value) {
   return !!value && Object.keys(value).length > 0;
 }
 
+function positiveCount(value) {
+  return finite(value) !== null && finite(value) > 0;
+}
+
+function historicalEvidenceValid(value) {
+  if (!hasEvidence(value)) return false;
+  return positiveCount(value.headToHead?.matches)
+    || positiveCount(value.recentMatches?.length)
+    || positiveCount(value.sampleSize);
+}
+
+function sportingEvidenceValid(value) {
+  if (!hasEvidence(value)) return false;
+  return positiveCount(value.homeForm?.matches) && positiveCount(value.awayForm?.matches);
+}
+
+function marketEvidenceValid(value, event = {}) {
+  if (!hasEvidence(value)) return false;
+  const expectedMarket = text(event.market).toLowerCase();
+  const expectedSelection = text(event.selection).toLowerCase();
+  const actualMarket = text(value.market).toLowerCase();
+  const actualSelection = text(value.selection).toLowerCase();
+  const bet365Odd = finite(value.bet365Reference?.decimalOdd);
+  return !!expectedMarket && !!expectedSelection
+    && actualMarket === expectedMarket
+    && actualSelection === expectedSelection
+    && bet365Odd !== null && bet365Odd > 1;
+}
+
+function thesisMatchesSelection(thesis, event = {}) {
+  const selection = text(event.selection).toLowerCase();
+  return !!selection && text(thesis).toLowerCase().includes(selection);
+}
+
+function liveEvidenceValid(value) {
+  if (!hasEvidence(value)) return false;
+  return positiveCount(value.minute)
+    || positiveCount(value.statistics?.length)
+    || positiveCount(value.events?.length)
+    || positiveCount(value.sampleSize);
+}
+
 function departmentDecision(name, approved, reason, evidence = null, veto = false) {
   return { department: name, approved: !!approved, veto: !!veto, reason: text(reason), evidence };
 }
@@ -36,38 +79,44 @@ function buildCommitteeDecision(event = {}) {
   const contradictions = list(event.contradictions || event.newsIntelligence?.contradictions);
   const votes = [];
 
+  const historicalApproved = historicalEvidenceValid(evidence.historical);
   votes.push(departmentDecision(
     'historical',
-    hasEvidence(evidence.historical),
-    hasEvidence(evidence.historical) ? 'Historical context available.' : 'Persistent historical context missing.',
+    historicalApproved,
+    historicalApproved ? 'Historical sample available.' : 'Historical evidence is missing or has an empty sample.',
     evidence.historical,
-    !hasEvidence(evidence.historical)
+    !historicalApproved
   ));
 
-  const sportingApproved = hasEvidence(evidence.sporting) && thesis.length >= 40;
+  const sportingApproved = sportingEvidenceValid(evidence.sporting)
+    && thesis.length >= 40
+    && thesisMatchesSelection(thesis, event);
   votes.push(departmentDecision(
     'sporting',
     sportingApproved,
-    sportingApproved ? 'Concrete sporting thesis supported by evidence.' : 'Sporting thesis or supporting analysis is insufficient.',
+    sportingApproved ? 'Selection-specific sporting thesis supported by non-empty form evidence.' : 'Sporting evidence is empty or the thesis does not match the candidate selection.',
     { thesis: thesis || null, analysis: evidence.sporting },
     !sportingApproved
   ));
 
+  const marketApproved = marketEvidenceValid(evidence.market, event);
   votes.push(departmentDecision(
     'market',
-    hasEvidence(evidence.market),
-    hasEvidence(evidence.market) ? 'Market context and executable price evidence available.' : 'Market analysis missing.',
+    marketApproved,
+    marketApproved ? 'Selection-specific market context and Bet365 price evidence available.' : 'Market evidence is missing, lacks Bet365, or belongs to another selection.',
     evidence.market,
-    !hasEvidence(evidence.market)
+    !marketApproved
   ));
 
+  let liveApproved = true;
   if (mode === 'LIVE') {
+    liveApproved = liveEvidenceValid(evidence.live);
     votes.push(departmentDecision(
       'live',
-      hasEvidence(evidence.live),
-      hasEvidence(evidence.live) ? 'Current live statistics available.' : 'Current live statistics missing.',
+      liveApproved,
+      liveApproved ? 'Current non-empty live statistics available.' : 'Current live statistics are missing or empty.',
       evidence.live,
-      !hasEvidence(evidence.live)
+      !liveApproved
     ));
   }
 
@@ -88,13 +137,19 @@ function buildCommitteeDecision(event = {}) {
     !devilApproved
   ));
 
+  const evidenceValidity = {
+    historical: historicalApproved,
+    sporting: sportingApproved,
+    market: marketApproved,
+    live: liveApproved
+  };
   const required = mode === 'LIVE' ? REQUIRED_LIVE_EVIDENCE : REQUIRED_PREMATCH_EVIDENCE;
-  const missingEvidence = required.filter(key => !hasEvidence(evidence[key]));
+  const missingEvidence = required.filter(key => !evidenceValidity[key]);
   const vetoes = votes.filter(vote => vote.veto).map(vote => vote.department);
   const approved = missingEvidence.length === 0 && vetoes.length === 0;
 
   return {
-    model: 'betpro-committee-v1',
+    model: 'betpro-committee-v2',
     mode,
     approved,
     votes,
@@ -110,12 +165,14 @@ function buildMatchDossier(event = {}) {
   const committee = buildCommitteeDecision(event);
   const evidenceJoin = object(event.intelligenceEvidence);
   return {
-    model: 'match-dossier-v1',
+    model: 'match-dossier-v2',
     eventId: text(event.eventId || event.id || event.fixtureId),
     competition: text(event.competition || event.league),
     kickoff: event.kickoff || event.startTime || event.fixture?.kickoff || null,
     homeTeam: text(event.homeTeam || event.home || event.fixture?.home),
     awayTeam: text(event.awayTeam || event.away || event.fixture?.away),
+    market: text(event.market),
+    selection: text(event.selection),
     mode: committee.mode,
     evidence: evidencePacket(event),
     evidenceJoin,
@@ -125,4 +182,15 @@ function buildMatchDossier(event = {}) {
   };
 }
 
-module.exports = { buildMatchDossier, buildCommitteeDecision, eventMode, evidencePacket, hasEvidence };
+module.exports = {
+  buildMatchDossier,
+  buildCommitteeDecision,
+  eventMode,
+  evidencePacket,
+  hasEvidence,
+  historicalEvidenceValid,
+  sportingEvidenceValid,
+  marketEvidenceValid,
+  liveEvidenceValid,
+  thesisMatchesSelection
+};
