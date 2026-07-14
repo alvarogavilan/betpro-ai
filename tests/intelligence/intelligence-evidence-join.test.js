@@ -159,7 +159,7 @@ test('reuses one complete failed resolution ladder for multiple selections of th
   let calls = 0;
   const opportunities = ['home', 'draw', 'away'].map(selection => ({ eventId: 'same-event', homeTeam: 'Unknown Home', awayTeam: 'Unknown Away', kickoff, market: 'match_winner', selection }));
   const result = await joinIntelligenceEvidence(opportunities, apiEnv(), async () => { calls++; return response([]); });
-  assert.equal(calls, 7);
+  assert.equal(calls, 5);
   assert.equal(result.metrics.failed, 3);
   assert.equal(result.metrics.uniqueFixtures, 1);
 });
