@@ -76,13 +76,15 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   if(targetEvents.length>0){
     try{
       const consensus=await bet365Adapter.fetchOddsApiIoConsensusFeed(runtimeEnv,fetchImpl,nowMs,targetEvents);
+      active.discovery={ ...(active.discovery||{}), consensus:consensus?.discovery||null, consensusEventsReceived:Array.isArray(consensus?.events)?consensus.events.length:0, consensusEventsAdded:0 };
       if(Array.isArray(consensus?.events) && consensus.events.length){
         const activeEvents=Array.isArray(active?.events)?active.events:[];
         const mergedEvents=mergeProviderEvents(activeEvents,consensus.events);
         const added=Math.max(0,mergedEvents.length-activeEvents.length);
+        active.discovery.consensusEventsAdded=added;
         if(added>0){
           active.events=mergedEvents;
-          active.discovery={ ...(active.discovery||{}), mode:'active_football_augmented_bet365_catalog_consensus', consensusEventsReceived:consensus.events.length, consensusEventsAdded:added };
+          active.discovery.mode='active_football_augmented_bet365_catalog_consensus';
         }
       }
     }catch(error){
