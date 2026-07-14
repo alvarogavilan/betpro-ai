@@ -20,6 +20,10 @@ function today(){ return new Date().toISOString().slice(0,10); }
 function safeJson(v,f=null){ try{return JSON.parse(v);}catch(e){return f;} }
 function redactText(value){ return String(value || '').replace(/(apiKey=)[^&\s]+/ig,'$1[REDACTED]').replace(/(x-apisports-key|authorization|token|key|secret)["'\s:=]+[^,"'\s}]+/ig,'$1=[REDACTED]').slice(0,300); }
 function providerEnv(env, providerId){ return { ...env, BETPRO_FEED_PROVIDER: providerId, BETPRO_FEED_PROVIDER_ENABLED:'true' }; }
+function guidedDiscoveryEnv(env={}, targetEvents=[]){
+  if(!Array.isArray(targetEvents) || targetEvents.length===0) return env;
+  return { ...env, BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'40', BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'5' };
+}
 function isConfigured(env, providerId){ return providerStatus(providerEnv(env, providerId)).configured; }
 async function readUsage(env, providerId){ const store=kv(env); const key=`provider:quota:${today()}:${providerId}`; return { key, usage: store?.get ? { requests:0, successes:0, failures:0, timeouts:0, rateLimits:0, invalidResponses:0, estimatedCost:0, ...safeJson(await store.get(key), {}) } : { requests:0, successes:0, failures:0, timeouts:0, rateLimits:0, invalidResponses:0, estimatedCost:0 } }; }
 async function writeUsage(env,key,usage){ const store=kv(env); if(store?.put) await store.put(key, JSON.stringify(usage), { expirationTtl: 60*60*48 }); }
@@ -48,7 +52,8 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
     try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl); }
     catch(error){ bet365ReferenceError=String(error?.message||error); }
   }
-  const raw=await fetchActiveTheOddsApiFootball(runtimeEnv,fetchImpl,Date.now(),targetEvents);
+  const discoveryEnv=guidedDiscoveryEnv(runtimeEnv,targetEvents);
+  const raw=await fetchActiveTheOddsApiFootball(discoveryEnv,fetchImpl,Date.now(),targetEvents);
   raw.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
   return raw;
 }
@@ -76,4 +81,4 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
   while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[]}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, guidedDiscoveryEnv };
