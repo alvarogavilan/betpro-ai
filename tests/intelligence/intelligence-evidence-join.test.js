@@ -58,7 +58,7 @@ test('joins API-Football historical and sporting evidence without weakening comm
   assert.equal(enriched.historicalContext.source, 'api-football');
   assert.equal(enriched.sportingAnalysis.homeForm.wins, 1);
   assert.equal(enriched.marketAnalysis.bet365Reference.bookmaker, 'Bet365');
-  assert.equal(enriched.intelligenceEvidence.resolutionMethod, 'date_window');
+  assert.equal(enriched.intelligenceEvidence.resolution.method, 'date_window');
   assert.ok(enriched.sportingThesis.length >= 40);
   assert.ok(enriched.risks.length > 0);
   const dossier = buildMatchDossier(enriched);
@@ -98,7 +98,7 @@ test('resolves Zhejiang vs Qingdao by team IDs when daily fixture listings omit 
     const parsed = new URL(url);
     if (parsed.pathname.endsWith('/teams')) {
       const search = parsed.searchParams.get('search').toLowerCase();
-      if (search.includes('zhejiang')) return response([{ team: { id: 100, name: 'Hangzhou Greentown' } }]);
+      if (search.includes('zhejiang') || search.includes('hangzhou')) return response([{ team: { id: 100, name: 'Hangzhou Greentown' } }]);
       if (search.includes('qingdao')) return response([{ team: { id: 200, name: 'Qingdao Jonoon' } }]);
       return response([]);
     }
@@ -119,7 +119,7 @@ test('resolves Zhejiang vs Qingdao by team IDs when daily fixture listings omit 
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.metrics.failed, 0);
   assert.equal(result.opportunities[0].historicalContext.fixtureId, 1523197);
-  assert.equal(result.opportunities[0].intelligenceEvidence.resolutionMethod, 'team_id_window');
+  assert.equal(result.opportunities[0].intelligenceEvidence.resolution.method, 'team_window');
   assert.ok(calls.some(url => new URL(url).pathname.endsWith('/teams')));
   assert.ok(calls.some(url => new URL(url).searchParams.has('from')));
 });
@@ -130,7 +130,7 @@ test('fails closed when API-Football cannot identify the exact fixture', async (
   assert.equal(result.metrics.failed, 1);
   assert.equal(result.opportunities[0].historicalContext, undefined);
   assert.equal(result.opportunities[0].intelligenceEvidence.joined, false);
-  assert.ok(result.opportunities[0].intelligenceEvidence.diagnostics.resolution.teamWindow);
+  assert.ok(result.opportunities[0].intelligenceEvidence.diagnostics.resolutionMethodsTried.includes('team_window'));
   const dossier = buildMatchDossier(result.opportunities[0]);
   assert.equal(dossier.committee.approved, false);
   assert.ok(dossier.committee.missingEvidence.includes('historical'));
@@ -159,7 +159,7 @@ test('reuses one complete failed resolution ladder for multiple selections of th
   let calls = 0;
   const opportunities = ['home', 'draw', 'away'].map(selection => ({ eventId: 'same-event', homeTeam: 'Unknown Home', awayTeam: 'Unknown Away', kickoff, market: 'match_winner', selection }));
   const result = await joinIntelligenceEvidence(opportunities, apiEnv(), async () => { calls++; return response([]); });
-  assert.equal(calls, 5);
+  assert.equal(calls, 7);
   assert.equal(result.metrics.failed, 3);
   assert.equal(result.metrics.uniqueFixtures, 1);
 });
