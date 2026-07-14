@@ -4,6 +4,7 @@ const { fetchProviderFeed, providerStatus } = require('./provider-adapters');
 const { registry, orchestrateProviderFetch } = require('./provider-orchestrator');
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 const { joinBet365Feed } = require('./bet365-reference-joiner');
+const { joinIntelligenceEvidence } = require('../intelligence/intelligence-evidence-join');
 
 const ALLOWED_MARKETS = new Set(['match_winner', 'total_goals_over_2_5', 'both_teams_to_score']);
 const ALLOWED_STATUS = new Set(['scheduled', 'not_started', 'pre_match']);
@@ -106,15 +107,25 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}
   try{ const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch); const joined=joinBet365Feed(accepted,feed); return {accepted:joined.opportunities,metrics:{requested:true,events:feed.events.length,joined:joined.joined,unmatched:joined.unmatched,error:null}}; }
   catch(error){ return {accepted,metrics:{requested:true,joined:0,unmatched:accepted.length,error:String(error?.message||error)}}; }
 }
+async function enrichWithIntelligence({accepted,env,source,fetchImpl}){
+  if(source!=='remote') return {accepted,metrics:{requested:false,joined:0,failed:0,errors:[]}};
+  const joined=await joinIntelligenceEvidence(accepted,env,fetchImpl||fetch);
+  return {accepted:joined.opportunities,metrics:joined.metrics};
+}
 async function runFeedPickPipeline({env={},source='fixture',fetchImpl,requestedProvider='auto',allowRemote=false}={}){
   const fetchedAt=nowIso(); await audit(env,'ingestion_started',{source}); let raw,providerError=null,orchestration=null;
   try{ const got=await getRawFeed({env,source,fetchImpl,requestedProvider,allowRemote});raw=got.raw;orchestration=got.orchestration;if(orchestration?.blocked)providerError=orchestration.errorType||'provider_blocked'; }
   catch(e){providerError=String(e?.message||e);await audit(env,'provider_error',{source,error:providerError});raw={source,fetchedAt,events:[]};}
-  const normalized=normalizeFeed(raw,{requireRealMetrics:source==='remote'}), selectedProvider=orchestration?.selectedProvider||(source==='fixture'?'fixture':null), reference=await enrichWithBet365({accepted:normalized.accepted,env,source,selectedProvider,fetchImpl}), accepted=reference.accepted,rejected=normalized.rejected;
-  const reasons=rejectionReasons(rejected),consensusMetrics={generated:accepted.filter(item=>item.consensusTrace?.model==='market-consensus-v1').length,blockedInsufficientBookmakers:reasons.insufficient_bookmakers||0,blockedIncompleteMarket:reasons.market_incomplete||0,blockedInvalidOdds:reasons.invalid_decimal_odd||0,blockedStale:reasons.stale_quote||0,blockedUnstableConsensus:reasons.unstable_consensus||0,bet365Reference:reference.metrics};
-  await audit(env,'data_accepted',{count:accepted.length});await audit(env,'data_discarded',{count:rejected.length,reasons});await audit(env,'pipeline_execution',{opportunities:accepted.length,bet365Joined:reference.metrics.joined});
+  const normalized=normalizeFeed(raw,{requireRealMetrics:source==='remote'});
+  const selectedProvider=orchestration?.selectedProvider||(source==='fixture'?'fixture':null);
+  const reference=await enrichWithBet365({accepted:normalized.accepted,env,source,selectedProvider,fetchImpl});
+  const intelligence=await enrichWithIntelligence({accepted:reference.accepted,env,source,fetchImpl});
+  const accepted=intelligence.accepted,rejected=normalized.rejected;
+  const reasons=rejectionReasons(rejected),consensusMetrics={generated:accepted.filter(item=>item.consensusTrace?.model==='market-consensus-v1').length,blockedInsufficientBookmakers:reasons.insufficient_bookmakers||0,blockedIncompleteMarket:reasons.market_incomplete||0,blockedInvalidOdds:reasons.invalid_decimal_odd||0,blockedStale:reasons.stale_quote||0,blockedUnstableConsensus:reasons.unstable_consensus||0,bet365Reference:reference.metrics,intelligenceEvidence:intelligence.metrics};
+  await audit(env,'data_accepted',{count:accepted.length});await audit(env,'data_discarded',{count:rejected.length,reasons});await audit(env,'pipeline_execution',{opportunities:accepted.length,bet365Joined:reference.metrics.joined,intelligenceJoined:intelligence.metrics.joined});
   const pipeline=await orchestratePickPipeline(accepted),completedAt=nowIso();
-  const result={ok:!providerError,source:raw.source||source,fetchedAt,dryRun:true,requestedProvider,selectedProvider,fallbackUsed:!!orchestration?.fallbackUsed,attempts:orchestration?.attempts||[],providerHealth:orchestration?.providerHealth||null,startedAt:fetchedAt,completedAt,durationMs:Date.parse(completedAt)-Date.parse(fetchedAt),quota:orchestration?.providerHealth?.find(p=>p.providerId===selectedProvider)?.quota||null,freshness:orchestration?.freshness||null,eventsReceived:Array.isArray(raw.events)?raw.events.length:0,opportunitiesAccepted:accepted.length,opportunitiesRejected:rejected.length,rejectionReasons:reasons,bestPick:pipeline.bestPick,picks:pipeline.picks,blocked:pipeline.discarded,metrics:{...pipeline.metrics,consensus:consensusMetrics,providerError},twitterPreview:pipeline.tweetPreview,telegramPreview:pipeline.telegramPreview,safety:pipeline.safety,externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}};
+  const blockers=[...new Set(pipeline.discarded.flatMap(item=>item.blockedReasons||item.reasonCodes||[]))];
+  const result={ok:!providerError,ready:!providerError&&blockers.length===0&&!!pipeline.bestPick,blockers,source:raw.source||source,fetchedAt,dryRun:true,requestedProvider,selectedProvider,fallbackUsed:!!orchestration?.fallbackUsed,attempts:orchestration?.attempts||[],providerHealth:orchestration?.providerHealth||null,startedAt:fetchedAt,completedAt,durationMs:Date.parse(completedAt)-Date.parse(fetchedAt),quota:orchestration?.providerHealth?.find(p=>p.providerId===selectedProvider)?.quota||null,freshness:orchestration?.freshness||null,eventsReceived:Array.isArray(raw.events)?raw.events.length:0,opportunitiesAccepted:accepted.length,opportunitiesRejected:rejected.length,rejectionReasons:reasons,bestPick:pipeline.bestPick,picks:pipeline.picks,blocked:pipeline.discarded,metrics:{...pipeline.metrics,consensus:consensusMetrics,providerError},twitterPreview:pipeline.tweetPreview,telegramPreview:pipeline.telegramPreview,safety:pipeline.safety,externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}};
   if(env?.LIVE_KV?.put){try{await env.LIVE_KV.put(CACHE_KEY,JSON.stringify(result),{expirationTtl:300});}catch(e){}} await audit(env,'final_result',{bestPickId:result.bestPick?.id||null,dryRun:true});return result;
 }
 function rejectionReasons(rejected){return rejected.reduce((acc,r)=>{acc[r.reason]=(acc[r.reason]||0)+1;return acc;},{});}
@@ -123,4 +134,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365};
+module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365,enrichWithIntelligence};
