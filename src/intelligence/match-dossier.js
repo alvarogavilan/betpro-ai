@@ -108,6 +108,7 @@ function buildCommitteeDecision(event = {}) {
 
 function buildMatchDossier(event = {}) {
   const committee = buildCommitteeDecision(event);
+  const evidenceJoin = object(event.intelligenceEvidence);
   return {
     model: 'match-dossier-v1',
     eventId: text(event.eventId || event.id || event.fixtureId),
@@ -117,8 +118,9 @@ function buildMatchDossier(event = {}) {
     awayTeam: text(event.awayTeam || event.away || event.fixture?.away),
     mode: committee.mode,
     evidence: evidencePacket(event),
+    evidenceJoin,
     committee,
-    sourceFreshness: event.sourceFreshness || event.freshness || null,
+    sourceFreshness: event.sourceFreshness || event.freshness || evidenceJoin?.fetchedAt || null,
     createdAt: new Date().toISOString()
   };
 }
