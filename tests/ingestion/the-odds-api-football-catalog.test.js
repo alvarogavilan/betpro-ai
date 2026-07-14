@@ -12,16 +12,15 @@ const {
 
 const NOW = Date.parse('2026-07-14T12:00:00.000Z');
 const BASE = 'https://api.the-odds-api.com/v4/sports/soccer_epl/odds?regions=eu&markets=h2h';
-const isolated = test.skip;
 
-isolated('keeps configured sport first and bounds requests without duplicates', () => {
+test('keeps configured sport first and bounds requests without duplicates', () => {
   assert.equal(configuredSportKey(BASE), 'soccer_epl');
   const keys = sportKeys({ BETPRO_THE_ODDS_API_SPORT_KEYS: 'soccer_usa_mls,soccer_epl,soccer_china_superleague', BETPRO_THE_ODDS_API_MAX_SPORT_REQUESTS: '3' }, BASE);
   assert.deepEqual(keys, ['soccer_epl', 'soccer_usa_mls', 'soccer_china_superleague']);
   assert.ok(DEFAULT_MAX_REQUESTS <= 5);
 });
 
-isolated('builds sport-specific URLs with a strict 24-hour window', () => {
+test('builds sport-specific URLs with a strict 24-hour window', () => {
   const url = new URL(sportUrl(BASE, 'soccer_usa_mls', NOW));
   assert.equal(url.pathname, '/v4/sports/soccer_usa_mls/odds');
   assert.equal(url.searchParams.get('regions'), 'eu');
@@ -29,13 +28,13 @@ isolated('builds sport-specific URLs with a strict 24-hour window', () => {
   assert.equal(url.searchParams.get('commenceTimeTo'), '2026-07-15T12:00:00.000Z');
 });
 
-isolated('accepts only future events inside the 24-hour window', () => {
+test('accepts only future events inside the 24-hour window', () => {
   assert.equal(withinWindow({ commence_time: '2026-07-14T13:00:00.000Z' }, NOW), true);
   assert.equal(withinWindow({ commence_time: '2026-07-14T11:59:59.000Z' }, NOW), false);
   assert.equal(withinWindow({ commence_time: new Date(NOW + MAX_PREMATCH_WINDOW_MS + 1).toISOString() }, NOW), false);
 });
 
-isolated('merges competitions, deduplicates events and tolerates a partial failure', async () => {
+test('merges competitions, deduplicates events and tolerates a partial failure', async () => {
   const calls = [];
   const result = await fetchFootballCatalog({
     env: { BETPRO_THE_ODDS_API_SPORT_KEYS: 'soccer_usa_mls,soccer_china_superleague', BETPRO_THE_ODDS_API_MAX_SPORT_REQUESTS: '3' },
@@ -55,6 +54,6 @@ isolated('merges competitions, deduplicates events and tolerates a partial failu
   assert.equal(result.windowHours, 24);
 });
 
-isolated('fails closed when every competition request fails', async () => {
+test('fails closed when every competition request fails', async () => {
   await assert.rejects(fetchFootballCatalog({ env: { BETPRO_THE_ODDS_API_MAX_SPORT_REQUESTS: '2' }, configuredUrl: BASE, nowMs: NOW, fetchJson: async () => { throw new Error('provider_http_500'); } }), /the_odds_api_catalog_all_requests_failed/);
 });
