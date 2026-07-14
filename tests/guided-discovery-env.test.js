@@ -10,6 +10,8 @@ test('guidedDiscoveryEnv forces expanded limits when Bet365 catalog is present',
   const result = guidedDiscoveryEnv(env, [{ id:'bet365-event-1' }]);
   assert.equal(result.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT, '40');
   assert.equal(result.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT, '5');
+  assert.equal(env.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT, '24');
+  assert.equal(env.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT, '1');
   assert.notEqual(result, env);
 });
 
