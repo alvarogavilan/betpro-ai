@@ -1,5 +1,6 @@
 const DEFAULT_TIMEOUT_MS = 3000;
 const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
+const THE_ODDS_API_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const PROVIDERS = Object.freeze({
   generic: 'generic',
   theOddsApi: 'the-odds-api',
@@ -76,13 +77,19 @@ function fromGeneric(data, meta = {}) {
   if (!data || !Array.isArray(data.events)) throw new Error('provider_invalid_response');
   return { ...data, source: data.source || meta.provider || PROVIDERS.generic, fetchedAt: data.fetchedAt || nowIso() };
 }
+function isSoccerSportKey(value) { return clean(value).toLowerCase().startsWith('soccer_'); }
+function insideTheOddsApiWindow(event, nowMs = Date.now()) {
+  const startsAt = Date.parse(event?.commence_time || '');
+  const untilKickoff = startsAt - nowMs;
+  return Number.isFinite(startsAt) && untilKickoff >= 0 && untilKickoff <= THE_ODDS_API_PREMATCH_HORIZON_MS;
+}
 function fromTheOddsApi(data, meta = {}) {
   if (!Array.isArray(data)) throw new Error('provider_invalid_response');
   const fetchedAt = nowIso();
-  const events = data.map((event) => {
+  const events = data.filter(event => isSoccerSportKey(event?.sport_key) && insideTheOddsApiWindow(event)).map((event) => {
     const context = { homeTeam: clean(event.home_team), awayTeam: clean(event.away_team) };
     return {
-      id: clean(event.id), sport: clean(event.sport_key || event.sport_title || 'football').toLowerCase(), competition: clean(event.sport_title || event.league || event.sport_key),
+      id: clean(event.id), sport: 'football', competition: clean(event.sport_title || event.league || event.sport_key),
       startsAt: event.commence_time, homeTeam: context.homeTeam, awayTeam: context.awayTeam, status: 'scheduled',
       odds: (Array.isArray(event.bookmakers) ? event.bookmakers : []).flatMap(book => (Array.isArray(book.markets) ? book.markets : []).flatMap(market => {
         const normalizedMarket = marketName(market.key);
@@ -91,7 +98,7 @@ function fromTheOddsApi(data, meta = {}) {
         })).filter(Boolean);
       }))
     };
-  });
+  }).filter(event => event.id && event.homeTeam && event.awayTeam && event.odds.length > 0);
   return { source: PROVIDERS.theOddsApi, fetchedAt, events };
 }
 function apiFootballFixtureId(row = {}) { return clean(row.fixture?.id || row.id); }
@@ -171,13 +178,17 @@ function fromApiFootball(data, meta = {}) {
   }).filter(event => event.id && event.startsAt && event.odds.length > 0 && (event.status === 'in_progress' || (event.homeTeam && event.awayTeam)));
   return { source: PROVIDERS.apiFootball, fetchedAt, events };
 }
+function theOddsApiWindow(nowMs = Date.now()) {
+  return { commenceTimeFrom: new Date(nowMs).toISOString(), commenceTimeTo: new Date(nowMs + THE_ODDS_API_PREMATCH_HORIZON_MS).toISOString() };
+}
 function providerConfig(env = {}) {
   const provider = configuredProvider(env);
   if (!envFlag(env.BETPRO_FEED_PROVIDER_ENABLED)) throw new Error('remote_provider_not_configured');
   if (provider === PROVIDERS.theOddsApi) {
     const apiKey = requireSecret(env, 'BETPRO_THE_ODDS_API_KEY');
-    const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/soccer_epl/odds';
-    return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal' }), headers: {}, timeout: timeoutMs(env), secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
+    const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/upcoming/odds';
+    const window = theOddsApiWindow();
+    return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal', ...window }), headers: {}, timeout: timeoutMs(env), secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
   }
   if (provider === PROVIDERS.apiFootball) {
     const apiKey = requireSecret(env, 'BETPRO_API_FOOTBALL_KEY');
@@ -201,4 +212,4 @@ function providerStatus(env = {}) {
   try { cfg = providerConfig(env); } catch (e) { error = String(e?.message || e); }
   return { enabled: envFlag(env.BETPRO_FEED_PROVIDER_ENABLED), provider: configuredProvider(env), configured: !!cfg, error, timeoutMs: timeoutMs(env), secrets: cfg?.secretEnv?.map(key => ({ key, value: redact(env[key]) })) || [] };
 }
-module.exports = { PROVIDERS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, enrichApiFootballRows, apiFootballFixturesUrl, marketName, normalizeSelection };
+module.exports = { PROVIDERS, THE_ODDS_API_PREMATCH_HORIZON_MS, providerConfig, providerStatus, fetchProviderFeed, fromGeneric, fromTheOddsApi, fromApiFootball, enrichApiFootballRows, apiFootballFixturesUrl, marketName, normalizeSelection, isSoccerSportKey, insideTheOddsApiWindow, theOddsApiWindow };
