@@ -116,6 +116,17 @@ test('matches conservative organization and location aliases with exact orientat
   assert.equal(matchingFixture(rows, { homeTeam: 'Malzenice', awayTeam: 'Besiktas', kickoff }), null);
 });
 
+test('matches verified historical Chinese club names without relaxing fixture identity', () => {
+  const chinaKickoff = '2026-07-14T11:35:00.000Z';
+  assert.equal(compatibleTeam('Zhejiang', 'Hangzhou Greentown'), true);
+  assert.equal(compatibleTeam('Qingdao Hainiu FC', 'Qingdao Jonoon'), true);
+  const rows = [fixtureRow(1523197, 1, 'Hangzhou Greentown', 2, 'Qingdao Jonoon', null, null, 'NS', chinaKickoff)];
+  const matched = matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: chinaKickoff });
+  assert.equal(matched.fixture.id, 1523197);
+  assert.equal(matchingFixture(rows, { homeTeam: 'Qingdao Hainiu FC', awayTeam: 'Zhejiang', kickoff: chinaKickoff }), null);
+  assert.equal(matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: '2026-07-14T12:00:00.000Z' }), null);
+});
+
 test('reuses one failed three-date fixture lookup for multiple market selections of the same event', async () => {
   let calls = 0;
   const opportunities = ['home', 'draw', 'away'].map(selection => ({
