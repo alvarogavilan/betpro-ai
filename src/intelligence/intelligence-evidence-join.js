@@ -57,40 +57,84 @@ function matchingFixture(rows = [], opportunity = {}) {
     && Math.abs(kickoff - kickoffOf(row)) <= MAX_KICKOFF_SKEW_MS) || null;
 }
 function utcDateWithOffset(date, offsetDays) {
-  const shifted = new Date(date.getTime() + offsetDays * 24 * 60 * 60 * 1000);
-  return shifted.toISOString().slice(0, 10);
+  return new Date(date.getTime() + offsetDays * 86400000).toISOString().slice(0, 10);
 }
-async function fixtureRowsAroundKickoff(kickoff, env, fetchImpl) {
-  const dates = [-1, 0, 1].map(offset => utcDateWithOffset(kickoff, offset));
-  const batches = await Promise.all(dates.map(date => fetchApiFootball(env, '/fixtures', { date, timezone: 'UTC' }, fetchImpl)));
+function dedupeFixtures(rows = []) {
   const seen = new Set();
-  return batches.flat().filter(row => {
+  return rows.filter(row => {
     const key = row.fixture?.id || [row.teams?.home?.id, row.teams?.away?.id, row.fixture?.date].join('|');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
-function fixtureDiagnostics(rows = [], opportunity = {}) {
-  const targetKickoff = Date.parse(opportunity.kickoff || opportunity.startTime || '');
-  const target = {
-    homeTeam: text(opportunity.homeTeam || opportunity.home),
-    awayTeam: text(opportunity.awayTeam || opportunity.away),
-    kickoff: opportunity.kickoff || opportunity.startTime || null
+async function settledRows(requests = []) {
+  const settled = await Promise.allSettled(requests);
+  const rows = settled.filter(item => item.status === 'fulfilled').flatMap(item => item.value);
+  const errors = settled.filter(item => item.status === 'rejected').map(item => text(item.reason?.message || item.reason));
+  return { rows: dedupeFixtures(rows), errors };
+}
+async function fixtureRowsAroundKickoff(kickoff, env, fetchImpl) {
+  const dates = [-1, 0, 1].map(offset => utcDateWithOffset(kickoff, offset));
+  const result = await settledRows(dates.map(date => fetchApiFootball(env, '/fixtures', { date, timezone: 'UTC' }, fetchImpl)));
+  return { ...result, dates };
+}
+function teamSearchTerms(value) {
+  const raw = text(value).replace(/\b(fc|cf|sc|afc)\b/ig, ' ').replace(/\s+/g, ' ').trim();
+  const canonical = canonicalTeam(value);
+  return [...new Set([raw, canonical].filter(term => term.length >= 3))];
+}
+async function resolveTeamIds(value, env, fetchImpl) {
+  const terms = teamSearchTerms(value);
+  const result = await settledRows(terms.map(search => fetchApiFootball(env, '/teams', { search }, fetchImpl)));
+  const candidates = result.rows
+    .map(row => row.team || row)
+    .filter(team => team?.id && compatibleTeam(team.name, value));
+  return {
+    ids: [...new Set(candidates.map(team => Number(team.id)).filter(Number.isFinite))],
+    candidates: candidates.slice(0, 5).map(team => ({ id: team.id, name: team.name })),
+    terms,
+    errors: result.errors
   };
-  const candidates = rows.map(row => {
+}
+async function fixtureRowsByTeams(opportunity, kickoff, env, fetchImpl) {
+  const home = await resolveTeamIds(opportunity.homeTeam || opportunity.home, env, fetchImpl);
+  const away = await resolveTeamIds(opportunity.awayTeam || opportunity.away, env, fetchImpl);
+  const from = utcDateWithOffset(kickoff, -1), to = utcDateWithOffset(kickoff, 1);
+  const ids = [...new Set([...home.ids, ...away.ids])];
+  const result = await settledRows(ids.map(team => fetchApiFootball(env, '/fixtures', { team, from, to, timezone: 'UTC' }, fetchImpl)));
+  return { ...result, home, away, from, to, queriedTeamIds: ids };
+}
+function fixtureDiagnostics(rows = [], opportunity = {}, resolution = {}) {
+  const targetKickoff = Date.parse(opportunity.kickoff || opportunity.startTime || '');
+  const target = { homeTeam: text(opportunity.homeTeam || opportunity.home), awayTeam: text(opportunity.awayTeam || opportunity.away), kickoff: opportunity.kickoff || opportunity.startTime || null };
+  const nearestCandidates = rows.map(row => {
     const rowKickoff = kickoffOf(row);
     return {
       fixtureId: row.fixture?.id || null,
-      homeTeam: text(row.teams?.home?.name),
-      awayTeam: text(row.teams?.away?.name),
-      kickoff: row.fixture?.date || null,
+      homeTeam: text(row.teams?.home?.name), awayTeam: text(row.teams?.away?.name), kickoff: row.fixture?.date || null,
       kickoffSkewMinutes: Number.isFinite(targetKickoff) && Number.isFinite(rowKickoff) ? round2(Math.abs(targetKickoff - rowKickoff) / 60000) : null,
-      homeCompatible: compatibleTeam(row.teams?.home?.name, target.homeTeam),
-      awayCompatible: compatibleTeam(row.teams?.away?.name, target.awayTeam)
+      homeCompatible: compatibleTeam(row.teams?.home?.name, target.homeTeam), awayCompatible: compatibleTeam(row.teams?.away?.name, target.awayTeam)
     };
   }).sort((a,b) => (a.kickoffSkewMinutes ?? Number.MAX_SAFE_INTEGER) - (b.kickoffSkewMinutes ?? Number.MAX_SAFE_INTEGER)).slice(0, 5);
-  return { target, rowsReceived: rows.length, nearestCandidates: candidates };
+  return { target, rowsReceived: rows.length, nearestCandidates, resolution };
+}
+async function resolveFixture(opportunity, kickoff, env, fetchImpl) {
+  const daily = await fixtureRowsAroundKickoff(kickoff, env, fetchImpl);
+  let fixture = matchingFixture(daily.rows, opportunity);
+  if (fixture) return { fixture, method: 'date_window', rows: daily.rows, trace: { dailyDates: daily.dates, dailyErrors: daily.errors } };
+  const byTeams = await fixtureRowsByTeams(opportunity, kickoff, env, fetchImpl);
+  const combined = dedupeFixtures([...daily.rows, ...byTeams.rows]);
+  fixture = matchingFixture(combined, opportunity);
+  return {
+    fixture,
+    method: fixture ? 'team_id_window' : null,
+    rows: combined,
+    trace: {
+      dailyDates: daily.dates, dailyErrors: daily.errors,
+      teamWindow: { from: byTeams.from, to: byTeams.to, queriedTeamIds: byTeams.queriedTeamIds, errors: byTeams.errors, home: byTeams.home, away: byTeams.away }
+    }
+  };
 }
 function completed(row = {}) { return ['FT', 'AET', 'PEN'].includes(text(row.fixture?.status?.short).toUpperCase()); }
 function resultForTeam(row = {}, teamId) {
@@ -139,11 +183,11 @@ function buildRisks(homeForm, awayForm, h2h, market) {
 async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) {
   const kickoff = new Date(opportunity.kickoff || opportunity.startTime);
   if (!Number.isFinite(kickoff.getTime())) throw new Error('intelligence_fixture_kickoff_missing');
-  const rows = await fixtureRowsAroundKickoff(kickoff, env, fetchImpl);
-  const fixture = matchingFixture(rows, opportunity);
+  const resolution = await resolveFixture(opportunity, kickoff, env, fetchImpl);
+  const fixture = resolution.fixture;
   if (!fixture) {
     const error = new Error('api_football_fixture_match_not_found');
-    error.diagnostics = fixtureDiagnostics(rows, opportunity);
+    error.diagnostics = fixtureDiagnostics(resolution.rows, opportunity, resolution.trace);
     throw error;
   }
   const fixtureId = fixture.fixture?.id, homeId = fixture.teams?.home?.id, awayId = fixture.teams?.away?.id;
@@ -154,7 +198,7 @@ async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) {
     fetchApiFootball(env, '/fixtures/headtohead', { h2h: `${homeId}-${awayId}`, last: H2H_LIMIT }, fetchImpl)
   ]);
   const homeForm = summarizeForm(homeRecent, homeId), awayForm = summarizeForm(awayRecent, awayId), h2h = summarizeH2h(headToHead, homeId, awayId), market = marketAnalysis(opportunity), fetchedAt = new Date().toISOString();
-  return { historicalContext: { source: 'api-football', fixtureId, league: fixture.league || null, homeTeamId: homeId, awayTeamId: awayId, headToHead: h2h, fetchedAt }, sportingAnalysis: { source: 'api-football', fixtureId, homeForm, awayForm, scheduledFixture: { kickoff: fixture.fixture?.date || null, venue: fixture.fixture?.venue || null, referee: fixture.fixture?.referee || null }, fetchedAt }, marketAnalysis: market, sportingThesis: buildThesis(opportunity, homeForm, awayForm, h2h), risks: buildRisks(homeForm, awayForm, h2h, market), intelligenceEvidence: { model: 'intelligence-evidence-join-v1', source: 'api-football', fixtureId, joined: true, fetchedAt } };
+  return { historicalContext: { source: 'api-football', fixtureId, league: fixture.league || null, homeTeamId: homeId, awayTeamId: awayId, headToHead: h2h, fetchedAt }, sportingAnalysis: { source: 'api-football', fixtureId, homeForm, awayForm, scheduledFixture: { kickoff: fixture.fixture?.date || null, venue: fixture.fixture?.venue || null, referee: fixture.fixture?.referee || null }, fetchedAt }, marketAnalysis: market, sportingThesis: buildThesis(opportunity, homeForm, awayForm, h2h), risks: buildRisks(homeForm, awayForm, h2h, market), intelligenceEvidence: { model: 'intelligence-evidence-join-v2', source: 'api-football', fixtureId, joined: true, resolutionMethod: resolution.method, fetchedAt } };
 }
 async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl = fetch) {
   if (!text(env.BETPRO_API_FOOTBALL_KEY) || !text(env.BETPRO_API_FOOTBALL_URL)) return { opportunities, metrics: { requested: false, joined: 0, failed: opportunities.length, errors: ['API_FOOTBALL_NOT_CONFIGURED'] } };
@@ -166,10 +210,10 @@ async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl 
     catch (error) {
       const message = text(error?.message || error), diagnostics = error?.diagnostics || null;
       errors.push({ eventId: opportunity.eventId || null, error: message, diagnostics });
-      output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v1', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } });
+      output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v2', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } });
     }
   }
   return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, VERIFIED_TEAM_ALIASES, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, fixtureDiagnostics, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
+module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, VERIFIED_TEAM_ALIASES, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, dedupeFixtures, fixtureRowsAroundKickoff, resolveTeamIds, fixtureRowsByTeams, resolveFixture, fixtureDiagnostics, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
