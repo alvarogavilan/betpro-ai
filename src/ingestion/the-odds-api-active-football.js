@@ -6,6 +6,7 @@ const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const DEFAULT_SPORT_SCAN_LIMIT = 24;
 const DEFAULT_ODDS_SPORT_LIMIT = 3;
 const DEFAULT_DISCOVERY_DELAY_MS = 200;
+const CLUB_NOISE = /\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
 
 function clean(value) { return String(value || '').trim(); }
 function bounded(value, fallback, max) { const n = Number(value); return Number.isFinite(n) && n > 0 ? Math.min(Math.floor(n), max) : fallback; }
@@ -32,7 +33,7 @@ function canonicalTeam(value) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting)\b/g, ' ')
+    .replace(CLUB_NOISE, ' ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
     .replace(/\s+/g, ' ');
@@ -131,10 +132,10 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
       overlappingSports:overlappingRows.length,
       overlappingEvents:selected.reduce((sum,row)=>sum+row.overlap,0),
       guidedByBet365:overlappingRows.length>0,
-      requestMode:'sequential_throttled_isolated_window_fallback',
+      requestMode:'sequential_throttled_isolated_window_fallback_canonical_club_names',
       discoveryDelayMs
     }
   };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_DISCOVERY_DELAY_MS, footballSport, withinWindow, canonicalTeam, sameFixture, overlapCount, fetchOddsForSport, fetchActiveTheOddsApiFootball };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_DISCOVERY_DELAY_MS, CLUB_NOISE, footballSport, withinWindow, canonicalTeam, sameFixture, overlapCount, fetchOddsForSport, fetchActiveTheOddsApiFootball };
