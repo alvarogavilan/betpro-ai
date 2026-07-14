@@ -50,6 +50,26 @@ function overlapCount(events = [], targets = []) {
   if (!Array.isArray(targets) || !targets.length) return 0;
   return events.reduce((count, event) => count + (targets.some(target => sameFixture(event, target)) ? 1 : 0), 0);
 }
+async function fetchOddsForSport({ sportKey, apiKey, env, from, to, fetchImpl }) {
+  const baseParams = {
+    apiKey,
+    regions:env.BETPRO_THE_ODDS_API_REGIONS || 'eu',
+    markets:env.BETPRO_THE_ODDS_API_MARKETS || 'h2h',
+    oddsFormat:'decimal'
+  };
+  try {
+    const rows = await fetchJson(withQuery(`/sports/${encodeURIComponent(sportKey)}/odds/`, {
+      ...baseParams,
+      commenceTimeFrom:from,
+      commenceTimeTo:to
+    }), fetchImpl);
+    return { rows, fallbackWithoutRemoteWindow:false };
+  } catch (error) {
+    if (clean(error?.message || error) !== 'provider_http_422') throw error;
+    const rows = await fetchJson(withQuery(`/sports/${encodeURIComponent(sportKey)}/odds/`, baseParams), fetchImpl);
+    return { rows, fallbackWithoutRemoteWindow:true };
+  }
+}
 
 async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs = Date.now(), targetEvents = []) {
   const apiKey = clean(env.BETPRO_THE_ODDS_API_KEY);
@@ -80,20 +100,15 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   const oddsPayloads = [];
   const successfulSportKeys = [];
   const oddsRequestFailures = [];
+  const oddsWindowFallbackSportKeys = [];
   for (let index = 0; index < selected.length; index++) {
     if (index > 0) await sleep(discoveryDelayMs);
     const { sport } = selected[index];
     try {
-      const rows = await fetchJson(withQuery(`/sports/${encodeURIComponent(sport.key)}/odds/`, {
-        apiKey,
-        regions:env.BETPRO_THE_ODDS_API_REGIONS || 'eu',
-        markets:env.BETPRO_THE_ODDS_API_MARKETS || 'h2h',
-        oddsFormat:'decimal',
-        commenceTimeFrom:from,
-        commenceTimeTo:to
-      }), fetchImpl);
-      oddsPayloads.push(rows);
+      const result = await fetchOddsForSport({ sportKey:sport.key, apiKey, env, from, to, fetchImpl });
+      oddsPayloads.push(result.rows);
       successfulSportKeys.push(sport.key);
+      if (result.fallbackWithoutRemoteWindow) oddsWindowFallbackSportKeys.push(sport.key);
     } catch (error) {
       oddsRequestFailures.push({ sportKey:sport.key, error:clean(error?.message || error) });
     }
@@ -111,14 +126,15 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
       selectedSportKeys:selected.map(row => row.sport.key),
       successfulSportKeys,
       oddsRequestFailures,
+      oddsWindowFallbackSportKeys,
       targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,
       overlappingSports:overlappingRows.length,
       overlappingEvents:selected.reduce((sum,row)=>sum+row.overlap,0),
       guidedByBet365:overlappingRows.length>0,
-      requestMode:'sequential_throttled_isolated',
+      requestMode:'sequential_throttled_isolated_window_fallback',
       discoveryDelayMs
     }
   };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_DISCOVERY_DELAY_MS, footballSport, withinWindow, canonicalTeam, sameFixture, overlapCount, fetchActiveTheOddsApiFootball };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_DISCOVERY_DELAY_MS, footballSport, withinWindow, canonicalTeam, sameFixture, overlapCount, fetchOddsForSport, fetchActiveTheOddsApiFootball };
