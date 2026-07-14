@@ -1,6 +1,7 @@
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const RECENT_MATCH_LIMIT = 5;
 const H2H_LIMIT = 10;
+const GENERIC_TEAM_TOKENS = new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
 
 function text(value) { return String(value || '').trim(); }
 function list(value) { return Array.isArray(value) ? value : []; }
@@ -11,7 +12,17 @@ function canonicalTeam(value) {
     .replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 }
-function sameTeam(left, right) { return canonicalTeam(left) === canonicalTeam(right); }
+function teamTokens(value) { return canonicalTeam(value).split(' ').filter(Boolean); }
+function compatibleTeam(left, right) {
+  const a = canonicalTeam(left), b = canonicalTeam(right);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const aTokens = teamTokens(a), bTokens = teamTokens(b);
+  const smaller = aTokens.length <= bTokens.length ? aTokens : bTokens;
+  const larger = new Set(aTokens.length <= bTokens.length ? bTokens : aTokens);
+  const distinctive = smaller.filter(token => token.length >= 5 && !GENERIC_TEAM_TOKENS.has(token));
+  return distinctive.length > 0 && smaller.every(token => larger.has(token));
+}
 function apiBase(env = {}) {
   const configured = text(env.BETPRO_API_FOOTBALL_URL);
   if (!configured) throw new Error('provider_missing_env_BETPRO_API_FOOTBALL_URL');
@@ -33,8 +44,8 @@ async function fetchApiFootball(env, path, params, fetchImpl = fetch) {
 function kickoffOf(row = {}) { return Date.parse(row.fixture?.date || row.date || ''); }
 function matchingFixture(rows = [], opportunity = {}) {
   const kickoff = Date.parse(opportunity.kickoff || opportunity.startTime || '');
-  return rows.find(row => sameTeam(row.teams?.home?.name, opportunity.homeTeam || opportunity.home)
-    && sameTeam(row.teams?.away?.name, opportunity.awayTeam || opportunity.away)
+  return rows.find(row => compatibleTeam(row.teams?.home?.name, opportunity.homeTeam || opportunity.home)
+    && compatibleTeam(row.teams?.away?.name, opportunity.awayTeam || opportunity.away)
     && Number.isFinite(kickoff) && Number.isFinite(kickoffOf(row))
     && Math.abs(kickoff - kickoffOf(row)) <= MAX_KICKOFF_SKEW_MS) || null;
 }
@@ -102,10 +113,11 @@ async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl 
   const cache = new Map(), errors = [], output = []; let joined = 0;
   for (const opportunity of opportunities) {
     const key = [canonicalTeam(opportunity.homeTeam), canonicalTeam(opportunity.awayTeam), text(opportunity.kickoff || opportunity.startTime)].join('|');
-    try { if (!cache.has(key)) cache.set(key, await fetchEvidenceForFixture(opportunity, env, fetchImpl)); output.push({ ...opportunity, ...cache.get(key) }); joined++; }
+    if (!cache.has(key)) cache.set(key, fetchEvidenceForFixture(opportunity, env, fetchImpl));
+    try { const evidence = await cache.get(key); output.push({ ...opportunity, ...evidence }); joined++; }
     catch (error) { const message = text(error?.message || error); errors.push({ eventId: opportunity.eventId || null, error: message }); output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v1', source: 'api-football', joined: false, error: message, fetchedAt: new Date().toISOString() } }); }
   }
   return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, matchingFixture, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
+module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
