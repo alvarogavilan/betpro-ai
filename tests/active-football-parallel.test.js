@@ -1,6 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { mapWithConcurrency } = require('../src/ingestion/the-odds-api-active-football');
+const {
+  DEFAULT_SPORT_SCAN_LIMIT,
+  DEFAULT_ODDS_SPORT_LIMIT,
+  mapWithConcurrency,
+  teamCompatible,
+  sameFixture
+} = require('../src/ingestion/the-odds-api-active-football');
 
 test('mapWithConcurrency preserves input order and enforces the concurrency limit', async () => {
   let active = 0;
@@ -22,4 +28,39 @@ test('mapWithConcurrency preserves input order and enforces the concurrency limi
 test('mapWithConcurrency handles an empty list without spawning workers', async () => {
   const results = await mapWithConcurrency([], 4, async value => value);
   assert.deepEqual(results, []);
+});
+
+test('expanded radar defaults remain bounded', () => {
+  assert.equal(DEFAULT_SPORT_SCAN_LIMIT, 40);
+  assert.equal(DEFAULT_ODDS_SPORT_LIMIT, 5);
+});
+
+test('teamCompatible accepts conservative organization aliases', () => {
+  assert.equal(teamCompatible('Besiktas', 'Besiktas Istanbul'), true);
+  assert.equal(teamCompatible('OFK Dynamo Malzenice', 'Malzenice'), true);
+  assert.equal(teamCompatible('France', 'Spain'), false);
+  assert.equal(teamCompatible('United', 'Manchester United'), false);
+});
+
+test('sameFixture keeps orientation and ten-minute kickoff boundary', () => {
+  const event = {
+    home_team:'Besiktas',
+    away_team:'OFK Dynamo Malzenice',
+    commence_time:'2026-07-14T19:00:00.000Z'
+  };
+  assert.equal(sameFixture(event, {
+    homeTeam:'Besiktas Istanbul',
+    awayTeam:'Malzenice',
+    kickoff:'2026-07-14T19:09:59.000Z'
+  }), true);
+  assert.equal(sameFixture(event, {
+    homeTeam:'Malzenice',
+    awayTeam:'Besiktas Istanbul',
+    kickoff:'2026-07-14T19:00:00.000Z'
+  }), false);
+  assert.equal(sameFixture(event, {
+    homeTeam:'Besiktas Istanbul',
+    awayTeam:'Malzenice',
+    kickoff:'2026-07-14T19:10:01.000Z'
+  }), false);
 });
