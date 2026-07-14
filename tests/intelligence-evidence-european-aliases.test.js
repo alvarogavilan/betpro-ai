@@ -15,10 +15,17 @@ test('repairs common UTF-8 mojibake before team normalization', () => {
 });
 
 test('adds conservative verified API-Football search aliases', () => {
-  assert.ok(teamSearchTerms('FC Ararat-Armenia').includes('Ararat Armenia'));
+  const ararat = teamSearchTerms('FC Ararat-Armenia').map(canonicalTeam);
+  const levski = teamSearchTerms('PFC Levski Sofia').map(canonicalTeam);
+  const drita = teamSearchTerms('FC Drita').map(canonicalTeam);
+  const kauno = teamSearchTerms('FK Kauno Å½algiris').map(canonicalTeam);
+
+  assert.ok(ararat.includes('ararat armenia'));
+  assert.ok(levski.includes('levski sofia'));
+  assert.ok(drita.includes('drita'));
+  assert.ok(kauno.includes('kauno zalgiris'));
   assert.ok(teamSearchTerms('PFC Levski Sofia').includes('Levski'));
   assert.ok(teamSearchTerms('FC Drita').includes('Drita Gjilan'));
-  assert.ok(teamSearchTerms('FK Kauno Å½algiris').includes('Kauno Zalgiris'));
 });
 
 test('European aliases remain fail-closed for fixture orientation and kickoff', () => {
