@@ -1,3 +1,4 @@
+const { fetchFootballCatalog } = require('./the-odds-api-football-catalog');
 const DEFAULT_TIMEOUT_MS = 3000;
 const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
 const PROVIDERS = Object.freeze({
@@ -103,11 +104,7 @@ function apiFootballFixturesUrl(oddsUrl, ids) {
   u.searchParams.set('ids', ids.join('-'));
   return u.toString();
 }
-function chunk(values, size) {
-  const groups = [];
-  for (let i = 0; i < values.length; i += size) groups.push(values.slice(i, i + size));
-  return groups;
-}
+function chunk(values, size) { const groups = []; for (let i = 0; i < values.length; i += size) groups.push(values.slice(i, i + size)); return groups; }
 async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
   const rows = Array.isArray(data?.response) ? data.response : null;
   if (!rows) throw new Error('provider_invalid_response');
@@ -117,44 +114,27 @@ async function enrichApiFootballRows(data, cfg, fetchImpl = fetch) {
   for (const ids of chunk(missingIds, API_FOOTBALL_FIXTURE_BATCH_SIZE)) {
     const fixtureData = await fetchJson(apiFootballFixturesUrl(cfg.url, ids), { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
     const fixtures = Array.isArray(fixtureData?.response) ? fixtureData.response : [];
-    for (const fixtureRow of fixtures) {
-      const id = apiFootballFixtureId(fixtureRow);
-      if (id) lookup.set(id, fixtureRow);
-    }
+    for (const fixtureRow of fixtures) { const id = apiFootballFixtureId(fixtureRow); if (id) lookup.set(id, fixtureRow); }
   }
-  return {
-    ...data,
-    response: rows.map(row => {
-      if (hasApiFootballTeams(row)) return row;
-      const fixtureRow = lookup.get(apiFootballFixtureId(row));
-      if (!fixtureRow) return row;
-      return {
-        ...row,
-        fixture: { ...(fixtureRow.fixture || {}), ...(row.fixture || {}) },
-        league: row.league || fixtureRow.league,
-        teams: fixtureRow.teams || row.teams
-      };
-    })
-  };
+  return { ...data, response: rows.map(row => {
+    if (hasApiFootballTeams(row)) return row;
+    const fixtureRow = lookup.get(apiFootballFixtureId(row));
+    if (!fixtureRow) return row;
+    return { ...row, fixture: { ...(fixtureRow.fixture || {}), ...(row.fixture || {}) }, league: row.league || fixtureRow.league, teams: fixtureRow.teams || row.teams };
+  }) };
 }
 function apiFootballPreMatchOdds(row, meta, fetchedAt) {
   const context = { homeTeam: clean(row.teams?.home?.name), awayTeam: clean(row.teams?.away?.name) };
   return (Array.isArray(row.bookmakers) ? row.bookmakers : []).flatMap(book => (Array.isArray(book.bets) ? book.bets : []).flatMap(bet => {
     const normalizedMarket = marketName(bet.name || bet.label);
-    return (Array.isArray(bet.values) ? bet.values : []).map(value => canonicalQuote(normalizedMarket, value, context, {
-      decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt
-    })).filter(Boolean);
+    return (Array.isArray(bet.values) ? bet.values : []).map(value => canonicalQuote(normalizedMarket, value, context, { decimalOdd: Number(value.odd), bookmaker: clean(book.name || meta.provider), timestamp: row.update || fetchedAt })).filter(Boolean);
   }));
 }
 function apiFootballLiveOdds(row, meta, fetchedAt) {
   const context = { homeTeam: clean(row.teams?.home?.name), awayTeam: clean(row.teams?.away?.name) };
   return (Array.isArray(row.odds) ? row.odds : []).flatMap(bet => {
     const normalizedMarket = marketName(bet.name || bet.label);
-    return (Array.isArray(bet.values) ? bet.values : [])
-      .filter(value => value?.suspended !== true && value?.odd !== undefined && value?.odd !== null)
-      .map(value => canonicalQuote(normalizedMarket, value, context, {
-        decimalOdd: Number(value.odd), bookmaker: clean(meta.bookmaker || 'API-Football live odds'), timestamp: row.update || fetchedAt
-      })).filter(Boolean);
+    return (Array.isArray(bet.values) ? bet.values : []).filter(value => value?.suspended !== true && value?.odd !== undefined && value?.odd !== null).map(value => canonicalQuote(normalizedMarket, value, context, { decimalOdd: Number(value.odd), bookmaker: clean(meta.bookmaker || 'API-Football live odds'), timestamp: row.update || fetchedAt })).filter(Boolean);
   });
 }
 function fromApiFootball(data, meta = {}) {
@@ -162,12 +142,8 @@ function fromApiFootball(data, meta = {}) {
   if (!rows) throw new Error('provider_invalid_response');
   const fetchedAt = nowIso();
   const events = rows.map((row) => {
-    const fixture = row.fixture || {}; const league = row.league || {}; const teams = row.teams || {};
-    const live = Array.isArray(row.odds) && !Array.isArray(row.bookmakers);
-    return {
-      id: clean(fixture.id || row.fixture || row.id), sport: 'football', competition: clean(league.name || row.league?.name || 'Live'), startsAt: fixture.date || row.update || fetchedAt, homeTeam: clean(teams.home?.name || row.teams?.home?.name), awayTeam: clean(teams.away?.name || row.teams?.away?.name), status: live ? 'in_progress' : 'scheduled',
-      odds: live ? apiFootballLiveOdds(row, meta, fetchedAt) : apiFootballPreMatchOdds(row, meta, fetchedAt)
-    };
+    const fixture = row.fixture || {}; const league = row.league || {}; const teams = row.teams || {}; const live = Array.isArray(row.odds) && !Array.isArray(row.bookmakers);
+    return { id: clean(fixture.id || row.fixture || row.id), sport: 'football', competition: clean(league.name || row.league?.name || 'Live'), startsAt: fixture.date || row.update || fetchedAt, homeTeam: clean(teams.home?.name || row.teams?.home?.name), awayTeam: clean(teams.away?.name || row.teams?.away?.name), status: live ? 'in_progress' : 'scheduled', odds: live ? apiFootballLiveOdds(row, meta, fetchedAt) : apiFootballPreMatchOdds(row, meta, fetchedAt) };
   }).filter(event => event.id && event.startsAt && event.odds.length > 0 && (event.status === 'in_progress' || (event.homeTeam && event.awayTeam)));
   return { source: PROVIDERS.apiFootball, fetchedAt, events };
 }
@@ -188,12 +164,13 @@ function providerConfig(env = {}) {
 }
 async function fetchProviderFeed(env = {}, fetchImpl = fetch) {
   const cfg = providerConfig(env);
-  let data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
-  if (cfg.provider === PROVIDERS.theOddsApi) return fromTheOddsApi(data, cfg);
-  if (cfg.provider === PROVIDERS.apiFootball) {
-    data = await enrichApiFootballRows(data, cfg, fetchImpl);
-    return fromApiFootball(data, cfg);
+  if (cfg.provider === PROVIDERS.theOddsApi) {
+    const catalog = await fetchFootballCatalog({ env, configuredUrl: cfg.url, fetchJson: url => fetchJson(url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl }) });
+    const feed = fromTheOddsApi(catalog.events, cfg);
+    return { ...feed, catalog: { attempts: catalog.attempts, sportKeys: catalog.sportKeys, windowHours: catalog.windowHours } };
   }
+  let data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
+  if (cfg.provider === PROVIDERS.apiFootball) { data = await enrichApiFootballRows(data, cfg, fetchImpl); return fromApiFootball(data, cfg); }
   return fromGeneric(data, cfg);
 }
 function providerStatus(env = {}) {
