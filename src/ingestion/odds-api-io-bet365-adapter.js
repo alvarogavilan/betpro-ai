@@ -42,17 +42,36 @@ async function fetchBet365PrematchEvents(env = {}, fetchImpl = fetch, nowMs = Da
   if (!Array.isArray(payload)) throw new Error('odds_api_io_invalid_events_response');
   return payload.filter(event => insidePrematchWindow(event, nowMs)).map(normalizeCatalogEvent);
 }
+function freshMarketTimestamp(market = {}, payload = {}, nowMs = Date.now()) {
+  const updatedAt = market?.updatedAt || payload?.updatedAt || null;
+  const ageMs = nowMs - Date.parse(updatedAt || '');
+  return Number.isFinite(ageMs) && ageMs >= 0 && ageMs <= MAX_QUOTE_AGE_MS ? updatedAt : null;
+}
 function normalizeMoneyline(event, payload, nowMs = Date.now()) {
   const markets = payload?.bookmakers?.Bet365;
   if (!Array.isArray(markets)) return [];
   const market = markets.find(item => clean(item?.name).toUpperCase() === 'ML');
   const row = Array.isArray(market?.odds) ? market.odds[0] : null;
-  const updatedAt = market?.updatedAt || payload?.updatedAt || null;
-  const ageMs = nowMs - Date.parse(updatedAt || '');
-  if (!row || !Number.isFinite(ageMs) || ageMs < 0 || ageMs > MAX_QUOTE_AGE_MS) return [];
+  const updatedAt = freshMarketTimestamp(market, payload, nowMs);
+  if (!row || !updatedAt) return [];
   return ['home', 'draw', 'away'].map(selection => ({
     market: 'match_winner', selection, decimalOdd: Number(row[selection]), bookmaker: 'Bet365', timestamp: updatedAt
   })).filter(quote => Number.isFinite(quote.decimalOdd) && quote.decimalOdd > 1);
+}
+function normalizeAllMoneylines(event, payload, nowMs = Date.now()) {
+  const quotes = [];
+  for (const [bookmaker, markets] of Object.entries(payload?.bookmakers || {})) {
+    if (!Array.isArray(markets)) continue;
+    const market = markets.find(item => clean(item?.name).toUpperCase() === 'ML');
+    const row = Array.isArray(market?.odds) ? market.odds[0] : null;
+    const updatedAt = freshMarketTimestamp(market, payload, nowMs);
+    if (!row || !updatedAt) continue;
+    for (const selection of ['home', 'draw', 'away']) {
+      const decimalOdd = Number(row[selection]);
+      if (Number.isFinite(decimalOdd) && decimalOdd > 1) quotes.push({ market:'match_winner', selection, decimalOdd, bookmaker:clean(bookmaker), timestamp:updatedAt });
+    }
+  }
+  return quotes;
 }
 async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date.now()) {
   const apiKey = requireKey(env);
@@ -65,8 +84,28 @@ async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date
   }
   return { source: 'odds-api-io-bet365', fetchedAt: nowIso(nowMs), events };
 }
+async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
+  const apiKey = requireKey(env);
+  const candidates = Array.isArray(candidatesInput) ? candidatesInput : await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
+  const limit = Math.max(1, Math.min(10, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT || 5)));
+  const events = [];
+  const failures = [];
+  for (const event of candidates.slice(0, limit)) {
+    try {
+      const oddsPayload = await fetchJson(apiUrl('/odds', { apiKey, eventId: event.id }), fetchImpl);
+      const odds = normalizeAllMoneylines(event, oddsPayload, nowMs);
+      const bookmakers = new Set(odds.map(quote => quote.bookmaker));
+      const hasBet365 = odds.some(quote => quote.bookmaker.toLowerCase() === 'bet365');
+      if (hasBet365 && bookmakers.size >= 3) events.push({ ...event, odds });
+      else failures.push({ eventId:event.id, reason:hasBet365 ? 'insufficient_bookmakers' : 'bet365_missing' });
+    } catch (error) {
+      failures.push({ eventId:event.id, reason:clean(error?.message || error) });
+    }
+  }
+  return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'bet365_catalog_consensus', candidatesReceived:candidates.length, candidatesRequested:Math.min(limit,candidates.length), eventsAccepted:events.length, failures } };
+}
 function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, normalizeCatalogEvent, normalizeMoneyline, insidePrematchWindow, providerStatus };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, providerStatus };
