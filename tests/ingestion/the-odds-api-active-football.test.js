@@ -52,7 +52,8 @@ test('discovers free event lists and requests odds only for active football comp
 
   const feed = await fetchActiveTheOddsApiFootball({ BETPRO_THE_ODDS_API_KEY:'secret', BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'3' }, fetchImpl, NOW);
   assert.equal(feed.events.length, 1);
-  assert.equal(feed.events[0].sport, 'soccer_active_a');
+  assert.equal(feed.events[0].sport, 'football');
+  assert.equal(feed.events[0].competition, 'Active A');
   assert.equal(feed.discovery.activeFootballSports, 2);
   assert.equal(feed.discovery.sportsInside24h, 1);
   assert.equal(feed.discovery.oddsSportsRequested, 1);
