@@ -64,6 +64,14 @@ function overlapCount(events = [], targets = []) {
   if (!Array.isArray(targets) || !targets.length) return 0;
   return events.reduce((count, event) => count + (targets.some(target => sameFixture(event, target)) ? 1 : 0), 0);
 }
+function resolveDiscoveryLimits(env = {}, targetEvents = []) {
+  const guidedByBet365Catalog = Array.isArray(targetEvents) && targetEvents.length > 0;
+  return {
+    scanLimit: guidedByBet365Catalog ? DEFAULT_SPORT_SCAN_LIMIT : bounded(env.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT, DEFAULT_SPORT_SCAN_LIMIT, 40),
+    oddsSportLimit: guidedByBet365Catalog ? DEFAULT_ODDS_SPORT_LIMIT : bounded(env.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, 5),
+    guidedByBet365Catalog
+  };
+}
 async function mapWithConcurrency(items, concurrency, mapper) {
   const results = new Array(items.length);
   let nextIndex = 0;
@@ -102,8 +110,7 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_THE_ODDS_API_KEY');
   const from = new Date(nowMs).toISOString();
   const to = new Date(nowMs + MAX_PREMATCH_HORIZON_MS).toISOString();
-  const scanLimit = bounded(env.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT, DEFAULT_SPORT_SCAN_LIMIT, 40);
-  const oddsSportLimit = bounded(env.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, 5);
+  const { scanLimit, oddsSportLimit, guidedByBet365Catalog } = resolveDiscoveryLimits(env, targetEvents);
   const discoveryDelayMs = bounded(env.BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_DELAY_MS, 2000);
   const discoveryConcurrency = bounded(env.BETPRO_THE_ODDS_API_DISCOVERY_CONCURRENCY, DEFAULT_DISCOVERY_CONCURRENCY, 8);
   const sports = await fetchJson(withQuery('/sports/', { apiKey }), fetchImpl);
@@ -122,7 +129,7 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   const overlappingRows = eligibleRows.filter(row => row.overlap > 0);
   const candidateRows = overlappingRows.length ? overlappingRows : eligibleRows;
   const selected = candidateRows.sort((a,b) => b.overlap - a.overlap || b.events.length - a.events.length || a.sport.key.localeCompare(b.sport.key)).slice(0, oddsSportLimit);
-  if (!selected.length) return { source:'the-odds-api', fetchedAt:new Date(nowMs).toISOString(), events:[], discovery:{ activeFootballSports:football.length, sportsScanned:eventRows.length, sportsInside24h:0, oddsSportsRequested:0, targetEvents:Array.isArray(targetEvents)?targetEvents.length:0, overlappingSports:0, overlappingEvents:0, eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({ sportKey:row.sport.key,error:row.error })), discoveryConcurrency } };
+  if (!selected.length) return { source:'the-odds-api', fetchedAt:new Date(nowMs).toISOString(), events:[], discovery:{ activeFootballSports:football.length, sportsScanned:eventRows.length, sportsInside24h:0, oddsSportsRequested:0, targetEvents:Array.isArray(targetEvents)?targetEvents.length:0, overlappingSports:0, overlappingEvents:0, eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({ sportKey:row.sport.key,error:row.error })), discoveryConcurrency, scanLimit, oddsSportLimit, guidedByBet365Catalog } };
   const oddsPayloads = [];
   const successfulSportKeys = [];
   const oddsRequestFailures = [];
@@ -158,6 +165,7 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
       overlappingSports:overlappingRows.length,
       overlappingEvents:selected.reduce((sum,row)=>sum+row.overlap,0),
       guidedByBet365:overlappingRows.length>0,
+      guidedByBet365Catalog,
       requestMode:'bounded_parallel_event_discovery_sequential_odds_window_fallback',
       discoveryDelayMs,
       discoveryConcurrency,
@@ -167,4 +175,4 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_SPORT_SCAN_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, CLUB_NOISE, footballSport, withinWindow, canonicalTeam, distinctiveTokens, teamCompatible, sameFixture, overlapCount, mapWithConcurrency, fetchOddsForSport, fetchActiveTheOddsApiFootball };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_SPORT_SCAN_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, CLUB_NOISE, footballSport, withinWindow, canonicalTeam, distinctiveTokens, teamCompatible, sameFixture, overlapCount, resolveDiscoveryLimits, mapWithConcurrency, fetchOddsForSport, fetchActiveTheOddsApiFootball };
