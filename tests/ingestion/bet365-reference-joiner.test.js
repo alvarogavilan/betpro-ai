@@ -49,13 +49,30 @@ test('joins a fresh exact Bet365 market selection and remaps provider event id s
   assert.equal(result.opportunities[0].bet365Reference.eventId, 'consensus-event-1');
   assert.equal(result.opportunities[0].bet365Reference.bookmaker, 'Bet365');
   assert.equal(result.opportunities[0].availableOdds.some(item => item.bookmaker === 'Bet365'), true);
+  assert.deepEqual(result.diagnostics.unmatchedDetails, []);
 });
 
-test('does not join a different selection or stale reference', () => {
-  const wrongSelection = joinBet365Feed([opportunity({ selection:'away' })], feed(), NOW);
-  assert.equal(wrongSelection.joined, 0);
+test('reports safe nearest-candidate diagnostics for unmatched selections', () => {
+  const result = joinBet365Feed([opportunity({ selection:'away' })], feed(), NOW);
+  assert.equal(result.joined, 0);
+  assert.equal(result.unmatched, 1);
+  assert.equal(result.diagnostics.teamMatches, 1);
+  assert.equal(result.diagnostics.fixtureMatches, 1);
+  assert.equal(result.diagnostics.marketSelectionMatches, 0);
+  assert.equal(result.diagnostics.unmatchedDetails.length, 1);
+  assert.equal(result.diagnostics.unmatchedDetails[0].target.selection, 'away');
+  assert.equal(result.diagnostics.unmatchedDetails[0].nearestCandidates[0].fixtureCompatible, true);
+  assert.equal(result.diagnostics.unmatchedDetails[0].nearestCandidates[0].selectionCompatible, false);
+  assert.equal('decimalOdd' in result.diagnostics.unmatchedDetails[0].nearestCandidates[0], false);
+});
+
+test('does not join a stale reference and records contract rejection safely', () => {
   const stale = feed();
   stale.events[0].odds[0].timestamp = '2026-07-14T06:00:00.000Z';
-  const staleResult = joinBet365Feed([opportunity()], stale, NOW);
-  assert.equal(staleResult.joined, 0);
+  const result = joinBet365Feed([opportunity()], stale, NOW);
+  assert.equal(result.joined, 0);
+  assert.equal(result.unmatched, 1);
+  assert.equal(result.diagnostics.marketSelectionMatches, 1);
+  assert.equal(result.diagnostics.unmatchedDetails.length, 1);
+  assert.equal(typeof result.diagnostics.unmatchedDetails[0].contractReason, 'string');
 });
