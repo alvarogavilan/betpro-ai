@@ -1,0 +1,108 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { joinIntelligenceEvidence } = require('../../src/intelligence/intelligence-evidence-join');
+const { buildMatchDossier } = require('../../src/intelligence/match-dossier');
+
+const kickoff = '2026-07-14T20:00:00.000Z';
+
+function fixtureRow(id, homeId, home, awayId, away, homeGoals = null, awayGoals = null, status = 'NS') {
+  return {
+    fixture: { id, date: kickoff, status: { short: status }, venue: { name: 'Test Ground' }, referee: 'Referee Name' },
+    league: { id: 10, name: 'Test League', season: 2026 },
+    teams: { home: { id: homeId, name: home }, away: { id: awayId, name: away } },
+    goals: { home: homeGoals, away: awayGoals }
+  };
+}
+
+function response(rows) {
+  return { ok: true, status: 200, json: async () => ({ response: rows }) };
+}
+
+test('joins API-Football historical and sporting evidence without weakening committee vetoes', async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) {
+      return response([fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]);
+    }
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') {
+      return response([
+        fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT'),
+        fixtureRow(2, 4, 'Team B', 1, 'Real Betis', 1, 1, 'FT')
+      ]);
+    }
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') {
+      return response([
+        fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT'),
+        fixtureRow(4, 6, 'Team D', 2, 'Sevilla', 2, 2, 'FT')
+      ]);
+    }
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) {
+      return response([
+        fixtureRow(5, 1, 'Real Betis', 2, 'Sevilla', 2, 1, 'FT'),
+        fixtureRow(6, 2, 'Sevilla', 1, 'Real Betis', 1, 1, 'FT')
+      ]);
+    }
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+
+  const opportunity = {
+    eventId: 'odds-event-1',
+    homeTeam: 'Real Betis',
+    awayTeam: 'Sevilla',
+    kickoff,
+    status: 'PRE_MATCH',
+    market: 'match_winner',
+    selection: 'home',
+    modelProbabilityPct: 55,
+    fairOdd: 1.82,
+    expectedValue: 10,
+    expectedEdge: 5,
+    availableOdds: [
+      { bookmaker: 'Book A', decimalOdd: 2, quoteTimestamp: '2026-07-14T19:55:00.000Z' },
+      { bookmaker: 'Book B', decimalOdd: 1.95, quoteTimestamp: '2026-07-14T19:55:00.000Z' },
+      { bookmaker: 'Bet365', decimalOdd: 1.98, quoteTimestamp: '2026-07-14T19:55:00.000Z' }
+    ],
+    bet365Reference: { bookmaker: 'Bet365', decimalOdd: 1.98, quoteTimestamp: '2026-07-14T19:55:00.000Z' },
+    consensusTrace: { model: 'market-consensus-v1' }
+  };
+
+  const result = await joinIntelligenceEvidence([opportunity], {
+    BETPRO_API_FOOTBALL_KEY: 'secret',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds'
+  }, fetchImpl);
+
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.failed, 0);
+  assert.equal(calls.length, 4);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.source, 'api-football');
+  assert.equal(enriched.sportingAnalysis.homeForm.wins, 1);
+  assert.equal(enriched.marketAnalysis.bet365Reference.bookmaker, 'Bet365');
+  assert.ok(enriched.sportingThesis.length >= 40);
+  assert.ok(enriched.risks.length > 0);
+
+  const dossier = buildMatchDossier(enriched);
+  assert.equal(dossier.evidenceJoin.joined, true);
+  assert.equal(dossier.committee.approved, true);
+  assert.deepEqual(dossier.committee.missingEvidence, []);
+  assert.deepEqual(dossier.committee.vetoes, []);
+});
+
+test('fails closed when API-Football cannot identify the exact fixture', async () => {
+  const result = await joinIntelligenceEvidence([{
+    eventId: 'missing', homeTeam: 'A', awayTeam: 'B', kickoff, market: 'match_winner', selection: 'home'
+  }], {
+    BETPRO_API_FOOTBALL_KEY: 'secret',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds'
+  }, async () => response([]));
+
+  assert.equal(result.metrics.joined, 0);
+  assert.equal(result.metrics.failed, 1);
+  assert.equal(result.opportunities[0].historicalContext, undefined);
+  assert.equal(result.opportunities[0].intelligenceEvidence.joined, false);
+  const dossier = buildMatchDossier(result.opportunities[0]);
+  assert.equal(dossier.committee.approved, false);
+  assert.ok(dossier.committee.missingEvidence.includes('historical'));
+});
