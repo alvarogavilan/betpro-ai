@@ -29,6 +29,28 @@ function dedupKey(o) { return [o.eventId, o.market, o.selection, o.bookmaker].ma
 function reject(rejections, reason, item) { rejections.push({ reason, item }); }
 function nowIso() { return new Date().toISOString(); }
 function validDate(value) { const t = Date.parse(value); return Number.isFinite(t) ? new Date(t).toISOString() : null; }
+function coverageEventKey(item = {}) { return [item.eventId, item.homeTeam, item.awayTeam, item.kickoff || item.startTime].map(value => String(value || '').trim().toLowerCase()).join('|'); }
+function hasValidBet365Reference(item = {}) { const odd = Number(item.bet365Reference?.decimalOdd); return item.bet365Reference?.bookmaker === 'Bet365' && Number.isFinite(odd) && odd > 1 && !!item.bet365Reference?.quoteTimestamp; }
+function crossProviderCoverage(accepted = [], { required = false } = {}) {
+  const all = Array.isArray(accepted) ? accepted : [];
+  const covered = required ? all.filter(hasValidBet365Reference) : all;
+  const rejected = required ? all.filter(item => !hasValidBet365Reference(item)) : [];
+  const events = values => new Set(values.map(coverageEventKey)).size;
+  return {
+    covered,
+    rejected,
+    metrics: {
+      required,
+      candidatesReceived: all.length,
+      eventsReceived: events(all),
+      candidatesCovered: covered.length,
+      eventsCovered: events(covered),
+      candidatesRejected: rejected.length,
+      eventsRejected: events(rejected),
+      reason: rejected.length ? 'BET365_REFERENCE_NOT_COVERED' : null
+    }
+  };
+}
 
 function buildMarketConsensus(accepted, rejected, nowMs = Date.now()) {
   const output = [], blockedKeys = new Set(), grouped = new Map();
@@ -119,10 +141,11 @@ async function runFeedPickPipeline({env={},source='fixture',fetchImpl,requestedP
   const normalized=normalizeFeed(raw,{requireRealMetrics:source==='remote'});
   const selectedProvider=orchestration?.selectedProvider||(source==='fixture'?'fixture':null);
   const reference=await enrichWithBet365({accepted:normalized.accepted,env,source,selectedProvider,fetchImpl});
-  const intelligence=await enrichWithIntelligence({accepted:reference.accepted,env,source,fetchImpl});
+  const coverage=crossProviderCoverage(reference.accepted,{required:source==='remote'&&selectedProvider==='the-odds-api'});
+  const intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl});
   const accepted=intelligence.accepted,rejected=normalized.rejected;
-  const reasons=rejectionReasons(rejected),consensusMetrics={generated:accepted.filter(item=>item.consensusTrace?.model==='market-consensus-v1').length,blockedInsufficientBookmakers:reasons.insufficient_bookmakers||0,blockedIncompleteMarket:reasons.market_incomplete||0,blockedInvalidOdds:reasons.invalid_decimal_odd||0,blockedStale:reasons.stale_quote||0,blockedUnstableConsensus:reasons.unstable_consensus||0,bet365Reference:reference.metrics,intelligenceEvidence:intelligence.metrics};
-  await audit(env,'data_accepted',{count:accepted.length});await audit(env,'data_discarded',{count:rejected.length,reasons});await audit(env,'pipeline_execution',{opportunities:accepted.length,bet365Joined:reference.metrics.joined,intelligenceJoined:intelligence.metrics.joined});
+  const reasons=rejectionReasons(rejected),consensusMetrics={generated:accepted.filter(item=>item.consensusTrace?.model==='market-consensus-v1').length,blockedInsufficientBookmakers:reasons.insufficient_bookmakers||0,blockedIncompleteMarket:reasons.market_incomplete||0,blockedInvalidOdds:reasons.invalid_decimal_odd||0,blockedStale:reasons.stale_quote||0,blockedUnstableConsensus:reasons.unstable_consensus||0,coverage:coverage.metrics,bet365Reference:reference.metrics,intelligenceEvidence:intelligence.metrics};
+  await audit(env,'data_accepted',{count:accepted.length});await audit(env,'data_discarded',{count:rejected.length,reasons});await audit(env,'coverage_gate',{...coverage.metrics});await audit(env,'pipeline_execution',{opportunities:accepted.length,bet365Joined:reference.metrics.joined,intelligenceJoined:intelligence.metrics.joined});
   const pipeline=await orchestratePickPipeline(accepted),completedAt=nowIso();
   const blockers=[...new Set(pipeline.discarded.flatMap(item=>item.blockedReasons||item.reasonCodes||[]))];
   const result={ok:!providerError,ready:!providerError&&blockers.length===0&&!!pipeline.bestPick,blockers,source:raw.source||source,fetchedAt,dryRun:true,requestedProvider,selectedProvider,fallbackUsed:!!orchestration?.fallbackUsed,attempts:orchestration?.attempts||[],providerHealth:orchestration?.providerHealth||null,startedAt:fetchedAt,completedAt,durationMs:Date.parse(completedAt)-Date.parse(fetchedAt),quota:orchestration?.providerHealth?.find(p=>p.providerId===selectedProvider)?.quota||null,freshness:orchestration?.freshness||null,eventsReceived:Array.isArray(raw.events)?raw.events.length:0,opportunitiesAccepted:accepted.length,opportunitiesRejected:rejected.length,rejectionReasons:reasons,bestPick:pipeline.bestPick,picks:pipeline.picks,blocked:pipeline.discarded,metrics:{...pipeline.metrics,consensus:consensusMetrics,providerError},twitterPreview:pipeline.tweetPreview,telegramPreview:pipeline.telegramPreview,safety:pipeline.safety,externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}};
@@ -134,4 +157,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365,enrichWithIntelligence};
+module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,crossProviderCoverage};
