@@ -34,23 +34,35 @@ function freshness(raw, windowSeconds){ const now=Date.now(); const ages=[]; let
 async function mark(env, providerId, outcome, errorType, message){ const {key,usage}=await readUsage(env,providerId); usage.requests++; usage.estimatedCost=(usage.estimatedCost||0)+cost(env,providerId); if(outcome==='success'){ usage.successes++; usage.consecutiveFailures=0; usage.lastSuccessAt=nowIso(); } else { usage.failures++; usage.consecutiveFailures=(usage.consecutiveFailures||0)+1; usage.lastFailureAt=nowIso(); usage.lastError=redactText(message||errorType); if(errorType===ERRORS.TIMEOUT) usage.timeouts++; if(errorType===ERRORS.RATE_LIMITED){ usage.rateLimits++; usage.rateLimitedUntil=new Date(Date.now()+60_000).toISOString(); } if(errorType===ERRORS.INVALID_RESPONSE) usage.invalidResponses++; } await writeUsage(env,key,usage); return usage; }
 function runtimeDiagnostics(raw={}, enabled=true){
   const fallback=raw.discoveryFallback||null;
+  const discoveryMode=raw.discovery?.mode;
   return {
     enabled,
-    mode:fallback?.used?'legacy_fallback':raw.discovery?'active_football':'configured_provider_url',
+    mode:fallback?.used?'legacy_fallback':discoveryMode==='bet365_catalog_consensus'?'bet365_catalog_consensus':raw.discovery?'active_football':'configured_provider_url',
     fallback:fallback?{used:true,reason:redactText(fallback.reason),mode:fallback.mode||'legacy_configured_url'}:{used:false,reason:null,mode:null},
     discovery:raw.discovery||null,
+    primaryDiscovery:raw.primaryDiscovery||null,
     bet365ReferenceCatalog:raw.bet365ReferenceCatalog||null
   };
 }
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
+  const nowMs=Date.now();
   let targetEvents=[], bet365ReferenceError=null;
   if(String(runtimeEnv.BETPRO_ODDS_API_IO_KEY||'').trim()){
-    try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl); }
+    try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl,nowMs); }
     catch(error){ bet365ReferenceError=String(error?.message||error); }
   }
-  const raw=await fetchActiveTheOddsApiFootball(runtimeEnv,fetchImpl,Date.now(),targetEvents);
-  raw.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
-  return raw;
+  const active=await fetchActiveTheOddsApiFootball(runtimeEnv,fetchImpl,nowMs,targetEvents);
+  const noGuidedOverlap=targetEvents.length>0 && Number(active?.discovery?.overlappingEvents||0)===0;
+  if(noGuidedOverlap){
+    const consensus=await bet365Adapter.fetchOddsApiIoConsensusFeed(runtimeEnv,fetchImpl,nowMs,targetEvents);
+    if(Array.isArray(consensus?.events) && consensus.events.length){
+      consensus.primaryDiscovery=active.discovery||null;
+      consensus.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
+      return consensus;
+    }
+  }
+  active.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
+  return active;
 }
 async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
   const enabled=activeDiscoveryEnabled(runtimeEnv);
