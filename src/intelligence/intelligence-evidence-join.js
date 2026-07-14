@@ -49,6 +49,21 @@ function matchingFixture(rows = [], opportunity = {}) {
     && Number.isFinite(kickoff) && Number.isFinite(kickoffOf(row))
     && Math.abs(kickoff - kickoffOf(row)) <= MAX_KICKOFF_SKEW_MS) || null;
 }
+function utcDateWithOffset(date, offsetDays) {
+  const shifted = new Date(date.getTime() + offsetDays * 24 * 60 * 60 * 1000);
+  return shifted.toISOString().slice(0, 10);
+}
+async function fixtureRowsAroundKickoff(kickoff, env, fetchImpl) {
+  const dates = [-1, 0, 1].map(offset => utcDateWithOffset(kickoff, offset));
+  const batches = await Promise.all(dates.map(date => fetchApiFootball(env, '/fixtures', { date, timezone: 'UTC' }, fetchImpl)));
+  const seen = new Set();
+  return batches.flat().filter(row => {
+    const key = row.fixture?.id || [row.teams?.home?.id, row.teams?.away?.id, row.fixture?.date].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 function completed(row = {}) { return ['FT', 'AET', 'PEN'].includes(text(row.fixture?.status?.short).toUpperCase()); }
 function resultForTeam(row = {}, teamId) {
   if (!completed(row)) return null;
@@ -96,7 +111,7 @@ function buildRisks(homeForm, awayForm, h2h, market) {
 async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) {
   const kickoff = new Date(opportunity.kickoff || opportunity.startTime);
   if (!Number.isFinite(kickoff.getTime())) throw new Error('intelligence_fixture_kickoff_missing');
-  const fixture = matchingFixture(await fetchApiFootball(env, '/fixtures', { date: kickoff.toISOString().slice(0, 10), timezone: 'UTC' }, fetchImpl), opportunity);
+  const fixture = matchingFixture(await fixtureRowsAroundKickoff(kickoff, env, fetchImpl), opportunity);
   if (!fixture) throw new Error('api_football_fixture_match_not_found');
   const fixtureId = fixture.fixture?.id, homeId = fixture.teams?.home?.id, awayId = fixture.teams?.away?.id;
   if (!fixtureId || !homeId || !awayId) throw new Error('api_football_fixture_identity_incomplete');
@@ -120,4 +135,4 @@ async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl 
   return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
+module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
