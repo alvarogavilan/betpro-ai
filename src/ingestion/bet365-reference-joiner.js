@@ -32,19 +32,76 @@ function referenceCandidates(feed = {}) {
   }
   return rows;
 }
+function candidateDiagnostic(opportunity = {}, candidate = {}) {
+  const event = candidate.event || {};
+  const quote = candidate.quote || {};
+  const targetKickoff = kickoffMs(opportunity.kickoff || opportunity.startTime || opportunity.startsAt);
+  const candidateKickoff = kickoffMs(event.startsAt || event.kickoff || event.startTime);
+  return {
+    eventId: text(event.id || event.eventId) || null,
+    homeTeam: text(event.homeTeam || event.home) || null,
+    awayTeam: text(event.awayTeam || event.away) || null,
+    kickoff: text(event.startsAt || event.kickoff || event.startTime) || null,
+    kickoffSkewMinutes: Number.isFinite(targetKickoff) && Number.isFinite(candidateKickoff) ? Math.round(Math.abs(targetKickoff - candidateKickoff) / 60000) : null,
+    homeCompatible: canonicalTeam(opportunity.homeTeam || opportunity.home) === canonicalTeam(event.homeTeam || event.home),
+    awayCompatible: canonicalTeam(opportunity.awayTeam || opportunity.away) === canonicalTeam(event.awayTeam || event.away),
+    fixtureCompatible: sameFixture(opportunity, event),
+    market: text(quote.market) || null,
+    selection: text(quote.selection) || null,
+    marketCompatible: text(opportunity.market) === text(quote.market),
+    selectionCompatible: text(opportunity.selection) === text(quote.selection)
+  };
+}
+function nearestCandidates(opportunity = {}, candidates = [], limit = 5) {
+  const targetKickoff = kickoffMs(opportunity.kickoff || opportunity.startTime || opportunity.startsAt);
+  const unique = new Map();
+  for (const candidate of candidates) {
+    const event = candidate.event || {};
+    const key = text(event.id || event.eventId) || [text(event.homeTeam || event.home), text(event.awayTeam || event.away), text(event.startsAt || event.kickoff || event.startTime)].join('|');
+    if (!unique.has(key)) unique.set(key, candidate);
+  }
+  return [...unique.values()]
+    .sort((a, b) => {
+      const aEvent = a.event || {}, bEvent = b.event || {};
+      const aKickoff = kickoffMs(aEvent.startsAt || aEvent.kickoff || aEvent.startTime);
+      const bKickoff = kickoffMs(bEvent.startsAt || bEvent.kickoff || bEvent.startTime);
+      const aTeamPenalty = sameTeams(opportunity, aEvent) ? 0 : 1;
+      const bTeamPenalty = sameTeams(opportunity, bEvent) ? 0 : 1;
+      if (aTeamPenalty !== bTeamPenalty) return aTeamPenalty - bTeamPenalty;
+      const aSkew = Number.isFinite(targetKickoff) && Number.isFinite(aKickoff) ? Math.abs(targetKickoff - aKickoff) : Number.MAX_SAFE_INTEGER;
+      const bSkew = Number.isFinite(targetKickoff) && Number.isFinite(bKickoff) ? Math.abs(targetKickoff - bKickoff) : Number.MAX_SAFE_INTEGER;
+      return aSkew - bSkew;
+    })
+    .slice(0, limit)
+    .map(candidate => candidateDiagnostic(opportunity, candidate));
+}
 function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
   const candidates = referenceCandidates(feed);
   let joined = 0;
   let teamMatches = 0;
   let fixtureMatches = 0;
   let marketSelectionMatches = 0;
+  const unmatchedDetails = [];
   const enriched = opportunities.map(opportunity => {
     const teamCandidate = candidates.find(({ event }) => sameTeams(opportunity, event));
     if (teamCandidate) teamMatches += 1;
     const fixtureCandidate = candidates.find(({ event }) => sameFixture(opportunity, event));
     if (fixtureCandidate) fixtureMatches += 1;
     const match = candidates.find(({ event, quote }) => sameFixture(opportunity, event) && text(opportunity.market) === text(quote.market) && text(opportunity.selection) === text(quote.selection));
-    if (!match) return opportunity;
+    if (!match) {
+      unmatchedDetails.push({
+        eventId: opportunity.eventId || null,
+        target: {
+          homeTeam: text(opportunity.homeTeam || opportunity.home) || null,
+          awayTeam: text(opportunity.awayTeam || opportunity.away) || null,
+          kickoff: text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt) || null,
+          market: text(opportunity.market) || null,
+          selection: text(opportunity.selection) || null
+        },
+        nearestCandidates: nearestCandidates(opportunity, candidates)
+      });
+      return opportunity;
+    }
     marketSelectionMatches += 1;
     const candidate = {
       eventId: opportunity.eventId,
@@ -57,7 +114,21 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
       source: feed.source || 'odds-api-io-bet365'
     };
     const result = joinBet365Reference(opportunity, candidate, nowMs);
-    if (!result.joined) return opportunity;
+    if (!result.joined) {
+      unmatchedDetails.push({
+        eventId: opportunity.eventId || null,
+        target: {
+          homeTeam: text(opportunity.homeTeam || opportunity.home) || null,
+          awayTeam: text(opportunity.awayTeam || opportunity.away) || null,
+          kickoff: text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt) || null,
+          market: text(opportunity.market) || null,
+          selection: text(opportunity.selection) || null
+        },
+        contractReason: result.reason || 'bet365_reference_contract_rejected',
+        nearestCandidates: [candidateDiagnostic(opportunity, match)]
+      });
+      return opportunity;
+    }
     joined += 1;
     return result.opportunity;
   });
@@ -65,8 +136,8 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     opportunities: enriched,
     joined,
     unmatched: Math.max(0, opportunities.length - joined),
-    diagnostics: { candidates: candidates.length, teamMatches, fixtureMatches, marketSelectionMatches }
+    diagnostics: { candidates: candidates.length, teamMatches, fixtureMatches, marketSelectionMatches, unmatchedDetails }
   };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, CLUB_NOISE, canonicalTeam, sameTeams, sameFixture, joinBet365Feed };
+module.exports = { MAX_KICKOFF_SKEW_MS, CLUB_NOISE, canonicalTeam, sameTeams, sameFixture, candidateDiagnostic, nearestCandidates, joinBet365Feed };
