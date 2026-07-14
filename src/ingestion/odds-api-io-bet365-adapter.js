@@ -84,13 +84,22 @@ async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date
   }
   return { source: 'odds-api-io-bet365', fetchedAt: nowIso(nowMs), events };
 }
+function consensusLimits(env = {}, candidateCount = 0) {
+  return {
+    acceptedLimit: Math.max(1, Math.min(10, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT || 5))),
+    scanLimit: Math.max(1, Math.min(20, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT || candidateCount || 20)))
+  };
+}
 async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
   const apiKey = requireKey(env);
   const candidates = Array.isArray(candidatesInput) ? candidatesInput : await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
-  const limit = Math.max(1, Math.min(10, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT || 5)));
+  const { acceptedLimit, scanLimit } = consensusLimits(env, candidates.length);
   const events = [];
   const failures = [];
-  for (const event of candidates.slice(0, limit)) {
+  let candidatesExamined = 0;
+  for (const event of candidates.slice(0, scanLimit)) {
+    if (events.length >= acceptedLimit) break;
+    candidatesExamined++;
     try {
       const oddsPayload = await fetchJson(apiUrl('/odds', { apiKey, eventId: event.id }), fetchImpl);
       const odds = normalizeAllMoneylines(event, oddsPayload, nowMs);
@@ -102,10 +111,10 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
       failures.push({ eventId:event.id, reason:clean(error?.message || error) });
     }
   }
-  return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'bet365_catalog_consensus', candidatesReceived:candidates.length, candidatesRequested:Math.min(limit,candidates.length), eventsAccepted:events.length, failures } };
+  return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'bet365_catalog_consensus', candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, failures } };
 }
 function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, providerStatus };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, consensusLimits, providerStatus };
