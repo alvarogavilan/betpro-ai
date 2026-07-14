@@ -13,7 +13,7 @@ function nowIso(){ return new Date().toISOString(); }
 function n(v,d){ const x=Number(v); return Number.isFinite(x) ? x : d; }
 function flag(v){ return v === true || String(v || '').toLowerCase() === 'true'; }
 function explicitlyFalse(v){ return v === false || String(v || '').trim().toLowerCase() === 'false'; }
-function activeDiscoveryEnabled(env={}){ return !explicitlyFalse(env.BETPRO_THE_ODDS_API_ACTIVE_DISCOVERY); }
+function activeDiscoveryEnabled(env={}){ return !!String(env.BETPRO_ODDS_API_IO_KEY||'').trim() || !explicitlyFalse(env.BETPRO_THE_ODDS_API_ACTIVE_DISCOVERY); }
 function csv(v){ return String(v || '').split(',').map(x=>x.trim()).filter(Boolean); }
 function kv(env){ return env?.LIVE_KV || env?.BETPRO_MEMORY || null; }
 function today(){ return new Date().toISOString().slice(0,10); }
