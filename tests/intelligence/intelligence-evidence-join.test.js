@@ -13,11 +13,8 @@ function fixtureRow(id, homeId, home, awayId, away, homeGoals = null, awayGoals 
     goals: { home: homeGoals, away: awayGoals }
   };
 }
-
-function response(rows) {
-  return { ok: true, status: 200, json: async () => ({ response: rows }) };
-}
-
+function response(rows) { return { ok: true, status: 200, json: async () => ({ response: rows }) }; }
+function errorResponse(status) { return { ok: false, status, json: async () => ({ response: [] }) }; }
 function realOpportunity(overrides = {}) {
   return {
     eventId: 'odds-event-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', kickoff,
@@ -33,38 +30,27 @@ function realOpportunity(overrides = {}) {
     ...overrides
   };
 }
-
-function apiEnv() {
-  return { BETPRO_API_FOOTBALL_KEY: 'secret', BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds' };
-}
-
+function apiEnv() { return { BETPRO_API_FOOTBALL_KEY: 'secret', BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds' }; }
 function evidenceFetch(dateResolver = () => [fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]) {
   return async (url) => {
     const parsed = new URL(url);
     if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response(dateResolver(parsed.searchParams.get('date')));
     if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return response([
-      fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT'),
-      fixtureRow(2, 4, 'Team B', 1, 'Real Betis', 1, 1, 'FT')
+      fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT'), fixtureRow(2, 4, 'Team B', 1, 'Real Betis', 1, 1, 'FT')
     ]);
     if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return response([
-      fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT'),
-      fixtureRow(4, 6, 'Team D', 2, 'Sevilla', 2, 2, 'FT')
+      fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT'), fixtureRow(4, 6, 'Team D', 2, 'Sevilla', 2, 2, 'FT')
     ]);
     if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([
-      fixtureRow(5, 1, 'Real Betis', 2, 'Sevilla', 2, 1, 'FT'),
-      fixtureRow(6, 2, 'Sevilla', 1, 'Real Betis', 1, 1, 'FT')
+      fixtureRow(5, 1, 'Real Betis', 2, 'Sevilla', 2, 1, 'FT'), fixtureRow(6, 2, 'Sevilla', 1, 'Real Betis', 1, 1, 'FT')
     ]);
     throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
   };
 }
 
 test('joins API-Football historical and sporting evidence without weakening committee vetoes', async () => {
-  const calls = [];
-  const baseFetch = evidenceFetch();
-  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => {
-    calls.push(url);
-    return baseFetch(url, options);
-  });
+  const calls = [], baseFetch = evidenceFetch();
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => { calls.push(url); return baseFetch(url, options); });
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.metrics.failed, 0);
   assert.equal(calls.length, 6);
@@ -72,6 +58,7 @@ test('joins API-Football historical and sporting evidence without weakening comm
   assert.equal(enriched.historicalContext.source, 'api-football');
   assert.equal(enriched.sportingAnalysis.homeForm.wins, 1);
   assert.equal(enriched.marketAnalysis.bet365Reference.bookmaker, 'Bet365');
+  assert.equal(enriched.intelligenceEvidence.resolutionMethod, 'date_window');
   assert.ok(enriched.sportingThesis.length >= 40);
   assert.ok(enriched.risks.length > 0);
   const dossier = buildMatchDossier(enriched);
@@ -83,36 +70,78 @@ test('joins API-Football historical and sporting evidence without weakening comm
 
 test('finds the exact fixture on an adjacent API-Football UTC date without widening kickoff tolerance', async () => {
   const requestedDates = [];
-  const fetchImpl = evidenceFetch(date => {
-    requestedDates.push(date);
-    return date === '2026-07-15' ? [fixtureRow(300, 1, 'Real Betis', 2, 'Sevilla')] : [];
-  });
+  const fetchImpl = evidenceFetch(date => { requestedDates.push(date); return date === '2026-07-15' ? [fixtureRow(300, 1, 'Real Betis', 2, 'Sevilla')] : []; });
   const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), fetchImpl);
   assert.deepEqual(requestedDates.sort(), ['2026-07-13', '2026-07-14', '2026-07-15']);
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.opportunities[0].historicalContext.fixtureId, 300);
 });
 
+test('continues when one daily API-Football request fails but another date contains the exact fixture', async () => {
+  const baseFetch = evidenceFetch(date => date === '2026-07-15' ? [fixtureRow(301, 1, 'Real Betis', 2, 'Sevilla')] : []);
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => {
+    const parsed = new URL(url);
+    if (parsed.searchParams.get('date') === '2026-07-13') return errorResponse(429);
+    return baseFetch(url, options);
+  });
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.opportunities[0].historicalContext.fixtureId, 301);
+});
+
+test('resolves Zhejiang vs Qingdao by team IDs when daily fixture listings omit the match', async () => {
+  const chinaKickoff = '2026-07-14T11:35:00.000Z';
+  const exactFixture = fixtureRow(1523197, 100, 'Hangzhou Greentown', 200, 'Qingdao Jonoon', null, null, 'NS', chinaKickoff);
+  const opportunity = realOpportunity({ homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: chinaKickoff });
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/teams')) {
+      const search = parsed.searchParams.get('search').toLowerCase();
+      if (search.includes('zhejiang')) return response([{ team: { id: 100, name: 'Hangzhou Greentown' } }]);
+      if (search.includes('qingdao')) return response([{ team: { id: 200, name: 'Qingdao Jonoon' } }]);
+      return response([]);
+    }
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('from')) return response([exactFixture]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '100') return response([
+      fixtureRow(10, 100, 'Hangzhou Greentown', 300, 'Other', 2, 0, 'FT')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '200') return response([
+      fixtureRow(11, 200, 'Qingdao Jonoon', 301, 'Other', 1, 1, 'FT')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([
+      fixtureRow(12, 100, 'Hangzhou Greentown', 200, 'Qingdao Jonoon', 2, 1, 'FT')
+    ]);
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const result = await joinIntelligenceEvidence([opportunity], apiEnv(), fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.failed, 0);
+  assert.equal(result.opportunities[0].historicalContext.fixtureId, 1523197);
+  assert.equal(result.opportunities[0].intelligenceEvidence.resolutionMethod, 'team_id_window');
+  assert.ok(calls.some(url => new URL(url).pathname.endsWith('/teams')));
+  assert.ok(calls.some(url => new URL(url).searchParams.has('from')));
+});
+
 test('fails closed when API-Football cannot identify the exact fixture', async () => {
-  const result = await joinIntelligenceEvidence([{
-    eventId: 'missing', homeTeam: 'A', awayTeam: 'B', kickoff, market: 'match_winner', selection: 'home'
-  }], apiEnv(), async () => response([]));
+  const result = await joinIntelligenceEvidence([{ eventId: 'missing', homeTeam: 'Alpha', awayTeam: 'Beta', kickoff, market: 'match_winner', selection: 'home' }], apiEnv(), async () => response([]));
   assert.equal(result.metrics.joined, 0);
   assert.equal(result.metrics.failed, 1);
   assert.equal(result.opportunities[0].historicalContext, undefined);
   assert.equal(result.opportunities[0].intelligenceEvidence.joined, false);
+  assert.ok(result.opportunities[0].intelligenceEvidence.diagnostics.resolution.teamWindow);
   const dossier = buildMatchDossier(result.opportunities[0]);
   assert.equal(dossier.committee.approved, false);
   assert.ok(dossier.committee.missingEvidence.includes('historical'));
 });
 
-test('matches conservative organization and location aliases with exact orientation and kickoff', () => {
+test('matches conservative aliases with exact orientation and kickoff', () => {
   assert.equal(compatibleTeam('Besiktas', 'Besiktas Istanbul'), true);
   assert.equal(compatibleTeam('Malzenice', 'OFK Dynamo Malzenice'), true);
   assert.equal(compatibleTeam('Manchester City', 'Leicester City'), false);
   const rows = [fixtureRow(200, 11, 'Besiktas Istanbul', 12, 'OFK Dynamo Malzenice')];
-  const matched = matchingFixture(rows, { homeTeam: 'Besiktas', awayTeam: 'Malzenice', kickoff });
-  assert.equal(matched.fixture.id, 200);
+  assert.equal(matchingFixture(rows, { homeTeam: 'Besiktas', awayTeam: 'Malzenice', kickoff }).fixture.id, 200);
   assert.equal(matchingFixture(rows, { homeTeam: 'Malzenice', awayTeam: 'Besiktas', kickoff }), null);
 });
 
@@ -121,19 +150,16 @@ test('matches verified historical Chinese club names without relaxing fixture id
   assert.equal(compatibleTeam('Zhejiang', 'Hangzhou Greentown'), true);
   assert.equal(compatibleTeam('Qingdao Hainiu FC', 'Qingdao Jonoon'), true);
   const rows = [fixtureRow(1523197, 1, 'Hangzhou Greentown', 2, 'Qingdao Jonoon', null, null, 'NS', chinaKickoff)];
-  const matched = matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: chinaKickoff });
-  assert.equal(matched.fixture.id, 1523197);
+  assert.equal(matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: chinaKickoff }).fixture.id, 1523197);
   assert.equal(matchingFixture(rows, { homeTeam: 'Qingdao Hainiu FC', awayTeam: 'Zhejiang', kickoff: chinaKickoff }), null);
   assert.equal(matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: '2026-07-14T12:00:00.000Z' }), null);
 });
 
-test('reuses one failed three-date fixture lookup for multiple market selections of the same event', async () => {
+test('reuses one complete failed resolution ladder for multiple selections of the same event', async () => {
   let calls = 0;
-  const opportunities = ['home', 'draw', 'away'].map(selection => ({
-    eventId: 'same-event', homeTeam: 'Unknown Home', awayTeam: 'Unknown Away', kickoff, market: 'match_winner', selection
-  }));
+  const opportunities = ['home', 'draw', 'away'].map(selection => ({ eventId: 'same-event', homeTeam: 'Unknown Home', awayTeam: 'Unknown Away', kickoff, market: 'match_winner', selection }));
   const result = await joinIntelligenceEvidence(opportunities, apiEnv(), async () => { calls++; return response([]); });
-  assert.equal(calls, 3);
+  assert.equal(calls, 5);
   assert.equal(result.metrics.failed, 3);
   assert.equal(result.metrics.uniqueFixtures, 1);
 });
