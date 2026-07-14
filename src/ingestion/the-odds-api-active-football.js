@@ -46,7 +46,10 @@ function teamCompatible(left, right) {
   if (a === b) return true;
   const aTokens = distinctiveTokens(a), bTokens = distinctiveTokens(b);
   if (!aTokens.length || !bTokens.length) return false;
-  return aTokens.every(token => bTokens.includes(token)) || bTokens.every(token => aTokens.includes(token));
+  const smaller = aTokens.length <= bTokens.length ? aTokens : bTokens;
+  const larger = aTokens.length <= bTokens.length ? bTokens : aTokens;
+  if (smaller.length === 1 && smaller[0].length < 7) return false;
+  return smaller.every(token => larger.includes(token));
 }
 function sameFixture(event = {}, target = {}) {
   const eventHome = event.home_team || event.homeTeam || event.home;
