@@ -165,6 +165,11 @@ function providerConfig(env = {}) {
 async function fetchProviderFeed(env = {}, fetchImpl = fetch) {
   const cfg = providerConfig(env);
   if (cfg.provider === PROVIDERS.theOddsApi) {
+    const useCatalog = fetchImpl === fetch || envFlag(env.BETPRO_THE_ODDS_API_CATALOG_ENABLED);
+    if (!useCatalog) {
+      const data = await fetchJson(cfg.url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl });
+      return fromTheOddsApi(data, cfg);
+    }
     const catalog = await fetchFootballCatalog({ env, configuredUrl: cfg.url, fetchJson: url => fetchJson(url, { headers: cfg.headers, timeout: cfg.timeout, fetchImpl }) });
     const feed = fromTheOddsApi(catalog.events, cfg);
     return { ...feed, catalog: { attempts: catalog.attempts, sportKeys: catalog.sportKeys, windowHours: catalog.windowHours } };
