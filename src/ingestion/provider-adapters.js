@@ -186,7 +186,7 @@ function providerConfig(env = {}) {
   if (!envFlag(env.BETPRO_FEED_PROVIDER_ENABLED)) throw new Error('remote_provider_not_configured');
   if (provider === PROVIDERS.theOddsApi) {
     const apiKey = requireSecret(env, 'BETPRO_THE_ODDS_API_KEY');
-    const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/upcoming/odds';
+    const baseUrl = clean(env.BETPRO_THE_ODDS_API_URL) || 'https://api.the-odds-api.com/v4/sports/soccer_epl/odds';
     const window = theOddsApiWindow();
     return { provider, url: withQuery(baseUrl, { apiKey, regions: env.BETPRO_THE_ODDS_API_REGIONS || 'eu', markets: env.BETPRO_THE_ODDS_API_MARKETS || 'h2h,totals', oddsFormat: 'decimal', ...window }), headers: {}, timeout: timeoutMs(env), secretEnv: ['BETPRO_THE_ODDS_API_KEY'] };
   }
