@@ -38,7 +38,11 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   }), fetchImpl)));
   const combined = oddsPayloads.flatMap(rows => Array.isArray(rows) ? rows : []).filter(event => clean(event.sport_key).startsWith('soccer_') && withinWindow(event, nowMs));
   const normalized = fromTheOddsApi(combined, { provider:'the-odds-api' });
-  return { ...normalized, discovery:{ activeFootballSports:football.length, sportsInside24h:eventRows.filter(row => row.events.length).length, oddsSportsRequested:selected.length, selectedSportKeys:selected.map(row => row.sport.key) } };
+  return {
+    ...normalized,
+    events: normalized.events.map(event => ({ ...event, sport:'football' })),
+    discovery:{ activeFootballSports:football.length, sportsInside24h:eventRows.filter(row => row.events.length).length, oddsSportsRequested:selected.length, selectedSportKeys:selected.map(row => row.sport.key) }
+  };
 }
 
 module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, footballSport, withinWindow, fetchActiveTheOddsApiFootball };
