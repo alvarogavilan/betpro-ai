@@ -14,10 +14,25 @@ function canonicalTeam(value) {
     .trim()
     .replace(/\s+/g, ' ');
 }
+function distinctiveTokens(value) {
+  return canonicalTeam(value).split(' ').filter(token => token.length >= 5);
+}
+function sameTeam(left, right) {
+  const a = canonicalTeam(left);
+  const b = canonicalTeam(right);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const aTokens = distinctiveTokens(a);
+  const bTokens = distinctiveTokens(b);
+  if (!aTokens.length || !bTokens.length) return false;
+  const shorter = aTokens.length <= bTokens.length ? aTokens : bTokens;
+  const longer = new Set(aTokens.length <= bTokens.length ? bTokens : aTokens);
+  return shorter.every(token => longer.has(token));
+}
 function kickoffMs(value) { return Date.parse(value || ''); }
 function sameFixture(opportunity = {}, event = {}) {
-  const homeMatch = canonicalTeam(opportunity.homeTeam || opportunity.home) === canonicalTeam(event.homeTeam || event.home);
-  const awayMatch = canonicalTeam(opportunity.awayTeam || opportunity.away) === canonicalTeam(event.awayTeam || event.away);
+  const homeMatch = sameTeam(opportunity.homeTeam || opportunity.home, event.homeTeam || event.home);
+  const awayMatch = sameTeam(opportunity.awayTeam || opportunity.away, event.awayTeam || event.away);
   const left = kickoffMs(opportunity.kickoff || opportunity.startTime || opportunity.startsAt);
   const right = kickoffMs(event.startsAt || event.kickoff || event.startTime);
   return homeMatch && awayMatch && Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) <= MAX_KICKOFF_SKEW_MS;
@@ -53,4 +68,4 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
   return { opportunities: enriched, joined, unmatched: Math.max(0, opportunities.length - joined) };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, canonicalTeam, sameFixture, joinBet365Feed };
+module.exports = { MAX_KICKOFF_SKEW_MS, canonicalTeam, distinctiveTokens, sameTeam, sameFixture, joinBet365Feed };
