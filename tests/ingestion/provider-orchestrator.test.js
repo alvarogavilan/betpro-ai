@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { registry, selectProvider, orchestrateProviderFetch, redactText } = require('../../src/ingestion/provider-orchestrator');
+const { registry, selectProvider, orchestrateProviderFetch, redactText, shouldUseActiveDiscovery } = require('../../src/ingestion/provider-orchestrator');
 const { runFeedPickPipeline } = require('../../src/ingestion/feed-pipeline');
 
 class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } }
@@ -22,6 +22,30 @@ test('proveedor deshabilitado no se selecciona', async()=>{
 test('proveedor sin credenciales queda NOT_CONFIGURED', async()=>{
   const rows = await registry(env({ BETPRO_THE_ODDS_API_KEY:'' }));
   assert.equal(rows.find(r=>r.providerId==='the-odds-api').healthStatus, 'NOT_CONFIGURED');
+});
+
+test('readiness protegida activa descubrimiento aunque exista URL fija', ()=>{
+  assert.equal(shouldUseActiveDiscovery({
+    selectedProvider:'the-odds-api',
+    requestedProvider:'the-odds-api',
+    runtimeEnv:{ BETPRO_ODDS_API_IO_KEY:'configured', BETPRO_THE_ODDS_API_URL:'https://fixed.test/v4/sports/soccer_epl/odds' }
+  }), true);
+});
+
+test('URL fija aislada conserva adaptador legacy sin referencia Bet365', ()=>{
+  assert.equal(shouldUseActiveDiscovery({
+    selectedProvider:'the-odds-api',
+    requestedProvider:'the-odds-api',
+    runtimeEnv:{ BETPRO_THE_ODDS_API_URL:'https://fixed.test/v4/sports/soccer_epl/odds' }
+  }), false);
+});
+
+test('otros proveedores nunca activan descubrimiento de The Odds API', ()=>{
+  assert.equal(shouldUseActiveDiscovery({
+    selectedProvider:'api-football',
+    requestedProvider:'the-odds-api',
+    runtimeEnv:{ BETPRO_ODDS_API_IO_KEY:'configured' }
+  }), false);
 });
 
 test('timeout se clasifica y audita', async()=>{
