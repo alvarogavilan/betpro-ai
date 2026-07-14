@@ -62,13 +62,13 @@ function buildMarketConsensus(accepted, rejected, nowMs = Date.now()) {
     for (const [bookmaker,quotes] of byBook.entries()) {
       if (!required.every(selection=>quotes.has(selection))) { for (const item of quotes.values()) { reject(rejected,'market_incomplete',item); addBlocked(item,'market_incomplete'); } continue; }
       const implied=required.map(selection=>1/quotes.get(selection).odd), overround=implied.reduce((sum,value)=>sum+value,0);
-      if (!Number.isFinite(overround) || overround<=0) { for (const item of quotes.values()) reject(rejected,'invalid_decimal_odd',item); continue; }
+      if (!Number.isFinite(overround)||overround<=0) { for (const item of quotes.values()) reject(rejected,'invalid_decimal_odd',item); continue; }
       validBooks.push({ bookmaker,quotes,overround,noVig:Object.fromEntries(required.map((selection,idx)=>[selection,implied[idx]/overround])) });
     }
-    if (validBooks.length < MIN_VALID_BOOKMAKERS) { for (const item of items) { reject(rejected,'insufficient_bookmakers',item); addBlocked(item,'insufficient_bookmakers'); } continue; }
+    if (validBooks.length<MIN_VALID_BOOKMAKERS) { for (const item of items) { reject(rejected,'insufficient_bookmakers',item); addBlocked(item,'insufficient_bookmakers'); } continue; }
     for (const selection of required) {
       const probabilities=validBooks.map(book=>book.noVig[selection]*100), consensusProbabilityPct=round2(mean(probabilities)), dispersionPct=round2(stddev(probabilities)), rangePct=round2(Math.max(...probabilities)-Math.min(...probabilities));
-      if (dispersionPct>MAX_CONSENSUS_STDDEV_PCT || rangePct>MAX_CONSENSUS_RANGE_PCT) { for (const book of validBooks) { const item=book.quotes.get(selection); reject(rejected,'unstable_consensus',item); addBlocked(item,'unstable_consensus'); } continue; }
+      if (dispersionPct>MAX_CONSENSUS_STDDEV_PCT||rangePct>MAX_CONSENSUS_RANGE_PCT) { for (const book of validBooks) { const item=book.quotes.get(selection); reject(rejected,'unstable_consensus',item); addBlocked(item,'unstable_consensus'); } continue; }
       const quotes=validBooks.map(book=>book.quotes.get(selection)), best=quotes.reduce((max,item)=>item.odd>max.odd?item:max,quotes[0]);
       const bestImpliedPct=round2(100/best.odd), fairOdd=round2(100/consensusProbabilityPct), expectedValue=round2(((consensusProbabilityPct/100)*best.odd-1)*100), expectedEdge=round2(consensusProbabilityPct-bestImpliedPct);
       const freshestAgeMs=Math.min(...quotes.map(item=>item.quoteAgeMs)), oldestAgeMs=Math.max(...quotes.map(item=>item.quoteAgeMs)), freshnessPenalty=Math.min(25,(oldestAgeMs/MAX_QUOTE_AGE_MS)*25), stabilityPenalty=Math.min(35,dispersionPct*3+rangePct);
@@ -103,9 +103,9 @@ function normalizeFeed(raw,options={}) {
 async function fetchRemoteFeed(env,fetchImpl=fetch){ return fetchProviderFeed(env,fetchImpl); }
 async function getRawFeed({env={},source='fixture',fetchImpl,requestedProvider,allowRemote}={}){ if(source==='remote'){ const orchestrated=await orchestrateProviderFetch({env,requestedProvider,allowRemote,fetchImpl}); return {raw:orchestrated.raw||{source:'blocked',fetchedAt:nowIso(),events:[]},orchestration:orchestrated}; } return {raw:buildFixtureFeed(),orchestration:null}; }
 async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}){
-  if(source!=='remote'||selectedProvider!=='the-odds-api'||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim()) return {accepted,metrics:{requested:false,joined:0,unmatched:accepted.length,error:null}};
-  try{ const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch); const joined=joinBet365Feed(accepted,feed); return {accepted:joined.opportunities,metrics:{requested:true,events:feed.events.length,joined:joined.joined,unmatched:joined.unmatched,error:null}}; }
-  catch(error){ return {accepted,metrics:{requested:true,joined:0,unmatched:accepted.length,error:String(error?.message||error)}}; }
+  if(source!=='remote'||selectedProvider!=='the-odds-api'||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim()) return {accepted,metrics:{requested:false,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
+  try{ const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch); const joined=joinBet365Feed(accepted,feed); return {accepted:joined.opportunities,metrics:{requested:true,events:feed.events.length,joined:joined.joined,unmatched:joined.unmatched,error:null,diagnostics:joined.diagnostics||null}}; }
+  catch(error){ return {accepted,metrics:{requested:true,joined:0,unmatched:accepted.length,error:String(error?.message||error),diagnostics:null}}; }
 }
 async function enrichWithIntelligence({accepted,env,source,fetchImpl}){
   if(source!=='remote') return {accepted,metrics:{requested:false,joined:0,failed:0,errors:[]}};
