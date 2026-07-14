@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { joinIntelligenceEvidence } = require('../../src/intelligence/intelligence-evidence-join');
+const { joinIntelligenceEvidence, compatibleTeam, matchingFixture } = require('../../src/intelligence/intelligence-evidence-join');
 const { buildMatchDossier } = require('../../src/intelligence/match-dossier');
 
 const kickoff = '2026-07-14T20:00:00.000Z';
@@ -105,4 +105,28 @@ test('fails closed when API-Football cannot identify the exact fixture', async (
   const dossier = buildMatchDossier(result.opportunities[0]);
   assert.equal(dossier.committee.approved, false);
   assert.ok(dossier.committee.missingEvidence.includes('historical'));
+});
+
+test('matches conservative organization and location aliases with exact orientation and kickoff', () => {
+  assert.equal(compatibleTeam('Besiktas', 'Besiktas Istanbul'), true);
+  assert.equal(compatibleTeam('Malzenice', 'OFK Dynamo Malzenice'), true);
+  assert.equal(compatibleTeam('Manchester City', 'Leicester City'), false);
+  const rows = [fixtureRow(200, 11, 'Besiktas Istanbul', 12, 'OFK Dynamo Malzenice')];
+  const matched = matchingFixture(rows, { homeTeam: 'Besiktas', awayTeam: 'Malzenice', kickoff });
+  assert.equal(matched.fixture.id, 200);
+  assert.equal(matchingFixture(rows, { homeTeam: 'Malzenice', awayTeam: 'Besiktas', kickoff }), null);
+});
+
+test('reuses one failed fixture lookup for multiple market selections of the same event', async () => {
+  let calls = 0;
+  const opportunities = ['home', 'draw', 'away'].map(selection => ({
+    eventId: 'same-event', homeTeam: 'Unknown Home', awayTeam: 'Unknown Away', kickoff, market: 'match_winner', selection
+  }));
+  const result = await joinIntelligenceEvidence(opportunities, {
+    BETPRO_API_FOOTBALL_KEY: 'secret',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds'
+  }, async () => { calls++; return response([]); });
+  assert.equal(calls, 1);
+  assert.equal(result.metrics.failed, 3);
+  assert.equal(result.metrics.uniqueFixtures, 1);
 });
