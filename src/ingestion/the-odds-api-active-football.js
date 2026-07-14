@@ -47,7 +47,7 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   if (!Array.isArray(sports)) throw new Error('provider_invalid_response');
   const football = sports.filter(footballSport).slice(0, scanLimit);
   const eventRows = await Promise.all(football.map(async sport => {
-    const events = await fetchJson(withQuery(`/sports/${encodeURIComponent(sport.key)}/events`, { apiKey, commenceTimeFrom:from, commenceTimeTo:to }), fetchImpl);
+    const events = await fetchJson(withQuery(`/sports/${encodeURIComponent(sport.key)}/events`, { apiKey }), fetchImpl);
     const eligible = Array.isArray(events) ? events.filter(event => withinWindow(event, nowMs)) : [];
     return { sport, events: eligible, overlap: overlapCount(eligible, targetEvents) };
   }));
