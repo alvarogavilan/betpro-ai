@@ -31,14 +31,13 @@ function classify(e){ const m=String(e?.message||e||'').toLowerCase(); if(e?.nam
 function freshness(raw, windowSeconds){ const now=Date.now(); const ages=[]; let accepted=0, stale=0, markets=0, discarded=0; for(const ev of (Array.isArray(raw?.events)?raw.events:[])){ for(const q of (Array.isArray(ev.odds)?ev.odds:[])){ markets++; const t=Date.parse(q.timestamp||raw.fetchedAt); if(Number.isFinite(t)){ const age=Math.max(0,Math.round((now-t)/1000)); ages.push(age); if(age<=windowSeconds) accepted++; else stale++; } else discarded++; } } return { minQuoteAgeSeconds:ages.length?Math.min(...ages):null, maxQuoteAgeSeconds:ages.length?Math.max(...ages):null, marketsAccepted:accepted, marketsDiscarded:discarded+stale, staleEvents:stale, eventsAccepted:(raw?.events||[]).length, windowSeconds }; }
 async function mark(env, providerId, outcome, errorType, message){ const {key,usage}=await readUsage(env,providerId); usage.requests++; usage.estimatedCost=(usage.estimatedCost||0)+cost(env,providerId); if(outcome==='success'){ usage.successes++; usage.consecutiveFailures=0; usage.lastSuccessAt=nowIso(); } else { usage.failures++; usage.consecutiveFailures=(usage.consecutiveFailures||0)+1; usage.lastFailureAt=nowIso(); usage.lastError=redactText(message||errorType); if(errorType===ERRORS.TIMEOUT) usage.timeouts++; if(errorType===ERRORS.RATE_LIMITED){ usage.rateLimits++; usage.rateLimitedUntil=new Date(Date.now()+60_000).toISOString(); } if(errorType===ERRORS.INVALID_RESPONSE) usage.invalidResponses++; } await writeUsage(env,key,usage); return usage; }
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
-  let bet365ReferenceFeed=null, bet365ReferenceError=null;
+  let targetEvents=[], bet365ReferenceError=null;
   if(String(runtimeEnv.BETPRO_ODDS_API_IO_KEY||'').trim()){
-    try{ bet365ReferenceFeed=await bet365Adapter.fetchBet365PrematchFeed(runtimeEnv,fetchImpl); }
+    try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl); }
     catch(error){ bet365ReferenceError=String(error?.message||error); }
   }
-  const raw=await fetchActiveTheOddsApiFootball(runtimeEnv,fetchImpl,Date.now(),bet365ReferenceFeed?.events||[]);
-  raw.bet365ReferenceFeed=bet365ReferenceFeed;
-  raw.bet365ReferenceError=bet365ReferenceError;
+  const raw=await fetchActiveTheOddsApiFootball(runtimeEnv,fetchImpl,Date.now(),targetEvents);
+  raw.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
   return raw;
 }
 async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allowRemote=false, fetchImpl=fetch }={}){ const startedAt=nowIso(); const attempts=[]; if(!allowRemote) return { ok:false, blocked:true, errorType:'REMOTE_NOT_CONFIRMED', selectedProvider:null, attempts, raw:null, startedAt, completedAt:nowIso(), fallbackUsed:false };
