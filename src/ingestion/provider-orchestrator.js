@@ -32,6 +32,16 @@ async function selectProvider(env={}, requested){ const rows=await registry(env)
 function classify(e){ const m=String(e?.message||e||'').toLowerCase(); if(e?.name==='AbortError'||m.includes('timeout')||m.includes('abort')) return ERRORS.TIMEOUT; if(m.includes('401')||m.includes('403')||m.includes('auth')||m.includes('unauthorized')) return ERRORS.AUTH_ERROR; if(m.includes('429')||m.includes('rate')) return ERRORS.RATE_LIMITED; if(m.includes('empty')) return ERRORS.EMPTY_RESPONSE; if(m.includes('stale')) return ERRORS.STALE_DATA; if(m.includes('invalid')||m.includes('json')) return ERRORS.INVALID_RESPONSE; if(m.includes('missing_env')||m.includes('not_configured')) return ERRORS.PROVIDER_NOT_CONFIGURED; return ERRORS.NETWORK_ERROR; }
 function freshness(raw, windowSeconds){ const now=Date.now(); const ages=[]; let accepted=0, stale=0, markets=0, discarded=0; for(const ev of (Array.isArray(raw?.events)?raw.events:[])){ for(const q of (Array.isArray(ev.odds)?ev.odds:[])){ markets++; const t=Date.parse(q.timestamp||raw.fetchedAt); if(Number.isFinite(t)){ const age=Math.max(0,Math.round((now-t)/1000)); ages.push(age); if(age<=windowSeconds) accepted++; else stale++; } else discarded++; } } return { minQuoteAgeSeconds:ages.length?Math.min(...ages):null, maxQuoteAgeSeconds:ages.length?Math.max(...ages):null, marketsAccepted:accepted, marketsDiscarded:discarded+stale, staleEvents:stale, eventsAccepted:(raw?.events||[]).length, windowSeconds }; }
 async function mark(env, providerId, outcome, errorType, message){ const {key,usage}=await readUsage(env,providerId); usage.requests++; usage.estimatedCost=(usage.estimatedCost||0)+cost(env,providerId); if(outcome==='success'){ usage.successes++; usage.consecutiveFailures=0; usage.lastSuccessAt=nowIso(); } else { usage.failures++; usage.consecutiveFailures=(usage.consecutiveFailures||0)+1; usage.lastFailureAt=nowIso(); usage.lastError=redactText(message||errorType); if(errorType===ERRORS.TIMEOUT) usage.timeouts++; if(errorType===ERRORS.RATE_LIMITED){ usage.rateLimits++; usage.rateLimitedUntil=new Date(Date.now()+60_000).toISOString(); } if(errorType===ERRORS.INVALID_RESPONSE) usage.invalidResponses++; } await writeUsage(env,key,usage); return usage; }
+function runtimeDiagnostics(raw={}, enabled=true){
+  const fallback=raw.discoveryFallback||null;
+  return {
+    enabled,
+    mode:fallback?.used?'legacy_fallback':raw.discovery?'active_football':'configured_provider_url',
+    fallback:fallback?{used:true,reason:redactText(fallback.reason),mode:fallback.mode||'legacy_configured_url'}:{used:false,reason:null,mode:null},
+    discovery:raw.discovery||null,
+    bet365ReferenceCatalog:raw.bet365ReferenceCatalog||null
+  };
+}
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   let targetEvents=[], bet365ReferenceError=null;
   if(String(runtimeEnv.BETPRO_ODDS_API_IO_KEY||'').trim()){
@@ -43,21 +53,27 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   return raw;
 }
 async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
-  if(!activeDiscoveryEnabled(runtimeEnv)) return fetchProviderFeed(runtimeEnv,fetchImpl);
+  const enabled=activeDiscoveryEnabled(runtimeEnv);
+  if(!enabled){
+    const legacy=await fetchProviderFeed(runtimeEnv,fetchImpl);
+    legacy.runtimeDiagnostics=runtimeDiagnostics(legacy,false);
+    return legacy;
+  }
   try{
     const raw=await activeDiscoveryFeed(runtimeEnv,fetchImpl);
-    if(Array.isArray(raw?.events) && raw.events.length) return raw;
+    if(Array.isArray(raw?.events) && raw.events.length){ raw.runtimeDiagnostics=runtimeDiagnostics(raw,true); return raw; }
     throw new Error('active_discovery_empty_response');
   }catch(error){
     if(!String(runtimeEnv.BETPRO_THE_ODDS_API_URL||'').trim()) throw error;
     const legacy=await fetchProviderFeed(runtimeEnv,fetchImpl);
     legacy.discoveryFallback={ used:true, reason:redactText(error?.message||error), mode:'legacy_configured_url' };
+    legacy.runtimeDiagnostics=runtimeDiagnostics(legacy,true);
     return legacy;
   }
 }
 async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allowRemote=false, fetchImpl=fetch }={}){ const startedAt=nowIso(); const attempts=[]; if(!allowRemote) return { ok:false, blocked:true, errorType:'REMOTE_NOT_CONFIRMED', selectedProvider:null, attempts, raw:null, startedAt, completedAt:nowIso(), fallbackUsed:false };
   let selected=await selectProvider(env,requestedProvider); const tried=new Set(); let fallbackUsed=false;
-  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
+  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[]}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics };
