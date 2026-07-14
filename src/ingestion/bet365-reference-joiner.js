@@ -75,6 +75,15 @@ function nearestCandidates(opportunity = {}, candidates = [], limit = 5) {
     .slice(0, limit)
     .map(candidate => candidateDiagnostic(opportunity, candidate));
 }
+function targetDiagnostic(opportunity = {}) {
+  return {
+    homeTeam: text(opportunity.homeTeam || opportunity.home) || null,
+    awayTeam: text(opportunity.awayTeam || opportunity.away) || null,
+    kickoff: text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt) || null,
+    market: text(opportunity.market) || null,
+    selection: text(opportunity.selection) || null
+  };
+}
 function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
   const candidates = referenceCandidates(feed);
   let joined = 0;
@@ -89,18 +98,13 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     if (fixtureCandidate) fixtureMatches += 1;
     const match = candidates.find(({ event, quote }) => sameFixture(opportunity, event) && text(opportunity.market) === text(quote.market) && text(opportunity.selection) === text(quote.selection));
     if (!match) {
-      unmatchedDetails.push({
+      const detail = {
         eventId: opportunity.eventId || null,
-        target: {
-          homeTeam: text(opportunity.homeTeam || opportunity.home) || null,
-          awayTeam: text(opportunity.awayTeam || opportunity.away) || null,
-          kickoff: text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt) || null,
-          market: text(opportunity.market) || null,
-          selection: text(opportunity.selection) || null
-        },
+        target: targetDiagnostic(opportunity),
         nearestCandidates: nearestCandidates(opportunity, candidates)
-      });
-      return opportunity;
+      };
+      unmatchedDetails.push(detail);
+      return { ...opportunity, bet365JoinDiagnostics: detail };
     }
     marketSelectionMatches += 1;
     const candidate = {
@@ -115,19 +119,14 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     };
     const result = joinBet365Reference(opportunity, candidate, nowMs);
     if (!result.joined) {
-      unmatchedDetails.push({
+      const detail = {
         eventId: opportunity.eventId || null,
-        target: {
-          homeTeam: text(opportunity.homeTeam || opportunity.home) || null,
-          awayTeam: text(opportunity.awayTeam || opportunity.away) || null,
-          kickoff: text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt) || null,
-          market: text(opportunity.market) || null,
-          selection: text(opportunity.selection) || null
-        },
+        target: targetDiagnostic(opportunity),
         contractReason: result.reason || 'bet365_reference_contract_rejected',
         nearestCandidates: [candidateDiagnostic(opportunity, match)]
-      });
-      return opportunity;
+      };
+      unmatchedDetails.push(detail);
+      return { ...opportunity, bet365JoinDiagnostics: detail };
     }
     joined += 1;
     return result.opportunity;
