@@ -1,0 +1,91 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  mapWithConcurrency,
+  fetchActiveTheOddsApiFootball
+} = require('../../src/ingestion/the-odds-api-active-football');
+
+function response(data, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    headers: { get: () => null },
+    json: async () => data
+  };
+}
+
+test('mapWithConcurrency preserves result order and respects the concurrency cap', async () => {
+  let active = 0;
+  let maxActive = 0;
+  const result = await mapWithConcurrency([0, 1, 2, 3, 4, 5], 3, async value => {
+    active += 1;
+    maxActive = Math.max(maxActive, active);
+    await new Promise(resolve => setTimeout(resolve, value % 2 ? 2 : 5));
+    active -= 1;
+    return value * 2;
+  });
+
+  assert.deepEqual(result, [0, 2, 4, 6, 8, 10]);
+  assert.ok(maxActive <= 3);
+  assert.ok(maxActive > 1);
+});
+
+test('active discovery isolates event endpoint failures and still returns valid football odds', async () => {
+  const now = Date.parse('2026-07-14T12:00:00.000Z');
+  const kickoff = '2026-07-14T18:00:00.000Z';
+  const sports = [
+    { key:'soccer_alpha', group:'Soccer', active:true, has_outrights:false },
+    { key:'soccer_beta', group:'Soccer', active:true, has_outrights:false },
+    { key:'soccer_gamma', group:'Soccer', active:true, has_outrights:false }
+  ];
+
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.pathname === '/v4/sports/') return response(sports);
+    if (parsed.pathname === '/v4/sports/soccer_alpha/events') return response({}, 500);
+    if (parsed.pathname === '/v4/sports/soccer_beta/events') return response([]);
+    if (parsed.pathname === '/v4/sports/soccer_gamma/events') {
+      return response([{ id:'g1', sport_key:'soccer_gamma', commence_time:kickoff, home_team:'Home', away_team:'Away' }]);
+    }
+    if (parsed.pathname === '/v4/sports/soccer_gamma/odds/') {
+      return response([{
+        id:'g1',
+        sport_key:'soccer_gamma',
+        sport_title:'Gamma League',
+        commence_time:kickoff,
+        home_team:'Home',
+        away_team:'Away',
+        bookmakers:[{
+          key:'book',
+          title:'Book',
+          last_update:'2026-07-14T12:00:00.000Z',
+          markets:[{
+            key:'h2h',
+            outcomes:[
+              { name:'Home', price:2.1 },
+              { name:'Draw', price:3.2 },
+              { name:'Away', price:3.4 }
+            ]
+          }]
+        }]
+      }]);
+    }
+    throw new Error(`unexpected_url:${url}`);
+  };
+
+  const out = await fetchActiveTheOddsApiFootball({
+    BETPRO_THE_ODDS_API_KEY:'key',
+    BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'3',
+    BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'1',
+    BETPRO_THE_ODDS_API_DISCOVERY_CONCURRENCY:'3',
+    BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1'
+  }, fetchImpl, now, []);
+
+  assert.equal(out.events.length, 1);
+  assert.equal(out.events[0].homeTeam, 'Home');
+  assert.equal(out.discovery.sportsScanned, 3);
+  assert.equal(out.discovery.discoveryConcurrency, 3);
+  assert.equal(out.discovery.eventRequestFailures.length, 1);
+  assert.equal(out.discovery.eventRequestFailures[0].sportKey, 'soccer_alpha');
+  assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_sequential_odds_window_fallback');
+});
