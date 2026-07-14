@@ -64,6 +64,27 @@ async function fixtureRowsAroundKickoff(kickoff, env, fetchImpl) {
     return true;
   });
 }
+function fixtureDiagnostics(rows = [], opportunity = {}) {
+  const targetKickoff = Date.parse(opportunity.kickoff || opportunity.startTime || '');
+  const target = {
+    homeTeam: text(opportunity.homeTeam || opportunity.home),
+    awayTeam: text(opportunity.awayTeam || opportunity.away),
+    kickoff: opportunity.kickoff || opportunity.startTime || null
+  };
+  const candidates = rows.map(row => {
+    const rowKickoff = kickoffOf(row);
+    return {
+      fixtureId: row.fixture?.id || null,
+      homeTeam: text(row.teams?.home?.name),
+      awayTeam: text(row.teams?.away?.name),
+      kickoff: row.fixture?.date || null,
+      kickoffSkewMinutes: Number.isFinite(targetKickoff) && Number.isFinite(rowKickoff) ? round2(Math.abs(targetKickoff - rowKickoff) / 60000) : null,
+      homeCompatible: compatibleTeam(row.teams?.home?.name, target.homeTeam),
+      awayCompatible: compatibleTeam(row.teams?.away?.name, target.awayTeam)
+    };
+  }).sort((a,b) => (a.kickoffSkewMinutes ?? Number.MAX_SAFE_INTEGER) - (b.kickoffSkewMinutes ?? Number.MAX_SAFE_INTEGER)).slice(0, 5);
+  return { target, rowsReceived: rows.length, nearestCandidates: candidates };
+}
 function completed(row = {}) { return ['FT', 'AET', 'PEN'].includes(text(row.fixture?.status?.short).toUpperCase()); }
 function resultForTeam(row = {}, teamId) {
   if (!completed(row)) return null;
@@ -111,8 +132,13 @@ function buildRisks(homeForm, awayForm, h2h, market) {
 async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) {
   const kickoff = new Date(opportunity.kickoff || opportunity.startTime);
   if (!Number.isFinite(kickoff.getTime())) throw new Error('intelligence_fixture_kickoff_missing');
-  const fixture = matchingFixture(await fixtureRowsAroundKickoff(kickoff, env, fetchImpl), opportunity);
-  if (!fixture) throw new Error('api_football_fixture_match_not_found');
+  const rows = await fixtureRowsAroundKickoff(kickoff, env, fetchImpl);
+  const fixture = matchingFixture(rows, opportunity);
+  if (!fixture) {
+    const error = new Error('api_football_fixture_match_not_found');
+    error.diagnostics = fixtureDiagnostics(rows, opportunity);
+    throw error;
+  }
   const fixtureId = fixture.fixture?.id, homeId = fixture.teams?.home?.id, awayId = fixture.teams?.away?.id;
   if (!fixtureId || !homeId || !awayId) throw new Error('api_football_fixture_identity_incomplete');
   const [homeRecent, awayRecent, headToHead] = await Promise.all([
@@ -130,9 +156,13 @@ async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl 
     const key = [canonicalTeam(opportunity.homeTeam), canonicalTeam(opportunity.awayTeam), text(opportunity.kickoff || opportunity.startTime)].join('|');
     if (!cache.has(key)) cache.set(key, fetchEvidenceForFixture(opportunity, env, fetchImpl));
     try { const evidence = await cache.get(key); output.push({ ...opportunity, ...evidence }); joined++; }
-    catch (error) { const message = text(error?.message || error); errors.push({ eventId: opportunity.eventId || null, error: message }); output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v1', source: 'api-football', joined: false, error: message, fetchedAt: new Date().toISOString() } }); }
+    catch (error) {
+      const message = text(error?.message || error), diagnostics = error?.diagnostics || null;
+      errors.push({ eventId: opportunity.eventId || null, error: message, diagnostics });
+      output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v1', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } });
+    }
   }
   return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
+module.exports = { MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, H2H_LIMIT, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, fixtureDiagnostics, summarizeForm, summarizeH2h, marketAnalysis, fetchEvidenceForFixture, joinIntelligenceEvidence };
