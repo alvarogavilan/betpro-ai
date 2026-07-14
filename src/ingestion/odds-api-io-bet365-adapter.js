@@ -90,6 +90,17 @@ function consensusLimits(env = {}, candidateCount = 0) {
     scanLimit: Math.max(1, Math.min(20, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT || candidateCount || 20)))
   };
 }
+function summarizeConsensusFailures(failures = []) {
+  const counts = {};
+  for (const failure of failures) {
+    const reason = clean(failure?.reason) || 'unknown';
+    counts[reason] = (counts[reason] || 0) + 1;
+  }
+  return Object.entries(counts)
+    .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
+    .map(([reason, count]) => `${reason}:${count}`)
+    .join(',');
+}
 async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
   const apiKey = requireKey(env);
   const candidates = Array.isArray(candidatesInput) ? candidatesInput : await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
@@ -111,10 +122,14 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
       failures.push({ eventId:event.id, reason:clean(error?.message || error) });
     }
   }
+  if (!events.length && candidatesExamined > 0) {
+    const summary = summarizeConsensusFailures(failures) || 'unknown';
+    throw new Error(`odds_api_io_consensus_empty examined=${candidatesExamined} failures=${summary}`);
+  }
   return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'bet365_catalog_consensus', candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, failures } };
 }
 function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, consensusLimits, providerStatus };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, consensusLimits, summarizeConsensusFailures, providerStatus };
