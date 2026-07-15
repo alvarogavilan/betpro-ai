@@ -73,8 +73,8 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.equal(first.marketCoverage.picksReady,0);
   assert.equal(first.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
   assert.equal(first.cache.upstreamRequests,2);
-  assert.equal(second.cache.upstreamRequests,0);
-  assert.equal(second.cache.hits,2);
+  assert.equal(second.scanCache.reused,true);
+  assert.equal(second.scanCache.stale,false);
   assert.equal(calls.length,2);
   assert.equal(first.providerDiagnostics.credentialSource,'BETPRO_API_FOOTBALL_KEY');
   assert.match(first.providerDiagnostics.credentialFingerprint,/^fnv1a-[a-f0-9]{8}$/);
