@@ -14,8 +14,10 @@ const ALTERNATIVE_MARKETS = new Set([
   'both_teams_to_score'
 ]);
 
-const MAX_SCORE_GAP = 5;
-const MAX_EV_GAP = 1.5;
+const MAX_SCORE_GAP = 8;
+const MAX_EV_GAP = 2.5;
+const MIN_SAFE_SCORE = 78;
+const MIN_SAFE_EV = 0.5;
 
 function competitionName(pick = {}) {
   return String(pick.competition || '').trim();
@@ -42,11 +44,19 @@ function idOf(pick = {}) {
   return pick.id || pick.opportunityId;
 }
 
+function isSafeCandidate(pick = {}) {
+  return !pick.blocked && scoreOf(pick) >= MIN_SAFE_SCORE && evOf(pick) >= MIN_SAFE_EV;
+}
+
 function differentiationScore(pick = {}) {
   let score = 0;
   const competition = competitionName(pick);
-  if (competition && !isMajorCompetition(competition)) score += 2;
-  if (ALTERNATIVE_MARKETS.has(marketName(pick))) score += 2;
+  const market = marketName(pick);
+
+  if (competition && !isMajorCompetition(competition)) score += 3;
+  if (ALTERNATIVE_MARKETS.has(market)) score += 4;
+  if (isMajorCompetition(competition) && market === 'match_winner') score -= 2;
+
   return score;
 }
 
@@ -58,7 +68,7 @@ function reorderReviewPicks(picks = []) {
   const eligible = list.filter(pick => {
     const scoreGap = scoreOf(baseline) - scoreOf(pick);
     const evGap = evOf(baseline) - evOf(pick);
-    return scoreGap <= MAX_SCORE_GAP && evGap <= MAX_EV_GAP;
+    return isSafeCandidate(pick) && scoreGap <= MAX_SCORE_GAP && evGap <= MAX_EV_GAP;
   });
 
   if (eligible.length < 2) return list;
@@ -77,7 +87,10 @@ module.exports = {
   ALTERNATIVE_MARKETS,
   MAX_SCORE_GAP,
   MAX_EV_GAP,
+  MIN_SAFE_SCORE,
+  MIN_SAFE_EV,
   isMajorCompetition,
+  isSafeCandidate,
   differentiationScore,
   reorderReviewPicks
 };
