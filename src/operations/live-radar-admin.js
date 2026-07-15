@@ -22,7 +22,6 @@ function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.le
 function apiKey(env={}){ return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY); }
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
-function cacheKey(path){ return `betpro:live-api:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
 function errorDetail(error){ return String(error?.message||error); }
 function isRateLimit(error){ return /429|rate.?limit|too many requests/i.test(errorDetail(error)); }
 function credentialFingerprint(value){
@@ -34,6 +33,7 @@ function credentialFingerprint(value){
   return `fnv1a-${(hash>>>0).toString(16).padStart(8,'0')}`;
 }
 function scanScope(env={}){ return credentialFingerprint(apiKey(env)); }
+function cacheKey(path,scope){ return `betpro:live-api:${scope}:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
 function scanSnapshotKey(scope){ return `${SCAN_SNAPSHOT_KEY}:${scope}`; }
 function responseQuota(response,path){
   const read=name=>text(response?.headers?.get?.(name)) || null;
@@ -48,8 +48,8 @@ function responseQuota(response,path){
   };
 }
 
-async function readCache(env,path){
-  const key=cacheKey(path);
+async function readCache(env,path,scope=scanScope(env)){
+  const key=cacheKey(path,scope);
   const memory=memoryCache.get(key);
   if(memory) return memory;
   try{
@@ -64,8 +64,8 @@ async function readCache(env,path){
   return null;
 }
 
-async function writeCache(env,path,data,now=Date.now()){
-  const key=cacheKey(path);
+async function writeCache(env,path,data,now=Date.now(),scope=scanScope(env)){
+  const key=cacheKey(path,scope);
   const record={ savedAt:now,data };
   memoryCache.set(key,record);
   try{
@@ -111,7 +111,7 @@ function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[] }={}){
     events,
     candidates,
     providerErrors:providerErrors.length ? providerErrors : (snapshot.result?.providerErrors || []),
-    scanCache:{ reused:true,stale,ageSeconds:Math.round(ageMs/1000),ttlSeconds:SCAN_CACHE_TTL_MS/1000 },
+    scanCache:{ ...snapshot.result?.scanCache,reused:true,stale,ageSeconds:Math.round(ageMs/1000),ttlSeconds:SCAN_CACHE_TTL_MS/1000 },
     generatedAt:new Date().toISOString()
   };
 }
@@ -134,9 +134,9 @@ async function apiGet(fetchImpl,key,path,diagnostics){
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 
-async function cachedApiGet(env,fetchImpl,key,path,diagnostics){
+async function cachedApiGet(env,fetchImpl,key,path,diagnostics,scope=credentialFingerprint(key)){
   const now=Date.now();
-  const cached=await readCache(env,path);
+  const cached=await readCache(env,path,scope);
   if(cached && now-cached.savedAt<=CACHE_TTL_MS){
     diagnostics.hits+=1;
     return cached.data;
@@ -146,7 +146,7 @@ async function cachedApiGet(env,fetchImpl,key,path,diagnostics){
   try{
     const data=await apiGet(fetchImpl,key,path,diagnostics);
     diagnostics.upstreamRequests+=1;
-    await writeCache(env,path,data,now);
+    await writeCache(env,path,data,now,scope);
     return data;
   }catch(error){
     if(cached && now-cached.savedAt<=STALE_TTL_MS && isRateLimit(error)){
@@ -204,11 +204,11 @@ export async function runLiveRadarScan(env={},options={}){
   const scanSnapshot=await readScanSnapshot(env,scope);
   if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit);
 
-  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[] };
+  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[],scope };
   const providerErrors=[];
   let fixtures=[];
   try{
-    fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
+    fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache,scope)).slice(0,limit);
   }catch(error){
     providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),quota:error?.providerQuota||null });
     if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_STALE_TTL_MS) return reuseSnapshot(scanSnapshot,limit,{ stale:true,providerErrors });
@@ -219,7 +219,7 @@ export async function runLiveRadarScan(env={},options={}){
     let statistics=[];
     let statisticsError=null;
     try{
-      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache);
+      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
     }catch(error){
       statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
       providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,quota:error?.providerQuota||null });
