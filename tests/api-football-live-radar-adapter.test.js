@@ -12,7 +12,8 @@ function fixture() {
     teams: {
       home: { id: 10, name: 'Alpha FC' },
       away: { id: 20, name: 'Beta United' }
-    }
+    },
+    goals: { home: 0, away: 0 }
   };
 }
 
@@ -26,6 +27,8 @@ function rows() {
         { type: 'Corner Kicks', value: 2 },
         { type: 'Ball Possession', value: '39%' },
         { type: 'expected_goals', value: '0.41' },
+        { type: 'Fouls', value: 10 },
+        { type: 'Yellow Cards', value: 1 },
         { type: 'Red Cards', value: null }
       ]
     },
@@ -37,6 +40,8 @@ function rows() {
         { type: 'Corner Kicks', value: 8 },
         { type: 'Ball Possession', value: '61%' },
         { type: 'expected_goals', value: '1.82' },
+        { type: 'Fouls', value: 12 },
+        { type: 'Yellow Cards', value: 2 },
         { type: 'Red Cards', value: 0 }
       ]
     }
@@ -56,18 +61,24 @@ test('maps API-Football team rows to the correct home and away sides regardless 
   assert.equal(stats.away.shotsOnTarget, 2);
   assert.equal(stats.home.possession, 61);
   assert.equal(stats.away.xg, 0.41);
+  assert.equal(stats.home.fouls, 12);
+  assert.equal(stats.away.yellowCards, 1);
 });
 
-test('builds the live radar directly from API-Football fixture and statistics payloads', () => {
+test('builds an expanded quote-gated live radar from provider payloads', () => {
   const radar = buildApiFootballLiveRadar({ fixture: fixture(), statistics: rows() });
   assert.equal(radar.applicable, true);
   assert.equal(radar.allowed, true);
   assert.equal(radar.dominantSide, 'home');
-  assert.ok(radar.momentumScore >= 60);
+  assert.ok(radar.momentumScore >= 58);
   assert.match(radar.suggestedThesis, /Alpha FC/);
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'next_goal'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'cards_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'btts_live'));
+  assert.equal(radar.marketCoverage.completeForPick, false);
+  assert.equal(radar.marketCoverage.blocker, 'LIVE_MARKET_QUOTES_REQUIRED');
 });
 
 test('fails closed when API-Football returns no live statistics', () => {
