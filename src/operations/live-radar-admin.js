@@ -13,7 +13,7 @@ const SCAN_CACHE_TTL_MS = 60_000;
 const SCAN_STALE_TTL_MS = 300_000;
 const SCAN_SNAPSHOT_KEY = 'betpro:live-api:scan-snapshot-v1';
 const memoryCache = new Map();
-let memoryScanSnapshot = null;
+const memoryScanSnapshots = new Map();
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status, headers:JSON_HEADERS }); }
@@ -33,6 +33,8 @@ function credentialFingerprint(value){
   }
   return `fnv1a-${(hash>>>0).toString(16).padStart(8,'0')}`;
 }
+function scanScope(env={}){ return credentialFingerprint(apiKey(env)); }
+function scanSnapshotKey(scope){ return `${SCAN_SNAPSHOT_KEY}:${scope}`; }
 function responseQuota(response,path){
   const read=name=>text(response?.headers?.get?.(name)) || null;
   return {
@@ -71,13 +73,14 @@ async function writeCache(env,path,data,now=Date.now()){
   }catch(_){}
 }
 
-async function readScanSnapshot(env){
-  if(memoryScanSnapshot) return memoryScanSnapshot;
+async function readScanSnapshot(env,scope=scanScope(env)){
+  const memory=memoryScanSnapshots.get(scope);
+  if(memory) return memory;
   try{
     if(env?.LIVE_KV?.get){
-      const stored=await env.LIVE_KV.get(SCAN_SNAPSHOT_KEY,{ type:'json' });
+      const stored=await env.LIVE_KV.get(scanSnapshotKey(scope),{ type:'json' });
       if(stored && Number.isFinite(stored.savedAt) && stored.result && typeof stored.result === 'object'){
-        memoryScanSnapshot=stored;
+        memoryScanSnapshots.set(scope,stored);
         return stored;
       }
     }
@@ -85,11 +88,11 @@ async function readScanSnapshot(env){
   return null;
 }
 
-async function writeScanSnapshot(env,result,now=Date.now()){
+async function writeScanSnapshot(env,result,now=Date.now(),scope=scanScope(env)){
   const record={ savedAt:now,result };
-  memoryScanSnapshot=record;
+  memoryScanSnapshots.set(scope,record);
   try{
-    if(env?.LIVE_KV?.put) await env.LIVE_KV.put(SCAN_SNAPSHOT_KEY,JSON.stringify(record),{ expirationTtl:600 });
+    if(env?.LIVE_KV?.put) await env.LIVE_KV.put(scanSnapshotKey(scope),JSON.stringify(record),{ expirationTtl:600 });
   }catch(_){}
 }
 
@@ -197,7 +200,8 @@ export async function runLiveRadarScan(env={},options={}){
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
   const now=Date.now();
-  const scanSnapshot=await readScanSnapshot(env);
+  const scope=scanScope(env);
+  const scanSnapshot=await readScanSnapshot(env,scope);
   if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit);
 
   const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[] };
@@ -229,7 +233,7 @@ export async function runLiveRadarScan(env={},options={}){
     ok:true,
     degraded,
     partial:degraded,
-    mode:'api-football-live-radar-scan-v6',
+    mode:'api-football-live-radar-scan-v7',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
@@ -246,11 +250,11 @@ export async function runLiveRadarScan(env={},options={}){
     },
     marketCoverage:coverageSummary(events),
     cache,
-    scanCache:{ reused:false,stale:false,ageSeconds:0,ttlSeconds:SCAN_CACHE_TTL_MS/1000 },
+    scanCache:{ reused:false,stale:false,ageSeconds:0,ttlSeconds:SCAN_CACHE_TTL_MS/1000,scope },
     safety:safety(),
     generatedAt:new Date().toISOString()
   };
-  if(events.length>0) await writeScanSnapshot(env,result,now);
+  if(events.length>0) await writeScanSnapshot(env,result,now,scope);
   return result;
 }
 
