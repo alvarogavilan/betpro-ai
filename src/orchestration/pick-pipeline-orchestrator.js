@@ -3,6 +3,7 @@ const { rankOpportunities } = require('../opportunities/opportunity-ranking');
 const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportunities/clv-kelly-engine');
 const { buildMatchDossier } = require('../intelligence/match-dossier');
 const { buildPickExplanation } = require('../intelligence/pick-explanation-builder');
+const { buildLiveRadar } = require('../intelligence/live-radar-engine');
 
 const MODE = 'event-to-publishable-pick-orchestrator-v1';
 const X_MAX_CHARS = 280;
@@ -73,12 +74,13 @@ function hasCommitteeEvidence(event = {}) {
 }
 
 function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
-  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null };
+  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null, liveRadar: buildLiveRadar(event) };
 
   const blockers = [];
   const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
   const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
-  const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY'].includes(status);
+  const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY'].includes(status);
+  const liveRadar = buildLiveRadar(event);
 
   if (!live) {
     const untilKickoff = kickoff - nowMs;
@@ -94,22 +96,23 @@ function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
   }
 
   if (live) {
-    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
-    const hasStats = stats && typeof stats === 'object' && Object.keys(stats).length > 0;
-    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
-    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
+    blockers.push(...liveRadar.blockers);
+    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || liveRadar.thesis || '').trim();
     if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
   }
 
   const enforceCommittee = options.enforceCommittee === true || hasCommitteeEvidence(event);
-  const dossier = enforceCommittee ? buildMatchDossier(event) : null;
+  const eventForCommittee = live && liveRadar.allowed && !event.sportingThesis && !event.thesis
+    ? { ...event, sportingThesis: liveRadar.thesis, liveRadar }
+    : { ...event, liveRadar };
+  const dossier = enforceCommittee ? buildMatchDossier(eventForCommittee) : null;
   if (dossier && !dossier.committee.approved) {
     blockers.push('COMMITTEE_REJECTED');
     for (const veto of dossier.committee.vetoes) blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);
     for (const missing of dossier.committee.missingEvidence) blockers.push(`MISSING_${String(missing).toUpperCase()}_EVIDENCE`);
   }
 
-  return { allowed: blockers.length === 0, blockers: [...new Set(blockers)], referenceQuote: ref, dossier };
+  return { allowed: blockers.length === 0, blockers: [...new Set(blockers)], referenceQuote: ref, dossier, liveRadar };
 }
 
 function applyGate(opportunity, gate) {
@@ -155,7 +158,8 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       riskPct: opportunity.risk, expectedValuePct: opportunity.expectedValue, expectedEdgePct: opportunity.expectedEdge,
       clvPct: remoteReal ? null : clv?.clvPct, clvGrade: remoteReal ? null : clv?.grade,
       kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
-      kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
+      kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake,
+      liveRadar: gate.liveRadar?.applicable ? gate.liveRadar : null
     },
     explanation: { ...(opportunity.explanation || {}), grounded: groundedExplanation },
     committee: gate.dossier?.committee || null,
@@ -164,7 +168,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       publishable: false, state: 'DRAFT_REVIEW', blocker: 'human_review_required', humanApprovalRequired: true,
       realBettingDisabled: true, autoPublishEnabled: false, telegramAutoSend: false
     },
-    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier } : { opportunity, clv, kelly },
+    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier, liveRadar: gate.liveRadar } : { opportunity, clv, kelly, liveRadar: gate.liveRadar },
     generatedAt: new Date().toISOString()
   };
 }
@@ -172,15 +176,18 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
 function composeTweetPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? ` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  const rationale = pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
-  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);
+  const live = pick.intelligence?.liveRadar?.applicable ? `LIVE ${pick.fixture.minute || ''}' · Momentum ${pick.intelligence.liveRadar.momentumScore}/100\n` : '';
+  const rationale = pick.intelligence?.liveRadar?.thesis || pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
+  return trimText(`🧠 BetPro AI Radar\n\n${live}${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);
 }
 
 function composeTelegramPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
   const grounded = pick.explanation?.grounded;
-  const factors = [...(grounded?.sportingFactors || []), ...(grounded?.marketFactors || [])].slice(0, 4).map(item => `• ${item}`).join('\n');
+  const liveRadar = pick.intelligence?.liveRadar;
+  const liveFactors = liveRadar?.applicable ? [`LIVE minuto ${pick.fixture.minute || 'N/D'} · Momentum ${liveRadar.momentumScore}/100`, liveRadar.thesis] : [];
+  const factors = [...liveFactors, ...(grounded?.sportingFactors || []), ...(grounded?.marketFactors || [])].filter(Boolean).slice(0, 5).map(item => `• ${item}`).join('\n');
   const risks = (grounded?.risks || []).slice(0, 3).map(item => `• ${item}`).join('\n');
   return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nFundamentos:\n${factors || '• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks || '• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
 }
@@ -190,6 +197,8 @@ function metricsFrom(processed, picks) {
   return {
     receivedEvents: processed.length, normalizedEvents: processed.length, blockedOpportunities: blocked.length,
     discardedOpportunities: blocked.length, picksReadyForReview: picks.length,
+    liveEvents: processed.filter(item => item.gate.liveRadar?.applicable).length,
+    liveRadarPassed: processed.filter(item => item.gate.liveRadar?.applicable && item.gate.liveRadar.allowed).length,
     committeeApproved: processed.filter(item => item.gate.dossier?.committee?.approved).length,
     committeeRejected: processed.filter(item => item.gate.dossier && !item.gate.dossier.committee.approved).length,
     averageScore: round2(picks.reduce((sum, pick) => sum + pick.intelligence.betProScore, 0) / (picks.length || 1)),
