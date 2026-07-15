@@ -13,6 +13,9 @@ function env(overrides = {}) {
     BETPRO_FEED_PROVIDER: 'api-football',
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
     BETPRO_API_FOOTBALL_KEY: ['unit', 'test', 'provider', 'credential'].join('-'),
+    BETPRO_ODDS_API_IO_KEY: ['unit', 'test', 'odds', 'credential'].join('-'),
+    BETPRO_CONTEXT_FEED_URL: 'https://context.example.test/feed',
+    BETPRO_CONTEXT_ALLOWED_PUBLISHERS: 'official,wire',
     BETPRO_TELEGRAM_ENABLED: 'false',
     BETPRO_X_ENABLED: 'false',
     BETPRO_BETTING_ENABLED: 'false',
@@ -95,6 +98,9 @@ test('missing bindings, credentials and disabled provider are explicit blockers'
   assert.ok(result.blockers.includes('FEED_PROVIDER_UNSUPPORTED'));
   assert.ok(result.blockers.includes('FEED_PROVIDER_DISABLED'));
   assert.ok(result.blockers.includes('FEED_PROVIDER_CREDENTIAL_MISSING'));
+  assert.ok(result.blockers.includes('BET365_CREDENTIAL_MISSING'));
+  assert.ok(result.blockers.includes('CONTEXT_FEED_URL_MISSING'));
+  assert.ok(result.blockers.includes('CONTEXT_FEED_ALLOWLIST_MISSING'));
 });
 
 test('unsafe external feature flags block first-pick readiness', () => {
@@ -119,4 +125,5 @@ test('readiness never exposes configured credential values', () => {
   assert.equal(result.secretsExposed, false);
   assert.equal(JSON.stringify(result).includes(configured.BETPRO_API_FOOTBALL_KEY), false);
   assert.equal(JSON.stringify(result).includes(configured.BETPRO_ADMIN_TOKEN), false);
+  assert.equal(JSON.stringify(result).includes(configured.BETPRO_ODDS_API_IO_KEY), false);
 });
