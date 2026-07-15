@@ -5,6 +5,7 @@
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
 import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
+import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
 
@@ -71,6 +72,12 @@ export function createBetProWorker({
       // It never builds picks or invokes publishing, payments or betting paths.
       if (p === '/api/admin/providers/odds-api-io/verify') {
         return handleOddsApiIoVerifyAdmin(request, env);
+      }
+
+      // Protected API-Football live scan. It only returns radar diagnostics and
+      // candidate markets for human review; it cannot publish or place bets.
+      if (p === '/api/admin/live/radar/scan') {
+        return handleLiveRadarAdmin(request, env);
       }
 
       // Normalize explicit remote confirmation at the HTTP boundary. iOS
