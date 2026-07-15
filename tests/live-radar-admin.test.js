@@ -20,11 +20,13 @@ function liveStatistics(){
   return [
     { team:{ id:10,name:'Alpha FC' },statistics:[
       { type:'Shots on Goal',value:7 },{ type:'Total Shots',value:15 },{ type:'Corner Kicks',value:8 },
-      { type:'Ball Possession',value:'62%' },{ type:'expected_goals',value:'1.84' }
+      { type:'Ball Possession',value:'62%' },{ type:'expected_goals',value:'1.84' },
+      { type:'Fouls',value:12 },{ type:'Yellow Cards',value:2 }
     ] },
     { team:{ id:20,name:'Beta United' },statistics:[
       { type:'Shots on Goal',value:2 },{ type:'Total Shots',value:6 },{ type:'Corner Kicks',value:2 },
-      { type:'Ball Possession',value:'38%' },{ type:'expected_goals',value:'0.37' }
+      { type:'Ball Possession',value:'38%' },{ type:'expected_goals',value:'0.37' },
+      { type:'Fouls',value:10 },{ type:'Yellow Cards',value:1 }
     ] }
   ];
 }
@@ -45,6 +47,12 @@ test('live radar admin scan returns read-only actionable diagnostics',async()=>{
   assert.equal(result.actionableEvents,1);
   assert.equal(result.candidates[0].radar.dominantSide,'home');
   assert.ok(result.candidates[0].radar.recommendedMarkets.some(item=>item.market==='next_goal'));
+  assert.equal(result.marketCoverage.marketFamiliesCatalogued,8);
+  assert.ok(result.marketCoverage.signalsGenerated>=5);
+  assert.equal(result.marketCoverage.quotedMarkets,0);
+  assert.equal(result.marketCoverage.bet365VerifiedMarkets,0);
+  assert.equal(result.marketCoverage.picksReady,0);
+  assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
   assert.equal(result.safety.externalEffectsExecuted,false);
   assert.equal(result.safety.humanReviewRequired,true);
   assert.equal(calls.length,2);
