@@ -2,7 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   fetchOddsApiIoConsensusFeed,
-  fetchSingleBookmakerConsensus,
+  fetchMultiBookmakerConsensus,
+  consensusBookmakers,
   consensusLimits
 } = require('../src/ingestion/odds-api-io-bet365-adapter');
 
@@ -27,35 +28,34 @@ test('consensusLimits separates accepted target from bounded catalog scan', () =
   );
 });
 
-test('queries bookmakers individually and stops once Bet365 plus two peers are available', async () => {
+test('uses documented Odds-API.io bookmaker names with Bet365 first', () => {
+  assert.deepEqual(consensusBookmakers({}), ['Bet365','SingBet','Unibet','William Hill','Betway']);
+});
+
+test('queries documented bookmakers in one bounded request', async () => {
   const event = { id:'event-1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z' };
   const requested = [];
   const fetchImpl = async url => {
-    const bookmaker = new URL(url).searchParams.get('bookmakers');
-    requested.push(bookmaker);
-    const prices = {
-      Bet365:[2,3,4],
-      Pinnacle:[2.1,3.1,4.1],
-      Unibet:[2.2,3.2,4.2]
-    }[bookmaker];
-    return { ok:true, status:200, json:async () => payload({ [bookmaker]:ml(...prices) }) };
+    requested.push(new URL(url).searchParams.get('bookmakers'));
+    return {
+      ok:true,
+      status:200,
+      json:async () => payload({
+        Bet365:ml(2,3,4),
+        SingBet:ml(2.1,3.1,4.1),
+        Unibet:ml(2.2,3.2,4.2)
+      })
+    };
   };
-
-  const result = await fetchSingleBookmakerConsensus(
-    'test',
-    event,
-    ['Bet365','Pinnacle','Unibet','Betfair'],
-    fetchImpl,
-    nowMs
+  const result = await fetchMultiBookmakerConsensus(
+    'test', event, ['Bet365','SingBet','Unibet','William Hill','Betway'], fetchImpl
   );
-
-  assert.deepEqual(requested, ['Bet365','Pinnacle','Unibet']);
+  assert.deepEqual(requested, ['Bet365,SingBet,Unibet,William Hill,Betway']);
   assert.equal(Object.keys(result.payload.bookmakers).length, 3);
-  assert.equal(result.requests.length, 3);
-  assert.equal(result.requests.every(item => item.ok), true);
+  assert.equal(result.requests.length, 1);
 });
 
-test('continues beyond first five rejected candidates until a valid consensus event is found', async () => {
+test('continues beyond rejected candidates until a valid consensus event is found', async () => {
   const candidates = Array.from({ length:7 }, (_, index) => ({
     id:String(index + 1),
     homeTeam:`Home ${index + 1}`,
@@ -66,34 +66,39 @@ test('continues beyond first five rejected candidates until a valid consensus ev
   const fetchImpl = async url => {
     const parsed = new URL(url);
     const eventId = parsed.searchParams.get('eventId');
-    const bookmaker = parsed.searchParams.get('bookmakers');
-    requestedEvents.push(`${eventId}:${bookmaker}`);
-    if (eventId !== '6' && bookmaker === 'Bet365') {
-      return { ok:true, status:200, json:async () => payload({}) };
-    }
-    const prices = {
-      Bet365:[2,3,4],
-      Pinnacle:[2.1,3.1,4.1],
-      Unibet:[2.2,3.2,4.2],
-      Betfair:[2.3,3.3,4.3],
-      WilliamHill:[2.4,3.4,4.4],
-      '1xBet':[2.5,3.5,4.5],
-      Betway:[2.6,3.6,4.6]
-    }[bookmaker];
-    return { ok:true, status:200, json:async () => payload({ [bookmaker]:ml(...prices) }) };
+    requestedEvents.push(eventId);
+    const bookmakers = eventId === '6'
+      ? {
+          Bet365:ml(2,3,4),
+          SingBet:ml(2.1,3.1,4.1),
+          Unibet:ml(2.2,3.2,4.2)
+        }
+      : { Bet365:ml(2,3,4) };
+    return { ok:true, status:200, json:async () => payload(bookmakers) };
   };
-
   const result = await fetchOddsApiIoConsensusFeed({
     BETPRO_ODDS_API_IO_KEY:'test',
     BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1',
     BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:'7'
   }, fetchImpl, nowMs, candidates);
-
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].id, '6');
   assert.equal(result.discovery.candidatesExamined, 6);
-  assert.equal(result.discovery.eventsAccepted, 1);
-  assert.equal(result.discovery.acceptedLimit, 1);
-  assert.equal(result.discovery.scanLimit, 7);
-  assert.deepEqual(requestedEvents.slice(-3), ['6:Bet365','6:Pinnacle','6:Unibet']);
+  assert.equal(result.discovery.bookmakerRequests, 6);
+  assert.equal(result.discovery.rateLimited, false);
+  assert.deepEqual(requestedEvents, ['1','2','3','4','5','6']);
+});
+
+test('stops immediately after provider rate limiting', async () => {
+  const candidates = [{ id:'1' }, { id:'2' }, { id:'3' }];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls++;
+    return { ok:false, status:429, json:async () => ({}) };
+  };
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
+  assert.equal(calls, 1);
+  assert.equal(result.discovery.candidatesExamined, 1);
+  assert.equal(result.discovery.rateLimited, true);
+  assert.equal(result.discovery.failures[0].reason, 'odds_api_io_http_429');
 });
