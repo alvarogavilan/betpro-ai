@@ -2,6 +2,7 @@ const { normalizeOpportunity } = require('../opportunities/opportunity-normalize
 const { rankOpportunities } = require('../opportunities/opportunity-ranking');
 const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportunities/clv-kelly-engine');
 const { buildMatchDossier } = require('../intelligence/match-dossier');
+const { buildPickExplanation } = require('../intelligence/pick-explanation-builder');
 
 const MODE = 'event-to-publishable-pick-orchestrator-v1';
 const X_MAX_CHARS = 280;
@@ -125,6 +126,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
   const bestAvailable = Array.isArray(event.availableOdds)
     ? event.availableOdds.reduce((best, quote) => !best || Number(quote.decimalOdd) > Number(best.decimalOdd) ? quote : best, null)
     : null;
+  const groundedExplanation = buildPickExplanation({ event, opportunity, dossier: gate.dossier, referenceQuote: ref });
 
   return {
     id: opportunity.opportunityId,
@@ -155,7 +157,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
       kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
     },
-    explanation: opportunity.explanation,
+    explanation: { ...(opportunity.explanation || {}), grounded: groundedExplanation },
     committee: gate.dossier?.committee || null,
     dossier: gate.dossier || null,
     editorial: {
@@ -170,13 +172,17 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
 function composeTweetPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? ` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana. No se publica automáticamente.`);
+  const rationale = pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
+  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);
 }
 
 function composeTelegramPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nScore: ${pick.intelligence.betProScore}/100\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
+  const grounded = pick.explanation?.grounded;
+  const factors = [...(grounded?.sportingFactors || []), ...(grounded?.marketFactors || [])].slice(0, 4).map(item => `• ${item}`).join('\n');
+  const risks = (grounded?.risks || []).slice(0, 3).map(item => `• ${item}`).join('\n');
+  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nFundamentos:\n${factors || '• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks || '• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
 }
 
 function metricsFrom(processed, picks) {
