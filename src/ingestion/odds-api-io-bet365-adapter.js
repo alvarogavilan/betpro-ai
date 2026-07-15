@@ -5,6 +5,9 @@ const DEFAULT_EVENT_LIMIT = 200;
 const MAX_EVENT_LIMIT = 250;
 const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365,SingBet,Unibet,William Hill,Betway';
 const REFERENCE_CACHE_TTL_MS = 60 * 1000;
+const CATALOG_CACHE_KEY = 'provider:odds-api-io:bet365-catalog:v1';
+const CATALOG_FRESH_TTL_MS = 10 * 60 * 1000;
+const CATALOG_STALE_FALLBACK_TTL_MS = 6 * 60 * 60 * 1000;
 let pendingConsensusReferenceFeed = null;
 
 function clean(value) { return String(value || '').trim(); }
@@ -36,18 +39,54 @@ async function fetchJson(url, fetchImpl = fetch) {
   return response.json().catch(() => { throw new Error('odds_api_io_invalid_json'); });
 }
 function insidePrematchWindow(event, nowMs = Date.now()) {
-  const kickoffMs = Date.parse(event?.date || '');
+  const kickoffMs = Date.parse(event?.date || event?.startsAt || '');
   const untilKickoff = kickoffMs - nowMs;
   return Number.isFinite(kickoffMs) && untilKickoff >= 0 && untilKickoff <= MAX_PREMATCH_HORIZON_MS;
 }
 function normalizeCatalogEvent(event = {}) {
-  return { id:clean(event.id), sport:'football', competition:clean(event.league?.name || event.league || ''), startsAt:event.date, homeTeam:clean(event.home), awayTeam:clean(event.away), status:'scheduled' };
+  return { id:clean(event.id), sport:'football', competition:clean(event.league?.name || event.league || event.competition || ''), startsAt:event.date || event.startsAt, homeTeam:clean(event.home || event.homeTeam), awayTeam:clean(event.away || event.awayTeam), status:'scheduled' };
+}
+function catalogStore(env = {}) { return env?.LIVE_KV || env?.BETPRO_MEMORY || null; }
+async function readCatalogCache(env = {}) {
+  const store = catalogStore(env);
+  if (!store?.get) return null;
+  try {
+    const raw = await store.get(CATALOG_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && Array.isArray(parsed.events) && Number.isFinite(Date.parse(parsed.fetchedAt || '')) ? parsed : null;
+  } catch (_) { return null; }
+}
+async function writeCatalogCache(env = {}, events = [], nowMs = Date.now()) {
+  const store = catalogStore(env);
+  if (!store?.put) return;
+  try {
+    await store.put(CATALOG_CACHE_KEY, JSON.stringify({ fetchedAt:nowIso(nowMs), events }), { expirationTtl:Math.ceil(CATALOG_STALE_FALLBACK_TTL_MS / 1000) });
+  } catch (_) {}
+}
+function usableCachedCatalog(cached, nowMs = Date.now(), maxAgeMs = CATALOG_FRESH_TTL_MS) {
+  if (!cached) return null;
+  const ageMs = nowMs - Date.parse(cached.fetchedAt || '');
+  if (!Number.isFinite(ageMs) || ageMs < 0 || ageMs > maxAgeMs) return null;
+  return cached.events.filter(event => insidePrematchWindow(event, nowMs)).map(normalizeCatalogEvent);
 }
 async function fetchBet365PrematchEvents(env = {}, fetchImpl = fetch, nowMs = Date.now()) {
   const apiKey = requireKey(env);
-  const payload = await fetchJson(apiUrl('/events', { apiKey, sport:'football', status:'pending', limit:eventLimit(env) }), fetchImpl);
-  if (!Array.isArray(payload)) throw new Error('odds_api_io_invalid_events_response');
-  return payload.filter(event => insidePrematchWindow(event, nowMs)).map(normalizeCatalogEvent);
+  const cached = await readCatalogCache(env);
+  const freshCached = usableCachedCatalog(cached, nowMs, CATALOG_FRESH_TTL_MS);
+  if (freshCached) return freshCached;
+  try {
+    const payload = await fetchJson(apiUrl('/events', { apiKey, sport:'football', status:'pending', limit:eventLimit(env) }), fetchImpl);
+    if (!Array.isArray(payload)) throw new Error('odds_api_io_invalid_events_response');
+    const events = payload.filter(event => insidePrematchWindow(event, nowMs)).map(normalizeCatalogEvent);
+    await writeCatalogCache(env, events, nowMs);
+    return events;
+  } catch (error) {
+    if (clean(error?.message || error) === 'odds_api_io_http_429') {
+      const staleCached = usableCachedCatalog(cached, nowMs, CATALOG_STALE_FALLBACK_TTL_MS);
+      if (staleCached) return staleCached;
+    }
+    throw error;
+  }
 }
 function freshMarketTimestamp(market = {}, payload = {}, nowMs = Date.now()) {
   const updatedAt = market?.updatedAt || payload?.updatedAt || null;
@@ -160,4 +199,4 @@ function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT, DEFAULT_CONSENSUS_BOOKMAKERS, REFERENCE_CACHE_TTL_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, fetchBet365Reference, fetchMultiBookmakerConsensus, mergeConsensusOdds, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, eventLimit, consensusLimits, consensusBookmakers, providerStatus };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT, DEFAULT_CONSENSUS_BOOKMAKERS, REFERENCE_CACHE_TTL_MS, CATALOG_CACHE_KEY, CATALOG_FRESH_TTL_MS, CATALOG_STALE_FALLBACK_TTL_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, fetchBet365Reference, fetchMultiBookmakerConsensus, mergeConsensusOdds, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, eventLimit, consensusLimits, consensusBookmakers, providerStatus };
