@@ -4,7 +4,6 @@ function buildOpportunityResult(fields) {
   return {
     opportunityId: fields.opportunityId,
     eventId: fields.eventId,
-    competition: fields.competition,
     market: fields.market,
     selection: fields.selection,
     radarState: fields.radarState,
