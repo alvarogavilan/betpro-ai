@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizePlayerSnapshot,scorePlayerReadiness,buildSquadImpact} from '../../src/intelligence/player-intelligence-engine.js';
+function player(id,overrides={}){return {playerId:id,teamId:'team-1',competitionId:'laliga',season:'2026',provider:'api-football',sourceRef:`player:${id}`,observedAt:'2026-07-16T12:00:00.000Z',sampleSize:8,position:'FW',status:'AVAILABLE',minutesLast14d:540,minutesLast30d:1100,startsLast5:4,availability:.98,fitness:.9,form:.8,attackingImpact:.85,defensiveImpact:.3,setPieceRole:.6,disciplineRisk:.2,fatigueRisk:.25,injuryRisk:.1,...overrides};}
+test('rejects untraceable player snapshots',()=>{const p=normalizePlayerSnapshot(player('p1',{sourceRef:''}));assert.equal(p.valid,false);assert.ok(p.blockers.includes('SOURCE_REFERENCE_REQUIRED'));});
+test('blocks unavailable players without approval power',()=>{const r=scorePlayerReadiness(player('p2',{status:'OUT'}));assert.equal(r.eligible,false);assert.ok(r.blockers.includes('PLAYER_UNAVAILABLE'));assert.equal(r.safety.canApprovePick,false);});
+test('builds squad impact and surfaces key absences',()=>{const players=Array.from({length:11},(_,i)=>player(`p${i}`,i===0?{status:'OUT',attackingImpact:.95}:{position:i<2?'GK':'MF'}));const r=buildSquadImpact({teamId:'team-1',players});assert.equal(r.ok,true);assert.equal(r.keyAbsences.length,1);assert.equal(r.safety.humanReviewRequired,true);});
