@@ -77,29 +77,45 @@ function recommendedMarkets(event = {}, values, dominantSide, score) {
 function buildLiveRadar(event = {}) {
   const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
   const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY'].includes(status);
-  if (!live) return { applicable: false, allowed: true, blockers: [], model: 'live-radar-v1' };
+  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v1' };
   const stats = event.liveStats || event.statistics || event.fixture?.statistics || null;
-  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], model: 'live-radar-v1' };
+  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v1' };
   const values = snapshot(stats);
   const coverage = metricCoverage(values);
-  if (!coverage.sufficient) return { applicable: true, allowed: false, blockers: ['LIVE_STATS_INSUFFICIENT'], coverage, values, model: 'live-radar-v1' };
+  if (!coverage.sufficient) {
+    return {
+      applicable: true,
+      allowed: true,
+      blockers: [],
+      advisories: ['LIVE_STATS_INSUFFICIENT'],
+      coverage,
+      values,
+      momentumScore: null,
+      dominantSide: null,
+      suggestedThesis: null,
+      signals: [],
+      recommendedMarkets: [],
+      model: 'live-radar-v1'
+    };
+  }
   const home = pressureScore(values, 'home');
   const away = pressureScore(values, 'away');
   const dominantSide = home.score === away.score ? null : home.score > away.score ? 'home' : 'away';
   const momentumScore = Math.max(home.score, away.score);
-  const thesis = dominantSide && momentumScore >= 60
+  const suggestedThesis = dominantSide && momentumScore >= 60
     ? `${dominantSide === 'home' ? event.homeTeam || 'El local' : event.awayTeam || 'El visitante'} presenta la presión observable más alta en las estadísticas en directo.`
-    : 'Las estadísticas en directo no muestran una superioridad suficiente para una tesis operable.';
-  const blockers = [];
-  if (!dominantSide || momentumScore < 60) blockers.push('LIVE_MOMENTUM_INSUFFICIENT');
+    : null;
+  const advisories = [];
+  if (!dominantSide || momentumScore < 60) advisories.push('LIVE_MOMENTUM_INSUFFICIENT');
   return {
     applicable: true,
-    allowed: blockers.length === 0,
-    blockers,
+    allowed: true,
+    blockers: [],
+    advisories,
     model: 'live-radar-v1',
     momentumScore,
     dominantSide,
-    thesis,
+    suggestedThesis,
     coverage,
     values,
     signals: dominantSide === 'home' ? home.signals : dominantSide === 'away' ? away.signals : [],
