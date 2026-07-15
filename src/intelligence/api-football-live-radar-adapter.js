@@ -10,6 +10,8 @@ const TYPE_MAP = Object.freeze({
   'red cards': 'redCards'
 });
 
+const LIVE_STATUSES = new Set(['1H', 'HT', '2H', 'ET', 'BT', 'P', 'SUSP', 'INT', 'LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY']);
+
 function canonical(value) {
   return String(value || '')
     .normalize('NFD')
@@ -54,20 +56,30 @@ function normalizeApiFootballLiveStatistics(rows, fixture = {}) {
   return normalized;
 }
 
+function normalizeApiFootballStatus(value) {
+  const status = String(value || '').toUpperCase();
+  return LIVE_STATUSES.has(status) ? 'IN_PROGRESS' : status;
+}
+
 function buildApiFootballLiveRadar({ fixture = {}, statistics = [] } = {}) {
-  const status = fixture?.fixture?.status?.short || fixture?.status || 'LIVE';
+  const rawStatus = fixture?.fixture?.status?.short || fixture?.status || '';
+  const status = normalizeApiFootballStatus(rawStatus);
   const minute = fixture?.fixture?.status?.elapsed ?? fixture?.minute ?? null;
   const homeTeam = fixture?.teams?.home?.name || fixture?.homeTeam || fixture?.home;
   const awayTeam = fixture?.teams?.away?.name || fixture?.awayTeam || fixture?.away;
-  const liveStats = normalizeApiFootballLiveStatistics(statistics, fixture);
+  const liveStats = Array.isArray(statistics) && statistics.length
+    ? normalizeApiFootballLiveStatistics(statistics, fixture)
+    : null;
   return buildLiveRadar({ status, minute, homeTeam, awayTeam, liveStats });
 }
 
 module.exports = {
   TYPE_MAP,
+  LIVE_STATUSES,
   canonical,
   statisticMap,
   sideForRow,
   normalizeApiFootballLiveStatistics,
+  normalizeApiFootballStatus,
   buildApiFootballLiveRadar
 };
