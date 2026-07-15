@@ -31,7 +31,15 @@ function liveStatistics(){
   ];
 }
 
-test('live radar admin scan returns read-only actionable diagnostics',async()=>{
+function kvMock(){
+  const values=new Map();
+  return {
+    async get(key,options){ const raw=values.get(key); return options?.type==='json'&&raw ? JSON.parse(raw) : raw ?? null; },
+    async put(key,value){ values.set(key,value); }
+  };
+}
+
+test('live radar scan caches provider responses and exposes the full period/line catalog',async()=>{
   const { runLiveRadarScan }=await loadModule();
   const calls=[];
   const fetchImpl=async url=>{
@@ -40,22 +48,30 @@ test('live radar admin scan returns read-only actionable diagnostics',async()=>{
     if(url.includes('/fixtures/statistics?fixture=123')) return jsonResponse(liveStatistics());
     throw new Error(`unexpected_url_${url}`);
   };
-  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key' },{ fetchImpl,limit:4 });
-  assert.equal(result.ok,true);
-  assert.equal(result.liveFixturesReceived,1);
-  assert.equal(result.eventsAnalyzed,1);
-  assert.equal(result.actionableEvents,1);
-  assert.equal(result.candidates[0].radar.dominantSide,'home');
-  assert.ok(result.candidates[0].radar.recommendedMarkets.some(item=>item.market==='next_goal'));
-  assert.equal(result.marketCoverage.marketFamiliesCatalogued,8);
-  assert.ok(result.marketCoverage.signalsGenerated>=5);
-  assert.equal(result.marketCoverage.quotedMarkets,0);
-  assert.equal(result.marketCoverage.bet365VerifiedMarkets,0);
-  assert.equal(result.marketCoverage.picksReady,0);
-  assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
-  assert.equal(result.safety.externalEffectsExecuted,false);
-  assert.equal(result.safety.humanReviewRequired,true);
+  const env={ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() };
+  const first=await runLiveRadarScan(env,{ fetchImpl,limit:4 });
+  const second=await runLiveRadarScan(env,{ fetchImpl,limit:4 });
+  assert.equal(first.ok,true);
+  assert.equal(first.liveFixturesReceived,1);
+  assert.equal(first.eventsAnalyzed,1);
+  assert.equal(first.actionableEvents,1);
+  assert.equal(first.candidates[0].radar.dominantSide,'home');
+  assert.ok(first.candidates[0].radar.recommendedMarkets.some(item=>item.market==='next_goal'));
+  assert.equal(first.marketCoverage.signalFamiliesCatalogued,8);
+  assert.ok(first.marketCoverage.fullMarketCatalog.definitions>=30);
+  assert.ok(first.marketCoverage.fullMarketCatalog.periods.includes('first_half'));
+  assert.ok(first.marketCoverage.fullMarketCatalog.periods.includes('second_half'));
+  assert.ok(first.marketCoverage.fullMarketCatalog.selections>=100);
+  assert.equal(first.marketCoverage.quotedMarkets,0);
+  assert.equal(first.marketCoverage.bet365VerifiedMarkets,0);
+  assert.equal(first.marketCoverage.picksReady,0);
+  assert.equal(first.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
+  assert.equal(first.cache.upstreamRequests,2);
+  assert.equal(second.cache.upstreamRequests,0);
+  assert.equal(second.cache.hits,2);
   assert.equal(calls.length,2);
+  assert.equal(first.safety.externalEffectsExecuted,false);
+  assert.equal(first.safety.humanReviewRequired,true);
 });
 
 test('live radar admin scan fails closed without API-Football credentials',async()=>{
