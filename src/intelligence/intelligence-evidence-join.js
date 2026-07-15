@@ -56,17 +56,31 @@ function completedRows(rows = []) { return dedupeFixtureRows(rows).filter(comple
 async function recentRowsForTeam(teamId, fixture, env, fetchImpl = fetch) {
   const attempts = [];
   const run = async params => { try { const rows = await fetchApiFootball(env, '/fixtures', params, fetchImpl); attempts.push({ params, rows: rows.length, completedRows: completedRows(rows).length, error: null }); return rows; } catch (error) { attempts.push({ params, rows: 0, completedRows: 0, error: text(error?.message || error) }); return []; } };
-  let rows = completedRows(await run({ team: teamId, last: RECENT_MATCH_LIMIT }));
+  let rows = completedRows(await run({ team: teamId, last: RECENT_MATCH_LIMIT, status: 'FT' }));
+  if (!rows.length) rows = completedRows(await run({ team: teamId, last: 20, status: 'FT' }));
+  if (!rows.length) rows = completedRows(await run({ team: teamId, last: RECENT_MATCH_LIMIT }));
   if (!rows.length) rows = completedRows(await run({ team: teamId, last: 20 }));
   const kickoff = new Date(fixture?.fixture?.date || Date.now());
+  if (!rows.length && Number.isFinite(kickoff.getTime())) {
+    const from = utcDateWithOffset(kickoff, -370);
+    const to = utcDateWithOffset(kickoff, -1);
+    rows = completedRows(await run({ team: teamId, from, to, status: 'FT', timezone: 'UTC' }));
+  }
   if (!rows.length && Number.isFinite(kickoff.getTime())) {
     const from = utcDateWithOffset(kickoff, -370);
     const to = utcDateWithOffset(kickoff, -1);
     rows = completedRows(await run({ team: teamId, from, to, timezone: 'UTC' }));
   }
   const season = finite(fixture?.league?.season);
+  if (!rows.length && season !== null) rows = completedRows(await run({ team: teamId, season, status: 'FT', timezone: 'UTC' }));
   if (!rows.length && season !== null) rows = completedRows(await run({ team: teamId, season, timezone: 'UTC' }));
+  if (!rows.length && season !== null && season > 1900) rows = completedRows(await run({ team: teamId, season: season - 1, status: 'FT', timezone: 'UTC' }));
   if (!rows.length && season !== null && season > 1900) rows = completedRows(await run({ team: teamId, season: season - 1, timezone: 'UTC' }));
+  if (!rows.length && Number.isFinite(kickoff.getTime())) {
+    const from = utcDateWithOffset(kickoff, -740);
+    const to = utcDateWithOffset(kickoff, -1);
+    rows = completedRows(await run({ team: teamId, from, to, status: 'FT', timezone: 'UTC' }));
+  }
   if (!rows.length && Number.isFinite(kickoff.getTime())) {
     const from = utcDateWithOffset(kickoff, -740);
     const to = utcDateWithOffset(kickoff, -1);
