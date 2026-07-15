@@ -1,0 +1,1 @@
+Handoff: open pull request from feat/player-intelligence-engine-core-v2 to main; require CI green before merge.
