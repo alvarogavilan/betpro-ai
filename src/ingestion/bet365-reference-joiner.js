@@ -3,6 +3,7 @@ const contract = require('./bet365-reference-contract');
 const { joinBet365Reference, isBet365 } = contract;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const CLUB_NOISE = /\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
+const GENERIC_TEAM_TOKENS = new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
 
 function text(value) { return String(value || '').trim(); }
 function canonicalTeam(value) {
@@ -15,10 +16,21 @@ function canonicalTeam(value) {
     .trim()
     .replace(/\s+/g, ' ');
 }
+function teamTokens(value) { return canonicalTeam(value).split(' ').filter(Boolean); }
+function compatibleTeam(left, right) {
+  const a = canonicalTeam(left), b = canonicalTeam(right);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const aTokens = teamTokens(a), bTokens = teamTokens(b);
+  const smaller = aTokens.length <= bTokens.length ? aTokens : bTokens;
+  const larger = new Set(aTokens.length <= bTokens.length ? bTokens : aTokens);
+  const distinctive = smaller.filter(token => token.length >= 5 && !GENERIC_TEAM_TOKENS.has(token));
+  return distinctive.length > 0 && smaller.every(token => larger.has(token));
+}
 function kickoffMs(value) { return Date.parse(value || ''); }
 function sameTeams(opportunity = {}, event = {}) {
-  return canonicalTeam(opportunity.homeTeam || opportunity.home) === canonicalTeam(event.homeTeam || event.home)
-    && canonicalTeam(opportunity.awayTeam || opportunity.away) === canonicalTeam(event.awayTeam || event.away);
+  return compatibleTeam(opportunity.homeTeam || opportunity.home, event.homeTeam || event.home)
+    && compatibleTeam(opportunity.awayTeam || opportunity.away, event.awayTeam || event.away);
 }
 function sameFixture(opportunity = {}, event = {}) {
   const left = kickoffMs(opportunity.kickoff || opportunity.startTime || opportunity.startsAt);
@@ -43,8 +55,8 @@ function candidateDiagnostic(opportunity = {}, candidate = {}) {
     awayTeam: text(event.awayTeam || event.away) || null,
     kickoff: text(event.startsAt || event.kickoff || event.startTime) || null,
     kickoffSkewMinutes: Number.isFinite(targetKickoff) && Number.isFinite(candidateKickoff) ? Math.round(Math.abs(targetKickoff - candidateKickoff) / 60000) : null,
-    homeCompatible: canonicalTeam(opportunity.homeTeam || opportunity.home) === canonicalTeam(event.homeTeam || event.home),
-    awayCompatible: canonicalTeam(opportunity.awayTeam || opportunity.away) === canonicalTeam(event.awayTeam || event.away),
+    homeCompatible: compatibleTeam(opportunity.homeTeam || opportunity.home, event.homeTeam || event.home),
+    awayCompatible: compatibleTeam(opportunity.awayTeam || opportunity.away, event.awayTeam || event.away),
     fixtureCompatible: sameFixture(opportunity, event),
     bookmaker: text(quote.bookmaker) || null,
     market: text(quote.market) || null,
@@ -141,4 +153,4 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
   };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, CLUB_NOISE, canonicalTeam, sameTeams, sameFixture, candidateDiagnostic, nearestCandidates, joinBet365Feed };
+module.exports = { MAX_KICKOFF_SKEW_MS, CLUB_NOISE, GENERIC_TEAM_TOKENS, canonicalTeam, teamTokens, compatibleTeam, sameTeams, sameFixture, candidateDiagnostic, nearestCandidates, joinBet365Feed };
