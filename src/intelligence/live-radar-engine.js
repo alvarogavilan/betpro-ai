@@ -161,9 +161,9 @@ function marketCoverage(values, recommended = []) {
 function buildLiveRadar(event = {}) {
   const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
   const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY'].includes(status);
-  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v2' };
+  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v1' };
   const stats = event.liveStats || event.statistics || event.fixture?.statistics || null;
-  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v2' };
+  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v1' };
   const values = snapshot(stats);
   const coverage = metricCoverage(values);
   if (!coverage.sufficient) {
@@ -181,7 +181,7 @@ function buildLiveRadar(event = {}) {
       signals: [],
       signalCount: 0,
       recommendedMarkets: [],
-      model: 'live-radar-v2'
+      model: 'live-radar-v1'
     };
   }
   const home = pressureScore(values, 'home');
@@ -202,7 +202,7 @@ function buildLiveRadar(event = {}) {
     allowed: true,
     blockers: [],
     advisories,
-    model: 'live-radar-v2',
+    model: 'live-radar-v1',
     momentumScore,
     dominantSide,
     suggestedThesis,
