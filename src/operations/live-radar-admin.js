@@ -1,10 +1,15 @@
 import adapter from '../intelligence/api-football-live-radar-adapter.js';
+import catalog from '../intelligence/live-market-catalog.js';
 
 const { buildApiFootballLiveRadar } = adapter;
+const { catalogueSummary } = catalog;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 20;
+const CACHE_TTL_MS = 45_000;
+const STALE_TTL_MS = 180_000;
+const memoryCache = new Map();
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status, headers:JSON_HEADERS }); }
@@ -13,6 +18,32 @@ function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.le
 function apiKey(env={}){ return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY); }
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
+function cacheKey(path){ return `betpro:live-api:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
+
+async function readCache(env,path){
+  const key=cacheKey(path);
+  const memory=memoryCache.get(key);
+  if(memory) return memory;
+  try{
+    if(env?.LIVE_KV?.get){
+      const stored=await env.LIVE_KV.get(key,{ type:'json' });
+      if(stored && Number.isFinite(stored.savedAt) && Array.isArray(stored.data)){
+        memoryCache.set(key,stored);
+        return stored;
+      }
+    }
+  }catch(_){}
+  return null;
+}
+
+async function writeCache(env,path,data,now=Date.now()){
+  const key=cacheKey(path);
+  const record={ savedAt:now,data };
+  memoryCache.set(key,record);
+  try{
+    if(env?.LIVE_KV?.put) await env.LIVE_KV.put(key,JSON.stringify(record),{ expirationTtl:300 });
+  }catch(_){}
+}
 
 async function apiGet(fetchImpl,key,path){
   const response=await fetchImpl(`${API_BASE}${path}`,{ headers:{ 'x-apisports-key':key } });
@@ -20,6 +51,29 @@ async function apiGet(fetchImpl,key,path){
   const payload=await response.json();
   if(payload?.errors && Object.keys(payload.errors).length) throw new Error(`api_football_error_${JSON.stringify(payload.errors)}`);
   return Array.isArray(payload?.response) ? payload.response : [];
+}
+
+async function cachedApiGet(env,fetchImpl,key,path,diagnostics){
+  const now=Date.now();
+  const cached=await readCache(env,path);
+  if(cached && now-cached.savedAt<=CACHE_TTL_MS){
+    diagnostics.hits+=1;
+    return cached.data;
+  }
+  diagnostics.misses+=1;
+  try{
+    const data=await apiGet(fetchImpl,key,path);
+    diagnostics.upstreamRequests+=1;
+    await writeCache(env,path,data,now);
+    return data;
+  }catch(error){
+    const detail=String(error?.message||error);
+    if(cached && now-cached.savedAt<=STALE_TTL_MS && /429|rate/i.test(detail)){
+      diagnostics.staleFallbacks+=1;
+      return cached.data;
+    }
+    throw error;
+  }
 }
 
 function fixtureSummary(fixture={}){
@@ -35,18 +89,19 @@ function fixtureSummary(fixture={}){
 }
 
 function coverageSummary(events=[]){
-  const catalog=new Set();
+  const catalogued=new Set();
   const supported=new Set();
   const signalled=[];
   for(const event of events){
-    for(const market of event?.radar?.marketCoverage?.catalog || []) catalog.add(market);
+    for(const market of event?.radar?.marketCoverage?.catalog || []) catalogued.add(market);
     for(const market of event?.radar?.marketCoverage?.supportedByStats || []) supported.add(market);
     for(const item of event?.radar?.recommendedMarkets || []) signalled.push({ fixtureId:event.fixtureId,market:item.market,selection:item.selection,status:item.status });
   }
   return {
-    marketFamiliesCatalogued:catalog.size,
-    marketFamilies:[...catalog],
-    marketFamiliesSupportedByStats:[...supported],
+    signalFamiliesCatalogued:catalogued.size,
+    signalFamilies:[...catalogued],
+    signalFamiliesSupportedByStats:[...supported],
+    fullMarketCatalog:catalogueSummary(),
     signalsGenerated:signalled.length,
     signals:signalled,
     quotedMarkets:0,
@@ -61,14 +116,15 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
-  const fixtures=(await apiGet(fetchImpl,key,'/fixtures?live=all')).slice(0,limit);
+  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamRequests:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put) };
+  const fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
   const events=[];
   for(const fixture of fixtures){
     const fixtureId=fixture?.fixture?.id;
     let statistics=[];
     let statisticsError=null;
     try{
-      if(fixtureId) statistics=await apiGet(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`);
+      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache);
     }catch(error){ statisticsError=String(error?.message||error); }
     const radar=buildApiFootballLiveRadar({ fixture,statistics });
     events.push({ ...fixtureSummary(fixture),statisticsError,radar });
@@ -76,13 +132,14 @@ export async function runLiveRadarScan(env={},options={}){
   const actionable=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
   return {
     ok:true,
-    mode:'api-football-live-radar-scan-v2',
+    mode:'api-football-live-radar-scan-v3',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
     events,
     candidates:actionable,
     marketCoverage:coverageSummary(events),
+    cache,
     safety:safety(),
     generatedAt:new Date().toISOString()
   };
