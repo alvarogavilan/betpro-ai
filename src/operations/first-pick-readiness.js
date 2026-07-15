@@ -1,6 +1,6 @@
 import { runControlledPickPipeline } from '../intelligence/controlled-pick-runner.js';
 
-const MODEL = 'first-pick-readiness-v2';
+const MODEL = 'first-pick-readiness-v3';
 
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -18,9 +18,17 @@ function csvValues(value) {
   return text(value).split(',').map(item => item.trim()).filter(Boolean);
 }
 
+function positiveNumber(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0;
+}
+
 export function evaluateFirstPickReadiness(env = {}, input = {}) {
   const fixture = input.fixture && typeof input.fixture === 'object' && !Array.isArray(input.fixture)
     ? input.fixture
+    : null;
+  const historyCertification = input.historyCertification && typeof input.historyCertification === 'object' && !Array.isArray(input.historyCertification)
+    ? input.historyCertification
     : null;
   const provider = text(env.BETPRO_FEED_PROVIDER);
   const providerCredentialPresent = provider === 'api-football'
@@ -42,6 +50,8 @@ export function evaluateFirstPickReadiness(env = {}, input = {}) {
     bet365CredentialPresent: Boolean(text(env.BETPRO_ODDS_API_IO_KEY)),
     contextFeedUrlPresent: Boolean(text(env.BETPRO_CONTEXT_FEED_URL)),
     contextFeedAllowlistPresent: csvValues(env.BETPRO_CONTEXT_ALLOWED_PUBLISHERS).length > 0,
+    historicalIngestionBudgetActive: positiveNumber(env.BETPRO_HISTORY_DAILY_REQUEST_BUDGET),
+    historicalLibraryCertified: historyCertification ? historyCertification.certified === true : null,
     liveStatisticsRequired: true,
     humanReviewRequired: true,
     telegramDisabled: !enabled(env.BETPRO_TELEGRAM_ENABLED),
@@ -59,6 +69,12 @@ export function evaluateFirstPickReadiness(env = {}, input = {}) {
     ...(!checks.bet365CredentialPresent ? ['BET365_CREDENTIAL_MISSING'] : []),
     ...(!checks.contextFeedUrlPresent ? ['CONTEXT_FEED_URL_MISSING'] : []),
     ...(!checks.contextFeedAllowlistPresent ? ['CONTEXT_FEED_ALLOWLIST_MISSING'] : []),
+    ...(!checks.historicalIngestionBudgetActive ? ['HISTORICAL_INGESTION_BUDGET_DISABLED'] : []),
+    ...(historyCertification && !checks.historicalLibraryCertified
+      ? historyCertification.blockers?.length
+        ? historyCertification.blockers
+        : ['HISTORICAL_LIBRARY_NOT_CERTIFIED']
+      : []),
     ...(!checks.telegramDisabled ? ['TELEGRAM_MUST_REMAIN_DISABLED'] : []),
     ...(!checks.xDisabled ? ['X_MUST_REMAIN_DISABLED'] : []),
     ...(!checks.bettingDisabled ? ['BETTING_MUST_REMAIN_DISABLED'] : []),
@@ -81,6 +97,8 @@ export function evaluateFirstPickReadiness(env = {}, input = {}) {
     provider: provider || null,
     fixtureEvaluated: Boolean(fixtureRun),
     fixtureRun,
+    historyCertificationEvaluated: Boolean(historyCertification),
+    historyCertification,
     secretsExposed: false,
     external: {
       providerCalled: false,
