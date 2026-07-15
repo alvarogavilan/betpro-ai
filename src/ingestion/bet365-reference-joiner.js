@@ -1,6 +1,6 @@
 const contract = require('./bet365-reference-contract');
 
-const { joinBet365Reference } = contract;
+const { joinBet365Reference, isBet365 } = contract;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const CLUB_NOISE = /\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
 
@@ -46,6 +46,7 @@ function candidateDiagnostic(opportunity = {}, candidate = {}) {
     homeCompatible: canonicalTeam(opportunity.homeTeam || opportunity.home) === canonicalTeam(event.homeTeam || event.home),
     awayCompatible: canonicalTeam(opportunity.awayTeam || opportunity.away) === canonicalTeam(event.awayTeam || event.away),
     fixtureCompatible: sameFixture(opportunity, event),
+    bookmaker: text(quote.bookmaker) || null,
     market: text(quote.market) || null,
     selection: text(quote.selection) || null,
     marketCompatible: text(opportunity.market) === text(quote.market),
@@ -96,7 +97,7 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     if (teamCandidate) teamMatches += 1;
     const fixtureCandidate = candidates.find(({ event }) => sameFixture(opportunity, event));
     if (fixtureCandidate) fixtureMatches += 1;
-    const match = candidates.find(({ event, quote }) => sameFixture(opportunity, event) && text(opportunity.market) === text(quote.market) && text(opportunity.selection) === text(quote.selection));
+    const match = candidates.find(({ event, quote }) => sameFixture(opportunity, event) && isBet365(quote.bookmaker) && text(opportunity.market) === text(quote.market) && text(opportunity.selection) === text(quote.selection));
     if (!match) {
       const detail = {
         eventId: opportunity.eventId || null,
@@ -114,7 +115,7 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
       selection: match.quote.selection,
       bookmaker: match.quote.bookmaker,
       decimalOdd: match.quote.decimalOdd,
-      quoteTimestamp: match.quote.timestamp,
+      quoteTimestamp: match.quote.timestamp || match.quote.quoteTimestamp,
       source: feed.source || 'odds-api-io-bet365'
     };
     const result = joinBet365Reference(opportunity, candidate, nowMs);
@@ -123,6 +124,7 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
         eventId: opportunity.eventId || null,
         target: targetDiagnostic(opportunity),
         contractReason: result.reason || 'bet365_reference_contract_rejected',
+        contractBlockers: result.blockers || [],
         nearestCandidates: [candidateDiagnostic(opportunity, match)]
       };
       unmatchedDetails.push(detail);
