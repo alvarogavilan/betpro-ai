@@ -22,10 +22,26 @@ function isMajorCompetition(value) {
   return MAJOR_COMPETITION_PATTERNS.some(pattern => pattern.test(competition));
 }
 
+function marketName(pick = {}) {
+  return typeof pick.market === 'string' ? pick.market : pick.market?.name;
+}
+
+function scoreOf(pick = {}) {
+  return Number(pick.intelligence?.betProScore ?? pick.overallScore ?? 0);
+}
+
+function evOf(pick = {}) {
+  return Number(pick.intelligence?.expectedValuePct ?? pick.expectedValue ?? 0);
+}
+
+function idOf(pick = {}) {
+  return pick.id || pick.opportunityId;
+}
+
 function differentiationScore(pick = {}) {
   let score = 0;
   if (!isMajorCompetition(pick.competition)) score += 2;
-  if (ALTERNATIVE_MARKETS.has(pick.market?.name)) score += 2;
+  if (ALTERNATIVE_MARKETS.has(marketName(pick))) score += 2;
   return score;
 }
 
@@ -35,8 +51,8 @@ function reorderReviewPicks(picks = []) {
 
   const baseline = list[0];
   const eligible = list.filter(pick => {
-    const scoreGap = Number(baseline.intelligence?.betProScore || 0) - Number(pick.intelligence?.betProScore || 0);
-    const evGap = Number(baseline.intelligence?.expectedValuePct || 0) - Number(pick.intelligence?.expectedValuePct || 0);
+    const scoreGap = scoreOf(baseline) - scoreOf(pick);
+    const evGap = evOf(baseline) - evOf(pick);
     return scoreGap <= MAX_SCORE_GAP && evGap <= MAX_EV_GAP;
   });
 
@@ -44,12 +60,12 @@ function reorderReviewPicks(picks = []) {
 
   const preferred = [...eligible].sort((a, b) =>
     differentiationScore(b) - differentiationScore(a) ||
-    Number(b.intelligence?.betProScore || 0) - Number(a.intelligence?.betProScore || 0) ||
-    Number(b.intelligence?.expectedValuePct || 0) - Number(a.intelligence?.expectedValuePct || 0)
+    scoreOf(b) - scoreOf(a) ||
+    evOf(b) - evOf(a)
   )[0];
 
-  if (!preferred || preferred.id === baseline.id) return list;
-  return [preferred, ...list.filter(pick => pick.id !== preferred.id)];
+  if (!preferred || idOf(preferred) === idOf(baseline)) return list;
+  return [preferred, ...list.filter(pick => idOf(pick) !== idOf(preferred))];
 }
 
 module.exports = {
