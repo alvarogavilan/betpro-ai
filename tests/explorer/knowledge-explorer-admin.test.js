@@ -93,7 +93,7 @@ test('knowledge explorer is read-only and returns filtered validated sources', a
 test('knowledge explorer fails closed when storage is unavailable', async () => {
   const response = await handleKnowledgeExplorerAdmin(
     new Request('https://example.test/api/admin/explorer/knowledge', {
-      headers: { authorization: `Bearer ${ADMIN_FIXTURE_VALUE}` }
+      headers: { 'x-admin-token': ADMIN_FIXTURE_VALUE }
     }),
     { BETPRO_ADMIN_TOKEN: ADMIN_FIXTURE_VALUE }
   );
