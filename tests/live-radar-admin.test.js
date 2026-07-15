@@ -1,10 +1,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-async function loadModule(){ return import('../src/operations/live-radar-admin.js'); }
+let moduleSequence=0;
+async function loadModule(){ moduleSequence+=1; return import(`../src/operations/live-radar-admin.js?test=${moduleSequence}`); }
 
 function jsonResponse(response,status=200){
   return new Response(JSON.stringify({ response,errors:{} }),{ status,headers:{ 'content-type':'application/json' } });
+}
+
+function rateLimitedResponse(){
+  return new Response(JSON.stringify({ response:[],errors:{ rateLimit:'Too many requests.' } }),{ status:200,headers:{ 'content-type':'application/json' } });
 }
 
 function liveFixture(){
@@ -52,6 +57,7 @@ test('live radar scan caches provider responses and exposes the full period/line
   const first=await runLiveRadarScan(env,{ fetchImpl,limit:4 });
   const second=await runLiveRadarScan(env,{ fetchImpl,limit:4 });
   assert.equal(first.ok,true);
+  assert.equal(first.degraded,false);
   assert.equal(first.liveFixturesReceived,1);
   assert.equal(first.eventsAnalyzed,1);
   assert.equal(first.actionableEvents,1);
@@ -72,6 +78,37 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.equal(calls.length,2);
   assert.equal(first.safety.externalEffectsExecuted,false);
   assert.equal(first.safety.humanReviewRequired,true);
+});
+
+test('live radar scan returns a safe partial result instead of aborting on fixture rate limit',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl:async()=>rateLimitedResponse(),limit:2 });
+  assert.equal(result.ok,true);
+  assert.equal(result.degraded,true);
+  assert.equal(result.partial,true);
+  assert.equal(result.liveFixturesReceived,0);
+  assert.equal(result.eventsAnalyzed,0);
+  assert.equal(result.providerErrors[0].error,'API_FOOTBALL_RATE_LIMITED');
+  assert.equal(result.cache.rateLimits,1);
+  assert.equal(result.safety.externalEffectsExecuted,false);
+});
+
+test('live radar scan keeps other fixtures when one statistics request is rate limited',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const fixtureTwo={ ...liveFixture(),fixture:{ id:456,status:{ short:'2H',elapsed:61 } },teams:{ home:{ id:30,name:'Gamma' },away:{ id:40,name:'Delta' } } };
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return jsonResponse([liveFixture(),fixtureTwo]);
+    if(url.includes('fixture=123')) return jsonResponse(liveStatistics());
+    if(url.includes('fixture=456')) return rateLimitedResponse();
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl,limit:2 });
+  assert.equal(result.ok,true);
+  assert.equal(result.degraded,true);
+  assert.equal(result.eventsAnalyzed,2);
+  assert.equal(result.actionableEvents,1);
+  assert.equal(result.events[1].statisticsError,'API_FOOTBALL_RATE_LIMITED');
+  assert.equal(result.providerErrors.length,1);
 });
 
 test('live radar admin scan fails closed without API-Football credentials',async()=>{
