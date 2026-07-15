@@ -1,7 +1,10 @@
 import { buildAuditablePickProposal } from '../intelligence/auditable-pick-proposal.js';
 import { runControlledPickPipeline } from '../intelligence/controlled-pick-runner.js';
+import contextFeedAdapter from '../ingestion/context-feed-adapter.js';
 import { evaluateFirstPickReadiness } from './first-pick-readiness.js';
 import { runControlledRemoteProbe } from './controlled-remote-probe.js';
+
+const { fetchContextSignals } = contextFeedAdapter;
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -57,6 +60,7 @@ export async function handleInternalPickAdmin(request, env = {}) {
     '/api/admin/picks/readiness',
     '/api/admin/picks/remote-probe',
     '/api/admin/picks/proposals/build',
+    '/api/admin/picks/proposals/build-with-context',
     '/api/admin/picks/proposals/run-fixture'
   ]);
   if (!supported.has(url.pathname)) {
@@ -87,10 +91,30 @@ export async function handleInternalPickAdmin(request, env = {}) {
     return json({ ok: run.ready, run, safety, externalEffectsExecuted: false }, run.ready ? 200 : 422);
   }
 
-  const proposal = buildAuditablePickProposal(body);
+  let proposalInput = body;
+  let contextFeed = null;
+  if (url.pathname === '/api/admin/picks/proposals/build-with-context') {
+    const candidate = body.candidate || {};
+    const fixture = {
+      fixtureId: candidate.fixtureId,
+      homeTeam: candidate.homeTeam,
+      awayTeam: candidate.awayTeam
+    };
+    if (!text(fixture.fixtureId) || !text(fixture.homeTeam) || !text(fixture.awayTeam)) {
+      return json({ ok: false, error: 'fixture_identity_required', safety }, 400);
+    }
+    contextFeed = await fetchContextSignals(env, fixture);
+    if (!contextFeed.ok) {
+      return json({ ok: false, error: contextFeed.error, contextFeed, safety, externalEffectsExecuted: false }, 424);
+    }
+    proposalInput = { ...body, contextualSignals: contextFeed.signals };
+  }
+
+  const proposal = buildAuditablePickProposal(proposalInput);
   return json({
     ok: proposal.status === 'PENDING_HUMAN_REVIEW',
     proposal,
+    contextFeed,
     safety,
     externalEffectsExecuted: false
   }, proposal.status === 'PENDING_HUMAN_REVIEW' ? 200 : 422);
