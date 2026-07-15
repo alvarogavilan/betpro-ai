@@ -74,7 +74,7 @@ function hasCommitteeEvidence(event = {}) {
 }
 
 function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
-  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null, liveRadar: buildLiveRadar(event) };
+  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null };
 
   const blockers = [];
   const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
@@ -96,16 +96,15 @@ function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
   }
 
   if (live) {
-    blockers.push(...liveRadar.blockers);
-    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || liveRadar.thesis || '').trim();
+    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
+    const hasStats = stats && typeof stats === 'object' && Object.keys(stats).length > 0;
+    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
+    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
     if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
   }
 
   const enforceCommittee = options.enforceCommittee === true || hasCommitteeEvidence(event);
-  const eventForCommittee = live && liveRadar.allowed && !event.sportingThesis && !event.thesis
-    ? { ...event, sportingThesis: liveRadar.thesis, liveRadar }
-    : { ...event, liveRadar };
-  const dossier = enforceCommittee ? buildMatchDossier(eventForCommittee) : null;
+  const dossier = enforceCommittee ? buildMatchDossier({ ...event, liveRadar }) : null;
   if (dossier && !dossier.committee.approved) {
     blockers.push('COMMITTEE_REJECTED');
     for (const veto of dossier.committee.vetoes) blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);
@@ -168,7 +167,7 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
       publishable: false, state: 'DRAFT_REVIEW', blocker: 'human_review_required', humanApprovalRequired: true,
       realBettingDisabled: true, autoPublishEnabled: false, telegramAutoSend: false
     },
-    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier, liveRadar: gate.liveRadar } : { opportunity, clv, kelly, liveRadar: gate.liveRadar },
+    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier, liveRadar: gate.liveRadar } : { opportunity, clv, kelly },
     generatedAt: new Date().toISOString()
   };
 }
@@ -176,8 +175,8 @@ function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilit
 function composeTweetPreview(pick) {
   if (!pick) return '';
   const odds = pick.odds.referenceBookmakerVerified ? ` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  const live = pick.intelligence?.liveRadar?.applicable ? `LIVE ${pick.fixture.minute || ''}' · Momentum ${pick.intelligence.liveRadar.momentumScore}/100\n` : '';
-  const rationale = pick.intelligence?.liveRadar?.thesis || pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
+  const live = pick.intelligence?.liveRadar?.applicable ? `LIVE ${pick.fixture.minute || ''}' · Momentum ${pick.intelligence.liveRadar.momentumScore ?? 'N/D'}/100\n` : '';
+  const rationale = pick.intelligence?.liveRadar?.suggestedThesis || pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
   return trimText(`🧠 BetPro AI Radar\n\n${live}${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);
 }
 
@@ -186,7 +185,7 @@ function composeTelegramPreview(pick) {
   const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
   const grounded = pick.explanation?.grounded;
   const liveRadar = pick.intelligence?.liveRadar;
-  const liveFactors = liveRadar?.applicable ? [`LIVE minuto ${pick.fixture.minute || 'N/D'} · Momentum ${liveRadar.momentumScore}/100`, liveRadar.thesis] : [];
+  const liveFactors = liveRadar?.applicable ? [`LIVE minuto ${pick.fixture.minute || 'N/D'} · Momentum ${liveRadar.momentumScore ?? 'N/D'}/100`, liveRadar.suggestedThesis] : [];
   const factors = [...liveFactors, ...(grounded?.sportingFactors || []), ...(grounded?.marketFactors || [])].filter(Boolean).slice(0, 5).map(item => `• ${item}`).join('\n');
   const risks = (grounded?.risks || []).slice(0, 3).map(item => `• ${item}`).join('\n');
   return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nFundamentos:\n${factors || '• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks || '• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
