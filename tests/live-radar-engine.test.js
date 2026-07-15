@@ -16,13 +16,13 @@ function liveEvent(overrides = {}) {
   };
 }
 
-test('builds a live thesis and alternative market candidates from observable dominance', () => {
+test('builds a suggested live thesis and alternative market candidates from observable dominance', () => {
   const radar = buildLiveRadar(liveEvent());
   assert.equal(radar.applicable, true);
   assert.equal(radar.allowed, true);
   assert.equal(radar.dominantSide, 'home');
   assert.ok(radar.momentumScore >= 60);
-  assert.match(radar.thesis, /Alpha/);
+  assert.match(radar.suggestedThesis, /Alpha/);
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'next_goal'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
@@ -34,13 +34,15 @@ test('fails closed when live statistics are missing', () => {
   assert.deepEqual(radar.blockers, ['LIVE_STATS_MISSING']);
 });
 
-test('fails closed when live statistics coverage is insufficient', () => {
+test('reports insufficient coverage without adding a new publishability veto', () => {
   const radar = buildLiveRadar(liveEvent({ liveStats: { home: { shotsOnTarget: 3 }, away: { shotsOnTarget: 1 } } }));
-  assert.equal(radar.allowed, false);
-  assert.deepEqual(radar.blockers, ['LIVE_STATS_INSUFFICIENT']);
+  assert.equal(radar.allowed, true);
+  assert.deepEqual(radar.blockers, []);
+  assert.deepEqual(radar.advisories, ['LIVE_STATS_INSUFFICIENT']);
+  assert.equal(radar.suggestedThesis, null);
 });
 
-test('does not manufacture a live pick without meaningful momentum', () => {
+test('does not manufacture a thesis or market recommendation without meaningful momentum', () => {
   const balanced = liveEvent({
     liveStats: {
       home: { xg: 0.8, shotsOnTarget: 3, totalShots: 8, dangerousAttacks: 24, corners: 3, possession: 50 },
@@ -48,8 +50,10 @@ test('does not manufacture a live pick without meaningful momentum', () => {
     }
   });
   const radar = buildLiveRadar(balanced);
-  assert.equal(radar.allowed, false);
-  assert.ok(radar.blockers.includes('LIVE_MOMENTUM_INSUFFICIENT'));
+  assert.equal(radar.allowed, true);
+  assert.equal(radar.suggestedThesis, null);
+  assert.ok(radar.advisories.includes('LIVE_MOMENTUM_INSUFFICIENT'));
+  assert.deepEqual(radar.recommendedMarkets, []);
 });
 
 test('is neutral for prematch events', () => {
