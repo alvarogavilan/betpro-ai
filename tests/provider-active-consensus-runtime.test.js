@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { consensusCandidates, mergeProviderEvents } = require('../src/ingestion/provider-orchestrator');
+const { consensusCandidates, mergeProviderEvents, fixtureTeamCompatible } = require('../src/ingestion/provider-orchestrator');
 
 const kickoff = '2026-07-15T18:00:00.000Z';
 const activeEvent = {
@@ -17,6 +17,26 @@ test('maps active peer odds onto the matching Bet365 catalog id before reference
   assert.equal(candidates.length, 1);
   assert.equal(candidates[0].id, 'bet365-event');
   assert.deepEqual(candidates[0].odds, activeEvent.odds);
+});
+
+test('matches conservative provider aliases used by active discovery', () => {
+  const active = [
+    { id:'peer-1', homeTeam:'CS Universitatea Craiova', awayTeam:'Vitebsk', startsAt:kickoff, odds:activeEvent.odds },
+    { id:'peer-2', homeTeam:'Atert Bissen', awayTeam:'KI Klaksvik', startsAt:kickoff, odds:activeEvent.odds }
+  ];
+  const catalog = [
+    { id:'bet365-1', homeTeam:'Universitatea Craiova', awayTeam:'FC Vitebsk', startsAt:kickoff },
+    { id:'bet365-2', homeTeam:'FC Atert Bissen', awayTeam:'Klaksvik', startsAt:kickoff }
+  ];
+  const candidates = consensusCandidates(active, catalog);
+  assert.equal(candidates.length, 2);
+  assert.deepEqual(candidates.map(item => item.id), ['bet365-1','bet365-2']);
+});
+
+test('does not match generic shared tokens or reversed fixtures', () => {
+  assert.equal(fixtureTeamCompatible('Manchester City', 'Leicester City'), false);
+  const reversed = { id:'other', homeTeam:'Beta', awayTeam:'Alpha', startsAt:kickoff };
+  assert.deepEqual(consensusCandidates([activeEvent], [reversed]), []);
 });
 
 test('does not scan unrelated Bet365 catalog events', () => {
