@@ -1,0 +1,1 @@
+Player and tactical evidence are advisory only. They cannot approve, publish or execute picks. Human review and all existing evidence gates remain mandatory.
