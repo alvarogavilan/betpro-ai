@@ -87,7 +87,16 @@ function scoreline(event = {}) {
 
 function addMarket(markets, market, selection, rationale, evidence = {}) {
   if (markets.some(item => item.market === market && item.selection === selection)) return;
-  markets.push({ market, selection, rationale, evidence, quoteRequired: true, bet365Required: true, status: 'SIGNAL_ONLY' });
+  markets.push({
+    market,
+    selection,
+    rationale,
+    evidence,
+    quoteRequired: true,
+    bet365Required: true,
+    status: 'PENDING_MARKET_QUOTE',
+    humanReviewRequired: true
+  });
 }
 
 function recommendedMarkets(event = {}, values, dominantSide, score, signals = []) {
