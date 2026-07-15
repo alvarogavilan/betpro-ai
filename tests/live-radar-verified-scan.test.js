@@ -17,7 +17,7 @@ test('verified live scan remains blocked without Bet365 payloads',async()=>{
     if(url.includes('/fixtures/statistics?fixture=777')) return response(stats());
     throw new Error(`unexpected_${url}`);
   };
-  const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'key' },{ fetchImpl,limit:1,bet365Payloads:{} });
+  const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
   assert.equal(result.mode,'api-football-live-radar-bet365-verified-v1');
   assert.equal(result.picksReady,0);
