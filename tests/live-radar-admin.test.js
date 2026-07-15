@@ -1,7 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-async function loadModule(){ return import('../src/operations/live-radar-admin.js'); }
+let moduleSequence=0;
+async function loadModule(){ moduleSequence+=1; return import(`../src/operations/live-radar-admin.js?test=${moduleSequence}`); }
 
 function jsonResponse(response,status=200){
   return new Response(JSON.stringify({ response,errors:{} }),{ status,headers:{ 'content-type':'application/json' } });
