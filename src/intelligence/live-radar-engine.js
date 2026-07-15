@@ -1,12 +1,28 @@
 const LIVE_STAT_KEYS = Object.freeze({
   shotsOnTarget: ['shotsOnTarget', 'shots_on_target'],
   totalShots: ['totalShots', 'total_shots'],
+  blockedShots: ['blockedShots', 'blocked_shots'],
   dangerousAttacks: ['dangerousAttacks', 'dangerous_attacks'],
   corners: ['corners', 'cornerKicks', 'corner_kicks'],
   possession: ['possession', 'ballPossession', 'ball_possession'],
   xg: ['xg', 'expectedGoals', 'expected_goals'],
-  redCards: ['redCards', 'red_cards']
+  fouls: ['fouls'],
+  yellowCards: ['yellowCards', 'yellow_cards'],
+  redCards: ['redCards', 'red_cards'],
+  offsides: ['offsides'],
+  goalkeeperSaves: ['goalkeeperSaves', 'goalkeeper_saves']
 });
+
+const LIVE_MARKET_FAMILIES = Object.freeze([
+  'next_goal',
+  'team_to_score',
+  'total_goals_live',
+  'btts_live',
+  'corners_live',
+  'cards_live',
+  'shots_live',
+  'asian_handicap_live'
+]);
 
 function finite(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -59,28 +75,95 @@ function pressureScore(values, side) {
   const ownReds = values[side].redCards || 0;
   const otherReds = values[opponent].redCards || 0;
   score += (otherReds - ownReds) * 12;
+  if (otherReds > ownReds) signals.push(`redCards:${opponent}`);
   return { score: Math.max(0, Math.min(100, Math.round(50 + score))), signals };
 }
 
-function recommendedMarkets(event = {}, values, dominantSide, score) {
+function scoreline(event = {}) {
+  const home = finite(event.homeGoals ?? event.goals?.home ?? event.fixture?.goals?.home) ?? 0;
+  const away = finite(event.awayGoals ?? event.goals?.away ?? event.fixture?.goals?.away) ?? 0;
+  return { home, away, total: home + away };
+}
+
+function addMarket(markets, market, selection, rationale, evidence = {}) {
+  if (markets.some(item => item.market === market && item.selection === selection)) return;
+  markets.push({
+    market,
+    selection,
+    rationale,
+    evidence,
+    quoteRequired: true,
+    bet365Required: true,
+    status: 'PENDING_MARKET_QUOTE',
+    humanReviewRequired: true
+  });
+}
+
+function recommendedMarkets(event = {}, values, dominantSide, score, signals = []) {
   const markets = [];
-  if (!dominantSide || score < 60) return markets;
+  const signalCount = Array.isArray(signals) ? signals.length : 0;
+  if (!dominantSide || score < 58 || signalCount < 2) return markets;
+
   const minute = finite(event.minute || event.fixture?.minute);
+  const goals = scoreline(event);
   const totalXg = (values.home.xg || 0) + (values.away.xg || 0);
   const totalShotsOnTarget = (values.home.shotsOnTarget || 0) + (values.away.shotsOnTarget || 0);
+  const totalShots = (values.home.totalShots || 0) + (values.away.totalShots || 0);
   const totalCorners = (values.home.corners || 0) + (values.away.corners || 0);
-  if (score >= 65) markets.push({ market: 'next_goal', selection: dominantSide });
-  if ((totalXg >= 1.5 || totalShotsOnTarget >= 6) && (minute === null || minute <= 75)) markets.push({ market: 'total_goals_live', selection: 'over' });
-  if (totalCorners >= 7 && (minute === null || minute <= 70)) markets.push({ market: 'corners_live', selection: 'over' });
+  const totalCards = (values.home.yellowCards || 0) + (values.away.yellowCards || 0) + (values.home.redCards || 0) + (values.away.redCards || 0);
+  const totalFouls = (values.home.fouls || 0) + (values.away.fouls || 0);
+  const dominantXg = values[dominantSide].xg || 0;
+  const dominantShotsOnTarget = values[dominantSide].shotsOnTarget || 0;
+
+  if (score >= 62 && signalCount >= 3) {
+    addMarket(markets, 'next_goal', dominantSide, 'Dominio multiseñal suficiente para valorar el próximo gol.', { score, signalCount });
+    addMarket(markets, 'team_to_score', dominantSide, 'El equipo dominante mantiene presión observable.', { dominantXg, dominantShotsOnTarget });
+  }
+  if ((totalXg >= 1.2 || totalShotsOnTarget >= 5) && (minute === null || minute <= 78)) {
+    addMarket(markets, 'total_goals_live', 'over', 'Volumen ofensivo agregado compatible con más goles.', { totalXg, totalShotsOnTarget, minute });
+  }
+  if (goals.home === 0 && goals.away === 0 && totalXg >= 1.4 && totalShotsOnTarget >= 4 && (minute === null || minute <= 70)) {
+    addMarket(markets, 'btts_live', 'yes', 'Ambos equipos siguen sin marcar pese a producción ofensiva conjunta.', { totalXg, totalShotsOnTarget, scoreline: goals });
+  }
+  if (totalCorners >= 6 && (minute === null || minute <= 75)) {
+    addMarket(markets, 'corners_live', 'over', 'Ritmo de córners suficiente para revisar una línea superior.', { totalCorners, minute });
+  }
+  if ((totalCards >= 3 || totalFouls >= 18) && (minute === null || minute <= 75)) {
+    addMarket(markets, 'cards_live', 'over', 'Intensidad disciplinaria suficiente para revisar tarjetas.', { totalCards, totalFouls, minute });
+  }
+  if (totalShots >= 16 && totalShotsOnTarget >= 5 && (minute === null || minute <= 80)) {
+    addMarket(markets, 'shots_live', 'over', 'Volumen de remates suficiente para revisar mercados de tiros.', { totalShots, totalShotsOnTarget, minute });
+  }
+  if (score >= 68 && signalCount >= 4 && (minute === null || minute <= 72)) {
+    addMarket(markets, 'asian_handicap_live', dominantSide, 'Ventaja estadística amplia y sostenida para revisar hándicap asiático.', { score, signalCount, minute });
+  }
   return markets;
+}
+
+function marketCoverage(values, recommended = []) {
+  const supportedByStats = [];
+  if (values.home.shotsOnTarget !== null && values.away.shotsOnTarget !== null) supportedByStats.push('next_goal', 'team_to_score', 'total_goals_live', 'btts_live', 'shots_live', 'asian_handicap_live');
+  if (values.home.corners !== null && values.away.corners !== null) supportedByStats.push('corners_live');
+  if ((values.home.yellowCards !== null && values.away.yellowCards !== null) || (values.home.fouls !== null && values.away.fouls !== null)) supportedByStats.push('cards_live');
+  const unique = [...new Set(supportedByStats)];
+  return {
+    catalog: LIVE_MARKET_FAMILIES,
+    supportedByStats: unique,
+    unsupportedByStats: LIVE_MARKET_FAMILIES.filter(item => !unique.includes(item)),
+    signalled: recommended.map(item => item.market),
+    quoted: [],
+    bet365Verified: [],
+    completeForPick: false,
+    blocker: 'LIVE_MARKET_QUOTES_REQUIRED'
+  };
 }
 
 function buildLiveRadar(event = {}) {
   const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
   const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY'].includes(status);
-  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v1' };
+  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v2' };
   const stats = event.liveStats || event.statistics || event.fixture?.statistics || null;
-  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v1' };
+  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v2' };
   const values = snapshot(stats);
   const coverage = metricCoverage(values);
   if (!coverage.sufficient) {
@@ -90,38 +173,46 @@ function buildLiveRadar(event = {}) {
       blockers: [],
       advisories: ['LIVE_STATS_INSUFFICIENT'],
       coverage,
+      marketCoverage: marketCoverage(values, []),
       values,
       momentumScore: null,
       dominantSide: null,
       suggestedThesis: null,
       signals: [],
+      signalCount: 0,
       recommendedMarkets: [],
-      model: 'live-radar-v1'
+      model: 'live-radar-v2'
     };
   }
   const home = pressureScore(values, 'home');
   const away = pressureScore(values, 'away');
   const dominantSide = home.score === away.score ? null : home.score > away.score ? 'home' : 'away';
   const momentumScore = Math.max(home.score, away.score);
-  const suggestedThesis = dominantSide && momentumScore >= 60
-    ? `${dominantSide === 'home' ? event.homeTeam || 'El local' : event.awayTeam || 'El visitante'} presenta la presión observable más alta en las estadísticas en directo.`
+  const signals = dominantSide === 'home' ? home.signals : dominantSide === 'away' ? away.signals : [];
+  const signalCount = signals.length;
+  const meaningfulMomentum = Boolean(dominantSide && momentumScore >= 58 && signalCount >= 2);
+  const suggestedThesis = meaningfulMomentum
+    ? `${dominantSide === 'home' ? event.homeTeam || 'El local' : event.awayTeam || 'El visitante'} presenta presión observable respaldada por ${signalCount} señales estadísticas en directo.`
     : null;
   const advisories = [];
-  if (!dominantSide || momentumScore < 60) advisories.push('LIVE_MOMENTUM_INSUFFICIENT');
+  if (!meaningfulMomentum) advisories.push('LIVE_MOMENTUM_INSUFFICIENT');
+  const markets = recommendedMarkets(event, values, dominantSide, momentumScore, signals);
   return {
     applicable: true,
     allowed: true,
     blockers: [],
     advisories,
-    model: 'live-radar-v1',
+    model: 'live-radar-v2',
     momentumScore,
     dominantSide,
     suggestedThesis,
     coverage,
+    marketCoverage: marketCoverage(values, markets),
     values,
-    signals: dominantSide === 'home' ? home.signals : dominantSide === 'away' ? away.signals : [],
-    recommendedMarkets: recommendedMarkets(event, values, dominantSide, momentumScore)
+    signals,
+    signalCount,
+    recommendedMarkets: markets
   };
 }
 
-module.exports = { LIVE_STAT_KEYS, finite, snapshot, metricCoverage, pressureScore, recommendedMarkets, buildLiveRadar };
+module.exports = { LIVE_STAT_KEYS, LIVE_MARKET_FAMILIES, finite, snapshot, metricCoverage, pressureScore, scoreline, recommendedMarkets, marketCoverage, buildLiveRadar };

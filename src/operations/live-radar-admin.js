@@ -34,6 +34,28 @@ function fixtureSummary(fixture={}){
   };
 }
 
+function coverageSummary(events=[]){
+  const catalog=new Set();
+  const supported=new Set();
+  const signalled=[];
+  for(const event of events){
+    for(const market of event?.radar?.marketCoverage?.catalog || []) catalog.add(market);
+    for(const market of event?.radar?.marketCoverage?.supportedByStats || []) supported.add(market);
+    for(const item of event?.radar?.recommendedMarkets || []) signalled.push({ fixtureId:event.fixtureId,market:item.market,selection:item.selection,status:item.status });
+  }
+  return {
+    marketFamiliesCatalogued:catalog.size,
+    marketFamilies:[...catalog],
+    marketFamiliesSupportedByStats:[...supported],
+    signalsGenerated:signalled.length,
+    signals:signalled,
+    quotedMarkets:0,
+    bet365VerifiedMarkets:0,
+    picksReady:0,
+    blocker:'LIVE_MARKET_QUOTES_REQUIRED'
+  };
+}
+
 export async function runLiveRadarScan(env={},options={}){
   const key=apiKey(env);
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
@@ -54,12 +76,13 @@ export async function runLiveRadarScan(env={},options={}){
   const actionable=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
   return {
     ok:true,
-    mode:'api-football-live-radar-scan-v1',
+    mode:'api-football-live-radar-scan-v2',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
     events,
     candidates:actionable,
+    marketCoverage:coverageSummary(events),
     safety:safety(),
     generatedAt:new Date().toISOString()
   };
