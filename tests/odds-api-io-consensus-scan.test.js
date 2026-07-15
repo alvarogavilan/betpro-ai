@@ -1,10 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
+  fetchBet365PrematchEvents,
   fetchOddsApiIoConsensusFeed,
   fetchMultiBookmakerConsensus,
   consensusBookmakers,
-  consensusLimits
+  consensusLimits,
+  eventLimit
 } = require('../src/ingestion/odds-api-io-bet365-adapter');
 
 const nowMs = Date.parse('2026-07-14T18:00:00.000Z');
@@ -16,6 +18,22 @@ function payload(bookmakers) {
 function ml(home, draw, away) {
   return [{ name:'ML', updatedAt:fresh, odds:[{ home, draw, away }] }];
 }
+
+test('uses a deep but bounded Bet365 catalog by default', () => {
+  assert.equal(eventLimit({}), 200);
+  assert.equal(eventLimit({ BETPRO_ODDS_API_IO_EVENT_LIMIT:'500' }), 250);
+  assert.equal(eventLimit({ BETPRO_ODDS_API_IO_EVENT_LIMIT:'75' }), 75);
+});
+
+test('requests the expanded pending-football catalog', async () => {
+  let requestedLimit = null;
+  const fetchImpl = async url => {
+    requestedLimit = new URL(url).searchParams.get('limit');
+    return { ok:true, status:200, json:async () => [] };
+  };
+  await fetchBet365PrematchEvents({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs);
+  assert.equal(requestedLimit, '200');
+});
 
 test('consensusLimits separates accepted target from bounded catalog scan', () => {
   assert.deepEqual(consensusLimits({}, 20), { acceptedLimit:5, scanLimit:20 });
@@ -86,6 +104,7 @@ test('continues beyond rejected candidates until a valid consensus event is foun
   assert.equal(result.discovery.candidatesExamined, 6);
   assert.equal(result.discovery.bookmakerRequests, 6);
   assert.equal(result.discovery.rateLimited, false);
+  assert.equal(result.discovery.capabilityBlocked, false);
   assert.deepEqual(requestedEvents, ['1','2','3','4','5','6']);
 });
 
@@ -101,4 +120,18 @@ test('stops immediately after provider rate limiting', async () => {
   assert.equal(result.discovery.candidatesExamined, 1);
   assert.equal(result.discovery.rateLimited, true);
   assert.equal(result.discovery.failures[0].reason, 'odds_api_io_http_429');
+});
+
+test('stops unsupported multi-bookmaker scans after first 403', async () => {
+  const candidates = [{ id:'1' }, { id:'2' }, { id:'3' }];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls++;
+    return { ok:false, status:403, json:async () => ({}) };
+  };
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
+  assert.equal(calls, 1);
+  assert.equal(result.discovery.candidatesExamined, 1);
+  assert.equal(result.discovery.capabilityBlocked, true);
+  assert.equal(result.discovery.failures[0].reason, 'odds_api_io_http_403');
 });
