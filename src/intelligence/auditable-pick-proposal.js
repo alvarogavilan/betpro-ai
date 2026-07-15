@@ -1,7 +1,9 @@
 import { evaluateMemoryCommitteeEvidence } from './memory-committee-engine.js';
 import { evaluateDataReliability } from './data-reliability-engine.js';
+import contextualEngine from './contextual-football-intelligence.js';
 
-const MODEL = 'auditable-pick-proposal-v2';
+const { evaluateContextualIntelligence } = contextualEngine;
+const MODEL = 'auditable-pick-proposal-v3';
 
 function number(value, fallback = 0) {
   if (value === null || value === undefined || String(value).trim() === '') return fallback;
@@ -60,11 +62,16 @@ export function buildAuditablePickProposal(input = {}) {
     dataReliability
   });
 
+  const contextualSignals = Array.isArray(input.contextualSignals) ? input.contextualSignals : [];
+  const contextualIntelligence = evaluateContextualIntelligence({ signals: contextualSignals }, now.getTime());
+  const contextualBlockers = contextualSignals.length > 0 ? contextualIntelligence.blockers : [];
+
   const untilKickoff = candidate.liveMode === true ? null : hoursUntil(candidate.kickoffAt, now);
   const liveMinute = number(candidate.minute, -1);
   const blockers = uniqueBlockers([
     ...dataReliability.blockers,
     ...committee.blockers,
+    ...contextualBlockers,
     ...(text(candidate.fixtureId) ? [] : ['FIXTURE_ID_REQUIRED']),
     ...(text(candidate.market) ? [] : ['MARKET_REQUIRED']),
     ...(text(candidate.selection) ? [] : ['SELECTION_REQUIRED']),
@@ -84,7 +91,10 @@ export function buildAuditablePickProposal(input = {}) {
         ))
   ]);
 
-  const readyForHumanReview = dataReliability.reliable === true && committee.vetoed === false && blockers.length === 0;
+  const readyForHumanReview = dataReliability.reliable === true
+    && committee.vetoed === false
+    && contextualBlockers.length === 0
+    && blockers.length === 0;
   const proposalId = readyForHumanReview
     ? `${candidate.fixtureId}:${candidate.market}:${candidate.selection}:${candidate.liveMode === true ? 'live' : 'prematch'}:${observedAt.toISOString()}`
     : null;
@@ -106,6 +116,7 @@ export function buildAuditablePickProposal(input = {}) {
     sportsThesis: text(input.sportsThesis) || null,
     dataReliability,
     committee,
+    contextualIntelligence,
     blockers,
     readyForHumanReview,
     humanReviewRequired: true,
