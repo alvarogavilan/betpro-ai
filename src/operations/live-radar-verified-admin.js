@@ -25,16 +25,15 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
   if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN)) return json({ ok:false,error:'unauthorized',safety:fixedSafety },401);
   let body={};
   try{ body=await request.json(); }catch(_){ return json({ ok:false,error:'invalid_json',safety:fixedSafety },400); }
+  const hasPayloads=Object.prototype.hasOwnProperty.call(body,'bet365Payloads');
   const bet365Payloads=body?.bet365Payloads;
-  if(bet365Payloads!==undefined && (!bet365Payloads || typeof bet365Payloads!=='object' || Array.isArray(bet365Payloads))){
+  if(hasPayloads && (!bet365Payloads || typeof bet365Payloads!=='object' || Array.isArray(bet365Payloads))){
     return json({ ok:false,error:'invalid_bet365_payloads',safety:fixedSafety },400);
   }
   try{
-    const result=await runVerifiedLiveRadarScan(env,{
-      limit:body?.limit,
-      bet365Payloads:bet365Payloads || {},
-      nowMs:Number.isFinite(body?.nowMs) ? body.nowMs : undefined
-    });
+    const options={ limit:body?.limit,nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined };
+    if(hasPayloads) options.bet365Payloads=bet365Payloads;
+    const result=await runVerifiedLiveRadarScan(env,options);
     return json(result,result?.ok?200:424);
   }catch(error){
     const detail=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
