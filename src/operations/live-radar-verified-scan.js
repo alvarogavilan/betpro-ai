@@ -1,7 +1,6 @@
-import radarAdmin from './live-radar-admin.js';
+import { runLiveRadarScan } from './live-radar-admin.js';
 import verifier from '../intelligence/live-radar-bet365-verifier.js';
 
-const { runLiveRadarScan } = radarAdmin;
 const { verifyRadarCandidates } = verifier;
 
 function payloadForFixture(payloads = {}, fixtureId) {
