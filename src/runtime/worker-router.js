@@ -7,6 +7,7 @@ import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
 import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
 import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
+import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
@@ -61,6 +62,10 @@ export function createBetProWorker({
 
       if (p.startsWith('/api/admin/history/')) {
         return handleHistoricalBackfillAdmin(request, env);
+      }
+
+      if (p === '/api/admin/picks/shadow-ledger') {
+        return handleShadowPickLedgerAdmin(request, env);
       }
 
       if (p.startsWith('/api/admin/picks/')) {
