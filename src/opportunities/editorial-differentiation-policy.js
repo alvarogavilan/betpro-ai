@@ -14,8 +14,8 @@ const ALTERNATIVE_MARKETS = new Set([
   'both_teams_to_score'
 ]);
 
-const MAX_SCORE_GAP = 8;
-const MAX_EV_GAP = 2.5;
+const MAX_SCORE_GAP = 6;
+const MAX_EV_GAP = 2;
 const MIN_SAFE_SCORE = 78;
 const MIN_SAFE_EV = 0.5;
 
