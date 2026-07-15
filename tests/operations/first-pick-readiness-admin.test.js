@@ -17,6 +17,13 @@ function env(overrides = {}) {
     BETPRO_FEED_PROVIDER: 'api-football',
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
     BETPRO_API_FOOTBALL_KEY: ['unit', 'test', 'provider', 'credential'].join('-'),
+    BETPRO_ODDS_API_IO_KEY: ['unit', 'test', 'odds', 'credential'].join('-'),
+    BETPRO_CONTEXT_FEED_URL: 'https://context.example.test/feed',
+    BETPRO_CONTEXT_ALLOWED_PUBLISHERS: 'official,wire',
+    BETPRO_TELEGRAM_ENABLED: 'false',
+    BETPRO_X_ENABLED: 'false',
+    BETPRO_BETTING_ENABLED: 'false',
+    BETPRO_PAYMENTS_ENABLED: 'false',
     ...overrides
   };
 }
