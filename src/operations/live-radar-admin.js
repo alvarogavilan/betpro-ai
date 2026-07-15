@@ -19,6 +19,8 @@ function apiKey(env={}){ return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPOR
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
 function cacheKey(path){ return `betpro:live-api:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
+function errorDetail(error){ return String(error?.message||error); }
+function isRateLimit(error){ return /429|rate.?limit|too many requests/i.test(errorDetail(error)); }
 
 async function readCache(env,path){
   const key=cacheKey(path);
@@ -61,17 +63,19 @@ async function cachedApiGet(env,fetchImpl,key,path,diagnostics){
     return cached.data;
   }
   diagnostics.misses+=1;
+  diagnostics.upstreamAttempts+=1;
   try{
     const data=await apiGet(fetchImpl,key,path);
     diagnostics.upstreamRequests+=1;
     await writeCache(env,path,data,now);
     return data;
   }catch(error){
-    const detail=String(error?.message||error);
-    if(cached && now-cached.savedAt<=STALE_TTL_MS && /429|rate/i.test(detail)){
+    if(cached && now-cached.savedAt<=STALE_TTL_MS && isRateLimit(error)){
       diagnostics.staleFallbacks+=1;
+      diagnostics.rateLimits+=1;
       return cached.data;
     }
+    if(isRateLimit(error)) diagnostics.rateLimits+=1;
     throw error;
   }
 }
@@ -116,8 +120,14 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
-  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamRequests:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put) };
-  const fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
+  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put) };
+  const providerErrors=[];
+  let fixtures=[];
+  try{
+    fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
+  }catch(error){
+    providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error) });
+  }
   const events=[];
   for(const fixture of fixtures){
     const fixtureId=fixture?.fixture?.id;
@@ -125,19 +135,26 @@ export async function runLiveRadarScan(env={},options={}){
     let statisticsError=null;
     try{
       if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache);
-    }catch(error){ statisticsError=String(error?.message||error); }
+    }catch(error){
+      statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
+      providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError });
+    }
     const radar=buildApiFootballLiveRadar({ fixture,statistics });
     events.push({ ...fixtureSummary(fixture),statisticsError,radar });
   }
   const actionable=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
+  const degraded=providerErrors.length>0;
   return {
     ok:true,
-    mode:'api-football-live-radar-scan-v3',
+    degraded,
+    partial:degraded,
+    mode:'api-football-live-radar-scan-v4',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
     events,
     candidates:actionable,
+    providerErrors,
     marketCoverage:coverageSummary(events),
     cache,
     safety:safety(),
@@ -155,9 +172,8 @@ export async function handleLiveRadarAdmin(request,env={}){
     const result=await runLiveRadarScan(env,{ limit:body?.limit });
     return json(result,result.ok?200:424);
   }catch(error){
-    const detail=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
-    const rate=/429|rate/i.test(detail);
+    const detail=errorDetail(error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     const auth=/401|403|auth/i.test(detail);
-    return json({ ok:false,error:rate?'API_FOOTBALL_RATE_LIMITED':auth?'API_FOOTBALL_AUTH_DENIED':'LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },rate?429:auth?403:424);
+    return json({ ok:false,error:auth?'API_FOOTBALL_AUTH_DENIED':'LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },auth?403:424);
   }
 }
