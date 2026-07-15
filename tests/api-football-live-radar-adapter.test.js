@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   normalizeApiFootballLiveStatistics,
+  normalizeApiFootballStatus,
   buildApiFootballLiveRadar
 } = require('../src/intelligence/api-football-live-radar-adapter');
 
@@ -42,6 +43,13 @@ function rows() {
   ];
 }
 
+test('normalizes API-Football in-play status codes', () => {
+  assert.equal(normalizeApiFootballStatus('1H'), 'IN_PROGRESS');
+  assert.equal(normalizeApiFootballStatus('2H'), 'IN_PROGRESS');
+  assert.equal(normalizeApiFootballStatus('ET'), 'IN_PROGRESS');
+  assert.equal(normalizeApiFootballStatus('NS'), 'NS');
+});
+
 test('maps API-Football team rows to the correct home and away sides regardless of order', () => {
   const stats = normalizeApiFootballLiveStatistics(rows(), fixture());
   assert.equal(stats.home.shotsOnTarget, 7);
@@ -62,8 +70,9 @@ test('builds the live radar directly from API-Football fixture and statistics pa
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
 });
 
-test('keeps the radar non-operable when API-Football returns no usable statistics', () => {
+test('fails closed when API-Football returns no live statistics', () => {
   const radar = buildApiFootballLiveRadar({ fixture: fixture(), statistics: [] });
-  assert.equal(radar.applicable, false);
-  assert.deepEqual(radar.recommendedMarkets, undefined);
+  assert.equal(radar.applicable, true);
+  assert.equal(radar.allowed, false);
+  assert.deepEqual(radar.blockers, ['LIVE_STATS_MISSING']);
 });
