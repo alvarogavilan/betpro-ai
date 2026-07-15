@@ -17,9 +17,13 @@ const ALTERNATIVE_MARKETS = new Set([
 const MAX_SCORE_GAP = 5;
 const MAX_EV_GAP = 1.5;
 
+function competitionName(pick = {}) {
+  return String(pick.competition || '').trim();
+}
+
 function isMajorCompetition(value) {
   const competition = String(value || '').trim();
-  return MAJOR_COMPETITION_PATTERNS.some(pattern => pattern.test(competition));
+  return !!competition && MAJOR_COMPETITION_PATTERNS.some(pattern => pattern.test(competition));
 }
 
 function marketName(pick = {}) {
@@ -40,7 +44,8 @@ function idOf(pick = {}) {
 
 function differentiationScore(pick = {}) {
   let score = 0;
-  if (!isMajorCompetition(pick.competition)) score += 2;
+  const competition = competitionName(pick);
+  if (competition && !isMajorCompetition(competition)) score += 2;
   if (ALTERNATIVE_MARKETS.has(marketName(pick))) score += 2;
   return score;
 }
