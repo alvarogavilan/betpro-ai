@@ -1,0 +1,69 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  normalizeApiFootballLiveStatistics,
+  buildApiFootballLiveRadar
+} = require('../src/intelligence/api-football-live-radar-adapter');
+
+function fixture() {
+  return {
+    fixture: { status: { short: '2H', elapsed: 63 } },
+    teams: {
+      home: { id: 10, name: 'Alpha FC' },
+      away: { id: 20, name: 'Beta United' }
+    }
+  };
+}
+
+function rows() {
+  return [
+    {
+      team: { id: 20, name: 'Beta United' },
+      statistics: [
+        { type: 'Shots on Goal', value: 2 },
+        { type: 'Total Shots', value: 6 },
+        { type: 'Corner Kicks', value: 2 },
+        { type: 'Ball Possession', value: '39%' },
+        { type: 'expected_goals', value: '0.41' },
+        { type: 'Red Cards', value: null }
+      ]
+    },
+    {
+      team: { id: 10, name: 'Alpha FC' },
+      statistics: [
+        { type: 'Shots on Goal', value: 7 },
+        { type: 'Total Shots', value: 15 },
+        { type: 'Corner Kicks', value: 8 },
+        { type: 'Ball Possession', value: '61%' },
+        { type: 'expected_goals', value: '1.82' },
+        { type: 'Red Cards', value: 0 }
+      ]
+    }
+  ];
+}
+
+test('maps API-Football team rows to the correct home and away sides regardless of order', () => {
+  const stats = normalizeApiFootballLiveStatistics(rows(), fixture());
+  assert.equal(stats.home.shotsOnTarget, 7);
+  assert.equal(stats.away.shotsOnTarget, 2);
+  assert.equal(stats.home.possession, 61);
+  assert.equal(stats.away.xg, 0.41);
+});
+
+test('builds the live radar directly from API-Football fixture and statistics payloads', () => {
+  const radar = buildApiFootballLiveRadar({ fixture: fixture(), statistics: rows() });
+  assert.equal(radar.applicable, true);
+  assert.equal(radar.allowed, true);
+  assert.equal(radar.dominantSide, 'home');
+  assert.ok(radar.momentumScore >= 60);
+  assert.match(radar.suggestedThesis, /Alpha FC/);
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'next_goal'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
+});
+
+test('keeps the radar non-operable when API-Football returns no usable statistics', () => {
+  const radar = buildApiFootballLiveRadar({ fixture: fixture(), statistics: [] });
+  assert.equal(radar.applicable, false);
+  assert.deepEqual(radar.recommendedMarkets, undefined);
+});
