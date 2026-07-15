@@ -1,0 +1,1 @@
+Scope: player availability, fitness, form, workload, fatigue, injury risk, attacking and defensive impact, set pieces, discipline and squad-level key absences.

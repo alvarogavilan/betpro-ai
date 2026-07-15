@@ -1,0 +1,1 @@
+Player Intelligence and Match DNA committee advisory are ready for pull request validation.

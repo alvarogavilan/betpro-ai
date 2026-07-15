@@ -1,0 +1,1 @@
+Status: implementation branch based on current main, awaiting CI. External effects remain disabled and human review remains mandatory.

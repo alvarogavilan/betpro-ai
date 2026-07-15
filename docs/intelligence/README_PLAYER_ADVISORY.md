@@ -1,0 +1,1 @@
+See PLAYER_INTELLIGENCE_ENGINE.md and MATCH_PLAYER_COMMITTEE_ADVISORY.md for the current player and tactical advisory design.

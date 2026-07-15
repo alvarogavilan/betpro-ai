@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildMatchPlayerCommitteeAdvisory} from '../../src/intelligence/match-player-committee-advisory.js';
+const safety={canApprovePick:false,humanReviewRequired:true};
+test('requires tactical and both squad evidence',()=>{const r=buildMatchPlayerCommitteeAdvisory({});assert.equal(r.ok,false);assert.ok(r.blockers.includes('MATCH_DNA_EVIDENCE_REQUIRED'));});
+test('surfaces key absences without approval power',()=>{const r=buildMatchPlayerCommitteeAdvisory({matchDna:{ok:true,signals:['HIGH_TEMPO'],safety},homeSquad:{ok:true,averageReadiness:72,keyAbsences:[{playerId:'p1'}],safety},awaySquad:{ok:true,averageReadiness:81,keyAbsences:[],safety}});assert.equal(r.ok,true);assert.ok(r.concerns.includes('KEY_ABSENCES_REQUIRE_THESIS_EXPLANATION'));assert.equal(r.safety.canApprovePick,false);});
+test('fails closed if an advisory claims approval power',()=>{const bad={ok:true,averageReadiness:80,keyAbsences:[],safety:{canApprovePick:true,humanReviewRequired:true}};const r=buildMatchPlayerCommitteeAdvisory({matchDna:{ok:true,signals:[],safety},homeSquad:bad,awaySquad:{ok:true,averageReadiness:80,keyAbsences:[],safety}});assert.equal(r.ok,false);assert.ok(r.blockers.includes('ADVISORY_INDEPENDENCE_VIOLATION'));});
