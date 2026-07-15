@@ -32,5 +32,5 @@ test('merges Bet365 quotes into an existing active fixture without replacing its
   const merged = mergeProviderEvents([activeEvent], [bet365Event]);
   assert.equal(merged.length, 1);
   assert.equal(merged[0].id, 'the-odds-event');
-  assert.deepEqual(new Set(merged[0].odds.map(quote => quote.bookmaker)), new Set(['Peer One','Peer Two','Bet365']));
+  assert.deepEqual([...new Set(merged[0].odds.map(quote => quote.bookmaker))].sort(), ['Bet365','Peer One','Peer Two']);
 });
