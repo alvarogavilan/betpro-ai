@@ -1,6 +1,6 @@
 import { runControlledPickPipeline } from '../intelligence/controlled-pick-runner.js';
 
-const MODEL = 'first-pick-readiness-v1';
+const MODEL = 'first-pick-readiness-v2';
 
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -12,6 +12,10 @@ function enabled(value) {
 
 function unique(values = []) {
   return [...new Set(values.filter(value => typeof value === 'string' && value.trim()))];
+}
+
+function csvValues(value) {
+  return text(value).split(',').map(item => item.trim()).filter(Boolean);
 }
 
 export function evaluateFirstPickReadiness(env = {}, input = {}) {
@@ -35,6 +39,9 @@ export function evaluateFirstPickReadiness(env = {}, input = {}) {
     providerEnabled: enabled(env.BETPRO_FEED_PROVIDER_ENABLED),
     providerCredentialPresent,
     bet365Required: true,
+    bet365CredentialPresent: Boolean(text(env.BETPRO_ODDS_API_IO_KEY)),
+    contextFeedUrlPresent: Boolean(text(env.BETPRO_CONTEXT_FEED_URL)),
+    contextFeedAllowlistPresent: csvValues(env.BETPRO_CONTEXT_ALLOWED_PUBLISHERS).length > 0,
     liveStatisticsRequired: true,
     humanReviewRequired: true,
     telegramDisabled: !enabled(env.BETPRO_TELEGRAM_ENABLED),
@@ -49,6 +56,9 @@ export function evaluateFirstPickReadiness(env = {}, input = {}) {
     ...(!checks.providerSelected ? ['FEED_PROVIDER_UNSUPPORTED'] : []),
     ...(!checks.providerEnabled ? ['FEED_PROVIDER_DISABLED'] : []),
     ...(!checks.providerCredentialPresent ? ['FEED_PROVIDER_CREDENTIAL_MISSING'] : []),
+    ...(!checks.bet365CredentialPresent ? ['BET365_CREDENTIAL_MISSING'] : []),
+    ...(!checks.contextFeedUrlPresent ? ['CONTEXT_FEED_URL_MISSING'] : []),
+    ...(!checks.contextFeedAllowlistPresent ? ['CONTEXT_FEED_ALLOWLIST_MISSING'] : []),
     ...(!checks.telegramDisabled ? ['TELEGRAM_MUST_REMAIN_DISABLED'] : []),
     ...(!checks.xDisabled ? ['X_MUST_REMAIN_DISABLED'] : []),
     ...(!checks.bettingDisabled ? ['BETTING_MUST_REMAIN_DISABLED'] : []),
