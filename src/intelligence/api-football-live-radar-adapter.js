@@ -3,11 +3,16 @@ const { buildLiveRadar, finite } = require('./live-radar-engine');
 const TYPE_MAP = Object.freeze({
   'shots on goal': 'shotsOnTarget',
   'total shots': 'totalShots',
+  'blocked shots': 'blockedShots',
   'dangerous attacks': 'dangerousAttacks',
   'corner kicks': 'corners',
   'ball possession': 'possession',
   'expected goals': 'xg',
-  'red cards': 'redCards'
+  'fouls': 'fouls',
+  'yellow cards': 'yellowCards',
+  'red cards': 'redCards',
+  'offsides': 'offsides',
+  'goalkeeper saves': 'goalkeeperSaves'
 });
 
 const LIVE_STATUSES = new Set(['1H', 'HT', '2H', 'ET', 'BT', 'P', 'SUSP', 'INT', 'LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY']);
@@ -70,7 +75,15 @@ function buildApiFootballLiveRadar({ fixture = {}, statistics = [] } = {}) {
   const liveStats = Array.isArray(statistics) && statistics.length
     ? normalizeApiFootballLiveStatistics(statistics, fixture)
     : null;
-  return buildLiveRadar({ status, minute, homeTeam, awayTeam, liveStats });
+  return buildLiveRadar({
+    status,
+    minute,
+    homeTeam,
+    awayTeam,
+    homeGoals: fixture?.goals?.home ?? null,
+    awayGoals: fixture?.goals?.away ?? null,
+    liveStats
+  });
 }
 
 module.exports = {
