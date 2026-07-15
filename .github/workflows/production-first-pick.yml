@@ -1,0 +1,144 @@
+name: Production First Pick
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_verified_scan:
+        description: "Run the protected Bet365-verified live radar after readiness"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+environment: production
+
+concurrency:
+  group: betpro-production-first-pick
+  cancel-in-progress: false
+
+jobs:
+  deploy-and-certify:
+    name: Deploy and certify first-pick readiness
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Validate required GitHub secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::$name is not configured in the protected production environment"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Install dependencies reproducibly
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run full validation suite
+        run: npm run ci
+
+      - name: Deploy current main-compatible Worker
+        run: npm run deploy
+
+      - name: Wait for Worker propagation
+        run: sleep 8
+
+      - name: Run remote first-pick readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --output readiness.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/operations/readiness/run" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+          cat readiness.json
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "::error::Remote readiness returned HTTP $status"
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const result = JSON.parse(fs.readFileSync('readiness.json', 'utf8'));
+          const blockers = Array.isArray(result.blockers) ? result.blockers : [];
+          if (result.ready !== true || blockers.length > 0) {
+            console.error('First-pick readiness is blocked:', JSON.stringify({ ready: result.ready, blockers }, null, 2));
+            process.exit(1);
+          }
+          console.log('First-pick readiness certified: ready=true, blockers=[]');
+          NODE
+
+      - name: Run protected Bet365-verified live radar
+        if: ${{ inputs.run_verified_scan }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --output verified-scan.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          cat verified-scan.json
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "::error::Verified radar returned HTTP $status"
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const result = JSON.parse(fs.readFileSync('verified-scan.json', 'utf8'));
+          if (result.humanReviewRequired === false) {
+            console.error('Safety invariant violated: human review must remain required');
+            process.exit(1);
+          }
+          console.log(JSON.stringify({
+            picksReady: result.picksReady ?? null,
+            blockers: result.blockers ?? [],
+            humanReviewRequired: result.humanReviewRequired ?? true
+          }, null, 2));
+          NODE
+
+      - name: Upload first-pick evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: betpro-first-pick-evidence-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 30
+          path: |
+            readiness.json
+            verified-scan.json
