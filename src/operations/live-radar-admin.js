@@ -21,6 +21,26 @@ function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,bet
 function cacheKey(path){ return `betpro:live-api:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
 function errorDetail(error){ return String(error?.message||error); }
 function isRateLimit(error){ return /429|rate.?limit|too many requests/i.test(errorDetail(error)); }
+function credentialFingerprint(value){
+  let hash=2166136261;
+  for(const char of text(value)){
+    hash^=char.charCodeAt(0);
+    hash=Math.imul(hash,16777619);
+  }
+  return `fnv1a-${(hash>>>0).toString(16).padStart(8,'0')}`;
+}
+function responseQuota(response,path){
+  const read=name=>text(response?.headers?.get?.(name)) || null;
+  return {
+    path,
+    status:Number(response?.status)||null,
+    requestLimit:read('x-ratelimit-requests-limit'),
+    requestsRemaining:read('x-ratelimit-requests-remaining'),
+    minuteLimit:read('x-ratelimit-limit'),
+    minuteRemaining:read('x-ratelimit-remaining'),
+    retryAfter:read('retry-after')
+  };
+}
 
 async function readCache(env,path){
   const key=cacheKey(path);
@@ -47,11 +67,21 @@ async function writeCache(env,path,data,now=Date.now()){
   }catch(_){}
 }
 
-async function apiGet(fetchImpl,key,path){
+async function apiGet(fetchImpl,key,path,diagnostics){
   const response=await fetchImpl(`${API_BASE}${path}`,{ headers:{ 'x-apisports-key':key } });
-  if(!response.ok) throw new Error(`api_football_http_${response.status}`);
+  const quota=responseQuota(response,path);
+  diagnostics.responses.push(quota);
+  if(!response.ok){
+    const error=new Error(`api_football_http_${response.status}`);
+    error.providerQuota=quota;
+    throw error;
+  }
   const payload=await response.json();
-  if(payload?.errors && Object.keys(payload.errors).length) throw new Error(`api_football_error_${JSON.stringify(payload.errors)}`);
+  if(payload?.errors && Object.keys(payload.errors).length){
+    const error=new Error(`api_football_error_${JSON.stringify(payload.errors)}`);
+    error.providerQuota=quota;
+    throw error;
+  }
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 
@@ -65,7 +95,7 @@ async function cachedApiGet(env,fetchImpl,key,path,diagnostics){
   diagnostics.misses+=1;
   diagnostics.upstreamAttempts+=1;
   try{
-    const data=await apiGet(fetchImpl,key,path);
+    const data=await apiGet(fetchImpl,key,path,diagnostics);
     diagnostics.upstreamRequests+=1;
     await writeCache(env,path,data,now);
     return data;
@@ -120,13 +150,13 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
-  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put) };
+  const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[] };
   const providerErrors=[];
   let fixtures=[];
   try{
     fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
   }catch(error){
-    providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error) });
+    providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),quota:error?.providerQuota||null });
   }
   const events=[];
   for(const fixture of fixtures){
@@ -137,7 +167,7 @@ export async function runLiveRadarScan(env={},options={}){
       if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache);
     }catch(error){
       statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
-      providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError });
+      providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,quota:error?.providerQuota||null });
     }
     const radar=buildApiFootballLiveRadar({ fixture,statistics });
     events.push({ ...fixtureSummary(fixture),statisticsError,radar });
@@ -148,13 +178,21 @@ export async function runLiveRadarScan(env={},options={}){
     ok:true,
     degraded,
     partial:degraded,
-    mode:'api-football-live-radar-scan-v4',
+    mode:'api-football-live-radar-scan-v5',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
     events,
     candidates:actionable,
     providerErrors,
+    providerDiagnostics:{
+      apiBase:API_BASE,
+      credentialSource:text(env.BETPRO_API_FOOTBALL_KEY)?'BETPRO_API_FOOTBALL_KEY':'API_SPORTS_KEY',
+      credentialFingerprint:credentialFingerprint(key),
+      configuredUrlPresent:Boolean(text(env.BETPRO_API_FOOTBALL_URL)),
+      configuredUrlIgnored:true,
+      quotaResponses:cache.responses
+    },
     marketCoverage:coverageSummary(events),
     cache,
     safety:safety(),
