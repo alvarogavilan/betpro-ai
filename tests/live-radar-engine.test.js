@@ -43,8 +43,9 @@ test('exposes complete market coverage while keeping every signal quote-gated', 
   assert.equal(radar.marketCoverage.blocker, 'LIVE_MARKET_QUOTES_REQUIRED');
   assert.deepEqual(radar.marketCoverage.quoted, []);
   assert.deepEqual(radar.marketCoverage.bet365Verified, []);
-  assert.ok(radar.recommendedMarkets.every(item => item.status === 'SIGNAL_ONLY'));
+  assert.ok(radar.recommendedMarkets.every(item => item.status === 'PENDING_MARKET_QUOTE'));
   assert.ok(radar.recommendedMarkets.every(item => item.bet365Required === true));
+  assert.ok(radar.recommendedMarkets.every(item => item.humanReviewRequired === true));
 });
 
 test('admits moderate momentum only when multiple independent signals agree', () => {
