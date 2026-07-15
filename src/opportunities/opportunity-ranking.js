@@ -14,10 +14,21 @@ function compareOpportunities(a, b) {
 }
 
 function rankOpportunities(inputs) {
-  const ranked = (Array.isArray(inputs) ? inputs : [])
+  const source = Array.isArray(inputs) ? inputs : [];
+  const ranked = source
     .map((item, index) => normalizeOpportunity(item, index))
     .sort(compareOpportunities);
-  return reorderReviewPicks(ranked);
+
+  const competitionById = new Map(source.map((item, index) => {
+    const normalized = normalizeOpportunity(item, index);
+    return [normalized.opportunityId, item?.competition || item?.league || null];
+  }));
+  const hasCompetitionMetadata = [...competitionById.values()].some(Boolean);
+  if (!hasCompetitionMetadata) return ranked;
+
+  const enriched = ranked.map(item => ({ ...item, competition: competitionById.get(item.opportunityId) || null }));
+  const reordered = reorderReviewPicks(enriched);
+  return reordered.map(({ competition, ...item }) => item);
 }
 
 module.exports = { RADAR_ORDER, compareOpportunities, rankOpportunities };
