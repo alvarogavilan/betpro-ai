@@ -9,7 +9,11 @@ const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 20;
 const CACHE_TTL_MS = 45_000;
 const STALE_TTL_MS = 180_000;
+const SCAN_CACHE_TTL_MS = 60_000;
+const SCAN_STALE_TTL_MS = 300_000;
+const SCAN_SNAPSHOT_KEY = 'betpro:live-api:scan-snapshot-v1';
 const memoryCache = new Map();
+let memoryScanSnapshot = null;
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status, headers:JSON_HEADERS }); }
@@ -65,6 +69,48 @@ async function writeCache(env,path,data,now=Date.now()){
   try{
     if(env?.LIVE_KV?.put) await env.LIVE_KV.put(key,JSON.stringify(record),{ expirationTtl:300 });
   }catch(_){}
+}
+
+async function readScanSnapshot(env){
+  if(memoryScanSnapshot) return memoryScanSnapshot;
+  try{
+    if(env?.LIVE_KV?.get){
+      const stored=await env.LIVE_KV.get(SCAN_SNAPSHOT_KEY,{ type:'json' });
+      if(stored && Number.isFinite(stored.savedAt) && stored.result && typeof stored.result === 'object'){
+        memoryScanSnapshot=stored;
+        return stored;
+      }
+    }
+  }catch(_){}
+  return null;
+}
+
+async function writeScanSnapshot(env,result,now=Date.now()){
+  const record={ savedAt:now,result };
+  memoryScanSnapshot=record;
+  try{
+    if(env?.LIVE_KV?.put) await env.LIVE_KV.put(SCAN_SNAPSHOT_KEY,JSON.stringify(record),{ expirationTtl:600 });
+  }catch(_){}
+}
+
+function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[] }={}){
+  const ageMs=Math.max(0,Date.now()-snapshot.savedAt);
+  const events=Array.isArray(snapshot?.result?.events) ? snapshot.result.events.slice(0,limit) : [];
+  const candidates=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
+  return {
+    ...snapshot.result,
+    ok:true,
+    degraded:Boolean(stale || snapshot.result?.degraded || providerErrors.length),
+    partial:Boolean(stale || snapshot.result?.partial || providerErrors.length),
+    liveFixturesReceived:events.length,
+    eventsAnalyzed:events.length,
+    actionableEvents:candidates.length,
+    events,
+    candidates,
+    providerErrors:providerErrors.length ? providerErrors : (snapshot.result?.providerErrors || []),
+    scanCache:{ reused:true,stale,ageSeconds:Math.round(ageMs/1000),ttlSeconds:SCAN_CACHE_TTL_MS/1000 },
+    generatedAt:new Date().toISOString()
+  };
 }
 
 async function apiGet(fetchImpl,key,path,diagnostics){
@@ -150,6 +196,10 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
+  const now=Date.now();
+  const scanSnapshot=await readScanSnapshot(env);
+  if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit);
+
   const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[] };
   const providerErrors=[];
   let fixtures=[];
@@ -157,6 +207,7 @@ export async function runLiveRadarScan(env={},options={}){
     fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache)).slice(0,limit);
   }catch(error){
     providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),quota:error?.providerQuota||null });
+    if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_STALE_TTL_MS) return reuseSnapshot(scanSnapshot,limit,{ stale:true,providerErrors });
   }
   const events=[];
   for(const fixture of fixtures){
@@ -174,11 +225,11 @@ export async function runLiveRadarScan(env={},options={}){
   }
   const actionable=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
   const degraded=providerErrors.length>0;
-  return {
+  const result={
     ok:true,
     degraded,
     partial:degraded,
-    mode:'api-football-live-radar-scan-v5',
+    mode:'api-football-live-radar-scan-v6',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
@@ -195,9 +246,12 @@ export async function runLiveRadarScan(env={},options={}){
     },
     marketCoverage:coverageSummary(events),
     cache,
+    scanCache:{ reused:false,stale:false,ageSeconds:0,ttlSeconds:SCAN_CACHE_TTL_MS/1000 },
     safety:safety(),
     generatedAt:new Date().toISOString()
   };
+  if(events.length>0) await writeScanSnapshot(env,result,now);
+  return result;
 }
 
 export async function handleLiveRadarAdmin(request,env={}){
