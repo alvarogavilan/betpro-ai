@@ -59,19 +59,21 @@ function pressureScore(values, side) {
   const ownReds = values[side].redCards || 0;
   const otherReds = values[opponent].redCards || 0;
   score += (otherReds - ownReds) * 12;
+  if (otherReds > ownReds) signals.push(`redCards:${opponent}`);
   return { score: Math.max(0, Math.min(100, Math.round(50 + score))), signals };
 }
 
-function recommendedMarkets(event = {}, values, dominantSide, score) {
+function recommendedMarkets(event = {}, values, dominantSide, score, signals = []) {
   const markets = [];
-  if (!dominantSide || score < 60) return markets;
+  const signalCount = Array.isArray(signals) ? signals.length : 0;
+  if (!dominantSide || score < 58 || signalCount < 2) return markets;
   const minute = finite(event.minute || event.fixture?.minute);
   const totalXg = (values.home.xg || 0) + (values.away.xg || 0);
   const totalShotsOnTarget = (values.home.shotsOnTarget || 0) + (values.away.shotsOnTarget || 0);
   const totalCorners = (values.home.corners || 0) + (values.away.corners || 0);
-  if (score >= 65) markets.push({ market: 'next_goal', selection: dominantSide });
-  if ((totalXg >= 1.5 || totalShotsOnTarget >= 6) && (minute === null || minute <= 75)) markets.push({ market: 'total_goals_live', selection: 'over' });
-  if (totalCorners >= 7 && (minute === null || minute <= 70)) markets.push({ market: 'corners_live', selection: 'over' });
+  if (score >= 62 && signalCount >= 3) markets.push({ market: 'next_goal', selection: dominantSide });
+  if ((totalXg >= 1.2 || totalShotsOnTarget >= 5) && (minute === null || minute <= 78)) markets.push({ market: 'total_goals_live', selection: 'over' });
+  if (totalCorners >= 6 && (minute === null || minute <= 75)) markets.push({ market: 'corners_live', selection: 'over' });
   return markets;
 }
 
@@ -95,6 +97,7 @@ function buildLiveRadar(event = {}) {
       dominantSide: null,
       suggestedThesis: null,
       signals: [],
+      signalCount: 0,
       recommendedMarkets: [],
       model: 'live-radar-v1'
     };
@@ -103,11 +106,14 @@ function buildLiveRadar(event = {}) {
   const away = pressureScore(values, 'away');
   const dominantSide = home.score === away.score ? null : home.score > away.score ? 'home' : 'away';
   const momentumScore = Math.max(home.score, away.score);
-  const suggestedThesis = dominantSide && momentumScore >= 60
-    ? `${dominantSide === 'home' ? event.homeTeam || 'El local' : event.awayTeam || 'El visitante'} presenta la presión observable más alta en las estadísticas en directo.`
+  const signals = dominantSide === 'home' ? home.signals : dominantSide === 'away' ? away.signals : [];
+  const signalCount = signals.length;
+  const meaningfulMomentum = Boolean(dominantSide && momentumScore >= 58 && signalCount >= 2);
+  const suggestedThesis = meaningfulMomentum
+    ? `${dominantSide === 'home' ? event.homeTeam || 'El local' : event.awayTeam || 'El visitante'} presenta presión observable respaldada por ${signalCount} señales estadísticas en directo.`
     : null;
   const advisories = [];
-  if (!dominantSide || momentumScore < 60) advisories.push('LIVE_MOMENTUM_INSUFFICIENT');
+  if (!meaningfulMomentum) advisories.push('LIVE_MOMENTUM_INSUFFICIENT');
   return {
     applicable: true,
     allowed: true,
@@ -119,8 +125,9 @@ function buildLiveRadar(event = {}) {
     suggestedThesis,
     coverage,
     values,
-    signals: dominantSide === 'home' ? home.signals : dominantSide === 'away' ? away.signals : [],
-    recommendedMarkets: recommendedMarkets(event, values, dominantSide, momentumScore)
+    signals,
+    signalCount,
+    recommendedMarkets: recommendedMarkets(event, values, dominantSide, momentumScore, signals)
   };
 }
 
