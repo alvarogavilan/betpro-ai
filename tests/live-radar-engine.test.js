@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildLiveRadar } = require('../src/intelligence/live-radar-engine');
+const { buildLiveRadar, LIVE_MARKET_FAMILIES } = require('../src/intelligence/live-radar-engine');
 
 function liveEvent(overrides = {}) {
   return {
@@ -8,15 +8,17 @@ function liveEvent(overrides = {}) {
     minute: 62,
     homeTeam: 'Alpha',
     awayTeam: 'Beta',
+    homeGoals: 0,
+    awayGoals: 0,
     liveStats: {
-      home: { xg: 1.7, shotsOnTarget: 7, totalShots: 14, dangerousAttacks: 42, corners: 8, possession: 61, redCards: 0 },
-      away: { xg: 0.4, shotsOnTarget: 2, totalShots: 6, dangerousAttacks: 18, corners: 2, possession: 39, redCards: 0 }
+      home: { xg: 1.7, shotsOnTarget: 7, totalShots: 14, dangerousAttacks: 42, corners: 8, possession: 61, fouls: 12, yellowCards: 2, redCards: 0 },
+      away: { xg: 0.4, shotsOnTarget: 2, totalShots: 6, dangerousAttacks: 18, corners: 2, possession: 39, fouls: 10, yellowCards: 1, redCards: 0 }
     },
     ...overrides
   };
 }
 
-test('builds a suggested live thesis and alternative market candidates from observable dominance', () => {
+test('builds a suggested live thesis and broad market candidates from observable dominance', () => {
   const radar = buildLiveRadar(liveEvent());
   assert.equal(radar.applicable, true);
   assert.equal(radar.allowed, true);
@@ -25,13 +27,31 @@ test('builds a suggested live thesis and alternative market candidates from obse
   assert.ok(radar.signalCount >= 3);
   assert.match(radar.suggestedThesis, /Alpha/);
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'next_goal'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'team_to_score'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'btts_live'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'cards_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'shots_live'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'asian_handicap_live'));
+});
+
+test('exposes complete market coverage while keeping every signal quote-gated', () => {
+  const radar = buildLiveRadar(liveEvent());
+  assert.deepEqual(radar.marketCoverage.catalog, LIVE_MARKET_FAMILIES);
+  assert.equal(radar.marketCoverage.completeForPick, false);
+  assert.equal(radar.marketCoverage.blocker, 'LIVE_MARKET_QUOTES_REQUIRED');
+  assert.deepEqual(radar.marketCoverage.quoted, []);
+  assert.deepEqual(radar.marketCoverage.bet365Verified, []);
+  assert.ok(radar.recommendedMarkets.every(item => item.status === 'SIGNAL_ONLY'));
+  assert.ok(radar.recommendedMarkets.every(item => item.bet365Required === true));
 });
 
 test('admits moderate momentum only when multiple independent signals agree', () => {
   const radar = buildLiveRadar(liveEvent({
     minute: 70,
+    homeGoals: 1,
+    awayGoals: 0,
     liveStats: {
       home: { xg: 1.0, shotsOnTarget: 4, totalShots: 10, dangerousAttacks: 31, corners: 4, possession: 55, redCards: 0 },
       away: { xg: 0.5, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 21, corners: 2, possession: 45, redCards: 0 }
@@ -56,6 +76,7 @@ test('reports insufficient coverage without adding a new publishability veto', (
   assert.deepEqual(radar.blockers, []);
   assert.deepEqual(radar.advisories, ['LIVE_STATS_INSUFFICIENT']);
   assert.equal(radar.suggestedThesis, null);
+  assert.equal(radar.marketCoverage.completeForPick, false);
 });
 
 test('does not manufacture a thesis or market recommendation without meaningful momentum', () => {
