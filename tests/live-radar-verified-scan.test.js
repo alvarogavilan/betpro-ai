@@ -10,7 +10,7 @@ function stats(){ return [
   { team:{ id:2,name:'Beta' },statistics:[{ type:'Shots on Goal',value:2 },{ type:'Total Shots',value:6 },{ type:'Corner Kicks',value:2 },{ type:'Ball Possession',value:'38%' },{ type:'expected_goals',value:'0.37' }] }
 ]; }
 
-test('verified live scan remains blocked without Bet365 payloads',async()=>{
+test('verified live scan remains blocked with explicit empty Bet365 payloads',async()=>{
   const { runVerifiedLiveRadarScan }=await loadModule();
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response([fixture()]);
@@ -19,7 +19,9 @@ test('verified live scan remains blocked without Bet365 payloads',async()=>{
   };
   const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
-  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v1');
+  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v2');
+  assert.equal(result.bet365Verification.source,'request_payloads');
+  assert.equal(result.bet365Verification.automaticFeed.attempted,false);
   assert.equal(result.picksReady,0);
   assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
   assert.equal(result.verifiedCandidates.length,0);
