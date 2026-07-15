@@ -3,7 +3,7 @@ const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const DEFAULT_EVENT_LIMIT = 200;
 const MAX_EVENT_LIMIT = 250;
-const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365';
+const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365,SingBet,Unibet,William Hill,Betway';
 
 function clean(value) { return String(value || '').trim(); }
 function nowIso(nowMs = Date.now()) { return new Date(nowMs).toISOString(); }
@@ -15,7 +15,14 @@ function requireKey(env = {}) {
 function eventLimit(env = {}) {
   return Math.max(1, Math.min(MAX_EVENT_LIMIT, Number(env.BETPRO_ODDS_API_IO_EVENT_LIMIT || DEFAULT_EVENT_LIMIT)));
 }
-function consensusBookmakers() { return ['Bet365']; }
+function consensusBookmakers(env = {}) {
+  const configured = clean(env.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS);
+  const bookmakers = (configured || DEFAULT_CONSENSUS_BOOKMAKERS).split(',').map(clean).filter(Boolean);
+  if (!bookmakers.some(name => name.toLowerCase() === 'bet365')) bookmakers.unshift('Bet365');
+  const unique = [...new Map(bookmakers.map(name => [name.toLowerCase(), name])).values()];
+  unique.sort((a, b) => (a.toLowerCase() === 'bet365' ? -1 : b.toLowerCase() === 'bet365' ? 1 : 0));
+  return unique;
+}
 function apiUrl(path, params = {}) {
   const url = new URL(`${BASE_URL}${path}`);
   for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value);
@@ -100,7 +107,9 @@ async function fetchBet365Reference(apiKey, event, fetchImpl = fetch) {
   return { payload, requests:[{ bookmakers:['Bet365'], ok:true }] };
 }
 async function fetchMultiBookmakerConsensus(apiKey, event, requestedBookmakers, fetchImpl = fetch) {
-  return fetchBet365Reference(apiKey, event, fetchImpl);
+  const bookmakers = requestedBookmakers.join(',');
+  const payload = await fetchJson(apiUrl('/odds', { apiKey, eventId:event.id, bookmakers }), fetchImpl);
+  return { payload, requests:[{ bookmakers:requestedBookmakers, ok:true }] };
 }
 async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
   const apiKey = requireKey(env);
@@ -128,12 +137,12 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
     } catch (error) {
       bookmakerRequests++;
       const reason = clean(error?.message || error);
-      failures.push({ eventId:event.id, reason, bookmakerRequests:[{ bookmakers:requestedBookmakers, ok:false, reason }] });
+      failures.push({ eventId:event.id, reason, bookmakerRequests:[{ bookmakers:['Bet365'], ok:false, reason }] });
       if (reason === 'odds_api_io_http_429') rateLimited = true;
       if (reason === 'odds_api_io_http_403') capabilityBlocked = true;
     }
   }
-  return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'active_consensus_plus_bet365_reference', candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, bookmakerRequests, rateLimited, capabilityBlocked, failures } };
+  return { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'active_consensus_plus_bet365_reference', candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, bet365RequestOnly:true, bookmakerRequests, rateLimited, capabilityBlocked, failures } };
 }
 function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
