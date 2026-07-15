@@ -64,11 +64,12 @@ function pressureScore(values, side) {
 
 function recommendedMarkets(event = {}, values, dominantSide, score) {
   const markets = [];
+  if (!dominantSide || score < 60) return markets;
   const minute = finite(event.minute || event.fixture?.minute);
   const totalXg = (values.home.xg || 0) + (values.away.xg || 0);
   const totalShotsOnTarget = (values.home.shotsOnTarget || 0) + (values.away.shotsOnTarget || 0);
   const totalCorners = (values.home.corners || 0) + (values.away.corners || 0);
-  if (score >= 65 && dominantSide) markets.push({ market: 'next_goal', selection: dominantSide });
+  if (score >= 65) markets.push({ market: 'next_goal', selection: dominantSide });
   if ((totalXg >= 1.5 || totalShotsOnTarget >= 6) && (minute === null || minute <= 75)) markets.push({ market: 'total_goals_live', selection: 'over' });
   if (totalCorners >= 7 && (minute === null || minute <= 70)) markets.push({ market: 'corners_live', selection: 'over' });
   return markets;
