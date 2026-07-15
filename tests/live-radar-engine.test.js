@@ -21,11 +21,27 @@ test('builds a suggested live thesis and alternative market candidates from obse
   assert.equal(radar.applicable, true);
   assert.equal(radar.allowed, true);
   assert.equal(radar.dominantSide, 'home');
-  assert.ok(radar.momentumScore >= 60);
+  assert.ok(radar.momentumScore >= 58);
+  assert.ok(radar.signalCount >= 3);
   assert.match(radar.suggestedThesis, /Alpha/);
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'next_goal'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
+});
+
+test('admits moderate momentum only when multiple independent signals agree', () => {
+  const radar = buildLiveRadar(liveEvent({
+    minute: 70,
+    liveStats: {
+      home: { xg: 1.0, shotsOnTarget: 4, totalShots: 10, dangerousAttacks: 31, corners: 4, possession: 55, redCards: 0 },
+      away: { xg: 0.5, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 21, corners: 2, possession: 45, redCards: 0 }
+    }
+  }));
+  assert.equal(radar.allowed, true);
+  assert.equal(radar.dominantSide, 'home');
+  assert.ok(radar.momentumScore >= 58);
+  assert.ok(radar.signalCount >= 2);
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
 });
 
 test('fails closed when live statistics are missing', () => {
@@ -53,6 +69,18 @@ test('does not manufacture a thesis or market recommendation without meaningful 
   assert.equal(radar.allowed, true);
   assert.equal(radar.suggestedThesis, null);
   assert.ok(radar.advisories.includes('LIVE_MOMENTUM_INSUFFICIENT'));
+  assert.deepEqual(radar.recommendedMarkets, []);
+});
+
+test('does not promote a one-signal anomaly into a candidate', () => {
+  const radar = buildLiveRadar(liveEvent({
+    liveStats: {
+      home: { xg: 1.6, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 20, corners: 3, possession: 50 },
+      away: { xg: 0.2, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 20, corners: 3, possession: 50 }
+    }
+  }));
+  assert.ok(radar.signalCount < 2);
+  assert.equal(radar.suggestedThesis, null);
   assert.deepEqual(radar.recommendedMarkets, []);
 });
 
