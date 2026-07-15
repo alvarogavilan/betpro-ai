@@ -5,11 +5,11 @@ let moduleSequence=0;
 async function loadModule(){ moduleSequence+=1; return import(`../src/operations/live-radar-admin.js?test=${moduleSequence}`); }
 
 function jsonResponse(response,status=200){
-  return new Response(JSON.stringify({ response,errors:{} }),{ status,headers:{ 'content-type':'application/json' } });
+  return new Response(JSON.stringify({ response,errors:{} }),{ status,headers:{ 'content-type':'application/json','x-ratelimit-requests-limit':'7500','x-ratelimit-requests-remaining':'7485','x-ratelimit-limit':'10','x-ratelimit-remaining':'8' } });
 }
 
 function rateLimitedResponse(){
-  return new Response(JSON.stringify({ response:[],errors:{ rateLimit:'Too many requests.' } }),{ status:200,headers:{ 'content-type':'application/json' } });
+  return new Response(JSON.stringify({ response:[],errors:{ rateLimit:'Too many requests.' } }),{ status:200,headers:{ 'content-type':'application/json','x-ratelimit-requests-limit':'7500','x-ratelimit-requests-remaining':'7485','x-ratelimit-limit':'10','x-ratelimit-remaining':'0','retry-after':'60' } });
 }
 
 function liveFixture(){
@@ -76,6 +76,10 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.equal(second.cache.upstreamRequests,0);
   assert.equal(second.cache.hits,2);
   assert.equal(calls.length,2);
+  assert.equal(first.providerDiagnostics.credentialSource,'BETPRO_API_FOOTBALL_KEY');
+  assert.match(first.providerDiagnostics.credentialFingerprint,/^fnv1a-[a-f0-9]{8}$/);
+  assert.equal(first.providerDiagnostics.quotaResponses[0].requestLimit,'7500');
+  assert.equal(first.providerDiagnostics.quotaResponses[0].minuteRemaining,'8');
   assert.equal(first.safety.externalEffectsExecuted,false);
   assert.equal(first.safety.humanReviewRequired,true);
 });
@@ -89,6 +93,9 @@ test('live radar scan returns a safe partial result instead of aborting on fixtu
   assert.equal(result.liveFixturesReceived,0);
   assert.equal(result.eventsAnalyzed,0);
   assert.equal(result.providerErrors[0].error,'API_FOOTBALL_RATE_LIMITED');
+  assert.equal(result.providerErrors[0].quota.minuteRemaining,'0');
+  assert.equal(result.providerErrors[0].quota.retryAfter,'60');
+  assert.equal(result.providerDiagnostics.quotaResponses[0].requestLimit,'7500');
   assert.equal(result.cache.rateLimits,1);
   assert.equal(result.safety.externalEffectsExecuted,false);
 });
