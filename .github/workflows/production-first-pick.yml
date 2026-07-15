@@ -8,6 +8,11 @@ on:
         required: true
         default: false
         type: boolean
+      run_contextual_proposal:
+        description: "Build a contextual proposal from the first Bet365-verified candidate"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -53,6 +58,15 @@ jobs:
             fi
           done
           exit "$missing"
+
+      - name: Validate workflow input dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ inputs.run_contextual_proposal }}" == "true" && "${{ inputs.run_verified_scan }}" != "true" ]]; then
+            echo "::error::run_contextual_proposal requires run_verified_scan=true"
+            exit 1
+          fi
 
       - name: Install dependencies reproducibly
         shell: bash
@@ -121,15 +135,99 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const result = JSON.parse(fs.readFileSync('verified-scan.json', 'utf8'));
-          if (result.humanReviewRequired === false) {
+          if (result.humanReviewRequired === false || result?.safety?.humanReviewRequired === false) {
             console.error('Safety invariant violated: human review must remain required');
             process.exit(1);
           }
           console.log(JSON.stringify({
             picksReady: result.picksReady ?? null,
             blockers: result.blockers ?? [],
-            humanReviewRequired: result.humanReviewRequired ?? true
+            humanReviewRequired: result.humanReviewRequired ?? result?.safety?.humanReviewRequired ?? true
           }, null, 2));
+          NODE
+
+      - name: Build contextual proposal payload
+        if: ${{ inputs.run_contextual_proposal }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const scan = JSON.parse(fs.readFileSync('verified-scan.json', 'utf8'));
+          const event = Array.isArray(scan.verifiedCandidates) ? scan.verifiedCandidates[0] : null;
+          const market = event?.radar?.recommendedMarkets?.[0];
+          if (!event || !market) {
+            console.error('No Bet365-verified candidate is available for contextual proposal construction');
+            process.exit(1);
+          }
+          const candidate = {
+            fixtureId: String(event.fixtureId ?? event.fixture?.id ?? ''),
+            homeTeam: String(event.homeTeam ?? event.fixture?.homeTeam ?? event.teams?.home?.name ?? ''),
+            awayTeam: String(event.awayTeam ?? event.fixture?.awayTeam ?? event.teams?.away?.name ?? ''),
+            competitionId: String(event.competitionId ?? event.league?.id ?? ''),
+            liveMode: true,
+            kickoffAt: event.kickoffAt ?? event.fixture?.date ?? null,
+            observedAt: event.observedAt ?? new Date().toISOString(),
+            market: market.market ?? market.type ?? market.family ?? '',
+            selection: market.selection ?? market.pick ?? '',
+            line: market.line ?? null,
+            odds: market.odds ?? market.bet365Odds ?? market.quote?.odds ?? null
+          };
+          for (const key of ['fixtureId','homeTeam','awayTeam','market','selection']) {
+            if (!candidate[key]) {
+              console.error(`Verified candidate is missing required field: ${key}`);
+              process.exit(1);
+            }
+          }
+          const payload = {
+            now: new Date().toISOString(),
+            candidate,
+            sportsThesis: event?.radar?.sportsThesis ?? event?.sportsThesis ?? event?.radar?.thesis ?? '',
+            memories: [],
+            dataQualityScore: event?.radar?.dataQualityScore ?? event?.dataQualityScore ?? 100,
+            providerAgreementScore: event?.radar?.providerAgreementScore ?? 100,
+            historicalQualityScore: event?.radar?.historicalQualityScore ?? 100,
+            dryRun: true,
+            publish: false,
+            autopublish: false,
+            telegramSend: false,
+            xPublish: false
+          };
+          fs.writeFileSync('contextual-proposal-request.json', JSON.stringify(payload, null, 2));
+          NODE
+          cat contextual-proposal-request.json
+
+      - name: Require contextual proposal pending human review
+        if: ${{ inputs.run_contextual_proposal }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --output contextual-proposal.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/proposals/build-with-context" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @contextual-proposal-request.json)
+          cat contextual-proposal.json
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "::error::Contextual proposal returned HTTP $status"
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const result = JSON.parse(fs.readFileSync('contextual-proposal.json', 'utf8'));
+          const status = result?.proposal?.status;
+          if (result.ok !== true || status !== 'PENDING_HUMAN_REVIEW') {
+            console.error('Contextual proposal did not reach PENDING_HUMAN_REVIEW:', JSON.stringify({ ok: result.ok, status }, null, 2));
+            process.exit(1);
+          }
+          if (result.externalEffectsExecuted !== false || result?.safety?.humanReviewRequired !== true) {
+            console.error('Contextual proposal safety invariants were not preserved');
+            process.exit(1);
+          }
+          console.log('Contextual proposal certified: PENDING_HUMAN_REVIEW with no external effects');
           NODE
 
       - name: Upload first-pick evidence
@@ -142,3 +240,5 @@ jobs:
           path: |
             readiness.json
             verified-scan.json
+            contextual-proposal-request.json
+            contextual-proposal.json
