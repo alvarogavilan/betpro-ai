@@ -33,7 +33,6 @@ function normalizeOpportunity(input, index = 0) {
   const eventId = text(firstValue(source, ['eventId', 'fixtureId', 'matchId', 'fixture.id', 'event.id'], 'UNKNOWN_EVENT'), 'UNKNOWN_EVENT');
   const market = text(firstValue(source, ['market', 'market.name', 'forecast.market', 'pick.market'], 'UNKNOWN_MARKET'), 'UNKNOWN_MARKET');
   const selection = text(firstValue(source, ['selection', 'pick', 'market.selection', 'forecast.pick'], 'UNKNOWN_SELECTION'), 'UNKNOWN_SELECTION');
-  const competition = text(firstValue(source, ['competition', 'league', 'fixture.competition', 'event.competition'], null), null);
   for (const [name, value] of [['eventId', eventId], ['market', market], ['selection', selection]]) {
     if (String(value).startsWith('UNKNOWN_')) missingData.push(name);
   }
@@ -77,7 +76,7 @@ function normalizeOpportunity(input, index = 0) {
   for (const field of missingData) reasonCodes.push(`MISSING_${field.toUpperCase()}`);
 
   const base = {
-    opportunityId, eventId, competition, market, selection, radarState, ...scores, odd, ruleStatus,
+    opportunityId, eventId, market, selection, radarState, ...scores, odd, ruleStatus,
     blocked: safety.blocked || blockedReasons.length > 0,
     blockedReasons: [...new Set(blockedReasons)],
     reasonCodes: [...new Set(reasonCodes)],
