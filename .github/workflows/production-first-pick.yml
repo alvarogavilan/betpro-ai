@@ -9,7 +9,7 @@ on:
         default: false
         type: boolean
       run_contextual_proposal:
-        description: "Build a contextual proposal from the first Bet365-verified candidate"
+        description: "Build, validate and persist a contextual shadow proposal"
         required: true
         default: false
         type: boolean
@@ -28,13 +28,11 @@ jobs:
     name: Deploy and certify first-pick readiness
     runs-on: ubuntu-latest
     timeout-minutes: 20
-
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -71,11 +69,7 @@ jobs:
       - name: Install dependencies reproducibly
         shell: bash
         run: |
-          if [[ -f package-lock.json ]]; then
-            npm ci
-          else
-            npm install
-          fi
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
 
       - name: Run full validation suite
         run: npm run ci
@@ -91,27 +85,18 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
-            --output readiness.json \
-            --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
             --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           cat readiness.json
-          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
-            echo "::error::Remote readiness returned HTTP $status"
-            exit 1
-          fi
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || { echo "::error::Remote readiness returned HTTP $status"; exit 1; }
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const result = JSON.parse(fs.readFileSync('readiness.json', 'utf8'));
-          const blockers = Array.isArray(result.blockers) ? result.blockers : [];
-          if (result.ready !== true || blockers.length > 0) {
-            console.error('First-pick readiness is blocked:', JSON.stringify({ ready: result.ready, blockers }, null, 2));
-            process.exit(1);
-          }
-          console.log('First-pick readiness certified: ready=true, blockers=[]');
+          const result=JSON.parse(fs.readFileSync('readiness.json','utf8'));
+          const blockers=Array.isArray(result.blockers)?result.blockers:[];
+          if(result.ready!==true||blockers.length){ console.error('First-pick readiness is blocked:',JSON.stringify({ready:result.ready,blockers},null,2)); process.exit(1); }
           NODE
 
       - name: Run protected Bet365-verified live radar
@@ -120,30 +105,16 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
-            --output verified-scan.json \
-            --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --output verified-scan.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/live/radar/verified-scan" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{}')
+            --header 'content-type: application/json' --data '{}')
           cat verified-scan.json
-          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
-            echo "::error::Verified radar returned HTTP $status"
-            exit 1
-          fi
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || { echo "::error::Verified radar returned HTTP $status"; exit 1; }
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const result = JSON.parse(fs.readFileSync('verified-scan.json', 'utf8'));
-          if (result.humanReviewRequired === false || result?.safety?.humanReviewRequired === false) {
-            console.error('Safety invariant violated: human review must remain required');
-            process.exit(1);
-          }
-          console.log(JSON.stringify({
-            picksReady: result.picksReady ?? null,
-            blockers: result.blockers ?? [],
-            humanReviewRequired: result.humanReviewRequired ?? result?.safety?.humanReviewRequired ?? true
-          }, null, 2));
+          const result=JSON.parse(fs.readFileSync('verified-scan.json','utf8'));
+          if(result.humanReviewRequired===false||result?.safety?.humanReviewRequired===false){ console.error('Human review must remain required'); process.exit(1); }
           NODE
 
       - name: Build contextual proposal payload
@@ -153,49 +124,34 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const scan = JSON.parse(fs.readFileSync('verified-scan.json', 'utf8'));
-          const event = Array.isArray(scan.verifiedCandidates) ? scan.verifiedCandidates[0] : null;
-          const market = event?.radar?.recommendedMarkets?.[0];
-          if (!event || !market) {
-            console.error('No Bet365-verified candidate is available for contextual proposal construction');
-            process.exit(1);
-          }
-          const candidate = {
-            fixtureId: String(event.fixtureId ?? event.fixture?.id ?? ''),
-            homeTeam: String(event.homeTeam ?? event.fixture?.homeTeam ?? event.teams?.home?.name ?? ''),
-            awayTeam: String(event.awayTeam ?? event.fixture?.awayTeam ?? event.teams?.away?.name ?? ''),
-            competitionId: String(event.competitionId ?? event.league?.id ?? ''),
-            liveMode: true,
-            kickoffAt: event.kickoffAt ?? event.fixture?.date ?? null,
-            observedAt: event.observedAt ?? new Date().toISOString(),
-            market: market.market ?? market.type ?? market.family ?? '',
-            selection: market.selection ?? market.pick ?? '',
-            line: market.line ?? null,
-            odds: market.odds ?? market.bet365Odds ?? market.quote?.odds ?? null
+          const scan=JSON.parse(fs.readFileSync('verified-scan.json','utf8'));
+          const event=Array.isArray(scan.verifiedCandidates)?scan.verifiedCandidates[0]:null;
+          const market=event?.radar?.recommendedMarkets?.[0];
+          if(!event||!market){ console.error('No Bet365-verified candidate is available'); process.exit(1); }
+          const candidate={
+            fixtureId:String(event.fixtureId??event.fixture?.id??''),
+            homeTeam:String(event.homeTeam??event.fixture?.homeTeam??event.teams?.home?.name??''),
+            awayTeam:String(event.awayTeam??event.fixture?.awayTeam??event.teams?.away?.name??''),
+            competitionId:String(event.competitionId??event.league?.id??''),
+            liveMode:true,
+            kickoffAt:event.kickoffAt??event.fixture?.date??null,
+            observedAt:event.observedAt??new Date().toISOString(),
+            market:market.market??market.type??market.family??'',
+            selection:market.selection??market.pick??'',
+            line:market.line??null,
+            odds:market.odds??market.bet365Odds??market.quote?.odds??null
           };
-          for (const key of ['fixtureId','homeTeam','awayTeam','market','selection']) {
-            if (!candidate[key]) {
-              console.error(`Verified candidate is missing required field: ${key}`);
-              process.exit(1);
-            }
-          }
-          const payload = {
-            now: new Date().toISOString(),
-            candidate,
-            sportsThesis: event?.radar?.sportsThesis ?? event?.sportsThesis ?? event?.radar?.thesis ?? '',
-            memories: [],
-            dataQualityScore: event?.radar?.dataQualityScore ?? event?.dataQualityScore ?? 100,
-            providerAgreementScore: event?.radar?.providerAgreementScore ?? 100,
-            historicalQualityScore: event?.radar?.historicalQualityScore ?? 100,
-            dryRun: true,
-            publish: false,
-            autopublish: false,
-            telegramSend: false,
-            xPublish: false
+          for(const key of ['fixtureId','homeTeam','awayTeam','market','selection']) if(!candidate[key]){ console.error(`Missing ${key}`); process.exit(1); }
+          const payload={
+            now:new Date().toISOString(),candidate,
+            sportsThesis:event?.radar?.sportsThesis??event?.sportsThesis??event?.radar?.thesis??'',
+            memories:[],dataQualityScore:event?.radar?.dataQualityScore??event?.dataQualityScore??100,
+            providerAgreementScore:event?.radar?.providerAgreementScore??100,
+            historicalQualityScore:event?.radar?.historicalQualityScore??100,
+            dryRun:true,publish:false,autopublish:false,telegramSend:false,xPublish:false
           };
-          fs.writeFileSync('contextual-proposal-request.json', JSON.stringify(payload, null, 2));
+          fs.writeFileSync('contextual-proposal-request.json',JSON.stringify(payload,null,2));
           NODE
-          cat contextual-proposal-request.json
 
       - name: Require contextual proposal pending human review
         if: ${{ inputs.run_contextual_proposal }}
@@ -203,31 +159,37 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
-            --output contextual-proposal.json \
-            --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --output contextual-proposal.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/picks/proposals/build-with-context" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data-binary @contextual-proposal-request.json)
+            --header 'content-type: application/json' --data-binary @contextual-proposal-request.json)
           cat contextual-proposal.json
-          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
-            echo "::error::Contextual proposal returned HTTP $status"
-            exit 1
-          fi
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || { echo "::error::Contextual proposal returned HTTP $status"; exit 1; }
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const result = JSON.parse(fs.readFileSync('contextual-proposal.json', 'utf8'));
-          const status = result?.proposal?.status;
-          if (result.ok !== true || status !== 'PENDING_HUMAN_REVIEW') {
-            console.error('Contextual proposal did not reach PENDING_HUMAN_REVIEW:', JSON.stringify({ ok: result.ok, status }, null, 2));
-            process.exit(1);
-          }
-          if (result.externalEffectsExecuted !== false || result?.safety?.humanReviewRequired !== true) {
-            console.error('Contextual proposal safety invariants were not preserved');
-            process.exit(1);
-          }
-          console.log('Contextual proposal certified: PENDING_HUMAN_REVIEW with no external effects');
+          const result=JSON.parse(fs.readFileSync('contextual-proposal.json','utf8'));
+          if(result.ok!==true||result?.proposal?.status!=='PENDING_HUMAN_REVIEW'){ console.error('Proposal did not reach PENDING_HUMAN_REVIEW'); process.exit(1); }
+          if(result.externalEffectsExecuted!==false||result?.safety?.humanReviewRequired!==true){ console.error('Proposal safety invariants failed'); process.exit(1); }
+          fs.writeFileSync('shadow-ledger-request.json',JSON.stringify({proposal:result.proposal,evidenceHash:result.evidenceHash??'',now:new Date().toISOString(),humanReviewApproved:false},null,2));
+          NODE
+
+      - name: Persist first pick in immutable shadow ledger
+        if: ${{ inputs.run_contextual_proposal }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output shadow-ledger.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/shadow-ledger" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' --data-binary @shadow-ledger-request.json)
+          cat shadow-ledger.json
+          [[ "$status" -eq 201 ]] || { echo "::error::Shadow ledger returned HTTP $status"; exit 1; }
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const result=JSON.parse(fs.readFileSync('shadow-ledger.json','utf8'));
+          if(result.ok!==true||result.persisted!==true||result?.record?.state!=='SHADOW_PENDING_HUMAN_REVIEW'){ console.error('Shadow persistence failed'); process.exit(1); }
+          if(result?.safety?.externalEffectsExecuted!==false||result?.safety?.humanReviewRequired!==true){ console.error('Shadow safety invariants failed'); process.exit(1); }
           NODE
 
       - name: Upload first-pick evidence
@@ -242,3 +204,5 @@ jobs:
             verified-scan.json
             contextual-proposal-request.json
             contextual-proposal.json
+            shadow-ledger-request.json
+            shadow-ledger.json
