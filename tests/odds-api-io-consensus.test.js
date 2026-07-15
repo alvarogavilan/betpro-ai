@@ -10,6 +10,20 @@ function payload(updatedAt='2026-07-14T15:55:00.000Z') {
   return { bookmakers:{ Bet365:market(2.1,3.2,3.4), Pinnacle:market(2.15,3.1,3.35), Betfair:market(2.2,3.25,3.3) } };
 }
 
+function quote(bookmaker, selection, decimalOdd) {
+  return { bookmaker, market:'match_winner', selection, decimalOdd, timestamp:'2026-07-14T15:55:00.000Z' };
+}
+
+const PEER_ODDS = [
+  quote('Pinnacle','home',2.15), quote('Pinnacle','draw',3.1), quote('Pinnacle','away',3.35),
+  quote('Betfair','home',2.2), quote('Betfair','draw',3.25), quote('Betfair','away',3.3)
+];
+
+function bet365Payload() {
+  const all = payload();
+  return { bookmakers:{ Bet365:all.bookmakers.Bet365 } };
+}
+
 test('normalizeAllMoneylines keeps fresh match-winner quotes from every bookmaker', () => {
   const quotes = normalizeAllMoneylines(EVENT, payload(), NOW);
   assert.equal(quotes.length, 9);
@@ -22,20 +36,18 @@ test('normalizeAllMoneylines rejects stale bookmaker markets', () => {
 });
 
 test('consensus feed requires Bet365 and at least three bookmakers', async () => {
-  const fetchImpl = async () => ({ ok:true, json:async () => payload() });
-  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'5' }, fetchImpl, NOW, [EVENT]);
+  const fetchImpl = async () => ({ ok:true, json:async () => bet365Payload() });
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'5' }, fetchImpl, NOW, [{ ...EVENT, odds:PEER_ODDS }]);
   assert.equal(result.source, 'odds-api-io-consensus');
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].odds.length, 9);
-  assert.equal(result.discovery.mode, 'bet365_catalog_consensus');
+  assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.eventsAccepted, 1);
 });
 
 test('consensus feed rejects events without Bet365', async () => {
-  const withoutBet365 = payload();
-  delete withoutBet365.bookmakers.Bet365;
-  const fetchImpl = async () => ({ ok:true, json:async () => withoutBet365 });
-  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'secret' }, fetchImpl, NOW, [EVENT]);
+  const fetchImpl = async () => ({ ok:true, json:async () => ({ bookmakers:{} }) });
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'secret' }, fetchImpl, NOW, [{ ...EVENT, odds:PEER_ODDS }]);
   assert.equal(result.events.length, 0);
   assert.equal(result.discovery.failures[0].reason, 'bet365_missing');
 });
