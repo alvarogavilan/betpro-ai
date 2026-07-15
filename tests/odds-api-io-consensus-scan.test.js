@@ -43,22 +43,23 @@ test('consensusLimits separates accepted target from bounded catalog scan', () =
   assert.deepEqual(consensusLimits({ BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'2', BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:'9' }, 20), { acceptedLimit:2, scanLimit:9 });
 });
 
-test('requests only the mandatory Bet365 reference from Odds-API.io', () => {
-  assert.deepEqual(consensusBookmakers({}), ['Bet365']);
+test('preserves documented consensus bookmaker contract', () => {
+  assert.deepEqual(consensusBookmakers({}), ['Bet365','SingBet','Unibet','William Hill','Betway']);
 });
 
-test('queries Bet365 in one bounded request and preserves compatibility alias', async () => {
+test('preserves legacy multi-bookmaker helper and adds Bet365-only helper', async () => {
   const event = { id:'event-1' };
   const requested = [];
   const fetchImpl = async url => {
-    requested.push(new URL(url).searchParams.get('bookmakers'));
-    return { ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) };
+    const bookmakers = new URL(url).searchParams.get('bookmakers');
+    requested.push(bookmakers);
+    return { ok:true, status:200, json:async () => payload(bookmakers === 'Bet365' ? { Bet365:ml(2,3,4) } : { Bet365:ml(2,3,4), Unibet:ml(2.1,3.1,4.1) }) };
   };
   const direct = await fetchBet365Reference('test', event, fetchImpl);
-  const alias = await fetchMultiBookmakerConsensus('test', event, ['Bet365','Unibet'], fetchImpl);
-  assert.deepEqual(requested, ['Bet365','Bet365']);
+  const legacy = await fetchMultiBookmakerConsensus('test', event, ['Bet365','Unibet'], fetchImpl);
+  assert.deepEqual(requested, ['Bet365','Bet365,Unibet']);
   assert.equal(Object.keys(direct.payload.bookmakers).length, 1);
-  assert.equal(Object.keys(alias.payload.bookmakers).length, 1);
+  assert.equal(Object.keys(legacy.payload.bookmakers).length, 2);
 });
 
 test('merges active consensus peers with Bet365 without duplicate selections', () => {
@@ -69,13 +70,19 @@ test('merges active consensus peers with Bet365 without duplicate selections', (
 
 test('accepts active consensus when Bet365 reference creates three-bookmaker coverage', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
-  const fetchImpl = async () => ({ ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) });
+  const requested = [];
+  const fetchImpl = async url => {
+    requested.push(new URL(url).searchParams.get('bookmakers'));
+    return { ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) };
+  };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].odds.length, 9);
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
+  assert.equal(result.discovery.bet365RequestOnly, true);
   assert.equal(result.discovery.bookmakerRequests, 1);
   assert.equal(result.discovery.capabilityBlocked, false);
+  assert.deepEqual(requested, ['Bet365']);
 });
 
 test('rejects fewer than two active consensus peers even with Bet365', async () => {
