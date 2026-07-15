@@ -25,13 +25,23 @@ function guidedDiscoveryEnv(env={}, targetEvents=[]){
   return { ...env, BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'40', BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'5' };
 }
 function canonicalFixtureTeam(value){ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|fk|pfc)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' '); }
+function fixtureTeamCompatible(left,right){
+  const a=canonicalFixtureTeam(left), b=canonicalFixtureTeam(right);
+  if(!a || !b) return false;
+  if(a===b) return true;
+  const aTokens=a.split(' ').filter(Boolean), bTokens=b.split(' ').filter(Boolean);
+  const smaller=aTokens.length<=bTokens.length?aTokens:bTokens;
+  const larger=new Set(aTokens.length<=bTokens.length?bTokens:aTokens);
+  const distinctive=smaller.filter(token=>token.length>=5);
+  return distinctive.length>0 && smaller.every(token=>larger.has(token));
+}
 function fixtureHome(event={}){ return event.homeTeam || event.home || event.fixture?.home || event.teams?.home?.name || ''; }
 function fixtureAway(event={}){ return event.awayTeam || event.away || event.fixture?.away || event.teams?.away?.name || ''; }
 function fixtureKickoff(event={}){ return Date.parse(event.kickoff || event.startTime || event.startsAt || event.commenceTime || event.fixture?.kickoff || event.fixture?.date || ''); }
 function sameProviderFixture(left={}, right={}){
   const leftKickoff=fixtureKickoff(left), rightKickoff=fixtureKickoff(right);
-  return canonicalFixtureTeam(fixtureHome(left))===canonicalFixtureTeam(fixtureHome(right))
-    && canonicalFixtureTeam(fixtureAway(left))===canonicalFixtureTeam(fixtureAway(right))
+  return fixtureTeamCompatible(fixtureHome(left),fixtureHome(right))
+    && fixtureTeamCompatible(fixtureAway(left),fixtureAway(right))
     && Number.isFinite(leftKickoff) && Number.isFinite(rightKickoff)
     && Math.abs(leftKickoff-rightKickoff)<=10*60*1000;
 }
@@ -135,4 +145,4 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
   while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[]}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, guidedDiscoveryEnv, canonicalFixtureTeam, sameProviderFixture, mergeProviderEvents, consensusCandidates };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates };
