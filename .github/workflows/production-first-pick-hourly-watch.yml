@@ -1,0 +1,139 @@
+name: Production First Pick Hourly Watch
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+environment: production
+
+concurrency:
+  group: betpro-production-first-pick-hourly-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Find and persist first safe shadow pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Run production readiness safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
+            --request POST "$base/api/operations/readiness/run" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 20
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('readiness.json','utf8'));
+          if(r.ready!==true || (Array.isArray(r.blockers)&&r.blockers.length)) process.exit(21);
+          NODE
+
+      - name: Scan Bet365-verified candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output verified-scan.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' --data '{}')
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 30
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const scan=JSON.parse(fs.readFileSync('verified-scan.json','utf8'));
+          const event=Array.isArray(scan.verifiedCandidates)?scan.verifiedCandidates[0]:null;
+          const market=event?.radar?.recommendedMarkets?.[0];
+          if(!event||!market) process.exit(31);
+          const candidate={
+            fixtureId:String(event.fixtureId??event.fixture?.id??''),
+            homeTeam:String(event.homeTeam??event.fixture?.homeTeam??event.teams?.home?.name??''),
+            awayTeam:String(event.awayTeam??event.fixture?.awayTeam??event.teams?.away?.name??''),
+            competitionId:String(event.competitionId??event.league?.id??''),
+            liveMode:true,
+            kickoffAt:event.kickoffAt??event.fixture?.date??null,
+            observedAt:event.observedAt??new Date().toISOString(),
+            market:market.market??market.type??market.family??'',
+            selection:market.selection??market.pick??'',
+            line:market.line??null,
+            odds:market.odds??market.bet365Odds??market.quote?.odds??null
+          };
+          for(const key of ['fixtureId','homeTeam','awayTeam','market','selection']) if(!candidate[key]) process.exit(32);
+          const payload={
+            now:new Date().toISOString(),candidate,
+            sportsThesis:event?.radar?.sportsThesis??event?.sportsThesis??event?.radar?.thesis??'',
+            memories:[],dataQualityScore:event?.radar?.dataQualityScore??event?.dataQualityScore??100,
+            providerAgreementScore:event?.radar?.providerAgreementScore??100,
+            historicalQualityScore:event?.radar?.historicalQualityScore??100,
+            dryRun:true,publish:false,autopublish:false,telegramSend:false,xPublish:false
+          };
+          fs.writeFileSync('contextual-proposal-request.json',JSON.stringify(payload,null,2));
+          NODE
+
+      - name: Build protected contextual proposal
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output contextual-proposal.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/proposals/build-with-context" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' --data-binary @contextual-proposal-request.json)
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 40
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('contextual-proposal.json','utf8'));
+          if(r.ok!==true||r?.proposal?.status!=='PENDING_HUMAN_REVIEW') process.exit(41);
+          if(r.externalEffectsExecuted!==false||r?.safety?.humanReviewRequired!==true) process.exit(42);
+          fs.writeFileSync('shadow-ledger-request.json',JSON.stringify({proposal:r.proposal,evidenceHash:r.evidenceHash??'',now:new Date().toISOString(),humanReviewApproved:false},null,2));
+          NODE
+
+      - name: Persist immutable shadow candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output shadow-ledger.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/shadow-ledger" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' --data-binary @shadow-ledger-request.json)
+          if [[ "$status" != "201" && "$status" != "409" ]]; then exit 50; fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('shadow-ledger.json','utf8'));
+          if(r?.safety?.externalEffectsExecuted===true||r?.safety?.humanReviewRequired===false) process.exit(51);
+          NODE
+
+      - name: Upload evidence and blockers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-pick-watch-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            readiness.json
+            verified-scan.json
+            contextual-proposal-request.json
+            contextual-proposal.json
+            shadow-ledger-request.json
+            shadow-ledger.json
