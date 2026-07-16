@@ -46,71 +46,11 @@ jobs:
             --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 20
 
-      - name: Preserve joined evidence and select first pick
+      - name: Normalize canonical pick and preserve joined evidence
         shell: bash
         run: |
           set -euo pipefail
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import crypto from 'node:crypto';
-          const r=JSON.parse(fs.readFileSync('readiness.json','utf8'));
-          const blockers=Array.isArray(r.blockers)?r.blockers:[];
-          if(r.ready!==true || blockers.length || !r.bestPick){
-            fs.writeFileSync('first-pick-diagnostic.json',JSON.stringify({
-              ready:false,
-              stage:!r.bestPick?'CONTEXTUAL_PROPOSAL':'READINESS',
-              blockers:blockers.length?blockers:['NO_BEST_PICK'],
-              intelligenceEvidence:r?.metrics?.consensus?.intelligenceEvidence??null,
-              bet365Reference:r?.metrics?.consensus?.bet365Reference??null
-            },null,2));
-            process.exit(21);
-          }
-          const pick=r.bestPick;
-          const candidate=pick.candidate??pick.opportunity??pick;
-          const proposal={
-            ...pick,
-            status:'PENDING_HUMAN_REVIEW',
-            candidate:{
-              ...candidate,
-              fixtureId:String(candidate.fixtureId??candidate.id??pick.fixtureId??''),
-              homeTeam:String(candidate.homeTeam??candidate.home??pick.homeTeam??''),
-              awayTeam:String(candidate.awayTeam??candidate.away??pick.awayTeam??''),
-              market:String(candidate.market??pick.market??''),
-              selection:String(candidate.selection??candidate.pick??pick.selection??''),
-              odds:candidate.odds??pick.odds??null,
-              bet365Verified:candidate.bet365Verified===true || pick.bet365Verified===true || Boolean(candidate.bet365Reference??pick.bet365Reference)
-            },
-            historicalContext:pick.historicalContext??candidate.historicalContext??null,
-            sportingAnalysis:pick.sportingAnalysis??candidate.sportingAnalysis??null,
-            marketAnalysis:pick.marketAnalysis??candidate.marketAnalysis??null,
-            sportsThesis:pick.sportsThesis??pick.sportingThesis??candidate.sportsThesis??candidate.sportingThesis??'',
-            risks:pick.risks??candidate.risks??[],
-            safety:{...(pick.safety??{}),humanReviewRequired:true},
-            externalEffectsExecuted:false
-          };
-          const missing=[];
-          if(!proposal.candidate.fixtureId) missing.push('FIXTURE_ID_REQUIRED');
-          if(!proposal.candidate.homeTeam||!proposal.candidate.awayTeam) missing.push('TEAMS_REQUIRED');
-          if(!proposal.candidate.market||!proposal.candidate.selection) missing.push('MARKET_SELECTION_REQUIRED');
-          if(proposal.candidate.bet365Verified!==true) missing.push('BET365_VERIFICATION_REQUIRED');
-          if(!proposal.historicalContext) missing.push('MISSING_HISTORICAL_EVIDENCE');
-          if(!proposal.sportingAnalysis || !proposal.sportsThesis) missing.push('MISSING_SPORTING_EVIDENCE');
-          if(!proposal.marketAnalysis) missing.push('MISSING_MARKET_EVIDENCE');
-          if(missing.length){
-            fs.writeFileSync('first-pick-diagnostic.json',JSON.stringify({ready:false,stage:'EVIDENCE_PRESERVATION',blockers:missing,pick},null,2));
-            process.exit(22);
-          }
-          const evidenceHash=pick.evidenceHash??`sha256:${crypto.createHash('sha256').update(JSON.stringify({
-            fixtureId:proposal.candidate.fixtureId,
-            historicalContext:proposal.historicalContext,
-            sportingAnalysis:proposal.sportingAnalysis,
-            marketAnalysis:proposal.marketAnalysis,
-            sportsThesis:proposal.sportsThesis,
-            risks:proposal.risks
-          })).digest('hex')}`;
-          fs.writeFileSync('selected-enriched-pick.json',JSON.stringify(pick,null,2));
-          fs.writeFileSync('shadow-ledger-request.json',JSON.stringify({proposal,evidenceHash,now:new Date().toISOString(),humanReviewApproved:false},null,2));
-          NODE
+          node scripts/first-pick-watch-normalize.mjs
 
       - name: Persist immutable shadow candidate
         shell: bash
