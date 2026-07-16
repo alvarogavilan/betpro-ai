@@ -7,7 +7,17 @@ function normalizeName(value){ return text(value).toLowerCase().normalize('NFD')
 function eventTeams(event={}){ return { home:normalizeName(event.home || event.homeTeam || event.teams?.home?.name), away:normalizeName(event.away || event.awayTeam || event.teams?.away?.name) }; }
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
 async function fetchJson(url,fetchImpl=fetch){ const response=await fetchImpl(url,{ headers:{ accept:'application/json' } }); if(!response?.ok) throw new Error(`odds_api_io_http_${response?.status||'unknown'}`); return response.json().catch(()=>{ throw new Error('odds_api_io_invalid_json'); }); }
-function sameTeams(left={},right={}){ const a=eventTeams(left),b=eventTeams(right); return !!a.home&&!!a.away&&a.home===b.home&&a.away===b.away; }
+function distinctiveTokens(value){ return normalizeName(value).split(' ').filter(token=>token.length>=5); }
+function conservativeTeamAlias(left,right){
+  const a=normalizeName(left),b=normalizeName(right);
+  if(!a||!b) return false;
+  if(a===b) return true;
+  const shorter=a.length<=b.length?a:b;
+  const longer=a.length<=b.length?b:a;
+  const tokens=distinctiveTokens(shorter);
+  return tokens.length>0 && tokens.every(token=>longer.split(' ').includes(token));
+}
+function sameTeams(left={},right={}){ const a=eventTeams(left),b=eventTeams(right); return conservativeTeamAlias(a.home,b.home)&&conservativeTeamAlias(a.away,b.away); }
 function matchLiveEvent(fixture={},events=[]){ const matches=events.filter(event=>sameTeams(fixture,event)); if(matches.length===1) return { matched:true,event:matches[0],reason:null }; if(matches.length>1) return { matched:false,event:null,reason:'BET365_LIVE_EVENT_AMBIGUOUS' }; return { matched:false,event:null,reason:'BET365_LIVE_EVENT_NOT_FOUND' }; }
 async function fetchLiveCatalog(env={},fetchImpl=fetch){
   const apiKey=key(env);
@@ -42,4 +52,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,matches } };
 }
 
-module.exports={ BASE_URL,normalizeName,eventTeams,sameTeams,matchLiveEvent,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,normalizeName,eventTeams,distinctiveTokens,conservativeTeamAlias,sameTeams,matchLiveEvent,fetchLiveCatalog,fetchBet365LivePayloads };
