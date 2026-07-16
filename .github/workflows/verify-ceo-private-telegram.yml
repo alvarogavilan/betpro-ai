@@ -1,0 +1,48 @@
+name: Verify CEO Private Telegram
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/verify-ceo-private-telegram.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BETPRO_TELEGRAM_CEO_BOT_TOKEN: ${{ secrets.BETPRO_TELEGRAM_CEO_BOT_TOKEN }}
+      BETPRO_TELEGRAM_CEO_CHAT_ID: ${{ secrets.BETPRO_TELEGRAM_CEO_CHAT_ID }}
+    steps:
+      - name: Checkout sender
+        uses: actions/checkout@v4
+
+      - name: Validate private Telegram configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_TELEGRAM_CEO_BOT_TOKEN BETPRO_TELEGRAM_CEO_CHAT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Build activation message
+        shell: bash
+        run: |
+          cat > ceo-telegram-activation.json <<'JSON'
+          {
+            "xCopy": "✅ BETPRO AI · BUZÓN PRIVADO DEL CEO OPERATIVO",
+            "recommendedAt": "ACTIVACIÓN INMEDIATA",
+            "reason": "A partir de ahora recibirás aquí los nuevos picks PENDING_HUMAN_REVIEW y los borradores de X listos para copiar y pegar a su hora recomendada.",
+            "humanReviewRequired": true,
+            "xPublishingEnabled": false
+          }
+          JSON
+
+      - name: Send activation confirmation
+        shell: bash
+        run: node scripts/operations/send-ceo-telegram.mjs ceo-telegram-activation.json MARKETING
