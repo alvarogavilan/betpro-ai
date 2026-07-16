@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeMediaEvidence,classifyMediaEvidence,buildFixtureMediaBrief} from '../../src/intelligence/media-intelligence-engine.js';
+function item(overrides={}){return {id:'m1',fixtureId:'f1',teamId:'t1',sourceType:'OFFICIAL_CLUB',sourceRef:'club:statement:1',publishedAt:'2026-07-16T10:00:00.000Z',observedAt:'2026-07-16T10:05:00.000Z',claimType:'INJURY',subjectId:'p1',statement:'Player unavailable',confirmed:true,...overrides};}
+test('rejects rumours without confirmation',()=>{const r=normalizeMediaEvidence(item({sourceType:'SOCIAL_RUMOUR',confirmed:false}));assert.equal(r.valid,false);assert.ok(r.blockers.includes('UNCONFIRMED_LOW_TRUST_CLAIM'));});
+test('classifies official statements as verified facts',()=>{const r=classifyMediaEvidence(item());assert.equal(r.usable,true);assert.equal(r.status,'VERIFIED_FACT');assert.equal(r.safety.canApprovePick,false);});
+test('builds a fixture brief and requires explanation for high-impact facts',()=>{const r=buildFixtureMediaBrief({fixtureId:'f1',items:[item()]});assert.equal(r.ok,true);assert.equal(r.highImpact.length,1);assert.equal(r.requiresCommitteeExplanation,true);assert.equal(r.safety.humanReviewRequired,true);});
