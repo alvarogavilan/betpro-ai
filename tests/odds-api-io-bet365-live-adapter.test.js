@@ -2,11 +2,23 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const adapter=require('../src/ingestion/odds-api-io-bet365-live-adapter.js');
 
-test('matches live events only when both normalized teams are exact',()=>{
+test('matches live events when normalized teams are exact',()=>{
   const fixture={ homeTeam:'Real Betis Balompié',awayTeam:'Sevilla FC' };
   const result=adapter.matchLiveEvent(fixture,[{ id:'a',home:'Real Betis Balompie',away:'Sevilla' }]);
   assert.equal(result.matched,true);
   assert.equal(result.event.id,'a');
+});
+
+test('matches conservative provider aliases without reversing teams',()=>{
+  const fixture={ homeTeam:'FC Copenhagen',awayTeam:'Viborg' };
+  const result=adapter.matchLiveEvent(fixture,[{ id:'a',home:'FC Copenhagen Denmark',away:'Viborg FF' }]);
+  assert.equal(result.matched,true);
+  assert.equal(result.event.id,'a');
+});
+
+test('rejects generic shared tokens and reversed fixtures',()=>{
+  assert.equal(adapter.sameTeams({ homeTeam:'United City',awayTeam:'Sporting Club' },{ home:'United Town',away:'Sporting Lisbon' }),false);
+  assert.equal(adapter.sameTeams({ homeTeam:'FC Copenhagen',awayTeam:'Viborg' },{ home:'Viborg FF',away:'FC Copenhagen Denmark' }),false);
 });
 
 test('rejects ambiguous live event matches',()=>{
@@ -16,7 +28,7 @@ test('rejects ambiguous live event matches',()=>{
   assert.equal(result.reason,'BET365_LIVE_EVENT_AMBIGUOUS');
 });
 
-test('fetches Bet365 payload only for exact matched fixture',async()=>{
+test('fetches Bet365 payload only for matched fixture',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
     calls.push(url);
