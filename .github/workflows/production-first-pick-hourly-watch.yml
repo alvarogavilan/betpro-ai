@@ -75,6 +75,11 @@ jobs:
           },null,2));
           NODE
 
+      - name: Build consolidated internal review summary
+        if: always()
+        shell: bash
+        run: node scripts/first-pick-watch-summary.mjs
+
       - name: Upload evidence, coverage and blockers
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,3 +95,4 @@ jobs:
             shadow-ledger-request.json
             shadow-ledger.json
             first-pick-ready.json
+            first-pick-review-summary.json
