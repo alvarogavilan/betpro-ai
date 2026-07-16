@@ -8,6 +8,7 @@ import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-adm
 import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
+import { handleCeoPrivateTelegramAdmin } from '../operations/ceo-private-telegram-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
@@ -70,6 +71,10 @@ export function createBetProWorker({
 
       if (p.startsWith('/api/admin/picks/')) {
         return handleInternalPickAdmin(request, env);
+      }
+
+      if (p === '/api/admin/notifications/telegram/ceo') {
+        return handleCeoPrivateTelegramAdmin(request, env);
       }
 
       if (p === '/api/admin/explorer/knowledge') {
