@@ -51,10 +51,15 @@ async function apiFootballJson(fetchImpl, key, path) {
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 
+function needsLiveStatisticsRecovery(event = {}) {
+  const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : [];
+  return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING');
+}
+
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
   const matchedIds = new Set(Object.keys(payloads).map(String));
   const events = Array.isArray(base?.events) ? base.events : [];
-  const targets = events.filter(event => matchedIds.has(String(event?.fixtureId)) && event?.statisticsError);
+  const targets = events.filter(event => matchedIds.has(String(event?.fixtureId)) && needsLiveStatisticsRecovery(event));
   const diagnostics = { attempted:targets.length > 0,recoveredFixtureIds:[],failed:[] };
   if (!targets.length) return { events,diagnostics };
 
