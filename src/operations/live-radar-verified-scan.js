@@ -5,15 +5,30 @@ import liveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 const { verifyRadarCandidates } = verifier;
 const { fetchBet365LivePayloads } = liveAdapter;
 
-const RATE_LIMIT_RETRY_DELAY_MS = 2_000;
+const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
+const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function hasApiFootballRateLimit(result = {}) {
+function apiFootballRateLimitErrors(result = {}) {
   return Array.isArray(result?.providerErrors)
-    && result.providerErrors.some(item => item?.error === 'API_FOOTBALL_RATE_LIMITED');
+    ? result.providerErrors.filter(item => item?.error === 'API_FOOTBALL_RATE_LIMITED')
+    : [];
+}
+
+function rateLimitRetryDelayMs(result = {}, options = {}) {
+  if (Number.isFinite(options.rateLimitRetryDelayMs)) {
+    return Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.rateLimitRetryDelayMs)));
+  }
+  const retryAfterSeconds = apiFootballRateLimitErrors(result)
+    .map(item => Number(item?.quota?.retryAfter))
+    .find(value => Number.isFinite(value) && value >= 0);
+  if (Number.isFinite(retryAfterSeconds)) {
+    return Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, (retryAfterSeconds + 1) * 1_000);
+  }
+  return DEFAULT_RATE_LIMIT_RETRY_DELAY_MS;
 }
 
 function payloadForFixture(payloads = {}, fixtureId) {
@@ -41,14 +56,17 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   let base = await runLiveRadarScan(env, options);
   let apiFootballRetry = { attempted:false,delayMs:0,recovered:false };
+  const rateLimitErrors = apiFootballRateLimitErrors(base);
 
-  if (base?.ok && hasApiFootballRateLimit(base) && Number(base?.actionableEvents || 0) === 0) {
-    apiFootballRetry = { attempted:true,delayMs:RATE_LIMIT_RETRY_DELAY_MS,recovered:false };
-    await sleep(RATE_LIMIT_RETRY_DELAY_MS);
+  if (base?.ok && rateLimitErrors.length > 0 && Number(base?.actionableEvents || 0) === 0) {
+    const delayMs = rateLimitRetryDelayMs(base, options);
+    apiFootballRetry = { attempted:true,delayMs,recovered:false };
+    await sleep(delayMs);
     const retried = await runLiveRadarScan(env, options);
     if (retried?.ok) {
       base = retried;
-      apiFootballRetry.recovered = !hasApiFootballRateLimit(retried) && Number(retried?.eventsAnalyzed || 0) > 0;
+      apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0
+        && Number(retried?.eventsAnalyzed || 0) > 0;
     }
   }
 
