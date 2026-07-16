@@ -1,9 +1,74 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { buildMarketScanCoverageReport } from '../src/operations/market-scan-coverage-report.js';
 
 function text(value) { return String(value ?? '').trim(); }
 function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : null; }
+function array(value) { return Array.isArray(value) ? value : []; }
+
+function firstArray(...values) {
+  return values.find((value) => Array.isArray(value)) || [];
+}
+
+export function buildWatcherCoverageReport(readiness = {}, now = new Date().toISOString()) {
+  const sourceEvents = firstArray(
+    readiness.events,
+    readiness.candidates,
+    readiness.opportunities,
+    readiness?.normalization?.events,
+    readiness?.metrics?.events,
+    readiness?.metrics?.remoteEvents,
+    readiness?.provider?.events
+  );
+  const events = sourceEvents.map((entry) => {
+    const event = object(entry) || {};
+    const pick = object(event.bestPick) || object(event.pick) || event;
+    const fixture = object(pick.fixture) || object(event.fixture) || {};
+    const market = object(pick.market) || object(event.market) || {};
+    const odds = object(pick.odds) || object(event.odds) || {};
+    const committee = object(pick.committee) || object(event.committee) || {};
+    const kickoff = Date.parse(fixture.kickoff || event.kickoff || event.commence_time || '');
+    const evaluatedAt = Date.parse(now);
+    const hoursToKickoff = Number.isFinite(kickoff) && Number.isFinite(evaluatedAt)
+      ? (kickoff - evaluatedAt) / 36e5
+      : null;
+    return {
+      competition: text(event.competition || event.league || fixture.competition),
+      markets: array(event.markets).length ? event.markets : [market.name || event.market].filter(Boolean),
+      within24Hours: event.within24Hours === true || (hoursToKickoff !== null && hoursToKickoff >= 0 && hoursToKickoff <= 24),
+      bet365Verified: event.bet365Verified === true || (
+        text(odds.referenceBookmaker).toLowerCase() === 'bet365' && odds.referenceBookmakerVerified === true
+      ),
+      committeeApproved: event.committeeApproved === true || committee.approved === true,
+      state: text(event.state || event.status || pick.status),
+      blockers: array(event.blockers).length ? event.blockers : array(pick.blockers)
+    };
+  });
+
+  const bestPick = object(readiness.bestPick);
+  if (bestPick && !events.length) {
+    const odds = object(bestPick.odds) || {};
+    const committee = object(bestPick.committee) || {};
+    events.push({
+      competition: text(bestPick.competition || bestPick.fixture?.competition),
+      markets: [bestPick.market?.name || bestPick.market].filter(Boolean),
+      within24Hours: true,
+      bet365Verified: text(odds.referenceBookmaker).toLowerCase() === 'bet365' && odds.referenceBookmakerVerified === true,
+      committeeApproved: committee.approved === true,
+      state: readiness.ready === true ? 'PENDING_HUMAN_REVIEW' : text(bestPick.status),
+      blockers: array(readiness.blockers)
+    });
+  }
+
+  return buildMarketScanCoverageReport({
+    source: readiness.source || readiness.provider?.name || 'remote',
+    scannedAt: now,
+    events,
+    providerReturned: readiness.providerReturned ?? readiness.metrics?.providerReturned ?? sourceEvents.length,
+    totalKnownToday: readiness.totalKnownToday ?? readiness.coverage?.totalKnownToday ?? readiness.metrics?.totalKnownToday
+  });
+}
 
 export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOString()) {
   const blockers = Array.isArray(readiness.blockers) ? readiness.blockers : [];
@@ -97,6 +162,7 @@ export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOS
 
 function runCli() {
   const readiness = JSON.parse(fs.readFileSync('readiness.json', 'utf8'));
+  fs.writeFileSync('market-scan-coverage.json', JSON.stringify(buildWatcherCoverageReport(readiness), null, 2));
   const result = buildShadowLedgerRequest(readiness);
   if (!result.ready) {
     fs.writeFileSync('first-pick-diagnostic.json', JSON.stringify(result.diagnostic, null, 2));
