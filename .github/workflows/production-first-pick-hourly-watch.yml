@@ -22,12 +22,17 @@ jobs:
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      BETPRO_TELEGRAM_CEO_BOT_TOKEN: ${{ secrets.BETPRO_TELEGRAM_CEO_BOT_TOKEN }}
+      BETPRO_TELEGRAM_CEO_CHAT_ID: ${{ secrets.BETPRO_TELEGRAM_CEO_CHAT_ID }}
     steps:
+      - name: Checkout notification sender
+        uses: actions/checkout@v4
+
       - name: Validate protected secrets
         shell: bash
         run: |
           set -euo pipefail
-          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN BETPRO_TELEGRAM_CEO_BOT_TOKEN BETPRO_TELEGRAM_CEO_CHAT_ID; do
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
@@ -110,6 +115,7 @@ jobs:
           NODE
 
       - name: Persist immutable shadow candidate
+        id: persist
         shell: bash
         run: |
           set -euo pipefail
@@ -131,6 +137,12 @@ jobs:
             externalEffectsExecuted:false
           },null,2));
           NODE
+          if [[ "$status" == "201" ]]; then echo "notify=true" >> "$GITHUB_OUTPUT"; else echo "notify=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Send new pick to private CEO Telegram
+        if: steps.persist.outputs.notify == 'true'
+        shell: bash
+        run: node scripts/operations/send-ceo-telegram.mjs shadow-ledger-request.json PICK
 
       - name: Upload evidence and blockers
         if: always()

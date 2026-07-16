@@ -1,0 +1,56 @@
+name: CEO Private Marketing Dispatch
+
+on:
+  schedule:
+    - cron: '45 6,7,11,12,17,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-ceo-private-marketing-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BETPRO_TELEGRAM_CEO_BOT_TOKEN: ${{ secrets.BETPRO_TELEGRAM_CEO_BOT_TOKEN }}
+      BETPRO_TELEGRAM_CEO_CHAT_ID: ${{ secrets.BETPRO_TELEGRAM_CEO_CHAT_ID }}
+    steps:
+      - name: Checkout private dispatch tools
+        uses: actions/checkout@v4
+
+      - name: Validate CEO Telegram secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_TELEGRAM_CEO_BOT_TOKEN BETPRO_TELEGRAM_CEO_CHAT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Build timezone-safe X dispatch
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/operations/build-ceo-marketing-dispatch.mjs | tee dispatch-result.json
+          if [[ -f ceo-marketing-dispatch.json ]]; then echo "due=true" >> "$GITHUB_OUTPUT"; else echo "due=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Send copy-ready X brief to CEO private Telegram
+        if: steps.build.outputs.due == 'true'
+        shell: bash
+        run: node scripts/operations/send-ceo-telegram.mjs ceo-marketing-dispatch.json MARKETING
+
+      - name: Retain dispatch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceo-marketing-dispatch-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 14
+          path: |
+            dispatch-result.json
+            ceo-marketing-dispatch.json
