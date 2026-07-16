@@ -122,7 +122,7 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     marketSelectionMatches += 1;
     const candidate = {
       eventId: opportunity.eventId,
-      kickoff: opportunity.kickoff || opportunity.startTime,
+      kickoff: opportunity.kickoff || opportunity.startTime || opportunity.startsAt,
       market: match.quote.market,
       selection: match.quote.selection,
       bookmaker: match.quote.bookmaker,
