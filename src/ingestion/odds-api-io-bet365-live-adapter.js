@@ -1,5 +1,6 @@
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_LIMIT=100;
+const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
@@ -7,15 +8,11 @@ function normalizeName(value){ return text(value).toLowerCase().normalize('NFD')
 function eventTeams(event={}){ return { home:normalizeName(event.home || event.homeTeam || event.teams?.home?.name), away:normalizeName(event.away || event.awayTeam || event.teams?.away?.name) }; }
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
 async function fetchJson(url,fetchImpl=fetch){ const response=await fetchImpl(url,{ headers:{ accept:'application/json' } }); if(!response?.ok) throw new Error(`odds_api_io_http_${response?.status||'unknown'}`); return response.json().catch(()=>{ throw new Error('odds_api_io_invalid_json'); }); }
-function distinctiveTokens(value){ return normalizeName(value).split(' ').filter(token=>token.length>=5); }
+function aliasTokens(value){ return normalizeName(value).split(' ').filter(Boolean).filter(token=>!SAFE_ALIAS_NOISE.has(token)); }
 function conservativeTeamAlias(left,right){
-  const a=normalizeName(left),b=normalizeName(right);
-  if(!a||!b) return false;
-  if(a===b) return true;
-  const shorter=a.length<=b.length?a:b;
-  const longer=a.length<=b.length?b:a;
-  const tokens=distinctiveTokens(shorter);
-  return tokens.length>0 && tokens.every(token=>longer.split(' ').includes(token));
+  const a=aliasTokens(left),b=aliasTokens(right);
+  if(!a.length||!b.length) return false;
+  return a.length===b.length && a.every((token,index)=>token===b[index]);
 }
 function sameTeams(left={},right={}){ const a=eventTeams(left),b=eventTeams(right); return conservativeTeamAlias(a.home,b.home)&&conservativeTeamAlias(a.away,b.away); }
 function matchLiveEvent(fixture={},events=[]){ const matches=events.filter(event=>sameTeams(fixture,event)); if(matches.length===1) return { matched:true,event:matches[0],reason:null }; if(matches.length>1) return { matched:false,event:null,reason:'BET365_LIVE_EVENT_AMBIGUOUS' }; return { matched:false,event:null,reason:'BET365_LIVE_EVENT_NOT_FOUND' }; }
@@ -52,4 +49,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,matches } };
 }
 
-module.exports={ BASE_URL,normalizeName,eventTeams,distinctiveTokens,conservativeTeamAlias,sameTeams,matchLiveEvent,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,normalizeName,eventTeams,aliasTokens,conservativeTeamAlias,sameTeams,matchLiveEvent,fetchLiveCatalog,fetchBet365LivePayloads };
