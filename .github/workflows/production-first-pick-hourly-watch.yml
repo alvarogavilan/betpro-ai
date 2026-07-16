@@ -16,11 +16,13 @@ jobs:
   watch:
     name: Find and persist first safe shadow pick
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN }}
+      BETPRO_PRIVATE_TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_PRIVATE_TELEGRAM_CHAT_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN BETPRO_PRIVATE_TELEGRAM_CHAT_ID; do
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
@@ -57,7 +59,7 @@ jobs:
             error:body?.error??null,
             detail:body?.detail??null,
             sample:Array.isArray(body?.sample)?body.sample:[],
-            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegram:false,x:false,betting:false,payments:false}
+            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegramPublic:false,x:false,betting:false,payments:false}
           },null,2));
           NODE
 
@@ -80,6 +82,7 @@ jobs:
           node scripts/first-pick-watch-normalize.mjs
 
       - name: Persist immutable shadow candidate
+        id: persist
         shell: bash
         run: |
           set -euo pipefail
@@ -89,17 +92,65 @@ jobs:
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' --data-binary @shadow-ledger-request.json)
           if [[ "$status" != "201" && "$status" != "409" ]]; then exit 50; fi
+          echo "created=$([[ "$status" == "201" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const r=JSON.parse(fs.readFileSync('shadow-ledger.json','utf8'));
           if(r?.safety?.externalEffectsExecuted===true||r?.safety?.humanReviewRequired===false) process.exit(51);
+          const state=r.state??r.status??'SHADOW_PENDING_HUMAN_REVIEW';
+          if(!String(state).includes('PENDING_HUMAN_REVIEW')) process.exit(52);
           fs.writeFileSync('first-pick-ready.json',JSON.stringify({
             ready:true,
-            state:r.state??r.status??'SHADOW_PENDING_HUMAN_REVIEW',
+            state,
             recordId:r.id??r.record?.id??null,
             humanReviewRequired:true,
             externalEffectsExecuted:false
           },null,2));
+          NODE
+
+      - name: Alert CEO private Telegram only for new pending review candidate
+        if: steps.persist.outputs.created == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=(path)=>{ try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};} };
+          const pick=read('selected-enriched-pick.json');
+          const ready=read('first-pick-ready.json');
+          if(!ready?.ready || !String(ready?.state||'').includes('PENDING_HUMAN_REVIEW')) process.exit(60);
+          const event=pick.event||pick.match||pick.fixture||{};
+          const home=pick.homeTeam||event.homeTeam||event.home||pick.home||'Local';
+          const away=pick.awayTeam||event.awayTeam||event.away||pick.away||'Visitante';
+          const market=pick.market||pick.bet365?.market||pick.selection?.market||'Mercado pendiente de revisión';
+          const selection=pick.selection?.name||pick.selection||pick.pick||pick.bet365?.selection||'Selección pendiente de revisión';
+          const odds=pick.bet365?.odds||pick.odds||pick.price||'N/D';
+          const confidence=pick.confidence??pick.score??pick.betProScore??'N/D';
+          const recordId=ready.recordId||'N/D';
+          const message=[
+            'BETPRO AI — CANDIDATO PARA REVISIÓN HUMANA',
+            '',
+            `${home} vs ${away}`,
+            `Mercado: ${market}`,
+            `Selección: ${selection}`,
+            `Cuota Bet365: ${odds}`,
+            `Confianza: ${confidence}`,
+            `Estado: ${ready.state}`,
+            `Shadow record: ${recordId}`,
+            '',
+            'No se ha publicado, apostado ni enviado a canales. Revisión humana obligatoria.'
+          ].join('\n');
+          fs.writeFileSync('private-telegram-alert.json',JSON.stringify({chat_id:process.env.BETPRO_PRIVATE_TELEGRAM_CHAT_ID,text:message,disable_web_page_preview:true},null,2));
+          NODE
+          status=$(curl --silent --show-error --location --output private-telegram-response.json --write-out '%{http_code}' \
+            --request POST "https://api.telegram.org/bot${BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --header 'content-type: application/json' \
+            --data-binary @private-telegram-alert.json)
+          [[ "$status" -ge 200 && "$status" -lt 300 ]] || { echo "::error::Private Telegram alert failed with HTTP $status"; exit 61; }
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const body=JSON.parse(fs.readFileSync('private-telegram-response.json','utf8'));
+          if(body?.ok!==true) process.exit(62);
           NODE
 
       - name: Build consolidated internal review summary
@@ -124,4 +175,6 @@ jobs:
             shadow-ledger-request.json
             shadow-ledger.json
             first-pick-ready.json
+            private-telegram-alert.json
+            private-telegram-response.json
             first-pick-review-summary.json
