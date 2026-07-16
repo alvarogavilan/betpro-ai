@@ -20,8 +20,15 @@ function normalize(item = {}) {
   const pickImpact = Math.min(1, number(item.pickImpact));
   const liveImpact = Math.min(1, number(item.liveImpact));
   const freshnessRisk = Math.min(1, number(item.freshnessRisk));
+  const sourceCount = number(item.sourceCount);
+  const minimumSources = Math.max(1, number(item.minimumSources) || 1);
+  const sourceGap = Math.max(0, minimumSources - sourceCount);
+  const sourceRisk = Math.min(1, sourceGap / minimumSources);
+  const staleHours = number(item.staleHours);
+  const maximumAgeHours = Math.max(1, number(item.maximumAgeHours) || 24);
+  const staleRisk = Math.min(1, staleHours / maximumAgeHours);
   const baseWeight = ENTITY_WEIGHTS[entityType] || 0;
-  const score = gap * baseWeight * (1 + pickImpact + liveImpact + freshnessRisk);
+  const score = gap * baseWeight * (1 + pickImpact + liveImpact + freshnessRisk + sourceRisk + staleRisk);
 
   return {
     entityType,
@@ -32,6 +39,13 @@ function normalize(item = {}) {
     pickImpact,
     liveImpact,
     freshnessRisk,
+    sourceCount,
+    minimumSources,
+    sourceGap,
+    sourceRisk,
+    staleHours,
+    maximumAgeHours,
+    staleRisk,
     score,
     sourceRequired: true,
     provenanceRequired: true
