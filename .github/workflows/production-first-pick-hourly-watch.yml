@@ -75,7 +75,7 @@ jobs:
           },null,2));
           NODE
 
-      - name: Upload evidence and blockers
+      - name: Upload evidence, coverage and blockers
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -84,6 +84,7 @@ jobs:
           retention-days: 14
           path: |
             readiness.json
+            market-scan-coverage.json
             first-pick-diagnostic.json
             selected-enriched-pick.json
             shadow-ledger-request.json
