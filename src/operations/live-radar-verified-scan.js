@@ -5,6 +5,17 @@ import liveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 const { verifyRadarCandidates } = verifier;
 const { fetchBet365LivePayloads } = liveAdapter;
 
+const RATE_LIMIT_RETRY_DELAY_MS = 2_000;
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function hasApiFootballRateLimit(result = {}) {
+  return Array.isArray(result?.providerErrors)
+    && result.providerErrors.some(item => item?.error === 'API_FOOTBALL_RATE_LIMITED');
+}
+
 function payloadForFixture(payloads = {}, fixtureId) {
   if (!payloads || typeof payloads !== 'object') return {};
   return payloads[String(fixtureId)] || payloads[fixtureId] || {};
@@ -28,7 +39,19 @@ function aggregateCoverage(events = []) {
 
 export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
-  const base = await runLiveRadarScan(env, options);
+  let base = await runLiveRadarScan(env, options);
+  let apiFootballRetry = { attempted:false,delayMs:0,recovered:false };
+
+  if (base?.ok && hasApiFootballRateLimit(base) && Number(base?.actionableEvents || 0) === 0) {
+    apiFootballRetry = { attempted:true,delayMs:RATE_LIMIT_RETRY_DELAY_MS,recovered:false };
+    await sleep(RATE_LIMIT_RETRY_DELAY_MS);
+    const retried = await runLiveRadarScan(env, options);
+    if (retried?.ok) {
+      base = retried;
+      apiFootballRetry.recovered = !hasApiFootballRateLimit(retried) && Number(retried?.eventsAnalyzed || 0) > 0;
+    }
+  }
+
   if (!base?.ok) return base;
   const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
@@ -58,6 +81,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     actionableEvents:candidates.length,
     picksReady:verifiedCandidates.length,
     marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },
+    apiFootballRetry,
     bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },
     safety:{ ...(base.safety || {}), publish:false, telegram:false, x:false, betting:false, payments:false, externalEffectsExecuted:false, humanReviewRequired:true }
   };
