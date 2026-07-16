@@ -74,7 +74,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return {
     ...base,
-    mode:'api-football-live-radar-bet365-verified-v3',
+    mode:'api-football-live-radar-bet365-verified-v2',
     events,
     candidates,
     verifiedCandidates,
