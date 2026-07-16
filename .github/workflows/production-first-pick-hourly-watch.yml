@@ -33,8 +33,7 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
-      - name: Verify Bet365 provider capability safely
-        continue-on-error: true
+      - name: Require Bet365 provider capability before pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -49,16 +48,22 @@ jobs:
           const status=Number(process.env.BET365_VERIFY_HTTP_STATUS||0);
           let body=null;
           try{ body=JSON.parse(fs.readFileSync('bet365-provider-verification-body.json','utf8')); }catch{}
+          const ok=status>=200&&status<300&&body?.ok===true;
           fs.writeFileSync('bet365-provider-verification.json',JSON.stringify({
             httpStatus:status,
-            ok:status>=200&&status<300&&body?.ok===true,
+            ok,
             provider:body?.provider??null,
             access:body?.access??null,
             error:body?.error??null,
             detail:body?.detail??null,
             sample:Array.isArray(body?.sample)?body.sample:[],
+            blocker:ok?null:'BET365_PROVIDER_CAPABILITY_REQUIRED',
             safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegram:false,x:false,betting:false,payments:false}
           },null,2));
+          if(!ok){
+            console.error('Bet365-first gate blocked the production pipeline.');
+            process.exit(10);
+          }
           NODE
 
       - name: Run enriched production pipeline safely
