@@ -34,6 +34,35 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
+      - name: Verify Bet365 provider capability safely
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output bet365-provider-verification-body.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/providers/odds-api-io/verify" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json')
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const status=Number(process.env.BET365_VERIFY_HTTP_STATUS||0);
+          let body=null;
+          try{ body=JSON.parse(fs.readFileSync('bet365-provider-verification-body.json','utf8')); }catch{}
+          fs.writeFileSync('bet365-provider-verification.json',JSON.stringify({
+            httpStatus:status,
+            ok:status>=200&&status<300&&body?.ok===true,
+            provider:body?.provider??null,
+            access:body?.access??null,
+            error:body?.error??null,
+            detail:body?.detail??null,
+            sample:Array.isArray(body?.sample)?body.sample:[],
+            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegram:false,x:false,betting:false,payments:false}
+          },null,2));
+          NODE
+        env:
+          BET365_VERIFY_HTTP_STATUS: ${{ env.BET365_VERIFY_HTTP_STATUS }}
+
       - name: Run enriched production pipeline safely
         shell: bash
         run: |
@@ -88,6 +117,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
           path: |
+            bet365-provider-verification-body.json
+            bet365-provider-verification.json
             readiness.json
             market-scan-coverage.json
             first-pick-diagnostic.json
