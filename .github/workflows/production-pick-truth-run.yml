@@ -1,0 +1,110 @@
+name: Production Pick Truth Run
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+
+permissions:
+  contents: read
+
+environment: production
+
+concurrency:
+  group: betpro-production-pick-truth
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Run remote prematch pipeline
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/operations/readiness/run" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
+            --output prematch-readiness.json
+
+      - name: Inspect live engine truth
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          for endpoint in top best debug-scan debug-top health quota-status; do
+            curl --fail-with-body --silent --show-error --location \
+              "$base/live/$endpoint" --output "live-$endpoint.json" || true
+          done
+
+      - name: Build one actionable diagnosis
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+          const prematch=read('prematch-readiness.json')||{};
+          const top=read('live-top.json')||{};
+          const best=read('live-best.json')||{};
+          const scan=read('live-debug-scan.json')||{};
+          const debugTop=read('live-debug-top.json')||{};
+          const blockers=Array.isArray(prematch.blockers)?prematch.blockers:[];
+          const liveTop=Array.isArray(top.top)?top.top:[];
+          const liveHigh=Array.isArray(top.highValue)?top.highValue:[];
+          const diagnosis={
+            generatedAt:new Date().toISOString(),
+            prematch:{
+              ready:prematch.ready===true,
+              bestPick:prematch.bestPick??null,
+              blockers:blockers.length?blockers:(prematch.bestPick?[]:['NO_BEST_PICK']),
+              accepted:prematch.opportunitiesAccepted??prematch.metrics?.accepted??null,
+              intelligenceEvidence:prematch.metrics?.consensus?.intelligenceEvidence??null,
+              bet365Reference:prematch.metrics?.consensus?.bet365Reference??null
+            },
+            live:{
+              topCount:liveTop.length,
+              highValueCount:liveHigh.length,
+              best:best?.bestPick??best?.top?.[0]??liveTop[0]??null,
+              scan:scan?.lastScanDebug??scan,
+              candidates:debugTop?.partidos??[]
+            },
+            safety:{publish:false,telegramPublic:false,xAutomatic:false,betting:false,payments:false,humanReviewRequired:true}
+          };
+          diagnosis.nextAction=diagnosis.prematch.bestPick
+            ? 'PERSIST_PREMATCH_FOR_HUMAN_REVIEW'
+            : diagnosis.live.best
+              ? 'PERSIST_LIVE_FOR_HUMAN_REVIEW'
+              : blockers.length
+                ? `RESOLVE:${blockers[0]}`
+                : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
+          fs.writeFileSync('production-pick-truth.json',JSON.stringify(diagnosis,null,2));
+          console.log(JSON.stringify({prematchReady:diagnosis.prematch.ready,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
+          NODE
+
+      - name: Upload full evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-pick-truth-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            prematch-readiness.json
+            live-*.json
+            production-pick-truth.json
