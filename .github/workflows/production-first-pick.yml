@@ -91,11 +91,20 @@ jobs:
             --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           cat readiness.json
           [[ "$status" -ge 200 && "$status" -lt 300 ]] || { echo "::error::Remote readiness returned HTTP $status"; exit 1; }
-          node --input-type=module <<'NODE'
+          RUN_VERIFIED_SCAN="${{ inputs.run_verified_scan }}" node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const result=JSON.parse(fs.readFileSync('readiness.json','utf8'));
           const blockers=Array.isArray(result.blockers)?result.blockers:[];
-          if(result.ready!==true||blockers.length){ console.error('First-pick readiness is blocked:',JSON.stringify({ready:result.ready,blockers},null,2)); process.exit(1); }
+          const scanCanResolve=new Set(['ALL_PICKS_BLOCKED','NO_BEST_PICK']);
+          const unresolved=blockers.filter((blocker)=>!scanCanResolve.has(blocker));
+          const continueToScan=process.env.RUN_VERIFIED_SCAN==='true' && unresolved.length===0 && blockers.length>0;
+          if(result.ready===true && blockers.length===0) process.exit(0);
+          if(continueToScan){
+            console.log('Readiness has only empty-pipeline blockers; continuing to the protected Bet365 scan.');
+            process.exit(0);
+          }
+          console.error('First-pick readiness is blocked:',JSON.stringify({ready:result.ready,blockers,unresolved},null,2));
+          process.exit(1);
           NODE
 
       - name: Run protected Bet365-verified live radar
