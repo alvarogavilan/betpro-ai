@@ -14,6 +14,26 @@ test('prioritizes high-impact coverage gaps', () => {
   assert.equal(ranked[0].sourceRequired, true);
 });
 
+test('prioritizes stale and under-sourced entities with the same coverage gap', () => {
+  const ranked = prioritizeKnowledgeCoverage([
+    {
+      entityType: 'TEAM', scope: 'LA_LIGA', current: 18, target: 20,
+      pickImpact: 1, liveImpact: 1, sourceCount: 3, minimumSources: 2,
+      staleHours: 2, maximumAgeHours: 24
+    },
+    {
+      entityType: 'TEAM', scope: 'PREMIER_LEAGUE', current: 18, target: 20,
+      pickImpact: 1, liveImpact: 1, sourceCount: 0, minimumSources: 2,
+      staleHours: 48, maximumAgeHours: 24
+    }
+  ]);
+
+  assert.equal(ranked[0].scope, 'PREMIER_LEAGUE');
+  assert.equal(ranked[0].sourceGap, 2);
+  assert.equal(ranked[0].sourceRisk, 1);
+  assert.equal(ranked[0].staleRisk, 1);
+});
+
 test('builds a provenance-safe ingestion plan', () => {
   const result = buildKnowledgeIngestionPlan([
     { entityType: 'REFEREE', scope: 'GLOBAL', current: 10, target: 100, pickImpact: 0.7, liveImpact: 0.6, freshnessRisk: 0.5 }
