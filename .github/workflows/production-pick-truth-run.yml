@@ -8,8 +8,6 @@ on:
 permissions:
   contents: read
 
-environment: production
-
 concurrency:
   group: betpro-production-pick-truth
   cancel-in-progress: false
@@ -18,6 +16,7 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
