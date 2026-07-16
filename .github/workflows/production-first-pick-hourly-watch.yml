@@ -44,6 +44,7 @@ jobs:
             --request POST "$base/api/admin/providers/odds-api-io/verify" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json')
+          export BET365_VERIFY_HTTP_STATUS="$status"
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const status=Number(process.env.BET365_VERIFY_HTTP_STATUS||0);
@@ -60,8 +61,6 @@ jobs:
             safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegram:false,x:false,betting:false,payments:false}
           },null,2));
           NODE
-        env:
-          BET365_VERIFY_HTTP_STATUS: ${{ env.BET365_VERIFY_HTTP_STATUS }}
 
       - name: Run enriched production pipeline safely
         shell: bash
