@@ -1,10 +1,13 @@
 import { runLiveRadarScan } from './live-radar-admin.js';
 import verifier from '../intelligence/live-radar-bet365-verifier.js';
+import radarAdapter from '../intelligence/api-football-live-radar-adapter.js';
 import liveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 
 const { verifyRadarCandidates } = verifier;
+const { buildApiFootballLiveRadar } = radarAdapter;
 const { fetchBet365LivePayloads } = liveAdapter;
 
+const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
 
@@ -34,6 +37,50 @@ function rateLimitRetryDelayMs(result = {}, options = {}) {
 function payloadForFixture(payloads = {}, fixtureId) {
   if (!payloads || typeof payloads !== 'object') return {};
   return payloads[String(fixtureId)] || payloads[fixtureId] || {};
+}
+
+function apiFootballKey(env = {}) {
+  return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim();
+}
+
+async function apiFootballJson(fetchImpl, key, path) {
+  const response = await fetchImpl(`${API_FOOTBALL_BASE}${path}`, { headers:{ 'x-apisports-key':key } });
+  if (!response?.ok) throw new Error(`api_football_http_${response?.status || 'unknown'}`);
+  const payload = await response.json();
+  if (payload?.errors && Object.keys(payload.errors).length) throw new Error(`api_football_error_${JSON.stringify(payload.errors)}`);
+  return Array.isArray(payload?.response) ? payload.response : [];
+}
+
+async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
+  const matchedIds = new Set(Object.keys(payloads).map(String));
+  const events = Array.isArray(base?.events) ? base.events : [];
+  const targets = events.filter(event => matchedIds.has(String(event?.fixtureId)) && event?.statisticsError);
+  const diagnostics = { attempted:targets.length > 0,recoveredFixtureIds:[],failed:[] };
+  if (!targets.length) return { events,diagnostics };
+
+  const key = apiFootballKey(env);
+  if (!key) return { events,diagnostics:{ ...diagnostics,failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
+  const fetchImpl = options.fetchImpl || fetch;
+  const replacements = new Map();
+
+  for (const event of targets) {
+    const fixtureId = event.fixtureId;
+    try {
+      const fixtures = await apiFootballJson(fetchImpl,key,`/fixtures?id=${encodeURIComponent(fixtureId)}`);
+      const statistics = await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`);
+      const fixture = fixtures[0];
+      if (!fixture || statistics.length === 0) throw new Error('LIVE_STATS_EMPTY');
+      replacements.set(String(fixtureId),{ ...event,statisticsError:null,radar:buildApiFootballLiveRadar({ fixture,statistics }) });
+      diagnostics.recoveredFixtureIds.push(fixtureId);
+    } catch (error) {
+      diagnostics.failed.push({ fixtureId,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
+    }
+  }
+
+  return {
+    events:events.map(event=>replacements.get(String(event?.fixtureId)) || event),
+    diagnostics
+  };
 }
 
 function aggregateCoverage(events = []) {
@@ -84,7 +131,9 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     }
   }
-  const events = (Array.isArray(base.events) ? base.events : []).map(event => ({
+
+  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,options);
+  const events = recovered.events.map(event => ({
     ...event,
     radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs)
   }));
@@ -100,6 +149,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     picksReady:verifiedCandidates.length,
     marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },
     apiFootballRetry,
+    matchedStatisticsRecovery:recovered.diagnostics,
     bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },
     safety:{ ...(base.safety || {}), publish:false, telegram:false, x:false, betting:false, payments:false, externalEffectsExecuted:false, humanReviewRequired:true }
   };
