@@ -1,4 +1,5 @@
 name: Production Verified Live Pick Watch
+# Operational trigger: normalized API-Football origin deployed.
 
 on:
   schedule:
