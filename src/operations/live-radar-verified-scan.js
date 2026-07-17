@@ -2,6 +2,7 @@ import { runLiveRadarScan } from './live-radar-admin.js';
 import verifier from '../intelligence/live-radar-bet365-verifier.js';
 import radarAdapter from '../intelligence/api-football-live-radar-adapter.js';
 import liveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
+import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
@@ -153,6 +154,43 @@ function aggregateCoverage(events = []) {
   return { quotedMarkets:quoted.size, bet365VerifiedMarkets:verified.size, signalsGenerated, picksReady, blocker:picksReady>0?null:'LIVE_MARKET_QUOTES_REQUIRED' };
 }
 
+function libraryCandidate(event = {}) {
+  return {
+    eventId:event.eventId || event.fixtureId,
+    fixtureId:event.fixtureId,
+    competition:event.competition || event.league?.name || event.fixture?.league?.name,
+    competitionId:event.competitionId || event.league?.id || event.fixture?.league?.id,
+    homeTeam:event.homeTeam || event.home || event.teams?.home?.name || event.fixture?.teams?.home?.name,
+    awayTeam:event.awayTeam || event.away || event.teams?.away?.name || event.fixture?.teams?.away?.name,
+    homeTeamId:event.homeTeamId || event.teams?.home?.id || event.fixture?.teams?.home?.id,
+    awayTeamId:event.awayTeamId || event.teams?.away?.id || event.fixture?.teams?.away?.id
+  };
+}
+
+async function attachLibraryEvidence(events = [], env = {}) {
+  const enriched = await Promise.all(events.map(async event => ({
+    ...event,
+    libraryEvidence:await loadPickLibraryEvidence(libraryCandidate(event),env)
+  })));
+  const joined = enriched.filter(event=>event.libraryEvidence?.joined === true);
+  const matchedEntityCount = joined.reduce((sum,event)=>sum + Number(event.libraryEvidence?.matchedEntityCount || 0),0);
+  const matchedTypes = [...new Set(joined.flatMap(event=>event.libraryEvidence?.matchedTypes || []))].sort();
+  const blockers = [...new Set(enriched.flatMap(event=>event.libraryEvidence?.blockers || []))];
+  return {
+    events:enriched,
+    metrics:{
+      requested:true,
+      candidatesReceived:enriched.length,
+      candidatesJoined:joined.length,
+      candidatesUnmatched:enriched.length-joined.length,
+      matchedEntityCount,
+      matchedTypes,
+      blockers,
+      failClosed:true
+    }
+  };
+}
+
 export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   let base = await runLiveRadarScan(env, options);
@@ -189,21 +227,24 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     }
   }
 
-  const events = recovered.events.map(event => ({
+  const verifiedEvents = recovered.events.map(event => ({
     ...event,
     radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs)
   }));
+  const library = await attachLibraryEvidence(verifiedEvents,env);
+  const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return {
     ...recoveredBase,
-    mode:'api-football-live-radar-bet365-verified-v3',
+    mode:'api-football-live-radar-bet365-verified-v4',
     events,
     candidates,
     verifiedCandidates,
     actionableEvents:candidates.length,
     picksReady:verifiedCandidates.length,
     marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },
+    libraryCoverage:library.metrics,
     apiFootballRetry,
     matchedStatisticsRecovery:recovered.diagnostics,
     bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },
@@ -211,5 +252,5 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   };
 }
 
-export { statisticsRecoveryLimit, recoverMatchedFixtureStatistics };
+export { statisticsRecoveryLimit, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate };
 export default { runVerifiedLiveRadarScan };
