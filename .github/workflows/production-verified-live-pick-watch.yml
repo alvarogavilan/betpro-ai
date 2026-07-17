@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 12
     environment: production
     env:
-      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_WORKER_BASE_URL: https://7bb2efed-betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -36,9 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
-            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
-          done
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
       - name: Run verified live radar safely
         shell: bash
         run: |
