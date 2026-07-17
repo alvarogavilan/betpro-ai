@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "updatedAt": "2026-07-17T11:00:00Z",
+  "items": [
+    {
+      "id": "statsbomb-open-data",
+      "title": "StatsBomb Open Data",
+      "creator": "StatsBomb",
+      "type": "dataset-and-documentation",
+      "subjects": ["football-event-data", "tactics", "statistics", "machine-learning"],
+      "languages": ["en"],
+      "sourceUrl": "https://github.com/statsbomb/open-data",
+      "access": "free",
+      "rights": {
+        "status": "VERIFY_AT_SOURCE",
+        "licence": "source-specific terms",
+        "evidenceUrl": "https://github.com/statsbomb/open-data",
+        "verifiedAt": null
+      },
+      "reading": {
+        "available": true,
+        "mode": "external-source"
+      },
+      "audio": {
+        "eligible": false,
+        "reason": "Dataset and documentation require licence verification before narration",
+        "status": "NOT_READY"
+      },
+      "knowledge": {
+        "state": "DISCOVERED",
+        "validated": false,
+        "ingested": false,
+        "trainingReady": false
+      }
+    },
+    {
+      "id": "football-data-results-odds",
+      "title": "Football-Data Historical Results and Odds",
+      "creator": "Football-Data.co.uk",
+      "type": "dataset",
+      "subjects": ["football-results", "odds", "market-data", "model-validation"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.football-data.co.uk/data.php",
+      "access": "free",
+      "rights": {
+        "status": "VERIFY_AT_SOURCE",
+        "licence": "source terms",
+        "evidenceUrl": "https://www.football-data.co.uk/data.php",
+        "verifiedAt": null
+      },
+      "reading": {
+        "available": true,
+        "mode": "external-source"
+      },
+      "audio": {
+        "eligible": false,
+        "reason": "Structured dataset is not an audiobook source",
+        "status": "NOT_APPLICABLE"
+      },
+      "knowledge": {
+        "state": "DISCOVERED",
+        "validated": false,
+        "ingested": false,
+        "trainingReady": false
+      }
+    },
+    {
+      "id": "project-gutenberg-catalog",
+      "title": "Project Gutenberg Public-Domain Catalogue",
+      "creator": "Project Gutenberg",
+      "type": "book-catalogue",
+      "subjects": ["economics", "finance", "probability", "psychology", "general-education"],
+      "languages": ["multi"],
+      "sourceUrl": "https://www.gutenberg.org/",
+      "access": "free",
+      "rights": {
+        "status": "ITEM_LEVEL_VERIFICATION_REQUIRED",
+        "licence": "public domain status varies by jurisdiction and item",
+        "evidenceUrl": "https://www.gutenberg.org/policy/permission.html",
+        "verifiedAt": null
+      },
+      "reading": {
+        "available": true,
+        "mode": "external-source"
+      },
+      "audio": {
+        "eligible": true,
+        "reason": "Only after item-level public-domain verification for the user's jurisdiction",
+        "status": "PLANNED"
+      },
+      "knowledge": {
+        "state": "DISCOVERED",
+        "validated": false,
+        "ingested": false,
+        "trainingReady": false
+      }
+    },
+    {
+      "id": "openstax-introductory-statistics",
+      "title": "Introductory Statistics",
+      "creator": "OpenStax",
+      "type": "open-textbook",
+      "subjects": ["statistics", "probability", "model-evaluation"],
+      "languages": ["en"],
+      "sourceUrl": "https://openstax.org/details/books/introductory-statistics-2e",
+      "access": "free",
+      "rights": {
+        "status": "VERIFY_AT_SOURCE",
+        "licence": "Creative Commons; exact version must be recorded",
+        "evidenceUrl": "https://openstax.org/details/books/introductory-statistics-2e",
+        "verifiedAt": null
+      },
+      "reading": {
+        "available": true,
+        "mode": "external-source"
+      },
+      "audio": {
+        "eligible": true,
+        "reason": "Subject to confirmation of the exact Creative Commons terms and attribution requirements",
+        "status": "PLANNED"
+      },
+      "knowledge": {
+        "state": "DISCOVERED",
+        "validated": false,
+        "ingested": false,
+        "trainingReady": false
+      }
+    }
+  ]
+}
