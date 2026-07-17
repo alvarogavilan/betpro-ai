@@ -13,6 +13,13 @@ function worker(){
   });
 }
 
+class MemoryKV{
+  constructor(){ this.map=new Map(); }
+  async get(key){ return this.map.get(key) ?? null; }
+  async put(key,value){ this.map.set(key,value); }
+  async delete(key){ this.map.delete(key); }
+}
+
 const endpoint='https://example.test/api/admin/providers/odds-api-io/verify';
 
 test('rejects unauthenticated Bet365 provider verification',async()=>{
@@ -91,5 +98,28 @@ test('retries transient 429 responses and then verifies Bet365',async()=>{
     assert.equal(body.access.rateLimitRetries,1);
     assert.equal(calls,3);
     assert.equal(body.safety.externalEffectsExecuted,false);
+  }finally{ globalThis.fetch=originalFetch; }
+});
+
+test('persists a cooldown after repeated 429 responses and suppresses the next probe',async()=>{
+  const originalFetch=globalThis.fetch;
+  const kv=new MemoryKV();
+  let calls=0;
+  globalThis.fetch=async()=>{ calls++; return new Response(JSON.stringify({ error:'rate limited' }),{status:429}); };
+  const env={ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0',BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000',LIVE_KV:kv };
+  try{
+    const first=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
+    const firstBody=await first.json();
+    assert.equal(first.status,429);
+    assert.equal(firstBody.error,'ODDS_API_IO_RATE_LIMITED');
+    assert.equal(firstBody.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
+    assert.ok(firstBody.cooldown.remainingMs>0);
+    const callsAfterFirst=calls;
+    const second=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
+    const secondBody=await second.json();
+    assert.equal(second.status,429);
+    assert.equal(secondBody.error,'ODDS_API_IO_RATE_LIMIT_COOLDOWN');
+    assert.equal(calls,callsAfterFirst);
+    assert.equal(secondBody.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
 });
