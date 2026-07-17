@@ -72,6 +72,7 @@ jobs:
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
+            runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
             ok:body?.ok===true,
             mode:body?.mode||null,
             eventsAnalyzed:Number(body?.eventsAnalyzed||events.length||0),
