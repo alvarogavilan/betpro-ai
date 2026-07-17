@@ -2,6 +2,12 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const adapter=require('../src/ingestion/odds-api-io-bet365-live-adapter.js');
 
+class MemoryKV{
+  constructor(){ this.map=new Map(); }
+  async get(key){ return this.map.get(key) ?? null; }
+  async put(key,value){ this.map.set(key,value); }
+}
+
 test('matches live events when normalized teams are exact',()=>{
   const fixture={ homeTeam:'Real Betis Balompié',awayTeam:'Sevilla FC' };
   const result=adapter.matchLiveEvent(fixture,[{ id:'a',home:'Real Betis Balompie',away:'Sevilla' }]);
@@ -40,4 +46,24 @@ test('fetches Bet365 payload only for matched fixture',async()=>{
   assert.equal(Object.keys(result.payloads).length,1);
   assert.equal(result.diagnostics.matches[0].matched,true);
   assert.equal(calls.length,2);
+});
+
+test('stops catalog fallback after 429 and shares verification cooldown',async()=>{
+  const kv=new MemoryKV();
+  const calls=[];
+  const env={ BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000',LIVE_KV:kv };
+  const first=await adapter.fetchLiveCatalog(env,async url=>{
+    calls.push(url);
+    return new Response(JSON.stringify({ error:'rate limited' }),{ status:429 });
+  });
+  assert.equal(calls.length,1);
+  assert.equal(first.attempts.length,1);
+  assert.equal(first.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
+  const stored=JSON.parse(await kv.get(adapter.RATE_LIMIT_COOLDOWN_KEY));
+  assert.equal(stored.reason,'ODDS_API_IO_RATE_LIMITED');
+
+  const second=await adapter.fetchLiveCatalog(env,async()=>{ throw new Error('must_not_call_provider'); });
+  assert.equal(second.suppressed,true);
+  assert.equal(second.attempts.length,0);
+  assert.equal(second.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
 });
