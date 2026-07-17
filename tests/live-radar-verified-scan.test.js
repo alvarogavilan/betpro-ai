@@ -20,7 +20,7 @@ test('verified live scan remains blocked with explicit empty Bet365 payloads',as
   };
   const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
-  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v2');
+  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v3');
   assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false });
   assert.equal(result.bet365Verification.source,'request_payloads');
   assert.equal(result.bet365Verification.automaticFeed.attempted,false);
@@ -55,4 +55,29 @@ test('verified live scan waits for the bounded minute window and recovers safely
   assert.equal(result.picksReady,0);
   assert.equal(result.safety.externalEffectsExecuted,false);
   assert.equal(result.safety.humanReviewRequired,true);
+});
+
+test('recovers missing live statistics without requiring a Bet365 payload first',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const base={ events:[{ fixtureId:777,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };
+  const calls=[];
+  const fetchImpl=async url=>{
+    calls.push(url);
+    if(url.includes('/fixtures?id=777')) return response([fixture()]);
+    if(url.includes('/fixtures/statistics?fixture=777')) return response(stats());
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'recovery-key-777' },
+    base,
+    {},
+    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:5 }
+  );
+  assert.equal(result.diagnostics.attempted,true);
+  assert.equal(result.diagnostics.eligibleFixtures,1);
+  assert.deepEqual(result.diagnostics.targetedFixtureIds,[777]);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[777]);
+  assert.equal(result.events[0].statisticsError,null);
+  assert.equal(result.events[0].radar.blockers.includes('LIVE_STATS_MISSING'),false);
+  assert.equal(calls.length,2);
 });
