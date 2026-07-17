@@ -5,6 +5,22 @@ function safeId(value){
   return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,'');
 }
 
+function publicationSnapshot(proposal,candidate){
+  const committee=proposal?.committee&&typeof proposal.committee==='object'?proposal.committee:{};
+  return {
+    homeTeam:text(candidate.homeTeam),
+    awayTeam:text(candidate.awayTeam),
+    competition:text(candidate.competition||candidate.league),
+    market:text(candidate.market),
+    selection:text(candidate.selection),
+    odds:number(candidate.odds),
+    bookmaker:text(candidate.bookmaker||'Bet365'),
+    sportsThesis:text(proposal.sportsThesis),
+    bet365Verified:candidate.bet365Verified===true,
+    committeeApproved:committee.approved===true
+  };
+}
+
 export function buildShadowPickRecord(input = {}) {
   const proposal=input.proposal && typeof input.proposal==='object' ? input.proposal : {};
   const candidate=proposal.candidate && typeof proposal.candidate==='object' ? proposal.candidate : {};
@@ -31,7 +47,7 @@ export function buildShadowPickRecord(input = {}) {
     ok:blockers.length===0,
     blockers,
     record:blockers.length===0?{
-      schemaVersion:1,
+      schemaVersion:2,
       recordId,
       state:'SHADOW_PENDING_HUMAN_REVIEW',
       fixtureId,
@@ -41,12 +57,15 @@ export function buildShadowPickRecord(input = {}) {
       observedAt:new Date(observedAt).toISOString(),
       proposalStatus:status,
       evidenceHash:text(input.evidenceHash),
+      publication:publicationSnapshot(proposal,candidate),
       createdAt:new Date(input.now || Date.now()).toISOString(),
       outcome:null,
       closingOdds:null,
       clv:null,
       externalEffectsExecuted:false,
-      humanReviewRequired:true
+      humanReviewRequired:true,
+      humanReviewApproved:false,
+      telegram:{sent:false}
     }:null,
     safety:{publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true}
   };
@@ -59,10 +78,18 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
     return {...built,ok:false,blockers:['LIVE_KV_REQUIRED'],persisted:false};
   }
   const key=`betpro:shadow:picks:${built.record.recordId}`;
-  const existing=typeof env.LIVE_KV.get==='function' ? await env.LIVE_KV.get(key) : null;
-  if(existing) return {...built,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
+  const existingRaw=typeof env.LIVE_KV.get==='function' ? await env.LIVE_KV.get(key) : null;
+  if(existingRaw){
+    let existing=null; try{existing=JSON.parse(existingRaw);}catch{}
+    if(existing&&(!existing.publication||!existing.publication.homeTeam)&&built.record.publication.homeTeam){
+      const enriched={...existing,schemaVersion:2,publication:built.record.publication,telegram:existing.telegram||{sent:false},humanReviewApproved:existing.humanReviewApproved===true};
+      await env.LIVE_KV.put(key,JSON.stringify(enriched));
+      return {...built,record:enriched,ok:true,blockers:[],persisted:false,enriched:true,key};
+    }
+    return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
+  }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
-  await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt}));
+  await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
   return {...built,persisted:true,key};
 }
 
