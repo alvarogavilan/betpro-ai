@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { authorizationHeader, credentialState, verifyXProduction } from '../scripts/x-production-readiness.mjs';
 
 const credentials = {
-  consumerKey: 'consumer-key',
-  consumerSecret: 'consumer-secret',
-  accessToken: 'access-token',
-  accessTokenSecret: 'access-token-secret'
+  consumerKey: 'fixture-a',
+  consumerSecret: 'fixture-b',
+  accessToken: 'fixture-c',
+  accessTokenSecret: 'fixture-d'
 };
 
 const env = {
@@ -30,8 +30,8 @@ test('reports every missing X production credential explicitly', () => {
 test('builds a deterministic OAuth 1.0 authorization header', () => {
   const header = authorizationHeader(credentials, { nonce: 'nonce', timestamp: '1700000000' });
   assert.match(header, /^OAuth /);
-  assert.match(header, /oauth_consumer_key="consumer-key"/);
-  assert.match(header, /oauth_token="access-token"/);
+  assert.match(header, /oauth_consumer_key="fixture-a"/);
+  assert.match(header, /oauth_token="fixture-c"/);
   assert.match(header, /oauth_signature=/);
 });
 
