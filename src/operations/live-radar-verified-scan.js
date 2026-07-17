@@ -89,7 +89,7 @@ function needsLiveStatisticsRecovery(event = {}) {
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
   const events = Array.isArray(base?.events) ? base.events : [];
   const limit = statisticsRecoveryLimit(options);
-  const eligible = events.filter(needsLiveStatisticsRecovery);
+  const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0);
   const targets = eligible.slice(0,limit);
   const diagnostics = {
     attempted:targets.length > 0,
@@ -211,21 +211,21 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
 
   if (!base?.ok) return base;
 
-  const recovered = await recoverMatchedFixtureStatistics(env,base,{},options);
-  const recoveredBase = { ...base,events:recovered.events };
   const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-bet365-live',diagnostics:null,error:null };
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     automaticFeed.attempted=true;
     try {
-      const fetched=await fetchBet365LivePayloads(env,recovered.events,options.fetchImpl || fetch);
+      const fetched=await fetchBet365LivePayloads(env,base.events,options.fetchImpl || fetch);
       payloads=fetched.payloads;
       automaticFeed.diagnostics=fetched.diagnostics;
     } catch (error) {
       automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     }
   }
+  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,options);
+  const recoveredBase = { ...base,events:recovered.events };
 
   const verifiedEvents = recovered.events.map(event => ({
     ...event,
@@ -237,7 +237,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return {
     ...recoveredBase,
-    mode:'api-football-live-radar-bet365-verified-v4',
+    mode:'api-football-live-radar-bet365-verified-v5',
     events,
     candidates,
     verifiedCandidates,
