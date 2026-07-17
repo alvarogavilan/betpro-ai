@@ -1,3 +1,4 @@
+# Deployment marker: verified-live-radar-runtime-2026-07-17
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
