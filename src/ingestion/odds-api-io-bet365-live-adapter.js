@@ -1,6 +1,8 @@
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_LIMIT=100;
 const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
+const RATE_LIMIT_COOLDOWN_KEY='provider:odds-api-io:verify-cooldown:v1';
+const DEFAULT_RATE_LIMIT_COOLDOWN_MS=15*60*1000;
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
@@ -16,20 +18,52 @@ function conservativeTeamAlias(left,right){
 }
 function sameTeams(left={},right={}){ const a=eventTeams(left),b=eventTeams(right); return conservativeTeamAlias(a.home,b.home)&&conservativeTeamAlias(a.away,b.away); }
 function matchLiveEvent(fixture={},events=[]){ const matches=events.filter(event=>sameTeams(fixture,event)); if(matches.length===1) return { matched:true,event:matches[0],reason:null }; if(matches.length>1) return { matched:false,event:null,reason:'BET365_LIVE_EVENT_AMBIGUOUS' }; return { matched:false,event:null,reason:'BET365_LIVE_EVENT_NOT_FOUND' }; }
+function store(env={}){ return env.LIVE_KV || env.BETPRO_MEMORY || null; }
+function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(6*60*60*1000,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
+async function readCooldown(env={},nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.get) return null;
+  try{
+    const raw=await kv.get(RATE_LIMIT_COOLDOWN_KEY);
+    const parsed=raw?JSON.parse(raw):null;
+    const untilMs=Date.parse(parsed?.until||'');
+    if(!Number.isFinite(untilMs)||untilMs<=nowMs) return null;
+    return { until:new Date(untilMs).toISOString(),remainingMs:untilMs-nowMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+  }catch(_){ return null; }
+}
+async function writeCooldown(env={},nowMs=Date.now()){
+  const kv=store(env);
+  const durationMs=cooldownDuration(env);
+  const until=new Date(nowMs+durationMs).toISOString();
+  if(kv?.put){
+    try{ await kv.put(RATE_LIMIT_COOLDOWN_KEY,JSON.stringify({ until,reason:'ODDS_API_IO_RATE_LIMITED' }),{ expirationTtl:Math.max(60,Math.ceil(durationMs/1000)) }); }catch(_){}
+  }
+  return { until,remainingMs:durationMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+}
 async function fetchLiveCatalog(env={},fetchImpl=fetch){
   const apiKey=key(env);
+  const activeCooldown=await readCooldown(env);
+  if(activeCooldown) return { events:[],attempts:[],cooldown:activeCooldown,suppressed:true };
   const statuses=[...new Set([text(env.BETPRO_ODDS_API_IO_LIVE_STATUS)||'live','inplay'])];
   const events=[];
   const attempts=[];
+  let cooldown=null;
   for(const status of statuses){
     try{
       const payload=await fetchJson(apiUrl('/events',{ apiKey,sport:'football',status,limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) }),fetchImpl);
       attempts.push({ status,ok:true,count:Array.isArray(payload)?payload.length:0 });
       if(Array.isArray(payload)) events.push(...payload);
       if(events.length) break;
-    }catch(error){ attempts.push({ status,ok:false,error:String(error?.message||error) }); }
+    }catch(error){
+      const message=String(error?.message||error);
+      attempts.push({ status,ok:false,error:message });
+      if(/429|rate/i.test(message)){
+        cooldown=await writeCooldown(env);
+        break;
+      }
+    }
   }
-  return { events,attempts };
+  return { events,attempts,cooldown,suppressed:false };
 }
 async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
   const apiKey=key(env);
@@ -46,7 +80,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
       matches.push({ fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true });
     }catch(error){ matches.push({ fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,reason:String(error?.message||error) }); }
   }
-  return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,matches } };
+  return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,normalizeName,eventTeams,aliasTokens,conservativeTeamAlias,sameTeams,matchLiveEvent,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,conservativeTeamAlias,sameTeams,matchLiveEvent,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };
