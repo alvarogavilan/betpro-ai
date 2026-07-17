@@ -19,6 +19,7 @@ test('surfaces a persisted verified candidate awaiting human review', () => {
   });
   assert.equal(result.state, 'FIRST_PICK_AWAITING_HUMAN_REVIEW');
   assert.equal(result.candidate.bet365Verified, true);
+  assert.equal(result.providerIncident.active, false);
   assert.equal(result.safety.externalEffectsExecuted, false);
 });
 
@@ -40,15 +41,37 @@ test('surfaces the Bet365-first provider gate blocker when the pipeline stops ea
       ok: false,
       blocker: 'BET365_PROVIDER_CAPABILITY_REQUIRED',
       httpStatus: 403,
-      error: 'provider_access_denied',
+      error: 'ODDS_API_IO_AUTH_OR_PLAN_DENIED',
+      detail: 'provider access denied',
       safety: { externalEffectsExecuted: false }
     }
   });
   assert.equal(result.state, 'FIRST_PICK_NOT_READY');
   assert.deepEqual(result.blockers, ['BET365_PROVIDER_CAPABILITY_REQUIRED']);
   assert.equal(result.nearestBlocker, 'BET365_PROVIDER_CAPABILITY_REQUIRED');
+  assert.equal(result.providerIncident.type, 'AUTH_OR_PLAN_DENIED');
+  assert.equal(result.providerIncident.operatorAction, 'VERIFY_ODDS_API_IO_KEY_AND_PLAN');
   assert.equal(result.candidate, null);
   assert.equal(result.safety.externalEffectsExecuted, false);
+});
+
+test('classifies a persisted provider cooldown with its automatic retry time', () => {
+  const result = buildWatcherReviewSummary({
+    bet365: {
+      ok: false,
+      blocker: 'BET365_PROVIDER_CAPABILITY_REQUIRED',
+      httpStatus: 429,
+      error: 'ODDS_API_IO_RATE_LIMIT_COOLDOWN',
+      detail: 'Provider verification paused after repeated HTTP 429 responses.',
+      cooldown: { until: '2026-07-17T18:30:00.000Z', remainingMs: 600000 },
+      safety: { externalEffectsExecuted: false }
+    }
+  });
+  assert.equal(result.providerIncident.active, true);
+  assert.equal(result.providerIncident.type, 'RATE_LIMIT_COOLDOWN');
+  assert.equal(result.providerIncident.retryAt, '2026-07-17T18:30:00.000Z');
+  assert.equal(result.providerIncident.retryRemainingMs, 600000);
+  assert.equal(result.providerIncident.operatorAction, 'WAIT_FOR_AUTOMATIC_RETRY');
 });
 
 test('surfaces the exact intelligence evidence join failure as the nearest blocker', () => {

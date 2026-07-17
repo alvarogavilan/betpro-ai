@@ -35,6 +35,37 @@ function intelligenceDiagnostic(diagnostic = {}) {
   };
 }
 
+function providerIncident(diagnostic = {}) {
+  const verification = object(diagnostic.bet365ProviderVerification);
+  const error = text(verification.error);
+  const detail = text(verification.detail);
+  const cooldown = object(verification.cooldown);
+  const httpStatus = Number(verification.httpStatus || 0) || null;
+  let type = null;
+  if (/COOLDOWN/i.test(error)) type = 'RATE_LIMIT_COOLDOWN';
+  else if (httpStatus === 429 || /RATE_LIMIT|429/i.test(`${error} ${detail}`)) type = 'RATE_LIMITED';
+  else if (httpStatus === 401 || httpStatus === 403 || /AUTH|PLAN_DENIED|ACCESS_DENIED/i.test(`${error} ${detail}`)) type = 'AUTH_OR_PLAN_DENIED';
+  else if (verification.ok === false) type = 'CAPABILITY_UNAVAILABLE';
+  return {
+    active: verification.ok === false,
+    type,
+    httpStatus,
+    error: error || null,
+    detail: detail || null,
+    retryAt: text(cooldown.until) || null,
+    retryRemainingMs: Number(cooldown.remainingMs || 0) || null,
+    operatorAction: type === 'RATE_LIMIT_COOLDOWN'
+      ? 'WAIT_FOR_AUTOMATIC_RETRY'
+      : type === 'RATE_LIMITED'
+        ? 'VERIFY_PROVIDER_QUOTA_OR_WAIT_FOR_RESET'
+        : type === 'AUTH_OR_PLAN_DENIED'
+          ? 'VERIFY_ODDS_API_IO_KEY_AND_PLAN'
+          : verification.ok === false
+            ? 'INSPECT_PROVIDER_VERIFICATION_ARTIFACT'
+            : null
+  };
+}
+
 export function buildFirstPickReviewSummary({ coverage = {}, diagnostic = {}, record = null } = {}) {
   const counts = object(coverage.counts);
   const blockerCounts = object(coverage.blockerCounts);
@@ -42,6 +73,7 @@ export function buildFirstPickReviewSummary({ coverage = {}, diagnostic = {}, re
   const candidate = object(proposal.candidate);
   const committee = object(proposal.committee);
   const intelligence = intelligenceDiagnostic(diagnostic);
+  const provider = providerIncident(diagnostic);
   const explicitBlockers = list(diagnostic.blockers);
   const blockers = explicitBlockers.length
     ? explicitBlockers
@@ -58,6 +90,7 @@ export function buildFirstPickReviewSummary({ coverage = {}, diagnostic = {}, re
     state: reviewable ? 'FIRST_PICK_AWAITING_HUMAN_REVIEW' : 'FIRST_PICK_NOT_READY',
     stage: text(diagnostic.stage) || null,
     nearestBlocker: reviewable ? null : blockers[0] || null,
+    providerIncident: provider,
     coverage: {
       providerReturned: Number(counts.providerReturned || 0),
       totalKnownToday: counts.totalKnownToday ?? null,
@@ -94,4 +127,5 @@ export function buildFirstPickReviewSummary({ coverage = {}, diagnostic = {}, re
   };
 }
 
+export { providerIncident };
 export default { buildFirstPickReviewSummary };
