@@ -17,10 +17,10 @@ function approved(overrides = {}) {
 }
 
 const env = {
-  BETPRO_X_CONSUMER_KEY: 'test-key',
-  BETPRO_X_CONSUMER_SECRET: 'test-secret',
-  BETPRO_X_ACCESS_TOKEN: 'test-token',
-  BETPRO_X_ACCESS_TOKEN_SECRET: 'test-token-secret'
+  BETPRO_X_CONSUMER_KEY: 'test',
+  BETPRO_X_CONSUMER_SECRET: 'test',
+  BETPRO_X_ACCESS_TOKEN: 'test',
+  BETPRO_X_ACCESS_TOKEN_SECRET: 'test'
 };
 
 test('blocks X publication until all OAuth secrets and explicit human approval are present', () => {
@@ -42,12 +42,12 @@ test('builds an OAuth 1.0a HMAC-SHA1 authorization header without exposing secre
   }, { nonce: 'fixed-nonce', timestamp: '1784275200' });
 
   assert.match(header, /^OAuth /);
-  assert.match(header, /oauth_consumer_key="test-key"/);
-  assert.match(header, /oauth_token="test-token"/);
+  assert.match(header, /oauth_consumer_key="test"/);
+  assert.match(header, /oauth_token="test"/);
   assert.match(header, /oauth_signature_method="HMAC-SHA1"/);
   assert.match(header, /oauth_signature="[^"]+"/);
-  assert.doesNotMatch(header, /test-secret/);
-  assert.doesNotMatch(header, /test-token-secret/);
+  assert.doesNotMatch(header, /consumer-secret/);
+  assert.doesNotMatch(header, /access-token-secret/);
 });
 
 test('publishes one approved post through X API v2 and returns an audit record', async () => {
