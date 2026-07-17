@@ -11,7 +11,7 @@ const { fetchBet365LivePayloads } = liveAdapter;
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
-const DEFAULT_STATS_RECOVERY_LIMIT = 5;
+const DEFAULT_STATS_RECOVERY_LIMIT = 3;
 const MAX_STATS_RECOVERY_LIMIT = 10;
 
 function sleep(ms) {
@@ -194,7 +194,7 @@ async function attachLibraryEvidence(events = [], env = {}) {
 
 export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
-  let base = await runLiveRadarScan(env, options);
+  let base = await runLiveRadarScan(env, { ...options,deferStatistics:true });
   let apiFootballRetry = { attempted:false,delayMs:0,recovered:false };
   const rateLimitErrors = apiFootballRateLimitErrors(base);
 
@@ -202,7 +202,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     const delayMs = rateLimitRetryDelayMs(base, options);
     apiFootballRetry = { attempted:true,delayMs,recovered:false };
     await sleep(delayMs);
-    const retried = await runLiveRadarScan(env, options);
+    const retried = await runLiveRadarScan(env, { ...options,deferStatistics:true });
     if (retried?.ok) {
       base = retried;
       apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0
@@ -238,7 +238,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return {
     ...recoveredBase,
-    mode:'api-football-live-radar-bet365-verified-v4',
+    mode:'api-football-live-radar-bet365-verified-v5',
     events,
     candidates,
     verifiedCandidates,
