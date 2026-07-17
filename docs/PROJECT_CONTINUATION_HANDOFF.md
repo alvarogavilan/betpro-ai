@@ -1,6 +1,6 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-17
+Updated: 2026-07-18
 Repository: alvarogavilan/betpro-ai
 Branch: main
 
@@ -84,7 +84,32 @@ The protected CEO interface is `/live/bible-console`. It queries `/api/admin/bib
 - PR 240: controlled X and free Telegram publication after explicit human approval.
 - PR 241: interactive Bible query and internal director request planning.
 - PR 242: exact intelligence evidence blocker surfaced in the production watcher summary.
+- PR 289: scheduled API-Football quota cooldown without weakening live-pick safety.
+- PR 290: Shadow Ledger request fixed with required `observedAt`.
+- PR 291: persisted first-pick candidate and immutable record exposed correctly in production watcher output.
 - Permanent Knowledge Watch created for daily lawful source discovery.
+
+## First real shadow pick confirmed
+
+The first real production-safe prematch candidate has been generated and persisted in the immutable Shadow Ledger.
+
+- Event: Londrina vs Botafogo.
+- Competition: Brazil Série B.
+- Selection: Londrina match winner.
+- Bet365 reference: 3.00.
+- Best available market quote at observation: 3.25 Matchbook.
+- Historical evidence: API-Football recent form and head-to-head.
+- Sporting evidence: API-Football team form and fixture context.
+- Market evidence: 17-bookmaker observable consensus with Bet365 verified.
+- Committee: approved with no veto.
+- Proposal state: `PENDING_HUMAN_REVIEW`.
+- Shadow state: `SHADOW_PENDING_HUMAN_REVIEW`.
+- Persisted: true.
+- Immutable record ID: `83334ecd8da6252ae1df4fb1e91f09ca:match_winner:home:2026-07-17t23:44:45-272z`.
+- External effects executed: false.
+- Human approval remains required before any publication or downstream action.
+
+This milestone proves the end-to-end real prematch path through Bet365 verification, evidence joining, committee approval, human-review state and Shadow Ledger persistence. It does not prove profitability or authorize publication.
 
 ## Current pick blocker observability
 
@@ -92,14 +117,15 @@ The production watcher must expose a single nearest blocker and preserve the und
 
 ## Immediate next work
 
-1. Inspect the latest production watcher artifacts and remove only the nearest real pick blocker.
-2. Use the surfaced API-Football intelligence diagnostics to correct the exact fixture/evidence join failure when present.
-3. Reach the first real candidate in `PENDING_HUMAN_REVIEW`, persist it in the Shadow Ledger and request human approval.
-4. Configure production credentials for controlled X and free Telegram publishing; publish only approved, evidence-linked content.
-5. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
-6. Render the Knowledge Library in the protected CEO interface with read, summary, source and lawful audio states.
-7. Continue the football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
-8. Synchronize every confirmed material change into the living Bible.
+1. Keep the first shadow pick in `PENDING_HUMAN_REVIEW`; do not auto-approve it.
+2. Add or verify the protected human-review action and audit trail for accepting or rejecting the candidate.
+3. Track closing odds, CLV and final outcome for the persisted record without altering the original observation.
+4. Continue generating additional real candidates so the pipeline is repeatable rather than a one-off success.
+5. Restore the live lane when API-Football quota allows, preserving mandatory live statistics and Bet365 verification.
+6. Configure production credentials for controlled X and free Telegram publishing; publish only explicitly approved, evidence-linked content.
+7. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
+8. Continue the Knowledge Library, football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
+9. Synchronize every confirmed material change into the living Bible.
 
 ## New chat sentence
 
