@@ -29,6 +29,7 @@ test('preserves concrete blockers when no shadow candidate exists', () => {
   });
   assert.equal(result.state, 'FIRST_PICK_NOT_READY');
   assert.deepEqual(result.blockers, ['BET365_VERIFICATION_REQUIRED']);
+  assert.equal(result.nearestBlocker, 'BET365_VERIFICATION_REQUIRED');
   assert.equal(result.candidate, null);
   assert.equal(result.safety.telegramAutomaticSending, false);
 });
@@ -45,6 +46,37 @@ test('surfaces the Bet365-first provider gate blocker when the pipeline stops ea
   });
   assert.equal(result.state, 'FIRST_PICK_NOT_READY');
   assert.deepEqual(result.blockers, ['BET365_PROVIDER_CAPABILITY_REQUIRED']);
+  assert.equal(result.nearestBlocker, 'BET365_PROVIDER_CAPABILITY_REQUIRED');
   assert.equal(result.candidate, null);
+  assert.equal(result.safety.externalEffectsExecuted, false);
+});
+
+test('surfaces the exact intelligence evidence join failure as the nearest blocker', () => {
+  const result = buildWatcherReviewSummary({
+    diagnostic: {
+      stage: 'CONTEXTUAL_PROPOSAL',
+      intelligenceEvidence: {
+        requested: true,
+        joined: 0,
+        failed: 3,
+        uniqueFixtures: 3,
+        errors: [
+          {
+            eventId: 'event-1',
+            error: 'api_football_fixture_match_not_found',
+            diagnostics: { target: { homeTeam: 'Home', awayTeam: 'Away' }, rowsReceived: 12 }
+          }
+        ]
+      }
+    }
+  });
+  assert.equal(result.state, 'FIRST_PICK_NOT_READY');
+  assert.equal(result.stage, 'CONTEXTUAL_PROPOSAL');
+  assert.equal(result.nearestBlocker, 'INTELLIGENCE_EVIDENCE_JOIN_REQUIRED');
+  assert.deepEqual(result.blockers, ['INTELLIGENCE_EVIDENCE_JOIN_REQUIRED']);
+  assert.equal(result.intelligenceEvidence.joined, 0);
+  assert.equal(result.intelligenceEvidence.failed, 3);
+  assert.equal(result.intelligenceEvidence.nearestError, 'api_football_fixture_match_not_found');
+  assert.equal(result.intelligenceEvidence.errors[0].diagnostics.rowsReceived, 12);
   assert.equal(result.safety.externalEffectsExecuted, false);
 });
