@@ -1,0 +1,87 @@
+const JSON_HEADERS={ 'content-type':'application/json; charset=utf-8','cache-control':'no-store' };
+function text(value){ return String(value??'').trim(); }
+function json(body,status=200){ return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS}); }
+function tokenFrom(request){ const bearer=text(request.headers.get('authorization')); return bearer.toLowerCase().startsWith('bearer ')?text(bearer.slice(7)):text(request.headers.get('x-admin-token')); }
+function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.length!==b.length)return false; let mismatch=0; for(let i=0;i<a.length;i+=1)mismatch|=a.charCodeAt(i)^b.charCodeAt(i); return mismatch===0; }
+function html(value){ return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
+function safety(externalEffectsExecuted=false){ return {humanReviewRequired:true,automaticApproval:false,telegramPrivateOnly:true,x:false,betting:false,payments:false,externalEffectsExecuted}; }
+async function readJson(request){ try{ const body=await request.json(); return body&&typeof body==='object'&&!Array.isArray(body)?body:null; }catch{return null;} }
+async function latestRecord(env){
+  if(!env?.LIVE_KV?.get)return null;
+  const pointerRaw=await env.LIVE_KV.get('betpro:shadow:picks:latest');
+  if(!pointerRaw)return null;
+  let pointer=null; try{pointer=JSON.parse(pointerRaw);}catch{return null;}
+  const key=text(pointer?.key); if(!key)return null;
+  const raw=await env.LIVE_KV.get(key); if(!raw)return null;
+  try{return {key,record:JSON.parse(raw)};}catch{return null;}
+}
+function publicationFrom(record,body={}){
+  const stored=record?.publication&&typeof record.publication==='object'?record.publication:{};
+  return {
+    homeTeam:text(stored.homeTeam||body.homeTeam), awayTeam:text(stored.awayTeam||body.awayTeam),
+    competition:text(stored.competition||body.competition), market:text(record?.market||stored.market||body.market),
+    selection:text(record?.selection||stored.selection||body.selection), odds:number(record?.odds??stored.odds??body.odds),
+    bookmaker:text(stored.bookmaker||body.bookmaker||'Bet365'), sportsThesis:text(stored.sportsThesis||body.sportsThesis),
+    bet365Verified:stored.bet365Verified===true||body.bet365Verified===true,
+    committeeApproved:stored.committeeApproved===true||body.committeeApproved===true
+  };
+}
+function validate(record,pub,body){
+  const blockers=[];
+  if(body?.approved!==true)blockers.push('EXPLICIT_HUMAN_APPROVAL_REQUIRED');
+  if(text(record?.state)!=='SHADOW_PENDING_HUMAN_REVIEW')blockers.push('RECORD_NOT_PENDING_HUMAN_REVIEW');
+  if(record?.humanReviewRequired!==true)blockers.push('HUMAN_REVIEW_REQUIRED');
+  if(!pub.homeTeam||!pub.awayTeam)blockers.push('TEAMS_REQUIRED');
+  if(!pub.market||!pub.selection)blockers.push('MARKET_SELECTION_REQUIRED');
+  if(pub.odds===null||pub.odds<=1)blockers.push('VALID_ODDS_REQUIRED');
+  if(pub.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
+  if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
+  return blockers;
+}
+function buildMessage(record,pub){
+  const thesis=pub.sportsThesis?`\n\n<b>Tesis:</b> ${html(pub.sportsThesis)}`:'';
+  return [
+    '🎯 <b>BETPRO AI — PICK APROBADO</b>',
+    '',`⚽ <b>${html(pub.homeTeam)} vs ${html(pub.awayTeam)}</b>`,
+    pub.competition?`🏆 ${html(pub.competition)}`:null,
+    `📊 Mercado: <b>${html(pub.market)}</b>`,
+    `✅ Selección: <b>${html(pub.selection)}</b>`,
+    `💰 Cuota ${html(pub.bookmaker)}: <b>${html(pub.odds)}</b>`,
+    thesis,
+    '',`🔐 Registro: <code>${html(record.recordId)}</code>`,
+    '👤 Revisado y aprobado manualmente',
+    '⚠️ Juego responsable. No existe beneficio garantizado.'
+  ].filter(v=>v!==null).join('\n');
+}
+async function sendPrivateTelegram(env,message){
+  const token=text(env.TELEGRAM_BOT_TOKEN),chatId=text(env.TELEGRAM_CHAT_ID);
+  if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'};
+  if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'};
+  const response=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
+  let payload=null; try{payload=await response.json();}catch{}
+  if(!response.ok||payload?.ok!==true)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:response.status,detail:text(payload?.description)};
+  return {ok:true,messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??chatId)};
+}
+export async function handlePrivateTelegramPickAdmin(request,env={}){
+  if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized',safety:safety()},401);
+  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return json({ok:false,error:'LIVE_KV_REQUIRED',safety:safety()},424);
+  const url=new URL(request.url);
+  const latest=await latestRecord(env);
+  if(!latest)return json({ok:false,error:'NO_SHADOW_PICK_AVAILABLE',safety:safety()},404);
+  if(request.method==='GET'&&url.pathname==='/api/admin/picks/review/latest')return json({ok:true,record:latest.record,safety:safety()});
+  if(request.method!=='POST'||url.pathname!=='/api/admin/picks/review-and-send')return json({ok:false,error:'method_not_allowed',safety:safety()},405);
+  const body=await readJson(request); if(!body)return json({ok:false,error:'invalid_json',safety:safety()},400);
+  const requestedId=text(body.recordId); if(requestedId&&requestedId!==text(latest.record?.recordId))return json({ok:false,error:'RECORD_ID_MISMATCH',safety:safety()},409);
+  if(latest.record?.telegram?.sent===true)return json({ok:true,idempotent:true,record:latest.record,safety:safety(true)});
+  const pub=publicationFrom(latest.record,body);
+  const blockers=validate(latest.record,pub,body); if(blockers.length)return json({ok:false,error:'PICK_NOT_SENDABLE',blockers,record:latest.record,safety:safety()},409);
+  const telegram=await sendPrivateTelegram(env,buildMessage(latest.record,pub));
+  if(!telegram.ok)return json({ok:false,...telegram,recordId:latest.record.recordId,safety:safety()},424);
+  const approvedAt=new Date().toISOString();
+  const updated={...latest.record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewApproved:true,humanReviewApprovedAt:approvedAt,publication:pub,telegram:{sent:true,sentAt:approvedAt,messageId:telegram.messageId,chatId:telegram.chatId},externalEffectsExecuted:true};
+  await env.LIVE_KV.put(latest.key,JSON.stringify(updated));
+  await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key:latest.key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
+  return json({ok:true,state:updated.state,recordId:updated.recordId,telegram:updated.telegram,safety:safety(true)});
+}
+export default {handlePrivateTelegramPickAdmin};
