@@ -11,7 +11,7 @@ const { fetchBet365LivePayloads } = liveAdapter;
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
-const DEFAULT_STATS_RECOVERY_LIMIT = 5;
+const DEFAULT_STATS_RECOVERY_LIMIT = 3;
 const MAX_STATS_RECOVERY_LIMIT = 10;
 
 function sleep(ms) {
@@ -194,7 +194,9 @@ async function attachLibraryEvidence(events = [], env = {}) {
 
 export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
-  let base = await runLiveRadarScan(env, options);
+  const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
+  const deferStatistics = !explicitPayloads;
+  let base = await runLiveRadarScan(env, { ...options,deferStatistics });
   let apiFootballRetry = { attempted:false,delayMs:0,recovered:false };
   const rateLimitErrors = apiFootballRateLimitErrors(base);
 
@@ -202,7 +204,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     const delayMs = rateLimitRetryDelayMs(base, options);
     apiFootballRetry = { attempted:true,delayMs,recovered:false };
     await sleep(delayMs);
-    const retried = await runLiveRadarScan(env, options);
+    const retried = await runLiveRadarScan(env, { ...options,deferStatistics });
     if (retried?.ok) {
       base = retried;
       apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0
@@ -212,7 +214,6 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
 
   if (!base?.ok) return base;
 
-  const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-bet365-live',diagnostics:null,error:null };
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {

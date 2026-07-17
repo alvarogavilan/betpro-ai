@@ -210,9 +210,10 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
+  const deferStatistics=options.deferStatistics===true;
   const base=apiBase(env);
   const now=Date.now();
-  const scope=scanScope(env);
+  const scope=`${scanScope(env)}:${deferStatistics?'fixtures-only':'full'}`;
   const scanSnapshot=await readScanSnapshot(env,scope);
   if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit);
 
@@ -229,9 +230,9 @@ export async function runLiveRadarScan(env={},options={}){
   for(const fixture of fixtures){
     const fixtureId=fixture?.fixture?.id;
     let statistics=[];
-    let statisticsError=null;
+    let statisticsError=deferStatistics?'LIVE_STATS_DEFERRED':null;
     try{
-      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,base,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
+      if(fixtureId && !deferStatistics) statistics=await cachedApiGet(env,fetchImpl,key,base,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
     }catch(error){
       statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
       providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,quota:error?.providerQuota||null });
@@ -246,7 +247,7 @@ export async function runLiveRadarScan(env={},options={}){
     ok:true,
     degraded,
     partial:degraded,
-    mode:'api-football-live-radar-scan-v8',
+    mode:deferStatistics?'api-football-live-radar-fixtures-first-v1':'api-football-live-radar-scan-v8',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
@@ -261,6 +262,7 @@ export async function runLiveRadarScan(env={},options={}){
       configuredUrlPresent:Boolean(configuredBase),
       configuredUrlIgnored:false,
       configuredUrlNormalized:Boolean(configuredBase && base!==configuredBase.replace(/\/$/,'')),
+      statisticsDeferred:deferStatistics,
       quotaResponses:cache.responses
     },
     marketCoverage:coverageSummary(events),
