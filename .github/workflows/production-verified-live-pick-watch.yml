@@ -1,0 +1,104 @@
+name: Production Verified Live Pick Watch
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/operations/live-radar-verified-*.js'
+      - 'src/intelligence/api-football-live-radar-adapter.js'
+      - 'src/intelligence/live-radar-bet365-verifier.js'
+      - 'src/ingestion/odds-api-io-bet365-live-adapter.js'
+      - '.github/workflows/production-verified-live-pick-watch.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-production-verified-live-pick-watch
+  cancel-in-progress: false
+
+jobs:
+  watch-live:
+    name: Find verified live candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+      - name: Run verified live radar safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output verified-live-radar.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"limit":20}')
+          echo "$status" > verified-live-http-status.txt
+      - name: Build bounded live diagnostic
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return {};}};
+          const body=read('verified-live-radar.json');
+          const events=Array.isArray(body.events)?body.events:[];
+          const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
+          const blockerCounts={};
+          for(const event of events){for(const blocker of event?.radar?.blockers||[]) blockerCounts[blocker]=(blockerCounts[blocker]||0)+1;}
+          const nearestBlocker=body?.bet365Verification?.automaticFeed?.error||body?.marketCoverage?.blocker||Object.keys(blockerCounts)[0]||null;
+          const summary={
+            runId:Number(process.env.GITHUB_RUN_ID),
+            sha:process.env.GITHUB_SHA,
+            ok:body?.ok===true,
+            mode:body?.mode||null,
+            eventsAnalyzed:Number(body?.eventsAnalyzed||events.length||0),
+            actionableEvents:Number(body?.actionableEvents||0),
+            picksReady:Number(body?.picksReady||0),
+            nearestBlocker,
+            marketCoverage:body?.marketCoverage||null,
+            apiFootballRetry:body?.apiFootballRetry||null,
+            matchedStatisticsRecovery:body?.matchedStatisticsRecovery||null,
+            bet365Verification:body?.bet365Verification||null,
+            blockerCounts,
+            candidates:candidates.slice(0,3).map(event=>({fixtureId:event.fixtureId,homeTeam:event.homeTeam||event.fixture?.homeTeam||null,awayTeam:event.awayTeam||event.fixture?.awayTeam||null,minute:event.minute||event.radar?.minute||null,recommendedMarkets:(event.radar?.recommendedMarkets||[]).slice(0,3),bet365Verified:event.radar?.marketCoverage?.completeForPick===true})),
+            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,publish:false,telegram:false,x:false,betting:false,payments:false}
+          };
+          fs.writeFileSync('verified-live-summary.json',JSON.stringify(summary,null,2));
+          NODE
+      - name: Update live production issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(printf 'Updated automatically by the verified live watcher.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat verified-live-summary.json)")
+          gh issue edit 254 --repo "$GITHUB_REPOSITORY" --body "$body"
+      - name: Upload live evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-live-pick-watch-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            verified-live-radar.json
+            verified-live-http-status.txt
+            verified-live-summary.json
