@@ -18,14 +18,17 @@ jobs:
     environment: production
     timeout-minutes: 3
     env:
-      API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+      BETPRO_API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+      API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Validate credential presence
+      - name: Resolve credential alias
         shell: bash
         run: |
           set -euo pipefail
-          [[ -n "${API_FOOTBALL_KEY:-}" ]] || { echo '::error::BETPRO_API_FOOTBALL_KEY missing'; exit 1; }
+          key="${BETPRO_API_FOOTBALL_KEY:-${API_SPORTS_KEY:-}}"
+          [[ -n "$key" ]] || { echo '::error::No API-Football credential alias is configured in GitHub production'; exit 1; }
+          echo "API_FOOTBALL_KEY=$key" >> "$GITHUB_ENV"
       - name: Probe fixtures endpoint safely
         shell: bash
         run: |
