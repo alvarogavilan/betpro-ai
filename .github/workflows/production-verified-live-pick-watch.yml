@@ -1,5 +1,5 @@
 name: Production Verified Live Pick Watch
-# Operational trigger: normalized API-Football origin deployed.
+# Operational trigger: Bet365-first statistics recovery deployed.
 
 on:
   schedule:
@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 12
     environment: production
     env:
-      BETPRO_WORKER_BASE_URL: https://c465b8d6-betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_WORKER_BASE_URL: https://7f3e5ef9-betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
