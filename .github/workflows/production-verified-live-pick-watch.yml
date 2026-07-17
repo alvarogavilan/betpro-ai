@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 12
     environment: production
     env:
-      BETPRO_WORKER_BASE_URL: https://df62e78e-betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_WORKER_BASE_URL: https://685020fa-betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
