@@ -52,6 +52,10 @@ BetPro AI will build its own internal intelligence platform. The near-term objec
 
 The architecture source is `docs/ai/BETPRO_INTELLIGENCE_PLATFORM.md`.
 
+Every employee and internal director must be able to submit improvement ideas or operational requests to the company AI. The AI converts valid requests into dependency-aware plans, executes only authorized tools, records evidence and pauses for approval before sensitive external effects. It may never bypass Bet365, evidence, committee, human review, payments controls or automatic-betting controls.
+
+The Bible is a living, interactive company knowledge system. Answers must be grounded in versioned Bible sections and return citations. Material confirmed changes must update the Bible or this continuation handoff in the same PR whenever practical.
+
 ## GitHub rules
 
 - Inspect main, open PRs, CI, workflows and latest production artifacts before acting.
@@ -73,16 +77,25 @@ The architecture source is `docs/ai/BETPRO_INTELLIGENCE_PLATFORM.md`.
 - PR 230: controlled X publishing restored.
 - PR 231: actionable X publication diagnostics.
 - PR 234: CEO-readable knowledge library foundation.
+- PR 238: evidence-bound Brain Gateway contract.
+- PR 239: canonical football knowledge entity registry.
+- PR 240: controlled X and free Telegram publication after explicit human approval.
+- PR 241: interactive Bible query and internal director request planning.
 - Permanent Knowledge Watch created for daily lawful source discovery.
+
+## Current pick blocker observability
+
+The production watcher must expose a single nearest blocker and preserve the underlying provider evidence. Intelligence evidence failures are summarized with requested, joined, failed and unique-fixture counts plus bounded API-Football error diagnostics. This observability does not weaken any committee or evidence requirement; it exists so the next change targets the exact production failure rather than guessing.
 
 ## Immediate next work
 
 1. Inspect the latest production watcher artifacts and remove only the nearest real pick blocker.
-2. Render the Knowledge Library in the protected CEO interface with read, summary, source and lawful audio states.
-3. Start versioned football entity registries and provenance-aware ingestion.
-4. Implement the first BetPro Brain Gateway contract and evaluation harness without external effects.
-5. Keep marketing, System Doctor, infrastructure and compliance active in non-conflicting branches.
-6. Synchronize every confirmed material change into the living Bible.
+2. Use the surfaced API-Football intelligence diagnostics to correct the exact fixture/evidence join failure when present.
+3. Reach the first real candidate in `PENDING_HUMAN_REVIEW`, persist it in the Shadow Ledger and request human approval.
+4. Configure production credentials for controlled X and free Telegram publishing; publish only approved, evidence-linked content.
+5. Render the Knowledge Library in the protected CEO interface with read, summary, source and lawful audio states.
+6. Continue the football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
+7. Synchronize every confirmed material change into the living Bible.
 
 ## New chat sentence
 
