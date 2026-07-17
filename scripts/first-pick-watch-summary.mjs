@@ -8,7 +8,16 @@ function readJson(path, fallback = null) {
 }
 
 export function buildWatcherReviewSummary({ coverage = {}, diagnostic = {}, shadow = null, request = null, bet365 = null } = {}) {
-  const record = shadow?.record || shadow || request || null;
+  const persistedRecord = shadow?.record || shadow || null;
+  const requestedProposal = request?.proposal || null;
+  const record = requestedProposal
+    ? {
+        ...requestedProposal,
+        recordId: persistedRecord?.recordId ?? requestedProposal.recordId ?? null,
+        state: persistedRecord?.state ?? requestedProposal.state ?? requestedProposal.status ?? null,
+        humanReviewApproved: request?.humanReviewApproved === true
+      }
+    : persistedRecord;
   const gateBlocker = bet365?.ok === false
     ? bet365.blocker || 'BET365_PROVIDER_CAPABILITY_REQUIRED'
     : null;
