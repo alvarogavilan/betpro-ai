@@ -3,7 +3,7 @@ name: Production Verified Live Pick Watch
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: betpro-production-verified-live-pick-watch
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   watch-live:
@@ -87,6 +87,8 @@ jobs:
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
             runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
+            watcherIntervalMinutes:5,
+            matchedFixtureFastRecheck:true,
             ok:body?.ok===true,
             mode:body?.mode||null,
             eventsAnalyzed:Number(body?.eventsAnalyzed||events.length||0),
