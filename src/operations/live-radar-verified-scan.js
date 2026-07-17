@@ -10,6 +10,8 @@ const { fetchBet365LivePayloads } = liveAdapter;
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
+const DEFAULT_STATS_RECOVERY_LIMIT = 5;
+const MAX_STATS_RECOVERY_LIMIT = 10;
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -39,6 +41,11 @@ function matchedStatisticsRetryDelayMs(options = {}) {
     return Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.matchedStatisticsRetryDelayMs)));
   }
   return DEFAULT_RATE_LIMIT_RETRY_DELAY_MS;
+}
+
+function statisticsRecoveryLimit(options = {}) {
+  const configured = Number(options.statisticsRecoveryLimit);
+  return Math.max(1, Math.min(MAX_STATS_RECOVERY_LIMIT, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_STATS_RECOVERY_LIMIT));
 }
 
 function payloadForFixture(payloads = {}, fixtureId) {
@@ -79,10 +86,19 @@ function needsLiveStatisticsRecovery(event = {}) {
 }
 
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
-  const matchedIds = new Set(Object.keys(payloads).map(String));
   const events = Array.isArray(base?.events) ? base.events : [];
-  const targets = events.filter(event => matchedIds.has(String(event?.fixtureId)) && needsLiveStatisticsRecovery(event));
-  const diagnostics = { attempted:targets.length > 0,recoveredFixtureIds:[],rateLimitRetries:[],failed:[] };
+  const limit = statisticsRecoveryLimit(options);
+  const eligible = events.filter(needsLiveStatisticsRecovery);
+  const targets = eligible.slice(0,limit);
+  const diagnostics = {
+    attempted:targets.length > 0,
+    eligibleFixtures:eligible.length,
+    targetLimit:limit,
+    targetedFixtureIds:targets.map(event=>event.fixtureId),
+    recoveredFixtureIds:[],
+    rateLimitRetries:[],
+    failed:[]
+  };
   if (!targets.length) return { events,diagnostics };
 
   const key = apiFootballKey(env);
@@ -156,13 +172,16 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   }
 
   if (!base?.ok) return base;
+
+  const recovered = await recoverMatchedFixtureStatistics(env,base,{},options);
+  const recoveredBase = { ...base,events:recovered.events };
   const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-bet365-live',diagnostics:null,error:null };
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     automaticFeed.attempted=true;
     try {
-      const fetched=await fetchBet365LivePayloads(env,Array.isArray(base.events)?base.events:[],options.fetchImpl || fetch);
+      const fetched=await fetchBet365LivePayloads(env,recovered.events,options.fetchImpl || fetch);
       payloads=fetched.payloads;
       automaticFeed.diagnostics=fetched.diagnostics;
     } catch (error) {
@@ -170,7 +189,6 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     }
   }
 
-  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,options);
   const events = recovered.events.map(event => ({
     ...event,
     radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs)
@@ -178,8 +196,8 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return {
-    ...base,
-    mode:'api-football-live-radar-bet365-verified-v2',
+    ...recoveredBase,
+    mode:'api-football-live-radar-bet365-verified-v3',
     events,
     candidates,
     verifiedCandidates,
@@ -193,4 +211,5 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   };
 }
 
+export { statisticsRecoveryLimit, recoverMatchedFixtureStatistics };
 export default { runVerifiedLiveRadarScan };
