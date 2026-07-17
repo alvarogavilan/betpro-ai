@@ -1,0 +1,76 @@
+name: API-Football Blocker Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/api-football-blocker-probe.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 3
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate credential presence
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${API_FOOTBALL_KEY:-}" ]] || { echo '::error::BETPRO_API_FOOTBALL_KEY missing'; exit 1; }
+      - name: Probe fixtures endpoint safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --output api-football-probe.json --dump-header api-football-probe.headers --write-out '%{http_code}' \
+            'https://v3.football.api-sports.io/fixtures?live=all' \
+            --header "x-apisports-key: $API_FOOTBALL_KEY")
+          echo "$status" > api-football-probe.status
+      - name: Publish bounded diagnostic
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=(path)=>{try{return fs.readFileSync(path,'utf8')}catch{return ''}};
+          const status=Number(read('api-football-probe.status').trim())||null;
+          let payload={};
+          try{payload=JSON.parse(read('api-football-probe.json'))}catch{}
+          const headers=read('api-football-probe.headers');
+          const header=(name)=>headers.split(/\r?\n/).find(line=>line.toLowerCase().startsWith(name.toLowerCase()+':'))?.split(':').slice(1).join(':').trim()||null;
+          const diagnostic={
+            runId:Number(process.env.GITHUB_RUN_ID),
+            sha:process.env.GITHUB_SHA,
+            httpStatus:status,
+            errors:payload?.errors||null,
+            results:Number(payload?.results||0),
+            quota:{
+              requestLimit:header('x-ratelimit-requests-limit'),
+              requestsRemaining:header('x-ratelimit-requests-remaining'),
+              minuteLimit:header('x-ratelimit-limit'),
+              minuteRemaining:header('x-ratelimit-remaining'),
+              retryAfter:header('retry-after')
+            },
+            credentialPresent:Boolean(process.env.API_FOOTBALL_KEY),
+            credentialValueExposed:false
+          };
+          fs.writeFileSync('api-football-diagnostic.json',JSON.stringify(diagnostic,null,2));
+          NODE
+          body=$(printf 'API-Football exact blocker probe.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat api-football-diagnostic.json)")
+          gh issue comment 254 --repo "$GITHUB_REPOSITORY" --body "$body"
+      - name: Upload bounded evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-blocker-probe-${{ github.run_id }}
+          retention-days: 3
+          path: |
+            api-football-diagnostic.json
+            api-football-probe.status
