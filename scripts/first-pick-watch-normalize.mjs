@@ -157,7 +157,7 @@ export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOS
   return {
     ready: true,
     selectedPick: pick,
-    request: { proposal, evidenceHash, now, humanReviewApproved: false }
+    request: { proposal, evidenceHash, observedAt: now, now, humanReviewApproved: false }
   };
 }
 
