@@ -1,4 +1,5 @@
 import { buildBibleIndex, queryBible } from './interactive-bible.js';
+import { CANONICAL_BIBLE_SECTIONS } from './canonical-bible-sections.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -30,15 +31,18 @@ function sameText(left, right) {
 
 async function readSections(env = {}) {
   if (!env.LIVE_KV || typeof env.LIVE_KV.get !== 'function') {
-    return { ok: false, error: 'bible_storage_unavailable', sections: [] };
+    return { ok: true, source: 'canonical-bootstrap', sections: CANONICAL_BIBLE_SECTIONS };
   }
   try {
     const stored = await env.LIVE_KV.get('betpro:bible:sections', { type: 'json' });
-    if (stored === null || stored === undefined) return { ok: true, sections: [] };
+    if (stored === null || stored === undefined) {
+      return { ok: true, source: 'canonical-bootstrap', sections: CANONICAL_BIBLE_SECTIONS };
+    }
     if (!Array.isArray(stored)) return { ok: false, error: 'bible_registry_invalid', sections: [] };
-    return { ok: true, sections: stored };
+    if (stored.length === 0) return { ok: true, source: 'canonical-bootstrap', sections: CANONICAL_BIBLE_SECTIONS };
+    return { ok: true, source: 'live-kv', sections: stored };
   } catch {
-    return { ok: false, error: 'bible_registry_read_failed', sections: [] };
+    return { ok: true, source: 'canonical-bootstrap', warning: 'bible_registry_read_failed', sections: CANONICAL_BIBLE_SECTIONS };
   }
 }
 
@@ -65,6 +69,8 @@ export async function handleInteractiveBibleAdmin(request, env = {}) {
     bible: 'betpro-interactive-bible-v1',
     readOnly: true,
     registryKey: 'betpro:bible:sections',
+    registrySource: loaded.source,
+    warning: loaded.warning || null,
     sectionCount: index.sectionCount,
     externalEffectsExecuted: false
   }, result.ok ? 200 : 400);
