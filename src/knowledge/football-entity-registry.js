@@ -81,6 +81,58 @@ export function createRegistrySnapshot(entities = [], generatedAt = new Date().t
   });
 }
 
+function timestamp(value) {
+  const parsed = Date.parse(value || '');
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function preferredEntity(existing, incoming) {
+  const existingVerified = canUseForPickEvidence(existing);
+  const incomingVerified = canUseForPickEvidence(incoming);
+  if (existingVerified !== incomingVerified) return incomingVerified ? incoming : existing;
+  return timestamp(incoming?.provenance?.retrievedAt) >= timestamp(existing?.provenance?.retrievedAt)
+    ? incoming
+    : existing;
+}
+
+export function mergeRegistrySnapshots(current = {}, incoming = {}, generatedAt = new Date().toISOString()) {
+  const existingEntities = Array.isArray(current?.entities) ? current.entities : [];
+  const incomingEntities = Array.isArray(incoming?.entities) ? incoming.entities : [];
+  const byId = new Map(existingEntities.map((entity) => [entity.id, entity]));
+  let inserted = 0;
+  let updated = 0;
+  let retained = 0;
+
+  for (const entity of incomingEntities) {
+    if (!entity?.id) throw new TypeError('every incoming entity must have an id');
+    const existing = byId.get(entity.id);
+    if (!existing) {
+      byId.set(entity.id, entity);
+      inserted += 1;
+      continue;
+    }
+    const preferred = preferredEntity(existing, entity);
+    byId.set(entity.id, preferred);
+    if (preferred === entity) updated += 1;
+    else retained += 1;
+  }
+
+  const snapshot = createRegistrySnapshot([...byId.values()], generatedAt);
+  return Object.freeze({
+    snapshot,
+    metrics: Object.freeze({
+      previousEntityCount: existingEntities.length,
+      incomingEntityCount: incomingEntities.length,
+      entityCount: snapshot.entityCount,
+      inserted,
+      updated,
+      retained,
+      cumulative: true,
+      destructiveDeletes: 0
+    })
+  });
+}
+
 export function canUseForPickEvidence(entity) {
   return Boolean(
     entity &&
