@@ -60,9 +60,17 @@ jobs:
           const body=read('verified-live-radar.json');
           const events=Array.isArray(body.events)?body.events:[];
           const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
+          const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
           const blockerCounts={};
           for(const event of events){for(const blocker of event?.radar?.blockers||[]) blockerCounts[blocker]=(blockerCounts[blocker]||0)+1;}
-          const nearestBlocker=body?.bet365Verification?.automaticFeed?.error||body?.marketCoverage?.blocker||Object.keys(blockerCounts)[0]||null;
+          const providerBlocker=providerErrors.find(item=>item?.scope==='fixtures')?.error
+            || providerErrors.find(item=>item?.error)?.error
+            || null;
+          const nearestBlocker=providerBlocker
+            || body?.bet365Verification?.automaticFeed?.error
+            || Object.keys(blockerCounts)[0]
+            || body?.marketCoverage?.blocker
+            || null;
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
@@ -72,6 +80,10 @@ jobs:
             actionableEvents:Number(body?.actionableEvents||0),
             picksReady:Number(body?.picksReady||0),
             nearestBlocker,
+            providerErrors:providerErrors.slice(0,10),
+            providerDiagnostics:body?.providerDiagnostics||null,
+            cache:body?.cache||null,
+            scanCache:body?.scanCache||null,
             marketCoverage:body?.marketCoverage||null,
             apiFootballRetry:body?.apiFootballRetry||null,
             matchedStatisticsRecovery:body?.matchedStatisticsRecovery||null,
