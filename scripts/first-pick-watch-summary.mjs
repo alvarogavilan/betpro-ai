@@ -7,9 +7,21 @@ function readJson(path, fallback = null) {
   try { return JSON.parse(fs.readFileSync(path, 'utf8')); } catch { return fallback; }
 }
 
-export function buildWatcherReviewSummary({ coverage = {}, diagnostic = {}, shadow = null, request = null } = {}) {
+export function buildWatcherReviewSummary({ coverage = {}, diagnostic = {}, shadow = null, request = null, bet365 = null } = {}) {
   const record = shadow?.record || shadow || request || null;
-  return buildFirstPickReviewSummary({ coverage, diagnostic, record });
+  const gateBlocker = bet365?.ok === false
+    ? bet365.blocker || 'BET365_PROVIDER_CAPABILITY_REQUIRED'
+    : null;
+  const effectiveDiagnostic = gateBlocker
+    ? {
+        ...diagnostic,
+        ready: false,
+        stage: 'BET365_PROVIDER_GATE',
+        blockers: Array.from(new Set([gateBlocker, ...(Array.isArray(diagnostic?.blockers) ? diagnostic.blockers : [])])),
+        bet365ProviderVerification: bet365
+      }
+    : diagnostic;
+  return buildFirstPickReviewSummary({ coverage, diagnostic: effectiveDiagnostic, record });
 }
 
 function runCli() {
@@ -17,7 +29,8 @@ function runCli() {
     coverage: readJson('market-scan-coverage.json', {}),
     diagnostic: readJson('first-pick-diagnostic.json', {}),
     shadow: readJson('shadow-ledger.json', null),
-    request: readJson('shadow-ledger-request.json', null)
+    request: readJson('shadow-ledger-request.json', null),
+    bet365: readJson('bet365-provider-verification.json', null)
   });
   fs.writeFileSync('first-pick-review-summary.json', JSON.stringify(summary, null, 2));
 }
