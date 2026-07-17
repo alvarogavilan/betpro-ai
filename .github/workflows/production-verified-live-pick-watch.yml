@@ -65,8 +65,21 @@ jobs:
           const providerBlocker=providerErrors.find(item=>item?.scope==='fixtures')?.error
             || providerErrors.find(item=>item?.error)?.error
             || null;
+          const feedMatches=Array.isArray(body?.bet365Verification?.automaticFeed?.diagnostics?.matches)
+            ? body.bet365Verification.automaticFeed.diagnostics.matches
+            : [];
+          const matchedFixtureIds=new Set(feedMatches.filter(item=>item?.matched===true).map(item=>String(item.fixtureId)));
+          const matchedEvents=events.filter(event=>matchedFixtureIds.has(String(event?.fixtureId)));
+          const matchedBlocker=matchedEvents.flatMap(event=>event?.radar?.blockers||[])[0] || null;
+          const matchedAdvisory=matchedEvents.flatMap(event=>event?.radar?.advisories||[])[0] || null;
+          const matchedLibraryBlocker=matchedEvents.flatMap(event=>event?.libraryEvidence?.blockers||[])[0] || null;
+          const bet365MatchBlocker=events.length>0 && matchedFixtureIds.size===0 ? 'BET365_LIVE_EVENT_NOT_FOUND' : null;
           const nearestBlocker=providerBlocker
             || body?.bet365Verification?.automaticFeed?.error
+            || matchedBlocker
+            || matchedAdvisory
+            || matchedLibraryBlocker
+            || bet365MatchBlocker
             || Object.keys(blockerCounts)[0]
             || body?.marketCoverage?.blocker
             || null;
@@ -80,6 +93,19 @@ jobs:
             actionableEvents:Number(body?.actionableEvents||0),
             picksReady:Number(body?.picksReady||0),
             nearestBlocker,
+            matchedFixtureIds:[...matchedFixtureIds],
+            matchedEventDiagnostics:matchedEvents.slice(0,5).map(event=>({
+              fixtureId:event?.fixtureId||null,
+              homeTeam:event?.homeTeam||null,
+              awayTeam:event?.awayTeam||null,
+              minute:event?.minute??null,
+              blockers:event?.radar?.blockers||[],
+              advisories:event?.radar?.advisories||[],
+              momentumScore:event?.radar?.momentumScore??null,
+              signalCount:event?.radar?.signalCount??0,
+              suggestedThesis:event?.radar?.suggestedThesis||null,
+              libraryBlockers:event?.libraryEvidence?.blockers||[]
+            })),
             providerErrors:providerErrors.slice(0,10),
             providerDiagnostics:body?.providerDiagnostics||null,
             cache:body?.cache||null,
