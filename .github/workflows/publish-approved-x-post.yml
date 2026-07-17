@@ -1,0 +1,96 @@
+name: Publish Approved X Post
+
+on:
+  workflow_dispatch:
+    inputs:
+      content:
+        description: Approved X post content (max 280 characters)
+        required: true
+        type: string
+      approval_reference:
+        description: Immutable human approval reference
+        required: true
+        type: string
+      approved_by:
+        description: Human approver identity
+        required: true
+        type: string
+      evidence_reference:
+        description: Source pack, pick or evidence hash reference
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-approved-x-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish one human-approved X post
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 5
+    env:
+      BETPRO_X_CONSUMER_KEY: ${{ secrets.BETPRO_X_CONSUMER_KEY }}
+      BETPRO_X_CONSUMER_SECRET: ${{ secrets.BETPRO_X_CONSUMER_SECRET }}
+      BETPRO_X_ACCESS_TOKEN: ${{ secrets.BETPRO_X_ACCESS_TOKEN }}
+      BETPRO_X_ACCESS_TOKEN_SECRET: ${{ secrets.BETPRO_X_ACCESS_TOKEN_SECRET }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate X OAuth 1.0a secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_X_CONSUMER_KEY:-}" ]] || { echo "::error::BETPRO_X_CONSUMER_KEY is not configured"; exit 10; }
+          [[ -n "${BETPRO_X_CONSUMER_SECRET:-}" ]] || { echo "::error::BETPRO_X_CONSUMER_SECRET is not configured"; exit 11; }
+          [[ -n "${BETPRO_X_ACCESS_TOKEN:-}" ]] || { echo "::error::BETPRO_X_ACCESS_TOKEN is not configured"; exit 12; }
+          [[ -n "${BETPRO_X_ACCESS_TOKEN_SECRET:-}" ]] || { echo "::error::BETPRO_X_ACCESS_TOKEN_SECRET is not configured"; exit 13; }
+
+      - name: Build immutable approved publication request
+        shell: bash
+        env:
+          X_CONTENT: ${{ inputs.content }}
+          X_APPROVAL_REFERENCE: ${{ inputs.approval_reference }}
+          X_APPROVED_BY: ${{ inputs.approved_by }}
+          X_EVIDENCE_REFERENCE: ${{ inputs.evidence_reference }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const request = {
+            channel: 'X',
+            state: 'PENDING_HUMAN_REVIEW',
+            content: process.env.X_CONTENT,
+            humanReviewApproved: true,
+            approvedBy: process.env.X_APPROVED_BY,
+            approvalReference: process.env.X_APPROVAL_REFERENCE,
+            evidenceReference: process.env.X_EVIDENCE_REFERENCE,
+            externalEffectsExecuted: false
+          };
+          fs.writeFileSync('x-approved-publication.json', JSON.stringify(request, null, 2));
+          NODE
+
+      - name: Publish approved post to X
+        shell: bash
+        run: node scripts/publish-approved-x-post.mjs x-approved-publication.json
+
+      - name: Upload publication audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-publication-audit-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            x-approved-publication.json
+            x-publication-result.json
