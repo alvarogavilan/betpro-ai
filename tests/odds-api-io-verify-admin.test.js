@@ -44,6 +44,7 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
     assert.equal(body.access.footballPrematchEvents,8);
     assert.equal(body.access.eventsExamined,1);
     assert.equal(body.access.probeLimit,3);
+    assert.equal(body.access.rateLimitRetries,0);
     assert.equal(oddsRequests,1);
     assert.equal(body.safety.externalEffectsExecuted,false);
     assert.doesNotMatch(JSON.stringify(body),/private-key|secret/);
@@ -67,6 +68,28 @@ test('stops after three capability probes when Bet365 is absent',async()=>{
     assert.equal(body.error,'BET365_NOT_RETURNED_IN_BOUNDED_PROBE');
     assert.equal(body.access.eventsExamined,3);
     assert.equal(oddsRequests,3);
+    assert.equal(body.safety.externalEffectsExecuted,false);
+  }finally{ globalThis.fetch=originalFetch; }
+});
+
+test('retries transient 429 responses and then verifies Bet365',async()=>{
+  const originalFetch=globalThis.fetch;
+  const now=Date.now();
+  let calls=0;
+  globalThis.fetch=async url=>{
+    calls++;
+    if(calls===1) return new Response(JSON.stringify({ error:'rate limited' }),{status:429});
+    const parsed=new URL(url);
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify([{ id:'e1',date:new Date(now+60*60*1000).toISOString(),home:'Home',away:'Away',league:{name:'Test League'} }]),{status:200});
+    return new Response(JSON.stringify({ bookmakers:{ Bet365:[{ name:'ML',updatedAt:new Date(now-60*1000).toISOString(),odds:[{home:2,draw:3.2,away:3.6}] }] } }),{status:200});
+  };
+  try{
+    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0' },{});
+    const body=await response.json();
+    assert.equal(response.status,200);
+    assert.equal(body.access.bet365Returned,true);
+    assert.equal(body.access.rateLimitRetries,1);
+    assert.equal(calls,3);
     assert.equal(body.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
 });
