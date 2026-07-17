@@ -1,5 +1,6 @@
 name: API-Football Blocker Probe
 
+# Production-safe one-request diagnostic. Never prints the credential.
 on:
   workflow_dispatch:
   push:
