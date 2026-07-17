@@ -56,6 +56,8 @@ Every employee and internal director must be able to submit improvement ideas or
 
 The Bible is a living, interactive company knowledge system. Answers must be grounded in versioned Bible sections and return citations. Material confirmed changes must update the Bible or this continuation handoff in the same PR whenever practical.
 
+The protected CEO interface is `/live/bible-console`. It queries `/api/admin/bible/query` with `BETPRO_ADMIN_TOKEN`, reads only `betpro:bible:sections`, returns citations and performs no external effects. The console is read-only; Bible mutations remain governed and traceable.
+
 ## GitHub rules
 
 - Inspect main, open PRs, CI, workflows and latest production artifacts before acting.
@@ -81,6 +83,7 @@ The Bible is a living, interactive company knowledge system. Answers must be gro
 - PR 239: canonical football knowledge entity registry.
 - PR 240: controlled X and free Telegram publication after explicit human approval.
 - PR 241: interactive Bible query and internal director request planning.
+- PR 242: exact intelligence evidence blocker surfaced in the production watcher summary.
 - Permanent Knowledge Watch created for daily lawful source discovery.
 
 ## Current pick blocker observability
@@ -93,9 +96,10 @@ The production watcher must expose a single nearest blocker and preserve the und
 2. Use the surfaced API-Football intelligence diagnostics to correct the exact fixture/evidence join failure when present.
 3. Reach the first real candidate in `PENDING_HUMAN_REVIEW`, persist it in the Shadow Ledger and request human approval.
 4. Configure production credentials for controlled X and free Telegram publishing; publish only approved, evidence-linked content.
-5. Render the Knowledge Library in the protected CEO interface with read, summary, source and lawful audio states.
-6. Continue the football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
-7. Synchronize every confirmed material change into the living Bible.
+5. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
+6. Render the Knowledge Library in the protected CEO interface with read, summary, source and lawful audio states.
+7. Continue the football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
+8. Synchronize every confirmed material change into the living Bible.
 
 ## New chat sentence
 
