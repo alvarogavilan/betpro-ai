@@ -112,8 +112,8 @@ jobs:
           if(r?.safety?.externalEffectsExecuted===true||r?.safety?.humanReviewRequired===false) process.exit(51);
           fs.writeFileSync('first-pick-ready.json',JSON.stringify({
             ready:true,
-            state:r.state??r.status??'SHADOW_PENDING_HUMAN_REVIEW',
-            recordId:r.id??r.record?.id??null,
+            state:r.state??r.status??r.record?.state??'SHADOW_PENDING_HUMAN_REVIEW',
+            recordId:r.id??r.recordId??r.record?.id??r.record?.recordId??null,
             humanReviewRequired:true,
             externalEffectsExecuted:false
           },null,2));
