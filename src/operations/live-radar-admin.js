@@ -26,7 +26,7 @@ function apiBase(env={}){
   try{
     const url=new URL(configured);
     if(url.protocol!=='https:') return DEFAULT_API_BASE;
-    return url.toString().replace(/\/$/,'');
+    return url.origin;
   }catch(_){
     return DEFAULT_API_BASE;
   }
@@ -260,6 +260,7 @@ export async function runLiveRadarScan(env={},options={}){
       credentialFingerprint:credentialFingerprint(key),
       configuredUrlPresent:Boolean(configuredBase),
       configuredUrlIgnored:false,
+      configuredUrlNormalized:Boolean(configuredBase && base!==configuredBase.replace(/\/$/,'')),
       quotaResponses:cache.responses
     },
     marketCoverage:coverageSummary(events),
