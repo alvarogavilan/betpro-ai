@@ -1,6 +1,7 @@
 import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
+const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
@@ -31,7 +32,12 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
     return json({ ok:false,error:'invalid_bet365_payloads',safety:fixedSafety },400);
   }
   try{
-    const options={ limit:body?.limit,nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined };
+    const options={
+      limit:body?.limit,
+      nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined,
+      rateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
+      matchedStatisticsRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS
+    };
     if(hasPayloads) options.bet365Payloads=bet365Payloads;
     const result=await runVerifiedLiveRadarScan(env,options);
     return json(result,result?.ok?200:424);
