@@ -5,6 +5,8 @@ const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-
 const MAX_CAPABILITY_PROBE_EVENTS = 3;
 const MAX_RATE_LIMIT_RETRIES = 2;
 const DEFAULT_RATE_LIMIT_DELAY_MS = 30_000;
+const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
+const RATE_LIMIT_COOLDOWN_KEY = 'provider:odds-api-io:verify-cooldown:v1';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status, headers:JSON_HEADERS }); }
@@ -13,6 +15,35 @@ function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.le
 function sleep(ms){ return new Promise(resolve=>setTimeout(resolve,ms)); }
 function rateLimited(error){ return /429|rate/i.test(String(error?.message||error)); }
 function retryDelay(env={},attempt=0){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS); const base=Number.isFinite(configured)&&configured>=0?configured:DEFAULT_RATE_LIMIT_DELAY_MS; return Math.min(65_000,base*Math.max(1,attempt+1)); }
+function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(6*60*60*1000,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
+function store(env={}){ return env.LIVE_KV || env.BETPRO_MEMORY || null; }
+
+async function readCooldown(env={},nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.get) return null;
+  try{
+    const raw=await kv.get(RATE_LIMIT_COOLDOWN_KEY);
+    const parsed=raw?JSON.parse(raw):null;
+    const untilMs=Date.parse(parsed?.until||'');
+    if(!Number.isFinite(untilMs)||untilMs<=nowMs) return null;
+    return { until:new Date(untilMs).toISOString(),remainingMs:untilMs-nowMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+  }catch(_){ return null; }
+}
+
+async function writeCooldown(env={},nowMs=Date.now()){
+  const kv=store(env);
+  const durationMs=cooldownDuration(env);
+  const until=new Date(nowMs+durationMs).toISOString();
+  if(kv?.put){
+    try{ await kv.put(RATE_LIMIT_COOLDOWN_KEY,JSON.stringify({ until,reason:'ODDS_API_IO_RATE_LIMITED' }),{ expirationTtl:Math.max(60,Math.ceil(durationMs/1000)) }); }catch(_){}
+  }
+  return { until,remainingMs:durationMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+}
+
+async function clearCooldown(env={}){
+  const kv=store(env);
+  if(kv?.delete){ try{ await kv.delete(RATE_LIMIT_COOLDOWN_KEY); }catch(_){} }
+}
 
 async function boundedCapabilityProbe(env={}){
   const events=await fetchBet365PrematchEvents(env);
@@ -47,10 +78,13 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
   if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN)) return json({ ok:false,error:'unauthorized',safety },401);
   const status=providerStatus(env);
   if(!status.configured) return json({ ok:false,error:'provider_not_configured',provider:status,safety },424);
+  const activeCooldown=await readCooldown(env);
+  if(activeCooldown) return json({ ok:false,error:'ODDS_API_IO_RATE_LIMIT_COOLDOWN',detail:'Provider verification paused after repeated HTTP 429 responses.',cooldown:activeCooldown,provider:status,safety },429);
   try{
     const probe=await probeWithRateLimitRetry(env);
     const timestamps=probe.quotes.map(q=>Date.parse(q.timestamp)).filter(Number.isFinite);
     const bet365Returned=probe.quotes.some(q=>q.bookmaker==='Bet365');
+    if(bet365Returned) await clearCooldown(env);
     return json({
       ok:bet365Returned,
       provider:status,
@@ -63,8 +97,9 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
     const message=String(error?.message||error);
     const auth=/401|403|auth/i.test(message);
     const rate=rateLimited(error);
-    return json({ ok:false,error:auth?'ODDS_API_IO_AUTH_OR_PLAN_DENIED':rate?'ODDS_API_IO_RATE_LIMITED':'ODDS_API_IO_VERIFY_FAILED',detail:message.replace(/[a-f0-9]{24,}/ig,'[REDACTED]'),provider:status,safety },auth?403:rate?429:424);
+    const cooldown=rate?await writeCooldown(env):null;
+    return json({ ok:false,error:auth?'ODDS_API_IO_AUTH_OR_PLAN_DENIED':rate?'ODDS_API_IO_RATE_LIMITED':'ODDS_API_IO_VERIFY_FAILED',detail:message.replace(/[a-f0-9]{24,}/ig,'[REDACTED]'),cooldown,provider:status,safety },auth?403:rate?429:424);
   }
 }
 
-export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay };
+export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown };
