@@ -1,0 +1,11 @@
+{
+  "status": "NOT_YET_CONNECTED_TO_PRODUCTION_PICK_EXECUTION",
+  "registryAvailable": true,
+  "knowledgeScoringAvailable": true,
+  "ingestionPlannerAvailable": true,
+  "productionRetrievalActive": false,
+  "requiredEntities": ["COMPETITION", "SEASON", "TEAM", "PLAYER", "COACH", "REFEREE", "STADIUM", "MATCH", "TACTICAL_CONCEPT"],
+  "failClosed": true,
+  "bet365Required": true,
+  "humanReviewRequired": true
+}
