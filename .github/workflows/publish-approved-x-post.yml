@@ -34,8 +34,10 @@ jobs:
     environment: production
     timeout-minutes: 5
     env:
-      BETPRO_X_PUBLISHING_ENABLED: ${{ secrets.BETPRO_X_PUBLISHING_ENABLED }}
-      BETPRO_X_USER_ACCESS_TOKEN: ${{ secrets.BETPRO_X_USER_ACCESS_TOKEN }}
+      BETPRO_X_CONSUMER_KEY: ${{ secrets.BETPRO_X_CONSUMER_KEY }}
+      BETPRO_X_CONSUMER_SECRET: ${{ secrets.BETPRO_X_CONSUMER_SECRET }}
+      BETPRO_X_ACCESS_TOKEN: ${{ secrets.BETPRO_X_ACCESS_TOKEN }}
+      BETPRO_X_ACCESS_TOKEN_SECRET: ${{ secrets.BETPRO_X_ACCESS_TOKEN_SECRET }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,12 +47,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate X activation secrets
+      - name: Validate X OAuth 1.0a secrets
         shell: bash
         run: |
           set -euo pipefail
-          [[ "${BETPRO_X_PUBLISHING_ENABLED:-}" == "true" ]] || { echo "::error::BETPRO_X_PUBLISHING_ENABLED must be true"; exit 10; }
-          [[ -n "${BETPRO_X_USER_ACCESS_TOKEN:-}" ]] || { echo "::error::BETPRO_X_USER_ACCESS_TOKEN is not configured"; exit 11; }
+          [[ -n "${BETPRO_X_CONSUMER_KEY:-}" ]] || { echo "::error::BETPRO_X_CONSUMER_KEY is not configured"; exit 10; }
+          [[ -n "${BETPRO_X_CONSUMER_SECRET:-}" ]] || { echo "::error::BETPRO_X_CONSUMER_SECRET is not configured"; exit 11; }
+          [[ -n "${BETPRO_X_ACCESS_TOKEN:-}" ]] || { echo "::error::BETPRO_X_ACCESS_TOKEN is not configured"; exit 12; }
+          [[ -n "${BETPRO_X_ACCESS_TOKEN_SECRET:-}" ]] || { echo "::error::BETPRO_X_ACCESS_TOKEN_SECRET is not configured"; exit 13; }
 
       - name: Build immutable approved publication request
         shell: bash
