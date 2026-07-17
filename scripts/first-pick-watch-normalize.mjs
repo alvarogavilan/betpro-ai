@@ -81,7 +81,8 @@ export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOS
         stage: !pick ? 'CONTEXTUAL_PROPOSAL' : 'READINESS',
         blockers: blockers.length ? blockers : ['NO_BEST_PICK'],
         intelligenceEvidence: readiness?.normalization?.consensus?.intelligenceEvidence ?? readiness?.metrics?.consensus?.intelligenceEvidence ?? null,
-        bet365Reference: readiness?.normalization?.consensus?.bet365Reference ?? readiness?.metrics?.consensus?.bet365Reference ?? null
+        bet365Reference: readiness?.normalization?.consensus?.bet365Reference ?? readiness?.metrics?.consensus?.bet365Reference ?? null,
+        blockedCandidates: array(readiness.blockedCandidates).slice(0, 5)
       }
     };
   }
@@ -127,7 +128,7 @@ export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOS
   if (committee?.approved !== true) missing.push('COMMITTEE_APPROVAL_REQUIRED');
 
   if (missing.length) {
-    return { ready: false, diagnostic: { ready: false, stage: 'CANONICAL_PICK_NORMALIZATION', blockers: missing, pick } };
+    return { ready: false, diagnostic: { ready: false, stage: 'CANONICAL_PICK_NORMALIZATION', blockers: missing, pick, blockedCandidates: array(readiness.blockedCandidates).slice(0, 5) } };
   }
 
   const proposal = {
