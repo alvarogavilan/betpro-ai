@@ -4,7 +4,7 @@ import catalog from '../intelligence/live-market-catalog.js';
 const { buildApiFootballLiveRadar } = adapter;
 const { catalogueSummary } = catalog;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
-const API_BASE = 'https://v3.football.api-sports.io';
+const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 20;
 const CACHE_TTL_MS = 45_000;
@@ -20,6 +20,17 @@ function json(body,status=200){ return new Response(JSON.stringify(body),{ statu
 function tokenFrom(request){ const bearer=text(request.headers.get('authorization')); return bearer.toLowerCase().startsWith('bearer ') ? text(bearer.slice(7)) : text(request.headers.get('x-admin-token')); }
 function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.length!==b.length) return false; let mismatch=0; for(let i=0;i<a.length;i++) mismatch|=a.charCodeAt(i)^b.charCodeAt(i); return mismatch===0; }
 function apiKey(env={}){ return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY); }
+function apiBase(env={}){
+  const configured=text(env.BETPRO_API_FOOTBALL_URL);
+  if(!configured) return DEFAULT_API_BASE;
+  try{
+    const url=new URL(configured);
+    if(url.protocol!=='https:') return DEFAULT_API_BASE;
+    return url.toString().replace(/\/$/,'');
+  }catch(_){
+    return DEFAULT_API_BASE;
+  }
+}
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
 function errorDetail(error){ return String(error?.message||error); }
@@ -32,7 +43,7 @@ function credentialFingerprint(value){
   }
   return `fnv1a-${(hash>>>0).toString(16).padStart(8,'0')}`;
 }
-function scanScope(env={}){ return credentialFingerprint(apiKey(env)); }
+function scanScope(env={}){ return credentialFingerprint(`${apiBase(env)}:${apiKey(env)}`); }
 function cacheKey(path,scope){ return `betpro:live-api:${scope}:${path.replace(/[^a-z0-9]+/gi,'_').slice(0,160)}`; }
 function scanSnapshotKey(scope){ return `${SCAN_SNAPSHOT_KEY}:${scope}`; }
 function responseQuota(response,path){
@@ -116,8 +127,8 @@ function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[] }={}){
   };
 }
 
-async function apiGet(fetchImpl,key,path,diagnostics){
-  const response=await fetchImpl(`${API_BASE}${path}`,{ headers:{ 'x-apisports-key':key } });
+async function apiGet(fetchImpl,key,base,path,diagnostics){
+  const response=await fetchImpl(`${base}${path}`,{ headers:{ 'x-apisports-key':key } });
   const quota=responseQuota(response,path);
   diagnostics.responses.push(quota);
   if(!response.ok){
@@ -134,7 +145,7 @@ async function apiGet(fetchImpl,key,path,diagnostics){
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 
-async function cachedApiGet(env,fetchImpl,key,path,diagnostics,scope=credentialFingerprint(key)){
+async function cachedApiGet(env,fetchImpl,key,base,path,diagnostics,scope=credentialFingerprint(`${base}:${key}`)){
   const now=Date.now();
   const cached=await readCache(env,path,scope);
   if(cached && now-cached.savedAt<=CACHE_TTL_MS){
@@ -144,7 +155,7 @@ async function cachedApiGet(env,fetchImpl,key,path,diagnostics,scope=credentialF
   diagnostics.misses+=1;
   diagnostics.upstreamAttempts+=1;
   try{
-    const data=await apiGet(fetchImpl,key,path,diagnostics);
+    const data=await apiGet(fetchImpl,key,base,path,diagnostics);
     diagnostics.upstreamRequests+=1;
     await writeCache(env,path,data,now,scope);
     return data;
@@ -199,6 +210,7 @@ export async function runLiveRadarScan(env={},options={}){
   if(!key) return { ok:false,error:'api_football_not_configured',events:[],safety:safety() };
   const fetchImpl=options.fetchImpl || fetch;
   const limit=safeLimit(options.limit);
+  const base=apiBase(env);
   const now=Date.now();
   const scope=scanScope(env);
   const scanSnapshot=await readScanSnapshot(env,scope);
@@ -208,7 +220,7 @@ export async function runLiveRadarScan(env={},options={}){
   const providerErrors=[];
   let fixtures=[];
   try{
-    fixtures=(await cachedApiGet(env,fetchImpl,key,'/fixtures?live=all',cache,scope)).slice(0,limit);
+    fixtures=(await cachedApiGet(env,fetchImpl,key,base,'/fixtures?live=all',cache,scope)).slice(0,limit);
   }catch(error){
     providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),quota:error?.providerQuota||null });
     if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_STALE_TTL_MS) return reuseSnapshot(scanSnapshot,limit,{ stale:true,providerErrors });
@@ -219,7 +231,7 @@ export async function runLiveRadarScan(env={},options={}){
     let statistics=[];
     let statisticsError=null;
     try{
-      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
+      if(fixtureId) statistics=await cachedApiGet(env,fetchImpl,key,base,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
     }catch(error){
       statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
       providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,quota:error?.providerQuota||null });
@@ -229,11 +241,12 @@ export async function runLiveRadarScan(env={},options={}){
   }
   const actionable=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
   const degraded=providerErrors.length>0;
+  const configuredBase=text(env.BETPRO_API_FOOTBALL_URL);
   const result={
     ok:true,
     degraded,
     partial:degraded,
-    mode:'api-football-live-radar-scan-v7',
+    mode:'api-football-live-radar-scan-v8',
     liveFixturesReceived:fixtures.length,
     eventsAnalyzed:events.length,
     actionableEvents:actionable.length,
@@ -241,11 +254,12 @@ export async function runLiveRadarScan(env={},options={}){
     candidates:actionable,
     providerErrors,
     providerDiagnostics:{
-      apiBase:API_BASE,
+      apiBase:base,
+      apiBaseSource:configuredBase && base!==DEFAULT_API_BASE ? 'BETPRO_API_FOOTBALL_URL' : 'DEFAULT_API_BASE',
       credentialSource:text(env.BETPRO_API_FOOTBALL_KEY)?'BETPRO_API_FOOTBALL_KEY':'API_SPORTS_KEY',
       credentialFingerprint:credentialFingerprint(key),
-      configuredUrlPresent:Boolean(text(env.BETPRO_API_FOOTBALL_URL)),
-      configuredUrlIgnored:true,
+      configuredUrlPresent:Boolean(configuredBase),
+      configuredUrlIgnored:false,
       quotaResponses:cache.responses
     },
     marketCoverage:coverageSummary(events),
