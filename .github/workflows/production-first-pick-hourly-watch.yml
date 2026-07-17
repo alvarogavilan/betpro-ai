@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: betpro-production-first-pick-hourly-watch
@@ -122,6 +123,63 @@ jobs:
         if: always()
         shell: bash
         run: node scripts/first-pick-watch-summary.mjs
+
+      - name: Publish latest internal diagnostic issue
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (path) => {
+              try { return JSON.parse(fs.readFileSync(path, 'utf8')); }
+              catch { return null; }
+            };
+            const summary = read('first-pick-review-summary.json');
+            const diagnostic = read('first-pick-diagnostic.json');
+            const ready = read('first-pick-ready.json');
+            const payload = {
+              runId: context.runId,
+              runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT || 1),
+              sha: context.sha,
+              event: context.eventName,
+              summary,
+              diagnostic,
+              ready,
+              safety: {
+                dryRun: true,
+                humanReviewRequired: true,
+                externalEffectsExecuted: false
+              }
+            };
+            const title = '[internal] Latest Production First Pick Watch';
+            const body = [
+              'Updated automatically by the protected production watcher.',
+              '',
+              `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              '',
+              '```json',
+              JSON.stringify(payload, null, 2).slice(0, 60000),
+              '```'
+            ].join('\n');
+            const q = `repo:${context.repo.owner}/${context.repo.repo} is:issue in:title "${title}"`;
+            const found = await github.rest.search.issuesAndPullRequests({ q, per_page: 5 });
+            const issue = found.data.items.find(item => item.title === title);
+            if (issue) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body,
+                state: 'open'
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+            }
 
       - name: Upload evidence, coverage and blockers
         if: always()
