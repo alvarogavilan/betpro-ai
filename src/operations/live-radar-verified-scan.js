@@ -89,7 +89,8 @@ function needsLiveStatisticsRecovery(event = {}) {
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
   const events = Array.isArray(base?.events) ? base.events : [];
   const limit = statisticsRecoveryLimit(options);
-  const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0);
+  const restrictToBet365Matches = Object.keys(payloads || {}).length > 0;
+  const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
   const targets = eligible.slice(0,limit);
   const diagnostics = {
     attempted:targets.length > 0,
