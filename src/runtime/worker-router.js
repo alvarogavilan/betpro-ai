@@ -9,9 +9,11 @@ import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
+import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
 import { liveRadarConsoleResponse } from './live-radar-console.js';
+import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
 
 function enabledFlag(value) {
   return value === true || String(value || '').toLowerCase() === 'true';
@@ -76,6 +78,10 @@ export function createBetProWorker({
         return handleKnowledgeExplorerAdmin(request, env);
       }
 
+      if (p === '/api/admin/bible/query') {
+        return handleInteractiveBibleAdmin(request, env);
+      }
+
       if (p === '/api/admin/providers/odds-api-io/verify') {
         return handleOddsApiIoVerifyAdmin(request, env);
       }
@@ -120,6 +126,16 @@ export function createBetProWorker({
           });
         }
         return liveRadarConsoleResponse();
+      }
+
+      if (p === '/live/bible-console') {
+        if (request.method !== 'GET') {
+          return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
+            status:405,
+            headers:{ 'content-type':'application/json; charset=utf-8' }
+          });
+        }
+        return interactiveBibleConsoleResponse();
       }
 
       if (p === '/live/readiness') {
