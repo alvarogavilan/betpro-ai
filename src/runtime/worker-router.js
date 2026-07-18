@@ -113,7 +113,7 @@ export function createBetProWorker({
         return readinessConsoleResponse();
       }
 
-      if (p === '/live/odds-api-io-verify-console') {
+      if (p === '/live/bet365-verify-console') {
         if (request.method !== 'GET') {
           return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
             status:405,
@@ -143,18 +143,61 @@ export function createBetProWorker({
         return interactiveBibleConsoleResponse();
       }
 
-      const normalizedEnv = normalizeRuntimeEnv(env);
-      if (enabledFlag(normalizedEnv.BETPRO_USE_NEW_WORKER)) {
-        return newWorker.fetch(request, normalizedEnv, ctx);
+      if (p === '/live/readiness') {
+        if (request.method !== 'GET') {
+          return new Response(JSON.stringify({ ok:false, error:'method_not_allowed' }), {
+            status:405,
+            headers:{ 'content-type':'application/json; charset=utf-8' }
+          });
+        }
+        const token = url.searchParams.get('token') || url.searchParams.get('admin_token') || url.searchParams.get('adminToken') || '';
+        const target = new URL(request.url);
+        target.pathname = '/api/operations/readiness/run';
+        target.search = '';
+        const headers = new Headers(request.headers);
+        if (token) headers.set('x-admin-token', token);
+        headers.set('content-type', 'application/json');
+        const body = {
+          source: url.searchParams.get('source') || (enabledFlag(url.searchParams.get('confirmRemote')) ? 'remote' : 'fixture'),
+          provider: url.searchParams.get('provider') || undefined,
+          confirmRemote: enabledFlag(url.searchParams.get('confirmRemote')),
+          dryRun: true,
+          publish: false,
+          autopublish: false,
+          telegramSend: false,
+          xPublish: false
+        };
+        return newWorker.fetch(new Request(target.toString(), {
+          method:'POST',
+          headers,
+          body:JSON.stringify(body)
+        }), env, ctx);
       }
-      return legacyWorker.fetch(request, normalizedEnv, ctx);
-    },
 
-    async scheduled(event, env, ctx) {
-      const normalizedEnv = normalizeRuntimeEnv(env);
-      ctx.waitUntil(scheduledMarketingBrief(event, normalizedEnv));
-      ctx.waitUntil(scheduledOperationalLaunch(event, normalizedEnv));
-      ctx.waitUntil(scheduledFeedOrchestrator(event, normalizedEnv));
+      if (p.startsWith('/live/')) {
+        return legacyWorker.fetch(request, env, ctx);
+      }
+      if (p.startsWith('/api/live/') && !['/api/live/client-config','/api/live/bridge/status'].includes(p)) {
+        const mapped = new URL(request.url);
+        mapped.pathname = p.replace(/^\/api/, '');
+        return legacyWorker.fetch(new Request(mapped.toString(), request), env, ctx);
+      }
+      return newWorker.fetch(request, env, ctx);
+    },
+    async scheduled(controller, env, ctx) {
+      normalizeRuntimeEnv(env);
+      const jobs=[];
+      if (enabledFlag(env.BETPRO_LEGACY_CRON_ENABLED) && typeof legacyWorker.scheduled === 'function') {
+        jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
+      }
+      if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) {
+        jobs.push(scheduledMarketingBrief(env));
+      }
+      if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) {
+        jobs.push(scheduledOperationalLaunch(env));
+      }
+      if (typeof scheduledFeedOrchestrator === 'function') jobs.push(scheduledFeedOrchestrator({ env, controller }));
+      return Promise.allSettled(jobs);
     }
   };
 }
