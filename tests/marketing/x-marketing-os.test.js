@@ -11,10 +11,10 @@ function memoryKv() {
 }
 
 const credentials = {
-  BETPRO_X_CONSUMER_KEY: 'fixture-consumer-key',
-  BETPRO_X_CONSUMER_SECRET: 'fixture-consumer-credential',
-  BETPRO_X_ACCESS_TOKEN: 'fixture-access-token',
-  BETPRO_X_ACCESS_TOKEN_SECRET: 'fixture-access-credential'
+  BETPRO_X_CONSUMER_KEY: 'test-key',
+  BETPRO_X_CONSUMER_SECRET: 'test',
+  BETPRO_X_ACCESS_TOKEN: 'test-token',
+  BETPRO_X_ACCESS_TOKEN_SECRET: 'test'
 };
 
 const approved = (overrides = {}) => ({
