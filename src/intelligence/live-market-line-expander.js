@@ -45,9 +45,9 @@ function probabilityForLine(candidate,line,index,total){
 }
 
 function expandCandidate(candidate={}){
-  if(Number.isFinite(Number(candidate.line))) return [{...candidate,modelProbability:evidenceProbability(candidate),probabilitySource:'LIVE_EVIDENCE_SCREENING_MODEL_V1'}];
+  if(Number.isFinite(Number(candidate.line))) return [{...candidate}];
   const lines=projectedLines(candidate);
-  if(!lines.length) return [{...candidate,modelProbability:evidenceProbability(candidate),probabilitySource:'LIVE_EVIDENCE_SCREENING_MODEL_V1'}];
+  if(!lines.length) return [{...candidate,modelProbability:candidate.modelProbability??evidenceProbability(candidate),probabilitySource:candidate.probabilitySource||'LIVE_EVIDENCE_SCREENING_MODEL_V1'}];
   return lines.map((line,index)=>({
     ...candidate,
     line,
