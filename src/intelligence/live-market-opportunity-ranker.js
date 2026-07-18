@@ -37,7 +37,7 @@ function modelProbability(candidate={}){
 }
 
 function evaluateMarketOpportunity(candidate={}){
-  const quote=finite(candidate?.bet365Quote?.price??candidate?.odds);
+  const quote=finite(candidate?.bet365Quote?.decimalOdd??candidate?.bet365Quote?.price??candidate?.odds);
   const probability=modelProbability(candidate);
   const rejectionReasons=[];
 
