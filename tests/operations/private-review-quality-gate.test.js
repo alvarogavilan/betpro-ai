@@ -15,6 +15,7 @@ const badDraw={
   recordId:'pick-bad-draw',fixtureId:'fixture-1',state:'SHADOW_PENDING_HUMAN_REVIEW',market:'match_winner',selection:'draw',odds:3.5,
   publication:{
     fixtureId:'fixture-1',homeTeam:'Östers IF',awayTeam:'IK Brage',market:'match_winner',selection:'draw',odds:3.5,
+    bet365Verified:true,committeeApproved:true,
     sportsThesis:'Östers IF vs IK Brage: la selección draw se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.',
     evidence:{historical:{sampleSize:10},sporting:{recentForm:'available'},market:{impliedProbability:0.286}},
     committee:{votes:[{department:'sporting',reason:'Selection-specific sporting thesis supported by non-empty form evidence.'}]}
@@ -35,6 +36,7 @@ test('blocks the exact low-quality 1X2 draw pattern before Telegram reservation'
 test('allows only concrete, quantified and genuinely compared non-1X2 candidates',async()=>{
   const publication={
     fixtureId:'fixture-2',homeTeam:'Local',awayTeam:'Visitante',market:'totals',selection:'over',line:2.5,odds:1.91,
+    bet365Verified:true,committeeApproved:true,
     sportsThesis:'El ritmo reciente de ambos equipos, el volumen combinado de tiros y la producción de ocasiones sostienen el más de 2,5. La selección se invalida si el ritmo inicial cae claramente por debajo de la media observada.',
     evidence:{
       historical:{sampleSize:24},
