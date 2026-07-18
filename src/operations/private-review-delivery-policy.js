@@ -18,8 +18,21 @@ export function privateReviewNotificationKey(record={},publication={}){
   return `betpro:telegram:review-notified:${privateReviewFingerprint(record,publication)}`;
 }
 
+function isRealReviewNotification(record={},publication={}){
+  return text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'
+    && Boolean(text(publication.homeTeam))
+    && Boolean(text(publication.awayTeam));
+}
+
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
+  if(isRealReviewNotification(record,publication)){
+    return {
+      ok:false,
+      error:'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED',
+      blockers:['EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED']
+    };
+  }
   const key=privateReviewNotificationKey(record,publication);
   const existing=await env.LIVE_KV.get(key);
   if(existing)return {ok:true,duplicate:true,key,fingerprint:privateReviewFingerprint(record,publication)};
