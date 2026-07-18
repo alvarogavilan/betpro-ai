@@ -84,7 +84,7 @@ test('recovers missing live statistics without requiring a Bet365 payload first'
   assert.equal(calls.length,2);
 });
 
-test('tries the next Bet365 fixture when the first match has no live statistics',async()=>{
+test('tries the next Bet365 fixture without repeating an empty statistics request',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[
     { fixtureId:111,statisticsError:'LIVE_STATS_EMPTY',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } },
@@ -108,7 +108,30 @@ test('tries the next Bet365 fixture when the first match has no live statistics'
   );
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[111,222]);
   assert.deepEqual(result.diagnostics.recoveredFixtureIds,[222]);
-  assert.equal(result.diagnostics.failed[0].fixtureId,111);
+  assert.deepEqual(result.diagnostics.failed[0],{ fixtureId:111,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
   assert.equal(result.events[1].statisticsError,null);
-  assert.equal(calls.length,6);
+  assert.equal(calls.length,4);
+});
+
+test('retries only the statistics endpoint after a rate limit',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const base={ events:[{ fixtureId:333,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };
+  const payloads={ 333:{ eventId:'c' } };
+  let fixtureCalls=0;
+  let statisticsCalls=0;
+  const fetchImpl=async url=>{
+    if(url.includes('/fixtures?id=333')) { fixtureCalls+=1; return response([fixture(333)]); }
+    if(url.includes('/fixtures/statistics?fixture=333')) { statisticsCalls+=1; return statisticsCalls===1 ? rateLimitedResponse() : response(stats()); }
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'rate-limit-key-333' },
+    base,
+    payloads,
+    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:1 }
+  );
+  assert.equal(fixtureCalls,1);
+  assert.equal(statisticsCalls,2);
+  assert.deepEqual(result.diagnostics.rateLimitRetries,[{ fixtureId:333,stage:'statistics',attempt:1,delayMs:0 }]);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[333]);
 });
