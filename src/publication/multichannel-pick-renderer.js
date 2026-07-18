@@ -6,12 +6,12 @@ function compact(value,max){ const normalized=text(value).replace(/\s+/g,' '); r
 const MARKET_LABELS={match_winner:'Resultado final',h2h:'Resultado final',draw_no_bet:'Empate no válido',double_chance:'Doble oportunidad',asian_handicap:'Hándicap asiático',spreads:'Hándicap',totals:'Total de goles',over_under:'Total de goles',btts:'Ambos equipos marcan',both_teams_to_score:'Ambos equipos marcan',team_totals:'Goles del equipo',corners:'Córners',cards:'Tarjetas',shots:'Tiros',player_props:'Rendimiento de jugador'};
 const SELECTION_LABELS={home:'Victoria local',away:'Victoria visitante',draw:'Empate',yes:'Sí',no:'No',over:'Más de la línea',under:'Menos de la línea'};
 const SUPPORTED_CHANNELS=new Set(['private_review','telegram_free','telegram_premium','x','web','push']);
+const PUBLIC_CHANNELS=new Set(['telegram_free','telegram_premium','x','web','push']);
 
 export function normalizeCanonicalPick(input={}){
   const evidence=input.evidence&&typeof input.evidence==='object'?input.evidence:{};
-  const pick={
-    recordId:text(input.recordId),
-    homeTeam:text(input.homeTeam),awayTeam:text(input.awayTeam),competition:text(input.competition),
+  return {
+    recordId:text(input.recordId),homeTeam:text(input.homeTeam),awayTeam:text(input.awayTeam),competition:text(input.competition),
     live:input.live===true,status:text(input.status),minute:number(input.minute),score:text(input.score),
     market:text(input.market),selection:text(input.selection),line:text(input.line),odds:number(input.odds),
     bookmaker:text(input.bookmaker||'Bet365'),confidence:number(input.confidence),riskLevel:text(input.riskLevel),
@@ -21,7 +21,6 @@ export function normalizeCanonicalPick(input={}){
     bet365Verified:input.bet365Verified===true,committeeApproved:input.committeeApproved===true,humanReviewApproved:input.humanReviewApproved===true,
     observedAt:text(input.observedAt),responsibleGambling:text(input.responsibleGambling||'Juego responsable. Ningún pronóstico garantiza beneficio.')
   };
-  return pick;
 }
 
 export function validateCanonicalPick(input={}){
@@ -68,6 +67,7 @@ export function renderPickForChannel(input,channel){
   const validation=validateCanonicalPick(input);
   if(!validation.ok)return {ok:false,error:'PICK_NOT_RENDERABLE',blockers:validation.blockers,channel};
   const pick=validation.pick;
+  if(PUBLIC_CHANNELS.has(channel)&&pick.humanReviewApproved!==true)return {ok:false,error:'HUMAN_REVIEW_APPROVAL_REQUIRED',blockers:['HUMAN_REVIEW_APPROVAL_REQUIRED'],channel,safety:{humanReviewRequired:true,externalEffectsExecuted:false,publish:false,betting:false,payments:false}};
   const content=channel==='private_review'?renderPrivate(pick):channel==='telegram_free'?renderTelegramFree(pick):channel==='telegram_premium'?renderTelegramPremium(pick):channel==='x'?renderX(pick):channel==='push'?renderPush(pick):renderWeb(pick);
   return {ok:true,channel,content,canonical:{recordId:pick.recordId,market:pick.market,selection:pick.selection,line:pick.line,odds:pick.odds,bookmaker:'Bet365'},safety:{humanReviewRequired:true,externalEffectsExecuted:false,publish:false,betting:false,payments:false}};
 }
