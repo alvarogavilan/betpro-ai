@@ -18,21 +18,37 @@ test('rejects shallow historical samples like five matches per team',()=>{
   assert.ok(result.blockers.includes('HISTORICAL_SAMPLE_TOO_SMALL'));
 });
 
-test('selects stronger totals value over weaker match winner',()=>{
+test('selects stronger totals value after comparing three real market families',()=>{
   const result=selectBestPrematchMarket([
     {...base,marketFamily:'match_winner',selection:'away',bet365Odds:2.25,modelProbability:0.49},
-    {...base,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:2.02,modelProbability:0.58}
+    {...base,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:2.02,modelProbability:0.58},
+    {...base,marketFamily:'btts',selection:'yes',bet365Odds:1.92,modelProbability:0.57}
   ]);
+  assert.equal(result.ok,true);
   assert.equal(result.selected.marketFamily,'totals');
+  assert.equal(result.comparison.complete,true);
+  assert.equal(result.comparison.actualFamilies,3);
+  assert.equal(result.selected.fairOdds,1.724);
   assert.equal(result.safety.humanReviewRequired,true);
   assert.equal(result.safety.automaticPublication,false);
 });
 
-test('requires material edge and expected value, not merely positive values',()=>{
-  const result=selectBestPrematchMarket([{...base,marketFamily:'match_winner',selection:'away',bet365Odds:2.625,modelProbability:0.39}]);
+test('blocks a lone 1X2 candidate instead of pretending alternatives were compared',()=>{
+  const result=selectBestPrematchMarket([{...base,marketFamily:'match_winner',selection:'away',bet365Odds:2.875,modelProbability:0.42}]);
   assert.equal(result.ok,false);
-  assert.ok(result.rejected[0].rejectionReasons.includes('MINIMUM_EDGE_REQUIRED'));
-  assert.ok(result.rejected[0].rejectionReasons.includes('MINIMUM_EXPECTED_VALUE_REQUIRED'));
+  assert.deepEqual(result.blockers,['PREMATCH_MARKET_COMPARISON_REQUIRED']);
+  assert.equal(result.comparison.actualFamilies,1);
+  assert.equal(result.selected,null);
+});
+
+test('requires material edge and expected value, not merely positive values',()=>{
+  const result=selectBestPrematchMarket([
+    {...base,marketFamily:'match_winner',selection:'away',bet365Odds:2.625,modelProbability:0.39},
+    {...base,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:1.9,modelProbability:0.53},
+    {...base,marketFamily:'btts',selection:'yes',bet365Odds:1.85,modelProbability:0.54}
+  ]);
+  assert.equal(result.ok,false);
+  assert.ok(result.rejected.some(item=>item.rejectionReasons.includes('MINIMUM_EDGE_REQUIRED')));
 });
 
 test('supports governed non-1X2 market families',()=>{
