@@ -9,6 +9,7 @@ const TEST_ENV_VALUES={BETPRO_ALERT_BOT_TOKEN:'TEST_ONLY_BOT_VALUE',BETPRO_ALERT
 test('private review uses professional Spanish without duplicated filler or English fragments',()=>{
  const message=buildPendingReviewMessage(record,record.publication);
  for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','RIESGO SIN MAQUILLAJE','CONCLUSIÓN BETPRO AI'])assert.match(message,new RegExp(section));
+ assert.doesNotMatch(message,/Selection-specific|Historical sample available|supported|available/i);
 });
 
 test('same opportunity is sent once across different record ids',async()=>{
