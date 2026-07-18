@@ -5,6 +5,27 @@ function number(value){ const parsed=Number(value); return Number.isFinite(parse
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
 function list(value){ return Array.isArray(value)?value.filter(Boolean):[]; }
 
+const CRITICAL_NEWS_PATTERN=/alineaci[oó]n|lesi[oó]n|baja|sanci[oó]n|rotaci[oó]n|entrenador|t[aá]ctic|convocatoria|descanso|carga de minutos/i;
+function currentNewsEvidence(proposal,candidate){
+  const evidence=proposal?.currentTeamNewsEvidence||proposal?.teamNewsEvidence||proposal?.sportingAnalysis?.currentTeamNews||candidate?.currentTeamNewsEvidence||null;
+  return evidence&&typeof evidence==='object'&&!Array.isArray(evidence)?evidence:null;
+}
+function newsEvidenceBlockers(proposal,candidate){
+  const risks=list(proposal?.risks||candidate?.risks).map(text).filter(Boolean);
+  if(!risks.some((risk)=>CRITICAL_NEWS_PATTERN.test(risk)))return [];
+  const evidence=currentNewsEvidence(proposal,candidate),blockers=[];
+  if(!evidence) return ['CURRENT_TEAM_NEWS_EVIDENCE_REQUIRED'];
+  if(evidence.verified!==true)blockers.push('CURRENT_TEAM_NEWS_NOT_VERIFIED');
+  if(!text(evidence.verifiedAt)||Number.isNaN(Date.parse(evidence.verifiedAt)))blockers.push('CURRENT_TEAM_NEWS_TIMESTAMP_REQUIRED');
+  if(!list(evidence.sources).length)blockers.push('CURRENT_TEAM_NEWS_SOURCES_REQUIRED');
+  for(const field of ['lineups','absences','suspensions','rotations','coachContext']){
+    const value=evidence[field];
+    if(!value||typeof value!=='object'||!['VERIFIED','NOT_APPLICABLE'].includes(text(value.status).toUpperCase()))blockers.push(`CURRENT_TEAM_NEWS_${field.toUpperCase()}_UNRESOLVED`);
+  }
+  if(list(evidence.unresolvedCriticalRisks).length)blockers.push('CURRENT_TEAM_NEWS_CRITICAL_RISKS_UNRESOLVED');
+  return blockers;
+}
+
 function publicationSnapshot(proposal,candidate){
   const committee=proposal?.committee&&typeof proposal.committee==='object'?proposal.committee:{};
   const evidence=proposal?.evidence&&typeof proposal.evidence==='object'?proposal.evidence:{};
@@ -20,7 +41,7 @@ function publicationSnapshot(proposal,candidate){
     sportsThesis:text(proposal.sportsThesis),verdict:text(proposal.verdict||committee.verdict||'APPROVED'),
     bet365Verified:candidate.bet365Verified===true,committeeApproved:committee.approved===true,
     committee:{approved:committee.approved===true,verdict:text(committee.verdict),votes:list(committee.votes),vetoes:list(committee.vetoes),summary:text(committee.summary)},
-    evidence:{historical:historicalEvidence,sporting:sportingEvidence,market:marketEvidence},
+    evidence:{historical:historicalEvidence,sporting:sportingEvidence,market:marketEvidence,currentTeamNews:currentNewsEvidence(proposal,candidate)||{}},
     strengths:list(proposal.strengths||candidate.strengths),risks:list(proposal.risks||candidate.risks),
     dataSources:list(proposal.dataSources||candidate.dataSources),evidenceReference:text(proposal.evidenceReference)
   };
@@ -35,10 +56,11 @@ export function buildShadowPickRecord(input = {}) {
   if(!fixtureId) blockers.push('FIXTURE_ID_REQUIRED'); if(!market) blockers.push('MARKET_REQUIRED'); if(!selection) blockers.push('SELECTION_REQUIRED');
   if(!observedAt || Number.isNaN(Date.parse(observedAt))) blockers.push('OBSERVED_AT_REQUIRED');
   if(odds===null || odds<=1) blockers.push('VALID_ODDS_REQUIRED');
+  blockers.push(...newsEvidenceBlockers(proposal,candidate));
   if(proposal?.safety?.humanReviewRequired===false || input.humanReviewApproved===true) blockers.push('HUMAN_REVIEW_MUST_REMAIN_PENDING');
   const recordId=safeId(input.recordId || `${fixtureId}:${market}:${selection}:${observedAt}`); if(!recordId) blockers.push('RECORD_ID_REQUIRED');
   return {ok:blockers.length===0,blockers,record:blockers.length===0?{
-    schemaVersion:3,recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId,market,selection,odds,
+    schemaVersion:4,recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId,market,selection,odds,
     observedAt:new Date(observedAt).toISOString(),proposalStatus:status,evidenceHash:text(input.evidenceHash),
     publication:publicationSnapshot(proposal,candidate),createdAt:new Date(input.now || Date.now()).toISOString(),
     outcome:null,closingOdds:null,clv:null,externalEffectsExecuted:false,humanReviewRequired:true,humanReviewApproved:false,
@@ -54,7 +76,7 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   if(existingRaw){
     let existing=null; try{existing=JSON.parse(existingRaw);}catch{}
     if(existing&&(!existing.publication||!existing.publication.homeTeam)&&built.record.publication.homeTeam){
-      const enriched={...existing,schemaVersion:3,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
+      const enriched={...existing,schemaVersion:4,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
       await env.LIVE_KV.put(key,JSON.stringify(enriched)); return {...built,record:enriched,ok:true,blockers:[],persisted:false,enriched:true,key};
     }
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
