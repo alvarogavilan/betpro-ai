@@ -87,6 +87,8 @@ The protected CEO interface is `/live/bible-console`. It queries `/api/admin/bib
 - PR 289: scheduled API-Football quota cooldown without weakening live-pick safety.
 - PR 290: Shadow Ledger request fixed with required `observedAt`.
 - PR 291: persisted first-pick candidate and immutable record exposed correctly in production watcher output.
+- PR 305: professional Spanish private-pick narrative and reinforced high-odds evidence gate.
+- Live market opportunity ranking evaluates verified goals, corners, cards, shots and handicap candidates without defaulting to result markets. It remains Bet365-gated and human-review-only.
 - Permanent Knowledge Watch created for daily lawful source discovery.
 
 ## First real shadow pick confirmed
@@ -121,11 +123,12 @@ The production watcher must expose a single nearest blocker and preserve the und
 2. Add or verify the protected human-review action and audit trail for accepting or rejecting the candidate.
 3. Track closing odds, CLV and final outcome for the persisted record without altering the original observation.
 4. Continue generating additional real candidates so the pipeline is repeatable rather than a one-off success.
-5. Restore the live lane when API-Football quota allows, preserving mandatory live statistics and Bet365 verification.
-6. Configure production credentials for controlled X and free Telegram publishing; publish only explicitly approved, evidence-linked content.
-7. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
-8. Continue the Knowledge Library, football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
-9. Synchronize every confirmed material change into the living Bible.
+5. Expand prematch and live market-family coverage only where exact Bet365 quotes and market-specific evidence exist.
+6. Restore the live lane when API-Football quota allows, preserving mandatory live statistics and Bet365 verification.
+7. Configure production credentials for controlled X and free Telegram publishing; publish only explicitly approved, evidence-linked content.
+8. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
+9. Continue the Knowledge Library, football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
+10. Synchronize every confirmed material change into the living Bible.
 
 ## New chat sentence
 
