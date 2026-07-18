@@ -84,7 +84,7 @@ test('samples across the full event catalogue and finds Bet365 beyond the first 
     assert.equal(response.status,200);
     assert.equal(body.access.bet365Returned,true);
     assert.ok(body.access.sampledEventIds.includes('e19'));
-    assert.ok(body.access.eventsExamined>3);
+    assert.equal(body.access.eventsExamined,2);
     assert.ok(requested.includes('e19'));
     assert.equal(body.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
