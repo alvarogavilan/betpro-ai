@@ -22,8 +22,8 @@ class MemoryKV{
 
 const endpoint='https://example.test/api/admin/providers/odds-api-io/verify';
 
-function eventList(now,length){
-  return Array.from({length},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*30*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }));
+function eventList(now,length,intervalMinutes=30){
+  return Array.from({length},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*intervalMinutes*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }));
 }
 
 function bookmakerPayload(name='Bet365',now=Date.now()){
@@ -73,7 +73,7 @@ test('samples across the full event catalogue and finds Bet365 beyond the first 
   const requested=[];
   globalThis.fetch=async url=>{
     const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200)),{status:200});
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200,5)),{status:200});
     const eventId=parsed.searchParams.get('eventId')||parsed.pathname.split('/').filter(Boolean).at(-1);
     requested.push(eventId);
     return new Response(JSON.stringify(bookmakerPayload(eventId==='e19'?'Bet365':'Unibet',now)),{status:200});
@@ -96,7 +96,7 @@ test('stops after twelve distributed capability probes when Bet365 is absent',as
   let oddsRequests=0;
   globalThis.fetch=async url=>{
     const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200)),{status:200});
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200,5)),{status:200});
     oddsRequests++;
     return new Response(JSON.stringify(bookmakerPayload('Unibet',now)),{status:200});
   };
