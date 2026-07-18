@@ -15,26 +15,33 @@ test('private review uses professional Spanish without duplicated filler or Engl
  assert.doesNotMatch(message,/Nivel de riesgo:\s*No determinado/i);
 });
 
-test('same opportunity is sent once across different record ids',async()=>{
+test('real private review delivery remains emergency disabled across record ids',async()=>{
  const LIVE_KV=kv(),originalFetch=globalThis.fetch;let sends=0;
  globalThis.fetch=async(url)=>{if(String(url).includes('sendMessage'))sends+=1;return new Response(JSON.stringify({ok:true,result:{message_id:sends||1,chat:{id:'TEST_ONLY_CHAT_VALUE'}}}),{status:200,headers:{'content-type':'application/json'}});};
  try{
   const env={LIVE_KV,...TEST_ENV_VALUES};
   const first=await sendPendingReviewTelegram(env,record,'betpro:shadow:picks:a');
   const second=await sendPendingReviewTelegram(env,{...record,recordId:'record-b'},'betpro:shadow:picks:b');
-  assert.equal(first.ok,true);assert.equal(first.duplicate,undefined);
-  assert.equal(second.ok,true);assert.equal(second.duplicate,true);assert.equal(second.idempotent,true);
-  assert.equal(sends,1);
+  for(const result of [first,second]){
+   assert.equal(result.ok,false);
+   assert.equal(result.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
+   assert.deepEqual(result.blockers,['EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED']);
+  }
+  assert.equal(sends,0);
  }finally{globalThis.fetch=originalFetch;}
 });
 
-test('failed Telegram delivery releases the reservation for a safe retry',async()=>{
+test('emergency-disabled delivery performs no external retry attempt',async()=>{
  const LIVE_KV=kv(),originalFetch=globalThis.fetch;let attempts=0;
- globalThis.fetch=async(url)=>{if(String(url).includes('sendMessage')){attempts+=1;return attempts===1?new Response(JSON.stringify({ok:false,description:'temporary'}),{status:500,headers:{'content-type':'application/json'}}):new Response(JSON.stringify({ok:true,result:{message_id:9,chat:{id:'TEST_ONLY_CHAT_VALUE'}}}),{status:200,headers:{'content-type':'application/json'}});}return new Response(JSON.stringify({ok:true}),{status:200,headers:{'content-type':'application/json'}});};
+ globalThis.fetch=async(url)=>{if(String(url).includes('sendMessage'))attempts+=1;return new Response(JSON.stringify({ok:true}),{status:200,headers:{'content-type':'application/json'}});};
  try{
   const env={LIVE_KV,...TEST_ENV_VALUES};
-  const first=await sendPendingReviewTelegram(env,record,'key-a');assert.equal(first.ok,false);
-  const retry=await sendPendingReviewTelegram(env,record,'key-a');assert.equal(retry.ok,true);assert.equal(retry.duplicate,undefined);
-  assert.equal(attempts,2);
+  const first=await sendPendingReviewTelegram(env,record,'key-a');
+  const retry=await sendPendingReviewTelegram(env,record,'key-a');
+  for(const result of [first,retry]){
+   assert.equal(result.ok,false);
+   assert.equal(result.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
+  }
+  assert.equal(attempts,0);
  }finally{globalThis.fetch=originalFetch;}
 });
