@@ -1,20 +1,23 @@
 # BetPro AI social launch setup
 
-This document lists the production secrets required to send approved private picks and publish approved acquisition content.
+The production Worker and GitHub workflow reuse existing secret names where available.
 
-## Cloudflare Worker secrets
+## Private Telegram
 
-- BETPRO_ADMIN_TOKEN
-- TELEGRAM_BOT_TOKEN
-- TELEGRAM_CHAT_ID
+Accepted in priority order:
 
-## GitHub Actions production environment secrets
+- Bot token: `TELEGRAM_BOT_TOKEN`, then `BETPRO_ALERT_BOT_TOKEN`.
+- Private chat: `TELEGRAM_CHAT_ID`, then `BETPRO_ALERT_CHAT_ID`.
 
-- BETPRO_TELEGRAM_BOT_TOKEN
-- BETPRO_TELEGRAM_FREE_CHANNEL_ID
-- BETPRO_X_CONSUMER_KEY
-- BETPRO_X_CONSUMER_SECRET
-- BETPRO_X_ACCESS_TOKEN
-- BETPRO_X_ACCESS_TOKEN_SECRET
+The controlled social workflow also accepts the historical `BETPRO_TELEGRAM_BOT_TOKEN` and `BETPRO_TELEGRAM_FREE_CHANNEL_ID` names.
 
-Never commit secret values. Human approval, approval reference and evidence reference remain mandatory for every external publication.
+## X
+
+Required production secrets:
+
+- `BETPRO_X_CONSUMER_KEY`
+- `BETPRO_X_CONSUMER_SECRET`
+- `BETPRO_X_ACCESS_TOKEN`
+- `BETPRO_X_ACCESS_TOKEN_SECRET`
+
+No secret values are logged. Pick publication remains blocked until explicit human approval. Betting and payments remain disabled.
