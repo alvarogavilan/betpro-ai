@@ -35,7 +35,7 @@ test('rejects pending pick with mandatory reason and audit trail',async()=>{
 
 test('sends clean approved verdict once and persists audit state',async()=>{
   const LIVE_KV=kvWith(baseRecord),originalFetch=globalThis.fetch; let sends=0;
-  globalThis.fetch=async(url,init)=>{ sends+=1; assert.match(String(url),/botbot-token/); const body=JSON.parse(init.body); assert.equal(body.chat_id,'private-chat'); assert.match(body.text,/PICK APROBADO/); assert.match(body.text,/PRONÓSTICO/); assert.match(body.text,/Histórica/); assert.match(body.text,/Bet365 verificada/); assert.doesNotMatch(body.text,/\{"department"/); return new Response(JSON.stringify({ok:true,result:{message_id:77,chat:{id:'private-chat'}}}),{status:200,headers:{'content-type':'application/json'}}); };
+  globalThis.fetch=async(url,init)=>{ sends+=1; assert.match(String(url),/botbot-token/); const body=JSON.parse(init.body); assert.equal(body.chat_id,'private-chat'); assert.match(body.text,/PICK APROBADO/); assert.match(body.text,/PRONÓSTICO/); assert.match(body.text,/EVIDENCIA RESUMIDA/); assert.match(body.text,/Bet365 verificada/); assert.doesNotMatch(body.text,/\{"department"/); return new Response(JSON.stringify({ok:true,result:{message_id:77,chat:{id:'private-chat'}}}),{status:200,headers:{'content-type':'application/json'}}); };
   try{
     const env={BETPRO_ADMIN_TOKEN:'secret',BETPRO_ALERT_BOT_TOKEN:'bot-token',BETPRO_ALERT_CHAT_ID:'private-chat',LIVE_KV};
     const first=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal(first.status,200); const firstPayload=await first.json(); assert.equal(firstPayload.telegram.messageId,77);
