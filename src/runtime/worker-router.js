@@ -71,7 +71,7 @@ export function createBetProWorker({
         return handleShadowPickLedgerAdmin(request, env);
       }
 
-      if (p === '/api/admin/picks/review/latest' || p === '/api/admin/picks/review-and-send') {
+      if (p === '/api/admin/picks/review/latest' || p === '/api/admin/picks/review-and-send' || p === '/api/admin/picks/review/reject' || p === '/api/admin/picks/settle') {
         return handlePrivateTelegramPickAdmin(request, env);
       }
 
