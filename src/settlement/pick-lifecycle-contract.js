@@ -1,5 +1,5 @@
 function text(value){return String(value??'').trim();}
-function number(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+function number(value){if(value===null||value===undefined||text(value)==='')return null;const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function iso(value){const parsed=new Date(value);return Number.isNaN(parsed.getTime())?'':parsed.toISOString();}
 function required(value,code,errors){if(!text(value))errors.push(code);}
 
