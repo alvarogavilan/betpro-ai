@@ -16,17 +16,17 @@ test('decision compatibility layer and watcher use the same canonical ranking',(
     {...common,marketFamily:'match_winner',selection:'away',bet365Odds:2.25,modelProbability:0.48,evidenceQuality:0.65,marketStability:0.7},
     {...common,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:2.05,modelProbability:0.58,evidenceQuality:0.9,marketStability:0.85}
   ];
-  const canonical=selectBestPrematchMarket(candidates,{observedAt});
-  const compatibility=rankPrematchMarketCandidates(candidates,{observedAt});
+  const options={observedAt,minMarketFamiliesCompared:2};
+  const canonical=selectBestPrematchMarket(candidates,options);
+  const compatibility=rankPrematchMarketCandidates(candidates,options);
   assert.equal(canonical.selected.marketFamily,'totals');
   assert.equal(compatibility.selected.marketFamily,'totals');
   assert.equal(compatibility.selected.rankingScore,canonical.selected.rankingScore);
 
   const watcher=selectWatcherPrematchPick({prematchMarketCandidates:candidates,bestPick:{fixture:{kickoff:kickoffAt}}},observedAt);
   assert.equal(watcher.usedMultimarket,true);
-  assert.equal(watcher.pick.market,'totals');
-  assert.equal(watcher.pick.line,2.5);
-  assert.deepEqual(watcher.pick.marketIntelligence.marketFamiliesCompared,['totals','match_winner']);
+  assert.equal(watcher.pick,null);
+  assert.ok(watcher.selection.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
 });
 
 test('specialised markets require their own evidence and committee approval',()=>{
@@ -52,4 +52,26 @@ test('watcher fails closed instead of falling back when supplied multimarket uni
   assert.equal(result.pick,null);
   assert.deepEqual(result.blockers,['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']);
   assert.ok(result.selection.discarded[0].reason.includes('STATISTICAL_EVIDENCE_REQUIRED'));
+});
+
+test('watcher validates a lone fallback through canonical value and comparison gates',()=>{
+  const result=selectWatcherPrematchPick({
+    bestPick:{
+      fixture:{home:'France',away:'England',kickoff:kickoffAt},
+      market:{name:'match_winner',selection:'draw'},
+      odds:{referenceBookmaker:'Bet365',referenceBookmakerOdd:4,referenceBookmakerVerified:true},
+      modelProbability:0.2363,
+      committee:{approved:true,vetoes:[]},
+      historicalContext:{sampleSize:20,recentSample:{homeMatches:10,awayMatches:10}},
+      sportingAnalysis:{homeForm:{matches:10},awayForm:{matches:10}},
+      marketAnalysis:{expectedValuePct:1.61,expectedEdgePct:0.37},
+      marketSpecificEvidence:{selection:'draw'}
+    }
+  },observedAt);
+  assert.equal(result.usedMultimarket,false);
+  assert.equal(result.pick,null);
+  assert.deepEqual(result.blockers,['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']);
+  assert.ok(result.selection.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
+  assert.ok(result.selection.rejected.some(item=>item.rejectionReasons.includes('MINIMUM_EDGE_REQUIRED')));
+  assert.ok(result.selection.rejected.some(item=>item.rejectionReasons.includes('MINIMUM_EXPECTED_VALUE_REQUIRED')));
 });
