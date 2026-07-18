@@ -1,5 +1,5 @@
 name: Production Verified Live Pick Watch
-# Operational trigger: single-match Bet365 statistics recovery runtime deployed.
+# Operational trigger: live-stat empty skip runtime deployed.
 
 on:
   schedule:
@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 12
     environment: production
     env:
-      BETPRO_WORKER_BASE_URL: https://6a8ceefe-betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_WORKER_BASE_URL: https://44b4503c-betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
