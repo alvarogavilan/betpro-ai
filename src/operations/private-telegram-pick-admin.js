@@ -41,11 +41,19 @@ export function buildDetailedPrivatePickMessage(record,pub){
     `🔐 Registro inmutable: <code>${html(record.recordId)}</code>`,'👤 Revisión humana obligatoria completada','⚠️ Juego responsable. No existe beneficio garantizado.'
   ].filter(Boolean).join('\n');
 }
+function telegramCredentials(env={}){
+  return {
+    token:text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),
+    chatId:text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID),
+    tokenSource:text(env.TELEGRAM_BOT_TOKEN)?'TELEGRAM_BOT_TOKEN':text(env.BETPRO_ALERT_BOT_TOKEN)?'BETPRO_ALERT_BOT_TOKEN':null,
+    chatIdSource:text(env.TELEGRAM_CHAT_ID)?'TELEGRAM_CHAT_ID':text(env.BETPRO_ALERT_CHAT_ID)?'BETPRO_ALERT_CHAT_ID':null
+  };
+}
 async function sendPrivateTelegram(env,message){
-  const token=text(env.TELEGRAM_BOT_TOKEN),chatId=text(env.TELEGRAM_CHAT_ID); if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'}; if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'};
+  const credentials=telegramCredentials(env),token=credentials.token,chatId=credentials.chatId; if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'}; if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'};
   const response=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
   let payload=null; try{payload=await response.json();}catch{} if(!response.ok||payload?.ok!==true)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:response.status,detail:text(payload?.description)};
-  return {ok:true,messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??chatId)};
+  return {ok:true,messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??chatId),credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource}};
 }
 function settlementFrom(record,body){
   const closingOdds=number(body?.closingOdds),capturedOdds=number(record?.odds??record?.publication?.odds),outcome=text(body?.outcome).toUpperCase(),blockers=[];
@@ -53,7 +61,7 @@ function settlementFrom(record,body){
   if(record?.settlement?.settled===true)blockers.push('PICK_ALREADY_SETTLED'); if(!['HUMAN_APPROVED_TELEGRAM_SENT','HUMAN_APPROVED'].includes(text(record?.state)))blockers.push('APPROVED_PICK_REQUIRED');
   const clv=blockers.length?null:Number(((capturedOdds/closingOdds)-1).toFixed(6)); return {blockers,outcome,closingOdds,capturedOdds,clv};
 }
-function readiness(env){ const t={botToken:Boolean(text(env.TELEGRAM_BOT_TOKEN)),privateChatId:Boolean(text(env.TELEGRAM_CHAT_ID))}; return {...t,ready:t.botToken&&t.privateChatId}; }
+function readiness(env){ const credentials=telegramCredentials(env); return {botToken:Boolean(credentials.token),privateChatId:Boolean(credentials.chatId),tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,ready:Boolean(credentials.token&&credentials.chatId)}; }
 export async function handlePrivateTelegramPickAdmin(request,env={}){
   if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized',safety:safety()},401); if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return json({ok:false,error:'LIVE_KV_REQUIRED',safety:safety()},424);
   const url=new URL(request.url),latest=await latestRecord(env); if(!latest)return json({ok:false,error:'NO_SHADOW_PICK_AVAILABLE',safety:safety()},404); const previewPub=publicationFrom(latest.record,{});
@@ -73,7 +81,7 @@ export async function handlePrivateTelegramPickAdmin(request,env={}){
   if(url.pathname!=='/api/admin/picks/review-and-send')return json({ok:false,error:'method_not_allowed',safety:safety()},405); if(latest.record?.telegram?.sent===true)return json({ok:true,idempotent:true,record:latest.record,safety:safety(true)});
   const pub=publicationFrom(latest.record,body),blockers=validate(latest.record,pub,body); if(blockers.length)return json({ok:false,error:'PICK_NOT_SENDABLE',blockers,record:latest.record,safety:safety()},409);
   const telegram=await sendPrivateTelegram(env,buildDetailedPrivatePickMessage(latest.record,pub)); if(!telegram.ok)return json({ok:false,...telegram,recordId:latest.record.recordId,safety:safety()},424);
-  const updated={...latest.record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewApproved:true,humanReviewApprovedAt:now,publication:pub,telegram:{sent:true,sentAt:now,messageId:telegram.messageId,chatId:telegram.chatId},externalEffectsExecuted:true,auditTrail:appendAudit(latest.record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{messageId:telegram.messageId,chatId:telegram.chatId})}; await persist(env,latest,updated);
+  const updated={...latest.record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewApproved:true,humanReviewApprovedAt:now,publication:pub,telegram:{sent:true,sentAt:now,messageId:telegram.messageId,chatId:telegram.chatId,credentialSources:telegram.credentialSources},externalEffectsExecuted:true,auditTrail:appendAudit(latest.record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{messageId:telegram.messageId,chatId:telegram.chatId})}; await persist(env,latest,updated);
   return json({ok:true,state:updated.state,recordId:updated.recordId,telegram:updated.telegram,safety:safety(true)});
 }
 export default {handlePrivateTelegramPickAdmin,buildDetailedPrivatePickMessage};
