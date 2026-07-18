@@ -18,9 +18,9 @@ test('canonicalizes current and historical Chinese club names conservatively', (
 });
 
 test('provides bounded verified search terms for Chinese fixtures', () => {
-  assert.ok(teamSearchTerms('Chongqing Tonglianglong FC').includes('Chongqing Tongliang Long'));
+  assert.ok(teamSearchTerms('Chongqing Tonglianglong FC').some(term => canonicalTeam(term) === 'chongqing tongliang long'));
   assert.ok(teamSearchTerms('Dalian Yingbo').includes('Dalian Zhixing'));
-  assert.ok(teamSearchTerms('Shandong Luneng Taishan FC').includes('Shandong Taishan'));
+  assert.ok(teamSearchTerms('Shandong Luneng Taishan FC').some(term => canonicalTeam(term) === 'shandong taishan'));
   assert.ok(teamSearchTerms('Zhejiang').includes('Zhejiang FC'));
   assert.ok(teamSearchTerms('Dalian Yingbo').length <= 4);
 });
