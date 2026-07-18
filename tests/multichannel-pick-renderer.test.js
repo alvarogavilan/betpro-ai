@@ -9,7 +9,7 @@ const livePick={
   invalidationCondition:'El ritmo cae durante varios minutos, aparece una expulsión que congela el partido o Bet365 retira el mercado.',
   risks:['Una expulsión puede alterar por completo el ritmo.','El mercado puede suspenderse antes de la revisión humana.'],
   evidence:{historical:{sampleSize:12,overRate:0.67},sporting:{attacks:'high',momentum:'balanced'},market:{bookmakers:9,edge:0.07},liveStatistics:{shots:19,shotsOnTarget:8,dangerousAttacks:71,corners:9}},
-  bet365Verified:true,committeeApproved:true,humanReviewApproved:false,observedAt:'2026-07-18T09:45:00.000Z'
+  bet365Verified:true,committeeApproved:true,humanReviewApproved:true,observedAt:'2026-07-18T09:45:00.000Z'
 };
 
 test('requires Bet365, evidence, committee and live-specific facts',()=>{
@@ -35,7 +35,7 @@ test('renders consistent canonical market and odds across every channel without 
 });
 
 test('private review includes live evidence, entry and invalidation conditions',()=>{
-  const result=renderPickForChannel(livePick,'private_review');
+  const result=renderPickForChannel({...livePick,humanReviewApproved:false},'private_review');
   assert.equal(result.ok,true);
   assert.match(result.content,/REVISIÓN LIVE/);
   assert.match(result.content,/ESTADÍSTICAS LIVE/);
