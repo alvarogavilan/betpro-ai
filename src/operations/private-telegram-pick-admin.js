@@ -44,8 +44,8 @@ export function buildDetailedPrivatePickMessage(record,pub){
 function telegramCredentials(env={}){
   const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID);
   const canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID);
-  if(alertToken&&alertChatId)return {token:alertToken,chatId:alertChatId,tokenSource:'BETPRO_ALERT_BOT_TOKEN',chatIdSource:'BETPRO_ALERT_CHAT_ID'};
-  if(canonicalToken&&canonicalChatId)return {token:canonicalToken,chatId:canonicalChatId,tokenSource:'TELEGRAM_BOT_TOKEN',chatIdSource:'TELEGRAM_CHAT_ID'};
+  if(alertToken&&alertChatId)return {token:alertToken,chatId:alertChatId,tokenSource:text('BETPRO_ALERT_BOT_TOKEN'),chatIdSource:'BETPRO_ALERT_CHAT_ID'};
+  if(canonicalToken&&canonicalChatId)return {token:canonicalToken,chatId:canonicalChatId,tokenSource:text('TELEGRAM_BOT_TOKEN'),chatIdSource:'TELEGRAM_CHAT_ID'};
   return {
     token:alertToken||canonicalToken,
     chatId:alertChatId||canonicalChatId,
