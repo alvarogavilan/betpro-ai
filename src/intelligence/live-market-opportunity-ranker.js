@@ -9,6 +9,11 @@ const MARKET_FAMILIES = Object.freeze({
   asian_handicap_live:'handicap'
 });
 
+const EXACT_LINE_MARKETS=new Set(['total_goals_live','corners_live','cards_live','shots_live','asian_handicap_live']);
+const DEFAULT_MIN_EDGE=0.03;
+const DEFAULT_MIN_EXPECTED_VALUE=0.05;
+const DEFAULT_MIN_SIGNAL_COUNT=3;
+
 function finite(value){
   const parsed=Number(value);
   return Number.isFinite(parsed)?parsed:null;
@@ -36,23 +41,32 @@ function modelProbability(candidate={}){
   );
 }
 
-function evaluateMarketOpportunity(candidate={}){
+function evaluateMarketOpportunity(candidate={},options={}){
   const quote=finite(candidate?.bet365Quote?.decimalOdd??candidate?.bet365Quote?.price??candidate?.odds);
   const probability=modelProbability(candidate);
+  const evidence=candidate?.evidence&&typeof candidate.evidence==='object'?candidate.evidence:{};
   const rejectionReasons=[];
+  const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
+  const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
+  const minSignalCount=finite(options.minSignalCount)??DEFAULT_MIN_SIGNAL_COUNT;
+  const minute=finite(candidate.minute??evidence.minute);
+  const signalCount=finite(candidate.signalCount??evidence.signalCount);
 
   if(candidate?.bet365Verified!==true)rejectionReasons.push('BET365_QUOTE_NOT_VERIFIED');
   if(quote===null||quote<=1)rejectionReasons.push('INVALID_BET365_PRICE');
   if(probability===null)rejectionReasons.push('MODEL_PROBABILITY_REQUIRED');
+  if(!MARKET_FAMILIES[candidate.market])rejectionReasons.push('SUPPORTED_LIVE_MARKET_REQUIRED');
+  if(EXACT_LINE_MARKETS.has(candidate.market)&&finite(candidate.line)===null)rejectionReasons.push('EXACT_LIVE_LINE_REQUIRED');
+  if(minute===null||minute<1||minute>130)rejectionReasons.push('LIVE_MINUTE_REQUIRED');
+  if(signalCount===null||signalCount<minSignalCount)rejectionReasons.push('LIVE_SIGNAL_COUNT_INSUFFICIENT');
 
   const impliedProbability=quote!==null&&quote>1?1/quote:null;
   const edge=probability!==null&&impliedProbability!==null?probability-impliedProbability:null;
   const expectedValue=probability!==null&&quote!==null&&quote>1?(probability*quote)-1:null;
 
-  if(edge!==null&&edge<=0)rejectionReasons.push('NO_POSITIVE_EDGE');
-  if(expectedValue!==null&&expectedValue<=0)rejectionReasons.push('NO_POSITIVE_EXPECTED_VALUE');
+  if(edge!==null&&edge<minEdge)rejectionReasons.push('MINIMUM_LIVE_EDGE_REQUIRED');
+  if(expectedValue!==null&&expectedValue<minExpectedValue)rejectionReasons.push('MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED');
 
-  const evidence=candidate?.evidence||{};
   const confidence=clampProbability(candidate.confidence??evidence.confidence??evidence.score);
   const breadth=Math.min(10,evidenceBreadth(candidate));
   const edgePoints=edge===null?0:Math.max(0,Math.min(60,edge*300));
@@ -69,8 +83,11 @@ function evaluateMarketOpportunity(candidate={}){
     edge,
     expectedValue,
     opportunityScore,
+    liveMinute:minute,
+    liveSignalCount:signalCount,
     selectionEligible:rejectionReasons.length===0,
-    rejectionReasons
+    rejectionReasons,
+    qualityGates:{minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market)}
   };
 }
 
@@ -78,9 +95,9 @@ function opportunityScore(candidate={}){
   return evaluateMarketOpportunity(candidate).opportunityScore;
 }
 
-function rankVerifiedMarketOpportunities(candidates=[]){
+function rankVerifiedMarketOpportunities(candidates=[],options={}){
   return candidates
-    .map(evaluateMarketOpportunity)
+    .map(candidate=>evaluateMarketOpportunity(candidate,options))
     .filter(candidate=>candidate.selectionEligible)
     .sort((left,right)=>
       right.expectedValue-left.expectedValue||
@@ -93,6 +110,10 @@ function rankVerifiedMarketOpportunities(candidates=[]){
 
 module.exports={
   MARKET_FAMILIES,
+  EXACT_LINE_MARKETS,
+  DEFAULT_MIN_EDGE,
+  DEFAULT_MIN_EXPECTED_VALUE,
+  DEFAULT_MIN_SIGNAL_COUNT,
   clampProbability,
   evidenceBreadth,
   modelProbability,
