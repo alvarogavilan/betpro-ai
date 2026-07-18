@@ -37,6 +37,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Wait for production Worker propagation after main push
+        if: github.event_name == 'push'
+        shell: bash
+        run: sleep 120
+
       - name: Validate protected secrets
         shell: bash
         run: |
@@ -195,6 +200,7 @@ jobs:
             market-scan-coverage.json
             first-pick-diagnostic.json
             selected-enriched-pick.json
+            prematch-multimarket-selection.json
             shadow-ledger-request.json
             shadow-ledger.json
             first-pick-ready.json
