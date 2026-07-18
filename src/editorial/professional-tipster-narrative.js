@@ -13,12 +13,31 @@ function marketLabel(value){
   const labels={match_winner:'resultado final',h2h:'resultado final',draw_no_bet:'empate no válido',double_chance:'doble oportunidad',asian_handicap:'hándicap asiático',spreads:'hándicap',totals:'total de goles',over_under:'total de goles',btts:'ambos equipos marcan',both_teams_to_score:'ambos equipos marcan',team_totals:'goles del equipo',corners:'córners',cards:'tarjetas',shots:'tiros',player_props:'mercado de jugador',next_goal:'próximo gol',team_to_score:'equipo que marcará',total_goals_live:'total de goles en directo',btts_live:'ambos equipos marcan en directo',corners_live:'córners en directo',cards_live:'tarjetas en directo',shots_live:'tiros en directo',asian_handicap_live:'hándicap asiático en directo'};
   return labels[key]||text(value).replaceAll('_',' ');
 }
+function marketComparison(input={}){
+  const comparison=input.marketComparison&&typeof input.marketComparison==='object'?input.marketComparison:{};
+  const ranked=Array.isArray(comparison.ranked)?comparison.ranked:[];
+  const discarded=Array.isArray(comparison.discarded)?comparison.discarded:[];
+  const actual=number(comparison.actualFamilies)??new Set([...ranked,...discarded].map(item=>text(item?.market)).filter(Boolean)).size;
+  const winner=ranked[0]||{};
+  const alternatives=discarded.slice(0,3).map(item=>{
+    const label=marketLabel(item?.market);
+    const reason=text(item?.reason).replaceAll('_',' ').toLowerCase();
+    return label?`${label}${reason?` (${reason})`:''}`:'';
+  }).filter(Boolean);
+  const summary=join([
+    actual>=3?`Se compararon ${actual} familias de mercado con la misma exigencia de evidencia, cuota Bet365 y valor esperado`:'',
+    winner.market?`El mercado ganador fue ${marketLabel(winner.market)} porque obtuvo el mejor equilibrio cuantitativo entre probabilidad propia, cuota, edge, valor esperado y riesgo`:text(input.marketSelectionReason),
+    alternatives.length?`Se descartaron ${alternatives.join(', ')}`:''
+  ]);
+  return {comparison,ranked,discarded,actual,summary};
+}
 export function buildProfessionalTipsterNarrative(input={}){
   const home=text(input.homeTeam),away=text(input.awayTeam),market=marketLabel(input.market),selection=selectionLabel(input.selection,home,away),line=text(input.line),odds=number(input.odds);
   const strengths=Array.isArray(input.strengths)?input.strengths.map(text).filter(Boolean):[],risks=Array.isArray(input.risks)?input.risks.map(text).filter(Boolean):[];
   const implied=odds&&odds>1?1/odds:null,model=number(input.modelProbability??input.probability),edge=model!==null&&implied!==null?model-implied:number(input.edge),selected=[selection,line].filter(Boolean).join(' ');
   const competition=[text(input.competition),text(input.division)].filter(Boolean).join(' · ');
   const liveState=input.live===true?`Minuto ${number(input.minute)}${text(input.score)?`, marcador ${text(input.score)}`:''}`:'';
+  const comparison=marketComparison(input);
   const opening=join([
     competition?`Partido de ${competition}`:'',
     liveState,
@@ -37,10 +56,11 @@ export function buildProfessionalTipsterNarrative(input={}){
     edge!==null?`La diferencia entre ambas es de ${pct(edge)}`:'',
     model!==null&&odds!==null?`El valor esperado estimado es del ${pct((model*odds)-1)}`:''
   ]);
+  const alternatives=input.live===true?'':comparison.summary;
   const timing=input.live===true?join([`La entrada corresponde al minuto ${number(input.minute)} y al marcador ${text(input.score)}`,input.entryCondition?`Entrar únicamente si ${text(input.entryCondition)}`:'',input.invalidationCondition?`No entrar o abandonar la tesis si ${text(input.invalidationCondition)}`:'']):join([input.kickoff?`La valoración corresponde al escenario previo al inicio previsto para ${input.kickoff}`:'',input.invalidationCondition?`La posición debe descartarse si ${text(input.invalidationCondition)}`:'']);
   const risk=join([risks.length?`Las condiciones que pueden debilitar la tesis son ${risks.join('; ')}`:'La principal amenaza es un cambio del ritmo, marcador o estructura táctica observado','La selección no debe aprobarse cuando las estadísticas live o el precio hayan dejado de coincidir con el escenario analizado']);
-  const conclusion=join([`${selected||'La selección propuesta'} solo es válida en el estado live descrito y mientras conserve una ventaja estadística y de precio verificable frente al resto de mercados analizados`,'La cuota Bet365 es obligatoria y la aprobación final continúa siendo humana']);
-  return {opening,thesis,value,timing,risk,conclusion,full:[opening,thesis,value,timing,risk,conclusion].filter(Boolean).join('\n\n')};
+  const conclusion=join([`${selected||'La selección propuesta'} solo es válida mientras conserve una ventaja estadística y de precio verificable frente al resto de mercados analizados`,'La cuota Bet365 es obligatoria y la aprobación final continúa siendo humana']);
+  return {opening,thesis,value,alternatives,timing,risk,conclusion,full:[opening,thesis,value,alternatives,timing,risk,conclusion].filter(Boolean).join('\n\n')};
 }
 export function validateProfessionalNarrative(input={}){
   const narrative=buildProfessionalTipsterNarrative(input),blockers=[];
@@ -58,6 +78,10 @@ export function validateProfessionalNarrative(input={}){
     if(!text(input.score))blockers.push('LIVE_SCORE_REQUIRED');
     if(entry.length<35)blockers.push('LIVE_ENTRY_CONDITION_REQUIRED');
     if(invalidation.length<35)blockers.push('LIVE_INVALIDATION_CONDITION_REQUIRED');
+  }else{
+    const comparison=marketComparison(input);
+    if(comparison.actual<3||comparison.ranked.length<1||comparison.discarded.length<2)blockers.push('PREMATCH_MARKET_COMPARISON_REQUIRED');
+    if(!text(input.marketSelectionReason)&&!comparison.summary)blockers.push('MARKET_SELECTION_JUSTIFICATION_REQUIRED');
   }
   if(input.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
   if(input.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
