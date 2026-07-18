@@ -26,9 +26,10 @@ function containsBrokenTemplateLanguage(publication={}){
   return values.some(value=>/selection-specific|by non-empty|context and bet365|\bsupported\b|\bavailable\b/i.test(text(value)));
 }
 
-function isPrematchOneXTwo(record={},publication={}){
-  const market=canonical(publication.market||record.market);
-  return publication.live!==true&&['match-winner','h2h','1x2','resultado-final'].includes(market);
+function isRealReviewNotification(record={},publication={}){
+  return text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'
+    && Boolean(text(publication.homeTeam))
+    && Boolean(text(publication.awayTeam));
 }
 
 export function evaluatePrivateReviewQuality(record={},publication={}){
@@ -40,9 +41,9 @@ export function evaluatePrivateReviewQuality(record={},publication={}){
   const marketEvidence=publication.evidence?.market||{};
   const thesis=text(publication.sportsThesis);
 
-  if(isPrematchOneXTwo(record,publication))blockers.push('PREMATCH_1X2_REVIEW_DISABLED');
+  if(publication.live!==true&&['match-winner','h2h','1x2','resultado-final'].includes(market))blockers.push('PREMATCH_1X2_REVIEW_DISABLED');
   if(['draw','empate'].includes(selection)&&Number(publication.odds??record.odds)>=3)blockers.push('HIGH_ODDS_DRAW_REVIEW_DISABLED');
-  if(Number(publication.odds??record.odds)>=3)blockers.push('HIGH_ODDS_PREMATCH_REVIEW_DISABLED');
+  if(publication.live!==true&&Number(publication.odds??record.odds)>=3)blockers.push('HIGH_ODDS_PREMATCH_REVIEW_DISABLED');
   if(alternatives.length<2)blockers.push('REAL_MARKET_COMPARISON_REQUIRED');
   if(new Set(alternatives.map(item=>canonical(item.market||item.name))).size<2)blockers.push('DISTINCT_ALTERNATIVES_REQUIRED');
   if(thesis.length<140)blockers.push('SPORTS_THESIS_TOO_SHALLOW');
@@ -72,9 +73,14 @@ export function privateReviewNotificationKey(record={},publication={}){
 
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
-  if(isPrematchOneXTwo(record,publication)){
+  if(isRealReviewNotification(record,publication)){
     const quality=evaluatePrivateReviewQuality(record,publication);
-    return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
+    return {
+      ok:false,
+      error:'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED',
+      blockers:['EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED',...quality.blockers],
+      diagnostics:quality.diagnostics
+    };
   }
   const key=privateReviewNotificationKey(record,publication);
   const existing=await env.LIVE_KV.get(key);
