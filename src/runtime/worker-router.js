@@ -8,7 +8,7 @@ import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-adm
 import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
-import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-pick-admin.js';
+import { handlePrivateTelegramPickAdmin, handleTelegramPickReviewWebhook } from '../operations/private-telegram-pick-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
@@ -37,9 +37,10 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   return {
     async fetch(request, env, ctx) {
       const url = new URL(request.url), p = url.pathname;
+      if (p === '/api/telegram/pick-review-webhook') return handleTelegramPickReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
-      if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
+      if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
