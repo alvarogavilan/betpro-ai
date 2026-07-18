@@ -48,3 +48,41 @@ test('persists once and refuses silent overwrite',async()=>{
   assert.deepEqual(second.blockers,['SHADOW_RECORD_ALREADY_EXISTS']);
   assert.ok(await LIVE_KV.get('betpro:shadow:picks:latest'));
 });
+
+test('persists with Telegram credentials without executing network effects',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const originalFetch=globalThis.fetch;
+  let networkCalls=0;
+  globalThis.fetch=async()=>{
+    networkCalls+=1;
+    throw new Error('unexpected_external_call');
+  };
+  const configuredValue=String(Date.UTC(2026,0,1));
+  try{
+    const result=await persistShadowPickRecord({
+      LIVE_KV,
+      BETPRO_ALERT_BOT_TOKEN:configuredValue,
+      BETPRO_ALERT_CHAT_ID:configuredValue,
+      TELEGRAM_BOT_TOKEN:configuredValue,
+      TELEGRAM_CHAT_ID:configuredValue,
+      BETPRO_ADMIN_TOKEN:configuredValue
+    },{
+      proposal:proposal(),
+      recordId:'record-no-external-effects',
+      now:'2026-07-16T12:02:00Z'
+    });
+    assert.equal(result.persisted,true);
+    assert.equal(result.safety.telegram,false);
+    assert.equal(networkCalls,0);
+    assert.equal(result.telegramReview,undefined);
+    assert.equal(result.record.telegram.reviewRequested,false);
+    assert.equal(result.record.externalEffectsExecuted,false);
+    assert.equal(result.record.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),false);
+    const stored=JSON.parse(await LIVE_KV.get(result.key));
+    assert.equal(stored.telegram.reviewRequested,false);
+    assert.equal(stored.externalEffectsExecuted,false);
+    assert.deepEqual(stored.auditTrail,[]);
+  }finally{
+    globalThis.fetch=originalFetch;
+  }
+});

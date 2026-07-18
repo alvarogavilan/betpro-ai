@@ -1,5 +1,3 @@
-import { sendPendingReviewTelegram } from './private-telegram-pick-admin.js';
-
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
@@ -83,13 +81,7 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
   await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
-  const review=await sendPendingReviewTelegram(env,built.record,key);
-  if(review.ok){
-    const updated={...built.record,telegram:{...built.record.telegram,reviewRequested:true,reviewRequestedAt:new Date().toISOString(),reviewMessageId:review.messageId,reviewId:review.reviewId},auditTrail:[...built.record.auditTrail,{event:'TELEGRAM_REVIEW_REQUESTED',at:new Date().toISOString(),messageId:review.messageId}]};
-    await env.LIVE_KV.put(key,JSON.stringify(updated));
-    return {...built,record:updated,persisted:true,key,telegramReview:review};
-  }
-  return {...built,persisted:true,key,telegramReview:review};
+  return {...built,persisted:true,key};
 }
 
 export default {buildShadowPickRecord,persistShadowPickRecord};
