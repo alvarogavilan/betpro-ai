@@ -5,6 +5,10 @@ const SUPPORTED_FAMILIES=Object.freeze(new Set([
 ]));
 const LINE_REQUIRED=new Set(['totals','over_under','team_totals','asian_handicap','spreads','corners','cards','shots','player_props']);
 const STATISTICAL_REQUIRED=new Set(['team_totals','corners','cards','shots']);
+const DEFAULT_MIN_RECENT_MATCHES_PER_TEAM=8;
+const DEFAULT_MIN_TOTAL_HISTORICAL_SAMPLE=20;
+const DEFAULT_MIN_EDGE=0.03;
+const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 
 function text(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
@@ -14,6 +18,15 @@ function evidenceFor(candidate){return candidate?.evidence&&typeof candidate.evi
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
 function committeeApproved(candidate){return candidate.committeeApproved===true||candidate?.committee?.approved===true;}
 function activeVetoes(candidate){return list(candidate.vetoes).length?list(candidate.vetoes):list(candidate?.committee?.vetoes);}
+function historicalSample(evidence={}){
+  const historical=evidence?.historical&&typeof evidence.historical==='object'?evidence.historical:{};
+  const recent=historical.recentSample&&typeof historical.recentSample==='object'?historical.recentSample:{};
+  const home=finite(recent.homeMatches??historical.homeMatches);
+  const away=finite(recent.awayMatches??historical.awayMatches);
+  const total=finite(historical.sampleSize??historical.totalMatches??((home!==null&&away!==null)?home+away:null));
+  const h2h=finite(historical?.headToHead?.matches??historical.h2hMatches);
+  return {home,away,total,h2h,provided:Object.keys(historical).length>0};
+}
 
 export function validatePrematchMarketCandidate(candidate={},options={}){
   const blockers=[];
@@ -22,9 +35,12 @@ export function validatePrematchMarketCandidate(candidate={},options={}){
   const modelProbability=boundedProbability(candidate.modelProbability);
   const impliedProbability=odds&&odds>1?1/odds:null;
   const evidence=evidenceFor(candidate);
+  const sample=historicalSample(evidence);
   const kickoffAt=Date.parse(candidate.kickoffAt||candidate.kickoff||options.kickoffAt||'');
   const observedAt=Date.parse(candidate.observedAt||options.observedAt||new Date().toISOString());
   const hoursToKickoff=Number.isFinite(kickoffAt)&&Number.isFinite(observedAt)?(kickoffAt-observedAt)/3600000:null;
+  const minRecent=finite(options.minRecentMatchesPerTeam)??DEFAULT_MIN_RECENT_MATCHES_PER_TEAM;
+  const minHistorical=finite(options.minTotalHistoricalSample)??DEFAULT_MIN_TOTAL_HISTORICAL_SAMPLE;
 
   if(!SUPPORTED_FAMILIES.has(family))blockers.push('UNSUPPORTED_MARKET_FAMILY');
   if(candidate.live===true)blockers.push('PREMATCH_ONLY');
@@ -36,6 +52,12 @@ export function validatePrematchMarketCandidate(candidate={},options={}){
   if(!evidence.sporting)blockers.push('SPORTING_EVIDENCE_REQUIRED');
   if(!evidence.market)blockers.push('MARKET_EVIDENCE_REQUIRED');
   if(!evidence.marketSpecific)blockers.push('MARKET_SPECIFIC_EVIDENCE_REQUIRED');
+  if(sample.provided){
+    if(sample.home!==null&&sample.home<minRecent)blockers.push('HOME_RECENT_SAMPLE_TOO_SMALL');
+    if(sample.away!==null&&sample.away<minRecent)blockers.push('AWAY_RECENT_SAMPLE_TOO_SMALL');
+    if(sample.total!==null&&sample.total<minHistorical)blockers.push('HISTORICAL_SAMPLE_TOO_SMALL');
+    if(sample.home===null&&sample.away===null&&sample.total===null)blockers.push('QUANTIFIED_HISTORICAL_SAMPLE_REQUIRED');
+  }
   if(STATISTICAL_REQUIRED.has(family)&&!evidence.statistical)blockers.push('STATISTICAL_EVIDENCE_REQUIRED');
   if(family==='player_props'&&!evidence.player)blockers.push('PLAYER_SPECIFIC_EVIDENCE_REQUIRED');
   if(!committeeApproved(candidate))blockers.push('COMMITTEE_APPROVAL_REQUIRED');
@@ -44,7 +66,7 @@ export function validatePrematchMarketCandidate(candidate={},options={}){
 
   const edge=modelProbability!==null&&impliedProbability!==null?modelProbability-impliedProbability:null;
   const expectedValue=modelProbability!==null&&odds!==null?(modelProbability*odds)-1:null;
-  return {ok:blockers.length===0,blockers,family,odds,modelProbability,impliedProbability,edge,expectedValue,hoursToKickoff};
+  return {ok:blockers.length===0,blockers,family,odds,modelProbability,impliedProbability,edge,expectedValue,hoursToKickoff,historicalSample:sample};
 }
 
 export function scorePrematchMarketCandidate(candidate={},validated=null){
@@ -59,11 +81,16 @@ export function scorePrematchMarketCandidate(candidate={},validated=null){
 
 export function selectBestPrematchMarket(candidates=[],options={}){
   const evaluated=[];
+  const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
+  const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
   for(const candidate of Array.isArray(candidates)?candidates:[]){
     const validation=validatePrematchMarketCandidate(candidate,options);
     if(!validation.ok){evaluated.push({candidate,eligible:false,blockers:validation.blockers});continue;}
     const metrics=scorePrematchMarketCandidate(candidate,validation);
-    if(!metrics||metrics.expectedValue<=0||metrics.edge<=0){evaluated.push({candidate,eligible:false,blockers:['POSITIVE_VALUE_REQUIRED'],validation,metrics});continue;}
+    const valueBlockers=[];
+    if(!metrics||metrics.edge<minEdge)valueBlockers.push('MINIMUM_EDGE_REQUIRED');
+    if(!metrics||metrics.expectedValue<minExpectedValue)valueBlockers.push('MINIMUM_EXPECTED_VALUE_REQUIRED');
+    if(valueBlockers.length){evaluated.push({candidate,eligible:false,blockers:valueBlockers,validation,metrics});continue;}
     evaluated.push({candidate,eligible:true,validation,metrics,score:metrics.score});
   }
   const eligible=evaluated.filter(item=>item.eligible)
@@ -84,7 +111,7 @@ export function selectBestPrematchMarket(candidates=[],options={}){
     marketFamiliesCompared:[...new Set(eligible.map(item=>item.validation.family))],
     evaluatedCount:evaluated.length,
     eligibleCount:eligible.length,
-    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false}
+    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false,minRecentMatchesPerTeam:minRecent,minHistoricalSample:minHistorical,minEdge,minExpectedValue}
   };
 }
 
