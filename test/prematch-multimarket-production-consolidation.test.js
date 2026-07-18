@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {selectBestPrematchMarket,validatePrematchMarketCandidate} from '../src/markets/prematch-multimarket-selector.js';
+import {rankPrematchMarketCandidates} from '../src/decision/prematch-multimarket-candidate-engine.js';
+import {selectWatcherPrematchPick} from '../scripts/first-pick-prematch-selector.mjs';
+
+const observedAt='2026-07-18T10:00:00.000Z';
+const kickoffAt='2026-07-18T18:00:00.000Z';
+const common={
+  kickoffAt,observedAt,live:false,bet365Verified:true,committeeApproved:true,vetoes:[],
+  evidence:{sporting:{ok:true},market:{ok:true},marketSpecific:{ok:true}}
+};
+
+test('decision compatibility layer and watcher use the same canonical ranking',()=>{
+  const candidates=[
+    {...common,marketFamily:'match_winner',selection:'away',bet365Odds:2.25,modelProbability:0.48,evidenceQuality:0.65,marketStability:0.7},
+    {...common,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:2.05,modelProbability:0.58,evidenceQuality:0.9,marketStability:0.85}
+  ];
+  const canonical=selectBestPrematchMarket(candidates,{observedAt});
+  const compatibility=rankPrematchMarketCandidates(candidates,{observedAt});
+  assert.equal(canonical.selected.marketFamily,'totals');
+  assert.equal(compatibility.selected.marketFamily,'totals');
+  assert.equal(compatibility.selected.rankingScore,canonical.selected.rankingScore);
+
+  const watcher=selectWatcherPrematchPick({prematchMarketCandidates:candidates,bestPick:{fixture:{kickoff:kickoffAt}}},observedAt);
+  assert.equal(watcher.usedMultimarket,true);
+  assert.equal(watcher.pick.market,'totals');
+  assert.equal(watcher.pick.line,2.5);
+  assert.deepEqual(watcher.pick.marketIntelligence.marketFamiliesCompared,['totals','match_winner']);
+});
+
+test('specialised markets require their own evidence and committee approval',()=>{
+  const corners={...common,marketFamily:'corners',selection:'over',line:9.5,bet365Odds:1.95,modelProbability:0.57};
+  const missingStatistical=validatePrematchMarketCandidate(corners,{observedAt});
+  assert.equal(missingStatistical.ok,false);
+  assert.ok(missingStatistical.blockers.includes('STATISTICAL_EVIDENCE_REQUIRED'));
+
+  const vetoed=validatePrematchMarketCandidate({...corners,evidence:{...corners.evidence,statistical:{sample:10}},vetoes:['DATA_CONTRADICTION']},{observedAt});
+  assert.equal(vetoed.ok,false);
+  assert.ok(vetoed.blockers.includes('ACTIVE_COMMITTEE_VETO'));
+
+  const player=validatePrematchMarketCandidate({...common,marketFamily:'player_props',selection:'player_shots_over',line:1.5,bet365Odds:2.1,modelProbability:0.52},{observedAt});
+  assert.ok(player.blockers.includes('PLAYER_SPECIFIC_EVIDENCE_REQUIRED'));
+});
+
+test('watcher fails closed instead of falling back when supplied multimarket universe is invalid',()=>{
+  const result=selectWatcherPrematchPick({
+    prematchMarketCandidates:[{...common,marketFamily:'corners',selection:'over',line:9.5,bet365Odds:2.05,modelProbability:0.56}],
+    bestPick:{market:'match_winner',selection:'home',odds:2.0}
+  },observedAt);
+  assert.equal(result.usedMultimarket,true);
+  assert.equal(result.pick,null);
+  assert.deepEqual(result.blockers,['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']);
+  assert.ok(result.selection.discarded[0].reason.includes('STATISTICAL_EVIDENCE_REQUIRED'));
+});
