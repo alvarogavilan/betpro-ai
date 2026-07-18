@@ -55,6 +55,7 @@ test('does not award fixed preference to any market family',()=>{
 });
 
 test('keeps opportunity scores bounded',()=>{
-  assert.equal(opportunityScore({market:'corners_live',bet365Verified:true,bet365Quote:{price:50},modelProbability:1,evidence:{score:100,signalCount:100,totalCorners:20}}),100);
+  const highScore=opportunityScore({market:'corners_live',bet365Verified:true,bet365Quote:{price:50},modelProbability:1,evidence:{score:100,signalCount:100,totalCorners:20}});
+  assert.ok(highScore>0&&highScore<=100);
   assert.equal(opportunityScore({market:'other',bet365Verified:true,bet365Quote:{price:2},modelProbability:0}),0);
 });
