@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'src/operations/live-radar-admin.js'
       - 'src/operations/live-radar-verified-*.js'
       - 'src/intelligence/api-football-live-radar-adapter.js'
       - 'src/intelligence/live-radar-bet365-verifier.js'
