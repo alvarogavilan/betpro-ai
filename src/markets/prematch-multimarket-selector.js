@@ -48,7 +48,6 @@ export function validatePrematchMarketCandidate(candidate={},options={}){
   if(odds===null||odds<=1)blockers.push('VALID_BET365_ODDS_REQUIRED');
   if(modelProbability===null)blockers.push('MODEL_PROBABILITY_REQUIRED');
   if(!text(candidate.selection))blockers.push('SELECTION_REQUIRED');
-  if(!text(candidate.competition))blockers.push('COMPETITION_REQUIRED');
   if(LINE_REQUIRED.has(family)&&(candidate.line===undefined||candidate.line===null||text(candidate.line)===''))blockers.push('EXACT_LINE_REQUIRED');
   if(!evidence.sporting)blockers.push('SPORTING_EVIDENCE_REQUIRED');
   if(!evidence.market)blockers.push('MARKET_EVIDENCE_REQUIRED');
