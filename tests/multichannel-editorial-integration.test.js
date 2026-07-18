@@ -18,8 +18,8 @@ test('private review exposes differentiated professional editorial sections',()=
   const result=renderPickForChannel({...pick,humanReviewApproved:false},'private_review');
   assert.equal(result.ok,true);
   for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','MOMENTO DE ENTRADA','RIESGO SIN MAQUILLAJE','CONCLUSIÓN BETPRO AI'])assert.match(result.content,new RegExp(section));
-  assert.match(result.content,/Partido de LaLiga · Primera División/);
-  assert.match(result.content,/más de la línea 2.5/);
+  assert.match(result.content,/🏆 LaLiga · Primera División/);
+  assert.match(result.content,/más de la línea 2.5/i);
   assert.doesNotMatch(result.content,/No estamos ante una elección por intuición|\baway\b|\bhome\b/i);
   assert.doesNotMatch(result.content,/apuesta segura|garantizado|fija/i);
 });
