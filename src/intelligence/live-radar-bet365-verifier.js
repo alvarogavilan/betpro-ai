@@ -2,7 +2,7 @@ const normalizer = require('./bet365-live-quote-normalizer');
 const ranker = require('./live-market-opportunity-ranker');
 
 const { normalizeBet365LiveQuotes, verifyBet365LiveCandidate } = normalizer;
-const { rankVerifiedMarketOpportunities } = ranker;
+const { evaluateMarketOpportunity, rankVerifiedMarketOpportunities } = ranker;
 
 function cloneCandidate(candidate = {}) {
   return { ...candidate, evidence: candidate?.evidence && typeof candidate.evidence === 'object' ? { ...candidate.evidence } : {} };
@@ -27,36 +27,47 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
     else pendingMarkets.push(enriched);
   }
 
+  const evaluatedVerifiedMarkets = verifiedMarkets.map(evaluateMarketOpportunity);
   const rankedVerifiedMarkets = rankVerifiedMarketOpportunities(verifiedMarkets);
+  const discardedVerifiedMarkets = evaluatedVerifiedMarkets.filter(item => !item.selectionEligible);
   const bestVerifiedMarket = rankedVerifiedMarkets[0] || null;
   const coverage = {
     ...(radar?.marketCoverage || {}),
     quoted: [...new Set(verifiedMarkets.map(item => item.market))],
     bet365Verified: [...new Set(verifiedMarkets.map(item => item.market))],
-    completeForPick: candidates.length > 0 && pendingMarkets.length === 0,
+    completeForPick: candidates.length > 0 && pendingMarkets.length === 0 && Boolean(bestVerifiedMarket),
     blocker: candidates.length === 0
       ? 'LIVE_MARKET_SIGNAL_REQUIRED'
       : pendingMarkets.length
         ? 'LIVE_MARKET_QUOTES_REQUIRED'
-        : null
+        : !bestVerifiedMarket
+          ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
+          : null
   };
 
   return {
     ...radar,
-    recommendedMarkets: [...rankedVerifiedMarkets, ...pendingMarkets],
-    verifiedMarkets: rankedVerifiedMarkets,
+    recommendedMarkets: [...rankedVerifiedMarkets, ...discardedVerifiedMarkets, ...pendingMarkets],
+    verifiedMarkets: evaluatedVerifiedMarkets,
     rankedVerifiedMarkets,
+    discardedVerifiedMarkets,
     bestVerifiedMarket,
     pendingMarkets,
     marketCoverage: coverage,
     marketIntelligence: {
-      strategy: 'BEST_VERIFIED_OPPORTUNITY_ACROSS_MARKET_FAMILIES',
+      strategy: 'HIGHEST_POSITIVE_EXPECTED_VALUE_ACROSS_VERIFIED_MARKETS',
       candidatesConsidered: candidates.length,
-      verifiedCandidates: rankedVerifiedMarkets.length,
+      bet365VerifiedCandidates: verifiedMarkets.length,
+      eligibleCandidates: rankedVerifiedMarkets.length,
+      discardedCandidates: discardedVerifiedMarkets.length + pendingMarkets.length,
       familiesConsidered: [...new Set(candidates.map(item => ranker.MARKET_FAMILIES[item.market] || 'other'))],
       selectedMarket: bestVerifiedMarket?.market || null,
       selectedFamily: bestVerifiedMarket?.marketFamily || null,
       selectedScore: bestVerifiedMarket?.opportunityScore ?? null,
+      selectedExpectedValue: bestVerifiedMarket?.expectedValue ?? null,
+      selectedEdge: bestVerifiedMarket?.edge ?? null,
+      selectedModelProbability: bestVerifiedMarket?.modelProbability ?? null,
+      selectedImpliedProbability: bestVerifiedMarket?.impliedProbability ?? null,
       noResultMarketPreference: true,
       humanReviewRequired: true
     },
@@ -66,7 +77,7 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
       candidatesReceived: candidates.length,
       verified: verifiedMarkets.length,
       pending: pendingMarkets.length,
-      allVerified: coverage.completeForPick,
+      allVerified: pendingMarkets.length === 0,
       humanReviewRequired: true
     }
   };

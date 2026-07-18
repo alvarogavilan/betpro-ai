@@ -7,8 +7,8 @@ const nowMs = Date.parse('2026-07-15T20:20:00.000Z');
 function radar() {
   return {
     recommendedMarkets: [
-      { market:'total_goals_live', selection:'over', line:2.5, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true },
-      { market:'next_goal', selection:'home', status:'PENDING_MARKET_QUOTE', humanReviewRequired:true }
+      { market:'total_goals_live', selection:'over', line:2.5, modelProbability:0.61, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true },
+      { market:'next_goal', selection:'home', modelProbability:0.52, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true }
     ],
     marketCoverage:{ signalled:['total_goals_live','next_goal'],quoted:[],bet365Verified:[],completeForPick:false,blocker:'LIVE_MARKET_QUOTES_REQUIRED' }
   };
@@ -24,18 +24,20 @@ function payload(rows = {}) {
   };
 }
 
-test('verifies every live radar candidate only with exact fresh Bet365 quotes',()=>{
+test('verifies and ranks every live candidate only with exact fresh Bet365 quotes and positive expected value',()=>{
   const result=verifyRadarCandidates(radar(),payload({
     totals:[{ selection:'over',line:2.5,price:1.91 }],
     next:[{ selection:'home',price:2.2 }]
   }),nowMs);
   assert.equal(result.verifiedMarkets.length,2);
+  assert.equal(result.rankedVerifiedMarkets.length,2);
   assert.equal(result.pendingMarkets.length,0);
   assert.equal(result.marketCoverage.completeForPick,true);
   assert.equal(result.marketCoverage.blocker,null);
   assert.equal(result.bet365Verification.allVerified,true);
   assert.ok(result.recommendedMarkets.every(item=>item.bet365Verified));
   assert.ok(result.recommendedMarkets.every(item=>item.humanReviewRequired));
+  assert.ok(result.bestVerifiedMarket.expectedValue>0);
 });
 
 test('keeps the radar blocked when one exact Bet365 line is missing',()=>{
@@ -57,4 +59,16 @@ test('fails closed when the Bet365 payload is absent',()=>{
   assert.equal(result.bet365Verification.bookmaker,'Bet365');
   assert.equal(result.bet365Verification.allVerified,false);
   assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
+});
+
+test('discards a verified quote when the model probability is missing',()=>{
+  const input=radar();
+  delete input.recommendedMarkets[0].modelProbability;
+  const result=verifyRadarCandidates(input,payload({
+    totals:[{ selection:'over',line:2.5,price:1.91 }],
+    next:[{ selection:'home',price:2.2 }]
+  }),nowMs);
+  assert.equal(result.discardedVerifiedMarkets.length,1);
+  assert.ok(result.discardedVerifiedMarkets[0].rejectionReasons.includes('MODEL_PROBABILITY_REQUIRED'));
+  assert.equal(result.marketCoverage.completeForPick,true);
 });
