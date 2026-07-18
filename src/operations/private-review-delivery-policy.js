@@ -26,15 +26,15 @@ function containsBrokenTemplateLanguage(publication={}){
   return values.some(value=>/selection-specific|by non-empty|context and bet365|\bsupported\b|\bavailable\b/i.test(text(value)));
 }
 
-function isCompleteReviewNotification(record={},publication={}){
-  return text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'
-    && Boolean(text(publication.homeTeam))
-    && Boolean(text(publication.awayTeam))
-    && Boolean(text(publication.market||record.market))
-    && Boolean(text(publication.selection||record.selection))
-    && finite(publication.odds??record.odds)
-    && publication.bet365Verified===true
-    && publication.committeeApproved===true;
+function isBlockedHighOddsPrematchDraw(record={},publication={}){
+  const market=canonical(publication.market||record.market);
+  const selection=canonical(publication.selection||record.selection);
+  const odds=Number(publication.odds??record.odds);
+  return publication.live!==true
+    && ['match-winner','h2h','1x2','resultado-final'].includes(market)
+    && ['draw','empate'].includes(selection)
+    && Number.isFinite(odds)
+    && odds>=3;
 }
 
 export function evaluatePrivateReviewQuality(record={},publication={}){
@@ -77,9 +77,9 @@ export function privateReviewNotificationKey(record={},publication={}){
 
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
-  if(isCompleteReviewNotification(record,publication)){
+  if(isBlockedHighOddsPrematchDraw(record,publication)){
     const quality=evaluatePrivateReviewQuality(record,publication);
-    if(!quality.ok)return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
+    return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
   }
   const key=privateReviewNotificationKey(record,publication);
   const existing=await env.LIVE_KV.get(key);
