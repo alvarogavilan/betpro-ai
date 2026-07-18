@@ -12,7 +12,7 @@ function memoryKv(){
 }
 
 const badDraw={
-  recordId:'pick-bad-draw',fixtureId:'fixture-1',market:'match_winner',selection:'draw',odds:3.5,
+  recordId:'pick-bad-draw',fixtureId:'fixture-1',state:'SHADOW_PENDING_HUMAN_REVIEW',market:'match_winner',selection:'draw',odds:3.5,
   publication:{
     fixtureId:'fixture-1',homeTeam:'Östers IF',awayTeam:'IK Brage',market:'match_winner',selection:'draw',odds:3.5,
     sportsThesis:'Östers IF vs IK Brage: la selección draw se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.',
@@ -47,9 +47,10 @@ test('allows only concrete, quantified and genuinely compared non-1X2 candidates
     ],
     committee:{votes:[{department:'sporting',reason:'El volumen de tiros y tiros a puerta respalda específicamente la selección.'}]}
   };
-  const quality=evaluatePrivateReviewQuality({market:'totals',selection:'over',odds:1.91},publication);
+  const record={recordId:'pick-good',state:'SHADOW_PENDING_HUMAN_REVIEW',market:'totals',selection:'over',odds:1.91};
+  const quality=evaluatePrivateReviewQuality(record,publication);
   assert.equal(quality.ok,true);
-  const reserved=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},{recordId:'pick-good',market:'totals',selection:'over',odds:1.91},publication);
+  const reserved=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},record,publication);
   assert.equal(reserved.ok,true);
   assert.equal(reserved.duplicate,false);
 });
