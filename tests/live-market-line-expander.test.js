@@ -1,0 +1,48 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {expandLiveMarketCandidates}=require('../src/intelligence/live-market-line-expander');
+
+const byMarket=(items,market)=>items.filter(item=>item.market===market);
+
+test('expands aggregate live signals into exact Bet365 lines without inventing probabilities',()=>{
+  const expanded=expandLiveMarketCandidates([
+    {market:'corners_live',selection:'over',evidence:{score:72,signalCount:4,totalCorners:8}},
+    {market:'cards_live',selection:'over',evidence:{score:66,signalCount:3,totalCards:3}},
+    {market:'shots_live',selection:'over',evidence:{score:70,signalCount:4,totalShots:16}},
+    {market:'asian_handicap_live',selection:'home',evidence:{score:74,signalCount:5}}
+  ]);
+  assert.deepEqual(byMarket(expanded,'corners_live').map(item=>item.line),[8.5,9.5,10.5,11.5]);
+  assert.deepEqual(byMarket(expanded,'cards_live').map(item=>item.line),[3.5,4.5,5.5]);
+  assert.deepEqual(byMarket(expanded,'shots_live').map(item=>item.line),[16.5,18.5,20.5]);
+  assert.deepEqual(byMarket(expanded,'asian_handicap_live').map(item=>item.line),[-0.25,-0.5,-0.75]);
+  assert.ok(expanded.every(item=>item.modelProbability===undefined));
+  assert.ok(expanded.every(item=>item.probabilityBlocker==='MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE'));
+});
+
+test('attaches only an upstream line-specific probability to the matching exact line',()=>{
+  const expanded=expandLiveMarketCandidates([{
+    market:'corners_live',
+    selection:'over',
+    evidence:{totalCorners:8},
+    lineProbabilities:{'8.5':0.61,'9.5':57},
+    lineProbabilitySource:'LIVE_CORNERS_MODEL_V2'
+  }]);
+  assert.equal(expanded[0].modelProbability,0.61);
+  assert.equal(expanded[1].modelProbability,0.57);
+  assert.equal(expanded[0].probabilitySource,'LIVE_CORNERS_MODEL_V2');
+  assert.equal(expanded[2].modelProbability,undefined);
+  assert.equal(expanded[2].probabilityBlocker,'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE');
+});
+
+test('keeps an already exact candidate unchanged and does not invent a missing probability',()=>{
+  const candidate={market:'total_goals_live',selection:'over',line:2.5,evidence:{score:80}};
+  const [expanded]=expandLiveMarketCandidates([candidate]);
+  assert.deepEqual(expanded,candidate);
+  assert.equal(expanded.modelProbability,undefined);
+});
+
+test('keeps non-line markets unchanged instead of deriving probability from evidence score',()=>{
+  const candidate={market:'next_goal',selection:'home',evidence:{score:68,signalCount:3}};
+  const [expanded]=expandLiveMarketCandidates([candidate]);
+  assert.deepEqual(expanded,candidate);
+});
