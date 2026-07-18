@@ -10,6 +10,7 @@ import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
 import { handlePrivateTelegramPickAdmin, handleTelegramPickReviewWebhook } from '../operations/private-telegram-pick-admin.js';
 import { handleXMarketingAdmin, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
+import { handleMultichannelMarketingAdmin, runScheduledMultichannelMarketing } from '../operations/multichannel-marketing-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
@@ -44,6 +45,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
+      if (p.startsWith('/api/admin/marketing/multichannel/')) return handleMultichannelMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
       if (p === '/api/admin/providers/odds-api-io/verify') return handleOddsApiIoVerifyAdmin(request, env);
@@ -72,6 +74,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) jobs.push(scheduledMarketingBrief(env));
       if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) jobs.push(scheduledOperationalLaunch(env));
       if (enabledFlag(env.BETPRO_X_MARKETING_QUEUE_ENABLED)) jobs.push(runScheduledXMarketing(env));
+      if (enabledFlag(env.BETPRO_MULTICHANNEL_MARKETING_ENABLED)) jobs.push(runScheduledMultichannelMarketing(env));
       if (typeof scheduledFeedOrchestrator === 'function') jobs.push(scheduledFeedOrchestrator({ env, controller }));
       return Promise.allSettled(jobs);
     }
