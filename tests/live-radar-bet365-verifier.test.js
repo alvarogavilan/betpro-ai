@@ -7,8 +7,8 @@ const nowMs = Date.parse('2026-07-15T20:20:00.000Z');
 function radar() {
   return {
     recommendedMarkets: [
-      { market:'total_goals_live', selection:'over', line:2.5, modelProbability:0.61, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true },
-      { market:'next_goal', selection:'home', modelProbability:0.52, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true }
+      { market:'total_goals_live', selection:'over', line:2.5, minute:63, modelProbability:0.61, evidence:{minute:63,signalCount:5,shots:12,corners:6}, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true },
+      { market:'next_goal', selection:'home', minute:63, modelProbability:0.52, evidence:{minute:63,signalCount:4,shots:12,corners:6}, status:'PENDING_MARKET_QUOTE', humanReviewRequired:true }
     ],
     marketCoverage:{ signalled:['total_goals_live','next_goal'],quoted:[],bet365Verified:[],completeForPick:false,blocker:'LIVE_MARKET_QUOTES_REQUIRED' }
   };
