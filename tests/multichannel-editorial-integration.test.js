@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { renderPickForChannel } from '../src/publication/multichannel-pick-renderer.js';
 
 const pick={
-  recordId:'editorial-1',homeTeam:'Betis',awayTeam:'Valencia',competition:'LaLiga',live:true,minute:67,score:'1-1',market:'totals',selection:'over',line:'2.5',odds:1.92,bookmaker:'Bet365',confidence:79,
+  recordId:'editorial-1',homeTeam:'Betis',awayTeam:'Valencia',competition:'LaLiga',division:'Primera División',live:true,minute:67,score:'1-1',market:'totals',selection:'over',line:'2.5',odds:1.92,bookmaker:'Bet365',confidence:79,
   modelProbability:0.59,edge:0.069,marketMispricingReason:'El precio todavía no refleja por completo la aceleración ofensiva observada tras el descanso.',
   sportsThesis:'El ritmo ofensivo ha aumentado de forma sostenida, ambos equipos llegan con frecuencia al área y el empate mantiene incentivos competitivos claros para buscar un tercer gol.',
   strengths:['volumen ofensivo creciente','incentivo competitivo bilateral'],
@@ -18,7 +18,9 @@ test('private review exposes differentiated professional editorial sections',()=
   const result=renderPickForChannel({...pick,humanReviewApproved:false},'private_review');
   assert.equal(result.ok,true);
   for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','MOMENTO DE ENTRADA','RIESGO SIN MAQUILLAJE','CONCLUSIÓN BETPRO AI'])assert.match(result.content,new RegExp(section));
-  assert.match(result.content,/No estamos ante una elección por intuición/);
+  assert.match(result.content,/Partido de LaLiga · Primera División/);
+  assert.match(result.content,/más de la línea 2.5/);
+  assert.doesNotMatch(result.content,/No estamos ante una elección por intuición|\baway\b|\bhome\b/i);
   assert.doesNotMatch(result.content,/apuesta segura|garantizado|fija/i);
 });
 
