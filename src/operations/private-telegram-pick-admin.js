@@ -42,17 +42,21 @@ export function buildDetailedPrivatePickMessage(record,pub){
   ].filter(Boolean).join('\n');
 }
 function telegramCredentials(env={}){
+  const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID);
+  const canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID);
+  if(alertToken&&alertChatId)return {token:alertToken,chatId:alertChatId,tokenSource:text('BETPRO_ALERT_BOT_TOKEN'),chatIdSource:'BETPRO_ALERT_CHAT_ID'};
+  if(canonicalToken&&canonicalChatId)return {token:canonicalToken,chatId:canonicalChatId,tokenSource:text('TELEGRAM_BOT_TOKEN'),chatIdSource:'TELEGRAM_CHAT_ID'};
   return {
-    token:text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),
-    chatId:text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID),
-    tokenSource:text(env.TELEGRAM_BOT_TOKEN)?'TELEGRAM_BOT_TOKEN':text(env.BETPRO_ALERT_BOT_TOKEN)?'BETPRO_ALERT_BOT_TOKEN':null,
-    chatIdSource:text(env.TELEGRAM_CHAT_ID)?'TELEGRAM_CHAT_ID':text(env.BETPRO_ALERT_CHAT_ID)?'BETPRO_ALERT_CHAT_ID':null
+    token:alertToken||canonicalToken,
+    chatId:alertChatId||canonicalChatId,
+    tokenSource:alertToken?'BETPRO_ALERT_BOT_TOKEN':canonicalToken?'TELEGRAM_BOT_TOKEN':null,
+    chatIdSource:alertChatId?'BETPRO_ALERT_CHAT_ID':canonicalChatId?'TELEGRAM_CHAT_ID':null
   };
 }
 async function sendPrivateTelegram(env,message){
   const credentials=telegramCredentials(env),token=credentials.token,chatId=credentials.chatId; if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'}; if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'};
   const response=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
-  let payload=null; try{payload=await response.json();}catch{} if(!response.ok||payload?.ok!==true)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:response.status,detail:text(payload?.description)};
+  let payload=null; try{payload=await response.json();}catch{} if(!response.ok||payload?.ok!==true)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:response.status,detail:text(payload?.description),credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource}};
   return {ok:true,messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??chatId),credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource}};
 }
 function settlementFrom(record,body){

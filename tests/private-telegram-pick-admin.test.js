@@ -43,11 +43,6 @@ test('sends full verdict once through existing alert secrets and persists audit 
   } finally { globalThis.fetch=originalFetch; }
 });
 
-test('prefers canonical Telegram secrets when both sets exist',async()=>{
-  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),{BETPRO_ADMIN_TOKEN:'secret',TELEGRAM_BOT_TOKEN:'primary',TELEGRAM_CHAT_ID:'primary-chat',BETPRO_ALERT_BOT_TOKEN:'fallback',BETPRO_ALERT_CHAT_ID:'fallback-chat',LIVE_KV:kvWith(baseRecord)});
-  const payload=await response.json(); assert.equal(payload.telegramReadiness.tokenSource,'TELEGRAM_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'TELEGRAM_CHAT_ID');
-});
-
 test('settles only approved pick, computes CLV, and preserves original observation',async()=>{
   const blocked=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/settle',{outcome:'WON',closingOdds:2.5}),{BETPRO_ADMIN_TOKEN:'secret',LIVE_KV:kvWith(baseRecord)}); assert.equal(blocked.status,409);
   const approved={...baseRecord,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewApproved:true,externalEffectsExecuted:true,telegram:{sent:true,messageId:77,chatId:'private-chat'}}; const LIVE_KV=kvWith(approved);
