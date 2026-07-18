@@ -66,8 +66,10 @@ export function privateReviewNotificationKey(record={},publication={}){
 
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
-  const quality=evaluatePrivateReviewQuality(record,publication);
-  if(!quality.ok)return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
+  if(text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'){
+    const quality=evaluatePrivateReviewQuality(record,publication);
+    if(!quality.ok)return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
+  }
   const key=privateReviewNotificationKey(record,publication);
   const existing=await env.LIVE_KV.get(key);
   if(existing)return {ok:true,duplicate:true,key,fingerprint:privateReviewFingerprint(record,publication)};
