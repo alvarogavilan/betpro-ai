@@ -61,6 +61,25 @@ function payloadForFixture(payloads = {}, fixtureId) {
   return payloads[String(fixtureId)] || payloads[fixtureId] || {};
 }
 
+function recoveryPriority(event = {}, payloads = {}) {
+  const payload = payloadForFixture(payloads,event.fixtureId);
+  const recommendedMarkets = Array.isArray(event?.radar?.recommendedMarkets) ? event.radar.recommendedMarkets.length : 0;
+  const signalCount = Number(event?.radar?.signalCount || 0);
+  const momentum = Math.abs(Number(event?.radar?.momentumScore || 0));
+  const minute = Number(event?.minute || event?.fixture?.status?.elapsed || 0);
+  return (Object.keys(payload).length ? 10_000 : 0) + (recommendedMarkets * 1_000) + (signalCount * 100) + (momentum * 10) + minute;
+}
+
+function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) {
+  return [...events]
+    .sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0))
+    .slice(0,limit);
+}
+
+function rateLimitFailureSince(diagnostics = {}, startIndex = 0) {
+  return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || '')));
+}
+
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
 
 function apiFootballError(payload = {}, status = 0) {
@@ -128,6 +147,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const limit = statisticsRecoveryLimit(options);
   const restrictToBet365Matches = Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
+  const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
   const diagnostics = {
     attempted:eligible.length > 0,
     eligibleFixtures:eligible.length,
@@ -136,22 +156,22 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
     recoveredFixtureIds:[],
     rateLimitRetries:[],
     emptyStatisticsRetries:[],
+    stoppedAfterRateLimit:false,
     failed:[]
   };
   if (!eligible.length) return { events,diagnostics };
 
   const key = apiFootballKey(env);
   if (!key) {
-    const targets=eligible.slice(0,limit);
     return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
   }
   const fetchImpl = options.fetchImpl || fetch;
   const replacements = new Map();
 
-  for (const event of eligible) {
-    if (diagnostics.recoveredFixtureIds.length >= limit) break;
+  for (const event of targets) {
     const fixtureId = event.fixtureId;
     diagnostics.targetedFixtureIds.push(fixtureId);
+    const failureStart = diagnostics.failed.length;
 
     const fixtures = await requestWithOneRateLimitRetry(
       () => apiFootballJson(fetchImpl,key,`/fixtures?id=${encodeURIComponent(fixtureId)}`),
@@ -160,13 +180,22 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
       diagnostics,
       options
     );
+    if (rateLimitFailureSince(diagnostics,failureStart)) {
+      diagnostics.stoppedAfterRateLimit=true;
+      break;
+    }
     const fixture = fixtures?.[0];
     if (!fixture) {
       if (fixtures) diagnostics.failed.push({ fixtureId,stage:'fixture',attempt:1,error:'LIVE_FIXTURE_EMPTY' });
       continue;
     }
 
+    const statisticsFailureStart = diagnostics.failed.length;
     const statistics = await requestStatisticsWithEmptyRetry(fetchImpl,key,fixtureId,diagnostics,options);
+    if (rateLimitFailureSince(diagnostics,statisticsFailureStart)) {
+      diagnostics.stoppedAfterRateLimit=true;
+      break;
+    }
     if (!statistics || statistics.length === 0) continue;
 
     replacements.set(String(fixtureId),{ ...event,statisticsError:null,radar:buildApiFootballLiveRadar({ fixture,statistics }) });
