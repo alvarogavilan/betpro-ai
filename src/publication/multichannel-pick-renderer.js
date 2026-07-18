@@ -1,3 +1,5 @@
+import { buildProfessionalTipsterNarrative } from '../editorial/professional-tipster-narrative.js';
+
 function text(value){ return String(value??'').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function html(value){ return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -11,11 +13,13 @@ const PUBLIC_CHANNELS=new Set(['telegram_free','telegram_premium','x','web','pus
 export function normalizeCanonicalPick(input={}){
   const evidence=input.evidence&&typeof input.evidence==='object'?input.evidence:{};
   return {
-    recordId:text(input.recordId),homeTeam:text(input.homeTeam),awayTeam:text(input.awayTeam),competition:text(input.competition),
+    recordId:text(input.recordId),homeTeam:text(input.homeTeam),awayTeam:text(input.awayTeam),competition:text(input.competition),kickoff:text(input.kickoff),
     live:input.live===true,status:text(input.status),minute:number(input.minute),score:text(input.score),
     market:text(input.market),selection:text(input.selection),line:text(input.line),odds:number(input.odds),
     bookmaker:text(input.bookmaker||'Bet365'),confidence:number(input.confidence),riskLevel:text(input.riskLevel),
+    modelProbability:number(input.modelProbability??input.probability),edge:number(input.edge),marketMispricingReason:text(input.marketMispricingReason),
     sportsThesis:text(input.sportsThesis),entryCondition:text(input.entryCondition),invalidationCondition:text(input.invalidationCondition),
+    strengths:Array.isArray(input.strengths)?input.strengths.map(text).filter(Boolean):[],
     risks:Array.isArray(input.risks)?input.risks.map(text).filter(Boolean):[],
     evidence:{historical:evidence.historical??null,sporting:evidence.sporting??null,market:evidence.market??null,liveStatistics:evidence.liveStatistics??null},
     bet365Verified:input.bet365Verified===true,committeeApproved:input.committeeApproved===true,humanReviewApproved:input.humanReviewApproved===true,
@@ -49,18 +53,20 @@ function selectionLabel(pick){ const base=SELECTION_LABELS[pick.selection.toLowe
 function core(pick){ return `${pick.homeTeam} vs ${pick.awayTeam} · ${marketLabel(pick)}: ${selectionLabel(pick)} · Cuota Bet365 ${pick.odds}`; }
 function livePrefix(pick){ return pick.live?`LIVE ${pick.minute}'${pick.score?` · ${pick.score}`:''}`:'PREPARTIDO'; }
 function evidenceSummary(value){ if(!value)return ''; if(typeof value==='string')return value; const parts=[]; for(const [key,item] of Object.entries(value)){ if(item===null||item===undefined||item==='')continue; parts.push(`${key.replaceAll('_',' ')}: ${typeof item==='object'?JSON.stringify(item):item}`); } return parts.join(' · '); }
+function narrative(pick){ return buildProfessionalTipsterNarrative(pick); }
 
 function renderPrivate(pick){
-  const lines=[`🔔 <b>BETPRO AI — REVISIÓN ${pick.live?'LIVE':'PREPARTIDO'}</b>`,'',`⚽ <b>${html(pick.homeTeam)} vs ${html(pick.awayTeam)}</b>`,pick.competition?`🏆 ${html(pick.competition)}`:null,pick.live?`⏱ <b>Minuto:</b> ${pick.minute}' · <b>Marcador:</b> ${html(pick.score)}`:null,'',`🎯 <b>${html(marketLabel(pick))}</b>`,`<b>Selección:</b> ${html(selectionLabel(pick))}`,`<b>Cuota Bet365:</b> ${pick.odds}`,pick.confidence!==null?`<b>Confianza:</b> ${pick.confidence}%`:null,'','🧠 <b>TESIS DEPORTIVA</b>',html(pick.sportsThesis),'','📚 <b>EVIDENCIA HISTÓRICA</b>',html(evidenceSummary(pick.evidence.historical)),'','⚽ <b>EVIDENCIA DEPORTIVA</b>',html(evidenceSummary(pick.evidence.sporting)),'','💹 <b>EVIDENCIA DE MERCADO</b>',html(evidenceSummary(pick.evidence.market))];
+  const editorial=narrative(pick);
+  const lines=[`🔔 <b>BETPRO AI — REVISIÓN ${pick.live?'LIVE':'PREPARTIDO'}</b>`,'',`⚽ <b>${html(pick.homeTeam)} vs ${html(pick.awayTeam)}</b>`,pick.competition?`🏆 ${html(pick.competition)}`:null,pick.live?`⏱ <b>Minuto:</b> ${pick.minute}' · <b>Marcador:</b> ${html(pick.score)}`:null,'',`🎯 <b>${html(marketLabel(pick))}</b>`,`<b>Selección:</b> ${html(selectionLabel(pick))}`,`<b>Cuota Bet365:</b> ${pick.odds}`,pick.confidence!==null?`<b>Confianza:</b> ${pick.confidence}%`:null,'','🧭 <b>LECTURA DIFERENCIAL</b>',html(editorial.opening),'','🧠 <b>TESIS PROFESIONAL</b>',html(editorial.thesis),'','💎 <b>DÓNDE ESTÁ EL VALOR</b>',html(editorial.value),'','⏳ <b>MOMENTO DE ENTRADA</b>',html(editorial.timing),'','📚 <b>EVIDENCIA HISTÓRICA</b>',html(evidenceSummary(pick.evidence.historical)),'','⚽ <b>EVIDENCIA DEPORTIVA</b>',html(evidenceSummary(pick.evidence.sporting)),'','💹 <b>EVIDENCIA DE MERCADO</b>',html(evidenceSummary(pick.evidence.market))];
   if(pick.live)lines.push('','📡 <b>ESTADÍSTICAS LIVE</b>',html(evidenceSummary(pick.evidence.liveStatistics)),'',`✅ <b>ENTRAR SOLO SI:</b> ${html(pick.entryCondition)}`,`⛔ <b>NO ENTRAR / INVALIDAR SI:</b> ${html(pick.invalidationCondition)}`);
-  lines.push('','⚠️ <b>RIESGOS</b>',...(pick.risks.length?pick.risks.map(value=>`• ${html(value)}`):['• Varianza propia del mercado.']),'','✅ Bet365 verificada · ✅ Comité aprobado · 👤 Revisión humana obligatoria');
+  lines.push('','⚠️ <b>RIESGO SIN MAQUILLAJE</b>',html(editorial.risk),'','🏁 <b>CONCLUSIÓN BETPRO AI</b>',html(editorial.conclusion),'','✅ Bet365 verificada · ✅ Comité aprobado · 👤 Revisión humana obligatoria');
   return lines.filter(Boolean).join('\n');
 }
-function renderTelegramFree(pick){ return [`⚽ ${livePrefix(pick)}`,core(pick),compact(pick.sportsThesis,220),pick.live?`Entrada: ${compact(pick.entryCondition,100)}`:null,'Análisis completo disponible tras revisión.'].filter(Boolean).join('\n'); }
-function renderTelegramPremium(pick){ return [`🎯 BETPRO AI ${livePrefix(pick)}`,core(pick),`Tesis: ${compact(pick.sportsThesis,420)}`,pick.live?`Entrar solo si: ${compact(pick.entryCondition,150)}`:null,pick.live?`Invalidar si: ${compact(pick.invalidationCondition,150)}`:null,pick.risks.length?`Riesgo: ${compact(pick.risks.join(' · '),180)}`:null,pick.responsibleGambling].filter(Boolean).join('\n\n'); }
-function renderX(pick){ const live=pick.live?`LIVE ${pick.minute}' ${pick.score}`:'PREPARTIDO'; return compact(`${live} | ${core(pick)}. ${pick.sportsThesis} ${pick.live?`Entrar solo si: ${pick.entryCondition}.`:''} #BetProAI`,280); }
-function renderPush(pick){ return {title:`${pick.live?`LIVE ${pick.minute}'`:'Nuevo pick'} · ${pick.homeTeam} vs ${pick.awayTeam}`,body:compact(`${marketLabel(pick)}: ${selectionLabel(pick)} @ ${pick.odds} Bet365`,120)}; }
-function renderWeb(pick){ return {type:'betpro_pick',version:1,status:pick.live?'live':'prematch',headline:`${pick.homeTeam} vs ${pick.awayTeam}`,market:{name:marketLabel(pick),selection:selectionLabel(pick),odds:pick.odds,bookmaker:'Bet365',verified:true},context:{competition:pick.competition,minute:pick.minute,score:pick.score,observedAt:pick.observedAt},analysis:{sportsThesis:pick.sportsThesis,entryCondition:pick.entryCondition,invalidationCondition:pick.invalidationCondition,risks:pick.risks,evidence:pick.evidence},governance:{committeeApproved:true,humanReviewApproved:pick.humanReviewApproved,humanReviewRequired:true,externalEffectsExecuted:false}}; }
+function renderTelegramFree(pick){ const e=narrative(pick); return [`⚽ ${livePrefix(pick)}`,core(pick),`🔎 ${compact(e.opening,210)}`,`💡 ${compact(e.value,180)}`,pick.live?`Entrada válida solo si: ${compact(pick.entryCondition,110)}`:null,'No vendemos certezas: publicamos decisiones con precio, contexto y riesgo medidos.'].filter(Boolean).join('\n\n'); }
+function renderTelegramPremium(pick){ const e=narrative(pick); return [`🎯 BETPRO AI ${livePrefix(pick)}`,core(pick),`LECTURA\n${compact(e.opening,500)}`,`TESIS\n${compact(e.thesis,800)}`,`VALOR\n${compact(e.value,500)}`,`TIMING\n${compact(e.timing,420)}`,`RIESGO\n${compact(e.risk,420)}`,`CONCLUSIÓN\n${compact(e.conclusion,420)}`,pick.responsibleGambling].filter(Boolean).join('\n\n'); }
+function renderX(pick){ const e=narrative(pick); const live=pick.live?`LIVE ${pick.minute}' ${pick.score}`:'PREPARTIDO'; return compact(`${live} | ${core(pick)}. ${e.opening} ${e.value} #BetProAI`,280); }
+function renderPush(pick){ const e=narrative(pick); return {title:`${pick.live?`LIVE ${pick.minute}'`:'Oportunidad verificada'} · ${pick.homeTeam} vs ${pick.awayTeam}`,body:compact(`${marketLabel(pick)}: ${selectionLabel(pick)} @ ${pick.odds}. ${e.value}`,120)}; }
+function renderWeb(pick){ const e=narrative(pick); return {type:'betpro_pick',version:2,status:pick.live?'live':'prematch',headline:`${pick.homeTeam} vs ${pick.awayTeam}`,market:{name:marketLabel(pick),selection:selectionLabel(pick),odds:pick.odds,bookmaker:'Bet365',verified:true},context:{competition:pick.competition,minute:pick.minute,score:pick.score,observedAt:pick.observedAt},editorial:{opening:e.opening,thesis:e.thesis,value:e.value,timing:e.timing,risk:e.risk,conclusion:e.conclusion},analysis:{sportsThesis:pick.sportsThesis,entryCondition:pick.entryCondition,invalidationCondition:pick.invalidationCondition,risks:pick.risks,evidence:pick.evidence},governance:{committeeApproved:true,humanReviewApproved:pick.humanReviewApproved,humanReviewRequired:true,externalEffectsExecuted:false}}; }
 
 export function renderPickForChannel(input,channel){
   if(!SUPPORTED_CHANNELS.has(channel))return {ok:false,error:'UNSUPPORTED_CHANNEL',channel};
