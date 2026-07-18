@@ -110,5 +110,5 @@ test('tries the next Bet365 fixture when the first match has no live statistics'
   assert.deepEqual(result.diagnostics.recoveredFixtureIds,[222]);
   assert.equal(result.diagnostics.failed[0].fixtureId,111);
   assert.equal(result.events[1].statisticsError,null);
-  assert.equal(calls.length,4);
+  assert.equal(calls.length,6);
 });
