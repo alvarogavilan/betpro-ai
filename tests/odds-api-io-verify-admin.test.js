@@ -22,6 +22,14 @@ class MemoryKV{
 
 const endpoint='https://example.test/api/admin/providers/odds-api-io/verify';
 
+function eventList(now,length){
+  return Array.from({length},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*30*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }));
+}
+
+function bookmakerPayload(name='Bet365',now=Date.now()){
+  return { bookmakers:{ [name]:[{ name:'ML',updatedAt:new Date(now-60*1000).toISOString(),odds:[{home:2,draw:3.2,away:3.6}] }] } };
+}
+
 test('rejects unauthenticated Bet365 provider verification',async()=>{
   const response=await worker().fetch(new Request(endpoint,{ method:'POST' }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'key' },{});
   assert.equal(response.status,401);
@@ -39,9 +47,9 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
   let oddsRequests=0;
   globalThis.fetch=async url=>{
     const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(Array.from({length:8},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*60*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }))),{status:200});
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,8)),{status:200});
     oddsRequests++;
-    return new Response(JSON.stringify({ bookmakers:{ Bet365:[{ name:'ML',updatedAt:new Date(now-60*1000).toISOString(),odds:[{home:2,draw:3.2,away:3.6}] }] } }),{status:200});
+    return new Response(JSON.stringify(bookmakerPayload('Bet365',now)),{status:200});
   };
   try{
     const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
@@ -50,7 +58,8 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
     assert.equal(body.access.bet365Returned,true);
     assert.equal(body.access.footballPrematchEvents,8);
     assert.equal(body.access.eventsExamined,1);
-    assert.equal(body.access.probeLimit,3);
+    assert.equal(body.access.probeLimit,12);
+    assert.deepEqual(body.access.sampledEventIds,eventList(now,8).map(event=>event.id));
     assert.equal(body.access.rateLimitRetries,0);
     assert.equal(oddsRequests,1);
     assert.equal(body.safety.externalEffectsExecuted,false);
@@ -58,23 +67,47 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('stops after three capability probes when Bet365 is absent',async()=>{
+test('samples across the full event catalogue and finds Bet365 beyond the first three events',async()=>{
+  const originalFetch=globalThis.fetch;
+  const now=Date.now();
+  const requested=[];
+  globalThis.fetch=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200)),{status:200});
+    const eventId=parsed.searchParams.get('eventId')||parsed.pathname.split('/').filter(Boolean).at(-1);
+    requested.push(eventId);
+    return new Response(JSON.stringify(bookmakerPayload(eventId==='e19'?'Bet365':'Unibet',now)),{status:200});
+  };
+  try{
+    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
+    const body=await response.json();
+    assert.equal(response.status,200);
+    assert.equal(body.access.bet365Returned,true);
+    assert.ok(body.access.sampledEventIds.includes('e19'));
+    assert.ok(body.access.eventsExamined>3);
+    assert.ok(requested.includes('e19'));
+    assert.equal(body.safety.externalEffectsExecuted,false);
+  }finally{ globalThis.fetch=originalFetch; }
+});
+
+test('stops after twelve distributed capability probes when Bet365 is absent',async()=>{
   const originalFetch=globalThis.fetch;
   const now=Date.now();
   let oddsRequests=0;
   globalThis.fetch=async url=>{
     const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(Array.from({length:10},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*30*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }))),{status:200});
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,200)),{status:200});
     oddsRequests++;
-    return new Response(JSON.stringify({ bookmakers:{ Unibet:[{ name:'ML',updatedAt:new Date(now-60*1000).toISOString(),odds:[{home:2,draw:3.2,away:3.6}] }] } }),{status:200});
+    return new Response(JSON.stringify(bookmakerPayload('Unibet',now)),{status:200});
   };
   try{
     const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
     const body=await response.json();
     assert.equal(response.status,424);
     assert.equal(body.error,'BET365_NOT_RETURNED_IN_BOUNDED_PROBE');
-    assert.equal(body.access.eventsExamined,3);
-    assert.equal(oddsRequests,3);
+    assert.equal(body.access.eventsExamined,12);
+    assert.equal(body.access.sampledEventIds.length,12);
+    assert.equal(oddsRequests,12);
     assert.equal(body.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
 });
@@ -87,8 +120,8 @@ test('retries transient 429 responses and then verifies Bet365',async()=>{
     calls++;
     if(calls===1) return new Response(JSON.stringify({ error:'rate limited' }),{status:429});
     const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify([{ id:'e1',date:new Date(now+60*60*1000).toISOString(),home:'Home',away:'Away',league:{name:'Test League'} }]),{status:200});
-    return new Response(JSON.stringify({ bookmakers:{ Bet365:[{ name:'ML',updatedAt:new Date(now-60*1000).toISOString(),odds:[{home:2,draw:3.2,away:3.6}] }] } }),{status:200});
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,1)),{status:200});
+    return new Response(JSON.stringify(bookmakerPayload('Bet365',now)),{status:200});
   };
   try{
     const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0' },{});
