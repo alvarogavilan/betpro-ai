@@ -72,6 +72,7 @@ test('persists with Telegram credentials without executing network effects',asyn
       now:'2026-07-16T12:02:00Z'
     });
     assert.equal(result.persisted,true);
+    assert.equal(result.safety.telegram,false);
     assert.equal(networkCalls,0);
     assert.equal(result.telegramReview,undefined);
     assert.equal(result.record.telegram.reviewRequested,false);
