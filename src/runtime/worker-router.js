@@ -15,6 +15,7 @@ import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
 import { liveRadarConsoleResponse } from './live-radar-console.js';
 import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
+import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
@@ -46,6 +47,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/live/radar/scan') return handleLiveRadarAdmin(request, env);
       if (p === '/api/admin/live/radar/verified-scan') return handleVerifiedLiveRadarAdmin(request, env);
       if (p === '/api/operations/readiness/run') return newWorker.fetch(await normalizeReadinessRequest(request), env, ctx);
+      if (p === '/live/pick-approval-console') return request.method==='GET'?pickApprovalConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
       if (p === '/live/readiness-console') return request.method==='GET'?readinessConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
       if (p === '/live/bet365-verify-console') return request.method==='GET'?oddsApiIoVerifyConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
       if (p === '/live/radar-console') return request.method==='GET'?liveRadarConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
