@@ -5,7 +5,7 @@ let sequence=0;
 async function loadModule(){ sequence+=1; return import(`../src/operations/live-radar-verified-scan.js?test=${sequence}`); }
 function response(data){ return new Response(JSON.stringify({ response:data,errors:{} }),{ status:200,headers:{ 'content-type':'application/json' } }); }
 function rateLimitedResponse(retryAfter='60'){ return new Response(JSON.stringify({ response:[],errors:{ rateLimit:'Too many requests.' } }),{ status:200,headers:{ 'content-type':'application/json','retry-after':retryAfter } }); }
-function fixture(){ return { fixture:{ id:777,status:{ short:'2H',elapsed:64 } },league:{ name:'Test League' },teams:{ home:{ id:1,name:'Alpha' },away:{ id:2,name:'Beta' } },goals:{ home:0,away:0 } }; }
+function fixture(id=777,home='Alpha',away='Beta'){ return { fixture:{ id,status:{ short:'2H',elapsed:64 } },league:{ name:'Test League' },teams:{ home:{ id:1,name:home },away:{ id:2,name:away } },goals:{ home:0,away:0 } }; }
 function stats(){ return [
   { team:{ id:1,name:'Alpha' },statistics:[{ type:'Shots on Goal',value:7 },{ type:'Total Shots',value:15 },{ type:'Corner Kicks',value:8 },{ type:'Ball Possession',value:'62%' },{ type:'expected_goals',value:'1.84' }] },
   { team:{ id:2,name:'Beta' },statistics:[{ type:'Shots on Goal',value:2 },{ type:'Total Shots',value:6 },{ type:'Corner Kicks',value:2 },{ type:'Ball Possession',value:'38%' },{ type:'expected_goals',value:'0.37' }] }
@@ -82,4 +82,33 @@ test('recovers missing live statistics without requiring a Bet365 payload first'
   assert.equal(result.events[0].statisticsError,null);
   assert.equal(result.events[0].radar.blockers.includes('LIVE_STATS_MISSING'),false);
   assert.equal(calls.length,2);
+});
+
+test('tries the next Bet365 fixture when the first match has no live statistics',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const base={ events:[
+    { fixtureId:111,statisticsError:'LIVE_STATS_EMPTY',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } },
+    { fixtureId:222,statisticsError:'LIVE_STATS_EMPTY',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }
+  ] };
+  const payloads={ 111:{ eventId:'a' },222:{ eventId:'b' } };
+  const calls=[];
+  const fetchImpl=async url=>{
+    calls.push(url);
+    if(url.includes('/fixtures?id=111')) return response([fixture(111,'First','Empty')]);
+    if(url.includes('/fixtures/statistics?fixture=111')) return response([]);
+    if(url.includes('/fixtures?id=222')) return response([fixture(222,'Second','Ready')]);
+    if(url.includes('/fixtures/statistics?fixture=222')) return response(stats());
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'fallback-key-222' },
+    base,
+    payloads,
+    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:1 }
+  );
+  assert.deepEqual(result.diagnostics.targetedFixtureIds,[111,222]);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[222]);
+  assert.equal(result.diagnostics.failed[0].fixtureId,111);
+  assert.equal(result.events[1].statisticsError,null);
+  assert.equal(calls.length,6);
 });
