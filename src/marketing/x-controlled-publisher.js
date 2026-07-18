@@ -29,7 +29,7 @@ export function validateXPublication(input = {}, env = {}) {
   if (!text(input.approvalReference)) blockers.push('APPROVAL_REFERENCE_REQUIRED');
   if (!text(input.evidenceReference)) blockers.push('EVIDENCE_REFERENCE_REQUIRED');
   if (input.externalEffectsExecuted === true) blockers.push('EXTERNAL_EFFECT_ALREADY_EXECUTED');
-  return { ok: blockers.length === 0, blockers, content, credentials };
+  return { ok: blockers.length === 0, blockers, content, replyToPostId: text(input.replyToPostId) || null, credentials };
 }
 
 export function buildOAuth1Authorization(method, url, credentials, options = {}) {
@@ -52,15 +52,17 @@ export async function publishApprovedXPost(input = {}, env = {}, options = {}) {
   const validation = validateXPublication(input, env);
   if (!validation.ok) return { ok: false, channel: 'X', blockers: validation.blockers, externalEffectsExecuted: false };
   const fetchImpl = options.fetchImpl || globalThis.fetch;
+  const body = { text: validation.content };
+  if (validation.replyToPostId) body.reply = { in_reply_to_tweet_id: validation.replyToPostId };
   const response = await fetchImpl(X_POST_URL, {
     method: 'POST',
     headers: { authorization: buildOAuth1Authorization('POST', X_POST_URL, validation.credentials, options), 'content-type': 'application/json' },
-    body: JSON.stringify({ text: validation.content })
+    body: JSON.stringify(body)
   });
   let payload = {};
   try { payload = await response.json(); } catch {}
   if (!response.ok || !text(payload?.data?.id)) return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PUBLICATION'], httpStatus: response.status, externalEffectsExecuted: false };
-  return { ok: true, channel: 'X', postId: text(payload.data.id), externalEffectsExecuted: true };
+  return { ok: true, channel: 'X', postId: text(payload.data.id), replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
 }
 
 export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost };
