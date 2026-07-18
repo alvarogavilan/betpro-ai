@@ -14,6 +14,7 @@ const textExtensions = new Set([
 const envFilePattern = /(^|\/)(\.env(?:\..*)?)$/i;
 const privateCredentialFilePattern = /(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519|.*\.(?:pem|p12|pfx|key))$/i;
 const fakeValuePattern = /^(?:example|sample|dummy|fake|test|testing|placeholder|changeme|replace_me|your[_-]?(?:token|key|secret|api[_-]?key)|xxx+|\*+|<[^>]+>)$/i;
+const symbolicEnvironmentReferencePattern = /^(?:TEST_ONLY_)?[A-Z][A-Z0-9_]{2,}$/;
 const docsOnlyPattern = /^(?:README(?:-.*)?\.md|docs\/.*\.md)$/i;
 
 const findings = [];
@@ -25,6 +26,7 @@ function addFinding(file, line, rule) {
 function isLikelyFake(value, file) {
   const normalized = value.trim().replace(/^['"]|['"]$/g, '');
   return normalized.length < 12 || fakeValuePattern.test(normalized) ||
+    symbolicEnvironmentReferencePattern.test(normalized) ||
     (docsOnlyPattern.test(file) && /(?:example|sample|dummy|fake|placeholder|your-|your_|xxxx|\*\*)/i.test(normalized));
 }
 
