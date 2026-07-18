@@ -34,20 +34,24 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
   const rankedVerifiedMarkets = rankVerifiedMarketOpportunities(verifiedMarkets);
   const discardedVerifiedMarkets = evaluatedVerifiedMarkets.filter(item => !item.selectionEligible);
   const bestVerifiedMarket = rankedVerifiedMarkets[0] || null;
+  const missingProbabilityCount = discardedVerifiedMarkets.filter(item => item.rejectionReasons.includes('MODEL_PROBABILITY_REQUIRED')).length;
   const coverage = {
     ...(radar?.marketCoverage || {}),
     sourceSignals: sourceCandidates.length,
     exactCandidates: candidates.length,
     quoted: [...new Set(verifiedMarkets.map(item => `${item.market}:${item.selection}:${item.line ?? 'none'}`))],
     bet365Verified: [...new Set(verifiedMarkets.map(item => `${item.market}:${item.selection}:${item.line ?? 'none'}`))],
+    probabilityDefensible: evaluatedVerifiedMarkets.filter(item => item.modelProbability !== null).length,
     completeForPick: candidates.length > 0 && pendingMarkets.length === 0 && Boolean(bestVerifiedMarket),
     blocker: candidates.length === 0
       ? 'LIVE_MARKET_SIGNAL_REQUIRED'
       : pendingMarkets.length
         ? 'LIVE_MARKET_QUOTES_REQUIRED'
-        : !bestVerifiedMarket
-          ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
-          : null
+        : missingProbabilityCount > 0 && !bestVerifiedMarket
+          ? 'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE'
+          : !bestVerifiedMarket
+            ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
+            : null
   };
 
   return {
@@ -65,6 +69,8 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
       sourceSignals: sourceCandidates.length,
       candidatesConsidered: candidates.length,
       bet365VerifiedCandidates: verifiedMarkets.length,
+      probabilityDefensibleCandidates: evaluatedVerifiedMarkets.filter(item => item.modelProbability !== null).length,
+      missingProbabilityCandidates: missingProbabilityCount,
       eligibleCandidates: rankedVerifiedMarkets.length,
       discardedCandidates: discardedVerifiedMarkets.length + pendingMarkets.length,
       familiesConsidered: [...new Set(candidates.map(item => ranker.MARKET_FAMILIES[item.market] || 'other'))],
