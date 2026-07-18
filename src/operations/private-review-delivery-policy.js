@@ -26,6 +26,17 @@ function containsBrokenTemplateLanguage(publication={}){
   return values.some(value=>/selection-specific|by non-empty|context and bet365|\bsupported\b|\bavailable\b/i.test(text(value)));
 }
 
+function isCompleteReviewNotification(record={},publication={}){
+  return text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'
+    && Boolean(text(publication.homeTeam))
+    && Boolean(text(publication.awayTeam))
+    && Boolean(text(publication.market||record.market))
+    && Boolean(text(publication.selection||record.selection))
+    && finite(publication.odds??record.odds)
+    && publication.bet365Verified===true
+    && publication.committeeApproved===true;
+}
+
 export function evaluatePrivateReviewQuality(record={},publication={}){
   const blockers=[];
   const market=canonical(publication.market||record.market);
@@ -66,7 +77,7 @@ export function privateReviewNotificationKey(record={},publication={}){
 
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
-  if(text(record?.state)==='SHADOW_PENDING_HUMAN_REVIEW'){
+  if(isCompleteReviewNotification(record,publication)){
     const quality=evaluatePrivateReviewQuality(record,publication);
     if(!quality.ok)return {ok:false,error:'REVIEW_QUALITY_GATE_FAILED',blockers:quality.blockers,diagnostics:quality.diagnostics};
   }
