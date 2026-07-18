@@ -10,7 +10,7 @@ function selectionLabel(value,home,away){
 }
 function marketLabel(value){
   const key=text(value).toLowerCase();
-  const labels={match_winner:'resultado final',h2h:'resultado final',draw_no_bet:'empate no válido',double_chance:'doble oportunidad',asian_handicap:'hándicap asiático',spreads:'hándicap',totals:'total de goles',over_under:'total de goles',btts:'ambos equipos marcan',both_teams_to_score:'ambos equipos marcan',team_totals:'goles del equipo',corners:'córners',cards:'tarjetas',shots:'tiros',player_props:'mercado de jugador'};
+  const labels={match_winner:'resultado final',h2h:'resultado final',draw_no_bet:'empate no válido',double_chance:'doble oportunidad',asian_handicap:'hándicap asiático',spreads:'hándicap',totals:'total de goles',over_under:'total de goles',btts:'ambos equipos marcan',both_teams_to_score:'ambos equipos marcan',team_totals:'goles del equipo',corners:'córners',cards:'tarjetas',shots:'tiros',player_props:'mercado de jugador',next_goal:'próximo gol',team_to_score:'equipo que marcará',total_goals_live:'total de goles en directo',btts_live:'ambos equipos marcan en directo',corners_live:'córners en directo',cards_live:'tarjetas en directo',shots_live:'tiros en directo',asian_handicap_live:'hándicap asiático en directo'};
   return labels[key]||text(value).replaceAll('_',' ');
 }
 export function buildProfessionalTipsterNarrative(input={}){
@@ -18,15 +18,17 @@ export function buildProfessionalTipsterNarrative(input={}){
   const strengths=Array.isArray(input.strengths)?input.strengths.map(text).filter(Boolean):[],risks=Array.isArray(input.risks)?input.risks.map(text).filter(Boolean):[];
   const implied=odds&&odds>1?1/odds:null,model=number(input.modelProbability??input.probability),edge=model!==null&&implied!==null?model-implied:number(input.edge),selected=[selection,line].filter(Boolean).join(' ');
   const competition=[text(input.competition),text(input.division)].filter(Boolean).join(' · ');
+  const liveState=input.live===true?`Minuto ${number(input.minute)}${text(input.score)?`, marcador ${text(input.score)}`:''}`:'';
   const opening=join([
     competition?`Partido de ${competition}`:'',
-    `La oportunidad está en ${selected||'la selección propuesta'} dentro del mercado de ${market||'apuestas'}`,
+    liveState,
+    `Apuesta propuesta: ${selected||'selección pendiente de concretar'} en el mercado de ${market||'apuestas'}`,
     odds?`Bet365 ofrece una cuota de ${odds}`:'',
     edge!==null&&edge>0?`La estimación propia supera en ${pct(edge)} la probabilidad implícita del precio`:'La propuesta solo debe mantenerse si la estimación propia supera claramente al precio de mercado'
   ]);
   const thesis=join([
     text(input.sportsThesis),
-    strengths.length?`Los factores que sostienen la selección son ${strengths.join(', ')}`:'',
+    strengths.length?`Los hechos que sostienen la selección son ${strengths.join(', ')}`:'',
     text(input.marketMispricingReason)
   ]);
   const value=join([
@@ -35,10 +37,30 @@ export function buildProfessionalTipsterNarrative(input={}){
     edge!==null?`La diferencia entre ambas es de ${pct(edge)}`:'',
     model!==null&&odds!==null?`El valor esperado estimado es del ${pct((model*odds)-1)}`:''
   ]);
-  const timing=input.live===true?join(['El valor existe en este momento concreto',input.entryCondition?`La entrada solo mantiene sentido si ${text(input.entryCondition)}`:'',input.invalidationCondition?`La tesis queda invalidada si ${text(input.invalidationCondition)}`:'']):join([input.kickoff?`La valoración corresponde al escenario previo al inicio previsto para ${input.kickoff}`:'',input.invalidationCondition?`La posición debe descartarse si ${text(input.invalidationCondition)}`:'']);
-  const risk=join([risks.length?`Los principales riesgos son ${risks.join('; ')}`:'La principal amenaza es la varianza inherente al mercado','La selección no debe aprobarse si la evidencia histórica, deportiva o de mercado es insuficiente']);
-  const conclusion=join([`${selected||'La selección propuesta'} es la mejor alternativa únicamente si mantiene una ventaja estadística y de precio verificable frente al resto de mercados analizados`,'La cuota Bet365 es obligatoria y la aprobación final continúa siendo humana']);
+  const timing=input.live===true?join([`La entrada corresponde al minuto ${number(input.minute)} y al marcador ${text(input.score)}`,input.entryCondition?`Entrar únicamente si ${text(input.entryCondition)}`:'',input.invalidationCondition?`No entrar o abandonar la tesis si ${text(input.invalidationCondition)}`:'']):join([input.kickoff?`La valoración corresponde al escenario previo al inicio previsto para ${input.kickoff}`:'',input.invalidationCondition?`La posición debe descartarse si ${text(input.invalidationCondition)}`:'']);
+  const risk=join([risks.length?`Las condiciones que pueden debilitar la tesis son ${risks.join('; ')}`:'La principal amenaza es un cambio del ritmo, marcador o estructura táctica observado','La selección no debe aprobarse cuando las estadísticas live o el precio hayan dejado de coincidir con el escenario analizado']);
+  const conclusion=join([`${selected||'La selección propuesta'} solo es válida en el estado live descrito y mientras conserve una ventaja estadística y de precio verificable frente al resto de mercados analizados`,'La cuota Bet365 es obligatoria y la aprobación final continúa siendo humana']);
   return {opening,thesis,value,timing,risk,conclusion,full:[opening,thesis,value,timing,risk,conclusion].filter(Boolean).join('\n\n')};
 }
-export function validateProfessionalNarrative(input={}){const narrative=buildProfessionalTipsterNarrative(input),blockers=[];if(!text(input.sportsThesis)||text(input.sportsThesis).length<80)blockers.push('SPORTING_THESIS_REQUIRED');if(!input.evidence?.historical)blockers.push('HISTORICAL_EVIDENCE_REQUIRED');if(!input.evidence?.sporting)blockers.push('SPORTING_EVIDENCE_REQUIRED');if(!input.evidence?.market)blockers.push('MARKET_EVIDENCE_REQUIRED');if(input.live===true&&!input.evidence?.liveStatistics)blockers.push('LIVE_STATISTICS_REQUIRED');if(input.live===true&&!text(input.entryCondition))blockers.push('LIVE_ENTRY_CONDITION_REQUIRED');if(input.live===true&&!text(input.invalidationCondition))blockers.push('LIVE_INVALIDATION_CONDITION_REQUIRED');if(input.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');if(input.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');return {ok:blockers.length===0,blockers,narrative};}
+export function validateProfessionalNarrative(input={}){
+  const narrative=buildProfessionalTipsterNarrative(input),blockers=[];
+  const thesis=text(input.sportsThesis),entry=text(input.entryCondition),invalidation=text(input.invalidationCondition);
+  const probability=number(input.modelProbability??input.probability),confidence=number(input.confidence),minute=number(input.minute);
+  if(!thesis||thesis.length<120)blockers.push('SPORTING_THESIS_REQUIRED');
+  if(!input.evidence?.historical)blockers.push('HISTORICAL_EVIDENCE_REQUIRED');
+  if(!input.evidence?.sporting)blockers.push('SPORTING_EVIDENCE_REQUIRED');
+  if(!input.evidence?.market)blockers.push('MARKET_EVIDENCE_REQUIRED');
+  if(probability===null)blockers.push('MODEL_PROBABILITY_REQUIRED');
+  if(confidence===null)blockers.push('CONFIDENCE_PERCENTAGE_REQUIRED');
+  if(input.live===true){
+    if(!input.evidence?.liveStatistics)blockers.push('LIVE_STATISTICS_REQUIRED');
+    if(minute===null||minute<1)blockers.push('LIVE_MINUTE_REQUIRED');
+    if(!text(input.score))blockers.push('LIVE_SCORE_REQUIRED');
+    if(entry.length<35)blockers.push('LIVE_ENTRY_CONDITION_REQUIRED');
+    if(invalidation.length<35)blockers.push('LIVE_INVALIDATION_CONDITION_REQUIRED');
+  }
+  if(input.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
+  if(input.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
+  return {ok:blockers.length===0,blockers,narrative};
+}
 export default {buildProfessionalTipsterNarrative,validateProfessionalNarrative};
