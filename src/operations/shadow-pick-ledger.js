@@ -1,3 +1,5 @@
+import { sendPendingReviewTelegram } from './private-telegram-pick-admin.js';
+
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
@@ -40,7 +42,7 @@ export function buildShadowPickRecord(input = {}) {
     observedAt:new Date(observedAt).toISOString(),proposalStatus:status,evidenceHash:text(input.evidenceHash),
     publication:publicationSnapshot(proposal,candidate),createdAt:new Date(input.now || Date.now()).toISOString(),
     outcome:null,closingOdds:null,clv:null,externalEffectsExecuted:false,humanReviewRequired:true,humanReviewApproved:false,
-    telegram:{sent:false},x:{sent:false},auditTrail:[]
+    telegram:{sent:false,reviewRequested:false},x:{sent:false},auditTrail:[]
   }:null,safety:{publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true}};
 }
 
@@ -52,14 +54,20 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   if(existingRaw){
     let existing=null; try{existing=JSON.parse(existingRaw);}catch{}
     if(existing&&(!existing.publication||!existing.publication.homeTeam)&&built.record.publication.homeTeam){
-      const enriched={...existing,schemaVersion:3,publication:built.record.publication,telegram:existing.telegram||{sent:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
+      const enriched={...existing,schemaVersion:3,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
       await env.LIVE_KV.put(key,JSON.stringify(enriched)); return {...built,record:enriched,ok:true,blockers:[],persisted:false,enriched:true,key};
     }
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
   await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
-  return {...built,persisted:true,key};
+  const review=await sendPendingReviewTelegram(env,built.record,key);
+  if(review.ok){
+    const updated={...built.record,telegram:{...built.record.telegram,reviewRequested:true,reviewRequestedAt:new Date().toISOString(),reviewMessageId:review.messageId,reviewId:review.reviewId},auditTrail:[...built.record.auditTrail,{event:'TELEGRAM_REVIEW_REQUESTED',at:new Date().toISOString(),messageId:review.messageId}]};
+    await env.LIVE_KV.put(key,JSON.stringify(updated));
+    return {...built,record:updated,persisted:true,key,telegramReview:review};
+  }
+  return {...built,persisted:true,key,telegramReview:review};
 }
 
 export default {buildShadowPickRecord,persistShadowPickRecord};
