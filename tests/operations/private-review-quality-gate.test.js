@@ -34,27 +34,17 @@ const badHomeWin=lowQualityOneXTwo({
   thesis:'Ponte Preta vs Goiás: la selección home se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.'
 });
 
-test('blocks the exact low-quality 1X2 draw pattern before Telegram reservation',async()=>{
-  const result=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},badDraw,badDraw.publication);
-  assert.equal(result.ok,false);
-  assert.equal(result.error,'REVIEW_QUALITY_GATE_FAILED');
-  assert.ok(result.blockers.includes('PREMATCH_1X2_REVIEW_DISABLED'));
-  assert.ok(result.blockers.includes('HIGH_ODDS_DRAW_REVIEW_DISABLED'));
-  assert.ok(result.blockers.includes('REAL_MARKET_COMPARISON_REQUIRED'));
-  assert.ok(result.blockers.includes('CONCRETE_SPORTING_METRICS_REQUIRED'));
-  assert.ok(result.blockers.includes('BROKEN_TEMPLATE_LANGUAGE'));
-});
+for(const candidate of [badDraw,badHomeWin]){
+  test(`emergency stop blocks real review notification ${candidate.recordId}`,async()=>{
+    const result=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},candidate,candidate.publication);
+    assert.equal(result.ok,false);
+    assert.equal(result.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
+    assert.ok(result.blockers.includes('EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED'));
+    assert.ok(result.blockers.includes('PREMATCH_1X2_REVIEW_DISABLED'));
+  });
+}
 
-test('blocks the Ponte Preta high-odds home-win 1X2 pattern before Telegram reservation',async()=>{
-  const result=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},badHomeWin,badHomeWin.publication);
-  assert.equal(result.ok,false);
-  assert.equal(result.error,'REVIEW_QUALITY_GATE_FAILED');
-  assert.ok(result.blockers.includes('PREMATCH_1X2_REVIEW_DISABLED'));
-  assert.ok(result.blockers.includes('HIGH_ODDS_PREMATCH_REVIEW_DISABLED'));
-  assert.ok(result.blockers.includes('REAL_MARKET_COMPARISON_REQUIRED'));
-});
-
-test('allows only concrete, quantified and genuinely compared non-1X2 candidates',async()=>{
+test('quality evaluator accepts a concrete non-1X2 candidate but emergency stop still blocks delivery',async()=>{
   const publication={
     fixtureId:'fixture-2',homeTeam:'Local',awayTeam:'Visitante',market:'totals',selection:'over',line:2.5,odds:1.91,
     bet365Verified:true,committeeApproved:true,
@@ -74,6 +64,6 @@ test('allows only concrete, quantified and genuinely compared non-1X2 candidates
   const quality=evaluatePrivateReviewQuality(record,publication);
   assert.equal(quality.ok,true);
   const reserved=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},record,publication);
-  assert.equal(reserved.ok,true);
-  assert.equal(reserved.duplicate,false);
+  assert.equal(reserved.ok,false);
+  assert.equal(reserved.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
 });
