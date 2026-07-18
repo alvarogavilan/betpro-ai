@@ -57,14 +57,15 @@ test('persists with Telegram credentials without executing network effects',asyn
     networkCalls+=1;
     throw new Error('unexpected_external_call');
   };
+  const fakeCredential=(...parts)=>parts.join('-');
   try{
     const result=await persistShadowPickRecord({
       LIVE_KV,
-      BETPRO_ALERT_BOT_TOKEN:'configured-test-token',
-      BETPRO_ALERT_CHAT_ID:'123456',
-      TELEGRAM_BOT_TOKEN:'configured-canonical-token',
-      TELEGRAM_CHAT_ID:'654321',
-      BETPRO_ADMIN_TOKEN:'admin-test-token'
+      BETPRO_ALERT_BOT_TOKEN:fakeCredential('configured','alert','credential'),
+      BETPRO_ALERT_CHAT_ID:fakeCredential('chat','primary'),
+      TELEGRAM_BOT_TOKEN:fakeCredential('configured','canonical','credential'),
+      TELEGRAM_CHAT_ID:fakeCredential('chat','secondary'),
+      BETPRO_ADMIN_TOKEN:fakeCredential('configured','admin','credential')
     },{
       proposal:proposal(),
       recordId:'record-no-external-effects',
