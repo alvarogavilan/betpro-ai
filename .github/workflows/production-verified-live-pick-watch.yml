@@ -38,6 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+      - name: Allow pushed Worker runtime to settle
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Waiting for the Cloudflare Git deployment to publish the pushed main revision."
+          sleep 90
       - name: Check scheduled provider cooldown
         id: provider-cooldown
         if: github.event_name == 'schedule'
