@@ -64,44 +64,51 @@ function normalizeCandidate(entry={},fallbackPick={},now){
   };
 }
 
+function selectedResult(result,fallbackPick,usedMultimarket){
+  const source=result.selected.__sourcePick||result.selected;
+  return {
+    pick:{
+      ...(fallbackPick||{}),
+      ...source,
+      market:source.market??result.selected.marketFamily,
+      selection:source.selection??result.selected.selection,
+      line:source.line??result.selected.line,
+      modelProbability:result.selected.modelProbability,
+      edge:result.selected.edge,
+      expectedValue:result.selected.expectedValue,
+      marketIntelligence:{
+        ...(object(source.marketIntelligence)||{}),
+        strategy:'PREMATCH_MULTIMARKET_EXPECTED_VALUE_RANKING',
+        selectedMarket:result.selected.marketFamily,
+        selectedLine:result.selected.line??null,
+        selectedEdge:result.selected.edge,
+        selectedExpectedValue:result.selected.expectedValue,
+        evaluatedCount:result.evaluatedCount,
+        eligibleCount:result.eligibleCount,
+        marketFamiliesCompared:result.marketFamiliesCompared,
+        discardedMarkets:result.discarded
+      },
+      discardedMarkets:result.discarded
+    },
+    selection:result,
+    usedMultimarket
+  };
+}
+
 export function selectWatcherPrematchPick(readiness={},now=new Date().toISOString()){
   const fallbackPick=object(readiness.bestPick);
   const candidates=sourceCandidates(readiness).map(entry=>normalizeCandidate(entry,fallbackPick||{},now));
   if(candidates.length){
     const result=selectBestPrematchMarket(candidates,{observedAt:now});
-    if(result.ok){
-      const source=result.selected.__sourcePick||result.selected;
-      return {
-        pick:{
-          ...(fallbackPick||{}),
-          ...source,
-          market:source.market??result.selected.marketFamily,
-          selection:source.selection??result.selected.selection,
-          line:source.line??result.selected.line,
-          modelProbability:result.selected.modelProbability,
-          edge:result.selected.edge,
-          expectedValue:result.selected.expectedValue,
-          marketIntelligence:{
-            ...(object(source.marketIntelligence)||{}),
-            strategy:'PREMATCH_MULTIMARKET_EXPECTED_VALUE_RANKING',
-            selectedMarket:result.selected.marketFamily,
-            selectedLine:result.selected.line??null,
-            selectedEdge:result.selected.edge,
-            selectedExpectedValue:result.selected.expectedValue,
-            evaluatedCount:result.evaluatedCount,
-            eligibleCount:result.eligibleCount,
-            marketFamiliesCompared:result.marketFamiliesCompared,
-            discardedMarkets:result.discarded
-          },
-          discardedMarkets:result.discarded
-        },
-        selection:result,
-        usedMultimarket:true
-      };
-    }
+    if(result.ok)return selectedResult(result,fallbackPick,true);
     return {pick:null,selection:result,usedMultimarket:true,blockers:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']};
   }
-  return {pick:fallbackPick,selection:null,usedMultimarket:false,blockers:fallbackPick?[]:['NO_BEST_PICK']};
+  if(fallbackPick){
+    const result=selectBestPrematchMarket([normalizeCandidate(fallbackPick,fallbackPick,now)],{observedAt:now});
+    if(result.ok)return selectedResult(result,fallbackPick,false);
+    return {pick:null,selection:result,usedMultimarket:false,blockers:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']};
+  }
+  return {pick:null,selection:null,usedMultimarket:false,blockers:['NO_BEST_PICK']};
 }
 
 export default {selectWatcherPrematchPick};
