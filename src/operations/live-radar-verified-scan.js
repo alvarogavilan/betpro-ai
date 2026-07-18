@@ -11,6 +11,8 @@ const { fetchBet365LivePayloads } = liveAdapter;
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
+const DEFAULT_EMPTY_STATS_RETRY_DELAY_MS = 15_000;
+const MAX_EMPTY_STATS_RETRY_DELAY_MS = 30_000;
 const DEFAULT_STATS_RECOVERY_LIMIT = 3;
 const MAX_STATS_RECOVERY_LIMIT = 10;
 
@@ -40,6 +42,13 @@ function matchedStatisticsRetryDelayMs(options = {}) {
     return Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.matchedStatisticsRetryDelayMs)));
   }
   return DEFAULT_RATE_LIMIT_RETRY_DELAY_MS;
+}
+
+function emptyStatisticsRetryDelayMs(options = {}) {
+  if (Number.isFinite(options.emptyStatisticsRetryDelayMs)) {
+    return Math.max(0, Math.min(MAX_EMPTY_STATS_RETRY_DELAY_MS, Math.floor(options.emptyStatisticsRetryDelayMs)));
+  }
+  return DEFAULT_EMPTY_STATS_RETRY_DELAY_MS;
 }
 
 function statisticsRecoveryLimit(options = {}) {
@@ -92,6 +101,28 @@ async function requestWithOneRateLimitRetry(request, fixtureId, stage, diagnosti
   return null;
 }
 
+async function requestStatisticsWithEmptyRetry(fetchImpl, key, fixtureId, diagnostics, options = {}) {
+  for (let emptyAttempt = 1; emptyAttempt <= 2; emptyAttempt += 1) {
+    const statistics = await requestWithOneRateLimitRetry(
+      () => apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`),
+      fixtureId,
+      'statistics',
+      diagnostics,
+      options
+    );
+    if (!statistics) return null;
+    if (statistics.length > 0) return statistics;
+    if (emptyAttempt === 1) {
+      const delayMs = emptyStatisticsRetryDelayMs(options);
+      diagnostics.emptyStatisticsRetries.push({ fixtureId,attempt:emptyAttempt,delayMs });
+      await sleep(delayMs);
+      continue;
+    }
+    diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:emptyAttempt,error:'LIVE_STATS_EMPTY' });
+  }
+  return [];
+}
+
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
   const events = Array.isArray(base?.events) ? base.events : [];
   const limit = statisticsRecoveryLimit(options);
@@ -104,6 +135,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
     targetedFixtureIds:[],
     recoveredFixtureIds:[],
     rateLimitRetries:[],
+    emptyStatisticsRetries:[],
     failed:[]
   };
   if (!eligible.length) return { events,diagnostics };
@@ -134,18 +166,8 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
       continue;
     }
 
-    const statistics = await requestWithOneRateLimitRetry(
-      () => apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`),
-      fixtureId,
-      'statistics',
-      diagnostics,
-      options
-    );
-    if (!statistics) continue;
-    if (statistics.length === 0) {
-      diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
-      continue;
-    }
+    const statistics = await requestStatisticsWithEmptyRetry(fetchImpl,key,fixtureId,diagnostics,options);
+    if (!statistics || statistics.length === 0) continue;
 
     replacements.set(String(fixtureId),{ ...event,statisticsError:null,radar:buildApiFootballLiveRadar({ fixture,statistics }) });
     diagnostics.recoveredFixtureIds.push(fixtureId);
