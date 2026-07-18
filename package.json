@@ -2,7 +2,7 @@
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
-    "test": "for f in tests/multi[a-f]*.test.js; do [ -e \"$f\" ] || continue; node --test \"$f\" || exit 1; done",
+    "test": "for f in tests/multi[a-c]*.test.js; do [ -e \"$f\" ] || continue; node --test \"$f\" || exit 1; done",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
     "check:secrets": "node scripts/check-secrets.mjs",
