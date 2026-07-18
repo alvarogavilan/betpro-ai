@@ -1,6 +1,8 @@
 const normalizer = require('./bet365-live-quote-normalizer');
+const ranker = require('./live-market-opportunity-ranker');
 
 const { normalizeBet365LiveQuotes, verifyBet365LiveCandidate } = normalizer;
+const { rankVerifiedMarketOpportunities } = ranker;
 
 function cloneCandidate(candidate = {}) {
   return { ...candidate, evidence: candidate?.evidence && typeof candidate.evidence === 'object' ? { ...candidate.evidence } : {} };
@@ -25,6 +27,8 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
     else pendingMarkets.push(enriched);
   }
 
+  const rankedVerifiedMarkets = rankVerifiedMarketOpportunities(verifiedMarkets);
+  const bestVerifiedMarket = rankedVerifiedMarkets[0] || null;
   const coverage = {
     ...(radar?.marketCoverage || {}),
     quoted: [...new Set(verifiedMarkets.map(item => item.market))],
@@ -39,10 +43,23 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
 
   return {
     ...radar,
-    recommendedMarkets: [...verifiedMarkets, ...pendingMarkets],
-    verifiedMarkets,
+    recommendedMarkets: [...rankedVerifiedMarkets, ...pendingMarkets],
+    verifiedMarkets: rankedVerifiedMarkets,
+    rankedVerifiedMarkets,
+    bestVerifiedMarket,
     pendingMarkets,
     marketCoverage: coverage,
+    marketIntelligence: {
+      strategy: 'BEST_VERIFIED_OPPORTUNITY_ACROSS_MARKET_FAMILIES',
+      candidatesConsidered: candidates.length,
+      verifiedCandidates: rankedVerifiedMarkets.length,
+      familiesConsidered: [...new Set(candidates.map(item => ranker.MARKET_FAMILIES[item.market] || 'other'))],
+      selectedMarket: bestVerifiedMarket?.market || null,
+      selectedFamily: bestVerifiedMarket?.marketFamily || null,
+      selectedScore: bestVerifiedMarket?.opportunityScore ?? null,
+      noResultMarketPreference: true,
+      humanReviewRequired: true
+    },
     bet365Verification: {
       bookmaker: 'Bet365',
       quotesReceived: quotes.length,
