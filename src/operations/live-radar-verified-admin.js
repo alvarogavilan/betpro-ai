@@ -2,6 +2,7 @@ import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
+const LIVE_BET365_STATS_RECOVERY_LIMIT = 1;
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
@@ -20,6 +21,16 @@ function safety(){
   return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true };
 }
 
+export function verifiedLiveScanOptions(body={}){
+  return {
+    limit:body?.limit,
+    nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined,
+    rateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
+    matchedStatisticsRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
+    statisticsRecoveryLimit:LIVE_BET365_STATS_RECOVERY_LIMIT
+  };
+}
+
 export async function handleVerifiedLiveRadarAdmin(request,env={}){
   const fixedSafety=safety();
   if(request.method!=='POST') return json({ ok:false,error:'method_not_allowed',safety:fixedSafety },405);
@@ -32,12 +43,7 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
     return json({ ok:false,error:'invalid_bet365_payloads',safety:fixedSafety },400);
   }
   try{
-    const options={
-      limit:body?.limit,
-      nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined,
-      rateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
-      matchedStatisticsRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS
-    };
+    const options=verifiedLiveScanOptions(body);
     if(hasPayloads) options.bet365Payloads=bet365Payloads;
     const result=await runVerifiedLiveRadarScan(env,options);
     return json(result,result?.ok?200:424);
@@ -47,4 +53,4 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
   }
 }
 
-export default { handleVerifiedLiveRadarAdmin };
+export default { handleVerifiedLiveRadarAdmin,verifiedLiveScanOptions };
