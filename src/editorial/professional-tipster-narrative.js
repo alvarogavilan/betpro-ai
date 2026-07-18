@@ -1,5 +1,5 @@
 function text(value){return String(value??'').trim();}
-function number(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+function number(value){if(value===null||value===undefined||text(value)==='')return null;const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function sentence(value){const v=text(value).replace(/\s+/g,' ');return v&&!/[.!?]$/.test(v)?`${v}.`:v;}
 function join(parts){return parts.map(sentence).filter(Boolean).join(' ');}
 function pct(value){const n=number(value);return n===null?null:`${(n<=1?n*100:n).toFixed(1)}%`;}
