@@ -2,7 +2,7 @@ import adapter from '../ingestion/odds-api-io-bet365-adapter.js';
 
 const { fetchBet365PrematchEvents, fetchBet365Reference, normalizeMoneyline, providerStatus } = adapter;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
-const MAX_CAPABILITY_PROBE_EVENTS = 3;
+const MAX_CAPABILITY_PROBE_EVENTS = 12;
 const MAX_RATE_LIMIT_RETRIES = 2;
 const DEFAULT_RATE_LIMIT_DELAY_MS = 30_000;
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
@@ -17,6 +17,19 @@ function rateLimited(error){ return /429|rate/i.test(String(error?.message||erro
 function retryDelay(env={},attempt=0){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS); const base=Number.isFinite(configured)&&configured>=0?configured:DEFAULT_RATE_LIMIT_DELAY_MS; return Math.min(65_000,base*Math.max(1,attempt+1)); }
 function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(6*60*60*1000,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
 function store(env={}){ return env.LIVE_KV || env.BETPRO_MEMORY || null; }
+
+function selectCapabilityProbeEvents(events=[],limit=MAX_CAPABILITY_PROBE_EVENTS){
+  if(events.length<=limit) return events.slice();
+  const selected=[];
+  const seen=new Set();
+  for(let index=0;index<limit;index++){
+    const position=Math.round(index*(events.length-1)/(limit-1));
+    const event=events[position];
+    const key=text(event?.id)||String(position);
+    if(event&&!seen.has(key)){ selected.push(event); seen.add(key); }
+  }
+  return selected;
+}
 
 async function readCooldown(env={},nowMs=Date.now()){
   const kv=store(env);
@@ -47,7 +60,7 @@ async function clearCooldown(env={}){
 
 async function boundedCapabilityProbe(env={}){
   const events=await fetchBet365PrematchEvents(env);
-  const sampled=events.slice(0,MAX_CAPABILITY_PROBE_EVENTS);
+  const sampled=selectCapabilityProbeEvents(events);
   const quotes=[];
   let examined=0;
   for(const event of sampled){
@@ -57,7 +70,7 @@ async function boundedCapabilityProbe(env={}){
     quotes.push(...normalized.map(quote=>({ eventId:event.id,startsAt:event.startsAt,homeTeam:event.homeTeam,awayTeam:event.awayTeam,market:quote.market,selection:quote.selection,decimalOdd:quote.decimalOdd,bookmaker:quote.bookmaker,timestamp:quote.timestamp })));
     if(normalized.some(quote=>quote.bookmaker==='Bet365')) break;
   }
-  return { events,quotes,examined };
+  return { events,quotes,examined,sampledEventIds:sampled.map(event=>event.id) };
 }
 
 async function probeWithRateLimitRetry(env={}){
@@ -88,7 +101,7 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
     return json({
       ok:bet365Returned,
       provider:status,
-      access:{ keyAccepted:true,bet365Returned,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
+      access:{ keyAccepted:true,bet365Returned,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:probe.sampledEventIds,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
       sample:probe.quotes.slice(0,6),
       error:bet365Returned?null:'BET365_NOT_RETURNED_IN_BOUNDED_PROBE',
       safety
@@ -102,4 +115,4 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
   }
 }
 
-export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown };
+export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, selectCapabilityProbeEvents, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown };
