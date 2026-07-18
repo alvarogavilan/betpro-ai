@@ -5,8 +5,17 @@ const MAX_TEAM_CANDIDATES = 5;
 const GENERIC_TEAM_TOKENS = new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
 const VERIFIED_TEAM_ALIASES = new Map([
   ['zhejiang', 'zhejiang professional'],
+  ['zhejiang fc', 'zhejiang professional'],
   ['hangzhou greentown', 'zhejiang professional'],
   ['zhejiang professional', 'zhejiang professional'],
+  ['chongqing tonglianglong', 'chongqing tongliang long'],
+  ['chongqing tongliang long', 'chongqing tongliang long'],
+  ['dalian yingbo', 'dalian yingbo'],
+  ['dalian yingbo fc', 'dalian yingbo'],
+  ['dalian zhixing', 'dalian yingbo'],
+  ['shandong luneng', 'shandong taishan'],
+  ['shandong luneng taishan', 'shandong taishan'],
+  ['shandong taishan', 'shandong taishan'],
   ['qingdao hainiu', 'qingdao hainiu'],
   ['qingdao jonoon', 'qingdao hainiu'],
   ['ararat armenia', 'ararat armenia'],
@@ -18,7 +27,10 @@ const VERIFIED_TEAM_ALIASES = new Map([
   ['zalgiris kaunas', 'kauno zalgiris']
 ]);
 const VERIFIED_TEAM_SEARCH_TERMS = new Map([
-  ['zhejiang professional', ['Zhejiang', 'Zhejiang Professional', 'Hangzhou Greentown']],
+  ['zhejiang professional', ['Zhejiang', 'Zhejiang FC', 'Zhejiang Professional', 'Hangzhou Greentown']],
+  ['chongqing tongliang long', ['Chongqing Tonglianglong', 'Chongqing Tongliang Long', 'Chongqing Tonglianglong FC']],
+  ['dalian yingbo', ['Dalian Yingbo', 'Dalian Yingbo FC', 'Dalian Zhixing']],
+  ['shandong taishan', ['Shandong Taishan', 'Shandong Taishan FC', 'Shandong Luneng', 'Shandong Luneng Taishan']],
   ['qingdao hainiu', ['Qingdao Hainiu', 'Qingdao Jonoon']],
   ['ararat armenia', ['Ararat-Armenia', 'Ararat Armenia', 'FC Ararat-Armenia']],
   ['levski sofia', ['Levski Sofia', 'Levski', 'PFC Levski Sofia']],
