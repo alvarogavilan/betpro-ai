@@ -26,7 +26,7 @@ test('decision compatibility layer and watcher use the same canonical ranking',(
   const watcher=selectWatcherPrematchPick({prematchMarketCandidates:candidates,bestPick:{fixture:{kickoff:kickoffAt}}},observedAt);
   assert.equal(watcher.usedMultimarket,true);
   assert.equal(watcher.pick,null);
-  assert.ok(watcher.selection.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
+  assert.ok(watcher.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
 });
 
 test('specialised markets require their own evidence and committee approval',()=>{
@@ -43,18 +43,19 @@ test('specialised markets require their own evidence and committee approval',()=
   assert.ok(player.blockers.includes('PLAYER_SPECIFIC_EVIDENCE_REQUIRED'));
 });
 
-test('watcher fails closed instead of falling back when supplied multimarket universe is invalid',()=>{
+test('watcher fails closed and exposes canonical evidence blockers',()=>{
   const result=selectWatcherPrematchPick({
     prematchMarketCandidates:[{...common,marketFamily:'corners',selection:'over',line:9.5,bet365Odds:2.05,modelProbability:0.56}],
     bestPick:{market:'match_winner',selection:'home',odds:2.0}
   },observedAt);
   assert.equal(result.usedMultimarket,true);
   assert.equal(result.pick,null);
-  assert.deepEqual(result.blockers,['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']);
+  assert.ok(result.blockers.includes('STATISTICAL_EVIDENCE_REQUIRED'));
+  assert.ok(result.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
   assert.ok(result.selection.discarded[0].reason.includes('STATISTICAL_EVIDENCE_REQUIRED'));
 });
 
-test('watcher validates a lone fallback through canonical value and comparison gates',()=>{
+test('watcher validates a lone fallback and exposes exact value and comparison blockers',()=>{
   const result=selectWatcherPrematchPick({
     bestPick:{
       fixture:{home:'France',away:'England',kickoff:kickoffAt},
@@ -70,8 +71,11 @@ test('watcher validates a lone fallback through canonical value and comparison g
   },observedAt);
   assert.equal(result.usedMultimarket,false);
   assert.equal(result.pick,null);
-  assert.deepEqual(result.blockers,['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']);
-  assert.ok(result.selection.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
+  assert.deepEqual(new Set(result.blockers),new Set([
+    'PREMATCH_MARKET_COMPARISON_REQUIRED',
+    'MINIMUM_EDGE_REQUIRED',
+    'MINIMUM_EXPECTED_VALUE_REQUIRED'
+  ]));
   assert.ok(result.selection.rejected.some(item=>item.rejectionReasons.includes('MINIMUM_EDGE_REQUIRED')));
   assert.ok(result.selection.rejected.some(item=>item.rejectionReasons.includes('MINIMUM_EXPECTED_VALUE_REQUIRED')));
 });

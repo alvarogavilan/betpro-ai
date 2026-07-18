@@ -95,18 +95,25 @@ function selectedResult(result,fallbackPick,usedMultimarket){
   };
 }
 
+function canonicalBlockers(result={}){
+  const blockers=[...array(result.blockers)];
+  for(const rejected of array(result.rejected)) blockers.push(...array(rejected.rejectionReasons));
+  const unique=[...new Set(blockers.filter(Boolean))];
+  return unique.length?unique:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET'];
+}
+
 export function selectWatcherPrematchPick(readiness={},now=new Date().toISOString()){
   const fallbackPick=object(readiness.bestPick);
   const candidates=sourceCandidates(readiness).map(entry=>normalizeCandidate(entry,fallbackPick||{},now));
   if(candidates.length){
     const result=selectBestPrematchMarket(candidates,{observedAt:now});
     if(result.ok)return selectedResult(result,fallbackPick,true);
-    return {pick:null,selection:result,usedMultimarket:true,blockers:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']};
+    return {pick:null,selection:result,usedMultimarket:true,blockers:canonicalBlockers(result)};
   }
   if(fallbackPick){
     const result=selectBestPrematchMarket([normalizeCandidate(fallbackPick,fallbackPick,now)],{observedAt:now});
     if(result.ok)return selectedResult(result,fallbackPick,false);
-    return {pick:null,selection:result,usedMultimarket:false,blockers:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET']};
+    return {pick:null,selection:result,usedMultimarket:false,blockers:canonicalBlockers(result)};
   }
   return {pick:null,selection:null,usedMultimarket:false,blockers:['NO_BEST_PICK']};
 }
