@@ -9,6 +9,7 @@ const DEFAULT_MIN_RECENT_MATCHES_PER_TEAM=8;
 const DEFAULT_MIN_TOTAL_HISTORICAL_SAMPLE=20;
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
+const DEFAULT_MIN_MARKET_FAMILIES_COMPARED=3;
 
 function text(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
@@ -76,13 +77,14 @@ export function scorePrematchMarketCandidate(candidate={},validated=null){
   const marketStability=Math.max(0,Math.min(1,finite(candidate.marketStability??candidate.marketFreshness)??0.5));
   const riskPenalty=Math.max(0,Math.min(1,finite(candidate.riskPenalty)??0));
   const score=(result.expectedValue*0.45)+(result.edge*0.25)+(evidenceQuality*0.2)+(marketStability*0.1)-(riskPenalty*0.15);
-  return {score:Number(score.toFixed(6)),edge:Number(result.edge.toFixed(6)),expectedValue:Number(result.expectedValue.toFixed(6)),impliedProbability:Number(result.impliedProbability.toFixed(6))};
+  return {score:Number(score.toFixed(6)),edge:Number(result.edge.toFixed(6)),expectedValue:Number(result.expectedValue.toFixed(6)),impliedProbability:Number(result.impliedProbability.toFixed(6)),fairOdds:Number((1/result.modelProbability).toFixed(3))};
 }
 
 export function selectBestPrematchMarket(candidates=[],options={}){
   const evaluated=[];
   const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
   const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
+  const minFamilies=finite(options.minMarketFamiliesCompared)??DEFAULT_MIN_MARKET_FAMILIES_COMPARED;
   for(const candidate of Array.isArray(candidates)?candidates:[]){
     const validation=validatePrematchMarketCandidate(candidate,options);
     if(!validation.ok){evaluated.push({candidate,eligible:false,blockers:validation.blockers});continue;}
@@ -93,29 +95,39 @@ export function selectBestPrematchMarket(candidates=[],options={}){
     if(valueBlockers.length){evaluated.push({candidate,eligible:false,blockers:valueBlockers,validation,metrics});continue;}
     evaluated.push({candidate,eligible:true,validation,metrics,score:metrics.score});
   }
+  const familiesEvaluated=[...new Set(evaluated.map(item=>canonicalFamily(item.candidate?.marketFamily||item.candidate?.market)).filter(Boolean))];
+  const comparisonBlockers=familiesEvaluated.length<minFamilies?['PREMATCH_MARKET_COMPARISON_REQUIRED']:[];
   const eligible=evaluated.filter(item=>item.eligible)
     .sort((a,b)=>b.score-a.score||b.metrics.expectedValue-a.metrics.expectedValue||b.metrics.edge-a.metrics.edge);
-  const selected=eligible[0]||null;
+  const selected=comparisonBlockers.length?null:(eligible[0]||null);
   const discarded=evaluated.filter(item=>!selected||item.candidate!==selected.candidate).map(item=>({
     market:item.candidate?.marketFamily||item.candidate?.market||null,
     selection:item.candidate?.selection||null,
     line:item.candidate?.line??null,
+    odds:item.validation?.odds??finite(item.candidate?.bet365Odds??item.candidate?.odds),
+    modelProbability:item.validation?.modelProbability??boundedProbability(item.candidate?.modelProbability),
+    edge:item.metrics?.edge??null,
+    expectedValue:item.metrics?.expectedValue??null,
+    fairOdds:item.metrics?.fairOdds??null,
     reason:item.eligible?'LOWER_RANKED_POSITIVE_VALUE':item.blockers.join('|')
   }));
+  const ranked=eligible.map(item=>({...item.candidate,marketFamily:item.validation.family,bet365Odds:item.validation.odds,modelProbability:item.validation.modelProbability,...item.metrics,rankingScore:item.score}));
   return {
     ok:Boolean(selected),
+    blockers:comparisonBlockers,
     selected:selected?{...selected.candidate,marketFamily:selected.validation.family,bet365Odds:selected.validation.odds,modelProbability:selected.validation.modelProbability,...selected.metrics,rankingScore:selected.score}:null,
-    ranked:eligible.map(item=>({...item.candidate,marketFamily:item.validation.family,bet365Odds:item.validation.odds,modelProbability:item.validation.modelProbability,...item.metrics,rankingScore:item.score})),
+    ranked,
     discarded,
     rejected:evaluated.filter(item=>!item.eligible).map(item=>({...item.candidate,rejectionReasons:item.blockers})),
-    marketFamiliesCompared:[...new Set(eligible.map(item=>item.validation.family))],
+    marketFamiliesCompared:familiesEvaluated,
+    comparison:{requiredFamilies:minFamilies,actualFamilies:familiesEvaluated.length,complete:familiesEvaluated.length>=minFamilies,ranked:ranked.slice(0,5).map(item=>({market:item.marketFamily,selection:item.selection,line:item.line??null,odds:item.bet365Odds,modelProbability:item.modelProbability,fairOdds:item.fairOdds,edge:item.edge,expectedValue:item.expectedValue,rankingScore:item.rankingScore})),discarded},
     evaluatedCount:evaluated.length,
     eligibleCount:eligible.length,
-    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false,minRecentMatchesPerTeam:minRecent,minHistoricalSample:minHistorical,minEdge,minExpectedValue}
+    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false,minRecentMatchesPerTeam:minRecent,minHistoricalSample:minHistorical,minEdge,minExpectedValue,minMarketFamiliesCompared:minFamilies}
   };
 }
 
 export function rankPrematchMarketCandidates(candidates=[],options={}){return selectBestPrematchMarket(candidates,options);}
 
-export {SUPPORTED_FAMILIES};
+export {SUPPORTED_FAMILIES,DEFAULT_MIN_MARKET_FAMILIES_COMPARED};
 export default {SUPPORTED_FAMILIES,validatePrematchMarketCandidate,scorePrematchMarketCandidate,selectBestPrematchMarket,rankPrematchMarketCandidates};
