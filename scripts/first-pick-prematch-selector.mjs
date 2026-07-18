@@ -27,7 +27,9 @@ function candidateEvidence(entry={},pick={}){
     historical:evidence.historical??entry.historicalContext??pick.historicalContext??null,
     sporting:evidence.sporting??entry.sportingAnalysis??pick.sportingAnalysis??null,
     market:evidence.market??entry.marketAnalysis??pick.marketAnalysis??null,
-    marketSpecific:evidence.marketSpecific??entry.marketSpecificEvidence??entry.specificEvidence??null
+    marketSpecific:evidence.marketSpecific??entry.marketSpecificEvidence??entry.specificEvidence??null,
+    statistical:evidence.statistical??entry.statisticalEvidence??pick.statisticalEvidence??null,
+    player:evidence.player??entry.playerEvidence??pick.playerEvidence??null
   };
 }
 
@@ -37,6 +39,7 @@ function normalizeCandidate(entry={},fallbackPick={},now){
   const market=object(pick.market)||{};
   const odds=object(pick.odds)||{};
   const evidence=candidateEvidence(pick,fallbackPick);
+  const committee=object(pick.committee)||object(fallbackPick.committee)||{};
   const bookmaker=text(pick.bookmaker||odds.referenceBookmaker||odds.bookmaker);
   return {
     ...pick,
@@ -50,9 +53,12 @@ function normalizeCandidate(entry={},fallbackPick={},now){
     observedAt:text(pick.observedAt||now),
     live:false,
     bet365Verified:pick.bet365Verified===true||(bookmaker.toLowerCase()==='bet365'&&odds.referenceBookmakerVerified===true),
+    committeeApproved:pick.committeeApproved===true||committee.approved===true,
+    committee,
+    vetoes:array(pick.vetoes).length?array(pick.vetoes):array(committee.vetoes),
     evidence,
-    sampleQuality:finite(pick.sampleQuality??pick.evidenceQuality??pick.confidence)/((finite(pick.sampleQuality??pick.evidenceQuality??pick.confidence)??0)>1?100:1),
-    marketFreshness:finite(pick.marketFreshness??pick.quoteFreshnessScore)??0.5,
+    evidenceQuality:finite(pick.evidenceQuality??pick.sampleQuality??pick.confidence)/((finite(pick.evidenceQuality??pick.sampleQuality??pick.confidence)??0)>1?100:1),
+    marketStability:finite(pick.marketStability??pick.marketFreshness??pick.quoteFreshnessScore)??0.5,
     riskPenalty:finite(pick.riskPenalty)??0,
     __sourcePick:pick
   };
@@ -84,6 +90,7 @@ export function selectWatcherPrematchPick(readiness={},now=new Date().toISOStrin
             selectedExpectedValue:result.selected.expectedValue,
             evaluatedCount:result.evaluatedCount,
             eligibleCount:result.eligibleCount,
+            marketFamiliesCompared:result.marketFamiliesCompared,
             discardedMarkets:result.discarded
           },
           discardedMarkets:result.discarded
