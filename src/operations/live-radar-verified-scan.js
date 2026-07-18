@@ -14,9 +14,7 @@ const MAX_RATE_LIMIT_RETRY_DELAY_MS = 70_000;
 const DEFAULT_STATS_RECOVERY_LIMIT = 3;
 const MAX_STATS_RECOVERY_LIMIT = 10;
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
 function apiFootballRateLimitErrors(result = {}) {
   return Array.isArray(result?.providerErrors)
@@ -54,14 +52,10 @@ function payloadForFixture(payloads = {}, fixtureId) {
   return payloads[String(fixtureId)] || payloads[fixtureId] || {};
 }
 
-function apiFootballKey(env = {}) {
-  return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim();
-}
+function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
 
 function apiFootballError(payload = {}, status = 0) {
-  const detail = payload?.errors && Object.keys(payload.errors).length
-    ? JSON.stringify(payload.errors)
-    : `http_${status || 'unknown'}`;
+  const detail = payload?.errors && Object.keys(payload.errors).length ? JSON.stringify(payload.errors) : `http_${status || 'unknown'}`;
   const error = new Error(`api_football_error_${detail}`);
   error.rateLimited = status === 429 || /too many requests|rate.?limit|requests per minute/i.test(detail);
   return error;
@@ -70,14 +64,8 @@ function apiFootballError(payload = {}, status = 0) {
 async function apiFootballJson(fetchImpl, key, path) {
   const response = await fetchImpl(`${API_FOOTBALL_BASE}${path}`, { headers:{ 'x-apisports-key':key } });
   let payload = {};
-  try {
-    payload = await response.json();
-  } catch {
-    payload = {};
-  }
-  if (!response?.ok || (payload?.errors && Object.keys(payload.errors).length)) {
-    throw apiFootballError(payload,response?.status);
-  }
+  try { payload = await response.json(); } catch { payload = {}; }
+  if (!response?.ok || (payload?.errors && Object.keys(payload.errors).length)) throw apiFootballError(payload,response?.status);
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 
@@ -91,25 +79,29 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const limit = statisticsRecoveryLimit(options);
   const restrictToBet365Matches = Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
-  const targets = eligible.slice(0,limit);
   const diagnostics = {
-    attempted:targets.length > 0,
+    attempted:eligible.length > 0,
     eligibleFixtures:eligible.length,
     targetLimit:limit,
-    targetedFixtureIds:targets.map(event=>event.fixtureId),
+    targetedFixtureIds:[],
     recoveredFixtureIds:[],
     rateLimitRetries:[],
     failed:[]
   };
-  if (!targets.length) return { events,diagnostics };
+  if (!eligible.length) return { events,diagnostics };
 
   const key = apiFootballKey(env);
-  if (!key) return { events,diagnostics:{ ...diagnostics,failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
+  if (!key) {
+    const targets=eligible.slice(0,limit);
+    return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
+  }
   const fetchImpl = options.fetchImpl || fetch;
   const replacements = new Map();
 
-  for (const event of targets) {
+  for (const event of eligible) {
+    if (diagnostics.recoveredFixtureIds.length >= limit) break;
     const fixtureId = event.fixtureId;
+    diagnostics.targetedFixtureIds.push(fixtureId);
     const maxAttempts = 2;
     let recovered = false;
     for (let attempt = 1; attempt <= maxAttempts && !recovered; attempt += 1) {
@@ -133,10 +125,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
     }
   }
 
-  return {
-    events:events.map(event=>replacements.get(String(event?.fixtureId)) || event),
-    diagnostics
-  };
+  return { events:events.map(event=>replacements.get(String(event?.fixtureId)) || event), diagnostics };
 }
 
 function aggregateCoverage(events = []) {
@@ -169,27 +158,12 @@ function libraryCandidate(event = {}) {
 }
 
 async function attachLibraryEvidence(events = [], env = {}) {
-  const enriched = await Promise.all(events.map(async event => ({
-    ...event,
-    libraryEvidence:await loadPickLibraryEvidence(libraryCandidate(event),env)
-  })));
+  const enriched = await Promise.all(events.map(async event => ({ ...event,libraryEvidence:await loadPickLibraryEvidence(libraryCandidate(event),env) })));
   const joined = enriched.filter(event=>event.libraryEvidence?.joined === true);
   const matchedEntityCount = joined.reduce((sum,event)=>sum + Number(event.libraryEvidence?.matchedEntityCount || 0),0);
   const matchedTypes = [...new Set(joined.flatMap(event=>event.libraryEvidence?.matchedTypes || []))].sort();
   const blockers = [...new Set(enriched.flatMap(event=>event.libraryEvidence?.blockers || []))];
-  return {
-    events:enriched,
-    metrics:{
-      requested:true,
-      candidatesReceived:enriched.length,
-      candidatesJoined:joined.length,
-      candidatesUnmatched:enriched.length-joined.length,
-      matchedEntityCount,
-      matchedTypes,
-      blockers,
-      failClosed:true
-    }
-  };
+  return { events:enriched,metrics:{ requested:true,candidatesReceived:enriched.length,candidatesJoined:joined.length,candidatesUnmatched:enriched.length-joined.length,matchedEntityCount,matchedTypes,blockers,failClosed:true } };
 }
 
 export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
@@ -207,8 +181,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     const retried = await runLiveRadarScan(env, { ...options,deferStatistics });
     if (retried?.ok) {
       base = retried;
-      apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0
-        && Number(retried?.eventsAnalyzed || 0) > 0;
+      apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0 && Number(retried?.eventsAnalyzed || 0) > 0;
     }
   }
 
@@ -229,10 +202,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,options);
   const recoveredBase = { ...base,events:recovered.events };
 
-  const verifiedEvents = recovered.events.map(event => ({
-    ...event,
-    radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs)
-  }));
+  const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
   const library = await attachLibraryEvidence(verifiedEvents,env);
   const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
@@ -250,7 +220,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
     apiFootballRetry,
     matchedStatisticsRecovery:recovered.diagnostics,
     bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },
-    safety:{ ...(base.safety || {}), publish:false, telegram:false, x:false, betting:false, payments:false, externalEffectsExecuted:false, humanReviewRequired:true }
+    safety:{ ...(base.safety || {}), publish:false, telegram:false, x:false, betting:false, payments:false,externalEffectsExecuted:false,humanReviewRequired:true }
   };
 }
 
