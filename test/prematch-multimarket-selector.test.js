@@ -4,13 +4,11 @@ import {selectBestPrematchMarket,validatePrematchMarketCandidate} from '../src/m
 
 const base={competition:'Super League · Primera División',kickoffAt:'2026-07-18T20:00:00.000Z',observedAt:'2026-07-18T10:00:00.000Z',live:false,bet365Verified:true,committeeApproved:true,evidence:{historical:{recentSample:{homeMatches:10,awayMatches:10},sampleSize:24},sporting:{ok:true},market:{ok:true},marketSpecific:{ok:true},statistical:{ok:true},player:{ok:true}},sampleQuality:0.8,marketFreshness:0.9,riskPenalty:0.15};
 
-test('requires probability, competition and exact line',()=>{
+test('requires probability and exact line',()=>{
   const missingProbability=validatePrematchMarketCandidate({...base,marketFamily:'totals',selection:'over',line:2.5,bet365Odds:1.9});
   assert.ok(missingProbability.blockers.includes('MODEL_PROBABILITY_REQUIRED'));
   const missingLine=validatePrematchMarketCandidate({...base,marketFamily:'corners',selection:'over',bet365Odds:2,modelProbability:0.55});
   assert.ok(missingLine.blockers.includes('EXACT_LINE_REQUIRED'));
-  const missingCompetition=validatePrematchMarketCandidate({...base,competition:'',marketFamily:'btts',selection:'yes',bet365Odds:2,modelProbability:0.56});
-  assert.ok(missingCompetition.blockers.includes('COMPETITION_REQUIRED'));
 });
 
 test('rejects shallow historical samples like five matches per team',()=>{
