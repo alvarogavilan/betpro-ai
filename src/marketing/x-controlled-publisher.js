@@ -1,8 +1,7 @@
-import { createHmac, randomBytes } from 'node:crypto';
-
 const X_POST_URL = 'https://api.x.com/2/tweets';
 const text = (value) => String(value ?? '').trim();
 const percentEncode = (value) => encodeURIComponent(String(value)).replace(/[!'()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
+const encoder = new TextEncoder();
 
 function requiredOAuthSecrets(env = {}) {
   return {
@@ -11,6 +10,99 @@ function requiredOAuthSecrets(env = {}) {
     accessToken: text(env.BETPRO_X_ACCESS_TOKEN),
     accessTokenSecret: text(env.BETPRO_X_ACCESS_TOKEN_SECRET)
   };
+}
+
+function rotateLeft(value, bits) {
+  return ((value << bits) | (value >>> (32 - bits))) >>> 0;
+}
+
+function sha1(input) {
+  const bytes = input instanceof Uint8Array ? input : encoder.encode(String(input));
+  const bitLength = bytes.length * 8;
+  const paddedLength = (((bytes.length + 9 + 63) >> 6) << 6);
+  const padded = new Uint8Array(paddedLength);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(paddedLength - 4, bitLength >>> 0, false);
+  view.setUint32(paddedLength - 8, Math.floor(bitLength / 0x100000000), false);
+
+  let h0 = 0x67452301;
+  let h1 = 0xefcdab89;
+  let h2 = 0x98badcfe;
+  let h3 = 0x10325476;
+  let h4 = 0xc3d2e1f0;
+  const words = new Uint32Array(80);
+
+  for (let offset = 0; offset < padded.length; offset += 64) {
+    for (let index = 0; index < 16; index += 1) words[index] = view.getUint32(offset + index * 4, false);
+    for (let index = 16; index < 80; index += 1) words[index] = rotateLeft(words[index - 3] ^ words[index - 8] ^ words[index - 14] ^ words[index - 16], 1);
+
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    for (let index = 0; index < 80; index += 1) {
+      let f;
+      let k;
+      if (index < 20) { f = (b & c) | ((~b) & d); k = 0x5a827999; }
+      else if (index < 40) { f = b ^ c ^ d; k = 0x6ed9eba1; }
+      else if (index < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8f1bbcdc; }
+      else { f = b ^ c ^ d; k = 0xca62c1d6; }
+      const temp = (rotateLeft(a, 5) + f + e + k + words[index]) >>> 0;
+      e = d;
+      d = c;
+      c = rotateLeft(b, 30);
+      b = a;
+      a = temp;
+    }
+    h0 = (h0 + a) >>> 0;
+    h1 = (h1 + b) >>> 0;
+    h2 = (h2 + c) >>> 0;
+    h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0;
+  }
+
+  const digest = new Uint8Array(20);
+  const digestView = new DataView(digest.buffer);
+  [h0, h1, h2, h3, h4].forEach((value, index) => digestView.setUint32(index * 4, value, false));
+  return digest;
+}
+
+function hmacSha1(key, message) {
+  let keyBytes = encoder.encode(String(key));
+  if (keyBytes.length > 64) keyBytes = sha1(keyBytes);
+  const paddedKey = new Uint8Array(64);
+  paddedKey.set(keyBytes);
+  const innerPad = new Uint8Array(64);
+  const outerPad = new Uint8Array(64);
+  for (let index = 0; index < 64; index += 1) {
+    innerPad[index] = paddedKey[index] ^ 0x36;
+    outerPad[index] = paddedKey[index] ^ 0x5c;
+  }
+  const messageBytes = encoder.encode(String(message));
+  const inner = new Uint8Array(innerPad.length + messageBytes.length);
+  inner.set(innerPad);
+  inner.set(messageBytes, innerPad.length);
+  const innerDigest = sha1(inner);
+  const outer = new Uint8Array(outerPad.length + innerDigest.length);
+  outer.set(outerPad);
+  outer.set(innerDigest, outerPad.length);
+  return sha1(outer);
+}
+
+function base64(bytes) {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+function nonce() {
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 export function validateXPublication(input = {}, env = {}) {
@@ -35,16 +127,16 @@ export function validateXPublication(input = {}, env = {}) {
 export function buildOAuth1Authorization(method, url, credentials, options = {}) {
   const oauth = {
     oauth_consumer_key: credentials.consumerKey,
-    oauth_nonce: text(options.nonce) || randomBytes(16).toString('hex'),
+    oauth_nonce: text(options.nonce) || nonce(),
     oauth_signature_method: 'HMAC-SHA1',
     oauth_timestamp: text(options.timestamp) || String(Math.floor(Date.now() / 1000)),
     oauth_token: credentials.accessToken,
     oauth_version: '1.0'
   };
   const normalized = Object.entries(oauth).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${percentEncode(key)}=${percentEncode(value)}`).join('&');
-  const base = [method.toUpperCase(), percentEncode(url), percentEncode(normalized)].join('&');
-  const key = `${percentEncode(credentials.consumerSecret)}&${percentEncode(credentials.accessTokenSecret)}`;
-  oauth.oauth_signature = createHmac('sha1', key).update(base).digest('base64');
+  const signatureBase = [method.toUpperCase(), percentEncode(url), percentEncode(normalized)].join('&');
+  const signingKey = `${percentEncode(credentials.consumerSecret)}&${percentEncode(credentials.accessTokenSecret)}`;
+  oauth.oauth_signature = base64(hmacSha1(signingKey, signatureBase));
   return `OAuth ${Object.entries(oauth).sort(([a], [b]) => a.localeCompare(b)).map(([keyName, value]) => `${percentEncode(keyName)}="${percentEncode(value)}"`).join(', ')}`;
 }
 
