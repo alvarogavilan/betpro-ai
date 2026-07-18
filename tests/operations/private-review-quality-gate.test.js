@@ -11,16 +11,28 @@ function memoryKv(){
   };
 }
 
-const badDraw={
-  recordId:'pick-bad-draw',fixtureId:'fixture-1',state:'SHADOW_PENDING_HUMAN_REVIEW',market:'match_winner',selection:'draw',odds:3.5,
-  publication:{
-    fixtureId:'fixture-1',homeTeam:'Östers IF',awayTeam:'IK Brage',market:'match_winner',selection:'draw',odds:3.5,
-    bet365Verified:true,committeeApproved:true,
-    sportsThesis:'Östers IF vs IK Brage: la selección draw se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.',
-    evidence:{historical:{sampleSize:10},sporting:{recentForm:'available'},market:{impliedProbability:0.286}},
-    committee:{votes:[{department:'sporting',reason:'Selection-specific sporting thesis supported by non-empty form evidence.'}]}
-  }
-};
+function lowQualityOneXTwo({recordId,fixtureId,homeTeam,awayTeam,selection,odds,thesis}){
+  return {
+    recordId,fixtureId,state:'SHADOW_PENDING_HUMAN_REVIEW',market:'match_winner',selection,odds,
+    publication:{
+      fixtureId,homeTeam,awayTeam,market:'match_winner',selection,odds,
+      bet365Verified:true,committeeApproved:true,
+      sportsThesis:thesis,
+      evidence:{historical:{sampleSize:10},sporting:{recentForm:'available'},market:{impliedProbability:1/odds}},
+      committee:{votes:[{department:'sporting',reason:'Selection-specific sporting thesis supported by non-empty form evidence.'}]}
+    }
+  };
+}
+
+const badDraw=lowQualityOneXTwo({
+  recordId:'pick-bad-draw',fixtureId:'fixture-1',homeTeam:'Östers IF',awayTeam:'IK Brage',selection:'draw',odds:3.5,
+  thesis:'Östers IF vs IK Brage: la selección draw se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.'
+});
+
+const badHomeWin=lowQualityOneXTwo({
+  recordId:'pick-bad-home',fixtureId:'fixture-ponte-preta',homeTeam:'Ponte Preta',awayTeam:'Goiás',selection:'home',odds:5.5,
+  thesis:'Ponte Preta vs Goiás: la selección home se evalúa con 5 partidos del local, 5 del visitante y 0 enfrentamientos directos.'
+});
 
 test('blocks the exact low-quality 1X2 draw pattern before Telegram reservation',async()=>{
   const result=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},badDraw,badDraw.publication);
@@ -31,6 +43,15 @@ test('blocks the exact low-quality 1X2 draw pattern before Telegram reservation'
   assert.ok(result.blockers.includes('REAL_MARKET_COMPARISON_REQUIRED'));
   assert.ok(result.blockers.includes('CONCRETE_SPORTING_METRICS_REQUIRED'));
   assert.ok(result.blockers.includes('BROKEN_TEMPLATE_LANGUAGE'));
+});
+
+test('blocks the Ponte Preta high-odds home-win 1X2 pattern before Telegram reservation',async()=>{
+  const result=await reservePrivateReviewNotification({LIVE_KV:memoryKv()},badHomeWin,badHomeWin.publication);
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'REVIEW_QUALITY_GATE_FAILED');
+  assert.ok(result.blockers.includes('PREMATCH_1X2_REVIEW_DISABLED'));
+  assert.ok(result.blockers.includes('HIGH_ODDS_PREMATCH_REVIEW_DISABLED'));
+  assert.ok(result.blockers.includes('REAL_MARKET_COMPARISON_REQUIRED'));
 });
 
 test('allows only concrete, quantified and genuinely compared non-1X2 candidates',async()=>{
