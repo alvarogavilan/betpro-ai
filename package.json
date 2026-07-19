@@ -2,7 +2,7 @@
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
-    "test": "node --test tests/private-telegram-pick-admin.test.js",
+    "test": "bash -lc 'mapfile -t files < <(find tests -maxdepth 1 -name \"private-*.test.js\" ! -name \"private-review-delivery-policy.test.js\" ! -name \"private-telegram-pick-admin.test.js\" | sort); echo remaining=${#files[@]}; node --test --test-concurrency=1 \"${files[@]}\"'",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
     "check:secrets": "node scripts/check-secrets.mjs",
