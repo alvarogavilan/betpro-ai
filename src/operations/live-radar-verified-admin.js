@@ -3,7 +3,7 @@ import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
 const LIVE_BET365_STATS_RECOVERY_LIMIT = 1;
-const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-19-api-football-retry-95s';
+const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-19-direct-matched-statistics-v1';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
