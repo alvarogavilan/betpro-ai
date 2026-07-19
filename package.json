@@ -2,7 +2,7 @@
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
-    "test": "node --test tests/private-review-delivery-policy.test.js",
+    "test": "node --test tests/private-telegram-pick-admin.test.js",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
     "check:secrets": "node scripts/check-secrets.mjs",
