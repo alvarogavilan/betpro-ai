@@ -12,8 +12,6 @@ function credentials(env={},channel){
 }
 
 async function sendOnce(token,chatId,message,fetchImpl){
-  if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED',externalEffectsExecuted:false};
-  if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED',externalEffectsExecuted:false};
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{
     method:'POST',
     headers:{'content-type':'application/json'},
@@ -40,13 +38,16 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
   if(publication.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
   if(publication.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
   if(!text(message))blockers.push('TELEGRAM_MESSAGE_REQUIRED');
-  if(blockers.length)return {ok:false,blocked:true,blockers,externalEffectsExecuted:false,results:[]};
+  const free=credentials(env,'TELEGRAM_FREE'),premium=credentials(env,'TELEGRAM_PREMIUM');
+  if(!free.token)blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+  if(!free.chatId)blockers.push('TELEGRAM_FREE_CHAT_ID_REQUIRED');
+  if(!premium.chatId)blockers.push('TELEGRAM_PREMIUM_CHAT_ID_REQUIRED');
+  if(blockers.length)return {ok:false,blocked:true,blockers:[...new Set(blockers)],externalEffectsExecuted:false,results:[]};
 
   const fetchImpl=options.fetchImpl||globalThis.fetch;
   const maxAttempts=Math.max(1,Math.min(3,Number(options.maxAttempts)||3));
   const results=[];
-  for(const channel of ['TELEGRAM_FREE','TELEGRAM_PREMIUM']){
-    const configured=credentials(env,channel);
+  for(const [channel,configured] of [['TELEGRAM_FREE',free],['TELEGRAM_PREMIUM',premium]]){
     const result=await sendWithRetry(configured.token,configured.chatId,message,fetchImpl,maxAttempts);
     results.push({channel,...result});
   }
