@@ -1,3 +1,5 @@
+import { sendPendingReviewTelegram } from './private-telegram-pick-admin.js';
+
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
@@ -32,8 +34,9 @@ function publicationSnapshot(proposal,candidate){
   const sportingEvidence=proposal?.sportingEvidence||evidence.sporting||candidate.sportingEvidence||{};
   return {
     homeTeam:text(candidate.homeTeam),awayTeam:text(candidate.awayTeam),competition:text(candidate.competition||candidate.league),
-    kickoff:text(candidate.kickoff||candidate.startTime),minute:number(candidate.minute),score:text(candidate.score),
-    market:text(candidate.market),selection:text(candidate.selection),odds:number(candidate.odds),bookmaker:text(candidate.bookmaker||'Bet365'),
+    kickoff:text(candidate.kickoff||candidate.startTime),minute:number(candidate.minute),score:text(candidate.score),live:candidate.live===true||text(candidate.status).toLowerCase().includes('live'),status:text(candidate.status),
+    entryCondition:text(candidate.entryCondition||proposal.entryCondition),invalidationCondition:text(candidate.invalidationCondition||proposal.invalidationCondition),
+    market:text(candidate.market),selection:text(candidate.selection),line:candidate.line??proposal.line??'',odds:number(candidate.odds),bookmaker:text(candidate.bookmaker||'Bet365'),
     bestAvailableOdds:number(candidate.bestAvailableOdds),bestAvailableBookmaker:text(candidate.bestAvailableBookmaker),
     confidence:number(proposal.confidence??candidate.confidence),riskLevel:text(proposal.riskLevel||candidate.riskLevel),
     sportsThesis:text(proposal.sportsThesis),verdict:text(proposal.verdict||committee.verdict||'APPROVED'),
@@ -81,7 +84,12 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
   await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
-  return {...built,persisted:true,key};
+  const review=await sendPendingReviewTelegram(env,built.record,key);
+  if(!review.ok)return {...built,persisted:true,key,telegramReview:review};
+  const now=new Date().toISOString();
+  const updated={...built.record,telegram:{...built.record.telegram,reviewRequested:true,reviewRequestedAt:now,reviewMessageId:review.messageId,reviewId:review.reviewId},auditTrail:[...built.record.auditTrail,{event:'TELEGRAM_REVIEW_REQUESTED',at:now,messageId:review.messageId}]};
+  await env.LIVE_KV.put(key,JSON.stringify(updated));
+  return {...built,record:updated,persisted:true,key,telegramReview:review};
 }
 
 export default {buildShadowPickRecord,persistShadowPickRecord};
