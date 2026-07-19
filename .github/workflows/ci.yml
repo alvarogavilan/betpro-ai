@@ -42,6 +42,14 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Upload focused test failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-test-failure
+          path: /tmp/betpro-test-failure.txt
+          if-no-files-found: ignore
+
       - name: Check worker syntax
         run: node --check worker.js
 
