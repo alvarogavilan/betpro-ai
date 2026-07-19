@@ -40,21 +40,7 @@ jobs:
           fi
 
       - name: Run tests
-        shell: bash
-        run: |
-          set +e
-          npm test > test-output.txt 2>&1
-          status=$?
-          cat test-output.txt
-          exit $status
-
-      - name: Upload focused test failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: focused-test-failure
-          path: test-output.txt
-          if-no-files-found: error
+        run: npm test
 
       - name: Check worker syntax
         run: node --check worker.js
