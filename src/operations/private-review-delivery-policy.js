@@ -26,13 +26,7 @@ function isRealReviewNotification(record={},publication={}){
 
 export async function reservePrivateReviewNotification(env,record,publication,options={}){
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return {ok:false,error:'LIVE_KV_REQUIRED'};
-  if(isRealReviewNotification(record,publication)){
-    return {
-      ok:false,
-      error:'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED',
-      blockers:['EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED']
-    };
-  }
+  if(!isRealReviewNotification(record,publication))return {ok:false,error:'REAL_REVIEW_NOTIFICATION_REQUIRED',blockers:['REAL_REVIEW_NOTIFICATION_REQUIRED']};
   const key=privateReviewNotificationKey(record,publication);
   const existing=await env.LIVE_KV.get(key);
   if(existing)return {ok:true,duplicate:true,key,fingerprint:privateReviewFingerprint(record,publication)};
