@@ -3,6 +3,7 @@ import verifier from '../intelligence/live-radar-bet365-verifier.js';
 import radarAdapter from '../intelligence/api-football-live-radar-adapter.js';
 import liveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
+import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
@@ -164,11 +165,12 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
   const recoveredBase = { ...base,events:recovered.events };
   const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
+  const registryBootstrap = await bootstrapLiveRegistrySnapshot(verifiedEvents.filter(event => Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0),env,{ nowMs });
   const library = await attachLibraryEvidence(verifiedEvents,env);
   const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
-  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v4',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v4',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
 }
 export { statisticsRecoveryLimit, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
 export default { runVerifiedLiveRadarScan };
