@@ -36,5 +36,5 @@ test('verified live watcher focuses statistics recovery on one Bet365 match per 
   assert.equal(options.limit,20);
   assert.equal(options.nowMs,123);
   assert.equal(options.statisticsRecoveryLimit,1);
-  assert.equal(options.matchedStatisticsRetryDelayMs,65000);
+  assert.equal(options.matchedStatisticsRetryDelayMs,95000);
 });
