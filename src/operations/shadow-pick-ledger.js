@@ -35,7 +35,8 @@ function publicationSnapshot(proposal,candidate){
   return {
     homeTeam:text(candidate.homeTeam),awayTeam:text(candidate.awayTeam),competition:text(candidate.competition||candidate.league),
     kickoff:text(candidate.kickoff||candidate.startTime),minute:number(candidate.minute),score:text(candidate.score),live:candidate.live===true||text(candidate.status).toLowerCase().includes('live'),status:text(candidate.status),
-    market:text(candidate.market),selection:text(candidate.selection),odds:number(candidate.odds),bookmaker:text(candidate.bookmaker||'Bet365'),
+    entryCondition:text(candidate.entryCondition||proposal.entryCondition),invalidationCondition:text(candidate.invalidationCondition||proposal.invalidationCondition),
+    market:text(candidate.market),selection:text(candidate.selection),line:candidate.line??proposal.line??'',odds:number(candidate.odds),bookmaker:text(candidate.bookmaker||'Bet365'),
     bestAvailableOdds:number(candidate.bestAvailableOdds),bestAvailableBookmaker:text(candidate.bestAvailableBookmaker),
     confidence:number(proposal.confidence??candidate.confidence),riskLevel:text(proposal.riskLevel||candidate.riskLevel),
     sportsThesis:text(proposal.sportsThesis),verdict:text(proposal.verdict||committee.verdict||'APPROVED'),
