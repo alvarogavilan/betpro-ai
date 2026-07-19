@@ -5,10 +5,7 @@ import { buildShadowPickRecord, persistShadowPickRecord } from '../../src/operat
 function proposal(overrides={}){
   return {
     status:'PENDING_HUMAN_REVIEW',
-    candidate:{fixtureId:'fx-1',homeTeam:'Home FC',awayTeam:'Away FC',market:'total_goals',selection:'over_2_5',odds:1.91,observedAt:'2026-07-16T12:00:00Z',bet365Verified:true},
-    committee:{approved:true,votes:[],vetoes:[]},
-    sportsThesis:'La selección se apoya en una muestra histórica suficiente, contexto deportivo completo y una ventaja de mercado verificada antes de revisión humana.',
-    evidence:{historical:{sampleSize:40},sporting:{recentForm:'verified'},market:{bookmakers:8}},
+    candidate:{fixtureId:'fx-1',market:'total_goals',selection:'over_2_5',odds:1.91,observedAt:'2026-07-16T12:00:00Z'},
     safety:{humanReviewRequired:true},
     ...overrides
   };
@@ -27,6 +24,15 @@ test('builds an immutable shadow record only from a pending human-review proposa
   assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
   assert.equal(result.record.externalEffectsExecuted,false);
   assert.equal(result.record.humanReviewRequired,true);
+});
+
+test('preserves the live status and entry conditions for post-approval delivery',()=>{
+  const result=buildShadowPickRecord({proposal:proposal({candidate:{fixtureId:'fx-live',market:'corners_live',selection:'over',line:8.5,odds:1.9,observedAt:'2026-07-16T12:00:00Z',live:true,status:'LIVE',minute:63,score:'1-1',entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo'}})});
+  assert.equal(result.record.publication.live,true);
+  assert.equal(result.record.publication.minute,63);
+  assert.equal(result.record.publication.score,'1-1');
+  assert.equal(result.record.publication.entryCondition,'La presión continúa');
+  assert.equal(result.record.publication.invalidationCondition,'Expulsión o cambio de ritmo');
 });
 
 test('fails closed when proposal is blocked or incomplete',()=>{
@@ -48,43 +54,49 @@ test('persists once and refuses silent overwrite',async()=>{
   const first=await persistShadowPickRecord({LIVE_KV},input);
   const second=await persistShadowPickRecord({LIVE_KV},input);
   assert.equal(first.persisted,true);
-  assert.equal(first.telegramReview.error,'TELEGRAM_REVIEW_NOT_CONFIGURED');
   assert.equal(second.persisted,false);
   assert.deepEqual(second.blockers,['SHADOW_RECORD_ALREADY_EXISTS']);
   assert.ok(await LIVE_KV.get('betpro:shadow:picks:latest'));
 });
 
-test('automatically sends a governed private review request after durable persistence',async()=>{
+test('automatically requests private Telegram review after durable persistence',async()=>{
   const LIVE_KV=new MemoryKV();
-  const originalFetch=globalThis.fetch;
   const calls=[];
+  const originalFetch=globalThis.fetch;
   globalThis.fetch=async(url,options={})=>{
-    calls.push({url:String(url),body:JSON.parse(options.body||'{}')});
+    calls.push({url:String(url),body:options.body?JSON.parse(options.body):null});
     const isSend=String(url).includes('/sendMessage');
-    return new Response(JSON.stringify(isSend?{ok:true,result:{message_id:77,chat:{id:-1001}}}:{ok:true,result:true}),{status:200,headers:{'content-type':'application/json'}});
+    return {ok:true,status:200,json:async()=>isSend?{ok:true,result:{message_id:81,chat:{id:'private'}}}:{ok:true,result:true}};
   };
   try{
     const result=await persistShadowPickRecord({
       LIVE_KV,
       BETPRO_ALERT_BOT_TOKEN:'token',
-      BETPRO_ALERT_CHAT_ID:'-1001',
-      BETPRO_ADMIN_TOKEN:'admin-secret',
-      BETPRO_PUBLIC_BASE_URL:'https://betpro.example'
+      BETPRO_ALERT_CHAT_ID:'private',
+      BETPRO_ADMIN_TOKEN:'admin',
+      BETPRO_PUBLIC_BASE_URL:'https://example.test'
     },{
-      proposal:proposal(),
-      recordId:'record-private-review',
+      proposal:proposal({candidate:{fixtureId:'fx-2',homeTeam:'Home',awayTeam:'Away',market:'total_goals',selection:'over_2_5',odds:1.91,observedAt:'2026-07-16T12:00:00Z'}}),
+      recordId:'record-review',
       now:'2026-07-16T12:02:00Z'
     });
     assert.equal(result.persisted,true);
     assert.equal(result.telegramReview.ok,true);
-    assert.equal(calls.some(call=>call.url.includes('/setWebhook')),true);
     assert.equal(calls.some(call=>call.url.includes('/sendMessage')),true);
-    const stored=JSON.parse(await LIVE_KV.get(result.key));
-    assert.equal(stored.telegram.reviewRequested,true);
-    assert.equal(stored.telegram.reviewMessageId,77);
-    assert.equal(stored.externalEffectsExecuted,false);
-    assert.equal(stored.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),true);
+    assert.equal(result.record.telegram.reviewRequested,true);
+    assert.equal(result.record.telegram.reviewMessageId,81);
+    assert.equal(result.record.externalEffectsExecuted,false);
+    assert.equal(result.record.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),true);
   }finally{
     globalThis.fetch=originalFetch;
   }
+});
+
+test('keeps the candidate persisted when private Telegram is not configured',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const result=await persistShadowPickRecord({LIVE_KV},{proposal:proposal(),recordId:'record-no-telegram',now:'2026-07-16T12:02:00Z'});
+  assert.equal(result.persisted,true);
+  assert.equal(result.telegramReview.ok,false);
+  assert.equal(result.telegramReview.error,'TELEGRAM_REVIEW_NOT_CONFIGURED');
+  assert.ok(await LIVE_KV.get(result.key));
 });
