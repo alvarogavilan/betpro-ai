@@ -36,6 +36,7 @@ function apiBase(env={}){
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
 function errorDetail(error){ return String(error?.message||error); }
+function diagnosticErrorDetail(error){ return errorDetail(error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]').slice(0,500); }
 function isRateLimit(error){ return /429|rate.?limit|too many requests/i.test(errorDetail(error)); }
 function credentialFingerprint(value){
   let hash=2166136261;
@@ -226,7 +227,7 @@ export async function runLiveRadarScan(env={},options={}){
   try{
     fixtures=(await cachedApiGet(env,fetchImpl,key,base,'/fixtures?live=all',cache,scope)).slice(0,limit);
   }catch(error){
-    providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),quota:error?.providerQuota||null });
+    providerErrors.push({ scope:'fixtures',error:isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error),detail:diagnosticErrorDetail(error),quota:error?.providerQuota||null });
     if(scanSnapshot && now-scanSnapshot.savedAt<=staleTtlMs) return reuseSnapshot(scanSnapshot,limit,{ stale:true,providerErrors,staleTtlMs });
   }
   const events=[];
@@ -238,7 +239,7 @@ export async function runLiveRadarScan(env={},options={}){
       if(fixtureId && !deferStatistics) statistics=await cachedApiGet(env,fetchImpl,key,base,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,cache,scope);
     }catch(error){
       statisticsError=isRateLimit(error)?'API_FOOTBALL_RATE_LIMITED':errorDetail(error);
-      providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,quota:error?.providerQuota||null });
+      providerErrors.push({ scope:'statistics',fixtureId,error:statisticsError,detail:diagnosticErrorDetail(error),quota:error?.providerQuota||null });
     }
     const radar=buildApiFootballLiveRadar({ fixture,statistics });
     events.push({ ...fixtureSummary(fixture),statisticsError,radar });
@@ -288,7 +289,7 @@ export async function handleLiveRadarAdmin(request,env={}){
     const result=await runLiveRadarScan(env,{ limit:body?.limit });
     return json(result,result.ok?200:424);
   }catch(error){
-    const detail=errorDetail(error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
+    const detail=diagnosticErrorDetail(error);
     const auth=/401|403|auth/i.test(detail);
     return json({ ok:false,error:auth?'API_FOOTBALL_AUTH_DENIED':'LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },auth?403:424);
   }
