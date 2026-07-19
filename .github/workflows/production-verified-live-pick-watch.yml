@@ -69,7 +69,7 @@ jobs:
             : targetedStatsRateLimited
               ? 'RECENT_CONFIRMED_MATCHED_STATS_RATE_LIMIT'
               : 'NONE';
-          const cooldownMs=45*60*1000;
+          const cooldownMs=2*60*1000;
           const skip=confirmed && ageMs<cooldownMs;
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`skip=${skip}\n`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`reason=${reason}\n`);
