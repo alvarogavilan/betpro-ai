@@ -32,12 +32,13 @@ test('blocks prematch and unapproved records without network effects',async()=>{
 });
 
 test('fails closed when either destination is missing',async()=>{
-  const result=await publishApprovedLiveToPublicTelegram({
-    TELEGRAM_BOT_TOKEN:'token',
-    BETPRO_TELEGRAM_FREE_CHAT_ID:'free'
-  },record,publication,'LIVE pick',{fetchImpl:async()=>({ok:true,status:200,json:async()=>({ok:true,result:{message_id:1,chat:{id:'free'}}})})});
-  assert.equal(result.ok,false);
-  assert.equal(result.results.find(item=>item.channel==='TELEGRAM_PREMIUM').error,'TELEGRAM_CHAT_ID_REQUIRED');
+  await assert.rejects(
+    publishApprovedLiveToPublicTelegram({
+      TELEGRAM_BOT_TOKEN:'token',
+      BETPRO_TELEGRAM_FREE_CHAT_ID:'free'
+    },record,publication,'LIVE pick'),
+    /LIVE_TELEGRAM_FANOUT_NOT_CONFIGURED:TELEGRAM_PREMIUM_CHAT_ID_REQUIRED/
+  );
 });
 
 test('retries a transient Telegram failure up to success',async()=>{
