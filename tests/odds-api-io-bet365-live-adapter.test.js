@@ -34,6 +34,21 @@ test('rejects ambiguous live event matches',()=>{
   assert.equal(result.reason,'BET365_LIVE_EVENT_AMBIGUOUS');
 });
 
+test('reports bounded normalized nearest candidates without relaxing matching',()=>{
+  const fixture={ homeTeam:'Tecnico Universitario',awayTeam:'Aucas' };
+  const candidates=adapter.nearestLiveCandidates(fixture,[
+    { id:'near',home:'Técnico U.',away:'SD Aucas' },
+    { id:'far',home:'Alpha',away:'Beta' },
+    { id:'partial',home:'Tecnico',away:'Other' }
+  ]);
+  assert.equal(candidates.length,2);
+  assert.equal(candidates[0].eventId,'near');
+  assert.equal(candidates[0].home,'tecnico u');
+  assert.equal(candidates[0].away,'sd aucas');
+  assert.ok(candidates[0].score>candidates[1].score);
+  assert.equal(adapter.matchLiveEvent(fixture,[{ id:'near',home:'Técnico U.',away:'SD Aucas' }]).matched,false);
+});
+
 test('fetches Bet365 payload only for matched fixture',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
@@ -46,6 +61,17 @@ test('fetches Bet365 payload only for matched fixture',async()=>{
   assert.equal(Object.keys(result.payloads).length,1);
   assert.equal(result.diagnostics.matches[0].matched,true);
   assert.equal(calls.length,2);
+});
+
+test('includes nearest candidates for an unmatched fixture',async()=>{
+  const fetchImpl=async url=>{
+    if(url.includes('/events')) return new Response(JSON.stringify([{ id:'evt-8',home:'Tecnico U.',away:'SD Aucas' }]),{ status:200 });
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await adapter.fetchBet365LivePayloads({ BETPRO_ODDS_API_IO_KEY:'test-key' },[{ fixtureId:778,homeTeam:'Tecnico Universitario',awayTeam:'Aucas' }],fetchImpl);
+  assert.equal(Object.keys(result.payloads).length,0);
+  assert.equal(result.diagnostics.matches[0].matched,false);
+  assert.equal(result.diagnostics.matches[0].nearestCandidates[0].eventId,'evt-8');
 });
 
 test('stops catalog fallback after 429 and shares verification cooldown',async()=>{
