@@ -8,6 +8,7 @@ function normalize(value){ return text(value).normalize('NFD').replace(/[\u0300-
 function unique(values){ return [...new Set(values.filter(Boolean))]; }
 function names(entity = {}){ return unique([entity.name,...list(entity.aliases)].map(normalize)); }
 function matchesName(entity,value){ const target=normalize(value); return !!target && names(entity).some(name => name === target || (name.length >= 5 && (name.includes(target) || target.includes(name)))); }
+function sameId(left,right){ const a=text(left),b=text(right); return !!a && !!b && a === b; }
 
 function relevant(entity = {}, candidate = {}){
   if(!SUPPORTED_TYPES.has(entity.type) || !canUseForPickEvidence(entity)) return false;
@@ -16,6 +17,12 @@ function relevant(entity = {}, candidate = {}){
   const competition=candidate.competition || candidate.league;
   if(['CLUB','TEAM'].includes(entity.type)) return matchesName(entity,home) || matchesName(entity,away);
   if(entity.type === 'COMPETITION') return matchesName(entity,competition);
+  if(entity.type === 'MATCH'){
+    if(sameId(entity.attributes?.fixtureId,candidate.fixtureId) || sameId(entity.attributes?.fixtureId,candidate.eventId)) return true;
+    const entityHome=entity.attributes?.homeTeam;
+    const entityAway=entity.attributes?.awayTeam;
+    if(matchesName({ name:entityHome },home) && matchesName({ name:entityAway },away)) return true;
+  }
   const relationIds=list(entity.relations).flatMap(relation => [relation?.entityId,relation?.targetId,relation?.id]).filter(Boolean);
   const candidateIds=unique([candidate.competitionId,candidate.homeTeamId,candidate.awayTeamId,candidate.fixtureId,candidate.eventId].map(text));
   if(relationIds.some(id => candidateIds.includes(text(id)))) return true;

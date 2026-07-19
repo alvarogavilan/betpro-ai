@@ -25,6 +25,23 @@ test('joins verified team, competition and player evidence with citations',()=>{
   assert.equal(result.failClosed,true);
 });
 
+test('joins a verified live match by API-Football fixture identity',()=>{
+  const match=verified({
+    id:'match:api-football:1519411',
+    type:'MATCH',
+    name:'Guayaquil City FC vs Manta FC',
+    attributes:{ fixtureId:1519411,homeTeam:'Guayaquil City FC',awayTeam:'Manta FC' },
+    relations:[{ entityId:'team:api-football:100' },{ entityId:'team:api-football:200' }]
+  });
+  const snapshot=createRegistrySnapshot([match],'2026-07-19T22:24:50Z');
+  const result=buildPickLibraryEvidence({ fixtureId:1519411,homeTeam:'Guayaquil City FC',awayTeam:'Manta FC' },snapshot);
+  assert.equal(result.joined,true);
+  assert.equal(result.matchedEntityCount,1);
+  assert.deepEqual(result.matchedTypes,['MATCH']);
+  assert.equal(result.entitiesByType.MATCH[0].attributes.fixtureId,1519411);
+  assert.deepEqual(result.blockers,[]);
+});
+
 test('rejects unverified records and fails closed when nothing matches',()=>{
   const unverified=createFootballEntity({ id:'team:alpha',type:'TEAM',name:'Alpha',provenance:{ sourceUrl:'https://example.test/unverified',retrievedAt:'2026-07-17T18:00:00Z',licence:'OPEN_DATA' } });
   const result=buildPickLibraryEvidence({ homeTeam:'Alpha',awayTeam:'Beta' },createRegistrySnapshot([unverified]));
