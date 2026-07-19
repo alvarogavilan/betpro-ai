@@ -15,9 +15,11 @@ function collect(dir){
 
 const files=collect('tests').sort();
 for(const file of files){
-  const result=spawnSync(process.execPath,['--test',file],{stdio:'inherit'});
+  const result=spawnSync(process.execPath,['--test',file],{encoding:'utf8'});
   if(result.status!==0){
-    console.error(`Test file failed: ${relative(process.cwd(),file)}`);
+    console.error(`FAILED_TEST_FILE=${relative(process.cwd(),file)}`);
+    if(result.stdout)console.error(result.stdout);
+    if(result.stderr)console.error(result.stderr);
     process.exit(result.status||1);
   }
 }
