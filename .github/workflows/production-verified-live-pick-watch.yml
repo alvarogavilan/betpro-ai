@@ -139,12 +139,14 @@ jobs:
           const matchedBlocker=matchedEvents.flatMap(event=>event?.radar?.blockers||[])[0] || null;
           const matchedAdvisory=matchedEvents.flatMap(event=>event?.radar?.advisories||[])[0] || null;
           const matchedLibraryBlocker=matchedEvents.flatMap(event=>event?.libraryEvidence?.blockers||[])[0] || null;
+          const matchedMarketBlocker=matchedEvents.map(event=>event?.radar?.marketCoverage?.blocker).find(Boolean) || null;
           const bet365MatchBlocker=events.length>0 && matchedFixtureIds.size===0 ? 'BET365_LIVE_EVENT_NOT_FOUND' : null;
           const nearestBlocker=providerBlocker
             || body?.bet365Verification?.automaticFeed?.error
             || matchedBlocker
             || matchedAdvisory
             || matchedLibraryBlocker
+            || matchedMarketBlocker
             || bet365MatchBlocker
             || Object.keys(blockerCounts)[0]
             || body?.marketCoverage?.blocker
@@ -172,7 +174,11 @@ jobs:
               momentumScore:event?.radar?.momentumScore??null,
               signalCount:event?.radar?.signalCount??0,
               suggestedThesis:event?.radar?.suggestedThesis||null,
-              libraryBlockers:event?.libraryEvidence?.blockers||[]
+              libraryBlockers:event?.libraryEvidence?.blockers||[],
+              marketBlocker:event?.radar?.marketCoverage?.blocker||null,
+              quotesReceived:Number(event?.radar?.bet365Verification?.quotesReceived||0),
+              sourceSignalsReceived:Number(event?.radar?.bet365Verification?.sourceSignalsReceived||0),
+              candidatesReceived:Number(event?.radar?.bet365Verification?.candidatesReceived||0)
             })),
             providerErrors:providerErrors.slice(0,10),
             providerDiagnostics:body?.providerDiagnostics||null,
