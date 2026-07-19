@@ -2,6 +2,9 @@ const MAX_LIVE_QUOTE_AGE_MS = 90 * 1000;
 
 const MARKET_ALIASES = Object.freeze({
   'NEXT GOAL':'next_goal',
+  'NEXT TEAM TO SCORE':'next_goal',
+  'TEAM TO SCORE NEXT':'next_goal',
+  'TO SCORE NEXT':'next_goal',
   'TEAM TO SCORE':'team_to_score',
   'TOTAL GOALS':'total_goals',
   'OVER/UNDER':'total_goals',
@@ -16,43 +19,77 @@ const MARKET_ALIASES = Object.freeze({
   'SHOTS ON TARGET':'shots_on_target'
 });
 
+const OUTCOME_KEYS = Object.freeze(['home','draw','away','yes','no','over','under','none']);
+
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed) ? parsed : null; }
-function canonicalMarket(value){ const normalized=text(value).toUpperCase().replace(/\s+/g,' '); return MARKET_ALIASES[normalized] || null; }
+function canonicalMarket(value){
+  const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  if(MARKET_ALIASES[normalized]) return MARKET_ALIASES[normalized];
+  if(/\bNEXT\b/.test(normalized) && /\b(GOAL|SCORE)\b/.test(normalized)) return 'next_goal';
+  if(/\bBOTH TEAMS\b/.test(normalized) && /\bSCORE\b/.test(normalized)) return 'btts';
+  if(/\bASIAN\b/.test(normalized) && /\bHANDICAP\b/.test(normalized)) return 'asian_handicap';
+  if(/\bTOTAL\b/.test(normalized) && /\bGOALS?\b/.test(normalized)) return 'total_goals';
+  if(/\bTOTAL\b/.test(normalized) && /\bCORNERS?\b/.test(normalized)) return 'total_corners';
+  if(/\bTOTAL\b/.test(normalized) && /\bCARDS?\b/.test(normalized)) return 'total_cards';
+  return null;
+}
 function canonicalSelection(value){
   const normalized=text(value).toLowerCase().replace(/\s+/g,'_');
-  const aliases={ '1':'home','2':'away','x':'draw','yes':'yes','no':'no','over':'over','under':'under','home':'home','away':'away','draw':'draw','none':'none' };
+  const aliases={ '1':'home','2':'away','x':'draw','yes':'yes','no':'no','over':'over','under':'under','home':'home','away':'away','draw':'draw','none':'none','no_goal':'none' };
   return aliases[normalized] || normalized || null;
 }
-function freshTimestamp(market={},payload={},nowMs=Date.now()){
-  const timestamp=market.updatedAt || market.timestamp || payload.updatedAt || payload.timestamp || null;
-  const parsed=Date.parse(timestamp || '');
+function parseTimestamp(value){
+  if(Number.isFinite(Number(value))){
+    const numeric=Number(value);
+    const milliseconds=numeric < 10_000_000_000 ? numeric*1000 : numeric;
+    return Number.isFinite(milliseconds) ? milliseconds : NaN;
+  }
+  return Date.parse(value || '');
+}
+function freshTimestamp(market={},payload={},nowMs=Date.now(),row={}){
+  const timestamp=row.updatedAt || row.timestamp || market.updatedAt || market.timestamp || payload.updatedAt || payload.timestamp || null;
+  const parsed=parseTimestamp(timestamp);
   const ageMs=nowMs-parsed;
   return Number.isFinite(parsed) && ageMs>=0 && ageMs<=MAX_LIVE_QUOTE_AGE_MS ? new Date(parsed).toISOString() : null;
 }
 function quoteRows(market={}){
   if(Array.isArray(market.odds)) return market.odds;
   if(Array.isArray(market.selections)) return market.selections;
+  if(market.odds && typeof market.odds==='object') return [market.odds];
   return [];
+}
+function expandedRows(row={}){
+  const explicitSelection=row.selection ?? row.name ?? row.outcome ?? row.side;
+  if(explicitSelection!==undefined && explicitSelection!==null) return [row];
+  const rows=[];
+  for(const selection of OUTCOME_KEYS){
+    const odd=number(row[selection]);
+    if(Number.isFinite(odd) && odd>1) rows.push({ ...row,selection,decimalOdd:odd });
+  }
+  return rows;
 }
 function normalizeRow(row={},marketName,period,timestamp){
   const decimalOdd=number(row.decimalOdd ?? row.odds ?? row.price ?? row.odd);
   const selection=canonicalSelection(row.selection ?? row.name ?? row.outcome ?? row.side);
-  const line=number(row.line ?? row.handicap ?? row.total);
-  if(!selection || !Number.isFinite(decimalOdd) || decimalOdd<=1) return null;
+  const line=number(row.line ?? row.handicap ?? row.total ?? row.hdp);
+  if(!selection || !Number.isFinite(decimalOdd) || decimalOdd<=1 || !timestamp) return null;
   return { bookmaker:'Bet365',market:marketName,period:text(row.period || period || 'live').toLowerCase(),selection,line,timestamp,decimalOdd };
 }
 function normalizeBet365LiveQuotes(payload={},nowMs=Date.now()){
-  const markets=payload?.bookmakers?.Bet365;
+  const bookmakers=payload?.bookmakers || {};
+  const markets=bookmakers.Bet365 || bookmakers.bet365 || bookmakers['bet365'];
   if(!Array.isArray(markets)) return [];
   const quotes=[];
   for(const market of markets){
     const marketName=canonicalMarket(market?.name || market?.market);
-    const timestamp=freshTimestamp(market,payload,nowMs);
-    if(!marketName || !timestamp) continue;
+    if(!marketName) continue;
     for(const row of quoteRows(market)){
-      const quote=normalizeRow(row,marketName,market?.period,timestamp);
-      if(quote) quotes.push(quote);
+      for(const expanded of expandedRows(row)){
+        const timestamp=freshTimestamp(market,payload,nowMs,expanded);
+        const quote=normalizeRow(expanded,marketName,market?.period,timestamp);
+        if(quote) quotes.push(quote);
+      }
     }
   }
   return quotes;
@@ -71,4 +108,4 @@ function verifyBet365LiveCandidate(candidate={},quotes=[]){
   return { verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true };
 }
 
-module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,canonicalMarket,canonicalSelection,freshTimestamp,normalizeBet365LiveQuotes,verifyBet365LiveCandidate };
+module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeBet365LiveQuotes,verifyBet365LiveCandidate };
