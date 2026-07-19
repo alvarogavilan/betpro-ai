@@ -6,6 +6,11 @@ function kv(){const store=new Map();return{store,async get(k){return store.get(k
 const record={recordId:'record-a',fixtureId:'fixture-77',market:'match_winner',selection:'away',odds:2.25,state:'SHADOW_PENDING_HUMAN_REVIEW',humanReviewRequired:true,publication:{homeTeam:'Incheon United',awayTeam:'Jeonbuk Hyundai Motors',competition:'K League',kickoff:'2026-07-18T12:00:00Z',market:'match_winner',selection:'away',odds:2.25,bookmaker:'Bet365',confidence:64,riskLevel:'MEDIO',sportsThesis:'Jeonbuk llega con una estructura competitiva más estable, mayor capacidad para sostener posesiones útiles y una cuota que compensa la incertidumbre propia de jugar como visitante.',evidence:{historical:{recentSample:{homeMatches:5,awayMatches:5},headToHead:{matches:0}},sporting:{recentForm:'más estable'},market:{bookmakers:8,impliedProbability:1/2.25,modelProbability:0.52,edge:0.075}},risks:['La ausencia de una muestra directa suficiente eleva la incertidumbre.'],discardedMarkets:[],committeeApproved:true,bet365Verified:true,committee:{votes:[{department:'historical',approved:true,reason:'Historical sample available.'},{department:'sporting',approved:true,reason:'Selection-specific análisis deportivo thesis by non-empty form evidence.'},{department:'market',approved:true,reason:'Selection-specific market context and Bet365 price evidence.'}],vetoes:[]}}};
 const TEST_ENV_VALUES={BETPRO_ALERT_BOT_TOKEN:'TEST_ONLY_BOT_VALUE',BETPRO_ALERT_CHAT_ID:'TEST_ONLY_CHAT_VALUE',BETPRO_ADMIN_TOKEN:'TEST_ONLY_ADMIN_VALUE',BETPRO_PUBLIC_BASE_URL:'https://example.test'};
 
+function telegramResponse(url,messageId=1){
+ const send=String(url).includes('/sendMessage');
+ return new Response(JSON.stringify(send?{ok:true,result:{message_id:messageId,chat:{id:'TEST_ONLY_CHAT_VALUE'}}}:{ok:true,result:true}),{status:200,headers:{'content-type':'application/json'}});
+}
+
 test('private review uses professional Spanish without duplicated filler or English fragments',()=>{
  const message=buildPendingReviewMessage(record,record.publication);
  for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','RIESGO SIN MAQUILLAJE','CONCLUSIÓN BETPRO AI'])assert.match(message,new RegExp(section));
@@ -15,33 +20,33 @@ test('private review uses professional Spanish without duplicated filler or Engl
  assert.doesNotMatch(message,/Nivel de riesgo:\s*No determinado/i);
 });
 
-test('real private review delivery remains emergency disabled across record ids',async()=>{
+test('real private review delivery sends once across duplicate record ids',async()=>{
  const LIVE_KV=kv(),originalFetch=globalThis.fetch;let sends=0;
- globalThis.fetch=async(url)=>{if(String(url).includes('sendMessage'))sends+=1;return new Response(JSON.stringify({ok:true,result:{message_id:sends||1,chat:{id:'TEST_ONLY_CHAT_VALUE'}}}),{status:200,headers:{'content-type':'application/json'}});};
+ globalThis.fetch=async(url)=>{if(String(url).includes('/sendMessage'))sends+=1;return telegramResponse(url,sends||1);};
  try{
   const env={LIVE_KV,...TEST_ENV_VALUES};
   const first=await sendPendingReviewTelegram(env,record,'betpro:shadow:picks:a');
   const second=await sendPendingReviewTelegram(env,{...record,recordId:'record-b'},'betpro:shadow:picks:b');
-  for(const result of [first,second]){
-   assert.equal(result.ok,false);
-   assert.equal(result.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
-   assert.deepEqual(result.blockers,['EMERGENCY_REVIEW_NOTIFICATIONS_DISABLED']);
-  }
-  assert.equal(sends,0);
+  assert.equal(first.ok,true);
+  assert.equal(first.duplicate,undefined);
+  assert.equal(second.ok,true);
+  assert.equal(second.duplicate,true);
+  assert.equal(second.reason,'REVIEW_OPPORTUNITY_ALREADY_NOTIFIED');
+  assert.equal(first.fingerprint,second.fingerprint);
+  assert.equal(sends,1);
  }finally{globalThis.fetch=originalFetch;}
 });
 
-test('emergency-disabled delivery performs no external retry attempt',async()=>{
+test('duplicate private review does not perform an external retry',async()=>{
  const LIVE_KV=kv(),originalFetch=globalThis.fetch;let attempts=0;
- globalThis.fetch=async(url)=>{if(String(url).includes('sendMessage'))attempts+=1;return new Response(JSON.stringify({ok:true}),{status:200,headers:{'content-type':'application/json'}});};
+ globalThis.fetch=async(url)=>{if(String(url).includes('/sendMessage'))attempts+=1;return telegramResponse(url,attempts||1);};
  try{
   const env={LIVE_KV,...TEST_ENV_VALUES};
   const first=await sendPendingReviewTelegram(env,record,'key-a');
   const retry=await sendPendingReviewTelegram(env,record,'key-a');
-  for(const result of [first,retry]){
-   assert.equal(result.ok,false);
-   assert.equal(result.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
-  }
-  assert.equal(attempts,0);
+  assert.equal(first.ok,true);
+  assert.equal(retry.ok,true);
+  assert.equal(retry.duplicate,true);
+  assert.equal(attempts,1);
  }finally{globalThis.fetch=originalFetch;}
 });
