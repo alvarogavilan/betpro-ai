@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -17,12 +17,11 @@ const priority=/(telegram|shadow|review|live)/i;
 const files=collect('tests').sort((a,b)=>Number(priority.test(b))-Number(priority.test(a))||a.localeCompare(b));
 for(const file of files){
   const display=relative(process.cwd(),file);
-  console.log(`RUNNING_TEST_FILE=${display}`);
   const result=spawnSync(process.execPath,['--test',file],{encoding:'utf8'});
   if(result.status!==0){
+    const report=[`FAILED_TEST_FILE=${display}`,result.stdout||'',result.stderr||''].join('\n');
+    writeFileSync('/tmp/betpro-test-failure.txt',report);
     console.error(`FAILED_TEST_FILE=${display}`);
-    if(result.stdout)console.error(result.stdout);
-    if(result.stderr)console.error(result.stderr);
     process.exit(result.status||1);
   }
 }
