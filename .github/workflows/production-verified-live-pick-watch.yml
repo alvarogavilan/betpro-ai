@@ -59,10 +59,20 @@ jobs:
           import fs from 'node:fs';
           const issue=JSON.parse(fs.readFileSync('provider-cooldown-source.json','utf8'));
           const ageMs=Math.max(0,Date.now()-Date.parse(issue.updatedAt||0));
-          const confirmed=String(issue.body||'').includes('"nearestBlocker": "API_FOOTBALL_RATE_LIMITED"');
+          const body=String(issue.body||'');
+          const fixtureFeedRateLimited=body.includes('"nearestBlocker": "API_FOOTBALL_RATE_LIMITED"');
+          const targetedStatsRateLimited=body.includes('"stoppedAfterRateLimit": true')
+            || body.includes('Too many requests. You have exceeded the limit of requests per minute');
+          const confirmed=fixtureFeedRateLimited || targetedStatsRateLimited;
+          const reason=fixtureFeedRateLimited
+            ? 'RECENT_CONFIRMED_FIXTURE_RATE_LIMIT'
+            : targetedStatsRateLimited
+              ? 'RECENT_CONFIRMED_MATCHED_STATS_RATE_LIMIT'
+              : 'NONE';
           const cooldownMs=45*60*1000;
           const skip=confirmed && ageMs<cooldownMs;
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`skip=${skip}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,`reason=${reason}\n`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`age_seconds=${Math.round(ageMs/1000)}\n`);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,`remaining_seconds=${skip?Math.ceil((cooldownMs-ageMs)/1000):0}\n`);
           NODE
@@ -83,7 +93,7 @@ jobs:
               "error": "API_FOOTBALL_COOLDOWN_ACTIVE",
               "quota": null,
               "cooldown": {
-                "reason": "RECENT_CONFIRMED_RATE_LIMIT",
+                "reason": "${{ steps.provider-cooldown.outputs.reason }}",
                 "ageSeconds": ${{ steps.provider-cooldown.outputs.age_seconds }},
                 "remainingSeconds": ${{ steps.provider-cooldown.outputs.remaining_seconds }}
               }
