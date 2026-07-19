@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { publishApprovedToTelegram } from '../src/marketing/controlled-social-publisher.js';
+import { publishApprovedToPrivateTelegram, publishApprovedToTelegram } from '../src/marketing/controlled-social-publisher.js';
 import { publishApprovedXPost } from '../src/marketing/x-controlled-publisher.js';
 
 const inputPath = process.argv[2] || 'approved-publication.json';
@@ -8,6 +8,7 @@ const channels = Array.isArray(input.channels) ? input.channels.map((channel) =>
 const results = [];
 
 if (channels.includes('TELEGRAM')) results.push(await publishApprovedToTelegram(input, process.env));
+if (channels.includes('TELEGRAM_PRIVATE')) results.push(await publishApprovedToPrivateTelegram(input, process.env));
 if (channels.includes('X')) results.push(await publishApprovedXPost(input, process.env));
 
 const audit = {

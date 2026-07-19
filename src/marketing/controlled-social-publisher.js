@@ -1,9 +1,15 @@
 const text = (value) => String(value ?? '').trim();
 
-function telegramCredentials(env = {}) {
+function telegramCredentials(env = {}, destination = 'FREE') {
+  const normalizedDestination = text(destination).toUpperCase() === 'PRIVATE' ? 'PRIVATE' : 'FREE';
+  const chatId = normalizedDestination === 'PRIVATE'
+    ? text(env.BETPRO_TELEGRAM_PRIVATE_GROUP_ID || env.BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID)
+    : text(env.BETPRO_TELEGRAM_FREE_CHANNEL_ID || env.TELEGRAM_CHAT_ID || env.BETPRO_ALERT_CHAT_ID);
+
   return {
     token: text(env.BETPRO_TELEGRAM_BOT_TOKEN || env.TELEGRAM_BOT_TOKEN || env.BETPRO_ALERT_BOT_TOKEN),
-    chatId: text(env.BETPRO_TELEGRAM_FREE_CHANNEL_ID || env.TELEGRAM_CHAT_ID || env.BETPRO_ALERT_CHAT_ID)
+    chatId,
+    destination: normalizedDestination
   };
 }
 
@@ -21,7 +27,7 @@ export function validateApprovedPublication(input = {}, env = {}) {
   if (!content) blockers.push('CONTENT_REQUIRED');
   if (input.externalEffectsExecuted === true) blockers.push('EXTERNAL_EFFECT_ALREADY_EXECUTED');
   if (channels.length === 0) blockers.push('CHANNEL_REQUIRED');
-  if (channels.some((channel) => !['X', 'TELEGRAM'].includes(channel))) blockers.push('UNSUPPORTED_CHANNEL');
+  if (channels.some((channel) => !['X', 'TELEGRAM', 'TELEGRAM_PRIVATE'].includes(channel))) blockers.push('UNSUPPORTED_CHANNEL');
   if (channels.includes('X') && content.length > 280) blockers.push('X_CHARACTER_LIMIT_EXCEEDED');
 
   if (channels.includes('X')) {
@@ -32,9 +38,15 @@ export function validateApprovedPublication(input = {}, env = {}) {
   }
 
   if (channels.includes('TELEGRAM')) {
-    const credentials = telegramCredentials(env);
+    const credentials = telegramCredentials(env, 'FREE');
     if (!credentials.token) blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
     if (!credentials.chatId) blockers.push('TELEGRAM_FREE_CHANNEL_ID_REQUIRED');
+  }
+
+  if (channels.includes('TELEGRAM_PRIVATE')) {
+    const credentials = telegramCredentials(env, 'PRIVATE');
+    if (!credentials.token) blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+    if (!credentials.chatId) blockers.push('TELEGRAM_PRIVATE_GROUP_ID_REQUIRED');
   }
 
   return {
@@ -51,11 +63,12 @@ export function validateApprovedPublication(input = {}, env = {}) {
   };
 }
 
-export async function publishApprovedToTelegram(input = {}, env = {}, options = {}) {
-  const validation = validateApprovedPublication({ ...input, channels: ['TELEGRAM'] }, env);
-  if (!validation.ok) return { ok: false, channel: 'TELEGRAM', blockers: validation.blockers, externalEffectsExecuted: false };
+async function publishApprovedTelegramDestination(input = {}, env = {}, options = {}, destination = 'FREE') {
+  const channel = destination === 'PRIVATE' ? 'TELEGRAM_PRIVATE' : 'TELEGRAM';
+  const validation = validateApprovedPublication({ ...input, channels: [channel] }, env);
+  if (!validation.ok) return { ok: false, channel, blockers: validation.blockers, externalEffectsExecuted: false };
 
-  const credentials = telegramCredentials(env);
+  const credentials = telegramCredentials(env, destination);
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const response = await fetchImpl(`https://api.telegram.org/bot${credentials.token}/sendMessage`, {
     method: 'POST',
@@ -65,9 +78,17 @@ export async function publishApprovedToTelegram(input = {}, env = {}, options = 
   let payload = {};
   try { payload = await response.json(); } catch {}
   if (!response.ok || payload?.ok !== true) {
-    return { ok: false, channel: 'TELEGRAM', blockers: ['TELEGRAM_API_REJECTED_PUBLICATION'], httpStatus: response.status, externalEffectsExecuted: false };
+    return { ok: false, channel, blockers: ['TELEGRAM_API_REJECTED_PUBLICATION'], httpStatus: response.status, externalEffectsExecuted: false };
   }
-  return { ok: true, channel: 'TELEGRAM', messageId: payload?.result?.message_id ?? null, externalEffectsExecuted: true };
+  return { ok: true, channel, destination: credentials.destination, messageId: payload?.result?.message_id ?? null, externalEffectsExecuted: true };
 }
 
-export default { validateApprovedPublication, publishApprovedToTelegram };
+export async function publishApprovedToTelegram(input = {}, env = {}, options = {}) {
+  return publishApprovedTelegramDestination(input, env, options, 'FREE');
+}
+
+export async function publishApprovedToPrivateTelegram(input = {}, env = {}, options = {}) {
+  return publishApprovedTelegramDestination(input, env, options, 'PRIVATE');
+}
+
+export default { validateApprovedPublication, publishApprovedToTelegram, publishApprovedToPrivateTelegram };
