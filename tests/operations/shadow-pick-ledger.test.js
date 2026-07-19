@@ -59,14 +59,13 @@ test('persists once and refuses silent overwrite',async()=>{
   assert.ok(await LIVE_KV.get('betpro:shadow:picks:latest'));
 });
 
-test('automatically requests private Telegram review after durable persistence',async()=>{
+test('persists the candidate while private Telegram review delivery remains disabled',async()=>{
   const LIVE_KV=new MemoryKV();
-  const calls=[];
+  let calls=0;
   const originalFetch=globalThis.fetch;
-  globalThis.fetch=async(url,options={})=>{
-    calls.push({url:String(url),body:options.body?JSON.parse(options.body):null});
-    const isSend=String(url).includes('/sendMessage');
-    return {ok:true,status:200,json:async()=>isSend?{ok:true,result:{message_id:81,chat:{id:'private'}}}:{ok:true,result:true}};
+  globalThis.fetch=async()=>{
+    calls+=1;
+    throw new Error('unexpected network call');
   };
   try{
     const result=await persistShadowPickRecord({
@@ -81,12 +80,13 @@ test('automatically requests private Telegram review after durable persistence',
       now:'2026-07-16T12:02:00Z'
     });
     assert.equal(result.persisted,true);
-    assert.equal(result.telegramReview.ok,true);
-    assert.equal(calls.some(call=>call.url.includes('/sendMessage')),true);
-    assert.equal(result.record.telegram.reviewRequested,true);
-    assert.equal(result.record.telegram.reviewMessageId,81);
+    assert.equal(result.telegramReview.ok,false);
+    assert.equal(result.telegramReview.error,'REVIEW_NOTIFICATIONS_EMERGENCY_DISABLED');
+    assert.equal(calls,0);
+    assert.equal(result.record.telegram.reviewRequested,false);
     assert.equal(result.record.externalEffectsExecuted,false);
-    assert.equal(result.record.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),true);
+    assert.equal(result.record.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),false);
+    assert.ok(await LIVE_KV.get(result.key));
   }finally{
     globalThis.fetch=originalFetch;
   }
