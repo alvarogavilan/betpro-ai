@@ -3,6 +3,7 @@ import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
 const LIVE_BET365_STATS_RECOVERY_LIMIT = 1;
+const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-19-api-football-retry-95s';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
@@ -46,7 +47,12 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
     const options=verifiedLiveScanOptions(body);
     if(hasPayloads) options.bet365Payloads=bet365Payloads;
     const result=await runVerifiedLiveRadarScan(env,options);
-    return json(result,result?.ok?200:424);
+    const runtimeConfig={
+      revision:VERIFIED_LIVE_RUNTIME_REVISION,
+      apiFootballRateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
+      statisticsRecoveryLimit:LIVE_BET365_STATS_RECOVERY_LIMIT
+    };
+    return json({ ...result,runtimeConfig },result?.ok?200:424);
   }catch(error){
     const detail=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     return json({ ok:false,error:'VERIFIED_LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },424);
