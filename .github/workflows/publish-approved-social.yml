@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       channels:
-        description: Comma-separated channels: X,TELEGRAM
+        description: Comma-separated channels: X,TELEGRAM,TELEGRAM_PRIVATE
         required: true
-        default: X
+        default: TELEGRAM_PRIVATE
         type: string
       content:
         description: Human-approved publication content
@@ -41,6 +41,8 @@ jobs:
     env:
       BETPRO_TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_TELEGRAM_BOT_TOKEN }}
       BETPRO_TELEGRAM_FREE_CHANNEL_ID: ${{ secrets.BETPRO_TELEGRAM_FREE_CHANNEL_ID }}
+      BETPRO_TELEGRAM_PRIVATE_GROUP_ID: ${{ secrets.BETPRO_TELEGRAM_PRIVATE_GROUP_ID }}
+      BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID: ${{ secrets.BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       BETPRO_ALERT_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
