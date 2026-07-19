@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -17,9 +17,10 @@ const files=collect('tests').sort();
 for(const file of files){
   const result=spawnSync(process.execPath,['--test',file],{encoding:'utf8'});
   if(result.status!==0){
-    console.error(`FAILED_TEST_FILE=${relative(process.cwd(),file)}`);
-    if(result.stdout)console.error(result.stdout);
-    if(result.stderr)console.error(result.stderr);
+    const failed=relative(process.cwd(),file);
+    const report=[`FAILED_TEST_FILE=${failed}`,result.stdout||'',result.stderr||''].join('\n');
+    writeFileSync('/tmp/betpro-test-failure.txt',report);
+    console.error(`FAILED_TEST_FILE=${failed}`);
     process.exit(result.status||1);
   }
 }
