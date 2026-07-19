@@ -145,7 +145,7 @@ async function requestStatisticsWithEmptyRetry(fetchImpl, key, fixtureId, diagno
 async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {}, options = {}) {
   const events = Array.isArray(base?.events) ? base.events : [];
   const limit = statisticsRecoveryLimit(options);
-  const restrictToBet365Matches = Object.keys(payloads || {}).length > 0;
+  const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
   const diagnostics = {
@@ -276,7 +276,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     }
   }
-  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,options);
+  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
   const recoveredBase = { ...base,events:recovered.events };
 
   const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
