@@ -39,3 +39,21 @@ test('fails closed when either destination is missing',async()=>{
   assert.equal(result.ok,false);
   assert.equal(result.results.find(item=>item.channel==='TELEGRAM_PREMIUM').error,'TELEGRAM_CHAT_ID_REQUIRED');
 });
+
+test('retries a transient Telegram failure up to success',async()=>{
+  const attemptsByChat=new Map();
+  const result=await publishApprovedLiveToPublicTelegram({
+    TELEGRAM_BOT_TOKEN:'token',
+    BETPRO_TELEGRAM_FREE_CHAT_ID:'free',
+    BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'
+  },record,publication,'LIVE pick',{fetchImpl:async(_url,options)=>{
+    const chatId=JSON.parse(options.body).chat_id;
+    const attempts=(attemptsByChat.get(chatId)||0)+1;
+    attemptsByChat.set(chatId,attempts);
+    if(chatId==='free'&&attempts===1)return {ok:false,status:502,json:async()=>({ok:false,description:'temporary'})};
+    return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:attempts,chat:{id:chatId}}})};
+  }});
+  assert.equal(result.ok,true);
+  assert.equal(result.results.find(item=>item.channel==='TELEGRAM_FREE').attempts,2);
+  assert.equal(result.results.find(item=>item.channel==='TELEGRAM_PREMIUM').attempts,1);
+});
