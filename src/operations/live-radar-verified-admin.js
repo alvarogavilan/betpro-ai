@@ -1,7 +1,7 @@
 import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
-const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
+const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
 const LIVE_BET365_STATS_RECOVERY_LIMIT = 1;
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
