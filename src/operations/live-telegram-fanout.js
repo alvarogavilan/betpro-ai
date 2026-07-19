@@ -32,17 +32,20 @@ async function sendWithRetry(token,chatId,message,fetchImpl,maxAttempts){
 }
 
 export async function publishApprovedLiveToPublicTelegram(env={},record={},publication={},message='',options={}){
-  const blockers=[];
-  if(record.humanReviewApproved!==true)blockers.push('HUMAN_APPROVAL_REQUIRED');
-  if(!isLive(publication))blockers.push('LIVE_PICK_REQUIRED');
-  if(publication.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
-  if(publication.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
-  if(!text(message))blockers.push('TELEGRAM_MESSAGE_REQUIRED');
+  const governanceBlockers=[];
+  if(record.humanReviewApproved!==true)governanceBlockers.push('HUMAN_APPROVAL_REQUIRED');
+  if(!isLive(publication))governanceBlockers.push('LIVE_PICK_REQUIRED');
+  if(publication.bet365Verified!==true)governanceBlockers.push('BET365_VERIFICATION_REQUIRED');
+  if(publication.committeeApproved!==true)governanceBlockers.push('COMMITTEE_APPROVAL_REQUIRED');
+  if(!text(message))governanceBlockers.push('TELEGRAM_MESSAGE_REQUIRED');
+  if(governanceBlockers.length)return {ok:false,blocked:true,blockers:governanceBlockers,externalEffectsExecuted:false,results:[]};
+
   const free=credentials(env,'TELEGRAM_FREE'),premium=credentials(env,'TELEGRAM_PREMIUM');
-  if(!free.token)blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
-  if(!free.chatId)blockers.push('TELEGRAM_FREE_CHAT_ID_REQUIRED');
-  if(!premium.chatId)blockers.push('TELEGRAM_PREMIUM_CHAT_ID_REQUIRED');
-  if(blockers.length)return {ok:false,blocked:true,blockers:[...new Set(blockers)],externalEffectsExecuted:false,results:[]};
+  const configurationBlockers=[];
+  if(!free.token)configurationBlockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+  if(!free.chatId)configurationBlockers.push('TELEGRAM_FREE_CHAT_ID_REQUIRED');
+  if(!premium.chatId)configurationBlockers.push('TELEGRAM_PREMIUM_CHAT_ID_REQUIRED');
+  if(configurationBlockers.length)throw new Error(`LIVE_TELEGRAM_FANOUT_NOT_CONFIGURED:${configurationBlockers.join(',')}`);
 
   const fetchImpl=options.fetchImpl||globalThis.fetch;
   const maxAttempts=Math.max(1,Math.min(3,Number(options.maxAttempts)||3));
@@ -51,7 +54,8 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
     const result=await sendWithRetry(configured.token,configured.chatId,message,fetchImpl,maxAttempts);
     results.push({channel,...result});
   }
-  return {ok:results.every(item=>item.ok),blocked:false,externalEffectsExecuted:results.some(item=>item.externalEffectsExecuted),results};
+  if(!results.every(item=>item.ok))throw new Error(`LIVE_TELEGRAM_FANOUT_FAILED:${JSON.stringify(results)}`);
+  return {ok:true,blocked:false,externalEffectsExecuted:true,results};
 }
 
 export default {publishApprovedLiveToPublicTelegram};
