@@ -93,9 +93,9 @@ function rethrowRateLimit(error){ if(String(error?.message||error)==='odds_api_i
 function activeDiscoveryFailure(raw={}){
   const diagnostics=runtimeDiagnostics(raw,true);
   const seed=raw?.discovery?.bet365Seed||null;
-  const consensus=seed?.consensus||null;
+  const consensus=seed?.consensus||raw?.discovery?.consensus||null;
   let code='active_discovery_empty_response';
-  if(consensus?.rateLimited===true || String(seed?.mode||'').includes('rate_limited')) code='odds_api_io_http_429';
+  if(seed?.referenceRateLimited===true || consensus?.rateLimited===true || String(seed?.mode||'').includes('rate_limited')) code='odds_api_io_http_429';
   else if(consensus?.capabilityBlocked===true || String(seed?.mode||'').includes('capability_blocked')) code='odds_api_io_http_403';
   else if(seed && Number(seed.eventsAccepted||0)===0) code='bet365_consensus_insufficient';
   const error=new Error(code);
@@ -120,7 +120,8 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   if(candidates.length>0){
     try{
       const consensus=await bet365Adapter.fetchOddsApiIoConsensusFeed(runtimeEnv,fetchImpl,nowMs,candidates);
-      active.discovery={ ...(active.discovery||{}), consensus:consensus?.discovery||null, consensusCandidates:candidates.length, consensusEventsReceived:Array.isArray(consensus?.events)?consensus.events.length:0, consensusEventsAdded:0, consensusEventsMerged:0 };
+      const consensusDiscovery=consensus?.discovery||null;
+      active.discovery={ ...(active.discovery||{}), consensus:consensusDiscovery, consensusCandidates:candidates.length, consensusEventsReceived:Array.isArray(consensus?.events)?consensus.events.length:0, consensusEventsAdded:0, consensusEventsMerged:0 };
       if(Array.isArray(consensus?.events) && consensus.events.length){
         const activeEvents=Array.isArray(active?.events)?active.events:[];
         const mergedEvents=mergeProviderEvents(activeEvents,consensus.events);
@@ -130,6 +131,15 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
         active.discovery.consensusEventsMerged=merged;
         active.events=mergedEvents;
         active.discovery.mode=oddsCandidates.length?'active_consensus_plus_bet365_reference':'event_only_multi_bookmaker_consensus';
+      } else if(consensusDiscovery?.capabilityBlocked===true){
+        const seed=await fetchBet365SeedFeed(runtimeEnv,fetchImpl,nowMs,candidates,{skipConsensus:true,consensusDiscovery});
+        active.discovery.bet365Seed=seed.discovery;
+        if(Array.isArray(seed.events) && seed.events.length){
+          const activeEvents=Array.isArray(active?.events)?active.events:[];
+          active.events=mergeProviderEvents(activeEvents,seed.events);
+          active.discovery.mode='event_only_bet365_reference_after_consensus_capability_blocked';
+          active.discovery.bet365SeedEventsAdded=Math.max(0,active.events.length-activeEvents.length);
+        }
       }
     }catch(error){
       active.discovery={ ...(active.discovery||{}), consensusCandidates:candidates.length, consensusAugmentationError:redactText(error?.message||error) };
