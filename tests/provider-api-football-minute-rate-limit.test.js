@@ -8,7 +8,7 @@ class MemoryKV {
   async put(key,value){ this.map.set(key,value); }
 }
 
-test('classifies API-Football requests-per-minute response as rate limited and activates cooldown', async () => {
+test('classifies the exact API-Football requests-per-minute response as rate limited and activates cooldown', async () => {
   const env = {
     LIVE_KV: new MemoryKV(),
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
