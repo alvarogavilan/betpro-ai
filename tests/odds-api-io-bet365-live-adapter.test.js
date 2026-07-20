@@ -75,11 +75,11 @@ test('includes nearest candidates for an unmatched fixture',async()=>{
   assert.equal(result.diagnostics.matches[0].nearestCandidates[0].eventId,'evt-8');
 });
 
-test('uses the bounded shared Bet365 catalog before spending another live catalog request',async()=>{
+test('uses a fresh bounded shared Bet365 catalog before spending another live catalog request',async()=>{
   const now=Date.parse('2026-07-20T16:45:00.000Z');
   const kv=new MemoryKV();
   await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
-    fetchedAt:'2026-07-20T16:00:00.000Z',
+    fetchedAt:'2026-07-20T16:40:00.000Z',
     events:[{ id:'evt-cache',startsAt:'2026-07-20T16:10:00.000Z',homeTeam:'Alpha FC',awayTeam:'Beta' }]
   }));
   const calls=[];
@@ -102,11 +102,30 @@ test('uses the bounded shared Bet365 catalog before spending another live catalo
   assert.equal(Object.keys(result.payloads).length,1);
 });
 
+test('refreshes a shared Bet365 catalog older than the normal freshness window',async()=>{
+  const now=Date.parse('2026-07-20T16:45:00.000Z');
+  const kv=new MemoryKV();
+  await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
+    fetchedAt:'2026-07-20T16:20:00.000Z',
+    events:[{ id:'stale-cache',startsAt:'2026-07-20T16:30:00.000Z',homeTeam:'Alpha',awayTeam:'Beta' }]
+  }));
+  const calls=[];
+  const result=await adapter.fetchLiveCatalog({ BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV:kv },async url=>{
+    calls.push(url);
+    return new Response(JSON.stringify([{ id:'provider-live',home:'Gamma',away:'Delta' }]),{ status:200 });
+  },now);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].includes('/events'),true);
+  assert.equal(result.cache.used,false);
+  assert.equal(result.cache.reason,'CATALOG_CACHE_MISSING_OR_EXPIRED');
+  assert.equal(result.events[0].id,'provider-live');
+});
+
 test('ignores shared catalog events outside the bounded live window',async()=>{
   const now=Date.parse('2026-07-20T16:45:00.000Z');
   const kv=new MemoryKV();
   await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
-    fetchedAt:'2026-07-20T16:00:00.000Z',
+    fetchedAt:'2026-07-20T16:40:00.000Z',
     events:[{ id:'future',startsAt:'2026-07-21T16:45:00.000Z',homeTeam:'Alpha',awayTeam:'Beta' }]
   }));
   const calls=[];

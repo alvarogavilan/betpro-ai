@@ -7,7 +7,7 @@ const RATE_LIMIT_COOLDOWN_KEY='provider:odds-api-io:verify-cooldown:v1';
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS=15*60*1000;
 const MAX_RATE_LIMIT_COOLDOWN_MS=6*60*60*1000;
 const LIVE_CATALOG_FUTURE_TOLERANCE_MS=30*60*1000;
-const { CATALOG_CACHE_KEY,CATALOG_STALE_FALLBACK_TTL_MS }=prematchCatalog;
+const { CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS }=prematchCatalog;
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
@@ -147,7 +147,7 @@ function cacheDiagnostics(cache={}){
     eventsAccepted:Array.isArray(cache.events)?cache.events.length:Number(cache.eventsAccepted)||0
   };
 }
-async function readSharedLiveCatalog(env={},nowMs=Date.now()){
+async function readSharedLiveCatalog(env={},nowMs=Date.now(),maxAgeMs=CATALOG_FRESH_TTL_MS){
   const kv=store(env);
   if(!kv?.get) return { used:false,reason:'CATALOG_CACHE_UNAVAILABLE',events:[] };
   try{
@@ -155,7 +155,7 @@ async function readSharedLiveCatalog(env={},nowMs=Date.now()){
     const parsed=raw?JSON.parse(raw):null;
     const fetchedAtMs=Date.parse(parsed?.fetchedAt||'');
     const ageMs=nowMs-fetchedAtMs;
-    if(!Array.isArray(parsed?.events)||!Number.isFinite(ageMs)||ageMs<0||ageMs>CATALOG_STALE_FALLBACK_TTL_MS){
+    if(!Array.isArray(parsed?.events)||!Number.isFinite(ageMs)||ageMs<0||ageMs>maxAgeMs){
       return { used:false,reason:'CATALOG_CACHE_MISSING_OR_EXPIRED',fetchedAt:parsed?.fetchedAt||null,ageMs,events:[] };
     }
     const events=parsed.events.filter(event=>plausibleLiveCatalogEvent(event,nowMs));
