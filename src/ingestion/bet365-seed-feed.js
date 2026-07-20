@@ -35,6 +35,27 @@ function normalizeVerifiedProviderFixture(event = {}) {
   };
 }
 
+function blockedConsensusSeed({ nowMs, candidates, boundedCandidates, events, failures, consensusDiscovery }) {
+  const reason = consensusDiscovery?.rateLimited ? 'rate_limited' : 'capability_blocked';
+  return {
+    source:'odds-api-io-bet365-seed',
+    fetchedAt:new Date(nowMs).toISOString(),
+    events,
+    discovery:{
+      mode:`bet365_catalog_bounded_consensus_${reason}`,
+      candidatesReceived:candidates.length,
+      candidatesExamined:boundedCandidates.length,
+      eventsAccepted:events.length,
+      failures,
+      consensus:consensusDiscovery,
+      bet365ReferenceOnly:false,
+      minimumBookmakersRequired:3,
+      committeeStillRequired:true,
+      humanReviewStillRequired:true
+    }
+  };
+}
+
 async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), targetEvents = []) {
   const apiKey = clean(env.BETPRO_ODDS_API_IO_KEY);
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');
@@ -56,23 +77,9 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       const reason = clean(error?.message || error);
       failures.push({ eventId:null, reason, stage:'MULTI_BOOKMAKER_CONSENSUS' });
       if (reason === 'odds_api_io_http_429') {
-        return {
-          source:'odds-api-io-bet365-seed',
-          fetchedAt:new Date(nowMs).toISOString(),
-          events,
-          discovery:{
-            mode:'bet365_catalog_bounded_consensus_rate_limited',
-            candidatesReceived:candidates.length,
-            candidatesExamined:boundedCandidates.length,
-            eventsAccepted:0,
-            failures,
-            consensus:consensusDiscovery,
-            bet365ReferenceOnly:false,
-            minimumBookmakersRequired:3,
-            committeeStillRequired:true,
-            humanReviewStillRequired:true
-          }
-        };
+        consensusDiscovery = { rateLimited:true, capabilityBlocked:false, failures:[{ eventId:null,reason }] };
+      } else if (reason === 'odds_api_io_http_403') {
+        consensusDiscovery = { rateLimited:false, capabilityBlocked:true, failures:[{ eventId:null,reason }] };
       }
     }
   }
@@ -95,6 +102,10 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
         humanReviewStillRequired:true
       }
     };
+  }
+
+  if (consensusDiscovery?.rateLimited || consensusDiscovery?.capabilityBlocked) {
+    return blockedConsensusSeed({ nowMs, candidates, boundedCandidates, events, failures, consensusDiscovery });
   }
 
   for (const event of boundedCandidates) {
