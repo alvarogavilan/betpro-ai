@@ -1,4 +1,6 @@
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
+const { installSelectedConsensusRecovery } = require('./odds-api-io-selected-consensus');
+installSelectedConsensusRecovery(bet365Adapter);
 
 const DEFAULT_SEED_LIMIT = 12;
 const MAX_SEED_LIMIT = 12;
@@ -116,7 +118,9 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       fetchedAt:new Date(nowMs).toISOString(),
       events,
       discovery:{
-        mode:'bet365_catalog_distributed_multi_bookmaker_consensus',
+        mode:consensusDiscovery?.selectedBookmakerConsensus?.eventsAccepted>0
+          ?'bet365_catalog_selected_multi_bookmaker_consensus'
+          :'bet365_catalog_distributed_multi_bookmaker_consensus',
         candidatesReceived:candidates.length,
         candidatesExamined:consensusDiscovery?.candidatesExamined || 0,
         sampledEventIds:sampled.map(event=>event.id),
