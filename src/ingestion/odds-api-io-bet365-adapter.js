@@ -8,6 +8,23 @@ const REFERENCE_CACHE_TTL_MS = 60 * 1000;
 const CATALOG_CACHE_KEY = 'provider:odds-api-io:bet365-catalog:v1';
 const CATALOG_FRESH_TTL_MS = 10 * 60 * 1000;
 const CATALOG_STALE_FALLBACK_TTL_MS = 6 * 60 * 60 * 1000;
+const MARKET_ALIASES = Object.freeze({
+  BTTS:'btts',
+  'BOTH TEAMS TO SCORE':'btts',
+  OU:'total_goals',
+  TOTAL:'total_goals',
+  TOTALS:'total_goals',
+  'TOTAL GOALS':'total_goals',
+  'OVER/UNDER':'total_goals',
+  AH:'asian_handicap',
+  'ASIAN HANDICAP':'asian_handicap',
+  HANDICAP:'asian_handicap',
+  SPREAD:'asian_handicap',
+  CORNERS:'total_corners',
+  'TOTAL CORNERS':'total_corners',
+  CARDS:'total_cards',
+  'TOTAL CARDS':'total_cards'
+});
 let pendingConsensusReferenceFeed = null;
 
 function clean(value) { return String(value || '').trim(); }
@@ -102,6 +119,65 @@ function normalizeMoneyline(event, payload, nowMs = Date.now()) {
   if (!row || !updatedAt) return [];
   return ['home','draw','away'].map(selection => ({ market:'match_winner', selection, decimalOdd:Number(row[selection]), bookmaker:'Bet365', timestamp:updatedAt })).filter(quote => Number.isFinite(quote.decimalOdd) && quote.decimalOdd > 1);
 }
+function canonicalAlternativeMarket(value) {
+  const normalized = clean(value).toUpperCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  if (MARKET_ALIASES[normalized]) return MARKET_ALIASES[normalized];
+  if (/BOTH TEAMS/.test(normalized) && /SCORE/.test(normalized)) return 'btts';
+  if (/ASIAN/.test(normalized) && /HANDICAP/.test(normalized)) return 'asian_handicap';
+  if (/TOTAL/.test(normalized) && /GOALS?/.test(normalized)) return 'total_goals';
+  if (/TOTAL/.test(normalized) && /CORNERS?/.test(normalized)) return 'total_corners';
+  if (/TOTAL/.test(normalized) && /CARDS?/.test(normalized)) return 'total_cards';
+  return null;
+}
+function canonicalAlternativeSelection(value) {
+  const normalized = clean(value).toLowerCase().replace(/\s+/g, '_');
+  const aliases = { '1':'home', '2':'away', x:'draw', home:'home', away:'away', draw:'draw', yes:'yes', no:'no', over:'over', under:'under' };
+  return aliases[normalized] || normalized || null;
+}
+function alternativeRows(market = {}) {
+  if (Array.isArray(market.odds)) return market.odds;
+  if (Array.isArray(market.selections)) return market.selections;
+  if (market.odds && typeof market.odds === 'object') return [market.odds];
+  return [];
+}
+function expandAlternativeRow(row = {}) {
+  const explicit = row.selection ?? row.name ?? row.outcome ?? row.side;
+  if (explicit !== undefined && explicit !== null) return [row];
+  const expanded = [];
+  for (const selection of ['yes','no','over','under','home','draw','away']) {
+    const decimalOdd = Number(row[selection]);
+    if (Number.isFinite(decimalOdd) && decimalOdd > 1) expanded.push({ ...row, selection, decimalOdd });
+  }
+  return expanded;
+}
+function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
+  const bookmakers = payload?.bookmakers || {};
+  const bookmakerKey = Object.keys(bookmakers).find(name => name.toLowerCase() === 'bet365');
+  const markets = bookmakerKey ? bookmakers[bookmakerKey] : null;
+  if (!Array.isArray(markets)) return [];
+  const quotes = [];
+  for (const market of markets) {
+    const marketName = canonicalAlternativeMarket(market?.name || market?.market);
+    const timestamp = freshMarketTimestamp(market, payload, nowMs);
+    if (!marketName || !timestamp) continue;
+    for (const row of alternativeRows(market)) {
+      for (const expanded of expandAlternativeRow(row)) {
+        const decimalOdd = Number(expanded.decimalOdd ?? expanded.odds ?? expanded.price ?? expanded.odd);
+        const selection = canonicalAlternativeSelection(expanded.selection ?? expanded.name ?? expanded.outcome ?? expanded.side);
+        const rawLine = expanded.line ?? expanded.handicap ?? expanded.total ?? expanded.hdp;
+        const line = rawLine === undefined || rawLine === null || rawLine === '' ? null : Number(rawLine);
+        if (!selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
+        const quote = { market:marketName, selection, decimalOdd, bookmaker:'Bet365', timestamp };
+        if (Number.isFinite(line)) quote.line = line;
+        quotes.push(quote);
+      }
+    }
+  }
+  return quotes;
+}
+function normalizeBet365Markets(event, payload, nowMs = Date.now()) {
+  return [...normalizeMoneyline(event, payload, nowMs), ...normalizeAlternativeMarkets(payload, nowMs)];
+}
 function normalizeAllMoneylines(event, payload, nowMs = Date.now()) {
   const quotes = [];
   for (const [bookmaker, markets] of Object.entries(payload?.bookmakers || {})) {
@@ -143,7 +219,7 @@ async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date
   const events = [];
   for (const event of candidates) {
     const oddsPayload = await fetchJson(apiUrl('/odds', { apiKey, eventId:event.id, bookmakers:'Bet365' }), fetchImpl);
-    const odds = normalizeMoneyline(event, oddsPayload, nowMs);
+    const odds = normalizeBet365Markets(event, oddsPayload, nowMs);
     if (odds.length) events.push({ ...event, odds });
   }
   return { source:'odds-api-io-bet365', fetchedAt:nowIso(nowMs), events };
@@ -177,7 +253,7 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
     try {
       const { payload:oddsPayload, requests } = await fetchBet365Reference(apiKey, event, fetchImpl);
       bookmakerRequests += requests.length;
-      const bet365Odds = normalizeMoneyline(event, oddsPayload, nowMs);
+      const bet365Odds = normalizeBet365Markets(event, oddsPayload, nowMs);
       const odds = mergeConsensusOdds(Array.isArray(event?.odds) ? event.odds : [], bet365Odds);
       const bookmakers = new Set(odds.map(quote => quote.bookmaker.toLowerCase()));
       const hasBet365 = bookmakers.has('bet365');
@@ -199,4 +275,4 @@ function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT, DEFAULT_CONSENSUS_BOOKMAKERS, REFERENCE_CACHE_TTL_MS, CATALOG_CACHE_KEY, CATALOG_FRESH_TTL_MS, CATALOG_STALE_FALLBACK_TTL_MS, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, fetchBet365Reference, fetchMultiBookmakerConsensus, mergeConsensusOdds, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, insidePrematchWindow, eventLimit, consensusLimits, consensusBookmakers, providerStatus };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT, DEFAULT_CONSENSUS_BOOKMAKERS, REFERENCE_CACHE_TTL_MS, CATALOG_CACHE_KEY, CATALOG_FRESH_TTL_MS, CATALOG_STALE_FALLBACK_TTL_MS, MARKET_ALIASES, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, fetchBet365Reference, fetchMultiBookmakerConsensus, mergeConsensusOdds, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, normalizeBet365Markets, normalizeAlternativeMarkets, canonicalAlternativeMarket, canonicalAlternativeSelection, insidePrematchWindow, eventLimit, consensusLimits, consensusBookmakers, providerStatus };
