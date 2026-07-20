@@ -1,3 +1,5 @@
+const fullMarketNormalizer = require('./bet365-market-normalizer.js');
+
 const BASE_URL = 'https://api.odds-api.io/v3';
 const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
@@ -117,7 +119,7 @@ function normalizeMoneyline(event, payload, nowMs = Date.now()) {
   const row = Array.isArray(market?.odds) ? market.odds[0] : null;
   const updatedAt = freshMarketTimestamp(market, payload, nowMs);
   if (!row || !updatedAt) return [];
-  return ['home','draw','away'].map(selection => ({ market:'match_winner', selection, decimalOdd:Number(row[selection]), bookmaker:'Bet365', timestamp:updatedAt })).filter(quote => Number.isFinite(quote.decimalOdd) && quote.decimalOdd > 1);
+  return ['home','draw','away'].map(selection => ({ market:'match_winner', period:'full_match', selection, decimalOdd:Number(row[selection]), bookmaker:'Bet365', timestamp:updatedAt })).filter(quote => Number.isFinite(quote.decimalOdd) && quote.decimalOdd > 1);
 }
 function canonicalAlternativeMarket(value) {
   const normalized = clean(value).toUpperCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
@@ -167,7 +169,7 @@ function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
         const rawLine = expanded.line ?? expanded.handicap ?? expanded.total ?? expanded.hdp;
         const line = rawLine === undefined || rawLine === null || rawLine === '' ? null : Number(rawLine);
         if (!selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
-        const quote = { market:marketName, selection, decimalOdd, bookmaker:'Bet365', timestamp };
+        const quote = { market:marketName, period:'full_match', selection, decimalOdd, bookmaker:'Bet365', timestamp };
         if (Number.isFinite(line)) quote.line = line;
         quotes.push(quote);
       }
@@ -175,8 +177,36 @@ function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
   }
   return quotes;
 }
+function quoteIdentity(quote = {}) {
+  return [
+    clean(quote.bookmaker).toLowerCase(),
+    clean(quote.market),
+    clean(quote.period || 'full_match'),
+    clean(quote.selection),
+    quote.line ?? '',
+    clean(quote.team),
+    clean(quote.player)
+  ].join('|');
+}
+function normalizeFullBet365Markets(payload = {}, nowMs = Date.now()) {
+  const bookmakers = payload?.bookmakers || {};
+  const bookmakerKey = Object.keys(bookmakers).find(name => name.toLowerCase() === 'bet365');
+  const markets = bookmakerKey ? bookmakers[bookmakerKey] : null;
+  if (!Array.isArray(markets)) return [];
+  const freshMarkets = markets.flatMap(market => {
+    const timestamp = freshMarketTimestamp(market, payload, nowMs);
+    return timestamp ? [{ ...market, timestamp, updatedAt:timestamp }] : [];
+  });
+  return fullMarketNormalizer.normalizeBet365MarketRows(freshMarkets, { bookmaker:'Bet365', timestamp:payload?.updatedAt || null });
+}
 function normalizeBet365Markets(event, payload, nowMs = Date.now()) {
-  return [...normalizeMoneyline(event, payload, nowMs), ...normalizeAlternativeMarkets(payload, nowMs)];
+  const merged = new Map();
+  for (const quote of [
+    ...normalizeMoneyline(event, payload, nowMs),
+    ...normalizeAlternativeMarkets(payload, nowMs),
+    ...normalizeFullBet365Markets(payload, nowMs)
+  ]) merged.set(quoteIdentity(quote), quote);
+  return [...merged.values()];
 }
 function normalizeAllMoneylines(event, payload, nowMs = Date.now()) {
   const quotes = [];
@@ -188,7 +218,7 @@ function normalizeAllMoneylines(event, payload, nowMs = Date.now()) {
     if (!row || !updatedAt) continue;
     for (const selection of ['home','draw','away']) {
       const decimalOdd = Number(row[selection]);
-      if (Number.isFinite(decimalOdd) && decimalOdd > 1) quotes.push({ market:'match_winner', selection, decimalOdd, bookmaker:clean(bookmaker), timestamp:updatedAt });
+      if (Number.isFinite(decimalOdd) && decimalOdd > 1) quotes.push({ market:'match_winner', period:'full_match', selection, decimalOdd, bookmaker:clean(bookmaker), timestamp:updatedAt });
     }
   }
   return quotes;
@@ -201,7 +231,7 @@ function mergeConsensusOdds(existingOdds = [], bet365Odds = []) {
     const selection = clean(quote?.selection);
     const decimalOdd = Number(quote?.decimalOdd);
     if (!bookmaker || !market || !selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
-    merged.set(`${bookmaker.toLowerCase()}|${market}|${selection}`, { ...quote, bookmaker, decimalOdd });
+    merged.set(quoteIdentity({ ...quote, bookmaker, market, selection }), { ...quote, bookmaker, market, selection, decimalOdd });
   }
   return [...merged.values()];
 }
@@ -272,7 +302,49 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
   return feed;
 }
 function providerStatus(env = {}) {
-  return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, externalEffects:false };
+  return {
+    providerId:'odds-api-io-bet365',
+    configured:!!clean(env.BETPRO_ODDS_API_IO_KEY),
+    bookmaker:'Bet365',
+    sport:'football',
+    prematchHorizonHours:24,
+    maxQuoteAgeMinutes:15,
+    supportedPeriods:['full_match','first_half','second_half','live'],
+    supportedMarketFamilies:fullMarketNormalizer.FAMILY_RULES.map(([family]) => family),
+    externalEffects:false
+  };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_QUOTE_AGE_MS, DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT, DEFAULT_CONSENSUS_BOOKMAKERS, REFERENCE_CACHE_TTL_MS, CATALOG_CACHE_KEY, CATALOG_FRESH_TTL_MS, CATALOG_STALE_FALLBACK_TTL_MS, MARKET_ALIASES, fetchBet365PrematchEvents, fetchBet365PrematchFeed, fetchOddsApiIoConsensusFeed, fetchBet365Reference, fetchMultiBookmakerConsensus, mergeConsensusOdds, normalizeCatalogEvent, normalizeMoneyline, normalizeAllMoneylines, normalizeBet365Markets, normalizeAlternativeMarkets, canonicalAlternativeMarket, canonicalAlternativeSelection, insidePrematchWindow, eventLimit, consensusLimits, consensusBookmakers, providerStatus };
+module.exports = {
+  BASE_URL,
+  MAX_PREMATCH_HORIZON_MS,
+  MAX_QUOTE_AGE_MS,
+  DEFAULT_EVENT_LIMIT,
+  MAX_EVENT_LIMIT,
+  DEFAULT_CONSENSUS_BOOKMAKERS,
+  REFERENCE_CACHE_TTL_MS,
+  CATALOG_CACHE_KEY,
+  CATALOG_FRESH_TTL_MS,
+  CATALOG_STALE_FALLBACK_TTL_MS,
+  MARKET_ALIASES,
+  fetchBet365PrematchEvents,
+  fetchBet365PrematchFeed,
+  fetchOddsApiIoConsensusFeed,
+  fetchBet365Reference,
+  fetchMultiBookmakerConsensus,
+  mergeConsensusOdds,
+  normalizeCatalogEvent,
+  normalizeMoneyline,
+  normalizeAllMoneylines,
+  normalizeBet365Markets,
+  normalizeFullBet365Markets,
+  normalizeAlternativeMarkets,
+  canonicalAlternativeMarket,
+  canonicalAlternativeSelection,
+  quoteIdentity,
+  insidePrematchWindow,
+  eventLimit,
+  consensusLimits,
+  consensusBookmakers,
+  providerStatus
+};

@@ -12,7 +12,8 @@ function memoryKv(){
   };
 }
 
-const publication={homeTeam:'Incheon United',awayTeam:'Jeonbuk Hyundai Motors',kickoff:'2026-07-18T12:00:00Z',market:'match_winner',selection:'away',odds:2.25,live:false};
+const NOW=Date.parse('2026-07-20T15:00:00.000Z');
+const publication={homeTeam:'Incheon United',awayTeam:'Jeonbuk Hyundai Motors',kickoff:'2026-07-20T16:00:00.000Z',market:'match_winner',selection:'away',odds:2.25,live:false};
 
 test('same sporting opportunity keeps one fingerprint across different record ids',()=>{
   const first=privateReviewFingerprint({recordId:'record-a',fixtureId:'fixture-77'},publication);
@@ -23,8 +24,8 @@ test('same sporting opportunity keeps one fingerprint across different record id
 
 test('reserves once and blocks repeated review delivery',async()=>{
   const LIVE_KV=memoryKv(),env={LIVE_KV};
-  const first=await reservePrivateReviewNotification(env,{recordId:'record-a',fixtureId:'fixture-77'},publication);
-  const second=await reservePrivateReviewNotification(env,{recordId:'record-b',fixtureId:'fixture-77'},publication);
+  const first=await reservePrivateReviewNotification(env,{recordId:'record-a',fixtureId:'fixture-77'},publication,{nowMs:NOW});
+  const second=await reservePrivateReviewNotification(env,{recordId:'record-b',fixtureId:'fixture-77'},publication,{nowMs:NOW});
   assert.equal(first.duplicate,false);
   assert.equal(second.duplicate,true);
   assert.equal(first.fingerprint,second.fingerprint);
