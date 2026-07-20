@@ -1,4 +1,4 @@
-# Deployment marker: verified-live-radar-runtime-2026-07-17
+# Deployment marker: api-football-json-endpoint-2026-07-20
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -6,6 +6,7 @@ keep_vars = true
 
 [vars]
 BETPRO_FEED_PROVIDER = "api-football"
+BETPRO_API_FOOTBALL_URL = "https://v3.football.api-sports.io/odds?page=1"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "86400"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
 
