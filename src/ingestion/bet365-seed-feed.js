@@ -76,7 +76,7 @@ function blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, co
   };
 }
 
-async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), targetEvents = []) {
+async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), targetEvents = [], options = {}) {
   const apiKey = clean(env.BETPRO_ODDS_API_IO_KEY);
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');
   const candidates = Array.isArray(targetEvents) ? targetEvents : [];
@@ -84,9 +84,10 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   const sampled = selectSeedProbeEvents(candidates, limit).map(normalizeVerifiedProviderFixture);
   const events = [];
   const failures = [];
-  let consensusDiscovery = null;
+  let consensusDiscovery = options?.consensusDiscovery || null;
+  const skipConsensus = options?.skipConsensus === true;
 
-  if (sampled.length) {
+  if (sampled.length && !skipConsensus) {
     try {
       const consensusEnv = {
         ...env,
@@ -173,6 +174,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       eventsAccepted:events.length,
       failures,
       consensus:consensusDiscovery,
+      consensusSkippedBecauseAlreadyAttempted:skipConsensus,
       consensusCapabilityBlocked:capabilityFallback,
       referenceFallbackAllowed:capabilityFallback,
       referenceRateLimited,
