@@ -4,6 +4,7 @@ import { persistLiveCandidate } from './persist-live-auto-candidate.mjs';
 
 const inputPath=process.argv[2]||'prematch-readiness.json';
 const outputPath=process.argv[3]||'prematch-shadow-ledger.json';
+const liveOutputPath='live-auto-delivery.json';
 const base=String(process.env.BETPRO_WORKER_BASE_URL||'').trim().replace(/\/$/,'');
 const adminToken=String(process.env.BETPRO_ADMIN_TOKEN||'').trim();
 
@@ -35,5 +36,7 @@ for(const endpoint of ['best','top','debug-top']){
   }catch(error){payloads.push({source:`live-${endpoint}`,payload:null,error:String(error?.message||error)});}
 }
 const liveAuto=await persistLiveCandidate({base,adminToken,payloads});
+writeFileSync(liveOutputPath,JSON.stringify(liveAuto,null,2));
+console.log(JSON.stringify({liveAutoOk:liveAuto.ok===true,liveAutoSkipped:liveAuto.skipped===true,liveAutoReason:liveAuto.reason??null,liveAutoSource:liveAuto.source??null,liveAutoHttpStatus:liveAuto.httpStatus??null,liveAutoIdempotent:liveAuto.idempotent===true}));
 const result={...prematch,liveAuto};
 finish(result,prematch.ok!==true||liveAuto.ok!==true?1:0);
