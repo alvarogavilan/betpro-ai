@@ -22,7 +22,7 @@ test('ignores filters from an unsafe host and rebuilds official today and tomorr
   assert.equal(urls.every(value=>new URL(value).origin===API_FOOTBALL_BASE_URL),true);
 });
 
-test('drops a stale date even on the official endpoint',()=>{
+test('drops official dates outside the governed today-or-tomorrow window',()=>{
   const configured='https://v3.football.api-sports.io/odds?date=2026-07-10&bookmaker=8';
   assert.deepEqual(configuredApiFootballFilters(env(configured),NOW),{});
   const urls=apiFootballPrematchUrls(env(configured),NOW);
