@@ -57,9 +57,10 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
   const blockers=validate(record,publication,env);
   if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,blockers,externalEffectsExecuted:false,results:[]};
   const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),fetchImpl=options.fetchImpl||fetch;
-  const rendered=text(message)||buildAutomaticLiveTelegramMessage(record,publication);
+  const suppliedMessage=text(message),rendered=suppliedMessage||buildAutomaticLiveTelegramMessage(record,publication);
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.odds}`);
-  const targets=[['private',text(env.BETPRO_ALERT_CHAT_ID)],['free',text(env.BETPRO_TELEGRAM_FREE_CHAT_ID)],['premium',text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)]];
+  const privateAlreadyDelivered=Boolean(suppliedMessage);
+  const targets=[...(!privateAlreadyDelivered?[['private',text(env.BETPRO_ALERT_CHAT_ID)]]:[]),['free',text(env.BETPRO_TELEGRAM_FREE_CHAT_ID)],['premium',text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)]];
   const results=[];
   for(const [channel,chatId] of targets){
     const key=`betpro:telegram:live-published:${channel}:${fingerprint}`;
@@ -69,8 +70,8 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
     results.push({channel,chatId,...sent,duplicate:false});
     if(sent.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,channel,chatId,messageId:sent.messageId,publishedAt:new Date().toISOString()}),{expirationTtl:604800});
   }
-  const ok=results.length===3&&results.every(item=>item.ok===true);
-  return {ok,blocked:false,attempted:true,automaticLive:false,blockers:ok?[]:['LIVE_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate),results};
+  const ok=results.length===targets.length&&results.every(item=>item.ok===true);
+  return {ok,blocked:false,attempted:true,automaticLive:false,privateAlreadyDelivered,blockers:ok?[]:['LIVE_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate),results};
 }
 
 export default {publishApprovedLiveToPublicTelegram,buildAutomaticLiveTelegramMessage};
