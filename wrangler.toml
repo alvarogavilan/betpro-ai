@@ -1,4 +1,4 @@
-# Deployment marker: verified-live-radar-runtime-2026-07-17
+# Deployment marker: governed-x-automatic-policy-2026-07-20
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -8,6 +8,10 @@ keep_vars = true
 BETPRO_FEED_PROVIDER = "api-football"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "86400"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
+BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
+BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
+BETPRO_X_AUTOMATIC_DAILY_LIMIT = "4"
+BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES = "90"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
