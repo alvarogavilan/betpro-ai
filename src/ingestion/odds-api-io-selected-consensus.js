@@ -1,5 +1,6 @@
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
+const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR']);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
 function clean(value){return String(value??'').trim();}
 function uniqueNames(values=[]){return [...new Map(values.map(clean).filter(Boolean).map(name=>[name.toLowerCase(),name])).values()];}
@@ -26,16 +27,17 @@ async function readJson(response){try{return await response.json();}catch{return
 async function requestJson(url,fetchImpl=fetch){const response=await fetchImpl(url,{headers:{accept:'application/json'}});return {ok:response?.ok===true,status:Number(response?.status||0),body:await readJson(response)};}
 function selectedConsensusNames(requested=[],selected=[]){
   const selectedMap=new Map(selected.map(name=>[clean(name).toLowerCase(),clean(name)]));
-  const allowed=uniqueNames(requested).flatMap(name=>selectedMap.has(name.toLowerCase())?[selectedMap.get(name.toLowerCase())]:[]);
+  const requestedAllowed=uniqueNames(requested).flatMap(name=>selectedMap.has(name.toLowerCase())?[selectedMap.get(name.toLowerCase())]:[]);
+  const governedSelectedPeers=ACCOUNT_SELECTED_PEER_ALLOWLIST.flatMap(name=>selectedMap.has(name.toLowerCase())?[selectedMap.get(name.toLowerCase())]:[]);
+  const allowed=uniqueNames([...requestedAllowed,...governedSelectedPeers]);
   if(!allowed.some(name=>name.toLowerCase()==='bet365')&&selectedMap.has('bet365'))allowed.unshift(selectedMap.get('bet365'));
-  const result=uniqueNames(allowed);
-  result.sort((a,b)=>(a.toLowerCase()==='bet365'?-1:b.toLowerCase()==='bet365'?1:0));
-  return result;
+  allowed.sort((a,b)=>(a.toLowerCase()==='bet365'?-1:b.toLowerCase()==='bet365'?1:0));
+  return allowed;
 }
 function bookmakerSet(odds=[]){return new Set(odds.filter(row=>clean(row?.market)==='match_winner').map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean));}
 async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,nowMs=Date.now(),events=[],requestedBookmakers=[]){
   const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),candidates=Array.isArray(events)?events:[],requested=uniqueNames(requestedBookmakers);
-  const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[]};
+  const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[]};
   if(!apiKey){discovery.capabilityBlocked=true;discovery.failures.push({reason:'provider_missing_env_BETPRO_ODDS_API_IO_KEY'});return{events:[],discovery};}
   const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);
   discovery.selectedEndpointStatus=selectedResponse.status;
@@ -71,7 +73,7 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   return {events:accepted,discovery};
 }
 function failedRecovery(error,candidateCount=0){
-  return {attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};
+  return {attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};
 }
 function installSelectedConsensusRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
@@ -92,4 +94,4 @@ function installSelectedConsensusRecovery(adapter){
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});
   return adapter;
 }
-module.exports={BASE_URL,MAX_SCAN_LIMIT,collectNames,extractSelectedBookmakers,selectedConsensusNames,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery};
+module.exports={BASE_URL,MAX_SCAN_LIMIT,ACCOUNT_SELECTED_PEER_ALLOWLIST,collectNames,extractSelectedBookmakers,selectedConsensusNames,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery};
