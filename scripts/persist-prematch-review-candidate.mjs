@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs';
 import { persistLiveCandidate } from './persist-live-auto-candidate.mjs';
+import { requestPrivateReviewTelegram } from './request-private-review-telegram.mjs';
 
 const inputPath=process.argv[2]||'prematch-readiness.json';
 const outputPath=process.argv[3]||'prematch-shadow-ledger.json';
@@ -25,6 +26,11 @@ if(proposal){
     const body=await responseJson(response);
     const duplicate=response.status===422&&Array.isArray(body?.blockers)&&body.blockers.includes('SHADOW_RECORD_ALREADY_EXISTS');
     prematch=response.status===201||duplicate?{...body,ok:true,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status}:{...body,ok:false,error:body?.error||'PREMATCH_SHADOW_LEDGER_PERSIST_FAILED',httpStatus:response.status};
+    if(prematch.ok===true){
+      const privateReview=await requestPrivateReviewTelegram({base,adminToken});
+      prematch={...prematch,privateReview};
+      if(privateReview.ok!==true)prematch={...prematch,ok:false,error:privateReview.error||'PREMATCH_PRIVATE_REVIEW_TELEGRAM_FAILED'};
+    }
   }
 }
 
@@ -37,6 +43,6 @@ for(const endpoint of ['best','top','debug-top']){
 }
 const liveAuto=await persistLiveCandidate({base,adminToken,payloads});
 writeFileSync(liveOutputPath,JSON.stringify(liveAuto,null,2));
-console.log(JSON.stringify({liveAutoOk:liveAuto.ok===true,liveAutoSkipped:liveAuto.skipped===true,liveAutoReason:liveAuto.reason??null,liveAutoSource:liveAuto.source??null,liveAutoHttpStatus:liveAuto.httpStatus??null,liveAutoIdempotent:liveAuto.idempotent===true}));
+console.log(JSON.stringify({prematchPrivateReviewOk:prematch?.privateReview?.ok??null,prematchPrivateReviewDuplicate:prematch?.privateReview?.duplicate===true,liveAutoOk:liveAuto.ok===true,liveAutoSkipped:liveAuto.skipped===true,liveAutoReason:liveAuto.reason??null,liveAutoSource:liveAuto.source??null,liveAutoHttpStatus:liveAuto.httpStatus??null,liveAutoIdempotent:liveAuto.idempotent===true,livePrivateReviewOk:liveAuto?.privateReview?.ok??null}));
 const result={...prematch,liveAuto};
 finish(result,prematch.ok!==true||liveAuto.ok!==true?1:0);
