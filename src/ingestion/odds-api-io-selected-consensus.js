@@ -37,7 +37,12 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),candidates=Array.isArray(events)?events:[],requested=uniqueNames(requestedBookmakers);
   const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[]};
   if(!apiKey){discovery.capabilityBlocked=true;discovery.failures.push({reason:'provider_missing_env_BETPRO_ODDS_API_IO_KEY'});return{events:[],discovery};}
-  const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);
+  let selectedResponse;
+  try{selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);}
+  catch(error){
+    discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKERS_UNAVAILABLE',detail:clean(error?.message||error).slice(0,160)});
+    return {events:[],discovery};
+  }
   discovery.selectedEndpointStatus=selectedResponse.status;
   if(!selectedResponse.ok){
     discovery.rateLimited=selectedResponse.status===429;
@@ -55,7 +60,12 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   const accepted=[];
   for(const event of candidates.slice(0,MAX_SCAN_LIMIT)){
     discovery.candidatesExamined++;
-    const oddsResponse=await requestJson(apiUrl('/odds',{apiKey,eventId:event.id,bookmakers:usable.join(',')}),fetchImpl);
+    let oddsResponse;
+    try{oddsResponse=await requestJson(apiUrl('/odds',{apiKey,eventId:event.id,bookmakers:usable.join(',')}),fetchImpl);}
+    catch(error){
+      discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,reason:'SELECTED_CONSENSUS_UNAVAILABLE',detail:clean(error?.message||error).slice(0,160),bookmakers:usable});
+      continue;
+    }
     if(!oddsResponse.ok){
       const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;
       discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,reason,bookmakers:usable});
@@ -79,7 +89,11 @@ function installSelectedConsensusRecovery(adapter){
     if(Array.isArray(feed?.events)&&feed.events.length)return feed;
     if(feed?.discovery?.capabilityBlocked!==true)return feed;
     const candidates=Array.isArray(candidatesInput)?candidatesInput:[];
-    const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);
+    let recovery;
+    try{recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);}
+    catch(error){
+      recovery={events:[],discovery:{attempted:true,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]}};
+    }
     return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode:recovery.events.length?'account_selected_multi_bookmaker_consensus':feed.discovery.mode}};
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});
