@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { registry, selectProvider, orchestrateProviderFetch, redactText } = require('../../src/ingestion/provider-orchestrator');
+const { registry, selectProvider, orchestrateProviderFetch, redactText, activeDiscoveryFeed } = require('../../src/ingestion/provider-orchestrator');
 const { runFeedPickPipeline } = require('../../src/ingestion/feed-pipeline');
 
 class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } }
@@ -40,6 +40,17 @@ test('rate limit bloquea temporalmente', async()=>{
   assert.equal(out.attempts[0].errorType, 'RATE_LIMITED');
   const rows = await registry(e);
   assert.equal(rows.find(r=>r.providerId==='the-odds-api').healthStatus, 'RATE_LIMITED');
+});
+
+test('429 de catálogo Bet365 se propaga desde el descubrimiento activo', async()=>{
+  const e = env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
+  await assert.rejects(
+    activeDiscoveryFeed(e, async url => {
+      assert.match(url, /api\.odds-api\.io\/v3\/events/);
+      return response({}, 429);
+    }),
+    /odds_api_io_http_429/
+  );
 });
 
 test('payload inválido', async()=>{
