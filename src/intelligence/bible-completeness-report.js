@@ -23,4 +23,5 @@ function buildBibleCompletenessReport(sections=[],options={}){
   if(stale.length)blockers.push('BIBLE_SECTIONS_STALE');
   return{ok:blockers.length===0,version:'betpro-bible-completeness-v1',generatedAt:new Date(nowMs).toISOString(),staleAfterDays,requiredSectionIds:required,sectionCount:rows.length,completeSections:diagnostics.length-incomplete.length,incompleteSections:incomplete.length,staleSections:stale.length,missingRequiredSectionIds:missingRequired,duplicateSectionIds:duplicates,blockers,sections:diagnostics};
 }
-module.exports={DEFAULT_STALE_AFTER_DAYS,REQUIRED_SECTION_IDS,sectionDiagnostic,buildBibleCompletenessReport};
+export{DEFAULT_STALE_AFTER_DAYS,REQUIRED_SECTION_IDS,sectionDiagnostic,buildBibleCompletenessReport};
+export default{DEFAULT_STALE_AFTER_DAYS,REQUIRED_SECTION_IDS,sectionDiagnostic,buildBibleCompletenessReport};
