@@ -1,3 +1,5 @@
+const { evaluateLastMinuteIntelligence } = require('./last-minute-intelligence');
+
 const REQUIRED_PREMATCH_EVIDENCE = ['historical', 'sporting', 'market'];
 const REQUIRED_LIVE_EVIDENCE = ['historical', 'sporting', 'market', 'live'];
 
@@ -17,7 +19,7 @@ function evidencePacket(event = {}) {
     sporting: object(event.sportingAnalysis || event.sportingContext || event.analysis),
     market: object(event.marketAnalysis || event.marketContext),
     live: object(event.liveStats || event.statistics || event.fixture?.statistics),
-    news: object(event.newsIntelligence || event.newsContext)
+    news: object(event.newsIntelligence || event.newsContext || event.lastMinuteIntelligence)
   };
 }
 
@@ -77,6 +79,7 @@ function buildCommitteeDecision(event = {}) {
   const thesis = text(event.sportingThesis || event.thesis || event.explanation?.summary);
   const risks = list(event.risks || event.analysisRisks).map(text).filter(Boolean);
   const contradictions = list(event.contradictions || event.newsIntelligence?.contradictions);
+  const lastMinuteIntelligence = evaluateLastMinuteIntelligence(event);
   const votes = [];
 
   const historicalApproved = historicalEvidenceValid(evidence.historical);
@@ -120,12 +123,22 @@ function buildCommitteeDecision(event = {}) {
     ));
   }
 
+  const newsApproved = contradictions.length === 0 && lastMinuteIntelligence.ready;
+  const newsReason = contradictions.length > 0
+    ? 'Unresolved contradictory or adverse information detected.'
+    : lastMinuteIntelligence.blockers.includes('VERIFIED_LAST_MINUTE_INVALIDATION')
+      ? 'A fresh verified last-minute signal invalidates the candidate.'
+      : lastMinuteIntelligence.blockers.includes('LAST_MINUTE_REEVALUATION_REQUIRED')
+        ? 'A fresh material signal requires the candidate to be recalculated before publication.'
+        : lastMinuteIntelligence.blockers.includes('LAST_MINUTE_SIGNAL_DISPUTED')
+          ? 'A disputed last-minute signal remains unresolved.'
+          : 'No unresolved verified last-minute contradiction; unverified rumours remain quarantined.';
   votes.push(departmentDecision(
     'news',
-    contradictions.length === 0,
-    contradictions.length === 0 ? 'No unresolved contradictory news.' : 'Unresolved contradictory or adverse information detected.',
-    evidence.news,
-    contradictions.length > 0
+    newsApproved,
+    newsReason,
+    { context:evidence.news,lastMinuteIntelligence,contradictions },
+    !newsApproved
   ));
 
   const devilApproved = risks.length > 0 && risks.every(risk => risk.length >= 8);
@@ -157,6 +170,7 @@ function buildCommitteeDecision(event = {}) {
     missingEvidence,
     thesis: thesis || null,
     risks,
+    lastMinuteIntelligence,
     generatedAt: new Date().toISOString()
   };
 }
@@ -176,6 +190,7 @@ function buildMatchDossier(event = {}) {
     mode: committee.mode,
     evidence: evidencePacket(event),
     evidenceJoin,
+    lastMinuteIntelligence:committee.lastMinuteIntelligence,
     committee,
     sourceFreshness: event.sourceFreshness || event.freshness || evidenceJoin?.fetchedAt || null,
     createdAt: new Date().toISOString()
