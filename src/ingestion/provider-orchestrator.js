@@ -1,6 +1,7 @@
 const { PROVIDERS, fetchProviderFeed, providerStatus } = require('./provider-adapters');
 const { fetchActiveTheOddsApiFootball } = require('./the-odds-api-active-football');
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
+const { fetchBet365SeedFeed } = require('./bet365-seed-feed');
 
 const HEALTH = Object.freeze({ DISABLED:'DISABLED', NOT_CONFIGURED:'NOT_CONFIGURED', HEALTHY:'HEALTHY', DEGRADED:'DEGRADED', UNHEALTHY:'UNHEALTHY', RATE_LIMITED:'RATE_LIMITED', STALE:'STALE' });
 const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED' });
@@ -47,7 +48,7 @@ function sameProviderFixture(left={}, right={}){
 }
 function quoteIdentity(quote={}){ return [quote.bookmaker,quote.market,quote.selection].map(value=>String(value||'').trim().toLowerCase()).join('|'); }
 function mergeProviderEvents(primary=[], secondary=[]){
-  const merged=Array.isArray(primary)?primary.map(event=>({ ...event, odds:Array.isArray(event?.odds)?[...event.odds]:[] })):[];
+  const merged=Array.isArray(primary)?primary.map(event=>({ ...event, odds:Array.isArray(event?.odds)?[...event.odds]:[] })) : [];
   for(const event of (Array.isArray(secondary)?secondary:[])){
     const index=merged.findIndex(existing=>sameProviderFixture(existing,event));
     if(index<0){ merged.push(event); continue; }
@@ -117,6 +118,18 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
     }
   } else if(targetEvents.length>0){
     active.discovery={ ...(active.discovery||{}), consensusCandidates:0, consensusEventsReceived:0, consensusEventsAdded:0, consensusEventsMerged:0 };
+    try{
+      const seed=await fetchBet365SeedFeed(runtimeEnv,fetchImpl,nowMs,targetEvents);
+      active.discovery.bet365Seed=seed.discovery;
+      if(Array.isArray(seed.events) && seed.events.length){
+        const activeEvents=Array.isArray(active?.events)?active.events:[];
+        active.events=mergeProviderEvents(activeEvents,seed.events);
+        active.discovery.mode='bet365_reference_seed_after_empty_contextual_discovery';
+        active.discovery.bet365SeedEventsAdded=Math.max(0,active.events.length-activeEvents.length);
+      }
+    }catch(error){
+      active.discovery.bet365SeedError=redactText(error?.message||error);
+    }
   }
   active.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
   return active;
