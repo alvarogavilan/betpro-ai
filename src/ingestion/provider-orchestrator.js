@@ -3,12 +3,14 @@ const { fetchActiveTheOddsApiFootball } = require('./the-odds-api-active-footbal
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 const { fetchBet365SeedFeed } = require('./bet365-seed-feed');
 
+const BET365_REFERENCE_PROVIDER='odds-api-io-bet365-reference';
 const HEALTH = Object.freeze({ DISABLED:'DISABLED', NOT_CONFIGURED:'NOT_CONFIGURED', HEALTHY:'HEALTHY', DEGRADED:'DEGRADED', UNHEALTHY:'UNHEALTHY', RATE_LIMITED:'RATE_LIMITED', STALE:'STALE' });
 const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED' });
 const PROVIDER_META = Object.freeze({
-  [PROVIDERS.generic]: { displayName:'Generic feed provider', priority:30, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5','both_teams_to_score'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_FEED_PROVIDER_URL'], fallbackProviderIds:[] },
-  [PROVIDERS.theOddsApi]: { displayName:'The Odds API', priority:10, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_THE_ODDS_API_KEY'], fallbackProviderIds:[PROVIDERS.apiFootball, PROVIDERS.generic] },
-  [PROVIDERS.apiFootball]: { displayName:'API-Football / API-Sports', priority:20, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5','both_teams_to_score'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_API_FOOTBALL_KEY','BETPRO_API_FOOTBALL_URL'], fallbackProviderIds:[PROVIDERS.theOddsApi, PROVIDERS.generic] }
+  [PROVIDERS.generic]: { displayName:'Generic feed provider', priority:30, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5','both_teams_to_score'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_FEED_PROVIDER_URL'], fallbackProviderIds:[], defaultDailyBudget:50, defaultRequestCost:1 },
+  [PROVIDERS.theOddsApi]: { displayName:'The Odds API', priority:10, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_THE_ODDS_API_KEY'], fallbackProviderIds:[BET365_REFERENCE_PROVIDER,PROVIDERS.apiFootball,PROVIDERS.generic], defaultDailyBudget:50, defaultRequestCost:1 },
+  [BET365_REFERENCE_PROVIDER]: { displayName:'Odds-API.io Bet365 reference', priority:15, supportedSports:['football'], supportedMarkets:['match_winner'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_ODDS_API_IO_KEY'], fallbackProviderIds:[PROVIDERS.apiFootball,PROVIDERS.generic], defaultDailyBudget:12, defaultRequestCost:2 },
+  [PROVIDERS.apiFootball]: { displayName:'API-Football / API-Sports', priority:20, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5','both_teams_to_score'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_API_FOOTBALL_KEY','BETPRO_API_FOOTBALL_URL'], fallbackProviderIds:[BET365_REFERENCE_PROVIDER,PROVIDERS.theOddsApi,PROVIDERS.generic], defaultDailyBudget:50, defaultRequestCost:1 }
 });
 function nowIso(){ return new Date().toISOString(); }
 function n(v,d){ const x=Number(v); return Number.isFinite(x) ? x : d; }
@@ -65,12 +67,24 @@ function consensusCandidates(activeEvents=[], targetEvents=[]){
     return peer ? [{ ...target, odds:Array.isArray(peer.odds)?peer.odds:[] }] : [];
   });
 }
-function isConfigured(env, providerId){ return providerStatus(providerEnv(env, providerId)).configured; }
+function isConfigured(env, providerId){
+  if(providerId===BET365_REFERENCE_PROVIDER) return !!String(env.BETPRO_ODDS_API_IO_KEY||'').trim();
+  return providerStatus(providerEnv(env, providerId)).configured;
+}
 async function readUsage(env, providerId){ const store=kv(env); const key=`provider:quota:${today()}:${providerId}`; return { key, usage: store?.get ? { requests:0, successes:0, failures:0, timeouts:0, rateLimits:0, invalidResponses:0, estimatedCost:0, ...safeJson(await store.get(key), {}) } : { requests:0, successes:0, failures:0, timeouts:0, rateLimits:0, invalidResponses:0, estimatedCost:0 } }; }
 async function writeUsage(env,key,usage){ const store=kv(env); if(store?.put) await store.put(key, JSON.stringify(usage), { expirationTtl: 60*60*48 }); }
 async function audit(env,type,data){ const entry={ type, at:nowIso(), ...data }; const store=kv(env); if(store?.put){ await store.put('provider:audit:last', JSON.stringify(entry), { expirationTtl:60*60*24*30 }); await store.put(`provider:audit:${entry.at}:${Math.random().toString(36).slice(2)}`, JSON.stringify(entry), { expirationTtl:60*60*24*30 }); } return entry; }
-function budget(env, providerId){ return n(env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_DAILY_BUDGET`], n(env.BETPRO_PROVIDER_DAILY_BUDGET, 50)); }
-function cost(env, providerId){ return n(env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_REQUEST_COST`], n(env.BETPRO_PROVIDER_REQUEST_COST, 1)); }
+function configuredNumber(env,key,fallback){ return env[key]===undefined||env[key]===null||env[key]==='' ? fallback : n(env[key],fallback); }
+function budget(env, providerId){
+  const meta=PROVIDER_META[providerId]||{};
+  const globalDefault=configuredNumber(env,'BETPRO_PROVIDER_DAILY_BUDGET',meta.defaultDailyBudget??50);
+  return configuredNumber(env,`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_DAILY_BUDGET`,globalDefault);
+}
+function cost(env, providerId){
+  const meta=PROVIDER_META[providerId]||{};
+  const globalDefault=configuredNumber(env,'BETPRO_PROVIDER_REQUEST_COST',meta.defaultRequestCost??1);
+  return configuredNumber(env,`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_REQUEST_COST`,globalDefault);
+}
 async function providerRecord(env, providerId){ const meta=PROVIDER_META[providerId]; const enabled = flag(env.BETPRO_FEED_PROVIDER_ENABLED) && env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_DISABLED`] !== 'true'; const configured = isConfigured(env, providerId); const { usage } = await readUsage(env, providerId); let healthStatus = !enabled ? HEALTH.DISABLED : !configured ? HEALTH.NOT_CONFIGURED : usage.rateLimitedUntil && Date.parse(usage.rateLimitedUntil)>Date.now() ? HEALTH.RATE_LIMITED : usage.consecutiveFailures >= 3 ? HEALTH.UNHEALTHY : usage.consecutiveFailures > 0 ? HEALTH.DEGRADED : HEALTH.HEALTHY; return { providerId, displayName:meta.displayName, enabled, configured, priority:n(env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_PRIORITY`], meta.priority), supportedSports:meta.supportedSports, supportedMarkets:meta.supportedMarkets, supportsFixtures:meta.supportsFixtures, supportsOdds:meta.supportsOdds, timeoutMs:n(env.BETPRO_FEED_TIMEOUT_MS,3000), maxRetries:n(env.BETPRO_PROVIDER_MAX_RETRIES,1), freshnessWindowSeconds:n(env.BETPRO_PROVIDER_FRESHNESS_SECONDS,900), estimatedRequestCost:cost(env,providerId), dailyRequestBudget:budget(env,providerId), fallbackProviderIds:csv(env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_FALLBACKS`]).length?csv(env[`BETPRO_PROVIDER_${providerId.replace(/-/g,'_').toUpperCase()}_FALLBACKS`]):meta.fallbackProviderIds, lastSuccessAt:usage.lastSuccessAt||null, lastFailureAt:usage.lastFailureAt||null, consecutiveFailures:usage.consecutiveFailures||0, healthStatus, quota:{...usage, budget:budget(env,providerId), remaining:Math.max(0,budget(env,providerId)-(usage.estimatedCost||0)), resetAt:`${today()}T23:59:59.999Z`}, lastError:redactText(usage.lastError||'')||null }; }
 async function registry(env={}){ const rows=[]; for(const id of Object.keys(PROVIDER_META)) rows.push(await providerRecord(env,id)); return rows.sort((a,b)=>a.priority-b.priority || a.providerId.localeCompare(b.providerId)); }
 async function selectProvider(env={}, requested){ const rows=await registry(env); const wanted=requested && requested !== 'auto' ? rows.filter(r=>r.providerId===requested) : rows; return wanted.find(r=>r.enabled && r.configured && r.quota.remaining >= r.estimatedRequestCost && r.healthStatus !== HEALTH.RATE_LIMITED) || null; }
@@ -103,6 +117,40 @@ function activeDiscoveryFailure(raw={}){
   error.discovery=diagnostics.discovery;
   error.bet365ReferenceCatalog=diagnostics.bet365ReferenceCatalog;
   return error;
+}
+async function bet365ReferenceRuntimeFeed(runtimeEnv,fetchImpl){
+  const nowMs=Date.now();
+  const targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl,nowMs);
+  const consensusDiscovery={
+    attempted:false,
+    capabilityBlocked:true,
+    rateLimited:false,
+    candidatesExamined:0,
+    eventsAccepted:0,
+    reason:'CONTEXTUAL_PROVIDER_BUDGET_UNAVAILABLE'
+  };
+  const seed=await fetchBet365SeedFeed(runtimeEnv,fetchImpl,nowMs,targetEvents,{skipConsensus:true,consensusDiscovery});
+  const raw={
+    ...seed,
+    source:BET365_REFERENCE_PROVIDER,
+    discovery:{
+      ...(seed.discovery||{}),
+      mode:'budgeted_bet365_reference_provider',
+      contextualProviderBypassed:true,
+      contextualProviderBypassReason:'CONTEXTUAL_PROVIDER_BUDGET_UNAVAILABLE',
+      bet365ReferenceOnly:true,
+      minimumBookmakersRequired:3,
+      probabilityAndValueStillBlockedWithoutConsensus:true
+    },
+    bet365ReferenceCatalog:{events:targetEvents.length,error:null}
+  };
+  raw.runtimeDiagnostics=runtimeDiagnostics(raw,true);
+  if(!Array.isArray(raw.events)||raw.events.length===0){
+    const error=new Error(raw.discovery?.referenceRateLimited?'odds_api_io_http_429':'bet365_reference_seed_empty');
+    error.runtimeDiagnostics=raw.runtimeDiagnostics;
+    throw error;
+  }
+  return raw;
 }
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   const nowMs=Date.now();
@@ -185,8 +233,8 @@ async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
 }
 async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allowRemote=false, fetchImpl=fetch }={}){ const startedAt=nowIso(); const attempts=[]; if(!allowRemote) return { ok:false, blocked:true, errorType:'REMOTE_NOT_CONFIRMED', selectedProvider:null, attempts, raw:null, startedAt, completedAt:nowIso(), fallbackUsed:false };
   let selected=await selectProvider(env,requestedProvider); const tried=new Set(); let fallbackUsed=false;
-  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); if(e?.runtimeDiagnostics) attempt.runtimeDiagnostics=e.runtimeDiagnostics; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
+  while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : selected.providerId===BET365_REFERENCE_PROVIDER ? await bet365ReferenceRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi||selected.providerId===BET365_REFERENCE_PROVIDER) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,true); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); if(e?.runtimeDiagnostics) attempt.runtimeDiagnostics=e.runtimeDiagnostics; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   const lastDiagnostics=[...attempts].reverse().find(attempt=>attempt.runtimeDiagnostics)?.runtimeDiagnostics||null;
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[],runtimeDiagnostics:lastDiagnostics}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, activeDiscoveryFailure, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, rethrowRateLimit };
+module.exports={ BET365_REFERENCE_PROVIDER, HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, bet365ReferenceRuntimeFeed, theOddsApiRuntimeFeed, runtimeDiagnostics, activeDiscoveryFailure, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, rethrowRateLimit };
