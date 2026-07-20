@@ -41,13 +41,13 @@ test('unsafe configured host and live path are replaced by bounded official prem
   }
 });
 
-test('an explicit bounded odds date remains one official request',()=>{
-  const urls=apiFootballPrematchUrls(env({BETPRO_API_FOOTBALL_URL:'https://legacy.invalid/anything?date=2099-08-14&bookmaker=8'}),NOW);
+test('an explicit official date inside twenty-four hours remains one request',()=>{
+  const urls=apiFootballPrematchUrls(env({BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds?date=2099-08-13&bookmaker=8'}),NOW);
   assert.equal(urls.length,1);
   const parsed=new URL(urls[0]);
   assert.equal(parsed.origin,API_FOOTBALL_BASE_URL);
   assert.equal(parsed.pathname,'/odds');
-  assert.equal(parsed.searchParams.get('date'),'2099-08-14');
+  assert.equal(parsed.searchParams.get('date'),'2099-08-13');
   assert.equal(parsed.searchParams.get('bookmaker'),'8');
   assert.equal(parsed.searchParams.get('page'),'1');
 });
