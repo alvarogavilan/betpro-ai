@@ -58,6 +58,12 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
     return {events:[],discovery};
   }
   discovery.thirdBookmakerRequired=usable.length<3;
+  if(discovery.thirdBookmakerRequired&&!clean(env.BETPRO_API_FOOTBALL_KEY)){
+    discovery.selectionInsufficient=true;
+    discovery.additionalBookmakersRequired=Math.max(1,3-usable.length);
+    discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'API_FOOTBALL_KEY_REQUIRED_FOR_ADDITIONAL_BOOKMAKERS',available:selected,usable,additionalBookmakersRequired:discovery.additionalBookmakersRequired});
+    return {events:[],discovery};
+  }
   const accepted=[];
   for(const event of candidates.slice(0,MAX_SCAN_LIMIT)){
     discovery.candidatesExamined++;
