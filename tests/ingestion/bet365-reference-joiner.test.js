@@ -17,6 +17,17 @@ function opportunity(overrides = {}) {
     ...overrides
   };
 }
+function consensusOpportunity(selection,modelProbabilityPct){
+  return opportunity({
+    selection,
+    modelProbabilityPct,
+    confidence:82,
+    dataQuality:86,
+    risk:40,
+    consensusTrace:{model:'market-consensus-v1',dispersionPct:2.4},
+    metricsSource:{mode:'market_consensus_v1'}
+  });
+}
 function feed(overrides = {}) {
   return {
     source:'odds-api-io-bet365',
@@ -29,6 +40,21 @@ function feed(overrides = {}) {
     }],
     ...overrides
   };
+}
+
+function protectedFeed(){
+  const source=feed();
+  source.events[0].odds=[
+    {market:'match_winner',selection:'home',decimalOdd:4.1,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'match_winner',selection:'draw',decimalOdd:3.3,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'match_winner',selection:'away',decimalOdd:2.0,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'double_chance',selection:'home_or_draw',decimalOdd:1.75,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'double_chance',selection:'away_or_draw',decimalOdd:1.45,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'double_chance',selection:'home_or_away',decimalOdd:1.35,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'draw_no_bet',selection:'home',decimalOdd:2.6,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'},
+    {market:'draw_no_bet',selection:'away',decimalOdd:1.8,bookmaker:'Bet365',timestamp:'2026-07-14T06:22:48.771Z'}
+  ];
+  return source;
 }
 
 test('normalizes harmless club-name formatting differences', () => {
@@ -50,6 +76,36 @@ test('joins a fresh exact Bet365 market selection and remaps provider event id s
   assert.equal(result.opportunities[0].bet365Reference.bookmaker, 'Bet365');
   assert.equal(result.opportunities[0].availableOdds.some(item => item.bookmaker === 'Bet365'), true);
   assert.deepEqual(result.diagnostics.unmatchedDetails, []);
+});
+
+test('derives double chance and draw no bet only from a complete 1X2 consensus plus exact Bet365 quotes', () => {
+  const result=joinBet365Feed([
+    consensusOpportunity('home',25),
+    consensusOpportunity('draw',30),
+    consensusOpportunity('away',45)
+  ],protectedFeed(),NOW);
+  assert.equal(result.joined,3);
+  assert.equal(result.diagnostics.protectedResultMarketsDerived,5);
+  assert.deepEqual(new Set(result.diagnostics.protectedResultFamilies),new Set(['double_chance','draw_no_bet']));
+  const dnbAway=result.opportunities.find(item=>item.market==='draw_no_bet'&&item.selection==='away');
+  assert.ok(dnbAway);
+  assert.equal(dnbAway.bet365Reference.bookmaker,'Bet365');
+  assert.equal(dnbAway.modelProbabilityPct,64.29);
+  assert.equal(dnbAway.winProbabilityPct,45);
+  assert.equal(dnbAway.pushProbabilityPct,30);
+  assert.equal(dnbAway.lossProbabilityPct,25);
+  assert.equal(dnbAway.expectedValue,11);
+  assert.equal(dnbAway.expectedEdge,8.73);
+  assert.equal(dnbAway.consensusTrace.settlement,'DRAW_RETURNS_STAKE');
+  assert.equal(dnbAway.metricsSource.mode,'market_consensus_v1');
+});
+
+test('does not invent protected markets from an incomplete or untraceable 1X2 probability set', () => {
+  const incomplete=[consensusOpportunity('home',25),consensusOpportunity('draw',30)];
+  assert.equal(joinBet365Feed(incomplete,protectedFeed(),NOW).diagnostics.protectedResultMarketsDerived,0);
+  const untraceable=[consensusOpportunity('home',25),consensusOpportunity('draw',30),consensusOpportunity('away',45)];
+  delete untraceable[2].consensusTrace;
+  assert.equal(joinBet365Feed(untraceable,protectedFeed(),NOW).diagnostics.protectedResultMarketsDerived,0);
 });
 
 test('reports safe nearest-candidate diagnostics for unmatched selections', () => {
