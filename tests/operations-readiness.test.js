@@ -64,6 +64,7 @@ test('fallback to secondary provider is observed', async () => {
   assert.equal(report.ready, false);
   assert.equal(report.provider.fallbackUsed, true);
   assert.equal(report.provider.selected, 'api-football');
+  assert.ok(calls>=2);
   assert.ok(Array.isArray(report.blockers) && report.blockers.length > 0);
   assert.equal(report.bestPick ?? null, null);
 });
