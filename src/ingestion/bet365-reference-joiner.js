@@ -4,8 +4,18 @@ const { joinBet365Reference, isBet365 } = contract;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const CLUB_NOISE = /\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
 const GENERIC_TEAM_TOKENS = new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
+const RESULT_SELECTIONS = Object.freeze(['home','draw','away']);
+const PROTECTED_RESULT_DEFINITIONS = Object.freeze([
+  { market:'double_chance', selection:'home_or_draw', winSelections:['home','draw'], pushSelection:null, lossSelections:['away'] },
+  { market:'double_chance', selection:'away_or_draw', winSelections:['away','draw'], pushSelection:null, lossSelections:['home'] },
+  { market:'double_chance', selection:'home_or_away', winSelections:['home','away'], pushSelection:null, lossSelections:['draw'] },
+  { market:'draw_no_bet', selection:'home', winSelections:['home'], pushSelection:'draw', lossSelections:['away'] },
+  { market:'draw_no_bet', selection:'away', winSelections:['away'], pushSelection:'draw', lossSelections:['home'] }
+]);
 
 function text(value) { return String(value || '').trim(); }
+function finite(value) { const number = Number(value); return Number.isFinite(number) ? number : null; }
+function round2(value) { return Math.round(Number(value || 0) * 100) / 100; }
 function canonicalTeam(value) {
   return text(value)
     .normalize('NFD')
@@ -43,6 +53,129 @@ function referenceCandidates(feed = {}) {
     for (const quote of Array.isArray(event.odds) ? event.odds : []) rows.push({ event, quote });
   }
   return rows;
+}
+function normalizedResultProbabilities(opportunities = [], event = {}) {
+  const rows = opportunities.filter(item => sameFixture(item, event) && text(item.market) === 'match_winner');
+  const probabilities = new Map();
+  for (const selection of RESULT_SELECTIONS) {
+    const row = rows.find(item => text(item.selection) === selection && item.consensusTrace?.model === 'market-consensus-v1' && finite(item.modelProbabilityPct) !== null);
+    if (!row) return null;
+    probabilities.set(selection, Number(row.modelProbabilityPct) / 100);
+  }
+  const total = [...probabilities.values()].reduce((sum, value) => sum + value, 0);
+  if (!Number.isFinite(total) || total <= 0) return null;
+  for (const selection of RESULT_SELECTIONS) probabilities.set(selection, probabilities.get(selection) / total);
+  return { rows, probabilities };
+}
+function sourceQuality(rows = []) {
+  const confidence = rows.map(item => finite(item.confidence)).filter(value => value !== null);
+  const dataQuality = rows.map(item => finite(item.dataQuality)).filter(value => value !== null);
+  const dispersion = rows.map(item => finite(item.consensusTrace?.dispersionPct)).filter(value => value !== null);
+  return {
+    confidence: confidence.length ? Math.min(...confidence) : 0,
+    dataQuality: dataQuality.length ? Math.min(...dataQuality) : 0,
+    dispersionPct: dispersion.length ? Math.max(...dispersion) : 0
+  };
+}
+function derivedProtectedOpportunity(source, event, quote, definition, probabilities, quality, feed, nowMs) {
+  const winProbability = definition.winSelections.reduce((sum, selection) => sum + (probabilities.get(selection) || 0), 0);
+  const pushProbability = definition.pushSelection ? (probabilities.get(definition.pushSelection) || 0) : 0;
+  const lossProbability = definition.lossSelections.reduce((sum, selection) => sum + (probabilities.get(selection) || 0), 0);
+  const settledProbability = winProbability + lossProbability > 0 ? winProbability / (winProbability + lossProbability) : null;
+  const decimalOdd = finite(quote.decimalOdd);
+  if (settledProbability === null || decimalOdd === null || decimalOdd <= 1) return null;
+  const expectedValue = (winProbability * decimalOdd) + pushProbability - 1;
+  const expectedEdge = settledProbability - (1 / decimalOdd);
+  const evidenceRisk = Math.max(0, 100 - Math.min(quality.confidence, quality.dataQuality));
+  const risk = round2(Math.min(100, Math.max(lossProbability * 100, evidenceRisk + quality.dispersionPct)));
+  const positive = expectedValue > 0 && expectedEdge > 0;
+  const blockCodes = positive ? [] : [expectedValue <= 0 ? 'NON_POSITIVE_EXPECTED_VALUE' : null, expectedEdge <= 0 ? 'NON_POSITIVE_EDGE' : null].filter(Boolean);
+  const { availableOdds, bet365Reference, bet365JoinDiagnostics, ...template } = source;
+  const opportunity = {
+    ...template,
+    opportunityId:`PROTECTED-${source.eventId}-${definition.market}-${definition.selection}`.replace(/[^A-Za-z0-9_-]+/g, '-'),
+    market:definition.market,
+    selection:definition.selection,
+    odd:decimalOdd,
+    entryOdd:decimalOdd,
+    currentOdd:decimalOdd,
+    bookmaker:'Bet365',
+    provider:'Bet365',
+    quoteTimestamp:quote.timestamp || quote.quoteTimestamp,
+    radarState:positive ? 'ANALYZE' : 'BLOCKED',
+    ruleStatus:positive ? 'PASSED' : 'BLOCKED',
+    modelProbabilityPct:round2(settledProbability * 100),
+    winProbabilityPct:round2(winProbability * 100),
+    pushProbabilityPct:round2(pushProbability * 100),
+    lossProbabilityPct:round2(lossProbability * 100),
+    fairOdd:round2(1 / settledProbability),
+    expectedValue:round2(expectedValue * 100),
+    expectedEdge:round2(expectedEdge * 100),
+    confidence:round2(quality.confidence),
+    dataQuality:round2(quality.dataQuality),
+    risk,
+    reasonCodes:blockCodes,
+    blockedReasons:blockCodes,
+    metricsSource:{
+      odds:'Bet365',
+      modelProbabilityPct:'derived_from_complete_match_winner_consensus',
+      fairOdd:'settlement_adjusted_result_probability',
+      expectedValue:'settlement_aware_expected_value',
+      expectedEdge:'settlement_adjusted_market_edge',
+      confidence:'source_match_winner_consensus',
+      dataQuality:'source_match_winner_consensus',
+      risk:'loss_probability_and_consensus_quality',
+      mode:'market_consensus_v1'
+    },
+    consensusTrace:{
+      model:'protected-result-from-match-winner-consensus-v1',
+      sourceMarket:'match_winner',
+      sourceSelections:Object.fromEntries(RESULT_SELECTIONS.map(selection => [selection, round2((probabilities.get(selection) || 0) * 100)])),
+      targetMarket:definition.market,
+      targetSelection:definition.selection,
+      winProbabilityPct:round2(winProbability * 100),
+      pushProbabilityPct:round2(pushProbability * 100),
+      lossProbabilityPct:round2(lossProbability * 100),
+      settlement:definition.market === 'draw_no_bet' ? 'DRAW_RETURNS_STAKE' : 'BINARY_WIN_LOSS',
+      formulas:{
+        modelProbabilityPct:'win / (win + loss)',
+        expectedValue:'winProbability * decimalOdd + pushProbability - 1',
+        expectedEdge:'settledWinProbability - impliedProbability'
+      },
+      sourceConsensusQuality:quality
+    }
+  };
+  const candidate = {
+    eventId:source.eventId,
+    kickoff:source.kickoff || source.startTime || source.startsAt,
+    market:definition.market,
+    selection:definition.selection,
+    bookmaker:quote.bookmaker,
+    decimalOdd,
+    quoteTimestamp:quote.timestamp || quote.quoteTimestamp,
+    source:feed.source || 'odds-api-io-bet365'
+  };
+  const joined = joinBet365Reference(opportunity, candidate, nowMs);
+  return joined.joined ? joined.opportunity : null;
+}
+function deriveProtectedResultOpportunities(opportunities = [], feed = {}, nowMs = Date.now()) {
+  const derived = [];
+  const seen = new Set(opportunities.map(item => [text(item.eventId), text(item.market), text(item.selection)].join('|')));
+  for (const event of Array.isArray(feed.events) ? feed.events : []) {
+    const result = normalizedResultProbabilities(opportunities, event);
+    if (!result) continue;
+    const quality = sourceQuality(result.rows);
+    for (const definition of PROTECTED_RESULT_DEFINITIONS) {
+      const quote = (Array.isArray(event.odds) ? event.odds : []).find(item => isBet365(item.bookmaker) && text(item.market) === definition.market && text(item.selection) === definition.selection);
+      const key = [text(result.rows[0]?.eventId), definition.market, definition.selection].join('|');
+      if (!quote || seen.has(key)) continue;
+      const opportunity = derivedProtectedOpportunity(result.rows[0], event, quote, definition, result.probabilities, quality, feed, nowMs);
+      if (!opportunity) continue;
+      seen.add(key);
+      derived.push(opportunity);
+    }
+  }
+  return derived;
 }
 function candidateDiagnostic(opportunity = {}, candidate = {}) {
   const event = candidate.event || {};
@@ -145,12 +278,37 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     joined += 1;
     return result.opportunity;
   });
+  const derived = deriveProtectedResultOpportunities(enriched, feed, nowMs);
   return {
-    opportunities: enriched,
+    opportunities: [...enriched, ...derived],
     joined,
     unmatched: Math.max(0, opportunities.length - joined),
-    diagnostics: { candidates: candidates.length, teamMatches, fixtureMatches, marketSelectionMatches, unmatchedDetails }
+    diagnostics: {
+      candidates: candidates.length,
+      teamMatches,
+      fixtureMatches,
+      marketSelectionMatches,
+      protectedResultMarketsDerived: derived.length,
+      protectedResultFamilies: [...new Set(derived.map(item => item.market))],
+      unmatchedDetails
+    }
   };
 }
 
-module.exports = { MAX_KICKOFF_SKEW_MS, CLUB_NOISE, GENERIC_TEAM_TOKENS, canonicalTeam, teamTokens, compatibleTeam, sameTeams, sameFixture, candidateDiagnostic, nearestCandidates, joinBet365Feed };
+module.exports = {
+  MAX_KICKOFF_SKEW_MS,
+  CLUB_NOISE,
+  GENERIC_TEAM_TOKENS,
+  RESULT_SELECTIONS,
+  PROTECTED_RESULT_DEFINITIONS,
+  canonicalTeam,
+  teamTokens,
+  compatibleTeam,
+  sameTeams,
+  sameFixture,
+  normalizedResultProbabilities,
+  deriveProtectedResultOpportunities,
+  candidateDiagnostic,
+  nearestCandidates,
+  joinBet365Feed
+};
