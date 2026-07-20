@@ -14,7 +14,8 @@ import { handleApprovedPickDeliveryAdmin } from '../operations/approved-pick-del
 import { handleLiveAutoDeliveryAdmin } from '../operations/live-auto-delivery-admin.js';
 import { handleCombinationPickAdmin } from '../operations/combination-pick-admin.js';
 import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
-import { handlePrivateTelegramPickAdmin, handleTelegramPickReviewWebhook } from '../operations/private-telegram-pick-admin.js';
+import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-pick-admin.js';
+import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
@@ -45,7 +46,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   return {
     async fetch(request, env, ctx) {
       const url = new URL(request.url), p = url.pathname;
-      if (p === '/api/telegram/pick-review-webhook') return handleTelegramPickReviewWebhook(request, env);
+      if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
