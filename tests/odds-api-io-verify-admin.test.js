@@ -56,6 +56,8 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
     const body=await response.json();
     assert.equal(response.status,200);
     assert.equal(body.access.bet365Returned,true);
+    assert.equal(body.capabilityConfirmed,true);
+    assert.equal(body.deferred,false);
     assert.equal(body.access.footballPrematchEvents,8);
     assert.equal(body.access.eventsExamined,1);
     assert.equal(body.access.probeLimit,12);
@@ -112,29 +114,27 @@ test('stops after twelve distributed capability probes when Bet365 is absent',as
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('retries transient 429 responses and then verifies Bet365',async()=>{
+test('does not retry a transient 429 and defers capability to the governed pipeline',async()=>{
   const originalFetch=globalThis.fetch;
-  const now=Date.now();
   let calls=0;
-  globalThis.fetch=async url=>{
-    calls++;
-    if(calls===1) return new Response(JSON.stringify({ error:'rate limited' }),{status:429});
-    const parsed=new URL(url);
-    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,1)),{status:200});
-    return new Response(JSON.stringify(bookmakerPayload('Bet365',now)),{status:200});
-  };
+  globalThis.fetch=async()=>{ calls++; return new Response(JSON.stringify({ error:'rate limited' }),{status:429}); };
   try{
     const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0' },{});
     const body=await response.json();
     assert.equal(response.status,200);
-    assert.equal(body.access.bet365Returned,true);
-    assert.equal(body.access.rateLimitRetries,1);
-    assert.equal(calls,3);
+    assert.equal(body.ok,true);
+    assert.equal(body.pipelineGateOpen,true);
+    assert.equal(body.capabilityConfirmed,false);
+    assert.equal(body.deferred,true);
+    assert.equal(body.access.bet365Returned,false);
+    assert.equal(body.access.rateLimitRetries,0);
+    assert.equal(body.error,'ODDS_API_IO_RATE_LIMITED');
+    assert.equal(calls,1);
     assert.equal(body.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('persists a cooldown after repeated 429 responses and suppresses the next probe',async()=>{
+test('persists a cooldown after one 429 and suppresses the next diagnostic probe',async()=>{
   const originalFetch=globalThis.fetch;
   const kv=new MemoryKV();
   let calls=0;
@@ -143,15 +143,19 @@ test('persists a cooldown after repeated 429 responses and suppresses the next p
   try{
     const first=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
     const firstBody=await first.json();
-    assert.equal(first.status,429);
+    assert.equal(first.status,200);
     assert.equal(firstBody.error,'ODDS_API_IO_RATE_LIMITED');
+    assert.equal(firstBody.deferred,true);
+    assert.equal(firstBody.capabilityConfirmed,false);
     assert.equal(firstBody.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
     assert.ok(firstBody.cooldown.remainingMs>0);
     const callsAfterFirst=calls;
     const second=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
     const secondBody=await second.json();
-    assert.equal(second.status,429);
+    assert.equal(second.status,200);
     assert.equal(secondBody.error,'ODDS_API_IO_RATE_LIMIT_COOLDOWN');
+    assert.equal(secondBody.deferred,true);
+    assert.equal(secondBody.capabilityConfirmed,false);
     assert.equal(calls,callsAfterFirst);
     assert.equal(secondBody.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
