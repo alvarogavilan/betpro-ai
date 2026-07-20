@@ -30,11 +30,11 @@ test('verified live radar admin rejects invalid payload maps',async()=>{
   assert.equal(body.safety.humanReviewRequired,true);
 });
 
-test('verified live watcher focuses statistics recovery on one Bet365 match per cycle',async()=>{
+test('verified live watcher permits one fallback when the first Bet365 match has empty statistics',async()=>{
   const { verifiedLiveScanOptions }=await loadModule();
   const options=verifiedLiveScanOptions({ limit:20,nowMs:123 });
   assert.equal(options.limit,20);
   assert.equal(options.nowMs,123);
-  assert.equal(options.statisticsRecoveryLimit,1);
+  assert.equal(options.statisticsRecoveryLimit,2);
   assert.equal(options.matchedStatisticsRetryDelayMs,95000);
 });

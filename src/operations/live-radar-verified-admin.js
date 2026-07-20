@@ -2,8 +2,8 @@ import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
-const LIVE_BET365_STATS_RECOVERY_LIMIT = 1;
-const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-20-live-fresh-watch-trigger-v3';
+const LIVE_BET365_STATS_RECOVERY_LIMIT = 2;
+const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-20-live-stats-second-target-v4';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
