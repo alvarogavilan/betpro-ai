@@ -47,7 +47,6 @@ jobs:
           jq . x-readiness.json
 
       - name: Schedule governed growth content
-        if: ${{ fromJSON(hashFiles('x-readiness.json') != '') }}
         env:
           BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
           ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
