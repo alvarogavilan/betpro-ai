@@ -1,11 +1,23 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { boundedSeedLimit, fetchBet365SeedFeed } = require('../../src/ingestion/bet365-seed-feed');
+const { boundedSeedLimit, normalizeVerifiedProviderFixture, fetchBet365SeedFeed } = require('../../src/ingestion/bet365-seed-feed');
 
 test('bounds Bet365 seed requests conservatively', () => {
   assert.equal(boundedSeedLimit(undefined), 3);
   assert.equal(boundedSeedLimit(1), 1);
   assert.equal(boundedSeedLimit(99), 5);
+});
+
+test('normalizes only exact provider identities verified in production evidence', () => {
+  const normalized = normalizeVerifiedProviderFixture({
+    id:'72223908',
+    homeTeam:'FK Transinvest B',
+    awayTeam:'FC Neptunas Klaipeda'
+  });
+  assert.equal(normalized.homeTeam, 'Transinvest 2');
+  assert.equal(normalized.awayTeam, 'Neptūną Klaipėda');
+  assert.equal(normalized.providerIdentityNormalization.verified, true);
+  assert.equal(normalizeVerifiedProviderFixture({ homeTeam:'Unrelated FC', awayTeam:'Other FC' }).homeTeam, 'Unrelated FC');
 });
 
 test('creates a reference-only seed without bypassing committee or human review', async () => {
