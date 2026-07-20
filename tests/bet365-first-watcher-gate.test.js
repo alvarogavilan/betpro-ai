@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 const workflowPath = new URL('../.github/workflows/production-first-pick-hourly-watch.yml', import.meta.url);
+const liveWorkflowPath = new URL('../.github/workflows/production-verified-live-pick-watch.yml', import.meta.url);
 const workflow = fs.readFileSync(workflowPath, 'utf8');
+const liveWorkflow = fs.readFileSync(liveWorkflowPath, 'utf8');
 
 test('production watcher enforces Bet365 before readiness', () => {
   const gateIndex = workflow.indexOf('Require Bet365 provider capability before pipeline');
@@ -40,4 +42,12 @@ test('live-only changes do not launch the prematch provider gate in parallel', (
   }
   assert.match(workflow, /'src\/decision\/\*\*'/);
   assert.match(workflow, /'scripts\/first-pick-watch-\*\.mjs'/);
+});
+
+test('LIVE and prematch provider watchers share one non-cancelling queue', () => {
+  for (const source of [workflow,liveWorkflow]) {
+    assert.match(source,/group: betpro-production-provider-watch/);
+    assert.match(source,/cancel-in-progress: false/);
+  }
+  assert.equal(liveWorkflow.includes('cancel-in-progress: true'),false);
 });
