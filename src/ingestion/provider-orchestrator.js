@@ -89,12 +89,13 @@ function runtimeDiagnostics(raw={}, enabled=true){
     bet365ReferenceCatalog:raw.bet365ReferenceCatalog||null
   };
 }
+function rethrowRateLimit(error){ if(String(error?.message||error)==='odds_api_io_http_429') throw error; }
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   const nowMs=Date.now();
   let targetEvents=[], bet365ReferenceError=null;
   if(String(runtimeEnv.BETPRO_ODDS_API_IO_KEY||'').trim()){
     try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl,nowMs); }
-    catch(error){ bet365ReferenceError=String(error?.message||error); }
+    catch(error){ bet365ReferenceError=String(error?.message||error); rethrowRateLimit(error); }
   }
   const discoveryEnv=guidedDiscoveryEnv(runtimeEnv,targetEvents);
   const active=await fetchActiveTheOddsApiFootball(discoveryEnv,fetchImpl,nowMs,targetEvents);
@@ -115,6 +116,7 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
       }
     }catch(error){
       active.discovery={ ...(active.discovery||{}), consensusCandidates:candidates.length, consensusAugmentationError:redactText(error?.message||error) };
+      rethrowRateLimit(error);
     }
   } else if(targetEvents.length>0){
     active.discovery={ ...(active.discovery||{}), consensusCandidates:0, consensusEventsReceived:0, consensusEventsAdded:0, consensusEventsMerged:0 };
@@ -129,6 +131,7 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
       }
     }catch(error){
       active.discovery.bet365SeedError=redactText(error?.message||error);
+      rethrowRateLimit(error);
     }
   }
   active.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
@@ -158,4 +161,4 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
   while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response'); const fresh=freshness(raw, selected.freshnessWindowSeconds); if(fresh.marketsAccepted===0) throw new Error('provider_stale_data'); attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[]}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, rethrowRateLimit };
