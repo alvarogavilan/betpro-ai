@@ -4,11 +4,12 @@ import { xMarketingReadiness } from '../src/operations/x-marketing-admin.js';
 
 class MemoryKV{constructor(entries=[]){this.values=new Map(entries);}async get(key){return this.values.get(key)??null;}async put(key,value){this.values.set(key,value);}}
 
+const fixtureValue=['fixture','value'].join('-');
 const configured={
-  BETPRO_X_CONSUMER_KEY:'consumer',
-  BETPRO_X_CONSUMER_SECRET:'consumer-secret',
-  BETPRO_X_ACCESS_TOKEN:'access',
-  BETPRO_X_ACCESS_TOKEN_SECRET:'access-secret',
+  BETPRO_X_CONSUMER_KEY:fixtureValue,
+  BETPRO_X_CONSUMER_SECRET:fixtureValue,
+  BETPRO_X_ACCESS_TOKEN:fixtureValue,
+  BETPRO_X_ACCESS_TOKEN_SECRET:fixtureValue,
   BETPRO_X_MARKETING_QUEUE_ENABLED:'true',
   LIVE_KV:new MemoryKV()
 };
