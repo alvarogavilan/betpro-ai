@@ -12,7 +12,7 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
   const now=Date.now();
   const kickoff=new Date(now+60*60*1000).toISOString();
   const fresh=new Date(now-60*1000).toISOString();
-  const env={ BETPRO_THE_ODDS_API_KEY:'the-odds-key',BETPRO_ODDS_API_IO_KEY:'odds-api-io-key' };
+  const env={ BETPRO_THE_ODDS_API_KEY:'test',BETPRO_ODDS_API_IO_KEY:'test' };
   let oddsApiIoOddsCalls=0;
   const requestedBookmakers=[];
   const fetchImpl=async url=>{
