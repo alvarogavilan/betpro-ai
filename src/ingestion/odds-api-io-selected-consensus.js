@@ -40,7 +40,7 @@ function selectedConsensusNames(requested=[],selected=[]){
 function bookmakerSet(odds=[]){return new Set(odds.filter(row=>clean(row?.market)==='match_winner').map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean));}
 async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,nowMs=Date.now(),events=[],requestedBookmakers=[]){
   const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),candidates=Array.isArray(events)?events:[],requested=uniqueNames(requestedBookmakers);
-  const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[]};
+  const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,additionalBookmakersRequired:0,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[]};
   if(!apiKey){discovery.capabilityBlocked=true;discovery.failures.push({reason:'provider_missing_env_BETPRO_ODDS_API_IO_KEY'});return{events:[],discovery};}
   const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);
   discovery.selectedEndpointStatus=selectedResponse.status;
@@ -52,9 +52,9 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   }
   const selected=extractSelectedBookmakers(selectedResponse.body),usable=selectedConsensusNames(requested,selected);
   discovery.selectedBookmakers=selected;discovery.usableBookmakers=usable;
-  if(!usable.some(name=>name.toLowerCase()==='bet365')||usable.length<2){
+  if(!usable.some(name=>name.toLowerCase()==='bet365')){
     discovery.selectionInsufficient=true;
-    discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKERS_INSUFFICIENT',available:selected,usable,minimumSelectedRequired:2});
+    discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'BET365_NOT_SELECTED',available:selected,usable,minimumSelectedRequired:1});
     return {events:[],discovery};
   }
   discovery.thirdBookmakerRequired=usable.length<3;
@@ -72,9 +72,11 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
     const providerOdds=adapter.mergeConsensusOdds(adapter.normalizeAllMoneylines(event,oddsResponse.body,nowMs),adapter.normalizeBet365Markets(event,oddsResponse.body,nowMs));
     let candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)},books=bookmakerSet(candidate.odds);
     if(books.has('bet365')&&books.size>=3){accepted.push(candidate);discovery.eventsAccepted=1;break;}
-    if(books.has('bet365')&&books.size>=2&&discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
+    if(books.has('bet365')&&books.size<3&&discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
+      const requiredBookmakers=Math.max(1,3-books.size);
+      discovery.additionalBookmakersRequired=Math.max(discovery.additionalBookmakersRequired,requiredBookmakers);
       discovery.apiFootballThirdSourceAttempts++;
-      const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,[...books]);
+      const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,[...books],{requiredBookmakers});
       discovery.apiFootballThirdBookmaker=third.diagnostics;
       discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...third.diagnostics});
       if(third.event){
@@ -84,13 +86,13 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
       }
       if(third.diagnostics?.rateLimited){discovery.rateLimited=true;break;}
     }
-    discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,reason:books.has('bet365')?'THIRD_BOOKMAKER_UNAVAILABLE':'BET365_MISSING',bookmakersAvailable:[...books]});
+    discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,reason:books.has('bet365')?'ADDITIONAL_BOOKMAKERS_UNAVAILABLE':'BET365_MISSING',bookmakersAvailable:[...books],minimumBookmakersRequired:3});
   }
   if(!accepted.length&&discovery.thirdBookmakerRequired)discovery.selectionInsufficient=true;
   return {events:accepted,discovery};
 }
 function failedRecovery(error,candidateCount=0){
-  return {attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};
+  return {attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,additionalBookmakersRequired:0,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};
 }
 function installSelectedConsensusRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
