@@ -19,7 +19,7 @@ test('normalizes fresh Bet365 moneyline and rejects stale quotes', () => {
   const event = { id:1 };
   const fresh = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:55:00.000Z', odds:[{ home:'2.10', draw:'3.40', away:'3.20' }] }] } }, NOW);
   assert.equal(fresh.length, 3);
-  assert.deepEqual(fresh[0], { market:'match_winner', selection:'home', line:null, decimalOdd:2.1, bookmaker:'Bet365', timestamp:'2026-07-14T09:55:00.000Z' });
+  assert.deepEqual(fresh[0], { market:'match_winner', selection:'home', decimalOdd:2.1, bookmaker:'Bet365', timestamp:'2026-07-14T09:55:00.000Z' });
   const stale = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:40:00.000Z', odds:[{ home:'2.10' }] }] } }, NOW);
   assert.deepEqual(stale, []);
 });
