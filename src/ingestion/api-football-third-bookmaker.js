@@ -3,6 +3,7 @@ const { fromApiFootball } = require('./provider-adapters');
 const DEFAULT_API_BASE='https://v3.football.api-sports.io';
 const MAX_KICKOFF_DELTA_MS=20*60*1000;
 const MAX_THIRD_QUOTE_AGE_MS=15*60*1000;
+const MAX_CONSENSUS_BOOKMAKERS_PER_JOIN=2;
 const REQUIRED_SELECTIONS=Object.freeze(['home','draw','away']);
 function clean(value){return String(value??'').trim();}
 function dateMs(value){const parsed=Date.parse(value||'');return Number.isFinite(parsed)?parsed:null;}
@@ -78,9 +79,10 @@ function mergeFixtureIntoOddsRow(oddsRow={},fixtureRow={}){
 function compactFixture(row={}){
   return{fixture:{id:row?.fixture?.id??null,date:row?.fixture?.date??null,status:row?.fixture?.status??null,venue:row?.fixture?.venue??null,referee:row?.fixture?.referee??null},league:row?.league??null,teams:row?.teams??null};
 }
+function boundedBookmakerCount(value){const parsed=Math.floor(Number(value));return Number.isFinite(parsed)?Math.max(1,Math.min(MAX_CONSENSUS_BOOKMAKERS_PER_JOIN,parsed)):1;}
 
-async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.now(),event={},excludedBookmakers=[]){
-  const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),diagnostics={attempted:false,apiBase:base,fixtureDate:null,fixturesReceived:0,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,quoteTimestamp:null,maxQuoteAgeMs:null,maxAllowedQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,completeBookmakers:[],rateLimited:false,failures:[]};
+async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.now(),event={},excludedBookmakers=[],options={}){
+  const requestedBookmakers=boundedBookmakerCount(options.maxBookmakers),apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),diagnostics={attempted:false,apiBase:base,fixtureDate:null,fixturesReceived:0,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,bookmakers:[],bookmakersRequested:requestedBookmakers,bookmakersAdded:0,quoteTimestamp:null,maxQuoteAgeMs:null,maxAllowedQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,completeBookmakers:[],rateLimited:false,failures:[]};
   if(!apiKey){diagnostics.failures.push({stage:'CONFIGURATION',reason:'API_FOOTBALL_KEY_REQUIRED'});return{event:null,odds:[],diagnostics};}
   const kickoff=eventKickoff(event);
   if(!Number.isFinite(kickoff)){diagnostics.failures.push({stage:'FIXTURE_MATCH',reason:'VALID_KICKOFF_REQUIRED'});return{event:null,odds:[],diagnostics};}
@@ -107,11 +109,13 @@ async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.
     diagnostics.failures.push({stage:'ODDS',reason:stale?'API_FOOTBALL_THIRD_BOOKMAKER_QUOTES_STALE':'API_FOOTBALL_COMPLETE_THIRD_BOOKMAKER_NOT_FOUND'});
     return{event:null,odds:[],diagnostics};
   }
-  const selected=groups[0],odds=REQUIRED_SELECTIONS.map(selection=>selected.rows.get(selection));
-  diagnostics.bookmaker=selected.name;
-  diagnostics.quoteTimestamp=selected.oldestAt?new Date(selected.oldestAt).toISOString():null;
-  diagnostics.maxQuoteAgeMs=selected.maxObservedQuoteAgeMs;
+  const selected=groups.slice(0,requestedBookmakers),odds=selected.flatMap(group=>REQUIRED_SELECTIONS.map(selection=>group.rows.get(selection))),oldestAt=Math.min(...selected.map(group=>group.oldestAt).filter(value=>value>0)),maxQuoteAgeMs=Math.max(...selected.map(group=>Number(group.maxObservedQuoteAgeMs)||0));
+  diagnostics.bookmaker=selected[0]?.name||null;
+  diagnostics.bookmakers=selected.map(group=>group.name);
+  diagnostics.bookmakersAdded=selected.length;
+  diagnostics.quoteTimestamp=Number.isFinite(oldestAt)?new Date(oldestAt).toISOString():null;
+  diagnostics.maxQuoteAgeMs=maxQuoteAgeMs;
   return{event:{...event,apiFootballFixture:compactFixture(matched),odds:[...(Array.isArray(event.odds)?event.odds:[]),...odds]},odds,diagnostics};
 }
 
-module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,MAX_THIRD_QUOTE_AGE_MS,REQUIRED_SELECTIONS,canonicalTeam,teamCompatible,exactFixtureMatch,completeBookmakerGroups,completeBookmakerDiagnostics,compactFixture,fetchApiFootballThirdBookmaker};
+module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,MAX_THIRD_QUOTE_AGE_MS,MAX_CONSENSUS_BOOKMAKERS_PER_JOIN,REQUIRED_SELECTIONS,canonicalTeam,teamCompatible,exactFixtureMatch,completeBookmakerGroups,completeBookmakerDiagnostics,compactFixture,boundedBookmakerCount,fetchApiFootballThirdBookmaker};
