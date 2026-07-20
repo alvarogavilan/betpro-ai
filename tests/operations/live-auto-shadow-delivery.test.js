@@ -19,43 +19,39 @@ function liveProposal(){
   };
 }
 
-test('persists a verified LIVE pick and requests private human review only',async()=>{
+test('persists and immediately delivers a verified LIVE pick to all Telegram channels',async()=>{
   const LIVE_KV=new MemoryKV(),calls=[];
   const originalFetch=globalThis.fetch;
   globalThis.fetch=async(url,options={})=>{
     calls.push({url:String(url),body:JSON.parse(options.body)});
-    return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:calls.length,chat:{id:'private'}}})};
+    return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:calls.length}})};
   };
   try{
     const result=await persistShadowPickRecord({
       LIVE_KV,
-      BETPRO_ADMIN_TOKEN:'secret',
       TELEGRAM_BOT_TOKEN:'token',
       BETPRO_ALERT_CHAT_ID:'private',
       BETPRO_TELEGRAM_FREE_CHAT_ID:'free',
       BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'
-    },{proposal:liveProposal(),recordId:'live-review-record',now:'2026-07-20T06:30:01Z'});
+    },{proposal:liveProposal(),recordId:'live-auto-record',now:'2026-07-20T06:30:01Z'});
     assert.equal(result.persisted,true);
-    assert.equal(result.telegramReview.ok,true);
-    assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
-    assert.equal(result.record.humanReviewRequired,true);
-    assert.equal(result.record.humanReviewApproved,false);
-    assert.equal(result.record.telegram.sent,false);
-    assert.equal(result.record.telegram.reviewRequested,true);
-    assert.equal(result.record.externalEffectsExecuted,false);
-    assert.deepEqual(calls.map(call=>new URL(call.url).pathname),['/bottoken/setWebhook','/bottoken/sendMessage']);
-    assert.deepEqual(calls.filter(call=>call.url.endsWith('/sendMessage')).map(call=>call.body.chat_id),['private']);
-    assert.equal(result.record.auditTrail.some(item=>item.event==='TELEGRAM_REVIEW_REQUESTED'),true);
+    assert.equal(result.telegramLiveDelivery.ok,true);
+    assert.equal(result.record.state,'LIVE_AUTO_TELEGRAM_SENT');
+    assert.equal(result.record.humanReviewRequired,false);
+    assert.equal(result.record.telegram.sent,true);
+    assert.equal(result.record.externalEffectsExecuted,true);
+    assert.deepEqual(calls.map(call=>call.body.chat_id),['private','free','premium']);
+    assert.equal(result.record.auditTrail.some(item=>item.event==='LIVE_AUTO_TELEGRAM_SENT'),true);
   }finally{globalThis.fetch=originalFetch;}
 });
 
-test('keeps the LIVE record pending when private review delivery is not configured',async()=>{
+test('keeps the LIVE record pending when any required Telegram channel is missing',async()=>{
   const LIVE_KV=new MemoryKV();
-  const result=await persistShadowPickRecord({LIVE_KV},{proposal:liveProposal(),recordId:'live-blocked-record',now:'2026-07-20T06:31:01Z'});
+  const result=await persistShadowPickRecord({LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private',BETPRO_TELEGRAM_FREE_CHAT_ID:'free'},{proposal:liveProposal(),recordId:'live-blocked-record',now:'2026-07-20T06:31:01Z'});
   assert.equal(result.persisted,true);
-  assert.equal(result.telegramReview.ok,false);
-  assert.equal(result.telegramReview.error,'TELEGRAM_REVIEW_NOT_CONFIGURED');
+  assert.equal(result.telegramLiveDelivery.ok,false);
   assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
   assert.equal(result.record.humanReviewRequired,true);
   assert.equal(result.record.externalEffectsExecuted,false);
+  assert.equal(result.telegramLiveDelivery.blockers.includes('PREMIUM_TELEGRAM_CHAT_REQUIRED'),true);
 });
