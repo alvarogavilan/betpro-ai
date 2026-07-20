@@ -8,18 +8,23 @@ test('does not alter provider budgets without an explicit recovery probe',()=>{
   const result=providerRecoveryEnvironment(env,{});
   assert.equal(result,env);
   assert.equal(result.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,undefined);
+  assert.equal(result.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,undefined);
   assert.equal(recoveryProbeUnits({}),0);
 });
 
-test('adds exactly one temporary The Odds API attempt by default',()=>{
+test('adds exactly one temporary attempt to both market providers by default',()=>{
   const env={BETPRO_PROVIDER_DAILY_BUDGET:'50'};
   const result=providerRecoveryEnvironment(env,{recoveryProbe:true});
   assert.notEqual(result,env);
   assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,undefined);
+  assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,undefined);
   assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_ACTIVE,'true');
   assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_BASE_BUDGET,'50');
+  assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_THE_ODDS_API_BASE_BUDGET,'50');
+  assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_API_FOOTBALL_BASE_BUDGET,'50');
   assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_UNITS,'1');
   assert.equal(result.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,'51');
+  assert.equal(result.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,'51');
 });
 
 test('allows a second and final repair unit while clamping larger requests',()=>{
@@ -30,19 +35,24 @@ test('allows a second and final repair unit while clamping larger requests',()=>
   assert.equal(recoveryProbeUnits({recoveryProbe:true,recoveryProbeUnits:99}),2);
   assert.equal(two.BETPRO_PROVIDER_RECOVERY_PROBE_UNITS,'2');
   assert.equal(two.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,'52');
+  assert.equal(two.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,'52');
   assert.equal(excessive.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,'52');
+  assert.equal(excessive.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,'52');
 });
 
-test('respects a configured provider-specific budget',()=>{
+test('respects provider-specific budgets independently',()=>{
   const result=providerRecoveryEnvironment({
     BETPRO_PROVIDER_DAILY_BUDGET:'50',
-    BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:'80'
+    BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:'80',
+    BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET:'70'
   },{recoveryProbe:'true',recoveryProbeUnits:2});
-  assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_BASE_BUDGET,'80');
+  assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_THE_ODDS_API_BASE_BUDGET,'80');
+  assert.equal(result.BETPRO_PROVIDER_RECOVERY_PROBE_API_FOOTBALL_BASE_BUDGET,'70');
   assert.equal(result.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,'82');
+  assert.equal(result.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,'72');
 });
 
-test('production watcher requests selection recovery and keeps publication disabled',()=>{
+test('production watcher requests bounded recovery and keeps publication disabled',()=>{
   const workflow=fs.readFileSync('.github/workflows/production-first-pick-hourly-watch.yml','utf8');
   assert.match(workflow,/odds-api-io\/select-peer/);
   assert.match(workflow,/"bookmaker":"Unibet"/);
