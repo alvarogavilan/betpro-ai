@@ -3,6 +3,7 @@ const test = require('node:test');
 const adapter = require('../../src/ingestion/odds-api-io-bet365-adapter');
 const { orchestrateProviderFetch } = require('../../src/ingestion/provider-orchestrator');
 const {
+  MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,
   extractSelectedBookmakers,
   selectedConsensusNames,
   fetchSelectedBookmakerConsensus,
@@ -20,8 +21,8 @@ function response(payload,status=200){
 function moneyline(updatedAt,home,draw,away){
   return [{name:'ML',updatedAt,odds:[{home,draw,away}]}];
 }
-function event(now){
-  return {id:'event-1',startsAt:new Date(now+60*60*1000).toISOString(),homeTeam:'Home',awayTeam:'Away'};
+function event(now,id='event-1',homeTeam='Home',awayTeam='Away',offsetMinutes=60){
+  return {id,startsAt:new Date(now+offsetMinutes*60*1000).toISOString(),homeTeam,awayTeam};
 }
 function selectedPayload(){ return {selectedBookmakers:['Bet365','Unibet','Betway']}; }
 function consensusPayload(fresh){
@@ -37,12 +38,16 @@ function twoBookPayload(fresh){
     'Winamax FR':moneyline(fresh,2.08,3.22,3.45)
   }};
 }
-function apiFootballFixture(kickoff){
-  return {fixture:{id:777,date:kickoff},league:{name:'Test League'},teams:{home:{name:'Home'},away:{name:'Away'}}};
+function apiFootballFixture(kickoff,id=777,homeTeam='Home',awayTeam='Away'){
+  return {
+    fixture:{id,date:kickoff,status:{short:'NS'},venue:{name:'Test Ground'},referee:'Test Referee'},
+    league:{id:1,name:'Test League',season:2026},
+    teams:{home:{id:id*10,name:homeTeam},away:{id:id*10+1,name:awayTeam}}
+  };
 }
-function apiFootballOdds(fresh){
-  return {league:{name:'Test League'},fixture:{id:777},update:fresh,bookmakers:[{
-    id:42,name:'Pinnacle',bets:[{id:1,name:'Match Winner',values:[
+function apiFootballOdds(fresh,fixtureId=777,bookmaker='Pinnacle'){
+  return {league:{name:'Test League'},fixture:{id:fixtureId},update:fresh,bookmakers:[{
+    id:42,name:bookmaker,bets:[{id:1,name:'Match Winner',values:[
       {value:'Home',odd:'2.12'},
       {value:'Draw',odd:'3.18'},
       {value:'Away',odd:'3.48'}
@@ -134,7 +139,7 @@ test('wrapper recovers a hardcoded bundle 403 with the selected account set',asy
   assert.equal(calls.every(call=>call.method==='GET'),true);
 });
 
-test('completes Bet365 and Winamax with one real API-Football bookmaker',async()=>{
+test('completes Bet365 and Winamax with one fresh real API-Football bookmaker',async()=>{
   installSelectedConsensusRecovery(adapter);
   const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString(),calls=[];
   const fetchImpl=async(url,options={})=>{
@@ -166,8 +171,63 @@ test('completes Bet365 and Winamax with one real API-Football bookmaker',async()
   assert.equal(result.discovery.selectedBookmakerConsensus.eventsAccepted,1);
   assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdSourceAttempts,1);
   assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmaker.bookmaker,'Pinnacle');
+  assert.equal(result.events[0].apiFootballFixture.fixture.id,777);
   assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
   assert.equal(result.events[0].odds.length,9);
+  assert.equal(calls.some(call=>call.method==='PUT'),false);
+});
+
+test('skips a stale third bookmaker and accepts the second candidate only when its full 1X2 is fresh',async()=>{
+  installSelectedConsensusRecovery(adapter);
+  const now=Date.parse('2026-07-20T19:00:00.000Z');
+  const oddsApiFresh='2026-07-20T18:59:00.000Z';
+  const stale='2026-07-20T18:30:00.000Z';
+  const fresh='2026-07-20T18:58:00.000Z';
+  const first=event(now,'event-stale','Alpha United','Beta Town',60);
+  const second=event(now,'event-fresh','Gamma Athletic','Delta City',90);
+  const firstFixture=apiFootballFixture(first.startsAt,701,first.homeTeam,first.awayTeam);
+  const secondFixture=apiFootballFixture(second.startsAt,702,second.homeTeam,second.awayTeam);
+  const calls=[];
+  let fixtureProbe=0;
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers'),eventId=parsed.searchParams.get('eventId');
+    calls.push({host:parsed.hostname,path:parsed.pathname,bookmakers,eventId,fixture:parsed.searchParams.get('fixture'),method:options.method||'GET'});
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(oddsApiFresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures'){
+      fixtureProbe++;
+      return response({response:[fixtureProbe===1?firstFixture:secondFixture]});
+    }
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='701')return response({response:[apiFootballOdds(stale,701,'10Bet')]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='702')return response({response:[apiFootballOdds(fresh,702,'Pinnacle')]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await adapter.fetchOddsApiIoConsensusFeed(
+    {
+      BETPRO_ODDS_API_IO_KEY:'test',
+      BETPRO_API_FOOTBALL_KEY:'test',
+      BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds',
+      BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'
+    },
+    fetchImpl,
+    now,
+    [first,second]
+  );
+
+  const recovery=result.discovery.selectedBookmakerConsensus;
+  assert.equal(MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,2);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].id,'event-fresh');
+  assert.equal(result.events[0].apiFootballFixture.fixture.id,702);
+  assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
+  assert.equal(recovery.eventsAccepted,1);
+  assert.equal(recovery.apiFootballThirdSourceAttempts,2);
+  assert.equal(recovery.apiFootballThirdBookmakers.length,2);
+  assert.equal(recovery.apiFootballThirdBookmakers[0].failures[0].reason,'API_FOOTBALL_THIRD_BOOKMAKER_QUOTES_STALE');
+  assert.equal(recovery.apiFootballThirdBookmakers[1].bookmaker,'Pinnacle');
+  assert.equal(calls.filter(call=>call.host==='v3.football.api-sports.io').length,4);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
 });
 
