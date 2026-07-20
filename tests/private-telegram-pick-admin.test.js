@@ -5,6 +5,8 @@ import { handlePrivateTelegramPickAdmin } from '../src/operations/private-telegr
 const ADMIN_VALUE='TEST_ONLY_ADMIN_VALUE';
 const BOT_VALUE='TEST_ONLY_BOT_VALUE';
 const CHAT_VALUE='TEST_ONLY_CHAT_VALUE';
+const FREE_VALUE='TEST_ONLY_FREE_VALUE';
+const PREMIUM_VALUE='TEST_ONLY_PREMIUM_VALUE';
 function kvWith(record){
   const key=`betpro:shadow:picks:${record.recordId}`;
   const store=new Map([[key,JSON.stringify(record)],['betpro:shadow:picks:latest',JSON.stringify({key,recordId:record.recordId,createdAt:record.createdAt})]]);
@@ -16,34 +18,36 @@ const baseRecord={
   publication:{homeTeam:'Londrina',awayTeam:'Botafogo',competition:'Brazil Serie B',country:'Brasil',division:'Segunda división',round:'Jornada 17',date:'18/07/2026',kickoff:'21:00',stadium:'Estadio do Café',status:'Prepartido',bet365UpdatedAt:'2026-07-17T23:43:00.000Z',market:'match_winner',selection:'home',odds:3,bookmaker:'Bet365',bestAvailableOdds:3.25,bestAvailableBookmaker:'Matchbook',confidence:78,riskLevel:'MEDIO',expectedValue:0.12,edge:0.08,sportsThesis:'Londrina presenta mejor contexto competitivo, una estructura defensiva más estable y una cuota que compensa el riesgo asumido frente a un rival irregular.',verdict:'APPROVED',bet365Verified:true,committeeApproved:true,committee:{approved:true,summary:'Aprobación unánime sin veto.',votes:['estadístico: sí','mercado: sí'],vetoes:[]},evidence:{historical:{recentForm:'superior',recentSample:{homeMatches:5,awayMatches:5}},sporting:{homeAdvantage:true},market:{bookmakers:17,impliedProbability:0.333,modelProbability:0.413,edge:0.08}},discardedMarkets:[{market:'totals',reason:'El valor esperado fue inferior al mercado seleccionado.'},{market:'btts',reason:'La evidencia ofensiva no alcanzó el mínimo exigido.'}],strengths:['valor','localía'],risks:['La cuota refleja una probabilidad de acierto moderada y una elevada varianza.'],newsItems:[{verified:true,summary:'No se registran bajas confirmadas de última hora que alteren el once previsto.'}],dataSources:['API-Football','Odds-API.io']},telegram:{sent:false}
 };
 function request(path,body,method='POST'){ return new Request(`https://example.test${path}`,{method,headers:{'x-admin-token':ADMIN_VALUE,'content-type':'application/json'},body:method==='GET'?undefined:JSON.stringify(body)}); }
+function fullEnv(LIVE_KV){return {BETPRO_ADMIN_TOKEN:ADMIN_VALUE,BETPRO_ALERT_BOT_TOKEN:BOT_VALUE,BETPRO_ALERT_CHAT_ID:CHAT_VALUE,BETPRO_TELEGRAM_FREE_CHAT_ID:FREE_VALUE,BETPRO_TELEGRAM_PREMIUM_CHAT_ID:PREMIUM_VALUE,LIVE_KV};}
 
 test('requires explicit human approval',async()=>{
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:false}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV:kvWith(baseRecord)});
   assert.equal(response.status,409); assert.ok((await response.json()).blockers.includes('EXPLICIT_HUMAN_APPROVAL_REQUIRED'));
 });
 
-test('previews a differentiated professional report using existing alert credentials',async()=>{
-  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,BETPRO_ALERT_BOT_TOKEN:BOT_VALUE,BETPRO_ALERT_CHAT_ID:CHAT_VALUE,LIVE_KV:kvWith(baseRecord)});
+test('previews a differentiated professional report and requires all Telegram destinations',async()=>{
+  const LIVE_KV=kvWith(baseRecord),response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(LIVE_KV));
   assert.equal(response.status,200); const payload=await response.json();
   for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','EVIDENCIA DEPORTIVA Y ESTADÍSTICA','EVIDENCIA HISTÓRICA','EVIDENCIA DE MERCADO','CONTEXTO VERIFICADO','RIESGO SIN MAQUILLAJE','ALTERNATIVAS Y DESCARTES','COMITÉ','CONCLUSIÓN BETPRO AI'])assert.match(payload.telegramHtml,new RegExp(section));
   assert.match(payload.telegramHtml,/17 operadores/); assert.match(payload.telegramHtml,/Total de goles/); assert.match(payload.telegramHtml,/Ambos equipos marcan/); assert.match(payload.telegramHtml,/Cuota verificada en Bet365/);
   assert.doesNotMatch(payload.telegramHtml,/API-Football|Odds-API|Historical sample available|Selection-specific|\bsupported\b|\bavailable\b/); assert.doesNotMatch(payload.telegramHtml,/\{"department"/); assert.equal(payload.telegramReadiness.ready,true);
-  assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
+  assert.equal(payload.telegramReadiness.freeChatId,true);assert.equal(payload.telegramReadiness.premiumChatId,true);assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
 });
 
 test('rejects pending pick with mandatory reason and audit trail',async()=>{
   const LIVE_KV=kvWith(baseRecord); const missing=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(missing.status,400);
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{recordId:baseRecord.recordId,reason:'Cuota ya deteriorada'}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(response.status,200);
-  const stored=JSON.parse(LIVE_KV.store.get(`betpro:shadow:picks:${baseRecord.recordId}`)); assert.equal(stored.state,'HUMAN_REJECTED'); assert.equal(stored.auditTrail.at(-1).event,'HUMAN_REJECTED'); assert.equal(stored.odds,3);
+  const stored=JSON.parse(LIVE_KV.store.get(`betpro:shadow:picks:${baseRecord.recordId}`)); assert.equal(stored.state,'HUMAN_REJECTED'); assert.equal(stored.humanReviewDecision.decision,'REJECT'); assert.equal(stored.auditTrail.at(-1).event,'HUMAN_REJECTED'); assert.equal(stored.odds,3);
 });
 
-test('sends clean approved professional verdict once and persists audit state',async()=>{
-  const LIVE_KV=kvWith(baseRecord),originalFetch=globalThis.fetch; let sends=0;
-  globalThis.fetch=async(url,init)=>{ sends+=1; assert.match(String(url),new RegExp(`bot${BOT_VALUE}`)); const body=JSON.parse(init.body); assert.equal(body.chat_id,CHAT_VALUE); assert.match(body.text,/PICK APROBADO/); assert.match(body.text,/LECTURA DIFERENCIAL/); assert.match(body.text,/ALTERNATIVAS Y DESCARTES/); assert.match(body.text,/CONCLUSIÓN BETPRO AI/); assert.match(body.text,/Cuota verificada en Bet365/); assert.doesNotMatch(body.text,/API-Football|Odds-API|Historical sample available|Selection-specific/); assert.doesNotMatch(body.text,/\{"department"/); return new Response(JSON.stringify({ok:true,result:{message_id:77,chat:{id:CHAT_VALUE}}}),{status:200,headers:{'content-type':'application/json'}}); };
+test('sends approved professional verdict to private, Free and Premium once and persists decision',async()=>{
+  const LIVE_KV=kvWith(baseRecord),originalFetch=globalThis.fetch,calls=[];
+  globalThis.fetch=async(url,init)=>{ assert.match(String(url),new RegExp(`bot${BOT_VALUE}`)); const body=JSON.parse(init.body); calls.push(body); assert.match(body.text,/PICK APROBADO/); assert.match(body.text,/LECTURA DIFERENCIAL/); assert.match(body.text,/ALTERNATIVAS Y DESCARTES/); assert.match(body.text,/CONCLUSIÓN BETPRO AI/); assert.match(body.text,/Cuota verificada en Bet365/); assert.doesNotMatch(body.text,/API-Football|Odds-API|Historical sample available|Selection-specific/); assert.doesNotMatch(body.text,/\{"department"/); return new Response(JSON.stringify({ok:true,result:{message_id:70+calls.length,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}}); };
   try{
-    const env={BETPRO_ADMIN_TOKEN:ADMIN_VALUE,BETPRO_ALERT_BOT_TOKEN:BOT_VALUE,BETPRO_ALERT_CHAT_ID:CHAT_VALUE,LIVE_KV};
-    const first=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal(first.status,200); const firstPayload=await first.json(); assert.equal(firstPayload.telegram.messageId,77);
-    const second=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal((await second.json()).idempotent,true); assert.equal(sends,1);
+    const env=fullEnv(LIVE_KV);
+    const first=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal(first.status,200); const firstPayload=await first.json(); assert.equal(firstPayload.telegram.messageId,71);assert.deepEqual(calls.map(call=>call.chat_id),[CHAT_VALUE,FREE_VALUE,PREMIUM_VALUE]);assert.deepEqual(firstPayload.fanout.results.map(item=>item.channel),['free','premium']);
+    const second=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal((await second.json()).idempotent,true); assert.equal(calls.length,3);
+    const stored=JSON.parse(LIVE_KV.store.get(`betpro:shadow:picks:${baseRecord.recordId}`));assert.equal(stored.humanReviewDecision.decision,'APPROVE');assert.equal(stored.humanReviewDecision.source,'admin');
   } finally { globalThis.fetch=originalFetch; }
 });
 
