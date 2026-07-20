@@ -124,6 +124,41 @@ jobs:
           },null,2));
           NODE
 
+      - name: Reconcile private Telegram human-review request
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output private-review-request.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/review/request" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          export PRIVATE_REVIEW_HTTP_STATUS="$status"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const status=Number(process.env.PRIVATE_REVIEW_HTTP_STATUS||0);
+          let body=null;
+          try{ body=JSON.parse(fs.readFileSync('private-review-request.json','utf8')); }catch{}
+          const ok=status>=200&&status<300&&body?.ok===true;
+          const duplicate=body?.duplicate===true||body?.idempotent===true;
+          if(!ok){
+            console.error(`Private review reconciliation failed with HTTP ${status}: ${body?.error||'UNKNOWN_ERROR'}`);
+            process.exit(52);
+          }
+          fs.writeFileSync('private-review-delivery.json',JSON.stringify({
+            ok:true,
+            duplicate,
+            idempotent:body?.idempotent===true,
+            messageId:body?.messageId??null,
+            chatId:body?.chatId??null,
+            reviewId:body?.reviewId??null,
+            reason:body?.reason??null,
+            humanReviewRequired:true,
+            automaticApproval:false
+          },null,2));
+          NODE
+
       - name: Build consolidated internal review summary
         if: always()
         shell: bash
@@ -142,6 +177,7 @@ jobs:
             const summary = read('first-pick-review-summary.json');
             const diagnostic = read('first-pick-diagnostic.json');
             const ready = read('first-pick-ready.json');
+            const privateReviewDelivery = read('private-review-delivery.json');
             const payload = {
               runId: context.runId,
               runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT || 1),
@@ -150,10 +186,11 @@ jobs:
               summary,
               diagnostic,
               ready,
+              privateReviewDelivery,
               safety: {
                 dryRun: true,
                 humanReviewRequired: true,
-                externalEffectsExecuted: false
+                externalEffectsExecuted: privateReviewDelivery?.messageId != null
               }
             };
             const title = '[internal] Latest Production First Pick Watch';
@@ -204,4 +241,6 @@ jobs:
             shadow-ledger-request.json
             shadow-ledger.json
             first-pick-ready.json
+            private-review-request.json
+            private-review-delivery.json
             first-pick-review-summary.json
