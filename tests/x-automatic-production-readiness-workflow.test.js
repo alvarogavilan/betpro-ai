@@ -39,3 +39,15 @@ test('X production evidence is uploaded and records only the provider result ide
   assert.match(workflow,/retention-days: 14/);
   assert.match(workflow,/result\.postId/);
 });
+
+test('X production blockers are always reduced to redacted evidence and issue 492',()=>{
+  assert.match(workflow,/X_READINESS_NOT_PRODUCED/);
+  assert.match(workflow,/workflow_stopped_before_schedule/);
+  assert.match(workflow,/workflow_stopped_before_process/);
+  const alwaysGuards=(workflow.match(/if: always\(\)/g)||[]).length;
+  assert.equal(alwaysGuards,3);
+  const summary=workflow.indexOf('Build redacted operational summary');
+  const upload=workflow.indexOf('Upload X readiness evidence');
+  const issue=workflow.indexOf('Update operational issue');
+  assert.ok(summary>=0&&upload>summary&&issue>upload);
+});
