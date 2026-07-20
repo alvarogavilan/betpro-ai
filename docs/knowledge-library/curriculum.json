@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "updatedAt": "2026-07-20T20:00:00Z",
+  "policy": {
+    "defaultStatus": "ASSIGNED_NOT_COMPLETED",
+    "minimumQuizScore": 80,
+    "practicalEvidenceRequired": true,
+    "humanReviewerRequired": true,
+    "automaticMasteryClaimsForbidden": true,
+    "completionStates": [
+      "ASSIGNED_NOT_COMPLETED",
+      "IN_PROGRESS",
+      "ASSESSMENT_PENDING",
+      "PRACTICAL_REVIEW_PENDING",
+      "MASTERED",
+      "REMEDIATION_REQUIRED"
+    ]
+  },
+  "curricula": [
+    {
+      "id": "football-data-and-model-validation",
+      "department": "Data Reliability and Probability",
+      "objective": "Build, validate and challenge football probability models with reproducible data and explicit uncertainty.",
+      "status": "ASSIGNED_NOT_COMPLETED",
+      "sourceIds": [
+        "openintro-statistics",
+        "mit-ocw-probability-statistics",
+        "statsbomb-open-data",
+        "skillcorner-open-data",
+        "wikidata-football-entities",
+        "nist-sematedch-statistics-handbook"
+      ],
+      "learningUnits": [
+        "sampling-bias-and-data-leakage",
+        "probability-calibration-and-scoring-rules",
+        "confidence-intervals-and-uncertainty",
+        "football-event-and-tracking-data-quality",
+        "entity-resolution-and-provenance",
+        "backtesting-without-lookahead"
+      ],
+      "assessment": {
+        "quizScoreRequired": 85,
+        "practical": "Produce a reproducible calibration report with train/test time separation, Brier score, log loss and documented data limitations.",
+        "reviewerRole": "Data Reliability Director"
+      }
+    },
+    {
+      "id": "football-tactics-and-match-analysis",
+      "department": "Sporting Intelligence",
+      "objective": "Translate event, tracking, tactical and historical context into selection-specific sporting evidence.",
+      "status": "ASSIGNED_NOT_COMPLETED",
+      "sourceIds": [
+        "statsbomb-open-data",
+        "skillcorner-open-data",
+        "project-gutenberg-association-football-35683",
+        "ifab-laws-of-the-game",
+        "wikidata-football-entities"
+      ],
+      "learningUnits": [
+        "possession-and-territorial-control",
+        "pressing-and-transition-signals",
+        "set-pieces-corners-and-cards-context",
+        "lineup-role-and-player-availability",
+        "historical-tactics-versus-current-evidence",
+        "selection-specific-thesis-writing"
+      ],
+      "assessment": {
+        "quizScoreRequired": 80,
+        "practical": "Create a match dossier whose thesis cites exact evidence, distinguishes current facts from historical context and survives a committee veto review.",
+        "reviewerRole": "Sporting Intelligence Director"
+      }
+    },
+    {
+      "id": "market-value-and-risk",
+      "department": "Market Intelligence and Risk",
+      "objective": "Separate price, probability and Value while resisting single-bookmaker, small-sample and narrative errors.",
+      "status": "ASSIGNED_NOT_COMPLETED",
+      "sourceIds": [
+        "openintro-statistics",
+        "mit-ocw-probability-statistics",
+        "project-gutenberg-logic-of-chance-57359",
+        "project-gutenberg-laplace-probabilities-58881",
+        "nist-sematedch-statistics-handbook"
+      ],
+      "learningUnits": [
+        "implied-probability-and-overround",
+        "multi-bookmaker-consensus",
+        "expected-value-versus-confidence",
+        "closing-line-value",
+        "variance-and-bankroll-risk",
+        "contrarian-review-and-false-edge-detection"
+      ],
+      "assessment": {
+        "quizScoreRequired": 90,
+        "practical": "Review a candidate with Bet365 plus peer prices, calculate consensus probability and Value, list discarded alternatives and document all failure conditions.",
+        "reviewerRole": "Risk and Market Committee"
+      }
+    },
+    {
+      "id": "last-minute-news-and-integrity",
+      "department": "News, Medical and Integrity",
+      "objective": "Verify injuries, suspensions, lineups and official changes without converting rumours into facts.",
+      "status": "ASSIGNED_NOT_COMPLETED",
+      "sourceIds": [
+        "ifab-laws-of-the-game",
+        "wikidata-football-entities"
+      ],
+      "internalReferences": [
+        "src/intelligence/last-minute-intelligence.js",
+        "docs/governance/INTERACTIVE_BIBLE_AND_AUTONOMOUS_DIRECTOR.md"
+      ],
+      "learningUnits": [
+        "source-identity-and-provenance",
+        "observed-time-versus-event-time",
+        "rumour-quarantine",
+        "contradiction-resolution",
+        "material-change-reassessment",
+        "verified-invalidation-and-veto"
+      ],
+      "assessment": {
+        "quizScoreRequired": 90,
+        "practical": "Classify a mixed dossier of official statements, stale reports, rumours and contradictions; only verified fresh material signals may alter the candidate.",
+        "reviewerRole": "News and Integrity Director"
+      }
+    },
+    {
+      "id": "football-knowledge-engineering",
+      "department": "Knowledge Library and BetPro University",
+      "objective": "Build a lawful, provenance-rich and queryable company memory without storing protected works illegally.",
+      "status": "ASSIGNED_NOT_COMPLETED",
+      "sourceIds": [
+        "wikidata-football-entities",
+        "statsbomb-open-data",
+        "skillcorner-open-data",
+        "project-gutenberg-catalog"
+      ],
+      "learningUnits": [
+        "licence-and-jurisdiction-review",
+        "source-provenance-and-content-hashes",
+        "reference-only-versus-ingestable",
+        "original-summary-writing",
+        "retrieval-evaluation",
+        "stale-knowledge-detection"
+      ],
+      "assessment": {
+        "quizScoreRequired": 90,
+        "practical": "Add one lawful source with rights evidence, provenance, an original learning unit, retrieval tests and no unsupported mastery claim.",
+        "reviewerRole": "Compliance and Knowledge Director"
+      }
+    }
+  ],
+  "employeeProgress": []
+}
