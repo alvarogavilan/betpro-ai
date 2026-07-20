@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const adapter=require('../src/ingestion/odds-api-io-bet365-live-adapter.js');
+const prematchAdapter=require('../src/ingestion/odds-api-io-bet365-adapter.js');
 
 class MemoryKV{
   constructor(){ this.map=new Map(); }
@@ -74,6 +75,51 @@ test('includes nearest candidates for an unmatched fixture',async()=>{
   assert.equal(result.diagnostics.matches[0].nearestCandidates[0].eventId,'evt-8');
 });
 
+test('uses the bounded shared Bet365 catalog before spending another live catalog request',async()=>{
+  const now=Date.parse('2026-07-20T16:45:00.000Z');
+  const kv=new MemoryKV();
+  await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
+    fetchedAt:'2026-07-20T16:00:00.000Z',
+    events:[{ id:'evt-cache',startsAt:'2026-07-20T16:10:00.000Z',homeTeam:'Alpha FC',awayTeam:'Beta' }]
+  }));
+  const calls=[];
+  const fetchImpl=async url=>{
+    calls.push(url);
+    assert.equal(url.includes('/events'),false);
+    return new Response(JSON.stringify({ updatedAt:'2026-07-20T16:44:00.000Z',bookmakers:{ Bet365:[] } }),{ status:200 });
+  };
+  const result=await adapter.fetchBet365LivePayloads(
+    { BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV:kv },
+    [{ fixtureId:779,homeTeam:'Alpha FC',awayTeam:'Beta' }],
+    fetchImpl,
+    now
+  );
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].includes('/odds'),true);
+  assert.equal(result.diagnostics.catalogCache.used,true);
+  assert.equal(result.diagnostics.catalogCache.source,'shared_prematch_catalog');
+  assert.equal(result.diagnostics.matches[0].eventId,'evt-cache');
+  assert.equal(Object.keys(result.payloads).length,1);
+});
+
+test('ignores shared catalog events outside the bounded live window',async()=>{
+  const now=Date.parse('2026-07-20T16:45:00.000Z');
+  const kv=new MemoryKV();
+  await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
+    fetchedAt:'2026-07-20T16:00:00.000Z',
+    events:[{ id:'future',startsAt:'2026-07-21T16:45:00.000Z',homeTeam:'Alpha',awayTeam:'Beta' }]
+  }));
+  const calls=[];
+  const result=await adapter.fetchLiveCatalog({ BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV:kv },async url=>{
+    calls.push(url);
+    return new Response(JSON.stringify([{ id:'provider-live',home:'Gamma',away:'Delta' }]),{ status:200 });
+  },now);
+  assert.equal(calls.length,1);
+  assert.equal(result.cache.used,false);
+  assert.equal(result.cache.reason,'NO_PLAUSIBLE_LIVE_EVENTS');
+  assert.equal(result.events[0].id,'provider-live');
+});
+
 test('stops catalog fallback after 429 and shares verification cooldown',async()=>{
   const kv=new MemoryKV();
   const calls=[];
@@ -90,6 +136,7 @@ test('stops catalog fallback after 429 and shares verification cooldown',async()
 
   const second=await adapter.fetchLiveCatalog(env,async()=>{ throw new Error('must_not_call_provider'); });
   assert.equal(second.suppressed,true);
+  assert.equal(second.events.length,0);
   assert.equal(second.attempts.length,0);
   assert.equal(second.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
 });
