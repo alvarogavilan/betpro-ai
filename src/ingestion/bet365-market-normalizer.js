@@ -12,6 +12,7 @@ const FAMILY_RULES = Object.freeze([
   ['player_shots', /PLAYER.*SHOTS(?!.*ON TARGET)/],
   ['player_cards', /PLAYER.*CARDS|PLAYER.*BOOKED/],
   ['player_assists', /PLAYER.*ASSISTS/],
+  ['team_shots_on_target', /TEAM.*SHOTS.*ON TARGET|SHOTS.*ON TARGET.*(HOME|AWAY)/],
   ['team_shots', /TEAM.*SHOTS|SHOTS.*(HOME|AWAY)/],
   ['team_corners', /TEAM.*CORNERS|CORNERS.*(HOME|AWAY)/],
   ['team_cards', /TEAM.*CARDS|CARDS.*(HOME|AWAY)/],
