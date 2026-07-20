@@ -85,3 +85,23 @@ test('keeps a reference-only fallback without bypassing committee or human revie
   assert.equal(result.discovery.committeeStillRequired, true);
   assert.equal(result.discovery.humanReviewStillRequired, true);
 });
+
+test('does not spend extra Bet365 calls after the consensus endpoint rate-limits', async () => {
+  const now = Date.parse('2026-07-20T14:00:00.000Z');
+  let calls=0;
+  const result = await fetchBet365SeedFeed(
+    { BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_SEED_EVENT_LIMIT:'3' },
+    async () => { calls+=1; return response({ message:'rate limited' },429); },
+    now,
+    [
+      { id:'event-1', startsAt:'2026-07-20T18:00:00.000Z', homeTeam:'Home 1', awayTeam:'Away 1' },
+      { id:'event-2', startsAt:'2026-07-20T18:30:00.000Z', homeTeam:'Home 2', awayTeam:'Away 2' }
+    ]
+  );
+
+  assert.equal(calls,1);
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.mode,'bet365_catalog_bounded_consensus_rate_limited');
+  assert.equal(result.discovery.consensus.rateLimited,true);
+  assert.equal(result.discovery.bet365ReferenceOnly,false);
+});
