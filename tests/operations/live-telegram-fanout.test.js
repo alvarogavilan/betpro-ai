@@ -40,6 +40,29 @@ test('sends an approved prematch pick to the same Free and Premium destinations'
   assert.deepEqual(calls.map(call=>call.body.chat_id),['free','premium']);
 });
 
+test('honours a human-selected public destination',async()=>{
+  const LIVE_KV=kv(),calls=[];
+  const result=await publishApprovedPickToPublicTelegram(env(LIVE_KV),record,prematchPublication,'',{destinations:['premium'],fetchImpl:async(_url,options)=>{calls.push(JSON.parse(options.body));return response(1);}});
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.destinations,['premium']);
+  assert.deepEqual(result.results.map(item=>item.channel),['premium']);
+  assert.deepEqual(calls.map(call=>call.chat_id),['premium']);
+});
+
+test('limits LIVE publication to two daily picks in Gratis while Premium continues',async()=>{
+  const LIVE_KV=kv(),calls=[],at='2026-07-20T18:30:00.000Z';
+  const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return response(calls.length);};
+  const first=await publishApprovedPickToPublicTelegram(env(LIVE_KV),{...record,recordId:'live-1'},livePublication,'',{fetchImpl,at});
+  const second=await publishApprovedPickToPublicTelegram(env(LIVE_KV),{...record,recordId:'live-2'},livePublication,'',{fetchImpl,at});
+  const third=await publishApprovedPickToPublicTelegram(env(LIVE_KV),{...record,recordId:'live-3'},livePublication,'',{fetchImpl,at});
+  assert.equal(first.ok,true);assert.equal(second.ok,true);assert.equal(third.ok,true);
+  assert.deepEqual(calls.map(call=>call.chat_id),['free','premium','free','premium','premium']);
+  const skipped=third.results.find(item=>item.channel==='free');
+  assert.equal(skipped.skipped,true);assert.equal(skipped.reason,'LIVE_FREE_DAILY_LIMIT_REACHED');assert.equal(skipped.limit,2);
+  const counter=JSON.parse(await LIVE_KV.get('betpro:telegram:live-free-count:2026-07-20'));
+  assert.equal(counter.count,2);
+});
+
 test('deduplicates every public channel on repeated delivery',async()=>{
   const LIVE_KV=kv();let calls=0;
   const options={fetchImpl:async()=>{calls+=1;return response(calls);}};
@@ -69,14 +92,15 @@ test('blocks any pending, rejected or incomplete approval before network use',as
   }
 });
 
-test('fails closed for missing verification, committee approval or public destination',async()=>{
+test('fails closed for missing verification, committee approval or requested public destination',async()=>{
   const LIVE_KV=kv(),scenarios=[
-    [env(LIVE_KV),record,{...livePublication,bet365Verified:false}],
-    [env(LIVE_KV),record,{...livePublication,committeeApproved:false}],
-    [{LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_TELEGRAM_FREE_CHAT_ID:'free'},record,livePublication]
+    [env(LIVE_KV),record,{...livePublication,bet365Verified:false},{}],
+    [env(LIVE_KV),record,{...livePublication,committeeApproved:false},{}],
+    [{LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_TELEGRAM_FREE_CHAT_ID:'free'},record,livePublication,{}],
+    [{LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_TELEGRAM_FREE_CHAT_ID:'free'},record,prematchPublication,{destinations:['premium']}]
   ];
-  for(const args of scenarios){
-    const result=await publishApprovedPickToPublicTelegram(...args,'',{fetchImpl:async()=>{throw new Error('network must not be used');}});
+  for(const [scenarioEnv,scenarioRecord,publication,options] of scenarios){
+    const result=await publishApprovedPickToPublicTelegram(scenarioEnv,scenarioRecord,publication,'',{...options,fetchImpl:async()=>{throw new Error('network must not be used');}});
     assert.equal(result.ok,false);
     assert.equal(result.blocked,true);
     assert.equal(result.attempted,false);
