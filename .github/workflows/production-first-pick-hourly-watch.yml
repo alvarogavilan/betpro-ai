@@ -125,6 +125,7 @@ jobs:
           NODE
 
       - name: Reconcile private Telegram human-review request
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
