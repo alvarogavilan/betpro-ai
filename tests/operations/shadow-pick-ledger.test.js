@@ -59,15 +59,10 @@ test('persists once and refuses silent overwrite',async()=>{
   assert.ok(await LIVE_KV.get('betpro:shadow:picks:latest'));
 });
 
-test('automatically requests private Telegram review after durable persistence',async()=>{
+test('persists without requesting Telegram review or using the network',async()=>{
   const LIVE_KV=new MemoryKV();
-  const calls=[];
   const originalFetch=globalThis.fetch;
-  globalThis.fetch=async(url,options={})=>{
-    calls.push({url:String(url),body:options.body?JSON.parse(options.body):null});
-    const isSend=String(url).includes('/sendMessage');
-    return {ok:true,status:200,json:async()=>isSend?{ok:true,result:{message_id:81,chat:{id:'private'}}}:{ok:true,result:true}};
-  };
+  globalThis.fetch=async()=>{throw new Error('network must not be used during persistence');};
   try{
     const result=await persistShadowPickRecord({
       LIVE_KV,
@@ -81,22 +76,19 @@ test('automatically requests private Telegram review after durable persistence',
       now:'2026-07-16T12:02:00Z'
     });
     assert.equal(result.persisted,true);
-    assert.equal(result.telegramReview.ok,true);
-    assert.equal(calls.some(call=>call.url.includes('/sendMessage')),true);
-    assert.equal(result.record.telegram.reviewRequested,true);
-    assert.equal(result.record.telegram.reviewMessageId,81);
+    assert.equal(result.record.telegram.reviewRequested,false);
     assert.equal(result.record.externalEffectsExecuted,false);
-    assert.equal(result.record.auditTrail.some(item=>item?.event==='TELEGRAM_REVIEW_REQUESTED'),true);
+    assert.deepEqual(result.record.auditTrail,[]);
   }finally{
     globalThis.fetch=originalFetch;
   }
 });
 
-test('keeps the candidate persisted when private Telegram is not configured',async()=>{
+test('persists safely when private Telegram is not configured',async()=>{
   const LIVE_KV=new MemoryKV();
   const result=await persistShadowPickRecord({LIVE_KV},{proposal:proposal(),recordId:'record-no-telegram',now:'2026-07-16T12:02:00Z'});
   assert.equal(result.persisted,true);
-  assert.equal(result.telegramReview.ok,false);
-  assert.equal(result.telegramReview.error,'TELEGRAM_REVIEW_NOT_CONFIGURED');
+  assert.equal(result.record.telegram.reviewRequested,false);
+  assert.equal(result.externalEffectsExecuted,false);
   assert.ok(await LIVE_KV.get(result.key));
 });
