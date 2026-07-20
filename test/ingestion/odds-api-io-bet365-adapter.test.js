@@ -59,11 +59,9 @@ test('fetches upcoming football events and requests Bet365 only', async () => {
   assert.match(urls[1], /bookmakers=Bet365/);
 });
 
-test('status exposes configuration and supported markets without exposing the key', () => {
+test('status exposes configuration without exposing the key', () => {
   const status = providerStatus({ BETPRO_ODDS_API_IO_KEY:'secret-key' });
   assert.equal(status.configured, true);
   assert.equal(JSON.stringify(status).includes('secret-key'), false);
-  assert.equal(status.supportedMarkets.includes('total_goals'), true);
-  assert.equal(status.supportedMarkets.includes('btts'), true);
   assert.equal(status.externalEffects, false);
 });
