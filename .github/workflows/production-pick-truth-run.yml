@@ -32,6 +32,21 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
+      - name: Preflight private Telegram delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location \
+            "$base/api/admin/picks/review/readiness" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output telegram-private-readiness.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const result=JSON.parse(fs.readFileSync('telegram-private-readiness.json','utf8'));
+          console.log(JSON.stringify({telegramPrivateReady:result.ready===true,blockers:result.blockers||[]}));
+          NODE
+
       - name: Run remote prematch pipeline
         shell: bash
         run: |
@@ -69,6 +84,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+          const telegram=read('telegram-private-readiness.json')||{};
           const prematch=read('prematch-readiness.json')||{};
           const accumulator=read('prematch-accumulator.json')||{};
           const shadow=read('prematch-shadow-ledger.json')||{};
@@ -81,45 +97,27 @@ jobs:
           const liveHigh=Array.isArray(top.highValue)?top.highValue:[];
           const diagnosis={
             generatedAt:new Date().toISOString(),
-            prematch:{
-              ready:prematch.ready===true,
-              bestPick:prematch.bestPick??null,
-              blockers:blockers.length?blockers:(prematch.bestPick?[]:['NO_BEST_PICK']),
-              accepted:prematch.opportunitiesAccepted??prematch.metrics?.accepted??null,
-              intelligenceEvidence:prematch.metrics?.consensus?.intelligenceEvidence??null,
-              bet365Reference:prematch.metrics?.consensus?.bet365Reference??null,
-              shadowLedger:shadow
-            },
-            accumulator:{
-              status:accumulator.status??null,
-              skipped:accumulator.skipped===true,
-              reason:accumulator.reason??null,
-              eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0,
-              combinedOdds:accumulator.combinedOdds??null,
-              candidate:accumulator.skipped===false?accumulator:null
-            },
-            live:{
-              topCount:liveTop.length,
-              highValueCount:liveHigh.length,
-              best:best?.bestPick??best?.top?.[0]??liveTop[0]??null,
-              scan:scan?.lastScanDebug??scan,
-              candidates:debugTop?.partidos??[]
-            },
+            telegramPrivate:{ready:telegram.ready===true,blockers:Array.isArray(telegram.blockers)?telegram.blockers:[],tokenConfigured:telegram.tokenConfigured===true,privateChatConfigured:telegram.privateChatConfigured===true,kvReady:telegram.kvReady===true},
+            prematch:{ready:prematch.ready===true,bestPick:prematch.bestPick??null,blockers:blockers.length?blockers:(prematch.bestPick?[]:['NO_BEST_PICK']),accepted:prematch.opportunitiesAccepted??prematch.metrics?.accepted??null,intelligenceEvidence:prematch.metrics?.consensus?.intelligenceEvidence??null,bet365Reference:prematch.metrics?.consensus?.bet365Reference??null,shadowLedger:shadow},
+            accumulator:{status:accumulator.status??null,skipped:accumulator.skipped===true,reason:accumulator.reason??null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0,combinedOdds:accumulator.combinedOdds??null,candidate:accumulator.skipped===false?accumulator:null},
+            live:{topCount:liveTop.length,highValueCount:liveHigh.length,best:best?.bestPick??best?.top?.[0]??liveTop[0]??null,scan:scan?.lastScanDebug??scan,candidates:debugTop?.partidos??[]},
             safety:{publish:false,telegramPublic:false,xAutomatic:false,betting:false,payments:false,humanReviewRequired:true}
           };
-          diagnosis.nextAction=diagnosis.accumulator.status==='PENDING_HUMAN_REVIEW'
-            ? 'REVIEW_PREMATCH_ACCUMULATOR'
-            : shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'
-              ? 'AWAIT_PRIVATE_HUMAN_REVIEW'
-              : prematch.bestPick
-                ? 'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT'
-                : diagnosis.live.best
-                  ? 'INSPECT_LIVE_AUTOMATIC_DELIVERY_RESULT'
-                  : blockers.length
-                    ? `RESOLVE:${blockers[0]}`
-                    : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
+          diagnosis.nextAction=diagnosis.telegramPrivate.ready!==true
+            ? `RESOLVE_TELEGRAM_PRIVATE:${diagnosis.telegramPrivate.blockers[0]||'UNKNOWN'}`
+            : diagnosis.accumulator.status==='PENDING_HUMAN_REVIEW'
+              ? 'REVIEW_PREMATCH_ACCUMULATOR'
+              : shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'
+                ? 'AWAIT_PRIVATE_HUMAN_REVIEW'
+                : prematch.bestPick
+                  ? 'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT'
+                  : diagnosis.live.best
+                    ? 'INSPECT_LIVE_AUTOMATIC_DELIVERY_RESULT'
+                    : blockers.length
+                      ? `RESOLVE:${blockers[0]}`
+                      : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
           fs.writeFileSync('production-pick-truth.json',JSON.stringify(diagnosis,null,2));
-          console.log(JSON.stringify({prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,accumulatorStatus:diagnosis.accumulator.status,accumulatorReason:diagnosis.accumulator.reason,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
+          console.log(JSON.stringify({telegramPrivateReady:diagnosis.telegramPrivate.ready,prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,accumulatorStatus:diagnosis.accumulator.status,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
           NODE
 
       - name: Upload full evidence
@@ -130,6 +128,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           path: |
+            telegram-private-readiness.json
             prematch-readiness.json
             prematch-accumulator.json
             prematch-shadow-ledger.json
