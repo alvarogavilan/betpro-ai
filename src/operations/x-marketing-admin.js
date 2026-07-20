@@ -1,4 +1,5 @@
 import { enqueueMarketingPost, listMarketingErrors, listMarketingQueue, processMarketingQueue } from '../marketing/x-marketing-os.js';
+import { buildXReadinessDiagnostics } from '../marketing/x-readiness-diagnostics.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -61,21 +62,26 @@ export async function xMarketingReadiness(env = {}) {
   if (!kvReady) blockers.push('MARKETING_KV_REQUIRED');
   let queueDepth = null;
   let errorCount = null;
+  let diagnostics = null;
   if (kvReady) {
     const queue = await listMarketingQueue(env);
     const errors = await listMarketingErrors(env);
     queueDepth = Number(queue?.queueDepth || 0);
     errorCount = Array.isArray(errors?.errors) ? errors.errors.length : 0;
+    diagnostics = buildXReadinessDiagnostics(queue?.queue || [], errors?.errors || []);
+    blockers.push(...diagnostics.blockers);
   }
+  const uniqueBlockers = [...new Set(blockers)];
   return {
     ok: true,
-    ready: blockers.length === 0,
-    blockers,
+    ready: uniqueBlockers.length === 0,
+    blockers: uniqueBlockers,
     credentials,
     queueEnabled,
     kvReady,
     queueDepth,
     errorCount,
+    diagnostics,
     safety: { publishes:false, testsCredentials:false, externalEffectsExecuted:false, humanApprovalRequired:true }
   };
 }
