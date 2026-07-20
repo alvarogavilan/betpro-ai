@@ -8,6 +8,7 @@ function tokenFrom(request){const bearer=text(request.headers.get('authorization
 function sameText(left,right){const a=text(left),b=text(right);if(!a||!b||a.length!==b.length)return false;let mismatch=0;for(let index=0;index<a.length;index+=1)mismatch|=a.charCodeAt(index)^b.charCodeAt(index);return mismatch===0;}
 async function readJson(request){try{const body=await request.json();return body&&typeof body==='object'&&!Array.isArray(body)?body:null;}catch{return null;}}
 function enabled(value){return value===true||String(value||'').trim().toLowerCase()==='true';}
+function xCredentialsComplete(env={}){return['BETPRO_X_CONSUMER_KEY','BETPRO_X_CONSUMER_SECRET','BETPRO_X_ACCESS_TOKEN','BETPRO_X_ACCESS_TOKEN_SECRET'].every(key=>Boolean(text(env[key])));}
 
 export async function xMarketingReadiness(env = {}) {
   const credentials={consumerKey:Boolean(text(env.BETPRO_X_CONSUMER_KEY)),consumerSecret:Boolean(text(env.BETPRO_X_CONSUMER_SECRET)),accessToken:Boolean(text(env.BETPRO_X_ACCESS_TOKEN)),accessTokenSecret:Boolean(text(env.BETPRO_X_ACCESS_TOKEN_SECRET))};
@@ -42,6 +43,7 @@ export async function handleXMarketingAdmin(request,env={}){
 
 export async function runScheduledXMarketing(env={}){
   if(!enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED))return{ok:true,processed:false,skipped:'x_marketing_queue_disabled'};
+  if(enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)&&!xCredentialsComplete(env))return{ok:true,processed:false,skipped:'x_oauth_credentials_incomplete'};
   const scheduled=await scheduleAutomaticGrowthPost(env);
   if(scheduled.ok===false)return{ok:false,processed:false,scheduled};
   const processed=await processMarketingQueue(env);
