@@ -1,13 +1,18 @@
 const base=require('./provider-orchestrator-base');
 const {DIRECT_PROVIDER_ID,fetchDirectBet365ConsensusFeed}=require('./odds-api-io-direct-consensus-feed');
 
+const DIRECT_NON_RECOVERABLE_ERRORS=new Set([base.ERRORS.RATE_LIMITED,base.ERRORS.AUTH_ERROR]);
 function clean(value){return String(value??'').trim();}
 function directConfigured(env={}){return Boolean(clean(env.BETPRO_ODDS_API_IO_KEY)&&clean(env.BETPRO_API_FOOTBALL_KEY));}
+function directBlockedByAttempt(result={}){
+  return (Array.isArray(result?.attempts)?result.attempts:[]).some(attempt=>DIRECT_NON_RECOVERABLE_ERRORS.has(attempt?.errorType));
+}
 function directEligible(result={},options={}){
   return options.allowRemote===true
     && clean(options.requestedProvider||'auto').toLowerCase()==='auto'
     && result?.blocked===true
     && result?.errorType==='ALL_PROVIDERS_FAILED'
+    && !directBlockedByAttempt(result)
     && directConfigured(options.env);
 }
 function directStore(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -52,7 +57,7 @@ async function recoverWithDirectConsensus(result={},options={}){
       ok:true,
       blocked:false,
       errorType:null,
-      selectedProvider:base.PROVIDERS?.theOddsApi||'the-odds-api',
+      selectedProvider:'the-odds-api',
       directProviderId:DIRECT_PROVIDER_ID,
       requestedProvider:'auto',
       fallbackUsed:true,
@@ -78,4 +83,4 @@ async function orchestrateProviderFetch(options={}){
   return recoverWithDirectConsensus(result,options);
 }
 
-module.exports={...base,DIRECT_PROVIDER_ID,directConfigured,directEligible,directAudit,recoverWithDirectConsensus,orchestrateProviderFetch};
+module.exports={...base,DIRECT_PROVIDER_ID,DIRECT_NON_RECOVERABLE_ERRORS,directConfigured,directBlockedByAttempt,directEligible,directAudit,recoverWithDirectConsensus,orchestrateProviderFetch};
