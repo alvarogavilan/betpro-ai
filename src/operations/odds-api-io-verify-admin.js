@@ -12,6 +12,7 @@ function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status, headers:JSON_HEADERS }); }
 function tokenFrom(request){ const bearer=text(request.headers.get('authorization')); return bearer.toLowerCase().startsWith('bearer ') ? text(bearer.slice(7)) : text(request.headers.get('x-admin-token')); }
 function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.length!==b.length) return false; let mismatch=0; for(let i=0;i<a.length;i++) mismatch|=a.charCodeAt(i)^b.charCodeAt(i); return mismatch===0; }
+function explicitTrue(value){ return value===true||value===1||text(String(value??'')).toLowerCase()==='true'; }
 function sleep(ms){ return new Promise(resolve=>setTimeout(resolve,ms)); }
 function rateLimited(error){ return /429|rate/i.test(String(error?.message||error)); }
 function retryDelay(env={},attempt=0){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS); const base=Number.isFinite(configured)&&configured>=0?configured:DEFAULT_RATE_LIMIT_DELAY_MS; return Math.min(65_000,base*Math.max(1,attempt+1)); }
@@ -85,6 +86,23 @@ async function probeWithRateLimitRetry(env={}){
   }
 }
 
+async function deepProbeRequested(request){
+  const url=new URL(request.url);
+  if(explicitTrue(url.searchParams.get('deepProbe'))||explicitTrue(request.headers.get('x-betpro-deep-probe'))) return true;
+  try{ const body=await request.clone().json(); return explicitTrue(body?.deepProbe); }catch(_){ return false; }
+}
+
+function pipelineGateAccess(cooldown=null){
+  return {
+    keyAccepted:null,
+    bet365Returned:null,
+    deepProbeExecuted:false,
+    pipelineOwnsQuoteVerification:true,
+    candidateBlockedWithoutFreshBet365Quote:true,
+    cooldownActive:Boolean(cooldown)
+  };
+}
+
 export async function handleOddsApiIoVerifyAdmin(request, env={}){
   const safety={ dryRun:true, publish:false, telegram:false, x:false, betting:false, payments:false, externalEffectsExecuted:false };
   if(request.method!=='POST') return json({ ok:false,error:'method_not_allowed',safety },405);
@@ -92,6 +110,18 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
   const status=providerStatus(env);
   if(!status.configured) return json({ ok:false,error:'provider_not_configured',provider:status,safety },424);
   const activeCooldown=await readCooldown(env);
+  const deepProbe=await deepProbeRequested(request);
+  if(!deepProbe){
+    return json({
+      ok:true,
+      provider:status,
+      access:pipelineGateAccess(activeCooldown),
+      warning:activeCooldown?'ODDS_API_IO_RATE_LIMIT_COOLDOWN_ACTIVE':null,
+      cooldown:activeCooldown,
+      enforcement:{ bet365Mandatory:true,verifiedBy:'readiness_pipeline',candidateBlockedWithoutFreshBet365Quote:true },
+      safety
+    });
+  }
   if(activeCooldown) return json({ ok:false,error:'ODDS_API_IO_RATE_LIMIT_COOLDOWN',detail:'Provider verification paused after repeated HTTP 429 responses.',cooldown:activeCooldown,provider:status,safety },429);
   try{
     const probe=await probeWithRateLimitRetry(env);
@@ -101,7 +131,7 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
     return json({
       ok:bet365Returned,
       provider:status,
-      access:{ keyAccepted:true,bet365Returned,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:probe.sampledEventIds,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
+      access:{ keyAccepted:true,bet365Returned,deepProbeExecuted:true,pipelineOwnsQuoteVerification:false,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:probe.sampledEventIds,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
       sample:probe.quotes.slice(0,6),
       error:bet365Returned?null:'BET365_NOT_RETURNED_IN_BOUNDED_PROBE',
       safety
@@ -115,4 +145,4 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
   }
 }
 
-export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, selectCapabilityProbeEvents, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown };
+export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, selectCapabilityProbeEvents, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown, deepProbeRequested, pipelineGateAccess };
