@@ -1,6 +1,3 @@
-import { sendPendingReviewTelegram } from './private-telegram-pick-admin.js';
-import { publishApprovedLiveToPublicTelegram } from './live-telegram-fanout.js';
-
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
@@ -85,20 +82,7 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
   await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
-  if(built.record.publication.live===true){
-    const delivery=await publishApprovedLiveToPublicTelegram(env,built.record,built.record.publication);
-    const now=new Date().toISOString();
-    const updated={...built.record,state:delivery.ok?'LIVE_AUTO_TELEGRAM_SENT':'SHADOW_PENDING_HUMAN_REVIEW',humanReviewRequired:delivery.ok?false:true,automaticLivePolicy:true,telegram:{...built.record.telegram,sent:delivery.ok,sentAt:delivery.ok?now:null,automaticLive:true,deliveries:delivery.results},externalEffectsExecuted:delivery.externalEffectsExecuted===true,auditTrail:[...built.record.auditTrail,{event:delivery.ok?'LIVE_AUTO_TELEGRAM_SENT':'LIVE_AUTO_TELEGRAM_BLOCKED',at:now,blockers:delivery.blockers,results:delivery.results}]};
-    await env.LIVE_KV.put(key,JSON.stringify(updated));
-    await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
-    return {...built,record:updated,persisted:true,key,telegramLiveDelivery:delivery};
-  }
-  const review=await sendPendingReviewTelegram(env,built.record,key);
-  if(!review.ok)return {...built,persisted:true,key,telegramReview:review};
-  const now=new Date().toISOString();
-  const updated={...built.record,telegram:{...built.record.telegram,reviewRequested:true,reviewRequestedAt:now,reviewMessageId:review.messageId,reviewId:review.reviewId},auditTrail:[...built.record.auditTrail,{event:'TELEGRAM_REVIEW_REQUESTED',at:now,messageId:review.messageId}]};
-  await env.LIVE_KV.put(key,JSON.stringify(updated));
-  return {...built,record:updated,persisted:true,key,telegramReview:review};
+  return {...built,record:built.record,persisted:true,key,externalEffectsExecuted:false};
 }
 
 export default {buildShadowPickRecord,persistShadowPickRecord};
