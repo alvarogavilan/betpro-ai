@@ -68,7 +68,11 @@ jobs:
           jq . x-process.json
 
       - name: Build redacted operational summary
+        if: always()
         run: |
+          test -f x-readiness.json || printf '%s\n' '{"ok":true,"ready":false,"blockers":["X_READINESS_NOT_PRODUCED"],"automaticReadiness":{"ready":false,"blockers":["X_READINESS_NOT_PRODUCED"]}}' > x-readiness.json
+          test -f x-schedule.json || printf '%s\n' '{"ok":true,"scheduled":false,"skipped":"workflow_stopped_before_schedule"}' > x-schedule.json
+          test -f x-process.json || printf '%s\n' '{"ok":true,"processed":false,"skipped":"workflow_stopped_before_process"}' > x-process.json
           jq -n \
             --slurpfile readiness x-readiness.json \
             --slurpfile schedule x-schedule.json \
@@ -79,6 +83,7 @@ jobs:
           jq . x-production-summary.json
 
       - name: Upload X readiness evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: x-automatic-production-readiness-${{ github.run_id }}
@@ -90,6 +95,7 @@ jobs:
           retention-days: 14
 
       - name: Update operational issue
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
