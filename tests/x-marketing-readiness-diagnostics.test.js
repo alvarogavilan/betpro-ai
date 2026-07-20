@@ -33,6 +33,7 @@ test('summarizes controlled X queue states, due posts and recent errors',()=>{
   assert.equal(result.lastError.ageMinutes,10);
   assert.equal(result.controlledPublishingReady,true);
   assert.deepEqual(result.blockers,[]);
+  assert.deepEqual(result.successEvidence,{operationalIssueNumber:492,verifiedProviderPostIdRequired:true,followerGrowthClaimRequiresVerifiedAnalytics:true});
   assert.equal(result.safety.externalEffectsExecuted,false);
 });
 
@@ -68,4 +69,5 @@ test('returns ready only when infrastructure and queue governance are both compl
   assert.deepEqual(result.blockers,[]);
   assert.equal(result.diagnostics.scheduledFuture,1);
   assert.equal(result.diagnostics.controlledPublishingReady,true);
+  assert.equal(result.diagnostics.successEvidence.verifiedProviderPostIdRequired,true);
 });
