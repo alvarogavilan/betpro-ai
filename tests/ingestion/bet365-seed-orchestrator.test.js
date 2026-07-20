@@ -39,8 +39,8 @@ test('does not return ALL_PROVIDERS_FAILED when three-bookmaker Bet365 consensus
   const now=Date.now(),oddsRequests=[];
   const env={
     BETPRO_FEED_PROVIDER_ENABLED:'true',
-    BETPRO_THE_ODDS_API_KEY:'the-odds-key',
-    BETPRO_ODDS_API_IO_KEY:'bet365-key',
+    BETPRO_THE_ODDS_API_KEY:'test',
+    BETPRO_ODDS_API_IO_KEY:'test',
     BETPRO_API_FOOTBALL_KEY:'',
     BETPRO_FEED_PROVIDER_URL:'',
     LIVE_KV:new MemoryKV()
