@@ -15,10 +15,15 @@ function collect(dir){
 
 const files=collect('tests').sort();
 for(const file of files){
-  const result=spawnSync(process.execPath,['--test',file],{encoding:'utf8'});
+  const result=spawnSync(process.execPath,['--test',file],{stdio:'inherit'});
   if(result.status!==0){
     const failed=relative(process.cwd(),file);
-    const report=[`FAILED_TEST_FILE=${failed}`,result.stdout||'',result.stderr||''].join('\n');
+    const report=[
+      `FAILED_TEST_FILE=${failed}`,
+      `EXIT_STATUS=${result.status ?? 'null'}`,
+      result.signal ? `SIGNAL=${result.signal}` : '',
+      result.error ? `SPAWN_ERROR=${result.error.message}` : ''
+    ].filter(Boolean).join('\n');
     writeFileSync('/tmp/betpro-test-failure.txt',report);
     console.error(report);
     process.exit(result.status||1);
