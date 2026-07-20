@@ -1,6 +1,6 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-18
+Updated: 2026-07-20
 Repository: alvarogavilan/betpro-ai
 Branch: main
 
@@ -88,6 +88,11 @@ The protected CEO interface is `/live/bible-console`. It queries `/api/admin/bib
 - PR 290: Shadow Ledger request fixed with required `observedAt`.
 - PR 291: persisted first-pick candidate and immutable record exposed correctly in production watcher output.
 - PR 305: professional Spanish private-pick narrative and reinforced high-odds evidence gate.
+- PR 367: private Telegram human-review delivery restored for LIVE and prematch candidates while public publication remains disabled.
+- PR 380: verified live knowledge evidence joins by exact fixture identity.
+- PR 382: watcher prioritizes the matched Bet365 fixture market blocker over unrelated fixture blockers.
+- PR 384: one bounded 90-second recheck is allowed only after a matched Bet365 fixture with no candidate and no rate-limit evidence.
+- PR 386: successful statistics recovery no longer creates a false rate-limit classification for the bounded recheck.
 - Live market opportunity ranking evaluates verified goals, corners, cards, shots and handicap candidates without defaulting to result markets. It remains Bet365-gated and human-review-only.
 - Permanent Knowledge Watch created for daily lawful source discovery.
 
@@ -113,9 +118,19 @@ The first real production-safe prematch candidate has been generated and persist
 
 This milestone proves the end-to-end real prematch path through Bet365 verification, evidence joining, committee approval, human-review state and Shadow Ledger persistence. It does not prove profitability or authorize publication.
 
+## Current LIVE production evidence
+
+- Run `29706405440` matched API-Football fixture `1519411` (Guayaquil City FC vs Manta FC) to Bet365 event `68687746`.
+- Direct statistics recovery succeeded for the matched fixture.
+- The matched fixture reached momentum score `62`, generated two live statistical signals and joined verified library evidence without blockers.
+- The exact matched-fixture blocker was `LIVE_MARKET_SIGNAL_REQUIRED`: the Bet365 payload existed, but no supported, market-specific quote could be converted into a verified candidate.
+- Run `29715884417` was healthy but contained zero API-Football live fixtures. Its previous summary incorrectly fell through to the global `LIVE_MARKET_QUOTES_REQUIRED` catalog blocker despite having no event to analyse.
+- The watcher now classifies this zero-fixture state as `LIVE_FIXTURES_UNAVAILABLE`, preserving provider errors as higher-priority blockers and avoiding speculative market changes.
+- No thresholds, Bet365 rules, evidence gates, committee rules, human review, dry-run or publication controls are changed.
+
 ## Current pick blocker observability
 
-The production watcher must expose a single nearest blocker and preserve the underlying provider evidence. Intelligence evidence failures are summarized with requested, joined, failed and unique-fixture counts plus bounded API-Football error diagnostics. This observability does not weaken any committee or evidence requirement; it exists so the next change targets the exact production failure rather than guessing.
+The production watcher must expose a single nearest blocker and preserve the underlying provider evidence. Intelligence evidence failures are summarized with requested, joined, failed and unique-fixture counts plus bounded API-Football error diagnostics. When the live provider responds successfully with zero fixtures, the nearest blocker is `LIVE_FIXTURES_UNAVAILABLE`, not a market blocker. This observability does not weaken any committee or evidence requirement; it exists so the next change targets the exact production failure rather than guessing.
 
 ## Immediate next work
 
@@ -123,9 +138,9 @@ The production watcher must expose a single nearest blocker and preserve the und
 2. Add or verify the protected human-review action and audit trail for accepting or rejecting the candidate.
 3. Track closing odds, CLV and final outcome for the persisted record without altering the original observation.
 4. Continue generating additional real candidates so the pipeline is repeatable rather than a one-off success.
-5. Expand prematch and live market-family coverage only where exact Bet365 quotes and market-specific evidence exist.
-6. Restore the live lane when API-Football quota allows, preserving mandatory live statistics and Bet365 verification.
-7. Configure production credentials for controlled X and free Telegram publishing; publish only explicitly approved, evidence-linked content.
+5. Preserve LIVE priority and wait for a real API-Football ↔ Bet365 overlap; when matched, inspect exact market rows and supported market-family mapping before changing code.
+6. Expand prematch and live market-family coverage only where exact Bet365 quotes and market-specific evidence exist.
+7. Keep public Telegram, X, payments and automated betting disabled.
 8. Seed and maintain `betpro:bible:sections` from approved versioned Bible content so the protected console is useful in production.
 9. Continue the Knowledge Library, football registry, Brain Gateway evaluations, System Doctor, compliance and infrastructure lanes.
 10. Synchronize every confirmed material change into the living Bible.
