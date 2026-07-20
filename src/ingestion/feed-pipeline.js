@@ -122,12 +122,49 @@ function normalizeFeed(raw,options={}) {
   return { accepted:requireRealMetrics?buildMarketConsensus(accepted,rejected):accepted,rejected };
 }
 
+function isInlineBet365(item={}) { return String(item.bookmaker||item.provider||'').trim().toLowerCase()==='bet365'; }
+function attachInlineBet365Reference(item={}) {
+  if(hasValidBet365Reference(item)) return item;
+  const decimalOdd=Number(item.odd??item.currentOdd??item.entryOdd);
+  const quoteTimestamp=validDate(item.quoteTimestamp);
+  if(!isInlineBet365(item)||!Number.isFinite(decimalOdd)||decimalOdd<=1||!quoteTimestamp) return item;
+  return {
+    ...item,
+    bet365Reference:{
+      eventId:item.eventId||null,
+      bookmaker:'Bet365',
+      market:item.market,
+      selection:item.selection,
+      decimalOdd,
+      quoteTimestamp,
+      source:'inline_provider_quote'
+    },
+    bet365JoinDiagnostics:{
+      source:'inline_provider_quote',
+      reused:true,
+      remoteRequestAvoided:true
+    }
+  };
+}
+function reuseInlineBet365References(accepted=[]) {
+  const opportunities=(Array.isArray(accepted)?accepted:[]).map(attachInlineBet365Reference);
+  const reused=opportunities.filter(item=>item.bet365JoinDiagnostics?.source==='inline_provider_quote').length;
+  return {opportunities,reused};
+}
+
 async function fetchRemoteFeed(env,fetchImpl=fetch){ return fetchProviderFeed(env,fetchImpl); }
 async function getRawFeed({env={},source='fixture',fetchImpl,requestedProvider,allowRemote}={}){ if(source==='remote'){ const orchestrated=await orchestrateProviderFetch({env,requestedProvider,allowRemote,fetchImpl}); return {raw:orchestrated.raw||{source:'blocked',fetchedAt:nowIso(),events:[]},orchestration:orchestrated}; } return {raw:buildFixtureFeed(),orchestration:null}; }
 async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}){
-  if(source!=='remote'||selectedProvider!=='the-odds-api'||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim()) return {accepted,metrics:{requested:false,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
-  try{ const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch); const joined=joinBet365Feed(accepted,feed); return {accepted:joined.opportunities,metrics:{requested:true,events:feed.events.length,joined:joined.joined,unmatched:joined.unmatched,error:null,diagnostics:joined.diagnostics||null}}; }
-  catch(error){ return {accepted,metrics:{requested:true,joined:0,unmatched:accepted.length,error:String(error?.message||error),diagnostics:null}}; }
+  if(source!=='remote'||selectedProvider!=='the-odds-api'||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim()) return {accepted,metrics:{requested:false,reused:0,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
+  const inline=reuseInlineBet365References(accepted),uncovered=inline.opportunities.filter(item=>!hasValidBet365Reference(item));
+  if(uncovered.length===0) return {accepted:inline.opportunities,metrics:{requested:false,reused:inline.reused,joined:inline.opportunities.length,unmatched:0,error:null,diagnostics:{source:'inline_provider_quote',remoteRequestAvoided:true}}};
+  try{
+    const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch);
+    const joined=joinBet365Feed(uncovered,feed),byId=new Map(joined.opportunities.map(item=>[item.opportunityId,item]));
+    const merged=inline.opportunities.map(item=>hasValidBet365Reference(item)?item:(byId.get(item.opportunityId)||item));
+    return {accepted:merged,metrics:{requested:true,reused:inline.reused,events:feed.events.length,joined:inline.reused+joined.joined,unmatched:joined.unmatched,error:null,diagnostics:{inlineReused:inline.reused,remote:joined.diagnostics||null}}};
+  }
+  catch(error){ return {accepted:inline.opportunities,metrics:{requested:true,reused:inline.reused,joined:inline.reused,unmatched:uncovered.length,error:String(error?.message||error),diagnostics:{inlineReused:inline.reused}}}; }
 }
 async function enrichWithIntelligence({accepted,env,source,fetchImpl}){
   if(source!=='remote') return {accepted,metrics:{requested:false,joined:0,failed:0,errors:[]}};
@@ -157,4 +194,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,crossProviderCoverage};
+module.exports={ALLOWED_MARKETS,normalizeFeed,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,buildMarketConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References};
