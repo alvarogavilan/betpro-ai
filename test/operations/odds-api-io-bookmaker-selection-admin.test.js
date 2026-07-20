@@ -25,7 +25,7 @@ test('recognizes Bet365, Winamax FR and Unibet as a governed three-bookmaker set
 });
 
 test('selects Unibet once, re-reads the account and audits without credentials',async()=>{
-  const LIVE_KV=new MemoryKV(),calls=[],apiKey='test-provider-credential';
+  const LIVE_KV=new MemoryKV(),calls=[],apiKey='test';
   let selected=['Bet365','Winamax FR'];
   const fetchImpl=async(url,options={})=>{
     const parsed=new URL(url),method=options.method||'GET';
