@@ -23,10 +23,21 @@ test('sends one explicitly approved verified LIVE pick to private, free and prem
   assert.equal(result.ok,true);
   assert.equal(result.attempted,true);
   assert.equal(result.automaticLive,false);
+  assert.equal(result.privateAlreadyDelivered,false);
   assert.equal(result.externalEffectsExecuted,true);
   assert.deepEqual(result.results.map(item=>item.channel),['private','free','premium']);
   assert.deepEqual(calls.map(call=>call.body.chat_id),['private','free','premium']);
   assert.equal([...LIVE_KV.values.keys()].filter(key=>key.startsWith('betpro:telegram:live-published:')).length,3);
+});
+
+test('does not duplicate private delivery when the approved message was already sent there',async()=>{
+  const LIVE_KV=kv(),calls=[];
+  const result=await publishApprovedLiveToPublicTelegram(env(LIVE_KV),record,publication,'approved private message',{fetchImpl:async(url,options)=>{calls.push({url:String(url),body:JSON.parse(options.body)});return response(calls.length);}});
+  assert.equal(result.ok,true);
+  assert.equal(result.privateAlreadyDelivered,true);
+  assert.deepEqual(result.results.map(item=>item.channel),['free','premium']);
+  assert.deepEqual(calls.map(call=>call.body.chat_id),['free','premium']);
+  assert.equal([...LIVE_KV.values.keys()].filter(key=>key.startsWith('betpro:telegram:live-published:')).length,2);
 });
 
 test('deduplicates every channel on repeated delivery',async()=>{
