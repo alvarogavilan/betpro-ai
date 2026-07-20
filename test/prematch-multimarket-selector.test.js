@@ -11,6 +11,11 @@ test('requires probability and exact line',()=>{
   assert.ok(missingLine.blockers.includes('EXACT_LINE_REQUIRED'));
 });
 
+test('requires an explicit draw push probability for draw no bet',()=>{
+  const result=validatePrematchMarketCandidate({...base,marketFamily:'draw_no_bet',selection:'away',bet365Odds:2.05,modelProbability:0.6});
+  assert.ok(result.blockers.includes('PUSH_PROBABILITY_REQUIRED'));
+});
+
 test('rejects shallow historical samples like five matches per team',()=>{
   const result=validatePrematchMarketCandidate({...base,marketFamily:'match_winner',selection:'away',bet365Odds:2.625,modelProbability:0.45,evidence:{...base.evidence,historical:{recentSample:{homeMatches:5,awayMatches:5},sampleSize:10,headToHead:{matches:1}}}});
   assert.ok(result.blockers.includes('HOME_RECENT_SAMPLE_TOO_SMALL'));
@@ -31,6 +36,24 @@ test('selects stronger totals value after comparing three real market families',
   assert.equal(result.selected.fairOdds,1.724);
   assert.equal(result.safety.humanReviewRequired,true);
   assert.equal(result.safety.automaticPublication,false);
+});
+
+test('prefers a protected positive-value result market over a high-variance 1X2 price',()=>{
+  const result=selectBestPrematchMarket([
+    {...base,riskPenalty:0,marketFamily:'match_winner',selection:'away',bet365Odds:4.4,modelProbability:0.27},
+    {...base,riskPenalty:0,marketFamily:'double_chance',selection:'away_or_draw',bet365Odds:1.65,modelProbability:0.7},
+    {...base,riskPenalty:0,marketFamily:'draw_no_bet',selection:'away',bet365Odds:2.05,modelProbability:0.6,pushProbability:0.25}
+  ]);
+  assert.equal(result.ok,true);
+  assert.equal(result.selected.marketFamily,'draw_no_bet');
+  assert.equal(result.selected.pushProbability,0.25);
+  assert.equal(result.selected.lossProbability,0.3);
+  assert.equal(result.selected.expectedValue,0.1725);
+  const highOdds=result.discarded.find(item=>item.market==='match_winner');
+  assert.equal(highOdds.odds,4.4);
+  assert.equal(highOdds.lossProbability,0.73);
+  assert.equal(highOdds.reason,'LOWER_RISK_ADJUSTED_VALUE');
+  assert.ok(result.selected.riskPenalty<highOdds.riskPenalty);
 });
 
 test('blocks a lone 1X2 candidate instead of pretending alternatives were compared',()=>{
@@ -54,7 +77,8 @@ test('requires material edge and expected value, not merely positive values',()=
 test('supports governed non-1X2 market families',()=>{
   for(const marketFamily of ['btts','draw_no_bet','double_chance','asian_handicap','team_totals','corners','cards','shots','player_props']){
     const needsLine=['asian_handicap','team_totals','corners','cards','shots','player_props'].includes(marketFamily);
-    const result=validatePrematchMarketCandidate({...base,marketFamily,selection:'candidate',...(needsLine?{line:1.5}:{}),bet365Odds:2,modelProbability:0.56});
+    const needsPush=marketFamily==='draw_no_bet';
+    const result=validatePrematchMarketCandidate({...base,marketFamily,selection:'candidate',...(needsLine?{line:1.5}:{}),...(needsPush?{pushProbability:0.25}:{}),bet365Odds:2,modelProbability:0.56});
     assert.equal(result.ok,true,marketFamily);
   }
 });
