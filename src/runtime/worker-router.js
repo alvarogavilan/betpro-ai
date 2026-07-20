@@ -13,6 +13,7 @@ import { handleShadowSettlementAdmin } from '../operations/shadow-settlement-adm
 import { handleApprovedPickDeliveryAdmin } from '../operations/approved-pick-delivery-admin.js';
 import { handleLiveAutoDeliveryAdmin } from '../operations/live-auto-delivery-admin.js';
 import { handleCombinationPickAdmin } from '../operations/combination-pick-admin.js';
+import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
 import { handlePrivateTelegramPickAdmin, handleTelegramPickReviewWebhook } from '../operations/private-telegram-pick-admin.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
@@ -52,6 +53,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/picks/deliver') return handleApprovedPickDeliveryAdmin(request, env);
       if (p === '/api/admin/picks/live-auto-deliver') return handleLiveAutoDeliveryAdmin(request, env);
       if (p === '/api/admin/picks/combinations') return handleCombinationPickAdmin(request, env);
+      if (p === '/api/admin/picks/combinations/review') return handleCombinationReviewAdmin(request, env);
       if (p === '/api/admin/picks/settlement') return handleShadowSettlementAdmin(request, env);
       if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
