@@ -55,6 +55,33 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
+      - name: Ensure governed third bookmaker is selected
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output bookmaker-selection.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/providers/odds-api-io/select-peer" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"confirmed":true,"bookmaker":"Unibet"}')
+          export BOOKMAKER_SELECTION_HTTP_STATUS="$status"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const status=Number(process.env.BOOKMAKER_SELECTION_HTTP_STATUS||0);
+          let body=null;
+          try{body=JSON.parse(fs.readFileSync('bookmaker-selection.json','utf8'));}catch{}
+          if(status<200||status>=300||body?.ok!==true){
+            console.error(`Governed bookmaker selection failed with HTTP ${status}: ${body?.error||'UNKNOWN_ERROR'}`);
+            process.exit(9);
+          }
+          if(body?.after?.consensusReady!==true&&body?.before?.consensusReady!==true){
+            console.error('Three-bookmaker consensus is still not ready after selection recovery.');
+            process.exit(9);
+          }
+          NODE
+
       - name: Require Bet365 provider capability before pipeline
         shell: bash
         run: |
@@ -97,7 +124,7 @@ jobs:
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"recoveryProbe":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+            --data '{"source":"remote","confirmRemote":true,"recoveryProbe":true,"recoveryProbeUnits":2,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 20
 
       - name: Normalize canonical pick and preserve joined evidence
@@ -236,6 +263,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
           path: |
+            bookmaker-selection.json
             bet365-provider-verification-body.json
             bet365-provider-verification.json
             readiness.json
