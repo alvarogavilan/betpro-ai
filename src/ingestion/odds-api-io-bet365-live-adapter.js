@@ -3,13 +3,55 @@ const DEFAULT_LIMIT=100;
 const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
 const RATE_LIMIT_COOLDOWN_KEY='provider:odds-api-io:verify-cooldown:v1';
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS=15*60*1000;
+const MAX_RATE_LIMIT_COOLDOWN_MS=6*60*60*1000;
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
 function normalizeName(value){ return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|sc|afc|club|deportivo|calcio)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
 function eventTeams(event={}){ return { home:normalizeName(event.home || event.homeTeam || event.teams?.home?.name), away:normalizeName(event.away || event.awayTeam || event.teams?.away?.name) }; }
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
-async function fetchJson(url,fetchImpl=fetch){ const response=await fetchImpl(url,{ headers:{ accept:'application/json' } }); if(!response?.ok) throw new Error(`odds_api_io_http_${response?.status||'unknown'}`); return response.json().catch(()=>{ throw new Error('odds_api_io_invalid_json'); }); }
+function responseHeader(response,name){ try{return text(response?.headers?.get?.(name));}catch(_){return '';} }
+function safeErrorDetail(body){ const detail=text(body?.error||body?.message); return detail.slice(0,200)||null; }
+function parseResetMs(value){
+  const raw=text(value);
+  if(!raw) return null;
+  const numeric=Number(raw);
+  if(Number.isFinite(numeric)) return numeric>1e12?numeric:numeric*1000;
+  const parsed=Date.parse(raw);
+  return Number.isFinite(parsed)?parsed:null;
+}
+function parseRetryAfterMs(value,nowMs=Date.now()){
+  const raw=text(value);
+  if(!raw) return null;
+  const seconds=Number(raw);
+  if(Number.isFinite(seconds)&&seconds>=0) return nowMs+seconds*1000;
+  const parsed=Date.parse(raw);
+  return Number.isFinite(parsed)?parsed:null;
+}
+function rateLimitMetadata(response,body){
+  const resetRaw=responseHeader(response,'x-ratelimit-reset');
+  const resetMs=parseResetMs(resetRaw);
+  return {
+    limit:responseHeader(response,'x-ratelimit-limit')||null,
+    remaining:responseHeader(response,'x-ratelimit-remaining')||null,
+    reset:resetMs===null?null:new Date(resetMs).toISOString(),
+    retryAfter:responseHeader(response,'retry-after')||null,
+    detail:safeErrorDetail(body)
+  };
+}
+async function fetchJson(url,fetchImpl=fetch){
+  const response=await fetchImpl(url,{ headers:{ accept:'application/json' } });
+  let body=null,invalidJson=false;
+  try{ body=await response.json(); }catch(_){ invalidJson=true; }
+  if(!response?.ok){
+    const error=new Error(`odds_api_io_http_${response?.status||'unknown'}`);
+    error.status=response?.status||null;
+    if(response?.status===429) error.rateLimit=rateLimitMetadata(response,body);
+    throw error;
+  }
+  if(invalidJson) throw new Error('odds_api_io_invalid_json');
+  return body;
+}
 function aliasTokens(value){ return normalizeName(value).split(' ').filter(Boolean).filter(token=>!SAFE_ALIAS_NOISE.has(token)); }
 function contiguousMultiTokenAlias(shorter,longer){
   if(shorter.length<2||shorter.length>=longer.length) return false;
@@ -46,7 +88,14 @@ function nearestLiveCandidates(fixture={},events=[],limit=3){
 }
 function matchLiveEvent(fixture={},events=[]){ const matches=events.filter(event=>sameTeams(fixture,event)); if(matches.length===1) return { matched:true,event:matches[0],reason:null }; if(matches.length>1) return { matched:false,event:null,reason:'BET365_LIVE_EVENT_AMBIGUOUS' }; return { matched:false,event:null,reason:'BET365_LIVE_EVENT_NOT_FOUND' }; }
 function store(env={}){ return env.LIVE_KV || env.BETPRO_MEMORY || null; }
-function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(6*60*60*1000,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
+function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(MAX_RATE_LIMIT_COOLDOWN_MS,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
+function cooldownTarget(env={},nowMs=Date.now(),rateLimit={}){
+  const resetMs=parseResetMs(rateLimit?.reset);
+  if(Number.isFinite(resetMs)&&resetMs>nowMs) return { untilMs:Math.min(resetMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'x-ratelimit-reset' };
+  const retryAfterMs=parseRetryAfterMs(rateLimit?.retryAfter,nowMs);
+  if(Number.isFinite(retryAfterMs)&&retryAfterMs>nowMs) return { untilMs:Math.min(retryAfterMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'retry-after' };
+  return { untilMs:nowMs+cooldownDuration(env),source:'configured-fallback' };
+}
 async function readCooldown(env={},nowMs=Date.now()){
   const kv=store(env);
   if(!kv?.get) return null;
@@ -55,17 +104,28 @@ async function readCooldown(env={},nowMs=Date.now()){
     const parsed=raw?JSON.parse(raw):null;
     const untilMs=Date.parse(parsed?.until||'');
     if(!Number.isFinite(untilMs)||untilMs<=nowMs) return null;
-    return { until:new Date(untilMs).toISOString(),remainingMs:untilMs-nowMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+    return { ...parsed,until:new Date(untilMs).toISOString(),remainingMs:untilMs-nowMs,reason:'ODDS_API_IO_RATE_LIMITED' };
   }catch(_){ return null; }
 }
-async function writeCooldown(env={},nowMs=Date.now()){
+async function writeCooldown(env={},nowMs=Date.now(),rateLimit={}){
   const kv=store(env);
-  const durationMs=cooldownDuration(env);
-  const until=new Date(nowMs+durationMs).toISOString();
+  const target=cooldownTarget(env,nowMs,rateLimit);
+  const durationMs=Math.max(1000,target.untilMs-nowMs);
+  const until=new Date(target.untilMs).toISOString();
+  const stored={
+    until,
+    reason:'ODDS_API_IO_RATE_LIMITED',
+    source:target.source,
+    limit:text(rateLimit?.limit)||null,
+    remaining:text(rateLimit?.remaining)||null,
+    reset:text(rateLimit?.reset)||null,
+    retryAfter:text(rateLimit?.retryAfter)||null,
+    detail:text(rateLimit?.detail).slice(0,200)||null
+  };
   if(kv?.put){
-    try{ await kv.put(RATE_LIMIT_COOLDOWN_KEY,JSON.stringify({ until,reason:'ODDS_API_IO_RATE_LIMITED' }),{ expirationTtl:Math.max(60,Math.ceil(durationMs/1000)) }); }catch(_){}
+    try{ await kv.put(RATE_LIMIT_COOLDOWN_KEY,JSON.stringify(stored),{ expirationTtl:Math.max(60,Math.ceil(durationMs/1000)) }); }catch(_){}
   }
-  return { until,remainingMs:durationMs,reason:'ODDS_API_IO_RATE_LIMITED' };
+  return { ...stored,remainingMs:durationMs };
 }
 async function fetchLiveCatalog(env={},fetchImpl=fetch){
   const apiKey=key(env);
@@ -83,9 +143,10 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch){
       if(events.length) break;
     }catch(error){
       const message=String(error?.message||error);
-      attempts.push({ status,ok:false,error:message });
+      const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
+      attempts.push({ status,ok:false,error:message,...(quota?{quota}:{}) });
       if(/429|rate/i.test(message)){
-        cooldown=await writeCooldown(env);
+        cooldown=await writeCooldown(env,Date.now(),quota||{});
         break;
       }
     }
@@ -110,4 +171,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };

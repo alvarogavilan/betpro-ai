@@ -93,3 +93,22 @@ test('stops catalog fallback after 429 and shares verification cooldown',async()
   assert.equal(second.attempts.length,0);
   assert.equal(second.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
 });
+
+test('uses provider reset headers for the shared 429 cooldown',async()=>{
+  const kv=new MemoryKV();
+  const reset=new Date(Date.now()+120000).toISOString();
+  const env={ BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000',LIVE_KV:kv };
+  const result=await adapter.fetchLiveCatalog(env,async()=>new Response(
+    JSON.stringify({ error:'Rate limit exceeded. Please try again later.' }),
+    { status:429,headers:{'x-ratelimit-limit':'5000','x-ratelimit-remaining':'0','x-ratelimit-reset':reset,'retry-after':'30'} }
+  ));
+  assert.equal(result.attempts[0].quota.limit,'5000');
+  assert.equal(result.attempts[0].quota.remaining,'0');
+  assert.equal(result.attempts[0].quota.reset,reset);
+  assert.equal(result.cooldown.until,reset);
+  assert.equal(result.cooldown.source,'x-ratelimit-reset');
+  assert.equal(result.cooldown.detail,'Rate limit exceeded. Please try again later.');
+  const stored=JSON.parse(await kv.get(adapter.RATE_LIMIT_COOLDOWN_KEY));
+  assert.equal(stored.until,reset);
+  assert.equal(stored.source,'x-ratelimit-reset');
+});
