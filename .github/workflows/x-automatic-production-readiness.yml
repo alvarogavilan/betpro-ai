@@ -24,7 +24,7 @@ jobs:
     environment: production
     timeout-minutes: 10
     outputs:
-      summary: ${{ steps.publish-summary.outputs.json }}
+      summary: ${{ steps.publish_summary.outputs.json }}
     steps:
       - name: Wait for stable Worker propagation
         if: github.event_name == 'push'
@@ -85,7 +85,7 @@ jobs:
           jq . x-production-summary.json
 
       - name: Publish redacted summary to independent reporter
-        id: publish-summary
+        id: publish_summary
         if: always()
         shell: bash
         run: |
