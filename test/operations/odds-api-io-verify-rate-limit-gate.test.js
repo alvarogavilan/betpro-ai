@@ -14,9 +14,9 @@ class MemoryKV{
   async delete(key){this.map.delete(key);}
 }
 function request(path='/api/admin/providers/odds-api-io/verify',body={}){
-  return new Request(`https://worker.example${path}`,{method:'POST',headers:{'x-admin-token':'admin-test-value','content-type':'application/json'},body:JSON.stringify(body)});
+  return new Request(`https://worker.example${path}`,{method:'POST',headers:{'x-admin-token':'admin','content-type':'application/json'},body:JSON.stringify(body)});
 }
-function env(kv=new MemoryKV(),extra={}){return{BETPRO_ADMIN_TOKEN:'admin-test-value',BETPRO_ODDS_API_IO_KEY:'provider-test-value',LIVE_KV:kv,...extra};}
+function env(kv=new MemoryKV(),extra={}){return{BETPRO_ADMIN_TOKEN:'admin',BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv,...extra};}
 
 async function withForbiddenFetch(t,run){
   const originalFetch=globalThis.fetch;
