@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { requestPrivateReviewTelegram } from './request-private-review-telegram.mjs';
 
 function proposals(payload){
   if(!payload||typeof payload!=='object')return [];
@@ -26,8 +27,10 @@ export async function persistLiveCandidate({base,adminToken,fetchImpl=fetch,payl
   const response=await fetchImpl(`${base}/api/admin/picks/shadow-ledger`,{method:'POST',headers:{'content-type':'application/json','x-admin-token':adminToken},body:JSON.stringify({proposal,humanReviewApproved:false})});
   const body=await json(response);
   const duplicate=response.status===422&&Array.isArray(body?.blockers)&&body.blockers.includes('SHADOW_RECORD_ALREADY_EXISTS');
-  if(response.status===201||duplicate)return {...body,ok:true,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status};
-  return {...body,ok:false,source,error:body?.error||'LIVE_SHADOW_LEDGER_PERSIST_FAILED',httpStatus:response.status};
+  if(response.status!==201&&!duplicate)return {...body,ok:false,source,error:body?.error||'LIVE_SHADOW_LEDGER_PERSIST_FAILED',httpStatus:response.status};
+  const privateReview=await requestPrivateReviewTelegram({base,adminToken,fetchImpl});
+  if(privateReview.ok!==true)return {...body,ok:false,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status,privateReview,error:privateReview.error||'LIVE_PRIVATE_REVIEW_TELEGRAM_FAILED'};
+  return {...body,ok:true,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status,privateReview};
 }
 
 async function main(){
