@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: betpro-production-pick-truth
@@ -118,6 +119,8 @@ jobs:
           const liveHigh=Array.isArray(top.highValue)?top.highValue:[];
           const diagnosis={
             generatedAt:new Date().toISOString(),
+            runId:process.env.GITHUB_RUN_ID||null,
+            sha:process.env.GITHUB_SHA||null,
             telegramPrivate:{ready:telegram.ready===true,blockers:Array.isArray(telegram.blockers)?telegram.blockers:[],tokenConfigured:telegram.tokenConfigured===true,privateChatConfigured:telegram.privateChatConfigured===true,kvReady:telegram.kvReady===true},
             xMarketing:{ready:xMarketing.ready===true,blockers:Array.isArray(xMarketing.blockers)?xMarketing.blockers:[],queueEnabled:xMarketing.queueEnabled===true,storageReady:xMarketing.storageReady===true,credentialsComplete:xMarketing.credentials?.complete===true,queueDepth:xMarketing.queueDepth??null,errorCount:xMarketing.errorCount??null,externalEffectsExecuted:false},
             prematch:{ready:prematch.ready===true,bestPick:prematch.bestPick??null,blockers:blockers.length?blockers:(prematch.bestPick?[]:['NO_BEST_PICK']),accepted:prematch.opportunitiesAccepted??prematch.metrics?.accepted??null,intelligenceEvidence:prematch.metrics?.consensus?.intelligenceEvidence??null,bet365Reference:prematch.metrics?.consensus?.bet365Reference??null,shadowLedger:shadow},
@@ -143,6 +146,62 @@ jobs:
           fs.writeFileSync('production-pick-truth.json',JSON.stringify(diagnosis,null,2));
           console.log(JSON.stringify({telegramPrivateReady:diagnosis.telegramPrivate.ready,xMarketingReady:diagnosis.xMarketing.ready,xMarketingBlocker:diagnosis.xMarketing.blockers[0]||null,prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,accumulatorStatus:diagnosis.accumulator.status,combinationReviewRequested:combination?.privateReview?.ok===true,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
           NODE
+
+      - name: Publish production truth issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const truth = JSON.parse(fs.readFileSync('production-pick-truth.json', 'utf8'));
+            const list = (value) => Array.isArray(value) && value.length ? value.map(item => `\`${String(item)}\``).join(', ') : 'none';
+            const body = [
+              'Updated automatically by the Production Pick Truth Run.',
+              '',
+              `Run: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              '',
+              '```json',
+              JSON.stringify({
+                generatedAt: truth.generatedAt,
+                runId: truth.runId,
+                sha: truth.sha,
+                nextAction: truth.nextAction,
+                telegramPrivate: truth.telegramPrivate,
+                xMarketing: truth.xMarketing,
+                prematch: {
+                  ready: truth.prematch?.ready,
+                  blockers: truth.prematch?.blockers,
+                  accepted: truth.prematch?.accepted,
+                  bestPickPresent: Boolean(truth.prematch?.bestPick)
+                },
+                accumulator: {
+                  status: truth.accumulator?.status,
+                  reason: truth.accumulator?.reason,
+                  eligibleLegs: truth.accumulator?.eligibleLegs,
+                  combinedOdds: truth.accumulator?.combinedOdds
+                },
+                live: {
+                  topCount: truth.live?.topCount,
+                  highValueCount: truth.live?.highValueCount,
+                  bestPresent: Boolean(truth.live?.best)
+                },
+                safety: truth.safety
+              }, null, 2),
+              '```',
+              '',
+              `**Next action:** \`${truth.nextAction}\``,
+              '',
+              `**Telegram blockers:** ${list(truth.telegramPrivate?.blockers)}`,
+              '',
+              `**X blockers:** ${list(truth.xMarketing?.blockers)}`,
+              '',
+              `**Prematch blockers:** ${list(truth.prematch?.blockers)}`
+            ].join('\n');
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 421,
+              body
+            });
 
       - name: Upload full evidence
         if: always()
