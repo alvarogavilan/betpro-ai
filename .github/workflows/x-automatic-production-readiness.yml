@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 10
+    outputs:
+      summary: ${{ steps.publish-summary.outputs.json }}
     steps:
       - name: Wait for stable Worker propagation
         if: github.event_name == 'push'
@@ -82,7 +84,23 @@ jobs:
             '{runId:$runId,sha:$sha,readiness:$readiness[0],schedule:$schedule[0],process:$process[0],verifiedPostId:($process[0].result.postId // $process[0].post.result.postId // null)}' > x-production-summary.json
           jq . x-production-summary.json
 
-      - name: Upload X readiness evidence
+      - name: Publish redacted summary to independent reporter
+        id: publish-summary
+        if: always()
+        shell: bash
+        run: |
+          if test -f x-production-summary.json && jq -e . x-production-summary.json >/dev/null 2>&1; then
+            compact="$(jq -c . x-production-summary.json)"
+          else
+            compact='{"readiness":{"ready":false,"blockers":["X_SUMMARY_NOT_PRODUCED"],"automaticReadiness":{"ready":false,"blockers":["X_SUMMARY_NOT_PRODUCED"]}},"schedule":{"scheduled":false,"skipped":"summary_not_produced"},"process":{"processed":false,"skipped":"summary_not_produced"},"verifiedPostId":null}'
+          fi
+          {
+            echo 'json<<BETPRO_X_SUMMARY'
+            echo "$compact"
+            echo 'BETPRO_X_SUMMARY'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload protected X readiness evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -92,13 +110,66 @@ jobs:
             x-schedule.json
             x-process.json
             x-production-summary.json
+          if-no-files-found: warn
           retention-days: 14
 
-      - name: Update operational issue
+  report:
+    name: Report X operational result
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Build independent redacted report
+        env:
+          PROTECTED_RESULT: ${{ needs.verify.result }}
+          PROTECTED_SUMMARY: ${{ needs.verify.outputs.summary }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${PROTECTED_SUMMARY:-}" ] && printf '%s' "$PROTECTED_SUMMARY" | jq -e . >/dev/null 2>&1; then
+            printf '%s\n' "$PROTECTED_SUMMARY" | jq --arg protectedJobResult "${PROTECTED_RESULT:-unknown}" '. + {protectedJobResult:$protectedJobResult}' > x-operational-report.json
+          else
+            normalized="$(printf '%s' "${PROTECTED_RESULT:-unknown}" | tr '[:lower:]-' '[:upper:]_')"
+            blocker="X_PROTECTED_VERIFY_JOB_${normalized}"
+            jq -n \
+              --arg runId "${{ github.run_id }}" \
+              --arg sha "${{ github.sha }}" \
+              --arg protectedJobResult "${PROTECTED_RESULT:-unknown}" \
+              --arg blocker "$blocker" \
+              '{runId:$runId,sha:$sha,protectedJobResult:$protectedJobResult,readiness:{ok:true,ready:false,blockers:[$blocker],automaticReadiness:{ready:false,blockers:[$blocker]}},schedule:{ok:true,scheduled:false,skipped:"protected_job_unavailable"},process:{ok:true,processed:false,skipped:"protected_job_unavailable"},verifiedPostId:null}' > x-operational-report.json
+          fi
+          jq . x-operational-report.json
+
+      - name: Upload independent X operational report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-automatic-operational-report-${{ github.run_id }}
+          path: x-operational-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Update operational issue from independent reporter
         if: always()
         uses: actions/github-script@v7
+        env:
+          PROTECTED_RESULT: ${{ needs.verify.result }}
         with:
           script: |
             const fs = require('fs');
-            const summary = fs.readFileSync('x-production-summary.json','utf8');
-            await github.rest.issues.update({owner: context.repo.owner,repo: context.repo.repo,issue_number: 492,body: `Updated automatically by the protected X readiness workflow.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n\`\`\`json\n${summary}\n\`\`\``});
+            let summary;
+            try {
+              summary = fs.readFileSync('x-operational-report.json','utf8');
+            } catch {
+              summary = JSON.stringify({
+                runId: String(context.runId),
+                sha: context.sha,
+                protectedJobResult: process.env.PROTECTED_RESULT || 'unknown',
+                readiness: { ready: false, blockers: ['X_INDEPENDENT_REPORT_NOT_PRODUCED'] },
+                schedule: { scheduled: false, skipped: 'independent_report_unavailable' },
+                process: { processed: false, skipped: 'independent_report_unavailable' },
+                verifiedPostId: null
+              }, null, 2);
+            }
+            await github.rest.issues.update({owner: context.repo.owner,repo: context.repo.repo,issue_number: 492,body: `Updated automatically by the independent X operational reporter. No success is valid without a real X post ID.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n\`\`\`json\n${summary}\n\`\`\``});
