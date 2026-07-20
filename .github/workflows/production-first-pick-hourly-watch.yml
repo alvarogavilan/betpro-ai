@@ -26,7 +26,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: betpro-production-first-pick-hourly-watch
+  group: betpro-production-provider-watch
   cancel-in-progress: false
 
 jobs:
