@@ -9,7 +9,7 @@ function currentNewsEvidence(proposal,candidate){
   return evidence&&typeof evidence==='object'&&!Array.isArray(evidence)?evidence:null;
 }
 function newsEvidenceBlockers(proposal,candidate){
-  const risks=list(proposal?.risks||candidate.risks).map(text).filter(Boolean);
+  const risks=list(proposal?.risks||candidate?.risks).map(text).filter(Boolean);
   if(!risks.some((risk)=>CRITICAL_NEWS_PATTERN.test(risk)))return [];
   const evidence=currentNewsEvidence(proposal,candidate),blockers=[];
   if(!evidence) return ['CURRENT_TEAM_NEWS_EVIDENCE_REQUIRED'];
