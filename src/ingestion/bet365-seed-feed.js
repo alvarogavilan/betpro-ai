@@ -40,18 +40,72 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');
   const candidates = Array.isArray(targetEvents) ? targetEvents : [];
   const limit = boundedSeedLimit(env.BETPRO_ODDS_API_IO_SEED_EVENT_LIMIT);
+  const boundedCandidates = candidates.slice(0, limit).map(normalizeVerifiedProviderFixture);
   const events = [];
   const failures = [];
+  let consensusDiscovery = null;
 
-  for (const event of candidates.slice(0, limit)) {
+  if (boundedCandidates.length) {
+    try {
+      const consensus = await bet365Adapter.fetchOddsApiIoConsensusFeed(env, fetchImpl, nowMs, boundedCandidates);
+      consensusDiscovery = consensus.discovery || null;
+      for (const event of Array.isArray(consensus.events) ? consensus.events : []) {
+        events.push({ ...normalizeVerifiedProviderFixture(event), evidenceRole:'BET365_MULTI_BOOKMAKER_SEED' });
+      }
+    } catch (error) {
+      const reason = clean(error?.message || error);
+      failures.push({ eventId:null, reason, stage:'MULTI_BOOKMAKER_CONSENSUS' });
+      if (reason === 'odds_api_io_http_429') {
+        return {
+          source:'odds-api-io-bet365-seed',
+          fetchedAt:new Date(nowMs).toISOString(),
+          events,
+          discovery:{
+            mode:'bet365_catalog_bounded_consensus_rate_limited',
+            candidatesReceived:candidates.length,
+            candidatesExamined:boundedCandidates.length,
+            eventsAccepted:0,
+            failures,
+            consensus:consensusDiscovery,
+            bet365ReferenceOnly:false,
+            minimumBookmakersRequired:3,
+            committeeStillRequired:true,
+            humanReviewStillRequired:true
+          }
+        };
+      }
+    }
+  }
+
+  if (events.length) {
+    return {
+      source:'odds-api-io-bet365-seed',
+      fetchedAt:new Date(nowMs).toISOString(),
+      events,
+      discovery:{
+        mode:'bet365_catalog_bounded_multi_bookmaker_consensus',
+        candidatesReceived:candidates.length,
+        candidatesExamined:boundedCandidates.length,
+        eventsAccepted:events.length,
+        failures,
+        consensus:consensusDiscovery,
+        bet365ReferenceOnly:false,
+        minimumBookmakersRequired:3,
+        committeeStillRequired:true,
+        humanReviewStillRequired:true
+      }
+    };
+  }
+
+  for (const event of boundedCandidates) {
     try {
       const { payload } = await bet365Adapter.fetchBet365Reference(apiKey, event, fetchImpl);
       const odds = bet365Adapter.normalizeMoneyline(event, payload, nowMs);
-      if (odds.length) events.push({ ...normalizeVerifiedProviderFixture(event), odds, evidenceRole:'BET365_REFERENCE_SEED' });
-      else failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING' });
+      if (odds.length) events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED' });
+      else failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING', stage:'REFERENCE_FALLBACK' });
     } catch (error) {
       const reason = clean(error?.message || error);
-      failures.push({ eventId:event.id || null, reason });
+      failures.push({ eventId:event.id || null, reason, stage:'REFERENCE_FALLBACK' });
       if (reason === 'odds_api_io_http_429') break;
     }
   }
@@ -63,10 +117,12 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     discovery:{
       mode:'bet365_reference_seed_after_empty_contextual_discovery',
       candidatesReceived:candidates.length,
-      candidatesExamined:Math.min(candidates.length, limit),
+      candidatesExamined:boundedCandidates.length,
       eventsAccepted:events.length,
       failures,
+      consensus:consensusDiscovery,
       bet365ReferenceOnly:true,
+      minimumBookmakersRequired:3,
       committeeStillRequired:true,
       humanReviewStillRequired:true
     }
