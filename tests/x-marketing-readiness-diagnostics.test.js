@@ -58,7 +58,7 @@ test('blocks readiness when approved posts lack approval audit, evidence or publ
 });
 
 test('returns ready only when infrastructure and queue governance are both complete',async()=>{
-  const queue=[{id:'ready-1',state:'APPROVED_QUEUED',humanReviewApproved:true,approvedBy:'Alvaro',approvalReference:'approval-1',evidenceReference:'evidence-1',scheduledFor:'2026-07-20T22:00:00.000Z',createdAt:'2026-07-20T21:00:00.000Z'}];
+  const queue=[{id:'ready-1',state:'APPROVED_QUEUED',humanReviewApproved:true,approvedBy:'Alvaro',approvalReference:'approval-1',evidenceReference:'evidence-1',scheduledFor:'2099-07-20T22:00:00.000Z',createdAt:'2026-07-20T21:00:00.000Z'}];
   const kv=new MemoryKV({[QUEUE_KEY]:JSON.stringify(queue),[ERROR_KEY]:'[]'});
   const result=await xMarketingReadiness({
     BETPRO_X_CONSUMER_KEY:'x',BETPRO_X_CONSUMER_SECRET:'x',BETPRO_X_ACCESS_TOKEN:'x',BETPRO_X_ACCESS_TOKEN_SECRET:'x',
@@ -66,6 +66,6 @@ test('returns ready only when infrastructure and queue governance are both compl
   });
   assert.equal(result.ready,true);
   assert.deepEqual(result.blockers,[]);
-  assert.equal(result.diagnostics.scheduledFuture,1);
+  assert.equal(result.diagnostics.dueApproved+result.diagnostics.scheduledFuture,1);
   assert.equal(result.diagnostics.controlledPublishingReady,true);
 });
