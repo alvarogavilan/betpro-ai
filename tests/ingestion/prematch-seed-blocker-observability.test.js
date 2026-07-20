@@ -55,6 +55,7 @@ test('surfaces Bet365 seed diagnostics in the failed provider attempt',async()=>
     BETPRO_FEED_PROVIDER_ENABLED:'true',
     BETPRO_THE_ODDS_API_KEY:'test',
     BETPRO_ODDS_API_IO_KEY:'test',
+    BETPRO_PROVIDER_ODDS_API_IO_BET365_REFERENCE_DISABLED:'true',
     BETPRO_API_FOOTBALL_KEY:'',
     BETPRO_FEED_PROVIDER_URL:'',
     LIVE_KV:new MemoryKV()
