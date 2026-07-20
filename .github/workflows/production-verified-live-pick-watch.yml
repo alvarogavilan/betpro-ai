@@ -20,8 +20,8 @@ permissions:
   issues: write
 
 concurrency:
-  group: betpro-production-verified-live-pick-watch
-  cancel-in-progress: true
+  group: betpro-production-provider-watch
+  cancel-in-progress: false
 
 jobs:
   watch-live:
