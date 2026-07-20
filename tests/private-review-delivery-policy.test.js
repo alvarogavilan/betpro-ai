@@ -12,7 +12,7 @@ function memoryKv(){
   };
 }
 
-const publication={homeTeam:'Incheon United',awayTeam:'Jeonbuk Hyundai Motors',kickoff:'2026-07-18T12:00:00Z',market:'match_winner',selection:'away',odds:2.25,live:false};
+const publication={homeTeam:'Incheon United',awayTeam:'Jeonbuk Hyundai Motors',kickoff:new Date(Date.now()+60*60*1000).toISOString(),market:'match_winner',selection:'away',odds:2.25,live:false};
 
 test('same sporting opportunity keeps one fingerprint across different record ids',()=>{
   const first=privateReviewFingerprint({recordId:'record-a',fixtureId:'fixture-77'},publication);
