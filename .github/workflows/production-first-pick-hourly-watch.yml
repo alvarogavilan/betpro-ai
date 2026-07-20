@@ -9,8 +9,13 @@ on:
       - main
     paths:
       - 'src/ingestion/**'
+      - '!src/ingestion/odds-api-io-bet365-live-adapter.js'
       - 'src/intelligence/**'
+      - '!src/intelligence/api-football-live-radar-adapter.js'
+      - '!src/intelligence/live-radar-bet365-verifier.js'
       - 'src/operations/**'
+      - '!src/operations/live-radar-admin.js'
+      - '!src/operations/live-radar-verified-*.js'
       - 'src/decision/**'
       - 'src/radar/**'
       - 'scripts/first-pick-watch-*.mjs'
