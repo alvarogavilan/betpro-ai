@@ -11,10 +11,18 @@ function eventTeams(event={}){ return { home:normalizeName(event.home || event.h
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
 async function fetchJson(url,fetchImpl=fetch){ const response=await fetchImpl(url,{ headers:{ accept:'application/json' } }); if(!response?.ok) throw new Error(`odds_api_io_http_${response?.status||'unknown'}`); return response.json().catch(()=>{ throw new Error('odds_api_io_invalid_json'); }); }
 function aliasTokens(value){ return normalizeName(value).split(' ').filter(Boolean).filter(token=>!SAFE_ALIAS_NOISE.has(token)); }
+function contiguousMultiTokenAlias(shorter,longer){
+  if(shorter.length<2||shorter.length>=longer.length) return false;
+  for(let start=0;start<=longer.length-shorter.length;start+=1){
+    if(shorter.every((token,index)=>token===longer[start+index])) return true;
+  }
+  return false;
+}
 function conservativeTeamAlias(left,right){
   const a=aliasTokens(left),b=aliasTokens(right);
   if(!a.length||!b.length) return false;
-  return a.length===b.length && a.every((token,index)=>token===b[index]);
+  if(a.length===b.length) return a.every((token,index)=>token===b[index]);
+  return a.length<b.length ? contiguousMultiTokenAlias(a,b) : contiguousMultiTokenAlias(b,a);
 }
 function sameTeams(left={},right={}){ const a=eventTeams(left),b=eventTeams(right); return conservativeTeamAlias(a.home,b.home)&&conservativeTeamAlias(a.away,b.away); }
 function tokenSimilarity(left,right){
@@ -102,4 +110,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };
