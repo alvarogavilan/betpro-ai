@@ -1,5 +1,5 @@
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
-const { installSelectedConsensusRecovery } = require('./odds-api-io-selected-consensus');
+const { installSelectedConsensusRecovery, stageEmbeddedBet365Feed } = require('./odds-api-io-selected-consensus');
 installSelectedConsensusRecovery(bet365Adapter);
 
 const DEFAULT_SEED_LIMIT = 12;
@@ -113,6 +113,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   }
 
   if (events.length) {
+    stageEmbeddedBet365Feed(env,events,nowMs,'odds-api-io-seed-consensus');
     return {
       source:'odds-api-io-bet365-seed',
       fetchedAt:new Date(nowMs).toISOString(),
@@ -163,6 +164,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     }
   }
 
+  if(events.length)stageEmbeddedBet365Feed(env,events,nowMs,'odds-api-io-reference-fallback');
   const capabilityFallback = consensusDiscovery?.capabilityBlocked === true;
   return {
     source:'odds-api-io-bet365-seed',
