@@ -109,6 +109,8 @@ export function selectBestPrematchMarket(candidates=[],options={}){
   const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
   const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
   const minFamilies=finite(options.minMarketFamiliesCompared)??DEFAULT_MIN_MARKET_FAMILIES_COMPARED;
+  const minRecent=finite(options.minRecentMatchesPerTeam)??DEFAULT_MIN_RECENT_MATCHES_PER_TEAM;
+  const minHistorical=finite(options.minTotalHistoricalSample)??DEFAULT_MIN_TOTAL_HISTORICAL_SAMPLE;
   for(const candidate of Array.isArray(candidates)?candidates:[]){
     const validation=validatePrematchMarketCandidate(candidate,options);
     if(!validation.ok){evaluated.push({candidate,eligible:false,blockers:validation.blockers});continue;}
