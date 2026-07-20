@@ -36,11 +36,13 @@ test('wrangler commits only stable non-secret feed defaults', () => {
 
   assert.deepEqual(vars, {
     BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?page=1',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
     BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '25',
   });
   assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, undefined, 'the environment-specific enable flag must be preserved from Cloudflare instead of overwritten on deploy');
-  assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
+  assert.equal(new URL(vars.BETPRO_API_FOOTBALL_URL).pathname, '/odds', 'the committed provider URL must target the stable JSON odds endpoint');
+  assert.equal(new URL(vars.BETPRO_API_FOOTBALL_URL).searchParams.has('date'), false, 'date-specific provider URLs must not be committed');
   assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote variables and secrets are preserved');
 });
 
