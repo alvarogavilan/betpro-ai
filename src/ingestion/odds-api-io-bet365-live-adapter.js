@@ -1,9 +1,13 @@
+const prematchCatalog=require('./odds-api-io-bet365-adapter.js');
+
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_LIMIT=100;
 const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
 const RATE_LIMIT_COOLDOWN_KEY='provider:odds-api-io:verify-cooldown:v1';
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS=15*60*1000;
 const MAX_RATE_LIMIT_COOLDOWN_MS=6*60*60*1000;
+const LIVE_CATALOG_FUTURE_TOLERANCE_MS=30*60*1000;
+const { CATALOG_CACHE_KEY,CATALOG_STALE_FALLBACK_TTL_MS }=prematchCatalog;
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
@@ -127,10 +131,55 @@ async function writeCooldown(env={},nowMs=Date.now(),rateLimit={}){
   }
   return { ...stored,remainingMs:durationMs };
 }
-async function fetchLiveCatalog(env={},fetchImpl=fetch){
+function plausibleLiveCatalogEvent(event={},nowMs=Date.now()){
+  const startsAtMs=Date.parse(event.startsAt||event.date||event.kickoff||event.startTime||'');
+  return Number.isFinite(startsAtMs)
+    && startsAtMs<=nowMs+LIVE_CATALOG_FUTURE_TOLERANCE_MS
+    && startsAtMs>=nowMs-CATALOG_STALE_FALLBACK_TTL_MS;
+}
+function cacheDiagnostics(cache={}){
+  return {
+    used:cache.used===true,
+    source:cache.source||'shared_prematch_catalog',
+    reason:cache.reason||null,
+    fetchedAt:cache.fetchedAt||null,
+    ageMs:Number.isFinite(cache.ageMs)?cache.ageMs:null,
+    eventsAccepted:Array.isArray(cache.events)?cache.events.length:Number(cache.eventsAccepted)||0
+  };
+}
+async function readSharedLiveCatalog(env={},nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.get) return { used:false,reason:'CATALOG_CACHE_UNAVAILABLE',events:[] };
+  try{
+    const raw=await kv.get(CATALOG_CACHE_KEY);
+    const parsed=raw?JSON.parse(raw):null;
+    const fetchedAtMs=Date.parse(parsed?.fetchedAt||'');
+    const ageMs=nowMs-fetchedAtMs;
+    if(!Array.isArray(parsed?.events)||!Number.isFinite(ageMs)||ageMs<0||ageMs>CATALOG_STALE_FALLBACK_TTL_MS){
+      return { used:false,reason:'CATALOG_CACHE_MISSING_OR_EXPIRED',fetchedAt:parsed?.fetchedAt||null,ageMs,events:[] };
+    }
+    const events=parsed.events.filter(event=>plausibleLiveCatalogEvent(event,nowMs));
+    return {
+      used:events.length>0,
+      source:'shared_prematch_catalog',
+      reason:events.length?'BOUNDED_SHARED_CATALOG':'NO_PLAUSIBLE_LIVE_EVENTS',
+      fetchedAt:parsed.fetchedAt,
+      ageMs,
+      events
+    };
+  }catch(_){ return { used:false,reason:'CATALOG_CACHE_INVALID',events:[] }; }
+}
+async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
   const apiKey=key(env);
-  const activeCooldown=await readCooldown(env);
-  if(activeCooldown) return { events:[],attempts:[],cooldown:activeCooldown,suppressed:true };
+  const activeCooldown=await readCooldown(env,nowMs);
+  if(activeCooldown){
+    const cached=await readSharedLiveCatalog(env,nowMs);
+    return { events:[],attempts:[],cooldown:activeCooldown,suppressed:true,cache:{...cacheDiagnostics(cached),usableAfterCooldown:cached.used===true} };
+  }
+  const cached=await readSharedLiveCatalog(env,nowMs);
+  if(cached.used){
+    return { events:cached.events,attempts:[],cooldown:null,suppressed:false,cache:cacheDiagnostics(cached) };
+  }
   const statuses=[...new Set([text(env.BETPRO_ODDS_API_IO_LIVE_STATUS)||'live','inplay'])];
   const events=[];
   const attempts=[];
@@ -146,16 +195,16 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch){
       const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
       attempts.push({ status,ok:false,error:message,...(quota?{quota}:{}) });
       if(/429|rate/i.test(message)){
-        cooldown=await writeCooldown(env,Date.now(),quota||{});
+        cooldown=await writeCooldown(env,nowMs,quota||{});
         break;
       }
     }
   }
-  return { events,attempts,cooldown,suppressed:false };
+  return { events,attempts,cooldown,suppressed:false,cache:cacheDiagnostics(cached) };
 }
-async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
+async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=Date.now()){
   const apiKey=key(env);
-  const catalog=await fetchLiveCatalog(env,fetchImpl);
+  const catalog=await fetchLiveCatalog(env,fetchImpl,nowMs);
   const payloads={};
   const matches=[];
   for(const fixture of fixtures){
@@ -168,7 +217,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch){
       matches.push({ fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true });
     }catch(error){ matches.push({ fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,reason:String(error?.message||error) }); }
   }
-  return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
+  return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,candidateScore,nearestLiveCandidates,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,fetchLiveCatalog,fetchBet365LivePayloads };
