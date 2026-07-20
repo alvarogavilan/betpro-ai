@@ -133,7 +133,7 @@ jobs:
           const matched=matches.some(item=>item?.matched===true);
           const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
           const rateLimited=providerErrors.some(item=>String(item?.error||'').includes('RATE_LIMIT'))
-            || JSON.stringify(body?.matchedStatisticsRecovery||{}).includes('stoppedAfterRateLimit')
+            || body?.matchedStatisticsRecovery?.stoppedAfterRateLimit === true
             || JSON.stringify(body).includes('Too many requests. You have exceeded the limit of requests per minute');
           const eligible=events.length>0 && matched && candidates.length===0 && !rateLimited;
           fs.writeFileSync('matched-fast-recheck.json',JSON.stringify({eligible,executed:false,matched,rateLimited},null,2));
