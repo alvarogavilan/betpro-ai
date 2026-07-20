@@ -70,6 +70,9 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   }
   return {events:accepted,discovery};
 }
+function failedRecovery(error,candidateCount=0){
+  return {attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};
+}
 function installSelectedConsensusRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
   const original=adapter.fetchOddsApiIoConsensusFeed;
@@ -79,8 +82,12 @@ function installSelectedConsensusRecovery(adapter){
     if(Array.isArray(feed?.events)&&feed.events.length)return feed;
     if(feed?.discovery?.capabilityBlocked!==true)return feed;
     const candidates=Array.isArray(candidatesInput)?candidatesInput:[];
-    const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);
-    return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode:recovery.events.length?'account_selected_multi_bookmaker_consensus':feed.discovery.mode}};
+    try{
+      const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);
+      return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode:recovery.events.length?'account_selected_multi_bookmaker_consensus':feed.discovery.mode}};
+    }catch(error){
+      return {...feed,discovery:{...feed.discovery,selectedBookmakerConsensus:failedRecovery(error,candidates.length)}};
+    }
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});
   return adapter;
