@@ -97,7 +97,7 @@ jobs:
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+            --data '{"source":"remote","confirmRemote":true,"recoveryProbe":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 20
 
       - name: Normalize canonical pick and preserve joined evidence
