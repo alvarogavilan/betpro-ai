@@ -14,6 +14,8 @@ const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
 const MAX_RATE_LIMIT_RETRY_DELAY_MS = 100_000;
 const DEFAULT_EMPTY_STATS_RETRY_DELAY_MS = 15_000;
 const MAX_EMPTY_STATS_RETRY_DELAY_MS = 30_000;
+const DEFAULT_EMPTY_STATS_ATTEMPTS = 2;
+const MAX_EMPTY_STATS_ATTEMPTS = 2;
 const DEFAULT_STATS_RECOVERY_LIMIT = 3;
 const MAX_STATS_RECOVERY_LIMIT = 10;
 
@@ -26,6 +28,7 @@ function rateLimitRetryDelayMs(result = {}, options = {}) {
 }
 function matchedStatisticsRetryDelayMs(options = {}) { return Number.isFinite(options.matchedStatisticsRetryDelayMs) ? Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.matchedStatisticsRetryDelayMs))) : DEFAULT_RATE_LIMIT_RETRY_DELAY_MS; }
 function emptyStatisticsRetryDelayMs(options = {}) { return Number.isFinite(options.emptyStatisticsRetryDelayMs) ? Math.max(0, Math.min(MAX_EMPTY_STATS_RETRY_DELAY_MS, Math.floor(options.emptyStatisticsRetryDelayMs))) : DEFAULT_EMPTY_STATS_RETRY_DELAY_MS; }
+function emptyStatisticsAttempts(options = {}) { const configured = Number(options.emptyStatisticsAttempts); return Math.max(1, Math.min(MAX_EMPTY_STATS_ATTEMPTS, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_EMPTY_STATS_ATTEMPTS)); }
 function statisticsRecoveryLimit(options = {}) { const configured = Number(options.statisticsRecoveryLimit); return Math.max(1, Math.min(MAX_STATS_RECOVERY_LIMIT, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_STATS_RECOVERY_LIMIT)); }
 function payloadForFixture(payloads = {}, fixtureId) { if (!payloads || typeof payloads !== 'object') return {}; return payloads[String(fixtureId)] || payloads[fixtureId] || {}; }
 function recoveryPriority(event = {}, payloads = {}) {
@@ -70,11 +73,12 @@ async function requestWithOneRateLimitRetry(request, fixtureId, stage, diagnosti
   return null;
 }
 async function requestStatisticsWithEmptyRetry(fetchImpl, key, fixtureId, diagnostics, options = {}) {
-  for (let emptyAttempt = 1; emptyAttempt <= 2; emptyAttempt += 1) {
+  const attempts = emptyStatisticsAttempts(options);
+  for (let emptyAttempt = 1; emptyAttempt <= attempts; emptyAttempt += 1) {
     const statistics = await requestWithOneRateLimitRetry(() => apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`),fixtureId,'statistics',diagnostics,options);
     if (!statistics) return null;
     if (statistics.length > 0) return statistics;
-    if (emptyAttempt === 1) {
+    if (emptyAttempt < attempts) {
       const delayMs = emptyStatisticsRetryDelayMs(options);
       diagnostics.emptyStatisticsRetries.push({ fixtureId,attempt:emptyAttempt,delayMs });
       await sleep(delayMs);
@@ -102,7 +106,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
-  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,failed:[] };
+  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:emptyStatisticsAttempts(options),targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,failed:[] };
   if (!eligible.length) return { events,diagnostics };
   const key = apiFootballKey(env);
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
@@ -172,5 +176,5 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v4',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
 }
-export { statisticsRecoveryLimit, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
+export { statisticsRecoveryLimit, emptyStatisticsAttempts, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
 export default { runVerifiedLiveRadarScan };
