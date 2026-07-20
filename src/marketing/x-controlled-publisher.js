@@ -2,7 +2,9 @@ const X_POST_URL = 'https://api.x.com/2/tweets';
 const text = (value) => String(value ?? '').trim();
 const percentEncode = (value) => encodeURIComponent(String(value)).replace(/[!'()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
 const encoder = new TextEncoder();
+const PROHIBITED_CLAIMS = /(?:apuesta\s+segura|ganancia\s+garantizada|100\s*%\s*segur|sin\s+riesgo|dinero\s+f[aá]cil|guaranteed\s+(?:win|profit)|risk[- ]free)/i;
 
+function enabled(value) { return value === true || text(value).toLowerCase() === 'true'; }
 function requiredOAuthSecrets(env = {}) {
   return {
     consumerKey: text(env.BETPRO_X_CONSUMER_KEY),
@@ -105,6 +107,25 @@ function nonce() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+function approvalMode(input = {}, env = {}, blockers = []) {
+  const state = text(input.state).toUpperCase();
+  const human = state === 'PENDING_HUMAN_REVIEW' && input.humanReviewApproved === true && text(input.approvedBy) && text(input.approvalReference);
+  const automaticRequested = state === 'PENDING_AUTOMATIC_POLICY' || input.automaticPolicyApproved === true;
+  const automatic = enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED) && state === 'PENDING_AUTOMATIC_POLICY' && input.automaticPolicyApproved === true && text(input.automaticPolicyReference);
+  if (human) return 'HUMAN';
+  if (automatic) return 'AUTOMATIC_POLICY';
+  if (automaticRequested && !enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)) blockers.push('X_AUTOMATIC_POLICY_DISABLED');
+  if (automaticRequested && !text(input.automaticPolicyReference)) blockers.push('X_AUTOMATIC_POLICY_REFERENCE_REQUIRED');
+  if (!automaticRequested) {
+    if (state !== 'PENDING_HUMAN_REVIEW') blockers.push('PENDING_HUMAN_REVIEW_REQUIRED');
+    if (input.humanReviewApproved !== true) blockers.push('HUMAN_APPROVAL_REQUIRED');
+    if (!text(input.approvedBy)) blockers.push('APPROVER_REQUIRED');
+    if (!text(input.approvalReference)) blockers.push('APPROVAL_REFERENCE_REQUIRED');
+  }
+  if (!human && !automatic) blockers.push('X_APPROVAL_MODE_REQUIRED');
+  return null;
+}
+
 export function validateXPublication(input = {}, env = {}) {
   const blockers = [];
   const content = text(input.content);
@@ -115,13 +136,11 @@ export function validateXPublication(input = {}, env = {}) {
   if (!credentials.accessTokenSecret) blockers.push('X_ACCESS_TOKEN_SECRET_REQUIRED');
   if (!content) blockers.push('X_CONTENT_REQUIRED');
   if (content.length > 280) blockers.push('X_CHARACTER_LIMIT_EXCEEDED');
-  if (text(input.state).toUpperCase() !== 'PENDING_HUMAN_REVIEW') blockers.push('PENDING_HUMAN_REVIEW_REQUIRED');
-  if (input.humanReviewApproved !== true) blockers.push('HUMAN_APPROVAL_REQUIRED');
-  if (!text(input.approvedBy)) blockers.push('APPROVER_REQUIRED');
-  if (!text(input.approvalReference)) blockers.push('APPROVAL_REFERENCE_REQUIRED');
+  if (PROHIBITED_CLAIMS.test(content)) blockers.push('X_PROHIBITED_MARKETING_CLAIM');
+  const mode = approvalMode(input, env, blockers);
   if (!text(input.evidenceReference)) blockers.push('EVIDENCE_REFERENCE_REQUIRED');
   if (input.externalEffectsExecuted === true) blockers.push('EXTERNAL_EFFECT_ALREADY_EXECUTED');
-  return { ok: blockers.length === 0, blockers, content, replyToPostId: text(input.replyToPostId) || null, credentials };
+  return { ok: blockers.length === 0, blockers: [...new Set(blockers)], content, approvalMode: mode, replyToPostId: text(input.replyToPostId) || null, credentials };
 }
 
 export function buildOAuth1Authorization(method, url, credentials, options = {}) {
@@ -154,7 +173,8 @@ export async function publishApprovedXPost(input = {}, env = {}, options = {}) {
   let payload = {};
   try { payload = await response.json(); } catch {}
   if (!response.ok || !text(payload?.data?.id)) return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PUBLICATION'], httpStatus: response.status, externalEffectsExecuted: false };
-  return { ok: true, channel: 'X', postId: text(payload.data.id), replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
+  return { ok: true, channel: 'X', postId: text(payload.data.id), approvalMode: validation.approvalMode, replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
 }
 
+export { PROHIBITED_CLAIMS };
 export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost };
