@@ -42,7 +42,12 @@ function enabled(value) {
   return String(value || '').trim().toLowerCase() === 'true';
 }
 
-export async function xMarketingReadiness(env = {}) {
+function readinessNow(options = {}) {
+  const configured = Number(options.nowMs);
+  return Number.isFinite(configured) ? configured : Date.now();
+}
+
+export async function xMarketingReadiness(env = {}, options = {}) {
   const credentials = {
     consumerKey: Boolean(text(env.BETPRO_X_CONSUMER_KEY)),
     consumerSecret: Boolean(text(env.BETPRO_X_CONSUMER_SECRET)),
@@ -68,7 +73,7 @@ export async function xMarketingReadiness(env = {}) {
     const errors = await listMarketingErrors(env);
     queueDepth = Number(queue?.queueDepth || 0);
     errorCount = Array.isArray(errors?.errors) ? errors.errors.length : 0;
-    diagnostics = buildXReadinessDiagnostics(queue?.queue || [], errors?.errors || []);
+    diagnostics = buildXReadinessDiagnostics(queue?.queue || [], errors?.errors || [], readinessNow(options));
     blockers.push(...diagnostics.blockers);
   }
   const uniqueBlockers = [...new Set(blockers)];
