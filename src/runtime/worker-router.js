@@ -5,6 +5,7 @@
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
 import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
+import { handleOddsApiIoBookmakerSelectionAdmin } from '../operations/odds-api-io-bookmaker-selection-admin.js';
 import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
@@ -61,6 +62,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
+      if (p === '/api/admin/providers/odds-api-io/selected-bookmakers') return handleOddsApiIoBookmakerSelectionAdmin(request, env);
       if (p === '/api/admin/providers/odds-api-io/verify') return handleOddsApiIoVerifyAdmin(request, env);
       if (p === '/api/admin/live/radar/scan') return handleLiveRadarAdmin(request, env);
       if (p === '/api/admin/live/radar/verified-scan') return handleVerifiedLiveRadarAdmin(request, env);
