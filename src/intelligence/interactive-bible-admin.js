@@ -1,5 +1,6 @@
 import { buildBibleIndex, queryBible } from './interactive-bible.js';
 import { CANONICAL_BIBLE_SECTIONS } from './canonical-bible-sections.js';
+import { buildBibleCompletenessReport } from './bible-completeness-report.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -64,6 +65,9 @@ export async function handleInteractiveBibleAdmin(request, env = {}) {
 
   const index = buildBibleIndex(loaded.sections);
   const result = queryBible(index, query, { limit });
+  const completeness = buildBibleCompletenessReport(loaded.sections, {
+    staleAfterDays: body.staleAfterDays || url.searchParams.get('staleAfterDays') || 30
+  });
   return json({
     ...result,
     bible: 'betpro-interactive-bible-v1',
@@ -72,6 +76,7 @@ export async function handleInteractiveBibleAdmin(request, env = {}) {
     registrySource: loaded.source,
     warning: loaded.warning || null,
     sectionCount: index.sectionCount,
+    completeness,
     externalEffectsExecuted: false
   }, result.ok ? 200 : 400);
 }
