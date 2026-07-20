@@ -54,13 +54,12 @@ function selectSeedProbeEvents(events = [], limit = DEFAULT_SEED_LIMIT) {
 }
 
 function blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, consensusDiscovery }) {
-  const reason = consensusDiscovery?.rateLimited ? 'rate_limited' : 'capability_blocked';
   return {
     source:'odds-api-io-bet365-seed',
     fetchedAt:new Date(nowMs).toISOString(),
     events,
     discovery:{
-      mode:`bet365_catalog_bounded_consensus_${reason}`,
+      mode:'bet365_catalog_bounded_consensus_rate_limited',
       candidatesReceived:candidates.length,
       candidatesExamined:consensusDiscovery?.candidatesExamined || 0,
       sampledEventIds:sampled.map(event=>event.id),
@@ -133,11 +132,12 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     };
   }
 
-  if (consensusDiscovery?.rateLimited || consensusDiscovery?.capabilityBlocked) {
+  if (consensusDiscovery?.rateLimited) {
     return blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, consensusDiscovery });
   }
 
   let referenceCandidatesExamined = 0;
+  let referenceRateLimited = false;
   for (const event of sampled) {
     referenceCandidatesExamined++;
     try {
@@ -151,22 +151,31 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     } catch (error) {
       const reason = clean(error?.message || error);
       failures.push({ eventId:event.id || null, reason, stage:'REFERENCE_FALLBACK' });
-      if (reason === 'odds_api_io_http_429') break;
+      if (reason === 'odds_api_io_http_429') {
+        referenceRateLimited = true;
+        break;
+      }
     }
   }
 
+  const capabilityFallback = consensusDiscovery?.capabilityBlocked === true;
   return {
     source:'odds-api-io-bet365-seed',
     fetchedAt:new Date(nowMs).toISOString(),
     events,
     discovery:{
-      mode:'bet365_reference_seed_after_empty_contextual_discovery',
+      mode:capabilityFallback
+        ? 'bet365_reference_seed_after_consensus_capability_blocked'
+        : 'bet365_reference_seed_after_empty_contextual_discovery',
       candidatesReceived:candidates.length,
       candidatesExamined:referenceCandidatesExamined,
       sampledEventIds:sampled.map(event=>event.id),
       eventsAccepted:events.length,
       failures,
       consensus:consensusDiscovery,
+      consensusCapabilityBlocked:capabilityFallback,
+      referenceFallbackAllowed:capabilityFallback,
+      referenceRateLimited,
       distributedCatalogueProbe:true,
       stopsAfterFirstVerifiedEvent:true,
       bet365ReferenceOnly:true,
