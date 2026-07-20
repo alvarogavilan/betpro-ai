@@ -13,7 +13,7 @@ test('classifies API-Football requests-per-minute response as rate limited and a
     LIVE_KV: new MemoryKV(),
     BETPRO_FEED_PROVIDER_ENABLED: 'true',
     BETPRO_FEED_PROVIDER: 'api-football',
-    BETPRO_API_FOOTBALL_KEY: 'test-key',
+    BETPRO_API_FOOTBALL_KEY: 'present',
     BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?page=1',
     BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET: '5',
     BETPRO_PROVIDER_API_FOOTBALL_FALLBACKS: '',
