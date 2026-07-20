@@ -31,7 +31,7 @@ for(const live of [true,false]){
       selection:'home',
       odds:2.1,
       live,
-      startsAt:live ? null : new Date(Date.now()+60*60*1000).toISOString()
+      kickoff:live ? null : new Date(Date.now()+60*60*1000).toISOString()
     };
 
     const first=await reservePrivateReviewNotification({LIVE_KV},record,publication);
