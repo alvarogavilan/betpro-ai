@@ -9,6 +9,25 @@ function immutableApproval(record={}){
     && record?.humanReviewDecision?.decision==='APPROVE';
 }
 
+export function normalizeTelegramDestinations(value){
+  const raw=Array.isArray(value)?value:[value];
+  const destinations=[];
+  for(const item of raw){
+    for(const token of text(item).toLowerCase().split(/[,+\s]+/).filter(Boolean)){
+      if(['both','ambos','all','todos'].includes(token)){ destinations.push('free','premium'); continue; }
+      if(['free','gratis','gratuito'].includes(token))destinations.push('free');
+      if(['premium','private','privado','vip'].includes(token))destinations.push('premium');
+    }
+  }
+  return [...new Set(destinations.length?destinations:['free','premium'])];
+}
+
+function madridDay(value=Date.now()){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));
+  const part=type=>parts.find(item=>item.type===type)?.value||'';
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
 export function buildAutomaticLiveTelegramMessage(record={},publication={}){
   const minute=number(publication.minute),score=text(publication.score),line=text(publication.line);
   const selection=[text(publication.selection),line].filter(Boolean).join(' ');
@@ -45,7 +64,7 @@ export function buildApprovedTelegramMessage(record={},publication={}){
   ].filter(value=>value!==null&&value!==undefined).join('\n');
 }
 
-function validate(record={},publication={},env={}){
+function validate(record={},publication={},env={},destinations=[]){
   const blockers=[];
   if(!immutableApproval(record))blockers.push('IMMUTABLE_HUMAN_APPROVAL_REQUIRED');
   if(publication.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
@@ -55,8 +74,8 @@ function validate(record={},publication={},env={}){
   const odds=number(publication.odds??record.odds);
   if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
   if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
-  if(!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');
-  if(!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');
+  if(destinations.includes('free')&&!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');
+  if(destinations.includes('premium')&&!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)blockers.push('LIVE_KV_REQUIRED');
   return blockers;
 }
@@ -67,29 +86,61 @@ async function telegramSend(fetchImpl,token,chatId,message){
   return response?.ok&&body?.ok!==false?{ok:true,messageId:body?.result?.message_id??null}:{ok:false,status:response?.status??0,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
 }
 
+async function readLiveFreeCounter(env,at){
+  const day=madridDay(at),key=`betpro:telegram:live-free-daily:${day}`,raw=await env.LIVE_KV.get(key);
+  if(!raw)return {day,key,count:0,fingerprints:[]};
+  try{ const parsed=JSON.parse(raw); return {day,key,count:Number(parsed?.count)||0,fingerprints:Array.isArray(parsed?.fingerprints)?parsed.fingerprints:[]}; }
+  catch{ return {day,key,count:Number(raw)||0,fingerprints:[]}; }
+}
+
+async function reserveLiveFreePublication(env,fingerprint,at){
+  const state=await readLiveFreeCounter(env,at);
+  if(state.fingerprints.includes(fingerprint))return {...state,allowed:true,duplicate:true,limit:2};
+  if(state.count>=2)return {...state,allowed:false,duplicate:false,limit:2};
+  return {...state,allowed:true,duplicate:false,limit:2};
+}
+
+async function commitLiveFreePublication(env,reservation,fingerprint,at){
+  if(reservation.duplicate)return;
+  const fingerprints=[...new Set([...reservation.fingerprints,fingerprint])];
+  await env.LIVE_KV.put(reservation.key,JSON.stringify({day:reservation.day,count:fingerprints.length,fingerprints,updatedAt:new Date(at??Date.now()).toISOString()}),{expirationTtl:172800});
+}
+
 export async function publishApprovedPickToPublicTelegram(env={},record={},publication={},message='',options={}){
-  const blockers=validate(record,publication,env);
+  const destinations=normalizeTelegramDestinations(options.destinations??record?.humanReviewDecision?.destinations);
+  const blockers=validate(record,publication,env,destinations);
   const pickType=live(publication)?'live':'prematch';
-  if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,pickType,blockers,externalEffectsExecuted:false,results:[]};
+  if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,pickType,destinations,blockers,externalEffectsExecuted:false,results:[]};
   const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),fetchImpl=options.fetchImpl||fetch;
   const rendered=text(message)||buildApprovedTelegramMessage(record,publication);
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.line??''}:${publication.odds}`);
-  const targets=[['free',text(env.BETPRO_TELEGRAM_FREE_CHAT_ID)],['premium',text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)]];
+  const chatIds={free:text(env.BETPRO_TELEGRAM_FREE_CHAT_ID),premium:text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)};
   const results=[];
-  for(const [channel,chatId] of targets){
-    const key=`betpro:telegram:approved-published:${channel}:${fingerprint}`;
+  for(const channel of destinations){
+    const chatId=chatIds[channel],key=`betpro:telegram:approved-published:${channel}:${fingerprint}`;
     const existing=await env.LIVE_KV.get(key);
     if(existing){results.push({channel,chatId,ok:true,duplicate:true,idempotent:true});continue;}
+    let liveFreeReservation=null;
+    if(pickType==='live'&&channel==='free'){
+      liveFreeReservation=await reserveLiveFreePublication(env,fingerprint,options.at);
+      if(!liveFreeReservation.allowed){
+        results.push({channel,chatId,ok:true,skipped:true,duplicate:false,reason:'DAILY_FREE_LIVE_LIMIT_REACHED',limit:liveFreeReservation.limit,count:liveFreeReservation.count,day:liveFreeReservation.day});
+        continue;
+      }
+    }
     const sent=await telegramSend(fetchImpl,token,chatId,rendered);
     results.push({channel,chatId,...sent,duplicate:false});
-    if(sent.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatId,messageId:sent.messageId,publishedAt:new Date().toISOString()}),{expirationTtl:604800});
+    if(sent.ok){
+      await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatId,messageId:sent.messageId,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:604800});
+      if(liveFreeReservation)await commitLiveFreePublication(env,liveFreeReservation,fingerprint,options.at);
+    }
   }
-  const ok=results.length===2&&results.every(item=>item.ok===true);
-  return {ok,blocked:false,attempted:true,automaticLive:false,pickType,blockers:ok?[]:['APPROVED_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate),results};
+  const ok=results.length===destinations.length&&results.every(item=>item.ok===true);
+  return {ok,blocked:false,attempted:true,automaticLive:false,pickType,destinations,dailyFreeLiveLimit:2,blockers:ok?[]:['APPROVED_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate&&!item.skipped),results};
 }
 
 export async function publishApprovedLiveToPublicTelegram(env={},record={},publication={},message='',options={}){
   return publishApprovedPickToPublicTelegram(env,record,publication,message,options);
 }
 
-export default {publishApprovedPickToPublicTelegram,publishApprovedLiveToPublicTelegram,buildApprovedTelegramMessage,buildAutomaticLiveTelegramMessage};
+export default {publishApprovedPickToPublicTelegram,publishApprovedLiveToPublicTelegram,buildApprovedTelegramMessage,buildAutomaticLiveTelegramMessage,normalizeTelegramDestinations};
