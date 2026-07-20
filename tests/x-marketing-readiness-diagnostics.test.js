@@ -46,7 +46,7 @@ test('blocks readiness when approved posts lack approval audit, evidence or publ
   const result=await xMarketingReadiness({
     BETPRO_X_CONSUMER_KEY:'x',BETPRO_X_CONSUMER_SECRET:'x',BETPRO_X_ACCESS_TOKEN:'x',BETPRO_X_ACCESS_TOKEN_SECRET:'x',
     BETPRO_X_MARKETING_QUEUE_ENABLED:'true',MARKETING_KV:kv
-  });
+  },{nowMs:NOW});
   assert.equal(result.ready,false);
   assert.equal(result.diagnostics.controlledPublishingReady,false);
   assert.deepEqual(result.diagnostics.approvalGaps,['approval-gap']);
@@ -63,7 +63,7 @@ test('returns ready only when infrastructure and queue governance are both compl
   const result=await xMarketingReadiness({
     BETPRO_X_CONSUMER_KEY:'x',BETPRO_X_CONSUMER_SECRET:'x',BETPRO_X_ACCESS_TOKEN:'x',BETPRO_X_ACCESS_TOKEN_SECRET:'x',
     BETPRO_X_MARKETING_QUEUE_ENABLED:'true',LIVE_KV:kv
-  });
+  },{nowMs:NOW});
   assert.equal(result.ready,true);
   assert.deepEqual(result.blockers,[]);
   assert.equal(result.diagnostics.scheduledFuture,1);
