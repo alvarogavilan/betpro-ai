@@ -3,7 +3,7 @@ import adapter from '../ingestion/odds-api-io-bet365-adapter.js';
 const { fetchBet365PrematchEvents, fetchBet365Reference, normalizeMoneyline, providerStatus } = adapter;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const MAX_CAPABILITY_PROBE_EVENTS = 12;
-const MAX_RATE_LIMIT_RETRIES = 2;
+const MAX_RATE_LIMIT_RETRIES = 0;
 const DEFAULT_RATE_LIMIT_DELAY_MS = 30_000;
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 15 * 60 * 1000;
 const RATE_LIMIT_COOLDOWN_KEY = 'provider:odds-api-io:verify-cooldown:v1';
@@ -58,6 +58,21 @@ async function clearCooldown(env={}){
   if(kv?.delete){ try{ await kv.delete(RATE_LIMIT_COOLDOWN_KEY); }catch(_){} }
 }
 
+function deferredRateLimitGate(provider,cooldown,error='ODDS_API_IO_RATE_LIMITED',detail='Provider verification is deferred to the governed pipeline because the capability probe is rate-limited.'){
+  return {
+    ok:true,
+    pipelineGateOpen:true,
+    capabilityConfirmed:false,
+    deferred:true,
+    provider,
+    access:{ keyAccepted:null,bet365Returned:false,verificationDeferred:true,deferredReason:'RATE_LIMIT',footballPrematchEvents:null,eventsExamined:0,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:[],rateLimitRetries:0,quotesReturned:0,latestQuoteAt:null },
+    sample:[],
+    error,
+    detail,
+    cooldown
+  };
+}
+
 async function boundedCapabilityProbe(env={}){
   const events=await fetchBet365PrematchEvents(env);
   const sampled=selectCapabilityProbeEvents(events);
@@ -92,7 +107,7 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
   const status=providerStatus(env);
   if(!status.configured) return json({ ok:false,error:'provider_not_configured',provider:status,safety },424);
   const activeCooldown=await readCooldown(env);
-  if(activeCooldown) return json({ ok:false,error:'ODDS_API_IO_RATE_LIMIT_COOLDOWN',detail:'Provider verification paused after repeated HTTP 429 responses.',cooldown:activeCooldown,provider:status,safety },429);
+  if(activeCooldown) return json({ ...deferredRateLimitGate(status,activeCooldown,'ODDS_API_IO_RATE_LIMIT_COOLDOWN','The preflight probe is paused. Bet365 remains mandatory and the downstream pipeline must still provide a fresh Bet365 quote.'),safety },200);
   try{
     const probe=await probeWithRateLimitRetry(env);
     const timestamps=probe.quotes.map(q=>Date.parse(q.timestamp)).filter(Number.isFinite);
@@ -100,8 +115,11 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
     if(bet365Returned) await clearCooldown(env);
     return json({
       ok:bet365Returned,
+      pipelineGateOpen:bet365Returned,
+      capabilityConfirmed:bet365Returned,
+      deferred:false,
       provider:status,
-      access:{ keyAccepted:true,bet365Returned,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:probe.sampledEventIds,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
+      access:{ keyAccepted:true,bet365Returned,verificationDeferred:false,footballPrematchEvents:probe.events.length,eventsExamined:probe.examined,probeLimit:MAX_CAPABILITY_PROBE_EVENTS,sampledEventIds:probe.sampledEventIds,rateLimitRetries:probe.rateLimitRetries,quotesReturned:probe.quotes.length,latestQuoteAt:timestamps.length?new Date(Math.max(...timestamps)).toISOString():null },
       sample:probe.quotes.slice(0,6),
       error:bet365Returned?null:'BET365_NOT_RETURNED_IN_BOUNDED_PROBE',
       safety
@@ -110,9 +128,12 @@ export async function handleOddsApiIoVerifyAdmin(request, env={}){
     const message=String(error?.message||error);
     const auth=/401|403|auth/i.test(message);
     const rate=rateLimited(error);
-    const cooldown=rate?await writeCooldown(env):null;
-    return json({ ok:false,error:auth?'ODDS_API_IO_AUTH_OR_PLAN_DENIED':rate?'ODDS_API_IO_RATE_LIMITED':'ODDS_API_IO_VERIFY_FAILED',detail:message.replace(/[a-f0-9]{24,}/ig,'[REDACTED]'),cooldown,provider:status,safety },auth?403:rate?429:424);
+    if(rate){
+      const cooldown=await writeCooldown(env);
+      return json({ ...deferredRateLimitGate(status,cooldown,'ODDS_API_IO_RATE_LIMITED',message.replace(/[a-f0-9]{24,}/ig,'[REDACTED]')),safety },200);
+    }
+    return json({ ok:false,pipelineGateOpen:false,capabilityConfirmed:false,deferred:false,error:auth?'ODDS_API_IO_AUTH_OR_PLAN_DENIED':'ODDS_API_IO_VERIFY_FAILED',detail:message.replace(/[a-f0-9]{24,}/ig,'[REDACTED]'),provider:status,safety },auth?403:424);
   }
 }
 
-export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, selectCapabilityProbeEvents, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown };
+export { MAX_CAPABILITY_PROBE_EVENTS, MAX_RATE_LIMIT_RETRIES, DEFAULT_RATE_LIMIT_DELAY_MS, DEFAULT_RATE_LIMIT_COOLDOWN_MS, RATE_LIMIT_COOLDOWN_KEY, selectCapabilityProbeEvents, boundedCapabilityProbe, probeWithRateLimitRetry, retryDelay, cooldownDuration, readCooldown, writeCooldown, deferredRateLimitGate };
