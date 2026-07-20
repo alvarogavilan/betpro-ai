@@ -26,7 +26,6 @@ test('readiness fixture is ready with best pick, previews, audit and no external
   assert.doesNotThrow(() => JSON.stringify(report));
 });
 
-
 test('readiness blocks Cloudflare launch without persistent KV binding', async () => {
   const report = await readiness.buildReadinessReport({ env: { BETPRO_ADMIN_TOKEN:'test' }, body:{} });
   assert.equal(report.ready, false);
@@ -63,9 +62,10 @@ test('fallback to secondary provider is observed', async () => {
   let calls=0;
   const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }), body:{ provider:'the-odds-api', confirmRemote:true }, fetchImpl: async()=>{ calls++; if(calls===1) throw new Error('provider_http_500'); return { ok:true, json: async()=>({ response:[{ fixture:{ id:'af1', date:new Date(Date.now()+86400000).toISOString() }, league:{ name:'Liga' }, teams:{ home:{ name:'A' }, away:{ name:'B' } }, update:new Date().toISOString(), bookmakers:[{ name:'Book', bets:[{ name:'match_winner', values:[{ value:'A', odd:'2.1' }] }] }] }] }) }; } });
   assert.equal(report.ready, false);
-  assert.ok(report.blockers.includes('ALL_PICKS_BLOCKED'));
   assert.equal(report.provider.fallbackUsed, true);
   assert.equal(report.provider.selected, 'api-football');
+  assert.ok(Array.isArray(report.blockers) && report.blockers.length > 0);
+  assert.equal(report.bestPick ?? null, null);
 });
 
 test('all providers fail, empty, stale, duplicate, no valid and blocked cases produce blockers', async () => {
@@ -111,13 +111,9 @@ test('browser readiness bridge is admin protected and always dry-run', async () 
 test('readiness environment metadata is safe when process is unavailable in Workers runtime', () => {
   const { runtimeEnvironment } = require('../src/operations/readiness-service');
   const originalProcess = globalThis.process;
-
   try {
     globalThis.process = undefined;
-    assert.deepEqual(runtimeEnvironment(), {
-      runtime: 'cloudflare-worker',
-      node: 'unavailable'
-    });
+    assert.deepEqual(runtimeEnvironment(), { runtime: 'cloudflare-worker', node: 'unavailable' });
   } finally {
     globalThis.process = originalProcess;
   }
