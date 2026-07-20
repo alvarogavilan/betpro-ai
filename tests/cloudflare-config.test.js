@@ -13,7 +13,6 @@ function sectionForBinding(config, tableName, bindingName) {
 test('wrangler config declares the persistent LIVE_KV binding required by readiness', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const liveKv = sectionForBinding(config, 'kv_namespaces', 'LIVE_KV');
-
   assert.ok(liveKv, 'wrangler.toml must bind LIVE_KV so Cloudflare can provide persistent readiness audit storage');
 });
 
@@ -30,23 +29,29 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler commits only stable non-secret feed defaults', () => {
+test('wrangler commits only stable non-secret feed and X governance defaults', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
-
   assert.deepEqual(vars, {
     BETPRO_FEED_PROVIDER: 'api-football',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
     BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '25',
+    BETPRO_X_MARKETING_QUEUE_ENABLED: 'true',
+    BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED: 'true',
+    BETPRO_X_AUTOMATIC_DAILY_LIMIT: '4',
+    BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES: '90',
   });
-  assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, undefined, 'the environment-specific enable flag must be preserved from Cloudflare instead of overwritten on deploy');
+  assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, undefined, 'the environment-specific provider enable flag must be preserved from Cloudflare instead of overwritten on deploy');
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
+  assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
+  assert.equal(vars.BETPRO_X_CONSUMER_SECRET, undefined);
+  assert.equal(vars.BETPRO_X_ACCESS_TOKEN, undefined);
+  assert.equal(vars.BETPRO_X_ACCESS_TOKEN_SECRET, undefined);
   assert.match(config, /^keep_vars\s*=\s*true\s*$/m, 'keep_vars must stay enabled so existing remote variables and secrets are preserved');
 });
 
 test('production deploy command uses the root wrangler config explicitly', () => {
   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler.toml');
   assert.match(pkg.scripts.ci, /wrangler deploy --config wrangler\.toml --dry-run/);
 });
