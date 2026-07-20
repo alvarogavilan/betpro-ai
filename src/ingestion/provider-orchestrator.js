@@ -99,7 +99,10 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   }
   const discoveryEnv=guidedDiscoveryEnv(runtimeEnv,targetEvents);
   const active=await fetchActiveTheOddsApiFootball(discoveryEnv,fetchImpl,nowMs,targetEvents);
-  const candidates=consensusCandidates(active?.events,targetEvents);
+  const oddsCandidates=consensusCandidates(active?.events,targetEvents);
+  const eventOnlyCandidates=consensusCandidates(active?.eventCandidates,targetEvents);
+  const candidates=oddsCandidates.length?oddsCandidates:eventOnlyCandidates;
+  active.discovery={ ...(active.discovery||{}), consensusCandidateSource:oddsCandidates.length?'active_odds':'event_only', eventOnlyConsensusCandidates:eventOnlyCandidates.length };
   if(candidates.length>0){
     try{
       const consensus=await bet365Adapter.fetchOddsApiIoConsensusFeed(runtimeEnv,fetchImpl,nowMs,candidates);
@@ -112,7 +115,7 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
         active.discovery.consensusEventsAdded=added;
         active.discovery.consensusEventsMerged=merged;
         active.events=mergedEvents;
-        active.discovery.mode='active_consensus_plus_bet365_reference';
+        active.discovery.mode=oddsCandidates.length?'active_consensus_plus_bet365_reference':'event_only_multi_bookmaker_consensus';
       }
     }catch(error){
       active.discovery={ ...(active.discovery||{}), consensusCandidates:candidates.length, consensusAugmentationError:redactText(error?.message||error) };

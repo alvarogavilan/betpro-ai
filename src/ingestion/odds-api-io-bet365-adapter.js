@@ -235,6 +235,10 @@ function mergeConsensusOdds(existingOdds = [], bet365Odds = []) {
   }
   return [...merged.values()];
 }
+function peerBookmakerCount(odds = []) {
+  return new Set((Array.isArray(odds) ? odds : []).filter(quote => clean(quote?.market) === 'match_winner' && clean(quote?.bookmaker).toLowerCase() !== 'bet365').map(quote => clean(quote.bookmaker).toLowerCase()).filter(Boolean)).size;
+}
+function consensusRequestMode(event = {}) { return peerBookmakerCount(event?.odds) >= 2 ? 'bet365_reference_only' : 'multi_bookmaker_fallback'; }
 function takeConsensusReferenceFeed(apiKey, nowMs = Date.now()) {
   const cached = pendingConsensusReferenceFeed;
   pendingConsensusReferenceFeed = null;
@@ -275,29 +279,42 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
   const failures = [];
   let candidatesExamined = 0;
   let bookmakerRequests = 0;
+  let bet365ReferenceRequests = 0;
+  let multiBookmakerFallbackRequests = 0;
   let rateLimited = false;
   let capabilityBlocked = false;
   for (const event of candidates.slice(0, scanLimit)) {
     if (events.length >= acceptedLimit || rateLimited || capabilityBlocked) break;
     candidatesExamined++;
+    const requestMode = consensusRequestMode(event);
     try {
-      const { payload:oddsPayload, requests } = await fetchBet365Reference(apiKey, event, fetchImpl);
+      const result = requestMode === 'bet365_reference_only'
+        ? await fetchBet365Reference(apiKey, event, fetchImpl)
+        : await fetchMultiBookmakerConsensus(apiKey, event, requestedBookmakers, fetchImpl);
+      const { payload:oddsPayload, requests } = result;
       bookmakerRequests += requests.length;
-      const bet365Odds = normalizeBet365Markets(event, oddsPayload, nowMs);
-      const odds = mergeConsensusOdds(Array.isArray(event?.odds) ? event.odds : [], bet365Odds);
-      const bookmakers = new Set(odds.map(quote => quote.bookmaker.toLowerCase()));
+      if (requestMode === 'bet365_reference_only') bet365ReferenceRequests += requests.length;
+      else multiBookmakerFallbackRequests += requests.length;
+      const providerOdds = requestMode === 'bet365_reference_only'
+        ? normalizeBet365Markets(event, oddsPayload, nowMs)
+        : mergeConsensusOdds(normalizeAllMoneylines(event, oddsPayload, nowMs), normalizeBet365Markets(event, oddsPayload, nowMs));
+      const odds = mergeConsensusOdds(Array.isArray(event?.odds) ? event.odds : [], providerOdds);
+      const bookmakers = new Set(odds.filter(quote => clean(quote.market) === 'match_winner').map(quote => quote.bookmaker.toLowerCase()));
       const hasBet365 = bookmakers.has('bet365');
       if (hasBet365 && bookmakers.size >= 3) events.push({ ...event, odds });
-      else failures.push({ eventId:event.id, reason:hasBet365 ? 'insufficient_bookmakers' : 'bet365_missing', bookmakerRequests:requests, bookmakersAvailable:[...bookmakers] });
+      else failures.push({ eventId:event.id, reason:hasBet365 ? 'insufficient_bookmakers' : 'bet365_missing', requestMode, bookmakerRequests:requests, bookmakersAvailable:[...bookmakers] });
     } catch (error) {
       bookmakerRequests++;
+      if (requestMode === 'bet365_reference_only') bet365ReferenceRequests++;
+      else multiBookmakerFallbackRequests++;
       const reason = clean(error?.message || error);
-      failures.push({ eventId:event.id, reason, bookmakerRequests:[{ bookmakers:['Bet365'], ok:false, reason }] });
+      failures.push({ eventId:event.id, reason, requestMode, bookmakerRequests:[{ bookmakers:requestMode === 'bet365_reference_only' ? ['Bet365'] : requestedBookmakers, ok:false, reason }] });
       if (reason === 'odds_api_io_http_429') rateLimited = true;
       if (reason === 'odds_api_io_http_403') capabilityBlocked = true;
     }
   }
-  const feed = { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode:'active_consensus_plus_bet365_reference', candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, bet365RequestOnly:true, bookmakerRequests, rateLimited, capabilityBlocked, failures } };
+  const mode = multiBookmakerFallbackRequests > 0 ? 'event_only_multi_bookmaker_consensus' : 'active_consensus_plus_bet365_reference';
+  const feed = { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode, candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, bet365RequestOnly:multiBookmakerFallbackRequests === 0, bookmakerRequests, bet365ReferenceRequests, multiBookmakerFallbackRequests, rateLimited, capabilityBlocked, failures } };
   if (events.length) pendingConsensusReferenceFeed = { apiKey, expiresAt:nowMs + REFERENCE_CACHE_TTL_MS, feed:{ source:'odds-api-io-bet365', fetchedAt:feed.fetchedAt, events } };
   return feed;
 }
@@ -333,6 +350,8 @@ module.exports = {
   fetchBet365Reference,
   fetchMultiBookmakerConsensus,
   mergeConsensusOdds,
+  peerBookmakerCount,
+  consensusRequestMode,
   normalizeCatalogEvent,
   normalizeMoneyline,
   normalizeAllMoneylines,

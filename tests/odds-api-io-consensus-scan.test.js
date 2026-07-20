@@ -6,6 +6,8 @@ const {
   fetchBet365Reference,
   fetchMultiBookmakerConsensus,
   mergeConsensusOdds,
+  peerBookmakerCount,
+  consensusRequestMode,
   consensusBookmakers,
   consensusLimits,
   eventLimit
@@ -21,6 +23,21 @@ const peerOdds = [
   quote('Peer One','home',2.1), quote('Peer One','draw',3.1), quote('Peer One','away',4.1),
   quote('Peer Two','home',2.2), quote('Peer Two','draw',3.2), quote('Peer Two','away',4.2)
 ];
+
+function bet365ProtectedMarkets(){
+  return [
+    ...ml(2,3,4),
+    { name:'Double Chance', updatedAt:fresh, odds:[
+      { selection:'1X', decimalOdd:1.35 },
+      { selection:'X2', decimalOdd:1.55 },
+      { selection:'12', decimalOdd:1.3 }
+    ] },
+    { name:'DNB', updatedAt:fresh, odds:[
+      { selection:'home', decimalOdd:1.6 },
+      { selection:'away', decimalOdd:2.2 }
+    ] }
+  ];
+}
 
 test('uses a deep but bounded Bet365 catalog by default', () => {
   assert.equal(eventLimit({}), 200);
@@ -68,6 +85,13 @@ test('merges active consensus peers with Bet365 without duplicate selections', (
   assert.equal(merged.find(row => row.bookmaker === 'Bet365' && row.selection === 'home').decimalOdd, 2);
 });
 
+test('chooses Bet365-only mode only when two peer bookmakers already exist', () => {
+  assert.equal(peerBookmakerCount(peerOdds),2);
+  assert.equal(consensusRequestMode({ odds:peerOdds }),'bet365_reference_only');
+  assert.equal(consensusRequestMode({ odds:peerOdds.slice(0,3) }),'multi_bookmaker_fallback');
+  assert.equal(consensusRequestMode({ odds:[] }),'multi_bookmaker_fallback');
+});
+
 test('accepts active consensus when Bet365 reference creates three-bookmaker coverage', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
   const requested = [];
@@ -80,17 +104,44 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   assert.equal(result.events[0].odds.length, 9);
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.bet365RequestOnly, true);
+  assert.equal(result.discovery.bet365ReferenceRequests,1);
+  assert.equal(result.discovery.multiBookmakerFallbackRequests,0);
   assert.equal(result.discovery.bookmakerRequests, 1);
   assert.equal(result.discovery.capabilityBlocked, false);
   assert.deepEqual(requested, ['Bet365']);
 });
 
-test('rejects fewer than two active consensus peers even with Bet365', async () => {
+test('uses one bounded multi-bookmaker request when paid peer odds are unavailable', async () => {
+  const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[] }];
+  const requested=[];
+  const fetchImpl=async url=>{
+    requested.push(new URL(url).searchParams.get('bookmakers'));
+    return { ok:true,status:200,json:async()=>payload({
+      Bet365:bet365ProtectedMarkets(),
+      SingBet:ml(2.1,3.1,4.1),
+      Unibet:ml(2.2,3.2,4.2)
+    }) };
+  };
+  const result=await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' },fetchImpl,nowMs,candidates);
+  assert.equal(result.events.length,1);
+  assert.deepEqual(requested,['Bet365,SingBet,Unibet,William Hill,Betway']);
+  assert.equal(result.discovery.mode,'event_only_multi_bookmaker_consensus');
+  assert.equal(result.discovery.bet365RequestOnly,false);
+  assert.equal(result.discovery.bet365ReferenceRequests,0);
+  assert.equal(result.discovery.multiBookmakerFallbackRequests,1);
+  assert.equal(result.discovery.bookmakerRequests,1);
+  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length,9);
+  assert.equal(result.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
+  assert.equal(result.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
+});
+
+test('rejects fewer than three bookmakers after the multi-bookmaker fallback', async () => {
   const candidates = [{ id:'1', odds:[quote('Peer One','home',2.1), quote('Peer One','draw',3.1), quote('Peer One','away',4.1)] }];
   const fetchImpl = async () => ({ ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) });
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 0);
   assert.equal(result.discovery.failures[0].reason, 'insufficient_bookmakers');
+  assert.equal(result.discovery.failures[0].requestMode,'multi_bookmaker_fallback');
 });
 
 test('stops immediately after provider rate limiting', async () => {

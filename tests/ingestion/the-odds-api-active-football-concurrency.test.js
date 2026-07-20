@@ -83,9 +83,34 @@ test('active discovery isolates event endpoint failures and still returns valid 
 
   assert.equal(out.events.length, 1);
   assert.equal(out.events[0].homeTeam, 'Home');
+  assert.equal(out.eventCandidates.length,1);
+  assert.equal(out.eventCandidates[0].id,'g1');
   assert.equal(out.discovery.sportsScanned, 3);
   assert.equal(out.discovery.discoveryConcurrency, 3);
   assert.equal(out.discovery.eventRequestFailures.length, 1);
   assert.equal(out.discovery.eventRequestFailures[0].sportKey, 'soccer_alpha');
   assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_sequential_odds_window_fallback');
+});
+
+test('preserves free event candidates when the quota-consuming odds endpoint returns 401', async()=>{
+  const now=Date.parse('2026-07-14T12:00:00.000Z');
+  const kickoff='2026-07-14T18:00:00.000Z';
+  const sport={ key:'soccer_gamma',title:'Gamma League',group:'Soccer',active:true,has_outrights:false };
+  const target={ id:'bet365-1',competition:'Gamma League',startsAt:kickoff,homeTeam:'Home',awayTeam:'Away' };
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v4/sports/') return response([sport]);
+    if(parsed.pathname==='/v4/sports/soccer_gamma/events') return response([{ id:'g1',sport_key:'soccer_gamma',commence_time:kickoff,home_team:'Home',away_team:'Away' }]);
+    if(parsed.pathname==='/v4/sports/soccer_gamma/odds/') return response({ message:'OUT_OF_USAGE_CREDITS' },401);
+    throw new Error(`unexpected_url:${url}`);
+  };
+  const out=await fetchActiveTheOddsApiFootball({ BETPRO_THE_ODDS_API_KEY:'key' },fetchImpl,now,[target]);
+  assert.equal(out.events.length,0);
+  assert.equal(out.eventCandidates.length,1);
+  assert.deepEqual(out.eventCandidates[0],{
+    id:'g1',sport:'football',competition:'Gamma League',startsAt:kickoff,homeTeam:'Home',awayTeam:'Away',status:'scheduled',odds:[]
+  });
+  assert.equal(out.discovery.eventCandidates,1);
+  assert.equal(out.discovery.overlappingEvents,1);
+  assert.equal(out.discovery.oddsRequestFailures[0].error,'provider_http_401');
 });
