@@ -29,18 +29,37 @@ import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
+function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
 function normalizedField(body, expectedName) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
   const expected = String(expectedName).replace(/[^a-z0-9]/gi, '').toLowerCase();
   for (const [key, value] of Object.entries(body)) if (String(key).replace(/[^a-z0-9]/gi, '').toLowerCase() === expected) return value;
   return undefined;
 }
+async function requestBody(request){ let body={}; try{body=await request.clone().json();}catch{} return body&&typeof body==='object'&&!Array.isArray(body)?body:{}; }
 async function normalizeReadinessRequest(request) {
   if (request.method !== 'POST') return request;
-  let body = {}; try { body = await request.clone().json(); } catch (_) {}
+  const body=await requestBody(request);
   const confirmRemote = explicitConfirmation(normalizedField(body, 'confirmRemote')) || explicitConfirmation(request.headers.get('x-confirm-remote'));
   const headers = new Headers(request.headers); headers.set('content-type', 'application/json');
   return new Request(request.url, { method:request.method, headers, body:JSON.stringify({ ...body, confirmRemote }) });
+}
+export async function readinessPipelineEnvironment(request,env={}){
+  if(request.method!=='POST')return env;
+  const body=await requestBody(request);
+  const remote=body.source==='remote'||body.remote===true||Boolean(body.provider);
+  const confirmed=explicitConfirmation(body.confirmRemote);
+  const recovery=explicitConfirmation(body.recoveryProbe);
+  const requestedUnits=Math.floor(numeric(body.recoveryProbeUnits,1));
+  if(!remote||!confirmed||!recovery||requestedUnits<2)return env;
+  const configured=numeric(env.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,numeric(env.BETPRO_PROVIDER_DAILY_BUDGET,50));
+  const base=Math.max(0,Math.floor(configured));
+  return {
+    ...env,
+    BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1),
+    BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1',
+    BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base)
+  };
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
@@ -66,7 +85,10 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/providers/odds-api-io/select-peer') return handleOddsApiIoBookmakerSelectionAdmin(request, env);
       if (p === '/api/admin/live/radar/scan') return handleLiveRadarAdmin(request, env);
       if (p === '/api/admin/live/radar/verified-scan') return handleVerifiedLiveRadarAdmin(request, env);
-      if (p === '/api/operations/readiness/run') return newWorker.fetch(await normalizeReadinessRequest(request), env, ctx);
+      if (p === '/api/operations/readiness/run') {
+        const normalized=await normalizeReadinessRequest(request);
+        return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx);
+      }
       if (p === '/live/pick-approval-console') return request.method==='GET'?pickApprovalConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
       if (p === '/live/readiness-console') return request.method==='GET'?readinessConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
       if (p === '/live/bet365-verify-console') return request.method==='GET'?oddsApiIoVerifyConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
@@ -77,7 +99,8 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
         const token=url.searchParams.get('token')||url.searchParams.get('admin_token')||url.searchParams.get('adminToken')||'';
         const target=new URL(request.url); target.pathname='/api/operations/readiness/run'; target.search='';
         const headers=new Headers(request.headers); if(token)headers.set('x-admin-token',token); headers.set('content-type','application/json');
-        return newWorker.fetch(new Request(target.toString(),{method:'POST',headers,body:JSON.stringify({source:url.searchParams.get('source')||(enabledFlag(url.searchParams.get('confirmRemote'))?'remote':'fixture'),provider:url.searchParams.get('provider')||undefined,confirmRemote:enabledFlag(url.searchParams.get('confirmRemote')),dryRun:true,publish:false,autopublish:false,telegramSend:false,xPublish:false})}),env,ctx);
+        const normalized=new Request(target.toString(),{method:'POST',headers,body:JSON.stringify({source:url.searchParams.get('source')||(enabledFlag(url.searchParams.get('confirmRemote'))?'remote':'fixture'),provider:url.searchParams.get('provider')||undefined,confirmRemote:enabledFlag(url.searchParams.get('confirmRemote')),dryRun:true,publish:false,autopublish:false,telegramSend:false,xPublish:false})});
+        return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx);
       }
       if (p.startsWith('/live/')) return legacyWorker.fetch(request, env, ctx);
       if (p.startsWith('/api/live/') && !['/api/live/client-config','/api/live/bridge/status'].includes(p)) { const mapped=new URL(request.url); mapped.pathname=p.replace(/^\/api/,''); return legacyWorker.fetch(new Request(mapped.toString(),request),env,ctx); }
