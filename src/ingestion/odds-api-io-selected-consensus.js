@@ -1,6 +1,8 @@
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
+const REFERENCE_HANDOFF_TTL_MS=3*60*1000;
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
+let pendingEmbeddedReferenceFeed=null;
 function clean(value){return String(value??'').trim();}
 function uniqueNames(values=[]){return [...new Map(values.map(clean).filter(Boolean).map(name=>[name.toLowerCase(),name])).values()];}
 function collectNames(value,depth=0){
@@ -33,6 +35,19 @@ function selectedConsensusNames(requested=[],selected=[]){
   return result;
 }
 function bookmakerSet(odds=[]){return new Set(odds.filter(row=>clean(row?.market)==='match_winner').map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean));}
+function hasBet365Odds(event={}){return (Array.isArray(event?.odds)?event.odds:[]).some(row=>clean(row?.bookmaker).toLowerCase()==='bet365'&&Number(row?.decimalOdd)>1&&clean(row?.timestamp||row?.quoteTimestamp));}
+function stageEmbeddedBet365Feed(env={},events=[],nowMs=Date.now(),source='embedded_provider_feed'){
+  const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),accepted=(Array.isArray(events)?events:[]).filter(hasBet365Odds);
+  if(!apiKey||!accepted.length)return false;
+  pendingEmbeddedReferenceFeed={apiKey,expiresAt:nowMs+REFERENCE_HANDOFF_TTL_MS,feed:{source,fetchedAt:new Date(nowMs).toISOString(),events:accepted,embeddedReferenceReuse:true}};
+  return true;
+}
+function takeEmbeddedBet365Feed(env={},nowMs=Date.now()){
+  const cached=pendingEmbeddedReferenceFeed;
+  pendingEmbeddedReferenceFeed=null;
+  if(!cached||cached.apiKey!==clean(env.BETPRO_ODDS_API_IO_KEY)||cached.expiresAt<nowMs)return null;
+  return cached.feed;
+}
 async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,nowMs=Date.now(),events=[],requestedBookmakers=[]){
   const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),candidates=Array.isArray(events)?events:[],requested=uniqueNames(requestedBookmakers);
   const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,failures:[]};
@@ -75,21 +90,27 @@ function failedRecovery(error,candidateCount=0){
 }
 function installSelectedConsensusRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
-  const original=adapter.fetchOddsApiIoConsensusFeed;
-  if(typeof original!=='function')return adapter;
+  const originalConsensus=adapter.fetchOddsApiIoConsensusFeed,originalPrematchFeed=adapter.fetchBet365PrematchFeed;
+  if(typeof originalConsensus!=='function'||typeof originalPrematchFeed!=='function')return adapter;
   adapter.fetchOddsApiIoConsensusFeed=async function(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=null){
-    const feed=await original.call(adapter,env,fetchImpl,nowMs,candidatesInput);
+    const feed=await originalConsensus.call(adapter,env,fetchImpl,nowMs,candidatesInput);
     if(Array.isArray(feed?.events)&&feed.events.length)return feed;
     if(feed?.discovery?.capabilityBlocked!==true)return feed;
     const candidates=Array.isArray(candidatesInput)?candidatesInput:[];
     try{
       const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);
+      if(recovery.events.length)stageEmbeddedBet365Feed(env,recovery.events,nowMs,'odds-api-io-selected-consensus');
       return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode:recovery.events.length?'account_selected_multi_bookmaker_consensus':feed.discovery.mode}};
     }catch(error){
       return {...feed,discovery:{...feed.discovery,selectedBookmakerConsensus:failedRecovery(error,candidates.length)}};
     }
   };
+  adapter.fetchBet365PrematchFeed=async function(env={},fetchImpl=fetch,nowMs=Date.now()){
+    const embedded=takeEmbeddedBet365Feed(env,nowMs);
+    if(embedded)return embedded;
+    return originalPrematchFeed.call(adapter,env,fetchImpl,nowMs);
+  };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});
   return adapter;
 }
-module.exports={BASE_URL,MAX_SCAN_LIMIT,collectNames,extractSelectedBookmakers,selectedConsensusNames,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery};
+module.exports={BASE_URL,MAX_SCAN_LIMIT,REFERENCE_HANDOFF_TTL_MS,collectNames,extractSelectedBookmakers,selectedConsensusNames,fetchSelectedBookmakerConsensus,stageEmbeddedBet365Feed,takeEmbeddedBet365Feed,installSelectedConsensusRecovery};
