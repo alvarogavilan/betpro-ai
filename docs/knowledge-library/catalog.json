@@ -1,6 +1,12 @@
 {
-  "version": 1,
-  "updatedAt": "2026-07-17T11:00:00Z",
+  "version": 2,
+  "updatedAt": "2026-07-20T20:00:00Z",
+  "policy": {
+    "defaultAction": "REFERENCE_ONLY_UNTIL_RIGHTS_VERIFIED",
+    "employeeMasteryRequiresAssessment": true,
+    "protectedFullTextStorageForbiddenWithoutPermission": true,
+    "originalSummariesRequired": true
+  },
   "items": [
     {
       "id": "statsbomb-open-data",
@@ -12,26 +18,58 @@
       "sourceUrl": "https://github.com/statsbomb/open-data",
       "access": "free",
       "rights": {
-        "status": "VERIFY_AT_SOURCE",
-        "licence": "source-specific terms",
+        "status": "RIGHTS_VERIFIED_WITH_ATTRIBUTION",
+        "licence": "Official open-data terms in repository README",
+        "allowedUse": ["research", "internal-football-analytics", "original-training-exercises"],
+        "requirements": ["attribute StatsBomb", "preserve source provenance", "do not imply endorsement"],
         "evidenceUrl": "https://github.com/statsbomb/open-data",
-        "verifiedAt": null
+        "verifiedAt": "2026-07-20"
       },
-      "reading": {
-        "available": true,
-        "mode": "external-source"
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Dataset; use original narrated lessons instead", "status": "NOT_APPLICABLE"},
+      "knowledge": {"state": "RIGHTS_VALIDATED", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "skillcorner-open-data",
+      "title": "SkillCorner Open Data",
+      "creator": "SkillCorner",
+      "type": "dataset-and-documentation",
+      "subjects": ["football-tracking-data", "physical-performance", "spatial-analysis", "machine-learning"],
+      "languages": ["en"],
+      "sourceUrl": "https://github.com/SkillCorner/opendata",
+      "access": "free",
+      "rights": {
+        "status": "RIGHTS_VERIFIED",
+        "licence": "MIT License",
+        "allowedUse": ["internal-analytics", "software-development", "original-training-exercises"],
+        "requirements": ["preserve MIT licence notice and attribution"],
+        "evidenceUrl": "https://github.com/SkillCorner/opendata/blob/master/LICENSE",
+        "verifiedAt": "2026-07-20"
       },
-      "audio": {
-        "eligible": false,
-        "reason": "Dataset and documentation require licence verification before narration",
-        "status": "NOT_READY"
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Dataset; use original narrated lessons instead", "status": "NOT_APPLICABLE"},
+      "knowledge": {"state": "RIGHTS_VALIDATED", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "metrica-sports-sample-data",
+      "title": "Metrica Sports Sample Data",
+      "creator": "Metrica Sports",
+      "type": "dataset-and-documentation",
+      "subjects": ["football-tracking-data", "event-data", "tactical-analysis"],
+      "languages": ["en"],
+      "sourceUrl": "https://github.com/metrica-sports/sample-data",
+      "access": "free",
+      "rights": {
+        "status": "REFERENCE_ONLY_PENDING_LICENCE",
+        "licence": "No sufficiently explicit repository licence confirmed",
+        "allowedUse": ["external-reference", "metadata-cataloguing"],
+        "requirements": ["do not ingest or redistribute files until licence is verified"],
+        "evidenceUrl": "https://github.com/metrica-sports/sample-data",
+        "verifiedAt": "2026-07-20"
       },
-      "knowledge": {
-        "state": "DISCOVERED",
-        "validated": false,
-        "ingested": false,
-        "trainingReady": false
-      }
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Rights not cleared for derivative narration", "status": "BLOCKED"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": false, "ingested": false, "trainingReady": false}
     },
     {
       "id": "football-data-results-odds",
@@ -44,25 +82,183 @@
       "access": "free",
       "rights": {
         "status": "VERIFY_AT_SOURCE",
-        "licence": "source terms",
+        "licence": "Source terms must be captured before ingestion",
+        "allowedUse": ["external-reference"],
+        "requirements": ["record exact terms and attribution before storage"],
         "evidenceUrl": "https://www.football-data.co.uk/data.php",
         "verifiedAt": null
       },
-      "reading": {
-        "available": true,
-        "mode": "external-source"
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Structured dataset is not an audiobook source", "status": "NOT_APPLICABLE"},
+      "knowledge": {"state": "DISCOVERED", "validated": false, "ingested": false, "trainingReady": false}
+    },
+    {
+      "id": "openintro-statistics",
+      "title": "OpenIntro Statistics",
+      "creator": "OpenIntro",
+      "type": "open-textbook",
+      "subjects": ["statistics", "probability", "inference", "model-evaluation"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.openintro.org/book/os/",
+      "access": "free",
+      "rights": {
+        "status": "RIGHTS_VERIFIED",
+        "licence": "Creative Commons Attribution-ShareAlike 3.0",
+        "allowedUse": ["reading", "internal-training", "adaptation", "original-assessments"],
+        "requirements": ["attribution", "share adaptations under compatible ShareAlike terms", "exclude protected OpenIntro branding"],
+        "evidenceUrl": "https://www.openintro.org/book/os/",
+        "verifiedAt": "2026-07-20"
       },
-      "audio": {
-        "eligible": false,
-        "reason": "Structured dataset is not an audiobook source",
-        "status": "NOT_APPLICABLE"
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": true, "reason": "Derivative narration requires attribution and ShareAlike compliance", "status": "RIGHTS_READY_NOT_GENERATED"},
+      "knowledge": {"state": "RIGHTS_VALIDATED", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "mit-ocw-probability-statistics",
+      "title": "MIT OpenCourseWare Probability and Statistics Materials",
+      "creator": "Massachusetts Institute of Technology",
+      "type": "open-courseware",
+      "subjects": ["probability", "statistics", "data-analysis", "model-validation"],
+      "languages": ["en"],
+      "sourceUrl": "https://ocw.mit.edu/search/?q=probability+statistics",
+      "access": "free",
+      "rights": {
+        "status": "RIGHTS_VERIFIED_NONCOMMERCIAL",
+        "licence": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
+        "allowedUse": ["noncommercial-internal-professional-development", "original-assessments"],
+        "requirements": ["attribution", "noncommercial use", "ShareAlike for adaptations", "respect third-party exclusions"],
+        "evidenceUrl": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+        "verifiedAt": "2026-07-20"
       },
-      "knowledge": {
-        "state": "DISCOVERED",
-        "validated": false,
-        "ingested": false,
-        "trainingReady": false
-      }
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Use original summaries; third-party elements and noncommercial limits require item review", "status": "REFERENCE_ONLY"},
+      "knowledge": {"state": "RIGHTS_VALIDATED", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "wikidata-football-entities",
+      "title": "Wikidata Football Entity Graph",
+      "creator": "Wikidata community",
+      "type": "knowledge-graph",
+      "subjects": ["clubs", "players", "coaches", "referees", "competitions", "stadiums", "entity-resolution"],
+      "languages": ["multi"],
+      "sourceUrl": "https://www.wikidata.org/",
+      "access": "free",
+      "rights": {
+        "status": "RIGHTS_VERIFIED",
+        "licence": "CC0 1.0",
+        "allowedUse": ["entity-resolution", "knowledge-graph", "internal-analytics", "redistribution"],
+        "requirements": ["retain provenance even when attribution is not legally required"],
+        "evidenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Structured data source", "status": "NOT_APPLICABLE"},
+      "knowledge": {"state": "RIGHTS_VALIDATED", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "project-gutenberg-association-football-35683",
+      "title": "Association Football, and How To Play It",
+      "creator": "John Cameron",
+      "type": "public-domain-book",
+      "subjects": ["football-history", "positions", "training", "tactics"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.gutenberg.org/ebooks/35683",
+      "access": "free",
+      "rights": {
+        "status": "US_PUBLIC_DOMAIN_VERIFIED_EU_REVIEW_REQUIRED",
+        "licence": "Project Gutenberg item terms; public domain in the USA",
+        "allowedUse": ["external-reading", "original-summary", "historical-curriculum"],
+        "requirements": ["verify Spanish/EU jurisdiction before storing full text or generating audio", "preserve Project Gutenberg notices when redistributing its files"],
+        "evidenceUrl": "https://www.gutenberg.org/ebooks/35683",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "EU item-level public-domain review pending", "status": "BLOCKED_PENDING_JURISDICTION_REVIEW"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "project-gutenberg-logic-of-chance-57359",
+      "title": "The Logic of Chance, Third Edition",
+      "creator": "John Venn",
+      "type": "public-domain-book",
+      "subjects": ["probability", "statistics", "reasoning", "uncertainty"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.gutenberg.org/ebooks/57359",
+      "access": "free",
+      "rights": {
+        "status": "US_PUBLIC_DOMAIN_VERIFIED_EU_REVIEW_REQUIRED",
+        "licence": "Project Gutenberg item terms; public domain in the USA",
+        "allowedUse": ["external-reading", "original-summary", "probability-curriculum"],
+        "requirements": ["verify Spanish/EU jurisdiction before storing full text or generating audio"],
+        "evidenceUrl": "https://www.gutenberg.org/ebooks/57359",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "EU item-level public-domain review pending", "status": "BLOCKED_PENDING_JURISDICTION_REVIEW"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "project-gutenberg-laplace-probabilities-58881",
+      "title": "A Philosophical Essay on Probabilities",
+      "creator": "Pierre-Simon Laplace",
+      "type": "public-domain-book",
+      "subjects": ["probability", "decision-making", "uncertainty", "philosophy-of-science"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.gutenberg.org/ebooks/58881",
+      "access": "free",
+      "rights": {
+        "status": "US_PUBLIC_DOMAIN_VERIFIED_EU_REVIEW_REQUIRED",
+        "licence": "Project Gutenberg item terms; public domain in the USA",
+        "allowedUse": ["external-reading", "original-summary", "probability-curriculum"],
+        "requirements": ["verify Spanish/EU jurisdiction before storing full text or generating audio"],
+        "evidenceUrl": "https://www.gutenberg.org/ebooks/58881",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "EU item-level public-domain review pending", "status": "BLOCKED_PENDING_JURISDICTION_REVIEW"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "ifab-laws-of-the-game",
+      "title": "IFAB Laws of the Game",
+      "creator": "The International Football Association Board",
+      "type": "official-rules-reference",
+      "subjects": ["football-laws", "refereeing", "discipline", "match-events"],
+      "languages": ["multi"],
+      "sourceUrl": "https://www.theifab.com/laws/latest/",
+      "access": "free-to-read",
+      "rights": {
+        "status": "REFERENCE_ONLY_COPYRIGHTED",
+        "licence": "Official copyrighted reference",
+        "allowedUse": ["external-reference", "short-cited-factual-summary"],
+        "requirements": ["do not store or reproduce full protected text", "link to official current version"],
+        "evidenceUrl": "https://www.theifab.com/terms-of-use/",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "No full-text derivative rights established", "status": "BLOCKED"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": true, "ingested": false, "trainingReady": true}
+    },
+    {
+      "id": "nist-sematedch-statistics-handbook",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "creator": "NIST and SEMATECH",
+      "type": "official-statistics-reference",
+      "subjects": ["statistics", "exploratory-analysis", "model-validation", "quality-control"],
+      "languages": ["en"],
+      "sourceUrl": "https://www.itl.nist.gov/div898/handbook/",
+      "access": "free-to-read",
+      "rights": {
+        "status": "REFERENCE_ONLY_PENDING_FULL_RIGHTS_REVIEW",
+        "licence": "Official government-hosted reference; item and third-party rights require review",
+        "allowedUse": ["external-reference", "original-summary", "original-exercises"],
+        "requirements": ["do not mirror full handbook until rights and third-party components are verified"],
+        "evidenceUrl": "https://www.itl.nist.gov/div898/handbook/",
+        "verifiedAt": "2026-07-20"
+      },
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Full rights review pending", "status": "REFERENCE_ONLY"},
+      "knowledge": {"state": "REFERENCE_ONLY", "validated": true, "ingested": false, "trainingReady": true}
     },
     {
       "id": "project-gutenberg-catalog",
@@ -75,25 +271,15 @@
       "access": "free",
       "rights": {
         "status": "ITEM_LEVEL_VERIFICATION_REQUIRED",
-        "licence": "public domain status varies by jurisdiction and item",
+        "licence": "Public-domain status varies by jurisdiction and item",
+        "allowedUse": ["catalogue-discovery", "external-reading"],
+        "requirements": ["verify each item and user's jurisdiction before full-text storage or audio"],
         "evidenceUrl": "https://www.gutenberg.org/policy/permission.html",
-        "verifiedAt": null
+        "verifiedAt": "2026-07-20"
       },
-      "reading": {
-        "available": true,
-        "mode": "external-source"
-      },
-      "audio": {
-        "eligible": true,
-        "reason": "Only after item-level public-domain verification for the user's jurisdiction",
-        "status": "PLANNED"
-      },
-      "knowledge": {
-        "state": "DISCOVERED",
-        "validated": false,
-        "ingested": false,
-        "trainingReady": false
-      }
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Item-level and jurisdiction review required", "status": "PLANNED"},
+      "knowledge": {"state": "DISCOVERY_SOURCE", "validated": true, "ingested": false, "trainingReady": false}
     },
     {
       "id": "openstax-introductory-statistics",
@@ -105,26 +291,16 @@
       "sourceUrl": "https://openstax.org/details/books/introductory-statistics-2e",
       "access": "free",
       "rights": {
-        "status": "VERIFY_AT_SOURCE",
-        "licence": "Creative Commons; exact version must be recorded",
+        "status": "VERIFY_EXACT_EDITION_AT_SOURCE",
+        "licence": "Creative Commons; exact edition and embedded asset terms must be recorded",
+        "allowedUse": ["external-reading"],
+        "requirements": ["reconcile edition page and file licence before ingestion or adaptation"],
         "evidenceUrl": "https://openstax.org/details/books/introductory-statistics-2e",
-        "verifiedAt": null
+        "verifiedAt": "2026-07-20"
       },
-      "reading": {
-        "available": true,
-        "mode": "external-source"
-      },
-      "audio": {
-        "eligible": true,
-        "reason": "Subject to confirmation of the exact Creative Commons terms and attribution requirements",
-        "status": "PLANNED"
-      },
-      "knowledge": {
-        "state": "DISCOVERED",
-        "validated": false,
-        "ingested": false,
-        "trainingReady": false
-      }
+      "reading": {"available": true, "mode": "external-source"},
+      "audio": {"eligible": false, "reason": "Exact edition licence reconciliation pending", "status": "BLOCKED"},
+      "knowledge": {"state": "DISCOVERED", "validated": false, "ingested": false, "trainingReady": false}
     }
   ]
 }
