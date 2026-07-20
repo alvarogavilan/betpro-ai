@@ -189,8 +189,12 @@ jobs:
           const matchedLibraryBlocker=matchedEvents.flatMap(event=>event?.libraryEvidence?.blockers||[])[0] || null;
           const matchedMarketBlocker=matchedEvents.map(event=>event?.radar?.marketCoverage?.blocker).find(Boolean) || null;
           const bet365MatchBlocker=events.length>0 && matchedFixtureIds.size===0 ? 'BET365_LIVE_EVENT_NOT_FOUND' : null;
+          const noLiveFixturesBlocker=events.length===0 && Number(body?.liveFixturesReceived||0)===0 && !providerBlocker
+            ? 'LIVE_FIXTURES_UNAVAILABLE'
+            : null;
           const nearestBlocker=providerBlocker
             || body?.bet365Verification?.automaticFeed?.error
+            || noLiveFixturesBlocker
             || matchedBlocker
             || matchedAdvisory
             || matchedLibraryBlocker
