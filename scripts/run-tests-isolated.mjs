@@ -20,7 +20,7 @@ for(const file of files){
     const failed=relative(process.cwd(),file);
     const report=[`FAILED_TEST_FILE=${failed}`,result.stdout||'',result.stderr||''].join('\n');
     writeFileSync('/tmp/betpro-test-failure.txt',report);
-    console.error(`FAILED_TEST_FILE=${failed}`);
+    console.error(report);
     process.exit(result.status||1);
   }
 }
