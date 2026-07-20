@@ -90,3 +90,16 @@ test('never bypasses budgets for an explicit provider request or missing direct 
   assert.equal(missing.blocked,true);
   assert.equal(missing.attempts.length,0);
 });
+
+test('does not retry a provider that has just returned a real rate limit or auth failure',async()=>{
+  const fixture=setup();
+  for(const errorType of [orchestrator.ERRORS.RATE_LIMITED,orchestrator.ERRORS.AUTH_ERROR]){
+    const result={ok:false,blocked:true,errorType:'ALL_PROVIDERS_FAILED',attempts:[{providerId:'api-football',ok:false,errorType}],raw:{source:'blocked',events:[]}};
+    assert.equal(orchestrator.directBlockedByAttempt(result),true);
+    assert.equal(orchestrator.directEligible(result,{env:fixture.env,requestedProvider:'auto',allowRemote:true}),false);
+    let calls=0;
+    const recovered=await orchestrator.recoverWithDirectConsensus(result,{env:fixture.env,requestedProvider:'auto',allowRemote:true,fetchImpl:async()=>{calls++;throw new Error('not_expected');}});
+    assert.equal(recovered,result);
+    assert.equal(calls,0);
+  }
+});
