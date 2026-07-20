@@ -32,14 +32,17 @@ function consensusPayload(fresh){
   }};
 }
 
-test('extracts selected bookmaker names from supported response shapes',()=>{
+test('extracts selected bookmaker names and includes account-authorized operators outside the preferred list',()=>{
   assert.deepEqual(extractSelectedBookmakers({bookmakers:['Bet365','Unibet','Betway']}),['Bet365','Unibet','Betway']);
   assert.deepEqual(extractSelectedBookmakers({data:{selectedBookmakers:[{name:'Bet365'},{bookmaker:'Unibet'}]}}),['Bet365','Unibet']);
   assert.deepEqual(extractSelectedBookmakers({Bet365:true,Unibet:{selected:true},Other:false}),['Bet365','Unibet']);
-  assert.deepEqual(selectedConsensusNames(['Bet365','SingBet','Unibet','Betway'],['bet365','Unibet','Betway','Other']),['bet365','Unibet','Betway']);
+  assert.deepEqual(
+    selectedConsensusNames(['Bet365','SingBet','Unibet','Betway'],['bet365','Winamax FR','Unibet']),
+    ['bet365','Unibet','Winamax FR']
+  );
 });
 
-test('reads account-selected bookmakers and accepts only Bet365 plus two peers',async()=>{
+test('reads every account-selected bookmaker and accepts Bet365 plus two peers',async()=>{
   const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',calls=[];
   const fetchImpl=async(url,options={})=>{
     const parsed=new URL(url);
@@ -59,12 +62,31 @@ test('reads account-selected bookmakers and accepts only Bet365 plus two peers',
 
   assert.equal(result.events.length,1);
   assert.equal(result.discovery.eventsAccepted,1);
-  assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Unibet','Betway']);
+  assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Unibet','Betway','Other']);
   assert.equal(result.events[0].odds.length,9);
   assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
   assert.deepEqual(calls.map(call=>call.method),['GET','GET']);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
-  assert.equal(calls[1].bookmakers,'Bet365,Unibet,Betway');
+  assert.equal(calls[1].bookmakers,'Bet365,Unibet,Betway,Other');
+});
+
+test('accepts the real account shape after adding Unibet beside Bet365 and Winamax FR',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    calls.push(bookmakers);
+    if(parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR','Unibet']});
+    return response({updatedAt:fresh,bookmakers:{
+      Bet365:moneyline(fresh,2.1,3.2,3.4),
+      'Winamax FR':moneyline(fresh,2.12,3.18,3.45),
+      Unibet:moneyline(fresh,2.05,3.25,3.5)
+    }});
+  };
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,now,[event(now)],['Bet365','Unibet','Betway']);
+  assert.equal(result.events.length,1);
+  assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Unibet','Winamax FR']);
+  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
+  assert.deepEqual(calls,[null,'Bet365,Unibet,Winamax FR']);
 });
 
 test('fails closed when the account has fewer than three usable selected bookmakers',async()=>{
