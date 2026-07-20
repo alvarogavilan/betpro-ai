@@ -1,0 +1,116 @@
+name: Pending Private Review Reconcile
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/operations/private-telegram-pick-admin.js'
+      - 'src/operations/private-review-delivery-policy.js'
+      - 'src/runtime/worker-router.js'
+      - '.github/workflows/pending-private-review-reconcile.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-pending-private-review-reconcile
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    name: Deliver pending pick to private human review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Reconcile latest pending private review
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --output private-review-request.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/review/request" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          export PRIVATE_REVIEW_HTTP_STATUS="$status"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const status=Number(process.env.PRIVATE_REVIEW_HTTP_STATUS||0);
+          let body=null;
+          try { body=JSON.parse(fs.readFileSync('private-review-request.json','utf8')); } catch {}
+          const delivered=status>=200&&status<300&&body?.ok===true;
+          const noPick=status===404&&body?.error==='NO_SHADOW_PICK_AVAILABLE';
+          if(!delivered&&!noPick){
+            console.error(`Private review reconciliation failed with HTTP ${status}: ${body?.error||'UNKNOWN_ERROR'}`);
+            process.exit(1);
+          }
+          fs.writeFileSync('private-review-reconcile-summary.json',JSON.stringify({
+            ok:delivered||noPick,
+            delivered,
+            noPick,
+            duplicate:body?.duplicate===true||body?.idempotent===true,
+            messageId:body?.messageId??null,
+            chatId:body?.chatId??null,
+            reviewId:body?.reviewId??null,
+            reason:body?.reason??null,
+            error:body?.error??null,
+            safety:{humanReviewRequired:true,automaticApproval:false,publicPublication:false,betting:false,payments:false}
+          },null,2));
+          NODE
+
+      - name: Publish reconciliation evidence
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs');
+            let summary=null;
+            try { summary=JSON.parse(fs.readFileSync('private-review-reconcile-summary.json','utf8')); } catch {}
+            const title='[internal] Latest Pending Private Review Reconcile';
+            const body=[
+              'Updated automatically by the protected pending-review reconciler.',
+              '',
+              `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              '',
+              '```json',
+              JSON.stringify({runId:context.runId,sha:context.sha,event:context.eventName,summary},null,2),
+              '```'
+            ].join('\n');
+            const q=`repo:${context.repo.owner}/${context.repo.repo} is:issue in:title "${title}"`;
+            const found=await github.rest.search.issuesAndPullRequests({q,per_page:5});
+            const issue=found.data.items.find(item=>item.title===title);
+            if(issue){
+              await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:issue.number,body,state:'open'});
+            }else{
+              await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,title,body});
+            }
+
+      - name: Upload reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-private-review-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            private-review-request.json
+            private-review-reconcile-summary.json
