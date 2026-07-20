@@ -5,7 +5,18 @@ import { requestPrivateReviewTelegram } from './request-private-review-telegram.
 
 function proposals(payload){
   if(!payload||typeof payload!=='object')return [];
-  return [payload?.bestPick?.proposal,payload?.bestPick,payload?.proposal,payload?.top?.[0]?.proposal,payload?.top?.[0],payload?.highValue?.[0]?.proposal,payload?.highValue?.[0]].filter((value)=>value&&typeof value==='object');
+  const verified=Array.isArray(payload?.verifiedCandidates)?payload.verifiedCandidates:[];
+  return [
+    payload?.bestPick?.proposal,
+    payload?.bestPick,
+    payload?.proposal,
+    payload?.top?.[0]?.proposal,
+    payload?.top?.[0],
+    payload?.highValue?.[0]?.proposal,
+    payload?.highValue?.[0],
+    verified?.[0]?.proposal,
+    verified?.[0]
+  ].filter((value)=>value&&typeof value==='object');
 }
 
 function isLiveProposal(proposal){
