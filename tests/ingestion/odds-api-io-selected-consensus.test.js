@@ -109,3 +109,21 @@ test('wrapper recovers a hardcoded bundle 403 with the selected account set',asy
   ]);
   assert.equal(calls.every(call=>call.method==='GET'),true);
 });
+
+test('wrapper preserves the original capability blocker when the selected endpoint is unavailable',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z');
+  const result=await adapter.fetchOddsApiIoConsensusFeed(
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'},
+    async url=>{
+      const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+      if(bookmakers)return response({message:'bundle not available'},403);
+      throw new Error('selected_endpoint_unavailable');
+    },
+    now,
+    [event(now)]
+  );
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.capabilityBlocked,true);
+  assert.equal(result.discovery.selectedBookmakerConsensus.eventsAccepted,0);
+  assert.equal(result.discovery.selectedBookmakerConsensus.failures[0].reason,'SELECTED_BOOKMAKERS_UNAVAILABLE');
+});
