@@ -115,6 +115,53 @@ jobs:
             --header 'content-type: application/json' \
             --data '{"limit":20}')
           echo "$status" > verified-live-http-status.txt
+      - name: Decide bounded matched-fixture fast recheck
+        id: matched-fast-recheck
+        if: steps.provider-cooldown.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp verified-live-radar.json verified-live-radar-initial.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const body=JSON.parse(fs.readFileSync('verified-live-radar.json','utf8'));
+          const events=Array.isArray(body.events)?body.events:[];
+          const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
+          const matches=Array.isArray(body?.bet365Verification?.automaticFeed?.diagnostics?.matches)
+            ? body.bet365Verification.automaticFeed.diagnostics.matches
+            : [];
+          const matched=matches.some(item=>item?.matched===true);
+          const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
+          const rateLimited=providerErrors.some(item=>String(item?.error||'').includes('RATE_LIMIT'))
+            || JSON.stringify(body?.matchedStatisticsRecovery||{}).includes('stoppedAfterRateLimit')
+            || JSON.stringify(body).includes('Too many requests. You have exceeded the limit of requests per minute');
+          const eligible=events.length>0 && matched && candidates.length===0 && !rateLimited;
+          fs.writeFileSync('matched-fast-recheck.json',JSON.stringify({eligible,executed:false,matched,rateLimited},null,2));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,`eligible=${eligible}\n`);
+          NODE
+      - name: Recheck matched Bet365 fixture once
+        if: steps.matched-fast-recheck.outputs.eligible == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sleep 90
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --output verified-live-radar-recheck.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"limit":20}')
+          echo "$status" > verified-live-recheck-http-status.txt
+          if [[ "$status" == "200" ]]; then
+            cp verified-live-radar-recheck.json verified-live-radar.json
+            echo "$status" > verified-live-http-status.txt
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const current=JSON.parse(fs.readFileSync('matched-fast-recheck.json','utf8'));
+          const status=Number(fs.readFileSync('verified-live-recheck-http-status.txt','utf8').trim());
+          fs.writeFileSync('matched-fast-recheck.json',JSON.stringify({...current,executed:true,httpStatus:status},null,2));
+          NODE
       - name: Build bounded live diagnostic
         if: always()
         shell: bash
@@ -123,6 +170,7 @@ jobs:
           import fs from 'node:fs';
           const read=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return {};}};
           const body=read('verified-live-radar.json');
+          const fastRecheck=read('matched-fast-recheck.json');
           const events=Array.isArray(body.events)?body.events:[];
           const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
           const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
@@ -156,7 +204,8 @@ jobs:
             sha:process.env.GITHUB_SHA,
             runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
             watcherIntervalMinutes:15,
-            matchedFixtureFastRecheck:false,
+            matchedFixtureFastRecheck:fastRecheck?.executed===true,
+            matchedFixtureFastRecheckEligible:fastRecheck?.eligible===true,
             ok:body?.ok===true,
             mode:body?.mode||null,
             eventsAnalyzed:Number(body?.eventsAnalyzed||events.length||0),
@@ -212,5 +261,9 @@ jobs:
           if-no-files-found: ignore
           path: |
             verified-live-radar.json
+            verified-live-radar-initial.json
+            verified-live-radar-recheck.json
             verified-live-http-status.txt
+            verified-live-recheck-http-status.txt
+            matched-fast-recheck.json
             verified-live-summary.json
