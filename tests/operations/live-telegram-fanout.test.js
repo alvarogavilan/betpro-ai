@@ -5,8 +5,7 @@ import { buildAutomaticLiveTelegramMessage,publishApprovedLiveToPublicTelegram }
 function kv(){const values=new Map();return{values,async get(key){return values.get(key)??null;},async put(key,value){values.set(key,value);}};}
 const publication={live:true,status:'LIVE',homeTeam:'Betis',awayTeam:'Sevilla',competition:'Test League',minute:63,score:'1-1',market:'corners_live',selection:'over',line:8.5,odds:1.9,entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo',sportsThesis:'La producción ofensiva y territorial sostiene una oportunidad de córners mientras se mantenga el ritmo actual.',bet365Verified:true,committeeApproved:true};
 const record={recordId:'live-record',state:'SHADOW_PENDING_HUMAN_REVIEW',odds:1.9};
-const env=LIVE_KV=>({LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private',BETPRO_TELEGRAM_FREE_CHAT_ID:'free',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'});
-
+const env=LIVE_KV=>({LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private',BETPRO_TELEGRAM_FREE_CHAT_ID:'live',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'});
 function response(messageId){return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:messageId}})};}
 
 test('builds an immediate responsible LIVE message',()=>{
@@ -17,16 +16,16 @@ test('builds an immediate responsible LIVE message',()=>{
   assert.doesNotMatch(message,/Aprobar|Rechazar|revisión necesaria/i);
 });
 
-test('sends one verified LIVE pick automatically to private, free and premium',async()=>{
+test('sends one verified LIVE pick automatically only to LIVE and Premium',async()=>{
   const LIVE_KV=kv(),calls=[];
   const result=await publishApprovedLiveToPublicTelegram(env(LIVE_KV),record,publication,'',{fetchImpl:async(url,options)=>{calls.push({url:String(url),body:JSON.parse(options.body)});return response(calls.length);}});
   assert.equal(result.ok,true);
   assert.equal(result.attempted,true);
   assert.equal(result.automaticLive,true);
   assert.equal(result.externalEffectsExecuted,true);
-  assert.deepEqual(result.results.map(item=>item.channel),['private','free','premium']);
-  assert.deepEqual(calls.map(call=>call.body.chat_id),['private','free','premium']);
-  assert.equal([...LIVE_KV.values.keys()].filter(key=>key.startsWith('betpro:telegram:live-published:')).length,3);
+  assert.deepEqual(result.results.map(item=>item.channel),['live','premium']);
+  assert.deepEqual(calls.map(call=>call.body.chat_id),['live','premium']);
+  assert.equal([...LIVE_KV.values.keys()].filter(key=>key.startsWith('betpro:telegram:live-published:')).length,2);
 });
 
 test('deduplicates every channel on repeated delivery',async()=>{
@@ -36,7 +35,7 @@ test('deduplicates every channel on repeated delivery',async()=>{
   const second=await publishApprovedLiveToPublicTelegram(env(LIVE_KV),record,publication,'',options);
   assert.equal(first.ok,true);
   assert.equal(second.ok,true);
-  assert.equal(calls,3);
+  assert.equal(calls,2);
   assert.equal(second.results.every(item=>item.duplicate===true),true);
   assert.equal(second.externalEffectsExecuted,false);
 });
@@ -47,7 +46,7 @@ test('fails closed for prematch, missing verification, missing committee approva
     [env(LIVE_KV),record,{...publication,live:false,status:'PREMATCH'}],
     [env(LIVE_KV),record,{...publication,bet365Verified:false}],
     [env(LIVE_KV),record,{...publication,committeeApproved:false}],
-    [{LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private',BETPRO_TELEGRAM_FREE_CHAT_ID:'free'},record,publication]
+    [{LIVE_KV,TELEGRAM_BOT_TOKEN:'token',BETPRO_TELEGRAM_FREE_CHAT_ID:'live'},record,publication]
   ];
   for(const args of scenarios){
     const result=await publishApprovedLiveToPublicTelegram(...args,'',{fetchImpl:async()=>{throw new Error('network must not be used');}});
