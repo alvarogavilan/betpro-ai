@@ -16,6 +16,7 @@ test('readiness fixture is ready with best pick, previews, audit and no external
   assert.equal(report.ready, true);
   assert.equal(report.dryRun, true);
   assert.ok(report.bestPick);
+  assert.equal(report.prematchMarketCandidates.length, report.ranking.picksGenerated);
   assert.ok(report.previews.x);
   assert.ok(report.previews.telegram);
   assert.deepEqual(report.externalEffects, readiness.EXTERNAL_EFFECTS);
