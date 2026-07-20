@@ -26,3 +26,18 @@ test('Bet365-first gate preserves zero external effects', () => {
   assert.match(workflow, /betting:false/);
   assert.match(workflow, /payments:false/);
 });
+
+test('live-only changes do not launch the prematch provider gate in parallel', () => {
+  assert.match(workflow, /cron: '7,37 \* \* \* \*'/);
+  for (const excludedPath of [
+    '!src/ingestion/odds-api-io-bet365-live-adapter.js',
+    '!src/intelligence/api-football-live-radar-adapter.js',
+    '!src/intelligence/live-radar-bet365-verifier.js',
+    '!src/operations/live-radar-admin.js',
+    '!src/operations/live-radar-verified-*.js'
+  ]) {
+    assert.ok(workflow.includes(`- '${excludedPath}'`), `${excludedPath} must remain isolated to the LIVE watcher`);
+  }
+  assert.match(workflow, /'src\/decision\/\*\*'/);
+  assert.match(workflow, /'scripts\/first-pick-watch-\*\.mjs'/);
+});
