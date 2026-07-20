@@ -20,10 +20,7 @@ export async function persistLiveCandidate({base,adminToken,fetchImpl=fetch,payl
   const body=await json(response);
   const duplicate=response.status===422&&Array.isArray(body?.blockers)&&body.blockers.includes('SHADOW_RECORD_ALREADY_EXISTS');
   if(response.status!==201&&!duplicate)return {...body,ok:false,source,error:body?.error||'LIVE_SHADOW_LEDGER_PERSIST_FAILED',httpStatus:response.status};
-  const deliveryResponse=await fetchImpl(`${base}/api/admin/picks/live-auto-deliver`,{method:'POST',headers:{'content-type':'application/json','x-admin-token':adminToken},body:'{}'});
-  const automaticDelivery=await json(deliveryResponse);
-  if(!deliveryResponse.ok||automaticDelivery.ok!==true)return {...body,ok:false,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status,automaticDelivery,error:automaticDelivery.error||'LIVE_AUTOMATIC_DELIVERY_FAILED'};
-  return {...body,ok:true,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status,automaticDelivery};
+  return {...body,ok:true,source,idempotent:duplicate||body?.idempotent===true,httpStatus:response.status,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false};
 }
 
 async function main(){
