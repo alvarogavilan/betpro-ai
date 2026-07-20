@@ -1,7 +1,7 @@
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 
-const DEFAULT_SEED_LIMIT = 3;
-const MAX_SEED_LIMIT = 5;
+const DEFAULT_SEED_LIMIT = 12;
+const MAX_SEED_LIMIT = 12;
 const VERIFIED_PROVIDER_TEAM_NAMES = new Map([
   ['FK Transinvest B', 'Transinvest 2'],
   ['FC Neptunas Klaipeda', 'Neptūną Klaipėda'],
@@ -34,8 +34,26 @@ function normalizeVerifiedProviderFixture(event = {}) {
     }
   };
 }
+function selectSeedProbeEvents(events = [], limit = DEFAULT_SEED_LIMIT) {
+  const candidates = Array.isArray(events) ? events : [];
+  const boundedLimit = Math.max(1, Math.min(MAX_SEED_LIMIT, Number(limit) || DEFAULT_SEED_LIMIT));
+  if (candidates.length <= boundedLimit) return candidates.slice();
+  if (boundedLimit === 1) return [candidates[0]];
+  const selected = [];
+  const seen = new Set();
+  for (let index = 0; index < boundedLimit; index++) {
+    const position = Math.round(index * (candidates.length - 1) / (boundedLimit - 1));
+    const event = candidates[position];
+    const key = clean(event?.id) || String(position);
+    if (event && !seen.has(key)) {
+      selected.push(event);
+      seen.add(key);
+    }
+  }
+  return selected;
+}
 
-function blockedConsensusSeed({ nowMs, candidates, boundedCandidates, events, failures, consensusDiscovery }) {
+function blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, consensusDiscovery }) {
   const reason = consensusDiscovery?.rateLimited ? 'rate_limited' : 'capability_blocked';
   return {
     source:'odds-api-io-bet365-seed',
@@ -44,10 +62,13 @@ function blockedConsensusSeed({ nowMs, candidates, boundedCandidates, events, fa
     discovery:{
       mode:`bet365_catalog_bounded_consensus_${reason}`,
       candidatesReceived:candidates.length,
-      candidatesExamined:boundedCandidates.length,
+      candidatesExamined:consensusDiscovery?.candidatesExamined || 0,
+      sampledEventIds:sampled.map(event=>event.id),
       eventsAccepted:events.length,
       failures,
       consensus:consensusDiscovery,
+      distributedCatalogueProbe:true,
+      stopsAfterFirstVerifiedConsensus:true,
       bet365ReferenceOnly:false,
       minimumBookmakersRequired:3,
       committeeStillRequired:true,
@@ -61,14 +82,19 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');
   const candidates = Array.isArray(targetEvents) ? targetEvents : [];
   const limit = boundedSeedLimit(env.BETPRO_ODDS_API_IO_SEED_EVENT_LIMIT);
-  const boundedCandidates = candidates.slice(0, limit).map(normalizeVerifiedProviderFixture);
+  const sampled = selectSeedProbeEvents(candidates, limit).map(normalizeVerifiedProviderFixture);
   const events = [];
   const failures = [];
   let consensusDiscovery = null;
 
-  if (boundedCandidates.length) {
+  if (sampled.length) {
     try {
-      const consensus = await bet365Adapter.fetchOddsApiIoConsensusFeed(env, fetchImpl, nowMs, boundedCandidates);
+      const consensusEnv = {
+        ...env,
+        BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1',
+        BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:String(sampled.length)
+      };
+      const consensus = await bet365Adapter.fetchOddsApiIoConsensusFeed(consensusEnv, fetchImpl, nowMs, sampled);
       consensusDiscovery = consensus.discovery || null;
       for (const event of Array.isArray(consensus.events) ? consensus.events : []) {
         events.push({ ...normalizeVerifiedProviderFixture(event), evidenceRole:'BET365_MULTI_BOOKMAKER_SEED' });
@@ -77,9 +103,9 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       const reason = clean(error?.message || error);
       failures.push({ eventId:null, reason, stage:'MULTI_BOOKMAKER_CONSENSUS' });
       if (reason === 'odds_api_io_http_429') {
-        consensusDiscovery = { rateLimited:true, capabilityBlocked:false, failures:[{ eventId:null,reason }] };
+        consensusDiscovery = { rateLimited:true, capabilityBlocked:false, candidatesExamined:0, failures:[{ eventId:null,reason }] };
       } else if (reason === 'odds_api_io_http_403') {
-        consensusDiscovery = { rateLimited:false, capabilityBlocked:true, failures:[{ eventId:null,reason }] };
+        consensusDiscovery = { rateLimited:false, capabilityBlocked:true, candidatesExamined:0, failures:[{ eventId:null,reason }] };
       }
     }
   }
@@ -90,12 +116,15 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       fetchedAt:new Date(nowMs).toISOString(),
       events,
       discovery:{
-        mode:'bet365_catalog_bounded_multi_bookmaker_consensus',
+        mode:'bet365_catalog_distributed_multi_bookmaker_consensus',
         candidatesReceived:candidates.length,
-        candidatesExamined:boundedCandidates.length,
+        candidatesExamined:consensusDiscovery?.candidatesExamined || 0,
+        sampledEventIds:sampled.map(event=>event.id),
         eventsAccepted:events.length,
         failures,
         consensus:consensusDiscovery,
+        distributedCatalogueProbe:true,
+        stopsAfterFirstVerifiedConsensus:true,
         bet365ReferenceOnly:false,
         minimumBookmakersRequired:3,
         committeeStillRequired:true,
@@ -105,15 +134,20 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   }
 
   if (consensusDiscovery?.rateLimited || consensusDiscovery?.capabilityBlocked) {
-    return blockedConsensusSeed({ nowMs, candidates, boundedCandidates, events, failures, consensusDiscovery });
+    return blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, consensusDiscovery });
   }
 
-  for (const event of boundedCandidates) {
+  let referenceCandidatesExamined = 0;
+  for (const event of sampled) {
+    referenceCandidatesExamined++;
     try {
       const { payload } = await bet365Adapter.fetchBet365Reference(apiKey, event, fetchImpl);
       const odds = bet365Adapter.normalizeMoneyline(event, payload, nowMs);
-      if (odds.length) events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED' });
-      else failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING', stage:'REFERENCE_FALLBACK' });
+      if (odds.length) {
+        events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED' });
+        break;
+      }
+      failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING', stage:'REFERENCE_FALLBACK' });
     } catch (error) {
       const reason = clean(error?.message || error);
       failures.push({ eventId:event.id || null, reason, stage:'REFERENCE_FALLBACK' });
@@ -128,10 +162,13 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     discovery:{
       mode:'bet365_reference_seed_after_empty_contextual_discovery',
       candidatesReceived:candidates.length,
-      candidatesExamined:boundedCandidates.length,
+      candidatesExamined:referenceCandidatesExamined,
+      sampledEventIds:sampled.map(event=>event.id),
       eventsAccepted:events.length,
       failures,
       consensus:consensusDiscovery,
+      distributedCatalogueProbe:true,
+      stopsAfterFirstVerifiedEvent:true,
       bet365ReferenceOnly:true,
       minimumBookmakersRequired:3,
       committeeStillRequired:true,
@@ -140,4 +177,13 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
   };
 }
 
-module.exports = { DEFAULT_SEED_LIMIT, MAX_SEED_LIMIT, VERIFIED_PROVIDER_TEAM_NAMES, boundedSeedLimit, verifiedProviderTeamName, normalizeVerifiedProviderFixture, fetchBet365SeedFeed };
+module.exports = {
+  DEFAULT_SEED_LIMIT,
+  MAX_SEED_LIMIT,
+  VERIFIED_PROVIDER_TEAM_NAMES,
+  boundedSeedLimit,
+  verifiedProviderTeamName,
+  normalizeVerifiedProviderFixture,
+  selectSeedProbeEvents,
+  fetchBet365SeedFeed
+};
