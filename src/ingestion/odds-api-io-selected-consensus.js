@@ -101,7 +101,10 @@ function installSelectedConsensusRecovery(adapter){
     const candidates=Array.isArray(candidatesInput)?candidatesInput:[];
     try{
       const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);
-      return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode:recovery.events.length?'cross_provider_three_bookmaker_consensus':feed.discovery.mode}};
+      const mode=recovery.events.length
+        ?(recovery.discovery.apiFootballThirdSourceAttempts>0?'cross_provider_three_bookmaker_consensus':'account_selected_multi_bookmaker_consensus')
+        :feed.discovery.mode;
+      return {...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode}};
     }catch(error){
       return {...feed,discovery:{...feed.discovery,selectedBookmakerConsensus:failedRecovery(error,candidates.length)}};
     }
