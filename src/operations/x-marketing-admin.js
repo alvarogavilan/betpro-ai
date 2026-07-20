@@ -37,7 +37,51 @@ async function readJson(request) {
   }
 }
 
+function enabled(value) {
+  return String(value || '').trim().toLowerCase() === 'true';
+}
+
+export async function xMarketingReadiness(env = {}) {
+  const credentials = {
+    consumerKey: Boolean(text(env.BETPRO_X_CONSUMER_KEY)),
+    consumerSecret: Boolean(text(env.BETPRO_X_CONSUMER_SECRET)),
+    accessToken: Boolean(text(env.BETPRO_X_ACCESS_TOKEN)),
+    accessTokenSecret: Boolean(text(env.BETPRO_X_ACCESS_TOKEN_SECRET))
+  };
+  credentials.complete = Object.values(credentials).every(Boolean);
+  const queueEnabled = enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED);
+  const kv = env.MARKETING_KV || env.LIVE_KV;
+  const kvReady = Boolean(kv?.get && kv?.put);
+  const blockers = [];
+  if (!credentials.consumerKey) blockers.push('X_CONSUMER_KEY_REQUIRED');
+  if (!credentials.consumerSecret) blockers.push('X_CONSUMER_SECRET_REQUIRED');
+  if (!credentials.accessToken) blockers.push('X_ACCESS_TOKEN_REQUIRED');
+  if (!credentials.accessTokenSecret) blockers.push('X_ACCESS_TOKEN_SECRET_REQUIRED');
+  if (!queueEnabled) blockers.push('X_MARKETING_QUEUE_DISABLED');
+  if (!kvReady) blockers.push('MARKETING_KV_REQUIRED');
+  let queueDepth = null;
+  let errorCount = null;
+  if (kvReady) {
+    const queue = await listMarketingQueue(env);
+    const errors = await listMarketingErrors(env);
+    queueDepth = Number(queue?.queueDepth || 0);
+    errorCount = Array.isArray(errors?.errors) ? errors.errors.length : 0;
+  }
+  return {
+    ok: true,
+    ready: blockers.length === 0,
+    blockers,
+    credentials,
+    queueEnabled,
+    kvReady,
+    queueDepth,
+    errorCount,
+    safety: { publishes:false, testsCredentials:false, externalEffectsExecuted:false, humanApprovalRequired:true }
+  };
+}
+
 const ROUTES = new Set([
+  '/api/admin/marketing/x/readiness',
   '/api/admin/marketing/x/queue',
   '/api/admin/marketing/x/errors',
   '/api/admin/marketing/x/enqueue',
@@ -48,6 +92,11 @@ export async function handleXMarketingAdmin(request, env = {}) {
   const url = new URL(request.url);
   if (!ROUTES.has(url.pathname)) return json({ ok: false, error: 'not_found' }, 404);
   if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+
+  if (url.pathname === '/api/admin/marketing/x/readiness') {
+    if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+    return json(await xMarketingReadiness(env));
+  }
 
   if (url.pathname === '/api/admin/marketing/x/queue') {
     if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
@@ -79,4 +128,4 @@ export async function runScheduledXMarketing(env = {}) {
   return processMarketingQueue(env);
 }
 
-export default { handleXMarketingAdmin, runScheduledXMarketing };
+export default { handleXMarketingAdmin, runScheduledXMarketing, xMarketingReadiness };
