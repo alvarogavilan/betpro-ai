@@ -30,7 +30,9 @@ export function buildAutomaticLiveTelegramMessage(record={},publication={}){
 function validate(record={},publication={},env={}){
   const blockers=[];
   if(!live(publication))blockers.push('LIVE_PICK_REQUIRED');
-  if(text(record.state)!=='SHADOW_PENDING_HUMAN_REVIEW')blockers.push('SHADOW_PENDING_RECORD_REQUIRED');
+  if(text(record.state)!=='SHADOW_APPROVED')blockers.push('SHADOW_APPROVED_RECORD_REQUIRED');
+  if(record?.humanReviewDecision?.decision!=='APPROVE')blockers.push('APPROVAL_DECISION_REQUIRED');
+  if(record?.humanReviewApproved!==true)blockers.push('HUMAN_APPROVAL_FLAG_REQUIRED');
   if(publication.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
   if(publication.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
   if(!text(publication.homeTeam)||!text(publication.awayTeam))blockers.push('TEAMS_REQUIRED');
@@ -53,7 +55,7 @@ async function telegramSend(fetchImpl,token,chatId,message){
 
 export async function publishApprovedLiveToPublicTelegram(env={},record={},publication={},message='',options={}){
   const blockers=validate(record,publication,env);
-  if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:true,blockers,externalEffectsExecuted:false,results:[]};
+  if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,blockers,externalEffectsExecuted:false,results:[]};
   const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),fetchImpl=options.fetchImpl||fetch;
   const rendered=text(message)||buildAutomaticLiveTelegramMessage(record,publication);
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.odds}`);
@@ -68,7 +70,7 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
     if(sent.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,channel,chatId,messageId:sent.messageId,publishedAt:new Date().toISOString()}),{expirationTtl:604800});
   }
   const ok=results.length===3&&results.every(item=>item.ok===true);
-  return {ok,blocked:false,attempted:true,automaticLive:true,blockers:ok?[]:['LIVE_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate),results};
+  return {ok,blocked:false,attempted:true,automaticLive:false,blockers:ok?[]:['LIVE_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate),results};
 }
 
 export default {publishApprovedLiveToPublicTelegram,buildAutomaticLiveTelegramMessage};
