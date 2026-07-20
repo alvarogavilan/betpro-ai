@@ -2,6 +2,7 @@ const { fromApiFootball } = require('./provider-adapters');
 
 const DEFAULT_API_BASE='https://v3.football.api-sports.io';
 const MAX_KICKOFF_DELTA_MS=20*60*1000;
+const MAX_THIRD_QUOTE_AGE_MS=15*60*1000;
 const REQUIRED_SELECTIONS=Object.freeze(['home','draw','away']);
 function clean(value){return String(value??'').trim();}
 function dateMs(value){const parsed=Date.parse(value||'');return Number.isFinite(parsed)?parsed:null;}
@@ -48,26 +49,38 @@ async function requestJson(fetchImpl,url,apiKey){
   const detail=errorText(body),rateLimited=Number(response?.status)===429||/rate|too many requests/i.test(detail);
   return{ok:response?.ok===true&&!detail,status:Number(response?.status||0),body,detail,rateLimited};
 }
-function completeBookmakerGroups(odds=[],excludedBookmakers=[]){
-  const excluded=new Set(excludedBookmakers.map(value=>clean(value).toLowerCase()).filter(Boolean)),groups=new Map();
+function completeBookmakerGroups(odds=[],excludedBookmakers=[],options={}){
+  const excluded=new Set(excludedBookmakers.map(value=>clean(value).toLowerCase()).filter(Boolean)),groups=new Map(),nowMs=Number(options.nowMs),maxQuoteAgeMs=Number(options.maxQuoteAgeMs),enforceFreshness=Number.isFinite(nowMs)&&Number.isFinite(maxQuoteAgeMs);
   for(const row of Array.isArray(odds)?odds:[]){
     if(clean(row?.market)!=='match_winner')continue;
     const name=clean(row?.bookmaker),key=name.toLowerCase(),selection=clean(row?.selection).toLowerCase();
     if(!name||excluded.has(key)||!REQUIRED_SELECTIONS.includes(selection)||!(Number(row?.decimalOdd)>1))continue;
-    if(!groups.has(key))groups.set(key,{name,rows:new Map(),freshestAt:0});
+    if(!groups.has(key))groups.set(key,{name,rows:new Map(),freshestAt:0,oldestAt:Number.MAX_SAFE_INTEGER});
     const group=groups.get(key),stamp=dateMs(row?.timestamp||row?.quoteTimestamp)||0;
     const previous=group.rows.get(selection),previousStamp=dateMs(previous?.timestamp||previous?.quoteTimestamp)||0;
     if(!previous||stamp>=previousStamp)group.rows.set(selection,row);
     group.freshestAt=Math.max(group.freshestAt,stamp);
+    if(stamp>0)group.oldestAt=Math.min(group.oldestAt,stamp);
   }
-  return [...groups.values()].filter(group=>REQUIRED_SELECTIONS.every(selection=>group.rows.has(selection))).sort((a,b)=>b.freshestAt-a.freshestAt||a.name.localeCompare(b.name));
+  return [...groups.values()].flatMap(group=>{
+    if(!REQUIRED_SELECTIONS.every(selection=>group.rows.has(selection)))return[];
+    const timestamps=REQUIRED_SELECTIONS.map(selection=>dateMs(group.rows.get(selection)?.timestamp||group.rows.get(selection)?.quoteTimestamp)),validTimestamps=timestamps.every(Number.isFinite),maxObservedQuoteAgeMs=validTimestamps?Math.max(...timestamps.map(stamp=>nowMs-stamp)):null,minObservedQuoteAgeMs=validTimestamps?Math.min(...timestamps.map(stamp=>nowMs-stamp)):null,fresh=!enforceFreshness||(validTimestamps&&minObservedQuoteAgeMs>=0&&maxObservedQuoteAgeMs<=maxQuoteAgeMs);
+    return[{...group,oldestAt:group.oldestAt===Number.MAX_SAFE_INTEGER?0:group.oldestAt,maxObservedQuoteAgeMs,minObservedQuoteAgeMs,fresh}];
+  }).filter(group=>group.fresh).sort((a,b)=>b.freshestAt-a.freshestAt||a.name.localeCompare(b.name));
+}
+function completeBookmakerDiagnostics(odds=[],excludedBookmakers=[],nowMs=Date.now()){
+  const groups=completeBookmakerGroups(odds,excludedBookmakers);
+  return groups.map(group=>({bookmaker:group.name,latestQuoteAt:group.freshestAt?new Date(group.freshestAt).toISOString():null,oldestQuoteAt:group.oldestAt?new Date(group.oldestAt).toISOString():null,maxQuoteAgeMs:group.oldestAt?nowMs-group.oldestAt:null,fresh:group.oldestAt>0&&nowMs-group.oldestAt>=0&&nowMs-group.oldestAt<=MAX_THIRD_QUOTE_AGE_MS}));
 }
 function mergeFixtureIntoOddsRow(oddsRow={},fixtureRow={}){
   return{...oddsRow,fixture:fixtureRow.fixture,teams:fixtureRow.teams,league:oddsRow.league||fixtureRow.league};
 }
+function compactFixture(row={}){
+  return{fixture:{id:row?.fixture?.id??null,date:row?.fixture?.date??null,status:row?.fixture?.status??null,venue:row?.fixture?.venue??null,referee:row?.fixture?.referee??null},league:row?.league??null,teams:row?.teams??null};
+}
 
 async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.now(),event={},excludedBookmakers=[]){
-  const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),diagnostics={attempted:false,apiBase:base,fixtureDate:null,fixturesReceived:0,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,rateLimited:false,failures:[]};
+  const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),diagnostics={attempted:false,apiBase:base,fixtureDate:null,fixturesReceived:0,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,quoteTimestamp:null,maxQuoteAgeMs:null,maxAllowedQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,completeBookmakers:[],rateLimited:false,failures:[]};
   if(!apiKey){diagnostics.failures.push({stage:'CONFIGURATION',reason:'API_FOOTBALL_KEY_REQUIRED'});return{event:null,odds:[],diagnostics};}
   const kickoff=eventKickoff(event);
   if(!Number.isFinite(kickoff)){diagnostics.failures.push({stage:'FIXTURE_MATCH',reason:'VALID_KICKOFF_REQUIRED'});return{event:null,odds:[],diagnostics};}
@@ -86,12 +99,19 @@ async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.
   if(!oddsResponse.ok){diagnostics.rateLimited=oddsResponse.rateLimited;diagnostics.failures.push({stage:'ODDS',reason:oddsResponse.rateLimited?'API_FOOTBALL_RATE_LIMITED':`API_FOOTBALL_ODDS_HTTP_${oddsResponse.status||'UNKNOWN'}`,detail:oddsResponse.detail||null});return{event:null,odds:[],diagnostics};}
   const rows=Array.isArray(oddsResponse.body?.response)?oddsResponse.body.response:[];
   diagnostics.oddsRowsReceived=rows.length;
-  const normalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:rows.map(row=>mergeFixtureIntoOddsRow(row,matched))});
-  const groups=completeBookmakerGroups(normalized.events?.[0]?.odds||[],excludedBookmakers);
-  if(!groups.length){diagnostics.failures.push({stage:'ODDS',reason:'API_FOOTBALL_COMPLETE_THIRD_BOOKMAKER_NOT_FOUND'});return{event:null,odds:[],diagnostics};}
+  const normalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:rows.map(row=>mergeFixtureIntoOddsRow(row,matched))}),normalizedOdds=normalized.events?.[0]?.odds||[];
+  diagnostics.completeBookmakers=completeBookmakerDiagnostics(normalizedOdds,excludedBookmakers,nowMs);
+  const groups=completeBookmakerGroups(normalizedOdds,excludedBookmakers,{nowMs,maxQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS});
+  if(!groups.length){
+    const stale=diagnostics.completeBookmakers.some(item=>item.fresh===false);
+    diagnostics.failures.push({stage:'ODDS',reason:stale?'API_FOOTBALL_THIRD_BOOKMAKER_QUOTES_STALE':'API_FOOTBALL_COMPLETE_THIRD_BOOKMAKER_NOT_FOUND'});
+    return{event:null,odds:[],diagnostics};
+  }
   const selected=groups[0],odds=REQUIRED_SELECTIONS.map(selection=>selected.rows.get(selection));
   diagnostics.bookmaker=selected.name;
-  return{event:{...event,odds:[...(Array.isArray(event.odds)?event.odds:[]),...odds]},odds,diagnostics};
+  diagnostics.quoteTimestamp=selected.oldestAt?new Date(selected.oldestAt).toISOString():null;
+  diagnostics.maxQuoteAgeMs=selected.maxObservedQuoteAgeMs;
+  return{event:{...event,apiFootballFixture:compactFixture(matched),odds:[...(Array.isArray(event.odds)?event.odds:[]),...odds]},odds,diagnostics};
 }
 
-module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,REQUIRED_SELECTIONS,canonicalTeam,teamCompatible,exactFixtureMatch,completeBookmakerGroups,fetchApiFootballThirdBookmaker};
+module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,MAX_THIRD_QUOTE_AGE_MS,REQUIRED_SELECTIONS,canonicalTeam,teamCompatible,exactFixtureMatch,completeBookmakerGroups,completeBookmakerDiagnostics,compactFixture,fetchApiFootballThirdBookmaker};
