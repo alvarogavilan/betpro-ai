@@ -21,6 +21,7 @@ class MemoryKV{
 }
 
 const endpoint='https://example.test/api/admin/providers/odds-api-io/verify';
+const deepEndpoint=`${endpoint}?deepProbe=true`;
 
 function eventList(now,length,intervalMinutes=30){
   return Array.from({length},(_,index)=>({ id:`e${index+1}`,date:new Date(now+(index+1)*intervalMinutes*60*1000).toISOString(),home:`Home ${index+1}`,away:`Away ${index+1}`,league:{name:'Test League'} }));
@@ -41,7 +42,7 @@ test('rejects GET and keeps verification POST-only',async()=>{
   assert.equal(response.status,405);
 });
 
-test('verifies Bet365 access with one bounded odds request and exposes neither secret',async()=>{
+test('explicit deep probe verifies Bet365 access with one bounded odds request and exposes neither secret',async()=>{
   const originalFetch=globalThis.fetch;
   const now=Date.now();
   let oddsRequests=0;
@@ -52,10 +53,11 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
     return new Response(JSON.stringify(bookmakerPayload('Bet365',now)),{status:200});
   };
   try{
-    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
+    const response=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
     const body=await response.json();
     assert.equal(response.status,200);
     assert.equal(body.access.bet365Returned,true);
+    assert.equal(body.access.deepProbeExecuted,true);
     assert.equal(body.capabilityConfirmed,true);
     assert.equal(body.deferred,false);
     assert.equal(body.access.footballPrematchEvents,8);
@@ -69,7 +71,7 @@ test('verifies Bet365 access with one bounded odds request and exposes neither s
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('samples across the full event catalogue and finds Bet365 beyond the first three events',async()=>{
+test('explicit deep probe samples across the catalogue and finds Bet365 beyond the first three events',async()=>{
   const originalFetch=globalThis.fetch;
   const now=Date.now();
   const requested=[];
@@ -81,7 +83,7 @@ test('samples across the full event catalogue and finds Bet365 beyond the first 
     return new Response(JSON.stringify(bookmakerPayload(eventId==='e19'?'Bet365':'Unibet',now)),{status:200});
   };
   try{
-    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
+    const response=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
     const body=await response.json();
     assert.equal(response.status,200);
     assert.equal(body.access.bet365Returned,true);
@@ -92,7 +94,7 @@ test('samples across the full event catalogue and finds Bet365 beyond the first 
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('stops after twelve distributed capability probes when Bet365 is absent',async()=>{
+test('explicit deep probe stops after twelve distributed probes when Bet365 is absent',async()=>{
   const originalFetch=globalThis.fetch;
   const now=Date.now();
   let oddsRequests=0;
@@ -103,7 +105,7 @@ test('stops after twelve distributed capability probes when Bet365 is absent',as
     return new Response(JSON.stringify(bookmakerPayload('Unibet',now)),{status:200});
   };
   try{
-    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
+    const response=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key' },{});
     const body=await response.json();
     assert.equal(response.status,424);
     assert.equal(body.error,'BET365_NOT_RETURNED_IN_BOUNDED_PROBE');
@@ -114,48 +116,47 @@ test('stops after twelve distributed capability probes when Bet365 is absent',as
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('does not retry a transient 429 and defers capability to the governed pipeline',async()=>{
+test('explicit deep probe retries a transient 429 and then verifies Bet365',async()=>{
   const originalFetch=globalThis.fetch;
+  const now=Date.now();
   let calls=0;
-  globalThis.fetch=async()=>{ calls++; return new Response(JSON.stringify({ error:'rate limited' }),{status:429}); };
+  globalThis.fetch=async url=>{
+    calls++;
+    if(calls===1) return new Response(JSON.stringify({ error:'rate limited' }),{status:429});
+    const parsed=new URL(url);
+    if(parsed.pathname.endsWith('/events')) return new Response(JSON.stringify(eventList(now,1)),{status:200});
+    return new Response(JSON.stringify(bookmakerPayload('Bet365',now)),{status:200});
+  };
   try{
-    const response=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0' },{});
+    const response=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),{ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0' },{});
     const body=await response.json();
     assert.equal(response.status,200);
-    assert.equal(body.ok,true);
-    assert.equal(body.pipelineGateOpen,true);
-    assert.equal(body.capabilityConfirmed,false);
-    assert.equal(body.deferred,true);
-    assert.equal(body.access.bet365Returned,false);
-    assert.equal(body.access.rateLimitRetries,0);
-    assert.equal(body.error,'ODDS_API_IO_RATE_LIMITED');
-    assert.equal(calls,1);
+    assert.equal(body.access.bet365Returned,true);
+    assert.equal(body.access.rateLimitRetries,1);
+    assert.equal(calls,3);
     assert.equal(body.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
 });
 
-test('persists a cooldown after one 429 and suppresses the next diagnostic probe',async()=>{
+test('explicit deep probe persists a cooldown after repeated 429 responses and suppresses its next probe',async()=>{
   const originalFetch=globalThis.fetch;
   const kv=new MemoryKV();
   let calls=0;
   globalThis.fetch=async()=>{ calls++; return new Response(JSON.stringify({ error:'rate limited' }),{status:429}); };
   const env={ BETPRO_ADMIN_TOKEN:'secret',BETPRO_ODDS_API_IO_KEY:'private-key',BETPRO_ODDS_API_IO_VERIFY_RETRY_DELAY_MS:'0',BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000',LIVE_KV:kv };
   try{
-    const first=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
+    const first=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
     const firstBody=await first.json();
-    assert.equal(first.status,200);
+    assert.equal(first.status,429);
     assert.equal(firstBody.error,'ODDS_API_IO_RATE_LIMITED');
-    assert.equal(firstBody.deferred,true);
-    assert.equal(firstBody.capabilityConfirmed,false);
     assert.equal(firstBody.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
     assert.ok(firstBody.cooldown.remainingMs>0);
+    assert.equal(calls,3);
     const callsAfterFirst=calls;
-    const second=await worker().fetch(new Request(endpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
+    const second=await worker().fetch(new Request(deepEndpoint,{ method:'POST',headers:{'x-admin-token':'secret'} }),env,{});
     const secondBody=await second.json();
-    assert.equal(second.status,200);
+    assert.equal(second.status,429);
     assert.equal(secondBody.error,'ODDS_API_IO_RATE_LIMIT_COOLDOWN');
-    assert.equal(secondBody.deferred,true);
-    assert.equal(secondBody.capabilityConfirmed,false);
     assert.equal(calls,callsAfterFirst);
     assert.equal(secondBody.safety.externalEffectsExecuted,false);
   }finally{ globalThis.fetch=originalFetch; }
