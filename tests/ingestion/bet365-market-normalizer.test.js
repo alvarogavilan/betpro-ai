@@ -19,7 +19,7 @@ test('detects expanded football market families', () => {
     ['Asian Handicap', 'asian_handicap'],
     ['First Half Asian Corners', 'asian_corners'],
     ['Second Half Total Cards', 'total_cards'],
-    ['Team Shots on Target Home', 'shots_on_target'],
+    ['Team Shots on Target Home', 'team_shots'],
     ['Player Shots on Target', 'player_shots_on_target'],
     ['Anytime Goalscorer', 'player_goals'],
     ['Draw No Bet', 'draw_no_bet'],
