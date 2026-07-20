@@ -29,38 +29,21 @@ jobs:
         run: sleep 120
 
       - name: Validate protected runtime coordinates
-        id: coordinates
         env:
           BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
           ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
         run: |
-          blockers='[]'
-          if [ -z "$BASE_URL" ]; then blockers=$(jq -c '. + ["WORKER_BASE_URL_REQUIRED"]' <<< "$blockers"); fi
-          if [ -z "$ADMIN_TOKEN" ]; then blockers=$(jq -c '. + ["ADMIN_TOKEN_REQUIRED"]' <<< "$blockers"); fi
-          if [ "$(jq 'length' <<< "$blockers")" -eq 0 ]; then
-            echo 'ready=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'ready=false' >> "$GITHUB_OUTPUT"
-            jq -n --argjson blockers "$blockers" '{ok:true,ready:false,blockers:$blockers,automaticReadiness:{ready:false,blockers:$blockers},safety:{publishes:false,testsCredentials:false,externalEffectsExecuted:false}}' > x-readiness.json
-          fi
+          test -n "$BASE_URL"
+          test -n "$ADMIN_TOKEN"
 
       - name: Read X automatic readiness
-        if: steps.coordinates.outputs.ready == 'true'
         env:
           BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
           ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
         run: |
-          http_status=$(curl --silent --show-error \
+          curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer $ADMIN_TOKEN" \
-            -o x-readiness-response.json \
-            -w '%{http_code}' \
-            "$BASE_URL/api/admin/marketing/x/readiness" || true)
-          if [[ "$http_status" =~ ^2[0-9][0-9]$ ]] && jq -e . x-readiness-response.json >/dev/null 2>&1; then
-            mv x-readiness-response.json x-readiness.json
-          else
-            jq -n --arg status "$http_status" '{ok:true,ready:false,blockers:["X_READINESS_HTTP_FAILED"],automaticReadiness:{ready:false,blockers:["X_READINESS_HTTP_FAILED"]},httpStatus:$status,safety:{publishes:false,testsCredentials:false,externalEffectsExecuted:false}}' > x-readiness.json
-            rm -f x-readiness-response.json
-          fi
+            "$BASE_URL/api/admin/marketing/x/readiness" > x-readiness.json
           jq . x-readiness.json
 
       - name: Schedule governed growth content
@@ -69,29 +52,18 @@ jobs:
           ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
         run: |
           if [ "$(jq -r '.automaticReadiness.ready // false' x-readiness.json)" = "true" ]; then
-            schedule_status=$(curl --silent --show-error -X POST \
+            curl --fail-with-body --silent --show-error -X POST \
               -H "Authorization: Bearer $ADMIN_TOKEN" \
               -H 'Content-Type: application/json' \
-              -o x-schedule-response.json \
-              -w '%{http_code}' \
-              "$BASE_URL/api/admin/marketing/x/schedule-growth" || true)
-            if [[ "$schedule_status" =~ ^2[0-9][0-9]$ ]] && jq -e . x-schedule-response.json >/dev/null 2>&1; then mv x-schedule-response.json x-schedule.json; else jq -n --arg status "$schedule_status" '{ok:false,scheduled:false,blockers:["X_SCHEDULE_HTTP_FAILED"],httpStatus:$status}' > x-schedule.json; fi
-            if [ "$(jq -r '.ok // false' x-schedule.json)" = "true" ]; then
-              process_status=$(curl --silent --show-error -X POST \
-                -H "Authorization: Bearer $ADMIN_TOKEN" \
-                -H 'Content-Type: application/json' \
-                -o x-process-response.json \
-                -w '%{http_code}' \
-                "$BASE_URL/api/admin/marketing/x/process-next" || true)
-              if [[ "$process_status" =~ ^2[0-9][0-9]$ ]] && jq -e . x-process-response.json >/dev/null 2>&1; then mv x-process-response.json x-process.json; else jq -n --arg status "$process_status" '{ok:false,processed:false,blockers:["X_PROCESS_HTTP_FAILED"],httpStatus:$status}' > x-process.json; fi
-            else
-              printf '%s\n' '{"ok":true,"processed":false,"skipped":"schedule_failed"}' > x-process.json
-            fi
+              "$BASE_URL/api/admin/marketing/x/schedule-growth" > x-schedule.json
+            curl --fail-with-body --silent --show-error -X POST \
+              -H "Authorization: Bearer $ADMIN_TOKEN" \
+              -H 'Content-Type: application/json' \
+              "$BASE_URL/api/admin/marketing/x/process-next" > x-process.json
           else
             printf '%s\n' '{"ok":true,"scheduled":false,"skipped":"automatic_readiness_blocked"}' > x-schedule.json
             printf '%s\n' '{"ok":true,"processed":false,"skipped":"automatic_readiness_blocked"}' > x-process.json
           fi
-          rm -f x-schedule-response.json x-process-response.json
           jq . x-schedule.json
           jq . x-process.json
 
