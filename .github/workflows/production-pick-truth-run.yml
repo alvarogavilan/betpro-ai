@@ -44,6 +44,10 @@ jobs:
             --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
             --output prematch-readiness.json
 
+      - name: Build guarded prematch accumulator candidate
+        shell: bash
+        run: node scripts/build-prematch-accumulator-candidate.mjs prematch-readiness.json prematch-accumulator.json
+
       - name: Persist prematch candidate for private human review
         shell: bash
         run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json
@@ -66,6 +70,7 @@ jobs:
           import fs from 'node:fs';
           const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
           const prematch=read('prematch-readiness.json')||{};
+          const accumulator=read('prematch-accumulator.json')||{};
           const shadow=read('prematch-shadow-ledger.json')||{};
           const top=read('live-top.json')||{};
           const best=read('live-best.json')||{};
@@ -85,6 +90,14 @@ jobs:
               bet365Reference:prematch.metrics?.consensus?.bet365Reference??null,
               shadowLedger:shadow
             },
+            accumulator:{
+              status:accumulator.status??null,
+              skipped:accumulator.skipped===true,
+              reason:accumulator.reason??null,
+              eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0,
+              combinedOdds:accumulator.combinedOdds??null,
+              candidate:accumulator.skipped===false?accumulator:null
+            },
             live:{
               topCount:liveTop.length,
               highValueCount:liveHigh.length,
@@ -94,17 +107,19 @@ jobs:
             },
             safety:{publish:false,telegramPublic:false,xAutomatic:false,betting:false,payments:false,humanReviewRequired:true}
           };
-          diagnosis.nextAction=shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'
-            ? 'AWAIT_PRIVATE_HUMAN_REVIEW'
-            : prematch.bestPick
-              ? 'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT'
-              : diagnosis.live.best
-                ? 'PERSIST_LIVE_FOR_HUMAN_REVIEW'
-                : blockers.length
-                  ? `RESOLVE:${blockers[0]}`
-                  : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
+          diagnosis.nextAction=diagnosis.accumulator.status==='PENDING_HUMAN_REVIEW'
+            ? 'REVIEW_PREMATCH_ACCUMULATOR'
+            : shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'
+              ? 'AWAIT_PRIVATE_HUMAN_REVIEW'
+              : prematch.bestPick
+                ? 'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT'
+                : diagnosis.live.best
+                  ? 'INSPECT_LIVE_AUTOMATIC_DELIVERY_RESULT'
+                  : blockers.length
+                    ? `RESOLVE:${blockers[0]}`
+                    : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
           fs.writeFileSync('production-pick-truth.json',JSON.stringify(diagnosis,null,2));
-          console.log(JSON.stringify({prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
+          console.log(JSON.stringify({prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,accumulatorStatus:diagnosis.accumulator.status,accumulatorReason:diagnosis.accumulator.reason,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
           NODE
 
       - name: Upload full evidence
@@ -116,6 +131,7 @@ jobs:
           if-no-files-found: error
           path: |
             prematch-readiness.json
+            prematch-accumulator.json
             prematch-shadow-ledger.json
             live-*.json
             production-pick-truth.json
