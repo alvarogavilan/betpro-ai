@@ -9,17 +9,21 @@ function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
 function object(value){return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
 function rawTeamId(value){const input=text(value);return input.includes(':')?input.split(':').pop():input;}
+function canonicalTeamId(value){const id=rawTeamId(value);return id?`api-football:team:${id}`:'';}
 function seasonOf(row={}){const value=Number(row?.league?.season);return Number.isFinite(value)?String(value):'';}
 function completed(row={}){return COMPLETED_STATUSES.has(text(row?.fixture?.status?.short).toUpperCase());}
 function compactFixture(row={},teamId=''){
   const fixture=object(row.fixture),league=object(row.league),teams=object(row.teams),home=object(teams.home),away=object(teams.away);
+  const homeTeamId=canonicalTeamId(home.id),awayTeamId=canonicalTeamId(away.id);
   return{
+    type:'fixture',provider:'api-football',
     canonicalId:`api-football:fixture:${text(fixture.id)}`,
     externalId:text(fixture.id),
     season:seasonOf(row),
     competitionId:`api-football:league:${text(league.id)}`,
+    name:`${text(home.name)} vs ${text(away.name)}`,
     observedAt:text(fixture.date),
-    data:{season:seasonOf(row),teamId:`api-football:team:${teamId}`,homeTeamId:`api-football:team:${text(home.id)}`,awayTeamId:`api-football:team:${text(away.id)}`,status:text(fixture.status?.short),homeTeam:text(home.name),awayTeam:text(away.name)}
+    data:{season:seasonOf(row),teamId:canonicalTeamId(teamId),teamIds:[homeTeamId,awayTeamId],homeTeamId,awayTeamId,status:text(fixture.status?.short),homeTeam:text(home.name),awayTeam:text(away.name)}
   };
 }
 function seasons(fixtures=[]){return[...new Set(list(fixtures).map(item=>text(item?.season||item?.data?.season)).filter(Boolean))].sort();}
@@ -71,5 +75,5 @@ async function loadTargetedLiveHistoricalProfiles(env={},event={},options={}){
   return{ready:true,profiles:[profile(event.homeTeam,homeTeamId,home),profile(event.awayTeam,awayTeamId,away)],blockers:[],requests,home,away};
 }
 
-export{API_BASE,CACHE_PREFIX,READY_CACHE_TTL_SECONDS,INCOMPLETE_CACHE_TTL_SECONDS,MAX_FIXTURES,rawTeamId,seasonOf,completed,compactFixture,seasons,cacheTtlSeconds,freshCached,fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
+export{API_BASE,CACHE_PREFIX,READY_CACHE_TTL_SECONDS,INCOMPLETE_CACHE_TTL_SECONDS,MAX_FIXTURES,rawTeamId,canonicalTeamId,seasonOf,completed,compactFixture,seasons,cacheTtlSeconds,freshCached,fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
 export default{fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
