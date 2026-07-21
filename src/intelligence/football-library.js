@@ -145,10 +145,10 @@ export async function getLibraryEntity(env, type, canonicalId) {
   return readJson(store, entityKey({ type: slug(type), canonicalId: text(canonicalId) }), null);
 }
 
-async function getMany(env, ids = []) {
+async function getMany(env, ids = [], typeHint = null) {
   const output = [];
   for (const id of ids) {
-    const type = text(id).split(':')[0];
+    const type = text(typeHint) || text(id).split(':')[0];
     const entity = await getLibraryEntity(env, type, id);
     if (entity) output.push(entity);
   }
@@ -186,10 +186,10 @@ export async function getMatchHistoricalProfile(env, input = {}) {
   const awayIds = await teamFixtureIds(store,suppliedAwayTeamId,limit);
   const shared = homeIds.filter(id => awayIds.includes(id));
   const coverage = await readJson(store, 'library:v1:coverage', null);
-  const homeFixtures=await getMany(env,homeIds),awayFixtures=await getMany(env,awayIds);
+  const homeFixtures=await getMany(env,homeIds,'fixture'),awayFixtures=await getMany(env,awayIds,'fixture');
   const nativeReady=coverage?.baseline?.ready===true&&teamBaselineReady(homeFixtures)&&teamBaselineReady(awayFixtures);
   if(nativeReady){
-    return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared),coverage,blockers:[],targetedFallback:{attempted:false,reason:'LIBRARY_BASELINE_READY'}};
+    return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared,'fixture'),coverage,blockers:[],targetedFallback:{attempted:false,reason:'LIBRARY_BASELINE_READY'}};
   }
 
   const fallbackEnabled=text(env.BETPRO_TARGETED_LIVE_HISTORY_ENABLED).toLowerCase()!=='false';
@@ -210,9 +210,9 @@ export async function getMatchHistoricalProfile(env, input = {}) {
           blockers:[],targetedFallback:{attempted:true,ready:true,requests:Number(targeted.requests||0),persistedFixtures,cacheHits:[targeted?.home?.cacheHit===true,targeted?.away?.cacheHit===true].filter(Boolean).length}
         };
       }
-      return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared),coverage,blockers:[...new Set(['HISTORICAL_BASELINE_INCOMPLETE',...list(targeted?.blockers)])],targetedFallback:{attempted:true,ready:false,requests:Number(targeted?.requests||0),error:text(targeted?.error)||null}};
+      return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared,'fixture'),coverage,blockers:[...new Set(['HISTORICAL_BASELINE_INCOMPLETE',...list(targeted?.blockers)])],targetedFallback:{attempted:true,ready:false,requests:Number(targeted?.requests||0),error:text(targeted?.error)||null}};
     }catch(error){
-      return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared),coverage,blockers:['HISTORICAL_BASELINE_INCOMPLETE','TARGETED_HISTORICAL_FETCH_FAILED'],targetedFallback:{attempted:true,ready:false,error:text(error?.message||error)}};
+      return{model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,homeFixtures,awayFixtures,headToHead:await getMany(env,shared,'fixture'),coverage,blockers:['HISTORICAL_BASELINE_INCOMPLETE','TARGETED_HISTORICAL_FETCH_FAILED'],targetedFallback:{attempted:true,ready:false,error:text(error?.message||error)}};
     }
   }
 
@@ -223,7 +223,7 @@ export async function getMatchHistoricalProfile(env, input = {}) {
     awayTeamId: awayTeamId || null,
     homeFixtures,
     awayFixtures,
-    headToHead: await getMany(env, shared),
+    headToHead: await getMany(env, shared,'fixture'),
     coverage,
     blockers: ['HISTORICAL_BASELINE_INCOMPLETE'],
     targetedFallback:{attempted:false,reason:!fallbackEnabled?'TARGETED_FALLBACK_DISABLED':!providerKey?'API_FOOTBALL_KEY_REQUIRED':'TEAM_IDS_REQUIRED'}
