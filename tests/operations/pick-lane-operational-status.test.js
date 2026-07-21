@@ -4,6 +4,7 @@ import {
   buildPickLaneOperationalStatus,
   buildPickLaneOperationalTelegramMessage,
   notifyPickLaneOperationalStatus,
+  collectPickLaneOperationalStatus,
   PICK_LANE_STATUS_KEY,
   PICK_LANE_TELEGRAM_STATUS_KEY,
 } from '../../src/operations/pick-lane-operational-status.js';
@@ -57,4 +58,24 @@ test('telegram notification is idempotent by safe operational signature',async()
   assert.equal(calls.length,1);
   assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
   assert.equal(await kv.get(PICK_LANE_STATUS_KEY),null);
+});
+
+test('collects the last production cycle without exposing stored candidate data',async()=>{
+  const combinationKey='betpro:shadow:combinations:combo-1';
+  const kv=new MemoryKV([
+    ['scheduler:state:v1',JSON.stringify({source:'remote',status:'completed',metrics:{picksReadyForReview:2,providerError:'API_FOOTBALL_RATE_LIMITED'}})],
+    ['scheduler:private-review:last:v1',JSON.stringify({attempted:true,ok:false,stage:'live_review_cycle',reviewRequested:false,messageReceiptPresent:false,chatReceiptPresent:false,blockers:['THREE_BOOKMAKER_CONSENSUS_REQUIRED']})],
+    ['scheduler:private-review:first-verified:v1',JSON.stringify({reviewRequested:true,messageReceiptPresent:true,chatReceiptPresent:true})],
+    ['feed:ingestion:last-preview:v1',JSON.stringify({picks:[{id:'private-one'},{id:'private-two'}]})],
+    ['betpro:shadow:combinations:latest',JSON.stringify({key:combinationKey})],
+    [combinationKey,JSON.stringify({state:'COMBINATION_PENDING_HUMAN_REVIEW',legCount:2,telegram:{reviewRequested:true}})]
+  ]);
+  const status=await collectPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'true',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'true'},{nowMs:Date.parse('2026-07-21T12:05:00Z')});
+  assert.equal(status.prematch.candidates,2);
+  assert.equal(status.live.attempted,true);
+  assert.deepEqual(status.live.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  assert.equal(status.combination.reviewRequested,true);
+  assert.equal(status.proof.verifiedPrivateReceiptEver,true);
+  const serialized=JSON.stringify(status);
+  assert.doesNotMatch(serialized,/private-one|private-two|combo-1/);
 });
