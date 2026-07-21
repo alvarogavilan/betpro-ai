@@ -19,17 +19,15 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
+import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
-import cronScheduler from '../orchestration/cron-scheduler.js';
 import { readinessConsoleResponse } from './readiness-console.js';
 import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
 import { liveRadarConsoleResponse } from './live-radar-console.js';
 import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
 import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
-const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
-function publicJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:PUBLIC_JSON_HEADERS});}
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
 function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
@@ -65,6 +63,12 @@ export async function readinessPipelineEnvironment(request,env={}){
   };
 }
 
+async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
+  const result=await scheduledFeedOrchestrator({env,controller});
+  const privateReviewHandoff=await pickReviewHandoff.handoffBestPickToPrivateReview({env,bestPick:result?.bestPick||null});
+  return{...result,privateReviewHandoff};
+}
+
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
   return {
     async fetch(request, env, ctx) {
@@ -82,7 +86,6 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
       if (p === '/api/marketing/x/status') return handleXMarketingPublicStatus(request, env);
-      if (p === '/api/operations/pick-status') return request.method==='GET'?publicJson(await cronScheduler.schedulerPublicStatus(env)):publicJson({ok:false,error:'method_not_allowed'},405);
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
@@ -117,8 +120,10 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) jobs.push(scheduledMarketingBrief(env));
       if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) jobs.push(scheduledOperationalLaunch(env));
       if (enabledFlag(env.BETPRO_X_MARKETING_QUEUE_ENABLED)) jobs.push(runScheduledXMarketing(env));
-      if (typeof scheduledFeedOrchestrator === 'function') jobs.push(scheduledFeedOrchestrator({ env, controller }));
+      if (typeof scheduledFeedOrchestrator === 'function') jobs.push(runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller));
       return Promise.allSettled(jobs);
     }
   };
 }
+
+export{runFeedCronWithPrivateReview};
