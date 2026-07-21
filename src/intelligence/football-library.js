@@ -1,4 +1,5 @@
 import { memoryStore } from '../services/memory-service.js';
+import { loadTargetedLiveHistoricalProfiles } from './targeted-live-history.js';
 
 const MODEL = 'football-library-v1';
 const MIN_BASELINE_SEASONS = 2;
@@ -161,17 +162,18 @@ export async function getMatchHistoricalProfile(env, input = {}) {
   const awayIds = awayTeamId ? (await readJson(store, indexKey('team-fixtures', awayTeamId), [])).slice(0, limit) : [];
   const shared = homeIds.filter(id => awayIds.includes(id));
   const coverage = await readJson(store, 'library:v1:coverage', null);
-  return {
-    model: MODEL,
-    available: true,
-    homeTeamId: homeTeamId || null,
-    awayTeamId: awayTeamId || null,
-    homeFixtures: await getMany(env, homeIds),
-    awayFixtures: await getMany(env, awayIds),
-    headToHead: await getMany(env, shared),
-    coverage,
-    blockers: coverage?.baseline?.ready ? [] : ['HISTORICAL_BASELINE_INCOMPLETE']
+  const legacy={
+    model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,
+    homeFixtures:await getMany(env,homeIds),awayFixtures:await getMany(env,awayIds),headToHead:await getMany(env,shared),coverage,
+    blockers:coverage?.baseline?.ready?[]:['HISTORICAL_BASELINE_INCOMPLETE']
   };
+  const enabled=text(env.BETPRO_TARGETED_LIVE_HISTORY_ENABLED).toLowerCase()==='true';
+  if(!enabled||!homeTeamId||!awayTeamId||(legacy.homeFixtures.length>0&&legacy.awayFixtures.length>0))return legacy;
+  const targeted=await loadTargetedLiveHistoricalProfiles(env,{homeTeamId,awayTeamId},{fetchImpl:input.fetchImpl||fetch,nowMs:Number.isFinite(Number(input.nowMs))?Number(input.nowMs):Date.now()});
+  if(targeted?.ready!==true)return{...legacy,blockers:[...new Set([...legacy.blockers,...list(targeted?.blockers)])],targetedFallback:{attempted:true,ready:false,requests:Number(targeted?.requests||0),error:text(targeted?.error)||null}};
+  const homeFixtures=list(targeted?.home?.fixtures).slice(0,limit),awayFixtures=list(targeted?.away?.fixtures).slice(0,limit);
+  const headToHead=homeFixtures.filter(item=>awayFixtures.some(peer=>peer?.canonicalId===item?.canonicalId));
+  return{model:MODEL,available:true,homeTeamId,awayTeamId,homeFixtures,awayFixtures,headToHead,coverage:{model:MODEL,available:true,baseline:{minimumSeasons:MIN_BASELINE_SEASONS,observedSeasons:[...new Set([...list(targeted?.home?.seasons),...list(targeted?.away?.seasons)])].length,ready:true},targetedSource:'api-football-targeted-history-v1'},blockers:[],targetedFallback:{attempted:true,ready:true,requests:Number(targeted.requests||0),cacheHits:[targeted?.home?.cacheHit===true,targeted?.away?.cacheHit===true].filter(Boolean).length}};
 }
 
 export async function getLibraryCoverage(env) {
