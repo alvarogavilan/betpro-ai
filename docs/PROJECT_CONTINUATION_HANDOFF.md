@@ -3,7 +3,7 @@
 Updated: 2026-07-21
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current confirmed main SHA: `2d4a579489b1ac157ee939935be46859a1e7e275`
+Current confirmed main SHA: `96ce5d5bd6f246b6a66d1e0e775d41cdd1aab98b`
 
 ## Source of truth
 
@@ -66,13 +66,23 @@ PR `#515` connected the Cloudflare cron to the governed private-review lifecycle
 
 PR `#516` restored the public pick-status route and current private-review status. PR `#517` preserved verified receipt evidence across later no-pick cycles. PR `#518` separated the current attempt from immutable proof of the first verified Telegram receipt.
 
+PR `#526` forwards every eligible prematch pick from a completed provider cycle instead of discarding all but `bestPick`. The batch is deduplicated, sequential and bounded by `BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE`.
+
+PR `#528` connects the remaining governed lanes:
+
+- LIVE radar runs on every safe 15-minute trigger, including prematch adaptive-cadence skips;
+- only the best exact LIVE line with current statistics, defendable probability, positive Value, fresh Bet365 and at least two additional distinct bookmakers may advance;
+- real historical profiles for both teams, sporting and market evidence, explicit risks and committee approval/no vetoes remain mandatory;
+- every eligible LIVE candidate uses the same Shadow Ledger and private-review handoff;
+- combinations are generated idempotently from exactly two eligible records belonging to distinct fixtures and are sent only for private human review.
+
 Public status exposes only booleans, timestamps and bounded blocker metadata. It never exposes candidate identity, odds, Shadow Ledger IDs, Telegram identifiers or secrets.
 
 ## Professional report standard
 
 Private review reports must use only grounded candidate fields and should include:
 
-- event, competition, kickoff, market, selection and Bet365 price;
+- event, competition, kickoff or current LIVE minute, market, selection and Bet365 price;
 - model probability and implied probability;
 - edge, expected value, fair price and minimum acceptable entry;
 - best observed price, bookmaker depth and dispersion;
@@ -101,12 +111,16 @@ Never invent missing metrics to make a report look more complete.
 - `#506`: API-Football minute-limit text is classified as `RATE_LIMITED` and uses the existing cooldown.
 - `#512`: Cloudflare cron detects configured real providers by credentials instead of the obsolete legacy URL.
 - `#513`: read-only redacted pick cron status.
+- `#524`: configured cron provider requests explicitly authorize remote execution.
+- `#525`: production feed and governed dry-run cron flags are committed with secrets preserved by `keep_vars`.
+- `#526`: all eligible prematch candidates are handed to private review.
+- `#528`: governed LIVE and two-leg combination review lanes are connected to the production cron.
 
 ## Current production truth
 
 ### Prematch
 
-Issue `#249` still contains the last completed protected Actions artifact, run `29785079431`. That run predates PRs `#512–#518` and must not be treated as the current Cloudflare cron result.
+Issue `#249` still contains the last completed protected Actions artifact, run `29785079431`. That run predates PRs `#512–#528` and must not be treated as the current Cloudflare cron result.
 
 The last completed artifact showed:
 
@@ -115,11 +129,15 @@ The last completed artifact showed:
 - no Shadow Ledger write for that run;
 - no private Telegram receipt.
 
-Current `main` can execute the real provider cron and hand off eligible picks, but no current production `messageId` and `chatId` have been verified through the available evidence. The public Workers domain was not resolvable from the latest CTO execution environment, so absence of a readable status is not proof of absence of a cron result.
+Current `main` executes configured remote provider cycles and forwards every eligible prematch candidate through Shadow Ledger to private Telegram review. No current production `messageId` and `chatId` have been verified through the available network, so delivery success remains unproven.
 
 ### LIVE
 
-Issue `#254` still exposes an older LIVE run with `API_FOOTBALL_RATE_LIMITED`, zero analyzed events and no Bet365-verified LIVE candidate. Re-read the issue and newest artifacts before changing LIVE logic.
+Current `main` executes the governed LIVE lane every safe 15-minute trigger and fails closed on missing current statistics, exact Bet365 line, two additional bookmakers, historical profiles, evidence, Value, risks or committee approval. Issue `#254` contains the implementation checkpoint, but no new production LIVE `messageId` and `chatId` have yet been verified.
+
+### Combinations
+
+Current `main` can create an idempotent combination only when exactly two distinct-fixture individual records are already eligible and in Shadow Ledger. It then requests private Telegram review. A combination is not evidence that the exact combined Bet365 bet was placed; betting remains disabled and human review remains mandatory.
 
 ### X
 
@@ -137,7 +155,7 @@ Issue `#492` still has no verified provider `postId`. No publication or follower
 
 ## GitHub Actions incident
 
-Recent CI runs, including run `29805024232` for PR `#518`, created a job but started no steps and produced no logs. When this exact infrastructure failure occurs, a merge exception is allowed only after all of the following are true:
+PR `#528` exact-head run `29822073880` and rerun job `88608439528` again created a job with `steps=null` and no logs. When this exact infrastructure failure occurs, a merge exception is allowed only after all of the following are true:
 
 1. focused independent validation passes;
 2. relevant broader tests pass where available;
@@ -146,7 +164,7 @@ Recent CI runs, including run `29805024232` for PR `#518`, created a job but sta
 5. the exception and evidence are documented;
 6. production is rechecked after merge.
 
-Do not use this exception for ordinary test failures with actionable logs.
+For `#528`, exact-head Cloudflare Preview build `6b61daa4-2fdd-4eac-b82e-5b9a680568ba` was green and independent executable validation passed 9 assertions. Do not use this exception for ordinary test failures with actionable logs.
 
 ## Data, intelligence, library and Bible
 
@@ -159,12 +177,12 @@ Do not use this exception for ordinary test failures with actionable logs.
 
 ## Immediate next work
 
-1. Read `/api/operations/pick-status` from a network that resolves the Workers domain.
+1. Read `/api/operations/pick-status` from a network that resolves the Workers domain after main SHA `96ce5d5bd6f246b6a66d1e0e775d41cdd1aab98b` is serving production.
 2. If `verifiedPrivateReceiptEver` is true, confirm the private Telegram message was actually received and preserve the receipt evidence.
-3. If there is no receipt, use `privateReview`, scheduler source, counts and normalized provider error to identify the nearest real blocker.
-4. Fix only that blocker; do not change thresholds, Bet365, three-bookmaker consensus, evidence or committee rules speculatively.
-5. Read `/api/marketing/x/status`; do not claim X success without a real `postId`.
-6. Keep LIVE, statistics, last-minute intelligence, lawful library, training and Bible work moving only when it does not consume P0 provider capacity.
+3. If there is no receipt, inspect prematch and LIVE lane counts, current private-review result, scheduler source and normalized provider error to identify the nearest real blocker.
+4. Fix only that observed blocker; do not change thresholds, Bet365, three-bookmaker consensus, evidence, Value or committee rules speculatively.
+5. Confirm a combination review only after two eligible distinct-fixture individual records exist; never fabricate legs to force a combination.
+6. Read `/api/marketing/x/status`; do not claim X success without a real `postId`.
 7. After any material confirmed change, update this handoff and the relevant operational issue.
 
 ## GitHub working rules
