@@ -1,15 +1,25 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
 
-const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v1';
-const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v1';
+const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v2';
+const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v2';
 const STATE_KEY = 'scheduler:state:v1';
 const METRICS_KEY = 'scheduler:metrics:last:v1';
 const AUDIT_LAST_KEY = 'scheduler:audit:last:v1';
 const LOCK_KEY = 'scheduler:lock:v1';
 const DEFAULT_LOCK_TTL_SECONDS = 10 * 60;
+const DEFAULT_PEAK_INTERVAL_MINUTES = 15;
+const DEFAULT_DAY_INTERVAL_MINUTES = 60;
+const DEFAULT_OVERNIGHT_INTERVAL_MINUTES = 120;
+const DEFAULT_DAY_START_HOUR_MADRID = 10;
+const DEFAULT_PEAK_START_HOUR_MADRID = 17;
+const DEFAULT_PEAK_END_HOUR_MADRID = 24;
 
-function nowIso() { return new Date().toISOString(); }
+function nowIso(nowMs = Date.now()) { return new Date(nowMs).toISOString(); }
 function safeJson(value, fallback = null) { try { return JSON.parse(value); } catch (e) { return fallback; } }
+function number(value, fallback) { const parsed = Number(value); return Number.isFinite(parsed) ? parsed : fallback; }
+function boundedInteger(value, fallback, minimum, maximum) {
+  return Math.min(maximum, Math.max(minimum, Math.floor(number(value, fallback))));
+}
 function hashString(value) {
   let hash = 2166136261;
   const text = String(value || '');
@@ -34,6 +44,53 @@ function remoteProviderConfigured(env = {}) {
 function sourceFor(env = {}, options = {}) {
   if (options.source) return options.source;
   return remoteProviderConfigured(env) ? 'remote' : 'fixture';
+}
+function madridHour(nowMs = Date.now()) {
+  const hour = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid',
+    hour: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date(nowMs));
+  return Number(hour);
+}
+function cadenceConfig(env = {}) {
+  const dayStartHour = boundedInteger(env.BETPRO_CRON_DAY_START_HOUR_MADRID, DEFAULT_DAY_START_HOUR_MADRID, 0, 23);
+  const peakStartHour = boundedInteger(env.BETPRO_CRON_PEAK_START_HOUR_MADRID, DEFAULT_PEAK_START_HOUR_MADRID, dayStartHour, 23);
+  const peakEndHour = boundedInteger(env.BETPRO_CRON_PEAK_END_HOUR_MADRID, DEFAULT_PEAK_END_HOUR_MADRID, peakStartHour + 1, 24);
+  return {
+    peakIntervalMinutes: boundedInteger(env.BETPRO_CRON_PEAK_INTERVAL_MINUTES, DEFAULT_PEAK_INTERVAL_MINUTES, 15, 180),
+    dayIntervalMinutes: boundedInteger(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, DEFAULT_DAY_INTERVAL_MINUTES, 15, 240),
+    overnightIntervalMinutes: boundedInteger(env.BETPRO_CRON_OVERNIGHT_INTERVAL_MINUTES, DEFAULT_OVERNIGHT_INTERVAL_MINUTES, 15, 360),
+    dayStartHour,
+    peakStartHour,
+    peakEndHour,
+  };
+}
+function immediateCandidateActivity(state = {}) {
+  const metrics = state?.metrics || {};
+  return Number(metrics.picksReadyForReview || 0) > 0 || Boolean(metrics.bestPickId);
+}
+function cadenceIntervalMinutes(env = {}, state = {}, nowMs = Date.now()) {
+  const config = cadenceConfig(env);
+  if (immediateCandidateActivity(state)) return config.peakIntervalMinutes;
+  const hour = madridHour(nowMs);
+  if (hour >= config.peakStartHour && hour < config.peakEndHour) return config.peakIntervalMinutes;
+  if (hour >= config.dayStartHour && hour < config.peakStartHour) return config.dayIntervalMinutes;
+  return config.overnightIntervalMinutes;
+}
+function scanCadence(env = {}, state = null, nowMs = Date.now()) {
+  const intervalMinutes = cadenceIntervalMinutes(env, state || {}, nowMs);
+  const lastRunAt = state?.finishedAt || null;
+  const lastRunMs = Date.parse(lastRunAt || '');
+  const nextEligibleMs = Number.isFinite(lastRunMs) ? lastRunMs + intervalMinutes * 60_000 : nowMs;
+  const config = cadenceConfig(env);
+  return {
+    intervalMinutes,
+    lastRunAt,
+    nextEligibleAt: new Date(nextEligibleMs).toISOString(),
+    due: !Number.isFinite(lastRunMs) || nowMs >= nextEligibleMs,
+    mode: immediateCandidateActivity(state || {}) ? 'candidate_follow_up' : intervalMinutes === config.peakIntervalMinutes ? 'peak' : intervalMinutes === config.dayIntervalMinutes ? 'day' : 'overnight',
+  };
 }
 function canonicalOpportunity(item = {}) {
   return {
@@ -90,48 +147,65 @@ async function readState(env = {}) {
   return { ok: true, configured: true, state: safeJson(await store.get(STATE_KEY), null) };
 }
 async function writeKv(env, key, value, options) { const store = kv(env); if (store?.put) await store.put(key, JSON.stringify(value), options); }
-async function audit(env, type, data = {}) {
-  const entry = { type, at: nowIso(), version: SCHEDULER_VERSION, ...data };
+async function audit(env, type, data = {}, nowMs = Date.now()) {
+  const entry = { type, at: nowIso(nowMs), version: SCHEDULER_VERSION, ...data };
   await writeKv(env, AUDIT_LAST_KEY, entry, { expirationTtl: 60 * 60 * 24 * 30 });
   await writeKv(env, `scheduler:audit:${entry.at}:${Math.random().toString(36).slice(2)}`, entry, { expirationTtl: 60 * 60 * 24 * 30 });
   return entry;
 }
-async function releaseLock(env, runId) {
+async function releaseLock(env, runId, nowMs = Date.now()) {
   const store = kv(env);
   if (!store?.put) return;
-  await store.put(LOCK_KEY, JSON.stringify({ runId, releasedAt: nowIso(), expiresAt: new Date(Date.now() - 1000).toISOString() }), { expirationTtl: 1 });
+  await store.put(LOCK_KEY, JSON.stringify({ runId, releasedAt: nowIso(nowMs), expiresAt: new Date(nowMs - 1000).toISOString() }), { expirationTtl: 1 });
 }
-async function acquireLock(env, runId) {
+async function acquireLock(env, runId, nowMs = Date.now()) {
   const store = kv(env);
   if (!store?.get || !store?.put) return { acquired: true, lockOwner: runId, persisted: false };
   const existing = safeJson(await store.get(LOCK_KEY), null);
-  if (existing?.runId && Date.parse(existing.expiresAt || '') > Date.now()) return { acquired: false, lockOwner: existing.runId, persisted: true };
-  await store.put(LOCK_KEY, JSON.stringify({ runId, acquiredAt: nowIso(), expiresAt: new Date(Date.now() + DEFAULT_LOCK_TTL_SECONDS * 1000).toISOString() }), { expirationTtl: DEFAULT_LOCK_TTL_SECONDS });
+  if (existing?.runId && Date.parse(existing.expiresAt || '') > nowMs) return { acquired: false, lockOwner: existing.runId, persisted: true };
+  await store.put(LOCK_KEY, JSON.stringify({ runId, acquiredAt: nowIso(nowMs), expiresAt: new Date(nowMs + DEFAULT_LOCK_TTL_SECONDS * 1000).toISOString() }), { expirationTtl: DEFAULT_LOCK_TTL_SECONDS });
   return { acquired: true, lockOwner: runId, persisted: true };
 }
-async function runCronScheduler({ env = {}, controller = {}, source, force = false, dryRun, fetchImpl } = {}) {
-  const startedAt = nowIso();
+async function runCronScheduler({ env = {}, controller = {}, source, force = false, dryRun, fetchImpl, nowMs = Date.now() } = {}) {
+  const startedAt = nowIso(nowMs);
   const runId = `cron-${startedAt}-${Math.random().toString(36).slice(2, 8)}`;
   const enabled = schedulerEnabled(env) || force;
   const effectiveDryRun = dryRunEnabled(env, { dryRun });
   if (!enabled) {
     const skipped = { ok: true, skipped: true, reason: 'scheduler_disabled', runId, version: SCHEDULER_VERSION, dryRun: true, startedAt, cron: controller?.cron || null };
-    await audit(env, 'scheduler_skipped', skipped);
+    await audit(env, 'scheduler_skipped', skipped, nowMs);
     return skipped;
   }
-  const lock = await acquireLock(env, runId);
+  const lock = await acquireLock(env, runId, nowMs);
   if (!lock.acquired) {
     const skipped = { ok: true, skipped: true, reason: 'lock_active', runId, lockOwner: lock.lockOwner, version: SCHEDULER_VERSION, dryRun: effectiveDryRun, startedAt };
-    await audit(env, 'scheduler_lock_skipped', skipped);
+    await audit(env, 'scheduler_lock_skipped', skipped, nowMs);
     return skipped;
   }
-  await audit(env, 'scheduler_started', { runId, cron: controller?.cron || null, dryRun: effectiveDryRun });
-  const previous = (await readState(env)).state?.snapshot || {};
+  const previousState = (await readState(env)).state;
+  const cadence = scanCadence(env, previousState, nowMs);
+  if (!force && !cadence.due) {
+    const skipped = { ok: true, skipped: true, reason: 'adaptive_cadence', runId, version: SCHEDULER_VERSION, dryRun: effectiveDryRun, startedAt, cron: controller?.cron || null, cadence };
+    await audit(env, 'scheduler_cadence_skipped', skipped, nowMs);
+    await releaseLock(env, runId, nowMs);
+    return skipped;
+  }
+  await audit(env, 'scheduler_started', { runId, cron: controller?.cron || null, dryRun: effectiveDryRun, cadence }, nowMs);
+  const previous = previousState?.snapshot || {};
   const pipeline = await feedPipeline.runFeedPickPipeline({ env, source: sourceFor(env, { source }), fetchImpl });
   const snapshot = buildSnapshot(pipeline);
   const changes = detectChanges(previous, snapshot);
   const shouldPersistRun = force || changes.hasChanges;
-  const finishedAt = nowIso();
+  const finishedAtMs = nowMs;
+  const finishedAt = nowIso(finishedAtMs);
+  const metrics = {
+    eventsReceived: pipeline.eventsReceived,
+    opportunitiesAccepted: pipeline.opportunitiesAccepted,
+    opportunitiesRejected: pipeline.opportunitiesRejected,
+    picksReadyForReview: pipeline.picks?.length || 0,
+    bestPickId: pipeline.bestPick?.id || null,
+    providerError: pipeline.metrics?.providerError || null
+  };
   const state = {
     version: SCHEDULER_VERSION,
     runId,
@@ -141,23 +215,18 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
     source: pipeline.source,
     startedAt,
     finishedAt,
+    cadence: null,
     deduplication: { fingerprint: snapshot.fingerprint, skippedUnchanged: !shouldPersistRun },
     changes,
-    metrics: {
-      eventsReceived: pipeline.eventsReceived,
-      opportunitiesAccepted: pipeline.opportunitiesAccepted,
-      opportunitiesRejected: pipeline.opportunitiesRejected,
-      picksReadyForReview: pipeline.picks?.length || 0,
-      bestPickId: pipeline.bestPick?.id || null,
-      providerError: pipeline.metrics?.providerError || null
-    },
+    metrics,
     snapshot
   };
+  state.cadence = scanCadence(env, state, finishedAtMs);
   await writeKv(env, STATE_KEY, state, { expirationTtl: 60 * 60 * 24 * 30 });
   await writeKv(env, METRICS_KEY, state.metrics, { expirationTtl: 60 * 60 * 24 * 30 });
-  await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun });
-  await releaseLock(env, runId);
-  return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, metrics: state.metrics, bestPick: pipeline.bestPick, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
+  await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun, cadence: state.cadence }, finishedAtMs);
+  await releaseLock(env, runId, finishedAtMs);
+  return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, cadence: state.cadence, metrics: state.metrics, bestPick: pipeline.bestPick, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
 }
 async function schedulerStatus(env = {}) {
   const store = kv(env);
@@ -178,8 +247,61 @@ function publicProviderError(value) {
   return'PROVIDER_ERROR';
 }
 async function schedulerPublicStatus(env = {}, options = {}) {
-  const status=await schedulerStatus(env),state=status.state||null,metrics=status.metrics||state?.metrics||{},nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),lastRunAt=state?.finishedAt||status.auditLast?.at||null,lastRunMs=Date.parse(lastRunAt||''),ageMinutes=Number.isFinite(lastRunMs)?Math.max(0,Math.floor((nowMs-lastRunMs)/60000)):null;
-  return{ok:true,version:PUBLIC_STATUS_VERSION,scheduler:{enabled:status.enabled===true,remoteProviderConfigured:remoteProviderConfigured(env),status:state?.status||'not_run',source:state?.source||null,dryRun:state?.dryRun??status.dryRunDefault,lastRunAt,ageMinutes,fresh:ageMinutes!==null&&ageMinutes<=30},metrics:{eventsReceived:Number(metrics.eventsReceived||0),opportunitiesAccepted:Number(metrics.opportunitiesAccepted||0),opportunitiesRejected:Number(metrics.opportunitiesRejected||0),picksReadyForReview:Number(metrics.picksReadyForReview||0),bestPickPresent:Boolean(metrics.bestPickId),providerError:publicProviderError(metrics.providerError)},safety:{readOnly:true,candidateDetailsExposed:false,publishes:false,externalEffectsExecuted:false,humanReviewRequired:true}};
+  const status=await schedulerStatus(env);
+  const state=status.state||null;
+  const metrics=status.metrics||state?.metrics||{};
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now();
+  const lastRunAt=state?.finishedAt||status.auditLast?.at||null;
+  const lastRunMs=Date.parse(lastRunAt||'');
+  const ageMinutes=Number.isFinite(lastRunMs)?Math.max(0,Math.floor((nowMs-lastRunMs)/60000)):null;
+  const cadence=scanCadence(env,state,nowMs);
+  const freshnessLimitMinutes=Math.max(30,cadence.intervalMinutes+15);
+  return{
+    ok:true,
+    version:PUBLIC_STATUS_VERSION,
+    scheduler:{
+      enabled:status.enabled===true,
+      remoteProviderConfigured:remoteProviderConfigured(env),
+      status:state?.status||'not_run',
+      source:state?.source||null,
+      dryRun:state?.dryRun??status.dryRunDefault,
+      lastRunAt,
+      ageMinutes,
+      fresh:ageMinutes!==null&&ageMinutes<=freshnessLimitMinutes,
+      cadence,
+    },
+    metrics:{
+      eventsReceived:Number(metrics.eventsReceived||0),
+      opportunitiesAccepted:Number(metrics.opportunitiesAccepted||0),
+      opportunitiesRejected:Number(metrics.opportunitiesRejected||0),
+      picksReadyForReview:Number(metrics.picksReadyForReview||0),
+      bestPickPresent:Boolean(metrics.bestPickId),
+      providerError:publicProviderError(metrics.providerError)
+    },
+    safety:{readOnly:true,candidateDetailsExposed:false,publishes:false,externalEffectsExecuted:false,humanReviewRequired:true}
+  };
 }
 
-module.exports = { SCHEDULER_VERSION, PUBLIC_STATUS_VERSION, STATE_KEY, METRICS_KEY, AUDIT_LAST_KEY, remoteProviderConfigured, sourceFor, buildSnapshot, detectChanges, runCronScheduler, schedulerStatus, publicProviderError, schedulerPublicStatus };
+module.exports = {
+  SCHEDULER_VERSION,
+  PUBLIC_STATUS_VERSION,
+  STATE_KEY,
+  METRICS_KEY,
+  AUDIT_LAST_KEY,
+  DEFAULT_PEAK_INTERVAL_MINUTES,
+  DEFAULT_DAY_INTERVAL_MINUTES,
+  DEFAULT_OVERNIGHT_INTERVAL_MINUTES,
+  remoteProviderConfigured,
+  sourceFor,
+  madridHour,
+  cadenceConfig,
+  immediateCandidateActivity,
+  cadenceIntervalMinutes,
+  scanCadence,
+  buildSnapshot,
+  detectChanges,
+  runCronScheduler,
+  schedulerStatus,
+  publicProviderError,
+  schedulerPublicStatus
+};

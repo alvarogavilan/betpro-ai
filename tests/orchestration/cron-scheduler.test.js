@@ -34,19 +34,79 @@ test('cron source selection fails closed when the feed is disabled or unconfigur
   assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true'}, {source:'fixture'}), 'fixture');
 });
 
+test('adaptive cadence reserves provider capacity for Madrid football hours', () => {
+  const noCandidate={metrics:{picksReadyForReview:0,bestPickId:null}};
+  assert.equal(scheduler.cadenceIntervalMinutes({},noCandidate,Date.parse('2026-07-21T01:00:00.000Z')),120,'03:00 Madrid uses overnight cadence');
+  assert.equal(scheduler.cadenceIntervalMinutes({},noCandidate,Date.parse('2026-07-21T11:00:00.000Z')),60,'13:00 Madrid uses daytime cadence');
+  assert.equal(scheduler.cadenceIntervalMinutes({},noCandidate,Date.parse('2026-07-21T18:00:00.000Z')),15,'20:00 Madrid uses peak cadence');
+});
+
+test('candidate activity keeps 15-minute follow-up at any Madrid hour', () => {
+  const candidate={metrics:{picksReadyForReview:1,bestPickId:'private-id'}};
+  const cadence=scheduler.scanCadence({},candidate,Date.parse('2026-07-21T01:00:00.000Z'));
+  assert.equal(cadence.intervalMinutes,15);
+  assert.equal(cadence.mode,'candidate_follow_up');
+});
+
+test('default cadence spends at most forty remote scan slots per Madrid day without a candidate', () => {
+  const config=scheduler.cadenceConfig({});
+  const overnightHours=24-config.peakEndHour+config.dayStartHour;
+  const dayHours=config.peakStartHour-config.dayStartHour;
+  const peakHours=config.peakEndHour-config.peakStartHour;
+  const slots=(overnightHours*60/config.overnightIntervalMinutes)+(dayHours*60/config.dayIntervalMinutes)+(peakHours*60/config.peakIntervalMinutes);
+  assert.equal(slots,40);
+  assert.ok(slots<50,'default cadence must preserve capacity below the default provider daily budget');
+});
+
+test('scan cadence exposes deterministic next eligible time', () => {
+  const state={finishedAt:'2026-07-21T11:00:00.000Z',metrics:{picksReadyForReview:0,bestPickId:null}};
+  const early=scheduler.scanCadence({},state,Date.parse('2026-07-21T11:30:00.000Z'));
+  assert.equal(early.intervalMinutes,60);
+  assert.equal(early.nextEligibleAt,'2026-07-21T12:00:00.000Z');
+  assert.equal(early.due,false);
+  const due=scheduler.scanCadence({},state,Date.parse('2026-07-21T12:00:00.000Z'));
+  assert.equal(due.due,true);
+});
+
 test('cron scheduler runs the full dry-run feed to pick pipeline and persists state metrics and audit', async () => {
   const e = env();
-  const result = await scheduler.runCronScheduler({ env: e, controller: { cron: '*/15 * * * *' } });
+  const result = await scheduler.runCronScheduler({ env: e, controller: { cron: '*/15 * * * *' }, nowMs:Date.parse('2026-07-21T18:00:00.000Z') });
   assert.equal(result.ok, true);
   assert.equal(result.dryRun, true);
   assert.equal(result.metrics.opportunitiesAccepted, 3);
   assert.equal(result.metrics.bestPickId, 'INGEST-fx-1001-match_winner-Real-Madrid-FixtureBook');
+  assert.equal(result.cadence.intervalMinutes,15);
+  assert.equal(result.cadence.mode,'candidate_follow_up');
   const status = await scheduler.schedulerStatus(e);
   assert.equal(status.enabled, true);
   assert.equal(status.dryRunDefault, true);
   assert.equal(status.metrics.bestPickId, result.metrics.bestPickId);
   assert.equal(status.state.deduplication.fingerprint, result.changes.hasChanges ? status.state.snapshot.fingerprint : status.state.deduplication.fingerprint);
   assert.equal(status.auditLast.type, 'scheduler_completed');
+});
+
+test('cron scheduler skips a non-due remote scan without consuming the pipeline', async () => {
+  const e=env();
+  await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify({
+    status:'completed',source:'remote',finishedAt:'2026-07-21T11:00:00.000Z',
+    metrics:{eventsReceived:0,opportunitiesAccepted:0,opportunitiesRejected:0,picksReadyForReview:0,bestPickId:null,providerError:null},
+    snapshot:{eventIds:[],oddsByKey:{},fingerprint:'previous'}
+  }));
+  const result=await scheduler.runCronScheduler({env:e,controller:{cron:'*/15 * * * *'},nowMs:Date.parse('2026-07-21T11:15:00.000Z')});
+  assert.equal(result.skipped,true);
+  assert.equal(result.reason,'adaptive_cadence');
+  assert.equal(result.cadence.intervalMinutes,60);
+  const status=await scheduler.schedulerStatus(e);
+  assert.equal(status.state.finishedAt,'2026-07-21T11:00:00.000Z');
+  assert.equal(status.auditLast.type,'scheduler_cadence_skipped');
+});
+
+test('forced diagnostics bypass adaptive cadence without changing configured intervals', async () => {
+  const e=env();
+  await scheduler.runCronScheduler({env:e,nowMs:Date.parse('2026-07-21T11:00:00.000Z')});
+  const forced=await scheduler.runCronScheduler({env:e,force:true,nowMs:Date.parse('2026-07-21T11:01:00.000Z')});
+  assert.equal(forced.skipped,false);
+  assert.equal(forced.cadence.intervalMinutes,15,'fixture candidate keeps rapid follow-up after a forced run');
 });
 
 test('public cron status reveals readiness counts but never candidate identity or raw provider errors', async () => {
@@ -58,6 +118,7 @@ test('public cron status reveals readiness counts but never candidate identity o
   assert.equal(status.scheduler.remoteProviderConfigured,true);
   assert.equal(status.scheduler.source,'remote');
   assert.equal(status.scheduler.fresh,true);
+  assert.equal(status.scheduler.cadence.mode,'candidate_follow_up');
   assert.equal(status.metrics.eventsReceived,8);
   assert.equal(status.metrics.picksReadyForReview,1);
   assert.equal(status.metrics.bestPickPresent,true);
@@ -85,14 +146,14 @@ test('public pick status route is GET-only and isolated from publication routes'
   const excerpt=router.slice(route,route+320);
   assert.match(excerpt,/request\.method==='GET'/);
   assert.match(excerpt,/method_not_allowed/);
-  assert.match(excerpt,/schedulerPublicStatus/);
+  assert.match(excerpt,/publicPickStatus/);
   assert.doesNotMatch(excerpt,/deliver|publish|send|telegram/i);
 });
 
-test('cron scheduler detects unchanged runs for deduplication', async () => {
+test('cron scheduler detects unchanged forced runs for deduplication', async () => {
   const e = env();
-  await scheduler.runCronScheduler({ env: e });
-  const second = await scheduler.runCronScheduler({ env: e });
+  await scheduler.runCronScheduler({ env: e, nowMs:Date.parse('2026-07-21T18:00:00.000Z') });
+  const second = await scheduler.runCronScheduler({ env: e, force:true, nowMs:Date.parse('2026-07-21T18:01:00.000Z') });
   assert.equal(second.skipped, false);
   assert.equal(second.changes.hasChanges, false);
   const status = await scheduler.schedulerStatus(e);
