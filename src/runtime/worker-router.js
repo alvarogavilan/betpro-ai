@@ -32,6 +32,7 @@ import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
 const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
+const GOVERNED_CYCLE_STATUS_KEY='scheduler:governed-cycle:last:v1';
 const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE=10;
 const MAX_PRIVATE_REVIEW_MAX_PER_CYCLE=25;
@@ -40,6 +41,8 @@ function publicJson(body,status=200){return new Response(JSON.stringify(body),{s
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
 function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
+function boundedCount(value){const parsed=Number(value);return Number.isFinite(parsed)?Math.max(0,Math.floor(parsed)):0;}
+function uniqueStrings(values=[]){return [...new Set(values.map(value=>String(value||'').trim()).filter(Boolean))];}
 function normalizedField(body, expectedName) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
   const expected = String(expectedName).replace(/[^a-z0-9]/gi, '').toLowerCase();
@@ -69,6 +72,20 @@ export async function readinessPipelineEnvironment(request,env={}){
 function redactedPrivateReviewStatus(result={}){
   return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
 }
+function redactedGovernedCycleStatus(cycle={}){
+  const metrics=cycle?.metrics&&typeof cycle.metrics==='object'?cycle.metrics:{};
+  const live=cycle?.live&&typeof cycle.live==='object'?cycle.live:{};
+  const combination=cycle?.combination&&typeof cycle.combination==='object'?cycle.combination:{};
+  const liveBlockers=uniqueStrings((Array.isArray(live.blocked)?live.blocked:[]).flatMap(item=>Array.isArray(item?.blockers)?item.blockers:[])).slice(0,12);
+  const providerErrors=uniqueStrings((Array.isArray(live?.scan?.providerErrors)?live.scan.providerErrors:[]).flatMap(item=>[item?.errorType,item?.error])).slice(0,8);
+  return{
+    at:new Date().toISOString(),ok:cycle?.ok===true,skipped:cycle?.skipped===true,reason:cycle?.reason||null,
+    prematch:{candidates:boundedCount(metrics.prematchCandidates),reviewsRequested:boundedCount(metrics.prematchReviewsRequested)},
+    live:{enabled:live.enabled===true,attempted:live.attempted===true,skipped:live.skipped||null,fixturesReceived:boundedCount(live?.scan?.liveFixturesReceived),eventsAnalyzed:boundedCount(live?.scan?.eventsAnalyzed),verifiedCandidates:boundedCount(live?.scan?.verifiedCandidates),picksReady:boundedCount(live?.scan?.picksReady),reviewsRequested:boundedCount(metrics.liveReviewsRequested),blocked:boundedCount(metrics.liveBlocked),blockers:liveBlockers,providerErrors},
+    combination:{enabled:combination.enabled===true,attempted:combination.attempted===true,ok:combination.ok===true,reviewRequested:metrics.combinationReviewRequested===true,blockers:uniqueStrings(Array.isArray(combination.blockers)?combination.blockers:[]).slice(0,8)},
+    safety:{candidateIdentityExposed:false,oddsExposed:false,telegramReceiptIdsExposed:false,readOnly:true}
+  };
+}
 function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
 async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function persistPrivateReviewStatus(env,result){
@@ -80,12 +97,14 @@ async function persistPrivateReviewStatus(env,result){
   if(firstVerified)return;
   await env.LIVE_KV.put(FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,JSON.stringify({...next,firstVerifiedAt:next.at}),{expirationTtl:60*60*24*365});
 }
+async function persistGovernedCycleStatus(env,cycle){if(env?.LIVE_KV?.put)await env.LIVE_KV.put(GOVERNED_CYCLE_STATUS_KEY,JSON.stringify(redactedGovernedCycleStatus(cycle)),{expirationTtl:60*60*24*30});}
 async function readPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,PRIVATE_REVIEW_STATUS_KEY);}
 async function readFirstVerifiedPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);}
+async function readGovernedCycleStatus(env){return readJsonKey(env?.LIVE_KV,GOVERNED_CYCLE_STATUS_KEY);}
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
-  const [privateReview,firstVerifiedPrivateReview]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true}};
+  const [privateReview,firstVerifiedPrivateReview,governedCycle]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readGovernedCycleStatus(env)]);
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,governedCycle,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,governedCycleReadOnly:true,verifiedReceiptProofImmutable:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
@@ -134,7 +153,6 @@ async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,contro
   if(!privateReviewHandoffs.length)privateReviewHandoffs.push(blockedLiveStatus(live));
 
   const privateReviewHandoff=privateReviewHandoffs.find(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item)))||privateReviewHandoffs[0];
-  await persistPrivateReviewStatus(env,privateReviewHandoff);
   const privateReviewSummary={
     candidatesReceived:candidates.length,
     liveCandidatesReceived:(live.results||[]).length,
@@ -145,6 +163,7 @@ async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,contro
     limit:privateReviewCycleLimit(env)
   };
   const governedCycle={ok:privateReviewSummary.failed===0,skipped:hardSkip,reason:hardSkip?result.reason:null,prematch:prematchEntries,live,combination,primaryReview:privateReviewHandoff,metrics:{prematchCandidates:candidates.length,prematchReviewsRequested:prematchEntries.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
+  await Promise.all([persistPrivateReviewStatus(env,privateReviewHandoff),persistGovernedCycleStatus(env,governedCycle)]);
   return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle};
 }
 
@@ -203,4 +222,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,GOVERNED_CYCLE_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,redactedGovernedCycleStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,persistGovernedCycleStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,readGovernedCycleStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,runFeedCronWithPrivateReview};
