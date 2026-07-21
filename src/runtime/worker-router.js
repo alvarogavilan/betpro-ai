@@ -21,6 +21,7 @@ import { handlePrivateTelegramReadinessAdmin } from '../operations/private-teleg
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
+import { LIVE_CRON_EXPRESSION, runLivePickCron, livePickPublicStatus } from '../orchestration/live-pick-cron.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
@@ -108,6 +109,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
       if (p === '/api/marketing/x/status') return handleXMarketingPublicStatus(request, env);
       if (p === '/api/operations/pick-status') return request.method==='GET'?publicJson(await publicPickStatus(env)):publicJson({ok:false,error:'method_not_allowed'},405);
+      if (p === '/api/operations/live-pick-status') return request.method==='GET'?publicJson(await livePickPublicStatus(env)):publicJson({ok:false,error:'method_not_allowed'},405);
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
@@ -134,7 +136,9 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       return newWorker.fetch(request, env, ctx);
     },
     async scheduled(controller, env, ctx) {
-      normalizeRuntimeEnv(env); const jobs=[];
+      normalizeRuntimeEnv(env);
+      if(controller?.cron===LIVE_CRON_EXPRESSION)return Promise.allSettled([runLivePickCron({env,controller})]);
+      const jobs=[];
       if (enabledFlag(env.BETPRO_LEGACY_CRON_ENABLED) && typeof legacyWorker.scheduled === 'function') jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
       if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) jobs.push(scheduledMarketingBrief(env));
       if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) jobs.push(scheduledOperationalLaunch(env));
