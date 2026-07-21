@@ -35,19 +35,44 @@ test('X production workflow has its own cancelling concurrency group and bounded
 
 test('X production evidence is uploaded and records only the provider result identifier',()=>{
   assert.match(workflow,/x-production-summary\.json/);
+  assert.match(workflow,/x-operational-report\.json/);
   assert.match(workflow,/actions\/upload-artifact@v4/);
   assert.match(workflow,/retention-days: 14/);
   assert.match(workflow,/result\.postId/);
 });
 
-test('X production blockers are always reduced to redacted evidence and issue 492',()=>{
+test('protected execution publishes a redacted output for the independent reporter',()=>{
+  assert.match(workflow,/outputs:\s*\n\s*summary: \$\{\{ steps\.publish_summary\.outputs\.json \}\}/);
+  assert.match(workflow,/id: publish_summary/);
+  assert.match(workflow,/BETPRO_X_SUMMARY/);
+  assert.match(workflow,/X_SUMMARY_NOT_PRODUCED/);
+});
+
+test('independent reporter runs after every protected result without production secrets',()=>{
+  const reportStart=workflow.indexOf('\n  report:');
+  assert.ok(reportStart>0);
+  const report=workflow.slice(reportStart);
+  assert.match(report,/needs: verify/);
+  assert.match(report,/if: always\(\)/);
+  assert.match(report,/needs\.verify\.result/);
+  assert.match(report,/needs\.verify\.outputs\.summary/);
+  assert.doesNotMatch(report,/secrets\./);
+  assert.doesNotMatch(report,/environment:\s*production/);
+  assert.match(report,/X_PROTECTED_VERIFY_JOB_/);
+  assert.match(report,/protected_job_unavailable/);
+  assert.match(report,/protectedJobResult/);
+});
+
+test('X production blockers always reach redacted evidence and issue 492',()=>{
   assert.match(workflow,/X_READINESS_NOT_PRODUCED/);
   assert.match(workflow,/workflow_stopped_before_schedule/);
   assert.match(workflow,/workflow_stopped_before_process/);
+  assert.match(workflow,/X_INDEPENDENT_REPORT_NOT_PRODUCED/);
   const alwaysGuards=(workflow.match(/if: always\(\)/g)||[]).length;
-  assert.equal(alwaysGuards,3);
+  assert.ok(alwaysGuards>=6);
   const summary=workflow.indexOf('Build redacted operational summary');
-  const upload=workflow.indexOf('Upload X readiness evidence');
-  const issue=workflow.indexOf('Update operational issue');
-  assert.ok(summary>=0&&upload>summary&&issue>upload);
+  const protectedUpload=workflow.indexOf('Upload protected X readiness evidence');
+  const report=workflow.indexOf('Build independent redacted report');
+  const issue=workflow.indexOf('Update operational issue from independent reporter');
+  assert.ok(summary>=0&&protectedUpload>summary&&report>protectedUpload&&issue>report);
 });
