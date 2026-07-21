@@ -35,6 +35,24 @@ test('mirror runs every fifteen minutes independently of provider watcher concur
   assert.doesNotMatch(workflow, /group: betpro-production-provider-watch/);
 });
 
+test('every material governed pick runtime change triggers an immediate post-merge mirror', () => {
+  for (const runtimePath of [
+    'src/runtime/worker-router.js',
+    'src/orchestration/cron-scheduler.js',
+    'src/orchestration/governed-pick-review-cycle.js',
+    'src/orchestration/pick-review-handoff.js',
+    'src/operations/pick-lane-operational-status.js',
+    'src/intelligence/football-library.js',
+    'src/intelligence/targeted-live-history.js',
+    'src/intelligence/match-dossier.js',
+    'src/intelligence/live-radar-bet365-verifier.js',
+    'src/intelligence/bet365-live-quote-normalizer.js',
+    'src/operations/combination-pick-admin.js',
+    'src/operations/combination-review-admin.js',
+    'wrangler.toml'
+  ]) assert.match(workflow, new RegExp(runtimePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+});
+
 test('mirror always uploads bounded public evidence and keeps safety language', () => {
   assert.match(workflow, /public-production-status-summary\.json/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
