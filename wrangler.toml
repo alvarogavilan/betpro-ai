@@ -1,4 +1,4 @@
-# Deployment marker: governed-live-peer-consensus-2026-07-21
+# Deployment marker: targeted-live-history-2026-07-22
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -21,6 +21,7 @@ BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
 BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "12"
 BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
+BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
 
