@@ -12,8 +12,9 @@ class MemoryKV{
 }
 
 function simplePick(id,fixtureId){return{id,eventId:fixtureId};}
+function verifiedLibraryEvidence(){return{model:'pick-library-evidence-v1',joined:true,matchedEntityCount:3,matchedTypes:['COMPETITION','TEAM'],entitiesByType:{TEAM:[{id:'team-alpha',name:'Alpha'},{id:'team-beta',name:'Beta'}]},citations:[{entityId:'team-alpha',sourceUrl:'https://example.test/alpha',retrievedAt:'2026-07-21T14:00:00.000Z',licence:'open'},{entityId:'team-beta',sourceUrl:'https://example.test/beta',retrievedAt:'2026-07-21T14:00:00.000Z',licence:'open'}],blockers:[],failClosed:true};}
 function liveEvent(){return{
-  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:64,scoreline:'0-0',
+  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:64,scoreline:'0-0',libraryEvidence:verifiedLibraryEvidence(),
   radar:{
     bestVerifiedMarket:{market:'next_goal',selection:'home',line:null,modelProbability:0.64,edge:0.14,expectedValue:0.28,opportunityScore:84,confidence:0.76},
     signalCount:4,dominantSide:'home',momentumScore:72,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home'],
@@ -78,7 +79,7 @@ test('requires Bet365 plus two distinct fresh peers for an exact live line',asyn
   assert.equal(two.blockers.includes('THREE_BOOKMAKER_CONSENSUS_REQUIRED'),true);
 });
 
-test('builds a governed LIVE canonical pick only with real profiles, live stats, value, Bet365 and committee approval',async()=>{
+test('builds a governed LIVE canonical pick only with verified provenance, profiles, live stats, Value, Bet365 and committee approval',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
   const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});
   assert.equal(built.ok,true);
@@ -87,14 +88,21 @@ test('builds a governed LIVE canonical pick only with real profiles, live stats,
   assert.equal(built.pick.availableOdds.length,3);
   assert.equal(built.pick.committee.approved,true);
   assert.equal(built.pick.dossier.evidence.historical.sampleSize,18);
+  assert.equal(built.pick.dossier.evidence.historical.verifiedLibraryEvidence.joined,true);
+  assert.equal(built.pick.dossier.evidence.historical.verifiedLibraryEvidence.citations.length,2);
   const proposal=proposalFromCanonicalPick(built.pick,{now:'2026-07-21T15:00:01.000Z'});
   assert.equal(proposal.ok,true);
   assert.equal(proposal.proposal.candidate.live,true);
   assert.equal(proposal.proposal.candidate.kickoff,'');
 });
 
-test('fails closed when LIVE historical profiles or the third bookmaker are missing',async()=>{
+test('fails closed when LIVE verified provenance, historical profiles or the third bookmaker are missing',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
+  const eventWithoutLibrary={...liveEvent(),libraryEvidence:{joined:false,matchedEntityCount:0,citations:[],blockers:['VERIFIED_LIBRARY_EVIDENCE_NOT_FOUND']}};
+  const withoutLibrary=buildLiveCanonicalPick({event:eventWithoutLibrary,scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});
+  assert.equal(withoutLibrary.ok,false);
+  assert.equal(withoutLibrary.blockers.includes('VERIFIED_LIBRARY_EVIDENCE_REQUIRED'),true);
+  assert.equal(withoutLibrary.blockers.includes('VERIFIED_LIBRARY_EVIDENCE_NOT_FOUND'),true);
   const withoutProfiles=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:[],consensus:consensus()});
   assert.equal(withoutProfiles.ok,false);
   assert.equal(withoutProfiles.blockers.includes('HOME_HISTORICAL_PROFILE_REQUIRED'),true);
