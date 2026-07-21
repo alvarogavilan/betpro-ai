@@ -10,9 +10,19 @@ on:
     paths:
       - 'src/runtime/worker-router.js'
       - 'src/orchestration/cron-scheduler.js'
+      - 'src/orchestration/governed-pick-review-cycle.js'
+      - 'src/orchestration/pick-review-handoff.js'
       - 'src/operations/pick-lane-operational-status.js'
       - 'src/operations/x-marketing-admin.js'
+      - 'src/intelligence/football-library.js'
+      - 'src/intelligence/targeted-live-history.js'
+      - 'src/intelligence/match-dossier.js'
+      - 'src/intelligence/live-radar-bet365-verifier.js'
+      - 'src/intelligence/bet365-live-quote-normalizer.js'
+      - 'src/operations/combination-pick-admin.js'
+      - 'src/operations/combination-review-admin.js'
       - 'scripts/public-production-status-summary.mjs'
+      - 'wrangler.toml'
       - '.github/workflows/public-production-status-mirror.yml'
 
 permissions:
