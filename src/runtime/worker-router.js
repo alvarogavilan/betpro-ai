@@ -19,7 +19,7 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
-import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
+import governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
@@ -101,19 +101,19 @@ async function cronPickCandidates(env,result={}){
   for(const pick of source){const key=pickIdentity(pick);if(!key||seen.has(key))continue;seen.add(key);unique.push(pick);}
   return unique.slice(0,privateReviewCycleLimit(env));
 }
-async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner=pickReviewHandoff.handoffBestPickToPrivateReview){
+async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner){
   const result=await scheduledFeedOrchestrator({env,controller});
-  const candidates=await cronPickCandidates(env,result);
-  const privateReviewHandoffs=[];
-  if(candidates.length){
-    for(const bestPick of candidates)privateReviewHandoffs.push(await handoffRunner({env,bestPick}));
-  }else{
+  const governedCycle=await governedPickReviewCycle.runGovernedPickReviewCycle({env,schedulerResult:result,dependencies:handoffRunner?{handoff:handoffRunner}:{}});
+  const privateReviewHandoffs=governedCycle.prematch.map(entry=>entry.result);
+  if(!privateReviewHandoffs.length&&governedCycle.primaryReview?.skipped==='no_eligible_pick'&&handoffRunner){
     privateReviewHandoffs.push(await handoffRunner({env,bestPick:null}));
   }
-  const privateReviewHandoff=privateReviewHandoffs.find(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item)))||privateReviewHandoffs[0];
+  const allResults=[...privateReviewHandoffs,...governedCycle.live.results.map(entry=>entry.result)];
+  const privateReviewHandoff=governedCycle.primaryReview?.skipped==='no_eligible_pick'&&privateReviewHandoffs.length?privateReviewHandoffs[0]:governedCycle.primaryReview;
   await persistPrivateReviewStatus(env,privateReviewHandoff);
-  const privateReviewSummary={candidatesReceived:candidates.length,attempted:privateReviewHandoffs.filter(item=>item?.attempted===true).length,reviewRequested:privateReviewHandoffs.filter(item=>item?.reviewRequested===true).length,verifiedReceipts:privateReviewHandoffs.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,failed:privateReviewHandoffs.filter(item=>item?.ok===false).length,limit:privateReviewCycleLimit(env)};
-  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary};
+  const candidatesReceived=governedCycle.metrics?.prematchCandidates||0;
+  const privateReviewSummary={candidatesReceived,attempted:allResults.filter(item=>item?.attempted===true).length,reviewRequested:allResults.filter(item=>item?.reviewRequested===true).length,verifiedReceipts:allResults.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,failed:allResults.filter(item=>item?.ok===false).length,limit:privateReviewCycleLimit(env)};
+  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle};
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
