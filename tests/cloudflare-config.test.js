@@ -29,11 +29,14 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler commits only stable non-secret feed, X and private-review governance defaults', () => {
+test('wrangler commits stable non-secret feed, cron, X and private-review governance defaults', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
   assert.deepEqual(vars, {
     BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_CRON_ENABLED: 'true',
+    BETPRO_CRON_DRY_RUN: 'true',
     BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
     BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '25',
     BETPRO_X_MARKETING_QUEUE_ENABLED: 'true',
@@ -42,7 +45,6 @@ test('wrangler commits only stable non-secret feed, X and private-review governa
     BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES: '90',
     BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED: 'true',
   });
-  assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, undefined, 'the environment-specific provider enable flag must be preserved from Cloudflare instead of overwritten on deploy');
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
   assert.equal(vars.BETPRO_X_CONSUMER_SECRET, undefined);
