@@ -33,14 +33,14 @@ export async function handleCombinationPickAdmin(request,env={}){
 
   const id=combinationId(legs),key=`betpro:shadow:combinations:${id}`;
   const existingRaw=await env.LIVE_KV.get(key);
-  if(existingRaw){try{return json({ok:true,idempotent:true,combination:JSON.parse(existingRaw),safety:{humanReviewRequired:true,automaticPublishing:false,automaticBetting:false,payments:false,correlatedSameFixtureLegs:false,maxLegs:2}},200);}catch{return json({ok:false,error:'COMBINATION_RECORD_INVALID'},500);}}
+  if(existingRaw){try{return json({ok:true,idempotent:true,combination:JSON.parse(existingRaw),safety:{humanReviewRequired:true,automaticPublishing:false,automaticBetting:false,payments:false,correlatedSameFixtureLegs:false,maxLegs:2,combinedPriceVerified:false}},200);}catch{return json({ok:false,error:'COMBINATION_RECORD_INVALID'},500);}}
 
   const createdAt=new Date().toISOString();
-  const combinedOdds=roundOdds(legs.reduce((product,leg)=>product*leg.odds,1));
-  const combination={combinationId:id,type:'COMBINATION',state:'COMBINATION_PENDING_HUMAN_REVIEW',createdAt,legs,legCount:legs.length,combinedOdds,bet365Verified:true,committeeApproved:true,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,publication:{enabled:false,automatic:false},betting:{enabled:false,automatic:false},payments:{enabled:false},auditTrail:[{event:'COMBINATION_CREATED',at:createdAt,source:'protected_combination_admin',recordIds:legs.map(leg=>leg.recordId)}]};
+  const theoreticalCombinedOdds=roundOdds(legs.reduce((product,leg)=>product*leg.odds,1));
+  const combination={combinationId:id,type:'COMBINATION',state:'COMBINATION_PENDING_HUMAN_REVIEW',createdAt,legs,legCount:legs.length,combinedOdds:theoreticalCombinedOdds,theoreticalCombinedOdds,combinedOddsSource:'MATHEMATICAL_PRODUCT_OF_INDIVIDUAL_BET365_LEGS',legsBet365Verified:true,bet365Verified:false,combinedBet365PriceVerified:false,committeeApproved:true,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,publication:{enabled:false,automatic:false},betting:{enabled:false,automatic:false},payments:{enabled:false},auditTrail:[{event:'COMBINATION_CREATED',at:createdAt,source:'protected_combination_admin',recordIds:legs.map(leg=>leg.recordId),combinedOddsSource:'MATHEMATICAL_PRODUCT_OF_INDIVIDUAL_BET365_LEGS'}]};
   await env.LIVE_KV.put(key,JSON.stringify(combination));
   await env.LIVE_KV.put('betpro:shadow:combinations:latest',JSON.stringify({key,combinationId:combination.combinationId,createdAt,state:combination.state}));
-  return json({ok:true,combination,safety:{humanReviewRequired:true,automaticPublishing:false,automaticBetting:false,payments:false,correlatedSameFixtureLegs:false,maxLegs:2}},201);
+  return json({ok:true,combination,safety:{humanReviewRequired:true,automaticPublishing:false,automaticBetting:false,payments:false,correlatedSameFixtureLegs:false,maxLegs:2,combinedPriceVerified:false}},201);
 }
 
 export {MIN_LEGS,MAX_LEGS,combinationId};
