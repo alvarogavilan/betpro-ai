@@ -1,4 +1,4 @@
-# Deployment marker: single-governed-pick-cron-2026-07-21
+# Deployment marker: reserve-api-football-for-live-picks-2026-07-21
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -11,6 +11,7 @@ BETPRO_CRON_ENABLED = "true"
 BETPRO_CRON_DRY_RUN = "true"
 BETPRO_LEGACY_CRON_ENABLED = "false"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "86400"
+BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "generic"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
 BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
