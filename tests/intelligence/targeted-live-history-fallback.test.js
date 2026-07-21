@@ -74,6 +74,15 @@ test('caches an incomplete one-season baseline and remains fail-closed without r
   assert.equal(calls,2);
 });
 
+test('caps uncached targeted history to two requests in one fifteen-minute window',async()=>{
+  const runtime=env(),nowMs=Date.parse('2026-07-22T10:00:00.000Z');let calls=0;
+  const fetchImpl=async url=>{calls+=1;const team=new URL(url).searchParams.get('team');return providerResponse([providerRow(Number(team)*10,2024,team,Number(team)+100),providerRow(Number(team)*10+1,2025,team,Number(team)+101)]);};
+  await fetchTeamHistory(runtime,'10',{fetchImpl,nowMs});
+  await fetchTeamHistory(runtime,'20',{fetchImpl,nowMs});
+  await assert.rejects(fetchTeamHistory(runtime,'30',{fetchImpl,nowMs}),error=>error?.budgetExhausted===true);
+  assert.equal(calls,2);
+});
+
 test('classifies API-Football minute limits instead of treating them as empty history',async()=>{
   const runtime=env();
   await assert.rejects(
