@@ -64,7 +64,16 @@ export async function readinessPipelineEnvironment(request,env={}){
 function redactedPrivateReviewStatus(result={}){
   return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
 }
-async function persistPrivateReviewStatus(env,result){if(env?.LIVE_KV?.put)await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(redactedPrivateReviewStatus(result)),{expirationTtl:60*60*24*30});}
+function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
+async function persistPrivateReviewStatus(env,result){
+  if(!env?.LIVE_KV?.put)return;
+  const next=redactedPrivateReviewStatus(result);
+  let previous=null;
+  if(env?.LIVE_KV?.get){try{const raw=await env.LIVE_KV.get(PRIVATE_REVIEW_STATUS_KEY);previous=raw?JSON.parse(raw):null;}catch{}}
+  const nonAttempt=next.attempted!==true;
+  if(hasVerifiedPrivateReceipt(previous)&&nonAttempt)return;
+  await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(next),{expirationTtl:60*60*24*30});
+}
 async function readPrivateReviewStatus(env){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PRIVATE_REVIEW_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function publicPickStatus(env){const scheduler=await cronScheduler.schedulerPublicStatus(env);return{...scheduler,privateReview:await readPrivateReviewStatus(env),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true}};}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
@@ -129,4 +138,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,persistPrivateReviewStatus,readPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
