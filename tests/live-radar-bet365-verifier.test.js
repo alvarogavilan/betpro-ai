@@ -35,21 +35,25 @@ test('verifies and ranks every live candidate only with exact fresh Bet365 quote
   assert.equal(result.marketCoverage.completeForPick,true);
   assert.equal(result.marketCoverage.blocker,null);
   assert.equal(result.bet365Verification.allVerified,true);
+  assert.equal(result.bet365Verification.selectedLineVerified,true);
   assert.ok(result.recommendedMarkets.every(item=>item.bet365Verified));
   assert.ok(result.recommendedMarkets.every(item=>item.humanReviewRequired));
   assert.ok(result.bestVerifiedMarket.expectedValue>0);
 });
 
-test('keeps the radar blocked when one exact Bet365 line is missing',()=>{
+test('advances the best exact verified line while leaving unquoted alternatives visibly pending',()=>{
   const result=verifyRadarCandidates(radar(),payload({
     totals:[{ selection:'over',line:3.5,price:2.4 }],
     next:[{ selection:'home',price:2.2 }]
   }),nowMs);
   assert.equal(result.verifiedMarkets.length,1);
   assert.equal(result.pendingMarkets.length,1);
-  assert.equal(result.marketCoverage.completeForPick,false);
-  assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
+  assert.equal(result.marketCoverage.completeForPick,true);
+  assert.equal(result.marketCoverage.selectedLineReady,true);
+  assert.equal(result.marketCoverage.unquotedAlternatives,1);
+  assert.equal(result.marketCoverage.blocker,null);
   assert.equal(result.pendingMarkets[0].status,'BET365_LIVE_QUOTE_MISSING');
+  assert.equal(result.bestVerifiedMarket.market,'next_goal');
 });
 
 test('fails closed when the Bet365 payload is absent',()=>{
@@ -58,10 +62,11 @@ test('fails closed when the Bet365 payload is absent',()=>{
   assert.equal(result.pendingMarkets.length,2);
   assert.equal(result.bet365Verification.bookmaker,'Bet365');
   assert.equal(result.bet365Verification.allVerified,false);
+  assert.equal(result.bet365Verification.selectedLineVerified,false);
   assert.equal(result.marketCoverage.blocker,'LIVE_MARKET_QUOTES_REQUIRED');
 });
 
-test('discards a verified quote when the model probability is missing',()=>{
+test('discards a verified quote when the model probability is missing but keeps another eligible exact line',()=>{
   const input=radar();
   delete input.recommendedMarkets[0].modelProbability;
   const result=verifyRadarCandidates(input,payload({
@@ -71,4 +76,5 @@ test('discards a verified quote when the model probability is missing',()=>{
   assert.equal(result.discardedVerifiedMarkets.length,1);
   assert.ok(result.discardedVerifiedMarkets[0].rejectionReasons.includes('MODEL_PROBABILITY_REQUIRED'));
   assert.equal(result.marketCoverage.completeForPick,true);
+  assert.equal(result.bestVerifiedMarket.market,'next_goal');
 });
