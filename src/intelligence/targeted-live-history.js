@@ -1,6 +1,7 @@
 const API_BASE='https://v3.football.api-sports.io';
 const CACHE_PREFIX='live:targeted-history:v1:';
-const CACHE_TTL_SECONDS=60*60*24*7;
+const READY_CACHE_TTL_SECONDS=60*60*24*7;
+const INCOMPLETE_CACHE_TTL_SECONDS=60*60*6;
 const MAX_FIXTURES=99;
 const COMPLETED_STATUSES=new Set(['FT','AET','PEN']);
 
@@ -25,11 +26,17 @@ function seasons(fixtures=[]){return[...new Set(list(fixtures).map(item=>text(it
 function apiKey(env={}){return text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);}
 function store(env={}){return env.LIVE_KV||env.BETPRO_MEMORY||null;}
 function cacheKey(teamId){return`${CACHE_PREFIX}${encodeURIComponent(rawTeamId(teamId))}`;}
+function cacheTtlSeconds(value={}){return value?.ready===true?READY_CACHE_TTL_SECONDS:INCOMPLETE_CACHE_TTL_SECONDS;}
+function freshCached(value={},nowMs=Date.now()){
+  const fetchedAtMs=Date.parse(value?.fetchedAt||'');
+  const ageMs=nowMs-fetchedAtMs;
+  return Number.isFinite(ageMs)&&ageMs>=0&&ageMs<=cacheTtlSeconds(value)*1000;
+}
 async function readCache(env,teamId){
   const kv=store(env);if(!kv?.get)return null;
   try{const raw=await kv.get(cacheKey(teamId));return raw?JSON.parse(raw):null;}catch{return null;}
 }
-async function writeCache(env,teamId,value){const kv=store(env);if(kv?.put)await kv.put(cacheKey(teamId),JSON.stringify(value),{expirationTtl:CACHE_TTL_SECONDS});}
+async function writeCache(env,teamId,value){const kv=store(env);if(kv?.put)await kv.put(cacheKey(teamId),JSON.stringify(value),{expirationTtl:cacheTtlSeconds(value)});}
 function providerError(payload={},status=0){
   const errors=payload?.errors;
   const detail=typeof errors==='string'?errors:errors&&typeof errors==='object'?Object.values(errors).flat().map(text).filter(Boolean).join(' | '):text(payload?.message||payload?.error);
@@ -40,10 +47,10 @@ function providerError(payload={},status=0){
 }
 async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now()}={}){
   const id=rawTeamId(teamId),cached=await readCache(env,id);
-  if(cached?.ready===true&&list(cached.fixtures).length>0&&seasons(cached.fixtures).length>=2)return{...cached,cacheHit:true};
+  if(cached&&freshCached(cached,nowMs))return{...cached,cacheHit:true};
   const key=apiKey(env);
   if(!key||!id)return{ready:false,teamId:id,fixtures:[],seasons:[],blockers:[!key?'API_FOOTBALL_KEY_REQUIRED':'TEAM_ID_REQUIRED'],cacheHit:false};
-  const url=new URL('/fixtures',API_BASE);url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT');
+  const url=new URL('/fixtures',API_BASE);url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT-AET-PEN');
   const response=await fetchImpl(url.toString(),{headers:{accept:'application/json','x-apisports-key':key}});
   let payload={};try{payload=await response.json();}catch{}
   if(!response?.ok||(payload?.errors&&Object.keys(payload.errors).length))throw providerError(payload,response?.status);
@@ -64,5 +71,5 @@ async function loadTargetedLiveHistoricalProfiles(env={},event={},options={}){
   return{ready:true,profiles:[profile(event.homeTeam,homeTeamId,home),profile(event.awayTeam,awayTeamId,away)],blockers:[],requests,home,away};
 }
 
-export{API_BASE,CACHE_PREFIX,CACHE_TTL_SECONDS,MAX_FIXTURES,rawTeamId,seasonOf,completed,compactFixture,seasons,fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
+export{API_BASE,CACHE_PREFIX,READY_CACHE_TTL_SECONDS,INCOMPLETE_CACHE_TTL_SECONDS,MAX_FIXTURES,rawTeamId,seasonOf,completed,compactFixture,seasons,cacheTtlSeconds,freshCached,fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
 export default{fetchTeamHistory,loadTargetedLiveHistoricalProfiles};
