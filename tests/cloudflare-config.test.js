@@ -29,7 +29,7 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler commits stable non-secret feed, cron, X and private-review governance defaults', () => {
+test('wrangler commits stable non-secret feed, cron, X and governed pick-lane defaults', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
   assert.deepEqual(vars, {
@@ -44,6 +44,11 @@ test('wrangler commits stable non-secret feed, cron, X and private-review govern
     BETPRO_X_AUTOMATIC_DAILY_LIMIT: '4',
     BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES: '90',
     BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED: 'true',
+    BETPRO_PREMATCH_PRIVATE_REVIEW_LIMIT: '12',
+    BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'true',
+    BETPRO_LIVE_PRIVATE_REVIEW_LIMIT: '8',
+    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'true',
+    BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS: 'Bet365,SingBet,Unibet,William Hill,Betway',
   });
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
