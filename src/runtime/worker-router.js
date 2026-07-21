@@ -19,7 +19,7 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
-import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
+import governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
@@ -85,9 +85,10 @@ async function publicPickStatus(env){
 }
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
   const result=await scheduledFeedOrchestrator({env,controller});
-  const privateReviewHandoff=await pickReviewHandoff.handoffBestPickToPrivateReview({env,bestPick:result?.bestPick||null});
+  const governedCycle=await governedPickReviewCycle.runGovernedPickReviewCycle({env,schedulerResult:result});
+  const privateReviewHandoff=governedCycle.primaryReview;
   await persistPrivateReviewStatus(env,privateReviewHandoff);
-  return{...result,privateReviewHandoff};
+  return{...result,privateReviewHandoff,governedCycle};
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
