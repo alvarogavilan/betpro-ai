@@ -19,6 +19,16 @@ test('mirror updates stable comments on all three operational issues', () => {
   assert.match(workflow, /issues\.createComment/);
 });
 
+test('mirror also exposes a bounded replaceable status block in each issue body', () => {
+  assert.match(workflow, /betpro-public-production-status-body:start/);
+  assert.match(workflow, /betpro-public-production-status-body:end/);
+  assert.match(workflow, /issues\.get/);
+  assert.match(workflow, /issues\.update/);
+  assert.match(workflow, /Current redacted production mirror/);
+  assert.match(workflow, /contains only bounded public status/);
+  assert.doesNotMatch(workflow, /messageId|chatId|candidateId|selection|decimalOdd/);
+});
+
 test('mirror runs every fifteen minutes independently of provider watcher concurrency', () => {
   assert.match(workflow, /cron: '3,18,33,48 \* \* \* \*'/);
   assert.match(workflow, /group: betpro-public-production-status-mirror/);
