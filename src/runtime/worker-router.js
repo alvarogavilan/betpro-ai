@@ -31,6 +31,9 @@ import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
 const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
+const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
+const DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE=10;
+const MAX_PRIVATE_REVIEW_MAX_PER_CYCLE=25;
 const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function publicJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:PUBLIC_JSON_HEADERS});}
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
@@ -83,11 +86,34 @@ async function publicPickStatus(env){
   const [privateReview,firstVerifiedPrivateReview]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env)]);
   return{...scheduler,privateReview,firstVerifiedPrivateReview,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true}};
 }
-async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
+function privateReviewCycleLimit(env={}){
+  return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
+}
+function pickIdentity(pick={}){
+  return String(pick.id||[pick.eventId,pick?.market?.name,pick?.market?.selection,pick?.odds?.referenceBookmakerOddTimestamp].join('|'));
+}
+async function cronPickCandidates(env,result={}){
+  if(result?.skipped===true)return[];
+  let cached=null;
+  if(env?.LIVE_KV?.get)cached=await readJsonKey(env.LIVE_KV,FEED_RESULT_CACHE_KEY);
+  const source=Array.isArray(cached?.picks)&&cached.picks.length?cached.picks:(result?.bestPick?[result.bestPick]:[]);
+  const seen=new Set(),unique=[];
+  for(const pick of source){const key=pickIdentity(pick);if(!key||seen.has(key))continue;seen.add(key);unique.push(pick);}
+  return unique.slice(0,privateReviewCycleLimit(env));
+}
+async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner=pickReviewHandoff.handoffBestPickToPrivateReview){
   const result=await scheduledFeedOrchestrator({env,controller});
-  const privateReviewHandoff=await pickReviewHandoff.handoffBestPickToPrivateReview({env,bestPick:result?.bestPick||null});
+  const candidates=await cronPickCandidates(env,result);
+  const privateReviewHandoffs=[];
+  if(candidates.length){
+    for(const bestPick of candidates)privateReviewHandoffs.push(await handoffRunner({env,bestPick}));
+  }else{
+    privateReviewHandoffs.push(await handoffRunner({env,bestPick:null}));
+  }
+  const privateReviewHandoff=privateReviewHandoffs.find(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item)))||privateReviewHandoffs[0];
   await persistPrivateReviewStatus(env,privateReviewHandoff);
-  return{...result,privateReviewHandoff};
+  const privateReviewSummary={candidatesReceived:candidates.length,attempted:privateReviewHandoffs.filter(item=>item?.attempted===true).length,reviewRequested:privateReviewHandoffs.filter(item=>item?.reviewRequested===true).length,verifiedReceipts:privateReviewHandoffs.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,failed:privateReviewHandoffs.filter(item=>item?.ok===false).length,limit:privateReviewCycleLimit(env)};
+  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary};
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
@@ -145,4 +171,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,runFeedCronWithPrivateReview};
