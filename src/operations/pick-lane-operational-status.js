@@ -29,6 +29,39 @@ export function buildPickLaneOperationalStatus({schedulerResult={},governedCycle
   };
 }
 
+async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
+function verifiedReviewStatus(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
+function combinationTelegramReceipt(combination={}){const telegram=combination?.telegram||combination?.review||{};return telegram?.reviewMessageId!==null&&telegram?.reviewMessageId!==undefined&&telegram?.reviewChatId!==null&&telegram?.reviewChatId!==undefined;}
+
+export async function collectPickLaneOperationalStatus(env={},options={}){
+  const store=env.LIVE_KV;
+  if(!store?.get)return null;
+  const [schedulerState,currentReview,firstVerified,feedCache,combinationPointer]=await Promise.all([
+    readJsonKey(store,'scheduler:state:v1'),
+    readJsonKey(store,'scheduler:private-review:last:v1'),
+    readJsonKey(store,'scheduler:private-review:first-verified:v1'),
+    readJsonKey(store,'feed:ingestion:last-preview:v1'),
+    readJsonKey(store,'betpro:shadow:combinations:latest')
+  ]);
+  let combination=null;
+  if(combinationPointer?.key)combination=await readJsonKey(store,combinationPointer.key);
+  const liveStage=text(currentReview?.stage)==='live_review_cycle';
+  const currentReceipt=verifiedReviewStatus(currentReview);
+  const feedCandidates=Array.isArray(feedCache?.picks)?feedCache.picks.length:Number(schedulerState?.metrics?.picksReadyForReview||0);
+  return{
+    ok:true,
+    version:STATUS_VERSION,
+    at:new Date(Number.isFinite(options.nowMs)?options.nowMs:Date.now()).toISOString(),
+    scheduler:{skipped:Boolean(schedulerState?.deduplication?.skippedUnchanged),reason:null,source:text(schedulerState?.source)||null,status:text(schedulerState?.status)||null,providerError:text(schedulerState?.metrics?.providerError)||null},
+    prematch:{candidates:Number(feedCandidates||0),reviewsRequested:!liveStage&&currentReview?.reviewRequested===true?1:0,verifiedReceipts:!liveStage&&currentReceipt?1:0,failed:!liveStage&&currentReview?.ok===false?1:0,blockers:!liveStage?unique(currentReview?.blockers):[]},
+    live:{enabled:String(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED||'').toLowerCase()==='true',attempted:liveStage&&currentReview?.attempted===true,fixturesReceived:0,eventsAnalyzed:0,verifiedCandidates:0,picksReady:0,reviewsRequested:liveStage&&currentReview?.reviewRequested===true?1:0,verifiedReceipts:liveStage&&currentReceipt?1:0,blocked:liveStage&&list(currentReview?.blockers).length?1:0,blockers:liveStage?unique(currentReview?.blockers):[],providerErrors:[]},
+    combination:{enabled:String(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED||'').toLowerCase()==='true',attempted:Boolean(combination),reviewRequested:combination?.state==='COMBINATION_PENDING_HUMAN_REVIEW'||combination?.telegram?.reviewRequested===true,verifiedReceipt:combinationTelegramReceipt(combination),blockers:[],legCount:Number(combination?.legCount||0)},
+    overall:{reviewRequested:currentReview?.reviewRequested===true?1:0,verifiedReceipts:currentReceipt?1:0,failed:currentReview?.ok===false?1:0},
+    proof:{verifiedPrivateReceiptEver:verifiedReviewStatus(firstVerified)},
+    safety:{readOnly:true,candidateDetailsExposed:false,telegramIdsExposed:false,oddsExposed:false,publishes:false,automaticBetting:false,payments:false,humanReviewRequired:true}
+  };
+}
+
 export async function persistPickLaneOperationalStatus(env={},status={}){if(!env?.LIVE_KV?.put)return{ok:false,persisted:false,skipped:'LIVE_KV_REQUIRED'};await env.LIVE_KV.put(PICK_LANE_STATUS_KEY,JSON.stringify(status),{expirationTtl:60*60*24*30});return{ok:true,persisted:true};}
 export async function readPickLaneOperationalStatus(env={}){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PICK_LANE_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
 export function pickLaneOperationalSignature(status={}){return JSON.stringify({scheduler:status.scheduler,prematch:status.prematch,live:status.live,combination:status.combination,overall:status.overall});}
@@ -56,4 +89,4 @@ export async function notifyPickLaneOperationalStatus(env={},status={},options={
 }
 
 export {PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,receiptPresent};
-export default{buildPickLaneOperationalStatus,persistPickLaneOperationalStatus,readPickLaneOperationalStatus,notifyPickLaneOperationalStatus};
+export default{buildPickLaneOperationalStatus,collectPickLaneOperationalStatus,persistPickLaneOperationalStatus,readPickLaneOperationalStatus,notifyPickLaneOperationalStatus};
