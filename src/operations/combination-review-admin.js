@@ -10,7 +10,7 @@ async function readJson(request){try{const body=await request.json();return body
 async function telegramApi(fetchImpl,token,method,payload){const response=await fetchImpl(`https://api.telegram.org/bot${token}/${method}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});let body={};try{body=await response.json();}catch{}return response.ok&&body?.ok!==false?{ok:true,body}:{ok:false,error:text(body?.description)||'TELEGRAM_CALL_FAILED',status:response.status,body};}
 async function hmac(secret,value){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);const signed=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(value));return [...new Uint8Array(signed)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,12);}
 function escapeHtml(value){return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function messageFor(combination,title){const legs=Array.isArray(combination?.legs)?combination.legs:[];return [title,'',`🎫 <b>${escapeHtml(combination.combinationId)}</b>`,`📈 <b>Cuota combinada Bet365:</b> ${escapeHtml(combination.combinedOdds)}`,'',...legs.flatMap((leg,index)=>[`<b>${index+1}. ${escapeHtml(leg.homeTeam)} vs ${escapeHtml(leg.awayTeam)}</b>`,`🎯 ${escapeHtml(leg.market)} · ${escapeHtml(leg.selection)} @ ${escapeHtml(leg.odds)}`,`🧠 ${escapeHtml(leg.sportsThesis)}`,'']),`✅ ${legs.length} patas verificadas en Bet365`,`🏛 Comité aprobado en todas las patas`,'👤 Aprobación humana registrada','⚠️ Juego responsable. Ningún pronóstico garantiza beneficio.'].join('\n');}
+function messageFor(combination,title){const legs=Array.isArray(combination?.legs)?combination.legs:[],theoretical=combination?.theoreticalCombinedOdds??combination?.combinedOdds;return [title,'',`🎫 <b>${escapeHtml(combination.combinationId)}</b>`,`📈 <b>Cuota teórica (producto de las patas Bet365):</b> ${escapeHtml(theoretical)}`,'⚠️ <b>Precio final no verificado:</b> comprueba la combinada exacta en Bet365 antes de aprobar.','',...legs.flatMap((leg,index)=>[`<b>${index+1}. ${escapeHtml(leg.homeTeam)} vs ${escapeHtml(leg.awayTeam)}</b>`,`🎯 ${escapeHtml(leg.market)} · ${escapeHtml(leg.selection)} @ ${escapeHtml(leg.odds)}`,`🧠 ${escapeHtml(leg.sportsThesis)}`,'']),`✅ ${legs.length} patas individuales verificadas en Bet365`,`🏛 Comité aprobado en todas las patas`,'👤 La publicación requiere aprobación humana después de comprobar el precio final.','⚠️ Juego responsable. Ningún pronóstico garantiza beneficio.'].join('\n');}
 async function latestCombination(env,combinationId){let id=text(combinationId),key='';if(!id){const pointerRaw=await env.LIVE_KV.get('betpro:shadow:combinations:latest');if(!pointerRaw)return null;let pointer;try{pointer=JSON.parse(pointerRaw);}catch{return null;}id=text(pointer?.combinationId);key=text(pointer?.key);}if(!key)key=`betpro:shadow:combinations:${id}`;const raw=await env.LIVE_KV.get(key);if(!raw)return null;try{return {key,combination:JSON.parse(raw)};}catch{return null;}}
 async function persist(env,key,combination){await env.LIVE_KV.put(key,JSON.stringify(combination));await env.LIVE_KV.put('betpro:shadow:combinations:latest',JSON.stringify({key,combinationId:combination.combinationId,createdAt:combination.createdAt,state:combination.state}));}
 function destinationText(destinations){if(destinations.length===1&&destinations[0]==='free')return 'Gratis';if(destinations.length===1&&destinations[0]==='premium')return 'Premium';return 'Gratis y Premium';}
@@ -19,8 +19,8 @@ async function applyDecision(env,latest,action,details={}){
   if(combination?.humanReviewDecision)return {ok:true,idempotent:true,combination};
   if(combination.state!=='COMBINATION_PENDING_HUMAN_REVIEW')return {ok:false,error:'COMBINATION_NOT_PENDING_HUMAN_REVIEW'};
   const now=new Date(details.at||Date.now()).toISOString(),approved=action==='approve',destinations=approved?normalizeTelegramDestinations(details.destinations??details.destination):[];
-  const decision={decision:approved?'APPROVE':'REJECT',reviewer:text(details.reviewer)||'Alvaro',reason:text(details.reason),destinations,decidedAt:now};
-  const updated={...combination,state:approved?'COMBINATION_APPROVED':'COMBINATION_REJECTED',humanReviewRequired:false,humanReviewApproved:approved,humanReviewDecision:decision,auditTrail:[...(combination.auditTrail||[]),{event:approved?'COMBINATION_APPROVED':'COMBINATION_REJECTED',at:now,reviewer:decision.reviewer,reason:decision.reason,destinations}]};
+  const decision={decision:approved?'APPROVE':'REJECT',reviewer:text(details.reviewer)||'Alvaro',reason:text(details.reason),destinations,decidedAt:now,combinedPriceConfirmedByHuman:approved};
+  const updated={...combination,state:approved?'COMBINATION_APPROVED':'COMBINATION_REJECTED',humanReviewRequired:false,humanReviewApproved:approved,humanReviewDecision:decision,auditTrail:[...(combination.auditTrail||[]),{event:approved?'COMBINATION_APPROVED':'COMBINATION_REJECTED',at:now,reviewer:decision.reviewer,reason:decision.reason,destinations,combinedPriceConfirmedByHuman:approved}]};
   await env.LIVE_KV.put(`betpro:shadow:combination-decisions:${combination.combinationId}`,JSON.stringify(decision));
   await persist(env,latest.key,updated);
   return {ok:true,combination:updated};
@@ -28,7 +28,7 @@ async function applyDecision(env,latest,action,details={}){
 async function deliverApprovedCombination(env,latest,options={}){
   const combination=latest.combination;
   if(combination?.delivery?.sent===true)return {ok:true,idempotent:true,combination};
-  if(combination.state!=='COMBINATION_APPROVED'||combination.humanReviewApproved!==true||combination?.humanReviewDecision?.decision!=='APPROVE')return {ok:false,error:'IMMUTABLE_HUMAN_APPROVAL_REQUIRED',combination};
+  if(combination.state!=='COMBINATION_APPROVED'||combination.humanReviewApproved!==true||combination?.humanReviewDecision?.decision!=='APPROVE'||combination?.humanReviewDecision?.combinedPriceConfirmedByHuman!==true)return {ok:false,error:'IMMUTABLE_HUMAN_APPROVAL_REQUIRED',combination};
   const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),destinations=normalizeTelegramDestinations(options.destinations??combination.humanReviewDecision.destinations),chatIds={free:text(env.BETPRO_TELEGRAM_FREE_CHAT_ID),premium:text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)};
   const blockers=[];if(!token)blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');if(destinations.includes('free')&&!chatIds.free)blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');if(destinations.includes('premium')&&!chatIds.premium)blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');if(blockers.length)return {ok:false,error:'PUBLIC_TELEGRAM_NOT_CONFIGURED',blockers,combination};
   const fetchImpl=options.fetchImpl||fetch,results=[],now=new Date(options.at||Date.now()).toISOString(),message=messageFor(combination,'🎫 <b>BETPRO AI — COMBINADA APROBADA</b>');
@@ -45,7 +45,7 @@ async function deliverApprovedCombination(env,latest,options={}){
 }
 async function combinationKeyboard(secret,id){
   const freeSig=await hmac(secret,`cf:${id}`),premiumSig=await hmac(secret,`cp:${id}`),bothSig=await hmac(secret,`cb:${id}`),rejectSig=await hmac(secret,`cr:${id}`);
-  return {inline_keyboard:[[{text:'📣 Enviar a Gratis',callback_data:`combo:f:${id}:${freeSig}`},{text:'⭐ Enviar a Premium',callback_data:`combo:p:${id}:${premiumSig}`}],[{text:'✅ Enviar a ambos',callback_data:`combo:b:${id}:${bothSig}`},{text:'❌ Rechazar',callback_data:`combo:r:${id}:${rejectSig}`}]]};
+  return {inline_keyboard:[[{text:'📣 Verificada → Gratis',callback_data:`combo:f:${id}:${freeSig}`},{text:'⭐ Verificada → Premium',callback_data:`combo:p:${id}:${premiumSig}`}],[{text:'✅ Verificada → ambos',callback_data:`combo:b:${id}:${bothSig}`},{text:'❌ Rechazar',callback_data:`combo:r:${id}:${rejectSig}`}]]};
 }
 export async function handleCombinationReviewAdmin(request,env={},options={}){
   if(request.method!=='POST')return json({ok:false,error:'method_not_allowed'},405);
@@ -75,14 +75,15 @@ export async function handleCombinationTelegramReviewWebhook(request,env={},opti
   const [,action,id,sig]=data.split(':'),expected=await hmac(text(env.BETPRO_ADMIN_TOKEN),`c${action}:${id}`);if(!sameText(sig,expected))return json({ok:true,ignored:true});
   const latest=await latestCombination(env,id);if(!latest)return json({ok:true,ignored:true});
   const destinations=action==='f'?['free']:action==='p'?['premium']:['free','premium'];
-  const result=await applyDecision(env,latest,action==='r'?'reject':'approve',{reviewer:'Alvaro',reason:action==='r'?'REJECTED_FROM_TELEGRAM':'APPROVED_FROM_TELEGRAM',destinations}),fetchImpl=options.fetchImpl||fetch;
+  const result=await applyDecision(env,latest,action==='r'?'reject':'approve',{reviewer:'Alvaro',reason:action==='r'?'REJECTED_FROM_TELEGRAM':'BET365_COMBINED_PRICE_CONFIRMED_FROM_TELEGRAM',destinations}),fetchImpl=options.fetchImpl||fetch;
   if(!result.ok){await telegramApi(fetchImpl,token,'answerCallbackQuery',{callback_query_id:callback.id,text:'La combinada ya no está disponible.'});return json({ok:true,blocked:true,error:result.error});}
   if(action!=='r'){
     const delivery=await deliverApprovedCombination(env,{...latest,combination:result.combination},{fetchImpl,destinations});
     if(!delivery.ok){await telegramApi(fetchImpl,token,'answerCallbackQuery',{callback_query_id:callback.id,text:'Aprobada, pero el envío elegido quedó incompleto.'});return json({ok:false,error:delivery.error,delivery},424);}
   }
-  await telegramApi(fetchImpl,token,'answerCallbackQuery',{callback_query_id:callback.id,text:action==='r'?'Combinada rechazada.':`Combinada aprobada y enviada a ${destinationText(destinations)}.`});
+  await telegramApi(fetchImpl,token,'answerCallbackQuery',{callback_query_id:callback.id,text:action==='r'?'Combinada rechazada.':`Precio confirmado, combinada enviada a ${destinationText(destinations)}.`});
   await telegramApi(fetchImpl,token,'editMessageReplyMarkup',{chat_id:chatId,message_id:callback?.message?.message_id,reply_markup:{inline_keyboard:[]}});
   return json({ok:true,state:action==='r'?result.combination.state:'COMBINATION_APPROVED_TELEGRAM_SENT',destinations:action==='r'?[]:destinations});
 }
+export {messageFor,combinationKeyboard};
 export default {handleCombinationReviewAdmin,handleCombinationTelegramReviewWebhook};
