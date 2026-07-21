@@ -3,7 +3,7 @@
 Updated: 2026-07-21
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current confirmed main SHA: `96ce5d5bd6f246b6a66d1e0e775d41cdd1aab98b`
+Current confirmed runtime-bearing main SHA: `96ce5d5bd6f246b6a66d1e0e775d41cdd1aab98b`
 
 ## Source of truth
 
