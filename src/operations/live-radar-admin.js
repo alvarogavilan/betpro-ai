@@ -176,6 +176,9 @@ async function cachedApiGet(env,fetchImpl,key,base,path,diagnostics,scope=creden
 function fixtureSummary(fixture={}){
   return {
     fixtureId:fixture?.fixture?.id ?? null,
+    competitionId:fixture?.league?.id ?? null,
+    homeTeamId:fixture?.teams?.home?.id ?? null,
+    awayTeamId:fixture?.teams?.away?.id ?? null,
     status:fixture?.fixture?.status?.short ?? null,
     minute:fixture?.fixture?.status?.elapsed ?? null,
     competition:fixture?.league?.name ?? null,
