@@ -18,7 +18,7 @@ import { handleCombinationReviewAdmin } from '../operations/combination-review-a
 import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-pick-admin.js';
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
-import { handleXMarketingAdmin, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
+import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
@@ -78,6 +78,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/picks/settlement') return handleShadowSettlementAdmin(request, env);
       if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
+      if (p === '/api/marketing/x/status') return handleXMarketingPublicStatus(request, env);
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
