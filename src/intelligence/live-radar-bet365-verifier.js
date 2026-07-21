@@ -35,6 +35,7 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
   const discardedVerifiedMarkets = evaluatedVerifiedMarkets.filter(item => !item.selectionEligible);
   const bestVerifiedMarket = rankedVerifiedMarkets[0] || null;
   const missingProbabilityCount = discardedVerifiedMarkets.filter(item => item.rejectionReasons.includes('MODEL_PROBABILITY_REQUIRED')).length;
+  const selectedLineReady = Boolean(bestVerifiedMarket?.bet365Verified === true && bestVerifiedMarket?.selectionEligible === true);
   const coverage = {
     ...(radar?.marketCoverage || {}),
     sourceSignals: sourceCandidates.length,
@@ -42,16 +43,20 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
     quoted: [...new Set(verifiedMarkets.map(item => `${item.market}:${item.selection}:${item.line ?? 'none'}`))],
     bet365Verified: [...new Set(verifiedMarkets.map(item => `${item.market}:${item.selection}:${item.line ?? 'none'}`))],
     probabilityDefensible: evaluatedVerifiedMarkets.filter(item => item.modelProbability !== null).length,
-    completeForPick: candidates.length > 0 && pendingMarkets.length === 0 && Boolean(bestVerifiedMarket),
+    completeForPick: selectedLineReady,
+    selectedLineReady,
+    unquotedAlternatives: pendingMarkets.length,
     blocker: candidates.length === 0
       ? 'LIVE_MARKET_SIGNAL_REQUIRED'
-      : pendingMarkets.length
-        ? 'LIVE_MARKET_QUOTES_REQUIRED'
-        : missingProbabilityCount > 0 && !bestVerifiedMarket
-          ? 'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE'
-          : !bestVerifiedMarket
-            ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
-            : null
+      : selectedLineReady
+        ? null
+        : pendingMarkets.length && verifiedMarkets.length === 0
+          ? 'LIVE_MARKET_QUOTES_REQUIRED'
+          : missingProbabilityCount > 0 && !bestVerifiedMarket
+            ? 'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE'
+            : !bestVerifiedMarket
+              ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
+              : null
   };
 
   return {
@@ -83,6 +88,8 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
       selectedEdge: bestVerifiedMarket?.edge ?? null,
       selectedModelProbability: bestVerifiedMarket?.modelProbability ?? null,
       selectedImpliedProbability: bestVerifiedMarket?.impliedProbability ?? null,
+      unquotedAlternatives: pendingMarkets.length,
+      selectedLineReady,
       noResultMarketPreference: true,
       humanReviewRequired: true
     },
@@ -94,6 +101,7 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
       verified: verifiedMarkets.length,
       pending: pendingMarkets.length,
       allVerified: pendingMarkets.length === 0,
+      selectedLineVerified: selectedLineReady,
       humanReviewRequired: true
     }
   };
