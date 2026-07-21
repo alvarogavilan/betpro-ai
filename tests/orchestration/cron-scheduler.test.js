@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const scheduler = require('../../src/orchestration/cron-scheduler');
 
 class MemoryKV {
@@ -46,6 +47,46 @@ test('cron scheduler runs the full dry-run feed to pick pipeline and persists st
   assert.equal(status.metrics.bestPickId, result.metrics.bestPickId);
   assert.equal(status.state.deduplication.fingerprint, result.changes.hasChanges ? status.state.snapshot.fingerprint : status.state.deduplication.fingerprint);
   assert.equal(status.auditLast.type, 'scheduler_completed');
+});
+
+test('public cron status reveals readiness counts but never candidate identity or raw provider errors', async () => {
+  const e=env({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'});
+  await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify({status:'completed_with_provider_error',source:'remote',dryRun:true,finishedAt:'2026-07-21T00:29:00.000Z',metrics:{eventsReceived:8,opportunitiesAccepted:4,opportunitiesRejected:12,picksReadyForReview:1,bestPickId:'private-event:market:selection',providerError:'api_football_error_Too many requests per minute token=do-not-expose'}}));
+  await e.LIVE_KV.put(scheduler.METRICS_KEY,JSON.stringify({eventsReceived:8,opportunitiesAccepted:4,opportunitiesRejected:12,picksReadyForReview:1,bestPickId:'private-event:market:selection',providerError:'api_football_error_Too many requests per minute token=do-not-expose'}));
+  const status=await scheduler.schedulerPublicStatus(e,{nowMs:Date.parse('2026-07-21T00:30:00.000Z')});
+  assert.equal(status.scheduler.enabled,true);
+  assert.equal(status.scheduler.remoteProviderConfigured,true);
+  assert.equal(status.scheduler.source,'remote');
+  assert.equal(status.scheduler.fresh,true);
+  assert.equal(status.metrics.eventsReceived,8);
+  assert.equal(status.metrics.picksReadyForReview,1);
+  assert.equal(status.metrics.bestPickPresent,true);
+  assert.equal(status.metrics.providerError,'RATE_LIMITED');
+  assert.equal(status.safety.candidateDetailsExposed,false);
+  assert.equal(status.safety.externalEffectsExecuted,false);
+  const serialized=JSON.stringify(status);
+  assert.doesNotMatch(serialized,/private-event|market:selection|do-not-expose|token=/);
+  assert.equal(Object.hasOwn(status.metrics,'bestPickId'),false);
+});
+
+test('public provider errors are reduced to stable safe categories',()=>{
+  assert.equal(scheduler.publicProviderError('HTTP 401 unauthorized'),'AUTH_ERROR');
+  assert.equal(scheduler.publicProviderError('daily budget exhausted'),'BUDGET_EXHAUSTED');
+  assert.equal(scheduler.publicProviderError('invalid json'),'INVALID_RESPONSE');
+  assert.equal(scheduler.publicProviderError('empty response'),'EMPTY_RESPONSE');
+  assert.equal(scheduler.publicProviderError('socket exploded'),'PROVIDER_ERROR');
+  assert.equal(scheduler.publicProviderError(null),null);
+});
+
+test('public pick status route is GET-only and isolated from publication routes',()=>{
+  const router=fs.readFileSync('src/runtime/worker-router.js','utf8');
+  const route=router.indexOf("p === '/api/operations/pick-status'");
+  assert.ok(route>=0);
+  const excerpt=router.slice(route,route+320);
+  assert.match(excerpt,/request\.method==='GET'/);
+  assert.match(excerpt,/method_not_allowed/);
+  assert.match(excerpt,/schedulerPublicStatus/);
+  assert.doesNotMatch(excerpt,/deliver|publish|send|telegram/i);
 });
 
 test('cron scheduler detects unchanged runs for deduplication', async () => {
