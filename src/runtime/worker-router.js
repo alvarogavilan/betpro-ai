@@ -20,6 +20,7 @@ import { handleTelegramReviewWebhook } from '../operations/telegram-review-webho
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
+import cronScheduler from '../orchestration/cron-scheduler.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
 import { readinessConsoleResponse } from './readiness-console.js';
@@ -28,6 +29,9 @@ import { liveRadarConsoleResponse } from './live-radar-console.js';
 import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
 import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
+const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
+const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+function publicJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:PUBLIC_JSON_HEADERS});}
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
 function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
@@ -55,17 +59,18 @@ export async function readinessPipelineEnvironment(request,env={}){
   if(!remote||!confirmed||!recovery||requestedUnits<2)return env;
   const configured=numeric(env.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,numeric(env.BETPRO_PROVIDER_DAILY_BUDGET,50));
   const base=Math.max(0,Math.floor(configured));
-  return {
-    ...env,
-    BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1),
-    BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1',
-    BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base)
-  };
+  return { ...env, BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1), BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1', BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base) };
 }
-
+function redactedPrivateReviewStatus(result={}){
+  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
+}
+async function persistPrivateReviewStatus(env,result){if(env?.LIVE_KV?.put)await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(redactedPrivateReviewStatus(result)),{expirationTtl:60*60*24*30});}
+async function readPrivateReviewStatus(env){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PRIVATE_REVIEW_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
+async function publicPickStatus(env){const scheduler=await cronScheduler.schedulerPublicStatus(env);return{...scheduler,privateReview:await readPrivateReviewStatus(env),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true}};}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
   const result=await scheduledFeedOrchestrator({env,controller});
   const privateReviewHandoff=await pickReviewHandoff.handoffBestPickToPrivateReview({env,bestPick:result?.bestPick||null});
+  await persistPrivateReviewStatus(env,privateReviewHandoff);
   return{...result,privateReviewHandoff};
 }
 
@@ -86,6 +91,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
       if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
       if (p === '/api/marketing/x/status') return handleXMarketingPublicStatus(request, env);
+      if (p === '/api/operations/pick-status') return request.method==='GET'?publicJson(await publicPickStatus(env)):publicJson({ok:false,error:'method_not_allowed'},405);
       if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
       if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
       if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
@@ -93,17 +99,14 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/providers/odds-api-io/select-peer') return handleOddsApiIoBookmakerSelectionAdmin(request, env);
       if (p === '/api/admin/live/radar/scan') return handleLiveRadarAdmin(request, env);
       if (p === '/api/admin/live/radar/verified-scan') return handleVerifiedLiveRadarAdmin(request, env);
-      if (p === '/api/operations/readiness/run') {
-        const normalized=await normalizeReadinessRequest(request);
-        return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx);
-      }
-      if (p === '/live/pick-approval-console') return request.method==='GET'?pickApprovalConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
-      if (p === '/live/readiness-console') return request.method==='GET'?readinessConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
-      if (p === '/live/bet365-verify-console') return request.method==='GET'?oddsApiIoVerifyConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
-      if (p === '/live/radar-console') return request.method==='GET'?liveRadarConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
-      if (p === '/live/bible-console') return request.method==='GET'?interactiveBibleConsoleResponse():new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
+      if (p === '/api/operations/readiness/run') { const normalized=await normalizeReadinessRequest(request); return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx); }
+      if (p === '/live/pick-approval-console') return request.method==='GET'?pickApprovalConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
+      if (p === '/live/readiness-console') return request.method==='GET'?readinessConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
+      if (p === '/live/bet365-verify-console') return request.method==='GET'?oddsApiIoVerifyConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
+      if (p === '/live/radar-console') return request.method==='GET'?liveRadarConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
+      if (p === '/live/bible-console') return request.method==='GET'?interactiveBibleConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
       if (p === '/live/readiness') {
-        if (request.method !== 'GET') return new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
+        if (request.method !== 'GET') return publicJson({ok:false,error:'method_not_allowed'},405);
         const token=url.searchParams.get('token')||url.searchParams.get('admin_token')||url.searchParams.get('adminToken')||'';
         const target=new URL(request.url); target.pathname='/api/operations/readiness/run'; target.search='';
         const headers=new Headers(request.headers); if(token)headers.set('x-admin-token',token); headers.set('content-type','application/json');
@@ -126,4 +129,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,persistPrivateReviewStatus,readPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
