@@ -19,6 +19,7 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
+import { reportPickLaneOperationalCycle } from '../operations/pick-lane-operational-status.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
 import * as governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
@@ -145,7 +146,9 @@ async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,contro
     limit:privateReviewCycleLimit(env)
   };
   const governedCycle={ok:privateReviewSummary.failed===0,skipped:hardSkip,reason:hardSkip?result.reason:null,prematch:prematchEntries,live,combination,primaryReview:privateReviewHandoff,metrics:{prematchCandidates:candidates.length,prematchReviewsRequested:prematchEntries.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
-  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle};
+  const feedResult=await readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY);
+  const pickLaneOperational=await reportPickLaneOperationalCycle(env,{schedulerResult:result,feedResult,governedCycle,privateReviewSummary});
+  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle,pickLaneOperational};
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
