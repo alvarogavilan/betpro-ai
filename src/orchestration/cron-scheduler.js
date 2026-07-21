@@ -1,6 +1,7 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
 
 const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v1';
+const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v1';
 const STATE_KEY = 'scheduler:state:v1';
 const METRICS_KEY = 'scheduler:metrics:last:v1';
 const AUDIT_LAST_KEY = 'scheduler:audit:last:v1';
@@ -165,5 +166,20 @@ async function schedulerStatus(env = {}) {
   const auditLast = store?.get ? safeJson(await store.get(AUDIT_LAST_KEY), null) : null;
   return { ok: true, version: SCHEDULER_VERSION, enabled: schedulerEnabled(env), dryRunDefault: env.BETPRO_CRON_DRY_RUN !== 'false', kvConfigured: !!store, state, metrics, auditLast };
 }
+function publicProviderError(value) {
+  const error=clean(value).toLowerCase();
+  if(!error)return null;
+  if(error.includes('429')||error.includes('rate')||error.includes('too many requests')||error.includes('requests per minute'))return'RATE_LIMITED';
+  if(error.includes('budget')||error.includes('quota'))return'BUDGET_EXHAUSTED';
+  if(error.includes('401')||error.includes('403')||error.includes('auth')||error.includes('unauthorized'))return'AUTH_ERROR';
+  if(error.includes('timeout')||error.includes('abort'))return'TIMEOUT';
+  if(error.includes('invalid')||error.includes('json'))return'INVALID_RESPONSE';
+  if(error.includes('empty')||error.includes('insufficient'))return'EMPTY_RESPONSE';
+  return'PROVIDER_ERROR';
+}
+async function schedulerPublicStatus(env = {}, options = {}) {
+  const status=await schedulerStatus(env),state=status.state||null,metrics=status.metrics||state?.metrics||{},nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),lastRunAt=state?.finishedAt||status.auditLast?.at||null,lastRunMs=Date.parse(lastRunAt||''),ageMinutes=Number.isFinite(lastRunMs)?Math.max(0,Math.floor((nowMs-lastRunMs)/60000)):null;
+  return{ok:true,version:PUBLIC_STATUS_VERSION,scheduler:{enabled:status.enabled===true,remoteProviderConfigured:remoteProviderConfigured(env),status:state?.status||'not_run',source:state?.source||null,dryRun:state?.dryRun??status.dryRunDefault,lastRunAt,ageMinutes,fresh:ageMinutes!==null&&ageMinutes<=30},metrics:{eventsReceived:Number(metrics.eventsReceived||0),opportunitiesAccepted:Number(metrics.opportunitiesAccepted||0),opportunitiesRejected:Number(metrics.opportunitiesRejected||0),picksReadyForReview:Number(metrics.picksReadyForReview||0),bestPickPresent:Boolean(metrics.bestPickId),providerError:publicProviderError(metrics.providerError)},safety:{readOnly:true,candidateDetailsExposed:false,publishes:false,externalEffectsExecuted:false,humanReviewRequired:true}};
+}
 
-module.exports = { SCHEDULER_VERSION, STATE_KEY, METRICS_KEY, AUDIT_LAST_KEY, remoteProviderConfigured, sourceFor, buildSnapshot, detectChanges, runCronScheduler, schedulerStatus };
+module.exports = { SCHEDULER_VERSION, PUBLIC_STATUS_VERSION, STATE_KEY, METRICS_KEY, AUDIT_LAST_KEY, remoteProviderConfigured, sourceFor, buildSnapshot, detectChanges, runCronScheduler, schedulerStatus, publicProviderError, schedulerPublicStatus };
