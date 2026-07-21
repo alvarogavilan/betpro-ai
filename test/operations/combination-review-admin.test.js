@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { handleCombinationReviewAdmin } from '../../src/operations/combination-review-admin.js';
+import { handleCombinationReviewAdmin, messageFor } from '../../src/operations/combination-review-admin.js';
 
 class MemoryKV{constructor(entries=[]){this.values=new Map(entries);}async get(key){return this.values.get(key)??null;}async put(key,value){this.values.set(key,value);}}
-function combination(){return {combinationId:'combo-1',type:'COMBINATION',state:'COMBINATION_PENDING_HUMAN_REVIEW',createdAt:'2026-07-20T11:00:00Z',legs:[{recordId:'pick-1',homeTeam:'A',awayTeam:'B',market:'match_winner',selection:'home',odds:1.8,sportsThesis:'Tesis deportiva válida uno.'},{recordId:'pick-2',homeTeam:'C',awayTeam:'D',market:'totals',selection:'over_2_5',odds:1.9,sportsThesis:'Tesis deportiva válida dos.'}],legCount:2,combinedOdds:3.42,bet365Verified:true,committeeApproved:true,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,auditTrail:[]};}
+function combination(){return {combinationId:'combo-1',type:'COMBINATION',state:'COMBINATION_PENDING_HUMAN_REVIEW',createdAt:'2026-07-20T11:00:00Z',legs:[{recordId:'pick-1',homeTeam:'A',awayTeam:'B',market:'match_winner',selection:'home',odds:1.8,sportsThesis:'Tesis deportiva válida uno.'},{recordId:'pick-2',homeTeam:'C',awayTeam:'D',market:'totals',selection:'over_2_5',odds:1.9,sportsThesis:'Tesis deportiva válida dos.'}],legCount:2,combinedOdds:3.42,combinedOddsEstimate:3.42,combinedOddsSource:'PRODUCT_OF_INDIVIDUALLY_VERIFIED_LEG_ODDS',combinedBet365QuoteVerified:false,legsBet365Verified:true,committeeApproved:true,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,auditTrail:[]};}
 function setup(){const item=combination(),key='betpro:shadow:combinations:combo-1';return {item,key,LIVE_KV:new MemoryKV([[key,JSON.stringify(item)],['betpro:shadow:combinations:latest',JSON.stringify({key,combinationId:'combo-1',createdAt:item.createdAt,state:item.state})]])};}
 function request(action,extra={}){return new Request('https://example.test/api/admin/picks/combinations/review',{method:'POST',headers:{'content-type':'application/json','x-admin-token':'secret'},body:JSON.stringify({action,...extra})});}
 function telegram(calls,messageId=1){return async(_url,options={})=>{const payload=options.body?JSON.parse(options.body):{};calls.push(payload);return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:messageId,chat:{id:payload.chat_id}}})};};}
+
+test('combination report never presents the calculated product as a verified Bet365 combination quote',()=>{const message=messageFor(combination(),'🔔 <b>BETPRO AI — COMBINADA PARA REVISIÓN</b>');assert.match(message,/Cuota teórica calculada/);assert.match(message,/Producto de cuotas individuales verificadas/);assert.match(message,/cuota final de la combinada debe comprobarse en Bet365/);assert.doesNotMatch(message,/Cuota combinada Bet365/);assert.match(message,/patas verificadas individualmente en Bet365/);});
 
 test('requests private review with destination controls without approving',async()=>{
   const {LIVE_KV}=setup(),calls=[];
@@ -16,6 +18,7 @@ test('requests private review with destination controls without approving',async
   assert.equal(body.combination.state,'COMBINATION_PENDING_HUMAN_REVIEW');
   assert.equal(body.combination.review.requested,true);
   assert.equal(body.combination.humanReviewApproved,false);
+  assert.match(send.text,/Cuota teórica calculada/);
   assert.deepEqual(send.reply_markup.inline_keyboard.flat().map(button=>button.text),['📣 Enviar a Gratis','⭐ Enviar a Premium','✅ Enviar a ambos','❌ Rechazar']);
 });
 
