@@ -21,9 +21,18 @@ function hashString(value) {
 function kv(env) { return env?.LIVE_KV || env?.BETPRO_MEMORY || null; }
 function schedulerEnabled(env = {}) { return env.BETPRO_CRON_ENABLED === 'true' || env.BETPRO_SCHEDULER_ENABLED === 'true'; }
 function dryRunEnabled(env = {}, options = {}) { return options.dryRun !== false && env.BETPRO_CRON_DRY_RUN !== 'false'; }
+function clean(value){ return String(value ?? '').trim(); }
+function remoteProviderConfigured(env = {}) {
+  if (env.BETPRO_FEED_PROVIDER_ENABLED !== 'true') return false;
+  if (clean(env.BETPRO_ODDS_API_IO_KEY)) return true;
+  const provider = clean(env.BETPRO_FEED_PROVIDER || 'generic').toLowerCase();
+  if (provider === 'api-football') return Boolean(clean(env.BETPRO_API_FOOTBALL_KEY));
+  if (provider === 'the-odds-api') return Boolean(clean(env.BETPRO_THE_ODDS_API_KEY));
+  return Boolean(clean(env.BETPRO_FEED_PROVIDER_URL));
+}
 function sourceFor(env = {}, options = {}) {
   if (options.source) return options.source;
-  return env.BETPRO_FEED_PROVIDER_ENABLED === 'true' && env.BETPRO_FEED_PROVIDER_URL ? 'remote' : 'fixture';
+  return remoteProviderConfigured(env) ? 'remote' : 'fixture';
 }
 function canonicalOpportunity(item = {}) {
   return {
@@ -157,4 +166,4 @@ async function schedulerStatus(env = {}) {
   return { ok: true, version: SCHEDULER_VERSION, enabled: schedulerEnabled(env), dryRunDefault: env.BETPRO_CRON_DRY_RUN !== 'false', kvConfigured: !!store, state, metrics, auditLast };
 }
 
-module.exports = { SCHEDULER_VERSION, STATE_KEY, METRICS_KEY, AUDIT_LAST_KEY, buildSnapshot, detectChanges, runCronScheduler, schedulerStatus };
+module.exports = { SCHEDULER_VERSION, STATE_KEY, METRICS_KEY, AUDIT_LAST_KEY, remoteProviderConfigured, sourceFor, buildSnapshot, detectChanges, runCronScheduler, schedulerStatus };
