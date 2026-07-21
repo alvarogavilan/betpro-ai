@@ -20,6 +20,7 @@ import { handleTelegramReviewWebhook } from '../operations/telegram-review-webho
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
+import * as governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
@@ -101,19 +102,50 @@ async function cronPickCandidates(env,result={}){
   for(const pick of source){const key=pickIdentity(pick);if(!key||seen.has(key))continue;seen.add(key);unique.push(pick);}
   return unique.slice(0,privateReviewCycleLimit(env));
 }
+function blockedLiveStatus(live={}){
+  const blockers=[...new Set((live.blocked||[]).flatMap(item=>Array.isArray(item?.blockers)?item.blockers:[]))];
+  return{ok:blockers.length===0,attempted:live.attempted===true,stage:'live_review_cycle',reviewRequested:false,blockers,skipped:blockers.length?'live_candidates_blocked':'no_live_pick'};
+}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner=pickReviewHandoff.handoffBestPickToPrivateReview){
   const result=await scheduledFeedOrchestrator({env,controller});
-  const candidates=await cronPickCandidates(env,result);
+  const adaptiveSkip=result?.skipped===true&&result?.reason==='adaptive_cadence';
+  const hardSkip=result?.skipped===true&&!adaptiveSkip;
+  const candidates=hardSkip||adaptiveSkip?[]:await cronPickCandidates(env,result);
+  const prematchEntries=[];
   const privateReviewHandoffs=[];
   if(candidates.length){
-    for(const bestPick of candidates)privateReviewHandoffs.push(await handoffRunner({env,bestPick}));
-  }else{
+    for(const bestPick of candidates){
+      const handoff=await handoffRunner({env,bestPick});
+      privateReviewHandoffs.push(handoff);
+      prematchEntries.push({lane:'PREMATCH',pickId:bestPick?.id||null,fixtureId:bestPick?.eventId||null,pick:bestPick,result:handoff});
+    }
+  }else if(!adaptiveSkip){
     privateReviewHandoffs.push(await handoffRunner({env,bestPick:null}));
   }
+
+  const live=hardSkip
+    ? {enabled:enabledFlag(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED),attempted:false,skipped:result.reason,scan:null,results:[],blocked:[]}
+    : await governedPickReviewCycle.liveLane({env,handoff:handoffRunner});
+  for(const entry of live.results||[])privateReviewHandoffs.push(entry.result);
+  const allEntries=[...prematchEntries,...(live.results||[])];
+  const combination=hardSkip
+    ? {enabled:enabledFlag(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED),attempted:false,skipped:result.reason,recordIds:[],created:null,review:null}
+    : await governedPickReviewCycle.combinationLane({env,entries:allEntries});
+  if(!privateReviewHandoffs.length)privateReviewHandoffs.push(blockedLiveStatus(live));
+
   const privateReviewHandoff=privateReviewHandoffs.find(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item)))||privateReviewHandoffs[0];
   await persistPrivateReviewStatus(env,privateReviewHandoff);
-  const privateReviewSummary={candidatesReceived:candidates.length,attempted:privateReviewHandoffs.filter(item=>item?.attempted===true).length,reviewRequested:privateReviewHandoffs.filter(item=>item?.reviewRequested===true).length,verifiedReceipts:privateReviewHandoffs.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,failed:privateReviewHandoffs.filter(item=>item?.ok===false).length,limit:privateReviewCycleLimit(env)};
-  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary};
+  const privateReviewSummary={
+    candidatesReceived:candidates.length,
+    liveCandidatesReceived:(live.results||[]).length,
+    attempted:privateReviewHandoffs.filter(item=>item?.attempted===true).length,
+    reviewRequested:privateReviewHandoffs.filter(item=>item?.reviewRequested===true).length,
+    verifiedReceipts:privateReviewHandoffs.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,
+    failed:privateReviewHandoffs.filter(item=>item?.ok===false).length,
+    limit:privateReviewCycleLimit(env)
+  };
+  const governedCycle={ok:privateReviewSummary.failed===0,skipped:hardSkip,reason:hardSkip?result.reason:null,prematch:prematchEntries,live,combination,primaryReview:privateReviewHandoff,metrics:{prematchCandidates:candidates.length,prematchReviewsRequested:prematchEntries.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
+  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle};
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
@@ -171,4 +203,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,runFeedCronWithPrivateReview};
