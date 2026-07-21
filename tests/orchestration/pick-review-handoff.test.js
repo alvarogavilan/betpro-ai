@@ -17,9 +17,21 @@ function validPick(overrides={}){
     fixture:{home:'Equipo Local',away:'Equipo Visitante',kickoff:'2026-07-21T18:00:00.000Z',status:'PRE_MATCH'},
     market:{name:'match_winner',selection:'Equipo Local'},
     odds:{price:2.05,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.05,referenceBookmakerOddTimestamp:'2026-07-21T12:00:00.000Z',referenceBookmakerVerified:true,bestAvailableOdd:2.1,bestAvailableBookmaker:'Pinnacle'},
-    intelligence:{confidencePct:68,riskPct:34},
-    explanation:{grounded:{summary:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.',risks:['La eficacia ofensiva puede desviarse de la producción esperada.']}},
-    committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
+    intelligence:{confidencePct:68,riskPct:34,modelProbability:56.5,minimumAcceptableOdd:1.92,dataQualityPct:87},
+    availableOdds:[{bookmaker:'Bet365',odd:2.05},{bookmaker:'Pinnacle',odd:2.1},{bookmaker:'10Bet',odd:2.02}],
+    consensusTrace:{dispersionPct:0.04,rangePct:0.06},
+    marketComparison:{
+      requiredFamilies:3,actualFamilies:3,
+      ranked:[{market:'match_winner',odds:2.05,modelProbability:0.565,edge:0.0771951219512195,expectedValue:0.15825}],
+      discarded:[
+        {market:'draw_no_bet',odds:1.52,modelProbability:0.66,reason:'edge_inferior'},
+        {market:'double_chance',odds:1.28,modelProbability:0.81,reason:'expected_value_inferior'}
+      ]
+    },
+    marketSelectionReason:'El resultado final conserva el mayor margen de valor después de comparar probabilidad, cuota y riesgo frente a las alternativas.',
+    discardedMarkets:[{market:'draw_no_bet',reason:'edge_inferior'},{market:'double_chance',reason:'expected_value_inferior'}],
+    explanation:{grounded:{summary:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.',risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.']}},
+    committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
     dossier:{
       eventId:'fixture-1',competition:'Liga de prueba',
       evidence:{
@@ -44,6 +56,36 @@ test('maps only a fully governed canonical pick into PENDING_HUMAN_REVIEW',()=>{
   assert.equal(result.proposal.candidate.bet365Verified,true);
   assert.equal(result.proposal.committee.approved,true);
   assert.equal(result.proposal.safety.humanReviewRequired,true);
+});
+
+test('normalizes and derives the complete quantitative pricing profile without invention',()=>{
+  const result=proposalFromCanonicalPick(validPick(),{now:'2026-07-21T12:00:10.000Z'});
+  const candidate=result.proposal.candidate;
+  assert.equal(candidate.modelProbability,0.565);
+  assert.ok(Math.abs(candidate.impliedProbability-(1/2.05))<1e-12);
+  assert.ok(Math.abs(candidate.edge-(0.565-1/2.05))<1e-12);
+  assert.ok(Math.abs(candidate.expectedValue-(0.565*2.05-1))<1e-12);
+  assert.ok(Math.abs(candidate.fairOdds-(1/0.565))<1e-12);
+  assert.equal(candidate.minimumAcceptableOdd,1.92);
+  assert.equal(candidate.confidence,68);
+  assert.equal(candidate.risk,34);
+  assert.equal(candidate.dataQuality,87);
+  assert.equal(candidate.availableOdds.length,3);
+  assert.equal(candidate.consensusTrace.dispersionPct,0.04);
+  assert.equal(candidate.marketComparison.actualFamilies,3);
+  assert.equal(candidate.discardedMarkets.length,2);
+  assert.match(candidate.marketSelectionReason,/mayor margen de valor/);
+});
+
+test('omits unavailable optional quantitative values instead of fabricating them',()=>{
+  const pick=validPick({intelligence:{confidencePct:68,riskPct:34},availableOdds:undefined,consensusTrace:undefined,marketComparison:undefined,discardedMarkets:undefined,marketSelectionReason:undefined});
+  const result=proposalFromCanonicalPick(pick,{now:'2026-07-21T12:00:10.000Z'});
+  assert.equal(result.ok,true);
+  assert.equal(result.proposal.candidate.modelProbability,null);
+  assert.equal(result.proposal.candidate.edge,null);
+  assert.equal(result.proposal.candidate.expectedValue,null);
+  assert.equal(result.proposal.candidate.fairOdds,null);
+  assert.deepEqual(result.proposal.candidate.availableOdds,[]);
 });
 
 test('fails closed before persistence or Telegram when evidence is incomplete',async()=>{
@@ -76,6 +118,8 @@ test('persists first, requests private review and stores the real Telegram recei
   assert.equal(result.messageId,321);
   assert.equal(result.chatId,'654');
   assert.equal(persistedInput.proposal.status,'PENDING_HUMAN_REVIEW');
+  assert.equal(persistedInput.proposal.modelProbability,0.565);
+  assert.ok(persistedInput.proposal.expectedValue>0);
   assert.equal(sentRecord.key,'betpro:shadow:picks:record-1');
   const stored=JSON.parse(await LIVE_KV.get('betpro:shadow:picks:record-1'));
   assert.equal(stored.telegram.reviewRequested,true);
