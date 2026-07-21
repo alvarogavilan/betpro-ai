@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PROHIBITED_CLAIMS } from '../../src/marketing/x-controlled-publisher.js';
 import {
-  AUTO_SLOTS,
   ENGAGEMENT_ENDINGS,
   GROWTH_CALENDAR,
   RECENT_DUPLICATE_WINDOW_MS,
