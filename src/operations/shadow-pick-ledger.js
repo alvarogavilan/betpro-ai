@@ -1,5 +1,6 @@
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
+function object(value){ return value&&typeof value==='object'&&!Array.isArray(value)?value:{}; }
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
 function list(value){ return Array.isArray(value)?value.filter(Boolean):[]; }
 
@@ -25,18 +26,16 @@ function newsEvidenceBlockers(proposal,candidate){
 }
 
 function publicationSnapshot(proposal,candidate){
-  const committee=proposal?.committee&&typeof proposal.committee==='object'?proposal.committee:{};
-  const evidence=proposal?.evidence&&typeof proposal.evidence==='object'?proposal.evidence:{};
-  const marketEvidence=proposal?.marketEvidence||evidence.market||candidate.marketEvidence||{};
-  const historicalEvidence=proposal?.historicalEvidence||evidence.historical||candidate.historicalEvidence||{};
-  const sportingEvidence=proposal?.sportingEvidence||evidence.sporting||candidate.sportingEvidence||{};
+  const committee=object(proposal?.committee),evidence=object(proposal?.evidence),marketEvidence=proposal?.marketEvidence||evidence.market||candidate.marketEvidence||{},historicalEvidence=proposal?.historicalEvidence||evidence.historical||candidate.historicalEvidence||{},sportingEvidence=proposal?.sportingEvidence||evidence.sporting||candidate.sportingEvidence||{};
   return {
-    homeTeam:text(candidate.homeTeam),awayTeam:text(candidate.awayTeam),competition:text(candidate.competition||candidate.league),
+    homeTeam:text(candidate.homeTeam),awayTeam:text(candidate.awayTeam),competition:text(candidate.competition||candidate.league),division:text(candidate.division),
     kickoff:text(candidate.kickoff||candidate.startTime),minute:number(candidate.minute),score:text(candidate.score),live:candidate.live===true||text(candidate.status).toLowerCase().includes('live'),status:text(candidate.status),
     entryCondition:text(candidate.entryCondition||proposal.entryCondition),invalidationCondition:text(candidate.invalidationCondition||proposal.invalidationCondition),
     market:text(candidate.market),selection:text(candidate.selection),line:candidate.line??proposal.line??'',odds:number(candidate.odds),bookmaker:text(candidate.bookmaker||'Bet365'),
-    bestAvailableOdds:number(candidate.bestAvailableOdds),bestAvailableBookmaker:text(candidate.bestAvailableBookmaker),
-    confidence:number(proposal.confidence??candidate.confidence),riskLevel:text(proposal.riskLevel||candidate.riskLevel),
+    modelProbability:number(proposal.modelProbability??candidate.modelProbability),impliedProbability:number(proposal.impliedProbability??candidate.impliedProbability),edge:number(proposal.edge??candidate.edge),expectedValue:number(proposal.expectedValue??candidate.expectedValue),fairOdds:number(proposal.fairOdds??candidate.fairOdds),minimumAcceptableOdd:number(proposal.minimumAcceptableOdd??candidate.minimumAcceptableOdd),
+    bestAvailableOdds:number(candidate.bestAvailableOdds),bestAvailableBookmaker:text(candidate.bestAvailableBookmaker),availableOdds:list(proposal.availableOdds||candidate.availableOdds),consensusTrace:object(proposal.consensusTrace||candidate.consensusTrace),
+    confidence:number(proposal.confidence??candidate.confidence),risk:number(proposal.risk??candidate.risk),riskLevel:text(proposal.riskLevel||candidate.riskLevel),dataQuality:number(proposal.dataQuality??candidate.dataQuality),
+    marketComparison:object(proposal.marketComparison||candidate.marketComparison),marketSelectionReason:text(proposal.marketSelectionReason||candidate.marketSelectionReason),discardedMarkets:list(proposal.discardedMarkets||candidate.discardedMarkets),
     sportsThesis:text(proposal.sportsThesis),verdict:text(proposal.verdict||committee.verdict||'APPROVED'),
     bet365Verified:candidate.bet365Verified===true,committeeApproved:committee.approved===true,
     committee:{approved:committee.approved===true,verdict:text(committee.verdict),votes:list(committee.votes),vetoes:list(committee.vetoes),summary:text(committee.summary)},
@@ -59,7 +58,7 @@ export function buildShadowPickRecord(input = {}) {
   if(proposal?.safety?.humanReviewRequired===false || input.humanReviewApproved===true) blockers.push('HUMAN_REVIEW_MUST_REMAIN_PENDING');
   const recordId=safeId(input.recordId || `${fixtureId}:${market}:${selection}:${observedAt}`); if(!recordId) blockers.push('RECORD_ID_REQUIRED');
   return {ok:blockers.length===0,blockers,record:blockers.length===0?{
-    schemaVersion:4,recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId,market,selection,odds,
+    schemaVersion:5,recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId,market,selection,odds,
     observedAt:new Date(observedAt).toISOString(),proposalStatus:status,evidenceHash:text(input.evidenceHash),
     publication:publicationSnapshot(proposal,candidate),createdAt:new Date(input.now || Date.now()).toISOString(),
     outcome:null,closingOdds:null,clv:null,externalEffectsExecuted:false,humanReviewRequired:true,humanReviewApproved:false,
@@ -75,7 +74,7 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   if(existingRaw){
     let existing=null; try{existing=JSON.parse(existingRaw);}catch{}
     if(existing&&(!existing.publication||!existing.publication.homeTeam)&&built.record.publication.homeTeam){
-      const enriched={...existing,schemaVersion:4,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
+      const enriched={...existing,schemaVersion:5,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
       await env.LIVE_KV.put(key,JSON.stringify(enriched)); return {...built,record:enriched,ok:true,blockers:[],persisted:false,enriched:true,key};
     }
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
@@ -85,4 +84,5 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   return {...built,record:built.record,persisted:true,key,externalEffectsExecuted:false};
 }
 
+export {publicationSnapshot};
 export default {buildShadowPickRecord,persistShadowPickRecord};
