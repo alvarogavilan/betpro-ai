@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  rankedLiveConsensusCandidates,
+  fetchLiveConsensus
+} from '../../src/orchestration/governed-pick-review-cycle.js';
+
+const now='2026-07-21T14:40:00.000Z';
+const first={market:'next_goal',selection:'home',line:null,bet365Verified:true,selectionEligible:true,expectedValue:0.31,opportunityScore:91};
+const second={market:'total_goals_live',selection:'over',line:2.5,bet365Verified:true,selectionEligible:true,expectedValue:0.22,opportunityScore:84};
+function market(name,selection,line,decimalOdd){return{name,updatedAt:now,odds:[{selection,line,decimalOdd}]};}
+
+function payload(){return{
+  updatedAt:now,
+  bookmakers:{
+    Bet365:[market('NEXT GOAL','home',null,2.05),market('TOTAL GOALS','over',2.5,1.92)],
+    'Winamax FR':[market('NEXT GOAL','home',null,2.02),market('TOTAL GOALS','over',2.5,1.9)],
+    SingBet:[market('TOTAL GOALS','over',2.5,1.94)]
+  }
+};}
+
+test('ranked candidates are unique, Bet365-verified and preserve value order',()=>{
+  const event={radar:{bestVerifiedMarket:first,rankedVerifiedMarkets:[first,second,{...second}]}};
+  const candidates=rankedLiveConsensusCandidates(event,5);
+  assert.deepEqual(candidates,[first,second]);
+});
+
+test('uses one provider response and selects the first ranked line with three real bookmakers',async()=>{
+  let calls=0;
+  const candidates=[first,second];
+  const result=await fetchLiveConsensus({
+    env:{BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},
+    eventId:'event-1',selected:first,selectedCandidates:candidates,nowMs:Date.parse(now),
+    fetchImpl:async()=>{calls+=1;return{ok:true,status:200,json:async()=>payload()};}
+  });
+  assert.equal(calls,1);
+  assert.equal(result.ok,true);
+  assert.equal(result.selectedCandidate,second);
+  assert.equal(result.candidatesExamined,2);
+  assert.equal(result.bookmakerCount,3);
+  assert.equal(result.bet365.bookmaker,'Bet365');
+});
+
+test('remains fail-closed when no ranked line reaches three bookmakers',async()=>{
+  const limited=payload();
+  delete limited.bookmakers.SingBet;
+  const result=await fetchLiveConsensus({
+    env:{BETPRO_ODDS_API_IO_KEY:'test'},eventId:'event-1',selected:first,selectedCandidates:[first,second],nowMs:Date.parse(now),
+    fetchImpl:async()=>({ok:true,status:200,json:async()=>limited})
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.candidatesExamined,1,'nearest result preserves the best-covered ranked line');
+  assert.deepEqual(result.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  assert.equal(result.bookmakerCount,2);
+});

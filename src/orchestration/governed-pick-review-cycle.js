@@ -10,7 +10,9 @@ const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
 const DEFAULT_PREMATCH_LIMIT=12;
 const DEFAULT_LIVE_LIMIT=8;
 const MAX_LANE_LIMIT=25;
-const DEFAULT_LIVE_CONSENSUS_BOOKMAKERS=['Bet365','SingBet','Unibet','William Hill','Betway'];
+const DEFAULT_LIVE_CONSENSUS_MARKET_LIMIT=5;
+const MAX_LIVE_CONSENSUS_MARKET_LIMIT=8;
+const DEFAULT_LIVE_CONSENSUS_BOOKMAKERS=['Bet365','Winamax FR','SingBet','William Hill','Betway'];
 
 function text(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
@@ -114,6 +116,20 @@ function oddsApiUrl(env,eventId){
   url.searchParams.set('bookmakers',liveBookmakers(env).join(','));
   return url.toString();
 }
+function liveConsensusMarketLimit(env={}){
+  const parsed=Math.floor(Number(env.BETPRO_LIVE_CONSENSUS_MARKET_LIMIT));
+  return Number.isFinite(parsed)?Math.max(1,Math.min(MAX_LIVE_CONSENSUS_MARKET_LIMIT,parsed)):DEFAULT_LIVE_CONSENSUS_MARKET_LIMIT;
+}
+function liveMarketIdentity(candidate={}){return[liveQuoteNormalizer.candidateMarket(candidate),liveQuoteNormalizer.canonicalSelection(candidate.selection),finite(candidate.line)??'none'].join('|');}
+function rankedLiveConsensusCandidates(event={},limit=DEFAULT_LIVE_CONSENSUS_MARKET_LIMIT){
+  const source=[event?.radar?.bestVerifiedMarket,...list(event?.radar?.rankedVerifiedMarkets)],seen=new Set(),output=[];
+  for(const candidate of source){
+    if(!candidate||candidate.bet365Verified!==true||candidate.selectionEligible!==true)continue;
+    const key=liveMarketIdentity(candidate);if(!key||seen.has(key))continue;
+    seen.add(key);output.push(candidate);if(output.length>=limit)break;
+  }
+  return output;
+}
 function exactLiveQuotes(selected={},quotes=[]){
   const market=liveQuoteNormalizer.candidateMarket(selected);
   const selection=liveQuoteNormalizer.canonicalSelection(selected.selection);
@@ -127,20 +143,34 @@ function exactLiveQuotes(selected={},quotes=[]){
   }
   return [...byBook.values()].sort((left,right)=>normalize(left.bookmaker)==='bet365'?-1:normalize(right.bookmaker)==='bet365'?1:normalize(left.bookmaker).localeCompare(normalize(right.bookmaker)));
 }
-async function fetchLiveConsensus({env,eventId,selected,fetchImpl=fetch,nowMs=Date.now()}={}){
-  if(!text(env.BETPRO_ODDS_API_IO_KEY)||!text(eventId))return{ok:false,quotes:[],blockers:['LIVE_CONSENSUS_PROVIDER_NOT_CONFIGURED']};
+function evaluateLiveConsensusCandidate(selected,normalizedQuotes){
+  const quotes=exactLiveQuotes(selected,normalizedQuotes);
+  const bookmakerCount=new Set(quotes.map(quote=>normalize(quote.bookmaker))).size;
+  const bet365=quotes.find(quote=>normalize(quote.bookmaker)==='bet365')||null;
+  const blockers=[];
+  if(!bet365)blockers.push('BET365_VERIFICATION_REQUIRED');
+  if(bookmakerCount<3)blockers.push('THREE_BOOKMAKER_CONSENSUS_REQUIRED');
+  return{ok:blockers.length===0,selectedCandidate:selected,quotes,bookmakerCount,bet365,blockers};
+}
+async function fetchLiveConsensus({env,eventId,selected,selectedCandidates=[],fetchImpl=fetch,nowMs=Date.now()}={}){
+  if(!text(env.BETPRO_ODDS_API_IO_KEY)||!text(eventId))return{ok:false,quotes:[],blockers:['LIVE_CONSENSUS_PROVIDER_NOT_CONFIGURED'],candidatesExamined:0};
   try{
     const response=await fetchImpl(oddsApiUrl(env,eventId),{headers:{accept:'application/json'}});
-    if(!response?.ok)return{ok:false,quotes:[],blockers:[`LIVE_CONSENSUS_HTTP_${response?.status||'UNKNOWN'}`]};
+    if(!response?.ok)return{ok:false,quotes:[],blockers:[`LIVE_CONSENSUS_HTTP_${response?.status||'UNKNOWN'}`],candidatesExamined:0};
     const payload=await response.json();
-    const quotes=exactLiveQuotes(selected,liveQuoteNormalizer.normalizeLiveQuotes(payload,nowMs));
-    const bookmakerCount=new Set(quotes.map(quote=>normalize(quote.bookmaker))).size;
-    const bet365=quotes.find(quote=>normalize(quote.bookmaker)==='bet365')||null;
-    const blockers=[];
-    if(!bet365)blockers.push('BET365_VERIFICATION_REQUIRED');
-    if(bookmakerCount<3)blockers.push('THREE_BOOKMAKER_CONSENSUS_REQUIRED');
-    return{ok:blockers.length===0,quotes,bookmakerCount,bet365,blockers};
-  }catch(error){return{ok:false,quotes:[],blockers:['LIVE_CONSENSUS_FETCH_FAILED'],error:text(error?.message||error)};}
+    const normalizedQuotes=liveQuoteNormalizer.normalizeLiveQuotes(payload,nowMs);
+    const candidates=list(selectedCandidates).length?list(selectedCandidates):[selected].filter(Boolean);
+    let nearest=null;
+    for(let index=0;index<candidates.length;index+=1){
+      const evaluated=evaluateLiveConsensusCandidate(candidates[index],normalizedQuotes);
+      const result={...evaluated,candidatesExamined:index+1,candidatesAvailable:candidates.length};
+      if(result.ok)return result;
+      const nearestScore=(result.bet365?100:0)+result.bookmakerCount;
+      const currentScore=nearest?((nearest.bet365?100:0)+nearest.bookmakerCount):-1;
+      if(!nearest||nearestScore>currentScore)nearest=result;
+    }
+    return nearest||{ok:false,quotes:[],blockers:['LIVE_VERIFIED_MARKET_REQUIRED'],candidatesExamined:0,candidatesAvailable:0};
+  }catch(error){return{ok:false,quotes:[],blockers:['LIVE_CONSENSUS_FETCH_FAILED'],error:text(error?.message||error),candidatesExamined:0};}
 }
 
 function quoteConsensusTrace(quotes=[]){
@@ -158,7 +188,7 @@ function liveEventId(scan,event){
 function liveRiskList(){return['La dinámica del partido puede cambiar inmediatamente después de la observación.','La cuota y la línea Bet365 pueden variar antes de completar la revisión humana.'];}
 
 function buildLiveCanonicalPick({event,scan,profiles,consensus}={}){
-  const selected=event?.radar?.bestVerifiedMarket;
+  const selected=consensus?.selectedCandidate||event?.radar?.bestVerifiedMarket;
   if(!selected)return{ok:false,blockers:['LIVE_VERIFIED_MARKET_REQUIRED'],pick:null};
   if(!consensus?.ok)return{ok:false,blockers:consensus?.blockers||['THREE_BOOKMAKER_CONSENSUS_REQUIRED'],pick:null};
   const homeProfile=findProfile(profiles,event?.homeTeam),awayProfile=findProfile(profiles,event?.awayTeam);
@@ -189,7 +219,7 @@ function buildLiveCanonicalPick({event,scan,profiles,consensus}={}){
     market:{name:market,selection,line:selected.line??null},
     odds:{price:Number(bet365.decimalOdd),referenceBookmaker:'Bet365',referenceBookmakerOdd:Number(bet365.decimalOdd),referenceBookmakerOddTimestamp:observedAt,referenceBookmakerVerified:true,bestAvailableOdd:best?.decimalOdd??null,bestAvailableBookmaker:best?.bookmaker??null},
     intelligence:{modelProbability:selected.modelProbability,probability:selected.modelProbability,edge:selected.edge,expectedValue:selected.expectedValue,fairOdds:selected.modelProbability>0?1/selected.modelProbability:null,confidencePct:selected.confidence??event.radar.momentumScore,riskPct:Math.max(0,100-Number(selected.opportunityScore||0)),dataQualityPct:Math.min(100,60+consensus.bookmakerCount*8+Math.min(16,signalCount*2))},
-    availableOdds:quotes,consensusTrace:marketEvidence.consensusTrace,marketSelectionReason:'Mayor valor esperado entre las líneas live exactas verificadas por Bet365 y respaldadas por profundidad de mercado.',
+    availableOdds:quotes,consensusTrace:marketEvidence.consensusTrace,marketSelectionReason:`Primera línea del ranking de valor que conserva Bet365 y consenso fresco de tres casas tras examinar ${Number(consensus.candidatesExamined||1)} alternativa(s) exacta(s).`,
     explanation:{grounded:{summary:sportsThesis,risks:liveRiskList(),strengths:[`Señal live respaldada por ${signalCount} indicadores estadísticos.`,`Consenso fresco de ${consensus.bookmakerCount} operadores con Bet365 obligatoria.`]}},
     committee:dossier.committee,dossier,source:{opportunity:sourceEvent,matchDossier:dossier},generatedAt:observedAt
   };
@@ -203,12 +233,14 @@ async function liveLane({env,runLiveScan=runVerifiedLiveRadarScan,fetchConsensus
   try{scan=await runLiveScan(env,{limit,fetchImpl});}catch(error){return{enabled:true,attempted:true,scan:null,results:[],blocked:[{blockers:['LIVE_SCAN_FAILED'],error:text(error?.message||error)}]};}
   if(!scan?.ok)return{enabled:true,attempted:true,scan,results:[],blocked:[{blockers:[scan?.error||'LIVE_SCAN_FAILED']}]};
   const profiles=await loadTeamProfiles(env),results=[],blocked=[];
+  const marketLimit=liveConsensusMarketLimit(env);
   for(const event of list(scan.verifiedCandidates).slice(0,limit)){
     const oddsEventId=liveEventId(scan,event);
-    const consensus=await fetchConsensus({env,eventId:oddsEventId,selected:event?.radar?.bestVerifiedMarket,fetchImpl});
+    const selectedCandidates=rankedLiveConsensusCandidates(event,marketLimit);
+    const consensus=await fetchConsensus({env,eventId:oddsEventId,selected:selectedCandidates[0]||event?.radar?.bestVerifiedMarket,selectedCandidates,fetchImpl});
     const eventProfiles=await profilesForLiveEvent(env,event,profiles);
     const built=buildLiveCanonicalPick({event,scan,profiles:eventProfiles,consensus});
-    if(!built.ok){blocked.push({fixtureId:event?.fixtureId||null,blockers:built.blockers,error:consensus?.error||null});continue;}
+    if(!built.ok){blocked.push({fixtureId:event?.fixtureId||null,blockers:built.blockers,error:consensus?.error||null,candidatesExamined:Number(consensus?.candidatesExamined||0)});continue;}
     const [entry]=await handoffLane({env,picks:[built.pick],lane:'LIVE',handoff,limit:1});results.push(entry);
   }
   return{enabled:true,attempted:true,scan:{ok:scan.ok,liveFixturesReceived:scan.liveFixturesReceived,eventsAnalyzed:scan.eventsAnalyzed,verifiedCandidates:list(scan.verifiedCandidates).length,picksReady:scan.picksReady,providerErrors:scan.providerErrors},results,blocked};
@@ -263,5 +295,5 @@ export async function runGovernedPickReviewCycle({env={},schedulerResult={},depe
   return{ok:failures===0,skipped:false,prematch,live,combination,primaryReview:primary,metrics:{prematchCandidates:prematch.length,prematchReviewsRequested:prematch.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:live.results.filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:list(live.blocked).length,combinationReviewRequested:combination?.review?.body?.ok===true,failures}};
 }
 
-export {FEED_CACHE_KEY,uniquePicks,pipelinePicks,handoffLane,profileRows,profileMatches,findProfile,fixtureSeasons,profilesForLiveEvent,liveBookmakers,exactLiveQuotes,fetchLiveConsensus,buildLiveCanonicalPick,liveLane,combinationCandidates,combinationLane,primaryReview};
+export {FEED_CACHE_KEY,uniquePicks,pipelinePicks,handoffLane,profileRows,profileMatches,findProfile,fixtureSeasons,profilesForLiveEvent,liveBookmakers,liveConsensusMarketLimit,rankedLiveConsensusCandidates,exactLiveQuotes,evaluateLiveConsensusCandidate,fetchLiveConsensus,buildLiveCanonicalPick,liveLane,combinationCandidates,combinationLane,primaryReview};
 export default {runGovernedPickReviewCycle};
