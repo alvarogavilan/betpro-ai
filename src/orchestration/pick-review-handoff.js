@@ -86,7 +86,7 @@ function proposalFromCanonicalPick(pick={},options={}){
 async function defaultDependencies(){
   const [{persistShadowPickRecord},{sendPendingReviewTelegram}]=await Promise.all([
     import('../operations/shadow-pick-ledger.js'),
-    import('../operations/private-telegram-pick-admin.js')
+    import('../operations/private-review-telegram-sender.js')
   ]);
   return{persistShadowPickRecord,sendPendingReviewTelegram};
 }
