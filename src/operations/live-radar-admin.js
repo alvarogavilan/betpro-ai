@@ -176,11 +176,15 @@ async function cachedApiGet(env,fetchImpl,key,base,path,diagnostics,scope=creden
 function fixtureSummary(fixture={}){
   return {
     fixtureId:fixture?.fixture?.id ?? null,
+    kickoff:fixture?.fixture?.date ?? null,
     status:fixture?.fixture?.status?.short ?? null,
     minute:fixture?.fixture?.status?.elapsed ?? null,
     competition:fixture?.league?.name ?? null,
+    competitionId:fixture?.league?.id ?? null,
     homeTeam:fixture?.teams?.home?.name ?? null,
     awayTeam:fixture?.teams?.away?.name ?? null,
+    homeTeamId:fixture?.teams?.home?.id ?? null,
+    awayTeamId:fixture?.teams?.away?.id ?? null,
     scoreline:`${fixture?.goals?.home ?? 0}-${fixture?.goals?.away ?? 0}`
   };
 }
@@ -294,3 +298,6 @@ export async function handleLiveRadarAdmin(request,env={}){
     return json({ ok:false,error:auth?'API_FOOTBALL_AUTH_DENIED':'LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },auth?403:424);
   }
 }
+
+export { fixtureSummary, safeLimit, scanScope, readScanSnapshot, writeScanSnapshot };
+export default { runLiveRadarScan,handleLiveRadarAdmin };
