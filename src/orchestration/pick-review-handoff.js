@@ -48,10 +48,11 @@ function proposalFromCanonicalPick(pick={},options={}){
   const discardedMarkets=array(pick.discardedMarkets,pick?.marketIntelligence?.discardedMarkets,source.discardedMarkets,marketEvidence.discardedMarkets);
   const entryCondition=text(pick.entryCondition||source.entryCondition||dossier.entryCondition);
   const invalidationCondition=text(pick.invalidationCondition||source.invalidationCondition||dossier.invalidationCondition);
+  const live=fixture.live===true||text(fixture.status).toLowerCase().includes('live');
   const blockers=[];
   if(!fixtureId)blockers.push('FIXTURE_ID_REQUIRED');
   if(!text(fixture.home)||!text(fixture.away))blockers.push('TEAMS_REQUIRED');
-  if(!text(fixture.kickoff)||Number.isNaN(Date.parse(fixture.kickoff)))blockers.push('KICKOFF_REQUIRED');
+  if(!live&&(!text(fixture.kickoff)||Number.isNaN(Date.parse(fixture.kickoff))))blockers.push('KICKOFF_REQUIRED');
   if(!market||!selection)blockers.push('MARKET_SELECTION_REQUIRED');
   if(referenceOdd===null||referenceOdd<=1)blockers.push('VALID_BET365_ODD_REQUIRED');
   if(text(odds.referenceBookmaker).toLowerCase()!=='bet365'||odds.referenceBookmakerVerified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
@@ -70,7 +71,7 @@ function proposalFromCanonicalPick(pick={},options={}){
     bestAvailableOdds:finite(odds.bestAvailableOdd),bestAvailableBookmaker:text(odds.bestAvailableBookmaker),availableOdds,consensusTrace,
     ...quantitative,sportsThesis,strengths,risks,marketComparison,marketSelectionReason,discardedMarkets,entryCondition,invalidationCondition,
     historicalEvidence:historical,sportingEvidence:sporting,marketEvidence,currentTeamNewsEvidence:currentTeamNews,
-    live:fixture.live===true||text(fixture.status).toLowerCase().includes('live'),status:text(fixture.status||'PRE_MATCH'),minute:finite(fixture.minute),score:text(fixture.scoreline||fixture.score)
+    live,status:text(fixture.status||'PRE_MATCH'),minute:finite(fixture.minute),score:text(fixture.scoreline||fixture.score)
   };
   const proposal={
     status:'PENDING_HUMAN_REVIEW',candidate,sportsThesis,strengths,risks,committee,
