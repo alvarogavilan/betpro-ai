@@ -36,6 +36,7 @@ function uniquePicks(values=[]){
 }
 
 async function pipelinePicks(env,schedulerResult={}){
+  if(schedulerResult?.skipped===true)return[];
   const direct=uniquePicks(schedulerResult?.picks);
   if(direct.length)return direct;
   const cached=await readJsonKey(env,FEED_CACHE_KEY);
@@ -223,7 +224,6 @@ function primaryReview(entries=[]){
 }
 
 export async function runGovernedPickReviewCycle({env={},schedulerResult={},dependencies={}}={}){
-  if(schedulerResult?.skipped===true)return{ok:true,skipped:true,reason:schedulerResult.reason,prematch:[],live:{attempted:false,results:[]},combination:{attempted:false},primaryReview:{ok:true,attempted:false,skipped:schedulerResult.reason,reviewRequested:false}};
   const handoff=dependencies.handoff||pickReviewHandoff.handoffBestPickToPrivateReview;
   const prematchLimit=bounded(env.BETPRO_PREMATCH_PRIVATE_REVIEW_LIMIT,DEFAULT_PREMATCH_LIMIT);
   const prematch=await handoffLane({env,picks:await pipelinePicks(env,schedulerResult),lane:'PREMATCH',handoff,limit:prematchLimit});
@@ -232,7 +232,7 @@ export async function runGovernedPickReviewCycle({env={},schedulerResult={},depe
   const combination=await combinationLane({env,entries:allEntries,createCombination:dependencies.createCombination||createCombinationDefault,requestCombination:dependencies.requestCombination||requestCombinationDefault});
   const primary=primaryReview(allEntries);
   const failures=allEntries.filter(entry=>entry?.result?.ok===false).length+list(live.blocked).length+(combination?.blockers?.length||0);
-  return{ok:failures===0,skipped:false,prematch,live,combination,primaryReview:primary,metrics:{prematchCandidates:prematch.length,prematchReviewsRequested:prematch.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:live.results.filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:list(live.blocked).length,combinationReviewRequested:combination?.review?.body?.ok===true,failures}};
+  return{ok:failures===0,skipped:false,prematchSkipped:schedulerResult?.skipped===true,prematchSkipReason:schedulerResult?.skipped===true?schedulerResult.reason:null,prematch,live,combination,primaryReview:primary,metrics:{prematchCandidates:prematch.length,prematchReviewsRequested:prematch.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:live.results.filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:list(live.blocked).length,combinationReviewRequested:combination?.review?.body?.ok===true,failures}};
 }
 
 export {FEED_CACHE_KEY,uniquePicks,pipelinePicks,handoffLane,profileRows,profileMatches,findProfile,liveBookmakers,exactLiveQuotes,fetchLiveConsensus,buildLiveCanonicalPick,liveLane,combinationCandidates,combinationLane,primaryReview};
