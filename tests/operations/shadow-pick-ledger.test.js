@@ -21,9 +21,40 @@ class MemoryKV{
 test('builds an immutable shadow record only from a pending human-review proposal',()=>{
   const result=buildShadowPickRecord({proposal:proposal(),now:'2026-07-16T12:01:00Z',evidenceHash:'sha256:test'});
   assert.equal(result.ok,true);
+  assert.equal(result.record.schemaVersion,5);
   assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
   assert.equal(result.record.externalEffectsExecuted,false);
   assert.equal(result.record.humanReviewRequired,true);
+});
+
+test('preserves quantitative pricing, confidence and market comparison without recalculation',()=>{
+  const quantitative=proposal({
+    modelProbability:0.58,impliedProbability:0.5,edge:0.08,expectedValue:0.16,fairOdds:1.724137931,minimumAcceptableOdd:1.9,
+    confidence:72,risk:31,riskLevel:'MEDIUM',dataQuality:91,
+    availableOdds:[{bookmaker:'Bet365',odd:2},{bookmaker:'Pinnacle',odd:2.06},{bookmaker:'10Bet',odd:1.98}],
+    consensusTrace:{dispersionPct:0.03,rangePct:0.05},
+    marketComparison:{requiredFamilies:3,actualFamilies:3,ranked:[{market:'total_goals'}],discarded:[{market:'btts'},{market:'asian_handicap'}]},
+    marketSelectionReason:'La alternativa seleccionada conserva el mejor equilibrio entre probabilidad, precio y riesgo documentado.',
+    discardedMarkets:[{market:'btts',reason:'edge_inferior'}],
+    candidate:{fixtureId:'fx-q',homeTeam:'Local',awayTeam:'Visitante',market:'total_goals',selection:'over_2_5',odds:2,observedAt:'2026-07-16T12:00:00Z',modelProbability:0.58,impliedProbability:0.5,edge:0.08,expectedValue:0.16,fairOdds:1.724137931,minimumAcceptableOdd:1.9,confidence:72,risk:31,riskLevel:'MEDIUM',dataQuality:91,bestAvailableOdds:2.06,bestAvailableBookmaker:'Pinnacle'}
+  });
+  const result=buildShadowPickRecord({proposal:quantitative,now:'2026-07-16T12:01:00Z',evidenceHash:'quant-hash'});
+  const pub=result.record.publication;
+  assert.equal(pub.modelProbability,0.58);
+  assert.equal(pub.impliedProbability,0.5);
+  assert.equal(pub.edge,0.08);
+  assert.equal(pub.expectedValue,0.16);
+  assert.equal(pub.fairOdds,1.724137931);
+  assert.equal(pub.minimumAcceptableOdd,1.9);
+  assert.equal(pub.confidence,72);
+  assert.equal(pub.risk,31);
+  assert.equal(pub.riskLevel,'MEDIUM');
+  assert.equal(pub.dataQuality,91);
+  assert.equal(pub.availableOdds.length,3);
+  assert.equal(pub.consensusTrace.dispersionPct,0.03);
+  assert.equal(pub.marketComparison.actualFamilies,3);
+  assert.match(pub.marketSelectionReason,/mejor equilibrio/);
+  assert.equal(pub.discardedMarkets.length,1);
 });
 
 test('preserves the live status and entry conditions for post-approval delivery',()=>{
