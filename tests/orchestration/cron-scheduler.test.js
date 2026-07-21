@@ -11,6 +11,7 @@ class MemoryKV {
 }
 
 function env(extra = {}) { return { LIVE_KV: new MemoryKV(), BETPRO_CRON_ENABLED: 'true', ...extra }; }
+function emptyPipeline(options={}) { return { ok:true, source:options.source, eventsReceived:0, opportunitiesAccepted:0, opportunitiesRejected:0, picks:[], bestPick:null, metrics:{providerError:null} }; }
 
 test('cron scheduler is disabled unless explicitly enabled or forced', async () => {
   const result = await scheduler.runCronScheduler({ env: { LIVE_KV: new MemoryKV() }, controller: { cron: '*/15 * * * *' } });
@@ -32,6 +33,34 @@ test('cron source selection fails closed when the feed is disabled or unconfigur
   assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football'}), 'fixture');
   assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'generic'}), 'fixture');
   assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true'}, {source:'fixture'}), 'fixture');
+});
+
+test('configured internal cron authorizes exactly the selected remote provider execution', async () => {
+  const calls=[];
+  const e=env({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'});
+  const result=await scheduler.runCronScheduler({
+    env:e,
+    nowMs:Date.parse('2026-07-21T18:00:00.000Z'),
+    pipelineRunner:async options=>{calls.push(options);return emptyPipeline(options);}
+  });
+  assert.equal(result.skipped,false);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].source,'remote');
+  assert.equal(calls[0].allowRemote,true);
+  assert.equal(scheduler.remoteExecutionAuthorized(e,'remote'),true);
+});
+
+test('fixture and unconfigured remote execution remain fail closed', async () => {
+  const calls=[];
+  await scheduler.runCronScheduler({
+    env:env(),
+    nowMs:Date.parse('2026-07-21T18:00:00.000Z'),
+    pipelineRunner:async options=>{calls.push(options);return emptyPipeline(options);}
+  });
+  assert.equal(calls[0].source,'fixture');
+  assert.equal(calls[0].allowRemote,false);
+  assert.equal(scheduler.remoteExecutionAuthorized({BETPRO_FEED_PROVIDER_ENABLED:'true'},'remote'),false);
+  assert.equal(scheduler.remoteExecutionAuthorized({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'},'fixture'),false);
 });
 
 test('adaptive cadence reserves provider capacity for Madrid football hours', () => {
