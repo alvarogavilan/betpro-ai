@@ -3,6 +3,7 @@ import { handleCombinationPickAdmin } from '../operations/combination-pick-admin
 import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
 import liveQuoteNormalizer from '../intelligence/bet365-live-quote-normalizer.js';
 import matchDossier from '../intelligence/match-dossier.js';
+import { getMatchHistoricalProfile } from '../intelligence/football-library.js';
 import pickReviewHandoff from './pick-review-handoff.js';
 
 const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
@@ -75,6 +76,30 @@ async function loadTeamProfiles(env){
   const raw=await readJsonKey(env,'teamProfiles');
   return profileRows(raw);
 }
+function fixtureSeasons(fixtures=[]){return[...new Set(list(fixtures).map(item=>text(item?.season||item?.data?.season)).filter(Boolean))].sort();}
+function replaceMissingProfile(rows,name,profile){
+  const target=normalize(name),index=rows.findIndex(row=>normalize(profileName(row))===target);
+  if(index<0){rows.push(profile);return;}
+  if(profileMatches(rows[index])<=0)rows[index]={...rows[index],...profile};
+}
+async function profilesForLiveEvent(env,event={},baseProfiles=[],historicalLoader=getMatchHistoricalProfile){
+  const merged=profileRows(baseProfiles).map(profile=>({...profile}));
+  const currentHome=findProfile(merged,event?.homeTeam),currentAway=findProfile(merged,event?.awayTeam);
+  if(profileMatches(currentHome)>0&&profileMatches(currentAway)>0)return merged;
+  const homeTeamId=text(event?.homeTeamId),awayTeamId=text(event?.awayTeamId);
+  if(!homeTeamId||!awayTeamId)return merged;
+  let historical;
+  try{historical=await historicalLoader(env,{homeTeamId,awayTeamId,limit:100});}catch{return merged;}
+  const minimumSeasons=Math.max(2,Number(historical?.coverage?.baseline?.minimumSeasons||2));
+  const homeFixtures=list(historical?.homeFixtures),awayFixtures=list(historical?.awayFixtures);
+  const homeSeasons=fixtureSeasons(homeFixtures),awaySeasons=fixtureSeasons(awayFixtures);
+  const ready=historical?.available===true&&historical?.coverage?.baseline?.ready===true&&list(historical?.blockers).length===0&&homeFixtures.length>0&&awayFixtures.length>0&&homeSeasons.length>=minimumSeasons&&awaySeasons.length>=minimumSeasons;
+  if(!ready)return merged;
+  const shared={source:'football-library-v1',minimumSeasons,baselineReady:true,coverage:historical.coverage,headToHeadMatches:list(historical?.headToHead).length};
+  replaceMissingProfile(merged,event?.homeTeam,{...shared,name:event?.homeTeam,teamId:homeTeamId,matches:homeFixtures.length,sampleSize:homeFixtures.length,seasons:homeSeasons});
+  replaceMissingProfile(merged,event?.awayTeam,{...shared,name:event?.awayTeam,teamId:awayTeamId,matches:awayFixtures.length,sampleSize:awayFixtures.length,seasons:awaySeasons});
+  return merged;
+}
 
 function liveBookmakers(env={}){
   const configured=text(env.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS);
@@ -146,7 +171,9 @@ function buildLiveCanonicalPick({event,scan,profiles,consensus}={}){
   if(blockers.length)return{ok:false,blockers,pick:null};
 
   const selection=text(selected.selection),market=text(selected.market),bet365=consensus.bet365;
-  const historical={sampleSize:Math.min(homeMatches,awayMatches),homeMatches,awayMatches,source:'teamProfiles',profiles:{home:homeProfile,away:awayProfile}};
+  const profileSources=[homeProfile?.source||'teamProfiles',awayProfile?.source||'teamProfiles'];
+  const historicalSource=[...new Set(profileSources)].sort().join('+');
+  const historical={sampleSize:Math.min(homeMatches,awayMatches),homeMatches,awayMatches,source:historicalSource,profiles:{home:homeProfile,away:awayProfile}};
   const sporting={homeForm:{matches:homeMatches,profile:homeProfile},awayForm:{matches:awayMatches,profile:awayProfile},liveMomentum:{dominantSide:event.radar.dominantSide,momentumScore:event.radar.momentumScore,signalCount,signals:event.radar.signals}};
   const marketEvidence={market,selection,bookmakers:consensus.bookmakerCount,availableOdds:availableOdds(consensus.quotes),bet365Reference:{bookmaker:'Bet365',decimalOdd:Number(bet365.decimalOdd),quoteTimestamp:bet365.timestamp},consensusTrace:quoteConsensusTrace(consensus.quotes)};
   const liveStats={minute,sampleSize:signalCount,statistics:[event.radar.values],values:event.radar.values,score:event.scoreline};
@@ -179,7 +206,8 @@ async function liveLane({env,runLiveScan=runVerifiedLiveRadarScan,fetchConsensus
   for(const event of list(scan.verifiedCandidates).slice(0,limit)){
     const oddsEventId=liveEventId(scan,event);
     const consensus=await fetchConsensus({env,eventId:oddsEventId,selected:event?.radar?.bestVerifiedMarket,fetchImpl});
-    const built=buildLiveCanonicalPick({event,scan,profiles,consensus});
+    const eventProfiles=await profilesForLiveEvent(env,event,profiles);
+    const built=buildLiveCanonicalPick({event,scan,profiles:eventProfiles,consensus});
     if(!built.ok){blocked.push({fixtureId:event?.fixtureId||null,blockers:built.blockers,error:consensus?.error||null});continue;}
     const [entry]=await handoffLane({env,picks:[built.pick],lane:'LIVE',handoff,limit:1});results.push(entry);
   }
@@ -235,5 +263,5 @@ export async function runGovernedPickReviewCycle({env={},schedulerResult={},depe
   return{ok:failures===0,skipped:false,prematch,live,combination,primaryReview:primary,metrics:{prematchCandidates:prematch.length,prematchReviewsRequested:prematch.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:live.results.filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:list(live.blocked).length,combinationReviewRequested:combination?.review?.body?.ok===true,failures}};
 }
 
-export {FEED_CACHE_KEY,uniquePicks,pipelinePicks,handoffLane,profileRows,profileMatches,findProfile,liveBookmakers,exactLiveQuotes,fetchLiveConsensus,buildLiveCanonicalPick,liveLane,combinationCandidates,combinationLane,primaryReview};
+export {FEED_CACHE_KEY,uniquePicks,pipelinePicks,handoffLane,profileRows,profileMatches,findProfile,fixtureSeasons,profilesForLiveEvent,liveBookmakers,exactLiveQuotes,fetchLiveConsensus,buildLiveCanonicalPick,liveLane,combinationCandidates,combinationLane,primaryReview};
 export default {runGovernedPickReviewCycle};
