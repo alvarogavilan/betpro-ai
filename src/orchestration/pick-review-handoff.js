@@ -1,6 +1,8 @@
 function text(value){ return String(value ?? '').trim(); }
 function finite(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
+function probability(value){ const parsed=finite(value); return parsed===null?null:Math.abs(parsed)>1?parsed/100:parsed; }
 function object(value){ return value&&typeof value==='object'&&!Array.isArray(value)?value:null; }
+function array(...values){ for(const value of values)if(Array.isArray(value))return value; return []; }
 function hasEvidence(value){ return Boolean(object(value)&&Object.keys(value).length); }
 function enabled(value){ return value===true||text(value).toLowerCase()==='true'; }
 function nowIso(options={}){ return text(options.now)||new Date().toISOString(); }
@@ -13,6 +15,7 @@ function proposalFromCanonicalPick(pick={},options={}){
   const evidence=object(dossier.evidence)||{};
   const fixture=object(pick.fixture)||{};
   const odds=object(pick.odds)||{};
+  const intelligence=object(pick.intelligence)||{};
   const grounded=object(pick?.explanation?.grounded)||{};
   const fixtureId=text(pick.eventId||dossier.eventId||source.eventId);
   const market=text(pick?.market?.name||source.market||dossier.market);
@@ -22,9 +25,29 @@ function proposalFromCanonicalPick(pick={},options={}){
   const sportsThesis=text(committee.thesis||source.sportingThesis||grounded.summary||grounded.thesis);
   const historical=object(evidence.historical)||object(source.historicalContext)||object(source.history);
   const sporting=object(evidence.sporting)||object(source.sportingAnalysis)||object(source.sportingContext);
-  const marketEvidence=object(evidence.market)||object(source.marketAnalysis)||object(source.marketContext);
+  const marketEvidence=object(evidence.market)||object(source.marketAnalysis)||object(source.marketContext)||{};
   const currentTeamNews=object(evidence.news)||object(source.newsIntelligence)||object(source.newsContext)||{};
-  const risks=Array.isArray(committee.risks)?committee.risks:Array.isArray(grounded.risks)?grounded.risks:Array.isArray(source.risks)?source.risks:[];
+  const risks=array(committee.risks,grounded.risks,source.risks);
+  const strengths=array(committee.strengths,grounded.strengths,source.strengths,pick.strengths);
+  const modelProbability=probability(intelligence.modelProbability??intelligence.probability??pick.modelProbability??pick.probability??source.modelProbability??marketEvidence.modelProbability);
+  const impliedProbability=referenceOdd!==null&&referenceOdd>1?1/referenceOdd:null;
+  const suppliedEdge=probability(intelligence.edge??pick.edge??source.edge??marketEvidence.edge);
+  const edge=modelProbability!==null&&impliedProbability!==null?modelProbability-impliedProbability:suppliedEdge;
+  const suppliedExpectedValue=probability(intelligence.expectedValue??pick.expectedValue??source.expectedValue??marketEvidence.expectedValue);
+  const expectedValue=modelProbability!==null&&referenceOdd!==null?modelProbability*referenceOdd-1:suppliedExpectedValue;
+  const fairOdds=finite(intelligence.fairOdds??intelligence.fairOdd??pick.fairOdds??pick.fairOdd??source.fairOdds??marketEvidence.fairOdds)??(modelProbability!==null&&modelProbability>0?1/modelProbability:null);
+  const minimumAcceptableOdd=finite(intelligence.minimumAcceptableOdd??intelligence.entryOddFloor??pick.minimumAcceptableOdd??pick.entryOddFloor??source.minimumAcceptableOdd??marketEvidence.minimumAcceptableOdd);
+  const confidence=finite(intelligence.confidencePct??intelligence.confidence??pick.confidence??source.confidence);
+  const risk=finite(intelligence.riskPct??intelligence.risk??pick.risk??source.risk);
+  const riskLevel=text(intelligence.riskLevel||pick.riskLevel||source.riskLevel);
+  const dataQuality=finite(intelligence.dataQualityPct??intelligence.dataQuality??pick.dataQuality??dossier.dataQuality??marketEvidence.dataQuality);
+  const availableOdds=array(pick.availableOdds,source.availableOdds,marketEvidence.availableOdds);
+  const consensusTrace=object(pick.consensusTrace)||object(source.consensusTrace)||object(marketEvidence.consensusTrace)||{};
+  const marketComparison=object(pick.marketComparison)||object(source.marketComparison)||object(marketEvidence.marketComparison)||{};
+  const marketSelectionReason=text(pick.marketSelectionReason||source.marketSelectionReason||marketEvidence.marketSelectionReason);
+  const discardedMarkets=array(pick.discardedMarkets,pick?.marketIntelligence?.discardedMarkets,source.discardedMarkets,marketEvidence.discardedMarkets);
+  const entryCondition=text(pick.entryCondition||source.entryCondition||dossier.entryCondition);
+  const invalidationCondition=text(pick.invalidationCondition||source.invalidationCondition||dossier.invalidationCondition);
   const blockers=[];
   if(!fixtureId)blockers.push('FIXTURE_ID_REQUIRED');
   if(!text(fixture.home)||!text(fixture.away))blockers.push('TEAMS_REQUIRED');
@@ -40,23 +63,23 @@ function proposalFromCanonicalPick(pick={},options={}){
   if(!risks.length)blockers.push('MATERIAL_RISKS_REQUIRED');
   if(!observedAt||Number.isNaN(Date.parse(observedAt)))blockers.push('OBSERVED_AT_REQUIRED');
   if(blockers.length)return{ok:false,blockers,proposal:null,evidenceHash:null};
-  const proposal={
-    status:'PENDING_HUMAN_REVIEW',
-    candidate:{
-      fixtureId,homeTeam:text(fixture.home),awayTeam:text(fixture.away),competition:text(pick.competition||dossier.competition),kickoff:text(fixture.kickoff),
-      market,selection,odds:referenceOdd,bookmaker:'Bet365',observedAt:new Date(observedAt).toISOString(),bet365Verified:true,
-      bestAvailableOdds:finite(odds.bestAvailableOdd),bestAvailableBookmaker:text(odds.bestAvailableBookmaker),
-      confidence:finite(pick?.intelligence?.confidencePct),riskLevel:finite(pick?.intelligence?.riskPct),sportsThesis,risks,
-      historicalEvidence:historical,sportingEvidence:sporting,marketEvidence,currentTeamNewsEvidence:currentTeamNews,
-      status:text(fixture.status||'PRE_MATCH'),minute:finite(fixture.minute),score:text(fixture.scoreline)
-    },
-    sportsThesis,risks,committee,evidence:{historical,sporting,market:marketEvidence,currentTeamNews},
+  const quantitative={modelProbability,impliedProbability,edge,expectedValue,fairOdds,minimumAcceptableOdd,confidence,risk,riskLevel,dataQuality};
+  const candidate={
+    fixtureId,homeTeam:text(fixture.home),awayTeam:text(fixture.away),competition:text(pick.competition||dossier.competition),division:text(pick.division||dossier.division),kickoff:text(fixture.kickoff),
+    market,selection,line:pick?.market?.line??source.line??dossier.line??'',odds:referenceOdd,bookmaker:'Bet365',observedAt:new Date(observedAt).toISOString(),bet365Verified:true,
+    bestAvailableOdds:finite(odds.bestAvailableOdd),bestAvailableBookmaker:text(odds.bestAvailableBookmaker),availableOdds,consensusTrace,
+    ...quantitative,sportsThesis,strengths,risks,marketComparison,marketSelectionReason,discardedMarkets,entryCondition,invalidationCondition,
     historicalEvidence:historical,sportingEvidence:sporting,marketEvidence,currentTeamNewsEvidence:currentTeamNews,
-    confidence:finite(pick?.intelligence?.confidencePct),riskLevel:finite(pick?.intelligence?.riskPct),
+    live:fixture.live===true||text(fixture.status).toLowerCase().includes('live'),status:text(fixture.status||'PRE_MATCH'),minute:finite(fixture.minute),score:text(fixture.scoreline||fixture.score)
+  };
+  const proposal={
+    status:'PENDING_HUMAN_REVIEW',candidate,sportsThesis,strengths,risks,committee,
+    evidence:{historical,sporting,market:marketEvidence,currentTeamNews},historicalEvidence:historical,sportingEvidence:sporting,marketEvidence,currentTeamNewsEvidence:currentTeamNews,
+    ...quantitative,availableOdds,consensusTrace,marketComparison,marketSelectionReason,discardedMarkets,entryCondition,invalidationCondition,
     evidenceReference:text(source.intelligenceEvidence?.evidenceReference||source.evidenceReference||pick.id),
     safety:{humanReviewRequired:true,automaticApproval:false,publish:false,x:false,betting:false,payments:false}
   };
-  return{ok:true,blockers:[],proposal,evidenceHash:stableHash({fixtureId,market,selection,observedAt,historical,sporting,marketEvidence,committee})};
+  return{ok:true,blockers:[],proposal,evidenceHash:stableHash({fixtureId,market,selection,observedAt,historical,sporting,marketEvidence,committee,quantitative,marketComparison,marketSelectionReason})};
 }
 
 async function defaultDependencies(){
@@ -93,4 +116,4 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   return{ok:true,attempted:true,persisted:!duplicate,recordId:updated.recordId,reviewRequested:true,messageId:sent.messageId??null,chatId:sent.chatId??null,safety};
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,stableHash};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,stableHash,probability};
