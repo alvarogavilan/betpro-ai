@@ -18,6 +18,21 @@ test('cron scheduler is disabled unless explicitly enabled or forced', async () 
   assert.equal(result.dryRun, true);
 });
 
+test('cron source selection recognizes key-based real providers without a legacy URL', () => {
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'}), 'remote');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'the-odds-api',BETPRO_THE_ODDS_API_KEY:'configured'}), 'remote');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_ODDS_API_IO_KEY:'configured'}), 'remote');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'generic',BETPRO_FEED_PROVIDER_URL:'https://provider.test/feed'}), 'remote');
+});
+
+test('cron source selection fails closed when the feed is disabled or unconfigured', () => {
+  assert.equal(scheduler.remoteProviderConfigured({BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'}), false);
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'false',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'}), 'fixture');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football'}), 'fixture');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'generic'}), 'fixture');
+  assert.equal(scheduler.sourceFor({BETPRO_FEED_PROVIDER_ENABLED:'true'}, {source:'fixture'}), 'fixture');
+});
+
 test('cron scheduler runs the full dry-run feed to pick pipeline and persists state metrics and audit', async () => {
   const e = env();
   const result = await scheduler.runCronScheduler({ env: e, controller: { cron: '*/15 * * * *' } });
