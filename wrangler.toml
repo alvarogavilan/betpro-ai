@@ -1,4 +1,4 @@
-# Deployment marker: reserve-api-football-for-live-picks-2026-07-21
+# Deployment marker: governed-live-peer-consensus-2026-07-21
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -22,7 +22,7 @@ BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "12"
 BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,SingBet,Unibet,William Hill,Betway"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
