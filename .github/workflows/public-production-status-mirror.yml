@@ -66,13 +66,15 @@ jobs:
         shell: bash
         run: node scripts/public-production-status-summary.mjs
 
-      - name: Upsert current mirror comments on operational issues
+      - name: Upsert current mirror on operational issues
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const summary = JSON.parse(fs.readFileSync('public-production-status-summary.json', 'utf8'));
             const marker = '<!-- betpro-public-production-status-mirror -->';
+            const bodyStart = '<!-- betpro-public-production-status-body:start -->';
+            const bodyEnd = '<!-- betpro-public-production-status-body:end -->';
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const compact = JSON.stringify(summary, null, 2).slice(0, 50000);
             const shared = [
@@ -90,6 +92,11 @@ jobs:
               249: [...shared, `Pick state: **${summary.pick.state}**`, `Nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, `Verified private receipt presence: **${summary.pick.verifiedPrivateReceiptEver ? 'yes' : 'no'}**`, '', '```json', compact, '```'].join('\n'),
               254: [...shared, `LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, '', '```json', JSON.stringify({at:summary.at,sha:summary.sha,pick:summary.pick,safety:summary.safety}, null, 2).slice(0, 50000), '```'].join('\n'),
               492: [...shared, `X state: **${summary.x.state}**`, `X nearest blocker: **${summary.x.nearestBlocker || 'NONE'}**`, `Verified provider postId present: **${summary.x.verifiedPostId ? 'yes' : 'no'}**`, '', '```json', JSON.stringify({at:summary.at,sha:summary.sha,x:summary.x,safety:summary.safety}, null, 2).slice(0, 50000), '```'].join('\n')
+            };
+            const bodySummaries = {
+              249: [`Pick state: **${summary.pick.state}**`, `Nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, `Verified private receipt presence: **${summary.pick.verifiedPrivateReceiptEver ? 'yes' : 'no'}**`],
+              254: [`LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`],
+              492: [`X state: **${summary.x.state}**`, `X nearest blocker: **${summary.x.nearestBlocker || 'NONE'}**`, `Verified provider postId present: **${summary.x.verifiedPostId ? 'yes' : 'no'}**`]
             };
             for (const issueNumber of [249, 254, 492]) {
               const comments = await github.paginate(github.rest.issues.listComments, {
@@ -112,6 +119,37 @@ jobs:
                   repo: context.repo.repo,
                   issue_number: issueNumber,
                   body: bodies[issueNumber]
+                });
+              }
+
+              const issue = await github.rest.issues.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber
+              });
+              const currentBody = typeof issue.data.body === 'string' ? issue.data.body : '';
+              const bodyBlock = [
+                bodyStart,
+                '## Current redacted production mirror',
+                '',
+                `Updated: ${summary.at}`,
+                `Run: ${runUrl}`,
+                `SHA: ${summary.sha || context.sha}`,
+                ...bodySummaries[issueNumber],
+                '',
+                'This block contains only bounded public status and is replaced on each mirror run.',
+                bodyEnd
+              ].join('\n');
+              const pattern = new RegExp(`${bodyStart}[\\s\\S]*?${bodyEnd}`, 'm');
+              const nextBody = pattern.test(currentBody)
+                ? currentBody.replace(pattern, bodyBlock)
+                : `${currentBody.trim()}\n\n${bodyBlock}`.trim();
+              if (nextBody !== currentBody) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                  body: nextBody
                 });
               }
             }
