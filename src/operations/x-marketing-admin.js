@@ -3,6 +3,7 @@ import { buildXReadinessDiagnostics } from '../marketing/x-readiness-diagnostics
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const CREDENTIAL_BLOCKERS=new Set(['X_CONSUMER_KEY_REQUIRED','X_CONSUMER_SECRET_REQUIRED','X_ACCESS_TOKEN_REQUIRED','X_ACCESS_TOKEN_SECRET_REQUIRED']);
+const X_TELEGRAM_STATUS_KEY='betpro:marketing:x:telegram-status:v1';
 function text(value){return typeof value==='string'?value.trim():'';}
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 function tokenFrom(request){const bearer=text(request.headers.get('authorization'));if(bearer.toLowerCase().startsWith('bearer '))return text(bearer.slice(7));return text(request.headers.get('x-admin-token'));}
@@ -15,6 +16,28 @@ function timestamp(value){const parsed=Date.parse(value||'');return Number.isFin
 function automaticPublications(queue=[]){return (Array.isArray(queue)?queue:[]).filter(post=>text(post?.state).toUpperCase()==='PUBLISHED'&&text(post?.approvalMode).toUpperCase()==='AUTOMATIC_POLICY').sort((a,b)=>timestamp(b?.publishedAt||b?.updatedAt||b?.createdAt)-timestamp(a?.publishedAt||a?.updatedAt||a?.createdAt));}
 function publicationId(post={}){return text(post?.result?.postId||post?.result?.rootPostId)||null;}
 function publicBlockers(readiness={}){const blockers=[...(Array.isArray(readiness?.blockers)?readiness.blockers:[]),...(Array.isArray(readiness?.automaticReadiness?.blockers)?readiness.automaticReadiness.blockers:[])].filter(blocker=>!CREDENTIAL_BLOCKERS.has(blocker));if(readiness?.credentials?.complete!==true)blockers.push('X_OAUTH_CREDENTIALS_INCOMPLETE');return[...new Set(blockers)];}
+function privateTelegramCredentials(env={}){const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID),canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID);if(alertToken&&alertChatId)return{token:alertToken,chatId:alertChatId};if(canonicalToken&&canonicalChatId)return{token:canonicalToken,chatId:canonicalChatId};return{token:alertToken||canonicalToken,chatId:alertChatId||canonicalChatId};}
+function xOperationalSignature(status={}){return JSON.stringify({ready:status?.automaticPublishing?.ready===true,oauthConfigured:status?.oauthConfigured===true,blockers:[...(status?.automaticPublishing?.blockers||[])].sort(),postId:status?.lastAutomaticPublication?.postId||null,totalPublished:Number(status?.lastAutomaticPublication?.totalPublished||0),failed:Number(status?.queue?.failed||0)});}
+function buildXOperationalTelegramMessage(status={}){
+  const publication=status?.lastAutomaticPublication||{},automatic=status?.automaticPublishing||{},queue=status?.queue||{},blockers=Array.isArray(automatic.blockers)?automatic.blockers:[];
+  if(publication.verified===true&&text(publication.postId))return ['✅ BETPRO AI — X PUBLICADO',`Post ID: ${text(publication.postId)}`,`Publicaciones automáticas verificadas: ${Number(publication.totalPublished||1)}`,'Política: contenido orgánico con evidencia y límites.','Picks automáticos: NO.'].join('\n');
+  if(status?.oauthConfigured!==true)return ['⚠️ BETPRO AI — X AUTOMÁTICO BLOQUEADO','OAuth de X: incompleto.','Acción necesaria: configurar las cuatro credenciales OAuth en Cloudflare.','No se ha publicado ningún post ni se afirma crecimiento de seguidores.'].join('\n');
+  if(blockers.length)return ['⚠️ BETPRO AI — X AUTOMÁTICO PENDIENTE',`Bloqueadores: ${blockers.slice(0,6).join(', ')}`,`Cola: ${Number(queue.depth||0)} · Fallidos: ${Number(queue.failed||0)}`,'No se ha publicado ningún post todavía.'].join('\n');
+  return ['🟢 BETPRO AI — X AUTOMÁTICO LISTO','OAuth: completo.','Política automática: activa.','Picks automáticos: NO.',`Cola: ${Number(queue.depth||0)} · Próximos: ${Number(queue.scheduledFuture||0)}`,'El sistema publicará en la siguiente ventana gobernada.'].join('\n');
+}
+async function notifyXOperationalStatus(env={},status={},options={}){
+  const store=env.MARKETING_KV||env.LIVE_KV,credentials=privateTelegramCredentials(env),fetchImpl=options.fetchImpl||globalThis.fetch;
+  if(!store?.get||!store?.put)return{ok:true,notified:false,skipped:'marketing_kv_required'};
+  if(!credentials.token||!credentials.chatId)return{ok:true,notified:false,skipped:'private_telegram_not_configured'};
+  const signature=xOperationalSignature(status),previous=await store.get(X_TELEGRAM_STATUS_KEY);
+  if(previous){try{if(JSON.parse(previous)?.signature===signature)return{ok:true,notified:false,idempotent:true};}catch{}}
+  const response=await fetchImpl(`https://api.telegram.org/bot${credentials.token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:credentials.chatId,text:buildXOperationalTelegramMessage(status),disable_web_page_preview:true})});
+  let payload=null;try{payload=await response.json();}catch{}
+  if(!response.ok||payload?.ok!==true)return{ok:false,notified:false,error:'X_TELEGRAM_OPERATIONAL_STATUS_FAILED',httpStatus:Number(response.status||0)};
+  const receipt={signature,at:new Date(readinessNow(options)).toISOString(),ready:status?.automaticPublishing?.ready===true,oauthConfigured:status?.oauthConfigured===true,postId:status?.lastAutomaticPublication?.postId||null,totalPublished:Number(status?.lastAutomaticPublication?.totalPublished||0),messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??credentials.chatId)};
+  await store.put(X_TELEGRAM_STATUS_KEY,JSON.stringify(receipt),{expirationTtl:60*60*24*90});
+  return{ok:true,notified:true,messageId:receipt.messageId,chatId:receipt.chatId,postId:receipt.postId};
+}
 
 export async function xMarketingReadiness(env={},options={}){
   const credentials=credentialState(env),queueEnabled=enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED),automaticEnabled=enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED),kv=env.MARKETING_KV||env.LIVE_KV,kvReady=Boolean(kv?.get&&kv?.put),blockers=[];
@@ -55,13 +78,18 @@ export async function handleXMarketingAdmin(request,env={}){
   const result=await processMarketingQueue(env);return json(result,result.ok?200:502);
 }
 
-export async function runScheduledXMarketing(env={}){
-  if(!enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED))return{ok:true,processed:false,skipped:'x_marketing_queue_disabled'};
-  if(enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)&&!credentialState(env).complete)return{ok:true,processed:false,skipped:'x_oauth_credentials_incomplete'};
-  const scheduled=await scheduleAutomaticGrowthPost(env);
-  if(scheduled.ok===false)return{ok:false,processed:false,scheduled};
-  const processed=await processMarketingQueue(env);
-  return{ok:processed.ok!==false,scheduled,processed};
+export async function runScheduledXMarketing(env={},options={}){
+  let result;
+  if(!enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED))result={ok:true,processed:false,skipped:'x_marketing_queue_disabled'};
+  else if(enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)&&!credentialState(env).complete)result={ok:true,processed:false,skipped:'x_oauth_credentials_incomplete'};
+  else{
+    const scheduled=await scheduleAutomaticGrowthPost(env,options);
+    if(scheduled.ok===false)result={ok:false,processed:false,scheduled};
+    else{const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,scheduled,processed};}
+  }
+  const status=await xMarketingPublicStatus(env,options),operationalNotification=await notifyXOperationalStatus(env,status,options);
+  return{...result,operationalNotification:{ok:operationalNotification.ok,notified:operationalNotification.notified===true,idempotent:operationalNotification.idempotent===true,skipped:operationalNotification.skipped||null,messageReceiptPresent:operationalNotification.messageId!==null&&operationalNotification.messageId!==undefined,chatReceiptPresent:operationalNotification.chatId!==null&&operationalNotification.chatId!==undefined,postId:operationalNotification.postId||null,error:operationalNotification.error||null}};
 }
 
+export{X_TELEGRAM_STATUS_KEY,credentialState,automaticPublications,publicationId,publicBlockers,xOperationalSignature,buildXOperationalTelegramMessage,notifyXOperationalStatus};
 export default{handleXMarketingAdmin,handleXMarketingPublicStatus,runScheduledXMarketing,xMarketingReadiness,xMarketingPublicStatus};
