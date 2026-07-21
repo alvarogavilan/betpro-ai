@@ -30,6 +30,7 @@ import { interactiveBibleConsoleResponse } from './interactive-bible-console.js'
 import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
+const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
 const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function publicJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:PUBLIC_JSON_HEADERS});}
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
@@ -65,17 +66,23 @@ function redactedPrivateReviewStatus(result={}){
   return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
 }
 function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
+async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function persistPrivateReviewStatus(env,result){
   if(!env?.LIVE_KV?.put)return;
   const next=redactedPrivateReviewStatus(result);
-  let previous=null;
-  if(env?.LIVE_KV?.get){try{const raw=await env.LIVE_KV.get(PRIVATE_REVIEW_STATUS_KEY);previous=raw?JSON.parse(raw):null;}catch{}}
-  const nonAttempt=next.attempted!==true;
-  if(hasVerifiedPrivateReceipt(previous)&&nonAttempt)return;
   await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(next),{expirationTtl:60*60*24*30});
+  if(!hasVerifiedPrivateReceipt(next))return;
+  const firstVerified=await readJsonKey(env.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);
+  if(firstVerified)return;
+  await env.LIVE_KV.put(FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,JSON.stringify({...next,firstVerifiedAt:next.at}),{expirationTtl:60*60*24*365});
 }
-async function readPrivateReviewStatus(env){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PRIVATE_REVIEW_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
-async function publicPickStatus(env){const scheduler=await cronScheduler.schedulerPublicStatus(env);return{...scheduler,privateReview:await readPrivateReviewStatus(env),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true}};}
+async function readPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,PRIVATE_REVIEW_STATUS_KEY);}
+async function readFirstVerifiedPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);}
+async function publicPickStatus(env){
+  const scheduler=await cronScheduler.schedulerPublicStatus(env);
+  const [privateReview,firstVerifiedPrivateReview]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env)]);
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true}};
+}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
   const result=await scheduledFeedOrchestrator({env,controller});
   const privateReviewHandoff=await pickReviewHandoff.handoffBestPickToPrivateReview({env,bestPick:result?.bestPick||null});
@@ -138,4 +145,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
