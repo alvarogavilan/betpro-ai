@@ -1,4 +1,4 @@
-# Deployment marker: governed-private-review-handoff-2026-07-21
+# Deployment marker: governed-all-pick-lanes-2026-07-21
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -16,6 +16,11 @@ BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
 BETPRO_X_AUTOMATIC_DAILY_LIMIT = "4"
 BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES = "90"
 BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
+BETPRO_PREMATCH_PRIVATE_REVIEW_LIMIT = "12"
+BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "true"
+BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
+BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,SingBet,Unibet,William Hill,Betway"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
