@@ -1,4 +1,4 @@
-# Deployment marker: fresh-market-primary-governed-picks-2026-07-21
+# Deployment marker: single-governed-pick-cron-2026-07-21
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -9,6 +9,7 @@ BETPRO_FEED_PROVIDER = "api-football"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
 BETPRO_CRON_DRY_RUN = "true"
+BETPRO_LEGACY_CRON_ENABLED = "false"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "86400"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
