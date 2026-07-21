@@ -21,7 +21,7 @@ function governed(){return{
     {result:{ok:false,reviewRequested:false,blockers:['MARKET_EVIDENCE_REQUIRED']}}
   ],
   live:{enabled:true,attempted:true,scan:{liveFixturesReceived:12,eventsAnalyzed:4,verifiedCandidates:1,picksReady:1,providerErrors:[]},results:[{result:{ok:true,reviewRequested:true,messageId:12,chatId:'private'}}],blocked:[{blockers:['THREE_BOOKMAKER_CONSENSUS_REQUIRED']}]},
-  combination:{enabled:true,attempted:true,recordIds:['one','two'],review:{body:{ok:false,error:'COMBINATION_REVIEW_REQUEST_FAILED'}},blockers:['COMBINATION_REVIEW_REQUEST_FAILED']},
+  combination:{enabled:true,attempted:true,recordIds:['one','two'],review:{body:{ok:true,combination:{review:{requested:true,messageId:13,chatId:'private'}}}},blockers:[]},
   metrics:{prematchCandidates:2,prematchReviewsRequested:1,liveReviewsRequested:1,liveBlocked:1}
 };}
 
@@ -32,6 +32,7 @@ test('builds redacted lane telemetry with receipts and blockers',()=>{
   assert.equal(status.live.verifiedReceipts,1);
   assert.equal(status.live.blockers[0],'THREE_BOOKMAKER_CONSENSUS_REQUIRED');
   assert.equal(status.combination.legCount,2);
+  assert.equal(status.combination.verifiedReceipt,true);
   assert.equal(status.safety.candidateDetailsExposed,false);
   const serialized=JSON.stringify(status);
   assert.doesNotMatch(serialized,/messageId|chatId|fixtureId|recordId|private-event|selection|decimalOdd/);
@@ -68,13 +69,14 @@ test('collects the last production cycle without exposing stored candidate data'
     ['scheduler:private-review:first-verified:v1',JSON.stringify({reviewRequested:true,messageReceiptPresent:true,chatReceiptPresent:true})],
     ['feed:ingestion:last-preview:v1',JSON.stringify({picks:[{id:'private-one'},{id:'private-two'}]})],
     ['betpro:shadow:combinations:latest',JSON.stringify({key:combinationKey})],
-    [combinationKey,JSON.stringify({state:'COMBINATION_PENDING_HUMAN_REVIEW',legCount:2,telegram:{reviewRequested:true}})]
+    [combinationKey,JSON.stringify({state:'COMBINATION_PENDING_HUMAN_REVIEW',legCount:2,review:{requested:true,messageId:77,chatId:'private'}})]
   ]);
   const status=await collectPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'true',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'true'},{nowMs:Date.parse('2026-07-21T12:05:00Z')});
   assert.equal(status.prematch.candidates,2);
   assert.equal(status.live.attempted,true);
   assert.deepEqual(status.live.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
   assert.equal(status.combination.reviewRequested,true);
+  assert.equal(status.combination.verifiedReceipt,true);
   assert.equal(status.proof.verifiedPrivateReceiptEver,true);
   const serialized=JSON.stringify(status);
   assert.doesNotMatch(serialized,/private-one|private-two|combo-1/);

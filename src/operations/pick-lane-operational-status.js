@@ -9,7 +9,7 @@ function receiptPresent(result={}){return result?.reviewRequested===true&&result
 function blockersFromResults(entries=[]){return unique(entries.flatMap(entry=>list(entry?.result?.blockers)));}
 function privateTelegramCredentials(env={}){const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID),canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID);if(alertToken&&alertChatId)return{token:alertToken,chatId:alertChatId};if(canonicalToken&&canonicalChatId)return{token:canonicalToken,chatId:canonicalChatId};return{token:alertToken||canonicalToken,chatId:alertChatId||canonicalChatId};}
 function providerErrors(live={}){return unique(list(live?.scan?.providerErrors).map(item=>typeof item==='string'?item:item?.error||item?.scope));}
-function combinationReceipt(combination={}){const body=combination?.review?.body||{};return body?.messageId!==null&&body?.messageId!==undefined&&body?.chatId!==null&&body?.chatId!==undefined;}
+function combinationReceipt(combination={}){const review=combination?.review?.body?.combination?.review||{};return review?.requested===true&&review?.messageId!==null&&review?.messageId!==undefined&&review?.chatId!==null&&review?.chatId!==undefined;}
 
 export function buildPickLaneOperationalStatus({schedulerResult={},governedCycle={},privateReviewSummary={},nowMs=Date.now()}={}){
   const prematch=list(governedCycle?.prematch),live=governedCycle?.live||{},liveResults=list(live.results),combination=governedCycle?.combination||{};
@@ -31,7 +31,7 @@ export function buildPickLaneOperationalStatus({schedulerResult={},governedCycle
 
 async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 function verifiedReviewStatus(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
-function combinationTelegramReceipt(combination={}){const telegram=combination?.telegram||combination?.review||{};return telegram?.reviewMessageId!==null&&telegram?.reviewMessageId!==undefined&&telegram?.reviewChatId!==null&&telegram?.reviewChatId!==undefined;}
+function combinationTelegramReceipt(combination={}){const review=combination?.review||{};return review?.requested===true&&review?.messageId!==null&&review?.messageId!==undefined&&review?.chatId!==null&&review?.chatId!==undefined;}
 
 export async function collectPickLaneOperationalStatus(env={},options={}){
   const store=env.LIVE_KV;
@@ -55,7 +55,7 @@ export async function collectPickLaneOperationalStatus(env={},options={}){
     scheduler:{skipped:Boolean(schedulerState?.deduplication?.skippedUnchanged),reason:null,source:text(schedulerState?.source)||null,status:text(schedulerState?.status)||null,providerError:text(schedulerState?.metrics?.providerError)||null},
     prematch:{candidates:Number(feedCandidates||0),reviewsRequested:!liveStage&&currentReview?.reviewRequested===true?1:0,verifiedReceipts:!liveStage&&currentReceipt?1:0,failed:!liveStage&&currentReview?.ok===false?1:0,blockers:!liveStage?unique(currentReview?.blockers):[]},
     live:{enabled:String(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED||'').toLowerCase()==='true',attempted:liveStage&&currentReview?.attempted===true,fixturesReceived:0,eventsAnalyzed:0,verifiedCandidates:0,picksReady:0,reviewsRequested:liveStage&&currentReview?.reviewRequested===true?1:0,verifiedReceipts:liveStage&&currentReceipt?1:0,blocked:liveStage&&list(currentReview?.blockers).length?1:0,blockers:liveStage?unique(currentReview?.blockers):[],providerErrors:[]},
-    combination:{enabled:String(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED||'').toLowerCase()==='true',attempted:Boolean(combination),reviewRequested:combination?.state==='COMBINATION_PENDING_HUMAN_REVIEW'||combination?.telegram?.reviewRequested===true,verifiedReceipt:combinationTelegramReceipt(combination),blockers:[],legCount:Number(combination?.legCount||0)},
+    combination:{enabled:String(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED||'').toLowerCase()==='true',attempted:Boolean(combination),reviewRequested:combination?.review?.requested===true,verifiedReceipt:combinationTelegramReceipt(combination),blockers:[],legCount:Number(combination?.legCount||0)},
     overall:{reviewRequested:currentReview?.reviewRequested===true?1:0,verifiedReceipts:currentReceipt?1:0,failed:currentReview?.ok===false?1:0},
     proof:{verifiedPrivateReceiptEver:verifiedReviewStatus(firstVerified)},
     safety:{readOnly:true,candidateDetailsExposed:false,telegramIdsExposed:false,oddsExposed:false,publishes:false,automaticBetting:false,payments:false,humanReviewRequired:true}
