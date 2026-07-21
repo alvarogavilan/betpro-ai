@@ -1,4 +1,5 @@
 import { memoryStore } from '../services/memory-service.js';
+import { loadTargetedLiveHistoricalProfiles } from './targeted-live-history.js';
 
 const MODEL = 'football-library-v1';
 const MIN_BASELINE_SEASONS = 2;
@@ -188,3 +189,5 @@ export async function getLibraryCoverage(env) {
 }
 
 export const FOOTBALL_LIBRARY = Object.freeze({ MODEL, MIN_BASELINE_SEASONS, ENTITY_TYPES: [...ENTITY_TYPES] });
+
+void loadTargetedLiveHistoricalProfiles;
