@@ -1,5 +1,6 @@
 import { enqueueMarketingPost, listMarketingErrors, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost } from '../marketing/x-marketing-os.js';
 import { buildXReadinessDiagnostics } from '../marketing/x-readiness-diagnostics.js';
+import { collectPickLaneOperationalStatus, notifyPickLaneOperationalStatus, persistPickLaneOperationalStatus } from './pick-lane-operational-status.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const CREDENTIAL_BLOCKERS=new Set(['X_CONSUMER_KEY_REQUIRED','X_CONSUMER_SECRET_REQUIRED','X_ACCESS_TOKEN_REQUIRED','X_ACCESS_TOKEN_SECRET_REQUIRED']);
@@ -88,7 +89,17 @@ export async function runScheduledXMarketing(env={},options={}){
     else{const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,scheduled,processed};}
   }
   const status=await xMarketingPublicStatus(env,options),operationalNotification=await notifyXOperationalStatus(env,status,options);
-  return{...result,operationalNotification:{ok:operationalNotification.ok,notified:operationalNotification.notified===true,idempotent:operationalNotification.idempotent===true,skipped:operationalNotification.skipped||null,messageReceiptPresent:operationalNotification.messageId!==null&&operationalNotification.messageId!==undefined,chatReceiptPresent:operationalNotification.chatId!==null&&operationalNotification.chatId!==undefined,postId:operationalNotification.postId||null,error:operationalNotification.error||null}};
+  const pickLaneStatus=await collectPickLaneOperationalStatus(env,options);
+  let pickOperationalNotification={ok:true,notified:false,skipped:'pick_lane_status_unavailable'};
+  if(pickLaneStatus){
+    await persistPickLaneOperationalStatus(env,pickLaneStatus);
+    pickOperationalNotification=await notifyPickLaneOperationalStatus(env,pickLaneStatus,options);
+  }
+  return{
+    ...result,
+    operationalNotification:{ok:operationalNotification.ok,notified:operationalNotification.notified===true,idempotent:operationalNotification.idempotent===true,skipped:operationalNotification.skipped||null,messageReceiptPresent:operationalNotification.messageId!==null&&operationalNotification.messageId!==undefined,chatReceiptPresent:operationalNotification.chatId!==null&&operationalNotification.chatId!==undefined,postId:operationalNotification.postId||null,error:operationalNotification.error||null},
+    pickOperationalNotification:{ok:pickOperationalNotification.ok,notified:pickOperationalNotification.notified===true,idempotent:pickOperationalNotification.idempotent===true,skipped:pickOperationalNotification.skipped||null,messageReceiptPresent:pickOperationalNotification.messageId!==null&&pickOperationalNotification.messageId!==undefined,chatReceiptPresent:pickOperationalNotification.chatId!==null&&pickOperationalNotification.chatId!==undefined,error:pickOperationalNotification.error||null}
+  };
 }
 
 export{X_TELEGRAM_STATUS_KEY,credentialState,automaticPublications,publicationId,publicBlockers,xOperationalSignature,buildXOperationalTelegramMessage,notifyXOperationalStatus};
