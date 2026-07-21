@@ -1,49 +1,46 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-20
-Repository: alvarogavilan/betpro-ai
-Branch: main
-Last confirmed main SHA before this documentation PR: `9084d1b4a72ddc8812afaf52d67bdef9eb7365e6`
+Updated: 2026-07-21 02:30 Europe/Madrid
+Repository: `alvarogavilan/betpro-ai`
+Branch: `main`
+Last confirmed main SHA before this documentation branch: `da9956bf84b36123d0dcbe3a69bd2b0e6c20e226`
 
 ## Working mode
 
-ChatGPT acts as CTO and continues directly on GitHub when access is available. GitHub and production artifacts are the source of truth. Do not restart the project or redesign the roadmap from zero. Routine technical steps proceed autonomously. Stop only for a real CEO decision, unavailable credentials or permissions, or a safety boundary.
+ChatGPT acts as permanent CTO and continues directly on GitHub when access is available. GitHub, Cloudflare production, current issues, workflow runs and downloaded artifacts are the only source of truth. Do not restart from chat history, redesign the roadmap from zero or request routine confirmation.
 
-BetPro AI operates in permanent parallel lanes. Picks remain P0; independent data, intelligence, library, marketing and Bible work may continue only when it does not delay or weaken the real-pick path. The permanent governance source is `docs/governance/PERMANENT_MULTILANE_CHARTER.md`.
+BetPro AI operates through seven permanent CEO lanes. Picks are P0. Other lanes may advance only when they do not consume provider capacity, weaken governance or delay the current real-pick path.
 
 ## Immutable rules
 
-- Bet365 mandatory.
-- Prematch maximum 24 hours.
-- Live statistics mandatory for LIVE candidates.
-- Historical, sporting and market evidence mandatory.
-- Sporting thesis mandatory.
-- Probability, Value and risk comparison remain governed.
-- Committee with real vetoes.
-- Human review mandatory before public publication.
-- Shadow Ledger before performance claims.
-- Payments disabled.
-- Automated betting disabled.
-- No fabricated odds, statistics, news, sources or track record.
+- Bet365 is mandatory.
+- Prematch candidates must start within 24 hours.
+- Market consensus requires Bet365 plus at least two distinct real bookmakers with complete and fresh quotes.
+- LIVE statistics are mandatory for LIVE candidates.
+- Historical, sporting and market evidence are mandatory.
+- A substantive sporting thesis is mandatory.
+- Probability, Value, risk and alternative-market comparison remain governed.
+- The committee retains real vetoes.
+- Human review is mandatory before public pick publication.
+- Shadow Ledger persistence precedes performance claims.
+- Automatic betting and payments remain disabled.
+- No fabricated odds, statistics, news, research, post IDs, followers, results or track record.
 
 ## Primary objective
 
-Generate repeatable real professional-quality football candidates, deliver every eligible candidate to Álvaro's private Telegram, record the human decision, publish only to the selected controlled destination, and measure CLV and settled outcome without altering the original observation.
+Generate repeatable professional-quality football candidates, deliver every eligible candidate to Álvaro's private Telegram, record the human decision, publish only to the controlled destination chosen by Álvaro and measure CLV and settlement without modifying the original observation.
 
-## Permanent parallel lanes
+The lifecycle is not operationally complete until production returns a real private Telegram `messageId` and `chatId` for a current eligible candidate.
 
-1. First Real Pick: providers, Bet365, evidence, probability, Value, committee, `PENDING_HUMAN_REVIEW`, Telegram review, Shadow Ledger, CLV and outcome.
-2. Football Knowledge Base: competitions, clubs, players, coaches, referees, stadiums, tactics, lineups, injuries and historical context.
-3. Knowledge Library: lawful books, papers, datasets, encyclopedias, manuals, official documentation, summaries and provenance.
-4. BetPro University: validated learning units, department curricula, assessments and evidence of usable knowledge.
-5. BetPro Intelligence Platform: specialist agents, retrieval, memory, model routing and evaluations.
-6. System Doctor: synthetic checks, failure classification, bounded retries, cache rules and provider incidents.
-7. Marketing and Growth: truthful X/Telegram content, analytics, attribution and funnel development.
-8. Product and CEO Experience: protected interfaces for picks, library, research and operational review.
-9. Infrastructure and Security: Cloudflare, GitHub Actions, KV, secrets, auditability, reliability and cost control.
-10. Bible and Memory: architecture, roadmap, decisions, risks, completed work and blockers synchronized with code.
-11. Research Watch: lawful data, research, APIs, methods and publications.
-12. Compliance and Rights: licences, copyright, privacy, provenance and responsible betting.
+## Seven CEO lanes
+
+1. **Picks and Telegram:** LIVE, prematch and combinations; Bet365; consensus; evidence; model; Value; committee; private review; controlled Gratis/Premium fanout; Shadow Ledger; CLV and settlement.
+2. **Football data:** normally three verified seasons, with two as the minimum supported evidence window; competitions, teams, players, coaches, referees, lineups, injuries, suspensions and stadiums.
+3. **Marketing and social:** truthful and attributable organic growth on X and Telegram; no invented followers, results or publication receipts.
+4. **Lawful library and employee learning:** licensed/open sources, summaries, provenance, curricula and assessments; no unlawful copying of protected works.
+5. **Last-minute intelligence:** verified news, injuries, suspensions, lineups, travel, weather and tactical context with freshness and contradiction handling.
+6. **Living Bible and memory:** architecture, decisions, rules, risks, completed work, gaps, stale sections and source-of-truth synchronization.
+7. **Permanent multitasking and operations:** provider health, GitHub, Cloudflare, KV, secrets, diagnostics, security, costs and auditable continuation.
 
 ## Telegram publication policy
 
@@ -54,112 +51,124 @@ PR #450 and PR #453 implement the governed lifecycle for LIVE, prematch and comb
 - Rejection never publishes.
 - Every approval records reviewer, source, time and destinations.
 - Publication is idempotent per candidate/combination and destination.
+- LIVE approval can reach Premium; Gratis receives at most two approved LIVE picks per natural day in `Europe/Madrid`.
+- Prematch and combination controls allow Gratis, Premium, both or reject.
+
+A historical duplicate/delivery flag without a provider `messageId` and `chatId` is not accepted as proof of receipt.
+
+## Historical real shadow candidate
+
+A real production-safe prematch candidate previously traversed Bet365, evidence and committee and was persisted in the immutable Shadow Ledger:
+
+- Londrina vs Botafogo;
+- Brazil Série B;
+- Londrina match winner;
+- Bet365 reference 3.00;
+- best observed quote 3.25 Matchbook;
+- historical, sporting and market evidence joined;
+- committee approved without veto;
+- proposal `PENDING_HUMAN_REVIEW`;
+- shadow state `SHADOW_PENDING_HUMAN_REVIEW`.
+
+This proves one historical pipeline traversal. It does not prove repeatability, current Telegram delivery, profitability or publication.
+
+## Current pick-engine architecture and recent milestones
+
+- #440: Telegram private-readiness aliases fixed.
+- #441: Odds-API.io reset metadata controls cooldown.
+- #442–#446: bounded Bet365 catalog reuse, LIVE recovery and freshness.
+- #448: LIVE and prematch provider watchers share concurrency.
+- #449: bounded consensus recovery from free event overlap.
+- #450/#453: governed private review and CEO destination controls.
+- #466: reuse Bet365 already carried by the provider event.
+- #469: API-Football can supply a named complete third bookmaker.
+- #472: inspect a second fixture when the first lacks fresh complete consensus.
+- #476/#477: remove wasteful Bet365 diagnostic calls and reserve requests for the governed pipeline.
+- #482: official bounded API-Football prematch discovery.
+- #485: reserve one quote unit for the confirmed pipeline.
+- #488: expose provider execution and quota in the production watcher.
+- #491: API-Football can supply one or two missing real bookmaker peers, never more than required, while preserving the three-book minimum.
+- #506: classify API-Football minute limits as `RATE_LIMITED`.
+- #512: Cloudflare cron recognizes key-based real providers instead of requiring the obsolete legacy URL.
+- #513: read-only redacted public cron status at `/api/operations/pick-status`.
+
+## Current X/marketing architecture and recent milestones
+
+- #474: controlled queue and attribution diagnostics.
+- #486: governed `AUTOMATIC_POLICY` publication through OAuth 1.0a and the official X post endpoint.
+- #489: queue and automatic-policy defaults enabled; maximum four authority posts per Madrid day and at least 90 minutes apart.
+- Automatic policy is limited to evidence-backed INSIGHT, MATCH, ODDS and THREAD content.
+- `PICK` is excluded from automatic policy and still requires human approval.
+- Guaranteed-profit, risk-free and similar deceptive claims are blocked.
+- #495/#500: protected production-readiness workflow and isolation tests.
+- #509/#510: fail-safe and independent redacted X reporting.
+- #511: read-only redacted public X status at `/api/marketing/x/status`.
+
+No X publication or follower growth may be claimed until production exposes a real provider `postId` or independently verified analytics. At this handoff timestamp no real X `postId` had been observed.
+
+## Current production truth
+
+### GitHub Actions incident
+
+Recent PR and watcher jobs have repeatedly been created but failed before any step started, with no logs or artifacts. This is treated as an infrastructure incident, not automatic evidence that code failed.
+
+A merge exception is permitted only when all of the following exist:
+
+- focused independent tests pass;
+- syntax/YAML validation passes where applicable;
+- Cloudflare Preview is green for Worker changes;
+- the PR is mergeable;
+- the exception and evidence are documented on the PR;
+- no immutable safety or quality rule is weakened.
+
+### Prematch
+
+Issue #249 still shows the last completed pre-reset Actions run `29785079431`. That run had exhausted the previous UTC day's internal provider budgets and encountered the real API-Football minute limit. It produced no current candidate or Telegram receipt.
+
+Internal quota keys reset by UTC date. PR #512 corrected Cloudflare cron source selection so the `*/15` production cron can use real configured providers without `BETPRO_FEED_PROVIDER_URL`. The first post-fix cycle was scheduled for 02:30 Madrid on 2026-07-21 and its result was still being observed at this handoff timestamp.
 
 ### LIVE
 
-- Private controls: Approve LIVE or Reject.
-- An approved LIVE goes to Premium.
-- Gratis receives at most two approved LIVE picks per natural day in `Europe/Madrid`.
-- When the Gratis limit is reached, Premium continues and the skip is audited as `DAILY_FREE_LIVE_LIMIT_REACHED`.
+Issue #254 still exposes an older Actions run blocked by `API_FOOTBALL_RATE_LIMITED`; Actions has not supplied a newer verified result. LIVE remains governed by mandatory current statistics and Bet365 market verification.
 
-### Prematch and combinations
+### X
 
-Private controls allow Álvaro to choose:
+Issue #492 has not yet exposed a real `postId`. Public status and independent reporting are now available, but automatic X must remain described as unverified until production shows OAuth readiness and a real provider post identifier.
 
-- Gratis;
-- Premium;
-- both;
-- reject.
+## Public read-only operational proofs
 
-Production receipt with a real Telegram `messageId` and `chatId` must still be observed before declaring the lifecycle operationally complete.
+- `/api/operations/pick-status`: cron enabled/source/freshness, aggregate event/opportunity/pick counts and normalized provider error; no candidate identity, teams, market, selection, odds, raw errors or publication controls.
+- `/api/marketing/x/status`: automatic readiness, generic blockers, queue counts and last verified automatic post ID/time; no credentials, content or publication controls.
 
-## Three-season football data programme
+These endpoints are diagnostic only and execute no external effects.
 
-PR #452 added the canonical programme for normally three competition-specific seasons, with two verified seasons as the minimum evidence window where supported.
+## Open PR policy
 
-Coverage includes competitions, teams, players, coaches, referees, matches, lineups, injuries, suspensions and stadiums. Records require provenance, licence, verification, freshness, metrics and conflict handling. Missing data remains a named blocker and is never silently fabricated or imputed.
+PR #473 remains a draft only. It reuses exact API-Football fixture identity for evidence and must not be merged unless production proves evidence resolution is the nearest blocker after real provider, Bet365 and consensus stages succeed.
 
-This milestone defines the contract and completeness gates. It does not claim that every domain and competition is already fully ingested.
-
-## First real shadow pick confirmed
-
-The first real production-safe prematch candidate was generated and persisted in the immutable Shadow Ledger.
-
-- Event: Londrina vs Botafogo.
-- Competition: Brazil Série B.
-- Selection: Londrina match winner.
-- Bet365 reference: 3.00.
-- Best observable quote at observation: 3.25 Matchbook.
-- Historical, sporting and market evidence joined.
-- Committee approved with no veto.
-- Proposal state: `PENDING_HUMAN_REVIEW`.
-- Shadow state: `SHADOW_PENDING_HUMAN_REVIEW`.
-- Immutable record ID: `83334ecd8da6252ae1df4fb1e91f09ca:match_winner:home:2026-07-17t23:44:45-272z`.
-- External effects executed: false at original observation.
-
-This proves one real prematch path through Bet365, evidence, committee and Shadow Ledger. It does not prove repeatability, delivery, profitability or publication.
-
-## Recent confirmed engineering milestones
-
-- PR #440: private Telegram readiness recognizes alert credential aliases.
-- PR #441: Odds-API rate-limit reset metadata controls cooldown.
-- PR #442: bounded shared Bet365 catalog reuse for LIVE.
-- PR #443 and #444: two-fixture bounded LIVE statistics recovery.
-- PR #445 and #448: LIVE and prematch provider watchers no longer execute simultaneously.
-- PR #446: stale shared Bet365 catalogs refresh after the normal 10-minute freshness TTL.
-- PR #447: governed DNB and double-chance comparison from exact Bet365 prices.
-- PR #449: bounded consensus recovery from free event overlap when paid odds calls fail.
-- PR #450: immutable private approval before Telegram publication for all governed pick types.
-- PR #452: canonical two-to-three-season football statistics coverage contract.
-- PR #453: CEO destination controls and two-LIVE-per-day Gratis cap.
-
-## Latest production evidence visible at documentation time
-
-### Prematch watcher
-
-Issue #249 last exposed run `29770273030` on SHA `b1a223bd7997aeb6e3f31e91aba05df3c5b03e13`.
-
-- State: `FIRST_PICK_NOT_READY`.
-- Stage: `CONTEXTUAL_PROPOSAL`.
-- Nearest blocker: `ALL_PROVIDERS_FAILED`.
-- Provider returned zero opportunities.
-- No candidate or private review delivery was produced.
-- The summary did not classify an active provider incident, so the run artifact must be inspected before changing provider logic.
-
-### LIVE watcher
-
-Issue #254 last exposed run `29766910877` on SHA `8605a8d8d816a797bd71328fadf4709439de7287`.
-
-- API-Football was healthy and returned six LIVE fixtures.
-- Odds-API.io Bet365 lookup was suppressed by the existing shared cooldown.
-- No Bet365 fixture matched in that cycle.
-- Nearest blocker: `BET365_LIVE_EVENT_NOT_FOUND`.
-- No candidate or Telegram delivery was produced.
-
-These are time-specific observations, not permanent diagnoses. Re-read both issues and their newest artifacts before every new fix.
+No quota-bypass PR is acceptable. Provider allowances and cooldowns must be respected rather than bypassed.
 
 ## Immediate next work
 
-1. Observe the newest post-PR #453 watcher runs and inspect artifacts.
-2. Fix only the nearest real pick blocker; do not speculate across later stages.
-3. Confirm private, Gratis and Premium readiness from production truth.
-4. Observe a real candidate delivered to the private Telegram with actual `messageId` and `chatId`.
-5. Verify destination buttons and the two-LIVE Gratis cap with real governed records.
-6. Continue ingestion manifests and provider/rights coverage for the three-season programme.
-7. Add verified last-minute injury, lineup, suspension, travel, weather and tactical signals with contradiction handling.
-8. Expand the lawful library and employee curricula without storing protected works unlawfully.
-9. Activate truthful marketing only when credentials, approval and attribution are ready; never promise followers or returns.
-10. Keep the living Bible synchronized with every confirmed material change.
+1. Read the first completed Cloudflare cron result after #512 through `/api/operations/pick-status` and KV-backed diagnostics.
+2. If a pick is present, continue through evidence, probability, Value, risk, committee, Shadow Ledger and private Telegram delivery.
+3. If no pick is present, correct only the normalized nearest provider/market blocker; do not relax thresholds.
+4. Read `/api/marketing/x/status`; if OAuth is incomplete, configure the missing production credentials outside GitHub. If ready, require a real `postId` before declaring X automatic.
+5. Verify private, Gratis and Premium Telegram readiness from production truth.
+6. Observe a current private Telegram receipt with actual `messageId` and `chatId`.
+7. Continue the football-data, intelligence, lawful-library, learning, Bible and security lanes without consuming pick-provider capacity.
+8. Regenerate this handoff after the post-02:30 production result; do not merge stale truth.
 
 ## GitHub rules
 
-- Inspect main, open PRs, CI, workflows, issues and production artifacts before acting.
+- Inspect main, open PRs, CI, workflows, issues, production statuses and artifacts before acting.
 - Use focused branches and PRs.
 - Serialize changes to shared provider, decision and publication files.
-- Merge only with required CI green.
+- Normal policy is merge only with required CI green.
+- During the documented pre-step Actions incident, use only the bounded evidence exception above.
 - Never claim unverified production behavior.
-- Update the Bible or this handoff after confirmed material changes.
+- Synchronize the living Bible or this handoff after confirmed material changes.
 
 ## New chat sentence
 
-Continuamos BetPro AI desde `docs/PROJECT_CONTINUATION_HANDOFF.md`, `docs/governance/PERMANENT_MULTILANE_CHARTER.md` y `docs/governance/INTERACTIVE_BIBLE_AND_AUTONOMOUS_DIRECTOR.md` en `alvarogavilan/betpro-ai`. Actúa como CTO, usa GitHub y producción como fuente de verdad, conserva todos los carriles, da prioridad absoluta a los picks y continúa directamente sin reiniciar ni pedirme confirmación entre pasos.
+Continuamos BetPro AI desde `docs/PROJECT_CONTINUATION_HANDOFF.md`, `docs/governance/PERMANENT_MULTILANE_CHARTER.md` y `docs/governance/INTERACTIVE_BIBLE_AND_AUTONOMOUS_DIRECTOR.md` en `alvarogavilan/betpro-ai`. Actúa como CTO, usa GitHub y producción como fuente de verdad, conserva los siete carriles, da prioridad absoluta a picks y continúa directamente sin reiniciar ni pedirme confirmación entre pasos.
