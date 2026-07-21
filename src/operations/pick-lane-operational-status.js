@@ -1,6 +1,6 @@
 const PICK_LANE_STATUS_KEY='scheduler:pick-lanes:last:v1';
-const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v1';
-const STATUS_VERSION='betpro-pick-lanes-status-v2';
+const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v2';
+const STATUS_VERSION='betpro-pick-lanes-status-v3';
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
@@ -150,7 +150,7 @@ export async function collectPickLaneOperationalStatus(env={},options={}){
 
 export async function persistPickLaneOperationalStatus(env={},status={}){if(!env?.LIVE_KV?.put)return{ok:false,persisted:false,skipped:'LIVE_KV_REQUIRED'};await env.LIVE_KV.put(PICK_LANE_STATUS_KEY,JSON.stringify(status),{expirationTtl:60*60*24*30});return{ok:true,persisted:true};}
 export async function readPickLaneOperationalStatus(env={}){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PICK_LANE_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
-export function pickLaneOperationalSignature(status={}){return JSON.stringify({scheduler:status.scheduler,prematch:status.prematch,live:status.live,combination:status.combination,overall:status.overall});}
+export function pickLaneOperationalSignature(status={}){return JSON.stringify({version:status.version,scheduler:status.scheduler,prematch:status.prematch,live:status.live,combination:status.combination,overall:status.overall});}
 function blockerText(value){return text(value)||'NINGUNO';}
 export function buildPickLaneOperationalTelegramMessage(status={}){
   const verified=number(status?.overall?.verifiedReceipts)>0;
