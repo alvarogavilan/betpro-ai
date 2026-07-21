@@ -19,7 +19,7 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
-import governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
+import * as governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
 import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
 import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
@@ -83,9 +83,17 @@ async function publicPickStatus(env){
   const [privateReview,firstVerifiedPrivateReview]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env)]);
   return{...scheduler,privateReview,firstVerifiedPrivateReview,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true}};
 }
+async function cadenceOnlyLiveCycle(env,result){
+  const live=await governedPickReviewCycle.liveLane({env});
+  const combination=await governedPickReviewCycle.combinationLane({env,entries:live.results||[]});
+  const primaryReview=governedPickReviewCycle.primaryReview(live.results||[]);
+  return{ok:true,skipped:false,prematchSkipped:true,prematchSkipReason:result.reason,prematch:[],live,combination,primaryReview,metrics:{prematchCandidates:0,prematchReviewsRequested:0,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
+}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller){
   const result=await scheduledFeedOrchestrator({env,controller});
-  const governedCycle=await governedPickReviewCycle.runGovernedPickReviewCycle({env,schedulerResult:result});
+  const governedCycle=result?.skipped===true&&result?.reason==='adaptive_cadence'
+    ? await cadenceOnlyLiveCycle(env,result)
+    : await governedPickReviewCycle.runGovernedPickReviewCycle({env,schedulerResult:result});
   const privateReviewHandoff=governedCycle.primaryReview;
   await persistPrivateReviewStatus(env,privateReviewHandoff);
   return{...result,privateReviewHandoff,governedCycle};
@@ -146,4 +154,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,cadenceOnlyLiveCycle,runFeedCronWithPrivateReview};
