@@ -1,7 +1,7 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
 
-const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v2';
-const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v2';
+const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v3';
+const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v3';
 const STATE_KEY = 'scheduler:state:v1';
 const METRICS_KEY = 'scheduler:metrics:last:v1';
 const AUDIT_LAST_KEY = 'scheduler:audit:last:v1';
@@ -44,6 +44,9 @@ function remoteProviderConfigured(env = {}) {
 function sourceFor(env = {}, options = {}) {
   if (options.source) return options.source;
   return remoteProviderConfigured(env) ? 'remote' : 'fixture';
+}
+function remoteExecutionAuthorized(env = {}, selectedSource = 'fixture') {
+  return selectedSource === 'remote' && remoteProviderConfigured(env);
 }
 function madridHour(nowMs = Date.now()) {
   const hour = new Intl.DateTimeFormat('en-GB', {
@@ -166,7 +169,7 @@ async function acquireLock(env, runId, nowMs = Date.now()) {
   await store.put(LOCK_KEY, JSON.stringify({ runId, acquiredAt: nowIso(nowMs), expiresAt: new Date(nowMs + DEFAULT_LOCK_TTL_SECONDS * 1000).toISOString() }), { expirationTtl: DEFAULT_LOCK_TTL_SECONDS });
   return { acquired: true, lockOwner: runId, persisted: true };
 }
-async function runCronScheduler({ env = {}, controller = {}, source, force = false, dryRun, fetchImpl, nowMs = Date.now() } = {}) {
+async function runCronScheduler({ env = {}, controller = {}, source, force = false, dryRun, fetchImpl, nowMs = Date.now(), pipelineRunner = feedPipeline.runFeedPickPipeline } = {}) {
   const startedAt = nowIso(nowMs);
   const runId = `cron-${startedAt}-${Math.random().toString(36).slice(2, 8)}`;
   const enabled = schedulerEnabled(env) || force;
@@ -192,7 +195,9 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
   }
   await audit(env, 'scheduler_started', { runId, cron: controller?.cron || null, dryRun: effectiveDryRun, cadence }, nowMs);
   const previous = previousState?.snapshot || {};
-  const pipeline = await feedPipeline.runFeedPickPipeline({ env, source: sourceFor(env, { source }), fetchImpl });
+  const selectedSource = sourceFor(env, { source });
+  const allowRemote = remoteExecutionAuthorized(env, selectedSource);
+  const pipeline = await pipelineRunner({ env, source: selectedSource, allowRemote, fetchImpl });
   const snapshot = buildSnapshot(pipeline);
   const changes = detectChanges(previous, snapshot);
   const shouldPersistRun = force || changes.hasChanges;
@@ -293,6 +298,7 @@ module.exports = {
   DEFAULT_OVERNIGHT_INTERVAL_MINUTES,
   remoteProviderConfigured,
   sourceFor,
+  remoteExecutionAuthorized,
   madridHour,
   cadenceConfig,
   immediateCandidateActivity,
