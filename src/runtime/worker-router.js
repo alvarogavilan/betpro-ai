@@ -34,6 +34,9 @@ import { pickApprovalConsoleResponse } from './pick-approval-console.js';
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
 const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
 const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
+const FORCE_GOVERNED_SCAN_ENV='BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION';
+const FORCE_GOVERNED_SCAN_KEY_PREFIX='scheduler:governed-force-once:';
+const MANUAL_GOVERNED_SCAN_VERSION='betpro-manual-governed-scan-v1';
 const DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE=10;
 const MAX_PRIVATE_REVIEW_MAX_PER_CYCLE=25;
 const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
@@ -41,6 +44,7 @@ function publicJson(body,status=200){return new Response(JSON.stringify(body),{s
 function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
 function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
+function clean(value){return String(value??'').trim();}
 function normalizedField(body, expectedName) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
   const expected = String(expectedName).replace(/[^a-z0-9]/gi, '').toLowerCase();
@@ -48,6 +52,19 @@ function normalizedField(body, expectedName) {
   return undefined;
 }
 async function requestBody(request){ let body={}; try{body=await request.clone().json();}catch{} return body&&typeof body==='object'&&!Array.isArray(body)?body:{}; }
+function adminTokenFrom(request){
+  const bearer=clean(request?.headers?.get?.('authorization'));
+  if(bearer.toLowerCase().startsWith('bearer '))return clean(bearer.slice(7));
+  return clean(request?.headers?.get?.('x-admin-token'));
+}
+function sameText(left,right){
+  const a=clean(left),b=clean(right);
+  if(!a||!b||a.length!==b.length)return false;
+  let mismatch=0;
+  for(let index=0;index<a.length;index+=1)mismatch|=a.charCodeAt(index)^b.charCodeAt(index);
+  return mismatch===0;
+}
+function adminAuthorized(request,env={}){return sameText(adminTokenFrom(request),env.BETPRO_ADMIN_TOKEN);}
 async function normalizeReadinessRequest(request) {
   if (request.method !== 'POST') return request;
   const body=await requestBody(request);
@@ -107,8 +124,30 @@ function blockedLiveStatus(live={}){
   const blockers=[...new Set((live.blocked||[]).flatMap(item=>Array.isArray(item?.blockers)?item.blockers:[]))];
   return{ok:blockers.length===0,attempted:live.attempted===true,stage:'live_review_cycle',reviewRequested:false,blockers,skipped:blockers.length?'live_candidates_blocked':'no_live_pick'};
 }
+function forceGovernedScanVersion(env={}){return clean(env?.[FORCE_GOVERNED_SCAN_ENV]);}
+function forceGovernedScanKey(version){return `${FORCE_GOVERNED_SCAN_KEY_PREFIX}${version}`;}
+async function oneTimeForcedScanState(env={}){
+  const version=forceGovernedScanVersion(env);
+  const store=env?.LIVE_KV;
+  if(!version)return{configured:false,pending:false,version:null,key:null};
+  const key=forceGovernedScanKey(version);
+  if(!store?.get)return{configured:true,pending:true,version,key,kvConfigured:false};
+  let consumed=false;
+  try{consumed=Boolean(await store.get(key));}catch{}
+  return{configured:true,pending:!consumed,version,key,kvConfigured:true};
+}
+async function consumeOneTimeForcedScan(env,state={},result={}){
+  if(!state?.pending||result?.skipped===true||!env?.LIVE_KV?.put)return false;
+  await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,consumedAt:new Date().toISOString(),runId:result?.runId||null,status:result?.ok===true?'completed':'completed_with_error'}),{expirationTtl:60*60*24*365});
+  return true;
+}
+async function feedOrchestratorInvocation(env,controller){
+  const forceOnce=await oneTimeForcedScanState(env);
+  return{forceOnce,args:forceOnce.pending?{env,controller,source:'remote',force:true,dryRun:true}:{env,controller}};
+}
 async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner=pickReviewHandoff.handoffBestPickToPrivateReview){
-  const result=await scheduledFeedOrchestrator({env,controller});
+  const invocation=await feedOrchestratorInvocation(env,controller);
+  const result=await scheduledFeedOrchestrator(invocation.args);
   const adaptiveSkip=result?.skipped===true&&result?.reason==='adaptive_cadence';
   const hardSkip=result?.skipped===true&&!adaptiveSkip;
   const candidates=hardSkip||adaptiveSkip?[]:await cronPickCandidates(env,result);
@@ -148,7 +187,32 @@ async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,contro
   const governedCycle={ok:privateReviewSummary.failed===0,skipped:hardSkip,reason:hardSkip?result.reason:null,prematch:prematchEntries,live,combination,primaryReview:privateReviewHandoff,metrics:{prematchCandidates:candidates.length,prematchReviewsRequested:prematchEntries.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
   const feedResult=await readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY);
   const pickLaneOperational=await reportPickLaneOperationalCycle(env,{schedulerResult:result,feedResult,governedCycle,privateReviewSummary});
-  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle,pickLaneOperational};
+  const forceOnceConsumed=await consumeOneTimeForcedScan(env,invocation.forceOnce,result);
+  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle,pickLaneOperational,forceOnce:{configured:invocation.forceOnce.configured,pending:invocation.forceOnce.pending,version:invocation.forceOnce.version,consumed:forceOnceConsumed}};
+}
+function manualGovernedScanResponse(result={}){
+  const receipt=redactedPrivateReviewStatus(result?.privateReviewHandoff||{});
+  return{
+    ok:result?.ok===true,
+    version:MANUAL_GOVERNED_SCAN_VERSION,
+    forced:true,
+    scheduler:{runId:result?.runId||null,source:result?.source||null,skipped:result?.skipped===true,reason:result?.reason||null,eventsReceived:Number(result?.metrics?.eventsReceived||0),picksReadyForReview:Number(result?.metrics?.picksReadyForReview||0),providerError:result?.metrics?.providerError||null},
+    privateReviewSummary:result?.privateReviewSummary||null,
+    privateReview:receipt,
+    lanes:result?.pickLaneOperational||null,
+    safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,telegramReceiptIdsExposed:false,candidateDetailsExposed:false}
+  };
+}
+async function handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator,cycleRunner=runFeedCronWithPrivateReview){
+  if(request.method!=='POST')return publicJson({ok:false,error:'method_not_allowed'},405);
+  if(!adminAuthorized(request,env))return publicJson({ok:false,error:'unauthorized'},401);
+  const body=await requestBody(request);
+  const confirmRemote=explicitConfirmation(normalizedField(body,'confirmRemote'))||explicitConfirmation(request.headers.get('x-confirm-remote'));
+  if(!confirmRemote)return publicJson({ok:false,error:'confirm_remote_required',safety:{dryRun:true,humanReviewRequired:true}},409);
+  if(typeof scheduledFeedOrchestrator!=='function')return publicJson({ok:false,error:'scheduler_unavailable'},503);
+  const forcedOrchestrator=({env:runtimeEnv,controller})=>scheduledFeedOrchestrator({env:runtimeEnv,controller,source:'remote',force:true,dryRun:true});
+  const result=await cycleRunner(forcedOrchestrator,env,{cron:'manual-governed-pick-scan'});
+  return publicJson(manualGovernedScanResponse(result));
 }
 
 export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
@@ -157,6 +221,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       const url = new URL(request.url), p = url.pathname;
       if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
+      if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
       if (p === '/api/admin/picks/review/decision') return handleHumanReviewDecisionAdmin(request, env);
@@ -206,4 +271,4 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,runFeedCronWithPrivateReview};
+export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,FORCE_GOVERNED_SCAN_ENV,FORCE_GOVERNED_SCAN_KEY_PREFIX,MANUAL_GOVERNED_SCAN_VERSION,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,forceGovernedScanVersion,forceGovernedScanKey,oneTimeForcedScanState,consumeOneTimeForcedScan,feedOrchestratorInvocation,runFeedCronWithPrivateReview,manualGovernedScanResponse,handleManualGovernedPickScan};
