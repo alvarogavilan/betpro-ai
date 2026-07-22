@@ -1,3 +1,4 @@
+const { requestApiFootballRows } = require('./api-football-backpressure');
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const RECENT_MATCH_LIMIT = 5;
 const H2H_LIMIT = 10;
@@ -50,7 +51,7 @@ function compatibleTeam(left, right) { const a = canonicalTeam(left), b = canoni
 function apiBase(env = {}) { const configured = text(env.BETPRO_API_FOOTBALL_URL); if (!configured) throw new Error('provider_missing_env_BETPRO_API_FOOTBALL_URL'); const url = new URL(configured); const versionMatch = url.pathname.match(/^\/(v\d+)(?:\/|$)/i); if (versionMatch) return `${url.origin}/${versionMatch[1]}`; if (/^v\d+\./i.test(url.hostname)) return url.origin; return `${url.origin}/v3`; }
 function apiKey(env = {}) { const key = text(env.BETPRO_API_FOOTBALL_KEY); if (!key) throw new Error('provider_missing_env_BETPRO_API_FOOTBALL_KEY'); return key; }
 function endpoint(env, path, params = {}) { const url = new URL(`${apiBase(env)}${path}`); for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value); return url.toString(); }
-async function fetchApiFootball(env, path, params, fetchImpl = fetch) { const url = endpoint(env, path, params); let response = await fetchImpl(url, { headers: { accept: 'application/json', 'x-apisports-key': apiKey(env) } }); if (response?.status === 429 || Number(response?.status) >= 500) { await sleep(200); response = await fetchImpl(url, { headers: { accept: 'application/json', 'x-apisports-key': apiKey(env) } }); } if (!response?.ok) throw new Error(`api_football_http_${response?.status || 'unknown'}`); const payload = await response.json().catch(() => { throw new Error('api_football_invalid_json'); }); if (!Array.isArray(payload?.response)) throw new Error('api_football_invalid_response'); return payload.response; }
+async function fetchApiFootball(env, path, params, fetchImpl = fetch) { return requestApiFootballRows({ url:endpoint(env,path,params),headers:{ accept:'application/json','x-apisports-key':apiKey(env) },fetchImpl }); }
 function kickoffOf(row = {}) { return Date.parse(row.fixture?.date || row.date || ''); }
 function matchingFixture(rows = [], opportunity = {}) { const kickoff = Date.parse(opportunity.kickoff || opportunity.startTime || ''); return rows.find(row => compatibleTeam(row.teams?.home?.name, opportunity.homeTeam || opportunity.home) && compatibleTeam(row.teams?.away?.name, opportunity.awayTeam || opportunity.away) && Number.isFinite(kickoff) && Number.isFinite(kickoffOf(row)) && Math.abs(kickoff - kickoffOf(row)) <= MAX_KICKOFF_SKEW_MS) || null; }
 function utcDateWithOffset(date, offsetDays) { return new Date(date.getTime() + offsetDays * 86400000).toISOString().slice(0, 10); }
