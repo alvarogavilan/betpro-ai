@@ -14,10 +14,17 @@ const DEFAULT_EMPTY_STATS_ATTEMPTS = 1;
 const MAX_EMPTY_STATS_ATTEMPTS = 1;
 const DEFAULT_STATS_RECOVERY_LIMIT = 2;
 const MAX_STATS_RECOVERY_LIMIT = 2;
+const DEFAULT_LIVE_SCAN_LIMIT = 20;
+const MAX_LIVE_SCAN_LIMIT = 20;
+const DEFAULT_BET365_QUERY_LIMIT = 8;
+const MAX_BET365_QUERY_LIMIT = 8;
 
 function apiFootballRateLimitErrors(result = {}) { return Array.isArray(result?.providerErrors) ? result.providerErrors.filter(item => item?.error === 'API_FOOTBALL_RATE_LIMITED') : []; }
 function emptyStatisticsAttempts(options = {}) { const configured = Number(options.emptyStatisticsAttempts); return Math.max(1, Math.min(MAX_EMPTY_STATS_ATTEMPTS, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_EMPTY_STATS_ATTEMPTS)); }
 function statisticsRecoveryLimit(options = {}) { const configured = Number(options.statisticsRecoveryLimit); return Math.max(1, Math.min(MAX_STATS_RECOVERY_LIMIT, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_STATS_RECOVERY_LIMIT)); }
+function boundedLimit(value,fallback,maximum){ const configured=Number(value); return Math.max(1,Math.min(maximum,Number.isFinite(configured)?Math.floor(configured):fallback)); }
+function liveScanLimit(env={},options={}){ return boundedLimit(options.scanLimit ?? env.BETPRO_LIVE_SCAN_LIMIT,DEFAULT_LIVE_SCAN_LIMIT,MAX_LIVE_SCAN_LIMIT); }
+function bet365QueryLimit(env={},options={}){ return boundedLimit(options.bet365QueryLimit ?? env.BETPRO_LIVE_BET365_QUERY_LIMIT,DEFAULT_BET365_QUERY_LIMIT,MAX_BET365_QUERY_LIMIT); }
 function payloadForFixture(payloads = {}, fixtureId) { if (!payloads || typeof payloads !== 'object') return {}; return payloads[String(fixtureId)] || payloads[fixtureId] || {}; }
 function recoveryPriority(event = {}, payloads = {}) {
   const payload = payloadForFixture(payloads,event.fixtureId);
@@ -26,6 +33,30 @@ function recoveryPriority(event = {}, payloads = {}) {
   const momentum = Math.abs(Number(event?.radar?.momentumScore || 0));
   const minute = Number(event?.minute || event?.fixture?.status?.elapsed || 0);
   return (Object.keys(payload).length ? 10_000 : 0) + (recommendedMarkets * 1_000) + (signalCount * 100) + (momentum * 10) + minute;
+}
+function fixtureQueryPriority(event = {}) {
+  const minute = Number(event?.minute || event?.fixture?.status?.elapsed || 0);
+  const status = String(event?.status || event?.fixture?.status?.short || '').toUpperCase();
+  const recommendedMarkets = Array.isArray(event?.radar?.recommendedMarkets) ? event.radar.recommendedMarkets.length : 0;
+  const signalCount = Number(event?.radar?.signalCount || 0);
+  const momentum = Math.abs(Number(event?.radar?.momentumScore || 0));
+  const playableMinute = Number.isFinite(minute) && minute >= 8 && minute <= 80;
+  const firstHalfWindow = ['1H','FIRST_HALF','1ST_HALF'].includes(status) || (minute >= 8 && minute <= 40);
+  const secondHalfWindow = ['2H','SECOND_HALF','2ND_HALF'].includes(status) || (minute >= 46 && minute <= 78);
+  return (playableMinute ? 100_000 : 0)
+    + (firstHalfWindow ? 12_000 : 0)
+    + (secondHalfWindow ? 10_000 : 0)
+    + (recommendedMarkets * 1_000)
+    + (signalCount * 100)
+    + (momentum * 10)
+    + Math.max(0,90-Math.abs(44-minute));
+}
+function prioritizedBet365Targets(events = [],limit = DEFAULT_BET365_QUERY_LIMIT) {
+  return [...events]
+    .map((event,index)=>({event,index,priority:fixtureQueryPriority(event)}))
+    .sort((left,right)=>right.priority-left.priority || left.index-right.index)
+    .slice(0,Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(limit)||DEFAULT_BET365_QUERY_LIMIT)))
+    .map(item=>item.event);
 }
 function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) { return [...events].sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0)).slice(0,limit); }
 function rateLimitFailureSince(diagnostics = {}, startIndex = 0) { return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || ''))); }
@@ -115,7 +146,9 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   const deferStatistics = !explicitPayloads;
-  const base = await runLiveRadarScan(env, { ...options,deferStatistics });
+  const scanLimit = liveScanLimit(env,options);
+  const queryLimit = bet365QueryLimit(env,options);
+  const base = await runLiveRadarScan(env, { ...options,limit:scanLimit,deferStatistics });
   const rateLimitErrors = apiFootballRateLimitErrors(base);
   const apiFootballRetry = {
     attempted:false,
@@ -127,9 +160,10 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   if (!base?.ok) return base;
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-bet365-live',diagnostics:null,error:null };
+  const bet365Targets = prioritizedBet365Targets(base.events || [],queryLimit);
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     automaticFeed.attempted=true;
-    try { const fetched=await fetchBet365LivePayloads(env,base.events,options.fetchImpl || fetch); payloads=fetched.payloads; automaticFeed.diagnostics=fetched.diagnostics; }
+    try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId)}; }
     catch (error) { automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]'); }
   }
   const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
@@ -140,7 +174,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
-  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v5',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v6',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(base?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
 }
-export { statisticsRecoveryLimit, emptyStatisticsAttempts, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
+export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, fixtureQueryPriority, prioritizedBet365Targets, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
 export default { runVerifiedLiveRadarScan };
