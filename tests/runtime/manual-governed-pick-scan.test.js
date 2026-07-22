@@ -10,20 +10,41 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-test('one-time production force bypasses cadence once and then is consumed',async()=>{
-  const {feedOrchestratorInvocation,consumeOneTimeForcedScan}=await loadModule();
+test('forced production scan retries transient failures and closes only on a verified Telegram receipt',async()=>{
+  const {readBoundedForceState,recordBoundedForceAttempt}=await loadModule();
   const LIVE_KV=new MemoryKV();
-  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'scan-v1'};
-  const first=await feedOrchestratorInvocation(env,{cron:'*/15 * * * *'});
-  assert.equal(first.forceOnce.pending,true);
-  assert.equal(first.args.source,'remote');
-  assert.equal(first.args.force,true);
-  assert.equal(first.args.dryRun,true);
-  assert.equal(await consumeOneTimeForcedScan(env,first.forceOnce,{ok:true,skipped:false,runId:'run-1'}),true);
-  const second=await feedOrchestratorInvocation(env,{cron:'*/15 * * * *'});
-  assert.equal(second.forceOnce.pending,false);
-  assert.equal(second.args.force,undefined);
-  assert.equal(second.args.source,undefined);
+  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'scan-v1',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
+  const first=await readBoundedForceState(env);
+  assert.equal(first.pending,true);
+  const failed=await recordBoundedForceAttempt(env,first,{ok:false,skipped:false,runId:'run-1',metrics:{providerError:'Too many requests'}});
+  assert.equal(failed.consumed,false);
+  assert.equal(failed.pending,true);
+  assert.equal(failed.status,'retry_pending');
+  assert.equal(failed.attempts,1);
+  const second=await readBoundedForceState(env);
+  assert.equal(second.pending,true);
+  assert.equal(second.attempts,1);
+  const delivered=await recordBoundedForceAttempt(env,second,{ok:true,skipped:false,runId:'run-2',privateReviewHandoff:{reviewRequested:true,messageId:321,chatId:'private-chat'},privateReviewSummary:{verifiedReceipts:1}});
+  assert.equal(delivered.consumed,true);
+  assert.equal(delivered.status,'verified_receipt');
+  const third=await readBoundedForceState(env);
+  assert.equal(third.pending,false);
+});
+
+test('forced scan retries are bounded and exhaust without enabling an infinite quota loop',async()=>{
+  const {readBoundedForceState,recordBoundedForceAttempt}=await loadModule();
+  const LIVE_KV=new MemoryKV();
+  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'scan-v2',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
+  for(let attempt=1;attempt<=3;attempt+=1){
+    const state=await readBoundedForceState(env);
+    assert.equal(state.pending,true);
+    const recorded=await recordBoundedForceAttempt(env,state,{ok:true,skipped:false,runId:`run-${attempt}`,privateReviewSummary:{verifiedReceipts:0,candidatesReceived:0,liveCandidatesReceived:0,failed:0}});
+    assert.equal(recorded.attempts,attempt);
+    assert.equal(recorded.status,attempt===3?'exhausted':'retry_pending');
+  }
+  const final=await readBoundedForceState(env);
+  assert.equal(final.pending,false);
+  assert.equal(final.attempts,3);
 });
 
 test('manual governed scan forces remote acquisition and returns only receipt presence',async()=>{
@@ -61,9 +82,10 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config removes the emergency annual cron and requests one fresh governed scan',()=>{
+test('production config enables three bounded governed retries and keeps only the normal cron',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-22-post-emergency-cleanup-v4"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-22-bounded-retry-v5"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_FEED_PROVIDER\s*=\s*"the-odds-api"$/m);

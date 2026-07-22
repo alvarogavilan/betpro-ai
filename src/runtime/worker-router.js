@@ -1,274 +1,119 @@
-// Enterprise Phase 5 — safe Worker shell modularization.
-// This module owns only the Cloudflare Worker adapter/routing boundary.
-// Legacy Core and product handlers are injected unchanged from worker.js.
+// Bounded production retry layer for the governed pick cycle.
+// The complete, previously audited router remains byte-for-byte in worker-router-base.js.
 
-import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
-import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
-import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
-import { handleOddsApiIoBookmakerSelectionAdmin } from '../operations/odds-api-io-bookmaker-selection-admin.js';
-import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
-import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
-import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
-import { handleHumanReviewDecisionAdmin } from '../operations/human-review-decision-admin.js';
-import { handleShadowSettlementAdmin } from '../operations/shadow-settlement-admin.js';
-import { handleApprovedPickDeliveryAdmin } from '../operations/approved-pick-delivery-admin.js';
-import { handleLiveAutoDeliveryAdmin } from '../operations/live-auto-delivery-admin.js';
-import { handleCombinationPickAdmin } from '../operations/combination-pick-admin.js';
-import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
-import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-pick-admin.js';
-import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
-import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
-import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
-import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
-import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
-import * as governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
-import cronScheduler from '../orchestration/cron-scheduler.js';
-import { handleKnowledgeExplorerAdmin } from '../explorer/knowledge-explorer-admin.js';
-import { handleInteractiveBibleAdmin } from '../intelligence/interactive-bible-admin.js';
-import { readinessConsoleResponse } from './readiness-console.js';
-import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js';
-import { liveRadarConsoleResponse } from './live-radar-console.js';
-import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
-import { pickApprovalConsoleResponse } from './pick-approval-console.js';
+import * as base from './worker-router-base.js';
 
-const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
-const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
-const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
-const FORCE_GOVERNED_SCAN_ENV='BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION';
-const FORCE_GOVERNED_SCAN_KEY_PREFIX='scheduler:governed-force-once:';
-const MANUAL_GOVERNED_SCAN_VERSION='betpro-manual-governed-scan-v1';
-const DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE=10;
-const MAX_PRIVATE_REVIEW_MAX_PER_CYCLE=25;
-const PUBLIC_JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
-function publicJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:PUBLIC_JSON_HEADERS});}
-function enabledFlag(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
-function explicitConfirmation(value) { return value === true || value === 1 || String(value ?? '').trim().toLowerCase() === 'true'; }
-function numeric(value,fallback){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:fallback; }
+export * from './worker-router-base.js';
+
+const FORCE_ENV='BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION';
+const FORCE_MAX_ATTEMPTS_ENV='BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS';
+const FORCE_KEY_PREFIX='scheduler:governed-force-once:';
+const DEFAULT_MAX_ATTEMPTS=3;
+const MAX_ATTEMPTS_CAP=4;
+const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+
 function clean(value){return String(value??'').trim();}
-function normalizedField(body, expectedName) {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) return undefined;
-  const expected = String(expectedName).replace(/[^a-z0-9]/gi, '').toLowerCase();
-  for (const [key, value] of Object.entries(body)) if (String(key).replace(/[^a-z0-9]/gi, '').toLowerCase() === expected) return value;
-  return undefined;
+function numeric(value,fallback){const parsed=Number(value);return Number.isFinite(parsed)?parsed:fallback;}
+function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
+function safeJson(value){try{return JSON.parse(value);}catch{return null;}}
+function forceVersion(env={}){return clean(env?.[FORCE_ENV]);}
+function forceKey(version){return `${FORCE_KEY_PREFIX}${version}`;}
+function forceMaxAttempts(env={}){return Math.max(1,Math.min(MAX_ATTEMPTS_CAP,Math.floor(numeric(env?.[FORCE_MAX_ATTEMPTS_ENV],DEFAULT_MAX_ATTEMPTS))));}
+function terminalStatus(value){return ['verified_receipt','exhausted'].includes(clean(value));}
+function runtimeWithoutLegacyForce(env={}){return{...env,[FORCE_ENV]:''};}
+
+async function readBoundedForceState(env={}){
+  const version=forceVersion(env),maxAttempts=forceMaxAttempts(env),store=env?.LIVE_KV;
+  if(!version)return{configured:false,pending:false,version:null,key:null,attempts:0,maxAttempts,status:null};
+  const key=forceKey(version);
+  if(!store?.get)return{configured:true,pending:true,version,key,attempts:0,maxAttempts,status:null,kvConfigured:false};
+  let record=null;
+  try{record=safeJson(await store.get(key));}catch{}
+  const attempts=Math.max(0,Math.floor(numeric(record?.attempts,0)));
+  const pending=!terminalStatus(record?.status)&&attempts<maxAttempts;
+  return{configured:true,pending,version,key,attempts,maxAttempts,status:record?.status||null,outcome:record?.outcome||null,kvConfigured:true};
 }
-async function requestBody(request){ let body={}; try{body=await request.clone().json();}catch{} return body&&typeof body==='object'&&!Array.isArray(body)?body:{}; }
-function adminTokenFrom(request){
-  const bearer=clean(request?.headers?.get?.('authorization'));
-  if(bearer.toLowerCase().startsWith('bearer '))return clean(bearer.slice(7));
-  return clean(request?.headers?.get?.('x-admin-token'));
+
+function normalizedProviderError(value){
+  const error=clean(value).toLowerCase();
+  if(!error)return null;
+  if(error.includes('429')||error.includes('rate')||error.includes('too many requests')||error.includes('requests per minute'))return'RATE_LIMITED';
+  if(error.includes('budget')||error.includes('quota'))return'BUDGET_EXHAUSTED';
+  if(error.includes('401')||error.includes('403')||error.includes('auth')||error.includes('unauthorized'))return'AUTH_ERROR';
+  if(error.includes('timeout')||error.includes('abort'))return'TIMEOUT';
+  if(error.includes('empty')||error.includes('insufficient'))return'EMPTY_RESPONSE';
+  return'PROVIDER_ERROR';
 }
-function sameText(left,right){
-  const a=clean(left),b=clean(right);
-  if(!a||!b||a.length!==b.length)return false;
-  let mismatch=0;
-  for(let index=0;index<a.length;index+=1)mismatch|=a.charCodeAt(index)^b.charCodeAt(index);
-  return mismatch===0;
+
+function boundedForceOutcome(result={}){
+  const receipt=base.redactedPrivateReviewStatus(result?.privateReviewHandoff||{});
+  if(Number(result?.privateReviewSummary?.verifiedReceipts||0)>0||base.hasVerifiedPrivateReceipt(receipt))return'verified_private_receipt';
+  const providerError=normalizedProviderError(result?.metrics?.providerError||result?.error);
+  if(providerError)return providerError;
+  if(Number(result?.privateReviewSummary?.failed||0)>0)return'private_review_failed';
+  if(Number(result?.privateReviewSummary?.candidatesReceived||0)>0||Number(result?.privateReviewSummary?.liveCandidatesReceived||0)>0)return'candidate_without_receipt';
+  const lanes=result?.pickLaneOperational||{};
+  return clean(lanes?.prematch?.nearestBlocker)||clean(lanes?.live?.nearestBlocker)||clean(lanes?.combination?.nearestBlocker)||'no_governed_candidate';
 }
-function adminAuthorized(request,env={}){return sameText(adminTokenFrom(request),env.BETPRO_ADMIN_TOKEN);}
-async function normalizeReadinessRequest(request) {
-  if (request.method !== 'POST') return request;
-  const body=await requestBody(request);
-  const confirmRemote = explicitConfirmation(normalizedField(body, 'confirmRemote')) || explicitConfirmation(request.headers.get('x-confirm-remote'));
-  const headers = new Headers(request.headers); headers.set('content-type', 'application/json');
-  return new Request(request.url, { method:request.method, headers, body:JSON.stringify({ ...body, confirmRemote }) });
+
+async function recordBoundedForceAttempt(env,state={},result={}){
+  const baseResult={recorded:false,consumed:false,pending:state?.pending===true,status:state?.status||null,attempts:Number(state?.attempts||0),maxAttempts:Number(state?.maxAttempts||forceMaxAttempts(env)),outcome:state?.outcome||null};
+  if(!state?.pending||result?.skipped===true||!env?.LIVE_KV?.put)return baseResult;
+  const attempts=baseResult.attempts+1,outcome=boundedForceOutcome(result);
+  const verifiedReceipt=outcome==='verified_private_receipt';
+  const exhausted=!verifiedReceipt&&attempts>=baseResult.maxAttempts;
+  const status=verifiedReceipt?'verified_receipt':exhausted?'exhausted':'retry_pending';
+  const at=new Date().toISOString();
+  await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,status,attempts,maxAttempts:baseResult.maxAttempts,outcome,lastAttemptAt:at,completedAt:verifiedReceipt||exhausted?at:null,runId:result?.runId||null}),{expirationTtl:60*60*24*365});
+  return{recorded:true,consumed:verifiedReceipt||exhausted,pending:!verifiedReceipt&&!exhausted,status,attempts,maxAttempts:baseResult.maxAttempts,outcome};
 }
-export async function readinessPipelineEnvironment(request,env={}){
-  if(request.method!=='POST')return env;
-  const body=await requestBody(request);
-  const remote=body.source==='remote'||body.remote===true||Boolean(body.provider);
-  const confirmed=explicitConfirmation(body.confirmRemote);
-  const recovery=explicitConfirmation(body.recoveryProbe);
-  const requestedUnits=Math.floor(numeric(body.recoveryProbeUnits,1));
-  if(!remote||!confirmed||!recovery||requestedUnits<2)return env;
-  const configured=numeric(env.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET,numeric(env.BETPRO_PROVIDER_DAILY_BUDGET,50));
-  const base=Math.max(0,Math.floor(configured));
-  return { ...env, BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1), BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1', BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base) };
-}
-function redactedPrivateReviewStatus(result={}){
-  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
-}
-function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
-async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
-async function persistPrivateReviewStatus(env,result){
-  if(!env?.LIVE_KV?.put)return;
-  const next=redactedPrivateReviewStatus(result);
-  await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(next),{expirationTtl:60*60*24*30});
-  if(!hasVerifiedPrivateReceipt(next))return;
-  const firstVerified=await readJsonKey(env.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);
-  if(firstVerified)return;
-  await env.LIVE_KV.put(FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,JSON.stringify({...next,firstVerifiedAt:next.at}),{expirationTtl:60*60*24*365});
-}
-async function readPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,PRIVATE_REVIEW_STATUS_KEY);}
-async function readFirstVerifiedPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);}
-async function publicPickStatus(env){
-  const scheduler=await cronScheduler.schedulerPublicStatus(env);
-  const [privateReview,firstVerifiedPrivateReview,pickLanes]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true}};
-}
-function privateReviewCycleLimit(env={}){
-  return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
-}
-function pickIdentity(pick={}){
-  return String(pick.id||[pick.eventId,pick?.market?.name,pick?.market?.selection,pick?.odds?.referenceBookmakerOddTimestamp].join('|'));
-}
-async function cronPickCandidates(env,result={}){
-  if(result?.skipped===true)return[];
-  let cached=null;
-  if(env?.LIVE_KV?.get)cached=await readJsonKey(env.LIVE_KV,FEED_RESULT_CACHE_KEY);
-  const source=Array.isArray(cached?.picks)&&cached.picks.length?cached.picks:(result?.bestPick?[result.bestPick]:[]);
-  const seen=new Set(),unique=[];
-  for(const pick of source){const key=pickIdentity(pick);if(!key||seen.has(key))continue;seen.add(key);unique.push(pick);}
-  return unique.slice(0,privateReviewCycleLimit(env));
-}
-function blockedLiveStatus(live={}){
-  const blockers=[...new Set((live.blocked||[]).flatMap(item=>Array.isArray(item?.blockers)?item.blockers:[]))];
-  return{ok:blockers.length===0,attempted:live.attempted===true,stage:'live_review_cycle',reviewRequested:false,blockers,skipped:blockers.length?'live_candidates_blocked':'no_live_pick'};
-}
-function forceGovernedScanVersion(env={}){return clean(env?.[FORCE_GOVERNED_SCAN_ENV]);}
-function forceGovernedScanKey(version){return `${FORCE_GOVERNED_SCAN_KEY_PREFIX}${version}`;}
-async function oneTimeForcedScanState(env={}){
-  const version=forceGovernedScanVersion(env);
-  const store=env?.LIVE_KV;
-  if(!version)return{configured:false,pending:false,version:null,key:null};
-  const key=forceGovernedScanKey(version);
-  if(!store?.get)return{configured:true,pending:true,version,key,kvConfigured:false};
-  let consumed=false;
-  try{consumed=Boolean(await store.get(key));}catch{}
-  return{configured:true,pending:!consumed,version,key,kvConfigured:true};
-}
-async function consumeOneTimeForcedScan(env,state={},result={}){
-  if(!state?.pending||result?.skipped===true||!env?.LIVE_KV?.put)return false;
-  await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,consumedAt:new Date().toISOString(),runId:result?.runId||null,status:result?.ok===true?'completed':'completed_with_error'}),{expirationTtl:60*60*24*365});
-  return true;
-}
-async function feedOrchestratorInvocation(env,controller){
-  const forceOnce=await oneTimeForcedScanState(env);
-  return{forceOnce,args:forceOnce.pending?{env,controller,source:'remote',force:true,dryRun:true}:{env,controller}};
-}
-async function runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller,handoffRunner=pickReviewHandoff.handoffBestPickToPrivateReview){
-  const invocation=await feedOrchestratorInvocation(env,controller);
-  const result=await scheduledFeedOrchestrator(invocation.args);
-  const adaptiveSkip=result?.skipped===true&&result?.reason==='adaptive_cadence';
-  const hardSkip=result?.skipped===true&&!adaptiveSkip;
-  const candidates=hardSkip||adaptiveSkip?[]:await cronPickCandidates(env,result);
-  const prematchEntries=[];
-  const privateReviewHandoffs=[];
-  if(candidates.length){
-    for(const bestPick of candidates){
-      const handoff=await handoffRunner({env,bestPick});
-      privateReviewHandoffs.push(handoff);
-      prematchEntries.push({lane:'PREMATCH',pickId:bestPick?.id||null,fixtureId:bestPick?.eventId||null,pick:bestPick,result:handoff});
-    }
-  }else if(!adaptiveSkip){
-    privateReviewHandoffs.push(await handoffRunner({env,bestPick:null}));
+
+async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){
+  const state=await readBoundedForceState(env);
+  const runtimeEnv=runtimeWithoutLegacyForce(env);
+  const orchestrator=async args=>{
+    const common={...args,env:runtimeEnv,controller:args?.controller||controller};
+    return scheduledFeedOrchestrator(state.pending?{...common,source:'remote',force:true,dryRun:true}:common);
+  };
+  let result;
+  try{
+    result=await base.runFeedCronWithPrivateReview(orchestrator,runtimeEnv,controller);
+  }catch(error){
+    result={ok:false,skipped:false,error:clean(error?.message||error),metrics:{providerError:clean(error?.message||error)}};
   }
-
-  const live=hardSkip
-    ? {enabled:enabledFlag(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED),attempted:false,skipped:result.reason,scan:null,results:[],blocked:[]}
-    : await governedPickReviewCycle.liveLane({env,handoff:handoffRunner});
-  for(const entry of live.results||[])privateReviewHandoffs.push(entry.result);
-  const allEntries=[...prematchEntries,...(live.results||[])];
-  const combination=hardSkip
-    ? {enabled:enabledFlag(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED),attempted:false,skipped:result.reason,recordIds:[],created:null,review:null}
-    : await governedPickReviewCycle.combinationLane({env,entries:allEntries});
-  if(!privateReviewHandoffs.length)privateReviewHandoffs.push(blockedLiveStatus(live));
-
-  const privateReviewHandoff=privateReviewHandoffs.find(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item)))||privateReviewHandoffs[0];
-  await persistPrivateReviewStatus(env,privateReviewHandoff);
-  const privateReviewSummary={
-    candidatesReceived:candidates.length,
-    liveCandidatesReceived:(live.results||[]).length,
-    attempted:privateReviewHandoffs.filter(item=>item?.attempted===true).length,
-    reviewRequested:privateReviewHandoffs.filter(item=>item?.reviewRequested===true).length,
-    verifiedReceipts:privateReviewHandoffs.filter(item=>hasVerifiedPrivateReceipt(redactedPrivateReviewStatus(item))).length,
-    failed:privateReviewHandoffs.filter(item=>item?.ok===false).length,
-    limit:privateReviewCycleLimit(env)
-  };
-  const governedCycle={ok:privateReviewSummary.failed===0,skipped:hardSkip,reason:hardSkip?result.reason:null,prematch:prematchEntries,live,combination,primaryReview:privateReviewHandoff,metrics:{prematchCandidates:candidates.length,prematchReviewsRequested:prematchEntries.filter(entry=>entry?.result?.reviewRequested).length,liveReviewsRequested:(live.results||[]).filter(entry=>entry?.result?.reviewRequested).length,liveBlocked:(live.blocked||[]).length,combinationReviewRequested:combination?.review?.body?.ok===true}};
-  const feedResult=await readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY);
-  const pickLaneOperational=await reportPickLaneOperationalCycle(env,{schedulerResult:result,feedResult,governedCycle,privateReviewSummary});
-  const forceOnceConsumed=await consumeOneTimeForcedScan(env,invocation.forceOnce,result);
-  return{...result,privateReviewHandoff,privateReviewHandoffs,privateReviewSummary,governedCycle,pickLaneOperational,forceOnce:{configured:invocation.forceOnce.configured,pending:invocation.forceOnce.pending,version:invocation.forceOnce.version,consumed:forceOnceConsumed}};
+  const forceOnce=await recordBoundedForceAttempt(env,state,result);
+  return{...result,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
 }
-function manualGovernedScanResponse(result={}){
-  const receipt=redactedPrivateReviewStatus(result?.privateReviewHandoff||{});
+
+function publicForceState(state={}){
+  return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,receiptRequired:true};
+}
+
+export function createBetProWorker(dependencies) {
+  const {normalizeRuntimeEnv,scheduledFeedOrchestrator}=dependencies;
+  const baseWorker=base.createBetProWorker({...dependencies,scheduledFeedOrchestrator:null});
   return{
-    ok:result?.ok===true,
-    version:MANUAL_GOVERNED_SCAN_VERSION,
-    forced:true,
-    scheduler:{runId:result?.runId||null,source:result?.source||null,skipped:result?.skipped===true,reason:result?.reason||null,eventsReceived:Number(result?.metrics?.eventsReceived||0),picksReadyForReview:Number(result?.metrics?.picksReadyForReview||0),providerError:result?.metrics?.providerError||null},
-    privateReviewSummary:result?.privateReviewSummary||null,
-    privateReview:receipt,
-    lanes:result?.pickLaneOperational||null,
-    safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,telegramReceiptIdsExposed:false,candidateDetailsExposed:false}
-  };
-}
-async function handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator,cycleRunner=runFeedCronWithPrivateReview){
-  if(request.method!=='POST')return publicJson({ok:false,error:'method_not_allowed'},405);
-  if(!adminAuthorized(request,env))return publicJson({ok:false,error:'unauthorized'},401);
-  const body=await requestBody(request);
-  const confirmRemote=explicitConfirmation(normalizedField(body,'confirmRemote'))||explicitConfirmation(request.headers.get('x-confirm-remote'));
-  if(!confirmRemote)return publicJson({ok:false,error:'confirm_remote_required',safety:{dryRun:true,humanReviewRequired:true}},409);
-  if(typeof scheduledFeedOrchestrator!=='function')return publicJson({ok:false,error:'scheduler_unavailable'},503);
-  const forcedOrchestrator=({env:runtimeEnv,controller})=>scheduledFeedOrchestrator({env:runtimeEnv,controller,source:'remote',force:true,dryRun:true});
-  const result=await cycleRunner(forcedOrchestrator,env,{cron:'manual-governed-pick-scan'});
-  return publicJson(manualGovernedScanResponse(result));
-}
-
-export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,scheduledMarketingBrief,scheduledOperationalLaunch,scheduledFeedOrchestrator}) {
-  return {
-    async fetch(request, env, ctx) {
-      const url = new URL(request.url), p = url.pathname;
-      if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
-      if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
-      if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
-      if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
-      if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
-      if (p === '/api/admin/picks/review/decision') return handleHumanReviewDecisionAdmin(request, env);
-      if (p === '/api/admin/picks/deliver') return handleApprovedPickDeliveryAdmin(request, env);
-      if (p === '/api/admin/picks/live-auto-deliver') return handleLiveAutoDeliveryAdmin(request, env);
-      if (p === '/api/admin/picks/combinations') return handleCombinationPickAdmin(request, env);
-      if (p === '/api/admin/picks/combinations/review') return handleCombinationReviewAdmin(request, env);
-      if (p === '/api/admin/picks/settlement') return handleShadowSettlementAdmin(request, env);
-      if (['/api/admin/picks/review/latest','/api/admin/picks/review/preview','/api/admin/picks/review/request','/api/admin/picks/review-and-send','/api/admin/picks/review/reject','/api/admin/picks/settle'].includes(p)) return handlePrivateTelegramPickAdmin(request, env);
-      if (p.startsWith('/api/admin/picks/')) return handleInternalPickAdmin(request, env);
-      if (p === '/api/marketing/x/status') return handleXMarketingPublicStatus(request, env);
-      if (p === '/api/operations/pick-status') return request.method==='GET'?publicJson(await publicPickStatus(env)):publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p.startsWith('/api/admin/marketing/x/')) return handleXMarketingAdmin(request, env);
-      if (p === '/api/admin/explorer/knowledge') return handleKnowledgeExplorerAdmin(request, env);
-      if (p === '/api/admin/bible/query') return handleInteractiveBibleAdmin(request, env);
-      if (p === '/api/admin/providers/odds-api-io/verify') return handleOddsApiIoVerifyAdmin(request, env);
-      if (p === '/api/admin/providers/odds-api-io/select-peer') return handleOddsApiIoBookmakerSelectionAdmin(request, env);
-      if (p === '/api/admin/live/radar/scan') return handleLiveRadarAdmin(request, env);
-      if (p === '/api/admin/live/radar/verified-scan') return handleVerifiedLiveRadarAdmin(request, env);
-      if (p === '/api/operations/readiness/run') { const normalized=await normalizeReadinessRequest(request); return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx); }
-      if (p === '/live/pick-approval-console') return request.method==='GET'?pickApprovalConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p === '/live/readiness-console') return request.method==='GET'?readinessConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p === '/live/bet365-verify-console') return request.method==='GET'?oddsApiIoVerifyConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p === '/live/radar-console') return request.method==='GET'?liveRadarConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p === '/live/bible-console') return request.method==='GET'?interactiveBibleConsoleResponse():publicJson({ok:false,error:'method_not_allowed'},405);
-      if (p === '/live/readiness') {
-        if (request.method !== 'GET') return publicJson({ok:false,error:'method_not_allowed'},405);
-        const token=url.searchParams.get('token')||url.searchParams.get('admin_token')||url.searchParams.get('adminToken')||'';
-        const target=new URL(request.url); target.pathname='/api/operations/readiness/run'; target.search='';
-        const headers=new Headers(request.headers); if(token)headers.set('x-admin-token',token); headers.set('content-type','application/json');
-        const normalized=new Request(target.toString(),{method:'POST',headers,body:JSON.stringify({source:url.searchParams.get('source')||(enabledFlag(url.searchParams.get('confirmRemote'))?'remote':'fixture'),provider:url.searchParams.get('provider')||undefined,confirmRemote:enabledFlag(url.searchParams.get('confirmRemote')),dryRun:true,publish:false,autopublish:false,telegramSend:false,xPublish:false})});
-        return newWorker.fetch(normalized,await readinessPipelineEnvironment(normalized,env),ctx);
+    async fetch(request,env,ctx){
+      const url=new URL(request.url);
+      if(url.pathname==='/api/admin/picks/scan-now'){
+        normalizeRuntimeEnv(env);
+        const cycleRunner=(orchestrator,runtimeEnv,controller)=>base.runFeedCronWithPrivateReview(orchestrator,runtimeWithoutLegacyForce(runtimeEnv),controller);
+        return base.handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator,cycleRunner);
       }
-      if (p.startsWith('/live/')) return legacyWorker.fetch(request, env, ctx);
-      if (p.startsWith('/api/live/') && !['/api/live/client-config','/api/live/bridge/status'].includes(p)) { const mapped=new URL(request.url); mapped.pathname=p.replace(/^\/api/,''); return legacyWorker.fetch(new Request(mapped.toString(),request),env,ctx); }
-      return newWorker.fetch(request, env, ctx);
+      if(url.pathname==='/api/operations/pick-status'){
+        if(request.method!=='GET')return json({ok:false,error:'method_not_allowed'},405);
+        const [status,force]=await Promise.all([base.publicPickStatus(env),readBoundedForceState(env)]);
+        return json({...status,forceScan:publicForceState(force)});
+      }
+      return baseWorker.fetch(request,env,ctx);
     },
-    async scheduled(controller, env, ctx) {
-      normalizeRuntimeEnv(env); const jobs=[];
-      if (enabledFlag(env.BETPRO_LEGACY_CRON_ENABLED) && typeof legacyWorker.scheduled === 'function') jobs.push(Promise.resolve(legacyWorker.scheduled(controller, env, ctx)));
-      if (enabledFlag(env.BETPRO_MARKETING_CRON_ENABLED)) jobs.push(scheduledMarketingBrief(env));
-      if (enabledFlag(env.BETPRO_OPERATIONAL_CRON_ENABLED)) jobs.push(scheduledOperationalLaunch(env));
-      if (enabledFlag(env.BETPRO_X_MARKETING_QUEUE_ENABLED)) jobs.push(runScheduledXMarketing(env));
-      if (typeof scheduledFeedOrchestrator === 'function') jobs.push(runFeedCronWithPrivateReview(scheduledFeedOrchestrator,env,controller));
+    async scheduled(controller,env,ctx){
+      normalizeRuntimeEnv(env);
+      const jobs=[Promise.resolve(baseWorker.scheduled(controller,env,ctx))];
+      if(typeof scheduledFeedOrchestrator==='function')jobs.push(runBoundedGovernedFeed({env,controller,scheduledFeedOrchestrator}));
       return Promise.allSettled(jobs);
     }
   };
 }
 
-export{PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,FEED_RESULT_CACHE_KEY,FORCE_GOVERNED_SCAN_ENV,FORCE_GOVERNED_SCAN_KEY_PREFIX,MANUAL_GOVERNED_SCAN_VERSION,redactedPrivateReviewStatus,hasVerifiedPrivateReceipt,persistPrivateReviewStatus,readPrivateReviewStatus,readFirstVerifiedPrivateReviewStatus,publicPickStatus,privateReviewCycleLimit,pickIdentity,cronPickCandidates,blockedLiveStatus,forceGovernedScanVersion,forceGovernedScanKey,oneTimeForcedScanState,consumeOneTimeForcedScan,feedOrchestratorInvocation,runFeedCronWithPrivateReview,manualGovernedScanResponse,handleManualGovernedPickScan};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,boundedForceOutcome,recordBoundedForceAttempt,runBoundedGovernedFeed,publicForceState};
