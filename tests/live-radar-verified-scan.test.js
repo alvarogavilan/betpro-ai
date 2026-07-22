@@ -20,8 +20,8 @@ test('verified live scan remains blocked with explicit empty Bet365 payloads',as
   };
   const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
-  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v4');
-  assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false });
+  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v5');
+  assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false,deferredToNextCron:false,reason:null });
   assert.equal(result.bet365Verification.source,'request_payloads');
   assert.equal(result.bet365Verification.automaticFeed.attempted,false);
   assert.equal(result.picksReady,0);
@@ -33,27 +33,26 @@ test('verified live scan remains blocked with explicit empty Bet365 payloads',as
   assert.equal(result.safety.humanReviewRequired,true);
 });
 
-test('verified live scan waits for the bounded minute window and recovers safely',async()=>{
+test('verified live scan defers a provider minute limit to the next cron without a second fixtures request',async()=>{
   const { runVerifiedLiveRadarScan }=await loadModule();
   let fixtureCalls=0;
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) {
       fixtureCalls+=1;
-      return fixtureCalls===1 ? rateLimitedResponse() : response([fixture()]);
+      return rateLimitedResponse();
     }
-    if(url.includes('/fixtures/statistics?fixture=777')) return response(stats());
     throw new Error(`unexpected_${url}`);
   };
   const result=await runVerifiedLiveRadarScan(
     { BETPRO_API_FOOTBALL_KEY:'verified-scan-retry-key-777' },
-    { fetchImpl,limit:1,bet365Payloads:{},rateLimitRetryDelayMs:0 }
+    { fetchImpl,limit:1,bet365Payloads:{} }
   );
   assert.equal(result.ok,true);
-  assert.equal(fixtureCalls,2);
-  assert.deepEqual(result.apiFootballRetry,{ attempted:true,delayMs:0,recovered:true });
-  assert.equal(result.liveFixturesReceived,1);
-  assert.equal(result.eventsAnalyzed,1);
-  assert.equal(result.actionableEvents,1);
+  assert.equal(fixtureCalls,1);
+  assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false,deferredToNextCron:true,reason:'RATE_LIMIT_RETRY_DEFERRED_TO_NEXT_CRON' });
+  assert.equal(result.liveFixturesReceived,0);
+  assert.equal(result.eventsAnalyzed,0);
+  assert.equal(result.actionableEvents,0);
   assert.equal(result.picksReady,0);
   assert.equal(result.safety.externalEffectsExecuted,false);
   assert.equal(result.safety.humanReviewRequired,true);
@@ -72,7 +71,7 @@ test('recovers missing live statistics without requiring a Bet365 payload first'
     { BETPRO_API_FOOTBALL_KEY:'recovery-key-777' },
     base,
     {},
-    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:5 }
+    { fetchImpl,statisticsRecoveryLimit:5 }
   );
   assert.equal(result.diagnostics.attempted,true);
   assert.equal(result.diagnostics.eligibleFixtures,1);
@@ -85,7 +84,7 @@ test('recovers missing live statistics without requiring a Bet365 payload first'
   assert.equal(calls.length,1);
 });
 
-test('recovers a Bet365-matched fixture when live statistics appear on the bounded retry',async()=>{
+test('keeps a Bet365-matched fixture blocked when its single live statistics request is empty',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[{ fixtureId:111,homeTeamId:1,homeTeam:'First',awayTeamId:2,awayTeam:'Ready',scoreline:'0-0',status:'2H',minute:64,statisticsError:'LIVE_STATS_EMPTY',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };
   const payloads={ 111:{ eventId:'a' } };
@@ -93,7 +92,7 @@ test('recovers a Bet365-matched fixture when live statistics appear on the bound
   const fetchImpl=async url=>{
     if(url.includes('/fixtures/statistics?fixture=111')) {
       statisticsCalls+=1;
-      return statisticsCalls===1 ? response([]) : response(stats());
+      return response([]);
     }
     throw new Error(`unexpected_${url}`);
   };
@@ -101,13 +100,13 @@ test('recovers a Bet365-matched fixture when live statistics appear on the bound
     { BETPRO_API_FOOTBALL_KEY:'empty-retry-key-111' },
     base,
     payloads,
-    { fetchImpl,emptyStatisticsRetryDelayMs:0,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:1 }
+    { fetchImpl,statisticsRecoveryLimit:1 }
   );
-  assert.equal(statisticsCalls,2);
-  assert.deepEqual(result.diagnostics.emptyStatisticsRetries,[{ fixtureId:111,attempt:1,delayMs:0 }]);
-  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[111]);
-  assert.deepEqual(result.diagnostics.failed,[]);
-  assert.equal(result.events[0].statisticsError,null);
+  assert.equal(statisticsCalls,1);
+  assert.deepEqual(result.diagnostics.emptyStatisticsRetries,[]);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[]);
+  assert.deepEqual(result.diagnostics.failed,[{ fixtureId:111,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' }]);
+  assert.equal(result.events[0].statisticsError,'LIVE_STATS_EMPTY');
 });
 
 test('target limit bounds attempted Bet365 fixtures even when the first statistics response stays empty',async()=>{
@@ -127,13 +126,13 @@ test('target limit bounds attempted Bet365 fixtures even when the first statisti
     { BETPRO_API_FOOTBALL_KEY:'bounded-key-111' },
     base,
     payloads,
-    { fetchImpl,emptyStatisticsRetryDelayMs:0,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:1 }
+    { fetchImpl,statisticsRecoveryLimit:1 }
   );
   assert.equal(result.diagnostics.targetLimit,1);
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[111]);
   assert.deepEqual(result.diagnostics.recoveredFixtureIds,[]);
   assert.equal(calls.some(url=>url.includes('fixture=222') || url.includes('id=222')),false);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,1);
 });
 
 test('tries the next prioritized Bet365 fixture when the configured attempt limit allows it',async()=>{
@@ -154,39 +153,39 @@ test('tries the next prioritized Bet365 fixture when the configured attempt limi
     { BETPRO_API_FOOTBALL_KEY:'fallback-key-222' },
     base,
     payloads,
-    { fetchImpl,emptyStatisticsRetryDelayMs:0,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:2 }
+    { fetchImpl,statisticsRecoveryLimit:2 }
   );
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[111,222]);
   assert.deepEqual(result.diagnostics.recoveredFixtureIds,[222]);
-  assert.deepEqual(result.diagnostics.emptyStatisticsRetries,[{ fixtureId:111,attempt:1,delayMs:0 }]);
-  assert.deepEqual(result.diagnostics.failed[0],{ fixtureId:111,stage:'statistics',attempt:2,error:'LIVE_STATS_EMPTY' });
+  assert.deepEqual(result.diagnostics.emptyStatisticsRetries,[]);
+  assert.deepEqual(result.diagnostics.failed[0],{ fixtureId:111,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
   assert.equal(result.events[1].statisticsError,null);
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,2);
 });
 
-test('retries only the statistics endpoint after a rate limit',async()=>{
+test('stops immediately after a rate limit without retrying the statistics endpoint',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[{ fixtureId:333,homeTeamId:1,homeTeam:'Alpha',awayTeamId:2,awayTeam:'Beta',scoreline:'0-0',status:'2H',minute:64,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };
   const payloads={ 333:{ eventId:'c' } };
   let statisticsCalls=0;
   const fetchImpl=async url=>{
-    if(url.includes('/fixtures/statistics?fixture=333')) { statisticsCalls+=1; return statisticsCalls===1 ? rateLimitedResponse() : response(stats()); }
+    if(url.includes('/fixtures/statistics?fixture=333')) { statisticsCalls+=1; return rateLimitedResponse(); }
     throw new Error(`unexpected_${url}`);
   };
   const result=await recoverMatchedFixtureStatistics(
     { BETPRO_API_FOOTBALL_KEY:'rate-limit-key-333' },
     base,
     payloads,
-    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:1 }
+    { fetchImpl,statisticsRecoveryLimit:1 }
   );
-  assert.equal(statisticsCalls,2);
-  assert.deepEqual(result.diagnostics.rateLimitRetries,[{ fixtureId:333,stage:'statistics',attempt:1,delayMs:0 }]);
+  assert.equal(statisticsCalls,1);
+  assert.deepEqual(result.diagnostics.rateLimitRetries,[]);
   assert.deepEqual(result.diagnostics.emptyStatisticsRetries,[]);
-  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[333]);
-  assert.equal(result.diagnostics.stoppedAfterRateLimit,false);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[]);
+  assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
 });
 
-test('stops the recovery batch after a rate limit remains after the bounded retry',async()=>{
+test('stops the recovery batch after the first provider rate limit',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[
     { fixtureId:111,homeTeamId:1,homeTeam:'First',awayTeamId:2,awayTeam:'Blocked',scoreline:'0-0',status:'2H',minute:70,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } },
@@ -203,10 +202,10 @@ test('stops the recovery batch after a rate limit remains after the bounded retr
     { BETPRO_API_FOOTBALL_KEY:'stop-rate-limit-key-111' },
     base,
     payloads,
-    { fetchImpl,matchedStatisticsRetryDelayMs:0,statisticsRecoveryLimit:2 }
+    { fetchImpl,statisticsRecoveryLimit:2 }
   );
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[111]);
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,1);
   assert.equal(calls.some(url=>url.includes('id=222') || url.includes('fixture=222')),false);
 });
