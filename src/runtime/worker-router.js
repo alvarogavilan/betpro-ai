@@ -19,7 +19,7 @@ import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-p
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
-import { reportPickLaneOperationalCycle } from '../operations/pick-lane-operational-status.js';
+import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
 import * as governedPickReviewCycle from '../orchestration/governed-pick-review-cycle.js';
 import cronScheduler from '../orchestration/cron-scheduler.js';
@@ -85,8 +85,8 @@ async function readPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,PRIV
 async function readFirstVerifiedPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);}
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
-  const [privateReview,firstVerifiedPrivateReview]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true}};
+  const [privateReview,firstVerifiedPrivateReview,pickLanes]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env)]);
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
