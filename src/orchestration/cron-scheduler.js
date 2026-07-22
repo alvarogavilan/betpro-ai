@@ -7,6 +7,7 @@ const METRICS_KEY = 'scheduler:metrics:last:v1';
 const AUDIT_LAST_KEY = 'scheduler:audit:last:v1';
 const LOCK_KEY = 'scheduler:lock:v1';
 const DEFAULT_LOCK_TTL_SECONDS = 10 * 60;
+const MIN_KV_EXPIRATION_TTL_SECONDS = 60;
 const DEFAULT_PEAK_INTERVAL_MINUTES = 15;
 const DEFAULT_DAY_INTERVAL_MINUTES = 60;
 const DEFAULT_OVERNIGHT_INTERVAL_MINUTES = 120;
@@ -158,8 +159,26 @@ async function audit(env, type, data = {}, nowMs = Date.now()) {
 }
 async function releaseLock(env, runId, nowMs = Date.now()) {
   const store = kv(env);
-  if (!store?.put) return;
-  await store.put(LOCK_KEY, JSON.stringify({ runId, releasedAt: nowIso(nowMs), expiresAt: new Date(nowMs - 1000).toISOString() }), { expirationTtl: 1 });
+  if (!store) return { released: false, persisted: false, reason: 'store_unavailable' };
+  let existing = null;
+  try { existing = store.get ? safeJson(await store.get(LOCK_KEY), null) : null; } catch (e) {}
+  const existingExpiresAt = Date.parse(existing?.expiresAt || '');
+  if (existing?.runId && existing.runId !== runId && Number.isFinite(existingExpiresAt) && existingExpiresAt > nowMs) {
+    return { released: false, persisted: true, reason: 'owner_changed', lockOwner: existing.runId };
+  }
+  try {
+    if (typeof store.delete === 'function') {
+      await store.delete(LOCK_KEY);
+      return { released: true, persisted: true, method: 'delete' };
+    }
+    if (typeof store.put === 'function') {
+      await store.put(LOCK_KEY, JSON.stringify({ runId, releasedAt: nowIso(nowMs), expiresAt: new Date(nowMs - 1000).toISOString() }), { expirationTtl: MIN_KV_EXPIRATION_TTL_SECONDS });
+      return { released: true, persisted: true, method: 'expired_marker' };
+    }
+  } catch (error) {
+    return { released: false, persisted: true, reason: 'release_failed', error: clean(error?.message || error) };
+  }
+  return { released: false, persisted: false, reason: 'write_unavailable' };
 }
 async function acquireLock(env, runId, nowMs = Date.now()) {
   const store = kv(env);
@@ -185,53 +204,55 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
     await audit(env, 'scheduler_lock_skipped', skipped, nowMs);
     return skipped;
   }
-  const previousState = (await readState(env)).state;
-  const cadence = scanCadence(env, previousState, nowMs);
-  if (!force && !cadence.due) {
-    const skipped = { ok: true, skipped: true, reason: 'adaptive_cadence', runId, version: SCHEDULER_VERSION, dryRun: effectiveDryRun, startedAt, cron: controller?.cron || null, cadence };
-    await audit(env, 'scheduler_cadence_skipped', skipped, nowMs);
+  try {
+    const previousState = (await readState(env)).state;
+    const cadence = scanCadence(env, previousState, nowMs);
+    if (!force && !cadence.due) {
+      const skipped = { ok: true, skipped: true, reason: 'adaptive_cadence', runId, version: SCHEDULER_VERSION, dryRun: effectiveDryRun, startedAt, cron: controller?.cron || null, cadence };
+      await audit(env, 'scheduler_cadence_skipped', skipped, nowMs);
+      return skipped;
+    }
+    await audit(env, 'scheduler_started', { runId, cron: controller?.cron || null, dryRun: effectiveDryRun, cadence }, nowMs);
+    const previous = previousState?.snapshot || {};
+    const selectedSource = sourceFor(env, { source });
+    const allowRemote = remoteExecutionAuthorized(env, selectedSource);
+    const pipeline = await pipelineRunner({ env, source: selectedSource, allowRemote, fetchImpl });
+    const snapshot = buildSnapshot(pipeline);
+    const changes = detectChanges(previous, snapshot);
+    const shouldPersistRun = force || changes.hasChanges;
+    const finishedAtMs = nowMs;
+    const finishedAt = nowIso(finishedAtMs);
+    const metrics = {
+      eventsReceived: pipeline.eventsReceived,
+      opportunitiesAccepted: pipeline.opportunitiesAccepted,
+      opportunitiesRejected: pipeline.opportunitiesRejected,
+      picksReadyForReview: pipeline.picks?.length || 0,
+      bestPickId: pipeline.bestPick?.id || null,
+      providerError: pipeline.metrics?.providerError || null
+    };
+    const state = {
+      version: SCHEDULER_VERSION,
+      runId,
+      status: pipeline.ok ? 'completed' : 'completed_with_provider_error',
+      dryRun: effectiveDryRun,
+      cron: controller?.cron || null,
+      source: pipeline.source,
+      startedAt,
+      finishedAt,
+      cadence: null,
+      deduplication: { fingerprint: snapshot.fingerprint, skippedUnchanged: !shouldPersistRun },
+      changes,
+      metrics,
+      snapshot
+    };
+    state.cadence = scanCadence(env, state, finishedAtMs);
+    await writeKv(env, STATE_KEY, state, { expirationTtl: 60 * 60 * 24 * 30 });
+    await writeKv(env, METRICS_KEY, state.metrics, { expirationTtl: 60 * 60 * 24 * 30 });
+    await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun, cadence: state.cadence }, finishedAtMs);
+    return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, cadence: state.cadence, metrics: state.metrics, bestPick: pipeline.bestPick, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
+  } finally {
     await releaseLock(env, runId, nowMs);
-    return skipped;
   }
-  await audit(env, 'scheduler_started', { runId, cron: controller?.cron || null, dryRun: effectiveDryRun, cadence }, nowMs);
-  const previous = previousState?.snapshot || {};
-  const selectedSource = sourceFor(env, { source });
-  const allowRemote = remoteExecutionAuthorized(env, selectedSource);
-  const pipeline = await pipelineRunner({ env, source: selectedSource, allowRemote, fetchImpl });
-  const snapshot = buildSnapshot(pipeline);
-  const changes = detectChanges(previous, snapshot);
-  const shouldPersistRun = force || changes.hasChanges;
-  const finishedAtMs = nowMs;
-  const finishedAt = nowIso(finishedAtMs);
-  const metrics = {
-    eventsReceived: pipeline.eventsReceived,
-    opportunitiesAccepted: pipeline.opportunitiesAccepted,
-    opportunitiesRejected: pipeline.opportunitiesRejected,
-    picksReadyForReview: pipeline.picks?.length || 0,
-    bestPickId: pipeline.bestPick?.id || null,
-    providerError: pipeline.metrics?.providerError || null
-  };
-  const state = {
-    version: SCHEDULER_VERSION,
-    runId,
-    status: pipeline.ok ? 'completed' : 'completed_with_provider_error',
-    dryRun: effectiveDryRun,
-    cron: controller?.cron || null,
-    source: pipeline.source,
-    startedAt,
-    finishedAt,
-    cadence: null,
-    deduplication: { fingerprint: snapshot.fingerprint, skippedUnchanged: !shouldPersistRun },
-    changes,
-    metrics,
-    snapshot
-  };
-  state.cadence = scanCadence(env, state, finishedAtMs);
-  await writeKv(env, STATE_KEY, state, { expirationTtl: 60 * 60 * 24 * 30 });
-  await writeKv(env, METRICS_KEY, state.metrics, { expirationTtl: 60 * 60 * 24 * 30 });
-  await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun, cadence: state.cadence }, finishedAtMs);
-  await releaseLock(env, runId, finishedAtMs);
-  return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, cadence: state.cadence, metrics: state.metrics, bestPick: pipeline.bestPick, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
 }
 async function schedulerStatus(env = {}) {
   const store = kv(env);
@@ -293,6 +314,9 @@ module.exports = {
   STATE_KEY,
   METRICS_KEY,
   AUDIT_LAST_KEY,
+  LOCK_KEY,
+  DEFAULT_LOCK_TTL_SECONDS,
+  MIN_KV_EXPIRATION_TTL_SECONDS,
   DEFAULT_PEAK_INTERVAL_MINUTES,
   DEFAULT_DAY_INTERVAL_MINUTES,
   DEFAULT_OVERNIGHT_INTERVAL_MINUTES,
@@ -306,6 +330,8 @@ module.exports = {
   scanCadence,
   buildSnapshot,
   detectChanges,
+  acquireLock,
+  releaseLock,
   runCronScheduler,
   schedulerStatus,
   publicProviderError,
