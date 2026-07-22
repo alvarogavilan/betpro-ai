@@ -61,13 +61,14 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config requests an emergency governed scan at 11:40 Madrid without enabling betting or payments',()=>{
+test('production config removes the emergency annual cron and requests one fresh governed scan',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-22-emergency-1140-madrid-v3"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-22-post-emergency-cleanup-v4"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_FEED_PROVIDER\s*=\s*"the-odds-api"$/m);
   assert.match(config,/^BETPRO_PROVIDER_API_FOOTBALL_DISABLED\s*=\s*"true"$/m);
-  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "40 9 22 7 \*"\]$/m);
+  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*"\]$/m);
+  assert.doesNotMatch(config,/40 9 22 7 \*/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });
