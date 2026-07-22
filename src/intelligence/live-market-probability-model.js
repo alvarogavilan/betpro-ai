@@ -1,6 +1,8 @@
 const MATCH_MINUTES = 90;
+const FIRST_HALF_MINUTES = 45;
 const BASELINES = Object.freeze({
   total_goals_live: 2.6,
+  first_half_total_goals_live: 1.2,
   corners_live: 9.5,
   cards_live: 4.5,
   shots_live: 23
@@ -34,9 +36,10 @@ function poissonAtLeast(required, lambda) {
   return clamp(1 - poissonCdf(required - 1, lambda));
 }
 
-function remainingMinutes(minute) {
+function remainingMinutes(minute, horizonMinutes = MATCH_MINUTES) {
   const value = finite(minute);
-  return value === null ? null : Math.max(0, MATCH_MINUTES - Math.min(MATCH_MINUTES, value));
+  const horizon = finite(horizonMinutes);
+  return value === null || horizon === null ? null : Math.max(0, horizon - Math.min(horizon, value));
 }
 
 function reliability(minute, signalCount = 0) {
@@ -55,13 +58,14 @@ function conservativeProbability(rawProbability, minute, signalCount) {
   return clamp(0.5 + (clamp(raw) - 0.5) * weight, 0.03, 0.97);
 }
 
-function shrunkRemainingMean({ current, minute, baselineFinal, activityCurrent = current, activityScale = 1 }) {
+function shrunkRemainingMean({ current, minute, baselineFinal, activityCurrent = current, activityScale = 1, horizonMinutes = MATCH_MINUTES }) {
   const elapsed = finite(minute);
   const observed = finite(activityCurrent);
-  const remaining = remainingMinutes(elapsed);
-  if (elapsed === null || observed === null || remaining === null || elapsed < 8 || remaining <= 0) return null;
+  const horizon = finite(horizonMinutes);
+  const remaining = remainingMinutes(elapsed, horizon);
+  if (elapsed === null || observed === null || horizon === null || remaining === null || elapsed < 8 || remaining <= 0) return null;
   const observedRemaining = Math.max(0, observed * activityScale / Math.max(8, elapsed) * remaining);
-  const baselineRemaining = Math.max(0, Number(baselineFinal) * remaining / MATCH_MINUTES);
+  const baselineRemaining = Math.max(0, Number(baselineFinal) * remaining / horizon);
   return Math.max(0, Math.min(Number(baselineFinal) * 1.8, observedRemaining * 0.62 + baselineRemaining * 0.38));
 }
 
@@ -70,6 +74,7 @@ function overLineProbability(candidate = {}, line) {
   const market = candidate.market;
   const currentByMarket = {
     total_goals_live: evidence.scoreline?.total,
+    first_half_total_goals_live: evidence.scoreline?.total,
     corners_live: evidence.totalCorners,
     cards_live: evidence.totalCards,
     shots_live: evidence.totalShots
@@ -83,8 +88,8 @@ function overLineProbability(candidate = {}, line) {
   if (requiredAdditional <= 0) return 0.97;
 
   let activityCurrent = current;
-  let activityScale = 1;
-  if (market === 'total_goals_live') {
+  const goalsMarket = market === 'total_goals_live' || market === 'first_half_total_goals_live';
+  if (goalsMarket) {
     const xg = finite(evidence.totalXg);
     const shotsOnTarget = finite(evidence.totalShotsOnTarget);
     if (xg === null && shotsOnTarget === null) return null;
@@ -94,7 +99,8 @@ function overLineProbability(candidate = {}, line) {
     if (fouls !== null) activityCurrent = Math.max(current, current + fouls * 0.055);
   }
 
-  const lambda = shrunkRemainingMean({ current, minute, baselineFinal: BASELINES[market], activityCurrent, activityScale });
+  const horizonMinutes = market === 'first_half_total_goals_live' ? FIRST_HALF_MINUTES : MATCH_MINUTES;
+  const lambda = shrunkRemainingMean({ current, minute, baselineFinal: BASELINES[market], activityCurrent, horizonMinutes });
   if (lambda === null) return null;
   return conservativeProbability(poissonAtLeast(requiredAdditional, lambda), minute, signalCount);
 }
@@ -172,13 +178,14 @@ function handicapProbability(candidate = {}, line) {
 }
 
 function probabilityForExactLine(candidate = {}, line) {
-  if (['total_goals_live', 'corners_live', 'cards_live', 'shots_live'].includes(candidate.market)) return overLineProbability(candidate, line);
+  if (['total_goals_live', 'first_half_total_goals_live', 'corners_live', 'cards_live', 'shots_live'].includes(candidate.market)) return overLineProbability(candidate, line);
   if (candidate.market === 'asian_handicap_live') return handicapProbability(candidate, line);
   return null;
 }
 
 module.exports = {
   MATCH_MINUTES,
+  FIRST_HALF_MINUTES,
   BASELINES,
   finite,
   clamp,
