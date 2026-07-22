@@ -10,24 +10,12 @@ const { buildApiFootballLiveRadar } = radarAdapter;
 const { fetchBet365LivePayloads } = liveAdapter;
 
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
-const DEFAULT_RATE_LIMIT_RETRY_DELAY_MS = 65_000;
-const MAX_RATE_LIMIT_RETRY_DELAY_MS = 100_000;
-const DEFAULT_EMPTY_STATS_RETRY_DELAY_MS = 15_000;
-const MAX_EMPTY_STATS_RETRY_DELAY_MS = 30_000;
-const DEFAULT_EMPTY_STATS_ATTEMPTS = 2;
-const MAX_EMPTY_STATS_ATTEMPTS = 2;
-const DEFAULT_STATS_RECOVERY_LIMIT = 3;
-const MAX_STATS_RECOVERY_LIMIT = 10;
+const DEFAULT_EMPTY_STATS_ATTEMPTS = 1;
+const MAX_EMPTY_STATS_ATTEMPTS = 1;
+const DEFAULT_STATS_RECOVERY_LIMIT = 2;
+const MAX_STATS_RECOVERY_LIMIT = 2;
 
-function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 function apiFootballRateLimitErrors(result = {}) { return Array.isArray(result?.providerErrors) ? result.providerErrors.filter(item => item?.error === 'API_FOOTBALL_RATE_LIMITED') : []; }
-function rateLimitRetryDelayMs(result = {}, options = {}) {
-  if (Number.isFinite(options.rateLimitRetryDelayMs)) return Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.rateLimitRetryDelayMs)));
-  const retryAfterSeconds = apiFootballRateLimitErrors(result).map(item => Number(item?.quota?.retryAfter)).find(value => Number.isFinite(value) && value >= 0);
-  return Number.isFinite(retryAfterSeconds) ? Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, (retryAfterSeconds + 1) * 1_000) : DEFAULT_RATE_LIMIT_RETRY_DELAY_MS;
-}
-function matchedStatisticsRetryDelayMs(options = {}) { return Number.isFinite(options.matchedStatisticsRetryDelayMs) ? Math.max(0, Math.min(MAX_RATE_LIMIT_RETRY_DELAY_MS, Math.floor(options.matchedStatisticsRetryDelayMs))) : DEFAULT_RATE_LIMIT_RETRY_DELAY_MS; }
-function emptyStatisticsRetryDelayMs(options = {}) { return Number.isFinite(options.emptyStatisticsRetryDelayMs) ? Math.max(0, Math.min(MAX_EMPTY_STATS_RETRY_DELAY_MS, Math.floor(options.emptyStatisticsRetryDelayMs))) : DEFAULT_EMPTY_STATS_RETRY_DELAY_MS; }
 function emptyStatisticsAttempts(options = {}) { const configured = Number(options.emptyStatisticsAttempts); return Math.max(1, Math.min(MAX_EMPTY_STATS_ATTEMPTS, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_EMPTY_STATS_ATTEMPTS)); }
 function statisticsRecoveryLimit(options = {}) { const configured = Number(options.statisticsRecoveryLimit); return Math.max(1, Math.min(MAX_STATS_RECOVERY_LIMIT, Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_STATS_RECOVERY_LIMIT)); }
 function payloadForFixture(payloads = {}, fixtureId) { if (!payloads || typeof payloads !== 'object') return {}; return payloads[String(fixtureId)] || payloads[fixtureId] || {}; }
@@ -56,37 +44,13 @@ async function apiFootballJson(fetchImpl, key, path) {
   return Array.isArray(payload?.response) ? payload.response : [];
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
-async function requestWithOneRateLimitRetry(request, fixtureId, stage, diagnostics, options = {}) {
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    try { return await request(); }
-    catch (error) {
-      if (error?.rateLimited && attempt === 1) {
-        const delayMs = matchedStatisticsRetryDelayMs(options);
-        diagnostics.rateLimitRetries.push({ fixtureId,stage,attempt,delayMs });
-        await sleep(delayMs);
-        continue;
-      }
-      diagnostics.failed.push({ fixtureId,stage,attempt,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
-      return null;
-    }
+async function requestStatisticsOnce(fetchImpl, key, fixtureId, diagnostics) {
+  try {
+    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`);
+  } catch (error) {
+    diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
+    return null;
   }
-  return null;
-}
-async function requestStatisticsWithEmptyRetry(fetchImpl, key, fixtureId, diagnostics, options = {}) {
-  const attempts = emptyStatisticsAttempts(options);
-  for (let emptyAttempt = 1; emptyAttempt <= attempts; emptyAttempt += 1) {
-    const statistics = await requestWithOneRateLimitRetry(() => apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`),fixtureId,'statistics',diagnostics,options);
-    if (!statistics) return null;
-    if (statistics.length > 0) return statistics;
-    if (emptyAttempt < attempts) {
-      const delayMs = emptyStatisticsRetryDelayMs(options);
-      diagnostics.emptyStatisticsRetries.push({ fixtureId,attempt:emptyAttempt,delayMs });
-      await sleep(delayMs);
-      continue;
-    }
-    diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:emptyAttempt,error:'LIVE_STATS_EMPTY' });
-  }
-  return [];
 }
 function scoreGoals(scoreline = '') {
   const match = String(scoreline).match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);
@@ -106,7 +70,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
-  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:emptyStatisticsAttempts(options),targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,failed:[] };
+  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:1,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,failed:[] };
   if (!eligible.length) return { events,diagnostics };
   const key = apiFootballKey(env);
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
@@ -116,9 +80,12 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
     const fixtureId = event.fixtureId;
     diagnostics.targetedFixtureIds.push(fixtureId);
     const statisticsFailureStart = diagnostics.failed.length;
-    const statistics = await requestStatisticsWithEmptyRetry(fetchImpl,key,fixtureId,diagnostics,options);
+    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics);
     if (rateLimitFailureSince(diagnostics,statisticsFailureStart)) { diagnostics.stoppedAfterRateLimit=true; break; }
-    if (!statistics || statistics.length === 0) continue;
+    if (!statistics || statistics.length === 0) {
+      if (statistics) diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
+      continue;
+    }
     replacements.set(String(fixtureId),{ ...event,statisticsError:null,radar:buildApiFootballLiveRadar({ fixture:fixtureFromEvent(event),statistics }) });
     diagnostics.recoveredFixtureIds.push(fixtureId);
   }
@@ -148,16 +115,15 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   const explicitPayloads = Object.prototype.hasOwnProperty.call(options,'bet365Payloads');
   const deferStatistics = !explicitPayloads;
-  let base = await runLiveRadarScan(env, { ...options,deferStatistics });
-  let apiFootballRetry = { attempted:false,delayMs:0,recovered:false };
+  const base = await runLiveRadarScan(env, { ...options,deferStatistics });
   const rateLimitErrors = apiFootballRateLimitErrors(base);
-  if (base?.ok && rateLimitErrors.length > 0 && Number(base?.actionableEvents || 0) === 0) {
-    const delayMs = rateLimitRetryDelayMs(base, options);
-    apiFootballRetry = { attempted:true,delayMs,recovered:false };
-    await sleep(delayMs);
-    const retried = await runLiveRadarScan(env, { ...options,deferStatistics });
-    if (retried?.ok) { base = retried; apiFootballRetry.recovered = apiFootballRateLimitErrors(retried).length === 0 && Number(retried?.eventsAnalyzed || 0) > 0; }
-  }
+  const apiFootballRetry = {
+    attempted:false,
+    delayMs:0,
+    recovered:false,
+    deferredToNextCron:rateLimitErrors.length > 0,
+    reason:rateLimitErrors.length > 0 ? 'RATE_LIMIT_RETRY_DEFERRED_TO_NEXT_CRON' : null
+  };
   if (!base?.ok) return base;
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-bet365-live',diagnostics:null,error:null };
@@ -174,7 +140,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
-  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v4',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  return { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v5',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
 }
 export { statisticsRecoveryLimit, emptyStatisticsAttempts, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent };
 export default { runVerifiedLiveRadarScan };
