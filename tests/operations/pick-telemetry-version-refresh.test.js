@@ -3,21 +3,23 @@ import test from 'node:test';
 import {
   STATUS_VERSION,
   PICK_LANE_TELEGRAM_STATUS_KEY,
+  buildPickLaneOperationalTelegramMessage,
   pickLaneOperationalSignature,
   notifyPickLaneOperationalStatus
 } from '../../src/operations/pick-lane-operational-status.js';
 
 class MemoryKV{constructor(entries=[]){this.map=new Map(entries);}async get(key){return this.map.get(key)??null;}async put(key,value){this.map.set(key,value);}}
-function status(version=STATUS_VERSION){return{version,at:'2026-07-21T14:30:00.000Z',scheduler:{status:'completed',source:'remote'},prematch:{candidates:0},live:{attempted:true,fixturesReceived:0},combination:{attempted:false},overall:{verifiedReceipts:0}};}
+function status(version=STATUS_VERSION){return{version,at:'2026-07-22T08:15:00.000Z',scheduler:{status:'completed',source:'remote'},prematch:{candidates:0},live:{attempted:true,fixturesReceived:0},combination:{attempted:false},overall:{verifiedReceipts:0}};}
 
-test('operational version participates in the Telegram deduplication signature',()=>{
-  assert.equal(STATUS_VERSION,'betpro-pick-lanes-status-v3');
-  assert.equal(PICK_LANE_TELEGRAM_STATUS_KEY,'scheduler:pick-lanes:telegram-status:v2');
-  assert.notEqual(pickLaneOperationalSignature(status('v2')),pickLaneOperationalSignature(status('v3')));
+test('current operational version forces one fresh Telegram diagnostic',()=>{
+  assert.equal(STATUS_VERSION,'betpro-pick-lanes-status-v4');
+  assert.equal(PICK_LANE_TELEGRAM_STATUS_KEY,'scheduler:pick-lanes:telegram-status:v3');
+  assert.notEqual(pickLaneOperationalSignature(status('betpro-pick-lanes-status-v3')),pickLaneOperationalSignature(status()));
+  assert.match(buildPickLaneOperationalTelegramMessage(status()),/betpro-pick-lanes-status-v4/);
 });
 
-test('new telemetry version notifies once and then becomes idempotent',async()=>{
-  const oldSignature=pickLaneOperationalSignature(status('betpro-pick-lanes-status-v2'));
+test('refreshed telemetry notifies once and then becomes idempotent',async()=>{
+  const oldSignature=pickLaneOperationalSignature(status('betpro-pick-lanes-status-v3'));
   const kv=new MemoryKV([[PICK_LANE_TELEGRAM_STATUS_KEY,JSON.stringify({signature:oldSignature})]]),calls=[];
   const env={LIVE_KV:kv,BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'chat'};
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:321,chat:{id:'chat'}}})};};
@@ -26,4 +28,5 @@ test('new telemetry version notifies once and then becomes idempotent',async()=>
   assert.equal(first.notified,true);
   assert.equal(second.idempotent,true);
   assert.equal(calls.length,1);
+  assert.match(calls[0].text,/betpro-pick-lanes-status-v4/);
 });
