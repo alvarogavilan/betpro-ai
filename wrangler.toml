@@ -1,4 +1,4 @@
-# Deployment marker: governed-live-market-probability-v6-2026-07-22
+# Deployment marker: governed-live-market-probability-v7-emergency-1410-madrid-2026-07-22
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -26,11 +26,11 @@ BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-22-live-market-probability-v6"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-22-live-market-probability-v7-emergency-1410"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/15 * * * *", "10 12 22 7 *"]
