@@ -1,10 +1,10 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-21
+Updated: 2026-07-22
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current confirmed main SHA: `5c5d95672f094521e7b0daba725217439761da8c`
-Current runtime-bearing SHA: `d1de1d79200d043ef4e69f6755baa7ed9c34c513`
+Current confirmed main SHA: `fa1b4dbff1e025e596da66006ae84ddd0aa08e93`
+Current runtime-bearing SHA: `fa1b4dbff1e025e596da66006ae84ddd0aa08e93`
 
 ## Source of truth
 
@@ -64,7 +64,7 @@ PR `#528` connects LIVE and two-leg combinations to the same governed cron. PR `
 
 PR `#543` routes review messages to the dedicated private review chat before technical Alert fallbacks. PR `#544` rotates operational telemetry per version while preserving same-version idempotency.
 
-## Current runtime architecture through PR #552
+## Current runtime architecture through PR #554
 
 ### Prematch
 
@@ -97,7 +97,9 @@ PR `#543` routes review messages to the dedicated private review chat before tec
 - PR `#548` adds a read-only production mirror for the two public status endpoints.
 - PR `#549` writes a bounded redacted mirror block into issues `#249`, `#254` and `#492` while preserving historical watcher content.
 - PR `#552` expands mirror push triggers to include governed runtime, LIVE history, consensus, review, combinations, router and `wrangler.toml` changes.
-- The mirror must never expose candidate identity, odds, Shadow Ledger IDs, Telegram IDs, credentials or secrets.
+- PR `#554` exposes the already-persisted redacted `pickLanes` status through `/api/operations/pick-status`.
+- `pickLanes` contains only aggregate prematch, LIVE and combination counts, receipt-presence booleans, provider errors and `nearestBlocker` values.
+- The public status must never expose candidate identity, teams, selections, odds, Shadow Ledger IDs, Telegram IDs, credentials or secrets.
 
 ## Professional report standard
 
@@ -128,13 +130,19 @@ The protected issue bodies and completed watcher artifacts currently available a
 - issue `#254` still exposes run `29779888317`, with zero LIVE fixtures analysed and `API_FOOTBALL_RATE_LIMITED`;
 - issue `#492` contains no provider-returned X `postId` and no independently verified follower analytics.
 
-The old watcher results must not be treated as proof of the current production blocker after PRs `#538–#552`.
+The old watcher results must not be treated as proof of the current production blocker after PRs `#538–#554`.
 
-Both read-only Workers endpoints were opened again after `main` `5c5d95672f094521e7b0daba725217439761da8c`, but the hostname did not resolve from the CTO execution network. The latest main commit has no readable associated workflow run through the available connector. Absence of readable status is not evidence that Cloudflare did or did not produce a candidate.
+Both read-only Workers endpoints were opened again after `main` `fa1b4dbff1e025e596da66006ae84ddd0aa08e93`, but the hostname did not resolve from the CTO execution network. The direct failure was DNS resolution, not an application response. Absence of readable status is not evidence that Cloudflare did or did not produce a candidate.
 
 ### Nearest confirmed blocker
 
 `CURRENT_PRODUCTION_STATUS_UNREADABLE`
+
+The previous code-level observability blocker `PICK_LANE_STATUS_NOT_EXPOSED` is closed by PR `#554`. The next readable production response or successful mirror run must use:
+
+- `pickLanes.prematch.nearestBlocker`;
+- `pickLanes.live.nearestBlocker`;
+- `pickLanes.combination.nearestBlocker`.
 
 No current evidence proves any of the following:
 
@@ -157,7 +165,7 @@ PRs `#486`, `#489`, `#510`, `#511` and `#521` implement governed automatic organ
 
 ## GitHub Actions incident
 
-Recent PR checks continue to create jobs with `steps=null`, no executable logs and no artifacts, while the latest `main` SHA currently has no readable associated run through the connector. This is infrastructure/observability failure, not an application-test result.
+PR `#554` run `29886888561`, job `88819156449`, again completed with `steps=null`, no executable logs and no artifacts. This is infrastructure/observability failure, not an application-test result.
 
 A merge exception is allowed only when all are true:
 
@@ -168,7 +176,7 @@ A merge exception is allowed only when all are true:
 5. the exception and evidence are documented;
 6. production is rechecked after merge.
 
-Do not use this exception for ordinary test failures with actionable logs.
+For PR `#554`, exact-head Cloudflare Preview build `76603df6-a4ae-43af-ab86-9d474c7ac70c` was green, the PR was mergeable and independent executable contract validation passed 10/10 assertions. Do not use this exception for ordinary test failures with actionable logs.
 
 ## Data, intelligence, library and Bible
 
@@ -182,10 +190,10 @@ Do not use this exception for ordinary test failures with actionable logs.
 ## Immediate next work
 
 1. Read `/api/operations/pick-status` from a network that resolves the Workers hostname, inspect the next private Telegram lane-status message, or inspect a successful production-mirror run triggered by current runtime files.
-2. Confirm the served runtime is at least `d1de1d79200d043ef4e69f6755baa7ed9c34c513`.
-3. If `verifiedPrivateReceiptEver` is true, confirm Álvaro received the private review message and preserve only receipt-presence proof publicly.
-4. If there is no receipt, identify the first current blocker from prematch/LIVE counts, provider error, exact-line consensus, historical join and private-review result.
-5. Correct only that observed blocker; do not change Bet365, three-bookmaker consensus, evidence, probability, Value or committee rules speculatively.
+2. Confirm the served runtime is at least `fa1b4dbff1e025e596da66006ae84ddd0aa08e93`.
+3. Read all three `pickLanes.*.nearestBlocker` values and correct only the first current blocker.
+4. If `verifiedPrivateReceiptEver` or `pickLanes.overall.verifiedReceipts` is positive, confirm Álvaro received the private review message and preserve only receipt-presence proof publicly.
+5. Do not change Bet365, three-bookmaker consensus, evidence, probability, Value or committee rules speculatively.
 6. Confirm a combination review only after two eligible distinct-fixture records exist; never fabricate legs.
 7. For X, require complete OAuth and a provider-returned `postId`; do not claim publication or growth from readiness alone.
 8. Continue non-conflicting two-to-three-season data, last-minute intelligence, lawful library, training and Bible work without consuming protected provider quota.
