@@ -82,7 +82,7 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config enables three bounded governed retries for the LIVE probability runtime',()=>{
+test('production config enables three bounded governed retries and one emergency LIVE scan',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-22-live-market-probability-v6"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
@@ -91,7 +91,6 @@ test('production config enables three bounded governed retries for the LIVE prob
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_FEED_PROVIDER\s*=\s*"the-odds-api"$/m);
   assert.match(config,/^BETPRO_PROVIDER_API_FOOTBALL_DISABLED\s*=\s*"true"$/m);
-  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*"\]$/m);
-  assert.doesNotMatch(config,/40 9 22 7 \*/);
+  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "5 12 22 7 \*"\]$/m);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });
