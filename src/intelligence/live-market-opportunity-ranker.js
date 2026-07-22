@@ -2,6 +2,7 @@ const MARKET_FAMILIES = Object.freeze({
   next_goal:'goals',
   team_to_score:'goals',
   total_goals_live:'goals',
+  first_half_total_goals_live:'goals',
   btts_live:'goals',
   corners_live:'corners',
   cards_live:'cards',
@@ -9,12 +10,13 @@ const MARKET_FAMILIES = Object.freeze({
   asian_handicap_live:'handicap'
 });
 
-const EXACT_LINE_MARKETS=new Set(['total_goals_live','corners_live','cards_live','shots_live','asian_handicap_live']);
+const EXACT_LINE_MARKETS=new Set(['total_goals_live','first_half_total_goals_live','corners_live','cards_live','shots_live','asian_handicap_live']);
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 const DEFAULT_MIN_SIGNAL_COUNT=3;
 
 function finite(value){
+  if(value===null||value===undefined||value==='')return null;
   const parsed=Number(value);
   return Number.isFinite(parsed)?parsed:null;
 }
