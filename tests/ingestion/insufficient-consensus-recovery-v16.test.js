@@ -22,17 +22,18 @@ test('classifies a successful but shallow provider response as recoverable',()=>
   assert.equal(selectedConsensusRecoveryReason({capabilityBlocked:false,failures:[{reason:'stale_quote'}]}),null);
 });
 
-test('recovers an HTTP 200 insufficient-bookmaker response with selected Bet365 peer plus backpressured API-Football peer',async()=>{
+test('recovers the production HTTP 200 insufficient-bookmaker response with selected Bet365 peer plus backpressured API-Football peer',async()=>{
   installSelectedConsensusRecovery(adapter);
   const now=Date.parse('2026-07-23T00:30:00.000Z');
   const fresh='2026-07-23T00:29:00.000Z';
   const kickoff='2026-07-23T01:30:00.000Z';
+  const productionBasket='Bet365,Winamax FR,SingBet,William Hill,Betway';
   const calls=[];
   const fetchImpl=async(url,options={})=>{
     const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
     calls.push({host:parsed.hostname,path:parsed.pathname,bookmakers,headers:options.headers||{}});
     if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
-    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response(oneBookPayload(fresh));
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers===productionBasket)return response(oneBookPayload(fresh));
     if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
     if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[fixture(kickoff)]},200,{'x-ratelimit-limit':'10','x-ratelimit-remaining':'9'});
     if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOdds(fresh)]},200,{'x-ratelimit-limit':'10','x-ratelimit-remaining':'8'});
@@ -42,6 +43,7 @@ test('recovers an HTTP 200 insufficient-bookmaker response with selected Bet365 
     BETPRO_ODDS_API_IO_KEY:'test',
     BETPRO_API_FOOTBALL_KEY:'test',
     BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds',
+    BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:productionBasket,
     BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'
   },fetchImpl,now,[{id:'event-1',startsAt:kickoff,homeTeam:'Home',awayTeam:'Away',odds:[]}]);
   assert.equal(result.events.length,1);
