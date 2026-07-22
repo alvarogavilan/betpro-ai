@@ -6,8 +6,8 @@ import * as base from './pick-lane-operational-status-base.js';
 export * from './pick-lane-operational-status-base.js';
 
 const PICK_LANE_STATUS_KEY=base.PICK_LANE_STATUS_KEY;
-const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v4';
-const STATUS_VERSION='betpro-pick-lanes-status-v5';
+const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v5';
+const STATUS_VERSION='betpro-pick-lanes-status-v6';
 
 function refreshed(status){return status&&typeof status==='object'?{...status,version:STATUS_VERSION}:status;}
 function remappedStore(store){
