@@ -3,9 +3,11 @@
 Updated: 2026-07-22
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current confirmed main SHA: `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`
+Current runtime checkpoint SHA: `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`
 Current runtime-bearing SHA: `e48b1c2e209f51cc4cc17746d2852286325a9095`
 Current diagnostic SHA: `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`
+
+The exact `main` tip must always be read from GitHub immediately before work. It is intentionally not embedded here because merging a handoff PR changes that SHA and would make the document stale at the moment of merge.
 
 ## Source of truth
 
@@ -102,15 +104,17 @@ PR `#587` rotated the redacted private operational diagnostic to `betpro-pick-la
 
 ## Current verified production truth
 
-- `main` is `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`.
+- GitHub `main` includes PR `#588`; its exact tip must be queried live rather than copied into this file.
+- The current runtime checkpoint remains `8833ae6df6f35c6f97816480a7a1ce5250dcff5f` and the runtime-bearing SHA remains `e48b1c2e209f51cc4cc17746d2852286325a9095`.
 - There are no open PRs at this checkpoint.
 - PR `#586` exact-head Cloudflare Preview was green, build `32237d84-ca92-4e20-a8d0-c960671f8b50`; independent validation passed 5/5; CI run `29922684333`, job `88931843803`, ended before steps with no logs.
 - PR `#587` exact-head Cloudflare Preview was green, build `06b93e9d-e80b-446c-adcd-2fb570198466`; CI run `29923762424`, job `88935531542`, ended before steps with no logs.
+- PR `#588` exact-head Cloudflare Preview was green, build `2f905ae1-21ab-4a0c-bc10-baba5dcc2c30`; CI run `29930263645`, job `88957822910`, ended before steps with no logs or artifacts.
 - Issue `#249` still exposes watcher run `29785079431`, older than v10.
 - Issue `#254` still exposes watcher run `29779888317`, mode v4 and an old `API_FOOTBALL_RATE_LIMITED` result; it is not v10 evidence.
 - Issue `#435` remains a historical false positive with null Telegram IDs and is not delivery proof.
 - Issue `#492` contains no real X `postId` or verified follower analytics.
-- Direct requests to both public Workers endpoints were attempted from the CTO execution environment but did not return readable application state.
+- Direct DNS resolution of the production hostname and two exact public endpoints failed from the CTO execution environment; the same failure affected known Cloudflare Preview hostnames in that suffix.
 - No accessible evidence proves v10 produced a candidate, a new `PENDING_HUMAN_REVIEW`, a new Shadow Ledger record, both Telegram receipt IDs, a delivered combination or an X `postId`.
 
 The endpoint access failure is not proof of a Cloudflare runtime failure.
@@ -126,8 +130,8 @@ No further provider, Bet365, evidence, probability, Value, committee, Shadow Led
 Use the first available source below:
 
 1. a successful response from `/api/operations/pick-status` showing `forceScan`, `pickLanes`, diagnostic v6 and receipt-presence booleans;
-2. the private Telegram message `PICK ENTREGADO` or `ESTADO EXACTO DE PICKS · betpro-pick-lanes-status-v6` produced after runtime `8833ae6d`;
-3. a successful production mirror or protected watcher artifact newer than `8833ae6d`;
+2. the private Telegram message `PICK ENTREGADO` or `ESTADO EXACTO DE PICKS · betpro-pick-lanes-status-v6` produced after runtime checkpoint `8833ae6d`;
+3. a successful production mirror or protected watcher artifact newer than runtime checkpoint `8833ae6d`;
 4. an updated issue `#435` reconciler result produced after v10.
 
 If both receipt-presence booleans are true, verify the private message before declaring success. Otherwise correct only the first current `pickLanes.*.nearestBlocker`. Do not relax Bet365, consensus, evidence, probability, Value or committee gates. Do not rotate another force version merely because the current result is unreadable.
