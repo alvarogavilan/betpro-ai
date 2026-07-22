@@ -12,13 +12,23 @@ const CREDENTIAL_PAIRS=Object.freeze([
   {token:'TELEGRAM_BOT_TOKEN',chat:'TELEGRAM_CHAT_ID',privateDestination:true},
   {token:'BETPRO_ALERT_BOT_TOKEN',chat:'BETPRO_ALERT_CHAT_ID',privateDestination:false}
 ]);
+const RETRYABLE_CREDENTIAL_ERRORS=new Set(['TELEGRAM_SEND_FAILED','TELEGRAM_REVIEW_SEND_FAILED','TELEGRAM_BOT_TOKEN_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED','TELEGRAM_REVIEW_NOT_CONFIGURED']);
 
-export function privateReviewTelegramCredentials(env={}){
+export function privateReviewTelegramCredentialPairs(env={}){
+  const seen=new Set(),pairs=[];
   for(const pair of CREDENTIAL_PAIRS){
     const token=text(env?.[pair.token]),chatId=text(env?.[pair.chat]);
-    if(token&&chatId)return{token,chatId,tokenSource:pair.token,chatIdSource:pair.chat,privateDestination:pair.privateDestination};
+    if(!token||!chatId)continue;
+    const identity=`${token}\u0000${chatId}`;
+    if(seen.has(identity))continue;
+    seen.add(identity);
+    pairs.push({token,chatId,tokenSource:pair.token,chatIdSource:pair.chat,privateDestination:pair.privateDestination});
   }
-  return{token:'',chatId:'',tokenSource:null,chatIdSource:null,privateDestination:false};
+  return pairs;
+}
+
+export function privateReviewTelegramCredentials(env={}){
+  return privateReviewTelegramCredentialPairs(env)[0]||{token:'',chatId:'',tokenSource:null,chatIdSource:null,privateDestination:false};
 }
 
 export async function reconcilePrivateReviewReceipt(env={},result={}){
@@ -34,14 +44,28 @@ export async function reconcilePrivateReviewReceipt(env={},result={}){
   return result;
 }
 
-export async function sendPendingReviewTelegram(env={},record,key){
-  const credentials=privateReviewTelegramCredentials(env);
-  if(!credentials.token||!credentials.chatId)return{ok:false,error:'TELEGRAM_REVIEW_NOT_CONFIGURED'};
-  const adapted={...env,BETPRO_ALERT_BOT_TOKEN:credentials.token,BETPRO_ALERT_CHAT_ID:credentials.chatId};
-  const canonical=await sendCanonicalPendingReview(adapted,record,key);
-  const result=await reconcilePrivateReviewReceipt(env,canonical);
-  return{...result,credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource},privateDestination:credentials.privateDestination};
+function retryableCredentialFailure(result={}){
+  return result?.ok!==true&&!result?.inProgress&&!result?.duplicate&&RETRYABLE_CREDENTIAL_ERRORS.has(text(result?.error));
+}
+function attemptSummary(credentials,result={}){return{tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,privateDestination:credentials.privateDestination,ok:result?.ok===true,error:result?.error||null,httpStatus:result?.httpStatus??null};}
+
+export async function sendPendingReviewTelegram(env={},record,key,options={}){
+  const pairs=privateReviewTelegramCredentialPairs(env);
+  if(!pairs.length)return{ok:false,error:'TELEGRAM_REVIEW_NOT_CONFIGURED'};
+  const canonicalSender=options.sendCanonicalPendingReview||sendCanonicalPendingReview;
+  const reconcile=options.reconcilePrivateReviewReceipt||reconcilePrivateReviewReceipt;
+  const attempts=[];
+  let last={ok:false,error:'TELEGRAM_REVIEW_NOT_CONFIGURED'};
+  for(const credentials of pairs){
+    const adapted={...env,BETPRO_ALERT_BOT_TOKEN:credentials.token,BETPRO_ALERT_CHAT_ID:credentials.chatId};
+    const canonical=await canonicalSender(adapted,record,key);
+    const result=await reconcile(env,canonical);
+    attempts.push(attemptSummary(credentials,result));
+    last={...result,credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource},privateDestination:credentials.privateDestination,credentialAttempts:attempts};
+    if(result?.ok===true||!retryableCredentialFailure(result))return last;
+  }
+  return last;
 }
 
-export{CREDENTIAL_PAIRS};
-export default{privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendPendingReviewTelegram};
+export{CREDENTIAL_PAIRS,RETRYABLE_CREDENTIAL_ERRORS,retryableCredentialFailure};
+export default{privateReviewTelegramCredentialPairs,privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendPendingReviewTelegram};
