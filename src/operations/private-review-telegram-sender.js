@@ -2,13 +2,23 @@ import { sendPendingReviewTelegram as sendCanonicalPendingReview } from './priva
 import { confirmPrivateReviewNotification,privateReviewNotificationKeyFromFingerprint,readPrivateReviewNotificationReceipt } from './private-review-delivery-policy.js';
 
 function text(value){return String(value??'').trim();}
-function firstConfigured(env,names){for(const name of names){const value=text(env?.[name]);if(value)return{name,value};}return{name:null,value:''};}
 function hasReceipt(value={}){return value.messageId!==null&&value.messageId!==undefined&&Boolean(text(value.chatId));}
 
+const CREDENTIAL_PAIRS=Object.freeze([
+  {token:'BETPRO_PRIVATE_REVIEW_BOT_TOKEN',chat:'BETPRO_PRIVATE_REVIEW_CHAT_ID',privateDestination:true},
+  {token:'BETPRO_TELEGRAM_BOT_TOKEN',chat:'BETPRO_TELEGRAM_PRIVATE_CHAT_ID',privateDestination:true},
+  {token:'PRIVATE_BOT_TOKEN',chat:'PRIVATE_CHAT_ID',privateDestination:true},
+  {token:'BETPRO_TELEGRAM_BOT_TOKEN',chat:'BETPRO_TELEGRAM_CHAT_ID',privateDestination:true},
+  {token:'TELEGRAM_BOT_TOKEN',chat:'TELEGRAM_CHAT_ID',privateDestination:true},
+  {token:'BETPRO_ALERT_BOT_TOKEN',chat:'BETPRO_ALERT_CHAT_ID',privateDestination:false}
+]);
+
 export function privateReviewTelegramCredentials(env={}){
-  const token=firstConfigured(env,['BETPRO_PRIVATE_REVIEW_BOT_TOKEN','BETPRO_TELEGRAM_BOT_TOKEN','PRIVATE_BOT_TOKEN','TELEGRAM_BOT_TOKEN','BETPRO_ALERT_BOT_TOKEN']);
-  const chat=firstConfigured(env,['BETPRO_PRIVATE_REVIEW_CHAT_ID','BETPRO_TELEGRAM_PRIVATE_CHAT_ID','PRIVATE_CHAT_ID','BETPRO_TELEGRAM_CHAT_ID','TELEGRAM_CHAT_ID','BETPRO_ALERT_CHAT_ID']);
-  return{token:token.value,chatId:chat.value,tokenSource:token.name,chatIdSource:chat.name,privateDestination:Boolean(chat.name&&chat.name!=='BETPRO_ALERT_CHAT_ID')};
+  for(const pair of CREDENTIAL_PAIRS){
+    const token=text(env?.[pair.token]),chatId=text(env?.[pair.chat]);
+    if(token&&chatId)return{token,chatId,tokenSource:pair.token,chatIdSource:pair.chat,privateDestination:pair.privateDestination};
+  }
+  return{token:'',chatId:'',tokenSource:null,chatIdSource:null,privateDestination:false};
 }
 
 export async function reconcilePrivateReviewReceipt(env={},result={}){
@@ -33,4 +43,5 @@ export async function sendPendingReviewTelegram(env={},record,key){
   return{...result,credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource},privateDestination:credentials.privateDestination};
 }
 
+export{CREDENTIAL_PAIRS};
 export default{privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendPendingReviewTelegram};
