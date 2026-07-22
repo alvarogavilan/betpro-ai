@@ -6,6 +6,7 @@ function array(...values){ for(const value of values)if(Array.isArray(value))ret
 function hasEvidence(value){ return Boolean(object(value)&&Object.keys(value).length); }
 function enabled(value){ return value===true||text(value).toLowerCase()==='true'; }
 function nowIso(options={}){ return text(options.now)||new Date().toISOString(); }
+function hasTelegramReceipt(value={}){ return value.messageId!==null&&value.messageId!==undefined&&Boolean(text(value.chatId)); }
 function stableHash(value){ const input=JSON.stringify(value); let hash=2166136261; for(let index=0;index<input.length;index+=1){ hash^=input.charCodeAt(index); hash=Math.imul(hash,16777619); } return (hash>>>0).toString(16).padStart(8,'0'); }
 
 function proposalFromCanonicalPick(pick={},options={}){
@@ -104,17 +105,19 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   const record=persisted.record;
   const key=persisted.key;
   if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,safety};
-  if(record?.telegram?.reviewRequested===true)return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,recordId:record.recordId,reviewRequested:true,messageId:record.telegram.reviewMessageId||null,chatId:record.telegram.reviewChatId||null,safety};
+  const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
+  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,safety};
   const sent=await loaded.sendPendingReviewTelegram(env,record,key);
   if(!sent?.ok)return{ok:false,attempted:true,stage:'private_telegram_review',persisted:true,recordId:record.recordId,reviewRequested:false,error:sent?.error||'TELEGRAM_REVIEW_SEND_FAILED',blockers:sent?.blockers||[],safety};
-  if(sent.duplicate)return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,recordId:record.recordId,reviewRequested:true,duplicate:true,messageId:sent.messageId||null,chatId:sent.chatId||null,safety};
-  const at=nowIso(options);
-  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:at,reviewMessageId:sent.messageId??null,reviewChatId:sent.chatId??null,reviewId:sent.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PRIVATE_REVIEW_REQUESTED',at,messageId:sent.messageId??null,chatId:sent.chatId??null}]};
+  const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
+  if(!hasTelegramReceipt(receipt))return{ok:false,attempted:true,stage:'private_telegram_review',persisted:true,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],safety};
+  const at=nowIso(options),auditEvent=sent.duplicate===true?'PRIVATE_REVIEW_RECEIPT_RECONCILED':'PRIVATE_REVIEW_REQUESTED';
+  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
   if(env?.LIVE_KV?.put){
     await env.LIVE_KV.put(key,JSON.stringify(updated));
     await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
   }
-  return{ok:true,attempted:true,persisted:!duplicate,recordId:updated.recordId,reviewRequested:true,messageId:sent.messageId??null,chatId:sent.chatId??null,safety};
+  return{ok:true,attempted:true,persisted:!duplicate,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,safety};
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,stableHash,probability};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,stableHash,probability,hasTelegramReceipt};
