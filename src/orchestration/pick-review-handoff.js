@@ -8,6 +8,11 @@ function enabled(value){ return value===true||text(value).toLowerCase()==='true'
 function nowIso(options={}){ return text(options.now)||new Date().toISOString(); }
 function hasTelegramReceipt(value={}){ return value.messageId!==null&&value.messageId!==undefined&&Boolean(text(value.chatId)); }
 function stableHash(value){ const input=JSON.stringify(value); let hash=2166136261; for(let index=0;index<input.length;index+=1){ hash^=input.charCodeAt(index); hash=Math.imul(hash,16777619); } return (hash>>>0).toString(16).padStart(8,'0'); }
+function safeJson(value){ try{return JSON.parse(value);}catch{return null;} }
+
+const LATEST_SHADOW_POINTER_KEY='betpro:shadow:picks:latest';
+const DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS=900;
+const MAX_PREMATCH_WINDOW_MS=24*60*60*1000;
 
 function proposalFromCanonicalPick(pick={},options={}){
   const source=object(pick?.source?.opportunity)||{};
@@ -92,32 +97,74 @@ async function defaultDependencies(){
   return{persistShadowPickRecord,sendPendingReviewTelegram};
 }
 
+function pendingReviewFreshness(record={},env={},options={}){
+  const publication=object(record.publication)||{};
+  const nowMs=Date.parse(nowIso(options));
+  if(!Number.isFinite(nowMs))return{ok:false,blockers:['CURRENT_TIME_REQUIRED']};
+  const live=publication.live===true||text(publication.status).toLowerCase().includes('live');
+  if(live){
+    const observedMs=Date.parse(text(record.observedAt));
+    const maxAgeSeconds=Math.max(60,Math.min(900,Math.floor(finite(env.BETPRO_LIVE_REVIEW_MAX_AGE_SECONDS)??DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS)));
+    const ageMs=nowMs-observedMs;
+    if(!Number.isFinite(observedMs))return{ok:false,blockers:['LIVE_OBSERVED_AT_REQUIRED']};
+    if(ageMs<0||ageMs>maxAgeSeconds*1000)return{ok:false,blockers:['LIVE_PENDING_REVIEW_EXPIRED'],ageSeconds:Math.floor(ageMs/1000),maxAgeSeconds};
+    return{ok:true,live:true,ageSeconds:Math.floor(ageMs/1000),maxAgeSeconds};
+  }
+  const kickoffMs=Date.parse(text(publication.kickoff));
+  const remainingMs=kickoffMs-nowMs;
+  if(!Number.isFinite(kickoffMs))return{ok:false,blockers:['KICKOFF_REQUIRED']};
+  if(remainingMs<=0)return{ok:false,blockers:['PREMATCH_EVENT_ALREADY_STARTED']};
+  if(remainingMs>MAX_PREMATCH_WINDOW_MS)return{ok:false,blockers:['PREMATCH_OUTSIDE_24H_WINDOW']};
+  return{ok:true,live:false,remainingMs};
+}
+
+async function readLatestShadowRecord(env={}){
+  if(!env?.LIVE_KV?.get)return null;
+  const pointer=safeJson(await env.LIVE_KV.get(LATEST_SHADOW_POINTER_KEY));
+  const key=text(pointer?.key);
+  if(!key)return null;
+  const record=safeJson(await env.LIVE_KV.get(key));
+  return record?{key,record}:null;
+}
+
+async function deliverPendingRecord({env={},record,key,options={},loaded,safety,persisted=false,recovery=false}={}){
+  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,recoveredPendingReview:recovery,safety};
+  const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
+  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,recoveredPendingReview:recovery,safety};
+  const sent=await loaded.sendPendingReviewTelegram(env,record,key);
+  if(!sent?.ok)return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:sent?.error||'TELEGRAM_REVIEW_SEND_FAILED',blockers:sent?.blockers||[],recoveredPendingReview:recovery,safety};
+  const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
+  if(!hasTelegramReceipt(receipt))return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],recoveredPendingReview:recovery,safety};
+  const at=nowIso(options),auditEvent=sent.duplicate===true?'PRIVATE_REVIEW_RECEIPT_RECONCILED':recovery?'PRIVATE_REVIEW_RETRIED_FROM_PENDING':'PRIVATE_REVIEW_REQUESTED';
+  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
+  if(env?.LIVE_KV?.put){
+    await env.LIVE_KV.put(key,JSON.stringify(updated));
+    await env.LIVE_KV.put(LATEST_SHADOW_POINTER_KEY,JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
+  }
+  return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,recoveredPendingReview:recovery,safety};
+}
+
+async function reconcileLatestPendingReview({env={},options={},dependencies=null,safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false}}={}){
+  const latest=await readLatestShadowRecord(env);
+  if(!latest)return{ok:true,attempted:false,skipped:'no_best_pick',reviewRequested:false,recoveredPendingReview:false,safety};
+  if(latest.record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:false,skipped:'latest_shadow_record_not_pending',recordId:latest.record?.recordId||null,reviewRequested:false,recoveredPendingReview:false,safety};
+  const freshness=pendingReviewFreshness(latest.record,env,options);
+  if(!freshness.ok)return{ok:true,attempted:false,skipped:'pending_review_not_fresh',recordId:latest.record?.recordId||null,blockers:freshness.blockers,reviewRequested:false,recoveredPendingReview:false,safety};
+  const loaded=dependencies||await defaultDependencies();
+  return deliverPendingRecord({env,record:latest.record,key:latest.key,options,loaded,safety,persisted:false,recovery:true});
+}
+
 async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},dependencies=null}={}){
   const safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false};
   if(!enabled(env.BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED))return{ok:true,attempted:false,skipped:'private_review_automation_disabled',safety};
-  if(!bestPick)return{ok:true,attempted:false,skipped:'no_best_pick',safety};
+  if(!bestPick)return reconcileLatestPendingReview({env,options,dependencies,safety});
   const built=proposalFromCanonicalPick(bestPick,options);
   if(!built.ok)return{ok:false,attempted:true,stage:'validation',blockers:built.blockers,persisted:false,reviewRequested:false,safety};
   const loaded=dependencies||await defaultDependencies();
   const persisted=await loaded.persistShadowPickRecord(env,{proposal:built.proposal,evidenceHash:built.evidenceHash,now:nowIso(options)});
   const duplicate=Array.isArray(persisted?.blockers)&&persisted.blockers.includes('SHADOW_RECORD_ALREADY_EXISTS');
   if(!persisted?.persisted&&!duplicate)return{ok:false,attempted:true,stage:'shadow_ledger',blockers:persisted?.blockers||['SHADOW_PICK_PERSIST_FAILED'],persisted:false,reviewRequested:false,safety};
-  const record=persisted.record;
-  const key=persisted.key;
-  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,safety};
-  const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
-  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted:!duplicate,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,safety};
-  const sent=await loaded.sendPendingReviewTelegram(env,record,key);
-  if(!sent?.ok)return{ok:false,attempted:true,stage:'private_telegram_review',persisted:true,recordId:record.recordId,reviewRequested:false,error:sent?.error||'TELEGRAM_REVIEW_SEND_FAILED',blockers:sent?.blockers||[],safety};
-  const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
-  if(!hasTelegramReceipt(receipt))return{ok:false,attempted:true,stage:'private_telegram_review',persisted:true,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],safety};
-  const at=nowIso(options),auditEvent=sent.duplicate===true?'PRIVATE_REVIEW_RECEIPT_RECONCILED':'PRIVATE_REVIEW_REQUESTED';
-  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
-  if(env?.LIVE_KV?.put){
-    await env.LIVE_KV.put(key,JSON.stringify(updated));
-    await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
-  }
-  return{ok:true,attempted:true,persisted:!duplicate,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,safety};
+  return deliverPendingRecord({env,record:persisted.record,key:persisted.key,options,loaded,safety,persisted:!duplicate,recovery:false});
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,stableHash,probability,hasTelegramReceipt};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY};
