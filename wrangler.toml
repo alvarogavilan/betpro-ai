@@ -1,4 +1,4 @@
-# Deployment marker: prematch-provider-routing-2026-07-22
+# Deployment marker: daytime-prematch-cadence-2026-07-22
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -10,6 +10,7 @@ BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
 BETPRO_CRON_DRY_RUN = "true"
 BETPRO_LEGACY_CRON_ENABLED = "false"
+BETPRO_CRON_DAY_INTERVAL_MINUTES = "30"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "900"
 BETPRO_PROVIDER_API_FOOTBALL_DISABLED = "true"
 BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "generic"
