@@ -1,3 +1,5 @@
+const probabilityModel = require('./live-market-probability-model');
+
 function finite(value){
   const parsed=Number(value);
   return Number.isFinite(parsed)?parsed:null;
@@ -29,7 +31,7 @@ function projectedLines(candidate={}){
   return [];
 }
 
-function probabilityForLine(candidate={},line){
+function upstreamProbabilityForLine(candidate={},line){
   const probabilities=candidate?.lineProbabilities;
   if(!probabilities||typeof probabilities!=='object') return null;
   const raw=Array.isArray(probabilities)
@@ -41,12 +43,18 @@ function probabilityForLine(candidate={},line){
   return normalized>=0&&normalized<=1?normalized:null;
 }
 
+function probabilityForLine(candidate={},line){
+  const upstream=upstreamProbabilityForLine(candidate,line);
+  return upstream!==null?upstream:probabilityModel.probabilityForExactLine(candidate,line);
+}
+
 function expandCandidate(candidate={}){
   if(Number.isFinite(Number(candidate.line))) return [{...candidate}];
   const lines=projectedLines(candidate);
   if(!lines.length) return [{...candidate}];
   return lines.map(line=>{
-    const probability=probabilityForLine(candidate,line);
+    const upstream=upstreamProbabilityForLine(candidate,line);
+    const probability=upstream!==null?upstream:probabilityModel.probabilityForExactLine(candidate,line);
     const expanded={
       ...candidate,
       line,
@@ -55,7 +63,10 @@ function expandCandidate(candidate={}){
     delete expanded.lineProbabilities;
     if(probability!==null){
       expanded.modelProbability=probability;
-      expanded.probabilitySource=candidate.lineProbabilitySource||candidate.probabilitySource||'UPSTREAM_LINE_SPECIFIC_MODEL';
+      expanded.probabilitySource=upstream!==null
+        ? candidate.lineProbabilitySource||candidate.probabilitySource||'UPSTREAM_LINE_SPECIFIC_MODEL'
+        : 'CONSERVATIVE_OBSERVED_PACE_MODEL_V1';
+      delete expanded.probabilityBlocker;
     }else{
       delete expanded.modelProbability;
       delete expanded.probabilitySource;
@@ -69,4 +80,4 @@ function expandLiveMarketCandidates(candidates=[]){
   return (Array.isArray(candidates)?candidates:[]).flatMap(expandCandidate);
 }
 
-module.exports={finite,halfLine,projectedLines,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
+module.exports={finite,halfLine,projectedLines,upstreamProbabilityForLine,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
