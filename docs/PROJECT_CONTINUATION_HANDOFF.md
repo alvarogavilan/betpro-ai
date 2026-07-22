@@ -3,8 +3,8 @@
 Updated: 2026-07-22
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current confirmed main SHA: `a561a0283328812f7bee3c90fbc7a6adda377c51`
-Current runtime-bearing SHA: `a561a0283328812f7bee3c90fbc7a6adda377c51`
+Current confirmed main SHA: `257bd6f6b0ce9708c37c1a33b9d4da1ead857026`
+Current runtime-bearing SHA: `257bd6f6b0ce9708c37c1a33b9d4da1ead857026`
 
 ## Source of truth
 
@@ -59,9 +59,9 @@ PRs `#450` and `#453` implement review and destination controls. PRs `#515–#51
 
 PR `#526` forwards every eligible prematch candidate instead of discarding all but `bestPick`. PR `#528` connects LIVE and two-leg combinations. PR `#532` labels combined odds as a theoretical product, not a final Bet365 combination quote. PR `#534` recognizes real combination receipts. PR `#543` routes review messages to the dedicated private review chat before technical fallbacks.
 
-### Receipt integrity — PR #556
+### Receipt integrity and Telegram transport
 
-PR `#556` closes the production defect where a reserved notification fingerprint could be reported as delivered even when `messageId` and `chatId` were null.
+PR `#556` closes the defect where a reserved notification fingerprint could be reported as delivered even when `messageId` and `chatId` were null.
 
 - A reservation without a receipt is a three-minute recoverable lease, not a delivery.
 - Concurrent attempts return `REVIEW_NOTIFICATION_IN_PROGRESS`.
@@ -72,20 +72,25 @@ PR `#556` closes the production defect where a reserved notification fingerprint
 - A Shadow Ledger record with `reviewRequested=true` but missing IDs retries Telegram.
 - `reviewRequested=true` is valid only with both IDs.
 
+PR `#560` prevents token/chat cross-family mixing. The resolver now accepts only complete ordered credential pairs, prioritizes complete private-review pairs and uses the complete alert pair only as an intact final fallback. Missing complete credentials fail closed.
+
 Issue `#435` contains an old false positive (`delivered=true`, `duplicate=true`, IDs null). It is not proof of delivery and must not be reused if the event has started.
 
-## Current runtime architecture through PR #556
+## Current runtime architecture through PR #561
 
 ### Prematch
 
-- The Odds API is the primary fresh market-discovery lane.
-- API-Football is reserved for governed LIVE fixtures and statistics.
+- PR `#559` routes prematch through The Odds API and disables API-Football only in the prematch provider orchestrator.
+- API-Football remains reserved for governed LIVE fixtures, statistics and directed history.
 - The legacy cron is disabled.
+- Provider freshness is aligned to 900 seconds.
+- PR `#561` scans governed prematch every 30 minutes during Madrid daytime, every 15 minutes in peak hours and every 120 minutes overnight.
+- The cadence is bounded to 47 theoretical daily windows, below the internal budget of 50.
 - Eligible picks are deduplicated and handed sequentially to Shadow Ledger and private review.
 
 ### LIVE
 
-- The governed radar runs on every safe 15-minute trigger.
+- The governed radar runs on every safe 15-minute trigger, independently of prematch adaptive cadence.
 - Fixture, competition and team IDs are preserved for evidence joins.
 - Historical profiles require at least two verified seasons for both teams.
 - Exact lines require Bet365, two additional distinct fresh bookmakers, defendable probability and positive Value.
@@ -106,6 +111,7 @@ Issue `#435` contains an old false positive (`delivered=true`, `duplicate=true`,
 - PR `#549` writes bounded redacted mirror blocks into issues `#249`, `#254` and `#492`.
 - PR `#552` triggers mirrors after critical runtime changes.
 - PR `#554` exposes persisted redacted `pickLanes` through `/api/operations/pick-status`.
+- PR `#558` rotates the private lane-status diagnostic to schema `betpro-pick-lanes-status-v4`, forcing one current diagnostic while preserving later idempotency.
 - `pickLanes` contains only aggregate counts, receipt-presence booleans, provider errors and `nearestBlocker` values.
 - Public status must never expose candidate identity, teams, selections, odds, Shadow Ledger IDs, Telegram IDs or secrets.
 
@@ -121,19 +127,19 @@ The readable watcher bodies remain older than the current runtime:
 
 - `#249` still exposes run `29785079431`.
 - `#254` still exposes run `29779888317` with zero LIVE fixtures and `API_FOOTBALL_RATE_LIMITED`.
-- `#435` exposes an old false-positive duplicate with null Telegram IDs; PR `#556` corrected this contract.
+- `#435` exposes an old false-positive duplicate with null Telegram IDs; PRs `#556` and `#560` corrected receipt integrity and credential pairing.
 - `#492` contains no real X `postId` or verified follower analytics.
 
-Both public Workers endpoints were requested after current runtime changes, but the CTO execution network could not resolve the hostname. That DNS failure is not an application response.
+Both public Workers endpoints were requested after current runtime changes, but the CTO execution network could not obtain a valid application response. That access failure is not proof of a runtime blocker.
 
 ### Nearest confirmed blocker
 
-`POST_MERGE_PRIVATE_RECEIPT_NOT_YET_VERIFIED`
+`POST_560_PRIVATE_RECEIPT_OR_CURRENT_LANE_STATUS_NOT_YET_VERIFIED`
 
-The code-level false-positive blocker is closed by PR `#556`. The next production cycle must either:
+The known receipt and credential-pairing defects are closed. The next production cycle must either:
 
 - deliver a valid eligible candidate and persist both Telegram receipt IDs; or
-- expose the current fail-closed blocker through `pickLanes.*.nearestBlocker`.
+- expose the current fail-closed blocker through `pickLanes.*.nearestBlocker` or the private `betpro-pick-lanes-status-v4` diagnostic.
 
 No current evidence proves a new candidate reached `PENDING_HUMAN_REVIEW`, a new Shadow Ledger record was written, a private review produced real IDs, a combination was delivered, or X returned a `postId`.
 
@@ -147,7 +153,7 @@ No current evidence proves a new candidate reached `PENDING_HUMAN_REVIEW`, a new
 
 ## GitHub Actions incident
 
-PR `#556` run `29899738838`, job `88857593118`, completed with `steps=null`, no logs and no artifacts. The exact-head Cloudflare Preview build `8f9ee221-d126-46d1-a54b-ff8a2a4c73d4` was green, the PR was mergeable and the documented independent receipt-contract validation was completed before merge.
+PRs `#558–#561` again produced jobs with `steps=null` and no executable logs. Their exact-head Cloudflare Preview builds were green, each PR was mergeable, each diff was narrowly scoped and the documented independent validation was completed before merge.
 
 Use the infrastructure exception only when independent validation passes, exact-head Preview is green, the PR is mergeable, evidence is documented and production is rechecked. Never use it for actionable test failures.
 
@@ -161,8 +167,8 @@ Use the infrastructure exception only when independent validation passes, exact-
 
 ## Immediate next work
 
-1. Read `/api/operations/pick-status`, the next private lane-status message, a successful production mirror, or issue `#435` after a post-`#556` reconciler run.
-2. Confirm the served runtime is at least `a561a0283328812f7bee3c90fbc7a6adda377c51`.
+1. Read `/api/operations/pick-status`, the private `betpro-pick-lanes-status-v4` message, a successful production mirror, or issue `#435` after a post-`#560` reconciler run.
+2. Confirm the served runtime is at least `257bd6f6b0ce9708c37c1a33b9d4da1ead857026`.
 3. Require both Telegram IDs before recognizing delivery.
 4. If no receipt exists, read all `pickLanes.*.nearestBlocker` values and correct only the first current blocker.
 5. Do not change Bet365, consensus, evidence, probability, Value or committee rules speculatively.
