@@ -1,6 +1,6 @@
 const PICK_LANE_STATUS_KEY='scheduler:pick-lanes:last:v1';
-const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v2';
-const STATUS_VERSION='betpro-pick-lanes-status-v3';
+const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v3';
+const STATUS_VERSION='betpro-pick-lanes-status-v4';
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
@@ -156,7 +156,7 @@ export function buildPickLaneOperationalTelegramMessage(status={}){
   const verified=number(status?.overall?.verifiedReceipts)>0;
   const scheduler=status?.scheduler||{},prematch=status?.prematch||{},live=status?.live||{},combination=status?.combination||{};
   const title=verified?'✅ BETPRO AI — PICK ENTREGADO':'⚙️ BETPRO AI — ESTADO EXACTO DE PICKS';
-  const cycle=`Ciclo: ${text(scheduler.source)||'sin fuente'}${scheduler.selectedProvider?`/${scheduler.selectedProvider}`:''} · ${text(scheduler.status)||'sin estado'}${scheduler.reason?` · ${scheduler.reason}`:''}`;
+  const cycle=`Ciclo: ${text(scheduler.source)||'sin fuente'}${scheduler.selectedProvider?`/${scheduler.selectedProvider}`:''} · ${text(scheduler.status)||'sin estado'}${scheduler.reason?` · ${scheduler.reason}`:''} · ${text(status.version)||'sin versión'}`;
   const feed=`Proveedor: eventos ${number(scheduler.eventsReceived)} · aceptadas ${number(scheduler.opportunitiesAccepted)} · rechazadas ${number(scheduler.opportunitiesRejected)}${scheduler.providerError?` · error ${scheduler.providerError}`:''}`;
   const prematchLine=`Prematch: candidatos ${number(prematch.candidates)} · revisión ${number(prematch.reviewsRequested)} · recibos ${number(prematch.verifiedReceipts)} · bloqueo ${blockerText(prematch.nearestBlocker)}`;
   const liveLine=`LIVE: ejecutado ${live.attempted?'sí':'no'} · partidos ${number(live.fixturesReceived)} · analizados ${number(live.eventsAnalyzed)} · verificados ${number(live.verifiedCandidates)} · revisión ${number(live.reviewsRequested)} · recibos ${number(live.verifiedReceipts)} · bloqueo ${blockerText(live.nearestBlocker)}`;
