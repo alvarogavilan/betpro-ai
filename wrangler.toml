@@ -1,4 +1,4 @@
-# Deployment marker: governed-live-market-probability-v6-2026-07-22
+# Deployment marker: governed-live-market-probability-v6-emergency-1405-madrid-2026-07-22
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -33,4 +33,4 @@ BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/15 * * * *", "5 12 22 7 *"]
