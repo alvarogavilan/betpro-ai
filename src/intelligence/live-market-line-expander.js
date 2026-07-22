@@ -1,6 +1,7 @@
 const probabilityModel = require('./live-market-probability-model');
 
 function finite(value){
+  if(value===null||value===undefined||value==='') return null;
   const parsed=Number(value);
   return Number.isFinite(parsed)?parsed:null;
 }
@@ -11,7 +12,7 @@ function lineKey(line){ return String(Number(line)); }
 
 function projectedLines(candidate={}){
   const evidence=candidate?.evidence||{};
-  if(candidate.market==='total_goals_live'){
+  if(candidate.market==='total_goals_live'||candidate.market==='first_half_total_goals_live'){
     const current=finite(evidence.scoreline?.total);
     return current===null?[]:unique([halfLine(current),halfLine(current+1),halfLine(current+2)]);
   }

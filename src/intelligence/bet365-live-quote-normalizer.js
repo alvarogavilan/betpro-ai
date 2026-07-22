@@ -22,7 +22,7 @@ const MARKET_ALIASES = Object.freeze({
 const OUTCOME_KEYS = Object.freeze(['home','draw','away','yes','no','over','under','none']);
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
-function number(value){ const parsed=Number(value); return Number.isFinite(parsed) ? parsed : null; }
+function number(value){ if(value===null||value===undefined||value==='') return null; const parsed=Number(value); return Number.isFinite(parsed) ? parsed : null; }
 function canonicalMarket(value){
   const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
   if(MARKET_ALIASES[normalized]) return MARKET_ALIASES[normalized];
@@ -39,8 +39,16 @@ function canonicalSelection(value){
   const aliases={ '1':'home','2':'away','x':'draw','yes':'yes','no':'no','over':'over','under':'under','home':'home','away':'away','draw':'draw','none':'none','no_goal':'none' };
   return aliases[normalized] || normalized || null;
 }
+function canonicalPeriod(value){
+  const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!normalized) return null;
+  if(['1H','1ST HALF','FIRST HALF','FIRST'].includes(normalized)) return '1h';
+  if(['2H','2ND HALF','SECOND HALF','SECOND'].includes(normalized)) return '2h';
+  if(['LIVE','MATCH','FULL TIME','FT','IN PLAY','IN-PLAY'].includes(normalized)) return 'live';
+  return normalized.toLowerCase();
+}
 function parseTimestamp(value){
-  if(Number.isFinite(Number(value))){
+  if(value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))){
     const numeric=Number(value);
     const milliseconds=numeric < 10_000_000_000 ? numeric*1000 : numeric;
     return Number.isFinite(milliseconds) ? milliseconds : NaN;
@@ -73,8 +81,9 @@ function normalizeRow(row={},marketName,period,timestamp,bookmaker='Bet365'){
   const decimalOdd=number(row.decimalOdd ?? row.odds ?? row.price ?? row.odd);
   const selection=canonicalSelection(row.selection ?? row.name ?? row.outcome ?? row.side);
   const line=number(row.line ?? row.handicap ?? row.total ?? row.hdp);
-  if(!selection || !Number.isFinite(decimalOdd) || decimalOdd<=1 || !timestamp || !text(bookmaker)) return null;
-  return { bookmaker:text(bookmaker),market:marketName,period:text(row.period || period || 'live').toLowerCase(),selection,line,timestamp,decimalOdd };
+  const normalizedPeriod=canonicalPeriod(row.period || period || 'live');
+  if(!selection || !Number.isFinite(decimalOdd) || decimalOdd<=1 || !timestamp || !text(bookmaker) || !normalizedPeriod) return null;
+  return { bookmaker:text(bookmaker),market:marketName,period:normalizedPeriod,selection,line,timestamp,decimalOdd };
 }
 function normalizeLiveQuotes(payload={},nowMs=Date.now()){
   const quotes=[];
@@ -98,17 +107,24 @@ function normalizeBet365LiveQuotes(payload={},nowMs=Date.now()){
   return normalizeLiveQuotes(payload,nowMs).filter(quote=>text(quote.bookmaker).toLowerCase()==='bet365');
 }
 function candidateMarket(candidate={}){
-  const aliases={ total_goals_live:'total_goals',btts_live:'btts',corners_live:'total_corners',cards_live:'total_cards',shots_live:'total_shots',asian_handicap_live:'asian_handicap' };
+  const aliases={ total_goals_live:'total_goals',first_half_total_goals_live:'total_goals',btts_live:'btts',corners_live:'total_corners',cards_live:'total_cards',shots_live:'total_shots',asian_handicap_live:'asian_handicap' };
   return aliases[candidate.market] || candidate.market || null;
 }
 function verifyBet365LiveCandidate(candidate={},quotes=[]){
   const market=candidateMarket(candidate);
   const selection=canonicalSelection(candidate.selection);
   const requestedLine=number(candidate.line);
-  const matches=quotes.filter(quote=>text(quote.bookmaker).toLowerCase()==='bet365' && quote.market===market && quote.selection===selection && (requestedLine===null || quote.line===requestedLine));
+  const requestedPeriod=canonicalPeriod(candidate.period);
+  const matches=quotes.filter(quote=>
+    text(quote.bookmaker).toLowerCase()==='bet365' &&
+    quote.market===market &&
+    quote.selection===selection &&
+    (requestedLine===null || quote.line===requestedLine) &&
+    (!requestedPeriod || quote.period===requestedPeriod)
+  );
   if(!matches.length) return { verified:false,status:'BET365_LIVE_QUOTE_MISSING',quote:null };
   const quote=matches.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
   return { verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true };
 }
 
-module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,candidateMarket,verifyBet365LiveCandidate };
+module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,candidateMarket,verifyBet365LiveCandidate };

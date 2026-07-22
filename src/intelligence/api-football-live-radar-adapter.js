@@ -77,6 +77,7 @@ function buildApiFootballLiveRadar({ fixture = {}, statistics = [] } = {}) {
     : null;
   return buildLiveRadar({
     status,
+    period: String(rawStatus || '').toUpperCase(),
     minute,
     homeTeam,
     awayTeam,
