@@ -88,11 +88,11 @@ test('Telegram v10 sends exact LIVE verification diagnostics instead of the gene
   assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
 });
 
-test('production campaign v21 requests Unibet and forces a bounded retry',async()=>{
+test('production campaign v22 selects Unibet and forces a bounded retry',async()=>{
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
   assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"/);
-  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-account-consensus-and-live-diagnostics-v21"/);
+  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-deterministic-unibet-account-consensus-v22"/);
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
