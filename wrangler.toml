@@ -1,4 +1,4 @@
-# Deployment marker: restart-complete-prematch-market-audit-v28-2026-07-23
+# Deployment marker: batch-full-day-prematch-audit-v31-2026-07-23
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"

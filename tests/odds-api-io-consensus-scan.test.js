@@ -1,10 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
+  MAX_MULTI_EVENT_IDS,
   fetchBet365PrematchEvents,
   fetchOddsApiIoConsensusFeed,
+  fetchOddsApiIoConsensusBatch,
   fetchBet365Reference,
   fetchMultiBookmakerConsensus,
+  fetchMultiEventConsensus,
   mergeConsensusOdds,
   peerBookmakerCount,
   consensusRequestMode,
@@ -16,7 +19,7 @@ const {
 const nowMs = Date.parse('2026-07-14T18:00:00.000Z');
 const fresh = '2026-07-14T17:59:00.000Z';
 
-function payload(bookmakers) { return { bookmakers, updatedAt:fresh }; }
+function payload(bookmakers, id='1') { return { id, bookmakers, updatedAt:fresh }; }
 function ml(home, draw, away) { return [{ name:'ML', updatedAt:fresh, odds:[{ home, draw, away }] }]; }
 function quote(bookmaker, selection, decimalOdd) { return { bookmaker, market:'match_winner', selection, decimalOdd, timestamp:fresh }; }
 const peerOdds = [
@@ -39,20 +42,33 @@ function bet365ProtectedMarkets(){
   ];
 }
 
+function consensusPayload(id){
+  return payload({
+    Bet365:ml(2,3,4),
+    'Winamax FR':ml(2.05,3.05,4.05),
+    Unibet:ml(2.1,3.1,4.1)
+  },id);
+}
+
 test('uses a deep but bounded Bet365 catalog by default', () => {
   assert.equal(eventLimit({}), 200);
   assert.equal(eventLimit({ BETPRO_ODDS_API_IO_EVENT_LIMIT:'500' }), 250);
   assert.equal(eventLimit({ BETPRO_ODDS_API_IO_EVENT_LIMIT:'75' }), 75);
+  assert.equal(MAX_MULTI_EVENT_IDS,10);
 });
 
-test('requests the expanded pending-football catalog', async () => {
+test('requests the expanded pending-football catalog filtered to Bet365 events', async () => {
   let requestedLimit = null;
+  let requestedBookmaker = null;
   const fetchImpl = async url => {
-    requestedLimit = new URL(url).searchParams.get('limit');
+    const parsed=new URL(url);
+    requestedLimit = parsed.searchParams.get('limit');
+    requestedBookmaker = parsed.searchParams.get('bookmaker');
     return { ok:true, status:200, json:async () => [] };
   };
   await fetchBet365PrematchEvents({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs);
   assert.equal(requestedLimit, '200');
+  assert.equal(requestedBookmaker,'Bet365');
 });
 
 test('consensusLimits separates accepted target from bounded catalog scan', () => {
@@ -77,6 +93,53 @@ test('preserves legacy multi-bookmaker helper and adds Bet365-only helper', asyn
   assert.deepEqual(requested, ['Bet365','Bet365,Unibet']);
   assert.equal(Object.keys(direct.payload.bookmakers).length, 1);
   assert.equal(Object.keys(legacy.payload.bookmakers).length, 2);
+});
+
+test('multi-event helper requests up to ten event ids as one provider request',async()=>{
+  const events=Array.from({length:8},(_,index)=>({id:String(index+1)}));
+  let requestedPath=null,requestedIds=null,requestedBooks=null,calls=0;
+  const fetchImpl=async url=>{
+    calls++;
+    const parsed=new URL(url);
+    requestedPath=parsed.pathname;
+    requestedIds=parsed.searchParams.get('eventIds');
+    requestedBooks=parsed.searchParams.get('bookmakers');
+    return{ok:true,status:200,json:async()=>events.map(event=>consensusPayload(event.id))};
+  };
+  const result=await fetchMultiEventConsensus('test',events,['Bet365','Winamax FR','Unibet'],fetchImpl);
+  assert.equal(calls,1);
+  assert.equal(requestedPath,'/v3/odds/multi');
+  assert.equal(requestedIds,'1,2,3,4,5,6,7,8');
+  assert.equal(requestedBooks,'Bet365,Winamax FR,Unibet');
+  assert.equal(result.payload.length,8);
+  assert.equal(result.requests.length,1);
+});
+
+test('batched audit consensus examines eight events with one request',async()=>{
+  const candidates=Array.from({length:8},(_,index)=>({id:String(index+1),odds:[]}));
+  let calls=0;
+  const fetchImpl=async()=>{calls++;return{ok:true,status:200,json:async()=>candidates.map(event=>consensusPayload(event.id))};};
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet'},fetchImpl,nowMs,candidates);
+  assert.equal(calls,1);
+  assert.equal(result.events.length,8);
+  assert.equal(result.discovery.candidatesExamined,8);
+  assert.equal(result.discovery.bookmakerRequests,1);
+  assert.equal(result.discovery.mode,'batch_multi_bookmaker_consensus');
+  assert.equal(result.discovery.rateLimited,false);
+  assert.ok(result.events.every(event=>event.consensusMarket==='match_winner'));
+});
+
+test('batched audit retries the whole untouched batch after one 429',async()=>{
+  const candidates=Array.from({length:8},(_,index)=>({id:String(index+1),odds:[]}));
+  let calls=0;
+  const fetchImpl=async()=>{calls++;return{ok:false,status:429,json:async()=>({})};};
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
+  assert.equal(calls,1);
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.candidatesExamined,0);
+  assert.equal(result.discovery.rateLimited,true);
+  assert.equal(result.discovery.failures[0].eventId,'1');
+  assert.equal(result.discovery.failures[0].reason,'odds_api_io_http_429');
 });
 
 test('merges active consensus peers with Bet365 without duplicate selections', () => {
