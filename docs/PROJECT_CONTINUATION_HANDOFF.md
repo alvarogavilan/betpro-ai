@@ -1,19 +1,16 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-22
+Updated: 2026-07-23
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Current runtime checkpoint SHA: `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`
-Current runtime-bearing SHA: `e48b1c2e209f51cc4cc17746d2852286325a9095`
-Current diagnostic SHA: `8833ae6df6f35c6f97816480a7a1ce5250dcff5f`
 
-The exact `main` tip must always be read from GitHub immediately before work. It is intentionally not embedded here because merging a handoff PR changes that SHA and would make the document stale at the moment of merge.
+The exact `main` tip must always be read from GitHub immediately before work. Do not embed it here because every handoff merge changes that SHA.
 
 ## Source of truth
 
-GitHub, Cloudflare production, protected workflow artifacts and persisted KV state are authoritative. Chat history is not.
+GitHub, Cloudflare production, protected workflow evidence, persisted KV state and real Telegram/X receipts are authoritative. Chat history is not.
 
-Before every change inspect `main`, all open PRs, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435` and `#492`, the latest production watchers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
+Before any change inspect `main`, all open PRs, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435` and `#492`, the latest production watchers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
 
 Never claim pick delivery without a real private Telegram `messageId` and `chatId`. Never claim X publication or growth without a provider-returned `postId` or independently verified analytics.
 
@@ -23,19 +20,19 @@ Never claim pick delivery without a real private Telegram `messageId` and `chatI
 - Consensus requires Bet365 plus at least two distinct real bookmakers with complete fresh quotes.
 - Prematch candidates must begin within 24 hours.
 - LIVE candidates require current statistics and fresh exact Bet365 quotes.
-- Market, selection, line and period must match across the three bookmakers.
+- Market, selection, line and period must match across all three bookmakers.
 - Historical, sporting and market evidence are mandatory.
 - Probability, fair price, Value, risks, entry price and alternatives remain governed.
 - The committee retains real vetoes.
 - Shadow Ledger persistence precedes private Telegram review.
-- Human review is mandatory before controlled publication.
+- Human review remains mandatory.
 - Automatic betting and payments remain disabled.
-- Never fabricate odds, statistics, sources, receipts, post IDs, followers or performance.
+- Never fabricate odds, statistics, evidence, receipts, post IDs, followers or performance.
 
 ## Seven CEO lanes
 
 1. Picks and Telegram: LIVE, prematch and two-leg combinations.
-2. Football data: normally three verified seasons, with two as minimum supported evidence.
+2. Football data: normally three verified seasons, with two as the minimum supported evidence.
 3. Marketing and social: truthful, attributable organic growth.
 4. Lawful library and employee learning.
 5. Verified last-minute intelligence.
@@ -52,26 +49,24 @@ No automatic approval, public pick publication, betting or payment execution is 
 
 ### Prematch
 
-- The Odds API is the configured provider.
-- API-Football is disabled only inside prematch orchestration and remains reserved for LIVE, statistics and directed history.
+- The Odds API is the configured acquisition provider.
+- API-Football is reserved for LIVE, statistics and directed historical/sporting evidence.
 - Freshness is 900 seconds.
-- Governed cadence is 30 minutes during Madrid daytime, 15 minutes in peak periods and 120 minutes overnight.
+- The Odds API requests the governed peer-bookmaker basket and can run one bounded recovery request when the first response does not provide Bet365 plus two complete peers.
+- Market consensus remains fail-closed and requires three complete fresh bookmakers.
+- API-Football evidence requests use shared backpressure, provider rate headers and bounded retry handling before committee review.
 
 ### LIVE
 
-Current runtime includes the bounded request architecture from PRs `#574-#576`, exact period-aware consensus from PR `#584`, campaign v9 from PR `#585`, and widened fixture coverage from PR `#586`.
-
-The v10 runtime:
-
-- acquires up to 20 fixtures from one `/fixtures?live=all` response;
-- prioritizes useful first-half and second-half windows;
-- queries Bet365 for at most 8 targets;
-- performs statistics recovery for at most 2 Bet365-matched fixtures;
-- stops after the first provider rate-limit response;
-- allows at most 8 private review handoffs per cycle;
-- requires exact market, selection, line and period across Bet365 and both peer bookmakers;
-- supports governed LIVE families for next goal, team to score, totals, BTTS, corners, cards, shots, Asian handicap and first-half goals;
-- keeps minimum edge 3%, expected Value 5%, at least three current signals, verified two-season minimum evidence, complete sporting/market evidence and committee approval without veto.
+- Acquires up to 20 fixtures from one `/fixtures?live=all` response.
+- Prioritizes useful first-half and second-half windows.
+- Queries Bet365 for at most 8 targets.
+- Performs statistics recovery for at most 2 Bet365-matched fixtures.
+- Stops after the first provider rate-limit response.
+- Allows at most 8 private review handoffs per cycle.
+- Requires exact market, selection, line and period across Bet365 and both peer bookmakers.
+- Supports governed next-goal, team-to-score, totals, BTTS, corners, cards, shots, Asian handicap and first-half goal families.
+- Keeps minimum edge 3%, expected Value 5%, at least three current signals, verified two-season minimum evidence, complete sporting/market evidence and committee approval without veto.
 
 ### Combinations
 
@@ -87,54 +82,67 @@ Exactly two eligible records from distinct fixtures are required. Both legs must
 
 ## Current production configuration
 
-`wrangler.toml` confirms:
+`wrangler.toml` currently preserves:
 
-- `BETPRO_FEED_PROVIDER="the-odds-api"`;
+- The Odds API as prematch provider;
 - dry-run enabled;
 - private review automation enabled;
 - LIVE and combination lanes enabled;
-- `BETPRO_LIVE_SCAN_LIMIT="20"`;
-- `BETPRO_LIVE_BET365_QUERY_LIMIT="8"`;
-- force campaign `2026-07-22-live-coverage-budget-v10`;
-- maximum three attempts;
-- normal `*/15` Cloudflare cron only;
-- automatic betting and payments not enabled.
+- LIVE scan limit 20;
+- Bet365 LIVE query limit 8;
+- normal `*/15` Cloudflare cron;
+- automatic betting and payments disabled;
+- governed force campaign `2026-07-23-provider-ineligible-force-deferral-v17`;
+- maximum three real provider attempts.
 
-PR `#587` rotated the redacted private operational diagnostic to `betpro-pick-lanes-status-v6` and Telegram deduplication key v5. It does not expose candidate details, odds, `messageId` or `chatId`.
+PR `#601` changed the force-attempt accounting so a cycle with `ALL_PROVIDERS_FAILED`, no provider attempt and a demonstrated quota/cooldown condition is deferred rather than consumed. It exposes only normalized outcome and deferral count. It does not relax any pick gate.
 
-## Current verified production truth
+## Current verified repository and validation truth
 
-- GitHub `main` includes PR `#588`; its exact tip must be queried live rather than copied into this file.
-- The current runtime checkpoint remains `8833ae6df6f35c6f97816480a7a1ce5250dcff5f` and the runtime-bearing SHA remains `e48b1c2e209f51cc4cc17746d2852286325a9095`.
-- There are no open PRs at this checkpoint.
-- PR `#586` exact-head Cloudflare Preview was green, build `32237d84-ca92-4e20-a8d0-c960671f8b50`; independent validation passed 5/5; CI run `29922684333`, job `88931843803`, ended before steps with no logs.
-- PR `#587` exact-head Cloudflare Preview was green, build `06b93e9d-e80b-446c-adcd-2fb570198466`; CI run `29923762424`, job `88935531542`, ended before steps with no logs.
-- PR `#588` exact-head Cloudflare Preview was green, build `2f905ae1-21ab-4a0c-bc10-baba5dcc2c30`; CI run `29930263645`, job `88957822910`, ended before steps with no logs or artifacts.
-- Issue `#249` still exposes watcher run `29785079431`, older than v10.
-- Issue `#254` still exposes watcher run `29779888317`, mode v4 and an old `API_FOOTBALL_RATE_LIMITED` result; it is not v10 evidence.
-- Issue `#435` remains a historical false positive with null Telegram IDs and is not delivery proof.
-- Issue `#492` contains no real X `postId` or verified follower analytics.
-- Direct DNS resolution of the production hostname and two exact public endpoints failed from the CTO execution environment; the same failure affected known Cloudflare Preview hostnames in that suffix.
-- No accessible evidence proves v10 produced a candidate, a new `PENDING_HUMAN_REVIEW`, a new Shadow Ledger record, both Telegram receipt IDs, a delivered combination or an X `postId`.
+- `main` tip at this checkpoint is `96069d4978b34b75304c8df5557c34feca2246fe`, merge of PR `#601`; always re-read it before future work.
+- No PR was open when this handoff update began.
+- PR `#601` exact-head Cloudflare Preview was green, build `a76f38a3-2ebd-4663-8874-e6f38a1f0b39`.
+- Independent focused validation for #601 passed 5/5.
+- GitHub Actions run `29968609222`, job `89085402334`, failed before starting steps with `steps=null` and no logs.
+- That run produced no artifacts.
+- Issues `#249` and `#254` still contain historical watcher bodies and must not be interpreted as v17 production evidence.
+- Issue `#435` remains historical unless a new reconciler result proves both Telegram receipts.
+- Issue `#492` contains no verified X `postId`.
+- The production endpoints were not independently readable from the CTO execution network during this checkpoint; that does not prove a Worker failure.
 
-The endpoint access failure is not proof of a Cloudflare runtime failure.
+## Latest observed production progression
+
+Production evidence received through the private operational diagnostic established:
+
+1. the old `lock_active` scheduler defect was fixed;
+2. a subsequent real The Odds API cycle reached one event and three market rows;
+3. prematch then stopped at committee/evidence and insufficient-bookmaker stages;
+4. peer-bookmaker coverage and bounded consensus recovery were added through v16;
+5. the first post-v16 cycle returned `ALL_PROVIDERS_FAILED` before a provider started while LIVE still analysed fixtures;
+6. v17 now preserves the three governed attempts until an external provider actually starts.
+
+No current evidence proves a pick reached `PENDING_HUMAN_REVIEW`, created a new eligible combination or produced both private Telegram receipts.
 
 ## Nearest confirmed blocker
 
-`CURRENT_V10_STATUS_V6_NOT_INDEPENDENTLY_READABLE`
+`V17_REAL_PROVIDER_ATTEMPT_AND_RESULT_PENDING_VERIFICATION`
 
-No further provider, Bet365, evidence, probability, Value, committee, Shadow Ledger or Telegram change is safe until the current v10 result is readable.
+This is not evidence that Bet365, probability, Value, committee, Shadow Ledger or Telegram needs another change. Do not rotate another campaign or alter filters until the first v17 cycle that actually starts a provider is observed.
 
 ## Next verifiable step
 
 Use the first available source below:
 
-1. a successful response from `/api/operations/pick-status` showing `forceScan`, `pickLanes`, diagnostic v6 and receipt-presence booleans;
-2. the private Telegram message `PICK ENTREGADO` or `ESTADO EXACTO DE PICKS · betpro-pick-lanes-status-v6` produced after runtime checkpoint `8833ae6d`;
-3. a successful production mirror or protected watcher artifact newer than runtime checkpoint `8833ae6d`;
-4. an updated issue `#435` reconciler result produced after v10.
+1. a successful `/api/operations/pick-status` response showing v17 `forceScan`, provider attempt/defer state, current `pickLanes` and receipt-presence booleans;
+2. the next private Telegram `ESTADO EXACTO DE PICKS` message produced after `96069d49`;
+3. a protected watcher/mirror artifact newer than `96069d49`;
+4. a reconciler result proving both private Telegram receipts.
 
-If both receipt-presence booleans are true, verify the private message before declaring success. Otherwise correct only the first current `pickLanes.*.nearestBlocker`. Do not relax Bet365, consensus, evidence, probability, Value or committee gates. Do not rotate another force version merely because the current result is unreadable.
+Then correct only the first current blocker:
+
+- if no provider started because quota/cooldown remains active, preserve the pending campaign and do not consume another version;
+- if a provider started, inspect the exact acquisition/consensus/evidence/committee blocker;
+- if a candidate passed, require Shadow Ledger and both Telegram receipt-presence flags before declaring success.
 
 ## X policy
 
