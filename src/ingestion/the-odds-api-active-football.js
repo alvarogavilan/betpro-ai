@@ -5,6 +5,7 @@ const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const DEFAULT_SPORT_SCAN_LIMIT = 40;
 const DEFAULT_ODDS_SPORT_LIMIT = 5;
+const MAX_GUIDED_ODDS_SPORT_LIMIT = 20;
 const DEFAULT_DISCOVERY_DELAY_MS = 200;
 const DEFAULT_DISCOVERY_CONCURRENCY = 4;
 const MAX_EXPLICIT_BOOKMAKERS = 10;
@@ -37,16 +38,7 @@ async function fetchJson(url, fetchImpl = fetch) {
 function footballSport(row = {}) { return row.active === true && row.has_outrights !== true && (clean(row.group).toLowerCase() === 'soccer' || clean(row.key).startsWith('soccer_')); }
 function withinWindow(event = {}, nowMs = Date.now()) { const kickoff = Date.parse(event.commence_time || ''); const delta = kickoff - nowMs; return Number.isFinite(kickoff) && delta >= 0 && delta <= MAX_PREMATCH_HORIZON_MS; }
 function normalizeEventCandidate(event = {}, sport = {}) {
-  return {
-    id:clean(event.id),
-    sport:'football',
-    competition:clean(event.sport_title || sport.title || sport.description || sport.key),
-    startsAt:event.commence_time,
-    homeTeam:clean(event.home_team),
-    awayTeam:clean(event.away_team),
-    status:'scheduled',
-    odds:[]
-  };
+  return { id:clean(event.id), sport:'football', competition:clean(event.sport_title || sport.title || sport.description || sport.key), startsAt:event.commence_time, homeTeam:clean(event.home_team), awayTeam:clean(event.away_team), status:'scheduled', odds:[] };
 }
 function canonicalTeam(value) {
   return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(CLUB_NOISE, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -101,8 +93,8 @@ function overlapCount(events = [], targets = []) {
 function resolveDiscoveryLimits(env = {}, targetEvents = []) {
   const guidedByBet365Catalog = Array.isArray(targetEvents) && targetEvents.length > 0;
   return {
-    scanLimit: guidedByBet365Catalog ? DEFAULT_SPORT_SCAN_LIMIT : bounded(env.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT, DEFAULT_SPORT_SCAN_LIMIT, 40),
-    oddsSportLimit: guidedByBet365Catalog ? DEFAULT_ODDS_SPORT_LIMIT : bounded(env.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, 5),
+    scanLimit:bounded(env.BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT,DEFAULT_SPORT_SCAN_LIMIT,40),
+    oddsSportLimit:bounded(env.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT,DEFAULT_ODDS_SPORT_LIMIT,guidedByBet365Catalog?MAX_GUIDED_ODDS_SPORT_LIMIT:DEFAULT_ODDS_SPORT_LIMIT),
     guidedByBet365Catalog
   };
 }
@@ -180,4 +172,4 @@ async function fetchActiveTheOddsApiFootball(env = {}, fetchImpl = fetch, nowMs 
   };
 }
 
-module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_SPORT_SCAN_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, MAX_EXPLICIT_BOOKMAKERS, CLUB_NOISE, footballSport, withinWindow, normalizeEventCandidate, canonicalTeam, distinctiveTokens, teamCompatible, competitionTokens, targetSportScore, prioritizeFootballSports, sameFixture, overlapCount, resolveDiscoveryLimits, mapWithConcurrency, oddsSourceParams, fetchOddsForSport, fetchActiveTheOddsApiFootball };
+module.exports = { BASE_URL, MAX_PREMATCH_HORIZON_MS, MAX_KICKOFF_SKEW_MS, DEFAULT_SPORT_SCAN_LIMIT, DEFAULT_ODDS_SPORT_LIMIT, MAX_GUIDED_ODDS_SPORT_LIMIT, DEFAULT_DISCOVERY_DELAY_MS, DEFAULT_DISCOVERY_CONCURRENCY, MAX_EXPLICIT_BOOKMAKERS, CLUB_NOISE, footballSport, withinWindow, normalizeEventCandidate, canonicalTeam, distinctiveTokens, teamCompatible, competitionTokens, targetSportScore, prioritizeFootballSports, sameFixture, overlapCount, resolveDiscoveryLimits, mapWithConcurrency, oddsSourceParams, fetchOddsForSport, fetchActiveTheOddsApiFootball };

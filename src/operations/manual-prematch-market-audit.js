@@ -1,12 +1,18 @@
 import bet365Adapter from '../ingestion/odds-api-io-bet365-adapter.js';
+import activeFootball from '../ingestion/the-odds-api-active-football.js';
 import feedPipeline from '../ingestion/feed-pipeline.js';
 import pickPipeline from '../orchestration/pick-pipeline-orchestrator.js';
 
 const {
   fetchBet365PrematchEvents,
-  fetchOddsApiIoConsensusBatch,
+  fetchMultiEventConsensus,
+  normalizeBet365Markets,
+  mergeConsensusOdds,
+  governedConsensusMarket,
+  completeBookmakersForMarket,
   GOVERNED_PREMATCH_MARKETS
 }=bet365Adapter;
+const { fetchActiveTheOddsApiFootball, sameFixture }=activeFootball;
 const {
   normalizeFeed,
   crossProviderCoverage,
@@ -15,8 +21,8 @@ const {
 }=feedPipeline;
 const { orchestratePickPipeline }=pickPipeline;
 
-const VERSION='betpro-manual-prematch-market-audit-v31';
-const STATE_KEY='operations:manual-prematch-market-audit:v31';
+const VERSION='betpro-manual-prematch-market-audit-v33';
+const STATE_KEY='operations:manual-prematch-market-audit:v33';
 const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
 const MAX_CATALOG_EVENTS=250;
 const DEFAULT_BATCH_SIZE=8;
@@ -38,7 +44,7 @@ function madridDateKey(value){
   return `${map.year}-${map.month}-${map.day}`;
 }
 function compactCatalogEvent(event={}){
-  return{ id:clean(event.id),sport:'football',competition:clean(event.competition),startsAt:event.startsAt,homeTeam:clean(event.homeTeam),awayTeam:clean(event.awayTeam),status:'scheduled',odds:[] };
+  return{ id:clean(event.id),sport:'football',competition:clean(event.competition),startsAt:event.startsAt,homeTeam:clean(event.homeTeam),awayTeam:clean(event.awayTeam),status:'scheduled',odds:Array.isArray(event.odds)?event.odds:[] };
 }
 function eventKey(event={}){return clean(event.id)||[clean(event.homeTeam),clean(event.awayTeam),clean(event.startsAt)].join('|');}
 function dedupeEvents(events=[]){return[...new Map(events.map(event=>[eventKey(event),event]).filter(([key])=>key)).values()];}
@@ -63,6 +69,19 @@ function marketCoverage(events=[]){
     for(const market of seen)byMarket[market].events++;
   }
   return byMarket;
+}
+function attachActivePeerOdds(catalog=[],activeEvents=[]){
+  return (Array.isArray(catalog)?catalog:[]).map(target=>{
+    const peer=(Array.isArray(activeEvents)?activeEvents:[]).find(event=>sameFixture(event,target));
+    return compactCatalogEvent({...target,odds:Array.isArray(peer?.odds)?peer.odds:[]});
+  });
+}
+function completePeerBookmakerCount(event={}){
+  return Math.max(0,...[...GOVERNED_PREMATCH_MARKETS].map(market=>{
+    const books=completeBookmakersForMarket(Array.isArray(event?.odds)?event.odds:[],market);
+    books.delete('bet365');
+    return books.size;
+  }));
 }
 async function readState(env={}){
   const kv=store(env);
@@ -89,7 +108,7 @@ function publicManualPrematchAuditStatus(state={}){
     governedMarkets:[...GOVERNED_PREMATCH_MARKETS],
     marketCoverage:marketCoverage(accepted),
     failures:reasonCounts(failures),
-    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null,preflightBlocker:state.preflightBlocker||null},
+    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null,preflightBlocker:null,peerSource:'the-odds-api',referenceSource:'odds-api-io-bet365',accountMutationRequired:false,peerDiscovery:state.peerDiscovery||null},
     result:state.result||null,
     safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,candidateDetailsExposed:false}
   };
@@ -97,27 +116,14 @@ function publicManualPrematchAuditStatus(state={}){
 async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){
   const dateMadrid=madridDateKey(nowMs);
   const catalog=await fetchBet365PrematchEvents({...env,BETPRO_ODDS_API_IO_EVENT_LIMIT:String(MAX_CATALOG_EVENTS)},fetchImpl,nowMs);
-  const today=dedupeEvents((Array.isArray(catalog)?catalog:[]).filter(event=>madridDateKey(event?.startsAt)===dateMadrid).map(compactCatalogEvent)).slice(0,MAX_CATALOG_EVENTS);
-  const state={version:VERSION,initialized:true,status:today.length?'pending':'completed',dateMadrid,startedAt:nowIso(nowMs),updatedAt:nowIso(nowMs),completedAt:today.length?null:nowIso(nowMs),catalog:today,total:today.length,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,result:today.length?null:{ready:false,nearestBlocker:'NO_PREMATCH_EVENTS_TODAY',picksReadyForReview:0}};
-  await writeState(env,state);
-  return state;
-}
-async function recordPreflightFailure(env={},selection={},nowMs=Date.now()){
-  const existing=await readState(env);
-  const error=clean(selection?.error)||'ACCOUNT_CONSENSUS_SELECTION_FAILED';
-  const httpStatus=Number(selection?.httpStatus||0);
-  const rateLimited=httpStatus===429||rateLimitedReason(error);
-  const capabilityBlocked=httpStatus===403;
-  const state=existing?.version===VERSION?{...existing}:{version:VERSION,initialized:false,dateMadrid:madridDateKey(nowMs),startedAt:nowIso(nowMs),catalog:[],total:0,cursor:0,acceptedEvents:[],failures:[],batches:[]};
-  state.status=capabilityBlocked?'blocked':rateLimited?'rate_limited':'preflight_wait';
-  state.updatedAt=nowIso(nowMs);
-  state.completedAt=capabilityBlocked?state.updatedAt:null;
-  state.rateLimited=rateLimited;
-  state.capabilityBlocked=capabilityBlocked;
-  state.retryAt=capabilityBlocked?null:new Date(nowMs+60_000).toISOString();
-  state.preflightBlocker=error;
-  state.result={ready:false,nearestBlocker:error,picksReadyForReview:0,eventsReceived:Number(state.acceptedEvents?.length||0),opportunitiesAccepted:0,opportunitiesRejected:0};
-  state.batches=[...(state.batches||[]),{at:state.updatedAt,stage:'bookmaker_selection',requested:0,examined:0,advanced:0,accepted:0,rateLimited,capabilityBlocked,error,httpStatus:httpStatus||null}].slice(-50);
+  let active={events:[],discovery:null},peerError=null;
+  try{
+    active=await fetchActiveTheOddsApiFootball({...env,BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'40',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:clean(env.BETPRO_MANUAL_PREMATCH_PEER_SPORT_LIMIT)||'20'},fetchImpl,nowMs,catalog);
+  }catch(error){peerError=clean(error?.message||error);}
+  const joined=attachActivePeerOdds(catalog,active?.events||[]);
+  const today=dedupeEvents(joined.filter(event=>madridDateKey(event?.startsAt)===dateMadrid)).slice(0,MAX_CATALOG_EVENTS);
+  const peerCovered=today.filter(event=>completePeerBookmakerCount(event)>=2).length;
+  const state={version:VERSION,initialized:true,status:today.length?'pending':'completed',dateMadrid,startedAt:nowIso(nowMs),updatedAt:nowIso(nowMs),completedAt:today.length?null:nowIso(nowMs),catalog:today,total:today.length,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,peerDiscovery:{catalogEvents:today.length,activeEvents:Number(active?.events?.length||0),eventsWithTwoPeers:peerCovered,error:peerError,sportsScanned:Number(active?.discovery?.sportsScanned||0),oddsSportsRequested:Number(active?.discovery?.oddsSportsRequested||0)},result:today.length?null:{ready:false,nearestBlocker:'NO_PREMATCH_EVENTS_TODAY',picksReadyForReview:0}};
   await writeState(env,state);
   return state;
 }
@@ -129,7 +135,7 @@ function attachBet365Reference(item={}){
   return{...item,bet365Reference:{eventId:item.eventId||null,bookmaker:'Bet365',market:item.market,selection:item.selection,decimalOdd,quoteTimestamp:quote.quoteTimestamp,source:'manual_consensus_available_odds'},bet365JoinDiagnostics:{source:'manual_consensus_available_odds',reused:true,remoteRequestAvoided:true}};
 }
 async function finalizePipeline(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
-  const raw={source:'odds-api-io-consensus-manual-audit',fetchedAt:nowIso(nowMs),events:dedupeEvents(state.acceptedEvents||[])};
+  const raw={source:'the-odds-api-peers-plus-odds-api-io-bet365-manual-audit',fetchedAt:nowIso(nowMs),events:dedupeEvents(state.acceptedEvents||[])};
   const normalized=normalizeFeed(raw,{requireRealMetrics:true});
   const withReferences=normalized.accepted.map(attachBet365Reference);
   const coverage=crossProviderCoverage(withReferences,{required:true});
@@ -143,32 +149,13 @@ async function finalizePipeline(env={},state={},fetchImpl=fetch,nowMs=Date.now()
   const rejections=reasonCounts(rejected);
   const blockers=[...new Set((pipeline.discarded||[]).flatMap(item=>item.blockedReasons||item.reasonCodes||[]))];
   const result={
-    ok:true,
-    ready:!!pipeline.bestPick,
-    blockers,
-    source:raw.source,
-    fetchedAt:raw.fetchedAt,
-    dryRun:true,
-    requestedProvider:'manual-full-day-prematch-audit',
-    selectedProvider:'odds-api-io-consensus',
-    fallbackUsed:false,
-    attempts:[],
-    providerHealth:null,
-    startedAt:state.startedAt,
-    completedAt:nowIso(nowMs),
-    durationMs:Math.max(0,nowMs-Date.parse(state.startedAt||nowIso(nowMs))),
-    freshness:null,
-    eventsReceived:raw.events.length,
-    opportunitiesAccepted:acceptedForReview.length,
-    opportunitiesRejected:rejected.length,
-    rejectionReasons:rejections,
-    bestPick:pipeline.bestPick,
-    picks:pipeline.picks,
-    blocked:pipeline.discarded,
-    metrics:{...pipeline.metrics,eventsReceived:raw.events.length,picksReadyForReview:pipeline.picks.length,providerError:null,manualAudit:{catalogEvents:state.catalog.length,candidatesExamined:state.cursor,consensusEvents:raw.events.length,failures:reasonCounts(state.failures),marketCoverage:marketCoverage(raw.events),coverage:coverage.metrics,intelligenceEvidence:intelligence.metrics}},
-    twitterPreview:pipeline.tweetPreview,
-    telegramPreview:pipeline.telegramPreview,
-    safety:pipeline.safety,
+    ok:true,ready:!!pipeline.bestPick,blockers,source:raw.source,fetchedAt:raw.fetchedAt,dryRun:true,
+    requestedProvider:'manual-full-day-prematch-audit',selectedProvider:'the-odds-api-peers-plus-odds-api-io-bet365',fallbackUsed:false,attempts:[],providerHealth:null,
+    startedAt:state.startedAt,completedAt:nowIso(nowMs),durationMs:Math.max(0,nowMs-Date.parse(state.startedAt||nowIso(nowMs))),freshness:null,
+    eventsReceived:raw.events.length,opportunitiesAccepted:acceptedForReview.length,opportunitiesRejected:rejected.length,rejectionReasons:rejections,
+    bestPick:pipeline.bestPick,picks:pipeline.picks,blocked:pipeline.discarded,
+    metrics:{...pipeline.metrics,eventsReceived:raw.events.length,picksReadyForReview:pipeline.picks.length,providerError:null,manualAudit:{catalogEvents:state.catalog.length,candidatesExamined:state.cursor,consensusEvents:raw.events.length,failures:reasonCounts(state.failures),marketCoverage:marketCoverage(raw.events),peerDiscovery:state.peerDiscovery||null,coverage:coverage.metrics,intelligenceEvidence:intelligence.metrics}},
+    twitterPreview:pipeline.tweetPreview,telegramPreview:pipeline.telegramPreview,safety:pipeline.safety,
     externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}
   };
   const kv=store(env);
@@ -179,15 +166,35 @@ async function processBatch(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
   const size=batchSize(env);
   const batch=state.catalog.slice(state.cursor,state.cursor+size);
   if(!batch.length)return state;
-  const feed=await fetchOddsApiIoConsensusBatch(env,fetchImpl,nowMs,batch);
-  const discovery=feed?.discovery||{};
-  const examined=Math.max(0,Math.min(batch.length,Number(discovery.candidatesExamined||0)));
-  const failures=(Array.isArray(discovery.failures)?discovery.failures:[]).map(item=>({eventId:clean(item?.eventId)||null,reason:clean(item?.reason)||'unknown',requestMode:clean(item?.requestMode)||null}));
-  const rateLimited=discovery.rateLimited===true;
-  const capabilityBlocked=discovery.capabilityBlocked===true;
+  const events=[],failures=[];
+  let examined=0,providerRequests=0,rateLimited=false,capabilityBlocked=false;
+  try{
+    const result=await fetchMultiEventConsensus(clean(env.BETPRO_ODDS_API_IO_KEY),batch,['Bet365'],fetchImpl);
+    providerRequests=result.requests.length;
+    const byId=new Map((Array.isArray(result.payload)?result.payload:[]).map(item=>[clean(item?.id),item]).filter(([id])=>id));
+    for(const event of batch){
+      examined++;
+      const payload=byId.get(clean(event?.id));
+      if(!payload){failures.push({eventId:clean(event?.id)||null,reason:'odds_payload_missing',requestMode:'batch_active_peers_plus_bet365_reference'});continue;}
+      const bet365Odds=normalizeBet365Markets(event,payload,nowMs);
+      const odds=mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],bet365Odds);
+      const consensus=governedConsensusMarket(odds);
+      if(consensus)events.push({...event,odds,consensusMarket:consensus.market});
+      else{
+        const hasBet365=[...GOVERNED_PREMATCH_MARKETS].some(market=>completeBookmakersForMarket(odds,market).has('bet365'));
+        failures.push({eventId:clean(event?.id)||null,reason:hasBet365?'insufficient_bookmakers':'bet365_missing',requestMode:'batch_active_peers_plus_bet365_reference'});
+      }
+    }
+  }catch(error){
+    providerRequests=1;
+    const reason=clean(error?.message||error);
+    failures.push({eventId:clean(batch[0]?.id)||null,reason,requestMode:'batch_active_peers_plus_bet365_reference'});
+    rateLimited=reason==='odds_api_io_http_429';
+    capabilityBlocked=reason==='odds_api_io_http_401'||reason==='odds_api_io_http_403';
+  }
   const advanced=rateLimited||capabilityBlocked?0:(examined||batch.length);
   const permanentFailures=failures.filter(item=>!rateLimitedReason(item.reason));
-  state.acceptedEvents=dedupeEvents([...(state.acceptedEvents||[]),...(Array.isArray(feed?.events)?feed.events:[])]);
+  state.acceptedEvents=dedupeEvents([...(state.acceptedEvents||[]),...events]);
   state.failures=[...(state.failures||[]),...permanentFailures].slice(-MAX_CATALOG_EVENTS);
   state.cursor=Math.min(state.catalog.length,state.cursor+advanced);
   state.rateLimited=rateLimited;
@@ -197,17 +204,16 @@ async function processBatch(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
   state.result=null;
   state.status=state.capabilityBlocked?'blocked':state.rateLimited?'rate_limited':state.cursor>=state.catalog.length?'finalizing':'pending';
   state.updatedAt=nowIso(nowMs);
-  state.batches=[...(state.batches||[]),{at:state.updatedAt,stage:'odds_multi',requestMode:clean(discovery.mode)||'batch_multi_bookmaker_consensus',requested:batch.length,examined,advanced,accepted:Number(discovery.eventsAccepted||feed?.events?.length||0),providerRequests:Number(discovery.bookmakerRequests||0),rateLimited:state.rateLimited,retryingBatch:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
+  state.batches=[...(state.batches||[]),{at:state.updatedAt,stage:'odds_multi_bet365_reference',requestMode:'batch_active_peers_plus_bet365_reference',requested:batch.length,examined,advanced,accepted:events.length,providerRequests,rateLimited:state.rateLimited,retryingBatch:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
   await writeState(env,state);
   return state;
 }
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
   let state=await readState(env);
-  if(state?.version===VERSION&&state.status==='blocked')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
   if(!state||state.version!==VERSION||state.initialized!==true||!Array.isArray(state.catalog))state=await initializeState(env,fetchImpl,nowMs);
   if(state.status==='completed'||state.status==='blocked')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
   if(state.status==='rate_limited'&&Date.parse(state.retryAt||'')>nowMs)return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
-  if(state.status==='rate_limited'||state.status==='preflight_wait'){state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.preflightBlocker=null;state.result=null;}
+  if(state.status==='rate_limited'){state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.result=null;}
   state=await processBatch(env,state,fetchImpl,nowMs);
   if(state.status!=='finalizing')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
   const pipelineResult=await finalizePipeline(env,state,fetchImpl,Date.now());
@@ -219,4 +225,4 @@ async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now
   return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult};
 }
 
-export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,rateLimitedReason,rateLimitedBatchIndex,marketCoverage,readState,writeState,publicManualPrematchAuditStatus,initializeState,recordPreflightFailure,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,rateLimitedReason,rateLimitedBatchIndex,marketCoverage,attachActivePeerOdds,completePeerBookmakerCount,readState,writeState,publicManualPrematchAuditStatus,initializeState,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
