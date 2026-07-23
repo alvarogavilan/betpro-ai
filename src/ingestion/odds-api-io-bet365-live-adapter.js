@@ -223,7 +223,12 @@ async function recoverLiveCatalogByFixtureSearch(env={},fixtures=[],fetchImpl=fe
   }
   return {events:dedupeCatalogEvents(events),attempts,cooldown};
 }
-function catalogMatchesAnyFixture(fixtures=[],events=[]){ return (Array.isArray(fixtures)?fixtures:[]).some(fixture=>matchLiveEvent(fixture,events).matched===true); }
+function catalogMatchesAnyFixture(fixtures=[],events=[]){
+  const targets=Array.isArray(fixtures)?fixtures:[];
+  const catalog=Array.isArray(events)?events:[];
+  if(!targets.length)return catalog.length>0;
+  return targets.some(fixture=>matchLiveEvent(fixture,catalog).matched===true);
+}
 async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures=[]){
   const apiKey=key(env);
   const activeCooldown=await readCooldown(env,nowMs);
