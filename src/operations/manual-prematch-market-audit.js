@@ -15,8 +15,8 @@ const {
 }=feedPipeline;
 const { orchestratePickPipeline }=pickPipeline;
 
-const VERSION='betpro-manual-prematch-market-audit-v25';
-const STATE_KEY='operations:manual-prematch-market-audit:v25';
+const VERSION='betpro-manual-prematch-market-audit-v28';
+const STATE_KEY='operations:manual-prematch-market-audit:v28';
 const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
 const MAX_CATALOG_EVENTS=250;
 const DEFAULT_BATCH_SIZE=8;

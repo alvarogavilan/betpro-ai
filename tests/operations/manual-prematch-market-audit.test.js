@@ -21,11 +21,13 @@ function consensusPayload(updatedAt){
 
 function pendingState(nowMs,ids=['a','b']){
   const startsAt='2026-07-23T18:00:00.000Z';
-  return{version:'betpro-manual-prematch-market-audit-v25',status:'pending',dateMadrid:'2026-07-23',startedAt:new Date(nowMs).toISOString(),updatedAt:new Date(nowMs).toISOString(),completedAt:null,catalog:ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:[]})),cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null};
+  return{version:'betpro-manual-prematch-market-audit-v28',status:'pending',dateMadrid:'2026-07-23',startedAt:new Date(nowMs).toISOString(),updatedAt:new Date(nowMs).toISOString(),completedAt:null,catalog:ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:[]})),cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null};
 }
 
 test('manual audit batch examines every supplied event and preserves three-bookmaker governed consensus',async()=>{
-  const {processBatch}=await loadAudit();
+  const {VERSION,STATE_KEY,processBatch}=await loadAudit();
+  assert.equal(VERSION,'betpro-manual-prematch-market-audit-v28');
+  assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v28');
   const nowMs=Date.parse('2026-07-23T12:00:00.000Z');
   const state=pendingState(nowMs);
   const env={BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
@@ -61,6 +63,7 @@ test('rate-limited event remains at the cursor and is retried in the next minute
 test('manual audit public status is redacted and reports governed market coverage',async()=>{
   const {publicManualPrematchAuditStatus}=await loadAudit();
   const status=publicManualPrematchAuditStatus({status:'pending',dateMadrid:'2026-07-23',catalog:[{id:'private'}],cursor:0,acceptedEvents:[{id:'private',odds:[{market:'match_winner'},{market:'match_winner'},{market:'both_teams_to_score'}]}],failures:[{reason:'insufficient_bookmakers'}],batches:[]});
+  assert.equal(status.version,'betpro-manual-prematch-market-audit-v28');
   assert.equal(status.progress.catalogEvents,1);
   assert.equal(status.progress.consensusEvents,1);
   assert.equal(status.marketCoverage.match_winner.events,1);
