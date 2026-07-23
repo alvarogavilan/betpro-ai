@@ -73,7 +73,7 @@ function refreshed(status,input={}){
   const hasCycleDiagnostics=Boolean(input?.governedCycle?.live?.scan);
   const diagnostics=hasCycleDiagnostics?liveVerificationDiagnostics(input):{blockers:[],catalogEvents:number(live.bet365CatalogEvents),queryTargets:number(live.bet365QueryTargets),matchedFixtures:number(live.bet365MatchedFixtures),payloadFixtures:number(live.bet365PayloadFixtures),statisticsRecovered:number(live.statisticsRecovered)};
   const liveBlockers=unique([...diagnostics.blockers,...list(live.blockers)]);
-  const replaceGeneric=live.providerErrors?.length===0&&number(live.fixturesReceived)>0&&number(live.verifiedCandidates)===0&&diagnostics.blockers.length>0;
+  const replaceGeneric=list(live.providerErrors).length===0&&number(live.fixturesReceived)>0&&number(live.verifiedCandidates)===0&&diagnostics.blockers.length>0;
   return{
     ...status,
     version:STATUS_VERSION,
