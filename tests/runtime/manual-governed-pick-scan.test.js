@@ -82,9 +82,9 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config runs three bounded attempts for account consensus and exact LIVE diagnostics v21',()=>{
+test('production config runs three bounded attempts for deterministic Unibet account consensus v22',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-account-consensus-and-live-diagnostics-v21"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-deterministic-unibet-account-consensus-v22"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
