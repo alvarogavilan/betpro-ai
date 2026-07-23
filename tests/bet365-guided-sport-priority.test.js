@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { competitionTokens, targetSportScore, prioritizeFootballSports, resolveDiscoveryLimits, MAX_GUIDED_ODDS_SPORT_LIMIT } = require('../src/ingestion/the-odds-api-active-football');
+const { competitionTokens, targetSportScore, prioritizeFootballSports, resolveDiscoveryLimits, selectOddsSportRows, MAX_GUIDED_ODDS_SPORT_LIMIT } = require('../src/ingestion/the-odds-api-active-football');
 
 test('normalizes competition tokens without generic league noise', () => {
   assert.deepEqual(competitionTokens('Uruguay Primera División'), ['uruguay']);
@@ -32,4 +32,25 @@ test('keeps the normal guided limit at five but permits an explicit audit expans
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},targets),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:true});
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'99'},targets),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:true});
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},[]),{scanLimit:40,oddsSportLimit:5,guidedByBet365Catalog:false});
+});
+
+test('uses competition-targeted sports even when free event discovery failed',()=>{
+  const rows=[
+    {sport:{key:'soccer_uefa_europa_league'},events:[],overlap:0,targetScore:225,error:'provider_http_429'},
+    {sport:{key:'soccer_norway_eliteserien'},events:[{id:'unrelated'}],overlap:0,targetScore:0,error:null},
+    {sport:{key:'soccer_sweden_allsvenskan'},events:[{id:'unrelated-2'}],overlap:0,targetScore:0,error:null}
+  ];
+  const selection=selectOddsSportRows(rows,[{competition:'UEFA Europa League'}],5);
+  assert.equal(selection.mode,'competition_targeted_direct_odds');
+  assert.deepEqual(selection.selected.map(row=>row.sport.key),['soccer_uefa_europa_league']);
+});
+
+test('exact fixture overlap remains above competition-only recovery',()=>{
+  const rows=[
+    {sport:{key:'soccer_uefa_europa_league'},events:[],overlap:0,targetScore:225,error:null},
+    {sport:{key:'soccer_uefa_conference_league'},events:[{id:'match'}],overlap:1,targetScore:100,error:null}
+  ];
+  const selection=selectOddsSportRows(rows,[{competition:'UEFA Europa League'}],5);
+  assert.equal(selection.mode,'exact_fixture_overlap');
+  assert.deepEqual(selection.selected.map(row=>row.sport.key),['soccer_uefa_conference_league']);
 });
