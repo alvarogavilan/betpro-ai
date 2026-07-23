@@ -33,9 +33,11 @@ test('prematch API-Football completion uses the shared backpressure implementati
   assert.doesNotMatch(source,/fetchImpl\(url,\{headers:\{accept:'application\/json','x-apisports-key':apiKey\}\}\)/);
 });
 
-test('minimum three-bookmaker and Bet365 gates remain unchanged',()=>{
+test('minimum three-bookmaker and Bet365 gates remain unchanged for one complete governed market',()=>{
   const adapter=fs.readFileSync('src/ingestion/odds-api-io-bet365-adapter.js','utf8');
   const recovery=fs.readFileSync('src/ingestion/odds-api-io-selected-consensus.js','utf8');
-  assert.match(adapter,/hasBet365 && bookmakers\.size >= 3/);
-  assert.match(recovery,/books\.has\('bet365'\)&&books\.size>=3/);
+  assert.match(adapter,/books\.has\('bet365'\) && books\.size >= 3/);
+  assert.match(adapter,/completeBookmakersForMarket/);
+  assert.match(recovery,/governedConsensusMarket/);
+  assert.match(recovery,/matchWinnerBooks\.has\('bet365'\)&&matchWinnerBooks\.size<3/);
 });
