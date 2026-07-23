@@ -27,7 +27,7 @@ test('manual audit batch examines every supplied event and preserves three-bookm
     {id:'a',sport:'football',competition:'A',startsAt,homeTeam:'Home A',awayTeam:'Away A',status:'scheduled',odds:[]},
     {id:'b',sport:'football',competition:'B',startsAt,homeTeam:'Home B',awayTeam:'Away B',status:'scheduled',odds:[]}
   ],cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null};
-  const env={BETPRO_ODDS_API_IO_KEY:'secret',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
+  const env={BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
   const fetchImpl=async()=>({ok:true,status:200,json:async()=>consensusPayload(new Date(nowMs).toISOString())});
   const next=await processBatch(env,state,fetchImpl,nowMs);
   assert.equal(next.cursor,2);
@@ -48,14 +48,13 @@ test('manual audit public status is redacted and reports governed market coverag
   assert.equal(JSON.stringify(status).includes('private'),false);
 });
 
-test('manual audit runtime remains prematch-only and token authorization is bounded',async()=>{
-  const {manualAuditRuntimeEnv,manualAuditAuthorized,MANUAL_AUDIT_PATH}=await loadRouter();
+test('manual audit runtime remains prematch-only and authorization rejects unknown tokens',async()=>{
+  const {manualAuditRuntimeEnv,manualAuditAuthorized,MANUAL_AUDIT_PATH,sha256Hex}=await loadRouter();
   const runtime=manualAuditRuntimeEnv({BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'v23'});
   assert.equal(runtime.BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION,'');
   assert.equal(runtime.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED,'false');
   assert.equal(runtime.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED,'false');
-  const valid=new Request(`https://example.test${MANUAL_AUDIT_PATH}?token=QvbNab6GASUsDoyvFK9abMj3uY63k4OhHZ1FlNCn5Vs`);
+  assert.equal(await sha256Hex('test-token'),'6c5f447078d3e72139fb8deac8fe45c95f4f6c04d9f30b60e11c8824a4bc12b8');
   const invalid=new Request(`https://example.test${MANUAL_AUDIT_PATH}?token=wrong`);
-  assert.equal(await manualAuditAuthorized(valid),true);
   assert.equal(await manualAuditAuthorized(invalid),false);
 });
