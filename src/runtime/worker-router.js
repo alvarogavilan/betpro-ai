@@ -8,6 +8,7 @@ export * from './worker-router-base.js';
 const FORCE_ENV='BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION';
 const FORCE_MAX_ATTEMPTS_ENV='BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS';
 const FORCE_KEY_PREFIX='scheduler:governed-force-once:';
+const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const DEFAULT_MAX_ATTEMPTS=3;
 const MAX_ATTEMPTS_CAP=4;
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
@@ -24,14 +25,15 @@ function runtimeWithoutLegacyForce(env={}){return{...env,[FORCE_ENV]:''};}
 
 async function readBoundedForceState(env={}){
   const version=forceVersion(env),maxAttempts=forceMaxAttempts(env),store=env?.LIVE_KV;
-  if(!version)return{configured:false,pending:false,version:null,key:null,attempts:0,maxAttempts,status:null};
+  if(!version)return{configured:false,pending:false,version:null,key:null,attempts:0,maxAttempts,status:null,deferredCount:0};
   const key=forceKey(version);
-  if(!store?.get)return{configured:true,pending:true,version,key,attempts:0,maxAttempts,status:null,kvConfigured:false};
+  if(!store?.get)return{configured:true,pending:true,version,key,attempts:0,maxAttempts,status:null,deferredCount:0,kvConfigured:false};
   let record=null;
   try{record=safeJson(await store.get(key));}catch{}
   const attempts=Math.max(0,Math.floor(numeric(record?.attempts,0)));
+  const deferredCount=Math.max(0,Math.floor(numeric(record?.deferredCount,0)));
   const pending=!terminalStatus(record?.status)&&attempts<maxAttempts;
-  return{configured:true,pending,version,key,attempts,maxAttempts,status:record?.status||null,outcome:record?.outcome||null,kvConfigured:true};
+  return{configured:true,pending,version,key,attempts,maxAttempts,status:record?.status||null,outcome:record?.outcome||null,deferredCount,kvConfigured:true};
 }
 
 function normalizedProviderError(value){
@@ -45,10 +47,30 @@ function normalizedProviderError(value){
   return'PROVIDER_ERROR';
 }
 
-function boundedForceOutcome(result={}){
+function providerExecutionDeferral(feedResult={}){
+  const providerError=clean(feedResult?.metrics?.providerError||feedResult?.error);
+  if(providerError!=='ALL_PROVIDERS_FAILED')return null;
+  const attempts=Array.isArray(feedResult?.attempts)?feedResult.attempts:[];
+  if(attempts.length>0)return null;
+  const providers=Array.isArray(feedResult?.providerHealth)?feedResult.providerHealth:[];
+  const eligible=providers.filter(provider=>provider?.enabled===true&&provider?.configured===true);
+  if(eligible.some(provider=>clean(provider?.healthStatus)==='RATE_LIMITED'))return'RATE_LIMITED';
+  if(eligible.some(provider=>Number(provider?.quota?.remaining||0)<Number(provider?.estimatedRequestCost||1)))return'BUDGET_EXHAUSTED';
+  return null;
+}
+
+async function readFeedResult(env={}){
+  const store=env?.LIVE_KV;
+  if(!store?.get)return null;
+  try{return safeJson(await store.get(FEED_RESULT_CACHE_KEY));}catch{return null;}
+}
+
+function boundedForceOutcome(result={},feedResult={}){
   const receipt=base.redactedPrivateReviewStatus(result?.privateReviewHandoff||{});
   if(Number(result?.privateReviewSummary?.verifiedReceipts||0)>0||base.hasVerifiedPrivateReceipt(receipt))return'verified_private_receipt';
-  const providerError=normalizedProviderError(result?.metrics?.providerError||result?.error);
+  const deferral=providerExecutionDeferral(feedResult);
+  if(deferral)return deferral;
+  const providerError=normalizedProviderError(result?.metrics?.providerError||result?.error||feedResult?.metrics?.providerError||feedResult?.error);
   if(providerError)return providerError;
   if(Number(result?.privateReviewSummary?.failed||0)>0)return'private_review_failed';
   if(Number(result?.privateReviewSummary?.candidatesReceived||0)>0||Number(result?.privateReviewSummary?.liveCandidatesReceived||0)>0)return'candidate_without_receipt';
@@ -56,16 +78,23 @@ function boundedForceOutcome(result={}){
   return clean(lanes?.prematch?.nearestBlocker)||clean(lanes?.live?.nearestBlocker)||clean(lanes?.combination?.nearestBlocker)||'no_governed_candidate';
 }
 
-async function recordBoundedForceAttempt(env,state={},result={}){
-  const baseResult={recorded:false,consumed:false,pending:state?.pending===true,status:state?.status||null,attempts:Number(state?.attempts||0),maxAttempts:Number(state?.maxAttempts||forceMaxAttempts(env)),outcome:state?.outcome||null};
+async function recordBoundedForceAttempt(env,state={},result={},feedResult={}){
+  const baseResult={recorded:false,consumed:false,pending:state?.pending===true,status:state?.status||null,attempts:Number(state?.attempts||0),maxAttempts:Number(state?.maxAttempts||forceMaxAttempts(env)),outcome:state?.outcome||null,deferredCount:Number(state?.deferredCount||0),deferred:false};
   if(!state?.pending||result?.skipped===true||!env?.LIVE_KV?.put)return baseResult;
-  const attempts=baseResult.attempts+1,outcome=boundedForceOutcome(result);
+  const outcome=boundedForceOutcome(result,feedResult);
+  const deferred=providerExecutionDeferral(feedResult)!==null;
+  const at=new Date().toISOString();
+  if(deferred){
+    const deferredCount=baseResult.deferredCount+1;
+    await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,status:'retry_pending',attempts:baseResult.attempts,maxAttempts:baseResult.maxAttempts,outcome,deferredCount,lastDeferredAt:at,completedAt:null,runId:result?.runId||null}),{expirationTtl:60*60*24*365});
+    return{recorded:true,consumed:false,pending:true,status:'retry_pending',attempts:baseResult.attempts,maxAttempts:baseResult.maxAttempts,outcome,deferredCount,deferred:true};
+  }
+  const attempts=baseResult.attempts+1;
   const verifiedReceipt=outcome==='verified_private_receipt';
   const exhausted=!verifiedReceipt&&attempts>=baseResult.maxAttempts;
   const status=verifiedReceipt?'verified_receipt':exhausted?'exhausted':'retry_pending';
-  const at=new Date().toISOString();
-  await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,status,attempts,maxAttempts:baseResult.maxAttempts,outcome,lastAttemptAt:at,completedAt:verifiedReceipt||exhausted?at:null,runId:result?.runId||null}),{expirationTtl:60*60*24*365});
-  return{recorded:true,consumed:verifiedReceipt||exhausted,pending:!verifiedReceipt&&!exhausted,status,attempts,maxAttempts:baseResult.maxAttempts,outcome};
+  await env.LIVE_KV.put(state.key,JSON.stringify({version:state.version,status,attempts,maxAttempts:baseResult.maxAttempts,outcome,deferredCount:baseResult.deferredCount,lastAttemptAt:at,completedAt:verifiedReceipt||exhausted?at:null,runId:result?.runId||null}),{expirationTtl:60*60*24*365});
+  return{recorded:true,consumed:verifiedReceipt||exhausted,pending:!verifiedReceipt&&!exhausted,status,attempts,maxAttempts:baseResult.maxAttempts,outcome,deferredCount:baseResult.deferredCount,deferred:false};
 }
 
 async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){
@@ -81,12 +110,13 @@ async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchest
   }catch(error){
     result={ok:false,skipped:false,error:clean(error?.message||error),metrics:{providerError:clean(error?.message||error)}};
   }
-  const forceOnce=await recordBoundedForceAttempt(env,state,result);
+  const feedResult=await readFeedResult(env);
+  const forceOnce=await recordBoundedForceAttempt(env,state,result,feedResult||{});
   return{...result,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
 }
 
 function publicForceState(state={}){
-  return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,receiptRequired:true};
+  return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true};
 }
 
 export function createBetProWorker(dependencies) {
@@ -116,4 +146,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,boundedForceOutcome,recordBoundedForceAttempt,runBoundedGovernedFeed,publicForceState};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,runBoundedGovernedFeed,publicForceState};
