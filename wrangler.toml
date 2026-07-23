@@ -1,4 +1,4 @@
-# Deployment marker: restore-active-peer-prematch-audit-v33-2026-07-23
+# Deployment marker: regional-peer-coverage-live-search-recovery-v38-2026-07-23
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -15,7 +15,7 @@ BETPRO_PROVIDER_FRESHNESS_SECONDS = "900"
 BETPRO_PROVIDER_API_FOOTBALL_DISABLED = "true"
 BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "generic"
 BETPRO_THE_ODDS_API_REGIONS = "eu,uk"
-BETPRO_THE_ODDS_API_BOOKMAKERS = "williamhill,winamax_fr,pinnacle,unibet_uk,betway,betvictor,paddypower,ladbrokes_uk,betfred_uk,betclic_fr"
+BETPRO_THE_ODDS_API_BOOKMAKERS = ""
 BETPRO_THE_ODDS_API_MARKETS = "h2h"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
@@ -32,7 +32,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-active-peer-consensus-v34"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-regional-peer-live-search-v39"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 
