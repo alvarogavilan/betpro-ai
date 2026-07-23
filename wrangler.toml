@@ -1,4 +1,4 @@
-# Deployment marker: batch-full-day-prematch-audit-v31-2026-07-23
+# Deployment marker: restore-active-peer-prematch-audit-v33-2026-07-23
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -32,7 +32,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-cloudflare-unibet-account-consensus-v23"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-active-peer-consensus-v34"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 
