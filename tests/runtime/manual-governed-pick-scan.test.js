@@ -47,7 +47,7 @@ test('forced scan retries are bounded and exhaust without enabling an infinite q
   assert.equal(final.attempts,3);
 });
 
-test('Cloudflare bounded campaign selects and verifies Unibet before provider analysis',async()=>{
+test('explicit administrative account recovery remains available but is not a governed scan prerequisite',async()=>{
   const {ensureBoundedAccountConsensus}=await loadModule();
   const calls=[];
   const result=await ensureBoundedAccountConsensus(
@@ -55,27 +55,18 @@ test('Cloudflare bounded campaign selects and verifies Unibet before provider an
     {pending:true},
     async env=>{
       calls.push(env);
-      return{
-        ok:true,
-        mutated:true,
-        idempotent:false,
-        target:'Unibet',
-        mode:'ACCOUNT_SELECTED_THREE_BOOKMAKER',
-        before:{bet365Selected:true,targetSelected:false,accountConsensusReady:false},
-        after:{bet365Selected:true,targetSelected:true,accountConsensusReady:true}
-      };
+      return{ok:true,mutated:true,idempotent:false,target:'Unibet',mode:'ACCOUNT_SELECTED_THREE_BOOKMAKER',before:{bet365Selected:true,targetSelected:false,accountConsensusReady:false},after:{bet365Selected:true,targetSelected:true,accountConsensusReady:true}};
     }
   );
   assert.equal(calls.length,1);
   assert.equal(result.attempted,true);
   assert.equal(result.ok,true);
   assert.equal(result.mutated,true);
-  assert.equal(result.targetSelected,true);
   assert.equal(result.accountConsensusReady,true);
   assert.equal(JSON.stringify(result).includes('BETPRO_ODDS_API_IO_KEY'),false);
 });
 
-test('Cloudflare account selection is skipped outside a pending bounded campaign',async()=>{
+test('administrative account recovery is skipped outside a pending bounded campaign',async()=>{
   const {ensureBoundedAccountConsensus}=await loadModule();
   let calls=0;
   const result=await ensureBoundedAccountConsensus({}, {pending:false}, async()=>{calls+=1;return{ok:true};});
@@ -85,7 +76,7 @@ test('Cloudflare account selection is skipped outside a pending bounded campaign
   assert.equal(result.skipped,'FORCE_SCAN_NOT_PENDING');
 });
 
-test('Cloudflare account selection fails closed without leaking thrown provider details',async()=>{
+test('administrative account recovery fails closed without leaking provider details',async()=>{
   const {ensureBoundedAccountConsensus}=await loadModule();
   const result=await ensureBoundedAccountConsensus({}, {pending:true}, async()=>{throw new Error('secret-provider-token');});
   assert.equal(result.attempted,true);
@@ -94,22 +85,23 @@ test('Cloudflare account selection fails closed without leaking thrown provider 
   assert.equal(JSON.stringify(result).includes('secret-provider-token'),false);
 });
 
-test('a failed Cloudflare account preflight blocks provider analysis and records one bounded attempt',async()=>{
+test('governed forced scan executes active-peer acquisition without account mutation',async()=>{
   const {runBoundedGovernedFeed}=await loadModule();
   const LIVE_KV=new MemoryKV();
-  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'cloudflare-select-v1',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
+  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'active-peer-v1',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
   let providerCalls=0;
   const result=await runBoundedGovernedFeed({
     env,
-    scheduledFeedOrchestrator:async()=>{providerCalls+=1;return{ok:true};},
-    ensureSelection:async()=>({ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:403,mutated:false,before:{bet365Selected:true}})
+    controller:{cron:'*/15 * * * *'},
+    scheduledFeedOrchestrator:async input=>{providerCalls+=1;return{ok:true,skipped:false,source:input.source,metrics:{providerError:null}};}
   });
-  assert.equal(providerCalls,0);
-  assert.equal(result.ok,false);
-  assert.equal(result.error,'BOOKMAKER_SELECTION_FAILED');
-  assert.equal(result.bookmakerSelection.httpStatus,403);
+  assert.equal(providerCalls,1);
+  assert.equal(result.bookmakerSelection.ok,true);
+  assert.equal(result.bookmakerSelection.attempted,false);
+  assert.equal(result.bookmakerSelection.mutated,false);
+  assert.equal(result.bookmakerSelection.accountMutationRequired,false);
+  assert.equal(result.bookmakerSelection.mode,'THE_ODDS_API_PEERS_PLUS_BET365_REFERENCE');
   assert.equal(result.forceOnce.attempts,1);
-  assert.equal(result.forceOnce.pending,true);
 });
 
 test('manual governed scan forces remote acquisition and returns only receipt presence',async()=>{
@@ -147,9 +139,9 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config runs three bounded attempts for Cloudflare-owned Unibet consensus v23',()=>{
+test('production config runs three bounded attempts for active-peer consensus v34',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-cloudflare-unibet-account-consensus-v23"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-active-peer-consensus-v34"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
@@ -161,7 +153,6 @@ test('production config runs three bounded attempts for Cloudflare-owned Unibet 
   assert.match(config,/^BETPRO_PROVIDER_API_FOOTBALL_DISABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"$/m);
   assert.match(config,/^BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"$/m);
-  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*"\]$/m);
-  assert.doesNotMatch(config,/10 12 22 7 \*/);
+  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "\* \* \* \* \*"\]$/m);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });
