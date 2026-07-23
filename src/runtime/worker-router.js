@@ -3,7 +3,7 @@
 
 import * as base from './worker-router-base.js';
 import { ensureThirdConsensusBookmaker } from '../operations/odds-api-io-bookmaker-selection-admin.js';
-import { runManualPrematchAuditStep } from '../operations/manual-prematch-market-audit.js';
+import { runManualPrematchAuditStep, readState as readManualPrematchAuditState } from '../operations/manual-prematch-market-audit.js';
 
 export * from './worker-router-base.js';
 
@@ -14,6 +14,8 @@ const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const DEFAULT_MAX_ATTEMPTS=3;
 const MAX_ATTEMPTS_CAP=4;
 const MANUAL_AUDIT_PATH='/api/operations/manual-prematch-audit-v25';
+const MANUAL_AUDIT_CRON='* * * * *';
+const MANUAL_AUDIT_CRON_ENV='BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED';
 const MANUAL_AUDIT_TOKEN_SHA256='a2cadb2b1b386a3fcb0b8289b3612b95f2b83fee67187bada8423e2aba9159fc';
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
@@ -21,6 +23,7 @@ function clean(value){return String(value??'').trim();}
 function numeric(value,fallback){const parsed=Number(value);return Number.isFinite(parsed)?parsed:fallback;}
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 function safeJson(value){try{return JSON.parse(value);}catch{return null;}}
+function enabled(value){return value===true||clean(value).toLowerCase()==='true';}
 function forceVersion(env={}){return clean(env?.[FORCE_ENV]);}
 function forceKey(version){return `${FORCE_KEY_PREFIX}${version}`;}
 function forceMaxAttempts(env={}){return Math.max(1,Math.min(MAX_ATTEMPTS_CAP,Math.floor(numeric(env?.[FORCE_MAX_ATTEMPTS_ENV],DEFAULT_MAX_ATTEMPTS))));}
@@ -30,6 +33,7 @@ function sameText(left,right){const a=clean(left),b=clean(right);if(!a||!b||a.le
 async function sha256Hex(value){const bytes=new TextEncoder().encode(clean(value));const digest=await crypto.subtle.digest('SHA-256',bytes);return[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');}
 async function manualAuditAuthorized(request){const url=new URL(request.url);const token=clean(request.headers.get('x-betpro-once-token')||url.searchParams.get('token'));return token?sameText(await sha256Hex(token),MANUAL_AUDIT_TOKEN_SHA256):false;}
 function manualAuditRuntimeEnv(env={}){return{...runtimeWithoutLegacyForce(env),BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE:'25',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8'};}
+function terminalManualAuditState(state={}){return['completed','blocked'].includes(clean(state?.status));}
 
 async function readBoundedForceState(env={}){
   const version=forceVersion(env),maxAttempts=forceMaxAttempts(env),store=env?.LIVE_KV;
@@ -159,6 +163,20 @@ function publicForceState(state={}){
   return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true};
 }
 
+async function runScheduledManualPrematchAudit({env={},controller={},normalizeRuntimeEnv}={}){
+  normalizeRuntimeEnv(env);
+  if(!enabled(env?.[MANUAL_AUDIT_CRON_ENV]))return{ok:true,skipped:true,reason:'manual_prematch_audit_cron_disabled'};
+  const runtimeEnv=manualAuditRuntimeEnv(env);
+  const existing=await readManualPrematchAuditState(runtimeEnv);
+  if(terminalManualAuditState(existing))return{ok:true,skipped:true,reason:`manual_prematch_audit_${clean(existing.status)}`,auditStatus:clean(existing.status)};
+  const bookmakerSelection=redactedBookmakerSelection(await ensureThirdConsensusBookmaker(runtimeEnv));
+  if(bookmakerSelection.ok!==true)return{ok:false,skipped:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection};
+  const step=await runManualPrematchAuditStep({env:runtimeEnv});
+  let governed=null;
+  if(step.pipelineResult)governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:MANUAL_AUDIT_CRON});
+  return{ok:true,skipped:false,bookmakerSelection,audit:step.publicStatus,privateReviewSummary:governed?.privateReviewSummary||null,lanes:governed?.pickLaneOperational||null};
+}
+
 async function handleManualPrematchAudit(request,env={},normalizeRuntimeEnv){
   if(!['GET','POST'].includes(request.method))return json({ok:false,error:'method_not_allowed'},405);
   const url=new URL(request.url);
@@ -212,6 +230,7 @@ export function createBetProWorker(dependencies) {
       return baseWorker.fetch(request,env,ctx);
     },
     async scheduled(controller,env,ctx){
+      if(clean(controller?.cron)===MANUAL_AUDIT_CRON)return Promise.allSettled([runScheduledManualPrematchAudit({env,controller,normalizeRuntimeEnv})]);
       normalizeRuntimeEnv(env);
       const jobs=[Promise.resolve(baseWorker.scheduled(controller,env,ctx))];
       if(typeof scheduledFeedOrchestrator==='function')jobs.push(runBoundedGovernedFeed({env,controller,scheduledFeedOrchestrator}));
@@ -220,4 +239,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,handleManualPrematchAudit};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
