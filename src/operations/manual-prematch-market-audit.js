@@ -147,7 +147,7 @@ function publicManualPrematchAuditStatus(state={}){
     governedMarkets:[...GOVERNED_PREMATCH_MARKETS],
     marketCoverage:marketCoverage(accepted),
     failures:reasonCounts(failures),
-    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null,preflightBlocker:state.preflightBlocker||null,peerSource:fallbackMode||'the-odds-api-targeted-h2h',referenceSource:'odds-api-io-bet365',accountMutationRequired:false,peerDiscovery:state.peerDiscovery||null},
+    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null,preflightBlocker:state.preflightBlocker??state.peerDiscovery?.blocker??null,peerSource:fallbackMode||'the-odds-api-targeted-h2h',referenceSource:'odds-api-io-bet365',accountMutationRequired:false,peerDiscovery:state.peerDiscovery||null},
     result:state.result||null,
     safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,candidateDetailsExposed:false}
   };
