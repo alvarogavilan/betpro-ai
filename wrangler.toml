@@ -1,4 +1,4 @@
-# Deployment marker: cloudflare-unibet-account-consensus-v23-2026-07-23
+# Deployment marker: auto-run-prematch-market-audit-v26-2026-07-23
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -34,9 +34,10 @@ BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,Will
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-cloudflare-unibet-account-consensus-v23"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/15 * * * *", "* * * * *"]
