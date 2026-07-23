@@ -64,8 +64,8 @@ test('rate-limited Bet365 reference request keeps the whole batch untouched',asy
 test('active peer join preserves only exact governed fixture matches',async()=>{
   const {attachActivePeerOdds,completePeerBookmakerCount}=await loadAudit();
   const startsAt='2026-07-23T18:00:00.000Z',updatedAt='2026-07-23T12:00:00.000Z';
-  const catalog=[{id:'bet365-id',competition:'League',startsAt,homeTeam:'Real Home FC',awayTeam:'Away Club'}];
-  const active=[{id:'peer-id',competition:'League',startsAt,homeTeam:'Real Home',awayTeam:'Away',odds:peerOdds(updatedAt)}];
+  const catalog=[{id:'bet365-id',competition:'Uruguay Primera Division',startsAt,homeTeam:'Montevideo City Torque FC',awayTeam:'Nacional de Montevideo'}];
+  const active=[{id:'peer-id',competition:'Uruguay Primera Division',startsAt,homeTeam:'Montevideo City Torque',awayTeam:'Nacional de Montevideo',odds:peerOdds(updatedAt)}];
   const joined=attachActivePeerOdds(catalog,active);
   assert.equal(joined.length,1);
   assert.equal(joined[0].id,'bet365-id');
