@@ -2,12 +2,13 @@
 // byte-for-byte in pick-lane-operational-status-base.js.
 
 import * as base from './pick-lane-operational-status-base.js';
+import { readState as readManualPrematchAuditState, publicManualPrematchAuditStatus } from './manual-prematch-market-audit.js';
 
 export * from './pick-lane-operational-status-base.js';
 
 const PICK_LANE_STATUS_KEY=base.PICK_LANE_STATUS_KEY;
 const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v9';
-const STATUS_VERSION='betpro-pick-lanes-status-v10';
+const STATUS_VERSION='betpro-pick-lanes-status-v11';
 const GENERIC_COMMITTEE_BLOCKERS=new Set(['COMMITTEE_REJECTED','COMMITTEE_APPROVAL_REQUIRED']);
 const REJECTION_ONLY_BLOCKERS=new Set(['unknown_market']);
 
@@ -91,6 +92,24 @@ function refreshed(status,input={}){
     }
   };
 }
+async function attachManualPrematchAudit(env={},status={}){
+  let state=null;
+  try{state=await readManualPrematchAuditState(env);}catch{}
+  if(!state)return status;
+  return{...status,manualPrematchAudit:publicManualPrematchAuditStatus(state)};
+}
+function manualAuditLine(status={}){
+  const audit=object(status.manualPrematchAudit);
+  if(!text(audit.status))return null;
+  const progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result);
+  const blocker=text(result.nearestBlocker)||(provider.rateLimited===true?'RATE_LIMITED':provider.capabilityBlocked===true?'CAPABILITY_BLOCKED':'NINGUNO');
+  return`Auditor PRE: estado ${text(audit.status)} · fecha ${text(audit.dateMadrid)||'-'} · catálogo ${number(progress.catalogEvents)} · examinados ${number(progress.examined)} · restantes ${number(progress.remaining)} · consenso ${number(progress.consensusEvents)} · bloqueo ${blocker}`;
+}
+function manualAuditSignature(status={}){
+  const audit=object(status.manualPrematchAudit),progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result);
+  if(!text(audit.status))return null;
+  return{status:text(audit.status),dateMadrid:text(audit.dateMadrid)||null,catalogEvents:number(progress.catalogEvents),examined:number(progress.examined),remaining:number(progress.remaining),consensusEvents:number(progress.consensusEvents),rateLimited:provider.rateLimited===true,capabilityBlocked:provider.capabilityBlocked===true,nearestBlocker:text(result.nearestBlocker)||null,picksReadyForReview:number(result.picksReadyForReview)};
+}
 function remappedStore(store){
   if(!store)return store;
   return{
@@ -104,19 +123,21 @@ function liveLine(status={}){
 }
 
 export function buildPickLaneOperationalStatus(input={}){return refreshed(base.buildPickLaneOperationalStatus(input),input);}
-export async function collectPickLaneOperationalStatus(env={},options={}){return refreshed(await base.collectPickLaneOperationalStatus(env,options));}
+export async function collectPickLaneOperationalStatus(env={},options={}){return attachManualPrematchAudit(env,refreshed(await base.collectPickLaneOperationalStatus(env,options)));}
 export async function persistPickLaneOperationalStatus(env={},status={}){return base.persistPickLaneOperationalStatus(env,refreshed(status));}
-export async function readPickLaneOperationalStatus(env={}){return refreshed(await base.readPickLaneOperationalStatus(env));}
-export function pickLaneOperationalSignature(status={}){return base.pickLaneOperationalSignature(refreshed(status));}
+export async function readPickLaneOperationalStatus(env={}){return attachManualPrematchAudit(env,refreshed(await base.readPickLaneOperationalStatus(env)));}
+export function pickLaneOperationalSignature(status={}){const current=refreshed(status);return JSON.stringify({base:base.pickLaneOperationalSignature(current),manualPrematchAudit:manualAuditSignature(current)});}
 export function buildPickLaneOperationalTelegramMessage(status={}){
   const current=refreshed(status);
   const lines=base.buildPickLaneOperationalTelegramMessage(current).split('\n');
   const index=lines.findIndex(line=>line.startsWith('LIVE:'));
   if(index>=0)lines[index]=liveLine(current);
+  const auditLine=manualAuditLine(current);
+  if(auditLine)lines.push(auditLine);
   return lines.join('\n');
 }
 export async function notifyPickLaneOperationalStatus(env={},status={},options={}){
-  const current=refreshed(status),store=remappedStore(env.LIVE_KV),credentials=privateTelegramCredentials(env),fetchImpl=options.fetchImpl||globalThis.fetch;
+  const current=await attachManualPrematchAudit(env,refreshed(status)),store=remappedStore(env.LIVE_KV),credentials=privateTelegramCredentials(env),fetchImpl=options.fetchImpl||globalThis.fetch;
   if(!store?.get||!store?.put)return{ok:true,notified:false,skipped:'LIVE_KV_REQUIRED'};
   if(!credentials.token||!credentials.chatId)return{ok:true,notified:false,skipped:'PRIVATE_TELEGRAM_NOT_CONFIGURED'};
   const signature=pickLaneOperationalSignature(current),previousRaw=await store.get(base.PICK_LANE_TELEGRAM_STATUS_KEY);
@@ -131,7 +152,7 @@ export async function notifyPickLaneOperationalStatus(env={},status={},options={
   }catch(error){return{ok:false,notified:false,error:'PICK_LANE_TELEGRAM_STATUS_FAILED',detail:text(error?.message||error).slice(0,160)};}
 }
 export async function reportPickLaneOperationalCycle(env={},input={},options={}){
-  const status=buildPickLaneOperationalStatus(input);
+  const status=await attachManualPrematchAudit(env,buildPickLaneOperationalStatus(input));
   let persistence={ok:false,persisted:false,skipped:'NOT_ATTEMPTED'};
   let notification={ok:false,notified:false,skipped:'NOT_ATTEMPTED'};
   try{persistence=await persistPickLaneOperationalStatus(env,status);}catch(error){persistence={ok:false,persisted:false,error:'PICK_LANE_STATUS_PERSIST_FAILED',detail:String(error?.message||error).slice(0,160)};}
@@ -139,5 +160,5 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
   return{status,persistence,notification:{ok:notification.ok,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,messageReceiptPresent:notification.messageId!==null&&notification.messageId!==undefined,chatReceiptPresent:notification.chatId!==null&&notification.chatId!==undefined,error:notification.error||null}};
 }
 
-export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,REJECTION_ONLY_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,actionableBlockers,specificNearestBlocker,diagnosticReason,liveVerificationDiagnostics,refreshed,liveLine};
+export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,REJECTION_ONLY_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,actionableBlockers,specificNearestBlocker,diagnosticReason,liveVerificationDiagnostics,refreshed,attachManualPrematchAudit,manualAuditLine,manualAuditSignature,liveLine};
 export default{buildPickLaneOperationalStatus,collectPickLaneOperationalStatus,persistPickLaneOperationalStatus,readPickLaneOperationalStatus,notifyPickLaneOperationalStatus,reportPickLaneOperationalCycle};
