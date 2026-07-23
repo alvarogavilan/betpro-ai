@@ -94,6 +94,24 @@ test('Cloudflare account selection fails closed without leaking thrown provider 
   assert.equal(JSON.stringify(result).includes('secret-provider-token'),false);
 });
 
+test('a failed Cloudflare account preflight blocks provider analysis and records one bounded attempt',async()=>{
+  const {runBoundedGovernedFeed}=await loadModule();
+  const LIVE_KV=new MemoryKV();
+  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'cloudflare-select-v1',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
+  let providerCalls=0;
+  const result=await runBoundedGovernedFeed({
+    env,
+    scheduledFeedOrchestrator:async()=>{providerCalls+=1;return{ok:true};},
+    ensureSelection:async()=>({ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:403,mutated:false,before:{bet365Selected:true}})
+  });
+  assert.equal(providerCalls,0);
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'BOOKMAKER_SELECTION_FAILED');
+  assert.equal(result.bookmakerSelection.httpStatus,403);
+  assert.equal(result.forceOnce.attempts,1);
+  assert.equal(result.forceOnce.pending,true);
+});
+
 test('manual governed scan forces remote acquisition and returns only receipt presence',async()=>{
   const {handleManualGovernedPickScan,MANUAL_GOVERNED_SCAN_VERSION}=await loadModule();
   const captured=[];
