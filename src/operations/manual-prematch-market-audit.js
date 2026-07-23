@@ -15,8 +15,8 @@ const {
 }=feedPipeline;
 const { orchestratePickPipeline }=pickPipeline;
 
-const VERSION='betpro-manual-prematch-market-audit-v25';
-const STATE_KEY='operations:manual-prematch-market-audit:v25';
+const VERSION='betpro-manual-prematch-market-audit-v28';
+const STATE_KEY='operations:manual-prematch-market-audit:v28';
 const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
 const MAX_CATALOG_EVENTS=250;
 const DEFAULT_BATCH_SIZE=8;
@@ -147,7 +147,7 @@ async function finalizePipeline(env={},state={},fetchImpl=fetch,nowMs=Date.now()
     picks:pipeline.picks,
     blocked:pipeline.discarded,
     metrics:{...pipeline.metrics,eventsReceived:raw.events.length,picksReadyForReview:pipeline.picks.length,providerError:null,manualAudit:{catalogEvents:state.catalog.length,candidatesExamined:state.cursor,consensusEvents:raw.events.length,failures:reasonCounts(state.failures),marketCoverage:marketCoverage(raw.events),coverage:coverage.metrics,intelligenceEvidence:intelligence.metrics}},
-    twitterPreview:pipeline.tweetPreview,
+    twitterPreview:pipeline.twitterPreview,
     telegramPreview:pipeline.telegramPreview,
     safety:pipeline.safety,
     externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}
