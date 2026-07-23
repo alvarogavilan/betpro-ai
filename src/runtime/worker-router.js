@@ -2,6 +2,7 @@
 // The complete, previously audited router remains byte-for-byte in worker-router-base.js.
 
 import * as base from './worker-router-base.js';
+import { ensureThirdConsensusBookmaker } from '../operations/odds-api-io-bookmaker-selection-admin.js';
 
 export * from './worker-router-base.js';
 
@@ -97,8 +98,39 @@ async function recordBoundedForceAttempt(env,state={},result={},feedResult={}){
   return{recorded:true,consumed:verifiedReceipt||exhausted,pending:!verifiedReceipt&&!exhausted,status,attempts,maxAttempts:baseResult.maxAttempts,outcome,deferredCount:baseResult.deferredCount,deferred:false};
 }
 
-async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){
+function redactedBookmakerSelection(result={}){
+  const before=result?.before||{},after=result?.after||{};
+  return{
+    attempted:true,
+    ok:result?.ok===true,
+    idempotent:result?.idempotent===true,
+    mutated:result?.mutated===true,
+    target:clean(result?.target)||'Unibet',
+    mode:clean(result?.mode)||null,
+    error:clean(result?.error)||null,
+    httpStatus:Number.isFinite(Number(result?.httpStatus))?Number(result.httpStatus):null,
+    bet365Selected:after?.bet365Selected===true||before?.bet365Selected===true,
+    targetSelected:after?.targetSelected===true||before?.targetSelected===true,
+    accountConsensusReady:after?.accountConsensusReady===true||before?.accountConsensusReady===true
+  };
+}
+
+async function ensureBoundedAccountConsensus(env={},state={},ensureSelection=ensureThirdConsensusBookmaker){
+  if(state?.pending!==true)return{attempted:false,ok:true,skipped:'FORCE_SCAN_NOT_PENDING',mutated:false,idempotent:false,target:'Unibet',mode:null,error:null,httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};
+  try{return redactedBookmakerSelection(await ensureSelection(env));}
+  catch(error){return{attempted:true,ok:false,idempotent:false,mutated:false,target:'Unibet',mode:'ACCOUNT_SELECTION_REQUIRED',error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160),httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};}
+}
+
+async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator,ensureSelection=ensureThirdConsensusBookmaker}={}){
   const state=await readBoundedForceState(env);
+  const bookmakerSelection=await ensureBoundedAccountConsensus(env,state,ensureSelection);
+  if(state.pending&&bookmakerSelection.ok!==true){
+    const error=bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED';
+    const result={ok:false,skipped:false,error,metrics:{providerError:error},bookmakerSelection};
+    const feedResult=await readFeedResult(env);
+    const forceOnce=await recordBoundedForceAttempt(env,state,result,feedResult||{});
+    return{...result,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
+  }
   const runtimeEnv=runtimeWithoutLegacyForce(env);
   const orchestrator=async args=>{
     const common={...args,env:runtimeEnv,controller:args?.controller||controller};
@@ -112,7 +144,7 @@ async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchest
   }
   const feedResult=await readFeedResult(env);
   const forceOnce=await recordBoundedForceAttempt(env,state,result,feedResult||{});
-  return{...result,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
+  return{...result,bookmakerSelection,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
 }
 
 function publicForceState(state={}){
@@ -146,4 +178,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,runBoundedGovernedFeed,publicForceState};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState};
