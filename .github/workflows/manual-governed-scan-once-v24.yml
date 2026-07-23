@@ -1,0 +1,149 @@
+name: One-time Manual Governed Pick Scan v24
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/manual-governed-scan-once-v24.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-production-provider-scan
+  cancel-in-progress: false
+
+jobs:
+  manual-governed-scan:
+    name: Scan governed prematch and LIVE lanes once
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      RESULT_ISSUE: '616'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run one protected governed scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          run_scan() {
+            curl --silent --show-error --location \
+              --output manual-governed-scan.json \
+              --write-out '%{http_code}' \
+              --request POST "$base/api/admin/picks/scan-now" \
+              --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+              --header 'content-type: application/json' \
+              --data '{"confirmRemote":true}'
+          }
+          status="$(run_scan)"
+          echo "$status" > manual-governed-scan-http.txt
+
+          retry="$(node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          let body={};
+          try{body=JSON.parse(fs.readFileSync('manual-governed-scan.json','utf8'));}catch{}
+          const reason=String(body?.scheduler?.reason||body?.error||'').toLowerCase();
+          const transient=body?.scheduler?.skipped===true && /lease|lock|already|running|adaptive/.test(reason);
+          process.stdout.write(transient?'true':'false');
+          NODE
+          )"
+          if [[ "$retry" == "true" ]]; then
+            cp manual-governed-scan.json manual-governed-scan-first.json
+            cp manual-governed-scan-http.txt manual-governed-scan-first-http.txt
+            sleep 75
+            status="$(run_scan)"
+            echo "$status" > manual-governed-scan-http.txt
+          fi
+
+      - name: Read persisted lane status
+        if: always()
+        shell: bash
+        run: |
+          set -u
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          set +e
+          status=$(curl --silent --show-error --location \
+            --output manual-pick-status.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/operations/pick-status" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          curl_exit=$?
+          set -e
+          echo "$status" > manual-pick-status-http.txt
+          echo "$curl_exit" > manual-pick-status-curl-exit.txt
+          if [[ "$curl_exit" -ne 0 || ! -s manual-pick-status.json ]]; then
+            printf '{}\n' > manual-pick-status.json
+          fi
+
+      - name: Build exact redacted evidence
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const readJson=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};}};
+          const readText=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
+          const scan=readJson('manual-governed-scan.json');
+          const first=readJson('manual-governed-scan-first.json');
+          const status=readJson('manual-pick-status.json');
+          const evidence={
+            executedAt:new Date().toISOString(),
+            runId:Number(process.env.GITHUB_RUN_ID),
+            sha:process.env.GITHUB_SHA,
+            runtimeTarget:process.env.BETPRO_WORKER_BASE_URL,
+            request:{mode:'manual_governed_remote_scan',prematch:true,live:true,combination:true,horizon:'production governed window',markets:'production provider variants',dryRun:true,humanReviewRequired:true},
+            httpStatus:Number(readText('manual-governed-scan-http.txt'))||null,
+            retriedAfterActiveCycle:Object.keys(first).length>0,
+            firstAttempt:Object.keys(first).length?first:null,
+            scan,
+            persistedStatus:{
+              scheduler:status?.scheduler||null,
+              privateReview:status?.privateReview||null,
+              firstVerifiedPrivateReview:status?.firstVerifiedPrivateReview||null,
+              verifiedPrivateReceiptEver:status?.verifiedPrivateReceiptEver===true,
+              pickLanes:status?.pickLanes||null,
+              forceScan:status?.forceScan||null
+            },
+            statusHttp:Number(readText('manual-pick-status-http.txt'))||null,
+            statusCurlExit:Number(readText('manual-pick-status-curl-exit.txt'))||0,
+            safety:{providerCallsRequested:true,automaticBetting:false,payments:false,publicPickPublication:false,humanReviewRequired:true,secretValuesExposed:false}
+          };
+          fs.writeFileSync('manual-governed-scan-summary.json',JSON.stringify(evidence,null,2));
+          NODE
+
+      - name: Publish evidence to dedicated issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(printf 'One-time protected governed scan completed.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat manual-governed-scan-summary.json)")
+          gh issue edit "$RESULT_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
+
+      - name: Upload one-time scan evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-governed-scan-v24-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            manual-governed-scan*.json
+            manual-governed-scan*.txt
+            manual-pick-status*.json
+            manual-pick-status*.txt
