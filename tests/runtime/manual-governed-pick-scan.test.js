@@ -139,9 +139,9 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config runs three bounded attempts for targeted prematch recovery v41',()=>{
+test('production config runs three bounded attempts for API-Football peer fallback v42',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-targeted-prematch-peer-recovery-v41"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-24-api-football-peer-fallback-v42"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
@@ -151,6 +151,7 @@ test('production config runs three bounded attempts for targeted prematch recove
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_LIMIT\s*=\s*"8"$/m);
   assert.match(config,/^BETPRO_FEED_PROVIDER\s*=\s*"the-odds-api"$/m);
   assert.match(config,/^BETPRO_PROVIDER_API_FOOTBALL_DISABLED\s*=\s*"true"$/m);
+  assert.match(config,/^BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_REGIONS\s*=\s*"eu,uk"$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_BOOKMAKERS\s*=\s*""$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_MARKETS\s*=\s*"h2h"$/m);
