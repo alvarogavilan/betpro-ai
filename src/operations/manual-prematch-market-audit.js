@@ -43,6 +43,13 @@ function compactCatalogEvent(event={}){
 function eventKey(event={}){return clean(event.id)||[clean(event.homeTeam),clean(event.awayTeam),clean(event.startsAt)].join('|');}
 function dedupeEvents(events=[]){return[...new Map(events.map(event=>[eventKey(event),event]).filter(([key])=>key)).values()];}
 function reasonCounts(failures=[]){return failures.reduce((acc,item)=>{const reason=clean(item?.reason)||'unknown';acc[reason]=(acc[reason]||0)+1;return acc;},{});}
+function rateLimitedReason(value){const reason=clean(value).toLowerCase();return reason.includes('429')||reason.includes('rate_limit')||reason.includes('rate limited')||reason.includes('too many requests');}
+function rateLimitedBatchIndex(batch=[],failures=[],examined=0){
+  const failedIds=new Set(failures.filter(item=>rateLimitedReason(item?.reason)).map(item=>clean(item?.eventId)).filter(Boolean));
+  const exact=batch.findIndex(event=>failedIds.has(clean(event?.id)));
+  if(exact>=0)return exact;
+  return Math.max(0,Math.min(batch.length-1,Number(examined||1)-1));
+}
 function marketCoverage(events=[]){
   const byMarket=Object.fromEntries([...GOVERNED_PREMATCH_MARKETS].map(market=>[market,{events:0,quotes:0}]));
   for(const event of events){
@@ -158,15 +165,20 @@ async function processBatch(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
   const discovery=feed?.discovery||{};
   const examined=Math.max(0,Math.min(batch.length,Number(discovery.candidatesExamined||0)));
   const failures=(Array.isArray(discovery.failures)?discovery.failures:[]).map(item=>({eventId:clean(item?.eventId)||null,reason:clean(item?.reason)||'unknown',requestMode:clean(item?.requestMode)||null}));
+  const rateLimited=discovery.rateLimited===true;
+  const capabilityBlocked=discovery.capabilityBlocked===true;
+  const retryIndex=rateLimited?rateLimitedBatchIndex(batch,failures,examined):-1;
+  const advanced=rateLimited?retryIndex:(examined||batch.length);
+  const permanentFailures=failures.filter(item=>!rateLimitedReason(item.reason));
   state.acceptedEvents=dedupeEvents([...(state.acceptedEvents||[]),...(Array.isArray(feed?.events)?feed.events:[])]);
-  state.failures=[...(state.failures||[]),...failures].slice(-MAX_CATALOG_EVENTS);
-  state.cursor=Math.min(state.catalog.length,state.cursor+(examined||batch.length));
-  state.rateLimited=discovery.rateLimited===true;
-  state.capabilityBlocked=discovery.capabilityBlocked===true;
+  state.failures=[...(state.failures||[]),...permanentFailures].slice(-MAX_CATALOG_EVENTS);
+  state.cursor=Math.min(state.catalog.length,state.cursor+advanced);
+  state.rateLimited=rateLimited;
+  state.capabilityBlocked=capabilityBlocked;
   state.retryAt=state.rateLimited?new Date(nowMs+60_000).toISOString():null;
   state.status=state.capabilityBlocked?'blocked':state.rateLimited?'rate_limited':state.cursor>=state.catalog.length?'finalizing':'pending';
   state.updatedAt=nowIso(nowMs);
-  state.batches=[...(state.batches||[]),{at:state.updatedAt,requested:batch.length,examined,accepted:Number(discovery.eventsAccepted||feed?.events?.length||0),rateLimited:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
+  state.batches=[...(state.batches||[]),{at:state.updatedAt,requested:batch.length,examined,advanced,accepted:Number(discovery.eventsAccepted||feed?.events?.length||0),rateLimited:state.rateLimited,retryingEvent:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
   await writeState(env,state);
   return state;
 }
@@ -187,4 +199,4 @@ async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now
   return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult};
 }
 
-export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,marketCoverage,readState,writeState,publicManualPrematchAuditStatus,initializeState,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,rateLimitedReason,rateLimitedBatchIndex,marketCoverage,readState,writeState,publicManualPrematchAuditStatus,initializeState,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
