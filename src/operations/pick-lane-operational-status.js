@@ -105,6 +105,11 @@ function manualAuditLine(status={}){
   const blocker=text(result.nearestBlocker)||(provider.rateLimited===true?'RATE_LIMITED':provider.capabilityBlocked===true?'CAPABILITY_BLOCKED':'NINGUNO');
   return`Auditor PRE: estado ${text(audit.status)} · fecha ${text(audit.dateMadrid)||'-'} · catálogo ${number(progress.catalogEvents)} · examinados ${number(progress.examined)} · restantes ${number(progress.remaining)} · consenso ${number(progress.consensusEvents)} · bloqueo ${blocker}`;
 }
+function manualAuditSignature(status={}){
+  const audit=object(status.manualPrematchAudit),progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result);
+  if(!text(audit.status))return null;
+  return{status:text(audit.status),dateMadrid:text(audit.dateMadrid)||null,catalogEvents:number(progress.catalogEvents),examined:number(progress.examined),remaining:number(progress.remaining),consensusEvents:number(progress.consensusEvents),rateLimited:provider.rateLimited===true,capabilityBlocked:provider.capabilityBlocked===true,nearestBlocker:text(result.nearestBlocker)||null,picksReadyForReview:number(result.picksReadyForReview)};
+}
 function remappedStore(store){
   if(!store)return store;
   return{
@@ -121,7 +126,7 @@ export function buildPickLaneOperationalStatus(input={}){return refreshed(base.b
 export async function collectPickLaneOperationalStatus(env={},options={}){return attachManualPrematchAudit(env,refreshed(await base.collectPickLaneOperationalStatus(env,options)));}
 export async function persistPickLaneOperationalStatus(env={},status={}){return base.persistPickLaneOperationalStatus(env,refreshed(status));}
 export async function readPickLaneOperationalStatus(env={}){return attachManualPrematchAudit(env,refreshed(await base.readPickLaneOperationalStatus(env)));}
-export function pickLaneOperationalSignature(status={}){return base.pickLaneOperationalSignature(refreshed(status));}
+export function pickLaneOperationalSignature(status={}){const current=refreshed(status);return JSON.stringify({base:base.pickLaneOperationalSignature(current),manualPrematchAudit:manualAuditSignature(current)});}
 export function buildPickLaneOperationalTelegramMessage(status={}){
   const current=refreshed(status);
   const lines=base.buildPickLaneOperationalTelegramMessage(current).split('\n');
@@ -155,5 +160,5 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
   return{status,persistence,notification:{ok:notification.ok,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,messageReceiptPresent:notification.messageId!==null&&notification.messageId!==undefined,chatReceiptPresent:notification.chatId!==null&&notification.chatId!==undefined,error:notification.error||null}};
 }
 
-export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,REJECTION_ONLY_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,actionableBlockers,specificNearestBlocker,diagnosticReason,liveVerificationDiagnostics,refreshed,attachManualPrematchAudit,manualAuditLine,liveLine};
+export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,REJECTION_ONLY_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,actionableBlockers,specificNearestBlocker,diagnosticReason,liveVerificationDiagnostics,refreshed,attachManualPrematchAudit,manualAuditLine,manualAuditSignature,liveLine};
 export default{buildPickLaneOperationalStatus,collectPickLaneOperationalStatus,persistPickLaneOperationalStatus,readPickLaneOperationalStatus,notifyPickLaneOperationalStatus,reportPickLaneOperationalCycle};
