@@ -18,13 +18,13 @@ function peerOdds(updatedAt){return[
 function bet365Payload(updatedAt,id){return{id,updatedAt,bookmakers:{Bet365:[{name:'ML',updatedAt,odds:[{home:2.2,draw:3.2,away:3.4}]}]}};}
 function pendingState(nowMs,ids=['a','b']){
   const startsAt='2026-07-23T18:00:00.000Z',updatedAt=new Date(nowMs).toISOString();
-  return{version:'betpro-manual-prematch-market-audit-v33',initialized:true,status:'pending',dateMadrid:'2026-07-23',startedAt:updatedAt,updatedAt,completedAt:null,catalog:ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:peerOdds(updatedAt)})),cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,peerDiscovery:{catalogEvents:ids.length,activeEvents:ids.length,eventsWithTwoPeers:ids.length,error:null},result:null};
+  return{version:'betpro-manual-prematch-market-audit-v38',initialized:true,status:'pending',dateMadrid:'2026-07-23',startedAt:updatedAt,updatedAt,completedAt:null,catalog:ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:peerOdds(updatedAt)})),cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,peerDiscovery:{catalogEvents:ids.length,activeEvents:ids.length,matchedEvents:ids.length,eventsWithTwoPeers:ids.length,maxCompletePeers:2,sourceMode:'regions',regions:'eu,uk',error:null},result:null};
 }
 
-test('manual audit batch merges active peers with Bet365 using one reference-only request',async()=>{
+test('manual audit batch merges regional peers with Bet365 using one reference-only request',async()=>{
   const {VERSION,STATE_KEY,processBatch}=await loadAudit();
-  assert.equal(VERSION,'betpro-manual-prematch-market-audit-v33');
-  assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v33');
+  assert.equal(VERSION,'betpro-manual-prematch-market-audit-v38');
+  assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v38');
   const nowMs=Date.parse('2026-07-23T12:00:00.000Z'),state=pendingState(nowMs);
   const env={BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
   let calls=0;
@@ -44,7 +44,24 @@ test('manual audit batch merges active peers with Bet365 using one reference-onl
   assert.ok(next.acceptedEvents.every(event=>new Set(event.odds.map(row=>row.bookmaker)).size===3));
   assert.equal(next.failures.length,0);
   assert.equal(next.batches.at(-1).providerRequests,1);
-  assert.equal(next.batches.at(-1).requestMode,'batch_active_peers_plus_bet365_reference');
+  assert.equal(next.batches.at(-1).requestMode,'regional_peers_plus_bet365_reference');
+  assert.equal(next.batches.at(-1).peerReady,2);
+});
+
+test('events without two complete peers are rejected before spending a Bet365 request',async()=>{
+  const {processBatch}=await loadAudit();
+  const nowMs=Date.parse('2026-07-23T12:00:00.000Z'),state=pendingState(nowMs,['a','b']);
+  state.catalog=state.catalog.map(event=>({...event,odds:event.odds.filter(row=>row.bookmaker==='Winamax FR')}));
+  let calls=0;
+  const next=await processBatch({BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV:memoryStore()},state,async()=>{calls++;throw new Error('must_not_call');},nowMs);
+  assert.equal(calls,0);
+  assert.equal(next.cursor,2);
+  assert.equal(next.status,'finalizing');
+  assert.equal(next.acceptedEvents.length,0);
+  assert.equal(next.failures.length,2);
+  assert.ok(next.failures.every(item=>item.reason==='insufficient_peer_bookmakers'));
+  assert.equal(next.batches.at(-1).peerReady,0);
+  assert.equal(next.batches.at(-1).providerRequests,0);
 });
 
 test('rate-limited Bet365 reference request keeps the whole batch untouched',async()=>{
@@ -62,7 +79,7 @@ test('rate-limited Bet365 reference request keeps the whole batch untouched',asy
 });
 
 test('active peer join preserves only exact governed fixture matches',async()=>{
-  const {attachActivePeerOdds,completePeerBookmakerCount}=await loadAudit();
+  const {attachActivePeerOdds,completePeerBookmakerCount,peerCoverageSummary}=await loadAudit();
   const startsAt='2026-07-23T18:00:00.000Z',updatedAt='2026-07-23T12:00:00.000Z';
   const catalog=[{id:'bet365-id',competition:'Uruguay Primera Division',startsAt,homeTeam:'Montevideo City Torque FC',awayTeam:'Nacional de Montevideo'}];
   const active=[{id:'peer-id',competition:'Uruguay Primera Division',startsAt,homeTeam:'Montevideo City Torque',awayTeam:'Nacional de Montevideo',odds:peerOdds(updatedAt)}];
@@ -71,27 +88,30 @@ test('active peer join preserves only exact governed fixture matches',async()=>{
   assert.equal(joined[0].id,'bet365-id');
   assert.equal(joined[0].odds.length,6);
   assert.equal(completePeerBookmakerCount(joined[0]),2);
+  assert.deepEqual(peerCoverageSummary(joined),{matchedEvents:1,eventsWithNoCompletePeer:0,eventsWithOnePeer:0,eventsWithTwoPeers:1,maxCompletePeers:2});
 });
 
-test('public audit status exposes cross-provider architecture without candidate identity',async()=>{
+test('public audit status exposes regional peer depth without candidate identity',async()=>{
   const {publicManualPrematchAuditStatus}=await loadAudit();
-  const status=publicManualPrematchAuditStatus({status:'pending',dateMadrid:'2026-07-23',catalog:[{id:'private'}],cursor:0,acceptedEvents:[{id:'private',odds:[{market:'match_winner'},{market:'match_winner'}]}],failures:[{reason:'insufficient_bookmakers'}],batches:[],peerDiscovery:{catalogEvents:1,activeEvents:1,eventsWithTwoPeers:1,error:null}});
-  assert.equal(status.version,'betpro-manual-prematch-market-audit-v33');
-  assert.equal(status.provider.peerSource,'the-odds-api');
+  const status=publicManualPrematchAuditStatus({status:'pending',dateMadrid:'2026-07-23',catalog:[{id:'private'}],cursor:0,acceptedEvents:[{id:'private',odds:[{market:'match_winner'},{market:'match_winner'}]}],failures:[{reason:'insufficient_peer_bookmakers'}],batches:[],peerDiscovery:{catalogEvents:1,activeEvents:3,matchedEvents:1,eventsWithTwoPeers:1,maxCompletePeers:2,sourceMode:'regions',regions:'eu,uk',error:null}});
+  assert.equal(status.version,'betpro-manual-prematch-market-audit-v38');
+  assert.equal(status.provider.peerSource,'the-odds-api-regions');
   assert.equal(status.provider.referenceSource,'odds-api-io-bet365');
   assert.equal(status.provider.accountMutationRequired,false);
-  assert.equal(status.provider.preflightBlocker,null);
-  assert.equal(status.failures.insufficient_bookmakers,1);
+  assert.equal(status.provider.peerDiscovery.eventsWithTwoPeers,1);
+  assert.equal(status.failures.insufficient_peer_bookmakers,1);
   assert.equal(JSON.stringify(status).includes('private'),false);
 });
 
-test('manual audit runtime is prematch-only, expands peer discovery and rejects unknown tokens',async()=>{
+test('manual audit runtime is prematch-only, clears fixed bookmakers and scans all guided sports',async()=>{
   const {manualAuditRuntimeEnv,manualAuditAuthorized,MANUAL_AUDIT_PATH,sha256Hex,activePeerConsensusReceipt}=await loadRouter();
-  const runtime=manualAuditRuntimeEnv({BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'v23'});
+  const runtime=manualAuditRuntimeEnv({BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'v23',BETPRO_THE_ODDS_API_BOOKMAKERS:'fixed'});
   assert.equal(runtime.BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION,'');
   assert.equal(runtime.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED,'false');
   assert.equal(runtime.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED,'false');
-  assert.equal(runtime.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT,'20');
+  assert.equal(runtime.BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT,'40');
+  assert.equal(runtime.BETPRO_MANUAL_PREMATCH_PEER_SPORT_LIMIT,'40');
+  assert.equal(runtime.BETPRO_THE_ODDS_API_BOOKMAKERS,'');
   const receipt=activePeerConsensusReceipt();
   assert.equal(receipt.ok,true);
   assert.equal(receipt.attempted,false);
@@ -123,18 +143,19 @@ test('manual audit yields quarter-hour slots to governed production',async()=>{
   assert.equal(deferred.reason,'manual_prematch_audit_defers_to_governed_cron');
 });
 
-test('operational status exposes redacted v33 progress and changes signature as it advances',async()=>{
+test('operational status exposes redacted v38 peer progress and changes signature as it advances',async()=>{
   const [{STATE_KEY},{attachManualPrematchAudit,manualAuditLine,pickLaneOperationalSignature}]=await Promise.all([loadAudit(),loadPickLaneStatus()]);
   const store=memoryStore(),state=pendingState(Date.parse('2026-07-23T12:00:00.000Z'),Array.from({length:20},(_,index)=>`private-${index}`));
-  state.cursor=8;state.acceptedEvents=[{id:'hidden',odds:[{market:'match_winner'}]}];state.failures=[{reason:'insufficient_bookmakers'}];state.batches=[{}];
+  state.cursor=8;state.acceptedEvents=[{id:'hidden',odds:[{market:'match_winner'}]}];state.failures=[{reason:'insufficient_peer_bookmakers'}];state.batches=[{}];
   await store.put(STATE_KEY,JSON.stringify(state));
   const attached=await attachManualPrematchAudit({LIVE_KV:store},{prematch:{},live:{}});
-  assert.equal(attached.manualPrematchAudit.version,'betpro-manual-prematch-market-audit-v33');
+  assert.equal(attached.manualPrematchAudit.version,'betpro-manual-prematch-market-audit-v38');
   assert.equal(attached.manualPrematchAudit.progress.examined,8);
   assert.equal(JSON.stringify(attached.manualPrematchAudit).includes('private-'),false);
+  assert.match(manualAuditLine(attached),/con 2\+ casas 20/);
   assert.match(manualAuditLine(attached),/examinados 8/);
   const firstSignature=pickLaneOperationalSignature(attached);
-  state.cursor=16;await store.put(STATE_KEY,JSON.stringify(state));
+  state.cursor=16;state.peerDiscovery.eventsWithTwoPeers=19;await store.put(STATE_KEY,JSON.stringify(state));
   const advanced=await attachManualPrematchAudit({LIVE_KV:store},{prematch:{},live:{}});
   assert.notEqual(pickLaneOperationalSignature(advanced),firstSignature);
 });

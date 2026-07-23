@@ -13,7 +13,7 @@ test('uses the documented dedicated live events endpoint first',async()=>{
   const calls=[];
   const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test'},async url=>{
     calls.push(new URL(url));
-    return new Response(JSON.stringify([{id:'live-1',home:'Alpha',away:'Beta',date:'2026-07-23T14:00:00.000Z'}]),{status:200});
+    return new Response(JSON.stringify([{id:'live-1',home:'Alpha',away:'Beta',date:'2026-07-23T14:00:00.000Z',status:'live'}]),{status:200});
   },Date.parse('2026-07-23T14:10:00.000Z'));
   assert.equal(calls.length,1);
   assert.equal(calls[0].pathname,'/v3/events/live');
@@ -22,19 +22,66 @@ test('uses the documented dedicated live events endpoint first',async()=>{
   assert.equal(result.attempts[0].mode,'dedicated_live');
 });
 
-test('falls back only to documented status live when the dedicated route is empty',async()=>{
+test('falls back to status live filtered to Bet365 when the dedicated route is empty',async()=>{
   const calls=[];
   const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test'},async url=>{
     const parsed=new URL(url);calls.push(parsed);
     if(parsed.pathname==='/v3/events/live')return new Response(JSON.stringify([]),{status:200});
-    return new Response(JSON.stringify([{id:'live-2',home:'Gamma',away:'Delta',date:'2026-07-23T14:00:00.000Z'}]),{status:200});
+    return new Response(JSON.stringify([{id:'live-2',home:'Gamma',away:'Delta',date:'2026-07-23T14:00:00.000Z',status:'live'}]),{status:200});
   },Date.parse('2026-07-23T14:10:00.000Z'));
   assert.equal(calls.length,2);
   assert.equal(calls[1].pathname,'/v3/events');
   assert.equal(calls[1].searchParams.get('status'),'live');
+  assert.equal(calls[1].searchParams.get('bookmaker'),'Bet365');
   assert.equal(calls.some(url=>url.searchParams.get('status')==='inplay'),false);
   assert.equal(result.events[0].id,'live-2');
-  assert.deepEqual(result.attempts.map(item=>item.mode),['dedicated_live','status_live_fallback']);
+  assert.deepEqual(result.attempts.map(item=>item.mode),['dedicated_live','status_live_bet365_fallback']);
+});
+
+test('recovers an exact live fixture through participant lookup when both catalogs miss it',async()=>{
+  const calls=[];
+  const fixture={fixtureId:77,homeTeam:'Real Betis Balompie',awayTeam:'Sevilla'};
+  const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_LIVE_BET365_QUERY_LIMIT:'8'},async url=>{
+    const parsed=new URL(url);calls.push(parsed);
+    if(parsed.pathname==='/v3/events/live')return new Response(JSON.stringify([]),{status:200});
+    if(parsed.pathname==='/v3/participants')return new Response(JSON.stringify([{id:55,name:'Real Betis Balompie',sport:'football'}]),{status:200});
+    if(parsed.pathname==='/v3/events'&&parsed.searchParams.has('participantId'))return new Response(JSON.stringify([
+      {id:'pending',home:'Real Betis Balompie',away:'Sevilla',date:'2026-07-23T14:00:00.000Z',status:'pending'},
+      {id:'live-participant',home:'Real Betis Balompie',away:'Sevilla',date:'2026-07-23T14:00:00.000Z',status:'live'}
+    ]),{status:200});
+    if(parsed.pathname==='/v3/events')return new Response(JSON.stringify([]),{status:200});
+    throw new Error(`unexpected_${url}`);
+  },Date.parse('2026-07-23T14:10:00.000Z'),[fixture]);
+  assert.equal(calls.length,4);
+  assert.equal(calls[2].pathname,'/v3/participants');
+  assert.equal(calls[2].searchParams.get('search'),'Real Betis Balompie');
+  assert.equal(calls[3].pathname,'/v3/events');
+  assert.equal(calls[3].searchParams.get('participantId'),'55');
+  assert.equal(calls[3].searchParams.get('status'),'live');
+  assert.equal(calls[3].searchParams.get('bookmaker'),'Bet365');
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].id,'live-participant');
+  assert.equal(result.attempts.at(-2).mode,'participant_search');
+  assert.equal(result.attempts.at(-1).mode,'participant_live_events');
+  assert.equal(result.attempts.at(-1).matched,true);
+});
+
+test('participant recovery rejects ambiguous participants, non-live events and reversed fixtures',async()=>{
+  const now=Date.parse('2026-07-23T14:10:00.000Z');
+  const fixtures=[{fixtureId:1,homeTeam:'Alpha United',awayTeam:'Beta City'}];
+  const ambiguous=adapter.uniqueParticipantMatch('Alpha United',[{id:1,name:'Alpha United'},{id:2,name:'Alpha United FC'}]);
+  assert.equal(ambiguous.matched,false);
+  assert.equal(ambiguous.reason,'BET365_LIVE_PARTICIPANT_AMBIGUOUS');
+  const result=await adapter.recoverLiveCatalogByParticipant({BETPRO_ODDS_API_IO_KEY:'test'},fixtures,async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v3/participants')return new Response(JSON.stringify([{id:1,name:'Alpha United'}]),{status:200});
+    return new Response(JSON.stringify([
+      {id:'pending',home:'Alpha United',away:'Beta City',date:'2026-07-23T14:00:00.000Z',status:'pending'},
+      {id:'reversed',home:'Beta City',away:'Alpha United',date:'2026-07-23T14:00:00.000Z',status:'live'}
+    ]),{status:200});
+  },now);
+  assert.equal(result.events.length,0);
+  assert.equal(result.attempts.at(-1).matched,false);
 });
 
 test('uses a fresh plausible shared catalog during an active provider cooldown',async()=>{

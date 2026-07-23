@@ -32,7 +32,7 @@ function runtimeWithoutLegacyForce(env={}){return{...env,[FORCE_ENV]:''};}
 function sameText(left,right){const a=clean(left),b=clean(right);if(!a||!b||a.length!==b.length)return false;let mismatch=0;for(let index=0;index<a.length;index++)mismatch|=a.charCodeAt(index)^b.charCodeAt(index);return mismatch===0;}
 async function sha256Hex(value){const bytes=new TextEncoder().encode(clean(value));const digest=await crypto.subtle.digest('SHA-256',bytes);return[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');}
 async function manualAuditAuthorized(request){const url=new URL(request.url);const token=clean(request.headers.get('x-betpro-once-token')||url.searchParams.get('token'));return token?sameText(await sha256Hex(token),MANUAL_AUDIT_TOKEN_SHA256):false;}
-function manualAuditRuntimeEnv(env={}){return{...runtimeWithoutLegacyForce(env),BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE:'25',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',BETPRO_MANUAL_PREMATCH_PEER_SPORT_LIMIT:'20',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'};}
+function manualAuditRuntimeEnv(env={}){return{...runtimeWithoutLegacyForce(env),BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE:'25',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',BETPRO_MANUAL_PREMATCH_PEER_SPORT_LIMIT:'40',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'40',BETPRO_THE_ODDS_API_BOOKMAKERS:''};}
 function terminalManualAuditState(state={}){return['completed','blocked'].includes(clean(state?.status));}
 function manualAuditDefersToGovernedCron(controller={},nowMs=Date.now()){const scheduledTime=numeric(controller?.scheduledTime,nowMs);return new Date(scheduledTime).getUTCMinutes()%15===0;}
 
@@ -177,7 +177,7 @@ async function handleManualPrematchAudit(request,env={},normalizeRuntimeEnv){
   const bookmakerSelection=activePeerConsensusReceipt();
   const step=await runManualPrematchAuditStep({env:runtimeEnv});
   let governed=null;
-  if(step.pipelineResult)governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:'manual-prematch-market-audit-v33'});
+  if(step.pipelineResult)governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:'manual-prematch-market-audit-v38'});
   const receipt=governed?base.redactedPrivateReviewStatus(governed.privateReviewHandoff||{}):null;
   return json({
     ok:step.publicStatus.status==='completed'&&!step.publicStatus.provider.capabilityBlocked,
