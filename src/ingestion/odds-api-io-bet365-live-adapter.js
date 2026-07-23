@@ -2,6 +2,8 @@ const prematchCatalog=require('./odds-api-io-bet365-adapter.js');
 
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_LIMIT=100;
+const DEFAULT_SEARCH_LIMIT=8;
+const MAX_SEARCH_LIMIT=12;
 const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
 const UNIQUE_SIMILARITY_MIN_TEAM=0.72;
 const UNIQUE_SIMILARITY_MIN_AVERAGE=0.82;
@@ -190,8 +192,39 @@ async function readSharedLiveCatalog(env={},nowMs=Date.now(),maxAgeMs=CATALOG_FR
     return { used:events.length>0,source:'shared_prematch_catalog',reason:events.length?'BOUNDED_SHARED_CATALOG':'NO_PLAUSIBLE_LIVE_EVENTS',fetchedAt:parsed.fetchedAt,ageMs,events };
   }catch(_){ return { used:false,reason:'CATALOG_CACHE_INVALID',events:[] }; }
 }
-function liveCatalogAttempt(mode,url,payload){ return { mode,urlPath:new URL(url).pathname,ok:true,count:Array.isArray(payload)?payload.length:0 }; }
-async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
+function liveCatalogAttempt(mode,url,payload,extra={}){ return { mode,urlPath:new URL(url).pathname,ok:true,count:Array.isArray(payload)?payload.length:0,...extra }; }
+function liveStatus(event={}){ return text(event?.status).toLowerCase()==='live'; }
+function fixtureSearchTerm(fixture={}){
+  const home=text(fixture.homeTeam||fixture.home||fixture.teams?.home?.name);
+  const away=text(fixture.awayTeam||fixture.away||fixture.teams?.away?.name);
+  return (home.length>=3?home:away).slice(0,80);
+}
+function dedupeCatalogEvents(events=[]){ return [...new Map(events.map(event=>[String(event?.id||''),event]).filter(([id])=>id)).values()]; }
+function liveSearchLimit(env={},fixtures=[]){ return Math.max(1,Math.min(MAX_SEARCH_LIMIT,Number(env.BETPRO_LIVE_BET365_QUERY_LIMIT||DEFAULT_SEARCH_LIMIT),Array.isArray(fixtures)?fixtures.length:0)); }
+async function recoverLiveCatalogByFixtureSearch(env={},fixtures=[],fetchImpl=fetch,nowMs=Date.now()){
+  const apiKey=key(env),events=[],attempts=[];
+  let cooldown=null;
+  for(const fixture of (Array.isArray(fixtures)?fixtures:[]).slice(0,liveSearchLimit(env,fixtures))){
+    const query=fixtureSearchTerm(fixture);
+    if(query.length<3) continue;
+    const url=apiUrl('/events/search',{apiKey,query});
+    try{
+      const payload=await fetchJson(url,fetchImpl);
+      const liveRows=(Array.isArray(payload)?payload:[]).filter(event=>liveStatus(event)&&plausibleLiveCatalogEvent(event,nowMs));
+      const matched=matchLiveEvent(fixture,liveRows);
+      attempts.push(liveCatalogAttempt('fixture_search',url,payload,{liveCount:liveRows.length,matched:matched.matched===true}));
+      if(matched.matched) events.push(matched.event);
+    }catch(error){
+      const message=String(error?.message||error);
+      const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
+      attempts.push({mode:'fixture_search',urlPath:'/v3/events/search',ok:false,error:message,...(quota?{quota}:{})});
+      if(/429|rate/i.test(message)){ cooldown=await writeCooldown(env,nowMs,quota||{}); break; }
+    }
+  }
+  return {events:dedupeCatalogEvents(events),attempts,cooldown};
+}
+function catalogMatchesAnyFixture(fixtures=[],events=[]){ return (Array.isArray(fixtures)?fixtures:[]).some(fixture=>matchLiveEvent(fixture,events).matched===true); }
+async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures=[]){
   const apiKey=key(env);
   const activeCooldown=await readCooldown(env,nowMs);
   if(activeCooldown){
@@ -199,8 +232,8 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
     return { events:cached.used?cached.events:[],attempts:[],cooldown:activeCooldown,suppressed:true,cache:{...cacheDiagnostics(cached),usableAfterCooldown:cached.used===true} };
   }
   const cached=await readSharedLiveCatalog(env,nowMs);
-  if(cached.used) return { events:cached.events,attempts:[],cooldown:null,suppressed:false,cache:cacheDiagnostics(cached) };
-  const events=[];
+  if(cached.used&&catalogMatchesAnyFixture(fixtures,cached.events)) return { events:cached.events,attempts:[],cooldown:null,suppressed:false,cache:cacheDiagnostics(cached) };
+  let events=[];
   const attempts=[];
   let cooldown=null;
   const dedicatedUrl=apiUrl('/events/live',{ apiKey,sport:'football' });
@@ -214,24 +247,31 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
     attempts.push({ mode:'dedicated_live',urlPath:'/v3/events/live',ok:false,error:message,...(quota?{quota}:{}) });
     if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
   }
-  if(!events.length&&!cooldown){
-    const fallbackUrl=apiUrl('/events',{ apiKey,sport:'football',status:'live',limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) });
+  if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown){
+    const fallbackUrl=apiUrl('/events',{ apiKey,sport:'football',status:'live',bookmaker:'Bet365',limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) });
     try{
       const payload=await fetchJson(fallbackUrl,fetchImpl);
-      attempts.push(liveCatalogAttempt('status_live_fallback',fallbackUrl,payload));
+      attempts.push(liveCatalogAttempt('status_live_bet365_fallback',fallbackUrl,payload));
       if(Array.isArray(payload)) events.push(...payload);
     }catch(error){
       const message=String(error?.message||error);
       const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
-      attempts.push({ mode:'status_live_fallback',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
+      attempts.push({ mode:'status_live_bet365_fallback',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
       if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
     }
   }
+  if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown&&Array.isArray(fixtures)&&fixtures.length){
+    const recovery=await recoverLiveCatalogByFixtureSearch(env,fixtures,fetchImpl,nowMs);
+    events.push(...recovery.events);
+    attempts.push(...recovery.attempts);
+    cooldown=recovery.cooldown||cooldown;
+  }
+  events=dedupeCatalogEvents(events);
   return { events,attempts,cooldown,suppressed:false,cache:cacheDiagnostics(cached) };
 }
 async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=Date.now()){
   const apiKey=key(env);
-  const catalog=await fetchLiveCatalog(env,fetchImpl,nowMs);
+  const catalog=await fetchLiveCatalog(env,fetchImpl,nowMs,fixtures);
   const payloads={};
   const matches=[];
   for(const fixture of fixtures){
@@ -247,4 +287,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,DEFAULT_SEARCH_LIMIT,MAX_SEARCH_LIMIT,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,liveStatus,fixtureSearchTerm,dedupeCatalogEvents,liveSearchLimit,recoverLiveCatalogByFixtureSearch,catalogMatchesAnyFixture,fetchLiveCatalog,fetchBet365LivePayloads };
