@@ -75,7 +75,7 @@ function refreshed(status,input={}){
   const hasCycleDiagnostics=Boolean(input?.governedCycle?.live?.scan);
   const diagnostics=hasCycleDiagnostics?liveVerificationDiagnostics(input):{blockers:[],catalogEvents:number(live.bet365CatalogEvents),queryTargets:number(live.bet365QueryTargets),matchedFixtures:number(live.bet365MatchedFixtures),payloadFixtures:number(live.bet365PayloadFixtures),statisticsRecovered:number(live.statisticsRecovered)};
   const liveBlockers=unique([...diagnostics.blockers,...list(live.blockers)]);
-  const replaceGeneric=live.providerErrors?.length===0&&number(live.fixturesReceived)>0&&number(live.verifiedCandidates)===0&&diagnostics.blockers.length>0;
+  const replaceGeneric=list(live.providerErrors).length===0&&number(live.fixturesReceived)>0&&number(live.verifiedCandidates)===0&&diagnostics.blockers.length>0;
   return{
     ...status,
     version:STATUS_VERSION,
@@ -101,14 +101,14 @@ async function attachManualPrematchAudit(env={},status={}){
 function manualAuditLine(status={}){
   const audit=object(status.manualPrematchAudit);
   if(!text(audit.status))return null;
-  const progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result);
+  const progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result),peers=object(provider.peerDiscovery);
   const blocker=text(result.nearestBlocker)||(provider.rateLimited===true?'RATE_LIMITED':provider.capabilityBlocked===true?'CAPABILITY_BLOCKED':'NINGUNO');
-  return`Auditor PRE: estado ${text(audit.status)} · fecha ${text(audit.dateMadrid)||'-'} · catálogo ${number(progress.catalogEvents)} · examinados ${number(progress.examined)} · restantes ${number(progress.remaining)} · consenso ${number(progress.consensusEvents)} · bloqueo ${blocker}`;
+  return`Auditor PRE: estado ${text(audit.status)} · fecha ${text(audit.dateMadrid)||'-'} · catálogo ${number(progress.catalogEvents)} · pares activos ${number(peers.activeEvents)} · unidos ${number(peers.matchedEvents)} · con 2+ casas ${number(peers.eventsWithTwoPeers)} · examinados ${number(progress.examined)} · restantes ${number(progress.remaining)} · consenso ${number(progress.consensusEvents)} · bloqueo ${blocker}`;
 }
 function manualAuditSignature(status={}){
-  const audit=object(status.manualPrematchAudit),progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result);
+  const audit=object(status.manualPrematchAudit),progress=object(audit.progress),provider=object(audit.provider),result=object(audit.result),peers=object(provider.peerDiscovery);
   if(!text(audit.status))return null;
-  return{status:text(audit.status),dateMadrid:text(audit.dateMadrid)||null,catalogEvents:number(progress.catalogEvents),examined:number(progress.examined),remaining:number(progress.remaining),consensusEvents:number(progress.consensusEvents),rateLimited:provider.rateLimited===true,capabilityBlocked:provider.capabilityBlocked===true,nearestBlocker:text(result.nearestBlocker)||null,picksReadyForReview:number(result.picksReadyForReview)};
+  return{version:text(audit.version),status:text(audit.status),dateMadrid:text(audit.dateMadrid)||null,catalogEvents:number(progress.catalogEvents),activeEvents:number(peers.activeEvents),matchedEvents:number(peers.matchedEvents),eventsWithTwoPeers:number(peers.eventsWithTwoPeers),maxCompletePeers:number(peers.maxCompletePeers),examined:number(progress.examined),remaining:number(progress.remaining),consensusEvents:number(progress.consensusEvents),rateLimited:provider.rateLimited===true,capabilityBlocked:provider.capabilityBlocked===true,nearestBlocker:text(result.nearestBlocker)||null,picksReadyForReview:number(result.picksReadyForReview)};
 }
 function remappedStore(store){
   if(!store)return store;
