@@ -3,6 +3,7 @@
 
 import * as base from './worker-router-base.js';
 import { ensureThirdConsensusBookmaker } from '../operations/odds-api-io-bookmaker-selection-admin.js';
+import { runManualPrematchAuditStep } from '../operations/manual-prematch-market-audit.js';
 
 export * from './worker-router-base.js';
 
@@ -12,6 +13,8 @@ const FORCE_KEY_PREFIX='scheduler:governed-force-once:';
 const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const DEFAULT_MAX_ATTEMPTS=3;
 const MAX_ATTEMPTS_CAP=4;
+const MANUAL_AUDIT_PATH='/api/operations/manual-prematch-audit-v25';
+const MANUAL_AUDIT_TOKEN_SHA256='a2cadb2b1b386a3fcb0b8289b3612b95f2b83fee67187bada8423e2aba9159fc';
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
 function clean(value){return String(value??'').trim();}
@@ -23,6 +26,10 @@ function forceKey(version){return `${FORCE_KEY_PREFIX}${version}`;}
 function forceMaxAttempts(env={}){return Math.max(1,Math.min(MAX_ATTEMPTS_CAP,Math.floor(numeric(env?.[FORCE_MAX_ATTEMPTS_ENV],DEFAULT_MAX_ATTEMPTS))));}
 function terminalStatus(value){return ['verified_receipt','exhausted'].includes(clean(value));}
 function runtimeWithoutLegacyForce(env={}){return{...env,[FORCE_ENV]:''};}
+function sameText(left,right){const a=clean(left),b=clean(right);if(!a||!b||a.length!==b.length)return false;let mismatch=0;for(let index=0;index<a.length;index++)mismatch|=a.charCodeAt(index)^b.charCodeAt(index);return mismatch===0;}
+async function sha256Hex(value){const bytes=new TextEncoder().encode(clean(value));const digest=await crypto.subtle.digest('SHA-256',bytes);return[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');}
+async function manualAuditAuthorized(request){const url=new URL(request.url);const token=clean(request.headers.get('x-betpro-once-token')||url.searchParams.get('token'));return token?sameText(await sha256Hex(token),MANUAL_AUDIT_TOKEN_SHA256):false;}
+function manualAuditRuntimeEnv(env={}){return{...runtimeWithoutLegacyForce(env),BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE:'25',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8'};}
 
 async function readBoundedForceState(env={}){
   const version=forceVersion(env),maxAttempts=forceMaxAttempts(env),store=env?.LIVE_KV;
@@ -152,15 +159,49 @@ function publicForceState(state={}){
   return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true};
 }
 
+async function handleManualPrematchAudit(request,env={},normalizeRuntimeEnv){
+  if(!['GET','POST'].includes(request.method))return json({ok:false,error:'method_not_allowed'},405);
+  const url=new URL(request.url);
+  const confirmed=clean(url.searchParams.get('confirmRemote')).toLowerCase()==='true'||clean(request.headers.get('x-confirm-remote')).toLowerCase()==='true';
+  if(!confirmed)return json({ok:false,error:'confirm_remote_required'},409);
+  if(!await manualAuditAuthorized(request))return json({ok:false,error:'unauthorized'},401);
+  normalizeRuntimeEnv(env);
+  const bookmakerSelection=redactedBookmakerSelection(await ensureThirdConsensusBookmaker(env));
+  if(bookmakerSelection.ok!==true)return json({ok:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection,safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false}},bookmakerSelection.httpStatus||409);
+  const runtimeEnv=manualAuditRuntimeEnv(env);
+  const step=await runManualPrematchAuditStep({env:runtimeEnv});
+  let governed=null;
+  if(step.pipelineResult){
+    governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:'manual-prematch-market-audit-v25'});
+  }
+  const receipt=governed?base.redactedPrivateReviewStatus(governed.privateReviewHandoff||{}):null;
+  return json({
+    ok:step.publicStatus.status==='completed'&&!step.publicStatus.provider.capabilityBlocked,
+    bookmakerSelection,
+    audit:step.publicStatus,
+    privateReview:receipt,
+    privateReviewSummary:governed?.privateReviewSummary||null,
+    lanes:governed?.pickLaneOperational||null,
+    next:step.publicStatus.status==='pending'?'CALL_AGAIN':step.publicStatus.status==='rate_limited'?'RETRY_AFTER_PROVIDER_WINDOW':null,
+    safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,tokenReusableOnlyForThisBoundedAudit:true,candidateDetailsExposed:false}
+  });
+}
+
 export function createBetProWorker(dependencies) {
   const {normalizeRuntimeEnv,scheduledFeedOrchestrator}=dependencies;
   const baseWorker=base.createBetProWorker({...dependencies,scheduledFeedOrchestrator:null});
   return{
     async fetch(request,env,ctx){
       const url=new URL(request.url);
+      if(url.pathname===MANUAL_AUDIT_PATH)return handleManualPrematchAudit(request,env,normalizeRuntimeEnv);
       if(url.pathname==='/api/admin/picks/scan-now'){
         normalizeRuntimeEnv(env);
-        const cycleRunner=(orchestrator,runtimeEnv,controller)=>base.runFeedCronWithPrivateReview(orchestrator,runtimeWithoutLegacyForce(runtimeEnv),controller);
+        const cycleRunner=async(orchestrator,runtimeEnv,controller)=>{
+          const bookmakerSelection=await ensureBoundedAccountConsensus(runtimeEnv,{pending:true});
+          if(bookmakerSelection.ok!==true){const error=bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED';return{ok:false,skipped:false,error,metrics:{providerError:error},bookmakerSelection};}
+          const result=await base.runFeedCronWithPrivateReview(orchestrator,runtimeWithoutLegacyForce(runtimeEnv),controller);
+          return{...result,bookmakerSelection};
+        };
         return base.handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator,cycleRunner);
       }
       if(url.pathname==='/api/operations/pick-status'){
@@ -179,4 +220,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,handleManualPrematchAudit};
