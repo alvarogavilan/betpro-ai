@@ -1,4 +1,4 @@
-# Deployment marker: account-consensus-and-live-diagnostics-v21-2026-07-23
+# Deployment marker: deterministic-unibet-account-consensus-v22-2026-07-23
 name = "betpro-ai-os-dev"
 main = "worker.js"
 compatibility_date = "2026-07-09"
@@ -32,7 +32,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-account-consensus-and-live-diagnostics-v21"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-deterministic-unibet-account-consensus-v22"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 
 [[kv_namespaces]]
