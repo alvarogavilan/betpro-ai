@@ -38,6 +38,24 @@ test('reports Bet365 event matching failure instead of the generic zero verified
   assert.match(message,/bloqueo BET365_LIVE_EVENT_NOT_FOUND/);
 });
 
+test('reports the empty Bet365 live catalog even when providerErrors is absent',async()=>{
+  const {buildPickLaneOperationalStatus,buildPickLaneOperationalTelegramMessage}=await loadModule();
+  const status=buildPickLaneOperationalStatus({governedCycle:governedCycle({
+    liveFixturesReceived:9,
+    eventsAnalyzed:9,
+    verifiedCandidates:0,
+    picksReady:0,
+    events:[],
+    bet365Verification:{payloadFixturesReceived:0,automaticFeed:{attempted:true,error:null,diagnostics:{catalogEvents:0,suppressedByCooldown:false,matches:[]}}},
+    matchedStatisticsRecovery:{eligibleFixtures:0,recoveredFixtureIds:[],failed:[]}
+  })});
+  assert.equal(status.live.nearestBlocker,'BET365_LIVE_CATALOG_EMPTY');
+  assert.equal(status.live.bet365CatalogEvents,0);
+  assert.equal(status.live.bet365QueryTargets,0);
+  const message=buildPickLaneOperationalTelegramMessage(status);
+  assert.match(message,/bloqueo BET365_LIVE_CATALOG_EMPTY/);
+});
+
 test('reports the exact quote blocker after every targeted event and payload matched',async()=>{
   const {buildPickLaneOperationalStatus}=await loadModule();
   const status=buildPickLaneOperationalStatus({governedCycle:governedCycle({
