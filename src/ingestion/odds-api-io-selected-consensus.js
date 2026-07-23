@@ -3,7 +3,7 @@ const { fetchApiFootballThirdBookmaker } = require('./api-football-third-bookmak
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
 const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
-const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR']);
+const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR','Unibet']);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
 const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));
 function clean(value){return String(value??'').trim();}
