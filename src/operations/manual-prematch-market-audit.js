@@ -147,7 +147,7 @@ async function finalizePipeline(env={},state={},fetchImpl=fetch,nowMs=Date.now()
     picks:pipeline.picks,
     blocked:pipeline.discarded,
     metrics:{...pipeline.metrics,eventsReceived:raw.events.length,picksReadyForReview:pipeline.picks.length,providerError:null,manualAudit:{catalogEvents:state.catalog.length,candidatesExamined:state.cursor,consensusEvents:raw.events.length,failures:reasonCounts(state.failures),marketCoverage:marketCoverage(raw.events),coverage:coverage.metrics,intelligenceEvidence:intelligence.metrics}},
-    twitterPreview:pipeline.twitterPreview,
+    twitterPreview:pipeline.tweetPreview,
     telegramPreview:pipeline.telegramPreview,
     safety:pipeline.safety,
     externalEffects:{xPublished:false,telegramSent:false,betPlaced:false,paymentExecuted:false}
