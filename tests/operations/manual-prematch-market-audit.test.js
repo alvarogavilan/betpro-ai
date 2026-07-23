@@ -19,14 +19,15 @@ function consensusPayload(updatedAt){
   return{updatedAt,bookmakers:{Bet365:market(2.2,3.2,3.4),'Winamax FR':market(2.18,3.25,3.45),Unibet:market(2.22,3.15,3.5)}};
 }
 
+function pendingState(nowMs,ids=['a','b']){
+  const startsAt='2026-07-23T18:00:00.000Z';
+  return{version:'betpro-manual-prematch-market-audit-v25',status:'pending',dateMadrid:'2026-07-23',startedAt:new Date(nowMs).toISOString(),updatedAt:new Date(nowMs).toISOString(),completedAt:null,catalog:ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:[]})),cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null};
+}
+
 test('manual audit batch examines every supplied event and preserves three-bookmaker governed consensus',async()=>{
   const {processBatch}=await loadAudit();
   const nowMs=Date.parse('2026-07-23T12:00:00.000Z');
-  const startsAt='2026-07-23T18:00:00.000Z';
-  const state={version:'betpro-manual-prematch-market-audit-v25',status:'pending',dateMadrid:'2026-07-23',startedAt:new Date(nowMs).toISOString(),updatedAt:new Date(nowMs).toISOString(),completedAt:null,catalog:[
-    {id:'a',sport:'football',competition:'A',startsAt,homeTeam:'Home A',awayTeam:'Away A',status:'scheduled',odds:[]},
-    {id:'b',sport:'football',competition:'B',startsAt,homeTeam:'Home B',awayTeam:'Away B',status:'scheduled',odds:[]}
-  ],cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null};
+  const state=pendingState(nowMs);
   const env={BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
   const fetchImpl=async()=>({ok:true,status:200,json:async()=>consensusPayload(new Date(nowMs).toISOString())});
   const next=await processBatch(env,state,fetchImpl,nowMs);
@@ -35,6 +36,26 @@ test('manual audit batch examines every supplied event and preserves three-bookm
   assert.equal(next.acceptedEvents.length,2);
   assert.ok(next.acceptedEvents.every(event=>event.consensusMarket==='match_winner'));
   assert.equal(next.failures.length,0);
+});
+
+test('rate-limited event remains at the cursor and is retried in the next minute',async()=>{
+  const {processBatch}=await loadAudit();
+  const nowMs=Date.parse('2026-07-23T12:00:00.000Z');
+  const state=pendingState(nowMs,['a','b','c']);
+  const env={BETPRO_ODDS_API_IO_KEY:'test-key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8',LIVE_KV:memoryStore()};
+  let calls=0;
+  const fetchImpl=async()=>{
+    calls++;
+    if(calls===1)return{ok:true,status:200,json:async()=>consensusPayload(new Date(nowMs).toISOString())};
+    return{ok:false,status:429,json:async()=>({})};
+  };
+  const next=await processBatch(env,state,fetchImpl,nowMs);
+  assert.equal(next.status,'rate_limited');
+  assert.equal(next.cursor,1);
+  assert.equal(next.acceptedEvents.length,1);
+  assert.equal(next.failures.length,0);
+  assert.equal(next.batches.at(-1).advanced,1);
+  assert.equal(next.batches.at(-1).retryingEvent,true);
 });
 
 test('manual audit public status is redacted and reports governed market coverage',async()=>{
