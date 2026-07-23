@@ -102,6 +102,7 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].odds.length, 9);
+  assert.equal(result.events[0].consensusMarket,'match_winner');
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.bet365RequestOnly, true);
   assert.equal(result.discovery.bet365ReferenceRequests,1);
@@ -111,7 +112,7 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   assert.deepEqual(requested, ['Bet365']);
 });
 
-test('uses one bounded multi-bookmaker request when paid peer odds are unavailable', async () => {
+test('uses one bounded multi-bookmaker request and excludes unsupported markets from the governed feed', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[] }];
   const requested=[];
   const fetchImpl=async url=>{
@@ -130,9 +131,9 @@ test('uses one bounded multi-bookmaker request when paid peer odds are unavailab
   assert.equal(result.discovery.bet365ReferenceRequests,0);
   assert.equal(result.discovery.multiBookmakerFallbackRequests,1);
   assert.equal(result.discovery.bookmakerRequests,1);
-  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length,9);
-  assert.equal(result.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
-  assert.equal(result.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
+  assert.equal(result.events[0].odds.length,9);
+  assert.equal(result.events[0].odds.every(row=>row.market==='match_winner'),true);
+  assert.equal(result.events[0].odds.some(row=>row.market==='double_chance'||row.market==='draw_no_bet'),false);
 });
 
 test('rejects fewer than three bookmakers after the multi-bookmaker fallback', async () => {

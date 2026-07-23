@@ -8,7 +8,7 @@ let sequence=0;
 async function loadModule(){
   sequence+=1;
   const url=pathToFileURL(path.resolve('src/operations/pick-lane-operational-status.js'));
-  url.searchParams.set('specific-committee-blocker',String(sequence));
+  url.searchParams.set('specific-prematch-blocker',String(sequence));
   return import(url.href);
 }
 
@@ -25,28 +25,35 @@ test('specific evidence and veto reasons outrank generic committee rejection',as
   assert.equal(module.specificNearestBlocker('API_FOOTBALL_RATE_LIMITED',ordered),'API_FOOTBALL_RATE_LIMITED');
 });
 
-test('status v7 exposes the specific committee cause without candidate details',async()=>{
+test('unsupported market rejection noise cannot hide a governed blocker',async()=>{
+  const module=await loadModule();
+  assert.equal(module.specificNearestBlocker('unknown_market',['NON_POSITIVE_EXPECTED_VALUE']),'NON_POSITIVE_EXPECTED_VALUE');
+  assert.equal(module.specificNearestBlocker('unknown_market',[]),'unknown_market');
+});
+
+test('status v8 exposes the specific governed cause without candidate details',async()=>{
   const module=await loadModule();
   const status=module.refreshed({
-    version:'betpro-pick-lanes-status-v6',
-    scheduler:{source:'the-odds-api',status:'completed',eventsReceived:1,opportunitiesAccepted:3,opportunitiesRejected:29},
-    prematch:{candidates:0,reviewsRequested:0,verifiedReceipts:0,nearestBlocker:'COMMITTEE_REJECTED',blockers:['COMMITTEE_REJECTED','COMMITTEE_VETO_HISTORICAL','MISSING_HISTORICAL_EVIDENCE']},
-    live:{attempted:true,fixturesReceived:0,eventsAnalyzed:0,verifiedCandidates:0,reviewsRequested:0,verifiedReceipts:0,nearestBlocker:'API_FOOTBALL_RATE_LIMITED'},
+    version:'betpro-pick-lanes-status-v7',
+    scheduler:{source:'the-odds-api',status:'completed',eventsReceived:1,opportunitiesAccepted:0,opportunitiesRejected:65},
+    prematch:{candidates:0,reviewsRequested:0,verifiedReceipts:0,nearestBlocker:'unknown_market',blockers:['NON_POSITIVE_EXPECTED_VALUE']},
+    live:{attempted:true,fixturesReceived:17,eventsAnalyzed:17,verifiedCandidates:0,reviewsRequested:0,verifiedReceipts:0,nearestBlocker:'NO_VERIFIED_LIVE_CANDIDATES'},
     combination:{attempted:false,legCount:0,reviewRequested:false,verifiedReceipt:false,nearestBlocker:'TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED'},
     overall:{verifiedReceipts:0}
   });
-  assert.equal(status.version,'betpro-pick-lanes-status-v7');
-  assert.equal(status.prematch.nearestBlocker,'MISSING_HISTORICAL_EVIDENCE');
+  assert.equal(status.version,'betpro-pick-lanes-status-v8');
+  assert.equal(status.prematch.nearestBlocker,'NON_POSITIVE_EXPECTED_VALUE');
   const message=module.buildPickLaneOperationalTelegramMessage(status);
-  assert.match(message,/betpro-pick-lanes-status-v7/);
-  assert.match(message,/bloqueo MISSING_HISTORICAL_EVIDENCE/);
+  assert.match(message,/betpro-pick-lanes-status-v8/);
+  assert.match(message,/bloqueo NON_POSITIVE_EXPECTED_VALUE/);
   assert.doesNotMatch(message,/fixtureId|selection|decimalOdd|messageId|chatId/i);
 });
 
 test('production wrapper rotates the Telegram idempotency key for one fresh diagnosis',()=>{
   const source=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
-  assert.match(source,/scheduler:pick-lanes:telegram-status:v6/);
-  assert.match(source,/betpro-pick-lanes-status-v7/);
+  assert.match(source,/scheduler:pick-lanes:telegram-status:v7/);
+  assert.match(source,/betpro-pick-lanes-status-v8/);
+  assert.match(source,/unknown_market/);
   assert.match(source,/MISSING_\[A-Z0-9_\]\+_EVIDENCE/);
   assert.match(source,/COMMITTEE_VETO_\[A-Z0-9_\]\+/);
 });

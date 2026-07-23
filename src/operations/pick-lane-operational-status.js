@@ -6,9 +6,10 @@ import * as base from './pick-lane-operational-status-base.js';
 export * from './pick-lane-operational-status-base.js';
 
 const PICK_LANE_STATUS_KEY=base.PICK_LANE_STATUS_KEY;
-const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v6';
-const STATUS_VERSION='betpro-pick-lanes-status-v7';
+const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v7';
+const STATUS_VERSION='betpro-pick-lanes-status-v8';
 const GENERIC_COMMITTEE_BLOCKERS=new Set(['COMMITTEE_REJECTED','COMMITTEE_APPROVAL_REQUIRED']);
+const REJECTION_ONLY_BLOCKERS=new Set(['unknown_market']);
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
@@ -23,10 +24,13 @@ function committeeBlockerPriority(value){
 function prioritizeCommitteeBlockers(values=[]){
   return unique(values).map((value,index)=>({value,index,priority:committeeBlockerPriority(value)})).sort((left,right)=>left.priority-right.priority||left.index-right.index).map(item=>item.value);
 }
+function actionableBlockers(values=[]){return prioritizeCommitteeBlockers(values).filter(value=>!REJECTION_ONLY_BLOCKERS.has(value));}
 function specificNearestBlocker(nearestBlocker,blockers=[]){
   const current=text(nearestBlocker);
-  if(!GENERIC_COMMITTEE_BLOCKERS.has(current))return current||null;
-  return prioritizeCommitteeBlockers(blockers)[0]||current||null;
+  const actionable=actionableBlockers(blockers);
+  if(GENERIC_COMMITTEE_BLOCKERS.has(current))return actionable[0]||current||null;
+  if(REJECTION_ONLY_BLOCKERS.has(current)&&actionable.length)return actionable[0];
+  return current||actionable[0]||null;
 }
 function refreshed(status){
   if(!status||typeof status!=='object')return status;
@@ -60,5 +64,5 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
   return{status,persistence,notification:{ok:notification.ok,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,messageReceiptPresent:notification.messageId!==null&&notification.messageId!==undefined,chatReceiptPresent:notification.chatId!==null&&notification.chatId!==undefined,error:notification.error||null}};
 }
 
-export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,specificNearestBlocker,refreshed};
+export{PICK_LANE_STATUS_KEY,PICK_LANE_TELEGRAM_STATUS_KEY,STATUS_VERSION,GENERIC_COMMITTEE_BLOCKERS,REJECTION_ONLY_BLOCKERS,committeeBlockerPriority,prioritizeCommitteeBlockers,actionableBlockers,specificNearestBlocker,refreshed};
 export default{buildPickLaneOperationalStatus,collectPickLaneOperationalStatus,persistPickLaneOperationalStatus,readPickLaneOperationalStatus,notifyPickLaneOperationalStatus,reportPickLaneOperationalCycle};
