@@ -4,7 +4,7 @@ import pickPipeline from '../orchestration/pick-pipeline-orchestrator.js';
 
 const {
   fetchBet365PrematchEvents,
-  fetchOddsApiIoConsensusFeed,
+  fetchOddsApiIoConsensusBatch,
   GOVERNED_PREMATCH_MARKETS
 }=bet365Adapter;
 const {
@@ -15,8 +15,8 @@ const {
 }=feedPipeline;
 const { orchestratePickPipeline }=pickPipeline;
 
-const VERSION='betpro-manual-prematch-market-audit-v28';
-const STATE_KEY='operations:manual-prematch-market-audit:v28';
+const VERSION='betpro-manual-prematch-market-audit-v31';
+const STATE_KEY='operations:manual-prematch-market-audit:v31';
 const FEED_CACHE_KEY='feed:ingestion:last-preview:v1';
 const MAX_CATALOG_EVENTS=250;
 const DEFAULT_BATCH_SIZE=8;
@@ -89,7 +89,7 @@ function publicManualPrematchAuditStatus(state={}){
     governedMarkets:[...GOVERNED_PREMATCH_MARKETS],
     marketCoverage:marketCoverage(accepted),
     failures:reasonCounts(failures),
-    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null},
+    provider:{rateLimited:state.rateLimited===true,capabilityBlocked:state.capabilityBlocked===true,retryAt:state.retryAt||null,preflightBlocker:state.preflightBlocker||null},
     result:state.result||null,
     safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,candidateDetailsExposed:false}
   };
@@ -98,7 +98,26 @@ async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){
   const dateMadrid=madridDateKey(nowMs);
   const catalog=await fetchBet365PrematchEvents({...env,BETPRO_ODDS_API_IO_EVENT_LIMIT:String(MAX_CATALOG_EVENTS)},fetchImpl,nowMs);
   const today=dedupeEvents((Array.isArray(catalog)?catalog:[]).filter(event=>madridDateKey(event?.startsAt)===dateMadrid).map(compactCatalogEvent)).slice(0,MAX_CATALOG_EVENTS);
-  const state={version:VERSION,status:today.length?'pending':'completed',dateMadrid,startedAt:nowIso(nowMs),updatedAt:nowIso(nowMs),completedAt:today.length?null:nowIso(nowMs),catalog:today,total:today.length,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,result:today.length?null:{ready:false,nearestBlocker:'NO_PREMATCH_EVENTS_TODAY',picksReadyForReview:0}};
+  const state={version:VERSION,initialized:true,status:today.length?'pending':'completed',dateMadrid,startedAt:nowIso(nowMs),updatedAt:nowIso(nowMs),completedAt:today.length?null:nowIso(nowMs),catalog:today,total:today.length,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,result:today.length?null:{ready:false,nearestBlocker:'NO_PREMATCH_EVENTS_TODAY',picksReadyForReview:0}};
+  await writeState(env,state);
+  return state;
+}
+async function recordPreflightFailure(env={},selection={},nowMs=Date.now()){
+  const existing=await readState(env);
+  const error=clean(selection?.error)||'ACCOUNT_CONSENSUS_SELECTION_FAILED';
+  const httpStatus=Number(selection?.httpStatus||0);
+  const rateLimited=httpStatus===429||rateLimitedReason(error);
+  const capabilityBlocked=httpStatus===403;
+  const state=existing?.version===VERSION?{...existing}:{version:VERSION,initialized:false,dateMadrid:madridDateKey(nowMs),startedAt:nowIso(nowMs),catalog:[],total:0,cursor:0,acceptedEvents:[],failures:[],batches:[]};
+  state.status=capabilityBlocked?'blocked':rateLimited?'rate_limited':'preflight_wait';
+  state.updatedAt=nowIso(nowMs);
+  state.completedAt=capabilityBlocked?state.updatedAt:null;
+  state.rateLimited=rateLimited;
+  state.capabilityBlocked=capabilityBlocked;
+  state.retryAt=capabilityBlocked?null:new Date(nowMs+60_000).toISOString();
+  state.preflightBlocker=error;
+  state.result={ready:false,nearestBlocker:error,picksReadyForReview:0,eventsReceived:Number(state.acceptedEvents?.length||0),opportunitiesAccepted:0,opportunitiesRejected:0};
+  state.batches=[...(state.batches||[]),{at:state.updatedAt,stage:'bookmaker_selection',requested:0,examined:0,advanced:0,accepted:0,rateLimited,capabilityBlocked,error,httpStatus:httpStatus||null}].slice(-50);
   await writeState(env,state);
   return state;
 }
@@ -160,15 +179,13 @@ async function processBatch(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
   const size=batchSize(env);
   const batch=state.catalog.slice(state.cursor,state.cursor+size);
   if(!batch.length)return state;
-  const batchEnv={...env,BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:String(batch.length),BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:String(batch.length)};
-  const feed=await fetchOddsApiIoConsensusFeed(batchEnv,fetchImpl,nowMs,batch);
+  const feed=await fetchOddsApiIoConsensusBatch(env,fetchImpl,nowMs,batch);
   const discovery=feed?.discovery||{};
   const examined=Math.max(0,Math.min(batch.length,Number(discovery.candidatesExamined||0)));
   const failures=(Array.isArray(discovery.failures)?discovery.failures:[]).map(item=>({eventId:clean(item?.eventId)||null,reason:clean(item?.reason)||'unknown',requestMode:clean(item?.requestMode)||null}));
   const rateLimited=discovery.rateLimited===true;
   const capabilityBlocked=discovery.capabilityBlocked===true;
-  const retryIndex=rateLimited?rateLimitedBatchIndex(batch,failures,examined):-1;
-  const advanced=rateLimited?retryIndex:(examined||batch.length);
+  const advanced=rateLimited||capabilityBlocked?0:(examined||batch.length);
   const permanentFailures=failures.filter(item=>!rateLimitedReason(item.reason));
   state.acceptedEvents=dedupeEvents([...(state.acceptedEvents||[]),...(Array.isArray(feed?.events)?feed.events:[])]);
   state.failures=[...(state.failures||[]),...permanentFailures].slice(-MAX_CATALOG_EVENTS);
@@ -176,18 +193,21 @@ async function processBatch(env={},state={},fetchImpl=fetch,nowMs=Date.now()){
   state.rateLimited=rateLimited;
   state.capabilityBlocked=capabilityBlocked;
   state.retryAt=state.rateLimited?new Date(nowMs+60_000).toISOString():null;
+  state.preflightBlocker=null;
+  state.result=null;
   state.status=state.capabilityBlocked?'blocked':state.rateLimited?'rate_limited':state.cursor>=state.catalog.length?'finalizing':'pending';
   state.updatedAt=nowIso(nowMs);
-  state.batches=[...(state.batches||[]),{at:state.updatedAt,requested:batch.length,examined,advanced,accepted:Number(discovery.eventsAccepted||feed?.events?.length||0),rateLimited:state.rateLimited,retryingEvent:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
+  state.batches=[...(state.batches||[]),{at:state.updatedAt,stage:'odds_multi',requestMode:clean(discovery.mode)||'batch_multi_bookmaker_consensus',requested:batch.length,examined,advanced,accepted:Number(discovery.eventsAccepted||feed?.events?.length||0),providerRequests:Number(discovery.bookmakerRequests||0),rateLimited:state.rateLimited,retryingBatch:state.rateLimited,capabilityBlocked:state.capabilityBlocked}].slice(-50);
   await writeState(env,state);
   return state;
 }
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
   let state=await readState(env);
-  if(!state||state.version!==VERSION)state=await initializeState(env,fetchImpl,nowMs);
+  if(state?.version===VERSION&&state.status==='blocked')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
+  if(!state||state.version!==VERSION||state.initialized!==true||!Array.isArray(state.catalog))state=await initializeState(env,fetchImpl,nowMs);
   if(state.status==='completed'||state.status==='blocked')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
   if(state.status==='rate_limited'&&Date.parse(state.retryAt||'')>nowMs)return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
-  if(state.status==='rate_limited'){state.status='pending';state.rateLimited=false;state.retryAt=null;}
+  if(state.status==='rate_limited'||state.status==='preflight_wait'){state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.preflightBlocker=null;state.result=null;}
   state=await processBatch(env,state,fetchImpl,nowMs);
   if(state.status!=='finalizing')return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult:null};
   const pipelineResult=await finalizePipeline(env,state,fetchImpl,Date.now());
@@ -199,4 +219,4 @@ async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now
   return{state,publicStatus:publicManualPrematchAuditStatus(state),pipelineResult};
 }
 
-export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,rateLimitedReason,rateLimitedBatchIndex,marketCoverage,readState,writeState,publicManualPrematchAuditStatus,initializeState,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,FEED_CACHE_KEY,MAX_CATALOG_EVENTS,DEFAULT_BATCH_SIZE,MAX_BATCH_SIZE,STATE_TTL_SECONDS,MADRID_TIME_ZONE,madridDateKey,compactCatalogEvent,dedupeEvents,reasonCounts,rateLimitedReason,rateLimitedBatchIndex,marketCoverage,readState,writeState,publicManualPrematchAuditStatus,initializeState,recordPreflightFailure,attachBet365Reference,finalizePipeline,processBatch,runManualPrematchAuditStep};
