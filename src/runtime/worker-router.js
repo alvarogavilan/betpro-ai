@@ -34,6 +34,7 @@ async function sha256Hex(value){const bytes=new TextEncoder().encode(clean(value
 async function manualAuditAuthorized(request){const url=new URL(request.url);const token=clean(request.headers.get('x-betpro-once-token')||url.searchParams.get('token'));return token?sameText(await sha256Hex(token),MANUAL_AUDIT_TOKEN_SHA256):false;}
 function manualAuditRuntimeEnv(env={}){return{...runtimeWithoutLegacyForce(env),BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'false',BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE:'25',BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE:'8'};}
 function terminalManualAuditState(state={}){return['completed','blocked'].includes(clean(state?.status));}
+function manualAuditDefersToGovernedCron(controller={},nowMs=Date.now()){const scheduledTime=numeric(controller?.scheduledTime,nowMs);return new Date(scheduledTime).getUTCMinutes()%15===0;}
 
 async function readBoundedForceState(env={}){
   const version=forceVersion(env),maxAttempts=forceMaxAttempts(env),store=env?.LIVE_KV;
@@ -166,6 +167,7 @@ function publicForceState(state={}){
 async function runScheduledManualPrematchAudit({env={},controller={},normalizeRuntimeEnv}={}){
   normalizeRuntimeEnv(env);
   if(!enabled(env?.[MANUAL_AUDIT_CRON_ENV]))return{ok:true,skipped:true,reason:'manual_prematch_audit_cron_disabled'};
+  if(manualAuditDefersToGovernedCron(controller))return{ok:true,skipped:true,reason:'manual_prematch_audit_defers_to_governed_cron'};
   const runtimeEnv=manualAuditRuntimeEnv(env);
   const existing=await readManualPrematchAuditState(runtimeEnv);
   if(terminalManualAuditState(existing))return{ok:true,skipped:true,reason:`manual_prematch_audit_${clean(existing.status)}`,auditStatus:clean(existing.status)};
@@ -239,4 +241,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
