@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 let sequence=0;
 async function loadAudit(){sequence+=1;return import(`../../src/operations/manual-prematch-market-audit.js?audit=${sequence}`);}
 async function loadRouter(){sequence+=1;return import(`../../src/runtime/worker-router.js?router=${sequence}`);}
+async function loadPickLaneStatus(){sequence+=1;return import(`../../src/operations/pick-lane-operational-status.js?status=${sequence}`);}
 
 function memoryStore(){
   const values=new Map();
@@ -72,4 +73,20 @@ test('dedicated one-minute audit cron is inert when disabled or already complete
   const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON},normalizeRuntimeEnv:()=>{}});
   assert.equal(completed.skipped,true);
   assert.equal(completed.reason,'manual_prematch_audit_completed');
+});
+
+test('operational status exposes redacted manual prematch audit progress',async()=>{
+  const [{STATE_KEY},{attachManualPrematchAudit,manualAuditLine}]=await Promise.all([loadAudit(),loadPickLaneStatus()]);
+  const store=memoryStore();
+  await store.put(STATE_KEY,JSON.stringify({
+    version:'betpro-manual-prematch-market-audit-v25',status:'pending',dateMadrid:'2026-07-23',startedAt:'2026-07-23T12:00:00.000Z',updatedAt:'2026-07-23T12:01:00.000Z',completedAt:null,
+    catalog:Array.from({length:20},(_,index)=>({id:`private-${index}`})),cursor:8,acceptedEvents:[{id:'hidden',odds:[{market:'match_winner'}]}],failures:[{reason:'insufficient_bookmakers'}],batches:[{}],rateLimited:false,capabilityBlocked:false,retryAt:null,result:null
+  }));
+  const attached=await attachManualPrematchAudit({LIVE_KV:store},{prematch:{},live:{}});
+  assert.equal(attached.manualPrematchAudit.progress.catalogEvents,20);
+  assert.equal(attached.manualPrematchAudit.progress.examined,8);
+  assert.equal(attached.manualPrematchAudit.progress.remaining,12);
+  assert.equal(JSON.stringify(attached.manualPrematchAudit).includes('private-'),false);
+  assert.match(manualAuditLine(attached),/examinados 8/);
+  assert.match(manualAuditLine(attached),/restantes 12/);
 });
