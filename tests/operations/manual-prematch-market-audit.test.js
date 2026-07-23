@@ -89,14 +89,25 @@ test('dedicated one-minute audit cron is inert when disabled or already complete
   const {MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,runScheduledManualPrematchAudit}=await loadRouter();
   assert.equal(MANUAL_AUDIT_CRON,'* * * * *');
   assert.equal(MANUAL_AUDIT_CRON_ENV,'BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED');
-  const disabled=await runScheduledManualPrematchAudit({env:{},controller:{cron:MANUAL_AUDIT_CRON},normalizeRuntimeEnv:()=>{}});
+  const disabled=await runScheduledManualPrematchAudit({env:{},controller:{cron:MANUAL_AUDIT_CRON,scheduledTime:Date.parse('2026-07-23T12:16:00.000Z')},normalizeRuntimeEnv:()=>{}});
   assert.equal(disabled.skipped,true);
   assert.equal(disabled.reason,'manual_prematch_audit_cron_disabled');
   const kv=memoryStore();
   await kv.put(STATE_KEY,JSON.stringify({status:'completed'}));
-  const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON},normalizeRuntimeEnv:()=>{}});
+  const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON,scheduledTime:Date.parse('2026-07-23T12:16:00.000Z')},normalizeRuntimeEnv:()=>{}});
   assert.equal(completed.skipped,true);
   assert.equal(completed.reason,'manual_prematch_audit_completed');
+});
+
+test('manual audit yields quarter-hour slots to the governed production cycle',async()=>{
+  const {manualAuditDefersToGovernedCron,runScheduledManualPrematchAudit}=await loadRouter();
+  const quarterHour={cron:'* * * * *',scheduledTime:Date.parse('2026-07-23T12:15:00.000Z')};
+  const nextMinute={cron:'* * * * *',scheduledTime:Date.parse('2026-07-23T12:16:00.000Z')};
+  assert.equal(manualAuditDefersToGovernedCron(quarterHour),true);
+  assert.equal(manualAuditDefersToGovernedCron(nextMinute),false);
+  const deferred=await runScheduledManualPrematchAudit({env:{BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:quarterHour,normalizeRuntimeEnv:()=>{}});
+  assert.equal(deferred.skipped,true);
+  assert.equal(deferred.reason,'manual_prematch_audit_defers_to_governed_cron');
 });
 
 test('operational status exposes redacted v28 audit progress and changes its signature when a batch advances',async()=>{
