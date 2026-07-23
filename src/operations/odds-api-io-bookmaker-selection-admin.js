@@ -37,13 +37,20 @@ export async function ensureThirdConsensusBookmaker(env={},fetchImpl=fetch,nowMs
     await writeAudit(env,result);
     return result;
   }
-  if(crossProviderReady(env,before)){
-    const after={...before,accountConsensusReady:false,crossProviderConsensusReady:true,consensusReady:true,thirdSource:'API_FOOTBALL_REAL_BOOKMAKER'};
-    const result={ok:true,idempotent:true,mutated:false,target:'API_FOOTBALL_THIRD_BOOKMAKER',mode:'CROSS_PROVIDER_THREE_BOOKMAKER',before,after,providerStatuses:{readBefore:beforeResponse.status,select:null,readAfter:null},at};
+  const selectResponse=await providerCall(fetchImpl,endpoint('/bookmakers/selected/select',apiKey,{bookmakers:TARGET_BOOKMAKER}),{method:'PUT'});
+  if(!selectResponse.ok){
+    const result={ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:selectResponse.status||424,target:TARGET_BOOKMAKER,mode:'ACCOUNT_SELECTION_REQUIRED',before,after:before,crossProviderFallbackAvailable:crossProviderReady(env,before),providerStatuses:{readBefore:beforeResponse.status,select:selectResponse.status,readAfter:null},mutated:false,at};
     await writeAudit(env,result);
     return result;
   }
-  const result={ok:false,error:'THIRD_BOOKMAKER_SOURCE_REQUIRED',httpStatus:409,target:TARGET_BOOKMAKER,mode:'NO_MUTATION_PERMITTED',before,after:before,providerStatuses:{readBefore:beforeResponse.status,select:null,readAfter:null},mutated:false,at};
+  const afterResponse=await providerCall(fetchImpl,endpoint('/bookmakers/selected',apiKey));
+  if(!afterResponse.ok){
+    const result={ok:false,error:'BOOKMAKER_SELECTION_RECHECK_FAILED',httpStatus:afterResponse.status||424,target:TARGET_BOOKMAKER,mode:'ACCOUNT_SELECTION_REQUIRED',before,providerStatuses:{readBefore:beforeResponse.status,select:selectResponse.status,readAfter:afterResponse.status},mutated:true,at};
+    await writeAudit(env,result);
+    return result;
+  }
+  const after=selectionState(afterResponse.body),ok=after.targetSelected&&after.accountConsensusReady;
+  const result={ok,error:ok?null:'THREE_BOOKMAKER_CONSENSUS_NOT_READY',httpStatus:ok?200:409,idempotent:false,mutated:true,target:TARGET_BOOKMAKER,mode:ok?'ACCOUNT_SELECTED_THREE_BOOKMAKER':'ACCOUNT_SELECTION_REQUIRED',before,after,providerStatuses:{readBefore:beforeResponse.status,select:selectResponse.status,readAfter:afterResponse.status},at};
   await writeAudit(env,result);
   return result;
 }
@@ -56,7 +63,7 @@ export async function handleOddsApiIoBookmakerSelectionAdmin(request,env={}){
   if(body?.confirmed!==true||text(body?.bookmaker||TARGET_BOOKMAKER).toLowerCase()!==TARGET_BOOKMAKER.toLowerCase())return json({ok:false,error:'EXPLICIT_UNIBET_SELECTION_CONFIRMATION_REQUIRED',safety},400);
   try{
     const result=await ensureThirdConsensusBookmaker(env);
-    return json({...result,safety:{...safety,externalEffectsExecuted:false}},result.ok?200:result.httpStatus||424);
+    return json({...result,safety:{...safety,externalEffectsExecuted:result.mutated===true}},result.ok?200:result.httpStatus||424);
   }catch(error){
     return json({ok:false,error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',detail:text(error?.message||error).slice(0,200),safety},424);
   }
