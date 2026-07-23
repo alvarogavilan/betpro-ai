@@ -3,7 +3,7 @@
 
 import * as base from './worker-router-base.js';
 import { ensureThirdConsensusBookmaker } from '../operations/odds-api-io-bookmaker-selection-admin.js';
-import { runManualPrematchAuditStep, readState as readManualPrematchAuditState } from '../operations/manual-prematch-market-audit.js';
+import { runManualPrematchAuditStep, readState as readManualPrematchAuditState, recordPreflightFailure, publicManualPrematchAuditStatus } from '../operations/manual-prematch-market-audit.js';
 
 export * from './worker-router-base.js';
 
@@ -127,6 +127,10 @@ function redactedBookmakerSelection(result={}){
     accountConsensusReady:after?.accountConsensusReady===true||before?.accountConsensusReady===true
   };
 }
+async function manualAuditBookmakerSelection(env={},ensureSelection=ensureThirdConsensusBookmaker){
+  try{return redactedBookmakerSelection(await ensureSelection(env));}
+  catch{return redactedBookmakerSelection({ok:false,error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',httpStatus:null,mode:'ACCOUNT_SELECTION_REQUIRED'});}
+}
 
 async function ensureBoundedAccountConsensus(env={},state={},ensureSelection=ensureThirdConsensusBookmaker){
   if(state?.pending!==true)return{attempted:false,ok:true,skipped:'FORCE_SCAN_NOT_PENDING',mutated:false,idempotent:false,target:'Unibet',mode:null,error:null,httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};
@@ -164,15 +168,18 @@ function publicForceState(state={}){
   return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true};
 }
 
-async function runScheduledManualPrematchAudit({env={},controller={},normalizeRuntimeEnv}={}){
+async function runScheduledManualPrematchAudit({env={},controller={},normalizeRuntimeEnv,ensureSelection=ensureThirdConsensusBookmaker}={}){
   normalizeRuntimeEnv(env);
   if(!enabled(env?.[MANUAL_AUDIT_CRON_ENV]))return{ok:true,skipped:true,reason:'manual_prematch_audit_cron_disabled'};
   if(manualAuditDefersToGovernedCron(controller))return{ok:true,skipped:true,reason:'manual_prematch_audit_defers_to_governed_cron'};
   const runtimeEnv=manualAuditRuntimeEnv(env);
   const existing=await readManualPrematchAuditState(runtimeEnv);
   if(terminalManualAuditState(existing))return{ok:true,skipped:true,reason:`manual_prematch_audit_${clean(existing.status)}`,auditStatus:clean(existing.status)};
-  const bookmakerSelection=redactedBookmakerSelection(await ensureThirdConsensusBookmaker(runtimeEnv));
-  if(bookmakerSelection.ok!==true)return{ok:false,skipped:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection};
+  const bookmakerSelection=await manualAuditBookmakerSelection(runtimeEnv,ensureSelection);
+  if(bookmakerSelection.ok!==true){
+    const state=await recordPreflightFailure(runtimeEnv,bookmakerSelection);
+    return{ok:false,skipped:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection,audit:publicManualPrematchAuditStatus(state)};
+  }
   const step=await runManualPrematchAuditStep({env:runtimeEnv});
   let governed=null;
   if(step.pipelineResult)governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:MANUAL_AUDIT_CRON});
@@ -186,13 +193,16 @@ async function handleManualPrematchAudit(request,env={},normalizeRuntimeEnv){
   if(!confirmed)return json({ok:false,error:'confirm_remote_required'},409);
   if(!await manualAuditAuthorized(request))return json({ok:false,error:'unauthorized'},401);
   normalizeRuntimeEnv(env);
-  const bookmakerSelection=redactedBookmakerSelection(await ensureThirdConsensusBookmaker(env));
-  if(bookmakerSelection.ok!==true)return json({ok:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection,safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false}},bookmakerSelection.httpStatus||409);
   const runtimeEnv=manualAuditRuntimeEnv(env);
+  const bookmakerSelection=await manualAuditBookmakerSelection(runtimeEnv);
+  if(bookmakerSelection.ok!==true){
+    const state=await recordPreflightFailure(runtimeEnv,bookmakerSelection);
+    return json({ok:false,error:bookmakerSelection.error||'ACCOUNT_CONSENSUS_SELECTION_FAILED',bookmakerSelection,audit:publicManualPrematchAuditStatus(state),safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false}},bookmakerSelection.httpStatus||409);
+  }
   const step=await runManualPrematchAuditStep({env:runtimeEnv});
   let governed=null;
   if(step.pipelineResult){
-    governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:'manual-prematch-market-audit-v25'});
+    governed=await base.runFeedCronWithPrivateReview(async()=>step.pipelineResult,runtimeEnv,{cron:'manual-prematch-market-audit-v31'});
   }
   const receipt=governed?base.redactedPrivateReviewStatus(governed.privateReviewHandoff||{}):null;
   return json({
@@ -202,7 +212,7 @@ async function handleManualPrematchAudit(request,env={},normalizeRuntimeEnv){
     privateReview:receipt,
     privateReviewSummary:governed?.privateReviewSummary||null,
     lanes:governed?.pickLaneOperational||null,
-    next:step.publicStatus.status==='pending'?'CALL_AGAIN':step.publicStatus.status==='rate_limited'?'RETRY_AFTER_PROVIDER_WINDOW':null,
+    next:step.publicStatus.status==='pending'?'CALL_AGAIN':step.publicStatus.status==='rate_limited'||step.publicStatus.status==='preflight_wait'?'RETRY_AFTER_PROVIDER_WINDOW':null,
     safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,tokenReusableOnlyForThisBoundedAudit:true,candidateDetailsExposed:false}
   });
 }
@@ -241,4 +251,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,manualAuditBookmakerSelection,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
