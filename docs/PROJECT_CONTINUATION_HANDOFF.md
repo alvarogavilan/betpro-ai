@@ -69,6 +69,9 @@ No automatic approval, public pick publication, betting or payment execution is 
 - At most 8 private review handoffs per cycle.
 - Exact market, selection, line and period across Bet365 and two peers.
 - Minimum edge 3%, expected Value 5%, at least three current signals, verified two-season evidence, complete sporting/market evidence and committee approval.
+- Bet365 LIVE quote payloads normalize documented Totals and Spread response shapes before exact market verification.
+- LIVE fixture-to-Bet365 joins preserve exact alias matching first and permit only a unique high-confidence ordered-name fallback; weak, tied or ambiguous matches fail closed.
+- LIVE diagnostics expose only aggregate catalog, match, payload and statistics counts plus the exact verification blocker; no fixture or pick identity is exposed in Telegram status.
 
 ### Combinations
 
@@ -90,11 +93,11 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - GitHub observes persisted redacted status at minutes 7/22/37/52 through `GET /api/operations/pick-status`.
 - The GitHub observer has no `push` trigger and executes zero provider requests.
 - Automatic betting and payments disabled.
-- Governed force campaign `2026-07-23-canonical-recovery-truthful-status-v19`.
+- Governed force campaign `2026-07-23-live-odds-documented-shapes-v20`.
 - Maximum three real provider attempts.
-- Pick-lane diagnostic contract `betpro-pick-lanes-status-v8`.
+- Pick-lane diagnostic contract `betpro-pick-lanes-status-v9`.
 
-PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` canonicalizes the three governed prematch families across Bet365 and peer bookmakers. PR `#605` applies the same canonical multi-market logic to selected-bookmaker recovery, preserves Bet365 plus two complete peers, and ensures unsupported-market noise cannot hide a real governed blocker. PR `#607` removes the duplicate GitHub provider consumer. None of these changes relaxes a pick gate.
+PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` canonicalizes the three governed prematch families across Bet365 and peer bookmakers. PR `#605` applies the same canonical multi-market logic to selected-bookmaker recovery, preserves Bet365 plus two complete peers, and ensures unsupported-market noise cannot hide a real governed blocker. PR `#607` removes the duplicate GitHub provider consumer. PRs `#609`–`#611` normalize documented LIVE quote shapes, recover only unique conservative Bet365 LIVE aliases and expose the exact LIVE verification blocker. None of these changes relaxes a pick gate.
 
 ## Verified progression
 
@@ -106,32 +109,34 @@ PR `#601` prevents quota/cooldown cycles with no provider call from consuming go
 - PR `#602` corrected the base canonical mapping and launched v18.
 - PR `#605` corrected the remaining selected-recovery path, aligned regression tests with governed markets, rotated truthful status to v8 and launched v19.
 - The first verified v19 Telegram status reported prematch skipped by `adaptive_cadence`, LIVE attempted with zero fixtures and blocker `API_FOOTBALL_RATE_LIMITED`, and combination blocked by `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
-- Inspection proved that Cloudflare and `.github/workflows/production-verified-live-pick-watch.yml` both triggered provider work at `*/15`; the workflow also triggered another remote scan after every relevant `push`.
-- PR `#607` converted that workflow to observer-only status collection, removed the `push` trigger, removed `/api/admin/live/radar/verified-scan`, removed the 90-second recheck and moved observation to minutes 7/22/37/52.
-- PR `#607` exact-head Cloudflare Preview was green: build `6f20a4b1-2df9-438a-bfc2-e328f1f14491`.
-- Its GitHub Actions run `29988591111`, job `89145948849`, failed before starting steps with no logs; the documented infrastructure exception was applied after 2/2 independent Node tests, successful YAML parsing and mergeability confirmation.
-- PR `#607` merged as `84696cbf7a066d737d34fbd7c57f4334b61bfea4`.
-- Issues `#249` and `#254` may still show historical bodies until the first observer-only workflow run updates them.
+- PR `#607` removed duplicate provider work from GitHub and left Cloudflare as the sole executor.
+- The first Cloudflare-only LIVE result acquired and analyzed 3 real fixtures without `API_FOOTBALL_RATE_LIMITED`, but verified 0 and collapsed the cause into `NO_VERIFIED_LIVE_CANDIDATES`.
+- PR `#609` normalized documented LIVE Totals and Spread quote response shapes.
+- PR `#610` added aggregate exact LIVE verification telemetry without exposing fixture identities.
+- PR `#611` preserved exact matching first, added only a unique high-confidence alias fallback, elevated diagnostics to `betpro-pick-lanes-status-v9`, and launched campaign v20.
+- PR `#611` exact-head Cloudflare Preview was green: build `4d7aa5c8-9068-4ede-8de5-86673b741572`.
+- Its GitHub Actions run `29998644837` and rerun job `89178884807` failed before starting steps with no logs or artifacts; the documented infrastructure exception was applied after Node syntax, 7/7 LIVE join scenarios, 3/3 telemetry scenarios, successful Preview and mergeability confirmation.
+- Issues `#249` and `#254` still contain historical bodies and cannot by themselves prove the v20 result.
 - Issue `#435` is not proof unless both Telegram receipts are real.
 - Issue `#492` has no verified X `postId`.
 - The production endpoints were not independently readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
 
 ## Nearest blocker
 
-`POST_WATCHER_DECONFLICTION_CLOUDFLARE_RESULT_PENDING`
+`POST_611_V20_LIVE_VERIFICATION_RESULT_PENDING`
 
-The duplicate scheduled provider consumer is removed. No safe evidence currently justifies changing Bet365, bookmaker count, freshness, probability, Value, evidence, committee, Shadow Ledger, Telegram or rotating campaign v19 before the next Cloudflare result is available.
+LIVE now reaches real fixtures without the prior rate limit, but no post-#611 production result yet proves whether the nearest remaining gate is catalog availability, unique event matching, Bet365 payload shape, current statistics, exact quote/line/period, Value, evidence or committee approval. No safe evidence justifies weakening any gate or rotating another campaign before that result.
 
 ## Next verifiable step
 
-Use the first available source after PR `#607`:
+Use the first available source after PR `#611`:
 
-1. the next private Telegram `ESTADO EXACTO DE PICKS` message from the Cloudflare cycle;
-2. `/api/operations/pick-status` showing the next v19 provider result, `forceScan`, pick lanes v8 and receipt-presence booleans;
-3. the observer-only issue/artifact proving `watcherMode: observer_only` and `providerRequestsExecuted: 0`;
+1. the next private Telegram `ESTADO EXACTO DE PICKS` message using `betpro-pick-lanes-status-v9`;
+2. `/api/operations/pick-status` showing v20 aggregate LIVE catalog, matched, payload and statistics counts plus the exact `nearestBlocker`;
+3. an observer-only issue/artifact produced after `ca3e6c67c3531320e1731b88db8f81909735871a`;
 4. a reconciler result proving both Telegram receipts.
 
-If the next Cloudflare-only cycle still reports `API_FOOTBALL_RATE_LIMITED`, connect LIVE fixture acquisition and matched-statistics recovery to the existing shared API-Football backpressure queue. Do not weaken any pick gate. If v19 produces a candidate, require Shadow Ledger and both Telegram receipts before declaring success.
+Correct only the first specific blocker reported by v9. If a LIVE or prematch candidate passes, require Shadow Ledger and both Telegram receipts before declaring success. Do not rotate providers, lower bookmaker count, weaken Value/evidence/committee rules or enable automatic betting/payments without new production evidence.
 
 ## X policy
 
