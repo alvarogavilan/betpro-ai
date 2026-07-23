@@ -6,8 +6,8 @@ import * as base from './pick-lane-operational-status-base.js';
 export * from './pick-lane-operational-status-base.js';
 
 const PICK_LANE_STATUS_KEY=base.PICK_LANE_STATUS_KEY;
-const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v8';
-const STATUS_VERSION='betpro-pick-lanes-status-v9';
+const PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v9';
+const STATUS_VERSION='betpro-pick-lanes-status-v10';
 const GENERIC_COMMITTEE_BLOCKERS=new Set(['COMMITTEE_REJECTED','COMMITTEE_APPROVAL_REQUIRED']);
 const REJECTION_ONLY_BLOCKERS=new Set(['unknown_market']);
 
@@ -16,6 +16,7 @@ function list(value){return Array.isArray(value)?value:[];}
 function object(value){return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
 function number(value,fallback=0){const parsed=Number(value);return Number.isFinite(parsed)?parsed:fallback;}
 function unique(values=[]){return [...new Set(values.map(text).filter(Boolean))].slice(0,12);}
+function privateTelegramCredentials(env={}){const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID),canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID);if(alertToken&&alertChatId)return{token:alertToken,chatId:alertChatId};if(canonicalToken&&canonicalChatId)return{token:canonicalToken,chatId:canonicalChatId};return{token:alertToken||canonicalToken,chatId:alertChatId||canonicalChatId};}
 function committeeBlockerPriority(value){
   const blocker=text(value);
   if(/^MISSING_[A-Z0-9_]+_EVIDENCE$/.test(blocker))return 0;
@@ -115,7 +116,19 @@ export function buildPickLaneOperationalTelegramMessage(status={}){
   return lines.join('\n');
 }
 export async function notifyPickLaneOperationalStatus(env={},status={},options={}){
-  return base.notifyPickLaneOperationalStatus({...env,LIVE_KV:remappedStore(env.LIVE_KV)},refreshed(status),options);
+  const current=refreshed(status),store=remappedStore(env.LIVE_KV),credentials=privateTelegramCredentials(env),fetchImpl=options.fetchImpl||globalThis.fetch;
+  if(!store?.get||!store?.put)return{ok:true,notified:false,skipped:'LIVE_KV_REQUIRED'};
+  if(!credentials.token||!credentials.chatId)return{ok:true,notified:false,skipped:'PRIVATE_TELEGRAM_NOT_CONFIGURED'};
+  const signature=pickLaneOperationalSignature(current),previousRaw=await store.get(base.PICK_LANE_TELEGRAM_STATUS_KEY);
+  if(previousRaw){try{if(JSON.parse(previousRaw)?.signature===signature)return{ok:true,notified:false,idempotent:true};}catch{}}
+  try{
+    const response=await fetchImpl(`https://api.telegram.org/bot${credentials.token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:credentials.chatId,text:buildPickLaneOperationalTelegramMessage(current),disable_web_page_preview:true})});
+    let payload=null;try{payload=await response.json();}catch{}
+    if(!response.ok||payload?.ok!==true)return{ok:false,notified:false,error:'PICK_LANE_TELEGRAM_STATUS_FAILED',httpStatus:number(response.status)};
+    const receipt={signature,at:current.at||new Date().toISOString(),messageId:payload?.result?.message_id??null,chatId:String(payload?.result?.chat?.id??credentials.chatId)};
+    await store.put(base.PICK_LANE_TELEGRAM_STATUS_KEY,JSON.stringify(receipt),{expirationTtl:60*60*24*90});
+    return{ok:true,notified:true,messageId:receipt.messageId,chatId:receipt.chatId};
+  }catch(error){return{ok:false,notified:false,error:'PICK_LANE_TELEGRAM_STATUS_FAILED',detail:text(error?.message||error).slice(0,160)};}
 }
 export async function reportPickLaneOperationalCycle(env={},input={},options={}){
   const status=buildPickLaneOperationalStatus(input);
