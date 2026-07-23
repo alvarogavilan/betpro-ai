@@ -100,6 +100,7 @@ async function recordBoundedForceAttempt(env,state={},result={},feedResult={}){
 
 function redactedBookmakerSelection(result={}){
   const before=result?.before||{},after=result?.after||{};
+  const rawHttpStatus=result?.httpStatus;
   return{
     attempted:true,
     ok:result?.ok===true,
@@ -108,7 +109,7 @@ function redactedBookmakerSelection(result={}){
     target:clean(result?.target)||'Unibet',
     mode:clean(result?.mode)||null,
     error:clean(result?.error)||null,
-    httpStatus:Number.isFinite(Number(result?.httpStatus))?Number(result.httpStatus):null,
+    httpStatus:rawHttpStatus===null||rawHttpStatus===undefined||rawHttpStatus===''?null:(Number.isFinite(Number(rawHttpStatus))?Number(rawHttpStatus):null),
     bet365Selected:after?.bet365Selected===true||before?.bet365Selected===true,
     targetSelected:after?.targetSelected===true||before?.targetSelected===true,
     accountConsensusReady:after?.accountConsensusReady===true||before?.accountConsensusReady===true
@@ -118,7 +119,7 @@ function redactedBookmakerSelection(result={}){
 async function ensureBoundedAccountConsensus(env={},state={},ensureSelection=ensureThirdConsensusBookmaker){
   if(state?.pending!==true)return{attempted:false,ok:true,skipped:'FORCE_SCAN_NOT_PENDING',mutated:false,idempotent:false,target:'Unibet',mode:null,error:null,httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};
   try{return redactedBookmakerSelection(await ensureSelection(env));}
-  catch(error){return{attempted:true,ok:false,idempotent:false,mutated:false,target:'Unibet',mode:'ACCOUNT_SELECTION_REQUIRED',error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160),httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};}
+  catch{return{attempted:true,ok:false,idempotent:false,mutated:false,target:'Unibet',mode:'ACCOUNT_SELECTION_REQUIRED',error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};}
 }
 
 async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator,ensureSelection=ensureThirdConsensusBookmaker}={}){
