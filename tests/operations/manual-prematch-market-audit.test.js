@@ -58,3 +58,18 @@ test('manual audit runtime remains prematch-only and authorization rejects unkno
   const invalid=new Request(`https://example.test${MANUAL_AUDIT_PATH}?token=wrong`);
   assert.equal(await manualAuditAuthorized(invalid),false);
 });
+
+test('dedicated one-minute audit cron is inert when disabled or already completed',async()=>{
+  const {STATE_KEY}=await loadAudit();
+  const {MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,runScheduledManualPrematchAudit}=await loadRouter();
+  assert.equal(MANUAL_AUDIT_CRON,'* * * * *');
+  assert.equal(MANUAL_AUDIT_CRON_ENV,'BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED');
+  const disabled=await runScheduledManualPrematchAudit({env:{},controller:{cron:MANUAL_AUDIT_CRON},normalizeRuntimeEnv:()=>{}});
+  assert.equal(disabled.skipped,true);
+  assert.equal(disabled.reason,'manual_prematch_audit_cron_disabled');
+  const kv=memoryStore();
+  await kv.put(STATE_KEY,JSON.stringify({status:'completed'}));
+  const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON},normalizeRuntimeEnv:()=>{}});
+  assert.equal(completed.skipped,true);
+  assert.equal(completed.reason,'manual_prematch_audit_completed');
+});
