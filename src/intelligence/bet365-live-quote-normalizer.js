@@ -7,10 +7,14 @@ const MARKET_ALIASES = Object.freeze({
   'TO SCORE NEXT':'next_goal',
   'TEAM TO SCORE':'team_to_score',
   'TOTAL GOALS':'total_goals',
+  'TOTALS':'total_goals',
   'OVER/UNDER':'total_goals',
   'BOTH TEAMS TO SCORE':'btts',
   'BTTS':'btts',
   'ASIAN HANDICAP':'asian_handicap',
+  'SPREAD':'asian_handicap',
+  'SPREADS':'asian_handicap',
+  'HANDICAP':'asian_handicap',
   'TOTAL CORNERS':'total_corners',
   'CORNERS':'total_corners',
   'TOTAL CARDS':'total_cards',
@@ -29,6 +33,9 @@ function canonicalMarket(value){
   if(/\bNEXT\b/.test(normalized) && /\b(GOAL|SCORE)\b/.test(normalized)) return 'next_goal';
   if(/\bBOTH TEAMS\b/.test(normalized) && /\bSCORE\b/.test(normalized)) return 'btts';
   if(/\bASIAN\b/.test(normalized) && /\bHANDICAP\b/.test(normalized)) return 'asian_handicap';
+  if(/\bSPREADS?\b/.test(normalized)) return 'asian_handicap';
+  if(/\bTOTALS?\b/.test(normalized) && /\bGOALS?\b/.test(normalized)) return 'total_goals';
+  if(normalized==='TOTALS') return 'total_goals';
   if(/\bTOTAL\b/.test(normalized) && /\bGOALS?\b/.test(normalized)) return 'total_goals';
   if(/\bTOTAL\b/.test(normalized) && /\bCORNERS?\b/.test(normalized)) return 'total_corners';
   if(/\bTOTAL\b/.test(normalized) && /\bCARDS?\b/.test(normalized)) return 'total_cards';
@@ -80,7 +87,7 @@ function expandedRows(row={}){
 function normalizeRow(row={},marketName,period,timestamp,bookmaker='Bet365'){
   const decimalOdd=number(row.decimalOdd ?? row.odds ?? row.price ?? row.odd);
   const selection=canonicalSelection(row.selection ?? row.name ?? row.outcome ?? row.side);
-  const line=number(row.line ?? row.handicap ?? row.total ?? row.hdp);
+  const line=number(row.line ?? row.handicap ?? row.total ?? row.hdp ?? row.max);
   const normalizedPeriod=canonicalPeriod(row.period || period || 'live');
   if(!selection || !Number.isFinite(decimalOdd) || decimalOdd<=1 || !timestamp || !text(bookmaker) || !normalizedPeriod) return null;
   return { bookmaker:text(bookmaker),market:marketName,period:normalizedPeriod,selection,line,timestamp,decimalOdd };
