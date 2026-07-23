@@ -76,7 +76,7 @@ test('dedicated one-minute audit cron is inert when disabled or already complete
 });
 
 test('operational status exposes redacted manual prematch audit progress',async()=>{
-  const [{STATE_KEY},{attachManualPrematchAudit,manualAuditLine}]=await Promise.all([loadAudit(),loadPickLaneStatus()]);
+  const [{STATE_KEY},{attachManualPrematchAudit,manualAuditLine,pickLaneOperationalSignature}]=await Promise.all([loadAudit(),loadPickLaneStatus()]);
   const store=memoryStore();
   await store.put(STATE_KEY,JSON.stringify({
     version:'betpro-manual-prematch-market-audit-v25',status:'pending',dateMadrid:'2026-07-23',startedAt:'2026-07-23T12:00:00.000Z',updatedAt:'2026-07-23T12:01:00.000Z',completedAt:null,
@@ -89,4 +89,10 @@ test('operational status exposes redacted manual prematch audit progress',async(
   assert.equal(JSON.stringify(attached.manualPrematchAudit).includes('private-'),false);
   assert.match(manualAuditLine(attached),/examinados 8/);
   assert.match(manualAuditLine(attached),/restantes 12/);
+  const firstSignature=pickLaneOperationalSignature(attached);
+  const advancedState=JSON.parse(await store.get(STATE_KEY));
+  advancedState.cursor=16;
+  await store.put(STATE_KEY,JSON.stringify(advancedState));
+  const advanced=await attachManualPrematchAudit({LIVE_KV:store},{prematch:{},live:{}});
+  assert.notEqual(pickLaneOperationalSignature(advanced),firstSignature);
 });
