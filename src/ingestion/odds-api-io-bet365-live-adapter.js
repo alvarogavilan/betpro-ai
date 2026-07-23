@@ -98,9 +98,7 @@ function orderedTokenSimilarity(left,right){
   const score=a.reduce((sum,token,index)=>sum+tokenShapeSimilarity(token,b[index]),0)/a.length;
   return Number(score.toFixed(3));
 }
-function teamSimilarity(left,right){
-  return Math.max(tokenSimilarity(left,right),orderedTokenSimilarity(left,right));
-}
+function teamSimilarity(left,right){ return Math.max(tokenSimilarity(left,right),orderedTokenSimilarity(left,right)); }
 function candidateSimilarity(fixture={},event={}){
   const left=eventTeams(fixture),right=eventTeams(event);
   const homeScore=teamSimilarity(left.home,right.home);
@@ -156,13 +154,8 @@ async function writeCooldown(env={},nowMs=Date.now(),rateLimit={}){
   const durationMs=Math.max(1000,target.untilMs-nowMs);
   const until=new Date(target.untilMs).toISOString();
   const stored={
-    until,
-    reason:'ODDS_API_IO_RATE_LIMITED',
-    source:target.source,
-    limit:text(rateLimit?.limit)||null,
-    remaining:text(rateLimit?.remaining)||null,
-    reset:text(rateLimit?.reset)||null,
-    retryAfter:text(rateLimit?.retryAfter)||null,
+    until,reason:'ODDS_API_IO_RATE_LIMITED',source:target.source,
+    limit:text(rateLimit?.limit)||null,remaining:text(rateLimit?.remaining)||null,reset:text(rateLimit?.reset)||null,retryAfter:text(rateLimit?.retryAfter)||null,
     detail:text(rateLimit?.detail).slice(0,200)||null
   };
   if(kv?.put){
@@ -178,12 +171,8 @@ function plausibleLiveCatalogEvent(event={},nowMs=Date.now()){
 }
 function cacheDiagnostics(cache={}){
   return {
-    used:cache.used===true,
-    source:cache.source||'shared_prematch_catalog',
-    reason:cache.reason||null,
-    fetchedAt:cache.fetchedAt||null,
-    ageMs:Number.isFinite(cache.ageMs)?cache.ageMs:null,
-    eventsAccepted:Array.isArray(cache.events)?cache.events.length:Number(cache.eventsAccepted)||0
+    used:cache.used===true,source:cache.source||'shared_prematch_catalog',reason:cache.reason||null,fetchedAt:cache.fetchedAt||null,
+    ageMs:Number.isFinite(cache.ageMs)?cache.ageMs:null,eventsAccepted:Array.isArray(cache.events)?cache.events.length:Number(cache.eventsAccepted)||0
   };
 }
 async function readSharedLiveCatalog(env={},nowMs=Date.now(),maxAgeMs=CATALOG_FRESH_TTL_MS){
@@ -198,45 +187,44 @@ async function readSharedLiveCatalog(env={},nowMs=Date.now(),maxAgeMs=CATALOG_FR
       return { used:false,reason:'CATALOG_CACHE_MISSING_OR_EXPIRED',fetchedAt:parsed?.fetchedAt||null,ageMs,events:[] };
     }
     const events=parsed.events.filter(event=>plausibleLiveCatalogEvent(event,nowMs));
-    return {
-      used:events.length>0,
-      source:'shared_prematch_catalog',
-      reason:events.length?'BOUNDED_SHARED_CATALOG':'NO_PLAUSIBLE_LIVE_EVENTS',
-      fetchedAt:parsed.fetchedAt,
-      ageMs,
-      events
-    };
+    return { used:events.length>0,source:'shared_prematch_catalog',reason:events.length?'BOUNDED_SHARED_CATALOG':'NO_PLAUSIBLE_LIVE_EVENTS',fetchedAt:parsed.fetchedAt,ageMs,events };
   }catch(_){ return { used:false,reason:'CATALOG_CACHE_INVALID',events:[] }; }
 }
+function liveCatalogAttempt(mode,url,payload){ return { mode,urlPath:new URL(url).pathname,ok:true,count:Array.isArray(payload)?payload.length:0 }; }
 async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
   const apiKey=key(env);
   const activeCooldown=await readCooldown(env,nowMs);
   if(activeCooldown){
     const cached=await readSharedLiveCatalog(env,nowMs);
-    return { events:[],attempts:[],cooldown:activeCooldown,suppressed:true,cache:{...cacheDiagnostics(cached),usableAfterCooldown:cached.used===true} };
+    return { events:cached.used?cached.events:[],attempts:[],cooldown:activeCooldown,suppressed:true,cache:{...cacheDiagnostics(cached),usableAfterCooldown:cached.used===true} };
   }
   const cached=await readSharedLiveCatalog(env,nowMs);
-  if(cached.used){
-    return { events:cached.events,attempts:[],cooldown:null,suppressed:false,cache:cacheDiagnostics(cached) };
-  }
-  const statuses=[...new Set([text(env.BETPRO_ODDS_API_IO_LIVE_STATUS)||'live','inplay'])];
+  if(cached.used) return { events:cached.events,attempts:[],cooldown:null,suppressed:false,cache:cacheDiagnostics(cached) };
   const events=[];
   const attempts=[];
   let cooldown=null;
-  for(const status of statuses){
+  const dedicatedUrl=apiUrl('/events/live',{ apiKey,sport:'football' });
+  try{
+    const payload=await fetchJson(dedicatedUrl,fetchImpl);
+    attempts.push(liveCatalogAttempt('dedicated_live',dedicatedUrl,payload));
+    if(Array.isArray(payload)) events.push(...payload);
+  }catch(error){
+    const message=String(error?.message||error);
+    const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
+    attempts.push({ mode:'dedicated_live',urlPath:'/v3/events/live',ok:false,error:message,...(quota?{quota}:{}) });
+    if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
+  }
+  if(!events.length&&!cooldown){
+    const fallbackUrl=apiUrl('/events',{ apiKey,sport:'football',status:'live',limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) });
     try{
-      const payload=await fetchJson(apiUrl('/events',{ apiKey,sport:'football',status,limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) }),fetchImpl);
-      attempts.push({ status,ok:true,count:Array.isArray(payload)?payload.length:0 });
+      const payload=await fetchJson(fallbackUrl,fetchImpl);
+      attempts.push(liveCatalogAttempt('status_live_fallback',fallbackUrl,payload));
       if(Array.isArray(payload)) events.push(...payload);
-      if(events.length) break;
     }catch(error){
       const message=String(error?.message||error);
       const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
-      attempts.push({ status,ok:false,error:message,...(quota?{quota}:{}) });
-      if(/429|rate/i.test(message)){
-        cooldown=await writeCooldown(env,nowMs,quota||{});
-        break;
-      }
+      attempts.push({ mode:'status_live_fallback',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
+      if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
     }
   }
   return { events,attempts,cooldown,suppressed:false,cache:cacheDiagnostics(cached) };
@@ -259,4 +247,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,fetchLiveCatalog,fetchBet365LivePayloads };
