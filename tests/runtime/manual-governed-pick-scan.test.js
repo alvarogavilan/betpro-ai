@@ -82,9 +82,9 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config runs three bounded attempts for documented LIVE quote normalization v20',()=>{
+test('production config runs three bounded attempts for account consensus and exact LIVE diagnostics v21',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-live-odds-documented-shapes-v20"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-account-consensus-and-live-diagnostics-v21"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
@@ -94,7 +94,8 @@ test('production config runs three bounded attempts for documented LIVE quote no
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_LIMIT\s*=\s*"8"$/m);
   assert.match(config,/^BETPRO_FEED_PROVIDER\s*=\s*"the-odds-api"$/m);
   assert.match(config,/^BETPRO_PROVIDER_API_FOOTBALL_DISABLED\s*=\s*"true"$/m);
-  assert.match(config,/^BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,SingBet,William Hill,Betway"$/m);
+  assert.match(config,/^BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"$/m);
+  assert.match(config,/^BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"$/m);
   assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*"\]$/m);
   assert.doesNotMatch(config,/10 12 22 7 \*/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
