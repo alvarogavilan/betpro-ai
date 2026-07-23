@@ -53,10 +53,12 @@ No automatic approval, public pick publication, betting or payment execution is 
 - API-Football is reserved for LIVE, statistics and directed historical/sporting evidence.
 - Quote freshness is 900 seconds.
 - API-Football evidence calls use shared backpressure and bounded retries.
-- The Odds API can perform one bounded recovery request when the first payload lacks Bet365 plus two complete peers.
+- The Odds API can perform one bounded selected-bookmaker recovery when the first payload lacks Bet365 plus two complete peers.
 - Governed canonical market families are only `match_winner`, `both_teams_to_score` and `total_goals_over_2_5`.
 - Provider aliases such as `btts` and `total_goals` are converted to those canonical names for every bookmaker.
 - Totals other than 2.5 and non-governed markets are discarded before the consensus validator.
+- Selected-bookmaker recovery now reuses the same canonical multi-market normalizer and can recover complete 1X2, BTTS or total 2.5 consensus.
+- API-Football third-bookmaker completion remains restricted to incomplete 1X2 recovery; a complete BTTS or total 2.5 consensus does not consume that quota.
 - Consensus still requires Bet365 plus two complete bookmakers within the same canonical market and selection set.
 
 ### LIVE
@@ -86,10 +88,11 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - Bet365 LIVE query limit 8.
 - Normal `*/15` cron.
 - Automatic betting and payments disabled.
-- Governed force campaign `2026-07-23-canonical-prematch-market-consensus-v18`.
+- Governed force campaign `2026-07-23-canonical-recovery-truthful-status-v19`.
 - Maximum three real provider attempts.
+- Pick-lane diagnostic contract `betpro-pick-lanes-status-v8`.
 
-PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` fixes the demonstrated `unknown_market` blocker by canonicalizing the three governed prematch families across Bet365 and all peer bookmakers. Neither change relaxes any pick gate.
+PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` canonicalizes the three governed prematch families across Bet365 and peer bookmakers. PR `#605` applies the same canonical multi-market logic to selected-bookmaker recovery, preserves Bet365 plus two complete peers, and ensures unsupported-market noise cannot hide a real governed blocker. None of these changes relaxes a pick gate.
 
 ## Verified progression
 
@@ -98,30 +101,32 @@ PR `#601` prevents quota/cooldown cycles with no provider call from consuming go
 - Evidence backpressure and peer-bookmaker recovery were added.
 - v17 proved that real provider attempts were preserved and executed.
 - The first observed v17 acquisition returned 1 event and 65 real quote rows, but all were rejected as `unknown_market` because provider family names did not match pipeline family names.
-- PR `#602` corrected only that mapping and launched v18.
-- PR `#602` was merged into `main` as `9800f1edb260cf7cfa4f0e814745babdae089fde`; future work must re-read the current tip.
-- No PR was open when the v18 handoff branch was created.
-- Issues `#249` and `#254` still expose historical watcher bodies, not v18 production truth.
+- PR `#602` corrected the base canonical mapping and launched v18.
+- PR `#605` corrected the remaining selected-recovery path, aligned regression tests with governed markets, rotated truthful status to v8 and launched v19.
+- PR `#605` exact-head Cloudflare Preview was green: build `3412fc18-fbc1-4ad7-ac93-6761f48e1d90`.
+- Its GitHub Actions run `29970554496`, job `89091477429`, failed before starting steps with no logs and no artifacts; the documented infrastructure exception was applied after independent validation and mergeability confirmation.
+- No PR is currently open.
+- Issues `#249` and `#254` still expose historical watcher bodies, not v19 production truth.
 - Issue `#435` is not proof unless both Telegram receipts are real.
 - Issue `#492` has no verified X `postId`.
 - The production endpoints were not independently readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
 
 ## Nearest blocker
 
-`V18_CANONICAL_PREMATCH_RESULT_PENDING_VERIFICATION`
+`V19_CANONICAL_RECOVERY_RESULT_PENDING_VERIFICATION`
 
-No safe evidence currently justifies another change to Bet365, bookmaker count, freshness, probability, Value, evidence, committee, Shadow Ledger or Telegram.
+No safe evidence currently justifies another change to Bet365, bookmaker count, freshness, probability, Value, evidence, committee, Shadow Ledger or Telegram before the first v19 production result is available.
 
 ## Next verifiable step
 
 Use the first available source:
 
-1. `/api/operations/pick-status` showing the first v18 provider result, `forceScan`, `pickLanes` and receipt-presence booleans;
-2. the next private Telegram `ESTADO EXACTO DE PICKS` message after `9800f1ed`;
-3. a protected watcher/mirror artifact newer than `9800f1ed`;
+1. `/api/operations/pick-status` showing the first v19 provider result, `forceScan`, `pickLanes` v8 and receipt-presence booleans;
+2. the next private Telegram `ESTADO EXACTO DE PICKS` message after PR `#605`;
+3. a protected watcher/mirror artifact newer than the PR `#605` merge;
 4. a reconciler result proving both Telegram receipts.
 
-Then correct only the first current blocker. Do not rotate another campaign merely because the result is unreadable. If v18 produces a candidate, require Shadow Ledger and both Telegram receipts before declaring success.
+Then correct only the first current blocker. Do not rotate another campaign merely because the result is unreadable. If v19 produces a candidate, require Shadow Ledger and both Telegram receipts before declaring success.
 
 ## X policy
 
