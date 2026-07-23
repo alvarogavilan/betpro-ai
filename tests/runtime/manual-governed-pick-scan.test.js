@@ -47,6 +47,71 @@ test('forced scan retries are bounded and exhaust without enabling an infinite q
   assert.equal(final.attempts,3);
 });
 
+test('Cloudflare bounded campaign selects and verifies Unibet before provider analysis',async()=>{
+  const {ensureBoundedAccountConsensus}=await loadModule();
+  const calls=[];
+  const result=await ensureBoundedAccountConsensus(
+    {BETPRO_ODDS_API_IO_KEY:'configured'},
+    {pending:true},
+    async env=>{
+      calls.push(env);
+      return{
+        ok:true,
+        mutated:true,
+        idempotent:false,
+        target:'Unibet',
+        mode:'ACCOUNT_SELECTED_THREE_BOOKMAKER',
+        before:{bet365Selected:true,targetSelected:false,accountConsensusReady:false},
+        after:{bet365Selected:true,targetSelected:true,accountConsensusReady:true}
+      };
+    }
+  );
+  assert.equal(calls.length,1);
+  assert.equal(result.attempted,true);
+  assert.equal(result.ok,true);
+  assert.equal(result.mutated,true);
+  assert.equal(result.targetSelected,true);
+  assert.equal(result.accountConsensusReady,true);
+  assert.equal(JSON.stringify(result).includes('BETPRO_ODDS_API_IO_KEY'),false);
+});
+
+test('Cloudflare account selection is skipped outside a pending bounded campaign',async()=>{
+  const {ensureBoundedAccountConsensus}=await loadModule();
+  let calls=0;
+  const result=await ensureBoundedAccountConsensus({}, {pending:false}, async()=>{calls+=1;return{ok:true};});
+  assert.equal(calls,0);
+  assert.equal(result.attempted,false);
+  assert.equal(result.ok,true);
+  assert.equal(result.skipped,'FORCE_SCAN_NOT_PENDING');
+});
+
+test('Cloudflare account selection fails closed without leaking thrown provider details',async()=>{
+  const {ensureBoundedAccountConsensus}=await loadModule();
+  const result=await ensureBoundedAccountConsensus({}, {pending:true}, async()=>{throw new Error('secret-provider-token');});
+  assert.equal(result.attempted,true);
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'BOOKMAKER_SELECTION_RECOVERY_FAILED');
+  assert.equal(JSON.stringify(result).includes('secret-provider-token'),false);
+});
+
+test('a failed Cloudflare account preflight blocks provider analysis and records one bounded attempt',async()=>{
+  const {runBoundedGovernedFeed}=await loadModule();
+  const LIVE_KV=new MemoryKV();
+  const env={LIVE_KV,BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION:'cloudflare-select-v1',BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS:'3'};
+  let providerCalls=0;
+  const result=await runBoundedGovernedFeed({
+    env,
+    scheduledFeedOrchestrator:async()=>{providerCalls+=1;return{ok:true};},
+    ensureSelection:async()=>({ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:403,mutated:false,before:{bet365Selected:true}})
+  });
+  assert.equal(providerCalls,0);
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'BOOKMAKER_SELECTION_FAILED');
+  assert.equal(result.bookmakerSelection.httpStatus,403);
+  assert.equal(result.forceOnce.attempts,1);
+  assert.equal(result.forceOnce.pending,true);
+});
+
 test('manual governed scan forces remote acquisition and returns only receipt presence',async()=>{
   const {handleManualGovernedPickScan,MANUAL_GOVERNED_SCAN_VERSION}=await loadModule();
   const captured=[];
@@ -82,9 +147,9 @@ test('manual governed scan is authenticated and requires explicit remote confirm
   assert.equal(unconfirmed.status,409);
 });
 
-test('production config runs three bounded attempts for deterministic Unibet account consensus v22',()=>{
+test('production config runs three bounded attempts for Cloudflare-owned Unibet consensus v23',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-deterministic-unibet-account-consensus-v22"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-cloudflare-unibet-account-consensus-v23"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
