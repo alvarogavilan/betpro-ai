@@ -1,19 +1,10 @@
-name: Production Verified Live Pick Watch
-# Operational trigger: stable production runtime.
+name: Production Pick Status Watch
+# Cloudflare owns provider execution. This workflow only observes persisted, redacted status.
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/operations/live-radar-admin.js'
-      - 'src/operations/live-radar-verified-*.js'
-      - 'src/intelligence/api-football-live-radar-adapter.js'
-      - 'src/intelligence/live-radar-bet365-verifier.js'
-      - 'src/ingestion/odds-api-io-bet365-live-adapter.js'
-      - '.github/workflows/production-verified-live-pick-watch.yml'
 
 permissions:
   contents: read
@@ -24,10 +15,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  watch-live:
-    name: Find verified live candidate
+  observe-production:
+    name: Observe governed pick status
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
@@ -39,235 +30,75 @@ jobs:
         run: |
           set -euo pipefail
           [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
-      - name: Allow pushed Worker runtime to settle
-        if: github.event_name == 'push'
+      - name: Read persisted production status without triggering providers
         shell: bash
         run: |
-          set -euo pipefail
-          echo "Waiting for the Cloudflare Git deployment to publish the pushed main revision."
-          sleep 90
-      - name: Check scheduled provider cooldown
-        id: provider-cooldown
-        if: github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh issue view 254 --repo "$GITHUB_REPOSITORY" --json updatedAt,body > provider-cooldown-source.json
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const issue=JSON.parse(fs.readFileSync('provider-cooldown-source.json','utf8'));
-          const ageMs=Math.max(0,Date.now()-Date.parse(issue.updatedAt||0));
-          const body=String(issue.body||'');
-          const fixtureFeedRateLimited=body.includes('"nearestBlocker": "API_FOOTBALL_RATE_LIMITED"');
-          const targetedStatsRateLimited=body.includes('"stoppedAfterRateLimit": true')
-            || body.includes('Too many requests. You have exceeded the limit of requests per minute');
-          const confirmed=fixtureFeedRateLimited || targetedStatsRateLimited;
-          const reason=fixtureFeedRateLimited
-            ? 'RECENT_CONFIRMED_FIXTURE_RATE_LIMIT'
-            : targetedStatsRateLimited
-              ? 'RECENT_CONFIRMED_MATCHED_STATS_RATE_LIMIT'
-              : 'NONE';
-          const cooldownMs=2*60*1000;
-          const skip=confirmed && ageMs<cooldownMs;
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,`skip=${skip}\n`);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,`reason=${reason}\n`);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,`age_seconds=${Math.round(ageMs/1000)}\n`);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,`remaining_seconds=${skip?Math.ceil((cooldownMs-ageMs)/1000):0}\n`);
-          NODE
-      - name: Record active provider cooldown
-        if: steps.provider-cooldown.outputs.skip == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          cat > verified-live-radar.json <<JSON
-          {
-            "ok": true,
-            "mode": "api-football-scheduled-cooldown-v1",
-            "eventsAnalyzed": 0,
-            "actionableEvents": 0,
-            "picksReady": 0,
-            "providerErrors": [{
-              "scope": "fixtures",
-              "error": "API_FOOTBALL_COOLDOWN_ACTIVE",
-              "quota": null,
-              "cooldown": {
-                "reason": "${{ steps.provider-cooldown.outputs.reason }}",
-                "ageSeconds": ${{ steps.provider-cooldown.outputs.age_seconds }},
-                "remainingSeconds": ${{ steps.provider-cooldown.outputs.remaining_seconds }}
-              }
-            }],
-            "apiFootballRetry": {"attempted": false, "delayMs": 0, "recovered": false},
-            "safety": {"dryRun": true, "humanReviewRequired": true, "externalEffectsExecuted": false, "publish": false, "telegram": false, "x": false, "betting": false, "payments": false}
-          }
-          JSON
-          echo "200" > verified-live-http-status.txt
-      - name: Run verified live radar safely
-        if: steps.provider-cooldown.outputs.skip != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
+          set -u
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output verified-live-radar.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/live/radar/verified-scan" \
+          set +e
+          status=$(curl --silent --show-error --location --output production-pick-status.json --write-out '%{http_code}' \
+            --request GET "$base/api/operations/pick-status" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"limit":20}')
-          echo "$status" > verified-live-http-status.txt
-      - name: Decide bounded matched-fixture fast recheck
-        id: matched-fast-recheck
-        if: steps.provider-cooldown.outputs.skip != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          cp verified-live-radar.json verified-live-radar-initial.json
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const body=JSON.parse(fs.readFileSync('verified-live-radar.json','utf8'));
-          const events=Array.isArray(body.events)?body.events:[];
-          const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
-          const matches=Array.isArray(body?.bet365Verification?.automaticFeed?.diagnostics?.matches)
-            ? body.bet365Verification.automaticFeed.diagnostics.matches
-            : [];
-          const matched=matches.some(item=>item?.matched===true);
-          const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
-          const rateLimited=providerErrors.some(item=>String(item?.error||'').includes('RATE_LIMIT'))
-            || body?.matchedStatisticsRecovery?.stoppedAfterRateLimit === true
-            || JSON.stringify(body).includes('Too many requests. You have exceeded the limit of requests per minute');
-          const eligible=events.length>0 && matched && candidates.length===0 && !rateLimited;
-          fs.writeFileSync('matched-fast-recheck.json',JSON.stringify({eligible,executed:false,matched,rateLimited},null,2));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,`eligible=${eligible}\n`);
-          NODE
-      - name: Recheck matched Bet365 fixture once
-        if: steps.matched-fast-recheck.outputs.eligible == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          sleep 90
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output verified-live-radar-recheck.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/live/radar/verified-scan" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"limit":20}')
-          echo "$status" > verified-live-recheck-http-status.txt
-          if [[ "$status" == "200" ]]; then
-            cp verified-live-radar-recheck.json verified-live-radar.json
-            echo "$status" > verified-live-http-status.txt
+            --header 'accept: application/json')
+          curl_exit=$?
+          set -e
+          echo "$status" > production-pick-status-http.txt
+          echo "$curl_exit" > production-pick-status-curl-exit.txt
+          if [[ "$curl_exit" -ne 0 || ! -s production-pick-status.json ]]; then
+            printf '{}\n' > production-pick-status.json
           fi
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const current=JSON.parse(fs.readFileSync('matched-fast-recheck.json','utf8'));
-          const status=Number(fs.readFileSync('verified-live-recheck-http-status.txt','utf8').trim());
-          fs.writeFileSync('matched-fast-recheck.json',JSON.stringify({...current,executed:true,httpStatus:status},null,2));
-          NODE
-      - name: Build bounded live diagnostic
+      - name: Build redacted observer evidence
         if: always()
         shell: bash
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const read=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return {};}};
-          const body=read('verified-live-radar.json');
-          const fastRecheck=read('matched-fast-recheck.json');
-          const events=Array.isArray(body.events)?body.events:[];
-          const candidates=Array.isArray(body.verifiedCandidates)?body.verifiedCandidates:[];
-          const providerErrors=Array.isArray(body.providerErrors)?body.providerErrors:[];
-          const blockerCounts={};
-          for(const event of events){for(const blocker of event?.radar?.blockers||[]) blockerCounts[blocker]=(blockerCounts[blocker]||0)+1;}
-          const providerBlocker=providerErrors.find(item=>item?.scope==='fixtures')?.error
-            || providerErrors.find(item=>item?.error)?.error
-            || null;
-          const feedMatches=Array.isArray(body?.bet365Verification?.automaticFeed?.diagnostics?.matches)
-            ? body.bet365Verification.automaticFeed.diagnostics.matches
-            : [];
-          const matchedFixtureIds=new Set(feedMatches.filter(item=>item?.matched===true).map(item=>String(item.fixtureId)));
-          const matchedEvents=events.filter(event=>matchedFixtureIds.has(String(event?.fixtureId)));
-          const matchedBlocker=matchedEvents.flatMap(event=>event?.radar?.blockers||[])[0] || null;
-          const matchedAdvisory=matchedEvents.flatMap(event=>event?.radar?.advisories||[])[0] || null;
-          const matchedLibraryBlocker=matchedEvents.flatMap(event=>event?.libraryEvidence?.blockers||[])[0] || null;
-          const matchedMarketBlocker=matchedEvents.map(event=>event?.radar?.marketCoverage?.blocker).find(Boolean) || null;
-          const bet365MatchBlocker=events.length>0 && matchedFixtureIds.size===0 ? 'BET365_LIVE_EVENT_NOT_FOUND' : null;
-          const noLiveFixturesBlocker=events.length===0 && Number(body?.liveFixturesReceived||0)===0 && !providerBlocker
-            ? 'LIVE_FIXTURES_UNAVAILABLE'
-            : null;
-          const nearestBlocker=providerBlocker
-            || body?.bet365Verification?.automaticFeed?.error
-            || noLiveFixturesBlocker
-            || matchedBlocker
-            || matchedAdvisory
-            || matchedLibraryBlocker
-            || matchedMarketBlocker
-            || bet365MatchBlocker
-            || Object.keys(blockerCounts)[0]
-            || body?.marketCoverage?.blocker
-            || null;
+          const readJson=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};}};
+          const readText=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
+          const denied=/^(messageId|chatId|recordId|fixtureId|pickId|selection|decimalOdd|odds|candidate|candidates|homeTeam|awayTeam)$/i;
+          function redact(value){
+            if(Array.isArray(value))return value.slice(0,20).map(redact);
+            if(!value||typeof value!=='object')return value;
+            const output={};
+            for(const [key,current] of Object.entries(value)){
+              if(denied.test(key))continue;
+              output[key]=redact(current);
+            }
+            return output;
+          }
+          const body=readJson('production-pick-status.json');
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
             runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
-            watcherIntervalMinutes:15,
-            matchedFixtureFastRecheck:fastRecheck?.executed===true,
-            matchedFixtureFastRecheckEligible:fastRecheck?.eligible===true,
-            ok:body?.ok===true,
-            mode:body?.mode||null,
-            eventsAnalyzed:Number(body?.eventsAnalyzed||events.length||0),
-            actionableEvents:Number(body?.actionableEvents||0),
-            picksReady:Number(body?.picksReady||0),
-            nearestBlocker,
-            matchedFixtureIds:[...matchedFixtureIds],
-            matchedEventDiagnostics:matchedEvents.slice(0,5).map(event=>({
-              fixtureId:event?.fixtureId||null,
-              homeTeam:event?.homeTeam||null,
-              awayTeam:event?.awayTeam||null,
-              minute:event?.minute??null,
-              blockers:event?.radar?.blockers||[],
-              advisories:event?.radar?.advisories||[],
-              momentumScore:event?.radar?.momentumScore??null,
-              signalCount:event?.radar?.signalCount??0,
-              suggestedThesis:event?.radar?.suggestedThesis||null,
-              libraryBlockers:event?.libraryEvidence?.blockers||[],
-              marketBlocker:event?.radar?.marketCoverage?.blocker||null,
-              quotesReceived:Number(event?.radar?.bet365Verification?.quotesReceived||0),
-              sourceSignalsReceived:Number(event?.radar?.bet365Verification?.sourceSignalsReceived||0),
-              candidatesReceived:Number(event?.radar?.bet365Verification?.candidatesReceived||0)
-            })),
-            providerErrors:providerErrors.slice(0,10),
-            providerDiagnostics:body?.providerDiagnostics||null,
-            cache:body?.cache||null,
-            scanCache:body?.scanCache||null,
-            marketCoverage:body?.marketCoverage||null,
-            apiFootballRetry:body?.apiFootballRetry||null,
-            matchedStatisticsRecovery:body?.matchedStatisticsRecovery||null,
-            bet365Verification:body?.bet365Verification||null,
-            blockerCounts,
-            candidates:candidates.slice(0,3).map(event=>({fixtureId:event.fixtureId,homeTeam:event.homeTeam||event.fixture?.homeTeam||null,awayTeam:event.awayTeam||event.fixture?.awayTeam||null,minute:event.minute||event.radar?.minute||null,recommendedMarkets:(event.radar?.recommendedMarkets||[]).slice(0,3),bet365Verified:event.radar?.marketCoverage?.completeForPick===true})),
-            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,publish:false,telegram:false,x:false,betting:false,payments:false}
+            watcherMode:'observer_only',
+            providerRequestsExecuted:0,
+            scheduleOffsetMinutes:[7,22,37,52],
+            httpStatus:Number(readText('production-pick-status-http.txt'))||null,
+            curlExit:Number(readText('production-pick-status-curl-exit.txt'))||0,
+            observed:redact(body),
+            safety:{readOnly:true,providerCalls:false,candidateDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,humanReviewRequired:true}
           };
-          fs.writeFileSync('verified-live-summary.json',JSON.stringify(summary,null,2));
+          fs.writeFileSync('production-pick-status-summary.json',JSON.stringify(summary,null,2));
           NODE
-      - name: Update live production issue
-        if: always() && steps.provider-cooldown.outputs.skip != 'true'
+      - name: Update live production issue with observer evidence
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by the verified live watcher.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat verified-live-summary.json)")
+          body=$(printf 'Updated automatically by the observer-only production watcher. No provider scan was triggered.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat production-pick-status-summary.json)")
           gh issue edit 254 --repo "$GITHUB_REPOSITORY" --body "$body"
-      - name: Upload live evidence
+      - name: Upload observer evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verified-live-pick-watch-${{ github.run_id }}
+          name: production-pick-status-watch-${{ github.run_id }}
           retention-days: 7
-          if-no-files-found: ignore
+          if-no-files-found: error
           path: |
-            verified-live-radar.json
-            verified-live-radar-initial.json
-            verified-live-radar-recheck.json
-            verified-live-http-status.txt
-            verified-live-recheck-http-status.txt
-            matched-fast-recheck.json
-            verified-live-summary.json
+            production-pick-status.json
+            production-pick-status-http.txt
+            production-pick-status-curl-exit.txt
+            production-pick-status-summary.json
