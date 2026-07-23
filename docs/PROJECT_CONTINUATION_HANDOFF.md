@@ -53,13 +53,16 @@ No automatic approval, public pick publication, betting or payment execution is 
 - API-Football is reserved for LIVE, statistics and directed historical/sporting evidence.
 - Quote freshness is 900 seconds.
 - API-Football evidence calls use shared backpressure and bounded retries.
-- The Odds API can perform one bounded selected-bookmaker recovery when the first payload lacks Bet365 plus two complete peers.
 - Governed canonical market families are only `match_winner`, `both_teams_to_score` and `total_goals_over_2_5`.
-- Provider aliases such as `btts` and `total_goals` are converted to those canonical names for every bookmaker.
-- Totals other than 2.5 and non-governed markets are discarded before the consensus validator.
-- Selected-bookmaker recovery reuses the same canonical multi-market normalizer and can recover complete 1X2, BTTS or total 2.5 consensus.
-- API-Football third-bookmaker completion remains restricted to incomplete 1X2 recovery; a complete BTTS or total 2.5 consensus does not consume that quota.
-- Consensus still requires Bet365 plus two complete bookmakers within the same canonical market and selection set.
+- Provider aliases are converted to those canonical names for every bookmaker.
+- Totals other than 2.5 and non-governed markets are discarded before consensus validation.
+- Consensus requires Bet365 plus at least two complete fresh peers in the same canonical market.
+- The selected-bookmaker recovery allowlist includes Winamax FR and Unibet, with Unibet as the only permitted account mutation target.
+- The Cloudflare bounded cycle now performs the account-consensus preflight itself while the force campaign is pending.
+- Before provider analysis it reads the selected bookmaker set, requires Bet365, selects exactly Unibet only when needed, rereads the provider account and proceeds only if Bet365 plus two peers are ready.
+- A failed selection or reread fails closed, records one bounded attempt and prevents unnecessary provider analysis.
+- Outside a pending bounded campaign no account mutation is attempted.
+- API-Football third-bookmaker completion remains restricted to incomplete 1X2 recovery and is not a substitute for failed account selection.
 
 ### LIVE
 
@@ -90,53 +93,50 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - LIVE scan limit 20.
 - Bet365 LIVE query limit 8.
 - Cloudflare `*/15` is the sole scheduled provider executor.
-- GitHub observes persisted redacted status at minutes 7/22/37/52 through `GET /api/operations/pick-status`.
-- The GitHub observer has no `push` trigger and executes zero provider requests.
+- GitHub observes persisted redacted status at minutes 7/22/37/52 and executes zero provider requests.
 - Automatic betting and payments disabled.
-- Governed force campaign `2026-07-23-live-odds-documented-shapes-v20`.
+- Governed force campaign `2026-07-23-cloudflare-unibet-account-consensus-v23`.
 - Maximum three real provider attempts.
-- Pick-lane diagnostic contract `betpro-pick-lanes-status-v9`.
+- Consensus bookmaker configuration includes `Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway` for prematch and LIVE.
+- Pick-lane diagnostic contract `betpro-pick-lanes-status-v10` from PR #613 remains the latest private operational format until a later runtime explicitly replaces it.
 
-PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` canonicalizes the three governed prematch families across Bet365 and peer bookmakers. PR `#605` applies the same canonical multi-market logic to selected-bookmaker recovery, preserves Bet365 plus two complete peers, and ensures unsupported-market noise cannot hide a real governed blocker. PR `#607` removes the duplicate GitHub provider consumer. PRs `#609`–`#611` normalize documented LIVE quote shapes, recover only unique conservative Bet365 LIVE aliases and expose the exact LIVE verification blocker. None of these changes relaxes a pick gate.
+PR `#601` prevents quota/cooldown cycles with no provider call from consuming governed attempts. PR `#602` canonicalizes the governed prematch families. PR `#605` applies the same logic to selected-bookmaker recovery. PR `#607` removes the duplicate GitHub provider consumer. PRs `#609`–`#611` normalize LIVE quote shapes, recover only unique conservative Bet365 LIVE aliases and expose exact LIVE blockers. PR `#613` restores Unibet in governed selected-account consensus and sends the exact LIVE diagnostic through Telegram. PR `#614` makes Unibet the single allowlisted account mutation and removes API-Football as a disguised account-selection fallback. PR `#615` moves that selection and verification into the Cloudflare bounded cycle itself. None of these changes relaxes a pick gate.
 
 ## Verified progression
 
 - The scheduler `lock_active` defect was fixed.
-- A real The Odds API cycle later returned one event and three opportunities.
-- Evidence backpressure and peer-bookmaker recovery were added.
-- v17 proved that real provider attempts were preserved and executed.
-- The first observed v17 acquisition returned 1 event and 65 real quote rows, but all were rejected as `unknown_market` because provider family names did not match pipeline family names.
-- PR `#602` corrected the base canonical mapping and launched v18.
-- PR `#605` corrected the remaining selected-recovery path, aligned regression tests with governed markets, rotated truthful status to v8 and launched v19.
-- The first verified v19 Telegram status reported prematch skipped by `adaptive_cadence`, LIVE attempted with zero fixtures and blocker `API_FOOTBALL_RATE_LIMITED`, and combination blocked by `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
-- PR `#607` removed duplicate provider work from GitHub and left Cloudflare as the sole executor.
-- The first Cloudflare-only LIVE result acquired and analyzed 3 real fixtures without `API_FOOTBALL_RATE_LIMITED`, but verified 0 and collapsed the cause into `NO_VERIFIED_LIVE_CANDIDATES`.
-- PR `#609` normalized documented LIVE Totals and Spread quote response shapes.
-- PR `#610` added aggregate exact LIVE verification telemetry without exposing fixture identities.
-- PR `#611` preserved exact matching first, added only a unique high-confidence alias fallback, elevated diagnostics to `betpro-pick-lanes-status-v9`, and launched campaign v20.
-- PR `#611` exact-head Cloudflare Preview was green: build `4d7aa5c8-9068-4ede-8de5-86673b741572`.
-- Its GitHub Actions run `29998644837` and rerun job `89178884807` failed before starting steps with no logs or artifacts; the documented infrastructure exception was applied after Node syntax, 7/7 LIVE join scenarios, 3/3 telemetry scenarios, successful Preview and mergeability confirmation.
-- Issues `#249` and `#254` still contain historical bodies and cannot by themselves prove the v20 result.
+- Real The Odds API cycles reached events and opportunities.
+- Evidence backpressure, canonical market normalization and peer-bookmaker recovery were added.
+- The duplicate GitHub provider consumer was removed, leaving Cloudflare as the only scheduled executor.
+- A Cloudflare-only LIVE cycle acquired and analyzed real fixtures without the prior API-Football rate limit.
+- LIVE quote-shape normalization and exact aggregate blocker telemetry are active.
+- Production then proved a prematch event could still stop at `insufficient_bookmakers` because the provider account did not deterministically expose the required third selected peer.
+- PR #613 restored Unibet in the governed recovery path and elevated the Telegram status to v10.
+- PR #614 changed the protected account recovery to select exactly Unibet, reread the account and require Bet365 plus two peers before success.
+- PR #615 removed the final dependency on GitHub Actions: Cloudflare now owns the Unibet preflight inside campaign v23 and blocks provider analysis if account consensus is not ready.
+- PR #615 exact-head Cloudflare Preview was green: build `28b9b756-52b1-4a20-9514-f470c9af75fe`.
+- Its GitHub Actions run `30002599342`, job `89191055187`, failed before starting any steps with `steps=null`, no logs and no artifacts.
+- Issues `#249` and `#254` still contain historical bodies and cannot by themselves prove the v23 result.
 - Issue `#435` is not proof unless both Telegram receipts are real.
 - Issue `#492` has no verified X `postId`.
-- The production endpoints were not independently readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
+- The public production endpoints were not independently readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
 
 ## Nearest blocker
 
-`POST_611_V20_LIVE_VERIFICATION_RESULT_PENDING`
+`POST_615_V23_CLOUDFLARE_ACCOUNT_CONSENSUS_RESULT_PENDING`
 
-LIVE now reaches real fixtures without the prior rate limit, but no post-#611 production result yet proves whether the nearest remaining gate is catalog availability, unique event matching, Bet365 payload shape, current statistics, exact quote/line/period, Value, evidence or committee approval. No safe evidence justifies weakening any gate or rotating another campaign before that result.
+Cloudflare now owns the only allowlisted account-consensus mutation and verification before provider analysis. No current evidence yet proves whether Unibet was selected successfully, whether the account reached Bet365 plus two peers, or what the next prematch/LIVE blocker is. No safe evidence justifies weakening any pick gate or rotating another campaign before that result.
 
 ## Next verifiable step
 
-Use the first available source after PR `#611`:
+Use the first available source after PR `#615`:
 
-1. the next private Telegram `ESTADO EXACTO DE PICKS` message using `betpro-pick-lanes-status-v9`;
-2. `/api/operations/pick-status` showing v20 aggregate LIVE catalog, matched, payload and statistics counts plus the exact `nearestBlocker`;
-3. an observer-only issue/artifact produced after `ca3e6c67c3531320e1731b88db8f81909735871a`;
+1. the next private Telegram `ESTADO EXACTO DE PICKS` message using the current diagnostic contract;
+2. `/api/operations/pick-status` showing the v23 force state and redacted bookmaker-selection receipt;
+3. an observer-only issue or artifact produced after `c54605b0eb2efbf0358e6681f9035c7938a56e2b`;
 4. a reconciler result proving both Telegram receipts.
 
-Correct only the first specific blocker reported by v9. If a LIVE or prematch candidate passes, require Shadow Ledger and both Telegram receipts before declaring success. Do not rotate providers, lower bookmaker count, weaken Value/evidence/committee rules or enable automatic betting/payments without new production evidence.
+If account selection failed, correct only the exact redacted error or HTTP class. If account consensus is ready, correct only the first specific prematch or LIVE blocker reported afterward. If a candidate passes, require Shadow Ledger and both Telegram receipts before declaring success. Do not lower bookmaker count, weaken Value/evidence/committee rules or enable automatic betting/payments.
 
 ## X policy
 
