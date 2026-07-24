@@ -1,7 +1,7 @@
 const PERIOD_ALIASES = Object.freeze({
-  '1H':'first_half', '1ST HALF':'first_half', 'FIRST HALF':'first_half', 'HALF TIME':'first_half',
+  '1H':'first_half', '1ST HALF':'first_half', 'FIRST HALF':'first_half', 'HALF TIME':'first_half', 'HT':'first_half',
   '2H':'second_half', '2ND HALF':'second_half', 'SECOND HALF':'second_half',
-  'FULL TIME':'full_match', 'MATCH':'full_match', '90 MINUTES':'full_match',
+  'FULL TIME':'full_match', 'MATCH':'full_match', '90 MINUTES':'full_match', 'FT':'full_match',
   'LIVE':'live'
 });
 
@@ -44,122 +44,87 @@ const FAMILY_RULES = Object.freeze([
   ['race_to_goals', /RACE TO .*GOALS/]
 ]);
 
-function clean(value) {
-  return String(value ?? '').trim();
-}
-
-function normalizedLabel(value) {
-  return clean(value).toUpperCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
+function clean(value) { return String(value ?? '').trim(); }
+function normalizedLabel(value) { return clean(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim(); }
 function canonicalPeriod(...values) {
-  const label = normalizedLabel(values.filter(Boolean).join(' '));
-  for (const [alias, period] of Object.entries(PERIOD_ALIASES)) if (label.includes(alias)) return period;
-  if (/FIRST\s*45|MINUTES?\s*1\s*[-–]\s*45/.test(label)) return 'first_half';
-  if (/SECOND\s*45|MINUTES?\s*46\s*[-–]\s*90/.test(label)) return 'second_half';
-  return 'full_match';
+  const label=normalizedLabel(values.filter(Boolean).join(' '));
+  for(const [alias,period] of Object.entries(PERIOD_ALIASES))if(label.includes(alias))return period;
+  if(/FIRST\s*45|MINUTES?\s*1\s*[-–]\s*45/.test(label))return'first_half';
+  if(/SECOND\s*45|MINUTES?\s*46\s*[-–]\s*90/.test(label))return'second_half';
+  return'full_match';
 }
-
 function canonicalFamily(...values) {
-  const label = normalizedLabel(values.filter(Boolean).join(' '));
-  for (const [family, pattern] of FAMILY_RULES) if (pattern.test(label)) return family;
+  const label=normalizedLabel(values.filter(Boolean).join(' '));
+  for(const [family,pattern] of FAMILY_RULES)if(pattern.test(label))return family;
   return null;
 }
-
 function canonicalSelection(value) {
-  const label = normalizedLabel(value);
-  const aliases = {
-    '1':'home', X:'draw', '2':'away', HOME:'home', DRAW:'draw', AWAY:'away',
-    YES:'yes', NO:'no', OVER:'over', UNDER:'under', ODD:'odd', EVEN:'even',
-    NONE:'none', TIE:'draw'
-  };
-  if (aliases[label]) return aliases[label];
-  if (/^HOME\s*OR\s*DRAW$|^1X$/.test(label)) return 'home_or_draw';
-  if (/^AWAY\s*OR\s*DRAW$|^X2$/.test(label)) return 'away_or_draw';
-  if (/^HOME\s*OR\s*AWAY$|^12$/.test(label)) return 'home_or_away';
-  return clean(value).toLowerCase().replace(/\s+/g, '_') || null;
+  const label=normalizedLabel(value);
+  const aliases={'1':'home',X:'draw','2':'away',HOME:'home',DRAW:'draw',AWAY:'away',YES:'yes',NO:'no',OVER:'over',UNDER:'under',ODD:'odd',EVEN:'even',NONE:'none',TIE:'draw'};
+  if(aliases[label])return aliases[label];
+  if(/^HOME\s*OR\s*DRAW$|^1X$/.test(label))return'home_or_draw';
+  if(/^AWAY\s*OR\s*DRAW$|^X2$/.test(label))return'away_or_draw';
+  if(/^HOME\s*OR\s*AWAY$|^12$/.test(label))return'home_or_away';
+  if(/^OVER\b/.test(label))return'over';
+  if(/^UNDER\b/.test(label))return'under';
+  return clean(value).toLowerCase().replace(/\s+/g,'_')||null;
 }
-
-function rowsForMarket(market = {}) {
-  if (Array.isArray(market.odds)) return market.odds;
-  if (Array.isArray(market.selections)) return market.selections;
-  if (Array.isArray(market.outcomes)) return market.outcomes;
-  if (market.odds && typeof market.odds === 'object') return [market.odds];
-  return [];
+function rowsForMarket(market={}) {
+  if(Array.isArray(market.odds))return market.odds;
+  if(Array.isArray(market.selections))return market.selections;
+  if(Array.isArray(market.outcomes))return market.outcomes;
+  if(market.odds&&typeof market.odds==='object')return[market.odds];
+  return[];
 }
-
-function expandRow(row = {}) {
-  const explicit = row.selection ?? row.name ?? row.outcome ?? row.side ?? row.label;
-  if (explicit !== undefined && explicit !== null) return [row];
-  const expanded = [];
-  for (const key of ['home','draw','away','yes','no','over','under','odd','even']) {
-    const odd = Number(row[key]);
-    if (Number.isFinite(odd) && odd > 1) expanded.push({ ...row, selection:key, decimalOdd:odd });
+function expandRow(row={}) {
+  const explicit=row.selection??row.name??row.outcome??row.side??row.label??row.value;
+  if(explicit!==undefined&&explicit!==null)return[row];
+  const expanded=[];
+  for(const key of ['home','draw','away','yes','no','over','under','odd','even']){
+    const odd=Number(row[key]);
+    if(Number.isFinite(odd)&&odd>1)expanded.push({...row,selection:key,decimalOdd:odd});
   }
   return expanded;
 }
-
-function decimalOddFrom(row = {}) {
-  return Number(row.decimalOdd ?? row.odds ?? row.price ?? row.odd ?? row.value);
+function decimalOddFrom(row={}) { return Number(row.decimalOdd??row.odds??row.price??row.odd); }
+function embeddedLine(...values) {
+  const label=values.map(clean).filter(Boolean).join(' ');
+  const signed=label.match(/(?:^|\s)([+-]?\d+(?:\.\d+)?)(?:\s|$)/);
+  return signed?Number(signed[1]):null;
 }
-
-function lineFrom(row = {}, market = {}) {
-  const raw = row.line ?? row.handicap ?? row.total ?? row.hdp ?? row.points ?? market.line ?? market.handicap ?? market.total;
-  if (raw === undefined || raw === null || raw === '') return null;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : null;
+function lineFrom(row={},market={}) {
+  const raw=row.line??row.handicap??row.total??row.hdp??row.points??market.line??market.handicap??market.total;
+  if(raw!==undefined&&raw!==null&&raw!==''){const parsed=Number(raw);if(Number.isFinite(parsed))return parsed;}
+  const parsed=embeddedLine(row.selection,row.name,row.outcome,row.side,row.label,row.value,market.name,market.market,market.label);
+  return Number.isFinite(parsed)?parsed:null;
 }
-
-function teamFrom(row = {}, market = {}) {
-  const label = normalizedLabel(row.team ?? row.participant ?? row.side ?? market.team ?? market.participant);
-  if (/HOME|HOST|LOCAL/.test(label)) return 'home';
-  if (/AWAY|VISITOR/.test(label)) return 'away';
+function teamFrom(row={},market={}) {
+  const label=normalizedLabel([row.team,row.participant,row.side,row.selection,row.name,market.team,market.participant,market.name].filter(Boolean).join(' '));
+  if(/\bHOME\b|\bHOST\b|\bLOCAL\b/.test(label))return'home';
+  if(/\bAWAY\b|\bVISITOR\b/.test(label))return'away';
   return null;
 }
-
-function playerFrom(row = {}, market = {}) {
-  return clean(row.player ?? row.playerName ?? row.participant ?? market.player ?? market.playerName) || null;
-}
-
-function normalizeBet365MarketRows(markets = [], options = {}) {
-  const bookmaker = clean(options.bookmaker || 'Bet365');
-  const fallbackTimestamp = options.timestamp || null;
-  const quotes = [];
-  for (const market of Array.isArray(markets) ? markets : []) {
-    const marketLabel = market?.name ?? market?.market ?? market?.label;
-    const family = canonicalFamily(marketLabel, market?.group, market?.category);
-    if (!family) continue;
-    const period = canonicalPeriod(marketLabel, market?.period, market?.segment, market?.timeframe);
-    const timestamp = market?.updatedAt ?? market?.timestamp ?? fallbackTimestamp;
-    for (const row of rowsForMarket(market)) {
-      for (const expanded of expandRow(row)) {
-        const decimalOdd = decimalOddFrom(expanded);
-        const selection = canonicalSelection(expanded.selection ?? expanded.name ?? expanded.outcome ?? expanded.side ?? expanded.label);
-        if (!selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
-        const quote = { family, market:family, period, selection, decimalOdd, bookmaker, timestamp };
-        const line = lineFrom(expanded, market);
-        const team = teamFrom(expanded, market);
-        const player = playerFrom(expanded, market);
-        if (line !== null) quote.line = line;
-        if (team) quote.team = team;
-        if (player) quote.player = player;
-        quotes.push(quote);
-      }
+function playerFrom(row={},market={}) { return clean(row.player??row.playerName??row.participant??market.player??market.playerName)||null; }
+function normalizeBet365MarketRows(markets=[],options={}) {
+  const bookmaker=clean(options.bookmaker||'Bet365'),fallbackTimestamp=options.timestamp||null,quotes=[];
+  for(const market of Array.isArray(markets)?markets:[]){
+    const marketLabel=market?.name??market?.market??market?.label;
+    const family=canonicalFamily(marketLabel,market?.group,market?.category);
+    if(!family)continue;
+    const period=canonicalPeriod(marketLabel,market?.period,market?.segment,market?.timeframe);
+    const timestamp=market?.updatedAt??market?.timestamp??fallbackTimestamp;
+    for(const row of rowsForMarket(market))for(const expanded of expandRow(row)){
+      const decimalOdd=decimalOddFrom(expanded),selection=canonicalSelection(expanded.selection??expanded.name??expanded.outcome??expanded.side??expanded.label??expanded.value);
+      if(!selection||!Number.isFinite(decimalOdd)||decimalOdd<=1)continue;
+      const quote={family,market:family,period,selection,decimalOdd,bookmaker,timestamp};
+      const line=lineFrom(expanded,market),team=teamFrom(expanded,market),player=playerFrom(expanded,market);
+      if(line!==null)quote.line=line;
+      if(team)quote.team=team;
+      if(player)quote.player=player;
+      quotes.push(quote);
     }
   }
   return quotes;
 }
 
-module.exports = {
-  PERIOD_ALIASES,
-  FAMILY_RULES,
-  canonicalPeriod,
-  canonicalFamily,
-  canonicalSelection,
-  normalizeBet365MarketRows,
-  rowsForMarket,
-  expandRow,
-  lineFrom,
-  teamFrom,
-  playerFrom
-};
+module.exports={PERIOD_ALIASES,FAMILY_RULES,canonicalPeriod,canonicalFamily,canonicalSelection,normalizeBet365MarketRows,rowsForMarket,expandRow,lineFrom,embeddedLine,teamFrom,playerFrom};
