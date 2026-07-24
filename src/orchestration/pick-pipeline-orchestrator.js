@@ -4,224 +4,59 @@ const { calculateClv, calculateKelly, DEFAULT_SAFETY } = require('../opportuniti
 const { buildMatchDossier } = require('../intelligence/match-dossier');
 const { buildPickExplanation } = require('../intelligence/pick-explanation-builder');
 
-const MODE = 'event-to-publishable-pick-orchestrator-v1';
-const X_MAX_CHARS = 280;
-const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
-const MAX_REFERENCE_QUOTE_AGE_MS = 15 * 60 * 1000;
-const REFERENCE_BOOKMAKER = 'Bet365';
+const MODE='event-to-publishable-pick-orchestrator-v1';
+const X_MAX_CHARS=280;
+const MAX_PREMATCH_HORIZON_MS=24*60*60*1000;
+const MAX_REFERENCE_QUOTE_AGE_MS=15*60*1000;
+const REFERENCE_BOOKMAKER='Bet365';
 
-function asEvents(input) {
-  if (Array.isArray(input)) return input;
-  if (Array.isArray(input?.events)) return input.events;
-  if (Array.isArray(input?.opportunities)) return input.opportunities;
-  if (input && typeof input === 'object') return [input];
-  return [];
-}
-
-function round2(value) { return Math.round(Number(value || 0) * 100) / 100; }
-
-function trimText(text, max = X_MAX_CHARS) {
-  const chars = Array.from(String(text || '').normalize('NFC'));
-  if (chars.length <= max) return chars.join('');
-  return `${chars.slice(0, Math.max(0, max - 1)).join('').trimEnd()}…`;
-}
-
-function fixtureFrom(event) {
-  const home = event.home || event.homeTeam || event.fixture?.home || event.match?.home || event.teams?.home || 'Equipo local';
-  const away = event.away || event.awayTeam || event.fixture?.away || event.match?.away || event.teams?.away || 'Equipo visitante';
-  return {
-    home: String(home), away: String(away), label: event.match || event.fixture?.label || `${home} vs ${away}`,
-    kickoff: event.kickoff || event.startTime || event.fixture?.kickoff || null,
-    status: event.type || event.status || event.fixture?.status || 'PRE_MATCH',
-    minute: event.minute || event.fixture?.minute || null,
-    scoreline: event.scoreline || event.fixture?.scoreline || null
-  };
-}
-
-function normalizedBookmaker(value) { return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function isBet365(value) { return normalizedBookmaker(value) === 'bet365'; }
-
-function selectionLabel(event, selection) {
-  if (selection === 'home') return event.homeTeam || event.home || event.fixture?.home || 'Equipo local';
-  if (selection === 'away') return event.awayTeam || event.away || event.fixture?.away || 'Equipo visitante';
-  if (selection === 'draw') return 'Empate';
-  if (selection === 'over') return 'Más de 2.5 goles';
-  if (selection === 'under') return 'Menos de 2.5 goles';
-  if (selection === 'yes') return 'Ambos equipos marcan: Sí';
-  if (selection === 'no') return 'Ambos equipos marcan: No';
+function asEvents(input){if(Array.isArray(input))return input;if(Array.isArray(input?.events))return input.events;if(Array.isArray(input?.opportunities))return input.opportunities;if(input&&typeof input==='object')return[input];return[];}
+function round2(value){return Math.round(Number(value||0)*100)/100;}
+function trimText(text,max=X_MAX_CHARS){const chars=Array.from(String(text||'').normalize('NFC'));return chars.length<=max?chars.join(''):`${chars.slice(0,Math.max(0,max-1)).join('').trimEnd()}…`;}
+function fixtureFrom(event){const home=event.home||event.homeTeam||event.fixture?.home||event.match?.home||event.teams?.home||'Equipo local',away=event.away||event.awayTeam||event.fixture?.away||event.match?.away||event.teams?.away||'Equipo visitante';return{home:String(home),away:String(away),label:event.match||event.fixture?.label||`${home} vs ${away}`,kickoff:event.kickoff||event.startTime||event.fixture?.kickoff||null,status:event.type||event.status||event.fixture?.status||'PRE_MATCH',minute:event.minute||event.fixture?.minute||null,scoreline:event.scoreline||event.fixture?.scoreline||null};}
+function normalizedBookmaker(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function isBet365(value){return normalizedBookmaker(value)==='bet365';}
+function periodLabel(value){const period=String(value||'full_match');if(period==='first_half')return'1.ª parte';if(period==='second_half')return'2.ª parte';return'partido completo';}
+function dynamicLine(event={}){const parsed=Number(event.line??event.market?.line);return Number.isFinite(parsed)?parsed:null;}
+function selectionLabel(event,selection){
+  const line=dynamicLine(event),period=periodLabel(event.period||event.market?.period),market=String(event.family||event.market||'');
+  if(selection==='home')return event.homeTeam||event.home||event.fixture?.home||'Equipo local';
+  if(selection==='away')return event.awayTeam||event.away||event.fixture?.away||'Equipo visitante';
+  if(selection==='draw')return'Empate';
+  if(selection==='home_or_draw')return'Local o empate';
+  if(selection==='away_or_draw')return'Visitante o empate';
+  if(selection==='home_or_away')return'Local o visitante';
+  if(selection==='over')return`Más de ${line===null?'la línea':line}${market.includes('corners')?' córners':market.includes('cards')?' tarjetas':market.includes('goals')?' goles':''} · ${period}`;
+  if(selection==='under')return`Menos de ${line===null?'la línea':line}${market.includes('corners')?' córners':market.includes('cards')?' tarjetas':market.includes('goals')?' goles':''} · ${period}`;
+  if(selection==='yes')return`Sí · ${period}`;
+  if(selection==='no')return`No · ${period}`;
+  if(selection==='odd')return`Total impar · ${period}`;
+  if(selection==='even')return`Total par · ${period}`;
+  if(selection==='none')return'Ningún equipo';
   return selection;
 }
-
-function realMetrics(event = {}) { return event.metricsSource?.mode === 'market_consensus_v1'; }
-
-function referenceQuote(event = {}) {
-  const quotes = Array.isArray(event.availableOdds) ? event.availableOdds : [];
-  return quotes.find(quote => isBet365(quote.bookmaker)) || null;
+function realMetrics(event={}){return event.metricsSource?.mode==='market_consensus_v1';}
+function referenceQuote(event={}){const quotes=Array.isArray(event.availableOdds)?event.availableOdds:[];return quotes.find(quote=>isBet365(quote.bookmaker))||null;}
+function hasCommitteeEvidence(event={}){return!!(event.historicalContext||event.history||event.libraryContext||event.sportingAnalysis||event.sportingContext||event.analysis||event.marketAnalysis||event.marketContext||event.liveStats||event.statistics||event.fixture?.statistics||event.newsIntelligence||event.newsContext||event.sportingThesis||event.thesis||(Array.isArray(event.risks)&&event.risks.length)||(Array.isArray(event.analysisRisks)&&event.analysisRisks.length));}
+function publishabilityGate(event={},nowMs=Date.now(),options={}){
+  if(!realMetrics(event))return{allowed:true,blockers:[],referenceQuote:null,dossier:null};
+  const blockers=[],kickoff=Date.parse(event.kickoff||event.startTime||event.fixture?.kickoff||''),status=String(event.status||event.type||event.fixture?.status||'').toUpperCase(),live=['LIVE','IN_PROGRESS','IN-PLAY'].includes(status);
+  if(!live){const untilKickoff=kickoff-nowMs;if(!Number.isFinite(kickoff)||untilKickoff<0||untilKickoff>MAX_PREMATCH_HORIZON_MS)blockers.push('OUTSIDE_SAME_DAY_WINDOW');}
+  const ref=referenceQuote(event);
+  if(!ref)blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');else{const ageMs=nowMs-Date.parse(ref.quoteTimestamp||'');if(!Number.isFinite(ageMs)||ageMs<0||ageMs>MAX_REFERENCE_QUOTE_AGE_MS)blockers.push('REFERENCE_BOOKMAKER_ODD_STALE');if(!Number.isFinite(Number(ref.decimalOdd))||Number(ref.decimalOdd)<=1)blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');}
+  if(live){const stats=event.liveStats||event.statistics||event.fixture?.statistics,hasStats=stats&&typeof stats==='object'&&Object.keys(stats).length>0,thesis=String(event.sportingThesis||event.thesis||event.explanation?.summary||'').trim();if(!hasStats)blockers.push('LIVE_STATS_MISSING');if(!thesis||thesis==='RANKED_REVIEW_REQUIRED')blockers.push('SPORTING_THESIS_MISSING');}
+  const enforceCommittee=options.enforceCommittee===true||hasCommitteeEvidence(event),dossier=enforceCommittee?buildMatchDossier(event):null;
+  if(dossier&&!dossier.committee.approved){blockers.push('COMMITTEE_REJECTED');for(const veto of dossier.committee.vetoes)blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);for(const missing of dossier.committee.missingEvidence)blockers.push(`MISSING_${String(missing).toUpperCase()}_EVIDENCE`);}
+  return{allowed:blockers.length===0,blockers:[...new Set(blockers)],referenceQuote:ref,dossier};
 }
-
-function hasCommitteeEvidence(event = {}) {
-  return !!(
-    event.historicalContext || event.history || event.libraryContext ||
-    event.sportingAnalysis || event.sportingContext || event.analysis ||
-    event.marketAnalysis || event.marketContext ||
-    event.liveStats || event.statistics || event.fixture?.statistics ||
-    event.newsIntelligence || event.newsContext ||
-    event.sportingThesis || event.thesis ||
-    (Array.isArray(event.risks) && event.risks.length) ||
-    (Array.isArray(event.analysisRisks) && event.analysisRisks.length)
-  );
+function applyGate(opportunity,gate){if(gate.allowed)return opportunity;const blockers=[...new Set([...(opportunity.reasonCodes||[]),...(opportunity.blockedReasons||[]),...gate.blockers])];return{...opportunity,blocked:true,radarState:'BLOCKED',ruleStatus:'BLOCKED',reasonCodes:blockers,blockedReasons:blockers};}
+function buildCanonicalPick(event,opportunity,clv,kelly,gate=publishabilityGate(event)){
+  const fixture=fixtureFrom(event),remoteReal=realMetrics(event),ref=gate.referenceQuote,referenceOdd=Number(ref?.decimalOdd),bestAvailable=Array.isArray(event.availableOdds)?event.availableOdds.reduce((best,quote)=>!best||Number(quote.decimalOdd)>Number(best.decimalOdd)?quote:best,null):null,groundedExplanation=buildPickExplanation({event,opportunity,dossier:gate.dossier,referenceQuote:ref}),line=dynamicLine(event),period=event.period||'full_match',family=event.family||event.market;
+  return{id:opportunity.opportunityId,mode:'canonical-pick-v1',sport:event.sport||'football',competition:event.competition||event.league||null,eventId:opportunity.eventId,fixture,market:{name:opportunity.market,family,period,line,team:event.team||null,player:event.player||null,selection:selectionLabel(event,opportunity.selection),canonicalSelection:opportunity.selection},odds:{price:remoteReal?referenceOdd:clv?.entryOdd,referenceBookmaker:REFERENCE_BOOKMAKER,referenceBookmakerOdd:remoteReal?referenceOdd:clv?.entryOdd,referenceBookmakerOddTimestamp:ref?.quoteTimestamp||null,referenceBookmakerVerified:remoteReal?!!ref&&gate.allowed:(event.quoteStatus==='VERIFICADA'||event.odds?.verified===true),bestAvailableOdd:Number(bestAvailable?.decimalOdd)||null,bestAvailableBookmaker:bestAvailable?.bookmaker||null,availableOdds:Array.isArray(event.availableOdds)?event.availableOdds:[],currentMarketOdd:remoteReal?referenceOdd:clv?.currentMarketOdd,projectedClosingOdd:remoteReal?null:clv?.projectedClosingOdd,fair:event.fairOdd??clv?.fairOdd,verified:remoteReal?!!ref&&gate.allowed:(event.quoteStatus==='VERIFICADA'||event.odds?.verified===true)},intelligence:{betProScore:opportunity.overallScore,priority:opportunity.priority,confidencePct:opportunity.confidence,riskPct:opportunity.risk,expectedValuePct:opportunity.expectedValue,expectedEdgePct:opportunity.expectedEdge,clvPct:remoteReal?null:clv?.clvPct,clvGrade:remoteReal?null:clv?.grade,kellyRecommendedPct:remoteReal?null:kelly?.recommendedPct,kellyRecommendedStake:remoteReal?null:kelly?.recommendedStake},explanation:{...(opportunity.explanation||{}),grounded:groundedExplanation},committee:gate.dossier?.committee||null,dossier:gate.dossier||null,editorial:{publishable:false,state:'DRAFT_REVIEW',blocker:'human_review_required',humanApprovalRequired:true,realBettingDisabled:true,autoPublishEnabled:false,telegramAutoSend:false},source:remoteReal?{opportunity,marketConsensus:event.consensusTrace,matchDossier:gate.dossier}:{opportunity,clv,kelly},generatedAt:new Date().toISOString()};
 }
+function composeTweetPreview(pick){if(!pick)return'';const odds=pick.odds.referenceBookmakerVerified?` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}`:'',rationale=pick.explanation?.grounded?.marketFactors?.[0]||pick.explanation?.grounded?.summary||'';return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct>=0?'+':''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);}
+function composeTelegramPreview(pick){if(!pick)return'';const odds=pick.odds.referenceBookmakerVerified?`\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}`:'',grounded=pick.explanation?.grounded,factors=[...(grounded?.sportingFactors||[]),...(grounded?.marketFactors||[])].slice(0,4).map(item=>`• ${item}`).join('\n'),risks=(grounded?.risks||[]).slice(0,3).map(item=>`• ${item}`).join('\n');return`💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nFundamentos:\n${factors||'• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks||'• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct>=0?'+':''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;}
+function metricsFrom(processed,picks){const blocked=processed.filter(item=>item.opportunity.blocked);return{receivedEvents:processed.length,normalizedEvents:processed.length,blockedOpportunities:blocked.length,discardedOpportunities:blocked.length,picksReadyForReview:picks.length,committeeApproved:processed.filter(item=>item.gate.dossier?.committee?.approved).length,committeeRejected:processed.filter(item=>item.gate.dossier&&!item.gate.dossier.committee.approved).length,averageScore:round2(picks.reduce((sum,pick)=>sum+pick.intelligence.betProScore,0)/(picks.length||1)),averageExpectedValuePct:round2(picks.reduce((sum,pick)=>sum+pick.intelligence.expectedValuePct,0)/(picks.length||1)),bestPickId:picks[0]?.id||null};}
+async function orchestratePickPipeline(input={}){const events=asEvents(input),processed=events.map((event,index)=>{const gate=publishabilityGate(event,Date.now(),{enforceCommittee:realMetrics(event)}),normalized=normalizeOpportunity(event,index),opportunity=applyGate(normalized,gate),remoteReal=realMetrics(event),clv=remoteReal?null:calculateClv(event),kelly=remoteReal?null:calculateKelly(event);return{event,opportunity,clv,kelly,gate};}),ranked=rankOpportunities(processed.map(item=>item.opportunity)),byId=new Map(processed.map(item=>[item.opportunity.opportunityId,item])),picks=ranked.filter(opportunity=>!opportunity.blocked).map(opportunity=>{const item=byId.get(opportunity.opportunityId);return buildCanonicalPick(item.event,opportunity,item.clv,item.kelly,item.gate);}),bestPick=picks[0]||null;return{ok:true,mode:MODE,bestPick,picks,tweetPreview:composeTweetPreview(bestPick),telegramPreview:composeTelegramPreview(bestPick),metrics:metricsFrom(processed,picks),discarded:processed.filter(item=>item.opportunity.blocked).map(item=>item.opportunity),dossiers:processed.map(item=>item.gate.dossier).filter(Boolean),safety:{...DEFAULT_SAFETY,autopublish:false,telegramPublish:false},generatedAt:new Date().toISOString()};}
 
-function publishabilityGate(event = {}, nowMs = Date.now(), options = {}) {
-  if (!realMetrics(event)) return { allowed: true, blockers: [], referenceQuote: null, dossier: null };
-
-  const blockers = [];
-  const kickoff = Date.parse(event.kickoff || event.startTime || event.fixture?.kickoff || '');
-  const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
-  const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY'].includes(status);
-
-  if (!live) {
-    const untilKickoff = kickoff - nowMs;
-    if (!Number.isFinite(kickoff) || untilKickoff < 0 || untilKickoff > MAX_PREMATCH_HORIZON_MS) blockers.push('OUTSIDE_SAME_DAY_WINDOW');
-  }
-
-  const ref = referenceQuote(event);
-  if (!ref) blockers.push('REFERENCE_BOOKMAKER_ODD_MISSING');
-  else {
-    const ageMs = nowMs - Date.parse(ref.quoteTimestamp || '');
-    if (!Number.isFinite(ageMs) || ageMs < 0 || ageMs > MAX_REFERENCE_QUOTE_AGE_MS) blockers.push('REFERENCE_BOOKMAKER_ODD_STALE');
-    if (!Number.isFinite(Number(ref.decimalOdd)) || Number(ref.decimalOdd) <= 1) blockers.push('REFERENCE_BOOKMAKER_ODD_INVALID');
-  }
-
-  if (live) {
-    const stats = event.liveStats || event.statistics || event.fixture?.statistics;
-    const hasStats = stats && typeof stats === 'object' && Object.keys(stats).length > 0;
-    const thesis = String(event.sportingThesis || event.thesis || event.explanation?.summary || '').trim();
-    if (!hasStats) blockers.push('LIVE_STATS_MISSING');
-    if (!thesis || thesis === 'RANKED_REVIEW_REQUIRED') blockers.push('SPORTING_THESIS_MISSING');
-  }
-
-  const enforceCommittee = options.enforceCommittee === true || hasCommitteeEvidence(event);
-  const dossier = enforceCommittee ? buildMatchDossier(event) : null;
-  if (dossier && !dossier.committee.approved) {
-    blockers.push('COMMITTEE_REJECTED');
-    for (const veto of dossier.committee.vetoes) blockers.push(`COMMITTEE_VETO_${String(veto).toUpperCase()}`);
-    for (const missing of dossier.committee.missingEvidence) blockers.push(`MISSING_${String(missing).toUpperCase()}_EVIDENCE`);
-  }
-
-  return { allowed: blockers.length === 0, blockers: [...new Set(blockers)], referenceQuote: ref, dossier };
-}
-
-function applyGate(opportunity, gate) {
-  if (gate.allowed) return opportunity;
-  const blockers = [...new Set([...(opportunity.reasonCodes || []), ...(opportunity.blockedReasons || []), ...gate.blockers])];
-  return { ...opportunity, blocked: true, radarState: 'BLOCKED', ruleStatus: 'BLOCKED', reasonCodes: blockers, blockedReasons: blockers };
-}
-
-function buildCanonicalPick(event, opportunity, clv, kelly, gate = publishabilityGate(event)) {
-  const fixture = fixtureFrom(event);
-  const remoteReal = realMetrics(event);
-  const ref = gate.referenceQuote;
-  const referenceOdd = Number(ref?.decimalOdd);
-  const bestAvailable = Array.isArray(event.availableOdds)
-    ? event.availableOdds.reduce((best, quote) => !best || Number(quote.decimalOdd) > Number(best.decimalOdd) ? quote : best, null)
-    : null;
-  const groundedExplanation = buildPickExplanation({ event, opportunity, dossier: gate.dossier, referenceQuote: ref });
-
-  return {
-    id: opportunity.opportunityId,
-    mode: 'canonical-pick-v1',
-    sport: event.sport || 'football',
-    competition: event.competition || event.league || null,
-    eventId: opportunity.eventId,
-    fixture,
-    market: { name: opportunity.market, selection: selectionLabel(event, opportunity.selection) },
-    odds: {
-      price: remoteReal ? referenceOdd : clv?.entryOdd,
-      referenceBookmaker: REFERENCE_BOOKMAKER,
-      referenceBookmakerOdd: remoteReal ? referenceOdd : clv?.entryOdd,
-      referenceBookmakerOddTimestamp: ref?.quoteTimestamp || null,
-      referenceBookmakerVerified: remoteReal ? !!ref && gate.allowed : (event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true),
-      bestAvailableOdd: Number(bestAvailable?.decimalOdd) || null,
-      bestAvailableBookmaker: bestAvailable?.bookmaker || null,
-      availableOdds: Array.isArray(event.availableOdds) ? event.availableOdds : [],
-      currentMarketOdd: remoteReal ? referenceOdd : clv?.currentMarketOdd,
-      projectedClosingOdd: remoteReal ? null : clv?.projectedClosingOdd,
-      fair: event.fairOdd ?? clv?.fairOdd,
-      verified: remoteReal ? !!ref && gate.allowed : (event.quoteStatus === 'VERIFICADA' || event.odds?.verified === true)
-    },
-    intelligence: {
-      betProScore: opportunity.overallScore, priority: opportunity.priority, confidencePct: opportunity.confidence,
-      riskPct: opportunity.risk, expectedValuePct: opportunity.expectedValue, expectedEdgePct: opportunity.expectedEdge,
-      clvPct: remoteReal ? null : clv?.clvPct, clvGrade: remoteReal ? null : clv?.grade,
-      kellyRecommendedPct: remoteReal ? null : kelly?.recommendedPct,
-      kellyRecommendedStake: remoteReal ? null : kelly?.recommendedStake
-    },
-    explanation: { ...(opportunity.explanation || {}), grounded: groundedExplanation },
-    committee: gate.dossier?.committee || null,
-    dossier: gate.dossier || null,
-    editorial: {
-      publishable: false, state: 'DRAFT_REVIEW', blocker: 'human_review_required', humanApprovalRequired: true,
-      realBettingDisabled: true, autoPublishEnabled: false, telegramAutoSend: false
-    },
-    source: remoteReal ? { opportunity, marketConsensus: event.consensusTrace, matchDossier: gate.dossier } : { opportunity, clv, kelly },
-    generatedAt: new Date().toISOString()
-  };
-}
-
-function composeTweetPreview(pick) {
-  if (!pick) return '';
-  const odds = pick.odds.referenceBookmakerVerified ? ` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  const rationale = pick.explanation?.grounded?.marketFactors?.[0] || pick.explanation?.grounded?.summary || '';
-  return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);
-}
-
-function composeTelegramPreview(pick) {
-  if (!pick) return '';
-  const odds = pick.odds.referenceBookmakerVerified ? `\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}` : '';
-  const grounded = pick.explanation?.grounded;
-  const factors = [...(grounded?.sportingFactors || []), ...(grounded?.marketFactors || [])].slice(0, 4).map(item => `• ${item}`).join('\n');
-  const risks = (grounded?.risks || []).slice(0, 3).map(item => `• ${item}`).join('\n');
-  return `💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\nFundamentos:\n${factors || '• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks || '• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct >= 0 ? '+' : ''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;
-}
-
-function metricsFrom(processed, picks) {
-  const blocked = processed.filter(item => item.opportunity.blocked);
-  return {
-    receivedEvents: processed.length, normalizedEvents: processed.length, blockedOpportunities: blocked.length,
-    discardedOpportunities: blocked.length, picksReadyForReview: picks.length,
-    committeeApproved: processed.filter(item => item.gate.dossier?.committee?.approved).length,
-    committeeRejected: processed.filter(item => item.gate.dossier && !item.gate.dossier.committee.approved).length,
-    averageScore: round2(picks.reduce((sum, pick) => sum + pick.intelligence.betProScore, 0) / (picks.length || 1)),
-    averageExpectedValuePct: round2(picks.reduce((sum, pick) => sum + pick.intelligence.expectedValuePct, 0) / (picks.length || 1)),
-    bestPickId: picks[0]?.id || null
-  };
-}
-
-async function orchestratePickPipeline(input = {}) {
-  const events = asEvents(input);
-  const processed = events.map((event, index) => {
-    const gate = publishabilityGate(event, Date.now(), { enforceCommittee: realMetrics(event) });
-    const normalized = normalizeOpportunity(event, index);
-    const opportunity = applyGate(normalized, gate);
-    const remoteReal = realMetrics(event);
-    const clv = remoteReal ? null : calculateClv(event);
-    const kelly = remoteReal ? null : calculateKelly(event);
-    return { event, opportunity, clv, kelly, gate };
-  });
-  const ranked = rankOpportunities(processed.map(item => item.opportunity));
-  const byId = new Map(processed.map(item => [item.opportunity.opportunityId, item]));
-  const picks = ranked.filter(opportunity => !opportunity.blocked).map(opportunity => {
-    const item = byId.get(opportunity.opportunityId);
-    return buildCanonicalPick(item.event, opportunity, item.clv, item.kelly, item.gate);
-  });
-  const bestPick = picks[0] || null;
-  return {
-    ok: true, mode: MODE, bestPick, picks, tweetPreview: composeTweetPreview(bestPick), telegramPreview: composeTelegramPreview(bestPick),
-    metrics: metricsFrom(processed, picks), discarded: processed.filter(item => item.opportunity.blocked).map(item => item.opportunity),
-    dossiers: processed.map(item => item.gate.dossier).filter(Boolean),
-    safety: { ...DEFAULT_SAFETY, autopublish: false, telegramPublish: false }, generatedAt: new Date().toISOString()
-  };
-}
-
-module.exports = { MODE, orchestratePickPipeline, buildCanonicalPick, composeTweetPreview, composeTelegramPreview, publishabilityGate, referenceQuote, isBet365, selectionLabel };
+module.exports={MODE,orchestratePickPipeline,buildCanonicalPick,composeTweetPreview,composeTelegramPreview,publishabilityGate,referenceQuote,isBet365,selectionLabel,periodLabel,dynamicLine};
