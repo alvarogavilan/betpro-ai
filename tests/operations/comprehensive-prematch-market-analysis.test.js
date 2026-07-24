@@ -14,7 +14,8 @@ test('normalizer preserves first-half goal, corner, card and handicap lines',()=
     {name:'Total Cards',updatedAt:'2026-07-24T12:00:00.000Z',odds:[{selection:'Over 4.5',odd:2.0},{selection:'Under 4.5',odd:1.8}]}
   ],{bookmaker:'Bet365'});
   assert.ok(rows.some(row=>row.family==='total_goals'&&row.period==='first_half'&&row.line===1.5));
-  assert.ok(rows.some(row=>row.family==='asian_handicap'&&row.line===-0.5));
+  assert.ok(rows.some(row=>row.family==='asian_handicap'&&row.selection==='home'&&row.line===-0.5));
+  assert.ok(rows.some(row=>row.family==='asian_handicap'&&row.selection==='away'&&row.line===0.5));
   assert.ok(rows.some(row=>row.family==='total_corners'&&row.line===9.5));
   assert.ok(rows.some(row=>row.family==='total_cards'&&row.line===4.5));
 });
@@ -23,6 +24,12 @@ test('market identity never mixes period, line, team or player',()=>{
   assert.notEqual(taxonomy.marketIdentity(q('A','total_goals','full_match','over',2,2.5)),taxonomy.marketIdentity(q('A','total_goals','first_half','over',2,2.5)));
   assert.notEqual(taxonomy.marketIdentity(q('A','total_goals','full_match','over',2,2.5)),taxonomy.marketIdentity(q('A','total_goals','full_match','over',2,3.5)));
   assert.notEqual(taxonomy.marketIdentity(q('A','team_total_goals','full_match','over',2,1.5,{team:'home'})),taxonomy.marketIdentity(q('A','team_total_goals','full_match','over',2,1.5,{team:'away'})));
+});
+
+test('home minus and away plus are the same two-way handicap identity',()=>{
+  const home=q('A','asian_handicap','full_match','home',1.9,-0.5),away=q('A','asian_handicap','full_match','away',1.9,0.5);
+  assert.equal(taxonomy.marketIdentity(home),taxonomy.marketIdentity(away));
+  assert.deepEqual(taxonomy.requiredSelectionsForMarket(home),['home','away']);
 });
 
 test('three-bookmaker exact-line consensus produces value while mismatched lines do not',()=>{
