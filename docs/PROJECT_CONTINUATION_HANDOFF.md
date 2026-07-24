@@ -77,7 +77,10 @@ No automatic approval, public pick publication, betting or payment execution is 
 - Odds-API.io uses its dedicated LIVE catalog first, then documented `status=live` fallback.
 - A bounded participant recovery may be used only with unique participant identity, real LIVE status, plausible time, correct orientation and conservative non-ambiguous matching.
 - LIVE quote payloads normalize documented Totals and Spread response shapes before exact verification.
-- Diagnostics expose aggregate catalog, matched, payload, statistics and verification counts without fixture or candidate identity.
+- Operational telemetry is `betpro-pick-lanes-status-v13` and forces a fresh private status receipt through its current idempotency key.
+- LIVE diagnostics expose aggregate catalog events, query targets, matched fixtures, payload fixtures, recovered statistics and verified candidates without fixture or candidate identity.
+- The same status also persists and reports the complete configured LIVE market catalogue: definitions, variants/selections, families, periods, generated signals, quoted markets and Bet365-verified markets.
+- The current governed catalogue contains 35 market definitions and 178 variants across goals, result, handicap, corners, cards, shots and players, with LIVE, full-match, first-half and second-half periods. Catalogue presence is analysis coverage, not proof of a quoted or eligible pick.
 
 ### Combinations
 
@@ -98,6 +101,7 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 
 - Deployment marker: `complete-prematch-market-private-review-v43-2026-07-24`.
 - Governed force campaign: `2026-07-24-complete-market-private-review-v43`.
+- Operational pick-lane status: `betpro-pick-lanes-status-v13`.
 - Maximum three real provider attempts.
 - The Odds API default prematch provider.
 - Regional peer coverage `eu,uk`; configured markets `h2h,totals,btts,spreads` with plan-aware degradation.
@@ -124,7 +128,10 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - PR #633 removed that false terminal condition, expanded the bounded complete-market analysis and enforced true private Telegram routing.
 - PR #633 exact-head Cloudflare Preview was green: build `ce9716f2-d7e2-4fd4-98e7-b5ca18e6b74f`.
 - PR #633 GitHub Actions run `30089514307`, job `89469365332`, failed before creating steps (`steps=null`) and produced no actionable logs; the documented infrastructure exception was applied only after independent validation and mergeability confirmation.
-- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v43 result.
+- PR #635 added truthful complete LIVE market-coverage telemetry without changing any provider, threshold, committee, Bet365, publication, betting or payment rule.
+- PR #635 exact-head Cloudflare Preview was green: build `8d98f19b-c443-47e1-8365-8f10b88f1cad`.
+- PR #635 GitHub Actions run `30093159546`, job `89480985795`, failed before creating executable steps (`steps=null`) and produced no artifacts. The documented exception was applied after syntax validation, exact-head Preview and mergeability confirmation.
+- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v43 or v13 result.
 - Issue #435 is not delivery proof unless both Telegram receipts are real.
 - Issue #492 has no verified X `postId`.
 - Public production endpoints are not readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
@@ -132,22 +139,22 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 ## Nearest blockers
 
 - Prematch, Shadow Ledger and Telegram: `POST_633_V43_COMPLETE_MARKET_RESULT_PENDING`.
-- LIVE: `CURRENT_LIVE_RESULT_POST_633_NOT_VERIFIED`.
+- LIVE: `POST_635_V13_LIVE_MARKET_COVERAGE_RESULT_PENDING`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
 
-No evidence currently justifies weakening Bet365, bookmaker count, freshness, Value, evidence or committee rules, or rotating another provider campaign before the v43 result.
+No evidence currently justifies weakening Bet365, bookmaker count, freshness, Value, evidence or committee rules, or rotating another provider campaign before the current v43/v13 result.
 
 ## Next verifiable step
 
 Use the first available current source:
 
-1. `/api/operations/pick-status` with auditor v43 progress or terminal result;
+1. `/api/operations/pick-status` with auditor v43 progress or terminal result and LIVE v13 coverage;
 2. the next private Telegram `ESTADO EXACTO DE PICKS` message;
-3. an observer-only issue or artifact produced after PR #633;
+3. an observer-only issue or artifact produced after PR #635;
 4. a reconciler result proving both Telegram receipts.
 
-If v43 obtains Bet365 plus two peers, continue only from its first specific Value/evidence/committee blocker. If it produces a candidate, require Shadow Ledger and both private Telegram receipts. If acquisition still fails, correct only the exact provider class, pagination, canonical identity or join defect. Do not restart the audit merely to generate activity.
+For LIVE, catalogue definitions and variants only prove analytical coverage. Continue from the first specific gap among catalog events, fixture matches, payloads, current statistics, generated signals, quoted markets and Bet365-verified markets. For prematch, if v43 obtains Bet365 plus two peers, continue only from its first specific Value/evidence/committee blocker. If either lane produces a candidate, require Shadow Ledger and both private Telegram receipts. Do not restart an audit merely to generate activity.
 
 ## X policy
 
