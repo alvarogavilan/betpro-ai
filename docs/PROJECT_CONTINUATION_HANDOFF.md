@@ -20,7 +20,7 @@ Never claim pick delivery without real private Telegram `messageId` and `chatId`
 - Bet365 plus at least two distinct real bookmakers with complete fresh quotes.
 - Prematch kickoff within 24 hours.
 - LIVE requires current statistics and fresh exact Bet365 quotes.
-- Exact market, selection, line and period across the three bookmakers.
+- Exact market identity across the three bookmakers: family, selection, line, period and, when applicable, team and player.
 - Historical, sporting and market evidence mandatory.
 - Probability, fair price, Value, risks, entry price and alternatives governed.
 - Committee vetoes remain real.
@@ -50,21 +50,20 @@ No automatic approval, public pick publication, betting or payment execution is 
 ### Prematch
 
 - The normal feed remains The Odds API.
-- The bounded complete-market auditor is `betpro-manual-prematch-market-audit-v42` with KV key `operations:manual-prematch-market-audit:v42`.
-- The auditor retains the real Bet365 catalog inside the rolling next-24-hour window; it does not truncate tomorrow fixtures at Madrid midnight.
-- It processes at most eight catalog fixtures per minute using one bounded `/odds/multi` request per group.
-- It yields on minutes divisible by 15 so it cannot collide with the normal Cloudflare production cycle.
-- Peer acquisition order is:
-  1. The Odds API regional football feed (`eu,uk`, `h2h`).
-  2. API-Football official prematch feed as a bounded secondary source when peer coverage remains incomplete.
-  3. Odds-API.io multi-bookmaker recovery only for fixtures still missing two complete peers.
-  4. Bet365-only retrieval for fixtures already carrying two complete peers.
+- The bounded complete-market auditor is `betpro-manual-prematch-market-audit-v43`; its comprehensive matrix is persisted at `operations:comprehensive-prematch-market-analysis:v1`.
+- The auditor retains the real Bet365 catalog inside the rolling next-24-hour window and does not truncate tomorrow fixtures at Madrid midnight.
+- It processes bounded groups and yields on minutes divisible by 15 so it cannot collide with the normal Cloudflare production cycle.
+- API-Football acquisition paginates up to 250 events and 10 pages per date.
+- The Odds API requests `h2h,totals,btts,spreads` and degrades progressively when the account plan rejects an optional market combination.
+- A secondary provider 401/403 does not terminate the catalog scan. Only a real 429 pauses and preserves the pending batch for retry.
 - Exact fixture matching and home/away orientation remain mandatory before quotes are merged.
-- A fixture is accepted only with Bet365 plus two distinct complete fresh peers in the same canonical market, selection, line and period.
-- Governed canonical market families remain `match_winner`, `both_teams_to_score` and `total_goals_over_2_5`; totals other than 2.5 are discarded.
+- A fixture is eligible only with Bet365 plus two distinct complete fresh peers in the same canonical identity.
+- Canonical identity includes market family, period, line, selection, team and player where applicable. Complementary handicap perspectives are normalized without mixing different lines.
+- The complete analysis can retain 1X2, double chance, draw-no-bet, Asian/European handicaps, goal lines and periods, BTTS, team goals, corners, cards, shots, shots on target, offsides, fouls, saves, score/margin and player props when real providers supply them.
+- Governed candidate generation includes conservative families such as 1X2, DNB, double chance, compatible handicaps, totals by exact line/period, team goals, corners and cards.
+- Correct score, player props and other high-variance families remain analysis-only and cannot become automatically publishable.
 - Quote freshness remains 900 seconds.
 - API-Football evidence calls use shared backpressure and bounded retries.
-- A 429 preserves the complete pending batch for retry. A provider 401/403 or 422 is classified explicitly and fails closed where mandatory.
 - Optional fallback failure cannot discard a fixture that already has two complete peers and a valid Bet365 reference.
 
 ### LIVE
@@ -86,23 +85,30 @@ Exactly two eligible records from distinct fixtures are required. Both legs must
 
 ### Telegram integrity
 
-A reservation is not delivery. A valid delivery requires both `messageId` and `chatId`. Credential selection uses complete token/chat pairs only. Recoverable failures may try the next complete pair. Fresh pending Shadow Ledger reviews can be reconciled inside the Cloudflare cycle.
+A reservation is not delivery. A valid delivery requires both `messageId` and `chatId` from the private review destination.
+
+- Pick status and pick delivery use the same private credential resolver.
+- Only complete private bot-token/chat pairs are valid.
+- The technical alerts channel cannot count as the private review destination.
+- Recoverable failures may try the next complete private pair.
+- Approval/rejection callbacks are routed through the bot and private chat that originated the review message.
+- Fresh pending Shadow Ledger reviews can be reconciled inside the Cloudflare cycle.
 
 ## Current production configuration
 
-- Deployment marker: `api-football-prematch-peer-fallback-v42-2026-07-24`.
-- Governed force campaign: `2026-07-24-api-football-peer-fallback-v42`.
+- Deployment marker: `complete-prematch-market-private-review-v43-2026-07-24`.
+- Governed force campaign: `2026-07-24-complete-market-private-review-v43`.
 - Maximum three real provider attempts.
 - The Odds API default prematch provider.
-- Regional peer coverage `eu,uk`; explicit bookmaker list empty so regions remain effective.
-- API-Football prematch peer fallback enabled only for the bounded audit.
+- Regional peer coverage `eu,uk`; configured markets `h2h,totals,btts,spreads` with plan-aware degradation.
+- API-Football bounded prematch peer fallback enabled.
 - Dry-run enabled.
 - Private review automation enabled.
 - LIVE and combination lanes enabled.
 - LIVE scan limit 20; Bet365 LIVE query limit 8.
 - Consensus configuration includes `Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway`.
 - Cloudflare `*/15` is the normal governed executor.
-- Temporary `* * * * *` executes only one bounded prematch-audit batch and becomes inert after terminal state; remove it after the audit result is captured.
+- Temporary `* * * * *` executes only one bounded prematch-audit batch and becomes inert after terminal state; remove it after the v43 result is captured.
 - GitHub observers execute zero provider requests.
 - Automatic betting and payments disabled.
 
@@ -113,35 +119,35 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - Duplicate GitHub provider consumption was removed; Cloudflare is the sole scheduled provider executor.
 - LIVE acquired and analyzed real fixtures without the former API-Football rate-limit collision.
 - Dedicated Bet365 LIVE catalog and bounded participant recovery were added after production showed catalog count zero.
-- The prematch auditor examined progressively larger Bet365 catalogs and proved peer acquisition—not Value or Telegram—was the nearest blocker.
-- PR #626 removed account mutation as a prerequisite: Odds-API.io supplies Bet365 while real peers are acquired independently.
-- PRs #628–#630 broadened regional peer discovery, restored the rolling 24-hour window and prevented empty acquisition from masquerading as market rejection.
-- PR #631 added API-Football as a bounded peer source and split fixtures so only incomplete groups use multi-bookmaker recovery.
-- Exact-head runtime commit is PR #631 / `3c9cf320bca0901aeae123c9fa654699882b1d0d` before this documentation merge.
-- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v42 result.
+- PRs #626–#631 separated Bet365 from peer acquisition, restored the rolling 24-hour window and added bounded multi-provider peer recovery.
+- Production then confirmed 172 Bet365 events but v42 remained at cursor 0 because optional multi-bookmaker recovery returned 401/403.
+- PR #633 removed that false terminal condition, expanded the bounded complete-market analysis and enforced true private Telegram routing.
+- PR #633 exact-head Cloudflare Preview was green: build `ce9716f2-d7e2-4fd4-98e7-b5ca18e6b74f`.
+- PR #633 GitHub Actions run `30089514307`, job `89469365332`, failed before creating steps (`steps=null`) and produced no actionable logs; the documented infrastructure exception was applied only after independent validation and mergeability confirmation.
+- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v43 result.
 - Issue #435 is not delivery proof unless both Telegram receipts are real.
 - Issue #492 has no verified X `postId`.
-- Public production endpoints are not DNS-resolvable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
+- Public production endpoints are not readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
 
 ## Nearest blockers
 
-- Prematch, Shadow Ledger and Telegram: `POST_631_V42_MULTI_PROVIDER_PREMATCH_RESULT_PENDING`.
-- LIVE: `CURRENT_LIVE_RESULT_POST_631_NOT_VERIFIED`.
+- Prematch, Shadow Ledger and Telegram: `POST_633_V43_COMPLETE_MARKET_RESULT_PENDING`.
+- LIVE: `CURRENT_LIVE_RESULT_POST_633_NOT_VERIFIED`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
 
-No evidence currently justifies weakening Bet365, bookmaker count, freshness, Value, evidence or committee rules, or rotating another provider campaign before the v42 terminal result.
+No evidence currently justifies weakening Bet365, bookmaker count, freshness, Value, evidence or committee rules, or rotating another provider campaign before the v43 result.
 
 ## Next verifiable step
 
 Use the first available current source:
 
-1. `/api/operations/pick-status` with auditor v42 progress or terminal result;
+1. `/api/operations/pick-status` with auditor v43 progress or terminal result;
 2. the next private Telegram `ESTADO EXACTO DE PICKS` message;
-3. an observer-only issue or artifact produced after PR #631;
+3. an observer-only issue or artifact produced after PR #633;
 4. a reconciler result proving both Telegram receipts.
 
-If v42 obtains Bet365 plus two peers, continue only from its first specific Value/evidence/committee blocker. If it produces a candidate, require Shadow Ledger and both Telegram receipts. If peer acquisition still fails, correct only the exact provider class or join defect. Do not restart the audit merely to generate activity.
+If v43 obtains Bet365 plus two peers, continue only from its first specific Value/evidence/committee blocker. If it produces a candidate, require Shadow Ledger and both private Telegram receipts. If acquisition still fails, correct only the exact provider class, pagination, canonical identity or join defect. Do not restart the audit merely to generate activity.
 
 ## X policy
 
