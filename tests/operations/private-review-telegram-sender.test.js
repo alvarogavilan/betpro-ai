@@ -28,7 +28,7 @@ test('a failed stale private pair retries another complete private pair',async()
   assert.deepEqual(calls,[{token:'stale-token',chat:'stale-chat'},{token:'working-token',chat:'working-chat'}]);
   assert.equal(result.ok,true);
   assert.equal(result.privateDestination,true);
-  assert.equal(result.credentialSources.chat,'BETPRO_TELEGRAM_PRIVATE_CHAT_ID');
+  assert.equal(result.credentialSources.chatId,'BETPRO_TELEGRAM_PRIVATE_CHAT_ID');
 });
 
 test('technical alert credentials alone are rejected for a pick review',async()=>{
