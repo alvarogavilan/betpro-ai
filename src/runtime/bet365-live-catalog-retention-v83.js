@@ -23,17 +23,20 @@ function mergeCatalogPayload(previousRaw,nextRaw,nowMs=Date.now(),retentionMs=DE
 function wrapCatalogStore(store,nowMs=Date.now(),retentionMs=DEFAULT_RETENTION_MS){
   if(!store?.put||!store?.get)return store;
   return new Proxy(store,{
-    get(target,property,receiver){
-      if(property!=='put')return Reflect.get(target,property,receiver);
-      return async(key,value,options)=>{
-        let next=value;
-        if(key===CATALOG_CACHE_KEY){
-          let previous=null;
-          try{previous=await target.get(key);}catch{}
-          next=mergeCatalogPayload(previous,value,nowMs,retentionMs);
-        }
-        return target.put(key,next,options);
-      };
+    get(target,property){
+      if(property==='put'){
+        return async(key,value,options)=>{
+          let next=value;
+          if(key===CATALOG_CACHE_KEY){
+            let previous=null;
+            try{previous=await target.get(key);}catch{}
+            next=mergeCatalogPayload(previous,value,nowMs,retentionMs);
+          }
+          return target.put(key,next,options);
+        };
+      }
+      const value=Reflect.get(target,property,target);
+      return typeof value==='function'?value.bind(target):value;
     }
   });
 }
