@@ -70,13 +70,19 @@ async function prefetchCompleteMarketPeers(runtime={},state={},fetchImpl=fetch,n
   }catch(error){const reason=clean(error?.message||error);telemetry.error=reason;telemetry.rateLimited=base.rateLimitedReason(reason);telemetry.capabilityBlocked=base.capabilityReason(reason);}
   state.peerDiscovery={...(state.peerDiscovery||{}),fullMarketPrefetch:telemetry};state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
 }
+async function reopenRetryableState(runtime,state={},nowMs=Date.now()){
+  if(state?.status==='blocked'){state.status='pending';state.capabilityBlocked=false;state.completedAt=null;state.result=null;state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;}
+  if(state?.status!=='rate_limited'||Date.parse(state.retryAt||'')>nowMs)return state;
+  state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.result=null;state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
+}
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
   const runtime=runtimeEnv(env,nowMs,true);let state=await base.readState(runtime);
   if(!state||stateRequiresDailyRollover(state,nowMs))state=await base.initializeState(runtime,fetchImpl,nowMs);
+  state=await reopenRetryableState(runtime,state,nowMs);
   if(state?.status==='pending')state=await prefetchCompleteMarketPeers(runtime,state,fetchImpl,nowMs);
   const result=await base.runManualPrematchAuditStep({env:runtime,fetchImpl,nowMs});
   return{...result,publicStatus:result?.state?publicManualPrematchAuditStatus(result.state):result?.publicStatus||null};
 }
 
-export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,runManualPrematchAuditStep};
-export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
+export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
