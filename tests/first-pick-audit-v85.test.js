@@ -7,6 +7,7 @@ test('maps blockers to the first failed governed stage',()=>{
   assert.equal(blockerStage('API_FOOTBALL_RATE_LIMITED'),'LIVE_STATS');
   assert.equal(blockerStage('MISSING_HISTORICAL_EVIDENCE'),'HISTORICAL');
   assert.equal(blockerStage('COMMITTEE_VETO_VALUE'),'VALUE');
+  assert.equal(blockerStage('PENDING_HUMAN_REVIEW_NOT_REACHED'),'HUMAN_REVIEW');
   assert.equal(blockerStage('PRIVATE_REVIEW_RECEIPT_REQUIRED'),'TELEGRAM');
 });
 
@@ -17,10 +18,26 @@ test('audits one candidate without relaxing later gates',()=>{
   assert.equal(result.stages.find(stage=>stage.key==='BET365').status,'PASSED');
   assert.equal(result.stages.find(stage=>stage.key==='SPORTING').status,'FAILED');
   assert.equal(result.stages.find(stage=>stage.key==='COMMITTEE').status,'NOT_REACHED');
+  assert.equal(result.readyForHumanReview,false);
 });
 
-test('deduplicates persisted candidates and includes best pick',()=>{
-  assert.deepEqual(feedCandidates({bestPick:{id:'best'},picks:[{id:'a'},{id:'a'}],rejected:[{id:'b'}]}).map(item=>item.id),['best','a','b']);
+test('never marks the full pipeline passed without explicit human-review state',()=>{
+  const result=auditCandidate({id:'pick-2',eventId:'fixture-2',market:{name:'1X2',selection:'HOME'},odds:{bet365:2.1,bet365Verified:true},status:'COMMITTEE_APPROVED'});
+  assert.equal(result.firstFailedStage,'HUMAN_REVIEW');
+  assert.equal(result.firstBlocker,'PENDING_HUMAN_REVIEW_NOT_REACHED');
+  assert.equal(result.stages.find(stage=>stage.key==='COMMITTEE').status,'PASSED');
+  assert.equal(result.stages.find(stage=>stage.key==='HUMAN_REVIEW').status,'FAILED');
+  assert.equal(result.readyForHumanReview,false);
+});
+
+test('recognizes explicit pending human review',()=>{
+  const result=auditCandidate({id:'pick-3',eventId:'fixture-3',market:{name:'BTTS',selection:'YES'},odds:{bet365:1.9,bet365Verified:true},status:'PENDING_HUMAN_REVIEW'});
+  assert.equal(result.firstFailedStage,null);
+  assert.equal(result.readyForHumanReview,true);
+});
+
+test('deduplicates persisted candidates and includes best pick once',()=>{
+  assert.deepEqual(feedCandidates({bestPick:{id:'a'},picks:[{id:'a'},{id:'a'}],rejected:[{id:'b'}]}).map(item=>item.id),['a','b']);
 });
 
 test('reports the dominant bottleneck and nearest candidate',()=>{
