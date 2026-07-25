@@ -43,4 +43,4 @@ BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["* * * * *", "7 3 * * *"]
+crons = ["* * * * *", "0 6,12,19 * * *"]
