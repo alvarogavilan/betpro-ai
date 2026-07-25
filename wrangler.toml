@@ -1,6 +1,6 @@
-# Deployment marker: separate-live-prematch-7500-v49-2026-07-25
+# Deployment marker: separate-live-prematch-v50-2026-07-25
 name = "betpro-ai-os-dev"
-main = "worker.js"
+main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
@@ -10,7 +10,7 @@ BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
 BETPRO_CRON_DRY_RUN = "true"
 BETPRO_LEGACY_CRON_ENABLED = "false"
-BETPRO_CRON_DAY_INTERVAL_MINUTES = "30"
+BETPRO_CRON_DAY_INTERVAL_MINUTES = "1440"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "900"
 BETPRO_PROVIDER_API_FOOTBALL_DISABLED = "true"
 BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "generic"
@@ -35,7 +35,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-25-separate-live-prematch-7500-v49"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-25-separate-live-prematch-v50"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 
@@ -43,4 +43,4 @@ BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["* * * * *", "3,13,23,33,43,53 * * * *"]
+crons = ["* * * * *", "7 3 * * *"]
