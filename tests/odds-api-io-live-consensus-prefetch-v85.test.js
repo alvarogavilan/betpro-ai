@@ -2,23 +2,23 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const prefetch=require('../src/ingestion/odds-api-io-live-consensus-prefetch-v85.js');
 
+class MemoryKV{
+  constructor(){this.map=new Map();}
+  async get(key){return this.map.get(key)??null;}
+  async put(key,value){this.map.set(key,value);}
+}
+
 function market(bookmaker){return{name:'TOTAL GOALS',period:'LIVE',updatedAt:'2026-07-25T21:30:00.000Z',odds:[{selection:'over',line:2.5,decimalOdd:bookmaker==='Bet365'?1.92:1.94}]};}
 function payload(bookmakers=['Bet365','Winamax FR','SingBet']){return{updatedAt:'2026-07-25T21:30:00.000Z',bookmakers:Object.fromEntries(bookmakers.map(name=>[name,[market(name)]]))};}
+function response(body,{ok=true,status=200,headers={}}={}){return{ok,status,headers:{get:name=>headers[String(name).toLowerCase()]??null},json:async()=>body};}
 
 test('requests the governed bookmaker basket with Bet365 mandatory',()=>{
-  assert.deepEqual(
-    prefetch.liveQuoteBookmakers({BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Winamax FR,SingBet'}),
-    ['Bet365','Winamax FR','SingBet']
-  );
+  assert.deepEqual(prefetch.liveQuoteBookmakers({BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Winamax FR,SingBet'}),['Bet365','Winamax FR','SingBet']);
 });
 
 test('fetches one reusable multi-bookmaker payload',async()=>{
   const calls=[];
-  const result=await prefetch.fetchReusableOddsPayload(
-    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},
-    'event-1',
-    async url=>{calls.push(url);return{ok:true,status:200,json:async()=>payload()};}
-  );
+  const result=await prefetch.fetchReusableOddsPayload({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},'event-1',async url=>{calls.push(url);return response(payload());});
   assert.equal(calls.length,1);
   const url=new URL(calls[0]);
   assert.equal(url.pathname,'/v3/odds');
@@ -31,15 +31,7 @@ test('fetches one reusable multi-bookmaker payload',async()=>{
 
 test('falls back to Bet365-only only for capability errors',async()=>{
   const calls=[];
-  const result=await prefetch.fetchReusableOddsPayload(
-    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},
-    'event-2',
-    async url=>{
-      calls.push(url);
-      if(calls.length===1)return{ok:false,status:403,json:async()=>({error:'bookmaker capability'})};
-      return{ok:true,status:200,json:async()=>payload(['Bet365'])};
-    }
-  );
+  const result=await prefetch.fetchReusableOddsPayload({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},'event-2',async url=>{calls.push(url);if(calls.length===1)return response({error:'bookmaker capability'},{ok:false,status:403});return response(payload(['Bet365']));});
   assert.equal(calls.length,2);
   assert.equal(new URL(calls[1]).searchParams.get('bookmakers'),'Bet365');
   assert.equal(result.mode,'bet365_capability_fallback');
@@ -48,13 +40,23 @@ test('falls back to Bet365-only only for capability errors',async()=>{
 
 test('does not spend a Bet365 fallback request after rate limiting',async()=>{
   let calls=0;
-  await assert.rejects(
-    ()=>prefetch.fetchReusableOddsPayload(
-      {BETPRO_ODDS_API_IO_KEY:'test'},
-      'event-3',
-      async()=>{calls+=1;return{ok:false,status:429,json:async()=>({error:'rate limited'})};}
-    ),
-    /odds_api_io_http_429/
-  );
+  await assert.rejects(()=>prefetch.fetchReusableOddsPayload({BETPRO_ODDS_API_IO_KEY:'test'},'event-3',async()=>{calls+=1;return response({error:'rate limited'},{ok:false,status:429});}),/odds_api_io_http_429/);
   assert.equal(calls,1);
+});
+
+test('stops the matched LIVE odds batch on the first 429 and stores the shared cooldown',async()=>{
+  const nowMs=Date.parse('2026-07-25T21:30:00.000Z');
+  const kv=new MemoryKV();
+  await kv.put(prefetch.CATALOG_CACHE_KEY,JSON.stringify({fetchedAt:'2026-07-25T21:25:00.000Z',events:[{id:'event-a',startsAt:'2026-07-25T21:00:00.000Z',homeTeam:'Alpha',awayTeam:'Beta'},{id:'event-b',startsAt:'2026-07-25T21:05:00.000Z',homeTeam:'Gamma',awayTeam:'Delta'}]}));
+  const calls=[];
+  const result=await prefetch.fetchBet365LivePayloads({BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv,BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000'},[{fixtureId:1,homeTeam:'Alpha',awayTeam:'Beta'},{fixtureId:2,homeTeam:'Gamma',awayTeam:'Delta'}],async url=>{calls.push(url);return response({error:'Rate limit exceeded'},{ok:false,status:429,headers:{'retry-after':'60','x-ratelimit-remaining':'0'}});},nowMs);
+  assert.equal(calls.length,1);
+  assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
+  assert.equal(result.diagnostics.matches.length,1);
+  assert.equal(result.diagnostics.matches[0].fixtureId,1);
+  assert.equal(result.diagnostics.matches[0].reason,'odds_api_io_http_429');
+  assert.equal(result.diagnostics.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
+  assert.equal(result.diagnostics.cooldown.source,'retry-after');
+  assert.ok(await kv.get(prefetch.RATE_LIMIT_COOLDOWN_KEY));
+  assert.deepEqual(result.payloads,{});
 });
