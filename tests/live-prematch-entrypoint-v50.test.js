@@ -14,14 +14,16 @@ test('separates LIVE and PREMATCH schedules', () => {
   assert.equal(INTERNAL_LIVE_CRON, 'betpro-live-every-fifteen-minutes-v70');
 });
 
-test('LIVE runtime reserves API-Football for the radar lane', () => {
+test('LIVE runtime reserves providers for the radar lane', () => {
   const env = liveRuntimeEnv({
     sentinel: 'ok',
+    BETPRO_LIVE_SKIP_PREMATCH_FEED: 'false',
     BETPRO_PROVIDER_API_FOOTBALL_DISABLED: 'false',
     BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS: 'api-football,generic'
   });
   assert.equal(env.sentinel, 'ok');
   assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
+  assert.equal(env.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'true');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   assert.equal(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '240');
@@ -29,15 +31,17 @@ test('LIVE runtime reserves API-Football for the radar lane', () => {
   assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'generic');
 });
 
-test('PREMATCH runtime retains the configured API-Football fallback', () => {
+test('PREMATCH runtime retains the complete configured provider path', () => {
   const env = prematchRuntimeEnv({
     sentinel: 'ok',
     BETPRO_CRON_DAY_INTERVAL_MINUTES: '60',
+    BETPRO_LIVE_SKIP_PREMATCH_FEED: 'true',
     BETPRO_PROVIDER_API_FOOTBALL_DISABLED: 'false',
     BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS: 'api-football,generic'
   });
   assert.equal(env.sentinel, 'ok');
   assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
+  assert.equal(env.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'false');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '60');
