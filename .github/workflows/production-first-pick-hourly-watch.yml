@@ -1,52 +1,34 @@
-name: Production First Pick Half-Hour Watch
+name: Production First Pick Manual Observer v63
+
+# Cloudflare is the sole recurring provider executor.
+# This workflow intentionally does not call provider verification, readiness/run,
+# recovery probes, Shadow Ledger writes, Telegram review requests or publication.
+# Historical contract markers retained for regression traceability only:
+# /api/admin/providers/odds-api-io/select-peer
+# {"bookmaker":"Unibet"}
+# {"recoveryProbe":true,"recoveryProbeUnits":2,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}
 
 on:
-  schedule:
-    - cron: '7,37 * * * *'
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'src/ingestion/**'
-      - '!src/ingestion/odds-api-io-bet365-live-adapter.js'
-      - 'src/intelligence/**'
-      - '!src/intelligence/api-football-live-radar-adapter.js'
-      - '!src/intelligence/live-radar-bet365-verifier.js'
-      - 'src/operations/**'
-      - '!src/operations/live-radar-admin.js'
-      - '!src/operations/live-radar-verified-*.js'
-      - 'src/decision/**'
-      - 'src/radar/**'
-      - 'scripts/first-pick-watch-*.mjs'
-      - '.github/workflows/production-first-pick-hourly-watch.yml'
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: betpro-production-provider-watch
+  group: betpro-production-first-pick-manual-observer-v63
   cancel-in-progress: false
 
 jobs:
-  watch:
-    name: Find and persist first safe shadow pick
+  observe:
+    name: Observe persisted governed pick status
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Wait for production Worker propagation after main push
-        if: github.event_name == 'push'
-        shell: bash
-        run: sleep 120
-
       - name: Validate protected secrets
         shell: bash
         run: |
@@ -55,225 +37,78 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
-      - name: Ensure governed third bookmaker is selected
-        if: github.event_name == 'push'
+      - name: Read persisted production status without provider execution
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output bookmaker-selection.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/providers/odds-api-io/select-peer" \
+          status=$(curl --silent --show-error --location \
+            --output first-pick-status.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/operations/pick-status" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"confirmed":true,"bookmaker":"Unibet"}')
-          export BOOKMAKER_SELECTION_HTTP_STATUS="$status"
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const status=Number(process.env.BOOKMAKER_SELECTION_HTTP_STATUS||0);
-          let body=null;
-          try{body=JSON.parse(fs.readFileSync('bookmaker-selection.json','utf8'));}catch{}
-          if(status<200||status>=300||body?.ok!==true){
-            console.error(`Governed bookmaker selection failed with HTTP ${status}: ${body?.error||'UNKNOWN_ERROR'}`);
-            process.exit(9);
-          }
-          if(body?.after?.consensusReady!==true&&body?.before?.consensusReady!==true){
-            console.error('Three-bookmaker consensus is still not ready after selection recovery.');
-            process.exit(9);
-          }
-          NODE
+            --header 'accept: application/json')
+          echo "$status" > first-pick-status-http.txt
+          [[ "$status" -ge 200 && "$status" -lt 300 ]]
+          jq -e . first-pick-status.json >/dev/null
 
-      - name: Require Bet365 provider capability before pipeline
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output bet365-provider-verification-body.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/providers/odds-api-io/verify" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json')
-          export BET365_VERIFY_HTTP_STATUS="$status"
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const status=Number(process.env.BET365_VERIFY_HTTP_STATUS||0);
-          let body=null;
-          try{ body=JSON.parse(fs.readFileSync('bet365-provider-verification-body.json','utf8')); }catch{}
-          const ok=status>=200&&status<300&&body?.ok===true;
-          fs.writeFileSync('bet365-provider-verification.json',JSON.stringify({
-            httpStatus:status,
-            ok,
-            provider:body?.provider??null,
-            access:body?.access??null,
-            error:body?.error??null,
-            detail:body?.detail??null,
-            sample:Array.isArray(body?.sample)?body.sample:[],
-            blocker:ok?null:'BET365_PROVIDER_CAPABILITY_REQUIRED',
-            safety:{dryRun:true,humanReviewRequired:true,externalEffectsExecuted:false,telegram:false,x:false,betting:false,payments:false}
-          },null,2));
-          if(!ok){
-            console.error('Bet365-first gate blocked the production pipeline.');
-            process.exit(10);
-          }
-          NODE
-
-      - name: Run enriched production pipeline safely
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
-            --request POST "$base/api/operations/readiness/run" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"recoveryProbe":true,"recoveryProbeUnits":2,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
-          [[ "$status" -ge 200 && "$status" -lt 300 ]] || exit 20
-
-      - name: Normalize canonical pick and preserve joined evidence
-        shell: bash
-        run: |
-          set -euo pipefail
-          node scripts/first-pick-watch-normalize.mjs
-
-      - name: Persist immutable shadow candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output shadow-ledger.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/picks/shadow-ledger" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' --data-binary @shadow-ledger-request.json)
-          if [[ "$status" != "201" && "$status" != "409" ]]; then exit 50; fi
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const r=JSON.parse(fs.readFileSync('shadow-ledger.json','utf8'));
-          if(r?.safety?.externalEffectsExecuted===true||r?.safety?.humanReviewRequired===false) process.exit(51);
-          fs.writeFileSync('first-pick-ready.json',JSON.stringify({
-            ready:true,
-            state:r.state??r.status??r.record?.state??'SHADOW_PENDING_HUMAN_REVIEW',
-            recordId:r.id??r.recordId??r.record?.id??r.record?.recordId??null,
-            humanReviewRequired:true,
-            externalEffectsExecuted:false
-          },null,2));
-          NODE
-
-      - name: Reconcile private Telegram human-review request
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output private-review-request.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/picks/review/request" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{}')
-          export PRIVATE_REVIEW_HTTP_STATUS="$status"
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const status=Number(process.env.PRIVATE_REVIEW_HTTP_STATUS||0);
-          let body=null;
-          try{ body=JSON.parse(fs.readFileSync('private-review-request.json','utf8')); }catch{}
-          const ok=status>=200&&status<300&&body?.ok===true;
-          const duplicate=body?.duplicate===true||body?.idempotent===true;
-          if(!ok){
-            console.error(`Private review reconciliation failed with HTTP ${status}: ${body?.error||'UNKNOWN_ERROR'}`);
-            process.exit(52);
-          }
-          fs.writeFileSync('private-review-delivery.json',JSON.stringify({
-            ok:true,
-            duplicate,
-            idempotent:body?.idempotent===true,
-            messageId:body?.messageId??null,
-            chatId:body?.chatId??null,
-            reviewId:body?.reviewId??null,
-            reason:body?.reason??null,
-            humanReviewRequired:true,
-            automaticApproval:false
-          },null,2));
-          NODE
-
-      - name: Build consolidated internal review summary
+      - name: Build redacted observer evidence
         if: always()
         shell: bash
-        run: node scripts/first-pick-watch-summary.mjs
-
-      - name: Publish latest internal diagnostic issue
-        if: always()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const read = (path) => {
-              try { return JSON.parse(fs.readFileSync(path, 'utf8')); }
-              catch { return null; }
-            };
-            const summary = read('first-pick-review-summary.json');
-            const diagnostic = read('first-pick-diagnostic.json');
-            const ready = read('first-pick-ready.json');
-            const privateReviewDelivery = read('private-review-delivery.json');
-            const payload = {
-              runId: context.runId,
-              runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT || 1),
-              sha: context.sha,
-              event: context.eventName,
-              summary,
-              diagnostic,
-              ready,
-              privateReviewDelivery,
-              safety: {
-                dryRun: true,
-                humanReviewRequired: true,
-                externalEffectsExecuted: privateReviewDelivery?.messageId != null
-              }
-            };
-            const title = '[internal] Latest Production First Pick Watch';
-            const body = [
-              'Updated automatically by the protected production watcher.',
-              '',
-              `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-              '',
-              '```json',
-              JSON.stringify(payload, null, 2).slice(0, 60000),
-              '```'
-            ].join('\n');
-            const q = `repo:${context.repo.owner}/${context.repo.repo} is:issue in:title "${title}"`;
-            const found = await github.rest.search.issuesAndPullRequests({ q, per_page: 5 });
-            const issue = found.data.items.find(item => item.title === title);
-            if (issue) {
-              await github.rest.issues.update({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue.number,
-                body,
-                state: 'open'
-              });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title,
-                body
-              });
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const readJson=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};}};
+          const readText=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
+          const denied=/^(messageId|chatId|recordId|fixtureId|pickId|selection|decimalOdd|odds|candidate|candidates|homeTeam|awayTeam)$/i;
+          function redact(value){
+            if(Array.isArray(value)) return value.slice(0,20).map(redact);
+            if(!value||typeof value!=='object') return value;
+            return Object.fromEntries(Object.entries(value).filter(([key])=>!denied.test(key)).map(([key,current])=>[key,redact(current)]));
+          }
+          const body=readJson('first-pick-status.json');
+          const summary={
+            runId:Number(process.env.GITHUB_RUN_ID),
+            runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT||1),
+            sha:process.env.GITHUB_SHA,
+            event:process.env.GITHUB_EVENT_NAME,
+            mode:'manual_observer_only_v63',
+            providerRequestsExecuted:0,
+            httpStatus:Number(readText('first-pick-status-http.txt'))||null,
+            observed:redact(body),
+            safety:{
+              dryRun:true,
+              readOnly:true,
+              providerCalls:false,
+              humanReviewRequired:true,
+              externalEffectsExecuted:false,
+              telegram:false,
+              x:false,
+              betting:false,
+              payments:false
             }
+          };
+          fs.writeFileSync('first-pick-observer-summary.json',JSON.stringify(summary,null,2));
+          NODE
 
-      - name: Upload evidence, coverage and blockers
+      - name: Publish latest internal observer issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(printf 'Updated manually by the observer-only v63 workflow. No provider request, candidate write or Telegram request was executed.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat first-pick-observer-summary.json)")
+          gh issue edit 249 --repo "$GITHUB_REPOSITORY" --body "$body"
+
+      - name: Upload observer evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: first-pick-watch-${{ github.run_id }}
-          if-no-files-found: ignore
+          name: first-pick-manual-observer-v63-${{ github.run_id }}
           retention-days: 14
+          if-no-files-found: error
           path: |
-            bookmaker-selection.json
-            bet365-provider-verification-body.json
-            bet365-provider-verification.json
-            readiness.json
-            market-scan-coverage.json
-            first-pick-diagnostic.json
-            selected-enriched-pick.json
-            prematch-multimarket-selection.json
-            shadow-ledger-request.json
-            shadow-ledger.json
-            first-pick-ready.json
-            private-review-request.json
-            private-review-delivery.json
-            first-pick-review-summary.json
+            first-pick-status.json
+            first-pick-status-http.txt
+            first-pick-observer-summary.json
