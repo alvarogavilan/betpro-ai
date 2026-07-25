@@ -4,29 +4,43 @@ import {
   LIVE_CRON,
   PREMATCH_CRON,
   INTERNAL_LIVE_CRON,
-  INTERNAL_PREMATCH_CRON,
   liveRuntimeEnv,
   prematchRuntimeEnv
 } from '../src/runtime/live-prematch-schedule-v50.js';
 
-test('separates live and prematch schedules without overlapping minute-window retries', () => {
-  assert.equal(LIVE_CRON, '*/2 * * * *');
-  assert.equal(PREMATCH_CRON, '0 6,12,19 * * *');
-  assert.notEqual(INTERNAL_LIVE_CRON, INTERNAL_PREMATCH_CRON);
+test('separates LIVE and PREMATCH schedules', () => {
+  assert.equal(LIVE_CRON, '*/15 * * * *');
+  assert.equal(PREMATCH_CRON, '7 * * * *');
+  assert.equal(INTERNAL_LIVE_CRON, 'betpro-live-every-fifteen-minutes-v70');
 });
 
-test('live runtime disables prematch audit and keeps live review enabled', () => {
-  const env = liveRuntimeEnv({ sentinel: 'ok' });
+test('LIVE runtime reserves API-Football for the radar lane', () => {
+  const env = liveRuntimeEnv({
+    sentinel: 'ok',
+    BETPRO_PROVIDER_API_FOOTBALL_DISABLED: 'false',
+    BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS: 'api-football,generic'
+  });
   assert.equal(env.sentinel, 'ok');
   assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
-  assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '1440');
+  assert.equal(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
+  assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '240');
+  assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'true');
+  assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'generic');
 });
 
-test('prematch runtime disables live and combination lanes', () => {
-  const env = prematchRuntimeEnv({ sentinel: 'ok' });
+test('PREMATCH runtime retains the configured API-Football fallback', () => {
+  const env = prematchRuntimeEnv({
+    sentinel: 'ok',
+    BETPRO_CRON_DAY_INTERVAL_MINUTES: '60',
+    BETPRO_PROVIDER_API_FOOTBALL_DISABLED: 'false',
+    BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS: 'api-football,generic'
+  });
   assert.equal(env.sentinel, 'ok');
-  assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'true');
+  assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'false');
+  assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '60');
+  assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'false');
+  assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'api-football,generic');
 });
