@@ -1,4 +1,4 @@
-name: Force production pick scan v61
+name: Force production pick scan v62
 
 on:
   workflow_dispatch:
@@ -7,15 +7,13 @@ on:
     paths:
       - '.github/workflows/force-production-scan-v52.yml'
       - 'wrangler.toml'
-  schedule:
-    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: force-production-pick-scan-v61
+  group: force-production-pick-scan-v62
   cancel-in-progress: false
 
 jobs:
@@ -124,7 +122,7 @@ jobs:
           {
             echo '# Latest authoritative production pick scan'
             echo
-            echo 'Updated automatically by the protected v61 workflow.'
+            echo 'Updated automatically by the protected v62 workflow.'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
@@ -144,6 +142,8 @@ jobs:
             cat status-safe.json
             echo '```'
             echo
+            echo 'Cloudflare is the sole recurring provider executor. This workflow runs only after deployment changes or manual dispatch.'
+            echo
             echo 'A Telegram delivery is verified only when both `hasMessageId` and `hasChatId` are true.'
           } > report.md
 
@@ -151,7 +151,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: force-production-scan-v61-${{ github.run_id }}
+          name: force-production-scan-v62-${{ github.run_id }}
           path: |
             scan-safe.json
             status-safe.json
