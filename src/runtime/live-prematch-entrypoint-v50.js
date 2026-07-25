@@ -1,6 +1,7 @@
 import worker from '../../worker.js';
 import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
+import { handleFirstPickAuditAdmin } from '../operations/first-pick-audit-admin.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
@@ -42,6 +43,7 @@ export default {
       ? ceoKnowledgePicksClientResponse()
       : new Response('',{status:405});
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
+    if(path==='/api/admin/picks/first-pick-audit') return handleFirstPickAuditAdmin(request,env);
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
     return worker.fetch(request, env, ctx);
   },
