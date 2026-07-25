@@ -17,11 +17,17 @@ async function fetchJson(url,fetchImpl=fetch){
   const response=await fetchImpl(url,{headers:{accept:'application/json'}});
   let body=null,invalidJson=false;
   try{body=await response.json();}catch{invalidJson=true;}
-  if(!response?.ok){const error=new Error(`odds_api_io_http_${response?.status||'unknown'}`);error.status=response?.status||null;throw error;}
+  if(!response?.ok){
+    const error=new Error(`odds_api_io_http_${response?.status||'unknown'}`);
+    error.status=response?.status||null;
+    if(Number(response?.status)===429)error.rateLimit=liveAdapter.rateLimitMetadata(response,body);
+    throw error;
+  }
   if(invalidJson)throw new Error('odds_api_io_invalid_json');
   return body;
 }
 function payloadBookmakers(payload={}){return Object.keys(payload?.bookmakers||{}).filter(Boolean);}
+function rateLimited(error){return Number(error?.status)===429||/429|rate.?limit|too many requests/i.test(String(error?.message||error));}
 async function fetchReusableOddsPayload(env,eventId,fetchImpl=fetch){
   const key=apiKey(env);
   const requestedBookmakers=liveQuoteBookmakers(env);
@@ -41,6 +47,8 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   const catalog=await liveAdapter.fetchLiveCatalog(env,fetchImpl,nowMs,fixtures);
   const payloads={};
   const matches=[];
+  let oddsCooldown=catalog.cooldown||null;
+  let stoppedAfterRateLimit=false;
   for(const fixture of Array.isArray(fixtures)?fixtures:[]){
     const fixtureId=fixture?.fixtureId;
     const matched=liveAdapter.matchLiveEvent(fixture,catalog.events);
@@ -49,9 +57,17 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       const fetched=await fetchReusableOddsPayload(env,matched.event.id,fetchImpl);
       payloads[String(fixtureId)]=fetched.payload;
       matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:fetched.mode,requestedBookmakers:fetched.requestedBookmakers,returnedBookmakers:fetched.returnedBookmakers,fallbackUsed:fetched.fallbackUsed,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
-    }catch(error){matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1,reason:String(error?.message||error)});}
+    }catch(error){
+      const reason=String(error?.message||error);
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1,reason});
+      if(rateLimited(error)){
+        oddsCooldown=await liveAdapter.writeCooldown(env,nowMs,error?.rateLimit||{});
+        stoppedAfterRateLimit=true;
+        break;
+      }
+    }
   }
-  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v85',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),matches}};
+  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v88',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,matches}};
 }
 
-module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,liveQuoteBookmakers,payloadBookmakers,fetchReusableOddsPayload,fetchBet365LivePayloads};
+module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,liveQuoteBookmakers,payloadBookmakers,rateLimited,fetchReusableOddsPayload,fetchBet365LivePayloads};
