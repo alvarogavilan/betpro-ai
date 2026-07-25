@@ -1,33 +1,13 @@
 import worker from '../../worker.js';
-
-const LIVE_CRON = '* * * * *';
-const PREMATCH_CRON = '0 6,12,19 * * *';
-const INTERNAL_LIVE_CRON = 'betpro-live-every-minute-v50';
-const INTERNAL_PREMATCH_CRON = '* * * * *';
-
-function controllerWithCron(controller, cron) {
-  return { ...controller, cron };
-}
-
-function liveRuntimeEnv(env = {}) {
-  return {
-    ...env,
-    BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
-    BETPRO_CRON_DAY_INTERVAL_MINUTES: '1440',
-    BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'true',
-    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'true'
-  };
-}
-
-function prematchRuntimeEnv(env = {}) {
-  return {
-    ...env,
-    BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'true',
-    BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID: '',
-    BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
-    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false'
-  };
-}
+import {
+  LIVE_CRON,
+  PREMATCH_CRON,
+  INTERNAL_LIVE_CRON,
+  INTERNAL_PREMATCH_CRON,
+  controllerWithCron,
+  liveRuntimeEnv,
+  prematchRuntimeEnv
+} from './live-prematch-schedule-v50.js';
 
 export default {
   fetch(request, env, ctx) {
@@ -53,13 +33,4 @@ export default {
 
     return worker.scheduled(controller, env, ctx);
   }
-};
-
-export {
-  LIVE_CRON,
-  PREMATCH_CRON,
-  INTERNAL_LIVE_CRON,
-  INTERNAL_PREMATCH_CRON,
-  liveRuntimeEnv,
-  prematchRuntimeEnv
 };
