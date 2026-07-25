@@ -6,6 +6,14 @@ name: Production Public Audit Observer v73
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/runtime/**'
+      - 'src/operations/**'
+      - 'src/orchestration/**'
+      - 'wrangler.toml'
+      - '.github/workflows/production-public-audit-observer.yml'
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -25,11 +33,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Wait briefly for main deployment promotion
+        if: github.event_name == 'push'
+        shell: bash
+        run: sleep 45
+
       - name: Read sanitized production audit
         shell: bash
         run: |
           set -euo pipefail
-          http=$(curl --silent --show-error --location --retry 2 --retry-delay 5 \
+          http=$(curl --silent --show-error --location --retry 3 --retry-delay 10 \
             --output production-audit.json --write-out '%{http_code}' \
             --header 'accept: application/json' "$AUDIT_URL")
           printf '%s\n' "$http" > production-audit-http.txt
