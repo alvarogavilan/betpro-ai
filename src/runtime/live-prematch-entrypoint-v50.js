@@ -6,6 +6,7 @@ import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
 import { publicProductionAuditResponse } from './public-production-audit.js';
+import { prematchCatalogRetentionEnv } from './bet365-live-catalog-retention-v83.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -47,8 +48,10 @@ export default {
 
   scheduled(controller, env, ctx) {
     if (controller?.cron === PREMATCH_CRON) {
+      const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
+      const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime);
       return Promise.allSettled([
-        worker.scheduled(controller,prematchRuntimeEnv(env),ctx),
+        worker.scheduled(controller,runtimeEnv,ctx),
         runAutomaticShadowSettlement(env)
       ]);
     }
