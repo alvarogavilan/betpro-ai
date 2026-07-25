@@ -1,0 +1,4 @@
+Bible fallback: 8 chapters
+Library fallback: 12 resources
+Pick dossiers: Spanish, expandable, deduplicated
+Performance: settled picks only
