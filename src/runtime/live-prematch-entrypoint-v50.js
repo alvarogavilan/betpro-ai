@@ -5,6 +5,7 @@ import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-set
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
+import { publicProductionAuditResponse } from './public-production-audit.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -34,6 +35,7 @@ export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
+    if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
     if(path==='/assets/ceo-house.js') return request.method==='GET'
       ? ceoKnowledgePicksClientResponse()
