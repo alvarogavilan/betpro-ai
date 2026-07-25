@@ -1,0 +1,1 @@
+Provider daily budget configured at 7500 units in wrangler.toml. Runtime enforcement remains provider-side and scheduler-side; account entitlement must be verified in the provider dashboard.
