@@ -4,6 +4,8 @@ import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
+import { governedScanConsoleResponse } from './governed-scan-console.js';
+import { publicProductionAuditResponse } from './public-production-audit.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -15,10 +17,26 @@ import {
 
 const CEO_DATA_PATHS=new Set(['/api/admin/bible/sections','/api/admin/library/shelves','/api/admin/stats/performance']);
 
+async function runManualGovernedScan(token,request,env,ctx){
+  const target=new URL(request.url);
+  target.pathname='/api/admin/picks/scan-now';
+  target.search='';
+  const response=await worker.fetch(new Request(target.toString(),{
+    method:'POST',
+    headers:{'content-type':'application/json','x-admin-token':token},
+    body:JSON.stringify({confirmRemote:true,dryRun:true,publish:false,telegramSend:false,xPublish:false})
+  }),env,ctx);
+  let body={};
+  try{body=await response.json();}catch{body={ok:false,error:'invalid_scan_response',status:response.status};}
+  return body;
+}
+
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
+    if(path==='/live/production-audit') return publicProductionAuditResponse(env);
+    if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
     if(path==='/assets/ceo-house.js') return request.method==='GET'
       ? ceoKnowledgePicksClientResponse()
       : new Response('',{status:405});
