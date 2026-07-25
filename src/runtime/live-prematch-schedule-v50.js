@@ -1,5 +1,5 @@
 const LIVE_CRON = '*/15 * * * *';
-const PREMATCH_CRON = '0 6,12,19 * * *';
+const PREMATCH_CRON = '0 * * * *';
 const INTERNAL_LIVE_CRON = 'betpro-live-every-fifteen-minutes-v70';
 
 function controllerWithCron(controller, cron) {
@@ -21,7 +21,7 @@ function prematchRuntimeEnv(env = {}) {
     ...env,
     BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
     BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID: '',
-    BETPRO_CRON_DAY_INTERVAL_MINUTES: '240',
+    BETPRO_CRON_DAY_INTERVAL_MINUTES: String(env.BETPRO_CRON_DAY_INTERVAL_MINUTES || '60'),
     BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
     BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false'
   };
