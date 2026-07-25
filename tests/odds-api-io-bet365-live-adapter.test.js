@@ -121,6 +121,30 @@ test('refreshes a shared Bet365 catalog older than the normal freshness window',
   assert.equal(result.events[0].id,'provider-live');
 });
 
+test('reuses the bounded stale catalog while the provider cooldown is active',async()=>{
+  const now=Date.parse('2026-07-20T16:45:00.000Z');
+  const kv=new MemoryKV();
+  await kv.put(prematchAdapter.CATALOG_CACHE_KEY,JSON.stringify({
+    fetchedAt:'2026-07-20T16:20:00.000Z',
+    events:[{ id:'stale-cache',startsAt:'2026-07-20T16:30:00.000Z',homeTeam:'Alpha',awayTeam:'Beta' }]
+  }));
+  await kv.put(adapter.RATE_LIMIT_COOLDOWN_KEY,JSON.stringify({
+    until:'2026-07-20T17:00:00.000Z',reason:'ODDS_API_IO_RATE_LIMITED'
+  }));
+  const result=await adapter.fetchLiveCatalog(
+    { BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV:kv },
+    async()=>{ throw new Error('must_not_call_provider'); },
+    now,
+    [{ fixtureId:780,homeTeam:'Alpha',awayTeam:'Beta' }]
+  );
+  assert.equal(result.suppressed,true);
+  assert.equal(result.attempts.length,0);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].id,'stale-cache');
+  assert.equal(result.cache.used,true);
+  assert.equal(result.cache.usableAfterCooldown,true);
+});
+
 test('ignores shared catalog events outside the bounded live window',async()=>{
   const now=Date.parse('2026-07-20T16:45:00.000Z');
   const kv=new MemoryKV();
