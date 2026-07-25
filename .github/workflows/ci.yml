@@ -29,18 +29,20 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Prepare CI evidence directory
+        run: mkdir -p /tmp/betpro-ci
+
       - name: Install dependencies reproducibly
+        id: install
+        continue-on-error: true
         shell: bash
         run: |
           if [[ -f package-lock.json ]]; then
-            npm ci
+            npm ci > /tmp/betpro-ci/install.log 2>&1
           else
-            echo "package-lock.json not found; falling back to npm install. Commit a lockfile to keep CI reproducible."
-            npm install
+            echo "package-lock.json not found; falling back to npm install." > /tmp/betpro-ci/install.log
+            npm install >> /tmp/betpro-ci/install.log 2>&1
           fi
-
-      - name: Prepare CI evidence directory
-        run: mkdir -p /tmp/betpro-ci
 
       - name: Run tests
         id: tests
@@ -90,6 +92,7 @@ jobs:
       - name: Build CI stage summary
         if: always()
         env:
+          INSTALL: ${{ steps.install.outcome }}
           TESTS: ${{ steps.tests.outcome }}
           WORKER_SYNTAX: ${{ steps.worker_syntax.outcome }}
           SOURCE_SYNTAX: ${{ steps.source_syntax.outcome }}
@@ -99,15 +102,15 @@ jobs:
           WRANGLER: ${{ steps.wrangler.outcome }}
         shell: bash
         run: |
-          cat > /tmp/betpro-ci/summary.txt <<EOF
-          tests=$TESTS
-          worker_syntax=$WORKER_SYNTAX
-          source_syntax=$SOURCE_SYNTAX
-          secrets=$SECRETS
-          whitespace=$WHITESPACE
-          bundle=$BUNDLE
-          wrangler=$WRANGLER
-          EOF
+          printf '%s\n' \
+            "install=$INSTALL" \
+            "tests=$TESTS" \
+            "worker_syntax=$WORKER_SYNTAX" \
+            "source_syntax=$SOURCE_SYNTAX" \
+            "secrets=$SECRETS" \
+            "whitespace=$WHITESPACE" \
+            "bundle=$BUNDLE" \
+            "wrangler=$WRANGLER" > /tmp/betpro-ci/summary.txt
           cat /tmp/betpro-ci/summary.txt
 
       - name: Upload complete CI evidence
@@ -122,6 +125,7 @@ jobs:
       - name: Fail when any validation stage failed
         if: always()
         env:
+          INSTALL: ${{ steps.install.outcome }}
           TESTS: ${{ steps.tests.outcome }}
           WORKER_SYNTAX: ${{ steps.worker_syntax.outcome }}
           SOURCE_SYNTAX: ${{ steps.source_syntax.outcome }}
@@ -131,6 +135,6 @@ jobs:
           WRANGLER: ${{ steps.wrangler.outcome }}
         shell: bash
         run: |
-          for outcome in "$TESTS" "$WORKER_SYNTAX" "$SOURCE_SYNTAX" "$SECRETS" "$WHITESPACE" "$BUNDLE" "$WRANGLER"; do
+          for outcome in "$INSTALL" "$TESTS" "$WORKER_SYNTAX" "$SOURCE_SYNTAX" "$SECRETS" "$WHITESPACE" "$BUNDLE" "$WRANGLER"; do
             [[ "$outcome" == "success" ]] || exit 1
           done
