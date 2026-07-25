@@ -1,4 +1,4 @@
-name: Force production pick scan v53
+name: Force production pick scan v56
 
 on:
   workflow_dispatch:
@@ -6,25 +6,29 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/force-production-scan-v52.yml'
+      - 'wrangler.toml'
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: force-production-pick-scan-v53
+  group: force-production-pick-scan-v56
   cancel-in-progress: false
 
 jobs:
   force-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Validate required secret
         env:
           BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
         run: |
           test -n "$BETPRO_ADMIN_TOKEN" || { echo 'BETPRO_ADMIN_TOKEN is not configured'; exit 1; }
+
+      - name: Allow production deployment to settle
+        run: sleep 60
 
       - name: Force governed PREMATCH and LIVE scan
         id: scan
@@ -94,7 +98,7 @@ jobs:
             pickLanes
           }' status.json > status-safe.json
           {
-            echo '## Forced production scan v53'
+            echo '## Forced production scan v56'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
@@ -115,7 +119,7 @@ jobs:
       - name: Upload safe scan evidence
         uses: actions/upload-artifact@v4
         with:
-          name: force-production-scan-v53-${{ github.run_id }}
+          name: force-production-scan-v56-${{ github.run_id }}
           path: |
             scan-safe.json
             status-safe.json
