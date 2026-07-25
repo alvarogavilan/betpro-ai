@@ -1,4 +1,4 @@
-# Deployment marker: effective-prematch-acceleration-v77-2026-07-25
+# Deployment marker: staggered-provider-load-v78-2026-07-25
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
@@ -36,7 +36,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-25-effective-prematch-acceleration-v77"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-25-staggered-provider-load-v78"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
@@ -46,4 +46,4 @@ BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 binding = "LIVE_KV"
 
 [triggers]
-crons = ["*/15 * * * *", "0 * * * *"]
+crons = ["*/15 * * * *", "7 * * * *"]

@@ -1,5 +1,5 @@
 const LIVE_CRON = '*/15 * * * *';
-const PREMATCH_CRON = '0 * * * *';
+const PREMATCH_CRON = '7 * * * *';
 const INTERNAL_LIVE_CRON = 'betpro-live-every-fifteen-minutes-v70';
 
 function controllerWithCron(controller, cron) {
