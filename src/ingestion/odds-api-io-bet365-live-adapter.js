@@ -258,7 +258,7 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures
   const apiKey=key(env);
   const activeCooldown=await readCooldown(env,nowMs);
   if(activeCooldown){
-    const cached=await readSharedLiveCatalog(env,nowMs);
+    const cached=await readSharedLiveCatalog(env,nowMs,CATALOG_STALE_FALLBACK_TTL_MS);
     return { events:cached.used?cached.events:[],attempts:[],cooldown:activeCooldown,suppressed:true,cache:{...cacheDiagnostics(cached),usableAfterCooldown:cached.used===true} };
   }
   const cached=await readSharedLiveCatalog(env,nowMs);
