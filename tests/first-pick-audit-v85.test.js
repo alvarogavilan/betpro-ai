@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  auditCandidate,
+  blockerStage,
+  buildFirstPickAudit,
+  dominantBlocker,
+  feedCandidates
+} from '../src/operations/first-pick-audit-admin.js';
+
+test('maps blockers to the first failed governed stage',()=>{
+  assert.equal(blockerStage('BET365_LIVE_CATALOG_EMPTY'),'BET365');
+  assert.equal(blockerStage('API_FOOTBALL_RATE_LIMITED'),'LIVE_STATS');
+  assert.equal(blockerStage('MISSING_HISTORICAL_EVIDENCE'),'HISTORICAL');
+  assert.equal(blockerStage('COMMITTEE_VETO_VALUE'),'VALUE');
+  assert.equal(blockerStage('PRIVATE_REVIEW_RECEIPT_REQUIRED'),'TELEGRAM');
+});
+
+test('audits one candidate without relaxing later gates',()=>{
+  const result=auditCandidate({
+    id:'pick-1',eventId:'fixture-1',fixtureName:'Home vs Away',
+    market:{name:'Total Goals',selection:'Over',line:2.5,period:'FULL_TIME'},
+    odds:{bet365:1.95,bet365Verified:true},
+    value:0.061,edge:0.035,confidence:82,
+    blockers:['MISSING_SPORTING_EVIDENCE','COMMITTEE_REJECTED']
+  });
+  assert.equal(result.firstFailedStage,'SPORTING');
+  assert.equal(result.firstBlocker,'MISSING_SPORTING_EVIDENCE');
+  assert.equal(result.stages.find(stage=>stage.key==='BET365').status,'PASSED');
+  assert.equal(result.stages.find(stage=>stage.key==='SPORTING').status,'FAILED');
+  assert.equal(result.stages.find(stage=>stage.key==='COMMITTEE').status,'NOT_REACHED');
+  assert.equal(result.readyForHumanReview,false);
+});
+
+test('deduplicates persisted candidates and includes best pick',()=>{
+  const candidates=feedCandidates({
+    bestPick:{id:'best'},
+    picks:[{id:'a'},{id:'a'}],
+    rejected:[{id:'b'}]
+  });
+  assert.deepEqual(candidates.map(item=>item.id),['best','a','b']);
+});
+
+test('reports the dominant bottleneck and nearest candidate',()=>{
+  const audit=buildFirstPickAudit({
+    feed:{picks:[
+      {id:'a',market:{name:'1X2',selection:'HOME'},odds:{bet365:2,bet365Verified:true},confidence:90,blockers:['MISSING_HISTORICAL_EVIDENCE']},
+      {id:'b',market:{name:'BTTS',selection:'YES'},odds:{bet365:1.8,bet365Verified:true},confidence:70,blockers:['MISSING_HISTORICAL_EVIDENCE']},
+      {id:'c',market:{name:'Totals',selection:'OVER',line:2.5},blockers:['BET365_QUOTE_REQUIRED']}
+    ]},
+    status:{pickLanes:{prematch:{nearestBlocker:'MISSING_HISTORICAL_EVIDENCE'},live:{nearestBlocker:'BET365_LIVE_CATALOG_EMPTY'}}}
+  });
+  assert.equal(audit.summary.candidatesAudited,3);
+  assert.equal(audit.summary.dominantBlocker.stage,'HISTORICAL');
+  assert.equal(audit.summary.dominantBlocker.count,2);
+  assert.equal(audit.summary.nearestCandidate.id,'a');
+  assert.equal(audit.safety.providerCalls,0);
+  assert.equal(audit.safety.thresholdsChanged,false);
+});
+
+test('dominant blocker is explicit when there are no candidates',()=>{
+  assert.deepEqual(dominantBlocker([]),{stage:'NO_CANDIDATES',count:0,total:0,share:0});
+});
