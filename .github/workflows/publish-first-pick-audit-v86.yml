@@ -1,0 +1,122 @@
+name: Publish Current First Pick Audit v86
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-first-pick-audit-v86.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-current-first-pick-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Read persisted first-pick gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      RESULT_ISSUE: '692'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Allow production deployment to settle
+        shell: bash
+        run: sleep 45
+
+      - name: Fetch read-only first-pick audit
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 60 \
+            --output first-pick-audit.json --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/first-pick-audit" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          exit_code=$?
+          set -e
+          [[ -s first-pick-audit.json ]] || printf '{}\n' > first-pick-audit.json
+          printf '%s\n' "$status" > first-pick-audit-http.txt
+          printf '%s\n' "$exit_code" > first-pick-audit-exit.txt
+
+      - name: Build bounded publication
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const readJson=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};}};
+          const readText=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
+          const audit=readJson('first-pick-audit.json');
+          const summary=audit?.summary||{};
+          const nearest=summary?.nearestCandidate||null;
+          const output={
+            observedAt:new Date().toISOString(),
+            workflowRunId:Number(process.env.GITHUB_RUN_ID),
+            workflowSha:process.env.GITHUB_SHA,
+            runtimeTarget:process.env.BETPRO_WORKER_BASE_URL,
+            httpStatus:Number(readText('first-pick-audit-http.txt'))||null,
+            curlExit:Number(readText('first-pick-audit-exit.txt'))||0,
+            ok:audit?.ok===true,
+            build:audit?.build||null,
+            mode:audit?.mode||null,
+            candidatesAudited:Number(summary?.candidatesAudited||0),
+            readyForHumanReview:Number(summary?.readyForHumanReview||0),
+            dominantBlocker:summary?.dominantBlocker||null,
+            nearestCandidate:nearest?{
+              id:nearest.id||null,
+              eventId:nearest.eventId||null,
+              fixture:nearest.fixture||null,
+              market:nearest.market||null,
+              selection:nearest.selection||null,
+              line:nearest.line??null,
+              period:nearest.period||null,
+              state:nearest.state||null,
+              firstFailedStage:nearest.firstFailedStage||null,
+              firstBlocker:nearest.firstBlocker||null,
+              readyForHumanReview:nearest.readyForHumanReview===true,
+              stages:nearest.stages||[]
+            }:null,
+            pipelineFallback:audit?.pipelineFallback||null,
+            privateReview:audit?.privateReview||null,
+            safety:audit?.safety||null
+          };
+          fs.writeFileSync('first-pick-audit-summary.json',JSON.stringify(output,null,2));
+          NODE
+
+      - name: Publish exact redacted audit to issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_url="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          body=$(printf 'Updated automatically by the protected read-only First Pick Audit.\n\nRun: %s\n\n```json\n%s\n```' "$run_url" "$(cat first-pick-audit-summary.json)")
+          gh issue edit "$RESULT_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
+
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-pick-audit-v86-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            first-pick-audit.json
+            first-pick-audit-http.txt
+            first-pick-audit-exit.txt
+            first-pick-audit-summary.json
