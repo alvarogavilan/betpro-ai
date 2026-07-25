@@ -7,7 +7,7 @@ import {
   INTERNAL_PREMATCH_CRON,
   liveRuntimeEnv,
   prematchRuntimeEnv
-} from '../src/runtime/live-prematch-entrypoint-v50.js';
+} from '../src/runtime/live-prematch-schedule-v50.js';
 
 test('separates live and prematch schedules', () => {
   assert.equal(LIVE_CRON, '* * * * *');
