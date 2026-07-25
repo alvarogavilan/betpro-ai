@@ -9,8 +9,8 @@ import {
   prematchRuntimeEnv
 } from '../src/runtime/live-prematch-schedule-v50.js';
 
-test('separates live and prematch schedules', () => {
-  assert.equal(LIVE_CRON, '* * * * *');
+test('separates live and prematch schedules without overlapping minute-window retries', () => {
+  assert.equal(LIVE_CRON, '*/2 * * * *');
   assert.equal(PREMATCH_CRON, '0 6,12,19 * * *');
   assert.notEqual(INTERNAL_LIVE_CRON, INTERNAL_PREMATCH_CRON);
 });
