@@ -67,7 +67,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       }
     }
   }
-  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v87',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,matches}};
+  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v88',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,matches}};
 }
 
 module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,liveQuoteBookmakers,payloadBookmakers,rateLimited,fetchReusableOddsPayload,fetchBet365LivePayloads};
