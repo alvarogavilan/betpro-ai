@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "programme": "BetPro AI CEO programme",
+  "updatedAt": "2026-07-25T00:00:00+02:00",
+  "sourceIssue": 451,
+  "rules": {
+    "picksRemainP0": true,
+    "bet365Required": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false,
+    "payments": false
+  },
+  "sections": [
+    {
+      "id": "governed-picks",
+      "title": "Governed pick lifecycle",
+      "status": "IN_PROGRESS",
+      "reviewedAt": "2026-07-25",
+      "completed": 6,
+      "total": 8,
+      "evidence": ["PR-450", "PR-453", "PR-556", "PR-659", "PR-660", "PR-661"],
+      "remaining": [
+        "Confirm current production chat readiness with real private, Gratis and Premium receipts",
+        "Observe the next real candidate through private decision and selected public delivery"
+      ]
+    },
+    {
+      "id": "three-season-football-data",
+      "title": "Football statistics: last 2–3 seasons",
+      "status": "IN_PROGRESS",
+      "reviewedAt": "2026-07-25",
+      "completed": 4,
+      "total": 6,
+      "evidence": ["PR-452"],
+      "remaining": [
+        "Connect production ingestion manifests and deduplication for every configured competition/provider",
+        "Measure real production coverage"
+      ]
+    },
+    {
+      "id": "marketing-growth",
+      "title": "Marketing and follower acquisition",
+      "status": "IN_PROGRESS",
+      "reviewedAt": "2026-07-25",
+      "completed": 2,
+      "total": 5,
+      "evidence": ["docs/marketing/MARKETING_OPERATING_BIBLE.md", "PR-657"],
+      "remaining": [
+        "Verify current X production readiness from a truth artifact",
+        "Publish only after real OAuth and audit receipts",
+        "Record attributable follower and subscriber deltas"
+      ]
+    },
+    {
+      "id": "lawful-library",
+      "title": "Lawful library and employee learning",
+      "status": "COMPLETE",
+      "reviewedAt": "2026-07-25",
+      "completed": 4,
+      "total": 4,
+      "evidence": [
+        "docs/knowledge-library/catalog.json",
+        "docs/knowledge-library/READING_PORTAL.md",
+        "PR-657"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "last-minute-intelligence",
+      "title": "Last-minute intelligence",
+      "status": "NOT_STARTED",
+      "reviewedAt": "2026-07-25",
+      "completed": 0,
+      "total": 4,
+      "evidence": [],
+      "remaining": [
+        "Verified official/team/competition/provider signals",
+        "Temporal provenance and contradiction state",
+        "Rumour quarantine",
+        "Material-change candidate re-evaluation"
+      ]
+    },
+    {
+      "id": "living-bible",
+      "title": "Living Bible",
+      "status": "IN_PROGRESS",
+      "reviewedAt": "2026-07-25",
+      "completed": 3,
+      "total": 4,
+      "evidence": ["PR-454", "PR-657", "docs/bible/PROGRAM_COVERAGE.json", "scripts/check-bible-program.mjs"],
+      "remaining": ["Seed production Bible KV only from approved versioned sections"]
+    },
+    {
+      "id": "intelligence-platform",
+      "title": "BetPro Intelligence Platform",
+      "status": "ARCHITECTURE_COMPLETE",
+      "reviewedAt": "2026-07-25",
+      "completed": 1,
+      "total": 3,
+      "evidence": ["docs/intelligence/BETPRO_INTELLIGENCE_PLATFORM_V1.md", "PR-657"],
+      "remaining": ["Implement provider-neutral Brain Gateway runtime", "Add grounded evaluation harness"]
+    }
+  ]
+}
