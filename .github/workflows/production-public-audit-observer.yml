@@ -1,19 +1,14 @@
-name: Production Public Audit Observer v73
+name: Autonomous Production Operations Controller v74
 
 # Cloudflare remains the sole recurring provider executor.
-# This observer only reads a sanitized public KV-backed status endpoint.
-# It performs zero provider, Shadow Ledger, Telegram, X, betting or payment calls.
+# This controller only reads the sanitized public audit endpoint, classifies the
+# nearest blocker and maintains GitHub operational evidence. It performs zero
+# provider, Shadow Ledger, Telegram, X, betting or payment calls.
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'src/runtime/**'
-      - 'src/operations/**'
-      - 'src/orchestration/**'
-      - 'wrangler.toml'
-      - '.github/workflows/production-public-audit-observer.yml'
   schedule:
     - cron: '7,22,37,52 * * * *'
 
@@ -21,54 +16,102 @@ permissions:
   contents: read
   issues: write
 
-env:
-  AUDIT_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev/live/production-audit
-
 concurrency:
-  group: betpro-production-public-audit-observer-v73
+  group: betpro-autonomous-production-operations-v74
   cancel-in-progress: true
 
+env:
+  AUDIT_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev/live/production-audit
+  PRIMARY_ISSUE: '254'
+  ACTION_ISSUE_TITLE: 'Autonomous next action: first real pick'
+
 jobs:
-  observe:
+  observe-classify-and-route:
+    name: Observe, classify and route the next production action
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Wait briefly for main deployment promotion
+      - name: Wait for main deployment promotion
         if: github.event_name == 'push'
         shell: bash
-        run: sleep 45
+        run: sleep 60
 
       - name: Read sanitized production audit
+        id: audit
         shell: bash
         run: |
           set -euo pipefail
-          http=$(curl --silent --show-error --location --retry 3 --retry-delay 10 \
+          http=$(curl --silent --show-error --location --retry 4 --retry-delay 10 \
+            --connect-timeout 20 --max-time 90 \
             --output production-audit.json --write-out '%{http_code}' \
             --header 'accept: application/json' "$AUDIT_URL")
           printf '%s\n' "$http" > production-audit-http.txt
-          [[ "$http" -ge 200 && "$http" -lt 300 ]]
           jq -e '.ok == true and .safety.secretsExposed == false and .safety.providerCallsExecutedByThisRequest == 0' production-audit.json >/dev/null
+          [[ "$http" -ge 200 && "$http" -lt 300 ]]
 
-      - name: Build observer evidence
+      - name: Classify nearest blocker and build action contract
         if: always()
         shell: bash
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+
           const readJson=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return {};}};
           const readText=p=>{try{return fs.readFileSync(p,'utf8').trim();}catch{return '';}};
           const audit=readJson('production-audit.json');
+          const httpStatus=Number(readText('production-audit-http.txt'))||null;
+          const blocker=String(
+            audit?.currentBlocker ||
+            audit?.lanes?.prematch?.nearestBlocker ||
+            audit?.lanes?.live?.nearestBlocker ||
+            audit?.provider?.error ||
+            (httpStatus && httpStatus >= 200 && httpStatus < 300 ? 'NO_CURRENT_BLOCKER_REPORTED' : 'PRODUCTION_AUDIT_UNREADABLE')
+          ).trim().toUpperCase();
+
+          const routes=[
+            {match:/PENDING_HUMAN_REVIEW|PICK_READY|REVIEW_READY/,category:'PICK_READY_FOR_HUMAN_REVIEW',priority:1,action:'Preserve the Shadow Ledger record, confirm the private Telegram receipt and present the pick for human approval. Do not publish or bet automatically.'},
+            {match:/TELEGRAM|PRIVATE_REVIEW|RECEIPT/,category:'PRIVATE_REVIEW_DELIVERY',priority:2,action:'Repair only the private-review delivery or receipt persistence path. Keep the valid candidate unchanged.'},
+            {match:/BET365|BOOKMAKER|EXACT_MARKET|MARKET_IDENTITY|QUOTE/,category:'BET365_OR_EXACT_MARKET',priority:3,action:'Correct the Bet365 exact market/selection/line join or quote freshness. Do not substitute another bookmaker for Bet365.'},
+            {match:/API_FOOTBALL|FIXTURE|LIVE_STAT|STATISTICS|PROVIDER|RATE_LIMIT|QUOTA/,category:'PROVIDER_OR_LIVE_STATISTICS',priority:4,action:'Restore real fixture/statistics access using configured providers, cache and bounded retries. Do not fabricate fixtures or statistics.'},
+            {match:/HISTORICAL|SPORTING_EVIDENCE|MARKET_EVIDENCE|INTELLIGENCE_EVIDENCE|EVIDENCE_JOIN/,category:'EVIDENCE_JOIN',priority:5,action:'Repair only the missing historical, sporting or market evidence join for the already identified fixture.'},
+            {match:/VALUE|PROBABILITY|EDGE|EV/,category:'PROBABILITY_OR_VALUE',priority:6,action:'Audit probability, implied probability, edge and expected-value inputs. Do not lower thresholds merely to force a pick.'},
+            {match:/COMMITTEE|VETO|REJECTED/,category:'COMMITTEE_DECISION',priority:7,action:'Expose the exact committee veto and correct only invalid or missing inputs. Preserve legitimate vetoes and thresholds.'},
+            {match:/STALE|UNREADABLE|NO_CURRENT|AUDIT/,category:'OBSERVABILITY',priority:8,action:'Restore fresh persisted production evidence before changing the decision pipeline.'}
+          ];
+          const route=routes.find(item=>item.match.test(blocker))||{
+            category:'UNCLASSIFIED_CURRENT_BLOCKER',priority:9,
+            action:'Inspect the sanitized audit and current main runtime, then create one focused fix for the first reproducible blocker.'
+          };
+
+          const generatedAt=new Date().toISOString();
+          const lastRunAt=audit?.freshness?.lastRunAt||audit?.scheduler?.lastRunAt||null;
+          const ageMinutes=audit?.freshness?.ageMinutes??null;
+          const stale=audit?.freshness?.stale===true || (Number.isFinite(Number(ageMinutes)) && Number(ageMinutes)>45);
+          const picksReady=Number(audit?.scheduler?.picksReadyForReview??audit?.counts?.picksReadyForReview??0);
+          const verifiedReceipt=audit?.privateReview?.verifiedReceiptPresent===true || audit?.privateReview?.verifiedPrivateReceiptEver===true;
+
           const evidence={
             runId:Number(process.env.GITHUB_RUN_ID),
             runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT||1),
             sha:process.env.GITHUB_SHA,
-            observedAt:new Date().toISOString(),
-            mode:'public_read_only_observer_v73',
-            httpStatus:Number(readText('production-audit-http.txt'))||null,
+            event:process.env.GITHUB_EVENT_NAME,
+            observedAt:generatedAt,
+            mode:'autonomous_read_only_operations_controller_v74',
+            httpStatus,
+            classification:{blocker,category:route.category,priority:route.priority,recommendedAction:route.action},
+            runtime:{build:audit?.build||null,lastRunAt,ageMinutes,stale,picksReadyForReview:picksReady,verifiedPrivateReceipt:verifiedReceipt},
             audit,
-            safety:{providerRequestsExecuted:0,shadowWrites:0,telegramRequests:0,xRequests:0,betting:false,payments:false}
+            safety:{providerRequestsExecuted:0,shadowWrites:0,telegramRequests:0,xRequests:0,betting:false,payments:false,thresholdsChanged:false}
           };
           fs.writeFileSync('production-audit-evidence.json',JSON.stringify(evidence,null,2));
+
+          const status = picksReady>0
+            ? 'PICK READY: human review is the immediate action.'
+            : stale
+              ? 'BLOCKED: production evidence is stale or unreadable.'
+              : `BLOCKED at ${route.category}: ${blocker}`;
+          const actionBody=`## Autonomous operations status\n\n**Status:** ${status}\n\n**Priority:** ${route.priority}\n\n**Current blocker:** \`${blocker}\`\n\n**Required next action:** ${route.action}\n\n**Production build:** \`${audit?.build||'unknown'}\`\n\n**Last runtime cycle:** ${lastRunAt||'not reported'}\n\n**Audit age:** ${ageMinutes??'unknown'} minutes\n\n**Picks ready for review:** ${picksReady}\n\n**Verified private Telegram receipt:** ${verifiedReceipt?'yes':'no'}\n\n### Immutable safety boundary\nBet365, exact market identity, LIVE statistics, evidence, Value, committee vetoes and human review remain mandatory. No automatic betting or payments.\n\nRun: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          fs.writeFileSync('next-action.md',actionBody);
           NODE
 
       - name: Publish current production truth to issue 254
@@ -78,17 +121,39 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by the read-only public audit observer v73. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat production-audit-evidence.json)")
-          gh issue edit 254 --repo "$GITHUB_REPOSITORY" --body "$body"
+          body=$(printf 'Updated automatically by autonomous operations controller v74. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
+          gh issue edit "$PRIMARY_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
 
-      - name: Upload audit evidence
+      - name: Maintain one autonomous next-action issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$ACTION_ISSUE_TITLE in:title" --json number,title --jq 'map(select(.title == env.ACTION_ISSUE_TITLE))[0].number // empty')
+          if [[ -n "$number" ]]; then
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file next-action.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$ACTION_ISSUE_TITLE" --body-file next-action.md
+          fi
+
+      - name: Upload autonomous operations evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: production-public-audit-v73-${{ github.run_id }}
-          retention-days: 14
+          name: autonomous-production-operations-v74-${{ github.run_id }}
+          retention-days: 30
           if-no-files-found: error
           path: |
             production-audit.json
             production-audit-http.txt
             production-audit-evidence.json
+            next-action.md
+
+      - name: Fail visibly when production truth is unavailable
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e '.httpStatus >= 200 and .httpStatus < 300 and .audit.ok == true' production-audit-evidence.json >/dev/null
