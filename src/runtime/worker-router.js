@@ -16,6 +16,7 @@ const MAX_ATTEMPTS_CAP=4;
 const MANUAL_AUDIT_PATH='/api/operations/manual-prematch-audit-v25';
 const MANUAL_AUDIT_CRON='* * * * *';
 const MANUAL_AUDIT_CRON_ENV='BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED';
+const LIVE_SKIP_PREMATCH_FEED_ENV='BETPRO_LIVE_SKIP_PREMATCH_FEED';
 const MANUAL_AUDIT_TOKEN_SHA256='a2cadb2b1b386a3fcb0b8289b3612b95f2b83fee67187bada8423e2aba9159fc';
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
@@ -131,6 +132,16 @@ async function ensureBoundedAccountConsensus(env={},state={},ensureSelection=ens
   catch{return{attempted:true,ok:false,idempotent:false,mutated:false,target:'Unibet',mode:'ACCOUNT_SELECTION_REQUIRED',error:'BOOKMAKER_SELECTION_RECOVERY_FAILED',httpStatus:null,bet365Selected:false,targetSelected:false,accountConsensusReady:false};}
 }
 function activePeerConsensusReceipt(){return{attempted:false,ok:true,skipped:'ACTIVE_PEERS_PLUS_BET365_REFERENCE',idempotent:true,mutated:false,target:null,mode:'THE_ODDS_API_PEERS_PLUS_BET365_REFERENCE',error:null,httpStatus:null,bet365Selected:true,targetSelected:false,accountConsensusReady:false,accountMutationRequired:false};}
+function liveOnlyFeedBypassEnabled(env={}){return enabled(env?.[LIVE_SKIP_PREMATCH_FEED_ENV]);}
+function liveOnlyAdaptiveSkip(controller={}){
+  const at=new Date().toISOString();
+  return{
+    ok:true,skipped:true,reason:'adaptive_cadence',liveOnly:true,source:'live_provider_isolation',
+    runId:`live-only-${at}`,version:'live-only-provider-isolation-v84',dryRun:true,startedAt:at,completedAt:at,cron:clean(controller?.cron)||null,
+    metrics:{eventsReceived:0,opportunitiesAccepted:0,opportunitiesRejected:0,picksReadyForReview:0,bestPickId:null,providerError:null},
+    safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,externalEffectsExecuted:false}
+  };
+}
 
 async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){
   const state=await readBoundedForceState(env);
@@ -138,6 +149,7 @@ async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchest
   const runtimeEnv=runtimeWithoutLegacyForce(env);
   const orchestrator=async args=>{
     const common={...args,env:runtimeEnv,controller:args?.controller||controller};
+    if(liveOnlyFeedBypassEnabled(runtimeEnv))return liveOnlyAdaptiveSkip(common.controller);
     return scheduledFeedOrchestrator(state.pending?{...common,source:'remote',force:true,dryRun:true}:common);
   };
   let result;
@@ -220,4 +232,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,manualAuditBookmakerSelection,activePeerConsensusReceipt,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,LIVE_SKIP_PREMATCH_FEED_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,manualAuditBookmakerSelection,activePeerConsensusReceipt,liveOnlyFeedBypassEnabled,liveOnlyAdaptiveSkip,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
