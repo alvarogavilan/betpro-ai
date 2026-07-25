@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import liveQuoteNormalizer from '../../src/intelligence/bet365-live-quote-normalizer.js';
 import {
   rankedLiveConsensusCandidates,
   fetchLiveConsensus
 } from '../../src/orchestration/governed-pick-review-cycle.js';
 
 const now='2026-07-21T14:40:00.000Z';
-const first={market:'next_goal',selection:'home',line:null,bet365Verified:true,selectionEligible:true,expectedValue:0.31,opportunityScore:91};
-const second={market:'total_goals_live',selection:'over',line:2.5,bet365Verified:true,selectionEligible:true,expectedValue:0.22,opportunityScore:84};
-function market(name,selection,line,decimalOdd){return{name,updatedAt:now,odds:[{selection,line,decimalOdd}]};}
+const first={market:'next_goal',selection:'home',line:null,period:'live',bet365Verified:true,selectionEligible:true,expectedValue:0.31,opportunityScore:91};
+const second={market:'total_goals_live',selection:'over',line:2.5,period:'live',bet365Verified:true,selectionEligible:true,expectedValue:0.22,opportunityScore:84};
+function market(name,selection,line,decimalOdd){return{name,period:'LIVE',updatedAt:now,odds:[{selection,line,decimalOdd}]};}
 
 function payload(){return{
   updatedAt:now,
@@ -39,6 +40,61 @@ test('uses one provider response and selects the first ranked line with three re
   assert.equal(result.candidatesExamined,2);
   assert.equal(result.bookmakerCount,3);
   assert.equal(result.bet365.bookmaker,'Bet365');
+  assert.equal(result.source,'provider');
+  assert.equal(result.providerRequests,1);
+});
+
+test('reuses a complete prefetched scan payload without a second provider request',async()=>{
+  let calls=0;
+  const result=await fetchLiveConsensus({
+    env:{BETPRO_ODDS_API_IO_KEY:'test'},eventId:'event-1',selected:first,selectedCandidates:[first,second],
+    prefetchedQuotes:liveQuoteNormalizer.normalizeLiveQuotes(payload(),Date.parse(now)),
+    prefetchedConsensusComplete:true,
+    nowMs:Date.parse(now),
+    fetchImpl:async()=>{calls+=1;throw new Error('must_not_call_provider');}
+  });
+  assert.equal(calls,0);
+  assert.equal(result.ok,true);
+  assert.equal(result.selectedCandidate,second);
+  assert.equal(result.bookmakerCount,3);
+  assert.equal(result.source,'prefetched_scan_payload');
+  assert.equal(result.providerRequests,0);
+});
+
+test('complete prefetched consensus remains fail-closed without repeating an insufficient request',async()=>{
+  const limited=payload();
+  delete limited.bookmakers.SingBet;
+  let calls=0;
+  const result=await fetchLiveConsensus({
+    env:{BETPRO_ODDS_API_IO_KEY:'test'},eventId:'event-1',selected:first,selectedCandidates:[first,second],
+    prefetchedQuotes:liveQuoteNormalizer.normalizeLiveQuotes(limited,Date.parse(now)),
+    prefetchedConsensusComplete:true,
+    nowMs:Date.parse(now),
+    fetchImpl:async()=>{calls+=1;throw new Error('must_not_repeat_complete_request');}
+  });
+  assert.equal(calls,0);
+  assert.equal(result.ok,false);
+  assert.deepEqual(result.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  assert.equal(result.bookmakerCount,2);
+  assert.equal(result.source,'prefetched_scan_payload');
+});
+
+test('Bet365-only capability fallback may attempt the configured consensus once',async()=>{
+  const limited=payload();
+  delete limited.bookmakers['Winamax FR'];
+  delete limited.bookmakers.SingBet;
+  let calls=0;
+  const result=await fetchLiveConsensus({
+    env:{BETPRO_ODDS_API_IO_KEY:'test'},eventId:'event-1',selected:first,selectedCandidates:[first,second],
+    prefetchedQuotes:liveQuoteNormalizer.normalizeLiveQuotes(limited,Date.parse(now)),
+    prefetchedConsensusComplete:false,
+    nowMs:Date.parse(now),
+    fetchImpl:async()=>{calls+=1;return{ok:true,status:200,json:async()=>payload()};}
+  });
+  assert.equal(calls,1);
+  assert.equal(result.ok,true);
+  assert.equal(result.source,'provider');
+  assert.equal(result.providerRequests,1);
 });
 
 test('remains fail-closed when no ranked line reaches three bookmakers',async()=>{

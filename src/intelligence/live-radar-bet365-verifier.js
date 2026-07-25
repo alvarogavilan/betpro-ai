@@ -2,7 +2,7 @@ const normalizer = require('./bet365-live-quote-normalizer');
 const ranker = require('./live-market-opportunity-ranker');
 const lineExpander = require('./live-market-line-expander');
 
-const { normalizeBet365LiveQuotes, verifyBet365LiveCandidate } = normalizer;
+const { normalizeLiveQuotes,normalizeBet365LiveQuotes, verifyBet365LiveCandidate } = normalizer;
 const { evaluateMarketOpportunity, rankVerifiedMarketOpportunities } = ranker;
 const { expandLiveMarketCandidates } = lineExpander;
 
@@ -13,7 +13,11 @@ function cloneCandidate(candidate = {}) {
 function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now()) {
   const sourceCandidates = Array.isArray(radar?.recommendedMarkets) ? radar.recommendedMarkets : [];
   const candidates = expandLiveMarketCandidates(sourceCandidates);
+  const prefetchedConsensusQuotes = normalizeLiveQuotes(bet365Payload, nowMs);
   const quotes = normalizeBet365LiveQuotes(bet365Payload, nowMs);
+  const prefetchMetadata = bet365Payload?.__betproConsensusPrefetch && typeof bet365Payload.__betproConsensusPrefetch === 'object'
+    ? bet365Payload.__betproConsensusPrefetch
+    : {};
   const verifiedMarkets = [];
   const pendingMarkets = [];
 
@@ -68,6 +72,9 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
     discardedVerifiedMarkets,
     bestVerifiedMarket,
     pendingMarkets,
+    prefetchedConsensusQuotes,
+    prefetchedConsensusComplete: prefetchMetadata.complete === true,
+    prefetchedConsensusMode: prefetchMetadata.mode || null,
     marketCoverage: coverage,
     marketIntelligence: {
       strategy: 'HIGHEST_POSITIVE_EXPECTED_VALUE_ACROSS_EXACT_VERIFIED_LIVE_LINES',
@@ -90,6 +97,9 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
       selectedImpliedProbability: bestVerifiedMarket?.impliedProbability ?? null,
       unquotedAlternatives: pendingMarkets.length,
       selectedLineReady,
+      consensusPrefetched:prefetchedConsensusQuotes.length>0,
+      consensusPrefetchComplete:prefetchMetadata.complete===true,
+      consensusBookmakers:[...new Set(prefetchedConsensusQuotes.map(quote=>quote.bookmaker))],
       noResultMarketPreference: true,
       humanReviewRequired: true
     },
