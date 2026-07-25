@@ -1,4 +1,4 @@
-name: Force production pick scan v58
+name: Force production pick scan v59
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: force-production-pick-scan-v58
+  group: force-production-pick-scan-v59
   cancel-in-progress: false
 
 jobs:
@@ -122,7 +122,7 @@ jobs:
             jq -n --arg outcome "$STATUS_OUTCOME" '{ok:false,statusUnavailable:true,outcome:$outcome}' > status-safe.json
           fi
           {
-            echo '## Forced production scan v58'
+            echo '## Forced production scan v59'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
@@ -148,7 +148,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: force-production-scan-v58-${{ github.run_id }}
+          name: force-production-scan-v59-${{ github.run_id }}
           path: |
             scan-safe.json
             status-safe.json
