@@ -1,4 +1,4 @@
-name: Immediate Public Pick Status v82
+name: Immediate Public Pick Status v83
 
 on:
   push:
@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 5
     env:
       BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_STATUS_PROBE_REVISION: v83
     steps:
       - uses: actions/checkout@v4
 
@@ -57,6 +58,7 @@ jobs:
             observedAt:new Date().toISOString(),
             workflowRunId:Number(process.env.GITHUB_RUN_ID),
             workflowSha:process.env.GITHUB_SHA,
+            revision:process.env.BETPRO_STATUS_PROBE_REVISION,
             runtimeTarget:process.env.BETPRO_PUBLIC_BASE_URL,
             httpStatus:Number(readText('immediate-public-pick-status-http.txt'))||null,
             curlExit:Number(readText('immediate-public-pick-status-exit.txt'))||0,
@@ -81,8 +83,8 @@ jobs:
             const fs=require('fs');
             const summary=JSON.parse(fs.readFileSync('immediate-public-pick-status-summary.json','utf8'));
             const issueNumber=254;
-            const start='<!-- betpro-immediate-public-pick-status-v82:start -->';
-            const end='<!-- betpro-immediate-public-pick-status-v82:end -->';
+            const start='<!-- betpro-immediate-public-pick-status:start -->';
+            const end='<!-- betpro-immediate-public-pick-status:end -->';
             const runUrl=`${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const block=[
               start,
@@ -91,6 +93,7 @@ jobs:
               `Observed: ${summary.observedAt}`,
               `Run: ${runUrl}`,
               `Workflow SHA: ${summary.workflowSha}`,
+              `Revision: ${summary.revision}`,
               `Readable: **${summary.readable?'yes':'no'}**`,
               `Nearest blocker: **${summary.nearestBlocker||'NONE'}**`,
               `Picks ready: **${Number(summary.metrics?.picksReadyForReview||0)}**`,
@@ -114,7 +117,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: immediate-public-pick-status-v82-${{ github.run_id }}
+          name: immediate-public-pick-status-v83-${{ github.run_id }}
           retention-days: 7
           if-no-files-found: error
           path: |
