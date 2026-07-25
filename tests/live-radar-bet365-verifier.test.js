@@ -41,6 +41,21 @@ test('verifies and ranks every live candidate only with exact fresh Bet365 quote
   assert.ok(result.bestVerifiedMarket.expectedValue>0);
 });
 
+test('carries fresh multi-bookmaker quotes for zero-call downstream consensus',()=>{
+  const input=payload({
+    totals:[{ selection:'over',line:2.5,price:1.91 }],
+    next:[{ selection:'home',price:2.2 }]
+  });
+  input.bookmakers['Winamax FR']=[{name:'TOTAL GOALS',period:'live',updatedAt:'2026-07-15T20:19:30.000Z',odds:[{selection:'over',line:2.5,price:1.9}]}];
+  input.bookmakers.SingBet=[{name:'TOTAL GOALS',period:'live',updatedAt:'2026-07-15T20:19:30.000Z',odds:[{selection:'over',line:2.5,price:1.93}]}];
+  input.__betproConsensusPrefetch={complete:true,mode:'governed_consensus'};
+  const result=verifyRadarCandidates(radar(),input,nowMs);
+  assert.equal(result.prefetchedConsensusComplete,true);
+  assert.equal(result.prefetchedConsensusMode,'governed_consensus');
+  assert.equal(result.prefetchedConsensusQuotes.length,4);
+  assert.deepEqual(result.marketIntelligence.consensusBookmakers,['Bet365','Winamax FR','SingBet']);
+});
+
 test('advances the best exact verified line while leaving unquoted alternatives visibly pending',()=>{
   const result=verifyRadarCandidates(radar(),payload({
     totals:[{ selection:'over',line:3.5,price:2.4 }],
