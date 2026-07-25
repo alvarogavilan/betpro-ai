@@ -1,4 +1,4 @@
-name: Autonomous Production Operations Controller v74
+name: Autonomous Production Operations Controller v75
 
 # Cloudflare remains the sole recurring provider executor.
 # This controller only reads the sanitized public audit endpoint, classifies the
@@ -17,7 +17,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: betpro-autonomous-production-operations-v74
+  group: betpro-autonomous-production-operations-v75
   cancel-in-progress: true
 
 env:
@@ -61,6 +61,7 @@ jobs:
           const audit=readJson('production-audit.json');
           const httpStatus=Number(readText('production-audit-http.txt'))||null;
           const blocker=String(
+            audit?.nearestCurrentBlocker ||
             audit?.currentBlocker ||
             audit?.lanes?.prematch?.nearestBlocker ||
             audit?.lanes?.live?.nearestBlocker ||
@@ -88,7 +89,7 @@ jobs:
           const ageMinutes=audit?.freshness?.ageMinutes??null;
           const stale=audit?.freshness?.stale===true || (Number.isFinite(Number(ageMinutes)) && Number(ageMinutes)>45);
           const picksReady=Number(audit?.scheduler?.picksReadyForReview??audit?.counts?.picksReadyForReview??0);
-          const verifiedReceipt=audit?.privateReview?.verifiedReceiptPresent===true || audit?.privateReview?.verifiedPrivateReceiptEver===true;
+          const verifiedReceipt=audit?.verifiedPrivateReceiptEver===true || audit?.privateReview?.verifiedReceiptPresent===true || audit?.privateReview?.verifiedPrivateReceiptEver===true;
 
           const evidence={
             runId:Number(process.env.GITHUB_RUN_ID),
@@ -96,7 +97,7 @@ jobs:
             sha:process.env.GITHUB_SHA,
             event:process.env.GITHUB_EVENT_NAME,
             observedAt:generatedAt,
-            mode:'autonomous_read_only_operations_controller_v74',
+            mode:'autonomous_read_only_operations_controller_v75',
             httpStatus,
             classification:{blocker,category:route.category,priority:route.priority,recommendedAction:route.action},
             runtime:{build:audit?.build||null,lastRunAt,ageMinutes,stale,picksReadyForReview:picksReady,verifiedPrivateReceipt:verifiedReceipt},
@@ -121,7 +122,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by autonomous operations controller v74. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
+          body=$(printf 'Updated automatically by autonomous operations controller v75. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
           gh issue edit "$PRIMARY_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
 
       - name: Maintain one autonomous next-action issue
@@ -142,7 +143,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: autonomous-production-operations-v74-${{ github.run_id }}
+          name: autonomous-production-operations-v75-${{ github.run_id }}
           retention-days: 30
           if-no-files-found: error
           path: |
