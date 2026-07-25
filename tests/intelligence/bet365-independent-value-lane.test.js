@@ -40,7 +40,7 @@ test('a low price is rejected when only the point estimate looks attractive but 
 
 test('draw-no-bet expected value is settlement-aware and includes the push',()=>{
   const profile={win:0.55,push:0.2,loss:0.25};
-  assert.equal(sporting.expectedReturn(profile,1.6),0.08);
+  assert.ok(Math.abs(sporting.expectedReturn(profile,1.6)-0.08)<1e-12);
 });
 
 test('corners, cards and Asian handicap remain consensus-only until dedicated independent models exist',()=>{
