@@ -1,4 +1,4 @@
-name: Force production pick scan v56
+name: Force production pick scan v58
 
 on:
   workflow_dispatch:
@@ -7,13 +7,15 @@ on:
     paths:
       - '.github/workflows/force-production-scan-v52.yml'
       - 'wrangler.toml'
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: force-production-pick-scan-v56
+  group: force-production-pick-scan-v58
   cancel-in-progress: false
 
 jobs:
@@ -22,21 +24,26 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Validate required secret
+        id: secret
+        continue-on-error: true
         env:
           BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
         run: |
           test -n "$BETPRO_ADMIN_TOKEN" || { echo 'BETPRO_ADMIN_TOKEN is not configured'; exit 1; }
 
       - name: Allow production deployment to settle
+        if: github.event_name == 'push'
         run: sleep 60
 
       - name: Force governed PREMATCH and LIVE scan
         id: scan
+        if: steps.secret.outcome == 'success'
+        continue-on-error: true
         env:
           BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
           RUNTIME_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
         run: |
-          set -euo pipefail
+          set -uo pipefail
           http_code=$(curl --silent --show-error --location \
             --output scan.json \
             --write-out '%{http_code}' \
@@ -50,14 +57,16 @@ jobs:
             -H 'content-type: application/json' \
             --data '{"confirmRemote":true,"source":"remote","force":true,"dryRun":true}')
           echo "http_code=$http_code" >> "$GITHUB_OUTPUT"
-          test "$http_code" -ge 200 -a "$http_code" -lt 300
           jq -e . scan.json >/dev/null
+          test "$http_code" -ge 200 -a "$http_code" -lt 300
 
       - name: Read redacted production status
+        id: status
+        continue-on-error: true
         env:
           RUNTIME_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
         run: |
-          set -euo pipefail
+          set -uo pipefail
           sleep 10
           curl --silent --show-error --location \
             --connect-timeout 20 \
@@ -68,40 +77,59 @@ jobs:
           jq -e . status.json >/dev/null
 
       - name: Build safe verification report
+        if: always()
+        env:
+          SECRET_OUTCOME: ${{ steps.secret.outcome }}
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          STATUS_OUTCOME: ${{ steps.status.outcome }}
+          HTTP_CODE: ${{ steps.scan.outputs.http_code }}
         run: |
           set -euo pipefail
-          jq '{
-            ok,
-            version,
-            forced,
-            scheduler,
-            privateReviewSummary,
-            privateReview: {
-              ok: .privateReview.ok,
-              attempted: .privateReview.attempted,
-              reviewRequested: .privateReview.reviewRequested,
-              hasMessageId: .privateReview.hasMessageId,
-              hasChatId: .privateReview.hasChatId,
-              blockers: .privateReview.blockers,
-              error: .privateReview.error
-            },
-            lanes,
-            safety
-          }' scan.json > scan-safe.json
-          jq '{
-            ok,
-            scheduler,
-            feed,
-            privateReview,
-            firstVerifiedPrivateReview,
-            forceOnce,
-            pickLanes
-          }' status.json > status-safe.json
+          if [ -s scan.json ] && jq -e . scan.json >/dev/null 2>&1; then
+            jq '{
+              ok,
+              version,
+              forced,
+              scheduler,
+              privateReviewSummary,
+              privateReview: {
+                ok: .privateReview.ok,
+                attempted: .privateReview.attempted,
+                reviewRequested: .privateReview.reviewRequested,
+                hasMessageId: (.privateReview.hasMessageId // .privateReview.messageReceiptPresent // false),
+                hasChatId: (.privateReview.hasChatId // .privateReview.chatReceiptPresent // false),
+                blockers: .privateReview.blockers,
+                error: .privateReview.error
+              },
+              lanes,
+              safety
+            }' scan.json > scan-safe.json
+          else
+            jq -n --arg outcome "$SCAN_OUTCOME" --arg http "$HTTP_CODE" '{ok:false,scanUnavailable:true,outcome:$outcome,httpCode:($http|select(length>0))}' > scan-safe.json
+          fi
+          if [ -s status.json ] && jq -e . status.json >/dev/null 2>&1; then
+            jq '{
+              ok,
+              scheduler,
+              feed,
+              privateReview,
+              firstVerifiedPrivateReview,
+              forceScan,
+              forceOnce,
+              pickLanes
+            }' status.json > status-safe.json
+          else
+            jq -n --arg outcome "$STATUS_OUTCOME" '{ok:false,statusUnavailable:true,outcome:$outcome}' > status-safe.json
+          fi
           {
-            echo '## Forced production scan v56'
+            echo '## Forced production scan v58'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "Trigger: \`${GITHUB_EVENT_NAME}\`"
+            echo "Secret validation: \`${SECRET_OUTCOME}\`"
+            echo "Scan step: \`${SCAN_OUTCOME}\` · HTTP: \`${HTTP_CODE:-none}\`"
+            echo "Status step: \`${STATUS_OUTCOME}\`"
             echo
             echo '### Forced scan response'
             echo '```json'
@@ -113,13 +141,14 @@ jobs:
             cat status-safe.json
             echo '```'
             echo
-            echo 'A Telegram delivery is considered verified only when both `hasMessageId` and `hasChatId` are true.'
+            echo 'A Telegram delivery is verified only when both `hasMessageId` and `hasChatId` are true.'
           } > report.md
 
       - name: Upload safe scan evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: force-production-scan-v56-${{ github.run_id }}
+          name: force-production-scan-v58-${{ github.run_id }}
           path: |
             scan-safe.json
             status-safe.json
@@ -127,6 +156,18 @@ jobs:
           retention-days: 14
 
       - name: Publish verification to issue 254
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue comment 254 --repo "$GITHUB_REPOSITORY" --body-file report.md
+
+      - name: Fail when production verification failed
+        if: always()
+        env:
+          SECRET_OUTCOME: ${{ steps.secret.outcome }}
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          STATUS_OUTCOME: ${{ steps.status.outcome }}
+        run: |
+          test "$SECRET_OUTCOME" = success
+          test "$SCAN_OUTCOME" = success
+          test "$STATUS_OUTCOME" = success
