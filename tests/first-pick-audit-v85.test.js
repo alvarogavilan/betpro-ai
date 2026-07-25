@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {auditCandidate,blockerStage,buildFirstPickAudit,dominantBlocker,feedCandidates} from '../src/operations/first-pick-audit-admin.js';
+import {auditCandidate,blockerStage,buildFirstPickAudit,buildPublicFirstPickAuditSummary,dominantBlocker,feedCandidates} from '../src/operations/first-pick-audit-admin.js';
 
 test('maps blockers to the first failed governed stage',()=>{
   assert.equal(blockerStage('BET365_LIVE_CATALOG_EMPTY'),'BET365');
@@ -47,6 +47,18 @@ test('reports the dominant bottleneck and nearest candidate',()=>{
   assert.equal(audit.summary.dominantBlocker.count,2);
   assert.equal(audit.summary.nearestCandidate.id,'a');
   assert.equal(audit.safety.providerCalls,0);
+});
+
+test('public summary exposes blockers but no candidate identity or odds',()=>{
+  const audit=buildFirstPickAudit({feed:{picks:[{id:'secret-id',fixtureName:'Secret Home vs Secret Away',market:{name:'1X2',selection:'HOME'},odds:{bet365:2.4,bet365Verified:true},blockers:['MISSING_HISTORICAL_EVIDENCE']}]}});
+  const summary=buildPublicFirstPickAuditSummary(audit);
+  const encoded=JSON.stringify(summary);
+  assert.equal(summary.summary.nearestCandidate.firstFailedStage,'HISTORICAL');
+  assert.equal(summary.summary.nearestCandidate.firstBlocker,'MISSING_HISTORICAL_EVIDENCE');
+  assert.equal(encoded.includes('secret-id'),false);
+  assert.equal(encoded.includes('Secret Home'),false);
+  assert.equal(encoded.includes('2.4'),false);
+  assert.equal(summary.safety.redacted,true);
 });
 
 test('dominant blocker is explicit when there are no candidates',()=>{
