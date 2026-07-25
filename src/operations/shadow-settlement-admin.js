@@ -17,15 +17,17 @@ export function buildSettlement(record={},input={}){
   const closingOdds=number(input.closingOdds);
   const capturedOdds=number(record.odds??record.publication?.odds);
   const settledAt=text(input.settledAt||new Date().toISOString());
+  const explanation=text(input.explanation||input.resultExplanation);
   if(!SETTLEABLE_STATES.has(text(record.state)))blockers.push('APPROVED_PICK_REQUIRED');
   if(record?.settlement?.settled===true||text(record.state)==='SETTLED')blockers.push('PICK_ALREADY_SETTLED');
   if(!['WON','LOST','VOID'].includes(outcome))blockers.push('VALID_OUTCOME_REQUIRED');
   if(closingOdds===null||closingOdds<=1)blockers.push('VALID_CLOSING_ODDS_REQUIRED');
   if(capturedOdds===null||capturedOdds<=1)blockers.push('VALID_CAPTURED_ODDS_REQUIRED');
   if(!settledAt||Number.isNaN(Date.parse(settledAt)))blockers.push('VALID_SETTLED_AT_REQUIRED');
+  if(explanation.length<24)blockers.push('RESULT_EXPLANATION_REQUIRED');
   const normalizedAt=blockers.includes('VALID_SETTLED_AT_REQUIRED')?null:new Date(settledAt).toISOString();
   const clv=blockers.length?null:Number(((capturedOdds/closingOdds)-1).toFixed(6));
-  return {ok:blockers.length===0,blockers,settlement:blockers.length?null:{settled:true,outcome,closingOdds,capturedOdds,clv,settledAt:normalizedAt,source:text(input.source)||'manual_admin'}};
+  return {ok:blockers.length===0,blockers,settlement:blockers.length?null:{settled:true,outcome,closingOdds,capturedOdds,clv,settledAt:normalizedAt,source:text(input.source)||'manual_admin',explanation}};
 }
 
 export async function handleShadowSettlementAdmin(request,env={}){
@@ -41,8 +43,8 @@ export async function handleShadowSettlementAdmin(request,env={}){
   if(!record)return json({ok:false,error:'SHADOW_RECORD_NOT_FOUND',recordId,externalEffectsExecuted:false},404);
   const built=buildSettlement(record,body);
   if(!built.ok)return json({ok:false,error:'PICK_NOT_SETTLEABLE',blockers:built.blockers,recordId,externalEffectsExecuted:false},409);
-  const auditTrail=[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PICK_SETTLED',at:built.settlement.settledAt,outcome:built.settlement.outcome,closingOdds:built.settlement.closingOdds,capturedOdds:built.settlement.capturedOdds,clv:built.settlement.clv,source:built.settlement.source,externalEffectsExecuted:false}];
-  const updated={...record,state:'SETTLED',closingOdds:built.settlement.closingOdds,outcome:built.settlement.outcome,clv:built.settlement.clv,settlement:built.settlement,auditTrail,externalEffectsExecuted:record.externalEffectsExecuted===true};
+  const auditTrail=[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PICK_SETTLED',at:built.settlement.settledAt,outcome:built.settlement.outcome,closingOdds:built.settlement.closingOdds,capturedOdds:built.settlement.capturedOdds,clv:built.settlement.clv,explanation:built.settlement.explanation,source:built.settlement.source,externalEffectsExecuted:false}];
+  const updated={...record,state:'SETTLED',closingOdds:built.settlement.closingOdds,outcome:built.settlement.outcome,clv:built.settlement.clv,resultExplanation:built.settlement.explanation,settlement:built.settlement,auditTrail,externalEffectsExecuted:record.externalEffectsExecuted===true};
   await env.LIVE_KV.put(key,JSON.stringify(updated));
   await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state,settledAt:built.settlement.settledAt,outcome:built.settlement.outcome,clv:built.settlement.clv}));
   return json({ok:true,recordId,state:updated.state,settlement:built.settlement,record:updated,safety:{publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false}});

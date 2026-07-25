@@ -1,5 +1,7 @@
 import worker from '../../worker.js';
 import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
+import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
+import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { ceoKnowledgePicksConsoleResponse } from './ceo-knowledge-picks-console.js';
 import {
   LIVE_CRON,
@@ -11,6 +13,8 @@ import {
   prematchRuntimeEnv
 } from './live-prematch-schedule-v50.js';
 
+const CEO_DATA_PATHS=new Set(['/api/admin/bible/sections','/api/admin/library/shelves','/api/admin/stats/performance']);
+
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
@@ -18,6 +22,7 @@ export default {
       ? ceoKnowledgePicksConsoleResponse()
       : new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
+    if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
     return worker.fetch(request, env, ctx);
   },
 
@@ -38,6 +43,9 @@ export default {
       );
     }
 
-    return worker.scheduled(controller, env, ctx);
+    return Promise.allSettled([
+      worker.scheduled(controller, env, ctx),
+      runAutomaticShadowSettlement(env)
+    ]);
   }
 };
