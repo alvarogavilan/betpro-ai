@@ -3,6 +3,7 @@ import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { ceoKnowledgePicksConsoleResponse } from './ceo-knowledge-picks-console.js';
+import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -21,6 +22,9 @@ export default {
     if(path==='/live/ceo-centre') return request.method==='GET'
       ? ceoKnowledgePicksConsoleResponse()
       : new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
+    if(path==='/assets/ceo-house.js') return request.method==='GET'
+      ? ceoKnowledgePicksClientResponse()
+      : new Response('',{status:405});
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
     return worker.fetch(request, env, ctx);
@@ -36,11 +40,14 @@ export default {
     }
 
     if (controller?.cron === LIVE_CRON) {
-      return worker.scheduled(
-        controllerWithCron(controller, INTERNAL_LIVE_CRON),
-        liveRuntimeEnv(env),
-        ctx
-      );
+      return Promise.allSettled([
+        worker.scheduled(
+          controllerWithCron(controller, INTERNAL_LIVE_CRON),
+          liveRuntimeEnv(env),
+          ctx
+        ),
+        runAutomaticShadowSettlement(env)
+      ]);
     }
 
     return Promise.allSettled([
