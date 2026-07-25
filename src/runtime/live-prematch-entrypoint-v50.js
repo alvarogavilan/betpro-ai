@@ -1,4 +1,6 @@
 import worker from '../../worker.js';
+import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
+import { ceoKnowledgePicksConsoleResponse } from './ceo-knowledge-picks-console.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -11,6 +13,11 @@ import {
 
 export default {
   fetch(request, env, ctx) {
+    const path=new URL(request.url).pathname;
+    if(path==='/live/ceo-centre') return request.method==='GET'
+      ? ceoKnowledgePicksConsoleResponse()
+      : new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:{'content-type':'application/json; charset=utf-8'}});
+    if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
     return worker.fetch(request, env, ctx);
   },
 
