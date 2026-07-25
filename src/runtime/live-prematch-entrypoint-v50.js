@@ -1,7 +1,7 @@
 import worker from '../../worker.js';
 
 const LIVE_CRON = '* * * * *';
-const DAILY_PREMATCH_CRON = '7 3 * * *';
+const PREMATCH_CRON = '0 6,12,19 * * *';
 const INTERNAL_LIVE_CRON = 'betpro-live-every-minute-v50';
 const INTERNAL_PREMATCH_CRON = '* * * * *';
 
@@ -35,7 +35,7 @@ export default {
   },
 
   scheduled(controller, env, ctx) {
-    if (controller?.cron === DAILY_PREMATCH_CRON) {
+    if (controller?.cron === PREMATCH_CRON) {
       return worker.scheduled(
         controllerWithCron(controller, INTERNAL_PREMATCH_CRON),
         prematchRuntimeEnv(env),
@@ -57,7 +57,7 @@ export default {
 
 export {
   LIVE_CRON,
-  DAILY_PREMATCH_CRON,
+  PREMATCH_CRON,
   INTERNAL_LIVE_CRON,
   INTERNAL_PREMATCH_CRON,
   liveRuntimeEnv,
