@@ -1,12 +1,17 @@
 import * as base from './manual-prematch-market-audit-base.js';
+import bet365Adapter from '../ingestion/odds-api-io-bet365-adapter.js';
+import comprehensiveAnalysis from './comprehensive-prematch-market-analysis.js';
 
 export * from './manual-prematch-market-audit-base.js';
 
+const {fetchMultiEventConsensus,consensusBookmakers}=bet365Adapter;
+const {normalizePayloadAllMarkets,mergeMarketAnalysisEvents}=comprehensiveAnalysis;
 const VERSION=base.VERSION;
 const STATE_KEY=base.STATE_KEY;
 const ANALYSIS_KEY=base.ANALYSIS_KEY;
-const ROLLOVER_STATE_KEY='operations:manual-prematch-market-audit:v44';
-const ROLLOVER_ANALYSIS_KEY='operations:comprehensive-prematch-market-analysis:v2';
+const ROLLOVER_STATE_KEY='operations:manual-prematch-market-audit:v45';
+const ROLLOVER_ANALYSIS_KEY='operations:comprehensive-prematch-market-analysis:v3';
+const MAX_PREFETCH_BATCH_SIZE=10;
 
 function clean(value){return String(value??'').trim();}
 function safeJson(value){try{return typeof value==='string'?JSON.parse(value):value;}catch{return null;}}
@@ -39,19 +44,39 @@ function remappedStore(store,nowMs=Date.now(),{execution=false}={}){
 function runtimeEnv(env={},nowMs=Date.now(),execution=false){
   return{...env,LIVE_KV:remappedStore(env.LIVE_KV,nowMs,{execution}),BETPRO_MEMORY:remappedStore(env.BETPRO_MEMORY,nowMs,{execution})};
 }
+function exactCoverageSummary(state={}){
+  const coverage=state?.analysisSummary?.exactConsensusCoverage||{};
+  return{autoEligibleIdentities:Number(coverage.autoEligibleIdentities||0),identitiesWithBet365:Number(coverage.identitiesWithBet365||0),identitiesWithThreeCompleteBookmakers:Number(coverage.identitiesWithThreeCompleteBookmakers||0),identitiesMissingTwoPeers:Number(coverage.identitiesMissingTwoPeers||0),byFamily:coverage.byFamily||{},exactMarketIdentityRequired:true};
+}
 function publicManualPrematchAuditStatus(state={}){
   const status=base.publicManualPrematchAuditStatus(state);
-  return{...status,dailyRollover:{timeZone:base.MADRID_TIME_ZONE,dateMadrid:status.dateMadrid||null,required:state?.dailyRolloverRequired===true}};
+  return{...status,comprehensiveMarketAnalysis:{...(status.comprehensiveMarketAnalysis||{}),exactConsensusCoverage:exactCoverageSummary(state)},fullMarketPeerPrefetch:state?.peerDiscovery?.fullMarketPrefetch||null,dailyRollover:{timeZone:base.MADRID_TIME_ZONE,dateMadrid:status.dateMadrid||null,required:state?.dailyRolloverRequired===true}};
 }
 async function readState(env={},nowMs=Date.now()){return base.readState(runtimeEnv(env,nowMs,false));}
 async function writeState(env={},state={}){return base.writeState(runtimeEnv(env,Date.parse(state.updatedAt||'')||Date.now(),true),state);}
 async function readAnalysis(env={},nowMs=Date.now()){return base.readAnalysis(runtimeEnv(env,nowMs,false));}
 async function writeAnalysis(env={},analysis={}){return base.writeAnalysis(runtimeEnv(env,Date.now(),true),analysis);}
 async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){return base.initializeState(runtimeEnv(env,nowMs,true),fetchImpl,nowMs);}
+function prefetchBatchSize(env={}){const configured=Math.floor(Number(env.BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE||base.DEFAULT_BATCH_SIZE||8));return Math.max(1,Math.min(MAX_PREFETCH_BATCH_SIZE,Number.isFinite(configured)?configured:8));}
+async function prefetchCompleteMarketPeers(runtime={},state={},fetchImpl=fetch,nowMs=Date.now()){
+  if(state?.status!=='pending'||!Array.isArray(state.catalog)||state.cursor>=state.catalog.length)return state;
+  const batch=state.catalog.slice(state.cursor,state.cursor+prefetchBatchSize(runtime)),apiKey=clean(runtime.BETPRO_ODDS_API_IO_KEY),bookmakers=consensusBookmakers(runtime);
+  if(!batch.length||!apiKey)return state;
+  const telemetry={attempted:true,at:new Date(nowMs).toISOString(),requestedEvents:batch.length,bookmakers,eventsWithPayload:0,quotesAdded:0,rateLimited:false,capabilityBlocked:false,error:null};
+  try{
+    const result=await fetchMultiEventConsensus(apiKey,batch,bookmakers,fetchImpl),byId=new Map((Array.isArray(result.payload)?result.payload:[]).map(payload=>[clean(payload?.id),payload]).filter(([id])=>id)),enriched=[];
+    state.catalog=state.catalog.map(event=>{const payload=byId.get(clean(event?.id));if(!payload)return event;telemetry.eventsWithPayload++;const allMarkets=normalizePayloadAllMarkets(payload,nowMs),odds=base.mergeAllOdds(event.odds||[],allMarkets);telemetry.quotesAdded+=Math.max(0,odds.length-(Array.isArray(event.odds)?event.odds.length:0));const next={...event,odds};enriched.push(next);return next;});
+    state.marketAnalysisEvents=mergeMarketAnalysisEvents(state.marketAnalysisEvents||[],enriched);state.analysisSummary=comprehensiveAnalysis.summarizeMarketAnalysis(state.marketAnalysisEvents||[]);
+  }catch(error){const reason=clean(error?.message||error);telemetry.error=reason;telemetry.rateLimited=base.rateLimitedReason(reason);telemetry.capabilityBlocked=base.capabilityReason(reason);}
+  state.peerDiscovery={...(state.peerDiscovery||{}),fullMarketPrefetch:telemetry};state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
+}
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
-  const result=await base.runManualPrematchAuditStep({env:runtimeEnv(env,nowMs,true),fetchImpl,nowMs});
+  const runtime=runtimeEnv(env,nowMs,true);let state=await base.readState(runtime);
+  if(!state||stateRequiresDailyRollover(state,nowMs))state=await base.initializeState(runtime,fetchImpl,nowMs);
+  if(state?.status==='pending')state=await prefetchCompleteMarketPeers(runtime,state,fetchImpl,nowMs);
+  const result=await base.runManualPrematchAuditStep({env:runtime,fetchImpl,nowMs});
   return{...result,publicStatus:result?.state?publicManualPrematchAuditStatus(result.state):result?.publicStatus||null};
 }
 
-export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,stateRequiresDailyRollover,remappedStore,runtimeEnv,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,runManualPrematchAuditStep};
-export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,stateRequiresDailyRollover,remappedStore,runtimeEnv,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,runManualPrematchAuditStep};
+export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,runManualPrematchAuditStep};
