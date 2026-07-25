@@ -30,33 +30,43 @@ function request(body,token='admin-token'){
   });
 }
 
+const explanation='El equipo seleccionado ganó 2-0 y confirmó la superioridad prevista durante el análisis.';
+
 test('calculates CLV from captured and closing odds',()=>{
-  const result=buildSettlement(approvedRecord(),{outcome:'WON',closingOdds:1.8,settledAt:'2026-07-20T10:00:00Z'});
+  const result=buildSettlement(approvedRecord(),{outcome:'WON',closingOdds:1.8,settledAt:'2026-07-20T10:00:00Z',explanation});
   assert.equal(result.ok,true);
   assert.equal(result.settlement.clv,0.111111);
   assert.equal(result.settlement.capturedOdds,2);
   assert.equal(result.settlement.closingOdds,1.8);
+  assert.equal(result.settlement.explanation,explanation);
 });
 
 test('settles an approved record by immutable record id',async()=>{
   const key='betpro:shadow:picks:record-1';
   const LIVE_KV=new MemoryKV([[key,JSON.stringify(approvedRecord())]]);
-  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'WON',closingOdds:1.8,settledAt:'2026-07-20T10:00:00Z'}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
+  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'WON',closingOdds:1.8,settledAt:'2026-07-20T10:00:00Z',explanation}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
   assert.equal(response.status,200);
   const body=await response.json();
   assert.equal(body.ok,true);
   assert.equal(body.state,'SETTLED');
   assert.equal(body.settlement.clv,0.111111);
+  assert.equal(body.record.resultExplanation,explanation);
   assert.equal(body.record.observedAt,'2026-07-20T07:50:00.000Z');
   assert.equal(body.record.odds,2);
   assert.equal(body.record.externalEffectsExecuted,false);
   assert.equal(body.safety.publish,false);
 });
 
+test('requires a meaningful post-match explanation',()=>{
+  const result=buildSettlement(approvedRecord(),{outcome:'WON',closingOdds:1.8,settledAt:'2026-07-20T10:00:00Z'});
+  assert.equal(result.ok,false);
+  assert.equal(result.blockers.includes('RESULT_EXPLANATION_REQUIRED'),true);
+});
+
 test('blocks settlement before approval',async()=>{
   const key='betpro:shadow:picks:record-1';
   const LIVE_KV=new MemoryKV([[key,JSON.stringify(approvedRecord({state:'SHADOW_PENDING_HUMAN_REVIEW'}))]]);
-  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'LOST',closingOdds:2.1}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
+  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'LOST',closingOdds:2.1,explanation}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
   assert.equal(response.status,409);
   const body=await response.json();
   assert.equal(body.blockers.includes('APPROVED_PICK_REQUIRED'),true);
@@ -65,13 +75,13 @@ test('blocks settlement before approval',async()=>{
 test('refuses a second settlement',async()=>{
   const key='betpro:shadow:picks:record-1';
   const LIVE_KV=new MemoryKV([[key,JSON.stringify(approvedRecord({state:'SETTLED',settlement:{settled:true}}))]]);
-  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'VOID',closingOdds:2}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
+  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'VOID',closingOdds:2,explanation}),{BETPRO_ADMIN_TOKEN:'admin-token',LIVE_KV});
   assert.equal(response.status,409);
   const body=await response.json();
   assert.equal(body.blockers.includes('PICK_ALREADY_SETTLED'),true);
 });
 
 test('requires admin authentication',async()=>{
-  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'WON',closingOdds:1.8},'wrong'),{BETPRO_ADMIN_TOKEN:'admin-token'});
+  const response=await handleShadowSettlementAdmin(request({recordId:'record-1',outcome:'WON',closingOdds:1.8,explanation},'wrong'),{BETPRO_ADMIN_TOKEN:'admin-token'});
   assert.equal(response.status,401);
 });
