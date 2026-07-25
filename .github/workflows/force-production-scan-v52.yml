@@ -1,4 +1,4 @@
-name: Force production pick scan v59
+name: Force production pick scan v61
 
 on:
   workflow_dispatch:
@@ -15,13 +15,13 @@ permissions:
   issues: write
 
 concurrency:
-  group: force-production-pick-scan-v59
+  group: force-production-pick-scan-v61
   cancel-in-progress: false
 
 jobs:
   force-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Validate required secret
         id: secret
@@ -48,7 +48,7 @@ jobs:
             --output scan.json \
             --write-out '%{http_code}' \
             --connect-timeout 20 \
-            --max-time 420 \
+            --max-time 480 \
             --retry 2 \
             --retry-delay 5 \
             -X POST "$RUNTIME_URL/api/admin/picks/scan-now" \
@@ -122,21 +122,24 @@ jobs:
             jq -n --arg outcome "$STATUS_OUTCOME" '{ok:false,statusUnavailable:true,outcome:$outcome}' > status-safe.json
           fi
           {
-            echo '## Forced production scan v59'
+            echo '# Latest authoritative production pick scan'
+            echo
+            echo 'Updated automatically by the protected v61 workflow.'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "Attempt: \`${GITHUB_RUN_ATTEMPT}\`"
             echo "Trigger: \`${GITHUB_EVENT_NAME}\`"
             echo "Secret validation: \`${SECRET_OUTCOME}\`"
             echo "Scan step: \`${SCAN_OUTCOME}\` · HTTP: \`${HTTP_CODE:-none}\`"
             echo "Status step: \`${STATUS_OUTCOME}\`"
             echo
-            echo '### Forced scan response'
+            echo '## Forced scan response'
             echo '```json'
             cat scan-safe.json
             echo '```'
             echo
-            echo '### Production status after scan'
+            echo '## Production status after scan'
             echo '```json'
             cat status-safe.json
             echo '```'
@@ -148,18 +151,20 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: force-production-scan-v59-${{ github.run_id }}
+          name: force-production-scan-v61-${{ github.run_id }}
           path: |
             scan-safe.json
             status-safe.json
             report.md
           retention-days: 14
 
-      - name: Publish verification to issue 254
+      - name: Publish authoritative verification to issue 254
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue comment 254 --repo "$GITHUB_REPOSITORY" --body-file report.md
+        run: |
+          gh issue edit 254 --repo "$GITHUB_REPOSITORY" --body-file report.md
+          gh issue comment 254 --repo "$GITHUB_REPOSITORY" --body-file report.md
 
       - name: Fail when production verification failed
         if: always()
