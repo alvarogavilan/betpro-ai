@@ -50,7 +50,8 @@ No automatic approval, public pick publication, betting or payment execution is 
 - The normal feed remains The Odds API.
 - The bounded complete-market auditor is `betpro-manual-prematch-market-audit-v43`; its comprehensive matrix is persisted at `operations:comprehensive-prematch-market-analysis:v1`.
 - The auditor retains the real Bet365 catalog inside the rolling next-24-hour window and does not truncate tomorrow fixtures at Madrid midnight.
-- It processes bounded groups and yields on minutes divisible by 15 so it cannot collide with the normal Cloudflare production cycle.
+- The temporary every-minute auditor is disabled in production after it was proven to compete with LIVE for the same provider capacity.
+- Cloudflare `*/15` is the sole scheduled provider executor.
 - API-Football acquisition paginates up to 250 events and 10 pages per date.
 - The Odds API requests `h2h,totals,btts,spreads` and degrades progressively when the account plan rejects an optional market combination.
 - A secondary provider 401/403 does not terminate the catalog scan. Only a real 429 pauses and preserves the pending batch for retry.
@@ -117,8 +118,8 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 
 ## Current production configuration
 
-- Deployment marker: `bet365-independent-value-lane-v47-2026-07-25`.
-- Governed force campaign: `2026-07-25-bet365-independent-value-lane-v47`.
+- Deployment marker: `stop-prematch-audit-live-provider-collision-v48-2026-07-25`.
+- Governed force campaign: `2026-07-25-stop-prematch-audit-live-provider-collision-v48`.
 - Operational pick-lane status: `betpro-pick-lanes-status-v14`.
 - Maximum three real provider attempts.
 - The Odds API default prematch provider.
@@ -129,8 +130,8 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - LIVE and combination lanes enabled.
 - LIVE scan limit 20; Bet365 LIVE query limit 8.
 - Consensus configuration includes `Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway`.
-- Cloudflare `*/15` is the normal governed executor.
-- Temporary `* * * * *` executes one bounded prematch-audit batch and becomes inert after terminal state; remove it after the current result is captured.
+- Cloudflare `*/15` is the sole governed provider executor.
+- `BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED=false`; the temporary `* * * * *` trigger has been removed.
 - GitHub observers execute zero provider requests.
 - Automatic betting and payments disabled.
 
@@ -147,27 +148,30 @@ A reservation is not delivery. A valid delivery requires both `messageId` and `c
 - PR #641 added the conservative `BET365_INDEPENDENT` Value lane while preserving the normal three-bookmaker lane.
 - PR #641 exact-head Cloudflare Preview was green: build `d1980c90-2e04-41dd-9656-202bbc360eec`.
 - PR #641 GitHub Actions run `30143405034`, job `89640850489`, failed before creating executable steps (`steps=null`) and produced no artifacts. The documented infrastructure exception was applied only after independent validation, exact-head Preview and mergeability confirmation.
-- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v47/v14 result.
+- PR #643 removed the temporary minute-level prematch executor after production architecture showed it competed with LIVE for shared provider capacity.
+- PR #643 exact-head Cloudflare Preview was green: build `9f210a2c-4fa1-4418-b4d6-3fe54cc9fc97`.
+- PR #643 GitHub Actions run `30151298619`, job `89662016812`, failed before executable steps (`steps=null`) and produced no actionable logs or artifacts. The documented infrastructure exception was applied only after exact-diff validation, exact-head Preview and mergeability confirmation.
+- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v48/v14 result.
 - Issue #435 is not delivery proof unless both Telegram receipts are real.
 - Issue #492 has no verified X `postId`.
 - Public production endpoints are not readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
 
 ## Nearest blockers
 
-- Prematch, Shadow Ledger and Telegram: `POST_641_BET365_INDEPENDENT_VALUE_RESULT_PENDING`.
-- LIVE: `CURRENT_V14_LIVE_RESULT_NOT_VERIFIED`.
+- Prematch, Shadow Ledger and Telegram: `POST_643_V48_CLEAN_GOVERNED_CYCLE_RESULT_PENDING`.
+- LIVE: `POST_643_V48_LIVE_RESULT_PENDING`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
 
-No evidence currently justifies weakening Bet365, freshness, Value, evidence or committee rules, or rotating another provider campaign before the current v47/v14 result.
+No evidence currently justifies weakening Bet365, freshness, Value, evidence or committee rules, or rotating another provider campaign before the first clean v48 result.
 
 ## Next verifiable step
 
 Use the first available current source:
 
-1. `/api/operations/pick-status` with current prematch v47 and LIVE v14 results;
+1. `/api/operations/pick-status` with current prematch v48 and LIVE v14 results;
 2. the next private Telegram `ESTADO EXACTO DE PICKS` message;
-3. an observer-only issue or artifact produced after PR #641;
+3. an observer-only issue or artifact produced after PR #643;
 4. a reconciler result proving both Telegram receipts.
 
 For prematch, continue from the first specific blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific gap among catalog events, fixture matches, payloads, current statistics, generated signals, quoted markets and Bet365-verified markets. If either lane produces a candidate, require Shadow Ledger and both private Telegram receipts. Do not restart an audit merely to generate activity.
