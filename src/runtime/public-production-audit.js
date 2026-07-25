@@ -2,7 +2,7 @@ import { publicPickStatus } from './worker-router-base.js';
 import { readBoundedForceState, publicForceState } from './worker-router.js';
 
 const H={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};
-const BUILD='2026-07-25-first-pick-acceleration-v76';
+const BUILD='runtime-build-truth-v87';
 function clean(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function iso(value){const text=clean(value);return text&&!Number.isNaN(Date.parse(text))?new Date(text).toISOString():null;}
@@ -31,7 +31,8 @@ export async function publicProductionAuditResponse(env={}){
  const blocker=prematch.nearestBlocker||live.nearestBlocker||clean(status?.reason||status?.error)||null;
  const picksReady=Math.max(0,finite(metrics.picksReadyForReview)||0,finite(prematch.picksReadyForReview)||0,finite(live.picksReadyForReview)||0);
  const verifiedReceipt=status?.verifiedPrivateReceiptEver===true;
- const body={ok:true,build:BUILD,generatedAt:new Date().toISOString(),freshness:{lastRunAt,ageMinutes:ageMinutes(lastRunAt),stale:lastRunAt?ageMinutes(lastRunAt)>45:true},scheduler:{eventsReceived:finite(metrics.eventsReceived),eventsAnalyzed:finite(metrics.eventsAnalyzed),picksReadyForReview:picksReady,skipped:status?.skipped===true,reason:clean(status?.reason)||null},lanes:{prematch,live},nearestCurrentBlocker:blocker,autonomousNextAction:routeBlocker(blocker,picksReady,verifiedReceipt),privateReview:{attempted:privateReview.attempted===true,stage:clean(privateReview.stage)||null,reviewRequested:privateReview.reviewRequested===true,messageReceiptPresent:privateReview.messageReceiptPresent===true,chatReceiptPresent:privateReview.chatReceiptPresent===true,blockers:unique(privateReview.blockers),error:clean(privateReview.error)||null,at:iso(privateReview.at)},verifiedPrivateReceiptEver:verifiedReceipt,forceScan:{version:clean(force?.version)||null,attempts:finite(force?.attempts),maxAttempts:finite(force?.maxAttempts),completed:force?.completed===true},safety:{readOnly:true,providerCallsExecutedByThisRequest:0,secretsExposed:false,pickDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,thresholdsChanged:false}};
+ const runtimeBuild=clean(env.BETPRO_RUNTIME_BUILD)||BUILD;
+ const body={ok:true,build:BUILD,runtimeBuild,generatedAt:new Date().toISOString(),freshness:{lastRunAt,ageMinutes:ageMinutes(lastRunAt),stale:lastRunAt?ageMinutes(lastRunAt)>45:true},scheduler:{eventsReceived:finite(metrics.eventsReceived),eventsAnalyzed:finite(metrics.eventsAnalyzed),picksReadyForReview:picksReady,skipped:status?.skipped===true,reason:clean(status?.reason)||null},lanes:{prematch,live},nearestCurrentBlocker:blocker,autonomousNextAction:routeBlocker(blocker,picksReady,verifiedReceipt),privateReview:{attempted:privateReview.attempted===true,stage:clean(privateReview.stage)||null,reviewRequested:privateReview.reviewRequested===true,messageReceiptPresent:privateReview.messageReceiptPresent===true,chatReceiptPresent:privateReview.chatReceiptPresent===true,blockers:unique(privateReview.blockers),error:clean(privateReview.error)||null,at:iso(privateReview.at)},verifiedPrivateReceiptEver:verifiedReceipt,forceScan:{version:clean(force?.version)||null,attempts:finite(force?.attempts),maxAttempts:finite(force?.maxAttempts),completed:force?.completed===true},safety:{readOnly:true,providerCallsExecutedByThisRequest:0,secretsExposed:false,pickDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,thresholdsChanged:false}};
  return new Response(JSON.stringify(body,null,2),{headers:H});
 }
 export{BUILD};
