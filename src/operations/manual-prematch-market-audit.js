@@ -11,11 +11,15 @@ const STATE_KEY=base.STATE_KEY;
 const ANALYSIS_KEY=base.ANALYSIS_KEY;
 const ROLLOVER_STATE_KEY='operations:manual-prematch-market-audit:v45';
 const ROLLOVER_ANALYSIS_KEY='operations:comprehensive-prematch-market-analysis:v3';
+const AUDIT_DATE_ENV='BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID';
 const MAX_PREFETCH_BATCH_SIZE=10;
 
 function clean(value){return String(value??'').trim();}
 function safeJson(value){try{return typeof value==='string'?JSON.parse(value):value;}catch{return null;}}
 function mappedKey(key){if(key===base.STATE_KEY)return ROLLOVER_STATE_KEY;if(key===base.ANALYSIS_KEY)return ROLLOVER_ANALYSIS_KEY;return key;}
+function configuredAuditDate(env={}){return clean(env?.[AUDIT_DATE_ENV]);}
+function manualAuditDateAllowed(env={},nowMs=Date.now()){const configured=configuredAuditDate(env);return !configured||configured===base.madridDateKey(nowMs);}
+function dateBoundAuditStatus(env={},nowMs=Date.now()){return{version:VERSION,status:'completed',dateMadrid:base.madridDateKey(nowMs),window:{startsAt:null,endsAt:null,horizonHours:24},startedAt:null,updatedAt:new Date(nowMs).toISOString(),completedAt:new Date(nowMs).toISOString(),progress:{catalogEvents:0,examined:0,remaining:0,consensusEvents:0,batches:0},governedMarkets:[...(base.GOVERNED_PREMATCH_MARKETS||[])],comprehensiveMarketAnalysis:{eventsAnalyzed:0,quotesAnalyzed:0,familiesAnalyzed:0,positiveValueOpportunities:0,analysisKey:ANALYSIS_KEY},marketCoverage:{},failures:{},provider:{rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:'MANUAL_AUDIT_DATE_MISMATCH',peerSource:null,referenceSource:'odds-api-io-bet365',accountMutationRequired:false,peerDiscovery:null},result:{ready:false,nearestBlocker:'MANUAL_AUDIT_DATE_MISMATCH',picksReadyForReview:0},safety:{dryRun:true,humanReviewRequired:true,automaticBetting:false,payments:false,publicPickPublication:false,candidateDetailsExposed:false,allMarketVariantsAnalyzed:false,configuredDateMadrid:configuredAuditDate(env)}};}
 function stateRequiresDailyRollover(state={},nowMs=Date.now()){
   if(!state||typeof state!=='object'||Array.isArray(state))return true;
   if(state.version!==base.VERSION||state.initialized!==true||!Array.isArray(state.catalog))return true;
@@ -76,6 +80,7 @@ async function reopenRetryableState(runtime,state={},nowMs=Date.now()){
   state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.result=null;state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
 }
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
+  if(!manualAuditDateAllowed(env,nowMs))return{ok:true,skipped:true,reason:'manual_prematch_audit_date_mismatch',publicStatus:dateBoundAuditStatus(env,nowMs)};
   const runtime=runtimeEnv(env,nowMs,true);let state=await base.readState(runtime);
   if(!state||stateRequiresDailyRollover(state,nowMs))state=await base.initializeState(runtime,fetchImpl,nowMs);
   state=await reopenRetryableState(runtime,state,nowMs);
@@ -84,5 +89,5 @@ async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now
   return{...result,publicStatus:result?.state?publicManualPrematchAuditStatus(result.state):result?.publicStatus||null};
 }
 
-export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
-export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,MAX_PREFETCH_BATCH_SIZE,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
+export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,AUDIT_DATE_ENV,MAX_PREFETCH_BATCH_SIZE,configuredAuditDate,manualAuditDateAllowed,dateBoundAuditStatus,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
+export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,AUDIT_DATE_ENV,MAX_PREFETCH_BATCH_SIZE,configuredAuditDate,manualAuditDateAllowed,dateBoundAuditStatus,stateRequiresDailyRollover,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
