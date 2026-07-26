@@ -1,40 +1,41 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-25
+Updated: 2026-07-26
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
+Runtime baseline: v88
 
-Always read the exact `main` tip from GitHub immediately before work. GitHub, Cloudflare production, persisted KV state, protected observer evidence and real Telegram/X receipts are authoritative. Chat history is not.
+GitHub `main`, Cloudflare production, persisted KV state, protected observer evidence and real Telegram/X receipts are authoritative. Chat history is not.
 
 ## Mandatory preflight
 
-Before any change inspect `main`, all open PRs, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435` and `#492`, the latest production observers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
+Before any change inspect the exact `main` tip, every open PR, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435`, `#492` and `#700`, the latest production observers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
 
-Never claim pick delivery without real private Telegram `messageId` and `chatId`. Never claim X publication or growth without a provider-returned `postId` or independently verified analytics.
+Never claim pick delivery without a real private Telegram `messageId` and `chatId`. Never claim X publication or growth without a provider-returned `postId` or independently verified analytics.
 
 ## Immutable rules
 
-- Bet365 mandatory.
+- Bet365 is mandatory.
 - The normal consensus lane requires Bet365 plus at least two distinct real bookmakers with complete fresh quotes.
-- Prematch kickoff within 24 hours.
+- Prematch kickoff must be within 24 hours.
 - LIVE requires current statistics and fresh exact Bet365 quotes.
-- Exact market identity: family, selection, line, period and, when applicable, team and player.
-- Historical, sporting and market evidence mandatory.
-- Probability, fair price, Value, risks, entry price and alternatives governed.
+- Exact market identity is mandatory: family, selection, line, period and, when applicable, team and player.
+- Historical, sporting and market evidence are mandatory.
+- Probability, fair price, Value, risks, entry price and alternatives are governed.
 - Committee vetoes remain real.
-- Shadow Ledger before private Telegram review.
-- Human review mandatory.
-- Automatic betting and payments disabled.
-- No invented odds, statistics, evidence, receipts, post IDs, followers or performance.
+- Shadow Ledger precedes private Telegram review.
+- Human review is mandatory.
+- Automatic betting and payments remain disabled.
+- Never invent odds, statistics, evidence, receipts, post IDs, followers, growth or performance.
 
 ## Seven CEO lanes
 
 1. Picks and Telegram: LIVE, prematch and two-leg combinations.
-2. Football data: normally three verified seasons, with two as minimum supported evidence.
-3. Marketing and social: truthful attributable growth.
+2. Football data: normally three verified seasons, with two as the minimum supported evidence.
+3. Marketing and social: truthful, attributable growth only.
 4. Lawful library and employee learning.
 5. Verified last-minute intelligence.
-6. Living Bible and handoff synchronized with code.
+6. Living Bible and handoff synchronized with confirmed code and production truth.
 7. Permanent multitasking, with provider and pick work as P0.
 
 ## Governed lifecycle
@@ -43,63 +44,69 @@ Every eligible candidate must pass fixture identity, fresh Bet365 price, the app
 
 No automatic approval, public pick publication, betting or payment execution is allowed.
 
-## Current runtime
+## Current runtime — v88
 
-### Prematch acquisition and complete-market audit
+### Scheduling and provider ownership
 
-- The normal feed remains The Odds API.
-- The bounded complete-market auditor is `betpro-manual-prematch-market-audit-v43`; its comprehensive matrix is persisted at `operations:comprehensive-prematch-market-analysis:v1`.
-- The auditor retains the real Bet365 catalog inside the rolling next-24-hour window and does not truncate tomorrow fixtures at Madrid midnight.
-- The temporary every-minute auditor is disabled in production after it was proven to compete with LIVE for the same provider capacity.
-- Cloudflare `*/15` is the sole scheduled provider executor.
-- API-Football acquisition paginates up to 250 events and 10 pages per date.
-- The Odds API requests `h2h,totals,btts,spreads` and degrades progressively when the account plan rejects an optional market combination.
-- A secondary provider 401/403 does not terminate the catalog scan. Only a real 429 pauses and preserves the pending batch for retry.
-- Exact fixture matching and home/away orientation remain mandatory before quotes are merged.
+- Cloudflare is the only recurring executor allowed to consume provider quotas.
+- GitHub observers execute zero provider requests.
+- PREMATCH and LIVE execution are separated so they do not compete for the same quota window.
+- LIVE uses the deployed Cloudflare schedule and the governed LIVE route.
+- PREMATCH uses the governed scheduler route; the temporary minute-level prematch auditor remains disabled.
+- Maximum three real provider attempts per governed campaign.
+- A first provider 429 stops the remaining LIVE odds batch immediately.
+- Real rate-limit metadata and shared cooldown state are persisted.
+- The Bet365 fallback is not attempted after a 429; bounded fallback remains limited to supported non-rate-limit capacity failures.
+
+### Prematch acquisition and complete-market analysis
+
+- The Odds API remains the initial prematch source.
+- API-Football is an enabled bounded secondary source where configured.
+- Odds-API.io multi-bookmaker recovery is limited to fixtures still missing exact peer depth.
+- The rolling window is the next 24 hours and must not truncate tomorrow fixtures at Madrid midnight.
+- Exact fixture matching and home/away orientation remain mandatory.
 - Canonical identity includes market family, period, line, selection, team and player where applicable.
-- The complete analysis can retain 1X2, double chance, draw-no-bet, Asian/European handicaps, goal lines and periods, BTTS, team goals, corners, cards, shots, shots on target, offsides, fouls, saves, score/margin and player props when real providers supply them.
-- Correct score, player props and other high-variance families remain analysis-only unless a dedicated governed model explicitly supports them.
-- Quote freshness remains 900 seconds.
-- API-Football evidence calls use shared backpressure and bounded retries.
+- Optional market requests degrade progressively when the account plan rejects a combination.
+- Secondary 401/403 responses do not erase already valid consensus; a real 429 pauses work and preserves retry state.
+- Correct score, player props and other high-variance markets remain analysis-only unless a dedicated governed model supports them.
+- Quote freshness remains governed and may not be weakened to manufacture candidates.
 
 ### Value lanes
 
-#### 1. Three-bookmaker consensus lane
+#### Three-bookmaker consensus
 
-- Bet365 plus two distinct complete fresh peers remain mandatory.
-- Exact family, selection, line, period, team and player identity is required across all three houses.
-- Market no-vig probability, sporting probability, fair price, EV, edge, confidence and risk are all governed.
+- Bet365 plus two distinct complete fresh peers are mandatory.
+- Exact family, selection, line, period, team and player identity must match across all houses.
+- Market no-vig probability, sporting probability, fair price, EV, edge, confidence and risk are governed.
 - Existing Value and committee gates remain unchanged.
 
-#### 2. `BET365_INDEPENDENT` lane
+#### `BET365_INDEPENDENT`
 
 This is a separate private-review-only lane for a complete fresh Bet365 market that lacks two exact peer bookmakers. It does not weaken or replace the normal consensus lane.
 
-- Supported only where an independent score-distribution model exists: match winner, double chance, draw-no-bet, goal half-lines, team-goal half-lines, BTTS, first/last team to score, odd/even, clean sheet and win-to-nil.
-- Requires at least five recent matches for each team.
-- Requires historical, sporting and market evidence plus a complete exact Bet365 price.
-- Uses an independent sporting probability and deducts an explicit calibration reserve before Value is calculated.
-- Minimum conservative expected Value: `+2%`.
+- Only markets with a dedicated independent score-distribution model are supported.
+- At least five recent matches for each team are required.
+- Historical, sporting and market evidence plus a complete exact Bet365 price are required.
+- A calibration reserve is deducted before Value is calculated.
+- Minimum conservative EV: `+2%`.
 - Minimum conservative edge: `+1.5` percentage points.
-- Maximum disagreement between the independent model and the Bet365 no-vig anchor: `20` percentage points.
+- Maximum disagreement from the Bet365 no-vig anchor: `20` percentage points.
 - Draw-no-bet uses settlement-aware EV with push probability.
-- Corners, cards and Asian handicaps remain consensus-only until dedicated independent statistics and settlement models exist.
-- Every review candidate must expose `valueLane` and market-depth metadata.
-- Committee vetoes, last-minute checks, Shadow Ledger and private human review remain mandatory.
-- No certainty claim, minimum-odds shortcut, automatic publication, betting or payment is allowed.
+- Corners, cards and Asian handicaps remain consensus-only until dedicated models exist.
+- Committee vetoes, last-minute checks, Shadow Ledger and private review remain mandatory.
 
 ### LIVE
 
-- Up to 20 fixtures from one `/fixtures?live=all` response.
-- At most 8 Bet365 targets and 2 statistics recoveries.
-- Stops after the first provider rate-limit response.
-- At most 8 private review handoffs per cycle.
-- Exact market, selection, line and period across Bet365 and two peers.
-- Minimum edge 3%, expected Value 5%, at least three current signals, verified two-season evidence, complete sporting/market evidence and committee approval.
-- Odds-API.io uses its dedicated LIVE catalog first, then documented `status=live` fallback.
-- Bounded participant recovery requires unique participant identity, real LIVE status, plausible time, correct orientation and conservative non-ambiguous matching.
-- Operational telemetry is `betpro-pick-lanes-status-v14`.
+- Up to 20 LIVE fixtures may be acquired from one current fixture response.
+- Bet365 targets and statistics recovery remain bounded.
+- The batch stops after the first provider rate-limit response.
+- Exact market, selection, line and period are required across Bet365 and two peers in the normal lane.
+- LIVE requires current signals, verified historical evidence, complete sporting and market evidence and committee approval.
+- Odds-API.io uses its dedicated LIVE catalogue first, then only documented bounded fallbacks.
+- Cached catalogues may identify fixtures during an active cooldown only inside the governed stale-recovery window; cached odds are never treated as fresh quotes.
 - Catalogue presence proves analytical coverage only, not a quoted or eligible pick.
+- Operational telemetry and First Pick Audit must report acquisition, matching, payload, statistics, signals, quoted markets, Bet365 verification, Value, committee and human-review progression truthfully.
+- A candidate is not complete at `COMMITTEE_APPROVED`; `PENDING_HUMAN_REVIEW` or `SHADOW_PENDING_HUMAN_REVIEW` must be explicitly proven.
 
 ### Combinations
 
@@ -107,78 +114,51 @@ Exactly two eligible records from distinct fixtures are required. Both legs must
 
 ### Telegram integrity
 
-A reservation is not delivery. A valid delivery requires both `messageId` and `chatId` from the private review destination.
+A reservation is not delivery. Valid delivery requires both `messageId` and `chatId` from the private review destination.
 
-- Pick status and pick delivery use the same private credential resolver.
+- Pick status and delivery use the same private credential resolver.
 - Only complete private bot-token/chat pairs are valid.
 - The technical alerts channel cannot count as the private review destination.
-- Recoverable failures may try the next complete private pair.
-- Approval/rejection callbacks are routed through the bot and private chat that originated the review message.
-- Fresh pending Shadow Ledger reviews can be reconciled inside the Cloudflare cycle.
+- Approval/rejection callbacks must use the bot and private chat that originated the review message.
+- Fresh pending Shadow Ledger reviews may be reconciled inside the Cloudflare cycle.
 
-## Current production configuration
+## Current production truth
 
-- Deployment marker: `stop-prematch-audit-live-provider-collision-v48-2026-07-25`.
-- Governed force campaign: `2026-07-25-stop-prematch-audit-live-provider-collision-v48`.
-- Operational pick-lane status: `betpro-pick-lanes-status-v14`.
-- Maximum three real provider attempts.
-- The Odds API default prematch provider.
-- Regional peer coverage `eu,uk`; configured markets `h2h,totals,btts,spreads` with plan-aware degradation.
-- API-Football bounded prematch peer fallback enabled.
-- Dry-run enabled.
-- Private review automation enabled.
-- LIVE and combination lanes enabled.
-- LIVE scan limit 20; Bet365 LIVE query limit 8.
-- Consensus configuration includes `Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway`.
-- Cloudflare `*/15` is the sole governed provider executor.
-- `BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED=false`; the temporary `* * * * *` trigger has been removed.
-- GitHub observers execute zero provider requests.
-- Automatic betting and payments disabled.
-
-## Verified progression
-
-- The scheduler `lock_active` defect was fixed and production subsequently reached real providers.
-- Evidence backpressure, canonical market normalization and truthful committee blockers were added.
-- Duplicate GitHub provider consumption was removed; Cloudflare is the sole scheduled provider executor.
-- LIVE acquired and analyzed real fixtures without the former API-Football rate-limit collision.
-- Dedicated Bet365 LIVE catalog and bounded participant recovery were added after production showed catalog count zero.
-- The rolling 24-hour prematch window, bounded multi-provider peer recovery and exact complete-market audit are active.
-- True private Telegram routing requires complete private credentials and real receipt identifiers.
-- PR #640 added exact market-depth telemetry and bounded retry behavior.
-- PR #641 added the conservative `BET365_INDEPENDENT` Value lane while preserving the normal three-bookmaker lane.
-- PR #641 exact-head Cloudflare Preview was green: build `d1980c90-2e04-41dd-9656-202bbc360eec`.
-- PR #641 GitHub Actions run `30143405034`, job `89640850489`, failed before creating executable steps (`steps=null`) and produced no artifacts. The documented infrastructure exception was applied only after independent validation, exact-head Preview and mergeability confirmation.
-- PR #643 removed the temporary minute-level prematch executor after production architecture showed it competed with LIVE for shared provider capacity.
-- PR #643 exact-head Cloudflare Preview was green: build `9f210a2c-4fa1-4418-b4d6-3fe54cc9fc97`.
-- PR #643 GitHub Actions run `30151298619`, job `89662016812`, failed before executable steps (`steps=null`) and produced no actionable logs or artifacts. The documented infrastructure exception was applied only after exact-diff validation, exact-head Preview and mergeability confirmation.
-- Issues #249 and #254 still have historical bodies; their bodies alone do not prove the v48/v14 result.
-- Issue #435 is not delivery proof unless both Telegram receipts are real.
-- Issue #492 has no verified X `postId`.
-- Public production endpoints are not readable from the CTO execution network at this checkpoint; that does not prove a Worker failure.
+- `main` at this checkpoint: `8bfdbc9fdab8d0f8fa65ed4a1f6cec89adab1978`.
+- Latest functional runtime merge: PR `#698`, v88.
+- PR `#699` added AI Headquarters coordination documentation only.
+- There are no open PRs at the start of this update.
+- Issues `#249` and `#254` still contain historical bodies and are not evidence of the current v88 result.
+- The public production endpoints were not readable from the CTO execution network at this checkpoint because the Workers hostname did not resolve. This does not prove a Worker outage.
+- No current observer artifact proves PREMATCH or LIVE progression after v88.
+- No real `PENDING_HUMAN_REVIEW`, Shadow Ledger eligible record, private Telegram `messageId`/`chatId`, valid two-leg combination or X `postId` has been verified.
+- Dry-run and human review remain required.
+- Automatic betting and payments remain disabled.
 
 ## Nearest blockers
 
-- Prematch, Shadow Ledger and Telegram: `POST_643_V48_CLEAN_GOVERNED_CYCLE_RESULT_PENDING`.
-- LIVE: `POST_643_V48_LIVE_RESULT_PENDING`.
+- PREMATCH, Shadow Ledger and Telegram: `CURRENT_V88_PREMATCH_OBSERVER_PAYLOAD_NOT_AVAILABLE`.
+- LIVE: `CURRENT_V88_LIVE_OBSERVER_PAYLOAD_NOT_AVAILABLE`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
 
-No evidence currently justifies weakening Bet365, freshness, Value, evidence or committee rules, or rotating another provider campaign before the first clean v48 result.
+No evidence currently justifies weakening Bet365, freshness, market identity, Value, evidence or committee rules, changing providers, or rotating another campaign merely to generate activity.
 
 ## Next verifiable step
 
 Use the first available current source:
 
-1. `/api/operations/pick-status` with current prematch v48 and LIVE v14 results;
-2. the next private Telegram `ESTADO EXACTO DE PICKS` message;
-3. an observer-only issue or artifact produced after PR #643;
-4. a reconciler result proving both Telegram receipts.
+1. a current redacted `/api/operations/pick-status` payload;
+2. a current redacted `/api/marketing/x/status` payload;
+3. a protected observer issue or artifact generated after PR `#698`;
+4. the next private Telegram exact-status message;
+5. a reconciler result proving both Telegram receipt fields.
 
-For prematch, continue from the first specific blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific gap among catalog events, fixture matches, payloads, current statistics, generated signals, quoted markets and Bet365-verified markets. If either lane produces a candidate, require Shadow Ledger and both private Telegram receipts. Do not restart an audit merely to generate activity.
+For PREMATCH, continue from the first specific blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific gap among acquisition, catalogue, fixture matching, Bet365 payload, current statistics, generated signals, exact quoted market, Bet365 verification, Value, committee, Shadow Ledger and human review. Correct only that blocker.
 
 ## X policy
 
-Complete OAuth credentials are required. Automatic content must be truthful, evidence-backed and governed. `PICK` requires human approval. Daily caps, spacing, idempotency, attribution and prohibited-claim controls remain active. Readiness is not publication; success requires a provider-returned `postId`.
+Complete OAuth credentials are required. Automatic content must be truthful, evidence-backed and governed. A pick post requires human approval. Daily caps, spacing, idempotency, attribution and prohibited-claim controls remain active. Readiness is not publication; success requires a provider-returned `postId`.
 
 ## Parallel lanes
 
