@@ -49,6 +49,9 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   const matches=[];
   let oddsCooldown=catalog.cooldown||null;
   let stoppedAfterRateLimit=false;
+  if(catalog.suppressed===true&&catalog.cooldown){
+    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v88',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:false,matches:[]}};
+  }
   for(const fixture of Array.isArray(fixtures)?fixtures:[]){
     const fixtureId=fixture?.fixtureId;
     const matched=liveAdapter.matchLiveEvent(fixture,catalog.events);
