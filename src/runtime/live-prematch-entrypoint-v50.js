@@ -3,6 +3,7 @@ import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
 import { handleFirstPickAuditAdmin, handleFirstPickAuditPublic } from '../operations/first-pick-audit-admin.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
+import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
@@ -18,6 +19,7 @@ import {
 } from './live-prematch-schedule-v50.js';
 
 const CEO_DATA_PATHS=new Set(['/api/admin/bible/sections','/api/admin/library/shelves','/api/admin/stats/performance']);
+const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
 async function runManualGovernedScan(token,request,env,ctx){
   const target=new URL(request.url);
@@ -33,6 +35,14 @@ async function runManualGovernedScan(token,request,env,ctx){
   return body;
 }
 
+async function pickStatusWithObservability(request,env,ctx){
+  const response=await worker.fetch(request,env,ctx);
+  let body=null;
+  try{body=await response.clone().json();}catch{return response;}
+  if(!body||typeof body!=='object'||Array.isArray(body))return response;
+  return new Response(JSON.stringify({...body,observability:buildPickStatusObservability(body,env)}),{status:response.status,headers:JSON_HEADERS});
+}
+
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
@@ -43,6 +53,7 @@ export default {
       ? ceoKnowledgePicksClientResponse()
       : new Response('',{status:405});
     if(path==='/api/operations/first-pick-audit-summary') return handleFirstPickAuditPublic(request,env);
+    if(path==='/api/operations/pick-status') return pickStatusWithObservability(request,env,ctx);
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
     if(path==='/api/admin/picks/first-pick-audit') return handleFirstPickAuditAdmin(request,env);
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
