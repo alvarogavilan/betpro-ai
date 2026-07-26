@@ -4,6 +4,7 @@ import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.
 import { handleFirstPickAuditAdmin, handleFirstPickAuditPublic } from '../operations/first-pick-audit-admin.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
+import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
@@ -77,6 +78,7 @@ export default {
           liveRuntimeEnv(env),
           ctx
         ),
+        followUpCachedPrematchReview(env),
         runAutomaticShadowSettlement(env)
       ]);
     }
