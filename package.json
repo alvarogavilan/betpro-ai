@@ -3,9 +3,10 @@
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
     "test": "node scripts/run-tests-isolated.mjs",
-    "check": "npm run check:syntax && npm run check:secrets && git diff --check",
-    "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
+    "check": "npm run check:syntax && npm run check:secrets && npm run check:ai-control-plane && git diff --check",
+    "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' 'scripts/**/*.mjs' | xargs -r -n 1 node --check",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "check:ai-control-plane": "node scripts/check-ai-control-plane.mjs",
     "ci": "npm test && npm run check && npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js && npx wrangler deploy --config wrangler.toml --dry-run"
   },
   "dependencies": {
