@@ -4,6 +4,7 @@ import { enrichPickWithApiFootballCurrentTeamNews } from '../intelligence/api-fo
 const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
 const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
+const DEFAULT_TEAM_NEWS_CHECKS_PER_CYCLE=2;
 
 function safeJson(value){try{return JSON.parse(value);}catch{return null;}}
 function redacted(result={}){
@@ -33,10 +34,17 @@ function redacted(result={}){
 function verified(status={}){return status.reviewRequested===true&&status.messageReceiptPresent===true&&status.chatReceiptPresent===true;}
 async function readJson(store,key){if(!store?.get)return null;try{return safeJson(await store.get(key));}catch{return null;}}
 function cachedCandidates(feed={}){
-  if(Array.isArray(feed?.picks)&&feed.picks.length)return feed.picks;
-  if(feed?.bestPick)return[feed.bestPick];
-  return[];
+  const values=Array.isArray(feed?.picks)&&feed.picks.length?feed.picks:feed?.bestPick?[feed.bestPick]:[];
+  return [...values].sort((a,b)=>{
+    const left=Date.parse(a?.fixture?.kickoff||a?.source?.opportunity?.kickoff||'');
+    const right=Date.parse(b?.fixture?.kickoff||b?.source?.opportunity?.kickoff||'');
+    if(!Number.isFinite(left)&&!Number.isFinite(right))return 0;
+    if(!Number.isFinite(left))return 1;
+    if(!Number.isFinite(right))return-1;
+    return left-right;
+  });
 }
+function boundedInteger(value,fallback,min=1,max=25){const parsed=Math.floor(Number(value));return Number.isFinite(parsed)?Math.max(min,Math.min(max,parsed)):fallback;}
 
 export async function followUpCachedPrematchReview(env={},options={}){
   if(!env?.LIVE_KV?.get)return{ok:true,attempted:false,skipped:'kv_unavailable',reviewRequested:false};
@@ -45,15 +53,19 @@ export async function followUpCachedPrematchReview(env={},options={}){
   if(!candidates.length)return{ok:true,attempted:false,skipped:'no_cached_prematch_pick',reviewRequested:false};
   const runner=options.handoffRunner||pickReviewHandoff.handoffBestPickToPrivateReview;
   const enricher=options.currentTeamNewsEnricher||enrichPickWithApiFootballCurrentTeamNews;
-  let primary=null;
-  for(const bestPick of candidates.slice(0,Math.max(1,Math.min(25,Number(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE||25))))){
+  const reviewLimit=boundedInteger(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,25);
+  const teamNewsLimit=boundedInteger(env.BETPRO_CURRENT_TEAM_NEWS_MAX_PER_CYCLE,DEFAULT_TEAM_NEWS_CHECKS_PER_CYCLE,1,4);
+  let primary=null,teamNewsChecks=0;
+  for(const bestPick of candidates.slice(0,reviewLimit)){
+    if(teamNewsChecks>=teamNewsLimit)break;
+    teamNewsChecks+=1;
     const enriched=await enricher(env,bestPick,options);
     const handoff=await runner({env,bestPick:enriched?.pick||bestPick});
     const result={...handoff,currentTeamNews:{attempted:true,verified:enriched?.ok===true,reused:enriched?.reused===true,blockers:enriched?.blockers||[],error:enriched?.error||null}};
     if(!primary||verified(redacted(result)))primary=result;
     if(verified(redacted(result)))break;
   }
-  const status={...redacted(primary||{}),candidatesReceived:candidates.length,source:'cached_prematch_candidate_follow_up'};
+  const status={...redacted(primary||{}),candidatesReceived:candidates.length,teamNewsChecks,teamNewsCheckLimit:teamNewsLimit,source:'cached_prematch_candidate_follow_up'};
   if(env?.LIVE_KV?.put){
     await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(status),{expirationTtl:60*60*24*30});
     if(verified(status)&&!(await readJson(env.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY))){
@@ -63,5 +75,5 @@ export async function followUpCachedPrematchReview(env={},options={}){
   return status;
 }
 
-export{FEED_RESULT_CACHE_KEY,PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,cachedCandidates,redacted,verified};
+export{FEED_RESULT_CACHE_KEY,PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,DEFAULT_TEAM_NEWS_CHECKS_PER_CYCLE,cachedCandidates,redacted,verified,boundedInteger};
 export default{followUpCachedPrematchReview};
