@@ -54,13 +54,15 @@ jobs:
         run: |
           set +e
           base="${BETPRO_PUBLIC_BASE_URL%/}"
+          pick_url="$base/api/operations/pick-status"
+          x_url="$base/api/marketing/x/status"
           pick_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
             --output public-pick-status.json --write-out '%{http_code}' \
-            "$base/api/operations/pick-status")
+            "$pick_url" 2> public-pick-status.curlstderr.txt)
           pick_exit=$?
           x_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
             --output public-x-status.json --write-out '%{http_code}' \
-            "$base/api/marketing/x/status")
+            "$x_url" 2> public-x-status.curlstderr.txt)
           x_exit=$?
           [[ -f public-pick-status.json ]] || printf '{}\n' > public-pick-status.json
           [[ -f public-x-status.json ]] || printf '{}\n' > public-x-status.json
@@ -68,8 +70,13 @@ jobs:
           if [[ "$x_exit" -ne 0 ]]; then x_status=0; fi
           echo "PUBLIC_PICK_HTTP_STATUS=$pick_status" >> "$GITHUB_ENV"
           echo "PUBLIC_X_HTTP_STATUS=$x_status" >> "$GITHUB_ENV"
-          printf '{"pickExit":%s,"pickHttpStatus":%s,"xExit":%s,"xHttpStatus":%s}\n' \
-            "$pick_exit" "$pick_status" "$x_exit" "$x_status" > public-status-fetch.json
+          echo "PUBLIC_PICK_CURL_EXIT=$pick_exit" >> "$GITHUB_ENV"
+          echo "PUBLIC_X_CURL_EXIT=$x_exit" >> "$GITHUB_ENV"
+          echo "PUBLIC_PICK_TARGET_URL=$pick_url" >> "$GITHUB_ENV"
+          echo "PUBLIC_X_TARGET_URL=$x_url" >> "$GITHUB_ENV"
+          printf '{"pickUrl":%s,"pickExit":%s,"pickHttpStatus":%s,"xUrl":%s,"xExit":%s,"xHttpStatus":%s}\n' \
+            "$(node -e 'console.log(JSON.stringify(process.argv[1]))' "$pick_url")" "$pick_exit" "$pick_status" \
+            "$(node -e 'console.log(JSON.stringify(process.argv[1]))' "$x_url")" "$x_exit" "$x_status" > public-status-fetch.json
           exit 0
 
       - name: Build bounded redacted production summary
@@ -98,14 +105,28 @@ jobs:
               'This mirror uses only public GET endpoints. It does not use provider, Telegram, X or admin credentials.',
               ''
             ];
+            const pickDiag = summary.diagnostics?.pick || {};
+            const pickObs = summary.pick?.observability || {};
+            const diagLines = [
+              `Target URL: **${pickDiag.targetUrl || 'unknown'}**`,
+              `HTTP status: **${pickDiag.httpStatus ?? 0}**`,
+              `curl exit code: **${pickDiag.curlExitCode ?? 'n/a'}**`,
+              `Network error class: **${pickDiag.networkErrorClass || 'NONE'}**`,
+              `JSON parse error: **${pickDiag.jsonParseError || 'NONE'}**`,
+              `observability present: **${pickObs.present ? 'yes' : 'no'}**`,
+              `observability.schemaVersion: **${pickObs.schemaVersion || 'MISSING'}**`,
+              `deploymentSha/runtimeBuild: **${pickObs.deploymentSha || pickObs.runtimeVersion || summary.pick.runtimeVersion || 'unknown'}**`,
+              `nearestBlocker.prematch: **${pickObs.nearestBlockerPrematch || 'NONE'}**`,
+              `nearestBlocker.live: **${pickObs.nearestBlockerLive || 'NONE'}**`
+            ];
             const bodies = {
               249: [...shared, `Pick state: **${summary.pick.state}**`, `Nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, `Verified private receipt presence: **${summary.pick.verifiedPrivateReceiptEver ? 'yes' : 'no'}**`, '', '```json', compact, '```'].join('\n'),
-              254: [...shared, `LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, '', '```json', JSON.stringify({at:summary.at,sha:summary.sha,pick:summary.pick,safety:summary.safety}, null, 2).slice(0, 50000), '```'].join('\n'),
+              254: [...shared, `LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, '', ...diagLines, '', '```json', JSON.stringify({at:summary.at,sha:summary.sha,pick:summary.pick,diagnostics:summary.diagnostics,validation:summary.validation,safety:summary.safety}, null, 2).slice(0, 50000), '```'].join('\n'),
               492: [...shared, `X state: **${summary.x.state}**`, `X nearest blocker: **${summary.x.nearestBlocker || 'NONE'}**`, `Verified provider postId present: **${summary.x.verifiedPostId ? 'yes' : 'no'}**`, '', '```json', JSON.stringify({at:summary.at,sha:summary.sha,x:summary.x,safety:summary.safety}, null, 2).slice(0, 50000), '```'].join('\n')
             };
             const bodySummaries = {
               249: [`Pick state: **${summary.pick.state}**`, `Nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, `Verified private receipt presence: **${summary.pick.verifiedPrivateReceiptEver ? 'yes' : 'no'}**`],
-              254: [`LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`],
+              254: [`LIVE/pick status readable: **${summary.pick.readable ? 'yes' : 'no'}**`, `Pick nearest blocker: **${summary.pick.nearestBlocker || 'NONE'}**`, ...diagLines],
               492: [`X state: **${summary.x.state}**`, `X nearest blocker: **${summary.x.nearestBlocker || 'NONE'}**`, `Verified provider postId present: **${summary.x.verifiedPostId ? 'yes' : 'no'}**`]
             };
             for (const issueNumber of [249, 254, 492]) {
@@ -173,6 +194,13 @@ jobs:
           retention-days: 14
           path: |
             public-pick-status.json
+            public-pick-status.curlstderr.txt
             public-x-status.json
+            public-x-status.curlstderr.txt
             public-status-fetch.json
             public-production-status-summary.json
+
+      - name: Validate observability contract
+        if: always()
+        shell: bash
+        run: node scripts/validate-public-production-status-summary.mjs public-production-status-summary.json
