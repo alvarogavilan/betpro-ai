@@ -32,7 +32,7 @@ function proposalFromCanonicalPick(pick={},options={}){
   const historical=object(evidence.historical)||object(source.historicalContext)||object(source.history);
   const sporting=object(evidence.sporting)||object(source.sportingAnalysis)||object(source.sportingContext);
   const marketEvidence=object(evidence.market)||object(source.marketAnalysis)||object(source.marketContext)||{};
-  const currentTeamNews=object(evidence.news)||object(source.newsIntelligence)||object(source.newsContext)||{};
+  const currentTeamNews=object(evidence.currentTeamNews)||object(evidence.news)||object(dossier.currentTeamNewsEvidence)||object(source.currentTeamNewsEvidence)||object(source.newsIntelligence)||object(source.newsContext)||{};
   const risks=array(committee.risks,grounded.risks,source.risks);
   const strengths=array(committee.strengths,grounded.strengths,source.strengths,pick.strengths);
   const modelProbability=probability(intelligence.modelProbability??intelligence.probability??pick.modelProbability??pick.probability??source.modelProbability??marketEvidence.modelProbability);
@@ -86,7 +86,7 @@ function proposalFromCanonicalPick(pick={},options={}){
     evidenceReference:text(source.intelligenceEvidence?.evidenceReference||source.evidenceReference||pick.id),
     safety:{humanReviewRequired:true,automaticApproval:false,publish:false,x:false,betting:false,payments:false}
   };
-  return{ok:true,blockers:[],proposal,evidenceHash:stableHash({fixtureId,market,selection,observedAt,historical,sporting,marketEvidence,committee,quantitative,marketComparison,marketSelectionReason})};
+  return{ok:true,blockers:[],proposal,evidenceHash:stableHash({fixtureId,market,selection,observedAt,historical,sporting,marketEvidence,currentTeamNews,committee,quantitative,marketComparison,marketSelectionReason})};
 }
 
 async function defaultDependencies(){
