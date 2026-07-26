@@ -1,12 +1,14 @@
 import { runLiveRadarScan } from './live-radar-admin.js';
 import verifier from '../intelligence/live-radar-bet365-verifier.js';
 import radarAdapter from '../intelligence/api-football-live-radar-adapter.js';
+import backpressure from '../intelligence/api-football-backpressure.js';
 import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
 import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
+const { requestApiFootballRows } = backpressure;
 const { fetchBet365LivePayloads } = liveAdapter;
 
 const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
@@ -61,23 +63,17 @@ function prioritizedBet365Targets(events = [],limit = DEFAULT_BET365_QUERY_LIMIT
 function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) { return [...events].sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0)).slice(0,limit); }
 function rateLimitFailureSince(diagnostics = {}, startIndex = 0) { return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || ''))); }
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
-function apiFootballError(payload = {}, status = 0) {
-  const detail = payload?.errors && Object.keys(payload.errors).length ? JSON.stringify(payload.errors) : `http_${status || 'unknown'}`;
-  const error = new Error(`api_football_error_${detail}`);
-  error.rateLimited = status === 429 || /too many requests|rate.?limit|requests per minute/i.test(detail);
-  return error;
-}
-async function apiFootballJson(fetchImpl, key, path) {
-  const response = await fetchImpl(`${API_FOOTBALL_BASE}${path}`, { headers:{ 'x-apisports-key':key } });
-  let payload = {};
-  try { payload = await response.json(); } catch { payload = {}; }
-  if (!response?.ok || (payload?.errors && Object.keys(payload.errors).length)) throw apiFootballError(payload,response?.status);
-  return Array.isArray(payload?.response) ? payload.response : [];
+async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows) {
+  return requestRows({
+    url:`${API_FOOTBALL_BASE}${path}`,
+    headers:{ 'x-apisports-key':key },
+    fetchImpl
+  });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
-async function requestStatisticsOnce(fetchImpl, key, fixtureId, diagnostics) {
+async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows) {
   try {
-    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`);
+    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows);
   } catch (error) {
     diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
     return null;
@@ -101,17 +97,18 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
-  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:1,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,failed:[] };
+  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:1,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,sharedBackpressure:true,failed:[] };
   if (!eligible.length) return { events,diagnostics };
   const key = apiFootballKey(env);
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
   const fetchImpl = options.fetchImpl || fetch;
+  const requestRows = options.requestRows || requestApiFootballRows;
   const replacements = new Map();
   for (const event of targets) {
     const fixtureId = event.fixtureId;
     diagnostics.targetedFixtureIds.push(fixtureId);
     const statisticsFailureStart = diagnostics.failed.length;
-    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics);
+    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows);
     if (rateLimitFailureSince(diagnostics,statisticsFailureStart)) { diagnostics.stoppedAfterRateLimit=true; break; }
     if (!statistics || statistics.length === 0) {
       if (statistics) diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
