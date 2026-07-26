@@ -42,14 +42,14 @@ export async function followUpCachedPrematchReview(env={},options={}){
     if(!primary||verified(redacted(result)))primary=result;
     if(verified(redacted(result)))break;
   }
-  const status=redacted(primary||{});
+  const status={...redacted(primary||{}),candidatesReceived:candidates.length,source:'cached_prematch_candidate_follow_up'};
   if(env?.LIVE_KV?.put){
     await env.LIVE_KV.put(PRIVATE_REVIEW_STATUS_KEY,JSON.stringify(status),{expirationTtl:60*60*24*30});
     if(verified(status)&&!(await readJson(env.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY))){
       await env.LIVE_KV.put(FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,JSON.stringify({...status,firstVerifiedAt:status.at}),{expirationTtl:60*60*24*365});
     }
   }
-  return{...status,candidatesReceived:candidates.length,source:'cached_prematch_candidate_follow_up'};
+  return status;
 }
 
 export{FEED_RESULT_CACHE_KEY,PRIVATE_REVIEW_STATUS_KEY,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY,cachedCandidates,redacted,verified};
