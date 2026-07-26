@@ -16,6 +16,13 @@ const privateCredentialFilePattern = /(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519
 const fakeValuePattern = /^(?:example|sample|dummy|fake|test|testing|placeholder|changeme|replace_me|your[_-]?(?:token|key|secret|api[_-]?key)|xxx+|\*+|<[^>]+>)$/i;
 const symbolicEnvironmentReferencePattern = /^(?:TEST_ONLY_)?[A-Z][A-Z0-9_]{2,}$/;
 const docsOnlyPattern = /^(?:README(?:-.*)?\.md|docs\/.*\.md)$/i;
+// Plain-English kebab-case fixture literals (e.g. "working-token", "stale-chat-2"): real
+// credentials are opaque random strings, never readable dictionary words joined by hyphens.
+const kebabFixtureValuePattern = /^[a-z]+(?:-[a-z]+){1,4}(?:-\d{1,2})?$/;
+// Lengths of standard hex-encoded cryptographic digests (md5, sha1, sha224, sha256, sha384, sha512).
+const HASH_DIGEST_HEX_LENGTHS = new Set([32, 40, 56, 64, 96, 128]);
+const hashDigestNamePattern = /(?:_|^)(?:SHA-?(?:1|224|256|384|512)|MD5|HASH)$/i;
+const hexDigestPattern = /^[0-9a-f]+$/i;
 
 const findings = [];
 
@@ -27,7 +34,17 @@ function isLikelyFake(value, file) {
   const normalized = value.trim().replace(/^['"]|['"]$/g, '');
   return normalized.length < 12 || fakeValuePattern.test(normalized) ||
     symbolicEnvironmentReferencePattern.test(normalized) ||
+    kebabFixtureValuePattern.test(normalized) ||
     (docsOnlyPattern.test(file) && /(?:example|sample|dummy|fake|placeholder|your-|your_|xxxx|\*\*)/i.test(normalized));
+}
+
+// A hex digest assigned to a name that declares itself a hash (e.g. TOKEN_SHA256) is a
+// one-way fingerprint used to verify a secret, not the secret itself, so it is not a finding.
+function isDeclaredHashDigest(name, value) {
+  const normalized = value.trim().replace(/^['"]|['"]$/g, '');
+  return hashDigestNamePattern.test(String(name || '').trim()) &&
+    hexDigestPattern.test(normalized) &&
+    HASH_DIGEST_HEX_LENGTHS.has(normalized.length);
 }
 
 const assignmentPattern = /\b([A-Z0-9_]*(?:TOKEN|SECRET|API[_-]?KEY|PRIVATE[_-]?KEY|PASSWORD|AUTHORIZATION)[A-Z0-9_-]*)\b\s*[:=]\s*['"]([^'"\n]{8,})['"]/gi;
@@ -61,7 +78,9 @@ for (const file of trackedFiles) {
       pattern.lastIndex = 0;
       let match;
       while ((match = pattern.exec(lineText)) !== null) {
+        const name = pattern === assignmentPattern ? match[1] : null;
         const value = match[2] ?? match[1] ?? '';
+        if (name && isDeclaredHashDigest(name, value)) continue;
         if (!isLikelyFake(value, file)) addFinding(file, lineNumber, 'literal secret-like value');
       }
     }
