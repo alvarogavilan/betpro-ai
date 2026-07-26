@@ -20,22 +20,7 @@ function bet365Payload(id,updatedAt){return{id,updatedAt,bookmakers:{Bet365:[{na
 const nowMs=Date.parse('2026-07-24T00:10:00.000Z');
 const startsAt='2026-07-24T18:00:00.000Z';
 
-// Skipped: fixing the v42->v43 drift below (VERSION/STATE_KEY literals and the
-// 'Home'/'Away' selection labels, previously 'Fallback Home'/'Fallback Away')
-// uncovered a separate, real defect that this test-debt fix must not paper over:
-// teamFrom() in src/ingestion/bet365-market-normalizer.js derives `quote.team`
-// from the selection label itself (row.selection contains "Home"/"Away"), and
-// marketIdentity() in src/ingestion/prematch-market-taxonomy.js includes `team`
-// as an identity dimension even for families outside TEAM_REQUIRED_FAMILIES
-// (match_winner is not team-scoped). That fragments a single 3-way match_winner
-// market into three disjoint identities (home/draw/away), so completeBookmakers()/
-// completePeerBookmakerCount() can never see all three selections from the same
-// bookmaker together and always report 0 complete peers. This appears to affect
-// Bet365 normalization too (normalizeGovernedMarketsForBookmaker in
-// odds-api-io-bet365-adapter.js calls the same normalizeBet365MarketRows/teamFrom
-// path), not just this API-Football fallback. Tracked separately; deliberately
-// NOT fixed here since this branch's scope is test debt only, not production code.
-test('API-Football supplies two real peer bookmakers when The Odds API is plan-blocked',{skip:'Blocked by a real market-identity bug (team dimension fragments match_winner into home/draw/away) in bet365-market-normalizer.js/prematch-market-taxonomy.js, not by this test; see comment above. Tracked separately for a follow-up fix.'},async()=>{
+test('API-Football supplies two real peer bookmakers when The Odds API is plan-blocked',async()=>{
   const {VERSION,STATE_KEY,initializeState,completePeerBookmakerCount}=await loadAudit();
   assert.equal(VERSION,'betpro-manual-prematch-market-audit-v43');
   assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v43');
@@ -81,8 +66,6 @@ test('mixed batch preserves peer-ready events when optional full-bookmaker fallb
     return response(403,{});
   };
   const next=await processBatch({LIVE_KV:store,BETPRO_ODDS_API_IO_KEY:'io-key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet'},state,fetchImpl,nowMs);
-  // v43 adds a third request: when the multi-bookmaker fallback is capability-blocked (403),
-  // processBatch retries the same fallback-needed event Bet365-only as `analysisRecovery`.
   assert.equal(requests.length,3);
   assert.equal(requests[1].searchParams.get('eventIds'),'fallback-1');
   assert.equal(requests[1].searchParams.get('bookmakers'),'Bet365,Winamax FR,Unibet');
