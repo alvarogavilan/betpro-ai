@@ -77,13 +77,11 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   const timeout=timeoutMs(env);
   const verifiedAt=iso(options.now)||new Date().toISOString();
   try{
-    const [lineupRows,injuryRows]=await Promise.all([
-      fetchJson(`${base}/fixtures/lineups?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout}),
-      fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout})
-    ]);
+    const lineupRows=await fetchJson(`${base}/fixtures/lineups?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout});
     const lineups=lineupRows.map(lineupSummary);
     const completeLineups=lineups.filter(row=>row.team.name&&row.starters.length===11&&row.coach.name);
     if(completeLineups.length<2)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE']};
+    const injuryRows=await fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout});
     const injuries=injuryRows.map(injurySummary);
     const suspensions=injuryRows.filter(suspensionLike).map(injurySummary);
     const evidence={
