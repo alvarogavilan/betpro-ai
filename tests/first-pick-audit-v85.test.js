@@ -64,3 +64,44 @@ test('public summary exposes blockers but no candidate identity or odds',()=>{
 test('dominant blocker is explicit when there are no candidates',()=>{
   assert.deepEqual(dominantBlocker([]),{stage:'NO_CANDIDATES',count:0,total:0,share:0});
 });
+
+test('recognizes a real canonical pick as ready without fabricating a BET365/evidence blocker',()=>{
+  // Realistic shape produced by buildCanonicalPick() (src/orchestration/pick-pipeline-orchestrator.js):
+  // Bet365 verification lives at odds.referenceBookmakerVerified/odds.verified, never
+  // candidate.bet365Verified or candidate.odds.bet365Verified. Evidence lives nested at
+  // candidate.dossier.evidence.{historical,sporting,market} (buildMatchDossier's evidencePacket),
+  // never candidate.evidence. Real discard/pass-through reason codes live at
+  // candidate.reasonCodes/candidate.blockedReasons (applyGate), never candidate.blockers.
+  const realCandidate={
+    id:'CONSENSUS-EV1-match_winner-home',eventId:'EV1',
+    fixtureName:'Home vs Away',
+    market:{name:'match_winner',selection:'home',line:null,period:'full_match'},
+    odds:{referenceBookmaker:'Bet365',referenceBookmakerOdd:2.1,referenceBookmakerVerified:true,verified:true},
+    dossier:{evidence:{historical:{headToHead:{matches:5}},sporting:{homeForm:{matches:5},awayForm:{matches:5}},market:{market:'match_winner',selection:'home'}},committee:{approved:true,vetoes:[],missingEvidence:[]}},
+    committee:{approved:true,vetoes:[]},
+    reasonCodes:[],blockedReasons:[],
+    confidence:82,value:0.06,edge:0.04,
+    status:'PENDING_HUMAN_REVIEW'
+  };
+  const result=auditCandidate(realCandidate);
+  assert.equal(result.blockers.includes('BET365_QUOTE_REQUIRED'),false);
+  assert.equal(result.blockers.includes('MISSING_HISTORICAL_EVIDENCE'),false);
+  assert.equal(result.blockers.includes('MISSING_SPORTING_EVIDENCE'),false);
+  assert.equal(result.blockers.includes('MISSING_MARKET_EVIDENCE'),false);
+  assert.equal(result.firstFailedStage,null);
+  assert.equal(result.readyForHumanReview,true);
+});
+
+test('surfaces the real discard reason from reasonCodes/blockedReasons, not just legacy blockers',()=>{
+  const discarded={
+    id:'CONSENSUS-EV2-match_winner-home',eventId:'EV2',
+    market:{name:'match_winner',selection:'home'},
+    odds:{referenceBookmakerVerified:true,verified:true},
+    reasonCodes:['MISSING_SPORTING_EVIDENCE'],blockedReasons:['MISSING_SPORTING_EVIDENCE'],
+    status:'BLOCKED'
+  };
+  const result=auditCandidate(discarded);
+  assert.equal(result.firstFailedStage,'SPORTING');
+  assert.equal(result.firstBlocker,'MISSING_SPORTING_EVIDENCE');
+  assert.equal(result.readyForHumanReview,false);
+});
