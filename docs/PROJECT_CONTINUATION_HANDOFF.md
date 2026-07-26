@@ -3,7 +3,7 @@
 Updated: 2026-07-26
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Runtime baseline: v88
+Runtime baseline: v88 plus verified post-v88 corrections and golden-path coverage through PR #717
 
 GitHub `main`, Cloudflare production, persisted KV state, protected observer evidence and real Telegram/X receipts are authoritative. Chat history is not.
 
@@ -44,9 +44,7 @@ Every eligible candidate must pass fixture identity, fresh Bet365 price, the app
 
 No automatic approval, public pick publication, betting or payment execution is allowed.
 
-## Current runtime — v88
-
-### Scheduling and provider ownership
+## Current runtime and provider ownership
 
 - Cloudflare is the only recurring executor allowed to consume provider quotas.
 - GitHub observers execute zero provider requests.
@@ -58,29 +56,30 @@ No automatic approval, public pick publication, betting or payment execution is 
 - Real rate-limit metadata and shared cooldown state are persisted.
 - The Bet365 fallback is not attempted after a 429; bounded fallback remains limited to supported non-rate-limit capacity failures.
 
-### Prematch acquisition and complete-market analysis
+## Prematch acquisition and complete-market analysis
 
 - The Odds API remains the initial prematch source.
-- API-Football is an enabled bounded secondary source where configured.
+- API-Football is an enabled bounded secondary source and uses its standard API base when only the production key is configured.
 - Odds-API.io multi-bookmaker recovery is limited to fixtures still missing exact peer depth.
 - The rolling window is the next 24 hours and must not truncate tomorrow fixtures at Madrid midnight.
 - Exact fixture matching and home/away orientation remain mandatory.
-- Canonical identity includes market family, period, line, selection, team and player where applicable.
+- Canonical identity includes market family, period, line and selection; team and player dimensions are included only for genuinely scoped markets.
+- Bookmaker identity is case-normalized so casing differences cannot fragment a real consensus.
 - Optional market requests degrade progressively when the account plan rejects a combination.
 - Secondary 401/403 responses do not erase already valid consensus; a real 429 pauses work and preserves retry state.
 - Correct score, player props and other high-variance markets remain analysis-only unless a dedicated governed model supports them.
 - Quote freshness remains governed and may not be weakened to manufacture candidates.
 
-### Value lanes
+## Value lanes
 
-#### Three-bookmaker consensus
+### Three-bookmaker consensus
 
 - Bet365 plus two distinct complete fresh peers are mandatory.
-- Exact family, selection, line, period, team and player identity must match across all houses.
+- Exact family, selection, line, period, team and player identity must match across all houses where those dimensions apply.
 - Market no-vig probability, sporting probability, fair price, EV, edge, confidence and risk are governed.
 - Existing Value and committee gates remain unchanged.
 
-#### `BET365_INDEPENDENT`
+### `BET365_INDEPENDENT`
 
 This is a separate private-review-only lane for a complete fresh Bet365 market that lacks two exact peer bookmakers. It does not weaken or replace the normal consensus lane.
 
@@ -95,7 +94,7 @@ This is a separate private-review-only lane for a complete fresh Bet365 market t
 - Corners, cards and Asian handicaps remain consensus-only until dedicated models exist.
 - Committee vetoes, last-minute checks, Shadow Ledger and private review remain mandatory.
 
-### LIVE
+## LIVE
 
 - Up to 20 LIVE fixtures may be acquired from one current fixture response.
 - Bet365 targets and statistics recovery remain bounded.
@@ -108,13 +107,21 @@ This is a separate private-review-only lane for a complete fresh Bet365 market t
 - Operational telemetry and First Pick Audit must report acquisition, matching, payload, statistics, signals, quoted markets, Bet365 verification, Value, committee and human-review progression truthfully.
 - A candidate is not complete at `COMMITTEE_APPROVED`; `PENDING_HUMAN_REVIEW` or `SHADOW_PENDING_HUMAN_REVIEW` must be explicitly proven.
 
-### Combinations
+## Verified end-to-end code evidence
+
+PR #716 added a PREMATCH golden-path regression that drives a realistic three-bookmaker Bet365-verified candidate through the real feed pipeline, intelligence evidence join, committee, canonical proposal, Shadow Ledger persistence and private-review handoff. It reaches `PENDING_HUMAN_REVIEW` and requests private review without bypassing any governed module.
+
+PR #717 added the equivalent LIVE golden-path regression with current statistical signals, a complete three-bookmaker Bet365-verified exact quote, committee approval, `PENDING_HUMAN_REVIEW`, Shadow Ledger persistence and private-review handoff.
+
+These tests prove that no further deterministic code blocker is currently demonstrated in either governed path when complete valid inputs are supplied. Their mocked Telegram receipt values are test fixtures only and are not production delivery evidence.
+
+## Combinations
 
 Exactly two eligible records from distinct fixtures are required. Both legs must already be Bet365-verified and committee-approved in Shadow Ledger. Combined odds remain theoretical until manually verified at Bet365. Private review is mandatory.
 
-### Telegram integrity
+## Telegram integrity
 
-A reservation is not delivery. Valid delivery requires both `messageId` and `chatId` from the private review destination.
+A reservation is not delivery. Valid production delivery requires both `messageId` and `chatId` returned by the real private review destination.
 
 - Pick status and delivery use the same private credential resolver.
 - Only complete private bot-token/chat pairs are valid.
@@ -124,21 +131,22 @@ A reservation is not delivery. Valid delivery requires both `messageId` and `cha
 
 ## Current production truth
 
-- `main` at this checkpoint: `8bfdbc9fdab8d0f8fa65ed4a1f6cec89adab1978`.
-- Latest functional runtime merge: PR `#698`, v88.
-- PR `#699` added AI Headquarters coordination documentation only.
-- There are no open PRs at the start of this update.
-- Issues `#249` and `#254` still contain historical bodies and are not evidence of the current v88 result.
-- The public production endpoints were not readable from the CTO execution network at this checkpoint because the Workers hostname did not resolve. This does not prove a Worker outage.
-- No current observer artifact proves PREMATCH or LIVE progression after v88.
-- No real `PENDING_HUMAN_REVIEW`, Shadow Ledger eligible record, private Telegram `messageId`/`chatId`, valid two-leg combination or X `postId` has been verified.
+- `main` at this checkpoint: `04180ec1fa6ed941ccdcdea2a700e2c42bc7195a`.
+- Latest merged code-evidence PRs: #716 PREMATCH and #717 LIVE.
+- PR #715 was closed as obsolete because it described the repository only through #714.
+- PR #711 remains open and must be rebased and independently validated before any merge; it does not prove production progress.
+- Issues #249 and #254 still contain historical bodies and are not evidence of the current production result.
+- The public production endpoints were not readable from the CTO execution network at this checkpoint. This does not prove a Worker outage.
+- No current production observer artifact proves a real PREMATCH or LIVE candidate after #717.
+- No real production `PENDING_HUMAN_REVIEW`, eligible Shadow Ledger record, private Telegram `messageId`/`chatId`, valid two-leg combination or X `postId` has been verified.
 - Dry-run and human review remain required.
 - Automatic betting and payments remain disabled.
 
 ## Nearest blockers
 
-- PREMATCH, Shadow Ledger and Telegram: `CURRENT_V88_PREMATCH_OBSERVER_PAYLOAD_NOT_AVAILABLE`.
-- LIVE: `CURRENT_V88_LIVE_OBSERVER_PAYLOAD_NOT_AVAILABLE`.
+- PREMATCH: `CURRENT_PRODUCTION_PREMATCH_INPUT_AND_RESULT_NOT_OBSERVED_AFTER_717`.
+- LIVE: `CURRENT_PRODUCTION_LIVE_INPUT_AND_RESULT_NOT_OBSERVED_AFTER_717`.
+- Shadow Ledger and Telegram: `REAL_PENDING_REVIEW_AND_PRIVATE_RECEIPT_NOT_VERIFIED`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
 
@@ -150,11 +158,11 @@ Use the first available current source:
 
 1. a current redacted `/api/operations/pick-status` payload;
 2. a current redacted `/api/marketing/x/status` payload;
-3. a protected observer issue or artifact generated after PR `#698`;
+3. a protected observer issue or artifact generated after PR #717;
 4. the next private Telegram exact-status message;
 5. a reconciler result proving both Telegram receipt fields.
 
-For PREMATCH, continue from the first specific blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific gap among acquisition, catalogue, fixture matching, Bet365 payload, current statistics, generated signals, exact quoted market, Bet365 verification, Value, committee, Shadow Ledger and human review. Correct only that blocker.
+For PREMATCH, continue from the first specific production blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific production gap among acquisition, catalogue, fixture matching, Bet365 payload, current statistics, generated signals, exact quoted market, Bet365 verification, Value, committee, Shadow Ledger and human review. Correct only that blocker.
 
 ## X policy
 
