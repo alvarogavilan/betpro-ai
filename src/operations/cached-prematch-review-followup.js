@@ -1,4 +1,5 @@
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
+import { enrichPickWithApiFootballCurrentTeamNews } from '../intelligence/api-football-current-team-news.js';
 
 const FEED_RESULT_CACHE_KEY='feed:ingestion:last-preview:v1';
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
@@ -19,7 +20,14 @@ function redacted(result={}){
     idempotent:result?.idempotent===true,
     duplicate:result?.duplicate===true,
     blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],
-    error:result?.error||null
+    error:result?.error||null,
+    currentTeamNews:{
+      attempted:result?.currentTeamNews?.attempted===true,
+      verified:result?.currentTeamNews?.verified===true,
+      reused:result?.currentTeamNews?.reused===true,
+      blockers:Array.isArray(result?.currentTeamNews?.blockers)?result.currentTeamNews.blockers.slice(0,10):[],
+      error:result?.currentTeamNews?.error||null
+    }
   };
 }
 function verified(status={}){return status.reviewRequested===true&&status.messageReceiptPresent===true&&status.chatReceiptPresent===true;}
@@ -36,9 +44,12 @@ export async function followUpCachedPrematchReview(env={},options={}){
   const candidates=cachedCandidates(feed);
   if(!candidates.length)return{ok:true,attempted:false,skipped:'no_cached_prematch_pick',reviewRequested:false};
   const runner=options.handoffRunner||pickReviewHandoff.handoffBestPickToPrivateReview;
+  const enricher=options.currentTeamNewsEnricher||enrichPickWithApiFootballCurrentTeamNews;
   let primary=null;
   for(const bestPick of candidates.slice(0,Math.max(1,Math.min(25,Number(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE||25))))){
-    const result=await runner({env,bestPick});
+    const enriched=await enricher(env,bestPick,options);
+    const handoff=await runner({env,bestPick:enriched?.pick||bestPick});
+    const result={...handoff,currentTeamNews:{attempted:true,verified:enriched?.ok===true,reused:enriched?.reused===true,blockers:enriched?.blockers||[],error:enriched?.error||null}};
     if(!primary||verified(redacted(result)))primary=result;
     if(verified(redacted(result)))break;
   }
