@@ -2,6 +2,8 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {proposalFromCanonicalPick}=require('../../src/orchestration/pick-review-handoff.js');
 
+async function shadowLedger(){return import('../../src/operations/shadow-pick-ledger.js');}
+
 function verifiedNews(){
   return{
     verified:true,
@@ -33,18 +35,28 @@ function canonicalPick(currentTeamNews){
   };
 }
 
-test('preserves canonical dossier.evidence.currentTeamNews unchanged through the private-review proposal',()=>{
+test('preserves canonical currentTeamNews and passes the unchanged Shadow Ledger gate',async()=>{
   const news=verifiedNews();
   const built=proposalFromCanonicalPick(canonicalPick(news));
   assert.equal(built.ok,true,JSON.stringify(built.blockers));
   assert.deepEqual(built.proposal.currentTeamNewsEvidence,news);
   assert.deepEqual(built.proposal.candidate.currentTeamNewsEvidence,news);
   assert.deepEqual(built.proposal.evidence.currentTeamNews,news);
+  const {buildShadowPickRecord}=await shadowLedger();
+  const shadow=buildShadowPickRecord({proposal:built.proposal,evidenceHash:built.evidenceHash,now:'2026-07-26T20:22:00.000Z'});
+  assert.equal(shadow.ok,true,JSON.stringify(shadow.blockers));
+  assert.deepEqual(shadow.record.publication.evidence.currentTeamNews,news);
 });
 
-test('does not fabricate missing current team news evidence',()=>{
+test('does not fabricate missing news and the strict Shadow Ledger gate still blocks it',async()=>{
   const built=proposalFromCanonicalPick(canonicalPick(undefined));
   assert.equal(built.ok,true,JSON.stringify(built.blockers));
   assert.deepEqual(built.proposal.currentTeamNewsEvidence,{});
-  assert.deepEqual(built.proposal.candidate.currentTeamNewsEvidence,{});
+  const {buildShadowPickRecord}=await shadowLedger();
+  const shadow=buildShadowPickRecord({proposal:built.proposal,evidenceHash:built.evidenceHash,now:'2026-07-26T20:22:00.000Z'});
+  assert.equal(shadow.ok,false);
+  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_NOT_VERIFIED'));
+  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_TIMESTAMP_REQUIRED'));
+  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_SOURCES_REQUIRED'));
+  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_LINEUPS_UNRESOLVED'));
 });
