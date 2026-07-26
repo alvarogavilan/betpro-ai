@@ -3,9 +3,36 @@ const liveAdapter=require('./odds-api-io-bet365-live-adapter.js');
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_BOOKMAKERS=['Bet365','Winamax FR','Unibet','SingBet','William Hill','Betway'];
 const CAPABILITY_FALLBACK_STATUSES=new Set([400,403]);
+const LIVE_ODDS_PAYLOAD_CACHE_PREFIX='provider:odds-api-io:live-payload:v1:';
+const DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS=15*60*1000;
+const MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS=30*60*1000;
 
 function text(value){return typeof value==='string'?value.trim():'';}
 function apiKey(env={}){const value=text(env.BETPRO_ODDS_API_IO_KEY);if(!value)throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');return value;}
+function store(env={}){return env.LIVE_KV||env.BETPRO_MEMORY||null;}
+function payloadCacheKey(eventId){return`${LIVE_ODDS_PAYLOAD_CACHE_PREFIX}${encodeURIComponent(String(eventId||''))}`;}
+function payloadCacheMaxAge(env={}){const configured=Number(env.BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS);return Number.isFinite(configured)&&configured>=0?Math.min(MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,configured):DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS;}
+async function readCachedPayload(env={},eventId,nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.get||!eventId)return null;
+  try{
+    const raw=await kv.get(payloadCacheKey(eventId));
+    const parsed=raw?JSON.parse(raw):null;
+    const fetchedAtMs=Date.parse(parsed?.fetchedAt||'');
+    const ageMs=nowMs-fetchedAtMs;
+    if(!parsed?.payload||!Number.isFinite(ageMs)||ageMs<0||ageMs>payloadCacheMaxAge(env))return null;
+    return{payload:parsed.payload,fetchedAt:parsed.fetchedAt,ageMs};
+  }catch{return null;}
+}
+async function writeCachedPayload(env={},eventId,payload,nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.put||!eventId||!payload)return false;
+  try{
+    const maxAgeMs=payloadCacheMaxAge(env);
+    await kv.put(payloadCacheKey(eventId),JSON.stringify({eventId:String(eventId),fetchedAt:new Date(nowMs).toISOString(),payload}),{expirationTtl:Math.max(60,Math.ceil(maxAgeMs/1000))});
+    return true;
+  }catch{return false;}
+}
 function liveQuoteBookmakers(env={}){
   const configured=text(env.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS);
   const names=(configured?configured.split(','):DEFAULT_BOOKMAKERS).map(text).filter(Boolean);
@@ -47,10 +74,22 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   const catalog=await liveAdapter.fetchLiveCatalog(env,fetchImpl,nowMs,fixtures);
   const payloads={};
   const matches=[];
+  const payloadCache={attempted:false,hits:0,misses:0};
   let oddsCooldown=catalog.cooldown||null;
   let stoppedAfterRateLimit=false;
   if(catalog.suppressed===true&&catalog.cooldown){
-    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v88',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:false,matches:[]}};
+    payloadCache.attempted=true;
+    for(const fixture of Array.isArray(fixtures)?fixtures:[]){
+      const fixtureId=fixture?.fixtureId;
+      const matched=liveAdapter.matchLiveEvent(fixture,catalog.events);
+      if(!fixtureId||!matched.matched){matches.push({fixtureId,matched:false,reason:matched.reason,nearestCandidates:liveAdapter.nearestLiveCandidates(fixture,catalog.events)});continue;}
+      const cached=await readCachedPayload(env,matched.event.id,nowMs);
+      if(!cached){payloadCache.misses+=1;matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_LIVE_PAYLOAD_CACHE_MISSING',matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});continue;}
+      payloadCache.hits+=1;
+      payloads[String(fixtureId)]=cached.payload;
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:'fresh_cache_during_cooldown',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
+    }
+    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v89',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:false,payloadCache,matches}};
   }
   for(const fixture of Array.isArray(fixtures)?fixtures:[]){
     const fixtureId=fixture?.fixtureId;
@@ -59,10 +98,11 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
     try{
       const fetched=await fetchReusableOddsPayload(env,matched.event.id,fetchImpl);
       payloads[String(fixtureId)]=fetched.payload;
-      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:fetched.mode,requestedBookmakers:fetched.requestedBookmakers,returnedBookmakers:fetched.returnedBookmakers,fallbackUsed:fetched.fallbackUsed,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
+      await writeCachedPayload(env,matched.event.id,fetched.payload,nowMs);
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:fetched.mode,cacheUsed:false,requestedBookmakers:fetched.requestedBookmakers,returnedBookmakers:fetched.returnedBookmakers,fallbackUsed:fetched.fallbackUsed,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
     }catch(error){
       const reason=String(error?.message||error);
-      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1,reason});
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1,reason});
       if(rateLimited(error)){
         oddsCooldown=await liveAdapter.writeCooldown(env,nowMs,error?.rateLimit||{});
         stoppedAfterRateLimit=true;
@@ -70,7 +110,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       }
     }
   }
-  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v88',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,matches}};
+  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v89',catalogEvents:catalog.events.length,catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,payloadCache,matches}};
 }
 
-module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,liveQuoteBookmakers,payloadBookmakers,rateLimited,fetchReusableOddsPayload,fetchBet365LivePayloads};
+module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,liveQuoteBookmakers,payloadBookmakers,rateLimited,fetchReusableOddsPayload,fetchBet365LivePayloads};
