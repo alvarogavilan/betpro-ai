@@ -1,10 +1,8 @@
-name: Immediate Public Pick Status v83
+name: Immediate Public Pick Status v84
 
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/immediate-public-pick-status-v82.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +20,7 @@ jobs:
     timeout-minutes: 5
     env:
       BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
-      BETPRO_STATUS_PROBE_REVISION: v83
+      BETPRO_STATUS_PROBE_REVISION: v84
     steps:
       - uses: actions/checkout@v4
 
@@ -117,7 +115,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: immediate-public-pick-status-v83-${{ github.run_id }}
+          name: immediate-public-pick-status-v84-${{ github.run_id }}
           retention-days: 7
           if-no-files-found: error
           path: |
