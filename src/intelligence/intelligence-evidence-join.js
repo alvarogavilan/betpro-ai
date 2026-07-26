@@ -26,7 +26,13 @@ const VERIFIED_TEAM_ALIASES = new Map([
   ['drita', 'drita'],
   ['drita gjilan', 'drita'],
   ['kauno zalgiris', 'kauno zalgiris'],
-  ['zalgiris kaunas', 'kauno zalgiris']
+  ['zalgiris kaunas', 'kauno zalgiris'],
+  ['psg', 'paris saint germain'],
+  ['paris sg', 'paris saint germain'],
+  ['man city', 'manchester city'],
+  ['man utd', 'manchester united'],
+  ['man united', 'manchester united'],
+  ['athletic', 'athletic bilbao']
 ]);
 const VERIFIED_TEAM_SEARCH_TERMS = new Map([
   ['zhejiang professional', ['Zhejiang', 'Zhejiang FC', 'Zhejiang Professional', 'Hangzhou Greentown']],
