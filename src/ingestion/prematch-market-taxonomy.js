@@ -37,7 +37,9 @@ function canonicalMarketLine(family,line,selection){
 }
 function marketDimensions(quote={}){
   const family=canonicalMarketFamily(quote.family||quote.market);
-  return{family,period:canonicalPeriod(quote.period),line:canonicalMarketLine(family,quote.line,quote.selection),team:clean(quote.team).toLowerCase()||null,player:clean(quote.player).toLowerCase()||null};
+  const team=TEAM_REQUIRED_FAMILIES.has(family)?clean(quote.team).toLowerCase()||null:null;
+  const player=PLAYER_REQUIRED_FAMILIES.has(family)?clean(quote.player).toLowerCase()||null:null;
+  return{family,period:canonicalPeriod(quote.period),line:canonicalMarketLine(family,quote.line,quote.selection),team,player};
 }
 function marketIdentity(value={}){const dimensions=typeof value==='string'?marketDimensions({market:value}):marketDimensions(value);return[dimensions.family,dimensions.period,dimensions.line===null?'':dimensions.line,dimensions.team||'',dimensions.player||''].join('|');}
 function requiredSelectionsForMarket(value={}){
