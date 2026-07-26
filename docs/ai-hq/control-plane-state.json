@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-07-26T15:50:00.000Z",
+  "updatedBy": "CHATGPT_CTO",
+  "objective": "Reach the first real PENDING_HUMAN_REVIEW candidate without weakening any governed rule.",
+  "mainSha": "90625e2e1209ab7c12587dd6ad118599c29b1b2a",
+  "status": "ACTIVE",
+  "nearestVerifiedBlocker": {
+    "lane": "PRODUCTION_OBSERVABILITY",
+    "code": "CURRENT_PRODUCTION_PAYLOAD_NOT_AVAILABLE_TO_BOTH_AGENTS",
+    "evidence": [
+      "docs/PROJECT_CONTINUATION_HANDOFF.md",
+      "issues/249",
+      "issues/254"
+    ],
+    "isCodeDefect": false,
+    "humanActionRequired": false
+  },
+  "claims": [
+    {
+      "taskId": "P0-PREMATCH-NEXT-BLOCKER",
+      "owner": "CHATGPT_CTO",
+      "status": "IN_PROGRESS",
+      "scope": "Inspect current main, production evidence, prematch path and exact next blocker.",
+      "startedAt": "2026-07-26T15:50:00.000Z",
+      "expiresAt": "2026-07-26T17:50:00.000Z",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "taskId": "P0-LIVE-NEXT-BLOCKER",
+      "owner": "CLAUDE_KNOWLEDGE_DIRECTOR",
+      "status": "IN_PROGRESS",
+      "scope": "Monitor fresh LIVE evidence and inspect only reproducible blockers that prevent a valid candidate from advancing.",
+      "startedAt": "2026-07-26T15:50:00.000Z",
+      "expiresAt": "2026-07-26T17:50:00.000Z",
+      "branch": null,
+      "pr": null
+    }
+  ],
+  "decisionLog": [
+    {
+      "at": "2026-07-26T15:50:00.000Z",
+      "actor": "CHATGPT_CTO",
+      "decision": "Create an operational GitHub control plane so both agents coordinate through one machine-readable state instead of chat-only handoffs.",
+      "evidence": ["PR #699", "docs/AI_HEADQUARTERS.md"]
+    }
+  ],
+  "immutableRules": [
+    "BET365_REQUIRED",
+    "THREE_REAL_BOOKMAKERS_FOR_NORMAL_CONSENSUS",
+    "PREMATCH_WITHIN_24H",
+    "LIVE_STATISTICS_REQUIRED",
+    "EXACT_MARKET_IDENTITY_REQUIRED",
+    "HISTORICAL_SPORTING_MARKET_EVIDENCE_REQUIRED",
+    "COMMITTEE_VETOES_REAL",
+    "SHADOW_LEDGER_BEFORE_PRIVATE_REVIEW",
+    "HUMAN_REVIEW_REQUIRED",
+    "AUTOMATIC_BETTING_DISABLED",
+    "PAYMENTS_DISABLED"
+  ]
+}
