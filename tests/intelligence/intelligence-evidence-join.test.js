@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { joinIntelligenceEvidence, compatibleTeam, matchingFixture } = require('../../src/intelligence/intelligence-evidence-join');
+const { joinIntelligenceEvidence, compatibleTeam, matchingFixture, DEFAULT_API_BASE } = require('../../src/intelligence/intelligence-evidence-join');
 const { buildMatchDossier } = require('../../src/intelligence/match-dossier');
 
 const kickoff = '2026-07-14T20:00:00.000Z';
@@ -153,6 +153,17 @@ test('matches verified historical Chinese club names without relaxing fixture id
   assert.equal(matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: chinaKickoff }).fixture.id, 1523197);
   assert.equal(matchingFixture(rows, { homeTeam: 'Qingdao Hainiu FC', awayTeam: 'Zhejiang', kickoff: chinaKickoff }), null);
   assert.equal(matchingFixture(rows, { homeTeam: 'Zhejiang', awayTeam: 'Qingdao Hainiu FC', kickoff: '2026-07-14T12:00:00.000Z' }), null);
+});
+
+test('joins evidence with only the API-Football key configured, matching production wrangler.toml which never sets BETPRO_API_FOOTBALL_URL', async () => {
+  const calls = [], baseFetch = evidenceFetch();
+  const env = { BETPRO_API_FOOTBALL_KEY: 'secret' };
+  const result = await joinIntelligenceEvidence([realOpportunity()], env, async (url, options) => { calls.push(url); return baseFetch(url, options); });
+  assert.equal(result.metrics.requested, true);
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.failed, 0);
+  assert.equal(result.opportunities[0].historicalContext.source, 'api-football');
+  assert.ok(calls.every(url => new URL(url).origin === new URL(DEFAULT_API_BASE).origin));
 });
 
 test('reuses one complete failed resolution ladder for multiple selections of the same event', async () => {
