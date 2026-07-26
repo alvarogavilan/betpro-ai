@@ -16,6 +16,14 @@ const privateCredentialFilePattern = /(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519
 const fakeValuePattern = /^(?:example|sample|dummy|fake|test|testing|placeholder|changeme|replace_me|your[_-]?(?:token|key|secret|api[_-]?key)|xxx+|\*+|<[^>]+>)$/i;
 const symbolicEnvironmentReferencePattern = /^(?:TEST_ONLY_)?[A-Z][A-Z0-9_]{2,}$/;
 const docsOnlyPattern = /^(?:README(?:-.*)?\.md|docs\/.*\.md)$/i;
+// This scanner's own test embeds intentionally realistic, high-entropy-shaped
+// fake secrets to prove detection still works (see "high-entropy real-shaped
+// secrets are still detected"). Those literals are exercised against isolated
+// temp-dir sub-scans inside the test itself, never against the real repo, but
+// they are still source text in a tracked file, so a whole-repo scan finds them
+// verbatim. Excluding this one file is narrower and more honest than loosening
+// any detection pattern, which would weaken real-secret detection everywhere.
+const secretScannerSelfTestPattern = /(^|\/)tests\/check-secrets-scanner\.test\.js$/;
 // Plain-English kebab-case fixture literals (e.g. "working-token", "stale-chat-2"): real
 // credentials are opaque random strings, never readable dictionary words joined by hyphens.
 const kebabFixtureValuePattern = /^[a-z]+(?:-[a-z]+){1,4}(?:-\d{1,2})?$/;
@@ -60,6 +68,7 @@ for (const file of trackedFiles) {
 
   const extension = extname(file);
   if (!textExtensions.has(extension) && !base.startsWith('.env')) continue;
+  if (secretScannerSelfTestPattern.test(file)) continue;
 
   let content;
   try {
