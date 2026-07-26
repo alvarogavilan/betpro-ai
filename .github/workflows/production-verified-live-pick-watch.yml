@@ -5,6 +5,13 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'wrangler.toml'
+      - 'src/runtime/**'
+      - 'src/operations/**'
+      - '.github/workflows/production-verified-live-pick-watch.yml'
 
 permissions:
   contents: read
@@ -18,7 +25,7 @@ jobs:
   observe-production:
     name: Observe governed pick status
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
@@ -30,6 +37,12 @@ jobs:
         run: |
           set -euo pipefail
           [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+      - name: Allow pushed production deployment to settle
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sleep 120
       - name: Read persisted production status without triggering providers
         shell: bash
         run: |
@@ -70,6 +83,7 @@ jobs:
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
+            event:process.env.GITHUB_EVENT_NAME||null,
             runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
             watcherMode:'observer_only',
             providerRequestsExecuted:0,
