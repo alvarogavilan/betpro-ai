@@ -56,6 +56,20 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   return [initial[0],followUpResult[0],initial[1]];
 }
 
+export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
+  const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));
+  const followUpRunner=followUp||followUpCachedPrematchReview;
+  const settlementRunner=settle||runAutomaticShadowSettlement;
+  const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
+  const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime);
+  const initial=await Promise.allSettled([
+    workerRunner(controller,runtimeEnv,ctx),
+    settlementRunner(env)
+  ]);
+  const followUpResult=await Promise.allSettled([followUpRunner(env)]);
+  return [initial[0],followUpResult[0],initial[1]];
+}
+
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
@@ -75,12 +89,7 @@ export default {
 
   scheduled(controller, env, ctx) {
     if (controller?.cron === PREMATCH_CRON) {
-      const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
-      const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime);
-      return Promise.allSettled([
-        worker.scheduled(controller,runtimeEnv,ctx),
-        runAutomaticShadowSettlement(env)
-      ]);
+      return runPrematchScheduledCycle({controller,env,ctx});
     }
 
     if (controller?.cron === LIVE_CRON) {
