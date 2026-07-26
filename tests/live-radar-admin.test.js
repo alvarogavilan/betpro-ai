@@ -80,13 +80,50 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.match(first.providerDiagnostics.credentialFingerprint,/^fnv1a-[a-f0-9]{8}$/);
   assert.equal(first.providerDiagnostics.quotaResponses[0].requestLimit,'7500');
   assert.equal(first.providerDiagnostics.quotaResponses[0].minuteRemaining,'8');
+  assert.equal(first.providerDiagnostics.sharedBackpressure,true);
   assert.equal(first.safety.externalEffectsExecuted,false);
   assert.equal(first.safety.humanReviewRequired,true);
 });
 
+test('live radar routes both fixture and statistics acquisition through the shared request contract',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const routed=[];
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return jsonResponse([liveFixture()]);
+    if(url.includes('/fixtures/statistics?fixture=123')) return jsonResponse(liveStatistics());
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const requestRows=async({url,headers,fetchImpl:onFetch,onResponse})=>{
+    routed.push({url,headers});
+    const response=await onFetch(url,{headers});
+    onResponse(response);
+    const payload=await response.json();
+    return payload.response;
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'shared-queue-test-key',LIVE_KV:kvMock() },{ fetchImpl,requestRows,limit:1 });
+  assert.equal(result.ok,true);
+  assert.equal(result.degraded,false);
+  assert.equal(routed.length,2);
+  assert.match(routed[0].url,/\/fixtures\?live=all$/);
+  assert.match(routed[1].url,/\/fixtures\/statistics\?fixture=123$/);
+  assert.equal(routed[0].headers['x-apisports-key'],'shared-queue-test-key');
+  assert.equal(result.providerDiagnostics.sharedBackpressure,true);
+  assert.equal(result.providerDiagnostics.quotaResponses.length,2);
+});
+
 test('live radar scan returns a safe partial result instead of aborting on fixture rate limit',async()=>{
   const { runLiveRadarScan }=await loadModule();
-  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl:async()=>rateLimitedResponse(),limit:2 });
+  const requestRows=async({url,fetchImpl,onResponse,headers})=>{
+    const response=await fetchImpl(url,{headers});
+    const quota=onResponse(response);
+    const payload=await response.json();
+    const error=new Error('api_football_rate_limited');
+    error.rateLimited=true;
+    error.providerQuota=quota;
+    if(payload.errors) throw error;
+    return payload.response;
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'rate-limit-test-key',LIVE_KV:kvMock() },{ fetchImpl:async()=>rateLimitedResponse(),requestRows,limit:2 });
   assert.equal(result.ok,true);
   assert.equal(result.degraded,true);
   assert.equal(result.partial,true);
@@ -109,7 +146,14 @@ test('live radar scan keeps other fixtures when one statistics request is rate l
     if(url.includes('fixture=456')) return rateLimitedResponse();
     throw new Error(`unexpected_url_${url}`);
   };
-  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl,limit:2 });
+  const requestRows=async({url,fetchImpl:onFetch,onResponse,headers})=>{
+    const response=await onFetch(url,{headers});
+    const quota=onResponse(response);
+    const payload=await response.json();
+    if(payload.errors?.rateLimit){ const error=new Error('api_football_rate_limited'); error.rateLimited=true; error.providerQuota=quota; throw error; }
+    return payload.response;
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'partial-rate-test-key',LIVE_KV:kvMock() },{ fetchImpl,requestRows,limit:2 });
   assert.equal(result.ok,true);
   assert.equal(result.degraded,true);
   assert.equal(result.eventsAnalyzed,2);
