@@ -58,6 +58,29 @@ test('Market Consensus v1 blocks incomplete, invalid, stale, unstable, and non-p
   assert.ok(noValue.accepted.some(item => item.blockedReasons.includes('NON_POSITIVE_EXPECTED_VALUE') || item.blockedReasons.includes('NON_POSITIVE_EDGE')));
 });
 
+test('Market Consensus v1 merges one bookmaker\'s quotes across selections regardless of name casing', () => {
+  // Realistic production shape: Bet365's reference-only odds (hardcoded 'Bet365' in
+  // odds-api-io-bet365-adapter.js's normalizeBet365Markets/fetchBet365Reference) get merged
+  // alongside the same bookmaker's markets pulled from the multi-bookmaker fallback batch
+  // (odds-api-io-bet365-adapter.js's normalizeAllGovernedMarkets, which uses the provider's raw,
+  // un-normalized bookmaker key as-is). If that raw key differs only in case ('bet365' vs
+  // 'Bet365'), a genuinely complete Bet365 quote set must still count as one bookmaker.
+  const raw = event([
+    { bookmaker: 'Bet365', market: 'match_winner', selection: 'home', decimalOdd: 2.1, timestamp: new Date().toISOString() },
+    { bookmaker: 'Bet365', market: 'match_winner', selection: 'draw', decimalOdd: 3.4, timestamp: new Date().toISOString() },
+    { bookmaker: 'bet365', market: 'match_winner', selection: 'away', decimalOdd: 3.5, timestamp: new Date().toISOString() },
+    ...matchWinner('book-b', 2.05, 3.5, 3.6),
+    ...matchWinner('book-c', 2.2, 3.3, 3.45)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(rejected.length, 0);
+  assert.equal(accepted.length, 3);
+  assert.equal(rejected.filter(item => item.reason === 'insufficient_bookmakers' || item.reason === 'market_incomplete').length, 0);
+  const home = accepted.find(item => item.selection === 'home');
+  assert.equal(home.consensusTrace.validBookmakers, 3);
+  assert.equal(home.availableOdds.length, 3);
+});
+
 test('remote pipeline keeps external effects disabled while producing consensus counters', async () => {
   const fetchImpl = async () => new Response(JSON.stringify(event([
     ...matchWinner('book-a', 2.1, 3.4, 3.5),
