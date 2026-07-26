@@ -60,3 +60,19 @@ test('mirror always uploads bounded public evidence and keeps safety language', 
   assert.match(workflow, /Verified provider postId present/);
   assert.match(workflow, /Verified private receipt presence/);
 });
+
+test('mirror captures curl exit codes and stderr so DNS/TLS/proxy/timeout failures are never silent', () => {
+  assert.match(workflow, /public-pick-status\.curlstderr\.txt/);
+  assert.match(workflow, /public-x-status\.curlstderr\.txt/);
+  assert.match(workflow, /PUBLIC_PICK_CURL_EXIT/);
+  assert.match(workflow, /PUBLIC_PICK_TARGET_URL/);
+  assert.match(workflow, /networkErrorClass/);
+});
+
+test('mirror validates the observability contract as a distinct, always-run step without blocking evidence publication', () => {
+  assert.match(workflow, /Validate observability contract/);
+  assert.match(workflow, /validate-public-production-status-summary\.mjs/);
+  const uploadIndex = workflow.indexOf('Upload public production status evidence');
+  const validateIndex = workflow.indexOf('Validate observability contract');
+  assert.ok(uploadIndex > -1 && validateIndex > uploadIndex, 'validation must run after evidence is already uploaded');
+});

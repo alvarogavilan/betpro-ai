@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-function readJson(path, fallback = null) {
-  if (!fs.existsSync(path)) return fallback;
-  try { return JSON.parse(fs.readFileSync(path, 'utf8')); } catch { return fallback; }
+function readJsonWithParseError(path) {
+  if (!fs.existsSync(path)) return { body: {}, jsonParseError: null };
+  const raw = fs.readFileSync(path, 'utf8');
+  if (!raw.trim()) return { body: {}, jsonParseError: null };
+  try { return { body: JSON.parse(raw), jsonParseError: null }; }
+  catch (err) { return { body: {}, jsonParseError: err?.message || 'INVALID_JSON' }; }
 }
 function text(value) { return typeof value === 'string' ? value.trim() : ''; }
 function number(value, fallback = 0) { const parsed = Number(value); return Number.isFinite(parsed) ? parsed : fallback; }
@@ -11,6 +14,43 @@ function object(value) { return value && typeof value === 'object' && !Array.isA
 function list(value) { return Array.isArray(value) ? value : []; }
 function unique(values = [], limit = 12) { return [...new Set(values.map(text).filter(Boolean))].slice(0, limit); }
 function httpReadable(status, body) { const code = Number(status); return code >= 200 && code < 300 && body?.ok === true; }
+
+function classifyFetchError(stderrText = '') {
+  const lowered = text(stderrText).toLowerCase();
+  if (!lowered) return null;
+  if (lowered.includes('could not resolve host')) return 'DNS_RESOLUTION_FAILED';
+  if (lowered.includes('ssl') || lowered.includes('certificate') || lowered.includes('tls')) return 'TLS_ERROR';
+  if (lowered.includes('tunnel') || lowered.includes('proxy')) return 'PROXY_DENIED';
+  if (lowered.includes('timed out') || lowered.includes('timeout')) return 'TIMEOUT';
+  if (lowered.includes('connection refused') || lowered.includes('failed to connect') || lowered.includes("couldn't connect")) return 'CONNECTION_FAILED';
+  return 'CURL_ERROR';
+}
+
+export function buildFetchDiagnostics({ targetUrl = null, httpStatus = 0, curlExitCode = null, stderrText = '', jsonParseError = null } = {}) {
+  const exitCode = Number(curlExitCode);
+  return {
+    targetUrl: text(targetUrl) || null,
+    httpStatus: number(httpStatus),
+    curlExitCode: Number.isFinite(exitCode) ? exitCode : null,
+    networkErrorClass: classifyFetchError(stderrText),
+    curlErrorText: text(stderrText).slice(0, 500) || null,
+    jsonParseError: text(jsonParseError) || null
+  };
+}
+
+function summarizeObservability(body = {}) {
+  const observability = object(body.observability);
+  const present = Object.keys(observability).length > 0;
+  const nearestBlocker = object(observability.nearestBlocker);
+  return {
+    present,
+    schemaVersion: text(observability.schemaVersion) || null,
+    deploymentSha: text(observability.deploymentSha) || null,
+    runtimeVersion: text(observability.runtimeVersion) || null,
+    nearestBlockerPrematch: text(object(nearestBlocker.prematch).blockerCode || object(nearestBlocker.prematch).route) || null,
+    nearestBlockerLive: text(object(nearestBlocker.live).blockerCode || object(nearestBlocker.live).route) || null
+  };
+}
 
 function pickNearestBlocker(status = {}) {
   const lanes = object(status.pickLanes || status.lanes || status.operationalStatus);
@@ -37,7 +77,8 @@ export function summarizePickStatus(body = {}, httpStatus = 0) {
       runtimeVersion: null,
       verifiedPrivateReceiptEver: false,
       currentReviewReceiptPresent: false,
-      nearestBlocker: 'CURRENT_PRODUCTION_STATUS_UNREADABLE'
+      nearestBlocker: 'CURRENT_PRODUCTION_STATUS_UNREADABLE',
+      observability: summarizeObservability(body)
     };
   }
   const current = object(body.privateReview);
@@ -72,6 +113,7 @@ export function summarizePickStatus(body = {}, httpStatus = 0) {
     },
     verifiedPrivateReceiptEver: receiptEver,
     currentReviewReceiptPresent: currentReceipt,
+    observability: summarizeObservability(body),
     currentReview: {
       attempted: current.attempted === true,
       ok: current.ok === true,
@@ -136,9 +178,12 @@ export function summarizeXStatus(body = {}, httpStatus = 0) {
   };
 }
 
-export function buildPublicProductionSummary({ pickBody = {}, pickHttpStatus = 0, xBody = {}, xHttpStatus = 0, sha = null, runId = null, at = new Date().toISOString() } = {}) {
+export function buildPublicProductionSummary({ pickBody = {}, pickHttpStatus = 0, xBody = {}, xHttpStatus = 0, sha = null, runId = null, at = new Date().toISOString(), pickFetch = {}, xFetch = {} } = {}) {
   const pick = summarizePickStatus(pickBody, pickHttpStatus);
   const x = summarizeXStatus(xBody, xHttpStatus);
+  const pickDiagnostics = buildFetchDiagnostics(pickFetch);
+  const xDiagnostics = buildFetchDiagnostics(xFetch);
+  const observabilitySchemaMissing = pick.readable === true && !pick.observability?.schemaVersion;
   return {
     ok: pick.readable && x.readable,
     version: 'betpro-public-production-status-mirror-v1',
@@ -147,6 +192,17 @@ export function buildPublicProductionSummary({ pickBody = {}, pickHttpStatus = 0
     runId: text(runId) || null,
     pick,
     x,
+    diagnostics: {
+      pick: pickDiagnostics,
+      x: xDiagnostics
+    },
+    validation: {
+      observabilitySchemaMissing,
+      reasons: [
+        !pick.readable ? 'PICK_STATUS_UNREADABLE' : null,
+        observabilitySchemaMissing ? 'OBSERVABILITY_SCHEMA_VERSION_MISSING' : null
+      ].filter(Boolean)
+    },
     overall: {
       firstPickVerified: pick.verifiedPrivateReceiptEver === true,
       xPublicationVerified: Boolean(x.verifiedPostId),
@@ -167,14 +223,34 @@ export function buildPublicProductionSummary({ pickBody = {}, pickHttpStatus = 0
   };
 }
 
+function readTextSafe(path) {
+  try { return fs.readFileSync(path, 'utf8'); } catch { return ''; }
+}
+
 function runCli() {
+  const pickRead = readJsonWithParseError('public-pick-status.json');
+  const xRead = readJsonWithParseError('public-x-status.json');
   const summary = buildPublicProductionSummary({
-    pickBody: readJson('public-pick-status.json', {}),
+    pickBody: pickRead.body,
     pickHttpStatus: process.env.PUBLIC_PICK_HTTP_STATUS,
-    xBody: readJson('public-x-status.json', {}),
+    xBody: xRead.body,
     xHttpStatus: process.env.PUBLIC_X_HTTP_STATUS,
     sha: process.env.GITHUB_SHA,
-    runId: process.env.GITHUB_RUN_ID
+    runId: process.env.GITHUB_RUN_ID,
+    pickFetch: {
+      targetUrl: process.env.PUBLIC_PICK_TARGET_URL,
+      httpStatus: process.env.PUBLIC_PICK_HTTP_STATUS,
+      curlExitCode: process.env.PUBLIC_PICK_CURL_EXIT,
+      stderrText: readTextSafe('public-pick-status.curlstderr.txt'),
+      jsonParseError: pickRead.jsonParseError
+    },
+    xFetch: {
+      targetUrl: process.env.PUBLIC_X_TARGET_URL,
+      httpStatus: process.env.PUBLIC_X_HTTP_STATUS,
+      curlExitCode: process.env.PUBLIC_X_CURL_EXIT,
+      stderrText: readTextSafe('public-x-status.curlstderr.txt'),
+      jsonParseError: xRead.jsonParseError
+    }
   });
   fs.writeFileSync('public-production-status-summary.json', JSON.stringify(summary, null, 2));
 }
