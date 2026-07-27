@@ -1,0 +1,22 @@
+{
+  "contract": "adoption-wave-certification",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Emitir una certificación trazable y revocable al finalizar cada oleada de adopción.",
+  "certification_requires": [
+    "exact_scope",
+    "resolved_dependencies",
+    "approved_test_evidence",
+    "shadow_results",
+    "rollback_proof",
+    "open_risks",
+    "human_signoff"
+  ],
+  "rules": [
+    "La certificación debe referenciar commits, versiones y artefactos exactos.",
+    "La certificación caduca ante cambios materiales o evidencia contradictoria.",
+    "Las limitaciones y riesgos residuales deben ser visibles.",
+    "Una certificación no autoriza por sí sola producción ni decisiones automáticas.",
+    "La revocación debe bloquear nuevas adopciones dependientes hasta revalidación."
+  ]
+}
