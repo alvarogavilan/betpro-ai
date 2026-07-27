@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Structured, auditable explanation packet for every future committee decision.",
+  "required": [
+    "decisionId", "fixtureId", "observedAt", "phase", "candidateMarket", "decision",
+    "sportingThesis", "supportingEvidence", "contradictingEvidence", "marketAssessment",
+    "redTeamChallenges", "confidence", "abstentionReason", "humanReviewStatus", "provenance"
+  ],
+  "decisionEnum": ["REJECTED", "ABSTAINED", "PENDING_HUMAN_REVIEW"],
+  "evidenceItem": {
+    "required": ["evidenceId", "claim", "source", "observedAt", "freshnessStatus", "independenceGroup", "strength", "limitations"],
+    "strengthEnum": ["weak", "moderate", "strong"],
+    "freshnessStatusEnum": ["fresh", "degrading", "expired", "unknown"]
+  },
+  "marketAssessment": {
+    "required": ["marketIdentity", "bet365Price", "comparisonPrices", "estimatedFairProbability", "impliedProbability", "calibrationReserve", "edgeAfterReserve", "priceStillAvailable"],
+    "rules": [
+      "Sporting evidence and market evidence must be separated.",
+      "Price movement cannot prove a sporting thesis.",
+      "A candidate must be rejected when the exact market identity is ambiguous.",
+      "A candidate must be rejected when the qualifying Bet365 price is unavailable."
+    ]
+  },
+  "redTeamChallenges": {
+    "required": ["challengeId", "severity", "finding", "resolution", "resolved"],
+    "severityEnum": ["low", "medium", "high", "critical"],
+    "rule": "Any unresolved critical challenge prevents PENDING_HUMAN_REVIEW."
+  },
+  "confidence": {
+    "required": ["sportingConfidence", "dataQualityConfidence", "marketConfidence", "overallDecisionConfidence", "calibrationCaveat"],
+    "rule": "Overall confidence must not exceed the weakest indispensable component without an explicit documented justification."
+  },
+  "abstentionReasonEnum": [
+    "NONE", "INSUFFICIENT_SPORTING_EVIDENCE", "INSUFFICIENT_MARKET_EVIDENCE", "STALE_DATA",
+    "IDENTITY_UNCERTAIN", "CONTRADICTORY_EVIDENCE", "VALUE_NOT_CONFIRMED", "BET365_REQUIRED",
+    "RED_TEAM_UNRESOLVED", "COMMITTEE_VETO", "HUMAN_REVIEW_UNAVAILABLE"
+  ],
+  "governance": {
+    "humanReviewMandatory": true,
+    "automaticBettingAllowed": false,
+    "runtimeAdoptionRequires": ["separate_pr", "tests", "ci_green", "shadow_validation", "rollback_plan"]
+  }
+}
