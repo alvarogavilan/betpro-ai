@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "registryId": "betpro-football-intelligence-overlap-adjudication",
+  "version": "1.0.0",
+  "status": "PARTIAL_ADJUDICATION",
+  "runtimeAuthority": false,
+  "documentationApprovalIsNotRuntimeApproval": true,
+  "scope": "Record explicit authority decisions for overlapping Football Intelligence Bible artifacts during consolidation.",
+  "authorityRules": [
+    "A family may have one canonical authority per responsibility and major version.",
+    "A subordinate profile may constrain or project a canonical artifact but may not compete with it.",
+    "Explanation artifacts may not alter committee decisions, hide vetoes or elevate confidence.",
+    "No adjudication authorizes runtime adoption, automatic betting, payment or publication."
+  ],
+  "adjudications": [
+    {
+      "familyId": "human-review",
+      "state": "ADJUDICATED",
+      "canonicalAuthority": {
+        "path": "docs/bible/human-review-packet-contract.v1.json",
+        "canonicalId": "betpro.decision.human-review.packet",
+        "responsibility": "Complete operational packet required for entry into PENDING_HUMAN_REVIEW."
+      },
+      "subordinateArtifacts": [
+        {
+          "path": "docs/bible/contracts/human-review-evidence-packet-contract.v1.json",
+          "canonicalId": "betpro.decision.human-review.evidence-profile",
+          "relationship": "EXTENDS",
+          "role": "Minimum reviewer-visible evidence profile embedded within the complete human-review packet."
+        },
+        {
+          "path": "docs/bible/contracts/pending-human-review-transition-contract.v1.json",
+          "canonicalId": "betpro.decision.human-review.transition",
+          "relationship": "GOVERNS",
+          "role": "State-transition rules; does not define packet contents."
+        },
+        {
+          "path": "docs/bible/contracts/review-readiness-health-contract.v1.json",
+          "canonicalId": "betpro.decision.human-review.readiness-health",
+          "relationship": "VALIDATES",
+          "role": "Readiness validation; cannot waive missing evidence."
+        },
+        {
+          "path": "docs/bible/contracts/human-review-session-trace-contract.v1.json",
+          "canonicalId": "betpro.decision.human-review.session-trace",
+          "relationship": "PRODUCES",
+          "role": "Audit trace of reviewer actions."
+        },
+        {
+          "path": "docs/bible/contracts/human-approval-revocation-contract.v1.json",
+          "canonicalId": "betpro.governance.human-review.approval-revocation",
+          "relationship": "GOVERNS",
+          "role": "Revocation after approval; cannot bypass immutable gates."
+        }
+      ],
+      "decision": "The complete packet is authoritative. The evidence packet is a subordinate minimum profile, not an alternative packet contract."
+    },
+    {
+      "familyId": "committee-reasoning",
+      "state": "ADJUDICATED",
+      "canonicalAuthority": {
+        "path": "docs/bible/committee-reasoning-contract.v1.json",
+        "canonicalId": "betpro.decision.committee.reasoning-record",
+        "responsibility": "Canonical structured decision and reasoning record."
+      },
+      "subordinateArtifacts": [
+        {
+          "path": "docs/bible/contracts/committee-quorum-and-veto-contract.v1.json",
+          "canonicalId": "betpro.decision.committee.quorum-veto",
+          "relationship": "GOVERNS",
+          "role": "Decision procedure, quorum and veto authority."
+        },
+        {
+          "path": "docs/bible/committee-explanation-contract.v1.json",
+          "canonicalId": "betpro.decision.committee.explanation",
+          "relationship": "PRODUCES",
+          "role": "Human-readable auditable projection of the canonical reasoning record."
+        },
+        {
+          "path": "docs/bible/advanced-committee-explainability-contract.v1.json",
+          "canonicalId": "betpro.decision.committee.explainability-advanced",
+          "relationship": "EXTENDS",
+          "role": "Advanced analytical explanation extension."
+        },
+        {
+          "path": "docs/bible/multi-agent-disagreement-contract.v1.json",
+          "canonicalId": "betpro.decision.committee.multi-agent-disagreement",
+          "relationship": "PRODUCES",
+          "role": "Preserves disagreement inputs consumed by the reasoning record."
+        }
+      ],
+      "decision": "Quorum and veto govern how the committee decides; the reasoning contract records the decision; explanation contracts render it without changing it."
+    },
+    {
+      "familyId": "uncertainty-and-candidate-lifecycle",
+      "state": "PENDING_FILE_LEVEL_ADJUDICATION",
+      "candidateArtifacts": [
+        "docs/bible/uncertainty-and-abstention-contract.v1.json",
+        "docs/bible/uncertainty-propagation-contract.v1.json",
+        "docs/bible/contracts/abstention-quality-contract.v1.json",
+        "docs/bible/contracts/safe-exit-and-candidate-retirement-contract.v1.json"
+      ]
+    },
+    {
+      "familyId": "knowledge-registry-and-manifest",
+      "state": "PENDING_FILE_LEVEL_ADJUDICATION",
+      "candidateArtifacts": [
+        "docs/bible/knowledge-graph-schema.v1.json",
+        "docs/bible/knowledge-graph-v2-contract.v1.json",
+        "docs/bible/governed-knowledge-registry-contract.v1.json",
+        "docs/football-intelligence-bible/contracts/master-manifest-governance-contract.v1.json"
+      ]
+    },
+    {
+      "familyId": "documentary-closure-and-adoption",
+      "state": "SEQUENCE_ADJUDICATED_CONTENT_PENDING",
+      "requiredSequence": [
+        "DOCUMENTARY_CLOSURE",
+        "DOCUMENTARY_CERTIFICATION",
+        "IMPLEMENTATION_READINESS",
+        "IMPLEMENTATION_HANDOFF",
+        "SHADOW_ADOPTION",
+        "ADOPTION_CERTIFICATION",
+        "PRODUCTION_PROMOTION"
+      ],
+      "rule": "No stage may imply or authorize a later stage."
+    }
+  ],
+  "immutableRules": [
+    "Bet365 remains mandatory where current policy requires it.",
+    "Exact fixture and market identity cannot be waived.",
+    "Required LIVE statistics, sporting thesis, evidence, Value, committee vetoes, Shadow Ledger and human review remain mandatory.",
+    "Runtime adoption requires a separate implementation PR, deterministic tests, exact-head green CI, shadow validation and human authorization."
+  ]
+}
