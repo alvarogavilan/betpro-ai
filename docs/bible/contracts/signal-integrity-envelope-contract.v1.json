@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/signal-integrity-envelope-contract/v1",
+  "title": "Signal Integrity Envelope Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define the minimum integrity envelope required before any sporting, market or live signal can participate in governed reasoning.",
+  "required": ["signalId", "observedAt", "receivedAt", "source", "entityScope", "marketScope", "freshness", "integrityChecks", "disposition"],
+  "integrityChecks": ["schema_valid", "source_authenticated", "timestamp_monotonic", "entity_resolved", "market_identity_exact", "duplicate_checked", "contradiction_checked", "tamper_evidence_present"],
+  "dispositions": ["admissible", "quarantined", "rejected", "expired"],
+  "hardRules": [
+    "No missing integrity check may be inferred as passed.",
+    "Quarantined or rejected signals cannot contribute positive evidence.",
+    "Bet365 market identity remains mandatory where applicable.",
+    "Integrity validation cannot relax freshness, live-statistics, thesis, committee or human-review requirements."
+  ]
+}
