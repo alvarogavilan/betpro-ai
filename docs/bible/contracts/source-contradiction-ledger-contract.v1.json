@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://betpro.ai/schemas/source-contradiction-ledger-contract.v1.json",
+  "title": "Source Contradiction Ledger Contract",
+  "type": "object",
+  "required": ["contradictionId", "subject", "claims", "materiality", "resolutionStatus", "createdAt"],
+  "properties": {
+    "contradictionId": {"type": "string"},
+    "subject": {"type": "string"},
+    "claims": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["sourceId", "claim", "observedAt"], "properties": {"sourceId": {"type": "string"}, "claim": {}, "observedAt": {"type": "string", "format": "date-time"}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}}, "additionalProperties": false}},
+    "materiality": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "resolutionStatus": {"enum": ["OPEN", "QUARANTINED", "RESOLVED", "ACCEPTED_UNCERTAINTY"]},
+    "resolution": {"type": ["object", "null"]},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "resolvedAt": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false,
+  "x-governance": {"runtimeEffect": "NONE", "criticalRule": "Critical unresolved contradictions require abstention or blocking; they cannot be averaged away."}
+}
