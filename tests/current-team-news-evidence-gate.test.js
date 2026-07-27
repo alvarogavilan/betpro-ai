@@ -43,7 +43,7 @@ test('accepts critical risks only after every current news area is verified or n
   };
   const result=buildShadowPickRecord(input({currentTeamNewsEvidence}));
   assert.equal(result.ok,true);
-  assert.equal(result.record.schemaVersion,4);
+  assert.equal(result.record.schemaVersion,5);
   assert.deepEqual(result.record.publication.evidence.currentTeamNews,currentTeamNewsEvidence);
 });
 
