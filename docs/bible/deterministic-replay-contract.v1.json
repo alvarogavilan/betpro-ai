@@ -1,0 +1,18 @@
+{
+  "contract": "deterministic-replay",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define reproducible point-in-time replay of governed evidence and decisions without network access or production side effects.",
+  "requiredInputs": ["fixtureSnapshot", "marketSnapshot", "evidenceSnapshot", "providerVersions", "schemaVersions", "policyVersions", "evaluationClock", "randomSeed"],
+  "requiredOutputs": ["inputHashes", "orderedEvents", "normalizedEvidence", "decisionTrace", "reasonCodes", "abstentions", "outputHash"],
+  "determinismRules": ["fixed_clock", "fixed_seed", "stable_sorting", "pinned_versions", "no_network", "no_hidden_state", "no_current_time_fallback"],
+  "mismatchClasses": ["INPUT_MISMATCH", "ORDERING_MISMATCH", "NORMALIZATION_MISMATCH", "POLICY_MISMATCH", "NONDETERMINISTIC_OUTPUT"],
+  "hardFailures": ["missing_input_hash", "unpinned_policy", "live_provider_call", "mutable_fixture", "unexplained_output_difference"],
+  "governance": {
+    "compareOnly": true,
+    "mayChangeProductionDecision": false,
+    "requiresExactCommit": true,
+    "requiresArchivedArtifacts": true,
+    "immutableGatesUnaffected": true
+  }
+}
