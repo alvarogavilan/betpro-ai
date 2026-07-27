@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/live-signal-contradiction-resolution-contract/v1",
+  "title": "Live Signal Contradiction Resolution Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern contradictory live observations without silently selecting the most favorable interpretation.",
+  "contradictionTypes": ["scoreline", "match_clock", "red_card", "lineup", "substitution", "possession", "shot", "xg", "market_state", "fixture_identity"],
+  "requiredActions": ["freeze_affected_claims", "preserve_all_versions", "rank_sources_by_governed_reliability", "request_corrob​​oration", "record_resolution_reason", "propagate_uncertainty"],
+  "resolutionStates": ["unresolved", "provisionally_resolved", "resolved", "abstain"],
+  "hardRules": [
+    "Unresolved contradictions must not be converted into certainty.",
+    "Fixture, scoreline, red-card or market-identity conflicts force abstention for affected decisions.",
+    "Market movement cannot resolve a sporting-fact contradiction.",
+    "The original conflicting payloads remain immutable and auditable."
+  ]
+}
