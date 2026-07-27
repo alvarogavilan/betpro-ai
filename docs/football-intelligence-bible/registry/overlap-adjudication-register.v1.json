@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registryId": "betpro-football-intelligence-overlap-adjudication",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "PARTIAL_ADJUDICATION",
   "runtimeAuthority": false,
   "documentationApprovalIsNotRuntimeApproval": true,
@@ -12,6 +12,7 @@
     "Explanation artifacts may not alter committee decisions, hide vetoes or elevate confidence.",
     "Abstention and retirement are distinct lifecycle outcomes: abstention may be revalidated, retirement requires a new governed candidate identity.",
     "Graph schema, graph semantics, retrieval governance and corpus completeness are distinct authorities.",
+    "Documentary closure, documentary certification, implementation readiness, handoff, shadow adoption, adoption certification and production promotion are separate non-transitive gates.",
     "No adjudication authorizes runtime adoption, automatic betting, payment or publication."
   ],
   "adjudications": [
@@ -66,9 +67,27 @@
     },
     {
       "familyId": "documentary-closure-and-adoption",
-      "state": "SEQUENCE_ADJUDICATED_CONTENT_PENDING",
+      "state": "ADJUDICATED",
+      "authorities": [
+        {"stage":"DOCUMENTARY_CLOSURE","path":"docs/football-intelligence-bible/contracts/documentary-closure-criteria-contract.v1.json","canonicalId":"betpro.governance.bible.documentary-closure-criteria","responsibility":"Objective criteria for ending initial documentary construction."},
+        {"stage":"DOCUMENTARY_CERTIFICATION","path":"docs/football-intelligence-bible/contracts/final-documentary-closure-certification-contract.v1.json","canonicalId":"betpro.governance.bible.documentary-closure-certification","responsibility":"Revocable certification that closure criteria and exact-head evidence are satisfied."},
+        {"stage":"IMPLEMENTATION_READINESS","path":"docs/football-intelligence-bible/contracts/implementation-readiness-evidence-contract.v1.json","canonicalId":"betpro.governance.implementation.readiness-evidence","responsibility":"Evidence required before a selected exact contract version may enter technical implementation."},
+        {"stage":"IMPLEMENTATION_HANDOFF","path":"docs/football-intelligence-bible/contracts/implementation-handoff-package-contract.v1.json","canonicalId":"betpro.governance.implementation.handoff-package","responsibility":"Bounded package of selected versions, dependencies, owners, tests, rollback and shadow plan for a separate technical PR."},
+        {"stage":"SHADOW_ADOPTION","path":"docs/football-intelligence-bible/contracts/adoption-wave-governance-contract.v1.json","canonicalId":"betpro.governance.adoption.wave","responsibility":"Controlled, reversible and dependency-complete shadow-first adoption wave."},
+        {"stage":"ADOPTION_CERTIFICATION","path":"docs/football-intelligence-bible/contracts/adoption-wave-certification-contract.v1.json","canonicalId":"betpro.governance.adoption.wave-certification","responsibility":"Revocable certification of exact scope, tests, shadow evidence, rollback proof, risks and human signoff."},
+        {"stage":"PRODUCTION_PROMOTION","path":"docs/bible/contracts/promotion-readiness-gate-contract.v1.json","canonicalId":"betpro.governance.promotion.readiness-gate","responsibility":"Evidence gate for progression toward production candidacy; production candidacy is not activation authority."}
+      ],
       "requiredSequence": ["DOCUMENTARY_CLOSURE","DOCUMENTARY_CERTIFICATION","IMPLEMENTATION_READINESS","IMPLEMENTATION_HANDOFF","SHADOW_ADOPTION","ADOPTION_CERTIFICATION","PRODUCTION_PROMOTION"],
-      "rule": "No stage may imply or authorize a later stage."
+      "nonTransitiveRules": [
+        "Documentary closure does not certify closure.",
+        "Documentary certification authorizes only controlled implementation planning.",
+        "Implementation readiness does not authorize coding outside a separate technical PR.",
+        "A handoff package does not authorize deployment.",
+        "Shadow adoption does not authorize production traffic or automated decisions.",
+        "Adoption certification does not authorize production by itself.",
+        "Production candidacy never authorizes automatic betting, payment or publication."
+      ],
+      "decision": "Every stage has a distinct authority and exact evidence boundary. No earlier certificate implies a later gate, and no documentary artifact can activate runtime behavior."
     }
   ],
   "immutableRules": [
