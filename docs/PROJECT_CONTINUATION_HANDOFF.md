@@ -1,15 +1,15 @@
 # BetPro AI — Project Continuation Handoff
 
-Updated: 2026-07-26
+Updated: 2026-07-28
 Repository: `alvarogavilan/betpro-ai`
 Branch: `main`
-Runtime baseline: v88 plus verified post-v88 corrections and golden-path coverage through PR #717
+Runtime baseline: v88 plus verified post-v88 corrections and golden-path coverage through PR #717; CEO HQ work remains pending in PR #773
 
 GitHub `main`, Cloudflare production, persisted KV state, protected observer evidence and real Telegram/X receipts are authoritative. Chat history is not.
 
 ## Mandatory preflight
 
-Before any change inspect the exact `main` tip, every open PR, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435`, `#492` and `#700`, the latest production observers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
+Before any change inspect the exact `main` tip, every open PR, CI jobs/logs/artifacts, workflows, issues `#249`, `#254`, `#435`, `#492`, `#700` and `#772`, the latest production observers, `GET /api/operations/pick-status` and `GET /api/marketing/x/status`.
 
 Never claim pick delivery without a real private Telegram `messageId` and `chatId`. Never claim X publication or growth without a provider-returned `postId` or independently verified analytics.
 
@@ -129,14 +129,55 @@ A reservation is not delivery. Valid production delivery requires both `messageI
 - Approval/rejection callbacks must use the bot and private chat that originated the review message.
 - Fresh pending Shadow Ledger reviews may be reconciled inside the Cloudflare cycle.
 
+## CEO HQ pending in PR #773
+
+PR #773 introduces the first governed, mobile-first executive headquarters. It is not part of `main` until the PR is merged.
+
+### Routes and preview
+
+- Productive router paths in the PR: `GET /ceo` and alias `GET /ceo-hq`.
+- Stable branch preview: `https://agent-ceo-hq-v1-betpro-ai-os-dev.k8mwkbp68y.workers.dev/ceo`.
+- Exact-head preview verified for commit `1202448e4a168d29498605e4d49872443d25e1d0`: `https://0ab0c9bb-betpro-ai-os-dev.k8mwkbp68y.workers.dev/ceo`.
+- Cloudflare reported deployment success for that exact head. A preview deployment is not production truth and does not replace GitHub CI.
+
+### Authoritative data sources
+
+- `/api/operations/pick-status`, enriched through the existing observability layer.
+- `/api/marketing/x/status`.
+- Governed cost input currently defaults to a proposed new monthly cost of `0 €`; this is not an accounting or cash-balance source.
+
+The HQ consumes these sources through internal Worker calls and does not duplicate provider acquisition or decision state.
+
+### Executive behavior
+
+- PREMATCH, LIVE and COMBINATIONS are shown separately with their published nearest blocker and human-review count.
+- Telegram pieces and verified receipts are displayed only when exposed by real source fields.
+- X is never described as published without a real `postId`.
+- A failed HTTP response, invalid JSON or invalid object from the central pick-status source is fail-closed: overall, engineering and CTO status become `CRITICAL`, with source and HTTP status retained for diagnosis.
+- Missing granular Telegram items are labelled as missing source detail rather than invented.
+- The interface is designed for iPhone and avoids mandatory horizontal tables.
+
+### Security and current limitations
+
+- The HQ is read-only.
+- `POST`, `PUT`, `PATCH` and other mutating methods are rejected.
+- Approval and rejection controls remain disabled.
+- Real mutations require CEO authentication, persistent audit, idempotency, CSRF/replay protection and a reversible or compensating state transition.
+- No secret, private chat identifier or candidate data may be exposed in public preview evidence.
+- The HQ does not activate Telegram, X, betting or payments.
+- The HQ does not prove a production pick, Telegram delivery, X publication, income or customer acquisition.
+
+### Validation blocker
+
+GitHub Actions runs associated with this period have completed before exposing any executable step, checkout, logs or artifacts. Instrumentation was added to preserve installation and test output once the runner actually starts. Do not call CI green and do not merge solely because Cloudflare Preview is green. Re-evaluate exact-head CI and artifacts before merge.
+
 ## Current production truth
 
-- `main` at this checkpoint: `04180ec1fa6ed941ccdcdea2a700e2c42bc7195a`.
+- `main` base observed by PR #773 at this checkpoint: `805bba46abb078cf0629ed79dd642b6780d99a5a`.
 - Latest merged code-evidence PRs: #716 PREMATCH and #717 LIVE.
-- PR #715 was closed as obsolete because it described the repository only through #714.
-- PR #711 remains open and must be rebased and independently validated before any merge; it does not prove production progress.
+- PR #773 is open, mergeable and unmerged; its CEO HQ preview is not production.
 - Issues #249 and #254 still contain historical bodies and are not evidence of the current production result.
-- The public production endpoints were not readable from the CTO execution network at this checkpoint. This does not prove a Worker outage.
+- The public production endpoints were not readable from the CTO execution network at the earlier checkpoint. This does not prove a Worker outage.
 - No current production observer artifact proves a real PREMATCH or LIVE candidate after #717.
 - No real production `PENDING_HUMAN_REVIEW`, eligible Shadow Ledger record, private Telegram `messageId`/`chatId`, valid two-leg combination or X `postId` has been verified.
 - Dry-run and human review remain required.
@@ -149,6 +190,7 @@ A reservation is not delivery. Valid production delivery requires both `messageI
 - Shadow Ledger and Telegram: `REAL_PENDING_REVIEW_AND_PRIVATE_RECEIPT_NOT_VERIFIED`.
 - Combination: `TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED`.
 - X: `REAL_X_POST_ID_NOT_VERIFIED`.
+- CEO HQ merge: `EXACT_HEAD_GITHUB_ACTIONS_EXECUTION_NOT_OBSERVED`.
 
 No evidence currently justifies weakening Bet365, freshness, market identity, Value, evidence or committee rules, changing providers, or rotating another campaign merely to generate activity.
 
@@ -156,13 +198,14 @@ No evidence currently justifies weakening Bet365, freshness, market identity, Va
 
 Use the first available current source:
 
-1. a current redacted `/api/operations/pick-status` payload;
-2. a current redacted `/api/marketing/x/status` payload;
-3. a protected observer issue or artifact generated after PR #717;
-4. the next private Telegram exact-status message;
-5. a reconciler result proving both Telegram receipt fields.
+1. an exact-head GitHub Actions run that exposes executable steps and diagnostics;
+2. a current redacted `/api/operations/pick-status` payload;
+3. a current redacted `/api/marketing/x/status` payload;
+4. a protected observer issue or artifact generated after PR #717;
+5. the next private Telegram exact-status message;
+6. a reconciler result proving both Telegram receipt fields.
 
-For PREMATCH, continue from the first specific production blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific production gap among acquisition, catalogue, fixture matching, Bet365 payload, current statistics, generated signals, exact quoted market, Bet365 verification, Value, committee, Shadow Ledger and human review. Correct only that blocker.
+For PR #773, confirm exact-head CI, inspect artifacts and validate the stable branch preview on iPhone before merge. For PREMATCH, continue from the first specific production blocker in either the normal consensus lane or `BET365_INDEPENDENT`. For LIVE, continue from the first specific production gap among acquisition, catalogue, fixture matching, Bet365 payload, current statistics, generated signals, exact quoted market, Bet365 verification, Value, committee, Shadow Ledger and human review. Correct only that blocker.
 
 ## X policy
 
