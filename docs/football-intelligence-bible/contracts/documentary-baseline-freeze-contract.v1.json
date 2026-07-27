@@ -1,0 +1,18 @@
+{
+  "contractId": "documentary-baseline-freeze-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Create a reproducible baseline for the completed initial documentary phase.",
+  "requirements": [
+    "The baseline must identify the exact commit, manifest version, registry version and contract set.",
+    "Changes after baseline creation must be additive, versioned and traceable to an approved change request.",
+    "Historical baseline artifacts must remain immutable and retrievable.",
+    "A baseline freeze cannot conceal failing CI or unresolved critical governance findings."
+  ],
+  "invalidators": [
+    "Untracked file replacement.",
+    "Identifier reuse across incompatible meanings.",
+    "Retroactive mutation of signed closure evidence.",
+    "Implicit runtime activation."
+  ]
+}
