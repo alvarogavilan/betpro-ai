@@ -33,10 +33,10 @@ jobs:
         shell: bash
         run: |
           if [[ -f package-lock.json ]]; then
-            npm ci
+            npm ci > /tmp/betpro-ci-install-output.txt 2>&1 || { cat /tmp/betpro-ci-install-output.txt; exit 1; }
           else
-            echo "package-lock.json not found; falling back to npm install. Commit a lockfile to keep CI reproducible."
-            npm install
+            echo "package-lock.json not found; falling back to npm install. Commit a lockfile to keep CI reproducible." > /tmp/betpro-ci-install-output.txt
+            npm install >> /tmp/betpro-ci-install-output.txt 2>&1 || { cat /tmp/betpro-ci-install-output.txt; exit 1; }
           fi
 
       - name: Run tests
@@ -48,12 +48,13 @@ jobs:
           set -e
           exit "$test_status"
 
-      - name: Upload CI test diagnostics
+      - name: Upload CI diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: isolated-test-failure
+          name: ci-failure-diagnostics
           path: |
+            /tmp/betpro-ci-install-output.txt
             /tmp/betpro-test-failure.txt
             /tmp/betpro-ci-test-output.txt
           if-no-files-found: warn
