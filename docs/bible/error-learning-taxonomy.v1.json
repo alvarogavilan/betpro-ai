@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "name": "BetPro Error Learning Taxonomy",
+  "objective": "Classify failures without retrospectively weakening governance or confusing bad outcomes with bad decisions.",
+  "errorClasses": [
+    {"id": "DATA_IDENTITY", "examples": ["wrong fixture", "home-away inversion", "wrong market line", "wrong period"], "severityDefault": "CRITICAL"},
+    {"id": "DATA_FRESHNESS", "examples": ["stale odds", "stale live statistics", "expired catalogue"], "severityDefault": "CRITICAL"},
+    {"id": "PROVIDER_RELIABILITY", "examples": ["429 mishandled", "partial payload treated as complete", "provider conflict hidden"], "severityDefault": "HIGH"},
+    {"id": "SPORTING_MODEL", "examples": ["score effect ignored", "tactical change misread", "injury impact overstated"], "severityDefault": "MEDIUM"},
+    {"id": "HISTORICAL_EVIDENCE", "examples": ["sample too small", "irrelevant seasons", "context mismatch"], "severityDefault": "MEDIUM"},
+    {"id": "MARKET_MODEL", "examples": ["peer mismatch", "no-vig error", "market already adjusted"], "severityDefault": "HIGH"},
+    {"id": "VALUE_MODEL", "examples": ["probability overconfidence", "push probability omitted", "calibration reserve omitted"], "severityDefault": "HIGH"},
+    {"id": "COMMITTEE_REASONING", "examples": ["contradiction ignored", "veto not enforced", "unsupported approval"], "severityDefault": "CRITICAL"},
+    {"id": "DELIVERY_INTEGRITY", "examples": ["reservation counted as Telegram delivery", "missing messageId", "missing chatId"], "severityDefault": "CRITICAL"},
+    {"id": "PERSISTENCE", "examples": ["Shadow Ledger write failed", "partial record", "idempotency breach"], "severityDefault": "CRITICAL"},
+    {"id": "HUMAN_PROCESS", "examples": ["review bypassed", "decision not recorded", "wrong destination"], "severityDefault": "CRITICAL"},
+    {"id": "OUTCOME_VARIANCE", "examples": ["well-governed pick lost", "rare event changed result"], "severityDefault": "NONE"}
+  ],
+  "rootCauseRecordRequired": [
+    "eventId",
+    "detectedAt",
+    "decisionState",
+    "errorClass",
+    "observableEvidence",
+    "expectedBehavior",
+    "actualBehavior",
+    "rootCauseConfidence",
+    "containment",
+    "correctiveAction",
+    "regressionTest",
+    "owner",
+    "status"
+  ],
+  "decisionQualityRules": [
+    "A losing outcome is not automatically an error.",
+    "A winning outcome does not excuse a governance breach.",
+    "Outcome variance must never be used to lower Bet365, freshness, evidence, Value, committee or human-review requirements.",
+    "Only reproducible process defects justify code or policy changes.",
+    "Every critical defect requires containment before optimization."
+  ],
+  "statusValues": ["OPEN", "CONTAINED", "FIX_IN_PROGRESS", "VALIDATED", "CLOSED", "NOT_AN_ERROR"],
+  "severityValues": ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+  "learningLoop": [
+    "capture immutable evidence",
+    "separate outcome from process",
+    "classify root cause",
+    "design minimal correction",
+    "add deterministic regression coverage",
+    "validate exact-head CI",
+    "verify production observer evidence",
+    "close only with proof"
+  ],
+  "prohibitedUses": [
+    "automatic threshold relaxation",
+    "automatic provider replacement",
+    "automatic betting",
+    "post-hoc rewriting of evidence",
+    "training on invented or unverified labels"
+  ]
+}
