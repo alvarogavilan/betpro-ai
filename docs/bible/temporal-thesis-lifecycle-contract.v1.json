@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define how a football thesis is created, refreshed, weakened, invalidated and retired as match time and evidence change.",
+  "lifecycleStates": ["PROPOSED", "SUPPORTED", "CONTESTED", "STALE", "INVALIDATED", "RETIRED"],
+  "required": ["thesisId", "fixtureId", "createdAt", "lastEvaluatedAt", "phase", "claim", "supportingEvidenceIds", "contradictingEvidenceIds", "state", "expiryPolicy", "invalidationRules", "revisionHistory"],
+  "transitionRules": [
+    {"from": "PROPOSED", "to": "SUPPORTED", "requires": ["minimum_independent_evidence", "freshness_valid", "no_critical_identity_issue"]},
+    {"from": "SUPPORTED", "to": "CONTESTED", "requires": ["material_counterevidence"]},
+    {"from": "SUPPORTED", "to": "STALE", "requires": ["evidence_expired_or_state_changed"]},
+    {"from": "SUPPORTED", "to": "INVALIDATED", "requires": ["falsifier_observed_or_identity_failure"]},
+    {"from": "CONTESTED", "to": "SUPPORTED", "requires": ["counterevidence_resolved_with_new_independent_evidence"]},
+    {"from": "CONTESTED", "to": "INVALIDATED", "requires": ["counterevidence_dominates_or_critical_red_team_failure"]},
+    {"from": "STALE", "to": "SUPPORTED", "requires": ["full_revalidation_against_current_match_state"]},
+    {"from": "STALE", "to": "RETIRED", "requires": ["market_closed_or_phase_ended"]}
+  ],
+  "mandatoryReevaluationTriggers": [
+    "goal", "red_card", "penalty", "major_injury", "substitution_cluster", "formation_change",
+    "price_change_beyond_governed_threshold", "provider_conflict", "freshness_expiry", "half_time", "match_state_transition"
+  ],
+  "rules": [
+    "A historical thesis cannot be carried into LIVE without revalidation.",
+    "A supported thesis cannot survive a goal or red card by default.",
+    "Revision history is append-only.",
+    "Invalidated evidence must not be silently removed.",
+    "A retired thesis cannot return without a new thesis identifier.",
+    "Human review must see the current lifecycle state and all prior material revisions."
+  ],
+  "governance": {
+    "runtimeAdoptionRequires": ["separate_pr", "deterministic_transition_tests", "shadow_replay", "ci_green", "human_approval"],
+    "automaticBettingAllowed": false
+  }
+}
