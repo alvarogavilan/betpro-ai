@@ -20,7 +20,7 @@
   "properties": {
     "contractId": {
       "type": "string",
-      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      "pattern": "^betpro\\.(football|decision|governance)\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$"
     },
     "version": {
       "type": "string",
@@ -44,6 +44,23 @@
         "GOVERNANCE_AND_SAFETY"
       ]
     },
+    "artifactKind": {
+      "enum": [
+        "ONTOLOGY",
+        "CONTRACT",
+        "SCHEMA",
+        "CATALOG",
+        "PROTOCOL",
+        "REGISTRY",
+        "TRAINING_SET",
+        "ROADMAP",
+        "NARRATIVE_SPEC"
+      ]
+    },
+    "familyId": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
     "title": {"type": "string", "minLength": 1},
     "purpose": {"type": "string", "minLength": 1},
     "owner": {
@@ -56,6 +73,11 @@
       "additionalProperties": false
     },
     "canonicalPath": {"type": "string", "minLength": 1},
+    "legacyAliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
     "scope": {
       "type": "object",
       "properties": {
@@ -81,6 +103,48 @@
       "type": "array",
       "uniqueItems": true,
       "items": {"type": "string"}
+    },
+    "relationships": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["type", "target"],
+        "properties": {
+          "type": {
+            "enum": [
+              "DEPENDS_ON",
+              "EXTENDS",
+              "IMPLEMENTS_SCHEMA",
+              "SUPERSEDES",
+              "CONFLICTS_WITH",
+              "PRODUCES",
+              "CONSUMES",
+              "VALIDATES",
+              "GOVERNS"
+            ]
+          },
+          "target": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "notes": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CEO_HQ",
+          "AI_AGENTS",
+          "COMMITTEE",
+          "APIS",
+          "SHADOW_LEDGER",
+          "RAG",
+          "KNOWLEDGE_GRAPH"
+        ]
+      }
     },
     "relationship": {
       "enum": ["CANONICAL", "EXTENSION", "LEGACY_SOURCE", "PENDING_ADJUDICATION"]
@@ -127,6 +191,15 @@
         ]
       }
     },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "effectiveFrom": {"type": ["string", "null"], "format": "date-time"},
+        "reviewBy": {"type": ["string", "null"], "format": "date-time"},
+        "expiresAt": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
     "review": {
       "type": "object",
       "properties": {
@@ -139,6 +212,9 @@
   },
   "additionalProperties": false,
   "x-betpro-governance": {
+    "registryIsAuthority": true,
+    "filenameIsNotIdentity": true,
+    "legacyPathIsAliasOnly": true,
     "documentationApprovalIsNotRuntimeApproval": true,
     "humanReviewCannotWaiveIdentityOrMandatoryGates": true
   }
