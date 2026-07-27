@@ -1,0 +1,26 @@
+{
+  "contract": "abstention-quality",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern abstention as a valid, explainable decision when evidence or certainty is insufficient.",
+  "required_fields": [
+    "abstention_code",
+    "nearest_blocker",
+    "missing_or_conflicted_evidence",
+    "decision_timestamp",
+    "revalidation_conditions",
+    "candidate_snapshot_id"
+  ],
+  "quality_checks": [
+    "specific_reason_not_generic",
+    "reason_supported_by_trace",
+    "no_hidden_veto",
+    "no_stale_clearance",
+    "revalidation_path_defined"
+  ],
+  "rules": [
+    "Abstention must not be recorded as committee rejection unless a committee rejection occurred.",
+    "Abstention is preferred over inference from incomplete evidence.",
+    "Repeated abstention must remain measurable without pressuring safeguards downward."
+  ]
+}
