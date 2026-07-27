@@ -1,0 +1,15 @@
+{
+  "id": "decision-cohort-analysis-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Define governed cohort analysis for calibration, drift and failure-pattern detection.",
+  "allowed_dimensions": ["competition", "market_type", "prematch_or_live", "time_horizon", "odds_band", "evidence_completeness", "provider_health", "committee_disagreement"],
+  "rules": [
+    "Cohorts must be declared before metric inspection when used for promotion decisions.",
+    "Minimum sample size and confidence intervals are mandatory.",
+    "Overlapping cohorts must be disclosed.",
+    "No subgroup may be selected only because it improves headline performance.",
+    "Cohort findings may propose investigation but cannot directly relax production gates."
+  ],
+  "required_outputs": ["cohort_definition", "sample_size", "time_range", "metrics", "uncertainty", "comparison_baseline", "known_biases"],
+  "prohibited": ["p_hacking", "survivorship_bias", "outcome_only_filtering", "hidden_exclusions"]
+}
