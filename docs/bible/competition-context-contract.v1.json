@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetPro Competition Context Contract v1",
+  "type": "object",
+  "required": ["competitionId", "season", "asOf", "contextFactors", "dataQuality"],
+  "properties": {
+    "competitionId": {"type": "string"},
+    "season": {"type": "string"},
+    "asOf": {"type": "string", "format": "date-time"},
+    "contextFactors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["factorId", "category", "observation", "confidence", "provenance"],
+        "properties": {
+          "factorId": {"type": "string"},
+          "category": {"enum": ["PACE", "SCORING", "DISCIPLINE", "HOME_ADVANTAGE", "TRAVEL", "CLIMATE", "ALTITUDE", "PITCH", "SCHEDULE_DENSITY", "FORMAT", "MOTIVATION", "REFEREE_ENVIRONMENT"]},
+          "observation": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "provenance": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "validFrom": {"type": "string", "format": "date-time"},
+          "validUntil": {"type": ["string", "null"], "format": "date-time"},
+          "applicability": {"type": "array", "items": {"type": "string"}},
+          "knownConfounders": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "dataQuality": {
+      "type": "object",
+      "required": ["coverage", "freshness", "consistency"],
+      "properties": {
+        "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "freshness": {"type": "number", "minimum": 0, "maximum": 1},
+        "consistency": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  },
+  "governance": {
+    "rules": [
+      "Competition-level tendencies must never be projected mechanically onto one fixture.",
+      "Current team and match evidence outrank generic league reputation.",
+      "Context is a prior, not a result.",
+      "No contextual factor can compensate for missing live statistics, exact odds or required evidence."
+    ]
+  }
+}
