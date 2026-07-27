@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/blocker-provenance-chain-contract/v1",
+  "title": "Blocker Provenance Chain Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Trace every blocker from raw evidence through validation, committee reasoning and final pipeline disposition.",
+  "requiredFields": ["candidateId", "blockerCode", "firstObservedAt", "currentState", "sourceEvidenceRefs", "validatorRefs", "decisionTraceRefs", "resolutionCriteria"],
+  "states": ["detected", "confirmed", "nearest_blocker", "remediated", "superseded", "closed"],
+  "hardRules": [
+    "A blocker cannot be marked remediated without evidence satisfying its explicit resolution criteria.",
+    "Superseding a blocker preserves the original chain and reason.",
+    "Nearest-blocker ranking cannot hide additional active blockers.",
+    "No manual note may override a machine-verifiable hard blocker."
+  ]
+}
