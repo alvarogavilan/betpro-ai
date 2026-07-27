@@ -49,6 +49,8 @@ test('matching diagnostics admin surfaces persisted scheduler rejectionReasons a
   assert.deepEqual(body.matches,[]);
   assert.deepEqual(body.queryTargets,[]);
   assert.deepEqual(body.catalogEvents,[]);
+  assert.deepEqual(body.pipelineTrace,[]);
+  assert.deepEqual(body.pipelineTraceSummary,{});
   assert.equal(body.safety.teamNamesExposed,true);
   assert.equal(body.safety.humanReviewRequired,true);
 });
