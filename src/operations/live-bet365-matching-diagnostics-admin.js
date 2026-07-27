@@ -41,6 +41,8 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
       matches:list(diagnostics.matches),
       queryTargets:list(diagnostics.queryTargetDetails),
       catalogEvents:list(diagnostics.catalogEventDetails),
+      pipelineTrace:list(result?.bet365PipelineTrace),
+      pipelineTraceSummary:object(result?.bet365PipelineTraceSummary),
       scheduler:{ rejectionReasons },
       safety:fixedSafety
     });
