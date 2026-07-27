@@ -1,0 +1,12 @@
+{
+  "contract": "corrupted-state-quarantine",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define immediate isolation of knowledge, evidence, policy, or decision state suspected of corruption or unauthorized mutation.",
+  "triggers": ["hash_mismatch", "broken_provenance", "unexpected_rewrite", "cross-source impossibility", "unauthorized_privilege_use"],
+  "mandatory_actions": ["freeze affected candidates", "preserve forensic copy", "revoke dependent approvals", "identify blast radius", "open incident record"],
+  "quarantine_scope": ["object", "dependency_chain", "decision_cohort", "release"],
+  "release_requirements": ["root cause identified", "trusted source restored", "integrity reverified", "affected decisions replayed", "independent human authorization"],
+  "forbidden": ["silent repair", "deletion of corrupted history", "approval carryover"],
+  "implementation_authority": "none"
+}
