@@ -1,0 +1,15 @@
+{
+  "contract": "decision-context-reconstruction",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Require deterministic reconstruction of the exact knowledge, evidence, market, policy, and reviewer context surrounding a decision candidate.",
+  "required_inputs": ["candidate_id", "decision_snapshot_hash", "evidence_versions", "provider_state", "market_identity", "policy_versions", "committee_trace", "review_trace"],
+  "outcomes": ["reconstructed", "partially_reconstructed", "not_reconstructable"],
+  "rules": [
+    "partial or failed reconstruction blocks approval and retrospective claims of validity",
+    "current data must never overwrite historical context",
+    "all substitutions must be declared and treated as non-equivalent"
+  ],
+  "audit": ["requested_at", "completed_at", "operator", "missing_components", "integrity_result"],
+  "implementation_authority": "none"
+}
