@@ -1,0 +1,19 @@
+{
+  "contractId": "implementation-handoff-package-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define the minimum controlled package required before any contract is implemented.",
+  "requiredContents": [
+    "Selected contract identifiers and exact versions.",
+    "Dependency graph and adoption wave classification.",
+    "Affected components, owners, tests and rollback plan.",
+    "Shadow validation plan and exact-head CI evidence.",
+    "Explicit confirmation that mandatory safety invariants remain unchanged."
+  ],
+  "prohibitions": [
+    "No bulk implementation from the whole Bible.",
+    "No undocumented interpretation of contract language.",
+    "No implementation without a separate technical pull request.",
+    "No production activation from this documentary pull request."
+  ]
+}
