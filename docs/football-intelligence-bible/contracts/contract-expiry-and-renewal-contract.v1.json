@@ -1,0 +1,21 @@
+{
+  "contract": "contract-expiry-and-renewal",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Evitar que contratos obsoletos permanezcan vigentes por inercia.",
+  "required_fields": [
+    "effective_from",
+    "review_due_at",
+    "owner",
+    "renewal_evidence",
+    "supersession_status",
+    "dependent_contracts"
+  ],
+  "rules": [
+    "Todo contrato debe tener una fecha de revisión o condición explícita de renovación.",
+    "Un contrato vencido pasa a estado REVIEW_REQUIRED y no puede respaldar nuevas adopciones.",
+    "La renovación exige evidencia actual, revisión de dependencias y aprobación humana.",
+    "La ausencia de revisión nunca equivale a renovación automática.",
+    "Los contratos reemplazados deben conservar trazabilidad histórica."
+  ]
+}
