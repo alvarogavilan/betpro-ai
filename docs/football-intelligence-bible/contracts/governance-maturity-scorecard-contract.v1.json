@@ -1,0 +1,23 @@
+{
+  "contract": "governance-maturity-scorecard",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Medir la madurez de cada dominio gobernado sin convertir la puntuación en autorización automática.",
+  "dimensions": [
+    "definition_completeness",
+    "dependency_integrity",
+    "test_coverage",
+    "evidence_quality",
+    "owner_accountability",
+    "rollback_readiness",
+    "incident_learning",
+    "independent_review"
+  ],
+  "rules": [
+    "Toda puntuación debe conservar métricas subyacentes y evidencias verificables.",
+    "Un promedio alto no puede compensar un fallo crítico.",
+    "Los dominios con controles obligatorios ausentes reciben estado BLOCKED.",
+    "La madurez documental y la madurez de implementación deben evaluarse por separado.",
+    "La scorecard no puede autorizar producción ni relajar controles."
+  ]
+}
