@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/pending-human-review-transition-contract/v1",
+  "title": "Pending Human Review Transition Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define the exact governed transition into PENDING_HUMAN_REVIEW.",
+  "requiredGates": ["bet365_verified", "market_identity_exact", "prematch_window_valid_or_live_context_valid", "live_statistics_present", "sporting_thesis_complete", "historical_evidence_present", "sporting_evidence_present", "market_evidence_present", "value_positive", "committee_quorum_met", "no_veto", "shadow_ledger_recorded", "human_review_packet_complete"],
+  "forbiddenShortcuts": ["manual_force", "missing_as_pass", "stale_payload_relabel", "market_substitution", "provider_identity_guess", "committee_vote_imputation"],
+  "outcomes": ["PENDING_HUMAN_REVIEW", "BLOCKED", "REJECTED", "DEFERRED"],
+  "hardRules": [
+    "All required gates must be explicitly evidenced at one coherent decision timestamp.",
+    "PENDING_HUMAN_REVIEW authorizes review only; it does not authorize publication, payment or betting.",
+    "Any veto or unresolved hard contradiction prevents transition.",
+    "Transition records are immutable and replayable."
+  ]
+}
