@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "purpose": "Define durable, idempotent and auditable persistence and delivery semantics for future candidate handling.",
+  "status": "documentation_only",
+  "shadowLedgerEntry": {
+    "required": [
+      "entryId",
+      "candidateId",
+      "fixtureId",
+      "decisionStatus",
+      "payloadHash",
+      "createdAt",
+      "persistedAt",
+      "storageVersion",
+      "idempotencyKey",
+      "writeAttemptCount",
+      "lastWriteError",
+      "sourceCommitSha"
+    ]
+  },
+  "deliveryReceipt": {
+    "required": [
+      "deliveryId",
+      "candidateId",
+      "channel",
+      "destinationId",
+      "reservedAt",
+      "attemptedAt",
+      "providerAcceptedAt",
+      "providerMessageId",
+      "confirmedAt",
+      "status",
+      "attemptCount",
+      "lastError"
+    ],
+    "statuses": ["NOT_REQUESTED", "RESERVED", "ATTEMPTED", "PROVIDER_ACCEPTED", "CONFIRMED", "FAILED", "UNKNOWN"]
+  },
+  "idempotencyRules": [
+    "The same candidate and destination must resolve to one stable idempotency key.",
+    "Retries may update attempt metadata but must not create duplicate logical deliveries.",
+    "A second persistence write must be protected and observable.",
+    "Conflicting payloads under the same idempotency key must hard fail and raise diagnostics.",
+    "Recovery after timeout must verify provider state before assuming failure or success."
+  ],
+  "truthRules": [
+    "RESERVED does not mean SENT.",
+    "ATTEMPTED does not mean provider acceptance.",
+    "Provider acceptance without a durable provider message identifier is not CONFIRMED.",
+    "Telegram confirmation requires the real chatId and messageId returned by Telegram.",
+    "A Shadow Ledger write and a Telegram send are separate state machines.",
+    "UI and APIs must expose unknown states honestly rather than coercing them to success."
+  ],
+  "failureHandling": [
+    "Persist the candidate before external delivery where policy requires durable intent.",
+    "Never discard the original candidate payload after a delivery error.",
+    "Retain normalized error class, provider response code and retryability.",
+    "Do not retry permanent identity, authorization or validation errors automatically.",
+    "Surface partial success explicitly when persistence succeeds but delivery fails or vice versa."
+  ],
+  "securityInvariants": [
+    "Delivery confirmation cannot authorize a wager.",
+    "Telegram, X, payment and betting flags remain independent.",
+    "No receipt may be synthesized from a queue reservation.",
+    "Runtime adoption requires separate implementation, regression tests and green CI."
+  ]
+}
