@@ -1,0 +1,15 @@
+{
+  "contract": "continuity-mode-governance",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define safe operating modes when required decision dependencies are unavailable, degraded, stale, or internally inconsistent.",
+  "principles": [
+    "fail closed for missing mandatory evidence",
+    "degradation cannot relax Bet365, market identity, freshness, live statistics, sporting thesis, Value, committee vetoes, Shadow Ledger, or human review",
+    "continuity mode must be explicit, bounded, observable, and reversible"
+  ],
+  "modes": ["normal", "restricted_observation", "evidence_rebuild", "decision_freeze"],
+  "required_record": ["trigger", "affected_dependencies", "entered_at", "authorized_by", "permitted_actions", "forbidden_actions", "exit_criteria"],
+  "forbidden": ["silent fallback", "implicit threshold relaxation", "automatic promotion", "reuse of expired approvals"],
+  "implementation_authority": "none"
+}
