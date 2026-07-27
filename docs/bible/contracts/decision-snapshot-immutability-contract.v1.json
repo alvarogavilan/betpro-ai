@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/decision-snapshot-immutability-contract/v1",
+  "title": "Decision Snapshot Immutability Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Ensure every governed decision can be reconstructed exactly from an immutable point-in-time snapshot.",
+  "requiredFields": ["snapshotId", "candidateId", "decisionAt", "fixtureVersion", "marketVersion", "evidenceManifest", "committeeVersion", "policyVersion", "contentHashes", "finalDisposition"],
+  "integrityControls": ["content_addressing", "append_only_versions", "hash_manifest", "clock_source_recorded", "policy_pin", "schema_pin"],
+  "hardRules": [
+    "A snapshot cannot reference mutable latest aliases without pinned versions.",
+    "Corrections create successor snapshots linked to the original.",
+    "Post-outcome information cannot enter a pre-decision snapshot.",
+    "Human annotations added later must be timestamped and stored separately from original evidence."
+  ]
+}
