@@ -1,11 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registryId": "betpro-football-intelligence-bible",
-  "version": "1.1.0-consolidation",
+  "version": "1.2.0-consolidation",
   "status": "CONSOLIDATION_REQUIRED",
   "canonicalRoot": "docs/football-intelligence-bible",
   "metadataSchema": "docs/football-intelligence-bible/schemas/contract-metadata-schema.v1.json",
   "architectureMap": "docs/football-intelligence-bible/registry/architecture-map.v1.json",
+  "overlapAdjudicationRegister": "docs/football-intelligence-bible/registry/overlap-adjudication-register.v1.json",
   "authorityModel": {
     "singleRegistryAuthority": true,
     "directLegacyConsumptionAllowed": false,
@@ -142,18 +143,22 @@
       "familyId": "committee-reasoning",
       "layer": "DECISION_INTELLIGENCE",
       "candidateCanonical": "docs/bible/committee-reasoning-contract.v1.json",
+      "canonicalId": "betpro.decision.committee.reasoning-record",
+      "adjudicationRegister": "docs/football-intelligence-bible/registry/overlap-adjudication-register.v1.json",
       "related": [
         "docs/bible/committee-explanation-contract.v1.json",
         "docs/bible/advanced-committee-explainability-contract.v1.json",
         "docs/bible/contracts/committee-quorum-and-veto-contract.v1.json",
         "docs/bible/multi-agent-disagreement-contract.v1.json"
       ],
-      "state": "PENDING_ADJUDICATION"
+      "state": "ADJUDICATED"
     },
     {
       "familyId": "human-review",
       "layer": "DECISION_INTELLIGENCE",
       "candidateCanonical": "docs/bible/human-review-packet-contract.v1.json",
+      "canonicalId": "betpro.decision.human-review.packet",
+      "adjudicationRegister": "docs/football-intelligence-bible/registry/overlap-adjudication-register.v1.json",
       "related": [
         "docs/bible/contracts/human-review-evidence-packet-contract.v1.json",
         "docs/bible/contracts/pending-human-review-transition-contract.v1.json",
@@ -161,7 +166,7 @@
         "docs/bible/contracts/human-review-session-trace-contract.v1.json",
         "docs/bible/contracts/human-approval-revocation-contract.v1.json"
       ],
-      "state": "PENDING_ADJUDICATION"
+      "state": "ADJUDICATED"
     },
     {
       "familyId": "knowledge-lifecycle",
