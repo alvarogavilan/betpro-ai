@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/evidence-expiry-and-revalidation-contract/v1",
+  "title": "Evidence Expiry and Revalidation Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Prevent stale evidence from remaining valid after time, match-state or market-state changes.",
+  "expiryTriggers": ["ttl_elapsed", "kickoff_transition", "score_change", "red_card", "lineup_change", "substitution", "market_suspend_resume", "odds_jump", "provider_correction", "fixture_reschedule"],
+  "states": ["valid", "expiring", "expired", "revalidation_required", "revalidated", "invalidated"],
+  "hardRules": [
+    "Expired evidence contributes no positive confidence.",
+    "Material match-state changes require revalidation of affected thesis components.",
+    "Revalidation creates a new version and never rewrites prior evidence.",
+    "Reused payloads must preserve original observation time and satisfy current freshness policy."
+  ]
+}
