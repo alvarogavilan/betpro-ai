@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registryId": "betpro-football-intelligence-overlap-adjudication",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "PARTIAL_ADJUDICATION",
   "runtimeAuthority": false,
   "documentationApprovalIsNotRuntimeApproval": true,
@@ -13,6 +13,8 @@
     "Abstention and retirement are distinct lifecycle outcomes: abstention may be revalidated, retirement requires a new governed candidate identity.",
     "Graph schema, graph semantics, retrieval governance and corpus completeness are distinct authorities.",
     "Documentary closure, documentary certification, implementation readiness, handoff, shadow adoption, adoption certification and production promotion are separate non-transitive gates.",
+    "Ontology defines concepts; identity, temporal validity, taxonomies, state models and tactical catalogs specialize those concepts without replacing the ontology.",
+    "Narrative reasoning guidance explains analyst practice; machine-readable taxonomies and bounded models remain separate governed artifacts.",
     "No adjudication authorizes runtime adoption, automatic betting, payment or publication."
   ],
   "adjudications": [
@@ -88,6 +90,32 @@
         "Production candidacy never authorizes automatic betting, payment or publication."
       ],
       "decision": "Every stage has a distinct authority and exact evidence boundary. No earlier certificate implies a later gate, and no documentary artifact can activate runtime behavior."
+    },
+    {
+      "familyId": "football-ontology",
+      "state": "ADJUDICATED",
+      "canonicalAuthority": {"path":"docs/bible/football-ontology-v2.v1.json","canonicalId":"betpro.football.ontology","responsibility":"Canonical football concepts, entity classes, events, states, phases, spaces and semantic anti-conflation rules."},
+      "subordinateArtifacts": [
+        {"path":"docs/bible/football-entity-resolution-contract.v1.json","canonicalId":"betpro.football.entity-resolution","relationship":"GOVERNS","role":"Maps provider and source identities to canonical entities and blocks ambiguous identities."},
+        {"path":"docs/bible/temporal-knowledge-graph-contract.v1.json","canonicalId":"betpro.football.temporal-validity","relationship":"EXTENDS","role":"Defines valid, observed, transaction and evaluation time plus revision and replay rules."},
+        {"path":"docs/bible/knowledge-graph-schema.v1.json","canonicalId":"betpro.football.knowledge-graph.record-schema","relationship":"IMPLEMENTS_SCHEMA","role":"Machine shape for graph records; it is not the domain ontology."},
+        {"path":"docs/bible/knowledge-graph-v2-contract.v1.json","canonicalId":"betpro.football.knowledge-graph.semantics","relationship":"CONSUMES","role":"Consumes ontology concepts to define governed graph semantics and inference boundaries."}
+      ],
+      "decision": "Football Ontology v2 is the conceptual authority. Entity resolution and temporal validity specialize identity and time; graph artifacts encode and consume those concepts without becoming the ontology."
+    },
+    {
+      "familyId": "football-reasoning",
+      "state": "ADJUDICATED",
+      "canonicalAuthority": {"path":"docs/bible/FOOTBALL_INTELLIGENCE_BIBLE.md","canonicalId":"betpro.football.reasoning.bible","responsibility":"Human-readable governed reasoning doctrine for observations, interpretations, evidence, match state, momentum, tactical reasoning and analyst training."},
+      "subordinateArtifacts": [
+        {"path":"docs/bible/football-intelligence-taxonomy.v1.json","canonicalId":"betpro.football.reasoning.signal-taxonomy","relationship":"PRODUCES","role":"Machine-readable canonical signal vocabulary projected from the reasoning doctrine."},
+        {"path":"docs/bible/match-state-contract.v1.json","canonicalId":"betpro.football.reasoning.match-state","relationship":"EXTENDS","role":"Bounded machine-readable state representation with evidence and contradiction requirements."},
+        {"path":"docs/bible/momentum-model-contract.v1.json","canonicalId":"betpro.football.reasoning.momentum","relationship":"EXTENDS","role":"Falsifiable short-lived momentum model requiring independent evidence groups."},
+        {"path":"docs/bible/tactical-pattern-catalog.v1.json","canonicalId":"betpro.football.reasoning.tactical-pattern-catalog","relationship":"PRODUCES","role":"Catalog of bounded tactical mechanisms, preconditions and invalidators."},
+        {"path":"docs/bible/tactical-phase-segmentation-contract.v1.json","canonicalId":"betpro.football.reasoning.phase-segmentation","relationship":"EXTENDS","role":"Segmentation rules for football phases and transitions."},
+        {"path":"docs/bible/tactical-transition-contract.v1.json","canonicalId":"betpro.football.reasoning.transitions","relationship":"EXTENDS","role":"Governed transition observations and interpretations."}
+      ],
+      "decision": "The narrative Bible governs reasoning doctrine and analyst meaning. The taxonomy is its machine-readable vocabulary; state, momentum, phase, transition and pattern artifacts are bounded specializations and cannot independently approve candidates."
     }
   ],
   "immutableRules": [
