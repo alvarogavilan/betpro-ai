@@ -32,7 +32,12 @@ Deliverables:
 - training and adversarial cases;
 - provenance, calibration, retrieval and error-learning rules;
 - human review packet;
-- persistence and delivery truth model.
+- persistence and delivery truth model;
+- entity resolution and temporal knowledge contracts;
+- evidence independence and conflict adjudication;
+- schema evolution and compatibility;
+- decision trace and reasoning drift governance;
+- tactical phase segmentation and multi-agent disagreement.
 
 Exit criteria:
 
@@ -52,7 +57,11 @@ Candidates:
 3. match-state packet validator;
 4. committee reasoning packet validator;
 5. human-review completeness validator;
-6. delivery receipt truth validator.
+6. delivery receipt truth validator;
+7. football entity-resolution validator;
+8. evidence independence graph validator;
+9. temporal leakage validator;
+10. schema compatibility validator.
 
 Restrictions:
 
@@ -81,7 +90,10 @@ Outputs:
 - identity ambiguity;
 - duplicated evidence groups;
 - unresolved red-team challenges;
-- human-review packet readiness.
+- human-review packet readiness;
+- knowledge conflicts;
+- incompatible schema versions;
+- incomplete decision traces.
 
 Restrictions:
 
@@ -108,7 +120,11 @@ Required fields:
 - uncertainties;
 - falsifier;
 - evidence still required;
-- confidence before and after red-team review.
+- confidence before and after red-team review;
+- material specialist disagreement;
+- counterfactual explanation;
+- bias checks;
+- trace links.
 
 Exit criteria:
 
@@ -132,9 +148,9 @@ Exit criteria:
 - delivery state represented truthfully;
 - missing fields prevent a false `ready` representation.
 
-## Stage 5 — Calibration and abstention measurement
+## Stage 5 — Calibration, abstention and drift measurement
 
-Measure confidence quality without changing thresholds.
+Measure confidence and reasoning quality without changing thresholds.
 
 Required reports:
 
@@ -144,6 +160,10 @@ Required reports:
 - critical false approvals;
 - identity errors;
 - stale-evidence approvals;
+- contradiction-disclosure rate;
+- evidence-independence violations;
+- provider-conflict handling;
+- veto-respect rate;
 - slices by market, competition, provider and prematch/LIVE.
 
 Exit criteria:
@@ -151,7 +171,8 @@ Exit criteria:
 - out-of-sample evaluation;
 - predefined minimum sample;
 - no retrospective relabelling;
-- report stored with dataset and code versions.
+- report stored with dataset and code versions;
+- critical drift causes safe suspension rather than weaker gates.
 
 ## Stage 6 — Governed retrieval pilot
 
@@ -181,11 +202,13 @@ Initial graph scope:
 
 - fixtures;
 - teams;
+- players and functional roles;
 - competitions;
-- evidence;
+- evidence and dependency edges;
+- tactical phases and transitions;
 - markets;
 - theses;
-- committee decisions;
+- committee decisions and dissent;
 - risks;
 - errors;
 - delivery receipts.
@@ -194,7 +217,9 @@ Restrictions:
 
 - graph is observational only;
 - every edge retains provenance;
-- no inferred edge may become a hard fact without validation.
+- no inferred edge may become a hard fact without validation;
+- material conflicts remain visible;
+- bitemporal truth is preserved.
 
 Exit criteria:
 
@@ -205,7 +230,7 @@ Exit criteria:
 
 ## Stage 8 — Limited shadow reasoning
 
-Run match-state, momentum and red-team reasoning beside the existing pipeline.
+Run match-state, momentum, tactical phase, transition, disagreement and red-team reasoning beside the existing pipeline.
 
 Measure:
 
@@ -214,6 +239,8 @@ Measure:
 - contradictory evidence found;
 - identity and freshness failures caught;
 - false confidence avoided;
+- bias checks triggered;
+- trace completeness;
 - latency and cost.
 
 No production decision changes are permitted in this stage.
@@ -227,7 +254,9 @@ Examples:
 - reject an objectively incomplete human-review packet;
 - prevent confirmed-delivery status without provider receipt;
 - expose unresolved identity ambiguity;
-- preserve structured committee explanations.
+- preserve structured committee explanations;
+- prevent duplicated evidence from appearing independent;
+- preserve a material specialist veto or dissent.
 
 Forbidden first adoptions:
 
