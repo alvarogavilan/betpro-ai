@@ -1,0 +1,14 @@
+{
+  "contractId": "post-closure-change-control-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Govern every modification made after initial documentary closure.",
+  "requirements": [
+    "Each change must state rationale, affected contracts, dependencies, compatibility impact and owner.",
+    "Critical changes require independent assurance and renewed completeness evidence.",
+    "Emergency changes must expire unless retrospectively reviewed and ratified.",
+    "Change approval must not imply runtime adoption."
+  ],
+  "safetyRule": "When a change conflicts with an existing safeguard, the stricter safe rule prevails until formal adjudication is complete.",
+  "runtimeAuthorization": false
+}
