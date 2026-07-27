@@ -1,3 +1,5 @@
+import { requestApiFootballRows } from './api-football-backpressure.js';
+
 const API_BASE='https://v3.football.api-sports.io';
 const CACHE_PREFIX='live:targeted-history:v1:';
 const BUDGET_PREFIX='live:targeted-history:budget:v1:';
@@ -53,25 +55,18 @@ async function claimTargetedHistoryRequest(env={},nowMs=Date.now()){
   const next=used+1;await kv.put(key,String(next),{expirationTtl:Math.ceil(REQUEST_BUCKET_MS/1000)*2});
   return{allowed:true,persisted:true,used:next,remaining:Math.max(0,MAX_REQUESTS_PER_BUCKET-next)};
 }
-function providerError(payload={},status=0){
-  const errors=payload?.errors;
-  const detail=typeof errors==='string'?errors:errors&&typeof errors==='object'?Object.values(errors).flat().map(text).filter(Boolean).join(' | '):text(payload?.message||payload?.error);
-  const message=detail||`http_${status||'unknown'}`;
-  const error=new Error(`api_football_history_${message}`);
-  error.rateLimited=Number(status)===429||/too many requests|rate.?limit|requests per minute/i.test(message);
-  return error;
-}
-async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now()}={}){
+// Routes through the shared API-Football backpressure queue (api-football-backpressure.js),
+// same as every other real API-Football consumer in the LIVE per-tick path (fixtures/statistics,
+// current-team-news, automatic shadow settlement), instead of firing an untracked direct fetch.
+async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now(),requestRows=requestApiFootballRows}={}){
   const id=rawTeamId(teamId),cached=await readCache(env,id);
   if(cached&&freshCached(cached,nowMs))return{...cached,cacheHit:true};
   const key=apiKey(env);
   if(!key||!id)return{ready:false,teamId:id,fixtures:[],seasons:[],blockers:[!key?'API_FOOTBALL_KEY_REQUIRED':'TEAM_ID_REQUIRED'],cacheHit:false};
   const budget=await claimTargetedHistoryRequest(env,nowMs);
   const url=new URL('/fixtures',API_BASE);url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT-AET-PEN');
-  const response=await fetchImpl(url.toString(),{headers:{accept:'application/json','x-apisports-key':key}});
-  let payload={};try{payload=await response.json();}catch{}
-  if(!response?.ok||(payload?.errors&&Object.keys(payload.errors).length))throw providerError(payload,response?.status);
-  const fixtures=list(payload?.response).filter(completed).map(row=>compactFixture(row,id)).filter(item=>item.externalId&&item.season&&item.observedAt);
+  const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl});
+  const fixtures=list(rows).filter(completed).map(row=>compactFixture(row,id)).filter(item=>item.externalId&&item.season&&item.observedAt);
   const availableSeasons=seasons(fixtures),ready=fixtures.length>0&&availableSeasons.length>=2;
   const result={ready,teamId:id,fixtures,seasons:availableSeasons,fetchedAt:new Date(nowMs).toISOString(),source:'api-football-targeted-history-v1',blockers:ready?[]:['HISTORICAL_BASELINE_INCOMPLETE'],cacheHit:false,budget};
   await writeCache(env,id,result);return result;
