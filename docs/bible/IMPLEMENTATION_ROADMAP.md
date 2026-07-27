@@ -37,7 +37,11 @@ Deliverables:
 - evidence independence and conflict adjudication;
 - schema evolution and compatibility;
 - decision trace and reasoning drift governance;
-- tactical phase segmentation and multi-agent disagreement.
+- tactical phase segmentation and multi-agent disagreement;
+- false-consensus detection and metamorphic reasoning tests;
+- partial-data stability and incident-recovery validation;
+- controlled policy changes and governed re-entry after drift;
+- reasoning regression suites and safety-case assembly.
 
 Exit criteria:
 
@@ -61,7 +65,11 @@ Candidates:
 7. football entity-resolution validator;
 8. evidence independence graph validator;
 9. temporal leakage validator;
-10. schema compatibility validator.
+10. schema compatibility validator;
+11. false-consensus validator;
+12. partial-data stability validator;
+13. policy-change manifest validator;
+14. safety-case completeness validator.
 
 Restrictions:
 
@@ -93,7 +101,10 @@ Outputs:
 - human-review packet readiness;
 - knowledge conflicts;
 - incompatible schema versions;
-- incomplete decision traces.
+- incomplete decision traces;
+- false-consensus risk;
+- partial-data instability;
+- safety-case gaps.
 
 Restrictions:
 
@@ -124,7 +135,9 @@ Required fields:
 - material specialist disagreement;
 - counterfactual explanation;
 - bias checks;
-- trace links.
+- trace links;
+- independence-adjusted consensus;
+- unresolved hazards.
 
 Exit criteria:
 
@@ -146,7 +159,8 @@ Exit criteria:
 - committee result and vetoes visible;
 - Shadow Ledger persistence visible;
 - delivery state represented truthfully;
-- missing fields prevent a false `ready` representation.
+- missing fields prevent a false `ready` representation;
+- safety case has no unresolved critical hazards.
 
 ## Stage 5 — Calibration, abstention and drift measurement
 
@@ -164,6 +178,9 @@ Required reports:
 - evidence-independence violations;
 - provider-conflict handling;
 - veto-respect rate;
+- false-consensus incidence;
+- metamorphic-test stability;
+- partial-data abstention quality;
 - slices by market, competition, provider and prematch/LIVE.
 
 Exit criteria:
@@ -241,6 +258,9 @@ Measure:
 - false confidence avoided;
 - bias checks triggered;
 - trace completeness;
+- false-consensus detection;
+- metamorphic stability;
+- partial-data behaviour;
 - latency and cost.
 
 No production decision changes are permitted in this stage.
@@ -280,7 +300,9 @@ Each implementation PR must contain:
 7. rollback plan;
 8. updated documentation;
 9. green CI on the exact commit;
-10. production evidence when applicable.
+10. production evidence when applicable;
+11. policy-change manifest when any governed rule changes;
+12. safety case for any promotion beyond shadow.
 
 ## Priority relative to the first real candidate
 
