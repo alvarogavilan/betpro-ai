@@ -1,0 +1,15 @@
+{
+  "title":"BetPro AI Player Role Ontology",
+  "version":"1.0.0",
+  "status":"governed-documentation-only",
+  "principles":["Role is contextual, not a permanent player label.","Formation position and functional role are separate.","Observed actions override reputation.","Role confidence must decay when match state or structure changes."],
+  "roleFamilies":{
+    "goalkeeper":["shot_stopper","sweeper_keeper","build_up_goalkeeper"],
+    "defence":["stopper_centre_back","cover_centre_back","progressive_centre_back","overlapping_full_back","inverted_full_back","wing_back"],
+    "midfield":["holding_midfielder","deep_playmaker","ball_winner","box_to_box","advanced_eight","wide_controller"],
+    "attack":["touchline_winger","inverted_winger","inside_forward","second_striker","target_forward","false_nine","channel_runner","penalty_box_forward"]
+  },
+  "assignmentContract":{"required":["playerId","fixtureId","phase","roleId","validFrom","evidence","confidence","alternatives","invalidators"],"minimumEvidence":"Two independent observable behaviours or one explicit lineup role plus one confirming behaviour.","forbidden":["Assigning from shirt number alone","Treating nominal position as functional role","Carrying role across substitutions or tactical switches without revalidation"]},
+  "transitionTriggers":["formation change","substitution","red card","score-state response","opponent press change","injury","set-piece phase"],
+  "reasoningUse":{"allowed":["explain space occupation","identify matchup mechanisms","bound tactical hypotheses"],"notAllowed":["create probability alone","override current data","authorize a pick"]}
+}
