@@ -46,11 +46,25 @@ async function pickStatusWithObservability(request,env,ctx){
   return new Response(JSON.stringify({...body,observability:buildPickStatusObservability(body,env)}),{status:response.status,headers:JSON_HEADERS});
 }
 
-async function readJsonResponse(response){
-  try{
-    const body=await response.json();
-    return body&&typeof body==='object'&&!Array.isArray(body)?body:{};
-  }catch{return{};}
+async function readJsonResponse(response,{source='unknown',critical=false}={}){
+  let body=null;
+  try{body=await response.json();}catch{
+    return critical
+      ? {error:`${source}_invalid_json`,sourceStatus:response.status,source}
+      : {sourceError:`${source}_invalid_json`,sourceStatus:response.status,source};
+  }
+  if(!body||typeof body!=='object'||Array.isArray(body)){
+    return critical
+      ? {error:`${source}_invalid_payload`,sourceStatus:response.status,source}
+      : {sourceError:`${source}_invalid_payload`,sourceStatus:response.status,source};
+  }
+  if(!response.ok){
+    const detail=String(body.error||body.message||`${source}_http_${response.status}`);
+    return critical
+      ? {...body,error:detail,sourceStatus:response.status,source}
+      : {...body,sourceError:detail,sourceStatus:response.status,source};
+  }
+  return body;
 }
 
 async function ceoHqResponse(request,env,ctx){
@@ -58,13 +72,15 @@ async function ceoHqResponse(request,env,ctx){
     const target=new URL(request.url);
     target.pathname='/api/operations/pick-status';
     target.search='';
-    return readJsonResponse(await pickStatusWithObservability(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx));
+    const response=await pickStatusWithObservability(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
+    return readJsonResponse(response,{source:'pick_status',critical:true});
   };
   const readXStatus=async()=>{
     const target=new URL(request.url);
     target.pathname='/api/marketing/x/status';
     target.search='';
-    return readJsonResponse(await worker.fetch(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx));
+    const response=await worker.fetch(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
+    return readJsonResponse(response,{source:'x_status'});
   };
   return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});
 }
