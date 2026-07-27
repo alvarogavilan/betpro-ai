@@ -37,12 +37,21 @@ function operationsTools(){return [
   {group:'CONOCIMIENTO',title:'Biblia interactiva',description:'Consulta del conocimiento futbolístico gobernado.',href:'/live/bible-console',mode:'LECTURA'},
   {group:'CONOCIMIENTO',title:'Centro CEO anterior',description:'Acceso temporal al centro existente mientras se consolida la sede.',href:'/live/ceo-centre',mode:'LEGACY'}
 ];}
-function buildDirectors({pendingReview,telegramCount,proposedCost,xPostId,nearest,pickStatus}){
+function buildXState(xStatus={}){
+  const postId=clean(xStatus?.postId||xStatus?.latestPostId);
+  const sourceError=clean(xStatus?.sourceError||xStatus?.error);
+  if(sourceError)return {postId:null,status:'CRITICAL',headline:'No puedo comprobar el estado de X',detail:`La fuente de X no está disponible: ${sourceError}. No se asumirá publicación ni readiness.`,evidence:`Fuente X · ${sourceError}`};
+  const explicitlyUnconfigured=xStatus?.configured===false||['NOT_CONFIGURED','DISABLED','UNCONFIGURED'].includes(clean(xStatus?.status).toUpperCase());
+  if(postId)return {postId,status:'GREEN',headline:'Existe una publicación verificable',detail:`La última publicación verificable es ${postId}. Debemos medir su resultado antes de aumentar el ritmo.`,evidence:`postId: ${postId}`};
+  if(explicitlyUnconfigured)return {postId:null,status:'WATCH',headline:'X no está configurado',detail:'No existe configuración operativa verificada. Preparar contenido es válido; afirmar publicación o rendimiento no lo es.',evidence:'X no configurado'};
+  return {postId:null,status:'WATCH',headline:'No puedo recomendar publicar todavía',detail:'No existe un postId real ni evidencia de rendimiento. Preparar contenido es válido; afirmar que se publicó o recomendar inversión publicitaria no lo es.',evidence:'Sin postId verificable'};
+}
+function buildDirectors({pendingReview,telegramCount,proposedCost,xState,nearest,pickStatus}){
   const blocker=nearest?.blocker||'sin bloqueo publicado';
   const laneName=nearest?.name||'pipeline';
   return [
     {id:'operations',role:'Director de Operaciones',status:pendingReview?'DECISION_REQUIRED':'WATCH',headline:pendingReview?`${pendingReview} candidato(s) necesitan tu decisión`:`El cuello de botella está en ${laneName}`,opinion:pendingReview?'No abras nuevas líneas de trabajo hasta revisar los candidatos preparados.':`Toda la empresa debe concentrarse en resolver: ${blocker}.`,action:pendingReview?'Abrir aprobación de picks':'Abrir estado de picks',href:pendingReview?'/live/pick-approval-console':'/api/operations/pick-status',evidence:`Fuente: ${laneName} · ${blocker}`},
-    {id:'marketing',role:'Director de Marketing',status:xPostId?'GREEN':'WATCH',headline:xPostId?'Existe una publicación verificable':'No puedo recomendar publicar todavía',opinion:xPostId?`La última publicación verificable es ${xPostId}. Debemos medir su resultado antes de aumentar el ritmo.`:'No existe un postId real ni evidencia de rendimiento. Preparar contenido es válido; afirmar que se publicó o recomendar inversión publicitaria no lo es.',action:'Revisar comunicaciones',href:'/api/marketing/x/status',evidence:xPostId?`postId: ${xPostId}`:'Sin postId verificable'},
+    {id:'marketing',role:'Director de Marketing',status:xState.status,headline:xState.headline,opinion:xState.detail,action:'Revisar comunicaciones',href:'/api/marketing/x/status',evidence:xState.evidence},
     {id:'purchases',role:'Director de Compras',status:proposedCost>0?'DECISION_REQUIRED':'GREEN',headline:proposedCost>0?`Compra propuesta: ${proposedCost.toFixed(2)} € al mes`:'No recomiendo comprar nada hoy',opinion:proposedCost>0?'La propuesta requiere beneficio medible, alternativa gratuita y aprobación expresa del CEO antes de contratar.':'No hay una compra registrada que desbloquee el objetivo actual. Mantener el gasto en 0 € es la decisión correcta.',action:proposedCost>0?'Revisar propuesta':'Sin compra pendiente',href:null,evidence:`Coste nuevo registrado: ${proposedCost.toFixed(2)} € / mes`},
     {id:'cto',role:'CTO',status:clean(pickStatus?.error)?'CRITICAL':'WATCH',headline:clean(pickStatus?.error)?'Existe una incidencia productiva':'La prioridad técnica es el bloqueo más cercano',opinion:clean(pickStatus?.error)||`No recomiendo un refactor amplio. El siguiente cambio debe atacar únicamente ${blocker}.`,action:'Abrir auditoría técnica',href:'/live/production-audit',evidence:clean(pickStatus?.error)||`Bloqueo publicado: ${blocker}`},
     {id:'finance',role:'Director Financiero',status:proposedCost>0?'WATCH':'GREEN',headline:proposedCost>0?'Protege la caja antes de aprobar':'Mantén el gasto nuevo en 0 €',opinion:proposedCost>0?'Sin ingresos verificados en esta fuente, cualquier gasto nuevo debe demostrar retorno directo hacia el primer cliente o pick real.':'No existe gasto nuevo propuesto. No asumir compromisos hasta disponer de ingresos o una necesidad operativa demostrable.',action:'Ver criterio financiero',href:null,evidence:'La fuente actual solo expone gasto propuesto; no inventa caja ni ingresos.'},
@@ -60,17 +69,19 @@ export function buildCeoHqModel({pickStatus={},xStatus={},costs={},now=new Date(
   const telegramCount=Math.max(telegramItems.length,number(pickStatus?.privateReviewSummary?.candidatesReceived||pickStatus?.telegramPendingReview||0));
   const verifiedReceipts=number(pickStatus?.privateReviewSummary?.verifiedReceipts||pickStatus?.verifiedReceipts);
   const pendingReview=prematch.ready+live.ready+combination.ready;
-  const xPostId=clean(xStatus?.postId||xStatus?.latestPostId);
+  const xState=buildXState(xStatus);
   const proposedCost=number(costs?.proposedMonthlyEur);
   const attention=[];
   if(pendingReview>0)attention.push({title:`${pendingReview} candidato(s) de picks pendientes`,detail:'Revisión humana obligatoria antes de cualquier publicación.',risk:'HIGH'});
   if(telegramCount>0)attention.push({title:`${telegramCount} pieza(s) de Telegram pendientes`,detail:'Contenido disponible dentro del bloque desplegable de comunicaciones.',risk:'HIGH'});
+  if(xState.status==='CRITICAL')attention.push({title:'Estado de X no disponible',detail:xState.detail,risk:'MEDIUM'});
   if(proposedCost>0)attention.push({title:`Gasto propuesto: ${proposedCost.toFixed(2)} € al mes`,detail:'No se ejecutará sin decisión expresa del CEO.',risk:'MEDIUM'});
-  const overall=clean(pickStatus?.error)?'CRITICAL':attention.length?'DECISION_REQUIRED':([prematch,live,combination].some(item=>item.status==='WATCH')?'WATCH':'GREEN');
+  const critical=clean(pickStatus?.error)||xState.status==='CRITICAL';
+  const overall=critical?'CRITICAL':attention.length?'DECISION_REQUIRED':([prematch,live,combination].some(item=>item.status==='WATCH')?'WATCH':'GREEN');
   const nearest=[prematch,live,combination].find(item=>item.ready>0)||[prematch,live,combination].find(item=>item.blocker);
   const executiveOpinion=pendingReview>0?'Prioridad inmediata: revisar los candidatos preparados antes de abrir nuevas líneas de trabajo.':`Prioridad inmediata: resolver ${nearest?.name||'el pipeline'} — ${nearest?.blocker||'sin bloqueo publicado'}.`;
-  const directors=buildDirectors({pendingReview,telegramCount,proposedCost,xPostId,nearest,pickStatus});
-  return {generatedAt:now.toISOString(),timezone:'Europe/Madrid',overall,summary:{pendingReview,telegramCount,verifiedReceipts,xPostVerified:Boolean(xPostId),proposedMonthlyEur:proposedCost},lanes:[prematch,live,combination],telegramItems,attention,tools:operationsTools(),executiveOpinion,directors,engineering:{status:clean(pickStatus?.error)?'CRITICAL':'GREEN',detail:clean(pickStatus?.error)||'Sin incidencia productiva declarada por las fuentes actuales'},marketing:{status:xPostId?'GREEN':'WATCH',detail:xPostId?`Último post verificable: ${xPostId}`:'Sin postId real verificado'},safety:{humanReviewRequired:true,automaticBetting:false,automaticPayments:false,publicPickPublicationWithoutApproval:false},sources:['/api/operations/pick-status','/api/marketing/x/status']};
+  const directors=buildDirectors({pendingReview,telegramCount,proposedCost,xState,nearest,pickStatus});
+  return {generatedAt:now.toISOString(),timezone:'Europe/Madrid',overall,summary:{pendingReview,telegramCount,verifiedReceipts,xPostVerified:Boolean(xState.postId),proposedMonthlyEur:proposedCost},lanes:[prematch,live,combination],telegramItems,attention,tools:operationsTools(),executiveOpinion,directors,engineering:{status:clean(pickStatus?.error)?'CRITICAL':'GREEN',detail:clean(pickStatus?.error)||'Sin incidencia productiva declarada por las fuentes actuales'},marketing:{status:xState.status,detail:xState.detail},safety:{humanReviewRequired:true,automaticBetting:false,automaticPayments:false,publicPickPublicationWithoutApproval:false},sources:['/api/operations/pick-status','/api/marketing/x/status']};
 }
 function statusLabel(value){return ({GREEN:'Operativo',WATCH:'En observación',DECISION_REQUIRED:'Requiere atención',CRITICAL:'Crítico',HIGH:'Prioridad alta',MEDIUM:'Prioridad media'})[value]||clean(value);}
 function statusClass(value){return `status ${clean(value).toLowerCase()}`;}
