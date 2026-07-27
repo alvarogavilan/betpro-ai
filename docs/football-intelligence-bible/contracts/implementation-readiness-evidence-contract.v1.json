@@ -1,0 +1,22 @@
+{
+  "contract": "implementation-readiness-evidence",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Definir la evidencia mínima para autorizar que un contrato documental pase a implementación técnica.",
+  "required_evidence": [
+    "owner_assigned",
+    "dependency_graph_resolved",
+    "threat_model_completed",
+    "test_plan_approved",
+    "rollback_plan_verified",
+    "shadow_validation_plan",
+    "human_authorization"
+  ],
+  "rules": [
+    "La intención de implementación no equivale a readiness.",
+    "La evidencia debe estar vinculada a una versión exacta del contrato.",
+    "Cambios materiales invalidan readiness anterior.",
+    "La ausencia de rollback verificable bloquea implementación.",
+    "CI verde es necesario pero no suficiente para adopción productiva."
+  ]
+}
