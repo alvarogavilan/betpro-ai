@@ -1,0 +1,20 @@
+{
+  "contract": "rubber-stamp-prevention",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Detect and prevent mechanical human approvals that do not demonstrate meaningful review.",
+  "indicators": [
+    "identical rationale reused across unrelated candidates",
+    "approval faster than minimum evidence inspection",
+    "warnings not acknowledged",
+    "material contradictions ignored",
+    "near-perfect agreement without documented reasoning"
+  ],
+  "controls": [
+    "approval requires candidate-specific rationale",
+    "critical warnings require explicit acknowledgement",
+    "suspicious review patterns trigger audit or suspension",
+    "speed metrics may never reward incomplete review"
+  ],
+  "runtime_authorization": false
+}
