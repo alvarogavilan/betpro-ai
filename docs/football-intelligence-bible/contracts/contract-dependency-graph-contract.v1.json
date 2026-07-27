@@ -1,0 +1,14 @@
+{
+  "contract": "contract-dependency-graph",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Representar dependencias duras, blandas, incompatibilidades y orden de adopción entre contratos gobernados.",
+  "dependency_types": ["hard", "soft", "conflict", "supersedes", "requires-revalidation"],
+  "rules": [
+    "Toda dependencia dura debe resolverse antes de declarar un contrato adoptable.",
+    "Los ciclos de dependencia dura están prohibidos y deben bloquear promoción.",
+    "Las incompatibilidades deben producir abstención o aislamiento, nunca resolución silenciosa.",
+    "Los cambios en un nodo deben recalcular impacto sobre todos sus descendientes.",
+    "La ausencia de una arista requerida se considera defecto de gobernanza."
+  ]
+}
