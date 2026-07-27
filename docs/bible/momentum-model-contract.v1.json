@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "name": "BetPro Universal Momentum Model",
+  "purpose": "Describe short-lived directional pressure without treating momentum as a pick or probability.",
+  "principles": [
+    "Momentum must be inferred from multiple independent evidence groups.",
+    "Possession, shots or corners alone can never establish momentum.",
+    "Every positive thesis must include explicit invalidators and contradictions.",
+    "Momentum expires quickly and must be recomputed from fresh observations.",
+    "Market movement is contextual evidence, not sporting momentum."
+  ],
+  "requiredInputs": {
+    "minimumIndependentGroups": 3,
+    "minimumSignals": 4,
+    "maximumSignalAgeSeconds": 300,
+    "groups": [
+      "TERRITORY",
+      "CHANCE_QUALITY",
+      "PRESSURE_AND_RECOVERY",
+      "TRANSITIONS",
+      "DEFENSIVE_STABILITY",
+      "DISCIPLINE_AND_AVAILABILITY",
+      "TACTICAL_CHANGE"
+    ]
+  },
+  "output": {
+    "direction": ["HOME", "AWAY", "NEUTRAL", "INDETERMINATE"],
+    "strength": ["NONE", "WEAK", "MODERATE", "STRONG"],
+    "persistence": ["FLASH", "EMERGING", "SUSTAINED", "DECAYING", "UNKNOWN"],
+    "confidenceRange": [0, 1],
+    "requiredFields": [
+      "supportingEvidenceIds",
+      "contradictingEvidenceIds",
+      "independenceGroups",
+      "startedAt",
+      "observedAt",
+      "expiresAt",
+      "invalidators",
+      "explanation"
+    ]
+  },
+  "antiDoubleCounting": [
+    {
+      "family": "SHOT_VOLUME",
+      "members": ["shots", "shotsOnTarget", "blockedShots"],
+      "rule": "Treat as one evidence family unless shot quality and origin are independently verified."
+    },
+    {
+      "family": "SET_PIECE_PRESSURE",
+      "members": ["corners", "attackingFreeKicks", "boxCrossesFromRestarts"],
+      "rule": "Repeated restarts do not prove open-play dominance."
+    },
+    {
+      "family": "POSSESSION_TERRITORY",
+      "members": ["possession", "passes", "finalThirdEntries"],
+      "rule": "Possession and pass count require territorial or threat confirmation."
+    }
+  ],
+  "automaticInvalidators": [
+    "STALE_OR_MISSING_LIVE_STATISTICS",
+    "UNRESOLVED_PROVIDER_CONFLICT",
+    "FIXTURE_IDENTITY_UNCERTAIN",
+    "SIGNALS_FROM_SINGLE_INDEPENDENCE_GROUP",
+    "SCORE_EFFECT_NOT_ACCOUNTED_FOR",
+    "RED_CARD_EFFECT_NOT_REBASELINED",
+    "MOMENTUM_WINDOW_EXPIRED"
+  ],
+  "examples": [
+    {
+      "name": "Sustained home pressure",
+      "support": ["three high recoveries", "two box entries", "one high-quality attempt", "opponent forced long twice"],
+      "groups": ["PRESSURE_AND_RECOVERY", "TERRITORY", "CHANCE_QUALITY", "DEFENSIVE_STABILITY"],
+      "valid": true
+    },
+    {
+      "name": "False corner momentum",
+      "support": ["three consecutive corners"],
+      "groups": ["SET_PIECE_PRESSURE"],
+      "valid": false
+    }
+  ],
+  "governance": {
+    "mayCreatePick": false,
+    "mayOverrideCommittee": false,
+    "mayOverrideBet365": false,
+    "mayOverrideFreshness": false,
+    "adoptionRequirements": ["separate implementation PR", "deterministic tests", "calibration study", "exact-head green CI", "production observer evidence"]
+  }
+}
