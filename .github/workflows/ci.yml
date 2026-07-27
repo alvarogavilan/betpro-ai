@@ -40,16 +40,24 @@ jobs:
           fi
 
       - name: Run tests
-        run: npm test
+        shell: bash
+        run: |
+          set +e
+          npm test 2>&1 | tee /tmp/betpro-ci-test-output.txt
+          test_status=${PIPESTATUS[0]}
+          set -e
+          exit "$test_status"
 
-      - name: Upload isolated test failure
+      - name: Upload CI test diagnostics
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: isolated-test-failure
-          path: /tmp/betpro-test-failure.txt
-          if-no-files-found: ignore
-          retention-days: 1
+          path: |
+            /tmp/betpro-test-failure.txt
+            /tmp/betpro-ci-test-output.txt
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Check worker syntax
         run: node --check worker.js
