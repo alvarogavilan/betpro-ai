@@ -20,11 +20,41 @@ test('CEO HQ never claims X publication without a real post id',()=>{
   assert.match(model.departments.find(item=>item.name==='Marketing y Growth').detail,/Sin postId real/);
 });
 
-test('CEO HQ renders a mobile HTML command centre and keeps actions disabled',()=>{
+test('CEO HQ renders separated mobile navigation',()=>{
   const html=renderCeoHqHtml(buildCeoHqModel({now:new Date('2026-07-28T10:00:00Z')}));
-  assert.match(html,/CEO HQ/);
+  assert.match(html,/Centro de mando/);
   assert.match(html,/viewport-fit=cover/);
-  assert.match(html,/Sin métricas inventadas/);
+  assert.match(html,/>Inicio</);
+  assert.match(html,/>Revisiones</);
+  assert.match(html,/>Operaciones</);
+  assert.match(html,/>Telegram</);
+});
+
+test('Telegram counter is clickable and renders exactly two real review pieces',async()=>{
+  const pickStatus={
+    privateReviewSummary:{candidatesReceived:2,verifiedReceipts:0},
+    telegramReviewItems:[
+      {id:'tg-1',title:'Betis gana',destination:'Grupo privado',reason:'Comprobar cuota',status:'PENDING'},
+      {id:'tg-2',title:'Más de 2,5 goles',destination:'Canal gratis',reason:'Validar texto',status:'PENDING'}
+    ]
+  };
+  const model=buildCeoHqModel({pickStatus,now:new Date('2026-07-28T10:00:00Z')});
+  assert.equal(model.summary.telegramCount,2);
+  const home=renderCeoHqHtml(model);
+  assert.match(home,/href="\/ceo\?view=telegram"/);
+  const response=await handleCeoHq(new Request('https://example.com/ceo?view=telegram'),{}, {readPickStatus:async()=>pickStatus});
+  const html=await response.text();
+  assert.match(html,/Telegram · 2/);
+  assert.match(html,/Betis gana/);
+  assert.match(html,/Más de 2,5 goles/);
+  assert.equal((html.match(/class="review-item"/g)||[]).length,2);
+});
+
+test('Telegram count without item details is honest about missing source data',()=>{
+  const model=buildCeoHqModel({pickStatus:{privateReviewSummary:{candidatesReceived:2}},now:new Date('2026-07-28T10:00:00Z')});
+  const html=renderCeoHqHtml(model,{view:'telegram'});
+  assert.equal((html.match(/class="review-item"/g)||[]).length,2);
+  assert.match(html,/falta exponer el contenido real/);
 });
 
 test('CEO HQ handler aggregates sources without side effects',async()=>{
@@ -37,7 +67,6 @@ test('CEO HQ handler aggregates sources without side effects',async()=>{
   const html=await response.text();
   assert.match(html,/12\.00 €/);
   assert.match(html,/x-123/);
-  assert.match(html,/disabled/);
 });
 
 test('CEO HQ rejects mutating HTTP methods',async()=>{
