@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/policy-change-control/v1",
+  "title": "Policy Change Control Contract",
+  "type": "object",
+  "required": ["contractVersion", "changeId", "policyArea", "before", "after", "riskAssessment", "approvals", "rolloutMode"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "changeId": {"type": "string"},
+    "policyArea": {"enum": ["bet365_requirement", "freshness", "live_statistics", "evidence", "value", "committee", "human_review", "shadow_ledger", "delivery"]},
+    "before": {"type": "object"},
+    "after": {"type": "object"},
+    "riskAssessment": {"type": "object", "required": ["safetyImpact", "coverageImpact", "failureModes"], "properties": {"safetyImpact": {"enum": ["none", "low", "material", "critical"]}, "coverageImpact": {"enum": ["decrease", "neutral", "increase"]}, "failureModes": {"type": "array", "items": {"type": "string"}}}},
+    "approvals": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["role", "decision"], "properties": {"role": {"type": "string"}, "decision": {"enum": ["approve", "reject"]}}}},
+    "rolloutMode": {"enum": ["documentation_only", "offline", "shadow", "limited", "production"]},
+    "rollbackPlanRef": {"type": "string"}
+  },
+  "additionalProperties": false
+}
