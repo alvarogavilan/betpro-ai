@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/committee-quorum-and-veto-contract/v1",
+  "title": "Committee Quorum and Veto Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Make quorum, abstention, disagreement and veto semantics explicit and auditable.",
+  "requiredFields": ["committeeVersion", "eligibleMembers", "participatingMembers", "quorumRule", "votes", "abstentions", "vetoes", "finalDisposition"],
+  "voteStates": ["approve", "reject", "abstain", "veto"],
+  "finalDispositions": ["approved_for_human_review", "rejected", "insufficient_quorum", "vetoed", "deferred"],
+  "hardRules": [
+    "Missing votes are not approvals.",
+    "Any applicable hard veto blocks promotion.",
+    "Quorum is evaluated before aggregate confidence.",
+    "Disagreement and abstention remain visible in the human-review packet.",
+    "Committee approval never replaces mandatory human review."
+  ]
+}
