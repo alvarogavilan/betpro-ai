@@ -137,7 +137,7 @@ PR #773 introduces the first governed, mobile-first executive headquarters. It i
 
 - Productive router paths in the PR: `GET /ceo` and alias `GET /ceo-hq`.
 - Stable branch preview: `https://agent-ceo-hq-v1-betpro-ai-os-dev.k8mwkbp68y.workers.dev/ceo`.
-- Exact-head preview verified for commit `1202448e4a168d29498605e4d49872443d25e1d0`: `https://0ab0c9bb-betpro-ai-os-dev.k8mwkbp68y.workers.dev/ceo`.
+- Exact-head preview verified for commit `1f6314c2b35e0465efda8e7b601902dfb10da732`: `https://9337fd34-betpro-ai-os-dev.k8mwkbp68y.workers.dev/ceo`.
 - Cloudflare reported deployment success for that exact head. A preview deployment is not production truth and does not replace GitHub CI.
 
 ### Authoritative data sources
@@ -153,6 +153,7 @@ The HQ consumes these sources through internal Worker calls and does not duplica
 - PREMATCH, LIVE and COMBINATIONS are shown separately with their published nearest blocker and human-review count.
 - Telegram pieces and verified receipts are displayed only when exposed by real source fields.
 - X is never described as published without a real `postId`.
+- X distinguishes a real verified post, an explicitly unconfigured integration and an unavailable source. An unavailable X source elevates Marketing and the overall HQ to `CRITICAL`; an unconfigured integration remains `WATCH` and is not misreported as an outage.
 - A failed HTTP response, invalid JSON or invalid object from the central pick-status source is fail-closed: overall, engineering and CTO status become `CRITICAL`, with source and HTTP status retained for diagnosis.
 - Missing granular Telegram items are labelled as missing source detail rather than invented.
 - The interface is designed for iPhone and avoids mandatory horizontal tables.
@@ -169,7 +170,7 @@ The HQ consumes these sources through internal Worker calls and does not duplica
 
 ### Validation blocker
 
-GitHub Actions runs associated with this period have completed before exposing any executable step, checkout, logs or artifacts. Instrumentation was added to preserve installation and test output once the runner actually starts. Do not call CI green and do not merge solely because Cloudflare Preview is green. Re-evaluate exact-head CI and artifacts before merge.
+Exact-head GitHub Actions run `#1589` (`30314754873`) completed as failure before exposing any executable step, checkout, logs or artifacts. Instrumentation is present to preserve installation and test output once the runner actually starts. Do not call CI green and do not merge solely because Cloudflare Preview is green. Re-evaluate exact-head CI and artifacts before merge.
 
 ## Current production truth
 
