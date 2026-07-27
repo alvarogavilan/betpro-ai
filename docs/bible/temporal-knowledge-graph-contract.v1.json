@@ -1,0 +1,11 @@
+{
+  "title":"BetPro AI Temporal Knowledge Graph Contract","version":"1.0.0","status":"governed-documentation-only",
+  "timeModel":{"validTime":"When the football fact or state was true.","transactionTime":"When BetPro AI recorded it.","observedTime":"When the source observed or published it.","evaluationTime":"When reasoning consumed it."},
+  "requiredFields":["entityId","relationType","validFrom","validTo","observedAt","recordedAt","sourceId","sourceRecordId","revision","supersedes","confidence","freshnessClass"],
+  "intervalRules":["validFrom is inclusive and validTo is exclusive","open intervals must be explicitly marked","overlapping exclusive roles require contradiction review","later recording does not imply later validity","correction preserves the superseded record"],
+  "temporalRelations":["BEFORE","AFTER","MEETS","OVERLAPS","DURING","STARTS","FINISHES","EQUALS"],
+  "snapshotRules":["A snapshot must declare evaluationTime.","Only facts valid and sufficiently fresh at evaluationTime may describe current state.","Future-known information is forbidden in retrospective replay.","Prematch knowledge cannot silently absorb LIVE observations."],
+  "driftAndExpiry":["lineup role expires on substitution or tactical revalidation","momentum expires after governed inactivity or contradiction","market state expires under quote freshness policy","provider reliability disposition is versioned, never backfilled silently"],
+  "auditRequirements":["time-travel replay","leakage detection","revision lineage","stale-edge detection","contradictory-interval report"],
+  "runtimeAuthority":false
+}
