@@ -1,0 +1,18 @@
+{
+  "contract": "annotation-governance",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern human and assisted annotation of football evidence, contradictions, labels and outcomes.",
+  "roles": ["ANNOTATOR", "ADJUDICATOR", "DOMAIN_REVIEWER", "GOVERNANCE_OWNER"],
+  "requiredFields": ["annotationId", "caseId", "annotatorRole", "createdAt", "label", "evidenceRefs", "confidence", "uncertainty", "guidelineVersion"],
+  "agreementMeasures": ["exactAgreement", "weightedAgreement", "criticalCaseAgreement", "abstentionAgreement"],
+  "adjudicationTriggers": ["material_disagreement", "critical_gate_disagreement", "unclear_identity", "unsupported_label", "guideline_gap"],
+  "prohibitedPractices": ["outcome_only_labeling", "hidden_consensus_override", "retroactive_guideline_change", "untraceable_assisted_annotation", "forcing_non_abstention"],
+  "governance": {
+    "minorityViewRetained": true,
+    "automaticConsensus": false,
+    "criticalCasesRequireHumanAdjudication": true,
+    "annotationDoesNotAuthorizeProduction": true,
+    "immutableGatesUnaffected": true
+  }
+}
