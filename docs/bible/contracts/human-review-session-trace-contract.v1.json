@@ -1,0 +1,24 @@
+{
+  "contract": "human-review-session-trace",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Preserve an auditable trace of what the reviewer saw, when it was seen and which version was approved or rejected.",
+  "required_fields": [
+    "review_session_id",
+    "reviewer_id",
+    "candidate_snapshot_id",
+    "evidence_packet_version",
+    "opened_at",
+    "submitted_at",
+    "decision",
+    "rationale",
+    "acknowledged_warnings"
+  ],
+  "rules": [
+    "the reviewed snapshot is immutable",
+    "later evidence changes require a new session",
+    "approval cannot be transferred to a different market or fixture",
+    "session records must distinguish viewed evidence from unseen evidence"
+  ],
+  "runtime_authorization": false
+}
