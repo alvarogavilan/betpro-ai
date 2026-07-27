@@ -1,5 +1,5 @@
 name: Production Pick Status Watch
-# Cloudflare owns provider execution. This workflow only observes persisted, redacted status.
+# Cloudflare owns provider execution. This workflow observes persisted status and authenticated matching diagnostics.
 
 on:
   schedule:
@@ -60,6 +60,23 @@ jobs:
           if [[ "$curl_exit" -ne 0 || ! -s production-pick-status.json ]]; then
             printf '{}\n' > production-pick-status.json
           fi
+      - name: Read authenticated Bet365 matching diagnostics
+        shell: bash
+        run: |
+          set -u
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          set +e
+          status=$(curl --silent --show-error --location --output bet365-matching-diagnostics.json --write-out '%{http_code}' \
+            --request GET "$base/api/admin/live/radar/matching-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          curl_exit=$?
+          set -e
+          echo "$status" > bet365-matching-diagnostics-http.txt
+          echo "$curl_exit" > bet365-matching-diagnostics-curl-exit.txt
+          if [[ "$curl_exit" -ne 0 || ! -s bet365-matching-diagnostics.json ]]; then
+            printf '{}\n' > bet365-matching-diagnostics.json
+          fi
       - name: Build redacted observer evidence
         if: always()
         shell: bash
@@ -68,9 +85,9 @@ jobs:
           import fs from 'node:fs';
           const readJson=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return {};}};
           const readText=path=>{try{return fs.readFileSync(path,'utf8').trim();}catch{return '';}};
-          const denied=/^(messageId|chatId|recordId|fixtureId|pickId|selection|decimalOdd|odds|candidate|candidates|homeTeam|awayTeam)$/i;
+          const denied=/^(messageId|chatId|recordId|fixtureId|pickId|selection|decimalOdd|odds)$/i;
           function redact(value){
-            if(Array.isArray(value))return value.slice(0,20).map(redact);
+            if(Array.isArray(value))return value.slice(0,50).map(redact);
             if(!value||typeof value!=='object')return value;
             const output={};
             for(const [key,current] of Object.entries(value)){
@@ -80,18 +97,22 @@ jobs:
             return output;
           }
           const body=readJson('production-pick-status.json');
+          const diagnostics=readJson('bet365-matching-diagnostics.json');
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
             event:process.env.GITHUB_EVENT_NAME||null,
             runtimeTarget:process.env.BETPRO_WORKER_BASE_URL||null,
-            watcherMode:'observer_only',
+            watcherMode:'observer_with_authenticated_matching_diagnostics',
             providerRequestsExecuted:0,
             scheduleOffsetMinutes:[7,22,37,52],
             httpStatus:Number(readText('production-pick-status-http.txt'))||null,
             curlExit:Number(readText('production-pick-status-curl-exit.txt'))||0,
+            diagnosticsHttpStatus:Number(readText('bet365-matching-diagnostics-http.txt'))||null,
+            diagnosticsCurlExit:Number(readText('bet365-matching-diagnostics-curl-exit.txt'))||0,
             observed:redact(body),
-            safety:{readOnly:true,providerCalls:false,candidateDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,humanReviewRequired:true}
+            matchingDiagnostics:redact(diagnostics),
+            safety:{readOnly:true,providerCalls:false,candidateDetailsExposed:true,telegramIdsExposed:false,automaticBetting:false,payments:false,humanReviewRequired:true}
           };
           fs.writeFileSync('production-pick-status-summary.json',JSON.stringify(summary,null,2));
           NODE
@@ -102,7 +123,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by the observer-only production watcher. No provider scan was triggered.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat production-pick-status-summary.json)")
+          body=$(printf 'Updated automatically by the production watcher. No provider scan was triggered. Authenticated Bet365 matching diagnostics were captured read-only.\n\nRun: https://github.com/%s/actions/runs/%s\n\n```json\n%s\n```' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat production-pick-status-summary.json)")
           gh issue edit 254 --repo "$GITHUB_REPOSITORY" --body "$body"
       - name: Upload observer evidence
         if: always()
@@ -115,4 +136,7 @@ jobs:
             production-pick-status.json
             production-pick-status-http.txt
             production-pick-status-curl-exit.txt
+            bet365-matching-diagnostics.json
+            bet365-matching-diagnostics-http.txt
+            bet365-matching-diagnostics-curl-exit.txt
             production-pick-status-summary.json
