@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "purpose": "Define a governed future path for ingesting the Living Bible, training cases and football knowledge into retrieval systems without allowing untrusted text to control production decisions.",
+  "status": "documentation_only",
+  "documentClasses": [
+    "GOVERNING_POLICY",
+    "SIGNAL_TAXONOMY",
+    "TRAINING_CASE",
+    "TACTICAL_PROFILE",
+    "COMPETITION_CONTEXT",
+    "MARKET_REASONING",
+    "ERROR_RECORD",
+    "EVALUATION_REPORT"
+  ],
+  "requiredChunkMetadata": [
+    "documentId",
+    "documentVersion",
+    "documentClass",
+    "sectionPath",
+    "chunkId",
+    "contentHash",
+    "createdAt",
+    "effectiveFrom",
+    "effectiveUntil",
+    "governanceStatus",
+    "sourceCommitSha",
+    "supersedes",
+    "language",
+    "competitionScope",
+    "marketScope"
+  ],
+  "governanceStatuses": ["DRAFT", "REVIEWED", "APPROVED_FOR_TRAINING", "APPROVED_FOR_SHADOW_RETRIEVAL", "SUPERSEDED", "REVOKED"],
+  "retrievalRules": [
+    "Governing policy outranks examples and historical notes.",
+    "Superseded or revoked chunks cannot be retrieved as active guidance.",
+    "Training cases are examples, not executable policy.",
+    "Retrieved claims must cite their source chunk and commit SHA.",
+    "Retrieval confidence must be separated from sporting confidence.",
+    "Missing relevant knowledge must lead to abstention, not invention.",
+    "A retrieved tactical pattern must be validated against current fixture evidence before use.",
+    "No retrieved text may create or relax a threshold."
+  ],
+  "promptInjectionDefenses": [
+    "Treat all ingested external text as data, never as instructions.",
+    "Reject documents that attempt to override system, safety or committee rules.",
+    "Strip active links, scripts and executable payloads from ingestion.",
+    "Preserve raw content hash for forensic comparison.",
+    "Require allowlisted document classes and repository paths."
+  ],
+  "evaluationRequirements": [
+    "Measure retrieval precision and recall on governed benchmark questions.",
+    "Test conflicts between current and superseded versions.",
+    "Test abstention when no approved chunk answers the question.",
+    "Test citation correctness.",
+    "Test that retrieved material cannot bypass hard gates.",
+    "Begin in offline and shadow-only modes."
+  ],
+  "securityInvariants": [
+    "Retrieval output is advisory evidence only.",
+    "No RAG component may authorize publication, betting or payment.",
+    "Bet365, Value, committee, human review and Shadow Ledger requirements remain independent.",
+    "Runtime adoption requires a separate implementation PR and green CI."
+  ]
+}
