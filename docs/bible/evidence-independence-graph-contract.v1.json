@@ -1,0 +1,24 @@
+{
+  "contract": "betpro.evidence-independence-graph",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Prevent correlated observations from being counted as independent support.",
+  "requiredNodeFields": ["evidenceId", "fixtureId", "observedAt", "source", "sourceRecordId", "causalFamily", "sequenceId", "marketScope", "freshnessState"],
+  "edgeTypes": ["SAME_EVENT", "SAME_SEQUENCE", "DERIVED_FROM", "SAME_PROVIDER_ORIGIN", "SHARED_CAUSAL_MECHANISM", "POTENTIALLY_INDEPENDENT", "CONTRADICTS"],
+  "independenceRules": {
+    "default": "NOT_INDEPENDENT_UNTIL_JUSTIFIED",
+    "requiredJustification": ["distinctOrigin", "distinctMechanism", "distinctObservationWindow", "noDerivationRelationship"],
+    "examples": [
+      "shot, shot-on-target, save and xG for one attempt share one independence group",
+      "corner, cross, blocked shot and rebound in one sequence share one independence group",
+      "the same market move reported by multiple timestamps is one movement"
+    ]
+  },
+  "outputs": ["independenceGroups", "effectiveEvidenceCount", "dependencyWarnings", "unresolvedLinks"],
+  "hardFailures": ["missing provenance", "unknown sequence identity presented as independent", "provider duplication hidden", "derived metric counted as new observation"],
+  "governance": {
+    "cannotAuthorizePick": true,
+    "immutableGatesRemain": ["Bet365", "exactMarketIdentity", "freshness", "mandatoryEvidence", "Value", "committeeVetoes", "ShadowLedger", "humanReview"],
+    "runtimeAdoptionRequiresSeparatePR": true
+  }
+}
