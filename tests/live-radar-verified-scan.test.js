@@ -171,6 +171,32 @@ test('stops immediately after a final shared-queue rate limit',async()=>{
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
 });
 
+// Production evidence: bet365MatchedFixtures:2, bet365PayloadFixtures:2 (two real Bet365
+// payloads received via odds-api-io), yet matchedStatisticsRecovery reported
+// attempted:false, eligibleFixtures:0 -- meaning the two matched, payload-bearing fixtures
+// never even entered the statistics-recovery eligibility list. providerErrors was empty
+// (no rate limit), ruling out an operational cause. Traced to recoverMatchedFixtureStatistics's
+// eligibility filter: Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0
+// requires the STORED payload object itself to have at least one own enumerable key, not
+// merely that a payload entry was received for that fixture. A structurally minimal payload
+// object for a matched fixture (e.g. {}) is a real, received Bet365/consensus payload -- it
+// should still count as "we have a payload for this fixture" for recovery-eligibility
+// purposes, independent of its internal shape.
+test('marks a Bet365-matched fixture eligible for statistics recovery even when its payload object has no own keys',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const base={ events:[{ fixtureId:1001,homeTeamId:1,homeTeam:'First',awayTeamId:2,awayTeam:'Ready',scoreline:'0-0',status:'1H',minute:30,statisticsError:'LIVE_STATS_DEFERRED',radar:{ blockers:[],recommendedMarkets:[] } }] };
+  const payloads={ '1001':{} };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'payload-presence-key-1001' },base,payloads,
+    { fetchImpl:async url=>{ if(url.includes('/fixtures/statistics?fixture=1001')) return response(stats()); throw new Error(`unexpected_${url}`); },requestRows:directRequestRows,requireBet365Match:true,statisticsRecoveryLimit:2 }
+  );
+  assert.equal(result.diagnostics.attempted,true);
+  assert.equal(result.diagnostics.eligibleFixtures,1);
+  assert.deepEqual(result.diagnostics.targetedFixtureIds,[1001]);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds,[1001]);
+  assert.equal(result.events[0].statisticsError,null);
+});
+
 test('stops the recovery batch after the first final provider rate limit',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[
