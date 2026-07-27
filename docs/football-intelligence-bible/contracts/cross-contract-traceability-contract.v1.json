@@ -1,0 +1,21 @@
+{
+  "contract": "cross-contract-traceability",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Exigir trazabilidad bidireccional entre contratos, requisitos, evidencias, pruebas, decisiones y mecanismos de rollback.",
+  "required_links": [
+    "contract_to_requirement",
+    "requirement_to_test",
+    "test_to_evidence",
+    "evidence_to_decision",
+    "decision_to_owner",
+    "decision_to_rollback"
+  ],
+  "rules": [
+    "Todo enlace debe identificar versión, commit y alcance exactos.",
+    "Las referencias rotas o ambiguas son fallos de gobernanza.",
+    "Una decisión sin evidencia enlazada no puede certificarse.",
+    "Un contrato sin propietario o rollback trazable no puede adoptarse.",
+    "La trazabilidad debe sobrevivir a supersesiones, retiros y restauraciones."
+  ]
+}
