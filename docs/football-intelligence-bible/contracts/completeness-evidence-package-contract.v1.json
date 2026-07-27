@@ -1,0 +1,24 @@
+{
+  "contract": "completeness-evidence-package",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Definir el paquete mínimo de evidencia necesario para declarar documentalmente completo un bloque o dominio.",
+  "required_evidence": [
+    "scope_inventory",
+    "contract_inventory",
+    "dependency_map",
+    "gap_report",
+    "conflict_report",
+    "test_mapping",
+    "owner_matrix",
+    "open_risk_register",
+    "independent_review_record"
+  ],
+  "rules": [
+    "El paquete debe estar anclado a un commit exacto.",
+    "Los riesgos abiertos deben permanecer visibles y clasificados.",
+    "La ausencia de evidencia obligatoria impide declarar completitud.",
+    "La completitud documental no implica implementación ni aprobación productiva.",
+    "Cualquier cambio material invalida el paquete hasta nueva revisión."
+  ]
+}
