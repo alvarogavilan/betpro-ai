@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { enrichPickWithApiFootballCurrentTeamNews } from '../../src/intelligence/api-football-current-team-news.js';
 import { buildShadowPickRecord } from '../../src/operations/shadow-pick-ledger.js';
 import { proposalFromCanonicalPick } from '../../src/orchestration/pick-review-handoff.js';
+import { createApiFootballBackpressure } from '../../src/intelligence/api-football-backpressure.js';
 
 const NOW='2026-07-27T12:00:00.000Z';
 const FIXTURE_ID='990001';
@@ -27,6 +28,17 @@ function bestPick(){
   };
 }
 function response(payload){return{ok:true,status:200,json:async()=>payload};}
+// Bypasses the shared api-football-backpressure.js singleton's real pacing/retry timers (and its
+// process-wide state, which would otherwise leak between tests) -- mirrors the same
+// directRequestRows helper already used in tests/live-radar-verified-scan.test.js.
+async function directRequestRows({url,headers,fetchImpl}){
+  const providerResponse=await fetchImpl(url,{headers});
+  const payload=await providerResponse.json();
+  if(!providerResponse.ok||(payload?.errors&&(Array.isArray(payload.errors)?payload.errors.length:Object.keys(payload.errors).length))){
+    throw new Error(`api_football_error_${JSON.stringify(payload?.errors||{})}`);
+  }
+  return Array.isArray(payload?.response)?payload.response:[];
+}
 
 async function successfulFetch(url){
   const parsed=new URL(String(url));
@@ -36,7 +48,7 @@ async function successfulFetch(url){
 }
 
 test('attaches source-grounded current team news and clears unchanged Shadow Ledger news gate',async()=>{
-  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl:successfulFetch,now:NOW});
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl:successfulFetch,now:NOW,requestRows:directRequestRows});
   assert.equal(enriched.ok,true);
   assert.equal(enriched.evidence.verified,true);
   assert.equal(enriched.evidence.lineups.status,'VERIFIED');
@@ -59,7 +71,7 @@ test('fails closed when both complete official lineups are not available',async(
     if(parsed.pathname==='/injuries')return response({errors:[],response:[]});
     throw new Error(`unexpected ${url}`);
   };
-  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW});
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
   assert.equal(enriched.ok,false);
   assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE']);
   const built=proposalFromCanonicalPick(enriched.pick,{now:NOW});
@@ -71,7 +83,7 @@ test('fails closed when both complete official lineups are not available',async(
 
 test('fails closed when API-Football reports an upstream error',async()=>{
   const fetchImpl=async()=>response({errors:{rateLimit:'Too many requests'},response:[]});
-  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW});
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
   assert.equal(enriched.ok,false);
   assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_SOURCE_FAILED']);
   assert.match(enriched.error,/rateLimit|Too many requests/i);
@@ -103,6 +115,38 @@ function realisticTheOddsApiPick(){
   };
 }
 
+// Production evidence: LIVE nearestBlocker:API_FOOTBALL_RATE_LIMITED with only
+// bet365MatchedFixtures:1, bet365PayloadFixtures:1, statisticsRecovered:0 -- a per-minute burst,
+// not the 7500/day quota. recoverMatchedFixtureStatistics() (live-radar-verified-scan.js) already
+// routes its /fixtures/statistics calls through the shared api-football-backpressure.js queue,
+// so it alone can't explain a per-minute collision. followUpCachedPrematchReview() runs on every
+// cron tick (both PREMATCH_CRON and LIVE_CRON) and, before this fix, called
+// enrichPickWithApiFootballCurrentTeamNews()'s /fixtures/lineups and /injuries requests as
+// untracked direct fetches -- invisible to the shared queue's rate-limit state, so they could
+// fire in the same minute as the LIVE lane's properly-queued fixtures/statistics calls without
+// either side knowing about the other's real per-minute consumption.
+function fakeHeaders(values={}){const normalized=new Map(Object.entries(values).map(([key,value])=>[key.toLowerCase(),String(value)]));return{get(name){return normalized.get(String(name).toLowerCase())??null;}};}
+function fakeResponse({remaining=9,limit=10,payload={errors:[],response:[]}}={}){return{ok:true,status:200,headers:fakeHeaders({'x-ratelimit-limit':limit,'x-ratelimit-remaining':remaining}),async json(){return payload;}};}
+function fakeClock(){let current=1000;const waits=[];return{now:()=>current,waits,async sleep(ms){waits.push(ms);current+=ms;}};}
+
+test('routes lineups/injuries requests through the shared API-Football backpressure queue instead of firing untracked direct fetches',async()=>{
+  const clock=fakeClock();
+  const limiter=createApiFootballBackpressure({now:clock.now,sleepImpl:clock.sleep});
+  // Simulate another real, already-queued API-Football consumer (e.g. the LIVE lane's
+  // fixtures/statistics calls) having just observed a nearly-exhausted per-minute budget.
+  await limiter.requestRows({url:'https://api.test/live-lane-consumer',fetchImpl:async()=>fakeResponse({remaining:1})});
+  const waitsBeforeTeamNews=clock.waits.length;
+  const fetchImpl=async url=>{
+    const parsed=new URL(String(url));
+    if(parsed.pathname==='/fixtures/lineups')return fakeResponse({remaining:5,payload:{errors:[],response:[lineup(1,'Real Sociedad','Imanol'),lineup(2,'Villarreal','Marcelino')]}});
+    if(parsed.pathname==='/injuries')return fakeResponse({remaining:5,payload:{errors:[],response:[]}});
+    throw new Error(`unexpected ${url}`);
+  };
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:limiter.requestRows});
+  assert.equal(enriched.ok,true,JSON.stringify(enriched.blockers));
+  assert.ok(clock.waits.length>waitsBeforeTeamNews,'the lineups/injuries requests must wait on the same shared queue state a real LIVE-lane consumer already established, instead of firing as untracked direct fetches invisible to it');
+});
+
 test('resolves the real API-Football fixture id instead of the odds-provider event id',async()=>{
   const REAL_FIXTURE_ID='990001';
   const fetchImpl=async url=>{
@@ -113,7 +157,7 @@ test('resolves the real API-Football fixture id instead of the odds-provider eve
     if(parsed.pathname==='/injuries')return response({errors:[],response:[]});
     throw new Error(`unexpected ${url}`);
   };
-  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,realisticTheOddsApiPick(),{fetchImpl,now:NOW});
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,realisticTheOddsApiPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
   assert.equal(enriched.ok,true,JSON.stringify(enriched.blockers));
   assert.equal(enriched.evidence.sources[0].fixtureId,REAL_FIXTURE_ID);
 });
