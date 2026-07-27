@@ -1,0 +1,21 @@
+{
+  "contract": "obsolete-guidance-detection",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Detectar orientación obsoleta, contradictoria o desvinculada del estado actual.",
+  "detection_sources": [
+    "provider_contract_changes",
+    "runtime_schema_changes",
+    "policy_changes",
+    "incident_findings",
+    "superseding_contracts",
+    "dependency_graph_changes"
+  ],
+  "rules": [
+    "Toda guía debe mapearse a contratos, versiones y dependencias vigentes.",
+    "La orientación obsoleta debe marcarse, aislarse y retirarse de uso activo.",
+    "Los conflictos con reglas inmutables se clasifican como críticos.",
+    "La detección debe generar propietario, impacto y acción requerida.",
+    "Ningún texto obsoleto puede justificar decisiones productivas."
+  ]
+}
