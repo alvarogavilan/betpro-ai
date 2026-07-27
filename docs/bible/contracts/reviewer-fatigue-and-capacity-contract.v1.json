@@ -1,0 +1,20 @@
+{
+  "contract": "reviewer-fatigue-and-capacity",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Prevent degraded human review caused by overload, time pressure or repeated high-frequency decisions.",
+  "signals": [
+    "continuous review duration",
+    "review volume",
+    "decision reversal rate",
+    "rationale completeness",
+    "response-time compression"
+  ],
+  "controls": [
+    "capacity limits must be explicit",
+    "fatigue indicators trigger reassignment or pause",
+    "urgent status must not remove mandatory checks",
+    "review quality is measured independently of speed"
+  ],
+  "runtime_authorization": false
+}
