@@ -17,6 +17,7 @@ const MANUAL_AUDIT_PATH='/api/operations/manual-prematch-audit-v25';
 const MANUAL_AUDIT_CRON='* * * * *';
 const MANUAL_AUDIT_CRON_ENV='BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED';
 const LIVE_SKIP_PREMATCH_FEED_ENV='BETPRO_LIVE_SKIP_PREMATCH_FEED';
+const GOVERNED_CYCLE_LAST_ERROR_KEY='scheduler:governed-cycle:last-error:v1';
 const MANUAL_AUDIT_TOKEN_SHA256='a2cadb2b1b386a3fcb0b8289b3612b95f2b83fee67187bada8423e2aba9159fc';
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
@@ -154,7 +155,13 @@ async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchest
   };
   let result;
   try{result=await base.runFeedCronWithPrivateReview(orchestrator,runtimeEnv,controller);}
-  catch(error){result={ok:false,skipped:false,error:clean(error?.message||error),metrics:{providerError:clean(error?.message||error)}};}
+  catch(error){
+    const detail=clean(error?.message||error);
+    result={ok:false,skipped:false,error:detail,metrics:{providerError:detail}};
+    if(env?.LIVE_KV?.put){
+      try{await env.LIVE_KV.put(GOVERNED_CYCLE_LAST_ERROR_KEY,JSON.stringify({at:new Date().toISOString(),cron:clean(controller?.cron)||null,error:detail}),{expirationTtl:60*60*24*30});}catch{}
+    }
+  }
   const feedResult=await readFeedResult(env);
   const forceOnce=await recordBoundedForceAttempt(env,state,result,feedResult||{});
   return{...result,bookmakerSelection,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
@@ -232,4 +239,4 @@ export function createBetProWorker(dependencies) {
   };
 }
 
-export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,LIVE_SKIP_PREMATCH_FEED_ENV,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,manualAuditBookmakerSelection,activePeerConsensusReceipt,liveOnlyFeedBypassEnabled,liveOnlyAdaptiveSkip,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
+export{FORCE_ENV,FORCE_MAX_ATTEMPTS_ENV,FORCE_KEY_PREFIX,FEED_RESULT_CACHE_KEY,DEFAULT_MAX_ATTEMPTS,MAX_ATTEMPTS_CAP,MANUAL_AUDIT_PATH,MANUAL_AUDIT_CRON,MANUAL_AUDIT_CRON_ENV,LIVE_SKIP_PREMATCH_FEED_ENV,GOVERNED_CYCLE_LAST_ERROR_KEY,MANUAL_AUDIT_TOKEN_SHA256,forceVersion,forceKey,forceMaxAttempts,terminalStatus,runtimeWithoutLegacyForce,sameText,sha256Hex,manualAuditAuthorized,manualAuditRuntimeEnv,terminalManualAuditState,manualAuditDefersToGovernedCron,manualAuditBookmakerSelection,activePeerConsensusReceipt,liveOnlyFeedBypassEnabled,liveOnlyAdaptiveSkip,readBoundedForceState,normalizedProviderError,providerExecutionDeferral,readFeedResult,boundedForceOutcome,recordBoundedForceAttempt,redactedBookmakerSelection,ensureBoundedAccountConsensus,runBoundedGovernedFeed,publicForceState,runScheduledManualPrematchAudit,handleManualPrematchAudit};
