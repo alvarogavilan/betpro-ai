@@ -1,0 +1,23 @@
+{
+  "contract": "governance-gap-detection",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Detectar huecos, contradicciones, solapamientos y dependencias ausentes dentro del conjunto gobernado de contratos.",
+  "gap_classes": [
+    "missing_definition",
+    "missing_validation",
+    "missing_owner",
+    "missing_dependency",
+    "conflicting_rule",
+    "unbounded_exception",
+    "missing_revocation",
+    "missing_recovery"
+  ],
+  "rules": [
+    "Cada hueco debe tener severidad, propietario, evidencia y fecha de revisión.",
+    "Los huecos críticos bloquean la certificación de completitud.",
+    "Los solapamientos deben resolverse mediante precedencia explícita, no por interpretación implícita.",
+    "Las excepciones sin expiración o revocación son huecos críticos.",
+    "Ningún hueco puede resolverse rebajando Bet365, frescura, evidencia, comité, Shadow Ledger o revisión humana."
+  ]
+}
