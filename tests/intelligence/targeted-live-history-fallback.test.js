@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getMatchHistoricalProfile } from '../../src/intelligence/football-library.js';
 import { fetchTeamHistory } from '../../src/intelligence/targeted-live-history.js';
+import { createApiFootballBackpressure } from '../../src/intelligence/api-football-backpressure.js';
+
+function fakeClock(){let current=1000;const waits=[];return{now:()=>current,waits,sleep:async ms=>{waits.push(ms);current+=ms;}};}
 
 class MemoryKV{
   constructor(){this.map=new Map();}
@@ -75,10 +78,34 @@ test('caps uncached targeted history to two requests in one fifteen-minute windo
   assert.equal(calls,2);
 });
 
+// Diagnosis: this is the LIVE per-tick governed review cycle's own historical-baseline lookup
+// (governed-pick-review-cycle.js's profilesForLiveEvent -> getMatchHistoricalProfile ->
+// fetchTeamHistory, one call per team per live event), a real API-Football consumer that fired
+// an untracked direct fetch invisible to the shared per-minute budget every other consumer
+// (LIVE fixtures/statistics, current-team-news, automatic shadow settlement) already respects.
+test('fetchTeamHistory routes the historical lookup through the shared API-Football backpressure queue instead of an untracked direct fetch',async()=>{
+  const clock=fakeClock();
+  const limiter=createApiFootballBackpressure({now:clock.now,sleepImpl:clock.sleep});
+  // Simulate another real, already-queued API-Football consumer having just observed a
+  // nearly-exhausted per-minute budget.
+  await limiter.requestRows({url:'https://api.test/live-lane-consumer',fetchImpl:async()=>({ok:true,status:200,headers:{get:name=>({'x-ratelimit-limit':'10','x-ratelimit-remaining':'1'})[String(name).toLowerCase()]??null},json:async()=>({response:[],errors:{}})})});
+  const waitsBefore=clock.waits.length;
+  const runtime=env();
+  const fetchImpl=async()=>providerResponse([providerRow(101,2024,10,30),providerRow(102,2025,10,31)]);
+  const result=await fetchTeamHistory(runtime,'10',{requestRows:limiter.requestRows,fetchImpl,nowMs:Date.parse('2026-07-22T10:00:00.000Z')});
+  assert.equal(result.ready,true);
+  assert.ok(clock.waits.length>waitsBefore,'the historical lookup must wait on the same shared queue state a real LIVE-lane consumer already established, instead of firing as an untracked direct fetch invisible to it');
+});
+
 test('classifies API-Football minute limits instead of treating them as empty history',async()=>{
   const runtime=env();
+  // Uses an isolated limiter instance (fake clock, no real setTimeout delay) instead of the
+  // shared production singleton, so the retry this rate-limit response triggers stays fast and
+  // doesn't leak state into any other test that happens to run in this same process.
+  const clock=fakeClock();
+  const limiter=createApiFootballBackpressure({now:clock.now,sleepImpl:clock.sleep});
   await assert.rejects(
-    fetchTeamHistory(runtime,'10',{fetchImpl:async()=>({ok:true,status:200,json:async()=>({response:[],errors:{rateLimit:'Too many requests per minute'}})})}),
-    error=>error?.rateLimited===true&&/api_football_history/i.test(error.message)
+    fetchTeamHistory(runtime,'10',{requestRows:limiter.requestRows,fetchImpl:async()=>({ok:true,status:200,json:async()=>({response:[],errors:{rateLimit:'Too many requests per minute'}})})}),
+    error=>error?.rateLimited===true&&/api_football_rate_limited/i.test(error.message)
   );
 });
