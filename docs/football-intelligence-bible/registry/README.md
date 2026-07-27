@@ -14,13 +14,20 @@ The corpus remains `CONSOLIDATION_REQUIRED`.
 
 Adjudicated families:
 
+- `football-ontology`
+- `football-reasoning`
 - `committee-reasoning`
 - `human-review`
 - `uncertainty-and-candidate-lifecycle`
 - `knowledge-registry-and-manifest`
 - `documentary-closure-and-adoption`
 
-Pending families include football ontology, football reasoning, knowledge lifecycle, and incident and recovery. Full path-level inventory, canonical-ID coverage, dependency graph, ownership and validation gates are still incomplete.
+Pending families:
+
+- `knowledge-lifecycle`
+- `incident-and-recovery`
+
+Full path-level inventory, canonical-ID coverage, dependency graph, ownership, structural validation and documentary certification gates remain incomplete.
 
 ## Non-authorization
 
