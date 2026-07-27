@@ -76,3 +76,44 @@ test('fails closed when API-Football reports an upstream error',async()=>{
   assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_SOURCE_FAILED']);
   assert.match(enriched.error,/rateLimit|Too many requests/i);
 });
+
+// Production evidence: eventsReceived:4, opportunitiesAccepted:2, picksReadyForReview:1,
+// bestPickPresent:true, but verifiedPrivateReceiptEver:false. BETPRO_FEED_PROVIDER is
+// "the-odds-api" in production, so pick.eventId is a The Odds API event id (an opaque hash),
+// never a real API-Football fixture id. The API-Football evidence-join step (feed-pipeline.js
+// -> intelligence-evidence-join.js) already resolves and attaches the REAL matched fixture id
+// on the raw event as historicalContext.fixtureId / sportingAnalysis.fixtureId /
+// intelligenceEvidence.fixtureId, which match-dossier.js's buildMatchDossier() then carries
+// through to dossier.evidence.historical.fixtureId and dossier.evidenceJoin.fixtureId.
+function realisticTheOddsApiPick(){
+  const REAL_FIXTURE_ID='990001',ODDS_PROVIDER_EVENT_ID='7f3a9c21b6e84d0aa5f1c8b2e9d47013';
+  return{
+    id:'pick-1',eventId:ODDS_PROVIDER_EVENT_ID,generatedAt:NOW,competition:'La Liga',
+    fixture:{home:'Real Sociedad',away:'Villarreal',kickoff:'2026-07-27T20:00:00.000Z',status:'PRE_MATCH'},
+    market:{name:'match_winner',selection:'home'},
+    odds:{price:2.45,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.45,referenceBookmakerVerified:true,referenceBookmakerOddTimestamp:NOW},
+    intelligence:{modelProbability:0.48,edge:0.0718,expectedValue:0.176,fairOdds:2.08,confidence:78,risk:22,dataQuality:88},
+    dossier:{
+      eventId:ODDS_PROVIDER_EVENT_ID,competition:'La Liga',
+      committee:{approved:true,vetoes:[],thesis:'La ventaja local, la forma reciente y el consenso de mercado sostienen una probabilidad superior a la implícita, con suficiente profundidad y estabilidad para revisión humana.',risks:['La forma reciente y el historial directo pueden no reflejar cambios de alineación, lesiones tardías o decisiones tácticas próximas al inicio.']},
+      evidence:{historical:{verified:true,fixtureId:REAL_FIXTURE_ID,source:'api-football'},sporting:{verified:true,fixtureId:REAL_FIXTURE_ID},market:{verified:true}},
+      evidenceJoin:{model:'intelligence-evidence-join-v4',source:'api-football',fixtureId:REAL_FIXTURE_ID,joined:true}
+    },
+    source:{opportunity:{eventId:ODDS_PROVIDER_EVENT_ID,selection:'home',market:'match_winner',historicalContext:{verified:true,fixtureId:REAL_FIXTURE_ID},sportingAnalysis:{verified:true,fixtureId:REAL_FIXTURE_ID},intelligenceEvidence:{fixtureId:REAL_FIXTURE_ID}}}
+  };
+}
+
+test('resolves the real API-Football fixture id instead of the odds-provider event id',async()=>{
+  const REAL_FIXTURE_ID='990001';
+  const fetchImpl=async url=>{
+    const parsed=new URL(String(url));
+    const queriedFixture=parsed.searchParams.get('fixture');
+    if(queriedFixture!==REAL_FIXTURE_ID)return response({errors:[],response:[]});
+    if(parsed.pathname==='/fixtures/lineups')return response({errors:[],response:[lineup(1,'Real Sociedad','Imanol'),lineup(2,'Villarreal','Marcelino')]});
+    if(parsed.pathname==='/injuries')return response({errors:[],response:[]});
+    throw new Error(`unexpected ${url}`);
+  };
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,realisticTheOddsApiPick(),{fetchImpl,now:NOW});
+  assert.equal(enriched.ok,true,JSON.stringify(enriched.blockers));
+  assert.equal(enriched.evidence.sources[0].fixtureId,REAL_FIXTURE_ID);
+});
