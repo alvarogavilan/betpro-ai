@@ -1,0 +1,12 @@
+{
+  "contract": "graded-reentry-after-recovery",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define staged reentry after recovery so restored components cannot immediately resume full decision influence.",
+  "stages": ["isolated_validation", "shadow_observation", "bounded_candidate_generation", "human_review_only", "eligible_for_normal_governance"],
+  "entry_requirements": ["trusted restore completed", "temporal reconciliation completed", "recovery drill passed", "open incidents assessed"],
+  "promotion_evidence": ["integrity results", "freshness results", "replay comparison", "contradiction rate", "independent authorization"],
+  "rollback_triggers": ["new integrity mismatch", "unexplained divergence", "stale evidence", "missing provenance", "policy conflict"],
+  "rules": ["promotion is never automatic", "each stage expires if evidence becomes stale", "existing mandatory safeguards remain unchanged"],
+  "implementation_authority": "none"
+}
