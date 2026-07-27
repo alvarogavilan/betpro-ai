@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/segregation-of-duties-contract/v1",
+  "title": "Segregation of Duties Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Prevent one actor from proposing, approving, activating and validating the same material governance change.",
+  "roles": ["author", "reviewer", "approver", "release_custodian", "incident_validator"],
+  "incompatible_role_pairs": [
+    ["author", "final_approver"],
+    ["release_custodian", "incident_validator"],
+    ["privilege_requester", "privilege_approver"],
+    ["exception_requester", "exception_approver"]
+  ],
+  "minimum_controls": [
+    "independent approval for material changes",
+    "identity-bound attestations",
+    "recorded rationale",
+    "conflict-of-interest declaration",
+    "automatic block when role separation is not met"
+  ],
+  "exception_policy": {
+    "allowed": true,
+    "conditions": ["documented emergency", "time-bounded", "second-person retrospective review", "no invariant relaxation"],
+    "default_outcome_without_conditions": "blocked"
+  },
+  "invariants": [
+    "No single actor can silently weaken mandatory evidence",
+    "No emergency path can bypass Bet365, committee vetoes or human review",
+    "Governance approval is not production deployment approval"
+  ]
+}
