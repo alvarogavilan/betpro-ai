@@ -1,0 +1,22 @@
+{
+  "contract": "human-approval-revocation",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define when a prior human approval must be invalidated because the underlying facts, market or evidence changed.",
+  "revocation_triggers": [
+    "material odds or market identity change",
+    "evidence expiry",
+    "new contradiction or provider correction",
+    "fixture state change",
+    "committee veto introduced",
+    "candidate snapshot mismatch",
+    "integrity incident"
+  ],
+  "rules": [
+    "revocation is immediate and auditable",
+    "a revoked approval cannot be restored automatically",
+    "reapproval requires a new evidence packet and review session",
+    "external delivery or action state must remain truthful"
+  ],
+  "runtime_authorization": false
+}
