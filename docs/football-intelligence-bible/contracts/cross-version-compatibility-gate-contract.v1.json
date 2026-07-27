@@ -1,0 +1,13 @@
+{
+  "contract": "cross-version-compatibility-gate",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Bloquear combinaciones incompatibles de versiones de contratos, esquemas y componentes de decisión.",
+  "rules": [
+    "Cada implementación debe declarar versiones exactas de todos los contratos consumidos.",
+    "Las mezclas no verificadas de versiones quedan prohibidas.",
+    "Una actualización incompatible exige migración, replay y revalidación completas.",
+    "La compatibilidad declarada debe probarse con fixtures y escenarios adversariales.",
+    "Ante duda o metadata ausente, el sistema debe abstenerse."
+  ]
+}
