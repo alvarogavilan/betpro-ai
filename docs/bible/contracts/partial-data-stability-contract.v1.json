@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/partial-data-stability/v1",
+  "title": "Partial Data Stability Contract",
+  "type": "object",
+  "required": ["contractVersion", "decisionId", "requiredDomains", "availableDomains", "stabilityAssessment"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "decisionId": {"type": "string"},
+    "requiredDomains": {"type": "array", "items": {"enum": ["bet365", "live_statistics", "historical", "sporting", "market", "value", "committee"]}},
+    "availableDomains": {"type": "array", "items": {"type": "string"}},
+    "missingMaterialData": {"type": "array", "items": {"type": "string"}},
+    "stabilityAssessment": {"type": "object", "required": ["status", "permittedOutcome", "reasonCodes"], "properties": {"status": {"enum": ["stable", "conditionally_stable", "unstable", "invalid"]}, "permittedOutcome": {"enum": ["continue_analysis", "abstain", "block", "retire_candidate"]}, "reasonCodes": {"type": "array", "items": {"type": "string"}}}}
+  },
+  "additionalProperties": false
+}
