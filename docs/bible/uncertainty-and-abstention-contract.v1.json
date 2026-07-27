@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://docs/bible/uncertainty-and-abstention-contract.v1.json",
+  "title": "Uncertainty and Abstention Contract",
+  "version": "1.0.0",
+  "purpose": "Prevent unsupported certainty and make abstention a first-class governed outcome.",
+  "uncertainty_dimensions": [
+    "data_completeness",
+    "data_freshness",
+    "provider_agreement",
+    "identity_resolution",
+    "sporting_model_uncertainty",
+    "market_model_uncertainty",
+    "state_transition_uncertainty",
+    "causal_uncertainty"
+  ],
+  "required_output": {
+    "overall_level": ["LOW", "MODERATE", "HIGH", "CRITICAL"],
+    "dimension_scores": "object",
+    "known_unknowns": "array",
+    "unknown_unknown_risk": "string",
+    "abstention_reason_codes": "array",
+    "recovery_requirements": "array"
+  },
+  "mandatory_abstention_conditions": [
+    "BET365_REFERENCE_MISSING",
+    "LIVE_STATS_REQUIRED_BUT_MISSING",
+    "IDENTITY_MATCH_UNRESOLVED",
+    "CRITICAL_PROVIDER_CONFLICT",
+    "THESIS_HAS_NO_FALSIFIER",
+    "EVIDENCE_GROUPS_NOT_INDEPENDENT",
+    "CRITICAL_RED_TEAM_CHALLENGE_UNRESOLVED",
+    "MARKET_VALUE_NO_LONGER_PRESENT",
+    "HUMAN_REVIEW_PACKET_INCOMPLETE"
+  ],
+  "governance": {
+    "abstention_is_not_failure": true,
+    "no_uncertainty_score_may_override_a_hard_gate": true,
+    "no_runtime_adoption_without_separate_pr_tests_and_green_ci": true
+  }
+}
