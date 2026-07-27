@@ -33,7 +33,16 @@ async function fetchJson(url,{apiKey,fetchImpl=fetch,timeout=DEFAULT_TIMEOUT_MS}
   }finally{clearTimeout(timer);}
 }
 function fixtureIdFromPick(pick={}){
-  return text(pick.eventId||pick?.dossier?.eventId||pick?.source?.opportunity?.eventId||pick?.fixture?.id);
+  const opportunity=object(pick?.source?.opportunity);
+  return text(
+    pick?.dossier?.evidenceJoin?.fixtureId||
+    pick?.dossier?.evidence?.historical?.fixtureId||
+    pick?.dossier?.evidence?.sporting?.fixtureId||
+    opportunity?.historicalContext?.fixtureId||
+    opportunity?.sportingAnalysis?.fixtureId||
+    opportunity?.intelligenceEvidence?.fixtureId||
+    pick.eventId||pick?.dossier?.eventId||opportunity?.eventId||pick?.fixture?.id
+  );
 }
 function existingEvidence(pick={}){
   return object(pick?.dossier?.evidence?.currentTeamNews||pick?.dossier?.currentTeamNewsEvidence||pick?.source?.opportunity?.currentTeamNewsEvidence);
