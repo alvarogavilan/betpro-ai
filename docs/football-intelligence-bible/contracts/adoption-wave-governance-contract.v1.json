@@ -1,0 +1,22 @@
+{
+  "contract": "adoption-wave-governance",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Controlar la adopción por oleadas de contratos de inteligencia sin permitir activaciones masivas, implícitas o incompletas.",
+  "rules": [
+    "Cada oleada debe declarar alcance, contratos incluidos, exclusiones, responsables y criterios de salida.",
+    "Una oleada no puede avanzar si existen dependencias obligatorias no implementadas o no validadas.",
+    "La adopción debe comenzar en shadow, continuar con validación humana y finalizar solo con autorización explícita.",
+    "No se permite activar múltiples oleadas simultáneas si comparten rutas de decisión críticas.",
+    "Todo retroceso debe ser reversible, trazable y no puede restaurar aprobaciones humanas previas."
+  ],
+  "mandatory_invariants": [
+    "bet365_required",
+    "market_identity_exact",
+    "freshness_required",
+    "live_statistics_required",
+    "sporting_thesis_required",
+    "committee_vetoes_preserved",
+    "human_review_required"
+  ]
+}
