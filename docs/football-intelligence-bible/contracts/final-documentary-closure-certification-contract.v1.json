@@ -1,16 +1,16 @@
 {
   "contractId": "final-documentary-closure-certification-contract",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "status": "governed-documentation-only",
   "purpose": "Define the final, revocable certification for completion of the initial Bible documentary phase.",
   "preconditions": [
     "All sixteen planned governance blocks are present.",
-    "The governed sequence contains 132 contracts at the close of block 16, subject to reconciliation against the canonical repository inventory before formal certification or merge.",
+    "The canonical inventory is reconciled against the complete documentary baseline before certification.",
     "Closure criteria, completeness evidence, independent assurance and maintenance controls are satisfied.",
     "The exact-head CI result is explicitly recorded.",
     "No runtime, provider, threshold, committee, delivery, payment or deployment behavior has been changed by this phase."
   ],
-  "certificationMeaning": "The initial documentary architecture is complete enough to enter controlled implementation planning after inventory reconciliation and required CI validation.",
+  "certificationMeaning": "The initial documentary architecture is complete enough to enter controlled implementation planning only after inventory reconciliation and exact-head CI success.",
   "certificationDoesNotMean": [
     "Runtime readiness.",
     "Production approval.",
