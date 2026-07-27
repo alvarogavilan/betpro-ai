@@ -17,7 +17,7 @@ test('CEO HQ elevates real human-review candidates into the CEO attention queue'
 test('CEO HQ never claims X publication without a real post id',()=>{
   const model=buildCeoHqModel({xStatus:{ready:true},now:new Date('2026-07-28T10:00:00Z')});
   assert.equal(model.summary.xPostVerified,false);
-  assert.match(model.marketing.detail,/Sin postId real/);
+  assert.match(model.marketing.detail,/No existe un postId real/);
   const marketing=model.directors.find(item=>item.id==='marketing');
   assert.match(marketing.headline,/No puedo recomendar publicar/);
   assert.match(marketing.evidence,/Sin postId verificable/);
@@ -123,6 +123,33 @@ test('CEO HQ fails closed when the core pick-status source is unavailable',()=>{
   const html=renderCeoHqHtml(model);
   assert.match(html,/Crítico/);
   assert.match(html,/pick_status_http_503/);
+});
+
+test('CEO HQ distinguishes an unavailable X source from a missing post id',()=>{
+  const model=buildCeoHqModel({
+    xStatus:{sourceError:'x_status_http_503',sourceStatus:503,source:'x_status'},
+    now:new Date('2026-07-28T10:00:00Z')
+  });
+  assert.equal(model.overall,'CRITICAL');
+  assert.equal(model.marketing.status,'CRITICAL');
+  assert.match(model.marketing.detail,/x_status_http_503/);
+  assert.equal(model.summary.xPostVerified,false);
+  const marketing=model.directors.find(item=>item.id==='marketing');
+  assert.equal(marketing.status,'CRITICAL');
+  assert.match(marketing.headline,/No puedo comprobar/);
+  assert.ok(model.attention.some(item=>/Estado de X no disponible/.test(item.title)));
+});
+
+test('CEO HQ labels an explicitly unconfigured X integration without claiming an outage',()=>{
+  const model=buildCeoHqModel({
+    xStatus:{configured:false,status:'NOT_CONFIGURED'},
+    now:new Date('2026-07-28T10:00:00Z')
+  });
+  assert.equal(model.marketing.status,'WATCH');
+  assert.match(model.marketing.detail,/configuración operativa/);
+  const marketing=model.directors.find(item=>item.id==='marketing');
+  assert.match(marketing.headline,/X no está configurado/);
+  assert.doesNotMatch(marketing.opinion,/no está disponible/i);
 });
 
 test('CEO HQ rejects mutating HTTP methods',async()=>{
