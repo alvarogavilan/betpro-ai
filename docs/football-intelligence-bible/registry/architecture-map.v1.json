@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "mapId": "betpro-football-intelligence-bible-architecture",
+  "version": "1.0.0",
+  "status": "CONSOLIDATION_REQUIRED",
+  "registry": "docs/football-intelligence-bible/registry/master-registry.v1.json",
+  "canonicalRoot": "docs/football-intelligence-bible",
+  "layers": [
+    {
+      "id": "FOOTBALL_KNOWLEDGE_CORE",
+      "namespace": "betpro.football",
+      "responsibilities": [
+        "entity identity",
+        "football ontology",
+        "observations and normalization",
+        "match state and temporal context",
+        "roles, formations, phases and tactical patterns",
+        "source provenance and reliability"
+      ],
+      "forbiddenResponsibilities": [
+        "pick approval",
+        "market value decision",
+        "committee verdict",
+        "runtime execution"
+      ]
+    },
+    {
+      "id": "DECISION_INTELLIGENCE",
+      "namespace": "betpro.decision",
+      "responsibilities": [
+        "evidence packets",
+        "independence and contradiction",
+        "sporting and market separation",
+        "uncertainty and abstention",
+        "committee semantics and explanations",
+        "human-review readiness and decision traces"
+      ],
+      "forbiddenResponsibilities": [
+        "waiving immutable gates",
+        "automatic betting",
+        "automatic payment",
+        "documentation-driven production mutation"
+      ]
+    },
+    {
+      "id": "GOVERNANCE_AND_SAFETY",
+      "namespace": "betpro.governance",
+      "responsibilities": [
+        "registry and version authority",
+        "compatibility and dependency management",
+        "evaluation and deterministic replay",
+        "access, retention and chain of custody",
+        "incident, recovery and re-entry",
+        "promotion, rollback, supersession and retirement"
+      ],
+      "forbiddenResponsibilities": [
+        "changing production thresholds",
+        "overriding committee vetoes",
+        "granting runtime authority to documentation"
+      ]
+    }
+  ],
+  "canonicalFlow": [
+    "SOURCE_OBSERVATION",
+    "NORMALIZED_OBSERVATION",
+    "FOOTBALL_KNOWLEDGE_ARTIFACT",
+    "EVIDENCE_PACKET",
+    "DECISION_TRACE",
+    "COMMITTEE_EXPLANATION",
+    "HUMAN_REVIEW_PACKET",
+    "SHADOW_LEDGER_REFERENCE"
+  ],
+  "crossLayerRules": [
+    {
+      "from": "FOOTBALL_KNOWLEDGE_CORE",
+      "to": "DECISION_INTELLIGENCE",
+      "allowed": ["PRODUCES", "VALIDATES"],
+      "required": ["canonicalId", "version", "provenance", "validity"]
+    },
+    {
+      "from": "DECISION_INTELLIGENCE",
+      "to": "GOVERNANCE_AND_SAFETY",
+      "allowed": ["CONSUMES", "GOVERNED_BY"],
+      "required": ["decisionTraceId", "contractVersions", "immutableGateResults"]
+    },
+    {
+      "from": "GOVERNANCE_AND_SAFETY",
+      "to": "FOOTBALL_KNOWLEDGE_CORE",
+      "allowed": ["GOVERNS", "VALIDATES"],
+      "required": ["policyVersion", "validationResult"]
+    }
+  ],
+  "consumerBindings": {
+    "CEO_HQ": {
+      "reads": ["decision summaries", "governance status", "implemented runtime observability"],
+      "mustNotReadAsRuntimeTruth": ["documentation-only candidate states"]
+    },
+    "AI_AGENTS": {
+      "reads": ["canonical ontology", "registered contracts", "dependency graph"],
+      "mustEmit": ["canonical IDs", "versions", "provenance", "uncertainty"]
+    },
+    "COMMITTEE": {
+      "reads": ["evidence packet", "contradictions", "uncertainty", "veto semantics"],
+      "mustEmit": ["verdict", "vetoes", "falsifier", "trace references"]
+    },
+    "APIS": {
+      "reads": ["approved schemas and compatibility rules"],
+      "mustNotImplementWithout": ["separate technical PR", "tests", "exact-head green CI", "human authorization"]
+    },
+    "SHADOW_LEDGER": {
+      "reads": ["immutable decision snapshot references"],
+      "mustPreserve": ["decision truth", "version references", "audit chain"]
+    },
+    "RAG": {
+      "reads": ["canonical and non-revoked artifacts"],
+      "mustFilterBy": ["status", "version", "validity", "access policy"]
+    },
+    "KNOWLEDGE_GRAPH": {
+      "nodeIdentity": "canonicalId@version",
+      "edgeVocabulary": "master-registry.relationTypes",
+      "legacyPathHandling": "alias-only"
+    }
+  },
+  "consolidationConstraints": {
+    "newContractFamiliesAllowed": false,
+    "legacyRootsWritable": false,
+    "moveBeforeAdjudicationAllowed": false,
+    "duplicateAuthorityAllowed": false,
+    "runtimeFilesInScope": false
+  }
+}
