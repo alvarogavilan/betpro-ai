@@ -1,0 +1,28 @@
+{
+  "contract": "safe-exit-and-candidate-retirement",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define safe retirement of candidates that expire, become invalid, lose evidence integrity or are superseded.",
+  "retirement_reasons": [
+    "market_closed",
+    "fixture_started_outside_allowed_path",
+    "evidence_expired",
+    "provider_quarantined",
+    "market_identity_invalidated",
+    "active_veto",
+    "superseded_snapshot",
+    "manual_rejection"
+  ],
+  "required_actions": [
+    "freeze_final_snapshot",
+    "preserve_blocker_chain",
+    "record_retirement_reason",
+    "prevent_future_promotion",
+    "link_successor_candidate_when_applicable"
+  ],
+  "invariants": [
+    "Retirement cannot delete decision history.",
+    "A retired candidate cannot re-enter review without a new governed candidate identity.",
+    "No retirement reason may be rewritten to improve retrospective metrics."
+  ]
+}
