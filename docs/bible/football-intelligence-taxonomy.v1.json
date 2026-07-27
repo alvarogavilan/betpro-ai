@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Canonical vocabulary for BetPro AI football evidence. This file does not alter runtime gates or approve picks.",
+  "requiredEvidenceFields": [
+    "signalId",
+    "fixtureId",
+    "observedAt",
+    "source",
+    "phase",
+    "subject",
+    "observation",
+    "interpretation",
+    "direction",
+    "targetThesis",
+    "confidence",
+    "freshnessSeconds",
+    "independenceGroup",
+    "limitations"
+  ],
+  "directions": ["supports", "contradicts", "neutral"],
+  "subjects": ["home", "away", "both", "match"],
+  "phases": ["prematch", "first_half", "half_time", "second_half", "extra_time"],
+  "signals": [
+    {
+      "signalId": "TERRITORIAL_PRESSURE_SUSTAINED",
+      "category": "territory",
+      "definition": "Repeated possession and progression in the attacking zone over a bounded interval.",
+      "minimumEvidence": "Multiple traceable events across the interval; one attack is insufficient.",
+      "defaultIndependenceGroup": "territorial_pressure",
+      "supports": ["pressure", "next_chance"],
+      "doesNotProve": ["goal", "value"],
+      "invalidators": ["stale_events", "single_sequence_only", "harmless_possession"]
+    },
+    {
+      "signalId": "BOX_ENTRY_RATE_RISING",
+      "category": "territory",
+      "definition": "Current box-entry frequency exceeds an explicitly defined rolling or recent-match baseline.",
+      "minimumEvidence": "Stable provider classification and a declared comparison window.",
+      "defaultIndependenceGroup": "box_access",
+      "supports": ["attacking_access", "pressure"],
+      "doesNotProve": ["chance_quality", "goal"],
+      "invalidators": ["provider_classification_change", "missing_baseline", "duplicate_events"]
+    },
+    {
+      "signalId": "HIGH_VALUE_CHANCE_CLUSTER",
+      "category": "threat",
+      "definition": "More than one independent high-quality chance inside a bounded interval.",
+      "minimumEvidence": "Traceable attempts with known quality attributes and independent attacking sequences.",
+      "defaultIndependenceGroup": "chance_cluster",
+      "supports": ["immediate_threat", "scoring_pressure"],
+      "doesNotProve": ["future_conversion", "value"],
+      "invalidators": ["rebound_chain_double_counted", "unknown_shot_quality", "duplicate_events"]
+    },
+    {
+      "signalId": "OPPONENT_EXIT_FAILURE",
+      "category": "territory",
+      "definition": "The defending team repeatedly fails to progress after regaining control.",
+      "minimumEvidence": "Multiple failed exits with traceable recoveries or turnovers.",
+      "defaultIndependenceGroup": "exit_failure",
+      "supports": ["pressing_superiority", "territorial_pressure"],
+      "doesNotProve": ["fatigue", "goal"],
+      "invalidators": ["deliberate_direct_play", "isolated_sequence", "missing_event_coverage"]
+    },
+    {
+      "signalId": "TRANSITION_EXPOSURE",
+      "category": "tactical",
+      "definition": "Rest defence repeatedly leaves exploitable space after possession loss.",
+      "minimumEvidence": "Observable transition entries or chances; possession loss alone is insufficient.",
+      "defaultIndependenceGroup": "transition_exposure",
+      "supports": ["counterattack_threat", "match_openness"],
+      "doesNotProve": ["goal", "finishing_quality"],
+      "invalidators": ["no_dangerous_progression", "single_turnover", "tactical_correction"]
+    },
+    {
+      "signalId": "SET_PIECE_PRESSURE_CLUSTER",
+      "category": "set_piece",
+      "definition": "Repeated corners, free kicks or long throws in dangerous zones.",
+      "minimumEvidence": "More than one independent set-piece phase in the declared interval.",
+      "defaultIndependenceGroup": "set_piece_pressure",
+      "supports": ["territorial_pressure", "set_piece_threat"],
+      "doesNotProve": ["chance_quality", "goal"],
+      "invalidators": ["same_sequence_counted_multiple_times", "non_dangerous_zone", "stale_events"]
+    },
+    {
+      "signalId": "DISCIPLINARY_CONSTRAINT",
+      "category": "discipline",
+      "definition": "A caution or dismissal measurably changes defensive behaviour or numerical balance.",
+      "minimumEvidence": "Card event plus observable behavioural or numerical consequence.",
+      "defaultIndependenceGroup": "disciplinary_state",
+      "supports": ["tactical_constraint", "space_creation"],
+      "doesNotProve": ["goal", "individual_error"],
+      "invalidators": ["yellow_card_without_observed_effect", "wrong_player_identity", "stale_context"]
+    },
+    {
+      "signalId": "TACTICAL_SUBSTITUTION_IMPACT",
+      "category": "tactical",
+      "definition": "A substitution produces an observable role or system change followed by relevant progression or threat.",
+      "minimumEvidence": "Verified substitution, role/system interpretation and post-change observations.",
+      "defaultIndependenceGroup": "substitution_impact",
+      "supports": ["tactical_change", "attacking_improvement"],
+      "doesNotProve": ["sustained_impact", "goal"],
+      "invalidators": ["impact_not_observed", "player_identity_uncertain", "change_neutralised"]
+    },
+    {
+      "signalId": "GAME_STATE_RISK_ESCALATION",
+      "category": "game_state",
+      "definition": "A trailing team demonstrably commits more players forward as time declines.",
+      "minimumEvidence": "Score/time context plus observable increase in attacking commitment.",
+      "defaultIndependenceGroup": "game_state_risk",
+      "supports": ["match_openness", "transition_risk", "late_pressure"],
+      "doesNotProve": ["attacking_quality", "goal"],
+      "invalidators": ["numbers_without_progression", "score_context_wrong", "team_not_trailing"]
+    },
+    {
+      "signalId": "PRESSURE_WITHOUT_THREAT",
+      "category": "contradiction",
+      "definition": "Territorial dominance that does not generate high-value access or chances.",
+      "minimumEvidence": "Sustained territorial indicators combined with absent or low-quality threat indicators.",
+      "defaultIndependenceGroup": "pressure_quality",
+      "supports": ["momentum_rejection", "goal_imminence_rejection"],
+      "doesNotProve": ["future_stagnation"],
+      "invalidators": ["missing_chance_data", "provider_lag", "recent_tactical_change"]
+    }
+  ],
+  "antiDoubleCounting": [
+    ["corner", "cross", "blocked_shot", "rebound_same_attack"],
+    ["possession", "dangerous_attack", "final_third_entry_same_sequence"],
+    ["shot", "shot_on_target", "goalkeeper_save", "xg_same_attempt"],
+    ["red_card", "numerical_superiority"],
+    ["substitution", "formation_change_caused_by_substitution"]
+  ],
+  "runtimeAdoptionRequirements": [
+    "focused_implementation",
+    "tests",
+    "ci_green",
+    "production_validation",
+    "no_immutable_gate_relaxed"
+  ]
+}
