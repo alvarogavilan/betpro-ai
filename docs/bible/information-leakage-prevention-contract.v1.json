@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Information Leakage Prevention Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Prevent future, post-outcome or cross-partition information from contaminating training, retrospective evaluation or historical reasoning.",
+  "leakageClasses": ["FUTURE_EVENT", "POST_OUTCOME", "MARKET_CLOSE", "DATASET_OVERLAP", "LABEL_DERIVATION", "PROVIDER_REVISION", "HUMAN_NOTE", "CROSS_FIXTURE"],
+  "requiredFields": ["recordId", "fixtureId", "availableAt", "eventTime", "ingestedAt", "evaluationCutoff", "partition", "sourceVersion"],
+  "rules": [
+    "A record is eligible only when availableAt is not later than the evaluation cutoff.",
+    "Provider corrections received after the cutoff must remain visible as later revisions, not backfilled knowledge.",
+    "Outcome, closing price and post-match analysis are prohibited inputs to pre-decision reconstruction.",
+    "Training, tuning and blind evaluation partitions must be entity-aware and fixture-aware to prevent near-duplicate leakage.",
+    "Human retrospective notes cannot be presented as contemporaneous evidence.",
+    "Every retrospective must support point-in-time replay from immutable source versions.",
+    "Leakage detection failure is a critical evaluation failure and cannot be offset by predictive accuracy."
+  ],
+  "outputs": ["eligibleRecords", "excludedRecords", "leakageReasons", "cutoffIntegrity", "replayable"],
+  "adoptionGate": "Implementation requires deterministic point-in-time tests, dataset audits and exact-head green CI."
+}
