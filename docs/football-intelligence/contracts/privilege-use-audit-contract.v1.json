@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/privilege-use-audit-contract/v1",
+  "title": "Privilege Use Audit Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Require complete, tamper-evident records for every use of elevated access affecting governed football intelligence assets.",
+  "event_fields": [
+    "event_id",
+    "subject_id",
+    "session_id",
+    "privilege_grant_id",
+    "resource",
+    "action",
+    "before_hash",
+    "after_hash",
+    "timestamp",
+    "reason",
+    "ticket_or_incident_id",
+    "result"
+  ],
+  "controls": [
+    "append-only event history",
+    "clock and sequence validation",
+    "alert on privilege use outside approved scope",
+    "link every mutation to its authorization",
+    "periodic independent sampling",
+    "retain failed and denied actions"
+  ],
+  "suspicious_patterns": [
+    "bulk reads without declared purpose",
+    "changes immediately before review",
+    "repeated denied actions",
+    "use after expiry",
+    "self-approval",
+    "missing before or after hash"
+  ],
+  "response": ["freeze affected release", "preserve evidence", "revoke access", "open incident review"],
+  "invariants": ["Audit failure cannot be interpreted as approval", "Missing provenance forces quarantine or abstention"]
+}
