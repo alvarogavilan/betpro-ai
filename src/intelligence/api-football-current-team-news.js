@@ -1,3 +1,5 @@
+import { requestApiFootballRows } from './api-football-backpressure.js';
+
 const API_FOOTBALL_BASE_URL='https://v3.football.api-sports.io';
 const DEFAULT_TIMEOUT_MS=5000;
 
@@ -19,18 +21,18 @@ function apiErrors(payload={}){
   return'';
 }
 function timeoutMs(env={}){const value=Number(env.BETPRO_FEED_TIMEOUT_MS||DEFAULT_TIMEOUT_MS);return Number.isFinite(value)&&value>0?value:DEFAULT_TIMEOUT_MS;}
-async function fetchJson(url,{apiKey,fetchImpl=fetch,timeout=DEFAULT_TIMEOUT_MS}={}){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeout);
-  try{
-    const response=await fetchImpl(url,{signal:controller.signal,headers:{accept:'application/json','x-apisports-key':apiKey}});
-    if(!response?.ok)throw new Error(`api_football_http_${response?.status||'unknown'}`);
-    const payload=await response.json();
-    const error=apiErrors(payload);
-    if(error)throw new Error(`api_football_error_${error}`);
-    if(!Array.isArray(payload?.response))throw new Error('api_football_invalid_response');
-    return payload.response;
-  }finally{clearTimeout(timer);}
+// Routes through the shared API-Football backpressure queue (api-football-backpressure.js) so
+// these lineups/injuries requests are paced and rate-limit-aware alongside every other real
+// API-Football consumer (LIVE fixtures/statistics), instead of firing as untracked direct fetches
+// that the shared queue has no visibility into.
+async function fetchJson(url,{apiKey,fetchImpl=fetch,timeout=DEFAULT_TIMEOUT_MS,requestRows=requestApiFootballRows}={}){
+  const timedFetch=async(requestUrl,init={})=>{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeout);
+    try{return await fetchImpl(requestUrl,{...init,signal:controller.signal});}
+    finally{clearTimeout(timer);}
+  };
+  return requestRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl:timedFetch});
 }
 function fixtureIdFromPick(pick={}){
   const opportunity=object(pick?.source?.opportunity);
@@ -83,14 +85,15 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   if(!apiKey)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_API_FOOTBALL_KEY_REQUIRED']};
   const base=text(env.BETPRO_API_FOOTBALL_BASE_URL)||API_FOOTBALL_BASE_URL;
   const fetchImpl=options.fetchImpl||fetch;
+  const requestRows=options.requestRows||requestApiFootballRows;
   const timeout=timeoutMs(env);
   const verifiedAt=iso(options.now)||new Date().toISOString();
   try{
-    const lineupRows=await fetchJson(`${base}/fixtures/lineups?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout});
+    const lineupRows=await fetchJson(`${base}/fixtures/lineups?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout,requestRows});
     const lineups=lineupRows.map(lineupSummary);
     const completeLineups=lineups.filter(row=>row.team.name&&row.starters.length===11&&row.coach.name);
     if(completeLineups.length<2)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE']};
-    const injuryRows=await fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout});
+    const injuryRows=await fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout,requestRows});
     const injuries=injuryRows.map(injurySummary);
     const suspensions=injuryRows.filter(suspensionLike).map(injurySummary);
     const evidence={
