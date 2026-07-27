@@ -1,0 +1,15 @@
+{
+  "id": "decision-incident-governance-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Classify, contain and learn from failures in evidence, reasoning, review or publication without weakening safeguards.",
+  "incident_classes": ["data_integrity", "temporal_leakage", "entity_mismatch", "market_mismatch", "reasoning_failure", "review_failure", "publication_failure"],
+  "required_record": ["incident_id", "detected_at", "affected_decisions", "severity", "containment", "root_cause", "corrective_action", "validation_plan", "owner"],
+  "rules": [
+    "Severe incidents freeze affected decision paths until containment is verified.",
+    "Postmortems must separate proximate cause from systemic cause.",
+    "A successful outcome does not cancel an underlying process incident.",
+    "Corrective actions require replay against affected and unaffected cases.",
+    "No incident waiver may relax immutable BetPro AI rules."
+  ],
+  "severity": {"critical": "unsafe_or_unreconstructable_decision", "high": "mandatory_gate_bypassed_or_wrong_identity", "medium": "degraded_evidence_or_explanation", "low": "non_decision_affecting_defect"}
+}
