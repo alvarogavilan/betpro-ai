@@ -34,6 +34,17 @@ test('previews a differentiated professional report and requires all Telegram de
   assert.equal(payload.telegramReadiness.freeChatId,true);assert.equal(payload.telegramReadiness.premiumChatId,true);assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
 });
 
+// Ported from the now-removed, stale test/private-telegram-pick-admin.test.js duplicate --
+// its message-copy assertions no longer matched baseLines()'s current output, but this was the
+// only test anywhere covering the still-live HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED blocker
+// (validate(), private-telegram-pick-admin.js), which had zero coverage in this file otherwise.
+test('blocks high odds when reinforced historical, sporting and market evidence is incomplete',async()=>{
+  const highOdds={...baseRecord,odds:4,publication:{...baseRecord.publication,odds:4,evidence:{sporting:{homeAdvantage:true},market:{bookmakers:8}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:highOdds.recordId}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV:kvWith(highOdds)});
+  assert.equal(response.status,409);
+  assert.ok((await response.json()).blockers.includes('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'));
+});
+
 test('rejects pending pick with mandatory reason and audit trail',async()=>{
   const LIVE_KV=kvWith(baseRecord); const missing=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(missing.status,400);
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{recordId:baseRecord.recordId,reason:'Cuota ya deteriorada'}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(response.status,200);
