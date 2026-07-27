@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/emergency-governance-change-contract/v1",
+  "title": "Emergency Governance Change Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Constrain urgent governance changes so emergency handling cannot become an undocumented permanent bypass.",
+  "trigger_classes": ["active safety incident", "material integrity failure", "critical source compromise", "regulatory or contractual stop"],
+  "required_record": [
+    "incident_id",
+    "declared_by",
+    "affected_scope",
+    "evidence",
+    "temporary_action",
+    "start_time",
+    "expiry_time",
+    "rollback_plan",
+    "independent_reviewer"
+  ],
+  "rules": [
+    "Prefer disablement, quarantine or abstention over relaxed acceptance",
+    "Every emergency change expires automatically",
+    "Permanent adoption requires the normal change-control path",
+    "A retrospective review is mandatory",
+    "All affected decisions and knowledge releases must be identified"
+  ],
+  "forbidden_emergency_actions": [
+    "removing Bet365 requirement",
+    "removing mandatory live statistics",
+    "overriding committee vetoes",
+    "removing human review",
+    "authorizing automatic betting, payments or publishing"
+  ],
+  "default_on_uncertainty": "fail_closed"
+}
