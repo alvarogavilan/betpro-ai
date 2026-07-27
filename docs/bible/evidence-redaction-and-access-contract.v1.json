@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Evidence Redaction and Access Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Define how governed evidence is redacted, shared and audited without exposing secrets, private candidate data or restricted provider payloads.",
+  "classifications": ["PUBLIC", "INTERNAL", "RESTRICTED_PROVIDER", "PRIVATE_REVIEW", "SECRET"],
+  "requiredFields": ["recordId", "classification", "owner", "allowedPurposes", "allowedRoles", "redactionProfile", "retentionPolicy", "auditTrail"],
+  "rules": [
+    "Secrets, tokens and credentials must never enter training, evaluation or review datasets.",
+    "Private Telegram identifiers and candidate details must be disclosed only to authorized review roles.",
+    "Provider payload sharing must respect contractual and lawful-use restrictions.",
+    "Redacted records must retain enough provenance to verify claims without reconstructing protected values.",
+    "Synthetic replacements must be labelled and cannot be represented as real receipts, odds or statistics.",
+    "Access decisions and exports must be auditable.",
+    "Redaction cannot hide contradictions, vetoes, stale evidence or missing required fields from authorized reviewers."
+  ],
+  "outputs": ["redactedRecord", "removedFields", "retainedProvenance", "accessDecision", "auditEvent"],
+  "adoptionGate": "Separate security review, tests and explicit data-governance authorization are mandatory."
+}
