@@ -18,17 +18,40 @@ test('CEO HQ never claims X publication without a real post id',()=>{
   const model=buildCeoHqModel({xStatus:{ready:true},now:new Date('2026-07-28T10:00:00Z')});
   assert.equal(model.summary.xPostVerified,false);
   assert.match(model.marketing.detail,/Sin postId real/);
+  const marketing=model.directors.find(item=>item.id==='marketing');
+  assert.match(marketing.headline,/No puedo recomendar publicar/);
+  assert.match(marketing.evidence,/Sin postId verificable/);
 });
 
-test('CEO HQ renders one focused mobile command screen and a clickable operations portal',()=>{
+test('CEO HQ renders the CEO office and executive directors briefing',()=>{
   const html=renderCeoHqHtml(buildCeoHqModel({now:new Date('2026-07-28T10:00:00Z')}));
-  assert.match(html,/Centro de mando/);
+  assert.match(html,/Buenos días, Álvaro/);
   assert.match(html,/viewport-fit=cover/);
-  assert.match(html,/Bandeja del CEO/);
-  assert.match(html,/Pipeline de picks/);
+  assert.match(html,/Lo que debes hacer hoy/i);
+  assert.match(html,/Consejo de dirección/i);
+  assert.match(html,/Los directores toman la palabra/);
+  assert.match(html,/Director de Marketing/);
+  assert.match(html,/Director de Compras/);
+  assert.match(html,/Director Financiero/);
+  assert.match(html,/Director Deportivo/);
   assert.match(html,/Base de operaciones/);
-  assert.match(html,/Opinión ejecutiva/);
   assert.doesNotMatch(html,/href="\/ceo\?view=/);
+});
+
+test('CEO HQ directors provide concrete, evidence-bound recommendations',()=>{
+  const model=buildCeoHqModel({
+    pickStatus:{pickLaneOperational:{prematch:{nearestBlocker:'insufficient_bookmakers'}}},
+    costs:{proposedMonthlyEur:0},
+    now:new Date('2026-07-28T10:00:00Z')
+  });
+  assert.equal(model.directors.length,7);
+  const purchases=model.directors.find(item=>item.id==='purchases');
+  const operations=model.directors.find(item=>item.id==='operations');
+  const cto=model.directors.find(item=>item.id==='cto');
+  assert.equal(purchases.headline,'No recomiendo comprar nada hoy');
+  assert.match(purchases.opinion,/Mantener el gasto en 0 €/);
+  assert.match(operations.opinion,/insufficient_bookmakers/);
+  assert.match(cto.opinion,/No recomiendo un refactor amplio/);
 });
 
 test('CEO HQ exposes the existing governed tools from one screen',()=>{
@@ -83,6 +106,7 @@ test('CEO HQ handler aggregates sources without side effects',async()=>{
   assert.match(html,/12\.00 €/);
   assert.match(html,/x-123/);
   assert.match(html,/Prioridad inmediata/);
+  assert.match(html,/Compra propuesta: 12\.00 € al mes/);
 });
 
 test('CEO HQ rejects mutating HTTP methods',async()=>{
