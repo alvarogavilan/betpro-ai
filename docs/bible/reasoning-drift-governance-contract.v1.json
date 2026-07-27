@@ -1,0 +1,18 @@
+{
+  "contract": "betpro.reasoning-drift-governance",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "monitoredDimensions": ["abstentionRate", "confidenceCalibration", "contradictionDisclosure", "independenceDiscipline", "providerConflictHandling", "vetoRespect", "provenanceCompleteness", "counterfactualQuality", "errorTaxonomyDistribution"],
+  "baselineRecord": ["component", "version", "commitSha", "datasetVersion", "evaluationWindow", "metrics", "criticalCaseResults", "approvedBy"],
+  "driftClasses": ["EXPECTED_CONTEXT_SHIFT", "DATA_COVERAGE_SHIFT", "PROVIDER_BEHAVIOR_SHIFT", "REASONING_REGRESSION", "CONFIDENCE_INFLATION", "GOVERNANCE_BYPASS_DRIFT"],
+  "requiredResponse": {
+    "EXPECTED_CONTEXT_SHIFT": "document and re-evaluate",
+    "DATA_COVERAGE_SHIFT": "degrade confidence or abstain",
+    "PROVIDER_BEHAVIOR_SHIFT": "apply provider reliability governance",
+    "REASONING_REGRESSION": "suspend affected component",
+    "CONFIDENCE_INFLATION": "suspend confidence output",
+    "GOVERNANCE_BYPASS_DRIFT": "critical suspension and human escalation"
+  },
+  "rules": ["Outcome profitability alone is not a drift metric.", "A losing result does not justify weaker gates.", "A winning result does not excuse provenance or veto failures.", "Promotion requires blind and adversarial re-evaluation."],
+  "governance": {"cannotChangeThresholds": true, "cannotAuthorizePick": true, "runtimeAdoptionRequiresSeparatePR": true}
+}
