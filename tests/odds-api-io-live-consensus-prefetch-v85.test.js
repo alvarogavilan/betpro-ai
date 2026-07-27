@@ -60,3 +60,28 @@ test('stops the matched LIVE odds batch on the first 429 and stores the shared c
   assert.ok(await kv.get(prefetch.RATE_LIMIT_COOLDOWN_KEY));
   assert.deepEqual(result.payloads,{});
 });
+
+// Diagnosis: production LIVE payloads show bet365CatalogEvents>0 but bet365MatchedFixtures:0
+// (nearestBlocker BET365_LIVE_EVENT_NOT_FOUND) with no way to see WHICH catalog events or WHICH
+// query targets were actually compared -- diagnostics.catalogEvents was only ever a count.
+// This is the real production LIVE path (fetchBet365LivePayloads defined in THIS file shadows
+// the base adapter's own export via the `...liveAdapter` spread in module.exports below).
+test('exposes the normalized catalog event identities used for matching, not just a count',async()=>{
+  const nowMs=Date.parse('2026-07-25T21:30:00.000Z');
+  const kv=new MemoryKV();
+  const result=await prefetch.fetchBet365LivePayloads(
+    {BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},
+    [{fixtureId:9,homeTeam:'Independiente del Valle',awayTeam:'Emelec'}],
+    async url=>{
+      if(url.includes('/events')) return response([{id:'event-a',startsAt:'2026-07-25T21:00:00.000Z',homeTeam:'Real Betis Balompié',awayTeam:'Sevilla FC'}]);
+      throw new Error(`unexpected_${url}`);
+    },
+    nowMs
+  );
+  assert.equal(result.diagnostics.catalogEvents,1);
+  assert.equal(result.diagnostics.catalogEventDetails.length,1);
+  assert.equal(result.diagnostics.catalogEventDetails[0].eventId,'event-a');
+  assert.equal(result.diagnostics.catalogEventDetails[0].home,'real betis balompie');
+  assert.equal(result.diagnostics.catalogEventDetails[0].away,'sevilla');
+  assert.equal(result.diagnostics.matches[0].matched,false);
+});
