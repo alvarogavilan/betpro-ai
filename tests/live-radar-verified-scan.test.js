@@ -68,6 +68,32 @@ test('verified live scan defers a provider minute limit to the next cron without
   assert.equal(result.safety.humanReviewRequired,true);
 });
 
+// Diagnosis: production LIVE payloads report bet365QueryTargets:4, bet365MatchedFixtures:0
+// (nearestBlocker BET365_LIVE_EVENT_NOT_FOUND) but expose only fixture IDs for the query
+// targets actually compared against the Bet365/odds-api-io catalog, with no team identity to
+// inspect why the match failed. queryTargetDetails carries the same identity fields
+// (home/away team names, competition) the matching logic itself used.
+test('reports the team identity of every automatic Bet365 query target, not just fixture ids',async()=>{
+  const { runVerifiedLiveRadarScan }=await loadModule();
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await runVerifiedLiveRadarScan(
+    { BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-555',BETPRO_ODDS_API_IO_KEY:'odds-api-io-test-key' },
+    { fetchImpl,requestRows:directRequestRows,limit:1 }
+  );
+  assert.equal(result.ok,true);
+  assert.equal(result.bet365Verification.automaticFeed.attempted,true);
+  const diagnostics=result.bet365Verification.automaticFeed.diagnostics;
+  assert.deepEqual(diagnostics.queryTargets,[555]);
+  assert.equal(diagnostics.queryTargetDetails.length,1);
+  assert.deepEqual(diagnostics.queryTargetDetails[0],{ fixtureId:555,homeTeam:'River Plate',awayTeam:'Boca Juniors',competition:'Test League' });
+  assert.equal(diagnostics.matches[0].matched,false);
+  assert.equal(diagnostics.matches[0].reason,'BET365_LIVE_EVENT_NOT_FOUND');
+});
+
 test('recovers missing live statistics through the shared request contract',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[{ fixtureId:777,homeTeamId:1,homeTeam:'Alpha',awayTeamId:2,awayTeam:'Beta',scoreline:'0-0',status:'2H',minute:64,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };
