@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "purpose": "Define the minimum complete packet required before a real candidate can enter PENDING_HUMAN_REVIEW.",
+  "status": "documentation_only",
+  "requiredSections": [
+    "candidateIdentity",
+    "fixtureIdentity",
+    "marketIdentity",
+    "bet365Reference",
+    "sportingThesis",
+    "historicalEvidence",
+    "liveEvidence",
+    "marketEvidence",
+    "valueAssessment",
+    "committeeDecision",
+    "redTeamChallenges",
+    "knownUncertainties",
+    "invalidationConditions",
+    "deliveryState",
+    "shadowLedgerState",
+    "auditTrail"
+  ],
+  "candidateIdentity": {
+    "required": ["candidateId", "createdAt", "pipelineMode", "decisionVersion", "normalizationVersion"]
+  },
+  "fixtureIdentity": {
+    "required": ["fixtureId", "competition", "season", "homeTeam", "awayTeam", "kickoffAt", "status"]
+  },
+  "marketIdentity": {
+    "required": ["marketFamily", "selection", "line", "period", "teamOrPlayer", "currency", "stakePolicy"]
+  },
+  "bet365Reference": {
+    "required": ["bookmaker", "price", "observedAt", "marketMatched", "selectionMatched"],
+    "invariant": "bookmaker must equal Bet365 where production policy requires Bet365"
+  },
+  "sportingThesis": {
+    "required": ["claim", "mechanism", "supportingSignals", "contradictingSignals", "falsifier", "confidenceBeforeRedTeam", "confidenceAfterRedTeam"]
+  },
+  "committeeDecision": {
+    "required": ["status", "votes", "vetoes", "reasonCodes", "decisionAt"],
+    "allowedStatuses": ["REJECTED", "ABSTAINED", "PENDING_HUMAN_REVIEW"]
+  },
+  "deliveryState": {
+    "required": ["channel", "reservedAt", "sentAt", "chatId", "messageId", "deliveryConfirmed"],
+    "rule": "A reservation or queue write is not a confirmed delivery. Telegram delivery requires a non-null chatId and messageId returned by Telegram."
+  },
+  "shadowLedgerState": {
+    "required": ["entryId", "persisted", "persistedAt", "payloadHash", "writeAttempts", "lastWriteError"]
+  },
+  "humanActions": [
+    "APPROVE_FOR_MANUAL_PUBLICATION",
+    "REJECT",
+    "REQUEST_MORE_EVIDENCE",
+    "MARK_STALE",
+    "REPORT_IDENTITY_ERROR"
+  ],
+  "hardBlocks": [
+    "missing or ambiguous fixture identity",
+    "missing Bet365 reference when mandatory",
+    "stale required LIVE evidence",
+    "missing sporting thesis",
+    "unresolved committee veto",
+    "non-positive or unverified Value",
+    "missing audit trail",
+    "delivery represented as confirmed without provider receipt"
+  ],
+  "securityInvariants": [
+    "Human approval cannot trigger an automated wager.",
+    "Payments, X and Telegram publication remain governed by their independent runtime flags.",
+    "No packet field may be fabricated to satisfy completeness.",
+    "Runtime adoption requires a separate tested PR and green CI."
+  ]
+}
