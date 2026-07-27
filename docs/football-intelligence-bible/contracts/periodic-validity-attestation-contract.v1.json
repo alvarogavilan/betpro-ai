@@ -1,0 +1,23 @@
+{
+  "contract": "periodic-validity-attestation",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Producir una declaración periódica, limitada y revocable sobre la vigencia documental de la Bible.",
+  "attestation_requires": [
+    "exact_commit_sha",
+    "contract_inventory",
+    "review_status",
+    "open_debt",
+    "expired_items",
+    "critical_incidents",
+    "independent_review",
+    "human_signoff"
+  ],
+  "rules": [
+    "La declaración debe limitarse al alcance y commit revisados.",
+    "Cualquier contrato crítico vencido impide una declaración positiva completa.",
+    "La evidencia contradictoria revoca la declaración hasta revalidación.",
+    "La declaración no equivale a autorización de producción ni de apuestas.",
+    "Las limitaciones, exclusiones y deuda abierta deben ser visibles."
+  ]
+}
