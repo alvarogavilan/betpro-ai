@@ -1,0 +1,19 @@
+{
+  "contract": "reviewer-handoff-continuity",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Preserve decision context when responsibility moves between reviewers without treating partial work as approval.",
+  "requirements": [
+    "handoff reason is recorded",
+    "current candidate snapshot and evidence version are pinned",
+    "open questions and unresolved warnings are transferred",
+    "incoming reviewer must independently confirm the final decision",
+    "partial review never counts as approval"
+  ],
+  "forbidden": [
+    "approval inherited from previous reviewer",
+    "loss of dissent or warnings during handoff",
+    "silent reassignment after evidence changes"
+  ],
+  "runtime_authorization": false
+}
