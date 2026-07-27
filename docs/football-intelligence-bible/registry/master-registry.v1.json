@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "registryId": "betpro-football-intelligence-bible",
+  "version": "1.0.0-consolidation",
+  "status": "CONSOLIDATION_REQUIRED",
+  "canonicalRoot": "docs/football-intelligence-bible",
+  "metadataSchema": "docs/football-intelligence-bible/schemas/contract-metadata-schema.v1.json",
+  "layers": [
+    {
+      "id": "FOOTBALL_KNOWLEDGE_CORE",
+      "purpose": "Canonical football entities, observations, roles, phases, patterns, match state and temporal knowledge."
+    },
+    {
+      "id": "DECISION_INTELLIGENCE",
+      "purpose": "Evidence, theses, market reasoning, Value, committee, Shadow Ledger and human review."
+    },
+    {
+      "id": "GOVERNANCE_AND_SAFETY",
+      "purpose": "Versioning, evaluation, audit, access, incidents, recovery, promotion and retirement."
+    }
+  ],
+  "legacyRoots": [
+    {
+      "path": "docs/bible",
+      "state": "LEGACY_SOURCE",
+      "rule": "Do not add new top-level artifacts. Map each existing artifact before moving or superseding it."
+    },
+    {
+      "path": "docs/football-intelligence",
+      "state": "LEGACY_SOURCE",
+      "rule": "Recovery and governance contracts remain valid documentation sources pending canonical migration."
+    }
+  ],
+  "canonicalFamilies": [
+    {
+      "familyId": "football-ontology",
+      "layer": "FOOTBALL_KNOWLEDGE_CORE",
+      "candidateCanonical": "docs/bible/football-ontology-v2.v1.json",
+      "related": [
+        "docs/bible/knowledge-graph-schema.v1.json",
+        "docs/bible/knowledge-graph-v2-contract.v1.json",
+        "docs/bible/football-entity-resolution-contract.v1.json",
+        "docs/bible/temporal-knowledge-graph-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    },
+    {
+      "familyId": "football-reasoning",
+      "layer": "FOOTBALL_KNOWLEDGE_CORE",
+      "candidateCanonical": "docs/bible/FOOTBALL_INTELLIGENCE_BIBLE.md",
+      "related": [
+        "docs/bible/football-intelligence-taxonomy.v1.json",
+        "docs/bible/match-state-contract.v1.json",
+        "docs/bible/momentum-model-contract.v1.json",
+        "docs/bible/tactical-pattern-catalog.v1.json",
+        "docs/bible/tactical-phase-segmentation-contract.v1.json",
+        "docs/bible/tactical-transition-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    },
+    {
+      "familyId": "committee-reasoning",
+      "layer": "DECISION_INTELLIGENCE",
+      "candidateCanonical": "docs/bible/committee-reasoning-contract.v1.json",
+      "related": [
+        "docs/bible/committee-explanation-contract.v1.json",
+        "docs/bible/advanced-committee-explainability-contract.v1.json",
+        "docs/bible/contracts/committee-quorum-and-veto-contract.v1.json",
+        "docs/bible/multi-agent-disagreement-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    },
+    {
+      "familyId": "human-review",
+      "layer": "DECISION_INTELLIGENCE",
+      "candidateCanonical": "docs/bible/human-review-packet-contract.v1.json",
+      "related": [
+        "docs/bible/contracts/human-review-evidence-packet-contract.v1.json",
+        "docs/bible/contracts/pending-human-review-transition-contract.v1.json",
+        "docs/bible/contracts/review-readiness-health-contract.v1.json",
+        "docs/bible/contracts/human-review-session-trace-contract.v1.json",
+        "docs/bible/contracts/human-approval-revocation-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    },
+    {
+      "familyId": "knowledge-lifecycle",
+      "layer": "GOVERNANCE_AND_SAFETY",
+      "candidateCanonical": "docs/bible/governed-knowledge-registry-contract.v1.json",
+      "related": [
+        "docs/bible/contracts/knowledge-validity-window-contract.v1.json",
+        "docs/bible/contracts/knowledge-supersession-chain-contract.v1.json",
+        "docs/bible/contracts/knowledge-freeze-and-release-contract.v1.json",
+        "docs/bible/contracts/knowledge-deprecation-and-rollback-contract.v1.json",
+        "docs/bible/contracts/correction-and-retraction-audit-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    },
+    {
+      "familyId": "incident-and-recovery",
+      "layer": "GOVERNANCE_AND_SAFETY",
+      "candidateCanonical": "docs/football-intelligence/contracts/trusted-restore-and-reconciliation-contract.v1.json",
+      "related": [
+        "docs/bible/contracts/decision-incident-governance-contract.v1.json",
+        "docs/bible/contracts/incident-recovery-validation-contract.v1.json",
+        "docs/football-intelligence/contracts/continuity-mode-governance-contract.v1.json",
+        "docs/football-intelligence/contracts/corrupted-state-quarantine-contract.v1.json",
+        "docs/football-intelligence/contracts/trusted-checkpoint-contract.v1.json",
+        "docs/football-intelligence/contracts/temporal-reconciliation-after-recovery-contract.v1.json",
+        "docs/football-intelligence/contracts/recovery-drill-and-proof-contract.v1.json",
+        "docs/football-intelligence/contracts/graded-reentry-after-recovery-contract.v1.json",
+        "docs/football-intelligence/contracts/recovery-incident-closure-contract.v1.json"
+      ],
+      "state": "PENDING_ADJUDICATION"
+    }
+  ],
+  "consolidationGates": [
+    "FULL_FILE_INVENTORY",
+    "JSON_PARSE_VALIDATION",
+    "UNICODE_CONTROL_CHARACTER_SCAN",
+    "CANONICAL_ID_ASSIGNMENT",
+    "DEPENDENCY_GRAPH_COMPLETE",
+    "DUPLICATE_AND_SUPERSESSION_ADJUDICATION",
+    "IMMUTABLE_GATE_CONTRADICTION_SCAN",
+    "OWNER_ASSIGNMENT",
+    "NAVIGABLE_INDEX_COMPLETE"
+  ],
+  "admissionPolicy": {
+    "newContractBlocksAllowed": false,
+    "exception": "A new contract may be added only when it closes a registry-identified structural gap and is registered in the same change.",
+    "runtimeAuthority": false,
+    "documentationApprovalIsNotRuntimeApproval": true
+  },
+  "immutableRules": [
+    "Human review cannot waive exact fixture identity or exact market identity.",
+    "Human review cannot waive Bet365, freshness, LIVE statistics, evidence, Value, committee vetoes or Shadow Ledger requirements.",
+    "Ambiguous mandatory identity requires blocking or abstention until resolved by verifiable evidence.",
+    "No documentation artifact authorizes automatic betting, payment or publication."
+  ]
+}
