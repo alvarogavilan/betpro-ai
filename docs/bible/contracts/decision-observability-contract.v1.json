@@ -1,0 +1,32 @@
+{
+  "contract": "decision-observability",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define the minimum telemetry required to explain every candidate decision without changing runtime behavior.",
+  "required_dimensions": [
+    "candidate_id",
+    "fixture_id",
+    "market_identity",
+    "decision_phase",
+    "provider_state",
+    "evidence_state",
+    "committee_state",
+    "nearest_blocker",
+    "decision_timestamp"
+  ],
+  "required_events": [
+    "candidate_created",
+    "evidence_attached",
+    "blocker_added",
+    "blocker_cleared",
+    "committee_evaluated",
+    "transition_requested",
+    "transition_denied",
+    "transition_completed"
+  ],
+  "invariants": [
+    "Telemetry must never authorize a state transition.",
+    "Missing telemetry is a governance defect, not permission to proceed.",
+    "Bet365, exact market identity, live statistics, sporting thesis, evidence, value, committee vetoes, Shadow Ledger and human review remain mandatory."
+  ]
+}
