@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registryId": "betpro-football-intelligence-overlap-adjudication",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "PARTIAL_ADJUDICATION",
   "runtimeAuthority": false,
   "documentationApprovalIsNotRuntimeApproval": true,
@@ -11,17 +11,14 @@
     "A subordinate profile may constrain or project a canonical artifact but may not compete with it.",
     "Explanation artifacts may not alter committee decisions, hide vetoes or elevate confidence.",
     "Abstention and retirement are distinct lifecycle outcomes: abstention may be revalidated, retirement requires a new governed candidate identity.",
+    "Graph schema, graph semantics, retrieval governance and corpus completeness are distinct authorities.",
     "No adjudication authorizes runtime adoption, automatic betting, payment or publication."
   ],
   "adjudications": [
     {
       "familyId": "human-review",
       "state": "ADJUDICATED",
-      "canonicalAuthority": {
-        "path": "docs/bible/human-review-packet-contract.v1.json",
-        "canonicalId": "betpro.decision.human-review.packet",
-        "responsibility": "Complete operational packet required for entry into PENDING_HUMAN_REVIEW."
-      },
+      "canonicalAuthority": {"path":"docs/bible/human-review-packet-contract.v1.json","canonicalId":"betpro.decision.human-review.packet","responsibility":"Complete operational packet required for entry into PENDING_HUMAN_REVIEW."},
       "subordinateArtifacts": [
         {"path":"docs/bible/contracts/human-review-evidence-packet-contract.v1.json","canonicalId":"betpro.decision.human-review.evidence-profile","relationship":"EXTENDS","role":"Minimum reviewer-visible evidence profile embedded within the complete human-review packet."},
         {"path":"docs/bible/contracts/pending-human-review-transition-contract.v1.json","canonicalId":"betpro.decision.human-review.transition","relationship":"GOVERNS","role":"State-transition rules; does not define packet contents."},
@@ -34,11 +31,7 @@
     {
       "familyId": "committee-reasoning",
       "state": "ADJUDICATED",
-      "canonicalAuthority": {
-        "path": "docs/bible/committee-reasoning-contract.v1.json",
-        "canonicalId": "betpro.decision.committee.reasoning-record",
-        "responsibility": "Canonical structured decision and reasoning record."
-      },
+      "canonicalAuthority": {"path":"docs/bible/committee-reasoning-contract.v1.json","canonicalId":"betpro.decision.committee.reasoning-record","responsibility":"Canonical structured decision and reasoning record."},
       "subordinateArtifacts": [
         {"path":"docs/bible/contracts/committee-quorum-and-veto-contract.v1.json","canonicalId":"betpro.decision.committee.quorum-veto","relationship":"GOVERNS","role":"Decision procedure, quorum and veto authority."},
         {"path":"docs/bible/committee-explanation-contract.v1.json","canonicalId":"betpro.decision.committee.explanation","relationship":"PRODUCES","role":"Human-readable auditable projection of the canonical reasoning record."},
@@ -50,28 +43,26 @@
     {
       "familyId": "uncertainty-and-candidate-lifecycle",
       "state": "ADJUDICATED",
-      "canonicalAuthority": {
-        "path": "docs/bible/uncertainty-and-abstention-contract.v1.json",
-        "canonicalId": "betpro.decision.uncertainty.abstention",
-        "responsibility": "Canonical uncertainty dimensions, mandatory abstention conditions and recovery requirements."
-      },
+      "canonicalAuthority": {"path":"docs/bible/uncertainty-and-abstention-contract.v1.json","canonicalId":"betpro.decision.uncertainty.abstention","responsibility":"Canonical uncertainty dimensions, mandatory abstention conditions and recovery requirements."},
       "subordinateArtifacts": [
         {"path":"docs/bible/uncertainty-propagation-contract.v1.json","canonicalId":"betpro.decision.uncertainty.propagation","relationship":"EXTENDS","role":"Propagates upstream uncertainty and preserves source links; it cannot clear hard gates."},
         {"path":"docs/bible/contracts/abstention-quality-contract.v1.json","canonicalId":"betpro.governance.abstention.quality","relationship":"VALIDATES","role":"Audits whether an abstention is specific, traceable and revalidatable without disguising rejection or veto."},
         {"path":"docs/bible/contracts/safe-exit-and-candidate-retirement-contract.v1.json","canonicalId":"betpro.governance.candidate.retirement","relationship":"GOVERNS","role":"Defines irreversible retirement of a candidate identity and preservation of its final snapshot and blocker chain."}
       ],
       "lifecycle": ["QUANTIFY_UNCERTAINTY","PROPAGATE_UNCERTAINTY","ABSTAIN_WHEN_REQUIRED","VALIDATE_ABSTENTION_QUALITY","REVALIDATE_OR_RETIRE"],
-      "decision": "Abstention is a governed temporary outcome with a defined revalidation path. Retirement is a terminal outcome for that candidate identity and requires a new governed identity for any future review."
+      "decision": "Abstention is a governed temporary outcome with a defined revalidation path. Retirement is terminal for that candidate identity."
     },
     {
       "familyId": "knowledge-registry-and-manifest",
-      "state": "PENDING_FILE_LEVEL_ADJUDICATION",
-      "candidateArtifacts": [
-        "docs/bible/knowledge-graph-schema.v1.json",
-        "docs/bible/knowledge-graph-v2-contract.v1.json",
-        "docs/bible/governed-knowledge-registry-contract.v1.json",
-        "docs/football-intelligence-bible/contracts/master-manifest-governance-contract.v1.json"
-      ]
+      "state": "ADJUDICATED",
+      "authorities": [
+        {"path":"docs/bible/knowledge-graph-schema.v1.json","canonicalId":"betpro.football.knowledge-graph.record-schema","responsibility":"Machine-validatable shape of knowledge-graph records.","relationship":"IMPLEMENTS_SCHEMA"},
+        {"path":"docs/bible/knowledge-graph-v2-contract.v1.json","canonicalId":"betpro.football.knowledge-graph.semantics","responsibility":"Semantic node, edge, temporal, provenance and inference rules for the football knowledge graph.","relationship":"GOVERNS"},
+        {"path":"docs/bible/governed-knowledge-registry-contract.v1.json","canonicalId":"betpro.governance.knowledge.retrieval-registry","responsibility":"Status, version, hash, scope and retrieval allowlist for governed knowledge assets.","relationship":"GOVERNS"},
+        {"path":"docs/football-intelligence-bible/contracts/master-manifest-governance-contract.v1.json","canonicalId":"betpro.governance.bible.master-manifest","responsibility":"Completeness manifest for every governed artifact in the documentary corpus.","relationship":"VALIDATES"}
+      ],
+      "authorityChain": ["KNOWLEDGE_GRAPH_RECORD_SCHEMA","KNOWLEDGE_GRAPH_SEMANTICS","GOVERNED_RETRIEVAL_REGISTRY","BIBLE_MASTER_MANIFEST"],
+      "decision": "The graph schema validates record shape; graph v2 defines domain semantics; the governed registry controls active retrieval; the master manifest validates documentary corpus completeness. None substitutes for another or grants runtime authority."
     },
     {
       "familyId": "documentary-closure-and-adoption",
