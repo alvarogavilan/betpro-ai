@@ -1,0 +1,20 @@
+{
+  "contract": "maintenance-ownership-and-escalation",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Asignar responsabilidad efectiva sobre mantenimiento, revisión y escalado de cada área gobernada.",
+  "required_roles": [
+    "primary_owner",
+    "secondary_owner",
+    "risk_reviewer",
+    "runtime_liaison",
+    "human_approver"
+  ],
+  "rules": [
+    "Cada contrato debe tener propietario primario y sustituto identificables.",
+    "Los incumplimientos vencidos deben escalarse según impacto y dependencia.",
+    "La falta de propietario bloquea renovación y adopción.",
+    "El propietario documental no puede autoaprobar excepciones materiales.",
+    "Toda transferencia de responsabilidad debe preservar historial y obligaciones abiertas."
+  ]
+}
