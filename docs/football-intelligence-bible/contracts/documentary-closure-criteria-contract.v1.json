@@ -1,0 +1,18 @@
+{
+  "contractId": "documentary-closure-criteria-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define objective criteria for closing the initial documentary construction phase.",
+  "closureCriteria": [
+    "All planned governance blocks are represented by versioned artifacts.",
+    "Global coverage, traceability, conflict and gap audits have no unresolved critical findings.",
+    "Maintenance ownership, review cadence, expiry and retirement controls are defined.",
+    "A canonical handoff package identifies implementation prerequisites and prohibited assumptions.",
+    "The exact-head CI state is recorded and no merge occurs while required checks fail."
+  ],
+  "nonCriteria": [
+    "Document count alone is not evidence of readiness.",
+    "Mergeability alone is not evidence of safety.",
+    "Documentary closure is not runtime implementation, deployment or production approval."
+  ]
+}
