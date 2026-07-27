@@ -18,5 +18,15 @@
     "Las limitaciones y riesgos residuales deben ser visibles.",
     "Una certificación no autoriza por sí sola producción ni decisiones automáticas.",
     "La revocación debe bloquear nuevas adopciones dependientes hasta revalidación."
+  ],
+  "security_invariants": [
+    "bet365_required",
+    "market_identity_exact",
+    "freshness_required",
+    "live_statistics_required",
+    "sporting_thesis_required",
+    "committee_vetoes_preserved",
+    "shadow_ledger_preserved",
+    "human_review_required"
   ]
 }
