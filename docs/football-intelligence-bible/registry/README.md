@@ -16,8 +16,11 @@ Adjudicated families:
 
 - `committee-reasoning`
 - `human-review`
+- `uncertainty-and-candidate-lifecycle`
+- `knowledge-registry-and-manifest`
+- `documentary-closure-and-adoption`
 
-Pending families include football ontology, football reasoning, knowledge lifecycle, incident and recovery, uncertainty lifecycle, knowledge registry/manifest boundaries, and documentary closure/adoption content.
+Pending families include football ontology, football reasoning, knowledge lifecycle, and incident and recovery. Full path-level inventory, canonical-ID coverage, dependency graph, ownership and validation gates are still incomplete.
 
 ## Non-authorization
 
