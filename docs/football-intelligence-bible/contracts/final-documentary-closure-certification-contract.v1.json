@@ -5,12 +5,12 @@
   "purpose": "Define the final, revocable certification for completion of the initial Bible documentary phase.",
   "preconditions": [
     "All sixteen planned governance blocks are present.",
-    "The canonical inventory contains 128 governed contracts.",
+    "The governed sequence contains 132 contracts at the close of block 16, subject to reconciliation against the canonical repository inventory before formal certification or merge.",
     "Closure criteria, completeness evidence, independent assurance and maintenance controls are satisfied.",
     "The exact-head CI result is explicitly recorded.",
     "No runtime, provider, threshold, committee, delivery, payment or deployment behavior has been changed by this phase."
   ],
-  "certificationMeaning": "The initial documentary architecture is complete enough to enter controlled implementation planning.",
+  "certificationMeaning": "The initial documentary architecture is complete enough to enter controlled implementation planning after inventory reconciliation and required CI validation.",
   "certificationDoesNotMean": [
     "Runtime readiness.",
     "Production approval.",
