@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Scenario Reasoning Graph Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Represent bounded alternative match scenarios without treating any hypothetical branch as observed truth.",
+  "nodeTypes": ["CURRENT_STATE", "HYPOTHESIS", "TRIGGER", "SCENARIO_STATE", "INVALIDATOR", "OBSERVATION", "DECISION_IMPACT"],
+  "edgeTypes": ["MAY_LEAD_TO", "REQUIRES", "CONTRADICTS", "INVALIDATES", "SUPPORTED_BY", "WOULD_CHANGE"],
+  "requiredFields": ["scenarioId", "fixtureId", "createdAt", "knowledgeCutoff", "baseStateId", "assumptions", "branches", "probabilityStatus", "limitations"],
+  "rules": [
+    "Scenario branches are hypothetical and must be labelled as such.",
+    "No numeric branch probability may be invented when no governed model supports it.",
+    "Every branch must state its trigger, falsifier, time horizon and decision relevance.",
+    "Observed events supersede incompatible hypothetical branches but do not rewrite the historical trace.",
+    "Counterfactual and scenario evidence cannot substitute for current LIVE statistics or fresh exact prices.",
+    "A scenario graph may explain sensitivity but cannot create pick eligibility."
+  ],
+  "requiredViews": ["baseCase", "adverseCase", "alternativeCase", "branchInvalidators", "decisionSensitivity"],
+  "adoptionGate": "Offline validation and shadow-only evaluation are required before any implementation."
+}
