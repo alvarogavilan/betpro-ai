@@ -20,14 +20,32 @@ test('CEO HQ never claims X publication without a real post id',()=>{
   assert.match(model.marketing.detail,/Sin postId real/);
 });
 
-test('CEO HQ renders one focused mobile command screen without secondary navigation',()=>{
+test('CEO HQ renders one focused mobile command screen and a clickable operations portal',()=>{
   const html=renderCeoHqHtml(buildCeoHqModel({now:new Date('2026-07-28T10:00:00Z')}));
   assert.match(html,/Centro de mando/);
   assert.match(html,/viewport-fit=cover/);
   assert.match(html,/Bandeja del CEO/);
   assert.match(html,/Pipeline de picks/);
-  assert.match(html,/COMUNICACIONES/);
+  assert.match(html,/Base de operaciones/);
+  assert.match(html,/Opinión ejecutiva/);
   assert.doesNotMatch(html,/href="\/ceo\?view=/);
+});
+
+test('CEO HQ exposes the existing governed tools from one screen',()=>{
+  const model=buildCeoHqModel({now:new Date('2026-07-28T10:00:00Z')});
+  const hrefs=model.tools.map(tool=>tool.href);
+  assert.ok(hrefs.includes('/api/operations/pick-status'));
+  assert.ok(hrefs.includes('/live/picks-scan-now'));
+  assert.ok(hrefs.includes('/live/production-audit'));
+  assert.ok(hrefs.includes('/api/operations/first-pick-audit-summary'));
+  assert.ok(hrefs.includes('/live/readiness-console'));
+  assert.ok(hrefs.includes('/live/radar-console'));
+  assert.ok(hrefs.includes('/live/bet365-verify-console'));
+  assert.ok(hrefs.includes('/live/bible-console'));
+  const html=renderCeoHqHtml(model);
+  assert.equal((html.match(/class="tool"/g)||[]).length,model.tools.length);
+  assert.match(html,/Auditoría de producción/);
+  assert.match(html,/Biblia interactiva/);
 });
 
 test('Telegram renders exactly two real review pieces inside the same screen',async()=>{
@@ -64,6 +82,7 @@ test('CEO HQ handler aggregates sources without side effects',async()=>{
   const html=await response.text();
   assert.match(html,/12\.00 €/);
   assert.match(html,/x-123/);
+  assert.match(html,/Prioridad inmediata/);
 });
 
 test('CEO HQ rejects mutating HTTP methods',async()=>{
