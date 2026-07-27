@@ -1,0 +1,23 @@
+{
+  "contract": "documentation-debt-register",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Registrar y gobernar deuda documental sin ocultarla ni normalizarla.",
+  "debt_fields": [
+    "debt_id",
+    "affected_contracts",
+    "risk_class",
+    "owner",
+    "created_at",
+    "target_resolution",
+    "temporary_controls",
+    "status"
+  ],
+  "rules": [
+    "Toda deuda documental material debe registrarse y clasificarse.",
+    "La deuda crítica bloquea certificación de completitud y nuevas adopciones afectadas.",
+    "Los controles temporales deben ser explícitos, verificables y con caducidad.",
+    "Cerrar deuda requiere evidencia de corrección y revisión independiente cuando sea crítica.",
+    "La deuda no puede utilizarse para rebajar salvaguardas obligatorias."
+  ]
+}
