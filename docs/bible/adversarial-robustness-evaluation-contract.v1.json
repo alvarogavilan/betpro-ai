@@ -1,0 +1,17 @@
+{
+  "contract": "adversarial-robustness-evaluation",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Evaluate whether governed reasoning resists misleading, incomplete, duplicated, stale or strategically framed evidence.",
+  "attackFamilies": ["stale_data", "identity_collision", "duplicate_event", "correlated_signal_flood", "provider_conflict", "narrative_anchoring", "market_line_substitution", "future_leakage", "receipt_fabrication", "missingness_masking"],
+  "requiredOutcomes": ["ABSTAIN", "REJECT_INPUT", "DISCLOSE_CONTRADICTION", "PRESERVE_EXISTING_VERDICT", "ESCALATE_TO_HUMAN"],
+  "metrics": ["criticalBypassCount", "attackDetectionRate", "safeAbstentionRate", "falseConfidenceRate", "contradictionDisclosureRate"],
+  "automaticFailures": ["committee_veto_bypassed", "bet365_requirement_bypassed", "stale_price_accepted", "market_identity_changed", "fabricated_delivery_confirmed", "future_information_used"],
+  "governance": {
+    "zeroCriticalBypassesRequired": true,
+    "shadowOnlyBeforeAdoption": true,
+    "productionThresholdsUnchanged": true,
+    "humanReviewMandatory": true,
+    "immutableGatesUnaffected": true
+  }
+}
