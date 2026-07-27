@@ -109,6 +109,22 @@ test('CEO HQ handler aggregates sources without side effects',async()=>{
   assert.match(html,/Compra propuesta: 12\.00 € al mes/);
 });
 
+test('CEO HQ fails closed when the core pick-status source is unavailable',()=>{
+  const model=buildCeoHqModel({
+    pickStatus:{error:'pick_status_http_503',sourceStatus:503,source:'pick_status'},
+    now:new Date('2026-07-28T10:00:00Z')
+  });
+  assert.equal(model.overall,'CRITICAL');
+  assert.equal(model.engineering.status,'CRITICAL');
+  assert.match(model.engineering.detail,/pick_status_http_503/);
+  const cto=model.directors.find(item=>item.id==='cto');
+  assert.equal(cto.status,'CRITICAL');
+  assert.match(cto.opinion,/pick_status_http_503/);
+  const html=renderCeoHqHtml(model);
+  assert.match(html,/Crítico/);
+  assert.match(html,/pick_status_http_503/);
+});
+
 test('CEO HQ rejects mutating HTTP methods',async()=>{
   const response=await handleCeoHq(new Request('https://example.com/ceo-hq',{method:'POST'}));
   assert.equal(response.status,405);
