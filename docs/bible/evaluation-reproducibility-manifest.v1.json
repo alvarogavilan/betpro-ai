@@ -1,0 +1,17 @@
+{
+  "contract": "evaluation-reproducibility-manifest",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Record every dependency required to reproduce an evaluation result exactly.",
+  "requiredFields": ["runId", "commitSha", "datasetId", "datasetHash", "policyVersions", "schemaVersions", "evaluatorVersion", "runtimeVersion", "seed", "clock", "inputArtifacts", "outputArtifacts"],
+  "artifactRules": ["content_addressed", "immutable_after_close", "retention_declared", "redaction_recorded", "access_logged"],
+  "reproductionStatuses": ["NOT_ATTEMPTED", "REPRODUCED_EXACTLY", "REPRODUCED_WITH_EXPLAINED_DIFF", "FAILED_TO_REPRODUCE", "ARTIFACTS_UNAVAILABLE"],
+  "hardFailures": ["missing_commit_sha", "mutable_dataset_reference", "unpinned_evaluator", "missing_seed_when_nondeterministic", "unexplained_hash_difference"],
+  "governance": {
+    "productionAuthority": false,
+    "exactHeadRequired": true,
+    "artifactIntegrityRequired": true,
+    "humanReviewForDifferences": true,
+    "immutableGatesUnaffected": true
+  }
+}
