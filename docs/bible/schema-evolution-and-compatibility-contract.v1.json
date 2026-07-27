@@ -1,0 +1,17 @@
+{
+  "contract": "betpro.schema-evolution-and-compatibility",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "versioning": {"format": "semantic-versioning", "breakingChange": "major", "additiveCompatibleChange": "minor", "clarification": "patch"},
+  "requiredChangeRecord": ["contractName", "fromVersion", "toVersion", "changeType", "rationale", "affectedFields", "migrationPlan", "rollbackPlan", "testCases", "owner", "approvedAt"],
+  "compatibilityRules": [
+    "Required fields cannot be removed or weakened in a minor or patch release.",
+    "Unknown enum values must not be silently coerced into favorable states.",
+    "Historical records retain the schema version under which they were created.",
+    "Migration must preserve provenance, valid time, recorded time, contradictions and vetoes.",
+    "No schema migration may convert missing evidence into present evidence."
+  ],
+  "gates": ["static validation", "fixture corpus migration", "adversarial compatibility tests", "shadow-only verification", "separate implementation PR", "exact-head green CI", "human approval"],
+  "forbidden": ["in-place undocumented mutation", "silent default that relaxes governance", "backfill with fabricated values", "runtime adoption from documentation alone"],
+  "governance": {"cannotAuthorizePick": true, "immutableGatesRemain": true}
+}
