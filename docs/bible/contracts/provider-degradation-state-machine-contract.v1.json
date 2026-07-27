@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://bible/provider-degradation-state-machine-contract/v1",
+  "title": "Provider Degradation State Machine Contract",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define governed provider health states and their permitted influence on evidence and decisions.",
+  "states": ["healthy", "suspect", "degraded", "quarantined", "recovering", "retired"],
+  "signals": ["latency", "freshness", "schema_errors", "entity_mismatch", "contradiction_rate", "missingness", "historical_accuracy", "authentication_failure"],
+  "transitions": ["healthy_to_suspect", "suspect_to_degraded", "degraded_to_quarantined", "quarantined_to_recovering", "recovering_to_healthy", "any_to_retired"],
+  "hardRules": [
+    "A degraded provider cannot be treated as fully independent corroboration.",
+    "A quarantined provider contributes no positive evidence.",
+    "Recovery requires a defined observation window and successful replay checks.",
+    "No fallback provider may bypass mandatory Bet365 validation or exact market identity."
+  ]
+}
