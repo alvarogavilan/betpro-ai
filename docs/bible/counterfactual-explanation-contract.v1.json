@@ -1,0 +1,9 @@
+{
+  "title":"BetPro AI Counterfactual Explanation Contract","version":"1.0.0","status":"governed-documentation-only",
+  "purpose":"Explain which minimal evidence changes would alter a governed reasoning disposition without claiming causality or relaxing gates.",
+  "required":["decisionContext","actualDisposition","governingBlockers","counterfactualChanges","unchangedEvidence","causalStatus","confidence","limitations"],
+  "counterfactualTypes":["evidence_removed","evidence_added","evidence_reversed","freshness_restored","identity_resolved","contradiction_resolved","veto_removed_by_new_fact"],
+  "rules":["Change the smallest coherent evidence set.","Keep immutable gates fixed.","Do not substitute hypothetical odds or statistics for real evidence.","Distinguish sufficient, necessary and merely influential changes.","Counterfactuals must preserve chronology and football plausibility.","A hypothetical committee approval may not be used to explain away a real veto."],
+  "outputDispositions":["UNCHANGED","WOULD_ABSTAIN","WOULD_REQUIRE_REEVALUATION","WOULD_REACH_NEXT_GOVERNED_STATE"],
+  "forbidden":["The pick would win if...","Invented provider payloads","Changing thresholds to obtain approval","Post-hoc outcome reasoning","Presenting correlation as cause"]
+}
