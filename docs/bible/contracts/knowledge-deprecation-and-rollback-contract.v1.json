@@ -1,0 +1,15 @@
+{
+  "id": "knowledge-deprecation-and-rollback-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Govern retirement, replacement and rollback of knowledge artifacts and reasoning contracts.",
+  "required_fields": ["artifact_id", "current_version", "replacement_version", "reason", "effective_at", "affected_consumers", "migration_plan", "rollback_target", "approver"],
+  "rules": [
+    "Deprecated knowledge remains addressable for historical replay.",
+    "Replacement never mutates past decision snapshots.",
+    "Breaking changes require explicit migration and compatibility assessment.",
+    "Rollback restores a previously approved artifact, not an ad hoc reconstruction.",
+    "Consumers must fail closed when a required governed artifact is unavailable."
+  ],
+  "states": ["active", "deprecated", "revoked", "superseded", "rollback_only"],
+  "prohibited": ["silent_deletion", "history_rewrite", "unapproved_reactivation", "fallback_to_ungoverned_knowledge"]
+}
