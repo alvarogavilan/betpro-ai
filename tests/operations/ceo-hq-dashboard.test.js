@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {buildCeoHqModel,handleCeoHq,renderCeoHqHtml} from '../../src/operations/ceo-hq-dashboard.js';
 
-test('CEO HQ elevates real human-review candidates as a CEO decision',()=>{
+test('CEO HQ elevates real human-review candidates into the CEO attention queue',()=>{
   const model=buildCeoHqModel({
     pickStatus:{pickLaneOperational:{prematch:{pendingHumanReview:1,nearestBlocker:null},live:{nearestBlocker:'insufficient_bookmakers'},combination:{nearestBlocker:'two_eligible_picks_required'}},privateReviewSummary:{verifiedReceipts:0}},
     xStatus:{postId:null},costs:{proposedMonthlyEur:0},now:new Date('2026-07-28T10:00:00Z')
   });
   assert.equal(model.overall,'DECISION_REQUIRED');
   assert.equal(model.summary.pendingReview,1);
-  assert.equal(model.decisions[0].id,'PICK_REVIEW');
+  assert.match(model.attention[0].title,/1 candidato/);
   assert.equal(model.safety.automaticBetting,false);
   assert.equal(model.safety.automaticPayments,false);
 });
@@ -17,20 +17,20 @@ test('CEO HQ elevates real human-review candidates as a CEO decision',()=>{
 test('CEO HQ never claims X publication without a real post id',()=>{
   const model=buildCeoHqModel({xStatus:{ready:true},now:new Date('2026-07-28T10:00:00Z')});
   assert.equal(model.summary.xPostVerified,false);
-  assert.match(model.departments.find(item=>item.name==='Marketing y Growth').detail,/Sin postId real/);
+  assert.match(model.marketing.detail,/Sin postId real/);
 });
 
-test('CEO HQ renders separated mobile navigation',()=>{
+test('CEO HQ renders one focused mobile command screen without secondary navigation',()=>{
   const html=renderCeoHqHtml(buildCeoHqModel({now:new Date('2026-07-28T10:00:00Z')}));
   assert.match(html,/Centro de mando/);
   assert.match(html,/viewport-fit=cover/);
-  assert.match(html,/>Inicio</);
-  assert.match(html,/>Revisiones</);
-  assert.match(html,/>Operaciones</);
-  assert.match(html,/>Telegram</);
+  assert.match(html,/Bandeja del CEO/);
+  assert.match(html,/Pipeline de picks/);
+  assert.match(html,/COMUNICACIONES/);
+  assert.doesNotMatch(html,/href="\/ceo\?view=/);
 });
 
-test('Telegram counter is clickable and renders exactly two real review pieces',async()=>{
+test('Telegram renders exactly two real review pieces inside the same screen',async()=>{
   const pickStatus={
     privateReviewSummary:{candidatesReceived:2,verifiedReceipts:0},
     telegramReviewItems:[
@@ -38,23 +38,20 @@ test('Telegram counter is clickable and renders exactly two real review pieces',
       {id:'tg-2',title:'Más de 2,5 goles',destination:'Canal gratis',reason:'Validar texto',status:'PENDING'}
     ]
   };
-  const model=buildCeoHqModel({pickStatus,now:new Date('2026-07-28T10:00:00Z')});
-  assert.equal(model.summary.telegramCount,2);
-  const home=renderCeoHqHtml(model);
-  assert.match(home,/href="\/ceo\?view=telegram"/);
-  const response=await handleCeoHq(new Request('https://example.com/ceo?view=telegram'),{}, {readPickStatus:async()=>pickStatus});
+  const response=await handleCeoHq(new Request('https://example.com/ceo'),{}, {readPickStatus:async()=>pickStatus});
   const html=await response.text();
   assert.match(html,/Telegram · 2/);
   assert.match(html,/Betis gana/);
   assert.match(html,/Más de 2,5 goles/);
   assert.equal((html.match(/class="review-item"/g)||[]).length,2);
+  assert.match(html,/Ver piezas detectadas/);
 });
 
 test('Telegram count without item details is honest about missing source data',()=>{
   const model=buildCeoHqModel({pickStatus:{privateReviewSummary:{candidatesReceived:2}},now:new Date('2026-07-28T10:00:00Z')});
-  const html=renderCeoHqHtml(model,{view:'telegram'});
+  const html=renderCeoHqHtml(model);
   assert.equal((html.match(/class="review-item"/g)||[]).length,2);
-  assert.match(html,/falta exponer el contenido real/);
+  assert.match(html,/Solo existe el contador agregado/);
 });
 
 test('CEO HQ handler aggregates sources without side effects',async()=>{
