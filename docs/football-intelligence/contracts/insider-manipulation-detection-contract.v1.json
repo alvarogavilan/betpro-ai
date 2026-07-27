@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/insider-manipulation-detection-contract/v1",
+  "title": "Insider Manipulation Detection Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Define signals, escalation and containment for suspected internal manipulation of evidence, governance records, reviews or decision traces.",
+  "risk_signals": [
+    "unexpected edits near approval time",
+    "repeated changes by one privileged actor",
+    "suppression of contradictory evidence",
+    "manual replacement of canonical sources",
+    "approval following unexplained privilege escalation",
+    "hash or timestamp discontinuity",
+    "attempted deletion during an incident",
+    "coordination between nominally independent reviewers"
+  ],
+  "detection_controls": [
+    "behavioral baselines",
+    "segregation-of-duties checks",
+    "immutable audit correlation",
+    "independent source comparison",
+    "reviewer independence analysis",
+    "retrospective decision sampling"
+  ],
+  "containment": [
+    "revoke or suspend affected access",
+    "freeze affected releases and approvals",
+    "quarantine dependent evidence",
+    "preserve logs and snapshots",
+    "require independent reinvestigation"
+  ],
+  "fairness_controls": ["signals are not proof", "human investigation required", "document evidence and rationale", "avoid irreversible action without review except immediate containment"],
+  "invariants": ["Suspected manipulation cannot be cured by lowering evidence requirements", "Affected candidates must abstain or return to review"]
+}
