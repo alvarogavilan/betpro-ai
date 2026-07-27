@@ -1,0 +1,9 @@
+{
+  "title":"BetPro AI Causal Evidence Contract","version":"1.0.0","status":"governed-documentation-only",
+  "claimLevels":["DESCRIPTIVE","ASSOCIATIONAL","MECHANISTIC_HYPOTHESIS","CAUSAL_SUPPORTED","CAUSAL_UNRESOLVED"],
+  "requiredFields":["claimId","fixtureId","claimLevel","causeCandidate","effectCandidate","temporalOrder","mechanism","supportingObservations","contradictions","confounders","alternativeCauses","scope","confidence","expiresAt","provenance"],
+  "admissionRules":["Cause must precede effect.","A plausible football mechanism must be stated.","Material confounders such as score state, red cards, substitutions and opponent tactical changes must be considered.","Repeated co-occurrence alone remains associational.","Market movement cannot prove sporting causality.","Post-match outcome cannot retroactively upgrade a causal claim."],
+  "evidenceHierarchy":["single observation","repeated within-match sequence","cross-match pattern with stable definitions","natural contrast or intervention","validated causal study"],
+  "automaticDowngrades":["unknown timestamps","provider event duplication","unresolved identity conflict","mechanism inferred only from result","selection on favorable cases"],
+  "runtimeAuthority":false
+}
