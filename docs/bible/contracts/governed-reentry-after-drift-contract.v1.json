@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/governed-reentry-after-drift/v1",
+  "title": "Governed Re-entry After Drift Contract",
+  "type": "object",
+  "required": ["contractVersion", "driftEventId", "suspendedCapability", "remediationEvidence", "reentryStage"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "driftEventId": {"type": "string"},
+    "suspendedCapability": {"type": "string"},
+    "remediationEvidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["evidenceRef", "kind", "validated"], "properties": {"evidenceRef": {"type": "string"}, "kind": {"enum": ["root_cause", "fix", "regression_test", "shadow_result", "human_approval"]}, "validated": {"type": "boolean"}}}},
+    "reentryStage": {"enum": ["suspended", "offline_only", "shadow_only", "limited", "production"]},
+    "promotionConditions": {"type": "array", "items": {"type": "string"}},
+    "rollbackTrigger": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
