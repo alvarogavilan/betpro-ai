@@ -1,0 +1,12 @@
+{
+  "contract": "recovery-drill-and-proof",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Require periodic, evidence-backed drills proving that governed knowledge and decision context can be restored without weakening safeguards.",
+  "drill_types": ["checkpoint_restore", "corruption_quarantine", "provider_gap_reconciliation", "decision_trace_reconstruction"],
+  "required_evidence": ["scenario", "scope", "participants", "timestamps", "expected_result", "actual_result", "integrity_checks", "unresolved_gaps"],
+  "pass_conditions": ["no invariant relaxation", "no approval carryover", "complete audit trail", "independent review"],
+  "failure_actions": ["record deficiency", "block readiness claim", "assign remediation", "repeat drill after correction"],
+  "forbidden": ["paper-only success declaration", "production activation by drill completion"],
+  "implementation_authority": "none"
+}
