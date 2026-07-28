@@ -59,7 +59,7 @@ test('recovers a valid Bet365-backed consensus beyond the first three catalogue 
   assert.equal(result.raw.events.length,1);
   assert.equal(result.raw.events[0].id,'e19');
   assert.equal(result.raw.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.equal(result.raw.events[0].odds.length,9);
+  assert.equal(result.raw.events[0].odds.length,15);
   assert.equal(result.raw.discovery.mode,'bet365_reference_seed_after_empty_contextual_discovery');
   assert.equal(result.raw.discovery.bet365Seed.distributedCatalogueProbe,true);
   assert.equal(result.raw.discovery.bet365Seed.stopsAfterFirstVerifiedConsensus,true);
