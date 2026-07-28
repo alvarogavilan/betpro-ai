@@ -42,7 +42,7 @@ test('completes Bet365-only event with two fresh real API-Football bookmakers',a
   assert.deepEqual(result.discovery.apiFootballThirdBookmaker.bookmakers,['10Bet','Pinnacle']);
   assert.equal(result.events[0].apiFootballFixture.fixture.id,777);
   assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['10Bet','Bet365','Pinnacle']);
-  assert.equal(result.events[0].odds.length,9);
+  assert.equal(result.events[0].odds.length,11);
   assert.equal(calls.filter(call=>call.host==='v3.football.api-sports.io').length,2);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
 });
