@@ -29,12 +29,18 @@ async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fe
 function marketName(key=''){
   const value=clean(key).toLowerCase();
   if(['h2h','match_winner','match winner','winner','1x2'].includes(value))return'match_winner';
-  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals_over_2_5';
-  if(['btts','both_teams_to_score','both teams score'].includes(value))return'both_teams_to_score';
+  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals';
+  if(['btts','both_teams_to_score','both teams score'].includes(value))return'btts';
   if(['spreads','spread','asian_handicap','asian handicap'].includes(value))return'asian_handicap';
   if(['double_chance','double chance'].includes(value))return'double_chance';
   if(['draw_no_bet','draw no bet','dnb'].includes(value))return'draw_no_bet';
-  return null;
+  return value;
+}
+function governedTheOddsApiMarket(key=''){
+  const market=marketName(key);
+  if(market==='total_goals')return'total_goals_over_2_5';
+  if(market==='btts')return'both_teams_to_score';
+  return ['match_winner','asian_handicap','double_chance','draw_no_bet'].includes(market)?market:null;
 }
 function totalLine(outcome={}){
   const direct=Number(outcome.point??outcome.handicap??outcome.line??outcome.total);
@@ -91,7 +97,7 @@ function fromTheOddsApi(data,meta={}){
   const events=data.map(event=>{
     const context={homeTeam:clean(event.home_team),awayTeam:clean(event.away_team)};
     return{id:clean(event.id),sport:clean(event.sport_key||event.sport_title||'football').toLowerCase(),competition:clean(event.sport_title||event.league||event.sport_key),startsAt:event.commence_time,homeTeam:context.homeTeam,awayTeam:context.awayTeam,status:'scheduled',odds:(Array.isArray(event.bookmakers)?event.bookmakers:[]).flatMap(book=>(Array.isArray(book.markets)?book.markets:[]).flatMap(market=>{
-      const normalizedMarket=marketName(market.key);
+      const normalizedMarket=governedTheOddsApiMarket(market.key);
       return(Array.isArray(market.outcomes)?market.outcomes:[]).map(outcome=>canonicalQuote(normalizedMarket,outcome,context,{decimalOdd:Number(outcome.price),bookmaker:clean(book.title||book.key||meta.provider),timestamp:book.last_update||market.last_update||fetchedAt})).filter(Boolean);
     }))};
   });
@@ -120,14 +126,28 @@ async function enrichApiFootballRows(data,cfg,fetchImpl=fetch){
   for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
-function apiFootballMarkets(book={},timestamp=null){
-  const converted=(Array.isArray(book.bets)?book.bets:[]).map(bet=>({name:bet.name||bet.label,label:bet.label,period:bet.period,updatedAt:timestamp,odds:(Array.isArray(bet.values)?bet.values:[]).filter(value=>value?.suspended!==true&&comparable(value?.status)!=='suspended').map(value=>({selection:value.value??value.name??value.label,odd:value.odd,line:value.line??value.handicap??value.total,team:value.team,player:value.player}))}));
-  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).filter(marketTaxonomy.analyzedMarketQuote);
+function canonicalizeApiFootballQuote(quote={},context={}){
+  const normalizedSelection=comparable(quote.selection);
+  if(quote.market==='match_winner'){
+    if(context.homeTeam&&normalizedSelection===comparable(context.homeTeam))return{...quote,selection:'home'};
+    if(context.awayTeam&&normalizedSelection===comparable(context.awayTeam))return{...quote,selection:'away'};
+    if(['draw','x','empate'].includes(normalizedSelection))return{...quote,selection:'draw'};
+  }
+  if(quote.market==='total_goals'&&quote.period==='full_match'&&Number(quote.line)===2.5&&['over','under'].includes(normalizedSelection))return{...quote,market:'total_goals_over_2_5',family:'total_goals_over_2_5',selection:normalizedSelection};
+  if(quote.market==='btts'){
+    if(['yes','sí','si'].includes(normalizedSelection))return{...quote,market:'both_teams_to_score',family:'both_teams_to_score',selection:'yes'};
+    if(normalizedSelection==='no')return{...quote,market:'both_teams_to_score',family:'both_teams_to_score',selection:'no'};
+  }
+  return quote;
 }
-function apiFootballPreMatchOdds(row,meta,fetchedAt){return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt));}
+function apiFootballMarkets(book={},timestamp=null,context={}){
+  const converted=(Array.isArray(book.bets)?book.bets:[]).map(bet=>({name:bet.name||bet.label,label:bet.label,period:bet.period,updatedAt:timestamp,odds:(Array.isArray(bet.values)?bet.values:[]).filter(value=>value?.suspended!==true&&comparable(value?.status)!=='suspended').map(value=>({selection:value.value??value.name??value.label,odd:value.odd,line:value.line??value.handicap??value.total,team:value.team,player:value.player}))}));
+  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).map(quote=>canonicalizeApiFootballQuote(quote,context)).filter(marketTaxonomy.analyzedMarketQuote);
+}
+function apiFootballPreMatchOdds(row,meta,fetchedAt){const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt,context));}
 function apiFootballLiveOdds(row,meta,fetchedAt){
   const converted={name:clean(meta.bookmaker||'API-Football live odds'),bets:Array.isArray(row.odds)?row.odds:[]};
-  return apiFootballMarkets(converted,row.update||fetchedAt).filter(quote=>quote.period==='live'||quote.period==='full_match');
+  return apiFootballMarkets(converted,row.update||fetchedAt,{}).filter(quote=>quote.period==='live'||quote.period==='full_match');
 }
 function fromApiFootball(data,meta={},nowMs=Date.now()){
   const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');const fetchedAt=nowIso(nowMs);
