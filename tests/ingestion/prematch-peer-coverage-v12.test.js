@@ -38,9 +38,10 @@ test('a Bet365-only market is not counted as an accepted governed opportunity',(
   }
 });
 
-test('production requests two bookmaker regions but only the h2h market',()=>{
+test('production requests both peer regions and the governed market basket',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   assert.match(wrangler,/BETPRO_THE_ODDS_API_REGIONS = "eu,uk"/);
-  assert.match(wrangler,/BETPRO_THE_ODDS_API_MARKETS = "h2h"/);
-  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-23-peer-bookmaker-coverage-v13"/);
+  assert.match(wrangler,/BETPRO_THE_ODDS_API_MARKETS = "h2h,totals,btts,spreads"/);
+  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-27-ordered-prematch-handoff-v94"/);
+  assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
 });
