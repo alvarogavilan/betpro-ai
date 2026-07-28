@@ -115,6 +115,27 @@ test('persists without requesting Telegram review or using the network',async()=
   }
 });
 
+// Diagnosis: persistShadowPickRecord() made two sequential unguarded LIVE_KV.put() calls -- the
+// durable record itself, then the "betpro:shadow:picks:latest" pointer used by admin tooling
+// (e.g. private-telegram-pick-admin.js's latestRecord()) to find the most recent pending pick.
+// If the second write failed, the exception propagated uncaught into handoffBestPickToPrivateReview()
+// (pick-review-handoff.js), which has no try/catch around this call -- aborting the rest of that
+// governed review cycle tick even though the actual pick record had already been safely persisted.
+test('persists the record even when the secondary latest-pointer write fails, without throwing',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const originalPut=LIVE_KV.put.bind(LIVE_KV);
+  LIVE_KV.put=async(key,value)=>{
+    if(key==='betpro:shadow:picks:latest')throw new Error('kv_put_failed');
+    return originalPut(key,value);
+  };
+  const result=await persistShadowPickRecord({LIVE_KV},{proposal:proposal(),recordId:'record-pointer-failure',now:'2026-07-16T12:02:00Z'});
+  assert.equal(result.persisted,true);
+  assert.equal(result.latestPointerPersisted,false);
+  assert.match(result.latestPointerError,/kv_put_failed/);
+  assert.ok(LIVE_KV.values.has(result.key), 'the record itself must still be durably persisted');
+  assert.equal(LIVE_KV.values.has('betpro:shadow:picks:latest'), false, 'the pointer write genuinely failed and must not appear to have succeeded');
+});
+
 test('persists safely when private Telegram is not configured',async()=>{
   const LIVE_KV=new MemoryKV();
   const result=await persistShadowPickRecord({LIVE_KV},{proposal:proposal(),recordId:'record-no-telegram',now:'2026-07-16T12:02:00Z'});

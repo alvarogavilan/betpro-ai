@@ -80,8 +80,18 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
-  await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
-  return {...built,record:built.record,persisted:true,key,externalEffectsExecuted:false};
+  // The record above is the durable evidence and is already safely persisted at this point.
+  // The ":latest" pointer is a secondary index only -- if writing it fails, the record must not
+  // be lost and this must not throw uncaught into the governed review cycle that called us; the
+  // failure is surfaced instead so it can be observed/reconciled without losing the pick itself.
+  let latestPointerPersisted=true,latestPointerError=null;
+  try{
+    await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
+  }catch(error){
+    latestPointerPersisted=false;
+    latestPointerError=text(error?.message||error);
+  }
+  return {...built,record:built.record,persisted:true,key,externalEffectsExecuted:false,latestPointerPersisted,latestPointerError};
 }
 
 export {publicationSnapshot};
