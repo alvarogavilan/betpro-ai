@@ -20,7 +20,7 @@ function currentFeedResult(schedulerResult={},feedResult={}){return schedulerRes
 function prematchNearestBlocker({schedulerResult={},feedResult={},candidates=0,blockers=[]}={}){
   const current=currentFeedResult(schedulerResult,feedResult),providerError=text(schedulerResult?.metrics?.providerError||current?.metrics?.providerError),rejections=rejectionEntries(current?.rejectionReasons);
   if(providerError)return providerError;
-  if(schedulerResult?.skipped===true)return text(schedulerResult.reason)||'SCHEDULER_SKIPPED';
+  if(schedulerResult?.skipped===true)return schedulerResult.liveOnly===true?'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION':text(schedulerResult.reason)||'SCHEDULER_SKIPPED';
   if(number(current?.eventsReceived??schedulerResult?.metrics?.eventsReceived)===0)return'NO_PROVIDER_EVENTS';
   if(number(current?.opportunitiesAccepted??schedulerResult?.metrics?.opportunitiesAccepted)===0)return rejections[0]?.reason||'NO_ACCEPTED_MARKET_QUOTES';
   return unique([...blockers,...list(current?.blockers)])[0]||(candidates===0?'NO_GOVERNED_PREMATCH_PICK':null);

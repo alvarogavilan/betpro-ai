@@ -21,6 +21,6 @@ test('assigns the verified 7500 daily allowance only to API-Football', () => {
 });
 
 test('preserves the separated LIVE and PREMATCH schedules', () => {
-  assert.match(wrangler, /crons = \["\* \* \* \* \*", "0 6,12,19 \* \* \*"\]/);
+  assert.match(wrangler, /crons = \["\*\/15 \* \* \* \*", "7 \* \* \* \*"\]/);
   assert.equal(value('BETPRO_CRON_DRY_RUN'), 'true');
 });

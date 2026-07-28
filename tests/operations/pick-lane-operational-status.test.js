@@ -92,6 +92,23 @@ test('adaptive cadence never reuses stale prematch counts and still reports LIVE
   assert.equal(status.live.fixturesReceived,12);
 });
 
+test('LIVE-only provider isolation is reported distinctly from a plain adaptive-cadence skip',()=>{
+  const cycle=governed();
+  cycle.prematch=[];
+  cycle.metrics.prematchCandidates=0;
+  cycle.metrics.prematchReviewsRequested=0;
+  const status=buildPickLaneOperationalStatus({
+    schedulerResult:{ok:true,skipped:true,reason:'adaptive_cadence',liveOnly:true,source:'live_provider_isolation',metrics:{}},
+    feedResult:feed(),
+    governedCycle:cycle,
+    privateReviewSummary:{failed:0}
+  });
+  assert.equal(status.prematch.nearestBlocker,'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION');
+  assert.notEqual(status.prematch.nearestBlocker,'adaptive_cadence');
+  assert.equal(status.live.attempted,true);
+  assert.equal(status.live.fixturesReceived,12);
+});
+
 test('message exposes the exact stage counts without private identifiers',()=>{
   const status=buildPickLaneOperationalStatus({schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}});
   const message=buildPickLaneOperationalTelegramMessage(status);
