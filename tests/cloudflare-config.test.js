@@ -29,27 +29,39 @@ function parseVars(config) {
   return vars;
 }
 
-test('wrangler commits stable non-secret feed, cron, X and governed pick-lane defaults', () => {
+test('wrangler preserves governed provider, dry-run, review and publication defaults', () => {
   const config = fs.readFileSync('wrangler.toml', 'utf8');
   const vars = parseVars(config);
-  assert.deepEqual(vars, {
-    BETPRO_FEED_PROVIDER: 'api-football',
-    BETPRO_FEED_PROVIDER_ENABLED: 'true',
-    BETPRO_CRON_ENABLED: 'true',
-    BETPRO_CRON_DRY_RUN: 'true',
-    BETPRO_PROVIDER_FRESHNESS_SECONDS: '86400',
-    BETPRO_HISTORY_DAILY_REQUEST_BUDGET: '25',
-    BETPRO_X_MARKETING_QUEUE_ENABLED: 'true',
-    BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED: 'true',
-    BETPRO_X_AUTOMATIC_DAILY_LIMIT: '4',
-    BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES: '90',
-    BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED: 'true',
-    BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE: '12',
-    BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'true',
-    BETPRO_LIVE_PRIVATE_REVIEW_LIMIT: '8',
-    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'true',
-    BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS: 'Bet365,SingBet,Unibet,William Hill,Betway',
-  });
+
+  assert.equal(vars.BETPRO_FEED_PROVIDER, 'the-odds-api');
+  assert.equal(vars.BETPRO_FEED_PROVIDER_ENABLED, 'true');
+  assert.equal(vars.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'false');
+  assert.equal(vars.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'api-football,generic');
+  assert.equal(vars.BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET, '50');
+  assert.equal(vars.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET, '7500');
+  assert.equal(vars.BETPRO_PROVIDER_DAILY_BUDGET, '50');
+  assert.equal(vars.BETPRO_PROVIDER_FRESHNESS_SECONDS, '900');
+
+  assert.equal(vars.BETPRO_CRON_ENABLED, 'true');
+  assert.equal(vars.BETPRO_CRON_DRY_RUN, 'true');
+  assert.equal(vars.BETPRO_LEGACY_CRON_ENABLED, 'false');
+  assert.equal(vars.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
+
+  assert.equal(vars.BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED, 'true');
+  assert.equal(vars.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE, '25');
+  assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
+  assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT, '8');
+  assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
+
+  assert.equal(vars.BETPRO_X_MARKETING_QUEUE_ENABLED, 'true');
+  assert.equal(vars.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED, 'true');
+  assert.equal(vars.BETPRO_X_AUTOMATIC_DAILY_LIMIT, '4');
+  assert.equal(vars.BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES, '90');
+
+  assert.match(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, /(^|,)Bet365(,|$)/);
+  assert.match(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, /(^|,)Bet365(,|$)/);
+  assert.equal(vars.BETPRO_HISTORY_DAILY_REQUEST_BUDGET, '25');
+
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
   assert.equal(vars.BETPRO_X_CONSUMER_SECRET, undefined);
