@@ -83,7 +83,7 @@ test('reads account-selected bookmakers and accepts only Bet365 plus two peers',
   assert.equal(result.events.length,1);
   assert.equal(result.discovery.eventsAccepted,1);
   assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Unibet','Betway']);
-  assert.equal(result.events[0].odds.length,9);
+  assert.equal(result.events[0].odds.length,15);
   assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
   assert.deepEqual(calls.map(call=>call.method),['GET','GET']);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
@@ -173,7 +173,7 @@ test('completes Bet365 and Winamax with one fresh real API-Football bookmaker',a
   assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmaker.bookmaker,'Pinnacle');
   assert.equal(result.events[0].apiFootballFixture.fixture.id,777);
   assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
-  assert.equal(result.events[0].odds.length,9);
+  assert.equal(result.events[0].odds.length,13);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
 });
 
