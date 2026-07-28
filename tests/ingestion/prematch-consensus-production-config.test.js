@@ -34,6 +34,6 @@ test('prematch adapter consumes the configured basket and retains the three-book
   assert.match(adapter,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS/);
   assert.match(adapter,/GOVERNED_PREMATCH_MARKETS/);
   assert.match(adapter,/completeBookmakersForMarket/);
-  assert.match(adapter,/\.has\(['"]bet365['"]\)/);
-  assert.match(adapter,/\.size\s*<\s*3/);
+  assert.match(adapter,/books\.has\(['"]bet365['"]\)/);
+  assert.match(adapter,/books\.size\s*>=\s*3/);
 });
