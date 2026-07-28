@@ -72,7 +72,7 @@ test('recovers the first distributed three-bookmaker consensus and stops', async
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
   assert.equal(result.events[0].odds.length,15);
-  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,5);
+  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
   assert.equal(result.discovery.mode,'bet365_catalog_distributed_multi_bookmaker_consensus');
   assert.equal(result.discovery.candidatesExamined,2);
   assert.equal(result.discovery.distributedCatalogueProbe,true);
