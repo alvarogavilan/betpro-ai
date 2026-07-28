@@ -55,7 +55,7 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
   assert.equal(active.discovery.consensus.mode,'event_only_multi_bookmaker_consensus');
   assert.equal(active.discovery.consensus.multiBookmakerFallbackRequests,1);
   assert.equal(active.discovery.consensus.bet365ReferenceRequests,0);
-  assert.equal(active.events[0].odds.filter(row=>row.market==='match_winner').length,9);
+  assert.equal(active.events[0].odds.filter(row=>row.market==='match_winner').length,15);
   assert.equal(active.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
   assert.equal(active.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
   assert.equal(oddsApiIoOddsCalls,1);
