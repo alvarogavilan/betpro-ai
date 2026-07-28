@@ -41,7 +41,7 @@ test('preserves a current official date and supplementary bookmaker filter',()=>
   assert.equal(parsed.searchParams.get('timezone'),'UTC');
 });
 
-test('stops after the first date with a complete event inside twenty-four hours',async()=>{
+test('completes the bounded today-and-tomorrow discovery while deduplicating an event inside twenty-four hours',async()=>{
   const calls=[],kickoff='2026-07-20T23:30:00.000Z';
   const feed=await fetchProviderFeed(env('https://legacy.invalid/fixtures?live=all'),async url=>{
     const parsed=new URL(url);calls.push(parsed);
@@ -52,9 +52,10 @@ test('stops after the first date with a complete event inside twenty-four hours'
   assert.equal(feed.events.length,1);
   assert.equal(feed.events[0].homeTeam,'Home Club');
   assert.equal(feed.events[0].odds.length,3);
-  assert.deepEqual(calls.map(call=>call.pathname),['/odds','/fixtures']);
-  assert.equal(feed.discovery.stoppedEarly,true);
-  assert.equal(feed.discovery.attempts.length,1);
+  assert.deepEqual(calls.map(call=>call.pathname),['/odds','/fixtures','/odds','/fixtures']);
+  assert.equal(feed.discovery.stoppedEarly,false);
+  assert.equal(feed.discovery.attempts.length,2);
+  assert.equal(feed.discovery.maxDateProbes,2);
 });
 
 test('tries tomorrow after an empty today response and never exceeds four calls',async()=>{
