@@ -28,7 +28,7 @@ function candidateEvidence(entry={},pick={}){
     historical:evidence.historical??entry.historicalContext??pick.historicalContext??null,
     sporting:evidence.sporting??entry.sportingAnalysis??pick.sportingAnalysis??null,
     market:evidence.market??entry.marketAnalysis??pick.marketAnalysis??null,
-    marketSpecific:evidence.marketSpecific??entry.marketSpecificEvidence??entry.specificEvidence??evidence.market??null,
+    marketSpecific:evidence.marketSpecific??entry.marketSpecificEvidence??entry.specificEvidence??null,
     statistical:evidence.statistical??entry.statisticalEvidence??pick.statisticalEvidence??null,
     player:evidence.player??entry.playerEvidence??pick.playerEvidence??null
   };
