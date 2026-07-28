@@ -51,6 +51,26 @@ test('sends approved professional verdict to private, Free and Premium once and 
   } finally { globalThis.fetch=originalFetch; }
 });
 
+// Diagnosis: Telegram's sendMessage can return HTTP 200 with body.ok:true but a missing or
+// malformed result.message_id. The pre-fix code treated that as a successful delivery
+// (messageId:null), persisting HUMAN_APPROVED_TELEGRAM_SENT with no real, verifiable receipt and
+// no path to retry. sendPrivateTelegram() must now treat a missing/invalid message_id as a
+// delivery failure so the caller doesn't record a pick as delivered without one.
+test('treats a Telegram ok:true response with a missing message_id as a delivery failure, not a silent success',async()=>{
+  const LIVE_KV=kvWith(baseRecord),originalFetch=globalThis.fetch;
+  globalThis.fetch=async(url,init)=>new Response(JSON.stringify({ok:true,result:{chat:{id:JSON.parse(init.body).chat_id}}}),{status:200,headers:{'content-type':'application/json'}});
+  try{
+    const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),fullEnv(LIVE_KV));
+    assert.equal(response.status,424);
+    const payload=await response.json();
+    assert.equal(payload.ok,false);
+    assert.equal(payload.error,'TELEGRAM_MESSAGE_ID_MISSING');
+    const stored=JSON.parse(LIVE_KV.store.get(`betpro:shadow:picks:${baseRecord.recordId}`));
+    assert.equal(stored.state,'SHADOW_PENDING_HUMAN_REVIEW');
+    assert.equal(stored.telegram?.sent,false);
+  } finally { globalThis.fetch=originalFetch; }
+});
+
 test('settles only approved pick, computes CLV, and preserves original observation',async()=>{
   const blocked=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/settle',{outcome:'WON',closingOdds:2.5}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV:kvWith(baseRecord)}); assert.equal(blocked.status,409);
   const approved={...baseRecord,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewApproved:true,externalEffectsExecuted:true,telegram:{sent:true,messageId:77,chatId:CHAT_VALUE}}; const LIVE_KV=kvWith(approved);
