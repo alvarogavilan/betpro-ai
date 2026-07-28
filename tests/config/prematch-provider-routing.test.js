@@ -14,40 +14,44 @@ function productionVars() {
   return vars;
 }
 
-test('production reserves API-Football for governed LIVE and selects The Odds API for prematch', async () => {
+test('production selects The Odds API first for prematch while preserving governed API-Football fallback', async () => {
   const env = {
     ...productionVars(),
     BETPRO_THE_ODDS_API_KEY: 'odds-key',
     BETPRO_API_FOOTBALL_KEY: 'football-key',
   };
   assert.equal(env.BETPRO_FEED_PROVIDER, 'the-odds-api');
-  assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'true');
+  assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'false');
+  assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'api-football,generic');
+  assert.equal(env.BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED, 'true');
   assert.equal(env.BETPRO_PROVIDER_FRESHNESS_SECONDS, '900');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   const selected = await selectProvider(env, 'auto');
   assert.equal(selected?.providerId, 'the-odds-api');
 });
 
-test('prematch does not consume API-Football when The Odds API is unavailable', async () => {
+test('prematch may select configured API-Football only through the declared governed fallback chain', async () => {
   const env = {
     ...productionVars(),
     BETPRO_API_FOOTBALL_KEY: 'football-key',
   };
   const selected = await selectProvider(env, 'auto');
-  assert.equal(selected, null);
+  assert.equal(selected?.providerId, 'api-football');
+  assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS.split(',')[0], 'api-football');
+  assert.equal(env.BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED, 'true');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
 });
 
-test('Madrid daytime prematch cadence scans every thirty minutes without exceeding the internal daily budget', () => {
+test('Madrid prematch cadence uses the committed sixty-minute daytime interval within the internal daily budget', () => {
   const env = productionVars();
   const config = scheduler.cadenceConfig(env);
-  assert.equal(config.dayIntervalMinutes, 30);
+  assert.equal(config.dayIntervalMinutes, 60);
   const overnightHours = 24 - config.peakEndHour + config.dayStartHour;
   const dayHours = config.peakStartHour - config.dayStartHour;
   const peakHours = config.peakEndHour - config.peakStartHour;
   const slots = (overnightHours * 60 / config.overnightIntervalMinutes)
     + (dayHours * 60 / config.dayIntervalMinutes)
     + (peakHours * 60 / config.peakIntervalMinutes);
-  assert.equal(slots, 47);
-  assert.ok(slots < 50);
+  assert.equal(slots, 40);
+  assert.ok(slots <= Number(env.BETPRO_PROVIDER_DAILY_BUDGET));
 });
