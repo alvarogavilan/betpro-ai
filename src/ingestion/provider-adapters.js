@@ -29,12 +29,12 @@ async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fe
 function marketName(key=''){
   const value=clean(key).toLowerCase();
   if(['h2h','match_winner','match winner','winner','1x2'].includes(value))return'match_winner';
-  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals';
-  if(['btts','both_teams_to_score','both teams score'].includes(value))return'btts';
+  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals_over_2_5';
+  if(['btts','both_teams_to_score','both teams score'].includes(value))return'both_teams_to_score';
   if(['spreads','spread','asian_handicap','asian handicap'].includes(value))return'asian_handicap';
   if(['double_chance','double chance'].includes(value))return'double_chance';
   if(['draw_no_bet','draw no bet','dnb'].includes(value))return'draw_no_bet';
-  return value;
+  return null;
 }
 function totalLine(outcome={}){
   const direct=Number(outcome.point??outcome.handicap??outcome.line??outcome.total);
@@ -45,17 +45,42 @@ function totalLine(outcome={}){
 }
 function normalizeSelection(market,outcome={},context={}){
   const name=clean(outcome.name||outcome.value||outcome.selection),normalized=comparable(name);
-  if(['match_winner','asian_handicap','draw_no_bet'].includes(market)){
-    if(context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
-    if(context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+  if(market==='match_winner'){
+    if(['home','1'].includes(normalized)||context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
+    if(['draw','x','empate'].includes(normalized))return'draw';
+    if(['away','2'].includes(normalized)||context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+    return null;
   }
-  return fullMarketNormalizer.canonicalSelection(name);
+  if(market==='total_goals_over_2_5'){
+    if(normalized.startsWith('over')||normalized.startsWith('más')||normalized.startsWith('mas'))return'over';
+    if(normalized.startsWith('under')||normalized.startsWith('menos'))return'under';
+    return null;
+  }
+  if(market==='both_teams_to_score'){
+    if(['yes','sí','si'].includes(normalized))return'yes';
+    if(normalized==='no')return'no';
+    return null;
+  }
+  if(['asian_handicap','draw_no_bet'].includes(market)){
+    if(['home','1'].includes(normalized)||context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
+    if(['away','2'].includes(normalized)||context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+    return null;
+  }
+  if(market==='double_chance'){
+    if(['1x','home_or_draw'].includes(normalized))return'home_or_draw';
+    if(['x2','away_or_draw'].includes(normalized))return'away_or_draw';
+    if(['12','home_or_away'].includes(normalized))return'home_or_away';
+    return null;
+  }
+  return null;
 }
 function canonicalQuote(market,outcome,context,fields){
+  if(!market)return null;
   const selection=normalizeSelection(market,outcome,context);
   if(!selection)return null;
   const quote={market,family:market,period:'full_match',selection,...fields};
   const line=totalLine(outcome);
+  if(market==='total_goals_over_2_5'&&line!==2.5)return null;
   if(Number.isFinite(line))quote.line=line;
   return marketTaxonomy.analyzedMarketQuote(quote)?quote:null;
 }
@@ -95,14 +120,18 @@ async function enrichApiFootballRows(data,cfg,fetchImpl=fetch){
   for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
-function apiFootballMarkets(book={},timestamp=null){
-  const converted=(Array.isArray(book.bets)?book.bets:[]).map(bet=>({name:bet.name||bet.label,label:bet.label,period:bet.period,updatedAt:timestamp,odds:(Array.isArray(bet.values)?bet.values:[]).map(value=>({selection:value.value??value.name??value.label,odd:value.odd,line:value.line??value.handicap??value.total,team:value.team,player:value.player}))}));
-  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).filter(marketTaxonomy.analyzedMarketQuote);
+function apiFootballMarkets(book={},timestamp=null,context={}){
+  const bookmaker=clean(book.name||book.title||'API-Football');
+  return(Array.isArray(book.bets)?book.bets:[]).flatMap(bet=>{
+    const market=marketName(bet.name||bet.label);
+    return(Array.isArray(bet.values)?bet.values:[]).map(value=>canonicalQuote(market,{name:value.value??value.name??value.label,line:value.line??value.handicap??value.total},context,{decimalOdd:Number(value.odd),bookmaker,timestamp})).filter(Boolean);
+  });
 }
-function apiFootballPreMatchOdds(row,meta,fetchedAt){return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt));}
+function apiFootballPreMatchOdds(row,meta,fetchedAt){const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt,context));}
 function apiFootballLiveOdds(row,meta,fetchedAt){
   const converted={name:clean(meta.bookmaker||'API-Football live odds'),bets:Array.isArray(row.odds)?row.odds:[]};
-  return apiFootballMarkets(converted,row.update||fetchedAt).filter(quote=>quote.period==='live'||quote.period==='full_match');
+  const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};
+  return apiFootballMarkets(converted,row.update||fetchedAt,context).filter(quote=>quote.period==='live'||quote.period==='full_match');
 }
 function fromApiFootball(data,meta={},nowMs=Date.now()){
   const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');const fetchedAt=nowIso(nowMs);
