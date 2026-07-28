@@ -21,7 +21,7 @@ test('CEO house rejects a wrong token on the server',async()=>{
 
 test('LIVE and PREMATCH runtime lanes preserve governed routing',()=>{
   assert.equal(LIVE_CRON,'*/15 * * * *');
-  assert.equal(PREMATCH_CRON,'0 6,12,19 * * *');
+  assert.equal(PREMATCH_CRON,'7 * * * *');
   const live=liveRuntimeEnv({});
   const prematch=prematchRuntimeEnv({});
   assert.equal(live.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED,'true');
