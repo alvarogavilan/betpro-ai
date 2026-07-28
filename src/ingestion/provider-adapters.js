@@ -29,12 +29,12 @@ async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fe
 function marketName(key=''){
   const value=clean(key).toLowerCase();
   if(['h2h','match_winner','match winner','winner','1x2'].includes(value))return'match_winner';
-  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals';
-  if(['btts','both_teams_to_score','both teams score'].includes(value))return'btts';
+  if(['totals','over_under','over/under','goals over/under','total_goals','total_goals_over_2_5'].includes(value))return'total_goals_over_2_5';
+  if(['btts','both_teams_to_score','both teams score'].includes(value))return'both_teams_to_score';
   if(['spreads','spread','asian_handicap','asian handicap'].includes(value))return'asian_handicap';
   if(['double_chance','double chance'].includes(value))return'double_chance';
   if(['draw_no_bet','draw no bet','dnb'].includes(value))return'draw_no_bet';
-  return value;
+  return null;
 }
 function totalLine(outcome={}){
   const direct=Number(outcome.point??outcome.handicap??outcome.line??outcome.total);
@@ -45,14 +45,38 @@ function totalLine(outcome={}){
 }
 function normalizeSelection(market,outcome={},context={}){
   const name=clean(outcome.name||outcome.value||outcome.selection),normalized=comparable(name);
-  if(market==='total_goals_over_2_5'&&totalLine(outcome)!==2.5)return null;
-  if(['match_winner','asian_handicap','draw_no_bet'].includes(market)){
-    if(context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
-    if(context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+  if(market==='match_winner'){
+    if(['home','1'].includes(normalized)||context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
+    if(['draw','x','empate'].includes(normalized))return'draw';
+    if(['away','2'].includes(normalized)||context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+    return null;
   }
-  return fullMarketNormalizer.canonicalSelection(name);
+  if(market==='total_goals_over_2_5'){
+    if(totalLine(outcome)!==2.5)return null;
+    if(normalized.startsWith('over')||normalized.startsWith('más')||normalized.startsWith('mas'))return'over';
+    if(normalized.startsWith('under')||normalized.startsWith('menos'))return'under';
+    return null;
+  }
+  if(market==='both_teams_to_score'){
+    if(['yes','sí','si'].includes(normalized))return'yes';
+    if(normalized==='no')return'no';
+    return null;
+  }
+  if(['asian_handicap','draw_no_bet'].includes(market)){
+    if(['home','1'].includes(normalized)||context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
+    if(['away','2'].includes(normalized)||context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+    return null;
+  }
+  if(market==='double_chance'){
+    if(['1x','home_or_draw'].includes(normalized))return'home_or_draw';
+    if(['x2','away_or_draw'].includes(normalized))return'away_or_draw';
+    if(['12','home_or_away'].includes(normalized))return'home_or_away';
+    return null;
+  }
+  return null;
 }
 function canonicalQuote(market,outcome,context,fields){
+  if(!market)return null;
   const selection=normalizeSelection(market,outcome,context);
   if(!selection)return null;
   const quote={market,family:market,period:'full_match',selection,...fields};
