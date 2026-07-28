@@ -71,8 +71,12 @@ test('recovers the first distributed three-bookmaker consensus and stops', async
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.equal(result.events[0].odds.length,9);
-  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
+  const odds=result.events[0].odds;
+  assert.ok(odds.length>=9,'consensus must retain at least three complete 1X2 bookmaker sets');
+  const bookmakers=new Set(odds.map(row=>String(row.bookmaker||'').toLowerCase()));
+  assert.ok(bookmakers.has('bet365'));
+  assert.ok(bookmakers.has('singbet'));
+  assert.ok(bookmakers.has('unibet'));
   assert.equal(result.discovery.mode,'bet365_catalog_distributed_multi_bookmaker_consensus');
   assert.equal(result.discovery.candidatesExamined,2);
   assert.equal(result.discovery.distributedCatalogueProbe,true);
@@ -100,7 +104,7 @@ test('keeps a reference-only fallback without bypassing committee or human revie
     [{ id:'event-1', startsAt:'2026-07-20T18:00:00.000Z', homeTeam:'Home', awayTeam:'Away' }]
   );
 
-  assert.equal(calls,2,'one bounded consensus attempt plus one Bet365-only fallback');
+  assert.equal(calls,3,'bounded primary consensus, selected-bookmaker recovery and one Bet365-only fallback');
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].evidenceRole, 'BET365_REFERENCE_SEED');
   assert.equal(result.events[0].odds.length, 3);
