@@ -12,7 +12,7 @@ This directory contains the canonical registry artifacts used during consolidati
 
 The corpus remains `CONSOLIDATION_REQUIRED`.
 
-Adjudicated families:
+All currently identified semantic families are adjudicated:
 
 - `football-ontology`
 - `football-reasoning`
@@ -21,13 +21,22 @@ Adjudicated families:
 - `uncertainty-and-candidate-lifecycle`
 - `knowledge-registry-and-manifest`
 - `documentary-closure-and-adoption`
-
-Pending families:
-
 - `knowledge-lifecycle`
 - `incident-and-recovery`
 
-Full path-level inventory, canonical-ID coverage, dependency graph, ownership, structural validation and documentary certification gates remain incomplete.
+Semantic-family adjudication does not complete documentary consolidation.
+
+Remaining work:
+
+- full path-level inventory;
+- complete canonical-ID coverage;
+- dependency graph;
+- ownership assignment;
+- reference and structural validation;
+- JSON parse and Unicode-control scans;
+- immutable-gate contradiction scan;
+- navigable canonical index;
+- exact-head CI when GitHub Actions becomes available.
 
 ## Non-authorization
 
