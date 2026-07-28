@@ -2,6 +2,7 @@ import worker from '../../worker.js';
 import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
 import { handleFirstPickAuditAdmin, handleFirstPickAuditPublic } from '../operations/first-pick-audit-admin.js';
+import { handleCeoHq } from '../operations/ceo-hq-dashboard.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
@@ -20,6 +21,7 @@ import {
 } from './live-prematch-schedule-v50.js';
 
 const CEO_DATA_PATHS=new Set(['/api/admin/bible/sections','/api/admin/library/shelves','/api/admin/stats/performance']);
+const CEO_HQ_PATHS=new Set(['/ceo','/ceo-hq']);
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
 async function runManualGovernedScan(token,request,env,ctx){
@@ -42,6 +44,45 @@ async function pickStatusWithObservability(request,env,ctx){
   try{body=await response.clone().json();}catch{return response;}
   if(!body||typeof body!=='object'||Array.isArray(body))return response;
   return new Response(JSON.stringify({...body,observability:buildPickStatusObservability(body,env)}),{status:response.status,headers:JSON_HEADERS});
+}
+
+async function readJsonResponse(response,{source='unknown',critical=false}={}){
+  let body=null;
+  try{body=await response.json();}catch{
+    return critical
+      ? {error:`${source}_invalid_json`,sourceStatus:response.status,source}
+      : {sourceError:`${source}_invalid_json`,sourceStatus:response.status,source};
+  }
+  if(!body||typeof body!=='object'||Array.isArray(body)){
+    return critical
+      ? {error:`${source}_invalid_payload`,sourceStatus:response.status,source}
+      : {sourceError:`${source}_invalid_payload`,sourceStatus:response.status,source};
+  }
+  if(!response.ok){
+    const detail=String(body.error||body.message||`${source}_http_${response.status}`);
+    return critical
+      ? {...body,error:detail,sourceStatus:response.status,source}
+      : {...body,sourceError:detail,sourceStatus:response.status,source};
+  }
+  return body;
+}
+
+async function ceoHqResponse(request,env,ctx){
+  const readPickStatus=async()=>{
+    const target=new URL(request.url);
+    target.pathname='/api/operations/pick-status';
+    target.search='';
+    const response=await pickStatusWithObservability(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
+    return readJsonResponse(response,{source:'pick_status',critical:true});
+  };
+  const readXStatus=async()=>{
+    const target=new URL(request.url);
+    target.pathname='/api/marketing/x/status';
+    target.search='';
+    const response=await worker.fetch(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
+    return readJsonResponse(response,{source:'x_status'});
+  };
+  return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});
 }
 
 export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
@@ -73,6 +114,7 @@ export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWor
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
+    if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
