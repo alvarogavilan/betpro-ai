@@ -7,20 +7,27 @@ const liveWorkflowPath = new URL('../.github/workflows/production-verified-live-
 const workflow = fs.readFileSync(workflowPath, 'utf8');
 const liveWorkflow = fs.readFileSync(liveWorkflowPath, 'utf8');
 
-test('production watcher enforces Bet365 before readiness', () => {
-  const gateIndex = workflow.indexOf('Require Bet365 provider capability before pipeline');
-  const readinessIndex = workflow.indexOf('Run enriched production pipeline safely');
+test('manual prematch observer never executes provider or readiness paths', () => {
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.equal(workflow.includes('schedule:'), false);
+  assert.match(workflow, /Read persisted production status without provider execution/);
+  assert.match(workflow, /providerRequestsExecuted:0/);
+  assert.match(workflow, /providerCalls:false/);
 
-  assert.ok(gateIndex >= 0, 'Bet365 capability gate must exist');
-  assert.ok(readinessIndex > gateIndex, 'readiness must run only after the Bet365 gate');
-  assert.equal(workflow.includes('continue-on-error: true'), false);
-  assert.match(workflow, /body\?\.ok===true/);
-  assert.match(workflow, /BET365_PROVIDER_CAPABILITY_REQUIRED/);
-  assert.match(workflow, /process\.exit\(10\)/);
+  for (const forbiddenMarker of [
+    'Require Bet365 provider capability before pipeline',
+    'Run enriched production pipeline safely',
+    '/api/admin/providers/odds-api-io/verify',
+    '/api/admin/readiness/run',
+    '/api/admin/operations/first-pick-watch'
+  ]) {
+    assert.equal(workflow.includes(forbiddenMarker), false, `${forbiddenMarker} must not be active in observer-only mode`);
+  }
 });
 
-test('Bet365-first gate preserves zero external effects', () => {
+test('manual observer preserves zero external effects and mandatory human review', () => {
   assert.match(workflow, /dryRun:true/);
+  assert.match(workflow, /readOnly:true/);
   assert.match(workflow, /humanReviewRequired:true/);
   assert.match(workflow, /externalEffectsExecuted:false/);
   assert.match(workflow, /telegram:false/);
@@ -29,25 +36,22 @@ test('Bet365-first gate preserves zero external effects', () => {
   assert.match(workflow, /payments:false/);
 });
 
-test('live-only changes do not launch the prematch provider gate in parallel', () => {
-  assert.match(workflow, /cron: '7,37 \* \* \* \*'/);
-  for (const excludedPath of [
-    '!src/ingestion/odds-api-io-bet365-live-adapter.js',
-    '!src/intelligence/api-football-live-radar-adapter.js',
-    '!src/intelligence/live-radar-bet365-verifier.js',
-    '!src/operations/live-radar-admin.js',
-    '!src/operations/live-radar-verified-*.js'
-  ]) {
-    assert.ok(workflow.includes(`- '${excludedPath}'`), `${excludedPath} must remain isolated to the LIVE watcher`);
-  }
-  assert.match(workflow, /'src\/decision\/\*\*'/);
-  assert.match(workflow, /'scripts\/first-pick-watch-\*\.mjs'/);
+test('scheduled production watcher is observer-only and does not trigger providers', () => {
+  assert.match(liveWorkflow, /cron: '7,22,37,52 \* \* \* \*'/);
+  assert.match(liveWorkflow, /watcherMode:'observer_only'/);
+  assert.match(liveWorkflow, /providerRequestsExecuted:0/);
+  assert.match(liveWorkflow, /providerCalls:false/);
+  assert.match(liveWorkflow, /Read persisted production status without triggering providers/);
+  assert.match(liveWorkflow, /Read persisted LIVE matching diagnostics without triggering providers/);
+  assert.equal(liveWorkflow.includes('/api/admin/providers/'), false);
+  assert.equal(liveWorkflow.includes('/api/admin/readiness/run'), false);
 });
 
-test('LIVE and prematch provider watchers share one non-cancelling queue', () => {
-  for (const source of [workflow,liveWorkflow]) {
-    assert.match(source,/group: betpro-production-provider-watch/);
-    assert.match(source,/cancel-in-progress: false/);
+test('observer workflows remain non-cancelling and operationally separated', () => {
+  assert.match(workflow, /group: betpro-production-first-pick-manual-observer-v63/);
+  assert.match(liveWorkflow, /group: betpro-production-provider-watch/);
+  for (const source of [workflow, liveWorkflow]) {
+    assert.match(source, /cancel-in-progress: false/);
+    assert.equal(source.includes('cancel-in-progress: true'), false);
   }
-  assert.equal(liveWorkflow.includes('cancel-in-progress: true'),false);
 });
