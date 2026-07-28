@@ -52,6 +52,8 @@ function normalizeSelection(market,outcome={},context={}){
     return null;
   }
   if(market==='total_goals_over_2_5'){
+    const line=totalLine(outcome);
+    if(Number.isFinite(line)&&line!==2.5)return null;
     if(normalized.startsWith('over')||normalized.startsWith('más')||normalized.startsWith('mas'))return'over';
     if(normalized.startsWith('under')||normalized.startsWith('menos'))return'under';
     return null;
@@ -124,7 +126,7 @@ function apiFootballMarkets(book={},timestamp=null,context={}){
   const bookmaker=clean(book.name||book.title||'API-Football');
   return(Array.isArray(book.bets)?book.bets:[]).flatMap(bet=>{
     const market=marketName(bet.name||bet.label);
-    return(Array.isArray(bet.values)?bet.values:[]).map(value=>canonicalQuote(market,{name:value.value??value.name??value.label,line:value.line??value.handicap??value.total},context,{decimalOdd:Number(value.odd),bookmaker,timestamp})).filter(Boolean);
+    return(Array.isArray(bet.values)?bet.values:[]).filter(value=>value?.suspended!==true&&String(value?.status||'').toLowerCase()!=='suspended').map(value=>canonicalQuote(market,{name:value.value??value.name??value.label,line:value.line??value.handicap??value.total},context,{decimalOdd:Number(value.odd),bookmaker,timestamp})).filter(Boolean);
   });
 }
 function apiFootballPreMatchOdds(row,meta,fetchedAt){const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt,context));}
