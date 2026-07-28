@@ -12,7 +12,7 @@ function apiKey(env={}){const value=text(env.BETPRO_ODDS_API_IO_KEY);if(!value)t
 function store(env={}){return env.LIVE_KV||env.BETPRO_MEMORY||null;}
 function payloadCacheKey(eventId){return`${LIVE_ODDS_PAYLOAD_CACHE_PREFIX}${encodeURIComponent(String(eventId||''))}`;}
 function payloadCacheMaxAge(env={}){const configured=Number(env.BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS);return Number.isFinite(configured)&&configured>=0?Math.min(MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,configured):DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS;}
-async function readCachedPayload(env={},eventId,nowMs=Date.now()){
+async function readCachedPayload(env={},eventId,nowMs=Date.now(),maxAgeMsOverride){
   const kv=store(env);
   if(!kv?.get||!eventId)return null;
   try{
@@ -20,7 +20,9 @@ async function readCachedPayload(env={},eventId,nowMs=Date.now()){
     const parsed=raw?JSON.parse(raw):null;
     const fetchedAtMs=Date.parse(parsed?.fetchedAt||'');
     const ageMs=nowMs-fetchedAtMs;
-    if(!parsed?.payload||!Number.isFinite(ageMs)||ageMs<0||ageMs>payloadCacheMaxAge(env))return null;
+    const defaultMaxAgeMs=payloadCacheMaxAge(env);
+    const maxAgeMs=Number.isFinite(maxAgeMsOverride)&&maxAgeMsOverride>defaultMaxAgeMs?maxAgeMsOverride:defaultMaxAgeMs;
+    if(!parsed?.payload||!Number.isFinite(ageMs)||ageMs<0||ageMs>maxAgeMs)return null;
     return{payload:parsed.payload,fetchedAt:parsed.fetchedAt,ageMs};
   }catch{return null;}
 }
@@ -84,7 +86,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       const fixtureId=fixture?.fixtureId;
       const matched=liveAdapter.matchLiveEvent(fixture,catalog.events);
       if(!fixtureId||!matched.matched){matches.push({fixtureId,matched:false,reason:matched.reason,nearestCandidates:liveAdapter.nearestLiveCandidates(fixture,catalog.events)});continue;}
-      const cached=await readCachedPayload(env,matched.event.id,nowMs);
+      const cached=await readCachedPayload(env,matched.event.id,nowMs,catalog.cooldown?.remainingMs);
       if(!cached){payloadCache.misses+=1;matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_LIVE_PAYLOAD_CACHE_MISSING',matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});continue;}
       payloadCache.hits+=1;
       payloads[String(fixtureId)]=cached.payload;
