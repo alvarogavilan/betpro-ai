@@ -78,6 +78,21 @@ test('requires Bet365 plus two distinct fresh peers for an exact live line',asyn
   assert.equal(two.blockers.includes('THREE_BOOKMAKER_CONSENSUS_REQUIRED'),true);
 });
 
+test('fetchLiveConsensus never fires an uncoordinated direct request while the shared odds-api.io cooldown is active',async()=>{
+  const {fetchLiveConsensus}=await loadModule();
+  const liveAdapter=require('../../src/ingestion/odds-api-io-bet365-live-adapter.js');
+  const now='2026-07-21T15:00:00.000Z',nowMs=Date.parse(now);
+  class MemoryKV{constructor(){this.map=new Map();}async get(key){return this.map.get(key)??null;}async put(key,value){this.map.set(key,value);}}
+  const LIVE_KV=new MemoryKV();
+  await liveAdapter.writeCooldown({LIVE_KV},nowMs,{retryAfter:'120'});
+  let fetchCalls=0;
+  const result=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key',LIVE_KV},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs,fetchImpl:async()=>{fetchCalls+=1;return new Response(JSON.stringify({updatedAt:now,bookmakers:{}}),{status:200});}});
+  assert.equal(fetchCalls,0);
+  assert.equal(result.ok,false);
+  assert.equal(result.providerRequests,0);
+  assert.equal(result.blockers.includes('ODDS_API_IO_RATE_LIMITED'),true);
+});
+
 test('builds a governed LIVE canonical pick only with real profiles, live stats, value, Bet365 and committee approval',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
   const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});
