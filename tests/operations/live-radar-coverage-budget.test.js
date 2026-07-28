@@ -41,6 +41,11 @@ test('prioritizes useful first- and second-half windows before querying Bet365',
   assert.equal(ids.has(5),true);
 });
 
+test('production BETPRO_LIVE_BET365_QUERY_LIMIT matches the code-level ceiling instead of drifting below it',()=>{
+  const source=require('node:fs').readFileSync('wrangler.toml','utf8');
+  assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"8"$/m);
+});
+
 test('never increases the private review limit while widening fixture coverage',async()=>{
   const source=require('node:fs').readFileSync('wrangler.toml','utf8');
   assert.match(source,/^BETPRO_LIVE_SCAN_LIMIT\s*=\s*"20"$/m);
