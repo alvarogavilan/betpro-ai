@@ -75,29 +75,28 @@ test('includes nearest candidates for an unmatched fixture',async()=>{
   assert.equal(result.diagnostics.matches[0].nearestCandidates[0].eventId,'evt-8');
 });
 
-// Forensic identity audit (issue tracked in this session): conservativeTeamAlias/contiguousMultiTokenAlias
-// required the shorter side to have at least 2 tokens, so a genuinely distinctive single-word team name
-// (Corinthians, Celje, Kolding, Njardvik, Tembetary, Recreativo -- all observed verbatim as real Bet365
-// catalog entries) could never alias-match its own 2-token variant with a club-type prefix/suffix, even
-// though the tokens matched exactly and contiguously. Separately, the noise-word list only stripped
-// fc/cf/sc/afc/club/deportivo/calcio, missing many other real club-type abbreviations (nk, fk, kf, if,
-// umf, ca, rc, dbk, etc.) that also appeared verbatim in production Bet365 catalog data this session.
-test('resolves a distinctive single-word team name against its club-prefixed Bet365 catalog variant',()=>{
-  assert.equal(adapter.conservativeTeamAlias('Corinthians','Corinthians SP'),true);
+// Forensic identity audit (this session): the club-noise word list only stripped
+// fc/cf/sc/afc/club/deportivo/calcio, missing many other real club-type abbreviations (nk, fk, sk, ofk,
+// pfc, bk, ac, as, cd, ud, sv, vfb, tsv, mtk, if, umf, ca, rc, dbk, kf) that appeared verbatim in real
+// Bet365 catalog data this session (e.g. "Kolding IF", "UMF Njardvik", "CA Tembetary", "RC Recreativo",
+// "NK Celje", "DBK Fortuna Hjoerring"). Once stripped, these become an exact single-token match against
+// the fixture's own name via the existing equal-length branch of conservativeTeamAlias -- no relaxation
+// of the (deliberate, separately tested) "shorter side needs >=2 tokens" contiguous-alias floor.
+// NOTE: a case that still needs that floor (e.g. "Corinthians" vs "Corinthians SP", where "SP" is a
+// Brazilian state qualifier, not a club-type word) is intentionally NOT fixed here -- see
+// 'does not accept a one-token alias' in test/odds-api-io-live-team-alias.test.js, which proves that
+// floor is an existing, deliberate safeguard against false positives, not an accidental bug.
+test('resolves club-type-prefixed Bet365 catalog names against the bare team name once the prefix is recognized as noise',()=>{
   assert.equal(adapter.conservativeTeamAlias('NK Celje','Celje'),true);
   assert.equal(adapter.conservativeTeamAlias('Kolding IF','Kolding'),true);
   assert.equal(adapter.conservativeTeamAlias('UMF Njardvik','Njardvik'),true);
   assert.equal(adapter.conservativeTeamAlias('CA Tembetary','Tembetary'),true);
   assert.equal(adapter.conservativeTeamAlias('RC Recreativo','Recreativo'),true);
 });
-test('does not let a generic single shared token cause a false alias match',()=>{
-  assert.equal(adapter.conservativeTeamAlias('United','Manchester United'),false);
-  assert.equal(adapter.conservativeTeamAlias('City','Manchester City'),false);
-  assert.equal(adapter.conservativeTeamAlias('Athletic','Athletic Bilbao'),false);
-  assert.equal(adapter.conservativeTeamAlias('Sporting','Sporting Lisbon'),false);
-  assert.equal(adapter.conservativeTeamAlias('Real','Real Madrid'),false,'short (<5 char) single token stays rejected regardless of genericity');
+test('does not strip a real disambiguating qualifier that only looks like a club-type prefix',()=>{
+  assert.equal(adapter.conservativeTeamAlias('Corinthians','Corinthians SP'),false,'SP is a state qualifier, not a club-type word, and the one-token floor stays intact');
 });
-test('matches a live event end to end when the fixture side is a distinctive single-word team name',()=>{
+test('matches a live event end to end once a club-type prefix is stripped down to the same single token',()=>{
   const fixture={ homeTeam:'CA Tembetary',awayTeam:'Resistencia' };
   const result=adapter.matchLiveEvent(fixture,[{ id:'evt-9',home:'Tembetary',away:'Resistencia' }]);
   assert.equal(result.matched,true);
