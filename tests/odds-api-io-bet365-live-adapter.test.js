@@ -75,6 +75,34 @@ test('includes nearest candidates for an unmatched fixture',async()=>{
   assert.equal(result.diagnostics.matches[0].nearestCandidates[0].eventId,'evt-8');
 });
 
+// Forensic identity audit (issue tracked in this session): conservativeTeamAlias/contiguousMultiTokenAlias
+// required the shorter side to have at least 2 tokens, so a genuinely distinctive single-word team name
+// (Corinthians, Celje, Kolding, Njardvik, Tembetary, Recreativo -- all observed verbatim as real Bet365
+// catalog entries) could never alias-match its own 2-token variant with a club-type prefix/suffix, even
+// though the tokens matched exactly and contiguously. Separately, the noise-word list only stripped
+// fc/cf/sc/afc/club/deportivo/calcio, missing many other real club-type abbreviations (nk, fk, kf, if,
+// umf, ca, rc, dbk, etc.) that also appeared verbatim in production Bet365 catalog data this session.
+test('resolves a distinctive single-word team name against its club-prefixed Bet365 catalog variant',()=>{
+  assert.equal(adapter.conservativeTeamAlias('Corinthians','Corinthians SP'),true);
+  assert.equal(adapter.conservativeTeamAlias('NK Celje','Celje'),true);
+  assert.equal(adapter.conservativeTeamAlias('Kolding IF','Kolding'),true);
+  assert.equal(adapter.conservativeTeamAlias('UMF Njardvik','Njardvik'),true);
+  assert.equal(adapter.conservativeTeamAlias('CA Tembetary','Tembetary'),true);
+  assert.equal(adapter.conservativeTeamAlias('RC Recreativo','Recreativo'),true);
+});
+test('does not let a generic single shared token cause a false alias match',()=>{
+  assert.equal(adapter.conservativeTeamAlias('United','Manchester United'),false);
+  assert.equal(adapter.conservativeTeamAlias('City','Manchester City'),false);
+  assert.equal(adapter.conservativeTeamAlias('Athletic','Athletic Bilbao'),false);
+  assert.equal(adapter.conservativeTeamAlias('Sporting','Sporting Lisbon'),false);
+  assert.equal(adapter.conservativeTeamAlias('Real','Real Madrid'),false,'short (<5 char) single token stays rejected regardless of genericity');
+});
+test('matches a live event end to end when the fixture side is a distinctive single-word team name',()=>{
+  const fixture={ homeTeam:'CA Tembetary',awayTeam:'Resistencia' };
+  const result=adapter.matchLiveEvent(fixture,[{ id:'evt-9',home:'Tembetary',away:'Resistencia' }]);
+  assert.equal(result.matched,true);
+  assert.equal(result.event.id,'evt-9');
+});
 test('uses a fresh bounded shared Bet365 catalog before spending another live catalog request',async()=>{
   const now=Date.parse('2026-07-20T16:45:00.000Z');
   const kv=new MemoryKV();

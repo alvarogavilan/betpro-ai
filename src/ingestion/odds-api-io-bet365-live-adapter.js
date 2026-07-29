@@ -5,6 +5,7 @@ const DEFAULT_LIMIT=100;
 const DEFAULT_RECOVERY_LIMIT=8;
 const MAX_RECOVERY_LIMIT=12;
 const SAFE_ALIAS_NOISE=new Set(['ff','denmark']);
+const GENERIC_TEAM_TOKENS=new Set(['united','city','town','club','team','football','futbol','athletic','sporting']);
 const UNIQUE_SIMILARITY_MIN_TEAM=0.72;
 const UNIQUE_SIMILARITY_MIN_AVERAGE=0.82;
 const UNIQUE_SIMILARITY_MARGIN=0.12;
@@ -16,7 +17,7 @@ const { CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS }=p
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
-function normalizeName(value){ return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|sc|afc|club|deportivo|calcio)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function normalizeName(value){ return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|sc|afc|club|deportivo|calcio|nk|fk|sk|ofk|pfc|bk|ac|as|cd|ud|sv|vfb|tsv|mtk|if|umf|ca|rc|dbk|kf)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
 function eventTeams(event={}){ return { home:normalizeName(event.home || event.homeTeam || event.teams?.home?.name), away:normalizeName(event.away || event.awayTeam || event.teams?.away?.name) }; }
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
 function responseHeader(response,name){ try{return text(response?.headers?.get?.(name));}catch(_){return '';} }
@@ -62,8 +63,10 @@ async function fetchJson(url,fetchImpl=fetch){
   return body;
 }
 function aliasTokens(value){ return normalizeName(value).split(' ').filter(Boolean).filter(token=>!SAFE_ALIAS_NOISE.has(token)); }
+function distinctiveToken(token){ return typeof token==='string'&&token.length>=5&&!GENERIC_TEAM_TOKENS.has(token); }
 function contiguousMultiTokenAlias(shorter,longer){
-  if(shorter.length<2||shorter.length>=longer.length) return false;
+  if(!shorter.length||shorter.length>=longer.length) return false;
+  if(shorter.length===1&&!distinctiveToken(shorter[0])) return false;
   for(let start=0;start<=longer.length-shorter.length;start+=1){
     if(shorter.every((token,index)=>token===longer[start+index])) return true;
   }
@@ -317,4 +320,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogEventDetails:catalog.events.map(event=>({ eventId:String(event?.id||''),...eventTeams(event),startsAt:event.startsAt||event.date||event.kickoff||event.startTime||null })),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true,matches } };
 }
 
-module.exports={ BASE_URL,DEFAULT_RECOVERY_LIMIT,MAX_RECOVERY_LIMIT,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,liveStatus,fixtureParticipantNames,participantId,participantName,uniqueParticipantMatch,dedupeCatalogEvents,liveRecoveryLimit,recoverLiveCatalogByParticipant,catalogMatchesAnyFixture,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,DEFAULT_RECOVERY_LIMIT,MAX_RECOVERY_LIMIT,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,GENERIC_TEAM_TOKENS,distinctiveToken,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,liveStatus,fixtureParticipantNames,participantId,participantName,uniqueParticipantMatch,dedupeCatalogEvents,liveRecoveryLimit,recoverLiveCatalogByParticipant,catalogMatchesAnyFixture,fetchLiveCatalog,fetchBet365LivePayloads };
