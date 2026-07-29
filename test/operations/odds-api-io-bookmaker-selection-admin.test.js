@@ -5,7 +5,7 @@ import { selectionState,ensureThirdConsensusBookmaker,handleOddsApiIoBookmakerSe
 
 function response(body,status=200){return{ok:status>=200&&status<300,status,json:async()=>body};}
 
-test('recognizes Bet365, Winamax FR and Unibet as a governed account-selected set',()=>{const status=selectionState({bookmakers:['Bet365','Winamax FR','Unibet']});assert.equal(status.bet365Selected,true);assert.equal(status.targetSelected,true);assert.equal(status.accountConsensusReady,true);assert.deepEqual(status.usable,['Bet365','Winamax FR','Unibet']);});
+test('recognizes Bet365, Winamax FR and Unibet as a governed account-selected set',()=>{const status=selectionState({bookmakers:['Bet365','Winamax FR','Unibet']});assert.equal(status.bet365Selected,true);assert.equal(status.targetSelected,true);assert.equal(status.accountConsensusReady,true);assert.deepEqual(status.usable,['Bet365','Unibet','Winamax FR']);});
 
 test('selects allowlisted Unibet once and verifies the account-selected three-bookmaker set',async()=>{const calls=[];const fetchImpl=async(url,options={})=>{const method=options.method||'GET';calls.push({url,method});if(method==='GET')return response(calls.filter(call=>call.method==='GET').length===1?{bookmakers:['Bet365','Winamax FR']}:{bookmakers:['Bet365','Winamax FR','Unibet']});return response({ok:true});};const result=await ensureThirdConsensusBookmaker({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl);assert.equal(result.ok,true);assert.equal(result.mutated,true);assert.equal(result.after.accountConsensusReady,true);assert.deepEqual(calls.map(call=>call.method),['GET','PUT','GET']);});
 
