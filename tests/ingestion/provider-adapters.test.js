@@ -30,9 +30,9 @@ test('the-odds-api canonicalizes h2h team names and draw', () => {
   assert.equal(raw.events[0].odds[0].bookmaker, 'Book One');
 });
 
-test('the-odds-api canonicalizes only totals line 2.5', () => {
+test('the-odds-api preserves analyzed totals lines without inventing selections', () => {
   const raw = fromTheOddsApi([{ id: 'evt1', sport_key: 'soccer_epl', commence_time: '2099-08-12T18:00:00.000Z', home_team: 'Arsenal', away_team: 'Chelsea', bookmakers: [{ title: 'Book One', markets: [{ key: 'totals', outcomes: [{ name: 'Over', point: 2.5, price: 1.95 }, { name: 'Under', point: 2.5, price: 1.85 }, { name: 'Over', point: 3.5, price: 2.7 }] }] }] }]);
-  assert.deepEqual(raw.events[0].odds.map(odd => odd.selection), ['over', 'under']);
+  assert.deepEqual(raw.events[0].odds.map(odd => `${odd.selection}:${odd.line}`), ['over:2.5', 'under:2.5', 'over:3.5']);
 });
 
 test('api-football canonicalizes 1X2, totals and BTTS selections', () => {
