@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const { normalizeBet365LiveQuotes,verifyBet365LiveCandidate,MAX_LIVE_QUOTE_AGE_MS }=require('../src/intelligence/bet365-live-quote-normalizer');
+const { normalizeBet365LiveQuotes,verifyBet365LiveCandidate,bet365PayloadDiagnostics,MAX_LIVE_QUOTE_AGE_MS }=require('../src/intelligence/bet365-live-quote-normalizer');
 
 const nowMs=Date.parse('2026-07-15T20:30:00.000Z');
 
@@ -40,4 +40,43 @@ test('verifies only an exact Bet365 candidate and preserves human review',()=>{
 test('never accepts another bookmaker as the mandatory reference',()=>{
   const result=verifyBet365LiveCandidate({ market:'next_goal',selection:'home' },[{ bookmaker:'Peer One',market:'next_goal',selection:'home',line:null,decimalOdd:2,timestamp:'2026-07-15T20:29:30.000Z' }]);
   assert.equal(result.verified,false);
+});
+
+// Diagnostic-only: explains LIVE_MARKET_QUOTES_REQUIRED with real counts (raw rows seen, how many
+// carried a recognized market/valid selection/odd, how many survived the freshness gate) instead of
+// guessing. Reuses the same pure helpers normalizeLiveQuotes already relies on, so it cannot diverge
+// from the real verification behavior; it only counts, never mutates or re-fetches.
+test('bet365PayloadDiagnostics counts raw rows through each stage without changing normalization',()=>{
+  const diagnostics=bet365PayloadDiagnostics(payload(),nowMs);
+  assert.equal(diagnostics.bookmakersReceivedCount,1);
+  assert.deepEqual(diagnostics.bookmakersReceived,['Bet365']);
+  assert.equal(diagnostics.bet365MarketBlocksRaw,3);
+  assert.equal(diagnostics.bet365RowsRaw,4);
+  assert.equal(diagnostics.bet365RowsWithCanonicalMarket,4);
+  assert.equal(diagnostics.bet365RowsWithValidSelectionAndOdd,4);
+  assert.equal(diagnostics.bet365RowsFresh,4);
+  assert.equal(diagnostics.bet365RowsStaleDropped,0);
+  assert.deepEqual(diagnostics.canonicalMarketsPresent,['next_goal','total_corners','total_goals']);
+  assert.deepEqual(diagnostics.selectionsPresent,['home','over','under']);
+  assert.deepEqual(diagnostics.linesPresent,[2.5,9.5]);
+});
+
+test('bet365PayloadDiagnostics distinguishes a row that exists but is dropped by the freshness gate from a row that never existed',()=>{
+  const stale=new Date(nowMs-MAX_LIVE_QUOTE_AGE_MS-1).toISOString();
+  const diagnostics=bet365PayloadDiagnostics(payload(stale),nowMs);
+  assert.equal(diagnostics.bet365RowsWithValidSelectionAndOdd,4);
+  assert.equal(diagnostics.bet365RowsFresh,0);
+  assert.equal(diagnostics.bet365RowsStaleDropped,4);
+  assert.deepEqual(diagnostics.canonicalMarketsPresent,[]);
+  assert.deepEqual(normalizeBet365LiveQuotes(payload(stale),nowMs),[]);
+});
+
+test('bet365PayloadDiagnostics runs synchronously over the given payload only, making no network call',()=>{
+  const originalFetch=global.fetch;
+  global.fetch=()=>{throw new Error('bet365PayloadDiagnostics must never call fetch');};
+  try{
+    const result=bet365PayloadDiagnostics(payload(),nowMs);
+    assert.equal(result instanceof Promise,false);
+    assert.equal(result.bet365RowsRaw,4);
+  }finally{ global.fetch=originalFetch; }
 });
