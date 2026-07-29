@@ -77,6 +77,23 @@ jobs:
           if [[ "$curl_exit" -ne 0 || ! -s production-matching-diagnostics.json ]]; then
             printf '{}\n' > production-matching-diagnostics.json
           fi
+      - name: TEMPORARY - Read first-pick audit for a one-time The Odds API quota verification
+        shell: bash
+        run: |
+          set -u
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          set +e
+          status=$(curl --silent --show-error --location --output production-first-pick-audit.json --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/first-pick-audit" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          curl_exit=$?
+          set -e
+          echo "$status" > production-first-pick-audit-http.txt
+          echo "$curl_exit" > production-first-pick-audit-curl-exit.txt
+          if [[ "$curl_exit" -ne 0 || ! -s production-first-pick-audit.json ]]; then
+            printf '{}\n' > production-first-pick-audit.json
+          fi
       - name: Build redacted observer evidence
         if: always()
         shell: bash
@@ -98,6 +115,7 @@ jobs:
           }
           const body=readJson('production-pick-status.json');
           const matching=readJson('production-matching-diagnostics.json');
+          const firstPickAudit=readJson('production-first-pick-audit.json');
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
@@ -112,6 +130,7 @@ jobs:
             matchingDiagnosticsCurlExit:Number(readText('production-matching-diagnostics-curl-exit.txt'))||0,
             observed:redact(body),
             matchingDiagnostics:redact(matching),
+            theOddsApiQuotaVerification:firstPickAudit?.theOddsApiQuota||null,
             safety:{readOnly:true,providerCalls:false,candidateDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,humanReviewRequired:true}
           };
           fs.writeFileSync('production-pick-status-summary.json',JSON.stringify(summary,null,2));
@@ -139,4 +158,7 @@ jobs:
             production-matching-diagnostics.json
             production-matching-diagnostics-http.txt
             production-matching-diagnostics-curl-exit.txt
+            production-first-pick-audit.json
+            production-first-pick-audit-http.txt
+            production-first-pick-audit-curl-exit.txt
             production-pick-status-summary.json
