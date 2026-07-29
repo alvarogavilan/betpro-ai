@@ -16,7 +16,7 @@ const { CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS }=p
 
 function text(value){ return typeof value==='string' ? value.trim() : ''; }
 function key(env={}){ const value=text(env.BETPRO_ODDS_API_IO_KEY); if(!value) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY'); return value; }
-function normalizeName(value){ return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|sc|afc|club|deportivo|calcio)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function normalizeName(value){ return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|sc|afc|club|deportivo|calcio|nk|fk|sk|ofk|pfc|bk|ac|as|cd|ud|sv|vfb|tsv|mtk|if|umf|ca|rc|dbk|kf)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
 function eventTeams(event={}){ return { home:normalizeName(event.home || event.homeTeam || event.teams?.home?.name), away:normalizeName(event.away || event.awayTeam || event.teams?.away?.name) }; }
 function apiUrl(path,params={}){ const url=new URL(`${BASE_URL}${path}`); for(const [name,value] of Object.entries(params)) if(value!==undefined&&value!==null&&value!=='') url.searchParams.set(name,value); return url.toString(); }
 function responseHeader(response,name){ try{return text(response?.headers?.get?.(name));}catch(_){return '';} }
