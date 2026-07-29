@@ -10,6 +10,35 @@ function cloneCandidate(candidate = {}) {
   return { ...candidate, evidence: candidate?.evidence && typeof candidate.evidence === 'object' ? { ...candidate.evidence } : {} };
 }
 
+function finiteLine(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+// Read-only cascade over quotes already normalized this cycle (no fetch): shows exactly which
+// filter (bookmaker/market/selection/line/period) empties the match set for a requested candidate,
+// so LIVE_MARKET_QUOTES_REQUIRED can be explained by counts instead of guessed at.
+function candidateFilterCascade(candidate = {}, allQuotes = []) {
+  const market = normalizer.candidateMarket(candidate);
+  const selection = normalizer.canonicalSelection(candidate.selection);
+  const requestedLine = finiteLine(candidate.line);
+  const requestedPeriod = normalizer.canonicalPeriod(candidate.period);
+  const afterBookmaker = allQuotes.filter(quote => String(quote.bookmaker).toLowerCase() === 'bet365');
+  const afterMarket = afterBookmaker.filter(quote => quote.market === market);
+  const afterSelection = afterMarket.filter(quote => quote.selection === selection);
+  const afterLine = requestedLine === null ? afterSelection : afterSelection.filter(quote => quote.line === requestedLine);
+  const afterPeriod = !requestedPeriod ? afterLine : afterLine.filter(quote => quote.period === requestedPeriod);
+  return {
+    requested: { market, selection, line: requestedLine, period: requestedPeriod },
+    matchesAfterBookmaker: afterBookmaker.length,
+    matchesAfterMarket: afterMarket.length,
+    matchesAfterSelection: afterSelection.length,
+    matchesAfterLine: afterLine.length,
+    matchesAfterPeriod: afterPeriod.length,
+    verified: afterPeriod.length > 0
+  };
+}
+
 function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now()) {
   const sourceCandidates = Array.isArray(radar?.recommendedMarkets) ? radar.recommendedMarkets : [];
   const candidates = expandLiveMarketCandidates(sourceCandidates);
@@ -62,9 +91,19 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
               ? 'POSITIVE_EXPECTED_VALUE_REQUIRED'
               : null
   };
+  const bet365SignalDiagnostics = {
+    recommendedMarketsCount: sourceCandidates.length,
+    expandedCandidatesCount: candidates.length,
+    totalNormalizedQuotes: prefetchedConsensusQuotes.length,
+    totalBet365Quotes: quotes.length,
+    rawPayload: normalizer.bet365PayloadDiagnostics(bet365Payload, nowMs),
+    candidateFilters: candidates.map(candidate => candidateFilterCascade(candidate, prefetchedConsensusQuotes)),
+    finalBlocker: coverage.blocker
+  };
 
   return {
     ...radar,
+    bet365SignalDiagnostics,
     sourceRecommendedMarkets: sourceCandidates,
     recommendedMarkets: [...rankedVerifiedMarkets, ...discardedVerifiedMarkets, ...pendingMarkets],
     verifiedMarkets: evaluatedVerifiedMarkets,
@@ -117,4 +156,4 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
   };
 }
 
-module.exports = { verifyRadarCandidates };
+module.exports = { verifyRadarCandidates, candidateFilterCascade };

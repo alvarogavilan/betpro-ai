@@ -113,6 +113,57 @@ function normalizeLiveQuotes(payload={},nowMs=Date.now()){
 function normalizeBet365LiveQuotes(payload={},nowMs=Date.now()){
   return normalizeLiveQuotes(payload,nowMs).filter(quote=>text(quote.bookmaker).toLowerCase()==='bet365');
 }
+function bet365MarketRows(payload={}){
+  const bookmakers=payload?.bookmakers||{};
+  const bet365Key=Object.keys(bookmakers).find(name=>text(name).toLowerCase()==='bet365');
+  return bet365Key && Array.isArray(bookmakers[bet365Key]) ? bookmakers[bet365Key] : [];
+}
+// Read-only diagnostic counters over an already-fetched payload: reuses the same pure helpers as
+// normalizeLiveQuotes/normalizeBet365LiveQuotes without altering their behavior, so it can explain
+// LIVE_MARKET_QUOTES_REQUIRED (row present but dropped at some stage) vs LIVE_MARKET_SIGNAL_REQUIRED
+// (no radar candidate at all, unrelated to this payload) with counts instead of guesswork. No fetch.
+function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
+  const bookmakersReceived=Object.keys(payload?.bookmakers||{});
+  const bet365Markets=bet365MarketRows(payload);
+  let rowsRaw=0,rowsWithCanonicalMarket=0,rowsWithValidSelectionAndOdd=0,rowsFresh=0,rowsStaleDropped=0;
+  const canonicalMarketsPresent=new Set(),selectionsPresent=new Set(),linesPresent=new Set(),periodsPresent=new Set();
+  for(const market of bet365Markets){
+    const marketName=canonicalMarket(market?.name||market?.market);
+    for(const row of quoteRows(market)){
+      for(const expanded of expandedRows(row)){
+        rowsRaw+=1;
+        if(!marketName)continue;
+        rowsWithCanonicalMarket+=1;
+        const selection=canonicalSelection(expanded.selection??expanded.name??expanded.outcome??expanded.side);
+        const decimalOdd=number(expanded.decimalOdd??expanded.odds??expanded.price??expanded.odd);
+        if(!selection||!Number.isFinite(decimalOdd)||decimalOdd<=1)continue;
+        rowsWithValidSelectionAndOdd+=1;
+        const timestamp=freshTimestamp(market,payload,nowMs,expanded);
+        if(!timestamp){rowsStaleDropped+=1;continue;}
+        rowsFresh+=1;
+        canonicalMarketsPresent.add(marketName);
+        selectionsPresent.add(selection);
+        const line=number(expanded.line??expanded.handicap??expanded.total??expanded.hdp??expanded.max);
+        if(line!==null)linesPresent.add(line);
+        periodsPresent.add(canonicalPeriod(expanded.period||market?.period||'live'));
+      }
+    }
+  }
+  return{
+    bookmakersReceivedCount:bookmakersReceived.length,
+    bookmakersReceived,
+    bet365MarketBlocksRaw:bet365Markets.length,
+    bet365RowsRaw:rowsRaw,
+    bet365RowsWithCanonicalMarket:rowsWithCanonicalMarket,
+    bet365RowsWithValidSelectionAndOdd:rowsWithValidSelectionAndOdd,
+    bet365RowsFresh:rowsFresh,
+    bet365RowsStaleDropped:rowsStaleDropped,
+    canonicalMarketsPresent:[...canonicalMarketsPresent].sort(),
+    selectionsPresent:[...selectionsPresent].sort(),
+    linesPresent:[...linesPresent].sort((a,b)=>a-b),
+    periodsPresent:[...periodsPresent].sort()
+  };
+}
 function candidateMarket(candidate={}){
   const aliases={ total_goals_live:'total_goals',first_half_total_goals_live:'total_goals',btts_live:'btts',corners_live:'total_corners',cards_live:'total_cards',shots_live:'total_shots',asian_handicap_live:'asian_handicap' };
   return aliases[candidate.market] || candidate.market || null;
@@ -134,4 +185,4 @@ function verifyBet365LiveCandidate(candidate={},quotes=[]){
   return { verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true };
 }
 
-module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,candidateMarket,verifyBet365LiveCandidate };
+module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,verifyBet365LiveCandidate };
