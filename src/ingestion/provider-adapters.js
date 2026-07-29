@@ -44,12 +44,17 @@ function totalLine(outcome={}){
   return match?Number(match[1]):null;
 }
 function normalizeSelection(market,outcome={},context={}){
-  const name=clean(outcome.name||outcome.value||outcome.selection),normalized=comparable(name);
+  const name=clean(outcome.name||outcome.value||outcome.selection);
+  let canonical=fullMarketNormalizer.canonicalSelection(name);
+  if(['sí','si'].includes(comparable(name)))canonical='yes';
   if(['match_winner','asian_handicap','draw_no_bet'].includes(market)){
-    if(context.homeTeam&&normalized===comparable(context.homeTeam))return'home';
-    if(context.awayTeam&&normalized===comparable(context.awayTeam))return'away';
+    const home=fullMarketNormalizer.canonicalSelection(context.homeTeam);
+    const away=fullMarketNormalizer.canonicalSelection(context.awayTeam);
+    if(home&&canonical===home)return'home';
+    if(away&&canonical===away)return'away';
   }
-  return fullMarketNormalizer.canonicalSelection(name);
+  const required=marketTaxonomy.requiredSelectionsForMarket({market});
+  return !canonical||!Array.isArray(required)||!required.includes(canonical)?null:canonical;
 }
 function canonicalQuote(market,outcome,context,fields){
   const selection=normalizeSelection(market,outcome,context);
@@ -95,11 +100,11 @@ async function enrichApiFootballRows(data,cfg,fetchImpl=fetch){
   for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
-function apiFootballMarkets(book={},timestamp=null){
+function apiFootballMarkets(book={},timestamp=null,context={}){
   const converted=(Array.isArray(book.bets)?book.bets:[]).map(bet=>({name:bet.name||bet.label,label:bet.label,period:bet.period,updatedAt:timestamp,odds:(Array.isArray(bet.values)?bet.values:[]).map(value=>({selection:value.value??value.name??value.label,odd:value.odd,line:value.line??value.handicap??value.total,team:value.team,player:value.player}))}));
-  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).filter(marketTaxonomy.analyzedMarketQuote);
+  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).map(quote=>{const selection=normalizeSelection(quote.market,{selection:quote.selection},context);return selection?{...quote,selection}:null;}).filter(Boolean).filter(marketTaxonomy.analyzedMarketQuote);
 }
-function apiFootballPreMatchOdds(row,meta,fetchedAt){return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt));}
+function apiFootballPreMatchOdds(row,meta,fetchedAt){const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt,context));}
 function apiFootballLiveOdds(row,meta,fetchedAt){
   const converted={name:clean(meta.bookmaker||'API-Football live odds'),bets:Array.isArray(row.odds)?row.odds:[]};
   return apiFootballMarkets(converted,row.update||fetchedAt).filter(quote=>quote.period==='live'||quote.period==='full_match');
