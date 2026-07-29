@@ -60,13 +60,13 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
     assert.deepEqual([...new Set(moneylines.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection))].sort(),['away','draw','home']);
   }
   assert.ok(moneylines.length>=9);
-  assert.equal(active.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
-  assert.equal(active.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
+  assert.equal(active.events[0].odds.some(row=>row.market==='double_chance'),false);
+  assert.equal(active.events[0].odds.some(row=>row.market==='draw_no_bet'),false);
   assert.equal(oddsApiIoOddsCalls,1);
   assert.deepEqual(requestedBookmakers,['Bet365,SingBet,Unibet,William Hill,Betway']);
 
   const reference=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl,Date.now());
   assert.equal(reference.events.length,1);
-  assert.equal(reference.events[0].odds.some(row=>row.market==='draw_no_bet'),true);
+  assert.equal(reference.events[0].odds.some(row=>row.market==='draw_no_bet'),false);
   assert.equal(oddsApiIoOddsCalls,1,'downstream Bet365 join must reuse the accepted consensus payload');
 });
