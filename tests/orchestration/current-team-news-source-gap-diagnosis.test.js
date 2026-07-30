@@ -78,7 +78,11 @@ function completedRow(id, homeId, homeName, awayId, awayName, homeGoals, awayGoa
   return { fixture: { id, date: new Date(NOW - daysAgo * 86400000).toISOString(), status: { short: 'FT' } }, league: { name: 'La Liga', season: 2026 }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } };
 }
 function recentFormRows(teamId, teamName) {
-  const opponents = ['Getafe', 'Alaves', 'Osasuna', 'Girona', 'Celta Vigo'];
+  // 10 real matches -- enough to clear buildRisks()'s new "sample below 10" depth-disclosure
+  // threshold (see intelligence-evidence-join.js), so this fixture keeps producing only its
+  // original fallback risk sentence, whose coincidental CRITICAL_NEWS_PATTERN keyword match is
+  // exactly what this test relies on to exercise the Shadow Ledger's news-verification gate.
+  const opponents = ['Getafe', 'Alaves', 'Osasuna', 'Girona', 'Celta Vigo', 'Mallorca', 'Rayo Vallecano', 'Almeria', 'Cadiz', 'Elche'];
   return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1)));
 }
 function h2hRows() {

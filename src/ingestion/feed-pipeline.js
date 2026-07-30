@@ -50,10 +50,31 @@ function governedConsensusCandidate(item={}){return item?.radarState!=='BLOCKED'
 function crossProviderCoverage(accepted=[],{required=false}={}){const all=Array.isArray(accepted)?accepted:[],covered=required?all.filter(hasValidBet365Reference):all,rejected=required?all.filter(item=>!hasValidBet365Reference(item)):[],events=values=>new Set(values.map(coverageEventKey)).size;return{covered,rejected,metrics:{required,candidatesReceived:all.length,eventsReceived:events(all),candidatesCovered:covered.length,eventsCovered:events(covered),candidatesRejected:rejected.length,eventsRejected:events(rejected),reason:rejected.length?'BET365_REFERENCE_NOT_COVERED':null}};}
 function requiredSelections(item={}){return taxonomy.requiredSelectionsForMarket(item);}
 
+// FASE 6 root cause (2026-07-30): line-bearing families (totals, handicap) fragment
+// consensus grouping by the exact numeric line, so a fixed pool of bookmakers splits across
+// many line-buckets and rarely reaches MIN_VALID_BOOKMAKERS in any single one, while 1X2/BTTS/
+// draw-no-bet/double-chance never fragment and clear the same bar easily. Bet365-line-first:
+// since Bet365 verification is mandatory for every candidate downstream anyway (a candidate on
+// a line Bet365 never quotes can never pass BET365_REFERENCE_NOT_COVERED later), candidate
+// generation is restricted to the exact line Bet365 itself quotes for that event/family/period
+// -- never merging distinct lines as equal, never lowering MIN_VALID_BOOKMAKERS, never touching
+// NO_LINE_MARKET_FAMILIES (which were never fragmented and are left untouched). When Bet365
+// doesn't quote that market at all, every line is still considered, exactly as before.
+function bet365CanonicalLines(accepted=[]){
+  const lines=new Map();
+  for(const item of accepted){
+    if(String(item.bookmaker||'').trim().toLowerCase()!=='bet365')continue;
+    const dimensions=quoteDimensions(item);
+    if(dimensions.line===null)continue;
+    const key=[String(item.eventId).toLowerCase(),dimensions.family,dimensions.period].join('|');
+    if(!lines.has(key))lines.set(key,dimensions.line);
+  }
+  return lines;
+}
 function buildMarketConsensus(accepted,rejected,nowMs=Date.now()){
-  const output=[],blockedKeys=new Set(),grouped=new Map();
+  const output=[],blockedKeys=new Set(),grouped=new Map(),bet365Lines=bet365CanonicalLines(accepted);
   function addBlocked(item,reason){const key=dedupKey(item);if(blockedKeys.has(key))return;blockedKeys.add(key);const codes=[...new Set([reason.toUpperCase(),'MODEL_METRICS_MISSING','DEMO_METRICS_BLOCKED'])];output.push({...item,radarState:'BLOCKED',ruleStatus:'BLOCKED',confidence:0,expectedValue:0,expectedEdge:0,dataQuality:0,risk:100,modelProbabilityPct:undefined,fairOdd:undefined,reasonCodes:codes,blockedReasons:codes,metricsSource:{odds:'provider',modelProbabilityPct:'missing',confidence:'missing',expectedValue:'missing',expectedEdge:'missing',dataQuality:'missing',risk:'missing',mode:`blocked_market_consensus_${reason}`}});}
-  for(const item of accepted){const required=requiredSelections(item);if(!required||!taxonomy.autoEligibleMarketQuote(item)){reject(rejected,'market_exploratory_only',item);continue;}const selection=canonicalSelection(item.selection);if(!required.includes(selection)){reject(rejected,'market_incomplete',item);continue;}const ageMs=quoteAgeMs(item.quoteTimestamp,nowMs);if(!Number.isFinite(ageMs)||ageMs<0||ageMs>MAX_QUOTE_AGE_MS){reject(rejected,'stale_quote',item);continue;}const normalized={...item,selection,quoteAgeMs:ageMs},key=consensusKey(normalized);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(normalized);}
+  for(const item of accepted){const required=requiredSelections(item);if(!required||!taxonomy.autoEligibleMarketQuote(item)){reject(rejected,'market_exploratory_only',item);continue;}const selection=canonicalSelection(item.selection);if(!required.includes(selection)){reject(rejected,'market_incomplete',item);continue;}const ageMs=quoteAgeMs(item.quoteTimestamp,nowMs);if(!Number.isFinite(ageMs)||ageMs<0||ageMs>MAX_QUOTE_AGE_MS){reject(rejected,'stale_quote',item);continue;}const normalized={...item,selection,quoteAgeMs:ageMs};const itemDimensions=quoteDimensions(normalized);if(itemDimensions.line!==null){const bet365Key=[String(normalized.eventId).toLowerCase(),itemDimensions.family,itemDimensions.period].join('|'),bet365Line=bet365Lines.get(bet365Key);if(bet365Line!==undefined&&itemDimensions.line!==bet365Line){reject(rejected,'non_bet365_line_skipped',normalized);continue;}}const key=consensusKey(normalized);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(normalized);}
   for(const items of grouped.values()){
     const eventId=items[0].eventId,identity=taxonomy.marketIdentity(items[0]),required=requiredSelections(items[0]),byBook=new Map();
     for(const item of items){const bookKey=String(item.bookmaker).trim().toLowerCase();if(!byBook.has(bookKey))byBook.set(bookKey,new Map());const book=byBook.get(bookKey),existing=book.get(item.selection);if(!existing||item.odd>existing.odd)book.set(item.selection,item);}
