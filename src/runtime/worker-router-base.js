@@ -85,7 +85,7 @@ export async function readinessPipelineEnvironment(request,env={}){
   return { ...env, BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1), BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1', BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base) };
 }
 function redactedPrivateReviewStatus(result={}){
-  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
+  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,notificationStatus:result?.notificationStatus||null,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
 }
 function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
 async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}

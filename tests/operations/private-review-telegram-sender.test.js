@@ -21,6 +21,16 @@ test('orphan credentials are never mixed across credential families',async()=>{
   assert.equal(credentials.privateDestination,false);
 });
 
+test('recognizes the BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN/CHAT_ID naming as a valid private destination',async()=>{
+  const {privateReviewTelegramCredentials}=await loadModule();
+  const credentials=privateReviewTelegramCredentials({BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN:'named-token',BETPRO_PRIVATE_TELEGRAM_CHAT_ID:'named-chat'});
+  assert.equal(credentials.token,'named-token');
+  assert.equal(credentials.chatId,'named-chat');
+  assert.equal(credentials.privateDestination,true);
+  assert.equal(credentials.tokenSource,'BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN');
+  assert.equal(credentials.chatIdSource,'BETPRO_PRIVATE_TELEGRAM_CHAT_ID');
+});
+
 test('a failed stale private pair retries another complete private pair',async()=>{
   const {sendPendingReviewTelegram}=await loadModule(),calls=[];
   const env={BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'stale-token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'stale-chat',BETPRO_TELEGRAM_BOT_TOKEN:'working-token',BETPRO_TELEGRAM_PRIVATE_CHAT_ID:'working-chat',BETPRO_ALERT_BOT_TOKEN:'alert-token',BETPRO_ALERT_CHAT_ID:'alert-chat'};

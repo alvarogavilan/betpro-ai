@@ -173,21 +173,46 @@ async function readLatestShadowRecord(env={}){
   return record?{key,record}:null;
 }
 
+// Telegram delivery is a transport attempt layered on top of an already-persisted
+// SHADOW_PENDING_HUMAN_REVIEW record (see persistShadowPickRecord, called before this
+// function ever runs). A failure here must never delete, downgrade, or hide that
+// persisted state -- it only records a notificationStatus on the same record so the
+// candidate remains visible and retryable. record.state is intentionally left untouched
+// on every failure branch below.
+async function markNotificationFailed({env={},record,key,options={},error}={}){
+  if(!env?.LIVE_KV?.put)return;
+  const at=nowIso(options);
+  const updated={...record,telegram:{...(record.telegram||{}),notificationStatus:'NOTIFICATION_FAILED',lastNotificationError:text(error).slice(0,160),lastNotificationAttemptAt:at},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PRIVATE_REVIEW_NOTIFICATION_FAILED',at,error:text(error).slice(0,160)}]};
+  try{await env.LIVE_KV.put(key,JSON.stringify(updated));}catch{}
+}
+
 async function deliverPendingRecord({env={},record,key,options={},loaded,safety,persisted=false,recovery=false}={}){
-  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,recoveredPendingReview:recovery,safety};
+  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,notificationStatus:record?.telegram?.notificationStatus||null,recoveredPendingReview:recovery,safety};
   const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
-  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,recoveredPendingReview:recovery,safety};
+  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
   const sent=await loaded.sendPendingReviewTelegram(env,record,key);
-  if(!sent?.ok)return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:sent?.error||'TELEGRAM_REVIEW_SEND_FAILED',blockers:sent?.blockers||[],recoveredPendingReview:recovery,safety};
+  if(!sent?.ok){
+    const error=sent?.error||'TELEGRAM_REVIEW_SEND_FAILED';
+    await markNotificationFailed({env,record,key,options,error});
+    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error,blockers:sent?.blockers||[],notificationStatus:'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
+  }
   const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
-  if(!hasTelegramReceipt(receipt))return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],recoveredPendingReview:recovery,safety};
+  if(!hasTelegramReceipt(receipt)){
+    // A duplicate-suppressed send with no receipt is genuinely ambiguous -- the original
+    // attempt this is deduped against may have succeeded, so the ledger is left exactly as
+    // it was rather than speculatively recorded as failed (see
+    // pick-review-receipt-recovery.test.js: "never reports a receiptless duplicate as a
+    // delivered review"). Only a real, non-duplicate failure to obtain a receipt is marked.
+    if(sent.duplicate!==true)await markNotificationFailed({env,record,key,options,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED'});
+    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],notificationStatus:sent.duplicate===true?(record?.telegram?.notificationStatus||null):'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
+  }
   const at=nowIso(options),auditEvent=sent.duplicate===true?'PRIVATE_REVIEW_RECEIPT_RECONCILED':recovery?'PRIVATE_REVIEW_RETRIED_FROM_PENDING':'PRIVATE_REVIEW_REQUESTED';
-  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
+  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',lastNotificationError:null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
   if(env?.LIVE_KV?.put){
     await env.LIVE_KV.put(key,JSON.stringify(updated));
     await env.LIVE_KV.put(LATEST_SHADOW_POINTER_KEY,JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
   }
-  return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,recoveredPendingReview:recovery,safety};
+  return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
 }
 
 async function reconcileLatestPendingReview({env={},options={},dependencies=null,safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false}}={}){

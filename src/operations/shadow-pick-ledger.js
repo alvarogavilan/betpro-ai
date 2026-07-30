@@ -62,7 +62,7 @@ export function buildShadowPickRecord(input = {}) {
     observedAt:new Date(observedAt).toISOString(),proposalStatus:status,evidenceHash:text(input.evidenceHash),
     publication:publicationSnapshot(proposal,candidate),createdAt:new Date(input.now || Date.now()).toISOString(),
     outcome:null,closingOdds:null,clv:null,externalEffectsExecuted:false,humanReviewRequired:true,humanReviewApproved:false,
-    telegram:{sent:false,reviewRequested:false},x:{sent:false},auditTrail:[]
+    telegram:{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},x:{sent:false},auditTrail:[]
   }:null,safety:{publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true}};
 }
 
@@ -74,7 +74,7 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   if(existingRaw){
     let existing=null; try{existing=JSON.parse(existingRaw);}catch{}
     if(existing&&(!existing.publication||!existing.publication.homeTeam)&&built.record.publication.homeTeam){
-      const enriched={...existing,schemaVersion:5,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
+      const enriched={...existing,schemaVersion:5,publication:built.record.publication,telegram:existing.telegram||{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},x:existing.x||{sent:false},auditTrail:existing.auditTrail||[],humanReviewApproved:existing.humanReviewApproved===true};
       await env.LIVE_KV.put(key,JSON.stringify(enriched)); return {...built,record:enriched,ok:true,blockers:[],persisted:false,enriched:true,key};
     }
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};

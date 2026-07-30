@@ -168,8 +168,15 @@ async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchest
   return{...result,bookmakerSelection,forceOnce:{configured:state.configured,version:state.version,...forceOnce}};
 }
 
+// This counter tracks only the automatic Cloudflare cron's bounded forced-once mechanism
+// (BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION). Manual /api/admin/picks/scan-now calls never
+// touch it (see recordBoundedForceAttempt / runBoundedGovernedFeed), and once status is
+// terminal ('exhausted' or 'verified_receipt') outcome freezes at whatever it was on the
+// attempt that reached the limit -- it does not reflect any scan run afterward. Callers
+// comparing this against a fresh manual scan's own privateReviewSummary/lanes must not
+// treat a frozen outcome here as a live recomputation for that other scan.
 function publicForceState(state={}){
-  return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true};
+  return{configured:state.configured===true,pending:state.pending===true,status:state.status||null,attempts:Number(state.attempts||0),maxAttempts:Number(state.maxAttempts||0),outcome:state.outcome||null,deferredCount:Number(state.deferredCount||0),receiptRequired:true,scope:'automatic_cron_bounded_once_only'};
 }
 
 async function runScheduledManualPrematchAudit({env={},controller={},normalizeRuntimeEnv}={}){
