@@ -2,7 +2,33 @@
 
 Updated: 2026-07-30
 
-## Closed 2026-07-30: PREMATCH volume — The Odds API quota vs. pipeline filter
+## Closed 2026-07-30: rotated The Odds API key — credit economics and API-Football comparison
+
+Owner rotated `BETPRO_THE_ODDS_API_KEY` (fresh 500-credit plan). Validated with real production data, via a single controlled dry-run scan (issue `#254`, run [`30513747561`](https://github.com/alvarogavilan/betpro-ai/actions/runs/30513747561); instrumentation added in #792, reverted in #793 immediately after the reading) — no repeated scans.
+
+**Key validated**: 200 status on every `/sports/`, `/sports/{key}/events`, `/sports/{key}/odds/` call attempted — no 401/403. Confirmed working.
+
+**Real credit cost model** (measured directly, not estimated): the `/sports/` listing call and every `/sports/{key}/events` discovery call cost **0 credits** (confirmed: `x-requests-used` stayed constant across dozens of both successful- and failed-shape calls). Only a **successful** `/sports/{key}/odds/` call costs credits — **exactly 6 credits each**, confirmed identically across 2 independently observed real cycles (30→60 used, in increments of exactly +6 per successful odds call, 5 successful calls per cycle matching `oddsSportLimit=5`).
+
+| `BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT` | Credits / cycle | Cycles/day (code-defined adaptive cadence: 5 overnight × 120min + 7 day × 60min + 28 peak × 15min, Madrid time) | Credits / 30-day month |
+|---|---|---|---|
+| 5 (current default) | 30 | 40 | **36,000** |
+| 10 | 60 | 40 | **72,000** |
+| 20 (ceiling) | 120 | 40 | **144,000** |
+
+Against the **500-credit/month plan**, even the current limit of 5 needs **72× the available budget** for the code's own designed cadence. At the actual measured rate, the fresh 500-credit key would exhaust in **under 14 cycles (~8-9 hours at full designed cadence)** even without raising anything. **`BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT` must not be raised** — 10 or 20 only worsen an already 72×-undersized plan.
+
+**Real bookmaker-coverage sample** (9 real events, 32 distinct market/line groups that hit `insufficient_bookmakers` this cycle): 22 groups had exactly 1 valid (complete-selection) bookmaker, 10 had exactly 2, **0 reached the 3-bookmaker threshold**. Bookmakers actually seen: Pinnacle (12 occurrences), Coolbet (8), 1xBet (8), Nordic Bet (3), Betsson (3), BetOnline.ag (3), BetAnyThing (3), Matchbook (1), Bet365 (1 — confirming Bet365 is rarely present in The Odds API's `eu,uk` regional data for these events). **Conclusion: an explicit `BETPRO_THE_ODDS_API_BOOKMAKERS` list would not help** — the same bookmakers already appear via `regions=eu,uk`; the real fragmentation is that different bookmakers quote different exact lines/handicaps (20/32 rejected groups were `asian_handicap`), not that the wrong brands are being queried. Relaxing line-exactness to fix this would violate the immutable "exact fixture/market identity never relaxed" rule, so this is not a safe minimal change either — no config change was applied.
+
+**API-Football comparison** (same 2 real events, via the existing `fetchApiFootballThirdBookmaker()`, shared backpressure queue, not metered against The Odds API key): API-Football matched both real fixtures and found **12–13 complete-h2h bookmakers per event** — far exceeding the 3-bookmaker requirement — but **all of them were stale** (~4.1–4.4 hours old at request time, vs. the 15-minute freshness ceiling `MAX_THIRD_QUOTE_AGE_MS` already enforced in that module). Sample is 2 events from one competition tier (Brazil Série B) at one point in time — not enough to confirm whether API-Football's odds update cadence is fresher for higher-profile competitions or at different times of day.
+
+**New defect discovered, not yet fixed** (out of scope for this investigation, flagged for a future focused PR): in this same real cycle, **100% of the 51 `/sports/{key}/events` discovery calls failed with HTTP 422** (0 succeeded) — the events actually received (`eventsReceived: 9`) came entirely from the 5 successful `/odds/` calls' own embedded event data, not from the dedicated events-discovery step at all. Also, `duplicate_opportunity` (84 of 176 rejected opportunities, tied with `insufficient_bookmakers` at 84) is now a rejection reason of equal weight to the one under investigation — previously invisible at the tiny (n=1 event) samples earlier in this investigation.
+
+**Decision on primary/fallback architecture (A/B/C/D)**: evidence supports **neither a clean A (API-Football primary) nor a full D (no evidence)** — it's genuinely mixed: The Odds API gives fresh but bookmaker-thin data; API-Football gives bookmaker-rich but (in this sample) stale data. The dominant, fully-proven blocker is not provider choice at all — it's that **the current plan is ~72×-288× undersized for the code's own designed request cadence**, which must be resolved (upgrade, or a real reduction in scan frequency/scope) before a provider-architecture decision can even be tested at realistic volume.
+
+**No functional or config change applied.** No identity, consensus, `MIN_VALID_BOOKMAKERS`, Bet365, Value, committee, or threshold logic touched.
+
+## Closed 2026-07-30 (earlier): PREMATCH volume — The Odds API quota vs. pipeline filter
 
 Question closed with real production evidence (no inference): is PREMATCH's low `eventsReceived` count explained by The Odds API's request quota, by the `MIN_VALID_BOOKMAKERS` consensus gate, or both?
 
