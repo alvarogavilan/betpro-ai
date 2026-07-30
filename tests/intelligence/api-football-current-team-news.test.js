@@ -64,21 +64,52 @@ test('attaches source-grounded current team news and clears unchanged Shadow Led
   assert.equal(shadow.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
 });
 
-test('fails closed when both complete official lineups are not available',async()=>{
+test('outside the lineup publication window, incomplete lineups are a timing state, not a verification failure -- but absences are still genuinely checked and verified',async()=>{
+  // NOW is 8 hours before bestPick()'s kickoff -- well outside the ~90-minute
+  // window official lineups are actually published in, so this is the normal,
+  // expected "too early" state, not an anomaly.
+  const fetchImpl=async url=>{
+    const parsed=new URL(String(url));
+    if(parsed.pathname==='/fixtures/lineups')return response({errors:[],response:[lineup(1,'Real Sociedad','Imanol')]});
+    if(parsed.pathname==='/injuries')return response({errors:[],response:[{player:{id:8,name:'Player A',type:'Knee Injury',reason:'Out'},team:{id:1,name:'Real Sociedad'},fixture:{id:Number(FIXTURE_ID)}}]});
+    throw new Error(`unexpected ${url}`);
+  };
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
+  assert.equal(enriched.ok,false);
+  assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_LINEUPS_PENDING_KICKOFF_WINDOW']);
+  assert.equal(enriched.evidence.conclusion,'NOT_YET_VERIFIABLE_PENDING_KICKOFF_WINDOW');
+  assert.equal(enriched.evidence.lineups.status,'PENDING_OFFICIAL_LINEUPS');
+  // the genuinely obtainable absences/suspensions check must not be discarded
+  // just because lineups are not yet public.
+  assert.equal(enriched.evidence.absences.status,'VERIFIED');
+  assert.equal(enriched.evidence.absences.count,1);
+  const built=proposalFromCanonicalPick(enriched.pick,{now:NOW});
+  assert.equal(built.ok,true);
+  const shadow=buildShadowPickRecord({proposal:built.proposal,evidenceHash:built.evidenceHash,now:NOW});
+  assert.equal(shadow.ok,false);
+  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_NOT_VERIFIED'));
+  assert.equal(shadow.blockers.includes('CURRENT_TEAM_NEWS_ABSENCES_UNRESOLVED'),false,'absences were genuinely checked and must not be reported as unresolved');
+});
+
+test('inside the lineup publication window, still-incomplete lineups remain a genuine anomaly, not a timing state',async()=>{
+  const NEAR_KICKOFF='2026-07-27T19:00:00.000Z'; // 1 hour before kickoff, inside the window
   const fetchImpl=async url=>{
     const parsed=new URL(String(url));
     if(parsed.pathname==='/fixtures/lineups')return response({errors:[],response:[lineup(1,'Real Sociedad','Imanol')]});
     if(parsed.pathname==='/injuries')return response({errors:[],response:[]});
     throw new Error(`unexpected ${url}`);
   };
-  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NEAR_KICKOFF,requestRows:directRequestRows});
   assert.equal(enriched.ok,false);
   assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE']);
-  const built=proposalFromCanonicalPick(enriched.pick,{now:NOW});
-  assert.equal(built.ok,true);
-  const shadow=buildShadowPickRecord({proposal:built.proposal,evidenceHash:built.evidenceHash,now:NOW});
-  assert.equal(shadow.ok,false);
-  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_NOT_VERIFIED')||shadow.blockers.includes('CURRENT_TEAM_NEWS_EVIDENCE_REQUIRED'));
+  assert.equal(enriched.evidence.conclusion,'CURRENT_TEAM_NEWS_NOT_VERIFIED');
+});
+
+test('a clean check close to kickoff concludes NO_RELEVANT_VERIFIED_TEAM_NEWS, not a fabricated narrative',async()=>{
+  const NEAR_KICKOFF='2026-07-27T19:00:00.000Z';
+  const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl:successfulFetch,now:NEAR_KICKOFF,requestRows:directRequestRows});
+  assert.equal(enriched.ok,true);
+  assert.equal(enriched.evidence.conclusion,'NO_RELEVANT_VERIFIED_TEAM_NEWS');
 });
 
 test('fails closed when API-Football reports an upstream error',async()=>{
