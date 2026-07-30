@@ -2,8 +2,6 @@ import worker from '../../worker.js';
 import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
 import { handleFirstPickAuditAdmin, handleFirstPickAuditPublic } from '../operations/first-pick-audit-admin.js';
-// TEMPORARY (one-time, zero-credit 422 root-cause diagnostic, see docs/operations/CURRENT_PRODUCTION_BLOCKER.md).
-import { handleOddsApiEventsFormatDiagnosticAdmin } from '../operations/odds-api-events-format-diagnostic-admin.js';
 import { handleCeoHq } from '../operations/ceo-hq-dashboard.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
@@ -127,7 +125,6 @@ export default {
     if(path==='/api/operations/pick-status') return pickStatusWithObservability(request,env,ctx);
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
     if(path==='/api/admin/picks/first-pick-audit') return handleFirstPickAuditAdmin(request,env);
-    if(path==='/api/admin/diagnostics/odds-api-events-format') return handleOddsApiEventsFormatDiagnosticAdmin(request,env);
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
     return worker.fetch(request, env, ctx);
   },

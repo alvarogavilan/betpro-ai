@@ -77,22 +77,6 @@ jobs:
           if [[ "$curl_exit" -ne 0 || ! -s production-matching-diagnostics.json ]]; then
             printf '{}\n' > production-matching-diagnostics.json
           fi
-      - name: TEMPORARY - Read zero-credit /events HTTP 422 format diagnostic
-        shell: bash
-        run: |
-          set -u
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          set +e
-          status=$(curl --silent --show-error --location --output production-events-format-diagnostic.json --write-out '%{http_code}' \
-            --request GET "$base/api/admin/diagnostics/odds-api-events-format" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'accept: application/json')
-          curl_exit=$?
-          set -e
-          echo "$status" > production-events-format-diagnostic-http.txt
-          if [[ "$curl_exit" -ne 0 || ! -s production-events-format-diagnostic.json ]]; then
-            printf '{}\n' > production-events-format-diagnostic.json
-          fi
       - name: Build redacted observer evidence
         if: always()
         shell: bash
@@ -114,7 +98,6 @@ jobs:
           }
           const body=readJson('production-pick-status.json');
           const matching=readJson('production-matching-diagnostics.json');
-          const eventsFormat=readJson('production-events-format-diagnostic.json');
           const summary={
             runId:Number(process.env.GITHUB_RUN_ID),
             sha:process.env.GITHUB_SHA,
@@ -129,7 +112,6 @@ jobs:
             matchingDiagnosticsCurlExit:Number(readText('production-matching-diagnostics-curl-exit.txt'))||0,
             observed:redact(body),
             matchingDiagnostics:redact(matching),
-            eventsFormatDiagnostic:eventsFormat,
             safety:{readOnly:true,providerCalls:false,candidateDetailsExposed:false,telegramIdsExposed:false,automaticBetting:false,payments:false,humanReviewRequired:true}
           };
           fs.writeFileSync('production-pick-status-summary.json',JSON.stringify(summary,null,2));
@@ -156,7 +138,5 @@ jobs:
             production-pick-status-curl-exit.txt
             production-matching-diagnostics.json
             production-matching-diagnostics-http.txt
-            production-events-format-diagnostic.json
-            production-events-format-diagnostic-http.txt
             production-matching-diagnostics-curl-exit.txt
             production-pick-status-summary.json
