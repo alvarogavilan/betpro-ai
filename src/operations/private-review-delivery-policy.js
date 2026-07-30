@@ -16,6 +16,12 @@ function receiptFromStored(stored={}){
   return delivered?{messageId,chatId:String(chatId),reviewId:stored.reviewId??null,deliveredAt:stored.deliveredAt??null}:null;
 }
 
+// Deliberately excludes odds: this identifies the *opportunity* (same fixture, market,
+// selection, line) for review-notification dedup, not the exact quote observed at any one
+// evaluation cycle. A live quote moving slightly between two governed cycles for the same
+// underlying pick (e.g. 3.70 -> 3.75) must never be treated as a "different" candidate --
+// that previously produced a duplicate private-review Telegram send for what a human would
+// recognize as the same recommendation, re-notified over a trivial price tick.
 export function privateReviewFingerprint(record={},publication={}){
   const event=publication.eventId||publication.fixtureId||record.fixtureId||record.eventId||[publication.homeTeam,publication.awayTeam,publication.kickoff].filter(Boolean).join('|');
   return [
@@ -23,7 +29,6 @@ export function privateReviewFingerprint(record={},publication={}){
     canonical(publication.market||record.market),
     canonical(publication.selection||record.selection),
     canonical(publication.line??record.line??'none'),
-    decimal(publication.odds??record.odds),
     publication.live===true?'live':'prematch'
   ].join(':');
 }
