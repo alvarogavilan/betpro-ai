@@ -45,14 +45,6 @@ test('integrates with orchestratePickPipeline and returns complete dry-run outpu
   assert.ok(result.metrics.bestPickId);
 });
 
-// TEMPORARY (2026-07-30 committee-incident audit, see docs/operations/CURRENT_PRODUCTION_BLOCKER.md).
-test('marketFamilyDistribution reports counts by family at every pipeline stage', async () => {
-  const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
-  const { rawAcceptedByFamily, acceptedForReviewByFamily } = result.marketFamilyDistribution;
-  assert.ok(rawAcceptedByFamily.match_winner >= 1);
-  assert.ok(Object.keys(acceptedForReviewByFamily).length >= 0);
-});
-
 test('match_winner quotes never carry a line, even when the raw quote supplies one', () => {
   const { accepted } = normalizeFeed({
     source: 'fixture', fetchedAt: new Date().toISOString(),
