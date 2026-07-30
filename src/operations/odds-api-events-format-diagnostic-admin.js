@@ -13,7 +13,7 @@ async function attempt(fetchImpl, url) {
   try {
     const response = await fetchImpl(url, { headers: { accept: 'application/json' } });
     const bodyText = await response.text().catch(() => null);
-    return { status: response?.status ?? null, ok: response?.ok === true, bodyText: bodyText ? bodyText.slice(0, 2000) : null };
+    return { status: response?.status ?? null, ok: response?.ok === true, bodyText: bodyText ?? null };
   } catch (error) {
     return { status: null, ok: false, error: String(error?.message || error) };
   }
@@ -56,7 +56,7 @@ export async function diagnoseOddsApiEventsFormat(env = {}, fetchImpl = fetch) {
       params: { ...variant.params, apiKey: 'REDACTED' },
       status: result.status,
       ok: result.ok,
-      bodyText: result.bodyText,
+      bodyText: result.bodyText ? result.bodyText.slice(0, 2000) : null,
       error: result.error || null,
     });
   }

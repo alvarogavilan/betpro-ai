@@ -14,6 +14,18 @@ test('diagnoseOddsApiEventsFormat never calls /odds/ and reports missing key wit
   assert.equal(result.reason, 'BETPRO_THE_ODDS_API_KEY_MISSING');
 });
 
+test('diagnoseOddsApiEventsFormat parses a /sports/ body larger than the 2000-char display-truncation limit', async () => {
+  const manySports = Array.from({ length: 200 }, (_, i) => ({ key: `soccer_filler_${i}`, group: 'Other', active: true, has_outrights: false }))
+    .concat([{ key: 'soccer_epl', group: 'Soccer', active: true, has_outrights: false }]);
+  const fetchImpl = async url => {
+    if (String(url).includes('/sports/?')) return response(200, manySports);
+    return response(200, []);
+  };
+  const result = await diagnoseOddsApiEventsFormat({ BETPRO_THE_ODDS_API_KEY: 'key' }, fetchImpl);
+  assert.equal(result.ok, true, 'must find a sample sport key even when the /sports/ body exceeds the display-truncation length');
+  assert.equal(result.sampleSportKey, 'soccer_epl');
+});
+
 test('diagnoseOddsApiEventsFormat tries 3 date-param variants against /sports/{key}/events only, never /odds/', async () => {
   const calledUrls = [];
   const fetchImpl = async url => {
