@@ -34,6 +34,15 @@ test('previews a differentiated professional report and requires all Telegram de
   assert.equal(payload.telegramReadiness.freeChatId,true);assert.equal(payload.telegramReadiness.premiumChatId,true);assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
 });
 
+test('renders kickoff as localized Spain time, never as the raw internal ISO/UTC value',async()=>{
+  const withKickoff={...baseRecord,recordId:'fixture-kickoff:match_winner:home:2026-07-30t00:00:00-000z',publication:{...baseRecord.publication,kickoff:'2026-07-31T00:30:00.000Z'}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withKickoff)));
+  const payload=await response.json();
+  assert.doesNotMatch(payload.telegramHtml,/2026-07-31T00:30/);
+  assert.match(payload.telegramHtml,/Hora España/);
+  assert.match(payload.telegramHtml,/Viernes 31 de julio/);
+});
+
 test('rejects pending pick with mandatory reason and audit trail',async()=>{
   const LIVE_KV=kvWith(baseRecord); const missing=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(missing.status,400);
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/reject',{recordId:baseRecord.recordId,reason:'Cuota ya deteriorada'}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV}); assert.equal(response.status,200);

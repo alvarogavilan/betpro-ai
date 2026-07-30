@@ -1,4 +1,5 @@
 import { buildProfessionalTipsterNarrative } from '../editorial/professional-tipster-narrative.js';
+import { localizeKickoff } from '../editorial/kickoff-localization.js';
 import { reservePrivateReviewNotification,releasePrivateReviewNotification } from './private-review-delivery-policy.js';
 import { normalizeTelegramDestinations,publishApprovedPickToPublicTelegram } from './live-telegram-fanout.js';
 import marketTaxonomy from '../ingestion/prematch-market-taxonomy.js';
@@ -32,7 +33,19 @@ function committeeRows(pub){ const votes=Array.isArray(pub?.committee?.votes)?pu
 function discardedRows(pub){ const values=pub.discardedMarkets||pub.marketIntelligence?.discardedMarkets||pub.marketIntelligence?.discardedCandidates; if(!Array.isArray(values)||values.length===0)return ['• No se afirma que otros mercados fueran comparados: el candidato recibido contiene únicamente la alternativa seleccionada.']; return values.slice(0,8).map(item=>{ if(typeof item==='string')return `• ${html(sanitize(item))}`; const reason=sanitize(item.reason||item.rejectionReason||(Array.isArray(item.rejectionReasons)?item.rejectionReasons.join(', '):'')); return reason?`• <b>${html(friendlyMarket(item.market||item.name||'Alternativa'))}:</b> ${html(reason)}`:null; }).filter(Boolean); }
 function contextLines(pub){ const context=pub.context||pub.news||pub.environment||{},news=Array.isArray(pub.newsItems)?pub.newsItems:Array.isArray(context.news)?context.news:[],lines=[]; for(const item of news.slice(0,4)){ if(item?.verified===true||item?.sourceVerified===true||typeof item==='string'){ const rendered=sanitize(item?.summary||item); if(rendered)lines.push(rendered); } } return lines.length?lines:['No consta ninguna novedad verificada que obligue a modificar la valoración.']; }
 function narrativeInput(pub){ return {...pub,modelProbability:pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability,edge:pub.edge??pub.marketIntelligence?.selectedEdge,evidence:{historical:pub.evidence?.historical,sporting:pub.evidence?.statistical||pub.evidence?.sporting,market:pub.evidence?.market,liveStatistics:pub.evidence?.liveStatistics}}; }
-function baseLines(record,pub,title){ const evidence=pub.evidence||{},n=buildProfessionalTipsterNarrative(narrativeInput(pub)),historical=evidenceParagraph('historical',evidence.historical),sporting=evidenceParagraph('sporting',evidence.statistical||evidence.sporting),market=evidenceParagraph('market',evidence.market),risks=(Array.isArray(pub.risks)?pub.risks:[]).map(sanitize).filter(Boolean),live=pub.live===true||text(pub.status).toLowerCase().includes('live'); const lines=[title,'',`⚽ <b>${html(pub.homeTeam)} vs ${html(pub.awayTeam)}</b>`,pub.competition?`🏆 ${html(pub.competition)}`:null,live?`⏱ <b>LIVE ${html(pub.minute)}'</b>${pub.score?` · ${html(pub.score)}`:''}`:`🕒 <b>Prepartido</b>${pub.kickoff?` · ${html(pub.kickoff)}`:''}`,'',`🎯 <b>${html(friendlyMarket(pub.market))}</b>`,`<b>Selección:</b> ${html(friendlySelection(pub.selection,pub))}`,`<b>Cuota Bet365:</b> ${html(pub.odds)}`,pub.confidence!==null&&pub.confidence!==undefined?`<b>Confianza estimada:</b> ${html(pub.confidence)}%`:null,'','🧭 <b>LECTURA DIFERENCIAL</b>',html(sanitize(n.opening)),'','🧠 <b>TESIS PROFESIONAL</b>',html(sanitize(pub.sportsThesis||n.thesis)),'','💎 <b>DÓNDE ESTÁ EL VALOR</b>',html(sanitize(n.value))]; if(sporting)lines.push('','📊 <b>EVIDENCIA DEPORTIVA Y ESTADÍSTICA</b>',html(sporting)); if(historical)lines.push('','📚 <b>EVIDENCIA HISTÓRICA</b>',html(historical)); if(market)lines.push('','💹 <b>EVIDENCIA DE MERCADO</b>',html(market)); if(live)lines.push('','📡 <b>CONDICIONES LIVE</b>',`✅ Entrar solo si: ${html(sanitize(pub.entryCondition))}`,`⛔ Invalidar si: ${html(sanitize(pub.invalidationCondition))}`); lines.push('','📰 <b>CONTEXTO VERIFICADO</b>',...contextLines(pub).map(v=>`• ${html(v)}`),'','⚠️ <b>RIESGO SIN MAQUILLAJE</b>',...(risks.length?risks.map(v=>`• ${html(v)}`):[`• ${html(sanitize(n.risk))}`]),'','🚫 <b>ALTERNATIVAS Y DESCARTES</b>',...discardedRows(pub),'','🏛 <b>COMITÉ</b>',...committeeRows(pub),pub.committee?.vetoes?.length?`❌ <b>Vetos:</b> ${html(pub.committee.vetoes.map(sanitize).filter(Boolean).join(' · '))}`:'✅ <b>Vetos activos:</b> Ninguno','','🏁 <b>CONCLUSIÓN BETPRO AI</b>',html(sanitize(n.conclusion)),'','✅ Cuota verificada en Bet365','👤 Revisión humana obligatoria antes de publicar'); return lines.filter(value=>value!==null&&value!==undefined&&value!=='').join('\n'); }
+// pub.kickoff is stored internally as ISO/UTC and must never be rendered to the user as-is
+// (see 2026-07-30 incident: raw "2026-07-31T00:30:00.000Z" reaching a private review
+// message). venueTimeZone must be an already-verified IANA identifier attached upstream; an
+// absent one means only the Spain time is shown, never a guessed venue time.
+function kickoffLines(pub){
+  if(!pub.kickoff)return ['🕒 <b>Prepartido</b>'];
+  const localized=localizeKickoff(pub.kickoff,pub.venueTimeZone);
+  if(!localized.ok)return ['🕒 <b>Prepartido</b>'];
+  const lines=[localized.venue?`🕒 <b>Prepartido</b> · ${html(localized.venue)}`:'🕒 <b>Prepartido</b>'];
+  lines.push(`🇪🇸 <b>Hora España:</b> ${html(localized.madrid)}`);
+  return lines;
+}
+function baseLines(record,pub,title){ const evidence=pub.evidence||{},n=buildProfessionalTipsterNarrative(narrativeInput(pub)),historical=evidenceParagraph('historical',evidence.historical),sporting=evidenceParagraph('sporting',evidence.statistical||evidence.sporting),market=evidenceParagraph('market',evidence.market),risks=(Array.isArray(pub.risks)?pub.risks:[]).map(sanitize).filter(Boolean),live=pub.live===true||text(pub.status).toLowerCase().includes('live'); const lines=[title,'',`⚽ <b>${html(pub.homeTeam)} vs ${html(pub.awayTeam)}</b>`,pub.competition?`🏆 ${html(pub.competition)}`:null,...(live?[`⏱ <b>LIVE ${html(pub.minute)}'</b>${pub.score?` · ${html(pub.score)}`:''}`]:kickoffLines(pub)),'',`🎯 <b>${html(friendlyMarket(pub.market))}</b>`,`<b>Selección:</b> ${html(friendlySelection(pub.selection,pub))}`,`<b>Cuota Bet365:</b> ${html(pub.odds)}`,pub.confidence!==null&&pub.confidence!==undefined?`<b>Confianza estimada:</b> ${html(pub.confidence)}%`:null,'','🧭 <b>LECTURA DIFERENCIAL</b>',html(sanitize(n.opening)),'','🧠 <b>TESIS PROFESIONAL</b>',html(sanitize(pub.sportsThesis||n.thesis)),'','💎 <b>DÓNDE ESTÁ EL VALOR</b>',html(sanitize(n.value))]; if(sporting)lines.push('','📊 <b>EVIDENCIA DEPORTIVA Y ESTADÍSTICA</b>',html(sporting)); if(historical)lines.push('','📚 <b>EVIDENCIA HISTÓRICA</b>',html(historical)); if(market)lines.push('','💹 <b>EVIDENCIA DE MERCADO</b>',html(market)); if(live)lines.push('','📡 <b>CONDICIONES LIVE</b>',`✅ Entrar solo si: ${html(sanitize(pub.entryCondition))}`,`⛔ Invalidar si: ${html(sanitize(pub.invalidationCondition))}`); lines.push('','📰 <b>CONTEXTO VERIFICADO</b>',...contextLines(pub).map(v=>`• ${html(v)}`),'','⚠️ <b>RIESGO SIN MAQUILLAJE</b>',...(risks.length?risks.map(v=>`• ${html(v)}`):[`• ${html(sanitize(n.risk))}`]),'','🚫 <b>ALTERNATIVAS Y DESCARTES</b>',...discardedRows(pub),'','🏛 <b>COMITÉ</b>',...committeeRows(pub),pub.committee?.vetoes?.length?`❌ <b>Vetos:</b> ${html(pub.committee.vetoes.map(sanitize).filter(Boolean).join(' · '))}`:'✅ <b>Vetos activos:</b> Ninguno','','🏁 <b>CONCLUSIÓN BETPRO AI</b>',html(sanitize(n.conclusion)),'','✅ Cuota verificada en Bet365','👤 Revisión humana obligatoria antes de publicar'); return lines.filter(value=>value!==null&&value!==undefined&&value!=='').join('\n'); }
 export function buildDetailedPrivatePickMessage(record,pub){ return `${baseLines(record,pub,'🎯 <b>BETPRO AI — PICK APROBADO</b>')}\n\n👤 Aprobado por Álvaro\n⚠️ Juego responsable. Ningún pronóstico garantiza beneficio.`; }
 export function buildPendingReviewMessage(record,pub){ return `${baseLines(record,pub,'🔔 <b>BETPRO AI — REVISIÓN PROFESIONAL NECESARIA</b>')}\n\nRevisa la tesis, el precio, las alternativas realmente comparadas y los riesgos antes de decidir.`; }
 function telegramCredentials(env={}){ const alertToken=text(env.BETPRO_ALERT_BOT_TOKEN),alertChatId=text(env.BETPRO_ALERT_CHAT_ID),canonicalToken=text(env.TELEGRAM_BOT_TOKEN),canonicalChatId=text(env.TELEGRAM_CHAT_ID); if(alertToken&&alertChatId)return {token:alertToken,chatId:alertChatId,tokenSource:'BETPRO_ALERT_BOT_TOKEN',chatIdSource:'BETPRO_ALERT_CHAT_ID'}; if(canonicalToken&&canonicalChatId)return {token:canonicalToken,chatId:canonicalChatId,tokenSource:'TELEGRAM_BOT_TOKEN',chatIdSource:'TELEGRAM_CHAT_ID'}; return {token:alertToken||canonicalToken,chatId:alertChatId||canonicalChatId,tokenSource:alertToken?'BETPRO_ALERT_BOT_TOKEN':canonicalToken?'TELEGRAM_BOT_TOKEN':null,chatIdSource:alertChatId?'BETPRO_ALERT_CHAT_ID':canonicalChatId?'TELEGRAM_CHAT_ID':null}; }
@@ -54,17 +67,34 @@ async function reviewKeyboard(secret,id,pub){
 export async function sendPendingReviewTelegram(env,record,key){ const credentials=telegramCredentials(env),pub=publicationFrom(record,{}); if(!credentials.token||!credentials.chatId||!env?.LIVE_KV?.put)return {ok:false,error:'TELEGRAM_REVIEW_NOT_CONFIGURED'}; const reservation=await reservePrivateReviewNotification(env,record,pub); if(!reservation.ok)return reservation; if(reservation.duplicate)return {ok:true,idempotent:true,duplicate:true,reason:'REVIEW_OPPORTUNITY_ALREADY_NOTIFIED',fingerprint:reservation.fingerprint}; const id=await reviewId(record.recordId),secret=text(env.BETPRO_ADMIN_TOKEN); try{ await env.LIVE_KV.put(`betpro:telegram:review:${id}`,JSON.stringify({key,recordId:record.recordId}),{expirationTtl:172800}); const base=text(env.BETPRO_PUBLIC_BASE_URL)||DEFAULT_PUBLIC_BASE; await telegramCall(credentials.token,'setWebhook',{url:`${base}/api/telegram/pick-review-webhook`,allowed_updates:['callback_query']}); const sent=await sendPrivateTelegram(env,buildPendingReviewMessage(record,pub),await reviewKeyboard(secret,id,pub)); if(!sent.ok){ await releasePrivateReviewNotification(env,reservation); return sent; } return {...sent,reviewId:id,fingerprint:reservation.fingerprint}; }catch(error){ await releasePrivateReviewNotification(env,reservation); return {ok:false,error:'TELEGRAM_REVIEW_SEND_FAILED',detail:text(error?.message||error)}; } }
 async function answerCallback(token,id,value){ if(id)await telegramCall(token,'answerCallbackQuery',{callback_query_id:id,text:value,show_alert:false}); }
 function publicFanoutReadiness(env={},destinations=[]){ const blockers=[]; if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED'); if(destinations.includes('free')&&!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED'); if(destinations.includes('premium')&&!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED'); if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)blockers.push('LIVE_KV_REQUIRED'); return blockers; }
-async function publishApproved(record,pub,env,source,destinationInput){ const destinations=normalizeTelegramDestinations(destinationInput),configurationBlockers=publicFanoutReadiness(env,destinations); if(configurationBlockers.length)return {ok:false,error:'PUBLIC_TELEGRAM_NOT_CONFIGURED',blockers:configurationBlockers,privateResult:null,fanout:null,source}; const now=new Date().toISOString(),decision={decision:'APPROVE',reviewer:'Alvaro',source,destinations,decidedAt:now},approvedRecord={...record,state:'SHADOW_APPROVED',humanReviewRequired:false,humanReviewApproved:true,humanReviewDecision:decision}; const message=buildDetailedPrivatePickMessage(approvedRecord,pub),privateResult=await sendPrivateTelegram(env,message); if(!privateResult.ok)return {ok:false,error:privateResult.error,privateResult,fanout:null,source}; const fanout=await publishApprovedPickToPublicTelegram(env,approvedRecord,pub,message,{destinations}); if(!fanout.ok)return {ok:false,error:'PUBLIC_TELEGRAM_FANOUT_FAILED',privateResult,fanout,source}; return {ok:true,privateResult,fanout,source,approvedRecord,decision}; }
+// The "PICK APROBADO" private confirmation must only ever be sent once per record, even
+// across retries of a partially-failed fanout (e.g. Premium fails while Gratis succeeds) --
+// otherwise every retry that only needs to re-attempt the failed public destination would
+// also re-spam the private chat with a duplicate approval message. Reusing a previously
+// stored receipt makes this call idempotent for that message specifically; the public
+// fanout's own per-channel idempotency key (see publishApprovedPickToPublicTelegram) already
+// guarantees an already-completed destination is never re-sent on retry.
+async function publishApproved(record,pub,env,source,destinationInput){ const destinations=normalizeTelegramDestinations(destinationInput),configurationBlockers=publicFanoutReadiness(env,destinations); if(configurationBlockers.length)return {ok:false,error:'PUBLIC_TELEGRAM_NOT_CONFIGURED',blockers:configurationBlockers,privateResult:null,fanout:null,source}; const now=new Date().toISOString(),decision={decision:'APPROVE',reviewer:'Alvaro',source,destinations,decidedAt:now},approvedRecord={...record,state:'SHADOW_APPROVED',humanReviewRequired:false,humanReviewApproved:true,humanReviewDecision:decision}; const message=buildDetailedPrivatePickMessage(approvedRecord,pub); const existingApproval=record?.telegram?.approvalMessageId!==null&&record?.telegram?.approvalMessageId!==undefined&&record?.telegram?.approvalChatId?{ok:true,messageId:record.telegram.approvalMessageId,chatId:record.telegram.approvalChatId,idempotent:true}:null; const privateResult=existingApproval||await sendPrivateTelegram(env,message); if(!privateResult.ok)return {ok:false,error:privateResult.error,privateResult,fanout:null,source}; const fanout=await publishApprovedPickToPublicTelegram(env,approvedRecord,pub,message,{destinations}); if(!fanout.ok)return {ok:false,error:'PUBLIC_TELEGRAM_FANOUT_FAILED',blockers:['APPROVED_TELEGRAM_DELIVERY_INCOMPLETE'],privateResult,fanout,source,partial:fanout.results.some(item=>item.ok===true)}; return {ok:true,privateResult,fanout,source,approvedRecord,decision}; }
+// Telegram leaves a button showing a perpetual "pending" spinner on the client until
+// answerCallbackQuery is called for that callback_query_id -- every exit path below that
+// recognizes this as one of our own 'pick:' buttons (i.e. it has a usable bot token) must
+// call answerCallback before returning, even when the outcome is a failure or a no-op.
+// Only a callback that isn't ours at all (no 'pick:' prefix) or one where we have no bot
+// token to answer through (a Phase 2 configuration gap, not a code path here) is left
+// unanswered.
 export async function handleTelegramPickReviewWebhook(request,env={}){
   if(request.method!=='POST')return json({ok:false,error:'method_not_allowed'},405);
   const update=await readJson(request),callback=update?.callback_query,data=text(callback?.data),credentials=telegramCredentials(env);
-  if(!callback||!data.startsWith('pick:')||!credentials.token)return json({ok:true,ignored:true});
-  if(text(callback?.message?.chat?.id)!==text(credentials.chatId))return json({ok:true,ignored:true});
+  if(!callback||!data.startsWith('pick:'))return json({ok:true,ignored:true});
+  if(!credentials.token)return json({ok:true,ignored:true,reason:'TELEGRAM_BOT_TOKEN_REQUIRED'});
+  if(text(callback?.message?.chat?.id)!==text(credentials.chatId)){ await answerCallback(credentials.token,callback.id,'Este chat no está autorizado para revisar picks.'); return json({ok:true,ignored:true,reason:'CHAT_MISMATCH'}); }
   const [,action,id,sig]=data.split(':'),expected=await hmac(text(env.BETPRO_ADMIN_TOKEN),`${action}:${id}`);
-  if(!sameText(sig,expected))return json({ok:true,ignored:true});
-  const mappingRaw=await env?.LIVE_KV?.get?.(`betpro:telegram:review:${id}`); if(!mappingRaw)return json({ok:true,ignored:true});
-  let mapping; try{mapping=JSON.parse(mappingRaw);}catch{return json({ok:true,ignored:true});}
-  const raw=await env.LIVE_KV.get(mapping.key); if(!raw)return json({ok:true,ignored:true});
+  if(!sameText(sig,expected)){ await answerCallback(credentials.token,callback.id,'Botón no válido o caducado.'); return json({ok:true,ignored:true,reason:'SIGNATURE_MISMATCH'}); }
+  const mappingRaw=await env?.LIVE_KV?.get?.(`betpro:telegram:review:${id}`);
+  if(!mappingRaw){ await answerCallback(credentials.token,callback.id,'Este pick ya no está disponible.'); return json({ok:true,ignored:true,reason:'MAPPING_NOT_FOUND'}); }
+  let mapping; try{mapping=JSON.parse(mappingRaw);}catch{ await answerCallback(credentials.token,callback.id,'Este pick ya no está disponible.'); return json({ok:true,ignored:true,reason:'MAPPING_INVALID'}); }
+  const raw=await env.LIVE_KV.get(mapping.key);
+  if(!raw){ await answerCallback(credentials.token,callback.id,'Este pick ya no está disponible.'); return json({ok:true,ignored:true,reason:'RECORD_NOT_FOUND'}); }
   const record=JSON.parse(raw);
   if(record.state!=='SHADOW_PENDING_HUMAN_REVIEW'){ await answerCallback(credentials.token,callback.id,'Este pick ya fue procesado.'); return json({ok:true,idempotent:true}); }
   const now=new Date().toISOString();
@@ -78,9 +108,25 @@ export async function handleTelegramPickReviewWebhook(request,env={}){
   const pub=publicationFrom(record,{}),blockers=validate(record,pub,{approved:true});
   if(blockers.length){ await answerCallback(credentials.token,callback.id,'El pick ya no cumple el estándar.'); return json({ok:true,blocked:true,blockers}); }
   const destinations=destinationsForAction(action,pub),delivery=await publishApproved(record,pub,env,'telegram_button',destinations);
-  if(!delivery.ok)return json({ok:false,error:delivery.error,blockers:delivery.blockers||delivery.fanout?.blockers||[],privateResult:delivery.privateResult,fanout:delivery.fanout},424);
+  if(!delivery.ok){
+    // A configuration blocker (no Free/Premium chat configured) never even attempted
+    // Telegram, so there is nothing new to persist. A privateResult that did succeed means
+    // the confirmation message and/or part of the public fanout went through -- persist that
+    // progress (without changing record.state) so a retry of the SAME button only re-attempts
+    // the destination(s) that failed, per publishApprovedPickToPublicTelegram's own per-channel
+    // idempotency key, and never re-sends the private confirmation message again.
+    if(delivery.privateResult?.ok===true){
+      const fanoutResults=delivery.fanout?.results||[];
+      const updated={...record,telegram:{...(record.telegram||{}),approvalMessageId:delivery.privateResult.messageId,approvalChatId:delivery.privateResult.chatId,publicFanout:fanoutResults},auditTrail:appendAudit(record,'PRIVATE_REVIEW_PARTIAL_PUBLIC_FANOUT',now,{source:'telegram_button',destinations,publicFanout:fanoutResults})};
+      await persist(env,{key:mapping.key,record},updated);
+    }
+    const failedChannels=(delivery.fanout?.results||[]).filter(item=>item.ok!==true).map(item=>item.channel);
+    const partialText=delivery.partial?`Publicación parcial. Pendiente: ${failedChannels.join(', ')||'destino desconocido'}. Vuelve a pulsar el mismo botón para reintentar solo lo pendiente.`:'No se pudo completar la publicación. Revisa la configuración e inténtalo de nuevo.';
+    await answerCallback(credentials.token,callback.id,partialText);
+    return json({ok:false,error:delivery.error,blockers:delivery.blockers||delivery.fanout?.blockers||[],partial:delivery.partial===true,privateResult:delivery.privateResult,fanout:delivery.fanout},424);
+  }
   const fanoutResults=delivery.fanout?.results||[],decision=delivery.decision;
-  const updated={...record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewRequired:false,humanReviewApproved:true,humanReviewApprovedAt:now,humanReviewDecision:decision,publication:pub,telegram:{...(record.telegram||{}),sent:true,sentAt:now,messageId:delivery.privateResult.messageId,chatId:delivery.privateResult.chatId,publicFanout:fanoutResults},externalEffectsExecuted:true,auditTrail:appendAudit(record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{source:'telegram_button',messageId:delivery.privateResult.messageId,destinations,publicFanout:fanoutResults})};
+  const updated={...record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewRequired:false,humanReviewApproved:true,humanReviewApprovedAt:now,humanReviewDecision:decision,publication:pub,telegram:{...(record.telegram||{}),sent:true,sentAt:now,messageId:delivery.privateResult.messageId,chatId:delivery.privateResult.chatId,approvalMessageId:delivery.privateResult.messageId,approvalChatId:delivery.privateResult.chatId,publicFanout:fanoutResults},externalEffectsExecuted:true,auditTrail:appendAudit(record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{source:'telegram_button',messageId:delivery.privateResult.messageId,destinations,publicFanout:fanoutResults})};
   await persist(env,{key:mapping.key,record},updated);
   const freeSkipped=fanoutResults.some(item=>item.channel==='free'&&item.reason==='DAILY_FREE_LIVE_LIMIT_REACHED');
   await answerCallback(credentials.token,callback.id,freeSkipped?'Pick aprobado. Gratis alcanzó el máximo diario; enviado a Premium.':`Pick aprobado y enviado a ${destinationText(destinations)}.`);
@@ -89,6 +135,30 @@ export async function handleTelegramPickReviewWebhook(request,env={}){
 }
 function settlementFrom(record,body){ const closingOdds=number(body?.closingOdds),capturedOdds=number(record?.odds??record?.publication?.odds),outcome=text(body?.outcome).toUpperCase(),blockers=[]; if(!['WON','LOST','VOID'].includes(outcome))blockers.push('VALID_OUTCOME_REQUIRED'); if(closingOdds===null||closingOdds<=1)blockers.push('VALID_CLOSING_ODDS_REQUIRED'); if(capturedOdds===null||capturedOdds<=1)blockers.push('VALID_CAPTURED_ODDS_REQUIRED'); if(record?.settlement?.settled===true)blockers.push('PICK_ALREADY_SETTLED'); if(!['HUMAN_APPROVED_TELEGRAM_SENT','HUMAN_APPROVED'].includes(text(record?.state)))blockers.push('APPROVED_PICK_REQUIRED'); return {blockers,outcome,closingOdds,capturedOdds,clv:blockers.length?null:Number(((capturedOdds/closingOdds)-1).toFixed(6))}; }
 function readiness(env){ const c=telegramCredentials(env),free=Boolean(text(env.BETPRO_TELEGRAM_FREE_CHAT_ID)),premium=Boolean(text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)); return {botToken:Boolean(c.token),privateChatId:Boolean(c.chatId),freeChatId:free,premiumChatId:premium,availableDestinations:[...(free?['free']:[]),...(premium?['premium']:[])],tokenSource:c.tokenSource,chatIdSource:c.chatIdSource,ready:Boolean(c.token&&c.chatId&&(free||premium))}; }
+// Safe, secret-free diagnostic for "does Telegram even deliver the callback": Telegram's
+// own getWebhookInfo reports the URL it currently has registered, how many updates are
+// stuck undelivered, and the last delivery error -- exactly the evidence needed to tell
+// a webhook misconfiguration (wrong URL, bot mismatch) apart from a handler-side bug,
+// without ever exposing the bot token or chat id values themselves.
+export async function handleTelegramWebhookDiagnosticsAdmin(request,env={}){
+  if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized'},401);
+  if(request.method!=='GET')return json({ok:false,error:'method_not_allowed'},405);
+  const credentials=telegramCredentials(env);
+  if(!credentials.token)return json({ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED',tokenConfigured:false},424);
+  const result=await telegramCall(credentials.token,'getWebhookInfo',{});
+  if(!result.ok)return json({ok:false,error:'TELEGRAM_GET_WEBHOOK_INFO_FAILED',httpStatus:result.status},424);
+  const info=result.body?.result||{};
+  return json({
+    ok:true,tokenConfigured:true,tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,
+    url:text(info.url)||null,expectedPath:'/api/telegram/pick-review-webhook',
+    hasCustomCertificate:info.has_custom_certificate===true,
+    pendingUpdateCount:Number(info.pending_update_count||0),
+    lastErrorDate:info.last_error_date?new Date(info.last_error_date*1000).toISOString():null,
+    lastErrorMessage:text(info.last_error_message)||null,
+    maxConnections:info.max_connections??null,
+    allowedUpdates:Array.isArray(info.allowed_updates)?info.allowed_updates:[]
+  });
+}
 export async function handlePrivateTelegramPickAdmin(request,env={}){
   if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized',safety:safety()},401);
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return json({ok:false,error:'LIVE_KV_REQUIRED',safety:safety()},424);
@@ -122,4 +192,4 @@ export async function handlePrivateTelegramPickAdmin(request,env={}){
   await persist(env,latest,updated);
   return json({ok:true,state:updated.state,telegram:updated.telegram,fanout:delivery.fanout,safety:safety(true)});
 }
-export default {handlePrivateTelegramPickAdmin,handleTelegramPickReviewWebhook,sendPendingReviewTelegram,buildDetailedPrivatePickMessage,buildPendingReviewMessage};
+export default {handlePrivateTelegramPickAdmin,handleTelegramPickReviewWebhook,handleTelegramWebhookDiagnosticsAdmin,sendPendingReviewTelegram,buildDetailedPrivatePickMessage,buildPendingReviewMessage};
