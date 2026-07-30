@@ -55,6 +55,14 @@ test('never lets the literal internal terms "home"/"away" leak into the final me
   assert.match(payload.telegramHtml,/Botafogo/);
 });
 
+test('surfaces verified competition round/leg and real historical depth, never fabricated',async()=>{
+  const withDepth={...baseRecord,publication:{...baseRecord.publication,evidence:{...baseRecord.publication.evidence,historical:{...baseRecord.publication.evidence.historical,sampleSize:32,knockoutStage:{round:'Copa Sudamericana - Round of 16 - 2nd Leg',isFirstLeg:false,isSecondLeg:true,isTwoLeggedTie:true},recentSample:{homeMatches:5,awayMatches:5,homeMatchesAvailable:18,awayMatchesAvailable:14}}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withDepth)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/partido de vuelta/);
+  assert.match(payload.telegramHtml,/profundidad histórica real disponible es de 18 partidos del local y 14 del visitante/);
+});
+
 test('renders kickoff as localized Spain time, never as the raw internal ISO/UTC value',async()=>{
   const withKickoff={...baseRecord,recordId:'fixture-kickoff:match_winner:home:2026-07-30t00:00:00-000z',publication:{...baseRecord.publication,kickoff:'2026-07-31T00:30:00.000Z'}};
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withKickoff)));
