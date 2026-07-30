@@ -122,7 +122,7 @@ test('keeps prematch kickoff mandatory while permitting a fully governed LIVE ob
   const builtPick={
     id:'live-1',eventId:'fixture-live',competition:'Test',fixture:{home:'Alpha',away:'Beta',kickoff:null,status:'LIVE',live:true,minute:64,scoreline:'0-0'},market:{name:'next_goal',selection:'home'},
     odds:{price:2,referenceBookmaker:'Bet365',referenceBookmakerOdd:2,referenceBookmakerOddTimestamp:'2026-07-21T15:00:00.000Z',referenceBookmakerVerified:true},
-    intelligence:{modelProbability:0.64,edge:0.14,expectedValue:0.28},
+    intelligence:{modelProbability:0.64,edge:0.14,expectedValue:0.28,confidencePct:70,dataQualityPct:82},
     explanation:{grounded:{summary:'Selección home respaldada por presión estadística live, precio positivo y profundidad de mercado verificada.',risks:['El partido puede cambiar después de la observación.']}},
     committee:{approved:true,vetoes:[],risks:['El partido puede cambiar después de la observación.'],thesis:'Selección home respaldada por presión estadística live, precio positivo y profundidad de mercado verificada.'},
     dossier:{evidence:{historical:{sampleSize:10},sporting:{homeForm:{matches:10},awayForm:{matches:10}},market:{market:'next_goal',selection:'home',bet365Reference:{decimalOdd:2}},live:{minute:64,sampleSize:4}},committee:{approved:true,vetoes:[],risks:['El partido puede cambiar después de la observación.'],thesis:'Selección home respaldada por presión estadística live, precio positivo y profundidad de mercado verificada.'}},

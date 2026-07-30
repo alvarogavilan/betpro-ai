@@ -31,7 +31,7 @@ function validPick(overrides={}){
     marketSelectionReason:'El resultado final conserva el mayor margen de valor después de comparar probabilidad, cuota y riesgo frente a las alternativas.',
     discardedMarkets:[{market:'draw_no_bet',reason:'edge_inferior'},{market:'double_chance',reason:'expected_value_inferior'}],
     explanation:{grounded:{summary:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.',risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.']}},
-    committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
+    committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
     dossier:{
       eventId:'fixture-1',competition:'Liga de prueba',
       evidence:{
@@ -40,7 +40,7 @@ function validPick(overrides={}){
         market:{market:'match_winner',selection,bookmakers:3,bet365Reference:{decimalOdd:2.05}},
         news:{verified:true,sources:['official']}
       },
-      committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
+      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
     },
     source:{opportunity:{eventId:'fixture-1',market:'match_winner',selection,quoteTimestamp:'2026-07-21T12:00:00.000Z',evidenceReference:'evidence-fixture-1'}},
     generatedAt:'2026-07-21T12:00:05.000Z',
@@ -77,15 +77,15 @@ test('normalizes and derives the complete quantitative pricing profile without i
   assert.match(candidate.marketSelectionReason,/mayor margen de valor/);
 });
 
-test('omits unavailable optional quantitative values instead of fabricating them',()=>{
+test('blocks rather than fabricating a candidate when core quantitative metrics are unavailable (2026-07-30 incident hardening)',()=>{
   const pick=validPick({intelligence:{confidencePct:68,riskPct:34},availableOdds:undefined,consensusTrace:undefined,marketComparison:undefined,discardedMarkets:undefined,marketSelectionReason:undefined});
   const result=proposalFromCanonicalPick(pick,{now:'2026-07-21T12:00:10.000Z'});
-  assert.equal(result.ok,true);
-  assert.equal(result.proposal.candidate.modelProbability,null);
-  assert.equal(result.proposal.candidate.edge,null);
-  assert.equal(result.proposal.candidate.expectedValue,null);
-  assert.equal(result.proposal.candidate.fairOdds,null);
-  assert.deepEqual(result.proposal.candidate.availableOdds,[]);
+  assert.equal(result.ok,false);
+  assert.equal(result.proposal,null);
+  assert.equal(result.blockers.includes('OWN_PROBABILITY_NOT_POSITIVE'),true);
+  assert.equal(result.blockers.includes('FAIR_ODDS_INVALID'),true);
+  assert.equal(result.blockers.includes('EXPECTED_VALUE_NOT_POSITIVE'),true);
+  assert.equal(result.blockers.includes('EDGE_NOT_POSITIVE'),true);
 });
 
 test('fails closed before persistence or Telegram when evidence is incomplete',async()=>{
