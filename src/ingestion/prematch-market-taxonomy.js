@@ -31,6 +31,11 @@ function canonicalMarketFamily(value){const market=clean(value).toLowerCase();if
 function canonicalPeriod(value){const period=clean(value).toLowerCase();return period||'full_match';}
 function finiteLine(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function canonicalMarketLine(family,line,selection){
+  // A line is only meaningful for families that actually use one (handicaps,
+  // totals, ...). Anything else -- match_winner/double_chance/btts/etc -- must
+  // never carry a stray line through identity or rendering, even a literal 0,
+  // regardless of what a raw provider quote happened to attach.
+  if(!LINE_REQUIRED_FAMILIES.has(family)&&!TWO_WAY_HANDICAP_FAMILIES.has(family))return null;
   const parsed=finiteLine(line);if(parsed===null)return null;
   const normalized=TWO_WAY_HANDICAP_FAMILIES.has(family)&&clean(selection).toLowerCase()==='away'?-parsed:parsed;
   return Object.is(normalized,-0)?0:normalized;
