@@ -128,6 +128,41 @@ test('persists first, requests private review and stores the real Telegram recei
   assert.equal(stored.auditTrail.at(-1).event,'PRIVATE_REVIEW_REQUESTED');
 });
 
+test('a Telegram delivery failure marks NOTIFICATION_FAILED but never deletes, downgrades or hides the persisted PENDING_HUMAN_REVIEW record',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const key='betpro:shadow:picks:record-telegram-down';
+  const record={recordId:'record-telegram-down',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',telegram:{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},auditTrail:[]};
+  const dependencies={
+    persistShadowPickRecord:async()=>({ok:true,persisted:true,key,record}),
+    sendPendingReviewTelegram:async()=>({ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED',blockers:['PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED']})
+  };
+  const result=await handoffBestPickToPrivateReview({env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-21T12:00:10.000Z'},dependencies});
+  assert.equal(result.ok,false);
+  assert.equal(result.persisted,true);
+  assert.equal(result.reviewRequested,false);
+  assert.equal(result.notificationStatus,'NOTIFICATION_FAILED');
+  assert.equal(result.blockers.includes('PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED'),true);
+  const stored=JSON.parse(await LIVE_KV.get(key));
+  assert.equal(stored.state,'SHADOW_PENDING_HUMAN_REVIEW');
+  assert.equal(stored.telegram.notificationStatus,'NOTIFICATION_FAILED');
+  assert.equal(stored.telegram.reviewRequested,false);
+  assert.equal(stored.auditTrail.at(-1).event,'PRIVATE_REVIEW_NOTIFICATION_FAILED');
+
+  const retryDependencies={
+    persistShadowPickRecord:async()=>({ok:false,persisted:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],key,record:stored}),
+    sendPendingReviewTelegram:async()=>({ok:true,messageId:987,chatId:'654',reviewId:'review-recovered'})
+  };
+  const retried=await handoffBestPickToPrivateReview({env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-21T13:00:00.000Z'},dependencies:retryDependencies});
+  assert.equal(retried.ok,true);
+  assert.equal(retried.recordId,'record-telegram-down');
+  assert.equal(retried.notificationStatus,'NOTIFICATION_RECEIPT_VERIFIED');
+  const recovered=JSON.parse(await LIVE_KV.get(key));
+  assert.equal(recovered.state,'SHADOW_PENDING_HUMAN_REVIEW');
+  assert.equal(recovered.telegram.reviewRequested,true);
+  assert.equal(recovered.telegram.notificationStatus,'NOTIFICATION_RECEIPT_VERIFIED');
+  assert.equal(recovered.auditTrail.filter(entry=>entry.event==='PRIVATE_REVIEW_REQUESTED'||entry.event==='PRIVATE_REVIEW_RETRIED_FROM_PENDING').length,1);
+});
+
 test('does not create external effects when automation is disabled',async()=>{
   let used=false;
   const result=await handoffBestPickToPrivateReview({env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'false'},bestPick:validPick(),dependencies:{persistShadowPickRecord:async()=>{used=true;},sendPendingReviewTelegram:async()=>{used=true;}}});

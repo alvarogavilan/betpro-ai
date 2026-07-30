@@ -16,6 +16,7 @@ function redacted(result={}){
     skipped:result?.skipped||null,
     persisted:result?.persisted===true,
     reviewRequested:result?.reviewRequested===true,
+    notificationStatus:result?.notificationStatus||null,
     messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,
     chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,
     idempotent:result?.idempotent===true,
