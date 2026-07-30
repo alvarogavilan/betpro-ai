@@ -59,11 +59,23 @@ jobs:
           curl --silent --show-error --location "$RUNTIME_URL/api/operations/pick-status" > status.json
           jq -e . status.json >/dev/null
 
+      - name: TEMPORARY - Read first-pick audit for rotated-key and bookmaker-coverage validation
+        id: audit
+        continue-on-error: true
+        env:
+          BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+          RUNTIME_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+        run: |
+          curl --silent --show-error --location "$RUNTIME_URL/api/admin/picks/first-pick-audit" \
+            -H "x-admin-token: $BETPRO_ADMIN_TOKEN" > audit.json
+          jq -e . audit.json >/dev/null
+
       - name: Build safe manual report
         if: always()
         env:
           SCAN_OUTCOME: ${{ steps.scan.outcome }}
           STATUS_OUTCOME: ${{ steps.status.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           HTTP_CODE: ${{ steps.scan.outputs.http_code }}
         run: |
           set -euo pipefail
@@ -77,13 +89,18 @@ jobs:
           else
             jq -n --arg outcome "$STATUS_OUTCOME" '{ok:false,statusUnavailable:true,outcome:$outcome}' > status-safe.json
           fi
+          if [ -s audit.json ] && jq -e . audit.json >/dev/null 2>&1; then
+            jq '{theOddsApiKeyValidation,bookmakerCoverageDiagnostics,apiFootballComparisonDiagnostics,summary,pipelineFallback}' audit.json > audit-safe.json
+          else
+            jq -n --arg outcome "$AUDIT_OUTCOME" '{ok:false,auditUnavailable:true,outcome:$outcome}' > audit-safe.json
+          fi
           {
             echo '# Manual production pick scan v64'
             echo
             echo "Commit: \`${GITHUB_SHA}\`"
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "Scan: \`${SCAN_OUTCOME}\` · HTTP: \`${HTTP_CODE:-none}\`"
-            echo "Status: \`${STATUS_OUTCOME}\`"
+            echo "Status: \`${STATUS_OUTCOME}\` · Audit: \`${AUDIT_OUTCOME}\`"
             echo
             echo '```json'
             cat scan-safe.json
@@ -91,6 +108,10 @@ jobs:
             echo
             echo '```json'
             cat status-safe.json
+            echo '```'
+            echo
+            echo '```json'
+            cat audit-safe.json
             echo '```'
             echo
             echo 'This workflow is manual-only. Cloudflare remains the sole automatic provider executor.'
@@ -105,6 +126,7 @@ jobs:
           path: |
             scan-safe.json
             status-safe.json
+            audit-safe.json
             report.md
           retention-days: 14
 
