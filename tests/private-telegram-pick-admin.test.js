@@ -34,6 +34,27 @@ test('previews a differentiated professional report and requires all Telegram de
   assert.equal(payload.telegramReadiness.freeChatId,true);assert.equal(payload.telegramReadiness.premiumChatId,true);assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
 });
 
+// 2026-07-30 incident: a message showed only "Confianza estimada: 90.01%" next to the
+// market/selection, which reads as a 90% chance of winning -- the real win probability was
+// far lower (27.97%). Probability of the selection and the analysis's data-completeness
+// quality must always be two separate, separately labeled lines.
+test('shows the selection probability and the expediente quality as two distinct, separately labeled lines',async()=>{
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(baseRecord)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/Probabilidad estimada de acierto:<\/b> 41\.3%/);
+  assert.match(payload.telegramHtml,/Calidad técnica del expediente:<\/b> 78(\.0)?% <i>\(no es la probabilidad de acierto\)/);
+});
+
+test('never lets the literal internal terms "home"/"away" leak into the final message, even from free-text evidence fields',async()=>{
+  const withLeak={...baseRecord,publication:{...baseRecord.publication,risks:['home advantage may not be enough if away form keeps improving'],committee:{...baseRecord.publication.committee,votes:['home context: sí']}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withLeak)));
+  const payload=await response.json();
+  assert.doesNotMatch(payload.telegramHtml,/\bhome\b/i);
+  assert.doesNotMatch(payload.telegramHtml,/\baway\b/i);
+  assert.match(payload.telegramHtml,/Londrina/);
+  assert.match(payload.telegramHtml,/Botafogo/);
+});
+
 test('renders kickoff as localized Spain time, never as the raw internal ISO/UTC value',async()=>{
   const withKickoff={...baseRecord,recordId:'fixture-kickoff:match_winner:home:2026-07-30t00:00:00-000z',publication:{...baseRecord.publication,kickoff:'2026-07-31T00:30:00.000Z'}};
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withKickoff)));
