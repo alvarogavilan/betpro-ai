@@ -63,6 +63,62 @@ test('surfaces verified competition round/leg and real historical depth, never f
   assert.match(payload.telegramHtml,/profundidad histórica real disponible es de 18 partidos del local y 14 del visitante/);
 });
 
+// OBJETIVO 3: the first-leg/aggregate context must only ever appear when a real first-leg
+// fixture was actually found in the fetched H2H rows -- otherwise it must say so explicitly,
+// never present a silent or fabricated eliminatoria narrative.
+test('renders a verified first-leg score and aggregate when deriveFirstLegContext found a real one',async()=>{
+  const withFirstLeg={...baseRecord,publication:{...baseRecord.publication,evidence:{...baseRecord.publication.evidence,historical:{...baseRecord.publication.evidence.historical,knockoutStage:{round:'Copa Sudamericana - Round of 16 - 2nd Leg',isFirstLeg:false,isSecondLeg:true,isTwoLeggedTie:true},firstLegContext:{verified:true,firstLegDate:'2026-07-01T20:00:00.000Z',firstLegHomeTeam:'Botafogo',firstLegAwayTeam:'Londrina',firstLegScore:'1-1',currentHomeGoalsInFirstLeg:1,currentAwayGoalsInFirstLeg:1,aggregateHomeGoals:1,aggregateAwayGoals:1}}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withFirstLeg)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/Ida verificada: Botafogo 1-1 Londrina/);
+  assert.match(payload.telegramHtml,/Global antes de la vuelta: 1-1/);
+  assert.doesNotMatch(payload.telegramHtml,/no pudo verificarse/);
+});
+test('explicitly discloses when the first-leg result could not be verified, instead of inventing a tie narrative',async()=>{
+  const unverified={...baseRecord,publication:{...baseRecord.publication,evidence:{...baseRecord.publication.evidence,historical:{...baseRecord.publication.evidence.historical,knockoutStage:{round:'Copa Sudamericana - Round of 16 - 2nd Leg',isFirstLeg:false,isSecondLeg:true,isTwoLeggedTie:true},firstLegContext:{verified:false,reason:'FIRST_LEG_NOT_FOUND_IN_AVAILABLE_H2H'}}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(unverified)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/El resultado de la ida no pudo verificarse con los datos disponibles/);
+  assert.doesNotMatch(payload.telegramHtml,/Ida verificada/);
+  assert.doesNotMatch(payload.telegramHtml,/Global antes de la vuelta/);
+});
+
+// Caught in review of PR #808's diff: summarizeForm() already downloads and buckets
+// 5/10/20 games, but the Telegram message kept collapsing everything into a single
+// "profundidad histórica real disponible" sentence -- it never actually showed the
+// block-by-block breakdown (forma inmediata/tendencia/base ampliada/local-visitante) an
+// analyst needs to judge whether the deeper sample changes anything. This asserts the
+// full structured section renders, and that a team with fewer real matches than the
+// nominal band size (13, not 20) is shown as 13 with an explicit disclosure, never
+// silently presented as if 20 real matches were used.
+test('renders the real 5/10/20 + venue block-by-block historical depth, never faking the nominal band size',async()=>{
+  const homeForm={matches:5,wins:3,draws:1,losses:1,goalsFor:8,goalsAgainst:4,averageGoalsFor:1.6,averageGoalsAgainst:0.8,
+    bands:{last5:{matches:5,wins:3,draws:1,losses:1,goalsFor:8,goalsAgainst:4,averageGoalsFor:1.6,averageGoalsAgainst:0.8},
+      last10:{matches:10,wins:5,draws:3,losses:2,goalsFor:15,goalsAgainst:10,averageGoalsFor:1.5,averageGoalsAgainst:1},
+      last20:{matches:20,wins:9,draws:6,losses:5,goalsFor:28,goalsAgainst:22,averageGoalsFor:1.4,averageGoalsAgainst:1.1}},
+    venueSplit:{home:{matches:10,wins:6,draws:2,losses:2,goalsFor:16,goalsAgainst:9,averageGoalsFor:1.6,averageGoalsAgainst:0.9},away:{matches:10,wins:3,draws:4,losses:3,goalsFor:12,goalsAgainst:13,averageGoalsFor:1.2,averageGoalsAgainst:1.3}},
+    sampleSizeAvailable:20};
+  const awayForm={matches:5,wins:1,draws:2,losses:2,goalsFor:4,goalsAgainst:6,averageGoalsFor:0.8,averageGoalsAgainst:1.2,
+    bands:{last5:{matches:5,wins:1,draws:2,losses:2,goalsFor:4,goalsAgainst:6,averageGoalsFor:0.8,averageGoalsAgainst:1.2},
+      last10:{matches:10,wins:2,draws:4,losses:4,goalsFor:9,goalsAgainst:13,averageGoalsFor:0.9,averageGoalsAgainst:1.3},
+      // Only 13 real matches exist for this team -- last20 must show 13, not fabricate 20.
+      last20:{matches:13,wins:3,draws:5,losses:5,goalsFor:12,goalsAgainst:16,averageGoalsFor:0.92,averageGoalsAgainst:1.23}},
+    venueSplit:{home:{matches:6,wins:2,draws:2,losses:2,goalsFor:6,goalsAgainst:7,averageGoalsFor:1,averageGoalsAgainst:1.17},away:{matches:7,wins:1,draws:3,losses:3,goalsFor:6,goalsAgainst:9,averageGoalsFor:0.86,averageGoalsAgainst:1.29}},
+    sampleSizeAvailable:13};
+  const withBands={...baseRecord,publication:{...baseRecord.publication,evidence:{...baseRecord.publication.evidence,sporting:{...baseRecord.publication.evidence.sporting,homeForm,awayForm}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withBands)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/PROFUNDIDAD HISTÓRICA POR BLOQUES/);
+  assert.match(payload.telegramHtml,/Forma inmediata \(últimos 5\): 5 partidos · 3V-1E-1D · 8-4 goles/);
+  assert.match(payload.telegramHtml,/Tendencia \(últimos 10\): 10 partidos · 5V-3E-2D · 15-10 goles/);
+  assert.match(payload.telegramHtml,/Base ampliada \(últimos 20\): 20 partidos · 9V-6E-5D · 28-22 goles/);
+  assert.match(payload.telegramHtml,/Rendimiento como local: 10 partidos · 6V-2E-2D · 16-9 goles/);
+  assert.match(payload.telegramHtml,/Rendimiento como visitante: 7 partidos · 1V-3E-3D · 6-9 goles/);
+  // The away team's real depth (13) must appear, never a fabricated 20.
+  assert.match(payload.telegramHtml,/Base ampliada \(últimos 20\) <i>\(muestra real: 13 de 20 solicitados\)<\/i>: 13 partidos · 3V-5E-5D · 12-16 goles/);
+  assert.doesNotMatch(payload.telegramHtml,/Base ampliada \(últimos 20\): 20 partidos · 3V-5E-5D/);
+});
+
 test('renders kickoff as localized Spain time, never as the raw internal ISO/UTC value',async()=>{
   const withKickoff={...baseRecord,recordId:'fixture-kickoff:match_winner:home:2026-07-30t00:00:00-000z',publication:{...baseRecord.publication,kickoff:'2026-07-31T00:30:00.000Z'}};
   const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(withKickoff)));

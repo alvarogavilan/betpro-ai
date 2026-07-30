@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, recentRowsForTeam, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
@@ -61,4 +61,50 @@ test('knockoutStageContext only reports a leg when the provider\'s own round tex
   assert.equal(single.isSecondLeg, false);
   assert.equal(single.isTwoLeggedTie, false);
   assert.deepEqual(knockoutStageContext(null), { round: null, isFirstLeg: false, isSecondLeg: false, isTwoLeggedTie: false });
+});
+
+// OBJETIVO 3: first-leg/aggregate context must ONLY ever come from a real completed fixture
+// already present in the fetched H2H rows -- never inferred or fabricated.
+const HOME_ID = 40, AWAY_ID = 41;
+function secondLegFixture() {
+  return { fixture: { id: 900, date: '2026-08-05T20:00:00Z' }, league: { name: 'Copa Sudamericana', round: 'Round of 16 - 2nd Leg' } };
+}
+function h2hRow({ id, date, homeId, homeName, awayId, awayName, homeGoals, awayGoals, leagueName = 'Copa Sudamericana' }) {
+  return { fixture: { id, date, status: { short: 'FT' } }, league: { name: leagueName }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } };
+}
+
+test('deriveFirstLegContext finds a real same-competition first leg and reports the actual scoreline, never a fabricated one', () => {
+  const knockoutStage = knockoutStageContext(secondLegFixture().league);
+  const h2hRows = [
+    h2hRow({ id: 1, date: '2026-07-28T20:00:00Z', homeId: AWAY_ID, homeName: 'Boca Juniors', awayId: HOME_ID, awayName: "O'Higgins", homeGoals: 1, awayGoals: 1 }),
+    h2hRow({ id: 2, date: '2024-03-01T20:00:00Z', homeId: HOME_ID, homeName: "O'Higgins", awayId: AWAY_ID, awayName: 'Boca Juniors', homeGoals: 3, awayGoals: 0, leagueName: 'Friendly' })
+  ];
+  const context = deriveFirstLegContext(h2hRows, secondLegFixture(), knockoutStage, HOME_ID, AWAY_ID);
+  assert.equal(context.verified, true);
+  assert.equal(context.firstLegScore, '1-1');
+  // The first leg was hosted by the CURRENT fixture's away team (Boca) -- so the current
+  // home team's (O'Higgins) goals in that leg are the 1 THEY scored away, not the row's
+  // "home" column, which belonged to Boca.
+  assert.equal(context.currentHomeGoalsInFirstLeg, 1);
+  assert.equal(context.currentAwayGoalsInFirstLeg, 1);
+  assert.equal(context.aggregateHomeGoals, 1);
+  assert.equal(context.aggregateAwayGoals, 1);
+  // The 2024 friendly is a different competition and must never be picked as "the" first leg.
+  assert.notEqual(context.firstLegDate, '2024-03-01T20:00:00Z');
+});
+
+test('deriveFirstLegContext explicitly reports non-verification instead of inventing a first leg', () => {
+  const knockoutStage = knockoutStageContext(secondLegFixture().league);
+  assert.deepEqual(deriveFirstLegContext([], secondLegFixture(), knockoutStage, HOME_ID, AWAY_ID), { verified: false, reason: 'FIRST_LEG_NOT_FOUND_IN_AVAILABLE_H2H' });
+  // A first-leg fixture itself has no earlier leg to look up.
+  const firstLegStage = knockoutStageContext({ name: 'Copa Sudamericana', round: 'Round of 16 - 1st Leg' });
+  assert.deepEqual(deriveFirstLegContext([], secondLegFixture(), firstLegStage, HOME_ID, AWAY_ID), { verified: false, reason: 'CURRENT_FIXTURE_IS_FIRST_LEG' });
+  // A single-leg competition round never even attempts a first-leg lookup.
+  assert.equal(deriveFirstLegContext([], secondLegFixture(), knockoutStageContext({ round: 'Regular Season - 12' }), HOME_ID, AWAY_ID), null);
+});
+
+test('deriveFirstLegContext never matches a same-competition meeting outside the plausible tie window', () => {
+  const knockoutStage = knockoutStageContext(secondLegFixture().league);
+  const tooOld = [h2hRow({ id: 3, date: '2025-01-01T20:00:00Z', homeId: HOME_ID, homeName: "O'Higgins", awayId: AWAY_ID, awayName: 'Boca Juniors', homeGoals: 2, awayGoals: 2 })];
+  assert.deepEqual(deriveFirstLegContext(tooOld, secondLegFixture(), knockoutStage, HOME_ID, AWAY_ID), { verified: false, reason: 'FIRST_LEG_NOT_FOUND_IN_AVAILABLE_H2H' });
 });
