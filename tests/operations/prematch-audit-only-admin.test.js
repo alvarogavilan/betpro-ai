@@ -1,0 +1,108 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { handlePrematchAuditOnlyScan, guardedFetch, guardedKv } = require('../../src/operations/prematch-audit-only-admin');
+
+const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
+
+function request(path, { method = 'GET', body, headers = {} } = {}) {
+  return new Request(`https://example.test${path}`, { method, headers: { 'x-admin-token': ADMIN_TOKEN, 'content-type': 'application/json', ...headers }, body: body ? JSON.stringify(body) : undefined });
+}
+
+test('requires the admin token', async () => {
+  const response = await handlePrematchAuditOnlyScan(new Request('https://example.test/api/admin/picks/audit-only-scan'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('rejects methods other than GET/POST', async () => {
+  const response = await handlePrematchAuditOnlyScan(request('/x', { method: 'DELETE' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 405);
+});
+
+// The hard runtime guarantee itself: a fetch to Telegram's API must be blocked BEFORE it ever
+// reaches the real network layer, no matter what dependency graph calls it.
+test('guardedFetch blocks any attempted Telegram API call before it reaches the real fetch, and never touches the underlying network call', async () => {
+  let realFetchCalls = 0;
+  const realFetch = async () => { realFetchCalls += 1; return { ok: true, status: 200, json: async () => ({ ok: true }) }; };
+  const wrapped = guardedFetch(realFetch);
+  await assert.rejects(() => wrapped('https://api.telegram.org/botXXXX/sendMessage', { method: 'POST' }), /AUDIT_ONLY_MODE_BLOCKED_TELEGRAM_FETCH/);
+  assert.equal(realFetchCalls, 0, 'the real fetch must never be invoked for a Telegram URL');
+  // A normal provider URL passes through untouched.
+  const passthrough = await wrapped('https://v3.football.api-sports.io/fixtures', {});
+  assert.equal(realFetchCalls, 1);
+  assert.equal(passthrough.ok, true);
+});
+
+test('guardedKv blocks only the shared preview cache / Shadow Ledger / Telegram review keys, letting every other real write (e.g. rate-limit/circuit-breaker state) through untouched', async () => {
+  const store = new Map([['some-key', 'some-value']]);
+  const realKv = { async get(key) { return store.get(key) ?? null; }, async put(key, value) { store.set(key, value); }, async delete(key) { store.delete(key); } };
+  const wrapped = guardedKv(realKv);
+  assert.equal(await wrapped.get('some-key'), 'some-value');
+  await assert.rejects(() => wrapped.put('feed:ingestion:last-preview:v1', '{}'), /AUDIT_ONLY_MODE_BLOCKED_KV_WRITE/);
+  await assert.rejects(() => wrapped.put('betpro:shadow:picks:abc', '{}'), /AUDIT_ONLY_MODE_BLOCKED_KV_WRITE/);
+  await assert.rejects(() => wrapped.put('betpro:telegram:review:abc', '{}'), /AUDIT_ONLY_MODE_BLOCKED_KV_WRITE/);
+  assert.equal(store.get('feed:ingestion:last-preview:v1'), undefined, 'the shared preview cache a real cron could later read must never actually be written by this endpoint');
+  // A real, unrelated write (e.g. provider rate-limit/circuit-breaker state) must go through
+  // exactly as it would without this endpoint in the picture -- narrowly scoped blocking only.
+  await wrapped.put('api-football:budget:2026-07-31', '{"used":3}');
+  assert.equal(store.get('api-football:budget:2026-07-31'), '{"used":3}');
+  // Delete is only guarded for the same blocked key patterns -- a delete on an unrelated key
+  // passes straight through.
+  await wrapped.delete('some-key');
+  assert.equal(store.has('some-key'), false);
+});
+
+test('runs a real remote scan and reports zero Telegram/Shadow Ledger side effects even when a KV binding is present and a candidate is generated', async () => {
+  const NOW = Date.now();
+  const KICKOFF = new Date(NOW + 8 * 3600 * 1000).toISOString();
+  const NOW_ISO = new Date(NOW).toISOString();
+  const HOME_ID = 501, AWAY_ID = 502, FIXTURE_ID = 999001;
+  function apiFootballOddsResponse() {
+    return { get: 'odds', parameters: {}, errors: [], results: 1, paging: { current: 1, total: 1 }, response: [{ fixture: { id: FIXTURE_ID, date: KICKOFF }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Sociedad' }, away: { name: 'Villarreal' } }, update: NOW_ISO, bookmakers: [{ name: 'Bet365', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '2.45' }, { value: 'Draw', odd: '3.30' }, { value: 'Away', odd: '3.20' }] }] }, { name: 'Marathonbet', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '2.15' }, { value: 'Draw', odd: '3.40' }, { value: 'Away', odd: '3.60' }] }] }, { name: 'Unibet', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '2.18' }, { value: 'Draw', odd: '3.35' }, { value: 'Away', odd: '3.55' }] }] }] }] };
+  }
+  function matchRow() { return { fixture: { id: FIXTURE_ID, date: KICKOFF, venue: { name: 'Reale Arena' }, referee: 'Real Referee', status: { short: 'NS' } }, league: { name: 'La Liga', season: 2026 }, teams: { home: { id: HOME_ID, name: 'Real Sociedad' }, away: { id: AWAY_ID, name: 'Villarreal' } }, goals: { home: null, away: null } }; }
+  function completedRow(id, homeId, homeName, awayId, awayName, homeGoals, awayGoals, daysAgo) { return { fixture: { id, date: new Date(NOW - daysAgo * 86400000).toISOString(), status: { short: 'FT' } }, league: { name: 'La Liga', season: 2026 }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } }; }
+  function recentFormRows(teamId, teamName) { const opponents = ['Getafe', 'Alaves', 'Osasuna', 'Girona', 'Celta Vigo', 'Mallorca', 'Rayo Vallecano', 'Almeria', 'Cadiz', 'Elche']; return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1))); }
+  function h2hRows() { return [completedRow(600001, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 1, 1, 200), completedRow(600002, AWAY_ID, 'Villarreal', HOME_ID, 'Real Sociedad', 2, 0, 400), completedRow(600003, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 3, 1, 600)]; }
+
+  const telegramCalls = [];
+  async function fetchImpl(url) {
+    const u = new URL(String(url));
+    if (/api\.telegram\.org/i.test(u.hostname)) { telegramCalls.push(u.toString()); return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }) }; }
+    const p = u.pathname, q = u.searchParams, respond = (payload) => ({ ok: true, status: 200, json: async () => payload, text: async () => JSON.stringify(payload) }), notFound = () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+    if (p === '/odds') return respond(apiFootballOddsResponse());
+    if (p === '/fixtures/headtohead') return respond({ response: h2hRows() });
+    if (p === '/fixtures') {
+      if (q.has('team')) { const teamId = Number(q.get('team')), teamName = teamId === HOME_ID ? 'Real Sociedad' : teamId === AWAY_ID ? 'Villarreal' : null; return respond({ response: teamName ? recentFormRows(teamId, teamName) : [] }); }
+      if (q.has('date')) { const d = q.get('date'); return respond({ response: d === KICKOFF.slice(0, 10) ? [matchRow()] : [] }); }
+    }
+    return notFound();
+  }
+
+  const kvStore = new Map();
+  const LIVE_KV = { async get(key) { return kvStore.get(key) ?? null; }, async put(key, value) { kvStore.set(key, value); }, async delete(key) { kvStore.delete(key); } };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER: 'the-odds-api', BETPRO_THE_ODDS_API_KEY: 'test-the-odds-api-key', BETPRO_ODDS_API_IO_KEY: 'test-odds-api-io-key', BETPRO_API_FOOTBALL_KEY: 'test-api-football-key', BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS: 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway', LIVE_KV };
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = fetchImpl;
+  try {
+    const response = await handlePrematchAuditOnlyScan(request('/api/admin/picks/audit-only-scan', { method: 'POST', body: { requestedProvider: 'the-odds-api' } }), env, fetchImpl);
+    assert.equal(response.status, 200);
+    const payload = await response.json();
+    assert.equal(payload.ok, true);
+    assert.ok(Array.isArray(payload.marketFamilySurvival), 'the real per-family survival table must be present');
+    assert.equal(payload.externalEffects.telegramSent, false);
+    assert.equal(payload.safety.telegramPrivateSent, false);
+    assert.equal(payload.safety.telegramFreeSent, false);
+    assert.equal(payload.safety.telegramPremiumSent, false);
+    assert.equal(payload.safety.shadowLedgerRecordsCreated, 0);
+    assert.equal(payload.safety.mode, 'AUDIT_ONLY_REAL_MARKET_SCAN');
+    assert.equal(telegramCalls.length, 0, 'no Telegram call was ever attempted during a real scan');
+    // The shared preview cache key a real cron could later pick up for handoff must never
+    // have actually been written, even though runFeedPickPipeline always attempts it -- other
+    // real writes (e.g. provider rate-limit/circuit-breaker state) are allowed through, so
+    // putAttempts itself is not asserted to be zero.
+    assert.equal(kvStore.has('feed:ingestion:last-preview:v1'), false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

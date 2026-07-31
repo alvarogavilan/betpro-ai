@@ -1,0 +1,91 @@
+name: Audit-Only Prematch Market Scan
+
+# Runs the real, multi-market prematch pipeline (real provider fetch, real consensus, real
+# Bet365 matching, real intelligence evidence, real committee evaluation) against production
+# purely for analysis. Structurally cannot notify or persist: it calls only
+# /api/admin/picks/audit-only-scan, which routes through prematch-audit-only-admin.js's
+# guardedFetch (blocks any api.telegram.org call before it reaches the network) and guardedKv
+# (blocks writes to the shared preview cache / Shadow Ledger / Telegram review keys). The
+# result is printed to this job's own log and uploaded as a workflow artifact only -- never
+# posted to a public issue or comment, since it can contain real team names, odds, and
+# candidate detail.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-audit-only-prematch-market-scan
+  cancel-in-progress: false
+
+jobs:
+  audit-only-scan:
+    name: Real multi-market audit-only scan (no Telegram, no Shadow Ledger)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run the real audit-only scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 120 \
+            --output audit-only-scan-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/audit-only-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"requestedProvider":"auto"}')
+          echo "HTTP status: $http_status"
+          test "$http_status" = "200"
+
+      - name: Verify the safety guarantees before trusting or printing anything
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "
+            const fs=require('fs');
+            const result=JSON.parse(fs.readFileSync('audit-only-scan-result.json','utf8'));
+            const safety=result.safety||{};
+            const checks={
+              mode: safety.mode==='AUDIT_ONLY_REAL_MARKET_SCAN',
+              telegramPrivateSent: safety.telegramPrivateSent===false,
+              telegramFreeSent: safety.telegramFreeSent===false,
+              telegramPremiumSent: safety.telegramPremiumSent===false,
+              shadowLedgerRecordsCreated: safety.shadowLedgerRecordsCreated===0,
+              notificationsSent: safety.notificationsSent===0,
+              externalEffectsTelegramSent: result.externalEffects?.telegramSent===false,
+              externalEffectsBetPlaced: result.externalEffects?.betPlaced===false,
+              externalEffectsPaymentExecuted: result.externalEffects?.paymentExecuted===false
+            };
+            const failed=Object.entries(checks).filter(([,ok])=>!ok).map(([name])=>name);
+            if(failed.length){ console.error('SAFETY CHECK FAILED:', failed.join(', ')); process.exit(1); }
+            console.log('All safety guarantees verified true.');
+          "
+
+      - name: Print full result to this job's own log (private -- never posted to an issue)
+        shell: bash
+        run: |
+          echo '--- AUDIT-ONLY SCAN RESULT (full JSON) ---'
+          cat audit-only-scan-result.json
+          echo '--- END AUDIT-ONLY SCAN RESULT ---'
+
+      - name: Upload result as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-only-prematch-market-scan-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: audit-only-scan-result.json
