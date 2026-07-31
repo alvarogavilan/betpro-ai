@@ -1,4 +1,5 @@
 const { runFeedPickPipeline } = require('../ingestion/feed-pipeline');
+const { apiFootballRateSnapshot } = require('../intelligence/api-football-backpressure');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 function text(value) { return String(value ?? '').trim(); }
@@ -40,6 +41,29 @@ function guardedKv(realKv) {
     delete: async (key) => { if (BLOCKED_KV_KEY_PATTERN.test(String(key))) throw new Error('AUDIT_ONLY_MODE_BLOCKED_KV_WRITE'); return realKv.delete(key); }
   };
 }
+// SHA-256 truncated to 12 hex chars -- same convention already used for reviewId/hmac
+// elsewhere in this codebase (private-telegram-pick-admin.js). Only ever used to let two
+// runtimes (e.g. "the one that works" vs "the one that 403s") confirm whether they hold the
+// SAME configured key, without ever exposing the secret itself anywhere -- not in this
+// response, not in a log, not in Telegram.
+async function keyFingerprint(secret) {
+  const value = text(secret);
+  if (!value) return null;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('').slice(0, 12);
+}
+async function keyDiagnostics(env) {
+  const [apiFootball, theOddsApi, oddsApiIo] = await Promise.all([
+    keyFingerprint(env.BETPRO_API_FOOTBALL_KEY),
+    keyFingerprint(env.BETPRO_THE_ODDS_API_KEY),
+    keyFingerprint(env.BETPRO_ODDS_API_IO_KEY)
+  ]);
+  return {
+    apiFootball: { configured: Boolean(text(env.BETPRO_API_FOOTBALL_KEY)), fingerprint: apiFootball },
+    theOddsApi: { configured: Boolean(text(env.BETPRO_THE_ODDS_API_KEY)), fingerprint: theOddsApi },
+    oddsApiIo: { configured: Boolean(text(env.BETPRO_ODDS_API_IO_KEY)), fingerprint: oddsApiIo }
+  };
+}
 function auditOnlySafety(result) {
   return {
     mode: 'AUDIT_ONLY_REAL_MARKET_SCAN',
@@ -67,7 +91,15 @@ async function handlePrematchAuditOnlyScan(request, env = {}, fetchImpl = fetch)
   const requestedProvider = text(body.requestedProvider) || text(url.searchParams.get('provider')) || 'auto';
   const runtimeEnv = { ...env, LIVE_KV: guardedKv(env.LIVE_KV) };
   const result = await runFeedPickPipeline({ env: runtimeEnv, source: 'remote', requestedProvider, allowRemote: true, fetchImpl: guardedFetch(fetchImpl) });
-  return json({ ok: true, ...result, safety: auditOnlySafety(result) });
+  const diagnostics = {
+    keys: await keyDiagnostics(env),
+    apiFootballRateSnapshot: apiFootballRateSnapshot(),
+    // Structurally true by construction (guardedFetch/guardedKv above), not merely claimed:
+    // see the dedicated tests for guardedFetch/guardedKv proving this.
+    telegramRouteStructurallyBlocked: true,
+    shadowLedgerWriteStructurallyBlocked: true
+  };
+  return json({ ok: true, ...result, diagnostics, safety: auditOnlySafety(result) });
 }
 
-module.exports = { handlePrematchAuditOnlyScan, guardedFetch, guardedKv };
+module.exports = { handlePrematchAuditOnlyScan, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };

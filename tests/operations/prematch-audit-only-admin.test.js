@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, guardedFetch, guardedKv } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -49,6 +49,30 @@ test('guardedKv blocks only the shared preview cache / Shadow Ledger / Telegram 
   // passes straight through.
   await wrapped.delete('some-key');
   assert.equal(store.has('some-key'), false);
+});
+
+// 2026-07-31: lets two runtimes (e.g. "the one that works" vs "the one that 403s") confirm
+// whether they hold the SAME configured key, without ever exposing the secret anywhere.
+test('keyFingerprint never returns the raw secret, is stable for the same value, and differs for different values', async () => {
+  const fingerprintA = await keyFingerprint('super-secret-api-football-key-1');
+  const fingerprintB = await keyFingerprint('super-secret-api-football-key-1');
+  const fingerprintC = await keyFingerprint('a-totally-different-key');
+  assert.equal(fingerprintA, fingerprintB);
+  assert.notEqual(fingerprintA, fingerprintC);
+  assert.doesNotMatch(fingerprintA, /super-secret/);
+  assert.equal(fingerprintA.length, 12);
+  assert.equal(await keyFingerprint(''), null);
+  assert.equal(await keyFingerprint(undefined), null);
+});
+test('keyDiagnostics reports presence and fingerprint per provider key without ever including the secret value', async () => {
+  const diagnostics = await keyDiagnostics({ BETPRO_API_FOOTBALL_KEY: 'real-key-value', BETPRO_THE_ODDS_API_KEY: '', BETPRO_ODDS_API_IO_KEY: 'another-real-value' });
+  assert.equal(diagnostics.apiFootball.configured, true);
+  assert.equal(diagnostics.apiFootball.fingerprint.length, 12);
+  assert.equal(diagnostics.theOddsApi.configured, false);
+  assert.equal(diagnostics.theOddsApi.fingerprint, null);
+  assert.equal(diagnostics.oddsApiIo.configured, true);
+  assert.notEqual(diagnostics.oddsApiIo.fingerprint, diagnostics.apiFootball.fingerprint);
+  assert.doesNotMatch(JSON.stringify(diagnostics), /real-key-value|another-real-value/);
 });
 
 test('runs a real remote scan and reports zero Telegram/Shadow Ledger side effects even when a KV binding is present and a candidate is generated', async () => {
@@ -102,6 +126,14 @@ test('runs a real remote scan and reports zero Telegram/Shadow Ledger side effec
     // real writes (e.g. provider rate-limit/circuit-breaker state) are allowed through, so
     // putAttempts itself is not asserted to be zero.
     assert.equal(kvStore.has('feed:ingestion:last-preview:v1'), false);
+    // Diagnostics: real key presence + fingerprint (never the secret itself), the real
+    // rate-limit snapshot, and structural (not merely claimed) proof of the two guardrails.
+    assert.equal(payload.diagnostics.keys.apiFootball.configured, true);
+    assert.equal(payload.diagnostics.keys.apiFootball.fingerprint.length, 12);
+    assert.doesNotMatch(JSON.stringify(payload.diagnostics), /test-api-football-key|test-odds-api-io-key|test-the-odds-api-key/);
+    assert.equal(payload.diagnostics.telegramRouteStructurallyBlocked, true);
+    assert.equal(payload.diagnostics.shadowLedgerWriteStructurallyBlocked, true);
+    assert.ok('apiFootballRateSnapshot' in payload.diagnostics);
   } finally {
     globalThis.fetch = originalFetch;
   }

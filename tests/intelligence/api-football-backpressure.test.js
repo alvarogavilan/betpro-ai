@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createApiFootballBackpressure } = require('../../src/intelligence/api-football-backpressure');
+const { createApiFootballBackpressure, classifyApiFootballError } = require('../../src/intelligence/api-football-backpressure');
 
 function headers(values = {}) {
   const normalized = new Map(Object.entries(values).map(([key,value]) => [key.toLowerCase(),String(value)]));
@@ -40,7 +40,7 @@ test('serializes concurrent evidence requests and spaces them from the observed 
   assert.deepEqual(calls,['https://api.test/first','https://api.test/second']);
   assert.equal(clock.waits.length,1);
   assert.ok(clock.waits[0] >= 6000);
-  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9 });
+  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null });
 });
 
 test('waits for the next provider window and retries a real HTTP 429 only once', async () => {
@@ -77,4 +77,59 @@ test('treats API-Football rate-limit errors inside a 200 payload as a bounded re
   assert.equal(calls,2);
   assert.equal(rows[0].team.id,7);
   assert.ok(clock.waits.reduce((sum,value)=>sum+value,0) >= 60000);
+});
+
+// 2026-07-31 diagnosis: classification must be evidence-based, never inferred from a bare
+// HTTP 403 or a generic "rate limit"-sounding phrase alone. Each case below pins exactly the
+// evidence required for its category, per the explicit anti-inference rule for 403s.
+test('classifyApiFootballError: 403 explicitly naming a plan/subscription restriction is ENDPOINT_NOT_INCLUDED_IN_PLAN', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'This endpoint is not included in your subscription plan.' }), 'ENDPOINT_NOT_INCLUDED_IN_PLAN');
+});
+test('classifyApiFootballError: 403 explicitly naming permission/access denial is FORBIDDEN_OR_PERMISSION_DENIED', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'Access denied for this account.' }), 'FORBIDDEN_OR_PERMISSION_DENIED');
+});
+test('classifyApiFootballError: a bare 403 with no conclusive body text is FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED, never guessed', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'Something went wrong.' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
+});
+test('classifyApiFootballError: HTTP 429 or a minute-scoped rate-limit phrase is MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED', () => {
+  assert.equal(classifyApiFootballError({ status:429, bodyErrorText:'' }), 'MINUTE_RATE_LIMITED');
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' }), 'MINUTE_RATE_LIMITED');
+});
+test('classifyApiFootballError: DAILY_QUOTA_EXHAUSTED only fires on remaining=0 or an explicit daily-limit message', () => {
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' }), 'DAILY_QUOTA_EXHAUSTED');
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Some unrelated functional error', headerRemaining:0 }), 'DAILY_QUOTA_EXHAUSTED');
+  // The same generic "rate limit" wording without the word "day"/"daily" must NOT be
+  // misclassified as a daily quota -- it stays MINUTE_RATE_LIMITED.
+  assert.notEqual(classifyApiFootballError({ status:200, bodyErrorText:'rate limit exceeded' }), 'DAILY_QUOTA_EXHAUSTED');
+});
+test('classifyApiFootballError: HTTP 401 or an explicit invalid-key message is INVALID_API_KEY', () => {
+  assert.equal(classifyApiFootballError({ status:401, bodyErrorText:'' }), 'INVALID_API_KEY');
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Invalid API key provided.' }), 'INVALID_API_KEY');
+});
+test('classifyApiFootballError: an explicit internal cooldown flag is COOLDOWN_ACTIVE regardless of any other field', () => {
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'', cooldownActive:true }), 'COOLDOWN_ACTIVE');
+});
+test('classifyApiFootballError: no HTTP response at all (network failure) or a 5xx is PROVIDER_UNAVAILABLE', () => {
+  assert.equal(classifyApiFootballError({ status:null, bodyErrorText:'' }), 'PROVIDER_UNAVAILABLE');
+  assert.equal(classifyApiFootballError({ status:503, bodyErrorText:'' }), 'PROVIDER_UNAVAILABLE');
+});
+test('classifyApiFootballError: an unrecognized non-403 error with body text is FUNCTIONAL_ENDPOINT_ERROR; with none at all is UNKNOWN_PROVIDER_ERROR', () => {
+  assert.equal(classifyApiFootballError({ status:400, bodyErrorText:'Invalid fixture id supplied.' }), 'FUNCTIONAL_ENDPOINT_ERROR');
+  assert.equal(classifyApiFootballError({ status:400, bodyErrorText:'' }), 'UNKNOWN_PROVIDER_ERROR');
+});
+
+test('requestRows records a redacted, differentiated observation on a real daily-quota-style failure, exposed via snapshot()', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await assert.rejects(() => limiter.requestRows({
+    url:'https://v3.football.api-sports.io/fixtures?team=501&last=20',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ errors:{ requests:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' } } })
+  }));
+  const observed = limiter.snapshot().lastObserved;
+  assert.equal(observed.endpoint, '/fixtures');
+  assert.equal(observed.httpStatus, 200);
+  assert.match(observed.providerErrorText, /request limit for the day/);
+  assert.equal(observed.classification, 'DAILY_QUOTA_EXHAUSTED');
+  assert.ok(observed.observedAt);
 });
