@@ -3,6 +3,7 @@ import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-
 import { handleCeoReadingDataAdmin } from '../operations/ceo-reading-data-admin.js';
 import { handleFirstPickAuditAdmin, handleFirstPickAuditPublic } from '../operations/first-pick-audit-admin.js';
 import { handleCeoHq } from '../operations/ceo-hq-dashboard.js';
+import { handleXPublicFailureStatus } from '../operations/x-public-failure-status.js';
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
@@ -123,6 +124,7 @@ export default {
       : new Response('',{status:405});
     if(path==='/api/operations/first-pick-audit-summary') return handleFirstPickAuditPublic(request,env);
     if(path==='/api/operations/pick-status') return pickStatusWithObservability(request,env,ctx);
+    if(path==='/api/marketing/x/failure-status') return handleXPublicFailureStatus(request,env);
     if(path==='/api/admin/picks/history') return handleShadowPickHistoryAdmin(request,env);
     if(path==='/api/admin/picks/first-pick-audit') return handleFirstPickAuditAdmin(request,env);
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
