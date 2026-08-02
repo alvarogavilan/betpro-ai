@@ -1,6 +1,6 @@
 const X_POST_URL = 'https://api.x.com/2/tweets';
 const text = (value) => String(value ?? '').trim();
-const percentEncode = (value) => encodeURIComponent(String(value)).replace(/[!'()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase())}`);
+const percentEncode = (value) => encodeURIComponent(String(value)).replace(/[!'()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
 const encoder = new TextEncoder();
 const PROHIBITED_CLAIMS = /(?:apuesta\s+segura|ganancia\s+garantizada|100\s*%\s*segur|sin\s+riesgo|dinero\s+f[aá]cil|guaranteed\s+(?:win|profit)|risk[- ]free)/i;
 
