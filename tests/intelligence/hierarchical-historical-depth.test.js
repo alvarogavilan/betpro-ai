@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, marketAnalysis, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, marketAnalysis, fetchConfirmedAbsences, fetchStandingsContext, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
@@ -204,4 +204,62 @@ test('marketAnalysis surfaces real discardedMarketConsensus entries as discarded
   assert.deepEqual(withoutAlternative.discardedMarkets, []);
   const capped = marketAnalysis({ market: 'match_winner', selection: 'home', discardedMarketConsensus: Array.from({ length: 12 }, (_, i) => ({ market: `alt_${i}` })) });
   assert.equal(capped.discardedMarkets.length, 8);
+});
+
+// "Bajas confirmadas" (2026-08-03): a real call to API-Football's own /injuries?fixture={id}
+// endpoint -- the only source of genuinely confirmed absences for this exact match.
+test('fetchConfirmedAbsences reports real provider-confirmed absences split by team, never guessing when the call fails', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    assert.match(parsed.pathname, /\/injuries$/);
+    assert.equal(parsed.searchParams.get('fixture'), '900');
+    return { ok: true, json: async () => ({ response: [
+      { player: { name: 'Jugador Local Lesionado', type: 'Missing Fixture', reason: 'Injury' }, team: { id: 40 } },
+      { player: { name: 'Jugador Visitante Sancionado', type: 'Missing Fixture', reason: 'Suspended' }, team: { id: 41 } }
+    ] }) };
+  };
+  const result = await fetchConfirmedAbsences(900, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, fetchImpl);
+  assert.equal(result.verified, true);
+  assert.equal(result.homeAbsences.length, 1);
+  assert.equal(result.homeAbsences[0].name, 'Jugador Local Lesionado');
+  assert.equal(result.homeAbsences[0].reason, 'Injury');
+  assert.equal(result.awayAbsences.length, 1);
+  assert.equal(result.awayAbsences[0].reason, 'Suspended');
+});
+test('fetchConfirmedAbsences never fabricates a clean bill of health when the real call fails', async () => {
+  const result = await fetchConfirmedAbsences(900, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, async () => ({ ok: false, status: 500, json: async () => ({}) }));
+  assert.equal(result.verified, false);
+  assert.deepEqual(result.homeAbsences, []);
+  assert.deepEqual(result.awayAbsences, []);
+});
+
+// "Motivación" (2026-08-03): a real, verifiable proxy from API-Football's own
+// /standings?league={id}&season={season} -- current position, points and the provider's own
+// zone description -- never a fabricated motivación score.
+test('fetchStandingsContext reports each team\'s real league position and points, never inventing one for a competition without a table', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    assert.match(parsed.pathname, /\/standings$/);
+    assert.equal(parsed.searchParams.get('league'), '39');
+    assert.equal(parsed.searchParams.get('season'), '2026');
+    return { ok: true, json: async () => ({ response: [{ league: { standings: [[
+      { rank: 2, team: { id: 40 }, points: 60, goalsDiff: 20, group: 'Premier League', description: 'Promotion - Champions League (Group Stage)' },
+      { rank: 18, team: { id: 41 }, points: 22, goalsDiff: -18, group: 'Premier League', description: 'Relegation' }
+    ]] } }] }) };
+  };
+  const result = await fetchStandingsContext(39, 2026, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, fetchImpl);
+  assert.equal(result.homeStanding.rank, 2);
+  assert.equal(result.homeStanding.points, 60);
+  assert.equal(result.homeStanding.description, 'Promotion - Champions League (Group Stage)');
+  assert.equal(result.awayStanding.rank, 18);
+  assert.equal(result.awayStanding.description, 'Relegation');
+});
+test('fetchStandingsContext returns null (never a guessed table) when the fixture has no real league/season, e.g. a cup knockout', async () => {
+  const result = await fetchStandingsContext(null, null, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, async () => { throw new Error('should_never_be_called'); });
+  assert.equal(result, null);
+});
+test('fetchStandingsContext returns null when neither team appears in the real standings response, never fabricating a row', async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ response: [{ league: { standings: [[{ rank: 1, team: { id: 999 }, points: 90 }]] } }] }) });
+  const result = await fetchStandingsContext(39, 2026, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, fetchImpl);
+  assert.equal(result, null);
 });
