@@ -18,7 +18,7 @@ import { handleCombinationReviewAdmin } from '../operations/combination-review-a
 import { handlePrivateTelegramPickAdmin, handleTelegramWebhookDiagnosticsAdmin } from '../operations/private-telegram-pick-admin.js';
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
-import { handlePrematchAuditOnlyScan } from '../operations/prematch-audit-only-admin.js';
+import { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic } from '../operations/prematch-audit-only-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
@@ -224,6 +224,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
       if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
       if (p === '/api/admin/picks/audit-only-scan') return handlePrematchAuditOnlyScan(request, env);
+      if (p === '/api/admin/picks/audit-only-diagnostic') return handleApiFootballMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
       if (p === '/api/admin/picks/review/webhook-diagnostics') return handleTelegramWebhookDiagnosticsAdmin(request, env);

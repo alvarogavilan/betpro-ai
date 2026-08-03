@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -137,4 +137,58 @@ test('runs a real remote scan and reports zero Telegram/Shadow Ledger side effec
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+// 2026-07-31: single, minimal, real /status call to confirm a plan renewal without running
+// any market scan.
+test('handleApiFootballMinimalDiagnostic requires the admin token', async () => {
+  const response = await handleApiFootballMinimalDiagnostic(new Request('https://example.test/api/admin/picks/audit-only-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handleApiFootballMinimalDiagnostic reports 424 when the key is not configured, without ever calling the provider', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ({ response: {} }) }; };
+  const response = await handleApiFootballMinimalDiagnostic(request('/api/admin/picks/audit-only-diagnostic', { method: 'POST' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN }, fetchImpl);
+  assert.equal(response.status, 424);
+  assert.equal((await response.json()).error, 'API_FOOTBALL_KEY_NOT_CONFIGURED');
+  assert.equal(calls, 0);
+});
+
+test('handleApiFootballMinimalDiagnostic confirms an active renewed plan with real requests-used/remaining and no classification', async () => {
+  const fetchImpl = async (url) => {
+    assert.match(String(url), /\/status$/);
+    return { ok: true, status: 200, json: async () => ({ response: { subscription: { plan: 'Pro', end: '2027-01-01', active: true }, requests: { current: 12, limit_day: 7500 } } }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballMinimalDiagnostic(request('/api/admin/picks/audit-only-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(payload.endpoint, '/status');
+  assert.equal(payload.httpStatus, 200);
+  assert.equal(payload.providerMessage, null);
+  assert.equal(payload.dailyLimit, 7500);
+  assert.equal(payload.requestsUsed, 12);
+  assert.equal(payload.requestsRemaining, 7488);
+  assert.equal(payload.plan.active, true);
+  assert.equal(payload.plan.name, 'Pro');
+  assert.equal(payload.classification, null);
+  assert.equal(payload.comparisonToPreviousFailure.previousClassification, 'DAILY_QUOTA_EXHAUSTED');
+  assert.equal(payload.comparisonToPreviousFailure.resolved, true);
+  assert.ok(payload.keyFingerprint.length === 12);
+  assert.doesNotMatch(JSON.stringify(payload), /real-production-key-value/);
+  assert.ok(Date.parse(payload.calledAt));
+});
+
+test('handleApiFootballMinimalDiagnostic reports the real DAILY_QUOTA_EXHAUSTED classification, unresolved, if the renewal is not actually active yet', async () => {
+  const fetchImpl = async () => ({ ok: true, status: 200, json: async () => ({ errors: { requests: 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' } }) });
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballMinimalDiagnostic(request('/api/admin/picks/audit-only-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 424);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.classification, 'DAILY_QUOTA_EXHAUSTED');
+  assert.match(payload.providerMessage, /request limit for the day/);
+  assert.equal(payload.comparisonToPreviousFailure.resolved, false);
 });
