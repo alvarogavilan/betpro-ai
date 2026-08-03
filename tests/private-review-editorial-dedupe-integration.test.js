@@ -46,7 +46,8 @@ test('repeated private review requests are deduplicated without another Telegram
   assert.equal(first.ok,true);
   assert.equal(retry.ok,true);
   assert.equal(retry.duplicate,true);
-  assert.equal(retry.idempotent,true);
+  assert.equal(retry.messageId,first.messageId);
+  assert.equal(retry.chatId,first.chatId);
   assert.equal(attempts,callsAfterFirst);
  }finally{globalThis.fetch=originalFetch;}
 });
