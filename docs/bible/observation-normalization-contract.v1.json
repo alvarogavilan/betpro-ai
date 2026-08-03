@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Observation Normalization Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Normalize provider observations into governed canonical records while preserving raw meaning, units, definitions and provenance.",
+  "requiredFields": ["canonicalObservationId", "rawRecordId", "providerId", "providerDefinition", "canonicalMetric", "rawValue", "normalizedValue", "rawUnit", "canonicalUnit", "observedAt", "transformationVersion", "qualityFlags"],
+  "rules": [
+    "Raw values and provider definitions must be retained unchanged beside normalized values.",
+    "Metrics with materially different provider definitions must not be merged under one canonical metric.",
+    "Unit conversion must be deterministic, versioned and reversible.",
+    "Unknown, null and zero are distinct states.",
+    "Derived observations must identify every source input and transformation.",
+    "Normalization must not improve freshness, confidence or completeness labels.",
+    "Provider-specific dangerous-attack or possession concepts require explicit semantic mapping and limitations."
+  ],
+  "qualityFlags": ["DEFINITION_MISMATCH", "UNIT_UNKNOWN", "PRECISION_LOSS", "DUPLICATE_SOURCE", "PARTIAL_COVERAGE", "LATE_REVISION"],
+  "adoptionGate": "Separate implementation PR with fixture-based mapping tests and conflict cases is mandatory."
+}

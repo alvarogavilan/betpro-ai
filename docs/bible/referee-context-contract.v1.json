@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://docs/bible/referee-context-contract.v1.json",
+  "title": "Referee Context Contract",
+  "version": "1.0.0",
+  "purpose": "Use referee information as bounded context while preventing deterministic stereotypes.",
+  "required_fields": [
+    "referee_id",
+    "competition_id",
+    "observation_window",
+    "sample_size",
+    "cards_rate",
+    "fouls_rate",
+    "penalty_rate",
+    "advantage_tendency",
+    "provider_sources",
+    "uncertainty",
+    "limitations"
+  ],
+  "contextual_uses": [
+    "DISCIPLINE_RISK_CONTEXT",
+    "STOPPAGE_FREQUENCY_CONTEXT",
+    "SET_PIECE_FREQUENCY_CONTEXT",
+    "MATCH_FLOW_CONTEXT"
+  ],
+  "invalid_uses": [
+    "REFEREE_PROFILE_AS_DIRECT_PICK_SIGNAL",
+    "SMALL_SAMPLE_GENERALISATION",
+    "CROSS_COMPETITION_RATE_TRANSFER_WITHOUT_ADJUSTMENT",
+    "ASSUMING_FUTURE_CARD_OR_PENALTY",
+    "USING_REPUTATION_WITHOUT_CURRENT_DATA"
+  ],
+  "governance": {
+    "context_only": true,
+    "must_not_replace_sporting_evidence": true,
+    "must_not_override_bet365_or_committee_gates": true,
+    "critical_provider_disagreement_requires_abstention_or_exclusion": true
+  }
+}

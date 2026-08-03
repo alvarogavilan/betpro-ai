@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Governed Knowledge Registry Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Define the source of truth for approved, superseded, experimental and revoked football-intelligence assets.",
+  "requiredFields": ["assetId", "assetType", "version", "status", "owner", "repositoryPath", "contentHash", "approvedScope", "effectiveFrom", "supersedes", "dependencies", "reviewRecord"],
+  "statuses": ["DRAFT", "RESEARCH_ONLY", "SHADOW_APPROVED", "APPROVED_FOR_DOCUMENTED_SCOPE", "SUPERSEDED", "REVOKED"],
+  "rules": [
+    "Only allowlisted repository assets with matching hashes may be retrieved as governed knowledge.",
+    "Draft or research-only assets must never be represented as production policy.",
+    "Superseded and revoked assets remain auditable but are excluded from active retrieval.",
+    "Approval applies only to the declared scope and version.",
+    "Dependency changes trigger compatibility review.",
+    "Registry status cannot authorize runtime implementation by itself.",
+    "Immutable production gates remain external constraints and cannot be superseded by a registry entry."
+  ],
+  "outputs": ["activeAssets", "excludedAssets", "dependencyConflicts", "supersessionChain", "retrievalAllowlist"],
+  "adoptionGate": "Implementation requires signed/versioned registry validation, tests, CI and human governance approval."
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://betpro.ai/schemas/match-state-contract.v1.json",
+  "title": "BetPro Match State Contract v1",
+  "type": "object",
+  "required": ["fixtureId", "observedAt", "phase", "score", "state", "evidence", "freshness", "provenance"],
+  "properties": {
+    "fixtureId": {"type": "string", "minLength": 1},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "phase": {"enum": ["PREMATCH", "FIRST_HALF", "HALFTIME", "SECOND_HALF", "EXTRA_TIME", "FINISHED"]},
+    "score": {
+      "type": "object",
+      "required": ["home", "away"],
+      "properties": {
+        "home": {"type": "integer", "minimum": 0},
+        "away": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": ["tempo", "territory", "threat", "control", "transitionRisk", "gameOpenness", "confidence"],
+      "properties": {
+        "tempo": {"enum": ["VERY_LOW", "LOW", "MEDIUM", "HIGH", "VERY_HIGH", "UNKNOWN"]},
+        "territory": {"enum": ["HOME", "AWAY", "BALANCED", "UNKNOWN"]},
+        "threat": {"enum": ["HOME", "AWAY", "BALANCED", "LOW_BOTH", "UNKNOWN"]},
+        "control": {"enum": ["HOME_CONTROL", "AWAY_CONTROL", "CONTESTED", "CHAOTIC", "UNKNOWN"]},
+        "transitionRisk": {"enum": ["LOW", "MEDIUM", "HIGH", "UNKNOWN"]},
+        "gameOpenness": {"enum": ["CLOSED", "STRUCTURED", "OPEN", "BROKEN", "UNKNOWN"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["signalId", "teamScope", "observedValue", "window", "sourceId", "independenceGroup"],
+        "properties": {
+          "signalId": {"type": "string"},
+          "teamScope": {"enum": ["HOME", "AWAY", "BOTH", "MATCH"]},
+          "observedValue": {},
+          "window": {"type": "string"},
+          "sourceId": {"type": "string"},
+          "independenceGroup": {"type": "string"},
+          "quality": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "evidenceIds", "severity"],
+        "properties": {
+          "claim": {"type": "string"},
+          "evidenceIds": {"type": "array", "items": {"type": "string"}},
+          "severity": {"enum": ["LOW", "MEDIUM", "HIGH", "VETO"]}
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "required": ["status", "maxAgeSeconds"],
+      "properties": {
+        "status": {"enum": ["FRESH", "STALE", "EXPIRED", "UNKNOWN"]},
+        "maxAgeSeconds": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sourceId", "retrievedAt", "providerType"],
+        "properties": {
+          "sourceId": {"type": "string"},
+          "retrievedAt": {"type": "string", "format": "date-time"},
+          "providerType": {"enum": ["SPORTS_DATA", "MARKET_DATA", "HUMAN", "DERIVED"]},
+          "requestId": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "eligibleForDecision": {"type": "boolean", "const": false},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false,
+  "x-betpro-governance": {
+    "rule": "Match state is descriptive evidence only. It can never bypass exact Bet365 quote, market identity, Value, committee vetoes, Shadow Ledger or human review.",
+    "runtimeAdoption": "Requires a separate implementation PR, tests, exact-head green CI and production verification."
+  }
+}

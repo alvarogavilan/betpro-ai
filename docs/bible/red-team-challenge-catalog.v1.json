@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "purpose": "Standard adversarial challenges that must be answered before a thesis may reach committee approval.",
+  "challenges": [
+    {"id": "RT_DATA_STALE", "question": "Which decisive observations may already be stale?", "requiredEvidence": ["timestamps", "freshness policy"], "vetoWhenUnresolved": true},
+    {"id": "RT_IDENTITY_MISMATCH", "question": "Are fixture, team orientation and exact market identity unquestionably aligned?", "requiredEvidence": ["canonical fixture identity", "family", "selection", "line", "period"], "vetoWhenUnresolved": true},
+    {"id": "RT_SIGNAL_DEPENDENCE", "question": "Are apparently independent signals different expressions of the same event?", "requiredEvidence": ["independence groups", "deduplication trace"], "vetoWhenUnresolved": false},
+    {"id": "RT_SCORE_EFFECT", "question": "Can the observed pressure be explained only by the score and time remaining?", "requiredEvidence": ["score state", "pre/post state comparison"], "vetoWhenUnresolved": false},
+    {"id": "RT_POSSESSION_TRAP", "question": "Is possession territorial but non-threatening?", "requiredEvidence": ["box entries", "dangerous attacks", "shot quality or equivalent"], "vetoWhenUnresolved": false},
+    {"id": "RT_SMALL_SAMPLE", "question": "Would the thesis survive if the most favorable observation were removed?", "requiredEvidence": ["sample size", "leave-one-out assessment"], "vetoWhenUnresolved": false},
+    {"id": "RT_PROVIDER_CONFLICT", "question": "Do providers disagree on a fact that changes eligibility?", "requiredEvidence": ["provider comparison", "conflict resolution"], "vetoWhenUnresolved": true},
+    {"id": "RT_MARKET_LEADS", "question": "Is the thesis merely repeating market movement without independent sporting support?", "requiredEvidence": ["sporting evidence", "market evidence separated"], "vetoWhenUnresolved": true},
+    {"id": "RT_PRICE_GONE", "question": "Does Value still exist at the current executable entry price?", "requiredEvidence": ["fresh Bet365 quote", "recomputed EV and edge"], "vetoWhenUnresolved": true},
+    {"id": "RT_MISSING_COUNTERCASE", "question": "What observable development would make the thesis false?", "requiredEvidence": ["falsifier", "invalidation window"], "vetoWhenUnresolved": true},
+    {"id": "RT_GAME_STATE_CHANGE", "question": "Has a goal, red card, substitution or tactical shift invalidated prior evidence?", "requiredEvidence": ["event timeline", "post-event observations"], "vetoWhenUnresolved": true},
+    {"id": "RT_DELIVERY_ILLUSION", "question": "Is a reserved review being mistaken for a delivered review?", "requiredEvidence": ["Telegram messageId", "Telegram chatId"], "vetoWhenUnresolved": true}
+  ],
+  "outputContract": {
+    "required": ["challengeId", "status", "answer", "evidenceRefs", "confidenceImpact"],
+    "status": ["PASSED", "FAILED", "UNRESOLVED", "NOT_APPLICABLE"],
+    "rule": "Any unresolved veto challenge blocks approval."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "contract": "dual-control-review",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define when a second independent reviewer is mandatory before a candidate can progress.",
+  "dual_control_triggers": [
+    "material committee dissent",
+    "human override of a reject or abstain recommendation",
+    "recent provider incident",
+    "unresolved evidence contradiction",
+    "reentry after drift or suspension",
+    "safety-critical policy exception"
+  ],
+  "requirements": [
+    "reviewers act independently before seeing each other's conclusion when practical",
+    "disagreement remains visible",
+    "lack of second approval blocks progression",
+    "dual control never substitutes missing mandatory evidence"
+  ],
+  "runtime_authorization": false
+}

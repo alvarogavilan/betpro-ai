@@ -1,0 +1,58 @@
+{
+  "version": "1.0.1",
+  "purpose": "Define mandatory provenance, freshness, identity and audit fields for every evidence item used by BetPro AI.",
+  "status": "CONSOLIDATION_REQUIRED",
+  "requiredFields": [
+    "evidenceId",
+    "fixtureId",
+    "provider",
+    "providerRequestId",
+    "sourceEndpoint",
+    "sourceTimestamp",
+    "ingestedAt",
+    "observedAt",
+    "expiresAt",
+    "entityType",
+    "entityId",
+    "competitionId",
+    "season",
+    "marketIdentity",
+    "rawPayloadHash",
+    "normalizationVersion",
+    "confidence",
+    "freshnessState",
+    "verificationState"
+  ],
+  "freshnessStates": ["FRESH", "AGING", "STALE", "EXPIRED", "UNKNOWN"],
+  "verificationStates": ["UNVERIFIED", "SINGLE_SOURCE", "CROSS_CHECKED", "CONFLICTING", "REJECTED"],
+  "identityRules": [
+    "Fixture identity must be resolved before evidence may enter any thesis.",
+    "Team, competition, season, market, period, line and selection must be explicit.",
+    "A provider row without a stable fixture mapping is diagnostic material only.",
+    "Conflicting or ambiguous fixture or market mappings hard-block promotion until resolved by new verifiable evidence.",
+    "A human reviewer may request evidence, reject, abstain or return the item to identity resolution, but may not waive a mandatory identity conflict.",
+    "Derived evidence must retain links to every raw input used to produce it."
+  ],
+  "freshnessRules": [
+    "LIVE evidence must define a short, signal-specific expiry window.",
+    "Prematch evidence must record its collection time and remain inside the maximum 24-hour operating window where applicable.",
+    "Historical evidence must record sample boundaries and the last included match date.",
+    "Market evidence must preserve the exact price timestamp and bookmaker identity.",
+    "Expired evidence cannot be silently reused as current evidence."
+  ],
+  "conflictPolicy": {
+    "providerConflict": "mark CONFLICTING and exclude from approval until reconciled",
+    "timestampConflict": "prefer the latest verifiable observation but retain both records",
+    "identityConflict": "hard block until resolved by verifiable evidence",
+    "marketConflict": "retain bookmaker-specific prices; never average unidentified selections",
+    "manualReview": "may classify, reject, abstain or request new evidence; cannot convert an unresolved mandatory conflict into verified evidence"
+  },
+  "securityInvariants": [
+    "No provenance record can authorize an automated bet.",
+    "No missing provenance field may be inferred by convenience.",
+    "Bet365 remains mandatory wherever the production policy requires it.",
+    "Committee and human review gates remain mandatory.",
+    "Human review cannot waive exact fixture identity, exact market identity or another immutable gate.",
+    "Adoption in runtime requires a separate implementation PR, tests and green CI."
+  ]
+}

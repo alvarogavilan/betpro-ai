@@ -1,0 +1,17 @@
+{
+  "contract": "benchmark-partition-governance",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Prevent contamination between training, tuning, regression and blind evaluation partitions.",
+  "partitions": ["TRAINING", "TUNING", "REGRESSION", "BLIND_EVALUATION", "SHADOW_REPLAY", "QUARANTINE"],
+  "requiredMetadata": ["caseId", "partition", "assignmentReason", "assignedAt", "contentHash", "exposureLog", "datasetVersion"],
+  "separationRules": ["fixture_family_isolation", "temporal_cutoff", "provider_leakage_check", "duplicate_semantic_check", "reviewer_exposure_tracking"],
+  "promotionRules": ["blind_cases_never_used_for_tuning", "failed_blind_case_may_enter_regression_only_after_version_close", "partition_moves_are_audited"],
+  "hardFailures": ["blind_case_exposed", "same_fixture_across_forbidden_partitions", "unlogged_partition_move", "post_result_case_in_point_in_time_suite"],
+  "governance": {
+    "automaticRepartition": false,
+    "independentApprovalRequired": true,
+    "productionAuthority": false,
+    "immutableGatesUnaffected": true
+  }
+}

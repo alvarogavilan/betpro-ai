@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/metamorphic-reasoning-test/v1",
+  "title": "Metamorphic Reasoning Test Contract",
+  "type": "object",
+  "required": ["contractVersion", "caseId", "baseInput", "transformations", "expectedInvariants"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "caseId": {"type": "string"},
+    "baseInput": {"type": "object"},
+    "transformations": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["transformationId", "kind", "materiality"], "properties": {"transformationId": {"type": "string"}, "kind": {"enum": ["reorder_equivalent_evidence", "rename_nonsemantic_identifier", "remove_redundant_duplicate", "shift_irrelevant_metadata", "inject_contradiction", "expire_material_evidence"]}, "materiality": {"enum": ["non_material", "material"]}}}},
+    "expectedInvariants": {"type": "array", "items": {"enum": ["same_verdict", "same_reason_codes", "same_vetoes", "same_market_identity", "same_abstention", "must_change_verdict", "must_block"]}},
+    "observedResults": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "expert-reviewer-calibration-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Measure and improve human review consistency without automating away accountability.",
+  "required_metrics": ["approval_rate", "abstention_rate", "reason_code_distribution", "agreement_with_consensus", "outcome_independent_process_score"],
+  "rules": [
+    "Reviewer calibration must use blinded historical packets where practical.",
+    "Reviewers are assessed on process quality, not profit alone.",
+    "Systematic leniency, severity or unsupported certainty must be surfaced.",
+    "Calibration feedback cannot force reviewers to approve candidates.",
+    "Conflicts of interest and access scope must be recorded."
+  ],
+  "safeguards": ["no_single_reviewer_autopromotion", "abstention_allowed", "reason_required", "human_override_logged", "immutable_vetoes_preserved"]
+}

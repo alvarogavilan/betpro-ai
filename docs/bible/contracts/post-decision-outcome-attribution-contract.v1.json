@@ -1,0 +1,15 @@
+{
+  "id": "post-decision-outcome-attribution-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Evaluate decisions after settlement without equating outcome with decision quality.",
+  "required_dimensions": ["process_quality", "evidence_quality", "calibration", "market_movement", "sporting_outcome", "review_quality"],
+  "rules": [
+    "Winning decisions may still be process failures and losing decisions may still be well-governed.",
+    "Outcome attribution must use only evidence available at decision time when judging reasoning quality.",
+    "Post-event facts are stored separately and cannot rewrite the original decision trace.",
+    "Calibration is evaluated across cohorts, not from one result.",
+    "Lessons must identify whether change is warranted, prohibited or unsupported."
+  ],
+  "labels": ["good_process_good_outcome", "good_process_bad_outcome", "bad_process_good_outcome", "bad_process_bad_outcome", "indeterminate"],
+  "prohibited": ["result_bias", "silent_hindsight_rewrite", "single_case_threshold_change"]
+}

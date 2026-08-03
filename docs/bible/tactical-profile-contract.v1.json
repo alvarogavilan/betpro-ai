@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetPro Tactical Profile Contract v1",
+  "type": "object",
+  "required": ["entityId", "entityType", "asOf", "sourceWindow", "traits", "limitations"],
+  "properties": {
+    "entityId": {"type": "string"},
+    "entityType": {"enum": ["TEAM", "COACH"]},
+    "asOf": {"type": "string", "format": "date-time"},
+    "sourceWindow": {
+      "type": "object",
+      "required": ["matches", "seasons", "competitions"],
+      "properties": {
+        "matches": {"type": "integer", "minimum": 1},
+        "seasons": {"type": "integer", "minimum": 1},
+        "competitions": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["traitId", "label", "phase", "confidence", "evidence", "counterEvidence"],
+        "properties": {
+          "traitId": {"type": "string"},
+          "label": {"type": "string"},
+          "phase": {"enum": ["BUILD_UP", "PROGRESSION", "FINAL_THIRD", "DEFENSIVE_BLOCK", "PRESS", "ATTACK_TRANSITION", "DEFENCE_TRANSITION", "SET_PIECE", "GAME_MANAGEMENT"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "counterEvidence": {"type": "array", "items": {"type": "string"}},
+          "stateDependence": {"type": "array", "items": {"enum": ["LEADING", "DRAWING", "TRAILING", "FULL_STRENGTH", "PLAYER_DOWN", "PLAYER_UP", "HOME", "AWAY"]}},
+          "marketRelevance": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "governance": {
+    "rules": [
+      "A profile is descriptive context, never a standalone pick trigger.",
+      "Recent verified match evidence must override stale reputation.",
+      "Coach changes, major squad changes and competition changes require revalidation.",
+      "No trait may bypass Bet365, exact market identity, Value, committee or human review."
+    ]
+  }
+}

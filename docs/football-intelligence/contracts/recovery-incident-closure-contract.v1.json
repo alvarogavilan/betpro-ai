@@ -1,0 +1,12 @@
+{
+  "contract": "recovery-incident-closure",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Require formal closure evidence before a recovery incident can be considered resolved.",
+  "closure_requirements": ["root_cause", "affected_scope", "containment_record", "restoration_record", "reconciliation_record", "decision_impact_review", "corrective_actions", "independent_approval"],
+  "decision_actions": ["identify affected candidates", "revoke invalid approvals", "preserve historical outcomes", "record whether replay changed conclusions"],
+  "states": ["open", "contained", "restoring", "monitoring", "closed", "reopened"],
+  "reopen_triggers": ["recurrence", "new affected scope", "incorrect root cause", "failed corrective action", "integrity regression"],
+  "forbidden": ["closure based only on service availability", "deletion of incident evidence", "automatic reinstatement of retired candidates"],
+  "implementation_authority": "none"
+}

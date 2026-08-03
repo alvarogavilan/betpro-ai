@@ -1,0 +1,19 @@
+{
+  "contract": "betpro.multi-agent-disagreement",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Preserve and adjudicate material disagreement between bounded specialist agents.",
+  "requiredAgentOpinion": ["agentId", "agentVersion", "scope", "conclusion", "confidence", "evidenceIds", "contradictions", "assumptions", "invalidators", "abstentionState"],
+  "disagreementTypes": ["IDENTITY", "FACT", "TEMPORAL", "TACTICAL_INTERPRETATION", "CAUSAL_MECHANISM", "PROBABILITY", "MARKET_COMPATIBILITY", "RISK", "VETO"],
+  "resolutionRules": [
+    "Identity, freshness and exact-market conflicts are not resolved by majority vote.",
+    "A specialist cannot vote outside its declared scope.",
+    "Higher confidence without stronger provenance does not win.",
+    "Material dissent must remain visible in the committee packet.",
+    "Any valid veto remains effective until explicitly resolved by the governing contract.",
+    "Unresolved material disagreement lowers confidence or forces abstention."
+  ],
+  "outputs": ["agreementMap", "materialDissent", "scopeViolations", "adjudication", "remainingUncertainty", "requiredHumanQuestions"],
+  "forbidden": ["averaging incompatible market identities", "hiding minority veto", "fabricating consensus", "selecting the most favorable opinion"],
+  "governance": {"cannotAuthorizePick": true, "humanReviewStillMandatory": true, "runtimeAdoptionRequiresSeparatePR": true}
+}

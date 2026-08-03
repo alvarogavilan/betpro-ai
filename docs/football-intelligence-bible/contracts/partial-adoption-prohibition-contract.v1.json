@@ -1,0 +1,13 @@
+{
+  "contract": "partial-adoption-prohibition",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Impedir que un contrato sea declarado activo cuando solo se han implementado fragmentos de sus garantías.",
+  "rules": [
+    "La adopción es atómica respecto a las garantías marcadas como obligatorias.",
+    "No se permite etiquetar como compliant una implementación parcial.",
+    "Las funciones no implementadas deben permanecer explícitamente desactivadas.",
+    "Toda excepción temporal requiere waiver gobernado, caducidad y exposición visible.",
+    "Una implementación parcial nunca puede reducir abstenciones ni desbloquear candidatos."
+  ]
+}

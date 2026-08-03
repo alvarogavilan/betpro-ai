@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "purpose": "Prevent confidence scores from becoming arbitrary labels and define how BetPro AI must measure calibration before future runtime use.",
+  "status": "documentation_only",
+  "confidenceDimensions": [
+    "identityConfidence",
+    "dataQualityConfidence",
+    "sportingThesisConfidence",
+    "historicalEvidenceConfidence",
+    "liveEvidenceConfidence",
+    "marketEvidenceConfidence",
+    "valueConfidence",
+    "committeeConfidence",
+    "deliveryConfidence"
+  ],
+  "rules": [
+    "Overall confidence must not be a simple average when any mandatory dimension is critically weak.",
+    "A hard blocker cannot be offset by stronger unrelated dimensions.",
+    "Confidence must decrease when independent contradictions remain unresolved.",
+    "Repeated signals from the same source family count once unless independence is proven.",
+    "Sample size, recency, provider reliability and identity certainty must be visible in every confidence explanation.",
+    "Outcome success alone cannot retroactively validate poor reasoning.",
+    "Outcome failure alone cannot invalidate a well-calibrated probabilistic decision."
+  ],
+  "calibrationMetrics": [
+    "brierScore",
+    "logLoss",
+    "expectedCalibrationError",
+    "reliabilityByConfidenceBucket",
+    "coverage",
+    "abstentionRate",
+    "criticalFalseApprovalRate",
+    "identityErrorRate",
+    "staleEvidenceApprovalRate"
+  ],
+  "evaluationSlices": [
+    "prematch_vs_live",
+    "competition",
+    "marketFamily",
+    "confidenceBucket",
+    "providerCombination",
+    "priceRange",
+    "sampleSizeBucket",
+    "committeeOutcome",
+    "redTeamChallengeType"
+  ],
+  "promotionRequirements": [
+    "Minimum sample size must be declared before evaluation begins.",
+    "Calibration must be evaluated out of sample.",
+    "Critical false approvals must not increase.",
+    "Coverage gains cannot justify weaker safety performance.",
+    "Any threshold change requires a separate PR, documented rationale and regression tests.",
+    "Production comparison must begin in shadow mode."
+  ],
+  "abstentionPolicy": {
+    "principle": "The system must prefer abstention over unsupported precision.",
+    "requiredReasons": [
+      "INSUFFICIENT_EVIDENCE",
+      "IDENTITY_UNCERTAIN",
+      "STALE_REQUIRED_SIGNAL",
+      "CONFLICTING_PROVIDERS",
+      "VALUE_UNCERTAIN",
+      "UNRESOLVED_VETO",
+      "OUT_OF_DISTRIBUTION"
+    ]
+  },
+  "securityInvariants": [
+    "Confidence never authorizes automated betting.",
+    "No confidence score can bypass Bet365, Value, committee or human review requirements.",
+    "Runtime adoption requires a separate implementation PR, tests and green CI."
+  ]
+}

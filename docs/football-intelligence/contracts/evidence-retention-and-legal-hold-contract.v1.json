@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/evidence-retention-and-legal-hold-contract/v1",
+  "title": "Evidence Retention and Legal Hold Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Define retention, deletion, preservation and legal-hold rules for evidence, decisions, reviews, incidents and governed knowledge releases.",
+  "record_classes": [
+    "source_evidence",
+    "normalized_observation",
+    "decision_snapshot",
+    "committee_trace",
+    "human_review_trace",
+    "incident_record",
+    "privilege_audit",
+    "knowledge_release"
+  ],
+  "required_metadata": ["record_id", "class", "created_at", "owner", "retention_policy", "integrity_hash", "disposition_status"],
+  "rules": [
+    "Retention periods must be explicit by record class",
+    "Deletion requires authorization and a deletion receipt",
+    "Legal hold overrides scheduled deletion",
+    "Superseded records remain traceable",
+    "Redaction must preserve an auditable tombstone",
+    "Backups must follow the same hold and deletion rules"
+  ],
+  "legal_hold_fields": ["hold_id", "reason", "scope", "issued_by", "issued_at", "review_date", "released_by", "released_at"],
+  "prohibited": ["silent deletion", "destruction during active incident", "retroactive alteration of retained records", "using expiry to hide adverse evidence"],
+  "default_on_unknown_disposition": "retain_and_quarantine"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/incident-recovery-validation/v1",
+  "title": "Incident Recovery Validation Contract",
+  "type": "object",
+  "required": ["contractVersion", "incidentId", "recoveryCandidate", "validationChecks", "reentryDecision"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "incidentId": {"type": "string"},
+    "recoveryCandidate": {"type": "object", "required": ["component", "version", "recoveryTimestamp"], "properties": {"component": {"type": "string"}, "version": {"type": "string"}, "recoveryTimestamp": {"type": "string", "format": "date-time"}}},
+    "validationChecks": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["check", "status"], "properties": {"check": {"type": "string"}, "status": {"enum": ["pass", "fail", "not_run"]}, "evidenceRef": {"type": "string"}}}},
+    "reentryDecision": {"type": "object", "required": ["state", "authorizedBy"], "properties": {"state": {"enum": ["remain_quarantined", "shadow_only", "limited_reentry", "full_reentry"]}, "authorizedBy": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "rollbackRef": {"type": "string"}}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Governed catalog of reusable football tactical patterns for future shadow evaluation.",
+  "patterns": [
+    {
+      "id": "HIGH_PRESS_EFFECTIVE",
+      "name": "Effective high press",
+      "minimumEvidence": ["recoveries_in_attacking_third", "forced_long_balls", "opponent_build_up_failures"],
+      "independenceGroupsRequired": 2,
+      "falsifiers": ["press_bypassed_repeatedly", "large_space_behind_first_line", "low_recovery_quality"],
+      "compatibleStates": ["territorial_pressure", "sustained_attacking_control"],
+      "marketImplications": ["team_goal_pressure", "opponent_build_up_risk"],
+      "limitations": ["score_effect", "opponent_red_card", "short_observation_window"]
+    },
+    {
+      "id": "STERILE_POSSESSION",
+      "name": "Sterile possession",
+      "minimumEvidence": ["high_possession_share", "low_box_entries", "low_shot_quality"],
+      "independenceGroupsRequired": 2,
+      "falsifiers": ["rising_expected_threat", "repeated_clear_chances", "dangerous_cutbacks"],
+      "compatibleStates": ["territorial_control_without_threat"],
+      "marketImplications": ["avoid_overweighting_possession"],
+      "limitations": ["provider_metric_definition", "late_match_desperation"]
+    },
+    {
+      "id": "LOW_BLOCK_CONTROL",
+      "name": "Controlled low block",
+      "minimumEvidence": ["compact_defensive_shape", "low_central_penetration_allowed", "successful_box_defending"],
+      "independenceGroupsRequired": 2,
+      "falsifiers": ["repeated_high_quality_chances_allowed", "second_ball_losses", "fatigue_breakdown"],
+      "compatibleStates": ["defensive_control", "lead_management"],
+      "marketImplications": ["opponent_pressure_not_equal_to_goal_probability"],
+      "limitations": ["set_piece_exposure", "score_effect"]
+    },
+    {
+      "id": "TRANSITION_CHAOS",
+      "name": "Transition chaos",
+      "minimumEvidence": ["frequent_turnovers", "open_field_attacks", "defensive_rest_structure_failure"],
+      "independenceGroupsRequired": 2,
+      "falsifiers": ["tempo_reduction", "stable_rest_defense", "few_entries_after_turnovers"],
+      "compatibleStates": ["broken_match", "exchange_of_attacks"],
+      "marketImplications": ["increased_event_rate", "higher_state_volatility"],
+      "limitations": ["small_sample", "single_counterattack_bias"]
+    },
+    {
+      "id": "LATE_SET_PIECE_PRESSURE",
+      "name": "Late set-piece pressure",
+      "minimumEvidence": ["repeated_corners_or_free_kicks", "aerial_commitment", "box_occupation"],
+      "independenceGroupsRequired": 2,
+      "falsifiers": ["poor_delivery_quality", "dominant_opponent_aerial_defense", "clock_management_breaks_pressure"],
+      "compatibleStates": ["late_chasing", "territorial_siege"],
+      "marketImplications": ["late_goal_threat_requires_delivery_quality"],
+      "limitations": ["counting_set_pieces_without_quality", "stoppage_time_uncertainty"]
+    }
+  ],
+  "governance": {
+    "runtimeAdoptionRequires": ["separate_implementation_pr", "offline_regression_tests", "shadow_evaluation", "ci_green", "human_approval"],
+    "prohibited": ["automatic_pick_generation_from_single_pattern", "double_counting_underlying_events", "using_market_movement_as_sporting_evidence"]
+  }
+}

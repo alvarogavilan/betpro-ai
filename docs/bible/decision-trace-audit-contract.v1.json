@@ -1,0 +1,18 @@
+{
+  "contract": "betpro.decision-trace-audit",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Make every governed reasoning step reconstructable without exposing secrets or inventing evidence.",
+  "requiredTrace": ["traceId", "fixtureId", "candidateId", "createdAt", "contractVersions", "inputEvidenceIds", "identityChecks", "freshnessChecks", "independenceGroups", "theses", "contradictions", "counterfactuals", "probabilityInputs", "marketInputs", "committeeVotes", "vetoes", "stateTransitions", "humanActions"],
+  "stateTransitionRecord": ["fromState", "toState", "timestamp", "actor", "reasonCodes", "supportingEvidence", "blockingEvidence"],
+  "integrityRules": [
+    "Trace order must be append-only.",
+    "A later explanation cannot rewrite the evidence available at decision time.",
+    "Every material conclusion links to source evidence or is labelled interpretation.",
+    "Telegram delivery is recorded only with real messageId and chatId.",
+    "No trace state may imply approval when a veto or mandatory gate remains unresolved."
+  ],
+  "redaction": ["provider secrets", "tokens", "private personal data", "private candidate details outside authorized review"],
+  "automaticFailures": ["missing gate transition", "orphan conclusion", "retrospective evidence inserted as contemporaneous", "receipt claim without identifiers", "hidden veto"],
+  "governance": {"cannotAuthorizePick": true, "runtimeAdoptionRequiresSeparatePR": true}
+}

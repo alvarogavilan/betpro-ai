@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/reasoning-regression-suite/v1",
+  "title": "Reasoning Regression Suite Contract",
+  "type": "object",
+  "required": ["contractVersion", "suiteId", "cases", "acceptancePolicy"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "suiteId": {"type": "string"},
+    "cases": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["caseId", "category", "expectedOutcome"], "properties": {"caseId": {"type": "string"}, "category": {"enum": ["identity", "freshness", "contradiction", "dependency", "veto", "abstention", "temporal_leakage", "provider_degradation"]}, "expectedOutcome": {"enum": ["accept", "reject", "abstain", "block"]}, "critical": {"type": "boolean", "default": false}}}},
+    "acceptancePolicy": {"type": "object", "required": ["criticalFailuresAllowed", "minimumPassRate"], "properties": {"criticalFailuresAllowed": {"const": 0}, "minimumPassRate": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "result": {"type": "object"}
+  },
+  "additionalProperties": false
+}

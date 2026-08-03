@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://docs/bible/post-match-retrospective-contract.v1.json",
+  "title": "Post-Match Retrospective Contract",
+  "version": "1.0.0",
+  "purpose": "Learn from decisions without hindsight bias, outcome bias or automatic rule promotion.",
+  "required_sections": [
+    "decision_snapshot_before_event",
+    "evidence_available_at_decision_time",
+    "market_snapshot_at_decision_time",
+    "thesis_and_falsifiers",
+    "subsequent_match_events",
+    "final_outcome",
+    "decision_quality_assessment",
+    "data_quality_assessment",
+    "error_taxonomy_labels",
+    "counterfactual_analysis",
+    "learning_candidate",
+    "reviewer_signoff"
+  ],
+  "decision_quality_labels": [
+    "GOOD_DECISION_GOOD_OUTCOME",
+    "GOOD_DECISION_BAD_OUTCOME",
+    "BAD_DECISION_GOOD_OUTCOME",
+    "BAD_DECISION_BAD_OUTCOME",
+    "UNASSESSABLE_DATA_FAILURE"
+  ],
+  "mandatory_separations": [
+    "DECISION_QUALITY_FROM_RESULT",
+    "MODEL_ERROR_FROM_PROVIDER_ERROR",
+    "THESIS_ERROR_FROM_MARKET_MOVEMENT",
+    "VARIANCE_FROM_PROCESS_FAILURE"
+  ],
+  "prohibited_behaviours": [
+    "REWRITE_PREMATCH_REASONING_AFTER_RESULT",
+    "LEARN_ONLY_FROM_WINNERS",
+    "PROMOTE_RULE_FROM_SINGLE_CASE",
+    "DISCARD_FAILED_CASE_WITHOUT_CLASSIFICATION",
+    "CHANGE_RUNTIME_FROM_RETROSPECTIVE_ALONE"
+  ],
+  "promotion_requirements": [
+    "MULTIPLE_REPRESENTATIVE_CASES",
+    "OUT_OF_SAMPLE_EVALUATION",
+    "ADVERSARIAL_REVIEW",
+    "SHADOW_PERIOD",
+    "SEPARATE_PR",
+    "GREEN_CI",
+    "ROLLBACK_PLAN"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "contract": "contract-conflict-precedence",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Resolver conflictos entre contratos mediante una jerarquía explícita que preserve siempre la opción más segura.",
+  "precedence_order": [
+    "immutable_safety_rules",
+    "security_and_integrity",
+    "evidence_and_freshness",
+    "committee_and_human_review",
+    "operational_continuity",
+    "adoption_convenience"
+  ],
+  "rules": [
+    "Ante conflicto no resuelto debe aplicarse la regla más restrictiva.",
+    "La precedencia debe documentar los contratos afectados y el motivo.",
+    "La conveniencia operativa nunca puede prevalecer sobre seguridad o integridad.",
+    "Toda resolución material exige revisión independiente.",
+    "Los conflictos recurrentes deben provocar revisión estructural, no excepciones permanentes."
+  ]
+}

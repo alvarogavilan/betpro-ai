@@ -1,0 +1,13 @@
+{
+  "contract": "safe-contract-retirement",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Retirar contratos y versiones sin dejar consumidores huérfanos, garantías ambiguas o decisiones dependientes de reglas obsoletas.",
+  "rules": [
+    "Toda retirada debe identificar consumidores, decisiones afectadas y contrato sucesor cuando exista.",
+    "La retirada requiere periodo de deprecación salvo emergencia documentada.",
+    "Los artefactos históricos deben conservar su referencia a la versión retirada.",
+    "No se permite eliminar evidencia necesaria para replay, auditoría o incidentes abiertos.",
+    "La retirada debe demostrar que no reduce salvaguardas obligatorias."
+  ]
+}

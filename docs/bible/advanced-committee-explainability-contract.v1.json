@@ -1,0 +1,12 @@
+{
+  "title":"BetPro AI Advanced Committee Explainability Contract","version":"1.0.0","status":"governed-documentation-only",
+  "purpose":"Define a complete, auditable explanation of committee reasoning without changing committee logic, vetoes or thresholds.",
+  "requiredSections":["candidateIdentity","decision","memberPositions","evidenceMap","contradictions","vetoAnalysis","uncertainty","counterfactuals","biasChecks","causalStatus","temporalValidity","humanReviewSummary"],
+  "memberPosition":{"required":["memberId","scope","disposition","supportingEvidenceIds","contradictingEvidenceIds","confidence","limitations","vetoInvoked"]},
+  "decisionTrace":["input contract versions","exact evidence IDs consumed","rules evaluated in order","failed rules","veto precedence","aggregation method","final disposition","generatedAt","commitSha"],
+  "explanationLayers":{"executive":"Concise reason for disposition and nearest blocker.","analyst":"Mechanism, evidence independence, contradictions and alternatives.","audit":"Full rule trace, provenance, timestamps and contract versions.","humanReview":"Actionable packet that clearly separates facts, interpretations and unresolved risks."},
+  "qualityTests":["faithfulness","completeness","stability","counterfactual_sensitivity","contradiction_visibility","provenance_coverage","no_hidden_veto","no_threshold_disclosure_leak"],
+  "forbidden":["Invented evidence","Generic explanation not tied to rule trace","Hiding dissenting member positions","Rewriting a veto as low confidence","Outcome-based justification","Claiming approval before Shadow Ledger and human review"],
+  "dispositions":["COMMITTEE_REJECTED","COMMITTEE_ABSTAINED","COMMITTEE_APPROVED_FOR_NEXT_GOVERNED_STATE"],
+  "hardRule":"Explainability reports what the committee did; it cannot alter what the committee does."
+}

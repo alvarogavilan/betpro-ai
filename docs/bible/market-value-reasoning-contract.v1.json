@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetPro Market and Value Reasoning Contract v1",
+  "type": "object",
+  "required": ["marketIdentity", "quotes", "sportingProbability", "marketProbability", "valueAssessment", "risks"],
+  "properties": {
+    "marketIdentity": {
+      "type": "object",
+      "required": ["family", "selection", "period"],
+      "properties": {
+        "family": {"type": "string"},
+        "selection": {"type": "string"},
+        "period": {"type": "string"},
+        "line": {"type": ["number", "string", "null"]},
+        "team": {"type": ["string", "null"]},
+        "player": {"type": ["string", "null"]}
+      }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bookmaker", "price", "observedAt", "fresh", "complete"],
+        "properties": {
+          "bookmaker": {"type": "string"},
+          "price": {"type": "number", "exclusiveMinimum": 1},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "fresh": {"type": "boolean"},
+          "complete": {"type": "boolean"}
+        }
+      },
+      "minItems": 1
+    },
+    "sportingProbability": {"type": "number", "minimum": 0, "maximum": 1},
+    "marketProbability": {"type": "number", "minimum": 0, "maximum": 1},
+    "valueAssessment": {
+      "type": "object",
+      "required": ["fairPrice", "entryPrice", "edge", "expectedValue", "calibrationReserve"],
+      "properties": {
+        "fairPrice": {"type": "number", "exclusiveMinimum": 1},
+        "entryPrice": {"type": "number", "exclusiveMinimum": 1},
+        "edge": {"type": "number"},
+        "expectedValue": {"type": "number"},
+        "calibrationReserve": {"type": "number", "minimum": 0}
+      }
+    },
+    "risks": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "alternativeExplanations": {"type": "array", "items": {"type": "string"}},
+    "marketMovement": {
+      "type": "object",
+      "properties": {
+        "direction": {"enum": ["SHORTENING", "DRIFTING", "STABLE", "UNKNOWN"]},
+        "magnitude": {"type": ["number", "null"]},
+        "explanationVerified": {"type": "boolean"}
+      }
+    }
+  },
+  "hardRules": [
+    "Bet365 must be present and fresh in every eligible lane.",
+    "Normal consensus requires Bet365 plus two distinct complete fresh peers.",
+    "Market family, selection, line, period, team and player must match exactly where applicable.",
+    "Market movement is not sporting evidence and cannot create Value by itself.",
+    "No threshold in this contract authorizes runtime adoption; production thresholds remain governed by code and committee policy."
+  ]
+}

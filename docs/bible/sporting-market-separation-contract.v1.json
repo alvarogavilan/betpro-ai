@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Sporting and Market Evidence Separation Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Prevent market behaviour from being misrepresented as sporting evidence and prevent sporting narratives from replacing exact-price and Value analysis.",
+  "evidenceDomains": ["SPORTING", "MARKET", "OPERATIONAL", "HISTORICAL", "CONTEXTUAL"],
+  "requiredFields": ["evidenceId", "domain", "claim", "source", "observedAt", "targetThesis", "independenceGroup", "limitations"],
+  "rules": [
+    "Price movement is market evidence, not proof that a sporting event is more likely.",
+    "Sporting pressure, tactical superiority or momentum cannot establish Value without fresh exact-market pricing.",
+    "The same provider payload cannot count as independent sporting and market confirmation unless the underlying sources are demonstrably independent.",
+    "Committee explanations must show sporting and market reasoning in separate sections before synthesis.",
+    "Contradiction between sporting and market evidence must remain visible and cannot be averaged away.",
+    "Market absence, suspension or stale price is not sporting contradiction; it is an operational or market limitation.",
+    "Neither domain can bypass Bet365, exact identity, freshness, Value, vetoes, Shadow Ledger or human review."
+  ],
+  "outputs": ["sportingEvidence", "marketEvidence", "crossDomainContradictions", "synthesisLimitations", "abstentionReasons"],
+  "adoptionGate": "Separate technical implementation and adversarial validation are mandatory."
+}

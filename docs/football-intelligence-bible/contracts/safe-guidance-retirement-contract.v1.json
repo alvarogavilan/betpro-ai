@@ -1,0 +1,22 @@
+{
+  "contract": "safe-guidance-retirement",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Retirar de forma segura orientación, ejemplos y contratos que ya no deben utilizarse.",
+  "retirement_requires": [
+    "retirement_reason",
+    "replacement_or_null",
+    "dependency_impact",
+    "migration_guidance",
+    "effective_date",
+    "archive_location",
+    "human_approval"
+  ],
+  "rules": [
+    "La retirada debe ser explícita y trazable; borrar sin historial está prohibido.",
+    "Las referencias activas al contenido retirado deben detectarse y corregirse.",
+    "La sustitución debe preservar o endurecer salvaguardas existentes.",
+    "Los ejemplos retirados no pueden permanecer en material de formación activo.",
+    "Toda retirada crítica requiere verificación independiente."
+  ]
+}

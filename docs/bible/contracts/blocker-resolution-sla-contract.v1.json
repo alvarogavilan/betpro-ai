@@ -1,0 +1,31 @@
+{
+  "contract": "blocker-resolution-sla",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define how unresolved blockers are aged, prioritized and closed without turning time pressure into permission to bypass safeguards.",
+  "priority_order": [
+    "bet365",
+    "live_statistics",
+    "historical_evidence",
+    "sporting_evidence",
+    "market_evidence",
+    "committee",
+    "pending_human_review",
+    "shadow_ledger"
+  ],
+  "required_fields": [
+    "blocker_code",
+    "first_seen_at",
+    "last_seen_at",
+    "owner_domain",
+    "evidence_required_to_clear",
+    "clearance_event",
+    "reopened_count"
+  ],
+  "rules": [
+    "SLA breach escalates visibility; it never clears a blocker.",
+    "Only fresh qualifying evidence may clear an evidence blocker.",
+    "A blocker must remain traceable after clearance.",
+    "Reopened blockers retain their full history."
+  ]
+}

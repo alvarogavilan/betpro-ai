@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/privileged-access-governance-contract/v1",
+  "title": "Privileged Access Governance Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Define least-privilege, time-bounded and fully attributable access to governed football intelligence assets and decision records.",
+  "principles": [
+    "No shared privileged identities",
+    "Access must be attributable to one human or service identity",
+    "Privileges must be minimum, scoped and time-bounded",
+    "Production authority is never implied by documentation access",
+    "Emergency access requires retrospective review"
+  ],
+  "required_controls": {
+    "identity": ["unique_subject_id", "authentication_strength", "owner", "purpose"],
+    "authorization": ["resource_scope", "allowed_actions", "valid_from", "expires_at"],
+    "audit": ["request_id", "approver_id", "grant_timestamp", "use_events", "revocation_timestamp"],
+    "review": ["periodic_recertification", "orphaned_access_detection", "inactive_privilege_revocation"]
+  },
+  "prohibited": [
+    "permanent emergency access",
+    "self-approval of privilege escalation",
+    "privileged access without expiry",
+    "using documentation approval as runtime authorization"
+  ],
+  "invariants": [
+    "Bet365 remains mandatory",
+    "Committee vetoes remain effective",
+    "Human review remains mandatory",
+    "No access grant may alter production behavior by itself"
+  ]
+}

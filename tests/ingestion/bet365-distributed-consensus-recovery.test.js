@@ -59,7 +59,12 @@ test('recovers a valid Bet365-backed consensus beyond the first three catalogue 
   assert.equal(result.raw.events.length,1);
   assert.equal(result.raw.events[0].id,'e19');
   assert.equal(result.raw.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.equal(result.raw.events[0].odds.length,9);
+  const odds=result.raw.events[0].odds;
+  assert.ok(odds.length>=9,'verified consensus must preserve at least three complete 1X2 bookmaker sets');
+  const bookmakers=new Set(odds.map(quote=>String(quote.bookmaker||'').toLowerCase()));
+  assert.ok(bookmakers.has('bet365'));
+  assert.ok(bookmakers.has('singbet'));
+  assert.ok(bookmakers.has('unibet'));
   assert.equal(result.raw.discovery.mode,'bet365_reference_seed_after_empty_contextual_discovery');
   assert.equal(result.raw.discovery.bet365Seed.distributedCatalogueProbe,true);
   assert.equal(result.raw.discovery.bet365Seed.stopsAfterFirstVerifiedConsensus,true);

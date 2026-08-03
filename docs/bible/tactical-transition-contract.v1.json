@@ -1,0 +1,9 @@
+{
+  "title":"BetPro AI Tactical Transition Contract","version":"1.0.0","status":"governed-documentation-only",
+  "transitionTypes":["positive_transition","negative_transition","counterpress","defensive_recovery","rest_defence_failure","second_ball_transition"],
+  "requiredFields":["fixtureId","sequenceId","startedAt","endedAt","possessionOrigin","turnoverZone","playersCommitted","opponentShape","progressionOutcome","chanceOutcome","source","freshnessSeconds","limitations"],
+  "sequenceRules":["One rebound chain is one causal sequence.","A transition ends when structured possession, stoppage or stable defensive shape is restored.","Repeated transitions must have distinct possession turnovers.","Provider-derived dangerous-attack labels cannot replace event evidence."],
+  "mechanisms":{"overload_after_turnover":"Numerical or positional superiority immediately after regain.","broken_rest_defence":"Opponent lacks sufficient cover behind the ball.","counterpress_lock":"Regaining side prevents first controlled exit.","recovery_control":"Defending side delays and restores shape before high-value access."},
+  "invalidators":["duplicate events","unknown possession change","stale sequence","score-state explanation omitted","single isolated attack presented as recurring pattern"],
+  "governance":{"minimumIndependentSequences":2,"marketInference":"informative-only","probabilityAuthorization":false,"runtimeAdoption":"separate tested PR required"}
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Governed graph linking observed match states to market families without treating compatibility as a betting recommendation.",
+  "nodes": {
+    "matchStates": [
+      "territorial_control_without_threat", "sustained_attacking_control", "broken_match",
+      "exchange_of_attacks", "defensive_control", "lead_management", "late_chasing", "territorial_siege"
+    ],
+    "marketFamilies": [
+      "match_goals", "team_goals", "next_goal", "corners", "cards", "asian_handicap", "draw_no_bet"
+    ]
+  },
+  "edges": [
+    {
+      "state": "territorial_control_without_threat",
+      "marketFamily": "match_goals",
+      "relation": "weak_or_negative_support",
+      "requiredConfirmations": ["box_entries_rising", "shot_quality_rising"],
+      "warning": "Possession or territory alone must not support an over-goals thesis."
+    },
+    {
+      "state": "sustained_attacking_control",
+      "marketFamily": "team_goals",
+      "relation": "conditional_support",
+      "requiredConfirmations": ["independent_chance_quality", "repeatable_penetration", "price_value"],
+      "warning": "State compatibility does not establish Value."
+    },
+    {
+      "state": "broken_match",
+      "marketFamily": "match_goals",
+      "relation": "conditional_support",
+      "requiredConfirmations": ["open_field_entries_both_teams", "defensive_structure_failure", "fresh_state"],
+      "warning": "One isolated counterattack cannot classify the match as broken."
+    },
+    {
+      "state": "defensive_control",
+      "marketFamily": "asian_handicap",
+      "relation": "context_only",
+      "requiredConfirmations": ["score_context", "opponent_threat_quality", "line_and_price"],
+      "warning": "Deep defending is not automatically defensive control."
+    },
+    {
+      "state": "late_chasing",
+      "marketFamily": "corners",
+      "relation": "conditional_support",
+      "requiredConfirmations": ["wide_attack_volume", "blocked_crosses_or_shots", "time_remaining"],
+      "warning": "Chasing the score without wide or blocked attacking volume is insufficient."
+    },
+    {
+      "state": "territorial_siege",
+      "marketFamily": "next_goal",
+      "relation": "high_volatility_context",
+      "requiredConfirmations": ["chance_quality", "counterattack_exposure", "exact_market_identity", "price_value"],
+      "warning": "A siege can increase both attacking pressure and counterattack risk."
+    }
+  ],
+  "globalRules": [
+    "No edge is a recommendation.",
+    "Every market requires exact identity, Bet365 availability, comparison evidence and Value assessment.",
+    "State transitions expire previous compatibility conclusions unless explicitly revalidated.",
+    "Market movement is not sporting confirmation.",
+    "Human review remains mandatory."
+  ]
+}

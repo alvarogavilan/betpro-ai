@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/trusted-restore-and-reconciliation-contract/v1",
+  "title": "Trusted Restore and Reconciliation Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Govern restoration of knowledge, evidence and decision records after corruption, loss, rollback or security incident without silently reactivating stale approvals.",
+  "restore_requirements": [
+    "identify trusted restore point",
+    "verify cryptographic integrity",
+    "document missing interval",
+    "reconcile supersession and retraction chains",
+    "revalidate source freshness",
+    "invalidate approvals tied to changed snapshots",
+    "perform independent sign-off"
+  ],
+  "reconciliation_outputs": [
+    "restored_record_inventory",
+    "unrecoverable_record_list",
+    "hash_verification_report",
+    "decision_impact_map",
+    "approval_revocation_list",
+    "required_re-review_queue",
+    "incident_closure_evidence"
+  ],
+  "prohibited": [
+    "restoring data without provenance",
+    "treating restored approvals as automatically valid",
+    "concealing gaps in the restored interval",
+    "releasing restored knowledge before reconciliation completes"
+  ],
+  "safe_defaults": ["quarantine uncertain records", "abstain on impacted candidates", "require fresh human review"],
+  "invariants": [
+    "Bet365 and exact market identity remain mandatory",
+    "Stale evidence cannot become fresh through restoration",
+    "Committee vetoes and human review remain effective",
+    "Restore completion does not authorize production deployment"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "contract": "governance-exception-and-waiver",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define how non-production documentation or evaluation exceptions are recorded while prohibiting waivers of immutable BetPro safety gates.",
+  "requiredFields": ["exceptionId", "scope", "reason", "requestedBy", "approvedBy", "createdAt", "expiresAt", "affectedArtifacts", "riskAssessment", "compensatingControls"],
+  "neverWaivable": ["BET365_REQUIRED", "EXACT_MARKET_IDENTITY", "FRESHNESS", "LIVE_STATISTICS_REQUIRED", "SPORTING_THESIS_REQUIRED", "COMMITTEE_VETO", "SHADOW_LEDGER", "HUMAN_REVIEW", "NO_AUTOMATIC_BETTING"],
+  "allowedScopes": ["DOCUMENTATION_FORMAT", "NONCRITICAL_EVALUATION_METADATA", "TEMPORARY_ARTIFACT_RETENTION_EXTENSION"],
+  "states": ["REQUESTED", "APPROVED", "REJECTED", "EXPIRED", "REVOKED"],
+  "hardFailures": ["immutable_gate_waiver", "open_ended_exception", "self_approval", "missing_expiry", "silent_exception"],
+  "governance": {
+    "defaultDisposition": "REJECTED",
+    "independentApprovalRequired": true,
+    "automaticRenewal": false,
+    "productionDecisionAuthority": false,
+    "immutableGatesUnaffected": true
+  }
+}

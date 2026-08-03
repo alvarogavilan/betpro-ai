@@ -101,9 +101,9 @@ export function buildShadowLedgerRequest(readiness = {}, now = new Date().toISOS
 
   const candidate = {
     ...legacyCandidate,
-    fixtureId: text(legacyCandidate.fixtureId || legacyCandidate.id || pick.eventId || dossier?.eventId),
-    homeTeam: text(legacyCandidate.homeTeam || legacyCandidate.home || fixture.home || dossier?.homeTeam),
-    awayTeam: text(legacyCandidate.awayTeam || legacyCandidate.away || fixture.away || dossier?.awayTeam),
+    fixtureId: text(legacyCandidate.fixtureId || legacyCandidate.id || pick.fixtureId || pick.eventId || dossier?.eventId),
+    homeTeam: text(legacyCandidate.homeTeam || legacyCandidate.home || pick.homeTeam || pick.home || fixture.home || dossier?.homeTeam),
+    awayTeam: text(legacyCandidate.awayTeam || legacyCandidate.away || pick.awayTeam || pick.away || fixture.away || dossier?.awayTeam),
     market: text(legacyCandidate.market || dossier?.market || market.name || pick.market),
     selection: text(legacyCandidate.selection || legacyCandidate.pick || dossier?.selection || pick.source?.opportunity?.selection || market.selection || pick.selection),
     line: legacyCandidate.line ?? market.line ?? pick.line ?? null,

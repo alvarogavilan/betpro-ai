@@ -1,0 +1,16 @@
+{
+  "contract": "temporal-reconciliation-after-recovery",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Govern reconciliation of events, evidence, markets, and policies that changed while a system or knowledge domain was unavailable.",
+  "required_windows": ["last_trusted_time", "outage_start", "outage_end", "recovery_time"],
+  "reconciliation_sets": ["missed_events", "late_evidence", "superseded_market_state", "policy_changes", "revocations"],
+  "rules": [
+    "late data must retain original observed and received timestamps",
+    "recovered state cannot be treated as contemporaneous without proof",
+    "candidates spanning the gap require full revalidation",
+    "human approvals spanning the gap expire"
+  ],
+  "completion_evidence": ["gap inventory", "conflict resolution", "replay result", "independent sign-off"],
+  "implementation_authority": "none"
+}

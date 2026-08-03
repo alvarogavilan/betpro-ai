@@ -1,0 +1,20 @@
+{
+  "contract": "human-reviewer-independence",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Ensure human review is independent, attributable and free from hidden pressure or automated coercion.",
+  "requirements": [
+    "reviewer identity and role are recorded",
+    "reviewer must not be the sole author of the evidence packet",
+    "material conflicts of interest require recusal",
+    "system confidence may inform but never compel approval",
+    "review outcome must contain explicit rationale"
+  ],
+  "forbidden": [
+    "anonymous approval",
+    "self-approval without independent control",
+    "approval inferred from inactivity",
+    "approval caused only by model confidence"
+  ],
+  "runtime_authorization": false
+}

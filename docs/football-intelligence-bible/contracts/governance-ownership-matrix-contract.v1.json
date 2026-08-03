@@ -1,0 +1,14 @@
+{
+  "contract": "governance-ownership-matrix",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Asignar responsables claros para propuesta, revisión, aprobación, implementación, operación y retirada de cada contrato.",
+  "roles": ["proposer", "domain_reviewer", "security_reviewer", "implementation_owner", "operations_owner", "human_approver"],
+  "rules": [
+    "Cada contrato debe tener un único owner operativo y un sustituto explícito.",
+    "Ninguna persona puede acumular funciones incompatibles definidas por segregación de deberes.",
+    "Los owners deben aceptar explícitamente alcance y obligaciones.",
+    "La ausencia o caducidad de ownership bloquea adopción y cambios.",
+    "Los handoffs deben conservar trazabilidad y pendientes abiertos."
+  ]
+}

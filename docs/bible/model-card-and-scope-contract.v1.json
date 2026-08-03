@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Model Card and Scope Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Define mandatory documentation for any future model, heuristic or reasoning component before shadow evaluation or governed adoption.",
+  "requiredFields": ["componentId", "version", "owner", "intendedUse", "prohibitedUses", "supportedCompetitions", "supportedMarkets", "inputContract", "outputContract", "trainingData", "evaluationData", "knownLimitations", "calibrationStatus", "rollbackPlan"],
+  "rules": [
+    "Unsupported competition, market, period, player or team scope requires abstention.",
+    "Performance must be reported by meaningful slices, not only as an overall average.",
+    "Training and evaluation datasets must be versioned and leakage-audited.",
+    "A model card cannot authorize production use or override existing gates.",
+    "Known failure modes, uncertainty and minimum evidence requirements must be explicit.",
+    "Any material input, objective or output change requires a new governed version.",
+    "Retired versions remain auditable and must not be silently reactivated."
+  ],
+  "automaticFailures": ["UNDECLARED_SCOPE", "MISSING_DATA_PROVENANCE", "NO_OUT_OF_SAMPLE_EVALUATION", "HIDDEN_LIMITATION", "UNVERSIONED_CHANGE"],
+  "adoptionGate": "Separate technical PR, exact-head green CI, shadow evidence, review and explicit authorization are mandatory."
+}

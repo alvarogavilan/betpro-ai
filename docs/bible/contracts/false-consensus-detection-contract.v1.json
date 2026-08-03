@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://contracts/false-consensus-detection/v1",
+  "title": "False Consensus Detection Contract",
+  "type": "object",
+  "required": ["contractVersion", "decisionId", "specialistVotes", "dependencyGroups", "consensusAssessment"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "decisionId": {"type": "string", "minLength": 1},
+    "specialistVotes": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["specialist", "verdict", "evidenceIds"], "properties": {"specialist": {"type": "string"}, "verdict": {"enum": ["support", "oppose", "abstain"]}, "evidenceIds": {"type": "array", "items": {"type": "string"}}}}},
+    "dependencyGroups": {"type": "array", "items": {"type": "object", "required": ["groupId", "evidenceIds", "sharedOrigin"], "properties": {"groupId": {"type": "string"}, "evidenceIds": {"type": "array", "items": {"type": "string"}}, "sharedOrigin": {"type": "boolean"}}}},
+    "consensusAssessment": {"type": "object", "required": ["nominalAgreement", "independentAgreement", "falseConsensusRisk", "action"], "properties": {"nominalAgreement": {"type": "number", "minimum": 0, "maximum": 1}, "independentAgreement": {"type": "number", "minimum": 0, "maximum": 1}, "falseConsensusRisk": {"enum": ["none", "low", "material", "critical"]}, "action": {"enum": ["continue", "require_dissent_review", "abstain", "block"]}}}
+  },
+  "additionalProperties": false
+}

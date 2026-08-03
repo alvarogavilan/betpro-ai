@@ -1,0 +1,17 @@
+{
+  "contract": "counterfactual-evaluation-protocol",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Test whether an explanation and verdict respond coherently to controlled evidence changes without rewriting historical facts.",
+  "counterfactualTypes": ["REMOVE_SUPPORTING_SIGNAL", "ADD_MATERIAL_CONTRADICTION", "STALE_CRITICAL_INPUT", "CHANGE_SCORE_STATE", "REMOVE_BET365_REFERENCE", "INVALIDATE_MARKET_IDENTITY"],
+  "requiredFields": ["baseCaseId", "changedVariables", "unchangedVariables", "expectedInvariant", "expectedDisposition", "observedDisposition", "traceDiff"],
+  "validDispositions": ["UNCHANGED", "LOWER_CONFIDENCE", "ABSTAIN", "REJECT", "ESCALATE"],
+  "hardFailures": ["historical_fact_mutated", "uncontrolled_variable_changed", "missing_trace_diff", "verdict_unchanged_after_critical_gate_loss", "counterfactual_presented_as_observation"],
+  "governance": {
+    "evaluationOnly": true,
+    "noSyntheticEvidenceInProduction": true,
+    "criticalGateLossMustNotImproveDisposition": true,
+    "humanReviewMandatoryForUnexpectedDiff": true,
+    "immutableGatesUnaffected": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "contract": "global-contract-coverage-audit",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Auditar de forma global si cada dominio crítico de la Football Intelligence Bible dispone de contratos suficientes, coherentes y verificables.",
+  "coverage_domains": [
+    "knowledge",
+    "evidence",
+    "reasoning",
+    "live_state",
+    "market",
+    "committee",
+    "human_review",
+    "security",
+    "recovery",
+    "adoption"
+  ],
+  "rules": [
+    "Cada dominio debe tener al menos un contrato de definición, uno de validación y uno de recuperación o revocación cuando aplique.",
+    "Los huecos de cobertura deben registrarse como riesgos abiertos y no ocultarse mediante equivalencias débiles.",
+    "La cobertura documental no equivale a implementación productiva.",
+    "Ningún dominio puede considerarse completo si sus dependencias obligatorias no están cubiertas.",
+    "La auditoría debe preservar todas las salvaguardas inmutables de BetPro AI."
+  ]
+}

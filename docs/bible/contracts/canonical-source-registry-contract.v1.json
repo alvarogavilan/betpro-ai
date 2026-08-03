@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://betpro.ai/schemas/canonical-source-registry-contract.v1.json",
+  "title": "Canonical Source Registry Contract",
+  "type": "object",
+  "required": ["registryVersion", "sources", "approvedAt"],
+  "properties": {
+    "registryVersion": {"type": "string"},
+    "approvedAt": {"type": "string", "format": "date-time"},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["sourceId", "domain", "authorityLevel", "status"], "properties": {"sourceId": {"type": "string"}, "domain": {"enum": ["SPORTING", "MARKET", "PROVIDER", "RULES", "OPERATIONS"]}, "authorityLevel": {"enum": ["PRIMARY", "SECONDARY", "ADVISORY"]}, "status": {"enum": ["APPROVED", "RESTRICTED", "QUARANTINED", "REVOKED"]}, "allowedUses": {"type": "array", "items": {"type": "string"}}, "prohibitedUses": {"type": "array", "items": {"type": "string"}}, "reviewBy": {"type": ["string", "null"], "format": "date-time"}}, "additionalProperties": false}}
+  },
+  "additionalProperties": false,
+  "x-governance": {"runtimeEffect": "NONE", "rules": ["Authority is domain-specific", "Advisory sources cannot independently satisfy mandatory evidence", "Quarantined or revoked sources cannot be promoted by fallback"]}
+}

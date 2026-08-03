@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://betpro.ai/schemas/committee-reasoning-contract.v1.json",
+  "title": "BetPro AI Committee Reasoning Contract",
+  "type": "object",
+  "required": [
+    "schemaVersion", "candidateId", "decisionStatus", "primaryReasonCode",
+    "supportingEvidenceIds", "contradictoryEvidenceIds", "vetoes",
+    "uncertainties", "requiredNewEvidence", "confidenceBeforeRedTeam",
+    "confidenceAfterRedTeam", "humanExplanation"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "candidateId": {"type": "string", "minLength": 1},
+    "decisionStatus": {
+      "enum": [
+        "REJECTED",
+        "DEFERRED_NEEDS_EVIDENCE",
+        "COMMITTEE_APPROVED",
+        "SHADOW_PENDING_HUMAN_REVIEW",
+        "PENDING_HUMAN_REVIEW"
+      ]
+    },
+    "primaryReasonCode": {
+      "enum": [
+        "APPROVED_COMPLETE_EVIDENCE",
+        "MISSING_BET365",
+        "STALE_QUOTE",
+        "MARKET_IDENTITY_MISMATCH",
+        "MISSING_HISTORICAL_EVIDENCE",
+        "MISSING_SPORTING_EVIDENCE",
+        "MISSING_MARKET_EVIDENCE",
+        "INSUFFICIENT_VALUE",
+        "EXCESSIVE_UNCERTAINTY",
+        "CONTRADICTORY_EVIDENCE",
+        "DOUBLE_COUNTED_SIGNALS",
+        "SAMPLE_TOO_SMALL",
+        "MARKET_ALREADY_PRICED",
+        "RISK_VETO",
+        "RED_TEAM_FAILURE",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    "secondaryReasonCodes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "supportingEvidenceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "contradictoryEvidenceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "vetoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actor", "reasonCode", "explanation"],
+        "properties": {
+          "actor": {"enum": ["EVIDENCE_CURATOR", "TACTICAL_ANALYST", "STATISTICAL_ANALYST", "MARKET_ANALYST", "RISK_OFFICER", "RED_TEAM_PROSECUTOR", "COMMITTEE"]},
+          "reasonCode": {"type": "string"},
+          "explanation": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "severity"],
+        "properties": {
+          "description": {"type": "string"},
+          "severity": {"enum": ["LOW", "MEDIUM", "HIGH", "BLOCKING"]},
+          "affectedEvidenceIds": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "requiredNewEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidenceType", "reason"],
+        "properties": {
+          "evidenceType": {"type": "string"},
+          "reason": {"type": "string"},
+          "deadline": {"type": ["string", "null"], "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "confidenceBeforeRedTeam": {"type": "number", "minimum": 0, "maximum": 1},
+    "confidenceAfterRedTeam": {"type": "number", "minimum": 0, "maximum": 1},
+    "humanExplanation": {"type": "string", "minLength": 1},
+    "telegramReceipt": {
+      "type": ["object", "null"],
+      "properties": {
+        "messageId": {"type": ["string", "integer"]},
+        "chatId": {"type": ["string", "integer"]}
+      },
+      "required": ["messageId", "chatId"],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decisionStatus": {"const": "PENDING_HUMAN_REVIEW"}}},
+      "then": {
+        "properties": {
+          "primaryReasonCode": {"enum": ["APPROVED_COMPLETE_EVIDENCE", "HUMAN_REVIEW_REQUIRED"]}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "x-betpro-governance": {
+    "noAutomaticApproval": true,
+    "noAutomaticBetting": true,
+    "noAutomaticPayments": true,
+    "telegramDeliveryRequiresBothReceiptFields": true,
+    "runtimeAdoption": "separate-reviewed-implementation-required"
+  }
+}

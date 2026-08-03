@@ -1,0 +1,11 @@
+{
+  "contract": "trusted-checkpoint",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define immutable, verifiable checkpoints from which governed knowledge and decision context may be restored.",
+  "checkpoint_contents": ["release_id", "knowledge_manifest", "policy_manifest", "schema_versions", "provider_registry", "integrity_hashes", "created_at", "approved_by"],
+  "requirements": ["independent verification", "append-only registration", "off-path integrity copy", "documented retention", "periodic restore test"],
+  "invalidators": ["hash mismatch", "missing manifest", "unapproved mutation", "unresolved incident dependency"],
+  "rules": ["an invalid checkpoint cannot be used for recovery", "checkpoint restoration never restores human approvals", "post-checkpoint evidence must be reconciled separately"],
+  "implementation_authority": "none"
+}

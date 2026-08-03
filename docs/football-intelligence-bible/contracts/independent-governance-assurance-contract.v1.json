@@ -1,0 +1,22 @@
+{
+  "contract": "independent-governance-assurance",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Exigir una revisión independiente de la coherencia, suficiencia y límites de los bloques gobernados antes de su certificación.",
+  "assurance_checks": [
+    "scope_accuracy",
+    "dependency_integrity",
+    "conflict_resolution",
+    "gap_disclosure",
+    "safety_preservation",
+    "evidence_reproducibility",
+    "owner_separation"
+  ],
+  "rules": [
+    "El revisor no puede ser el único autor ni el único propietario del bloque.",
+    "Las observaciones materiales deben resolverse o aceptarse explícitamente como riesgo.",
+    "La revisión debe registrar alcance, versión, evidencia y conclusión.",
+    "La ausencia de independencia bloquea la certificación.",
+    "La garantía documental nunca sustituye CI, shadow validation ni autorización humana para runtime."
+  ]
+}

@@ -15,16 +15,16 @@ test('accepts only events inside the next 24 hours', () => {
   assert.equal(insidePrematchWindow({ date:'2026-07-14T09:59:00.000Z' }, NOW), false);
 });
 
-test('normalizes fresh Bet365 moneyline and rejects stale quotes', () => {
+test('normalizes fresh full-match Bet365 moneyline and rejects stale quotes', () => {
   const event = { id:1 };
   const fresh = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:55:00.000Z', odds:[{ home:'2.10', draw:'3.40', away:'3.20' }] }] } }, NOW);
   assert.equal(fresh.length, 3);
-  assert.deepEqual(fresh[0], { market:'match_winner', selection:'home', decimalOdd:2.1, bookmaker:'Bet365', timestamp:'2026-07-14T09:55:00.000Z' });
+  assert.deepEqual(fresh[0], { market:'match_winner', period:'full_match', selection:'home', decimalOdd:2.1, bookmaker:'Bet365', timestamp:'2026-07-14T09:55:00.000Z' });
   const stale = normalizeMoneyline(event, { bookmakers:{ Bet365:[{ name:'ML', updatedAt:'2026-07-14T09:40:00.000Z', odds:[{ home:'2.10' }] }] } }, NOW);
   assert.deepEqual(stale, []);
 });
 
-test('normalizes Bet365 goals, BTTS, handicap, corners and cards markets', () => {
+test('normalizes only governed Bet365 prematch market families', () => {
   const payload = { bookmakers:{ Bet365:[
     { name:'Total Goals', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ line:2.5, over:'1.90', under:'1.95' }] },
     { name:'Both Teams To Score', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ yes:'1.80', no:'2.00' }] },
@@ -33,14 +33,12 @@ test('normalizes Bet365 goals, BTTS, handicap, corners and cards markets', () =>
     { name:'Total Cards', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ total:4.5, over:'1.88', under:'1.92' }] }
   ] } };
   const quotes = normalizeBet365Markets({ id:1 }, payload, NOW);
-  assert.equal(quotes.some(q => q.market==='total_goals' && q.selection==='over' && q.line===2.5), true);
-  assert.equal(quotes.some(q => q.market==='btts' && q.selection==='yes'), true);
-  assert.equal(quotes.some(q => q.market==='asian_handicap' && q.selection==='home' && q.line===-0.5), true);
-  assert.equal(quotes.some(q => q.market==='total_corners' && q.selection==='under' && q.line===9.5), true);
-  assert.equal(quotes.some(q => q.market==='total_cards' && q.selection==='over' && q.line===4.5), true);
+  assert.equal(quotes.some(q => q.market==='total_goals_over_2_5' && q.selection==='over' && q.line===2.5 && q.period==='full_match'), true);
+  assert.equal(quotes.some(q => q.market==='both_teams_to_score' && q.selection==='yes' && q.period==='full_match'), true);
+  assert.equal(quotes.some(q => ['asian_handicap','total_corners','total_cards'].includes(q.market)), false);
 });
 
-test('fetches upcoming football events and requests Bet365 only', async () => {
+test('fetches upcoming football events and requests the Bet365 reference only', async () => {
   const urls = [];
   const fetchImpl = async url => {
     urls.push(url);
@@ -54,7 +52,8 @@ test('fetches upcoming football events and requests Bet365 only', async () => {
   assert.equal(feed.source, 'odds-api-io-bet365');
   assert.equal(feed.events.length, 1);
   assert.equal(feed.events[0].odds.every(quote => quote.bookmaker === 'Bet365'), true);
-  assert.equal(feed.events[0].odds.some(quote => quote.market === 'total_goals'), true);
+  assert.equal(feed.events[0].odds.some(quote => quote.market === 'total_goals_over_2_5'), true);
+  assert.equal(feed.events[0].odds.every(quote => quote.period === 'full_match'), true);
   assert.match(urls[0], /sport=football/);
   assert.match(urls[1], /bookmakers=Bet365/);
 });

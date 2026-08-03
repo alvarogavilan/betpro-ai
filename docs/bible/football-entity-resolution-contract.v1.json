@@ -1,0 +1,22 @@
+{
+  "contract": "betpro.football-entity-resolution",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "entities": ["competition", "season", "fixture", "team", "player", "coach", "venue", "referee", "market", "bookmaker"],
+  "requiredMatchEvidence": ["canonicalId", "providerId", "normalizedName", "source", "observedAt", "validFrom", "validTo", "confidence", "matchingFeatures", "conflicts"],
+  "matchingRules": {
+    "fixture": ["competition", "kickoff", "homeTeam", "awayTeam", "orientation"],
+    "player": ["teamAtValidTime", "fullNameOrAlias", "birthDateWhenAvailable", "shirtNumberAsWeakEvidence"],
+    "market": ["family", "selection", "line", "period", "team", "player"],
+    "bookmaker": ["caseNormalizedIdentity", "stableProviderMapping"]
+  },
+  "forbiddenShortcuts": ["name-only fixture match", "kickoff-only fixture match", "swapping home and away silently", "merging players on surname only", "combining different market lines or periods"],
+  "conflictDisposition": ["RESOLVED", "AMBIGUOUS", "CONTRADICTORY", "UNMATCHED"],
+  "hardRule": "AMBIGUOUS, CONTRADICTORY or UNMATCHED identity cannot progress as governed evidence.",
+  "governance": {
+    "cannotAuthorizePick": true,
+    "bet365StillMandatory": true,
+    "humanReviewStillMandatory": true,
+    "runtimeAdoptionRequiresSeparatePR": true
+  }
+}

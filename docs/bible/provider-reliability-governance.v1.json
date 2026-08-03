@@ -1,0 +1,10 @@
+{
+  "title":"BetPro AI Provider Reliability Governance","version":"1.0.0","status":"governed-documentation-only",
+  "dimensions":{"identityAccuracy":"Correct fixture/team/player/market mapping.","completeness":"Required fields present for declared coverage.","freshness":"Observed age against governed use case.","consistency":"Internal and cross-response coherence.","latency":"Delay between event and availability.","revisionRate":"Frequency and severity of corrected records.","availability":"Successful governed requests over eligible attempts."},
+  "reliabilityClasses":["UNVERIFIED","CONDITIONAL","SUPPORTED","DEGRADED","SUSPENDED"],
+  "measurement":{"windowing":["rolling_24h","rolling_30d","competition_season"],"minimumSampleRequired":true,"smallSampleDisposition":"CONDITIONAL","missingTelemetry":"UNVERIFIED"},
+  "conflictPolicy":["Preserve conflicting records.","Never silently choose the most favorable value.","Prefer canonical or primary source only when the documented field-level policy permits it.","Escalate identity, score, red-card, lineup and exact-market conflicts.","Provider agreement does not create independence when all providers derive from one upstream feed."],
+  "degradationTriggers":["material identity mismatch","stale data represented as current","systematic missing fields","undocumented schema drift","duplicate event inflation","repeated uncorrected market-line mismatch"],
+  "recoveryRequirements":["root-cause record","bounded replay","clean validation sample","owner approval","versioned reliability disposition"],
+  "hardRule":"Reliability governance cannot weaken Bet365, freshness, exact market identity, evidence, Value, committee or human-review requirements."
+}

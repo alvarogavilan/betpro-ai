@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://docs/bible/evaluation-dataset-governance-contract.v1.json",
+  "title": "Evaluation Dataset Governance Contract",
+  "version": "1.0.0",
+  "purpose": "Protect evaluation integrity and prevent leakage, cherry-picking and hidden redefinition of success.",
+  "dataset_partitions": [
+    "TRAINING",
+    "VALIDATION",
+    "LOCKED_TEST",
+    "PRODUCTION_SHADOW",
+    "POST_DEPLOYMENT_MONITORING"
+  ],
+  "required_case_metadata": [
+    "fixture_id",
+    "competition_id",
+    "season",
+    "decision_timestamp",
+    "prematch_or_live",
+    "available_evidence_snapshot",
+    "market_snapshot",
+    "provider_versions",
+    "ground_truth_source",
+    "case_difficulty",
+    "known_data_limitations"
+  ],
+  "stratification_dimensions": [
+    "competition",
+    "market_family",
+    "match_state",
+    "time_band",
+    "data_quality",
+    "provider_disagreement",
+    "favourite_underdog_balance",
+    "winning_and_losing_outcomes"
+  ],
+  "prohibited_behaviours": [
+    "TEST_CASE_USED_FOR_RULE_DESIGN",
+    "REMOVE_FAILURES_AFTER_REVIEW",
+    "OUTCOME_LEAKAGE_INTO_INPUTS",
+    "DUPLICATE_FIXTURE_ACROSS_PARTITIONS",
+    "SELECT_ONLY_HIGH_CONFIDENCE_CASES",
+    "CHANGE_METRIC_AFTER_SEEING_RESULTS"
+  ],
+  "release_requirements": [
+    "DATASET_VERSION",
+    "IMMUTABLE_MANIFEST",
+    "PARTITION_HASHES",
+    "KNOWN_LIMITATIONS",
+    "EVALUATION_METRICS_DECLARED_IN_ADVANCE",
+    "HUMAN_REVIEW_RECORD"
+  ],
+  "governance": {
+    "locked_test_is_read_only": true,
+    "production_data_requires_redaction_and_provenance": true,
+    "no_runtime_promotion_from_training_score_alone": true
+  }
+}

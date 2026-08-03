@@ -1,0 +1,18 @@
+{
+  "contract": "dataset-quality-governance",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern dataset provenance, completeness, leakage resistance, representativeness and release eligibility before any evaluation or future implementation.",
+  "requiredMetadata": ["datasetId", "version", "createdAt", "sourceWindow", "cutoffTime", "licenseOrAuthority", "schemaVersion", "contentHash", "owner"],
+  "qualityDimensions": ["identityIntegrity", "temporalIntegrity", "labelIntegrity", "providerCoverage", "missingness", "duplication", "classBalance", "sliceCoverage", "annotationAgreement"],
+  "mandatorySlices": ["competition", "marketFamily", "prematchOrLive", "provider", "matchState", "abstentionReason", "criticalGovernanceCase"],
+  "hardFailures": ["future_information_present", "unknown_fixture_identity", "mixed_market_identity", "untraceable_label", "silent_duplicate", "post_result_feature", "revoked_source"],
+  "releaseStates": ["DRAFT", "QUARANTINED", "EVALUATION_ONLY", "APPROVED_FOR_DOCUMENTED_SCOPE", "REVOKED"],
+  "governance": {
+    "productionAuthority": false,
+    "automaticPromotion": false,
+    "requiresIndependentReview": true,
+    "requiresPointInTimeReconstruction": true,
+    "immutableGatesUnaffected": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "contract": "human-override-governance",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern any human decision that differs from the committee or automated recommendation without weakening mandatory gates.",
+  "required_fields": [
+    "original recommendation",
+    "override direction",
+    "reviewer identity",
+    "timestamp",
+    "reason code",
+    "supporting evidence",
+    "affected invariants"
+  ],
+  "rules": [
+    "no human override may fabricate missing evidence",
+    "no override may bypass Bet365, freshness, live statistics, sporting thesis, Value, committee vetoes or Shadow Ledger requirements",
+    "safety-critical overrides require independent second review",
+    "all overrides remain auditable and reversible before external action"
+  ],
+  "runtime_authorization": false
+}

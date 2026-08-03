@@ -1,0 +1,14 @@
+{
+  "contractId": "canonical-index-integrity-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Govern the definitive index used to navigate and verify the Bible.",
+  "requirements": [
+    "Each canonical artifact must appear exactly once under its authoritative category.",
+    "Index references must resolve to existing versioned paths.",
+    "Aliases must identify their canonical target and may not create competing authority.",
+    "Index generation and review must detect broken links, orphaned files and duplicate identifiers."
+  ],
+  "failureMode": "Any unresolved index integrity defect blocks documentary closure certification.",
+  "runtimeAuthorization": false
+}

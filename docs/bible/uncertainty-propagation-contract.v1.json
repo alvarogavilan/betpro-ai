@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BetPro AI Uncertainty Propagation Contract",
+  "status": "DOCUMENTATION_ONLY",
+  "purpose": "Define how uncertainty attached to observations, entities, causal links, prices and committee reasoning is preserved and propagated without being converted into false confidence.",
+  "requiredFields": ["uncertaintyId", "sourceIds", "uncertaintyType", "scope", "magnitude", "method", "observedAt", "validUntil", "limitations"],
+  "uncertaintyTypes": ["MEASUREMENT", "IDENTITY", "TEMPORAL", "MODEL", "CAUSAL", "MARKET", "PROVIDER_CONFLICT", "MISSINGNESS"],
+  "rules": [
+    "Uncertainty may stay equal or increase through unsupported transformations; it may decrease only with new independent governed evidence.",
+    "Missing values must never be imputed and presented as observed facts.",
+    "Provider agreement does not remove shared-source or shared-model uncertainty.",
+    "A downstream confidence value must retain links to every material upstream uncertainty source.",
+    "Critical unresolved identity, freshness or exact-market uncertainty requires abstention.",
+    "Uncertainty aggregation must avoid treating correlated inputs as independent reductions.",
+    "No uncertainty calculation can relax Bet365, Value, committee veto, Shadow Ledger or human-review requirements."
+  ],
+  "outputs": ["combinedUncertainty", "dominantDrivers", "unresolvedCriticalItems", "confidenceImpact", "abstentionRequired"],
+  "adoptionGate": "Separate technical PR, deterministic tests, adversarial cases, exact-head green CI, shadow validation and human authorization are mandatory."
+}

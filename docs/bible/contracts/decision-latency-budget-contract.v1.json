@@ -1,0 +1,29 @@
+{
+  "contract": "decision-latency-budget",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Govern how latency is measured across ingestion, normalization, evidence, committee and human-review preparation without relaxing freshness rules.",
+  "segments": [
+    "provider_ingestion",
+    "entity_resolution",
+    "market_identity_validation",
+    "sporting_evidence_assembly",
+    "market_evidence_assembly",
+    "committee_evaluation",
+    "review_packet_assembly"
+  ],
+  "required_outputs": [
+    "started_at",
+    "completed_at",
+    "elapsed_ms",
+    "freshness_at_completion",
+    "budget_state",
+    "blocking_reason"
+  ],
+  "rules": [
+    "Latency budgets are diagnostic and cannot override evidence freshness.",
+    "A fast incomplete decision must abstain.",
+    "A stale complete decision must revalidate or abstain.",
+    "No deadline may bypass Bet365 or human review."
+  ]
+}

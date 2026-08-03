@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://docs/bible/lineup-and-substitution-impact-contract.v1.json",
+  "title": "Lineup and Substitution Impact Contract",
+  "version": "1.0.0",
+  "purpose": "Represent personnel changes as evidence, not narratives or reputation shortcuts.",
+  "event_types": [
+    "STARTING_LINEUP_CONFIRMED",
+    "FORMATION_CHANGE",
+    "PLAYER_SUBSTITUTED_ON",
+    "PLAYER_SUBSTITUTED_OFF",
+    "INJURY",
+    "DISMISSAL",
+    "POSITIONAL_REASSIGNMENT"
+  ],
+  "required_fields": [
+    "fixture_id",
+    "team_id",
+    "event_type",
+    "observed_at",
+    "source",
+    "affected_roles",
+    "pre_change_state",
+    "post_change_hypothesis",
+    "supporting_observations",
+    "falsifiers",
+    "freshness"
+  ],
+  "impact_dimensions": [
+    "pressing_capacity",
+    "progression_capacity",
+    "box_presence",
+    "defensive_rest_structure",
+    "transition_defence",
+    "set_piece_threat",
+    "set_piece_vulnerability",
+    "tempo_control"
+  ],
+  "prohibited_inferences": [
+    "PLAYER_NAME_ALONE_IMPLIES_POSITIVE_IMPACT",
+    "TRANSFER_VALUE_IMPLIES_MATCH_IMPACT",
+    "SUBSTITUTION_AUTOMATICALLY_MEANS_TACTICAL_IMPROVEMENT",
+    "FORMATION_LABEL_WITHOUT_BEHAVIOURAL_EVIDENCE"
+  ],
+  "governance": {
+    "impact_requires_post_change_observation_when_live": true,
+    "re_evaluate_active_thesis_after_material_change": true,
+    "hard_gates_cannot_be_overridden": true
+  }
+}

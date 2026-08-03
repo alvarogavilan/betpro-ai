@@ -1,0 +1,17 @@
+{
+  "contract": "betpro.tactical-phase-segmentation",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "phases": ["settled_possession", "high_build_up", "middle_build_up", "final_third_attack", "defensive_block", "high_press", "counterpress", "attacking_transition", "defensive_transition", "set_piece", "restart", "broken_play"],
+  "requiredSegmentFields": ["segmentId", "fixtureId", "teamId", "phase", "startedAt", "endedAt", "triggerEventIds", "terminationEventIds", "scoreState", "personnelState", "formationHypothesis", "confidence", "source", "limitations"],
+  "segmentationRules": [
+    "A phase label requires observable start and end evidence.",
+    "Possession alone does not prove settled control.",
+    "A transition ends when the opponent restores structure, the ball becomes dead or the attacking advantage is lost.",
+    "Counterpress and high press are distinct and must not be merged without evidence.",
+    "Segments affected by provider gaps remain incomplete rather than inferred."
+  ],
+  "aggregation": ["duration", "frequency", "outcomes", "territorialGain", "boxAccess", "turnoverRisk", "opponentEscape"],
+  "forbidden": ["phase label from one isolated event", "future-event leakage", "using phase frequency as direct Value", "creating LIVE readiness without current statistics"],
+  "governance": {"cannotAuthorizePick": true, "immutableGatesRemain": true, "runtimeAdoptionRequiresSeparatePR": true}
+}

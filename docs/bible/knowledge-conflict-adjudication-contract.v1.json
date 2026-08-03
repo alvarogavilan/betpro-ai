@@ -1,0 +1,17 @@
+{
+  "contract": "betpro.knowledge-conflict-adjudication",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Resolve contradictory knowledge without cherry-picking the most favorable source.",
+  "requiredConflictFields": ["conflictId", "entityId", "claimType", "claims", "sources", "validTime", "recordedTime", "materiality", "affectedTheses", "affectedMarkets"],
+  "adjudicationOrder": ["canonical identity", "temporal validity", "source traceability", "direct observation over interpretation", "provider coverage fitness", "independence", "freshness", "human escalation"],
+  "dispositions": ["AUTHORITATIVE_CLAIM_SELECTED", "CLAIMS_COEXIST_BY_SCOPE", "TEMPORALLY_SUPERSEDED", "UNRESOLVED_CONFLICT", "INVALID_SOURCE"],
+  "rules": [
+    "A newer record does not automatically supersede an older record if valid-time scopes differ.",
+    "Provider reliability scores may inform adjudication but cannot erase contradictory evidence.",
+    "Market evidence cannot settle a sporting fact conflict.",
+    "Unresolved material conflicts require abstention or explicit committee veto consideration."
+  ],
+  "audit": ["decisionRationale", "rejectedAlternatives", "reviewer", "adjudicatedAt", "reopenConditions"],
+  "governance": {"cannotAuthorizePick": true, "noThresholdChanges": true, "runtimeAdoptionRequiresSeparatePR": true}
+}

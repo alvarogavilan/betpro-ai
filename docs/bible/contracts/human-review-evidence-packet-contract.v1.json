@@ -1,0 +1,15 @@
+{
+  "id": "human-review-evidence-packet-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Define the minimum evidence packet required before a candidate can enter PENDING_HUMAN_REVIEW.",
+  "required_sections": ["candidate_identity", "bet365_market_snapshot", "sporting_thesis", "live_statistics", "historical_evidence", "market_evidence", "committee_votes", "vetoes", "uncertainty", "counterarguments", "decision_trace"],
+  "rules": [
+    "The packet must distinguish observed facts, derived features and interpretations.",
+    "Missing mandatory evidence blocks promotion rather than being replaced by narrative.",
+    "Reviewer-visible odds must include timestamp, market identity and source provenance.",
+    "Disagreement and vetoes may not be hidden by aggregate confidence.",
+    "The reviewer must receive explicit approve, reject and abstain affordances with reason codes."
+  ],
+  "blocking_conditions": ["bet365_snapshot_missing", "live_statistics_missing", "sporting_thesis_missing", "market_identity_ambiguous", "committee_trace_incomplete"],
+  "immutable_constraints": ["human_review_cannot_be_bypassed", "no_automatic_betting", "no_automatic_payment"]
+}

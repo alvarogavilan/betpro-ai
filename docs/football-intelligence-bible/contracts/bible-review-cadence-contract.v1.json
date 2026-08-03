@@ -1,0 +1,21 @@
+{
+  "contract": "bible-review-cadence",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Definir revisiones periódicas obligatorias de la Living Football Intelligence Bible.",
+  "review_triggers": [
+    "scheduled_cadence",
+    "material_provider_change",
+    "confirmed_reasoning_incident",
+    "new_market_scope",
+    "governance_policy_change",
+    "contract_dependency_change"
+  ],
+  "rules": [
+    "Cada revisión debe registrar alcance, responsables, evidencias y resultado.",
+    "Una revisión vencida impide declarar la Bible como plenamente vigente.",
+    "Los hallazgos críticos deben bloquear nuevas adopciones dependientes.",
+    "La revisión documental no autoriza cambios de runtime.",
+    "Toda excepción requiere trazabilidad y fecha de caducidad."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "contract": "evidence-completeness-scorecard",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Define a machine-readable scorecard for evidence presence, quality, independence, freshness and provenance.",
+  "dimensions": [
+    "historical_evidence",
+    "sporting_evidence",
+    "market_evidence",
+    "live_statistics",
+    "provider_provenance",
+    "source_independence",
+    "temporal_freshness",
+    "contradiction_state"
+  ],
+  "states": ["complete", "partial", "missing", "stale", "conflicted", "unverifiable"],
+  "rules": [
+    "A score is descriptive and cannot replace mandatory evidence gates.",
+    "Any mandatory dimension in missing, stale, conflicted or unverifiable state blocks promotion.",
+    "Completeness must be evaluated against the exact fixture and exact market identity.",
+    "No aggregate score may conceal a failed mandatory component."
+  ]
+}

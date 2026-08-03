@@ -1,0 +1,21 @@
+{
+  "contract": "incident-driven-revalidation",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Forzar revalidación documental cuando un incidente cuestiona supuestos, controles o dependencias.",
+  "revalidation_scope": [
+    "affected_contracts",
+    "upstream_dependencies",
+    "downstream_adoptions",
+    "test_cases",
+    "review_guidance",
+    "certifications"
+  ],
+  "rules": [
+    "Todo incidente material debe evaluar impacto sobre la Bible.",
+    "Las certificaciones afectadas se suspenden hasta completar revalidación.",
+    "La revalidación debe incorporar causa raíz y controles correctivos.",
+    "No se permite cerrar el incidente sin resolver o aceptar formalmente la deuda residual.",
+    "La revalidación no autoriza reentrada productiva sin sus gates separados."
+  ]
+}

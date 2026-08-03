@@ -1,0 +1,15 @@
+{
+  "id": "promotion-readiness-gate-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Define evidence required before any documented intelligence component may progress from concept to shadow, limited or production consideration.",
+  "stages": ["documented", "validated_offline", "shadow", "limited_review_only", "production_candidate"],
+  "required_evidence": ["schema_validation", "deterministic_replay", "leakage_test", "robustness_test", "calibration_report", "incident_plan", "rollback_plan", "human_approval"],
+  "rules": [
+    "Stage advancement requires explicit evidence for every mandatory criterion.",
+    "Absence of evidence is failure, not neutral status.",
+    "Promotion may narrow scope but cannot widen it beyond validated domains.",
+    "Rollback must restore the prior governed state without data loss.",
+    "Production candidacy never authorizes automatic betting, payment or publication."
+  ],
+  "non_waivable": ["bet365_required", "market_identity_exact", "live_statistics_required", "committee_vetoes", "human_review_required", "shadow_ledger_required"]
+}

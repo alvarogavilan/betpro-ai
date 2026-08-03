@@ -1,0 +1,12 @@
+{
+  "title":"BetPro AI Football Ontology v2","version":"1.0.0","status":"governed-documentation-only",
+  "topLevelConcepts":["entity","event","state","phase","role","space","mechanism","evidence","thesis","market","governance"],
+  "entities":["competition","season","fixture","team","player","coach","referee","provider","bookmaker"],
+  "events":["kickoff","possession_regain","possession_loss","pass","carry","duel","shot","save","goal","foul","card","substitution","formation_change","stoppage"],
+  "states":["score_state","numerical_state","territorial_state","chance_state","disciplinary_state","fatigue_state","market_state","data_quality_state"],
+  "phases":["prematch","in_possession","out_of_possession","positive_transition","negative_transition","set_piece","stoppage","half_time","extra_time"],
+  "spatialConcepts":["defensive_third","middle_third","final_third","half_space","wide_channel","central_lane","penalty_area","zone14","rest_defence_line"],
+  "semanticRules":["Entity identity is canonical and versioned.","Events are immutable observations; corrections create superseding records.","States are time intervals derived from observations.","Mechanisms require explicit evidence links and invalidators.","Synonyms map to canonical concepts without deleting source terminology.","Unknown and not-applicable are distinct values."],
+  "interoperability":{"providerMappings":"field-level and versioned","legacyV1":"explicit migration map required","language":"canonical identifiers in English; human labels may be localized"},
+  "forbiddenConflations":["possession equals control","shots equal chance quality","formation equals functional roles","price movement equals sporting truth","result equals reasoning quality"]
+}

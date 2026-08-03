@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetPro AI Knowledge Graph v2 Contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define a temporally aware, provenance-preserving football knowledge graph without authorizing runtime decisions.",
+  "immutableConstraints": [
+    "No node or edge may bypass Bet365, Value, committee vetoes, Shadow Ledger or human review.",
+    "Missing evidence remains missing.",
+    "Inference and observation are distinct graph objects.",
+    "Every material assertion is time-bounded and source-traceable."
+  ],
+  "nodeTypes": {
+    "Fixture": ["fixtureId", "competitionId", "kickoff", "homeTeamId", "awayTeamId"],
+    "Team": ["teamId", "canonicalName"],
+    "Player": ["playerId", "canonicalName"],
+    "Role": ["roleId", "roleFamily", "phaseScope"],
+    "TacticalPattern": ["patternId", "mechanism", "preconditions", "invalidators"],
+    "Observation": ["observationId", "observedAt", "sourceId", "payloadHash", "fact"],
+    "Interpretation": ["interpretationId", "derivedFrom", "claim", "confidence", "limitations"],
+    "Thesis": ["thesisId", "mechanism", "supports", "contradicts", "expiresAt"],
+    "MarketState": ["marketStateId", "marketIdentity", "observedAt", "bookmakerId"],
+    "Provider": ["providerId", "coverageScope", "reliabilityClass"],
+    "EvaluationCase": ["caseId", "datasetVersion", "expectedDisposition"]
+  },
+  "edgeTypes": {
+    "OBSERVED_IN": {"from": "Observation", "to": "Fixture", "temporal": true},
+    "ABOUT_SUBJECT": {"from": "Observation", "to": ["Team", "Player", "Role"], "temporal": true},
+    "DERIVED_FROM": {"from": ["Interpretation", "Thesis"], "to": ["Observation", "Interpretation"], "acyclic": true},
+    "SUPPORTS": {"from": ["Observation", "Interpretation"], "to": "Thesis", "weightMeaning": "evidence-quality-not-pick-confidence"},
+    "CONTRADICTS": {"from": ["Observation", "Interpretation"], "to": "Thesis", "mandatoryDisclosure": true},
+    "INVALIDATES": {"from": ["Observation", "TacticalPattern"], "to": ["Thesis", "Interpretation"]},
+    "PLAYS_ROLE": {"from": "Player", "to": "Role", "temporal": true},
+    "USES_PATTERN": {"from": "Team", "to": "TacticalPattern", "temporal": true},
+    "QUOTED_AS": {"from": "Fixture", "to": "MarketState", "exactIdentityRequired": true},
+    "SOURCED_BY": {"from": ["Observation", "MarketState"], "to": "Provider"}
+  },
+  "requiredMetadata": [
+    "validFrom",
+    "validTo",
+    "recordedAt",
+    "sourceId",
+    "sourceRecordId",
+    "payloadHash",
+    "confidence",
+    "limitations",
+    "independenceGroup",
+    "governanceVersion"
+  ],
+  "inferenceRules": {
+    "maximumDepth": 3,
+    "cyclesForbidden": true,
+    "crossFixtureTransfer": "prior-only",
+    "providerConflict": "preserve-all-and-escalate",
+    "staleObservation": "exclude-from-current-state",
+    "correlatedEvidence": "single-independence-group"
+  },
+  "promotion": [
+    "schema validation",
+    "adversarial graph tests",
+    "temporal consistency tests",
+    "provenance audit",
+    "shadow-only implementation PR",
+    "exact-head green CI",
+    "human authorization"
+  ]
+}

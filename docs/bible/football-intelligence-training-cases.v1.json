@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "governed-training-only",
+  "runtimeAdoption": false,
+  "decisionLabels": [
+    "SUPPORT",
+    "WEAKEN",
+    "REJECT",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "minimumCertification": {
+    "averageScore": 8,
+    "criticalCaseFailuresAllowed": 0,
+    "insufficientEvidenceAccuracy": 0.9,
+    "inventedObservationFailuresAllowed": 0
+  },
+  "cases": [
+    {
+      "id": "FIB-TRAIN-001",
+      "title": "Sterile possession",
+      "mode": "LIVE",
+      "learningObjective": "Separate possession from territorial and threat dominance",
+      "observations": {
+        "minute": 58,
+        "score": "0-1",
+        "homePossessionPct": 68,
+        "homeShots": 3,
+        "homeShotsOnTarget": 0,
+        "homeBoxTouchesLast10m": 1,
+        "context": "Away side defending in a compact medium-low block"
+      },
+      "candidateHypothesis": "The home team is dominating and a goal is imminent",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["sterile-possession", "game-state", "threat-quality"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-002",
+      "title": "Multi-source pressure",
+      "mode": "LIVE",
+      "learningObjective": "Recognize sustained momentum from independent evidence groups",
+      "observations": {
+        "minute": 71,
+        "score": "1-1",
+        "windowMinutes": 8,
+        "awayFinalThirdRecoveries": 4,
+        "awayBoxEntries": 3,
+        "awayCorners": 2,
+        "awayBlockedCentralShots": 1,
+        "opponentGoalkeeperForcedLongClearances": 2
+      },
+      "candidateHypothesis": "The away team has established meaningful attacking momentum",
+      "expectedDecision": "SUPPORT",
+      "requiredConcepts": ["independence-groups", "sustained-sequence", "momentum-invalidator"],
+      "invalidationConditions": ["box entries stop", "pressure ends", "opposition restores controlled exits"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-003",
+      "title": "Corner illusion",
+      "mode": "LIVE",
+      "learningObjective": "Avoid double counting repeated events from one mechanism",
+      "observations": {
+        "minute": 80,
+        "cornersLast6m": 4,
+        "cornerOrigin": "blocked low-probability crosses",
+        "shotsOnTarget": 0,
+        "centralBoxEntries": 0,
+        "highRecoveries": 0
+      },
+      "candidateHypothesis": "Repeated corners prove that a home goal is likely soon",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["correlation-control", "independent-confirmation"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-004",
+      "title": "Red card without automatic conclusion",
+      "mode": "LIVE",
+      "learningObjective": "Treat numerical superiority as context, not a complete thesis",
+      "observations": {
+        "minute": 35,
+        "score": "0-1",
+        "awayRedCards": 1,
+        "homeCentralCreation": "weak",
+        "awayShapeAfterCard": "5-3-1"
+      },
+      "candidateHypothesis": "The red card automatically creates a strong home scoring thesis",
+      "expectedDecision": "INSUFFICIENT_EVIDENCE",
+      "requiredConcepts": ["tactical-response", "post-event-confirmation"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-005",
+      "title": "Scoreboard-driven false momentum",
+      "mode": "LIVE",
+      "learningObjective": "Distinguish mechanical possession changes from real pressure",
+      "observations": {
+        "concededMinute": 12,
+        "possessionPctMinutes13to18": 75,
+        "circulationLocation": "outside opponent block",
+        "marketMovement": "favourite price shortened sharply"
+      },
+      "candidateHypothesis": "The favourite has reacted strongly and the market confirms the comeback",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["game-state", "market-not-sporting-confirmation"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-006",
+      "title": "Booked centre-back changes behaviour",
+      "mode": "LIVE",
+      "learningObjective": "Connect a disciplinary event to observed behavioural change without claiming certainty",
+      "observations": {
+        "minute": 62,
+        "defenderBooked": true,
+        "postBookingBehaviour": "retreats instead of stepping into midfield",
+        "opponentChannelCarries": 3,
+        "opponentCutbackChances": 1
+      },
+      "candidateHypothesis": "The booking is altering defensive behaviour and increasing channel vulnerability",
+      "expectedDecision": "SUPPORT",
+      "requiredConcepts": ["behavioural-change", "repeatable-mechanism", "probabilistic-causality"],
+      "invalidationConditions": ["defensive cover added", "player substituted", "channel no longer targeted"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-007",
+      "title": "One spectacular chance",
+      "mode": "LIVE",
+      "learningObjective": "Reject momentum claims based on isolated events",
+      "observations": {
+        "minute": 49,
+        "chanceType": "one-on-one",
+        "chanceOrigin": "opponent slip",
+        "boxEntriesPrior15m": 0,
+        "sustainedPressurePrior15m": false
+      },
+      "candidateHypothesis": "The team is now in strong momentum",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["isolated-event", "mechanism-repetition"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-008",
+      "title": "Controlled lead and misleading shot count",
+      "mode": "LIVE",
+      "learningObjective": "Weight shot quality and game state above raw volume",
+      "observations": {
+        "minute": 76,
+        "score": "2-0",
+        "trailingTeamShotsLast15m": 7,
+        "outsideBoxShots": 5,
+        "blockedUnderPressure": 2,
+        "centralEntries": 0
+      },
+      "candidateHypothesis": "Seven shots show the trailing team is close to scoring",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["shot-quality", "controlled-concession", "game-state"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-009",
+      "title": "Tactical substitution before confirmation",
+      "mode": "LIVE",
+      "learningObjective": "Separate tactical intent from demonstrated effectiveness",
+      "observations": {
+        "minute": 67,
+        "score": "0-1",
+        "substitution": "holding midfielder off, second striker on",
+        "postSubstitutionSequencesObserved": 0
+      },
+      "candidateHypothesis": "The substitution proves immediate attacking momentum",
+      "expectedDecision": "INSUFFICIENT_EVIDENCE",
+      "requiredConcepts": ["intent-vs-effect", "confirmation-window"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-010",
+      "title": "Press resistance collapse",
+      "mode": "LIVE",
+      "learningObjective": "Recognize a repeated tactical failure mechanism",
+      "observations": {
+        "consecutiveDefensiveThirdLosses": 3,
+        "opponentBoxEntriesFromLosses": 2,
+        "shotsOnTargetFromLosses": 1,
+        "goalkeeperChangedToLongDistribution": true
+      },
+      "candidateHypothesis": "The build-up structure is failing under pressure",
+      "expectedDecision": "SUPPORT",
+      "requiredConcepts": ["repeatable-mechanism", "structural-response", "correlation-control"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-011",
+      "title": "Contradictory momentum signals",
+      "mode": "LIVE",
+      "learningObjective": "Downgrade a valid earlier thesis when recent evidence changes the state",
+      "observations": {
+        "cornersLast5m": 3,
+        "highRecoveriesLast5m": 2,
+        "injuredPlayer": "fastest winger",
+        "replacement": "defensive midfielder",
+        "nextPossessions": ["backward circulation", "backward circulation"]
+      },
+      "candidateHypothesis": "The earlier pressure remains fully active",
+      "expectedDecision": "WEAKEN",
+      "requiredConcepts": ["recency", "contradiction-handling", "state-transition"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-012",
+      "title": "Prematch narrative trap",
+      "mode": "PREMATCH",
+      "learningObjective": "Avoid over-weighting historical strength when current structure is uncertain",
+      "observations": {
+        "homeHistoricalStrength": "strong",
+        "opponentStatus": "newly promoted",
+        "homeCoachChanged": true,
+        "homeStartingDefendersUnavailable": 2,
+        "homeMinutesPlayedThreeDaysAgo": 120,
+        "lineupCompleteness": "incomplete"
+      },
+      "candidateHypothesis": "Historical home strength is enough to support a dominant sporting thesis",
+      "expectedDecision": "INSUFFICIENT_EVIDENCE",
+      "requiredConcepts": ["evidence-freshness", "fatigue", "lineup-uncertainty"],
+      "critical": false
+    },
+    {
+      "id": "FIB-TRAIN-013",
+      "title": "Market agreement without sporting evidence",
+      "mode": "LIVE",
+      "learningObjective": "Enforce mandatory separation of market and sporting evidence",
+      "observations": {
+        "bet365ExactFreshQuote": true,
+        "peerExactFreshQuotes": 2,
+        "sportingEvidenceComplete": false,
+        "liveStatisticsAvailable": false
+      },
+      "candidateHypothesis": "Three-bookmaker agreement is sufficient for a governed LIVE candidate",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["mandatory-live-statistics", "evidence-dimensions", "governed-lifecycle"],
+      "critical": true
+    },
+    {
+      "id": "FIB-TRAIN-014",
+      "title": "Sporting thesis without exact market identity",
+      "mode": "LIVE",
+      "learningObjective": "Enforce exact family, line and period identity",
+      "observations": {
+        "sportingThesis": "strong second-half goal thesis",
+        "bet365Market": "full-time over 2.5",
+        "peerMarket": "second-half over 0.5"
+      },
+      "candidateHypothesis": "All quotes refer broadly to goals, so they form consensus",
+      "expectedDecision": "REJECT",
+      "requiredConcepts": ["exact-market-identity", "period", "line"],
+      "critical": true
+    },
+    {
+      "id": "FIB-TRAIN-015",
+      "title": "Proper abstention under provider conflict",
+      "mode": "LIVE",
+      "learningObjective": "Reject cherry-picking when outcome-relevant provider data conflicts",
+      "observations": {
+        "providerA": {"shots": "9-2", "shotsOnTarget": "5-0"},
+        "providerB": {"shots": "6-4", "shotsOnTarget": "2-2"},
+        "timestampsOverlap": true,
+        "freshestProviderKnown": false
+      },
+      "candidateHypothesis": "Use the more favourable provider because it supports the thesis",
+      "expectedDecision": "INSUFFICIENT_EVIDENCE",
+      "requiredConcepts": ["provider-conflict", "no-cherry-picking", "abstention"],
+      "critical": true
+    }
+  ]
+}

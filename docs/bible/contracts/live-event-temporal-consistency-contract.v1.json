@@ -1,0 +1,15 @@
+{
+  "id": "live-event-temporal-consistency-contract.v1",
+  "status": "governed-draft",
+  "purpose": "Preserve a coherent point-in-time view when live providers disagree, arrive late or reorder events.",
+  "required_fields": ["fixture_id", "provider", "provider_event_id", "event_type", "observed_at", "provider_timestamp", "ingested_at", "valid_from", "supersedes"],
+  "rules": [
+    "Never infer event order from ingestion order alone.",
+    "Late or corrected events remain traceable and never overwrite prior facts silently.",
+    "A decision snapshot may only use information whose valid_from is not later than the decision timestamp.",
+    "Conflicting clocks reduce confidence and may block decisioning.",
+    "Score, cards, substitutions and match phase must be causally ordered before committee use."
+  ],
+  "blocking_conditions": ["future_information_detected", "unresolved_score_conflict", "causal_order_unknown", "decision_snapshot_not_reconstructable"],
+  "immutable_constraints": ["bet365_required", "live_statistics_required", "human_review_required"]
+}

@@ -1,0 +1,14 @@
+{
+  "contractId": "runtime-non-authorization-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Prevent documentary artifacts from being interpreted as implementation or production authorization.",
+  "rules": [
+    "No Bible artifact may directly enable, configure or alter runtime behavior.",
+    "No documentary certification may override failing CI, absent tests or missing human approval.",
+    "No contract may relax Bet365, market identity, freshness, live statistics, sporting thesis, Value, committee veto, Shadow Ledger or human review requirements.",
+    "Any implementation requires an independently reviewed technical change with rollback capability."
+  ],
+  "defaultDecision": "ABSTAIN_AND_BLOCK",
+  "productionAuthorized": false
+}

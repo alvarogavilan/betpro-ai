@@ -1,0 +1,28 @@
+{
+  "contract": "silent-failure-detection",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Specify indicators for pipelines that appear healthy while producing absent, frozen, duplicated or semantically invalid evidence.",
+  "failure_classes": [
+    "no_output_with_success_status",
+    "frozen_timestamp",
+    "duplicate_payload_reuse",
+    "fixture_market_mismatch",
+    "empty_normalized_fields",
+    "unchanged_live_state",
+    "missing_blocker_provenance",
+    "committee_result_without_votes"
+  ],
+  "required_response": [
+    "mark_signal_untrusted",
+    "record_detection_reason",
+    "block_state_promotion",
+    "request_revalidation",
+    "preserve_audit_snapshot"
+  ],
+  "invariants": [
+    "Apparent provider success is not proof of semantic validity.",
+    "A silent-failure suspicion cannot be cleared by the same unverified payload.",
+    "No silent-failure recovery may relax mandatory gates."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "contract": "review-readiness-health",
+  "version": "1.0.0",
+  "status": "documentation-only",
+  "purpose": "Describe the health state of a candidate before it may enter PENDING_HUMAN_REVIEW.",
+  "checks": [
+    "bet365_present",
+    "exact_market_identity_valid",
+    "prematch_window_valid_or_live_state_valid",
+    "live_statistics_present",
+    "sporting_thesis_present",
+    "historical_evidence_present",
+    "market_evidence_present",
+    "value_reasoning_present",
+    "committee_quorum_met",
+    "no_active_veto",
+    "evidence_fresh",
+    "audit_snapshot_complete"
+  ],
+  "states": ["not_ready", "conditionally_complete", "ready_for_transition_check"],
+  "rules": [
+    "Only ready_for_transition_check may request PENDING_HUMAN_REVIEW.",
+    "The transition contract remains authoritative.",
+    "Conditionally complete is never equivalent to approved.",
+    "Human review remains mandatory after readiness."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://betpro.ai/schemas/correction-and-retraction-audit-contract.v1.json",
+  "title": "Correction and Retraction Audit Contract",
+  "type": "object",
+  "required": ["actionId", "targetId", "actionType", "reason", "authorizedBy", "effectiveAt", "impactAssessment"],
+  "properties": {
+    "actionId": {"type": "string"},
+    "targetId": {"type": "string"},
+    "actionType": {"enum": ["CORRECTION", "RETRACTION", "CLARIFICATION", "RESTORATION"]},
+    "reason": {"type": "string", "minLength": 1},
+    "authorizedBy": {"type": "string"},
+    "effectiveAt": {"type": "string", "format": "date-time"},
+    "beforeHash": {"type": ["string", "null"]},
+    "afterHash": {"type": ["string", "null"]},
+    "impactAssessment": {"type": "object", "required": ["affectedDecisions", "requiresReplay"], "properties": {"affectedDecisions": {"type": "array", "items": {"type": "string"}}, "requiresReplay": {"type": "boolean"}, "requiresIncident": {"type": "boolean"}}, "additionalProperties": false},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false,
+  "x-governance": {"runtimeEffect": "NONE", "rules": ["No silent edits", "Corrections preserve the original record", "Retractions cannot erase audit history", "Material impact requires replay assessment"]}
+}

@@ -1,0 +1,18 @@
+{
+  "contractId": "master-manifest-governance-contract",
+  "version": "1.0.0",
+  "status": "governed-documentation-only",
+  "purpose": "Define the authoritative manifest that identifies the complete governed Football Intelligence Bible corpus.",
+  "requirements": [
+    "The manifest must identify every governed contract, registry, schema, roadmap and handoff artifact.",
+    "Every entry must include a stable identifier, version, status, owner and canonical path.",
+    "Missing, duplicated or ambiguous entries invalidate completeness claims.",
+    "The manifest must never imply runtime adoption or production authorization."
+  ],
+  "invariants": [
+    "Bet365 remains mandatory.",
+    "Prematch remains limited to 24 hours.",
+    "Live statistics, sporting thesis, committee vetoes, Shadow Ledger and human review remain mandatory."
+  ],
+  "closureEffect": "Documentary inventory may be declared complete only when the canonical manifest is current and independently verifiable."
+}

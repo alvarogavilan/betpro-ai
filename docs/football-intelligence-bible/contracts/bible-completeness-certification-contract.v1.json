@@ -1,0 +1,23 @@
+{
+  "contract": "bible-completeness-certification",
+  "version": "1.0.0",
+  "status": "governed-draft",
+  "purpose": "Emitir una certificación documental revocable cuando la Football Intelligence Bible satisface cobertura, trazabilidad, coherencia y revisión independiente.",
+  "certification_requires": [
+    "complete_scope_inventory",
+    "resolved_critical_gaps",
+    "resolved_critical_conflicts",
+    "cross_contract_traceability",
+    "maturity_scorecard",
+    "completeness_evidence_package",
+    "independent_assurance",
+    "open_risk_disclosure"
+  ],
+  "rules": [
+    "La certificación debe referenciar el commit exacto y el inventario incluido.",
+    "La certificación expira ante cambios materiales, nuevas contradicciones o riesgos críticos.",
+    "La certificación puede ser revocada de inmediato por pérdida de evidencia o independencia.",
+    "La certificación declara completitud documental, no adopción productiva.",
+    "Ninguna certificación autoriza eludir Bet365, frescura, evidencia, Value, comité, Shadow Ledger o revisión humana."
+  ]
+}

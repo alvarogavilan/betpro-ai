@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "betpro://football-intelligence/evidence-chain-of-custody-contract/v1",
+  "title": "Evidence Chain of Custody Contract",
+  "version": "1.0.0",
+  "status": "governance-only",
+  "purpose": "Preserve who acquired, transformed, reviewed, transferred and stored every material evidence item used in football intelligence decisions.",
+  "custody_event_fields": [
+    "event_id",
+    "evidence_id",
+    "actor_id",
+    "action",
+    "timestamp",
+    "location_or_system",
+    "input_hash",
+    "output_hash",
+    "reason",
+    "next_custodian"
+  ],
+  "allowed_actions": ["acquire", "normalize", "annotate", "transfer", "review", "redact", "archive", "restore"],
+  "validation_rules": [
+    "Every transformation must link input and output hashes",
+    "Transfers require sender and receiver acknowledgement",
+    "Time sequence must be monotonic or explicitly reconciled",
+    "Missing custody events invalidate verified status",
+    "Original evidence must remain distinguishable from derived evidence"
+  ],
+  "failure_states": ["broken_chain", "hash_mismatch", "unknown_actor", "unacknowledged_transfer", "missing_original"],
+  "required_response": ["quarantine evidence", "invalidate dependent approvals", "preserve all related records", "open integrity incident"],
+  "default_on_failure": "not_admissible_for_mandatory_evidence"
+}

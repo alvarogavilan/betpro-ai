@@ -1,0 +1,8 @@
+{
+  "title":"BetPro AI Bias Detection and Cognitive Bias Catalog","version":"1.0.0","status":"governed-documentation-only",
+  "biases":{"confirmation_bias":"Seeking only evidence supporting the preferred thesis.","outcome_bias":"Judging reasoning only by final result.","recency_bias":"Overweighting the latest event or match.","anchoring":"Remaining attached to prematch price, reputation or first interpretation.","availability_bias":"Overweighting memorable teams, players or narratives.","authority_bias":"Treating provider or analyst prestige as evidence quality.","selection_bias":"Choosing favorable providers, intervals or competitions.","base_rate_neglect":"Ignoring relevant historical prior and sample limitations.","narrative_fallacy":"Turning disconnected observations into a coherent story.","survivorship_bias":"Learning only from delivered or winning candidates.","hindsight_bias":"Claiming an outcome was predictable after it occurred.","correlation_inflation":"Counting related signals as independent confirmation."},
+  "requiredChecks":["preferredThesisDeclared","contradictoryEvidenceSearched","alternativeExplanationRecorded","independenceGroupsAudited","providerSelectionJustified","outcomeHiddenDuringRetrospectiveScoring"],
+  "detectionSignals":["confidence rises without new independent evidence","contradictions disappear between drafts","only favorable time windows are cited","losing cases trigger threshold-relaxation proposals","provider conflict is resolved toward the desired conclusion"],
+  "dispositions":["NO_MATERIAL_BIAS_DETECTED","BIAS_RISK_DISCLOSED","REQUIRES_SECOND_REVIEW","REJECTED_FOR_BIAS_CONTAMINATION"],
+  "hardRule":"Bias controls increase abstention or review; they never weaken production gates."
+}
