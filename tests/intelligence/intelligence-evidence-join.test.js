@@ -53,10 +53,16 @@ test('joins API-Football historical and sporting evidence without weakening comm
   const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => { calls.push(url); return baseFetch(url, options); });
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.metrics.failed, 0);
-  assert.equal(calls.length, 6);
+  // 6 pre-existing calls (3 date-window days + home/away recent + h2h) plus 2 new OBJETIVO-2
+  // season-level calls (one per team) -- a real, additional round-trip, not a regression.
+  assert.equal(calls.length, 8);
+  assert.ok(calls.some(url => new URL(url).searchParams.get('season') === '2026' && new URL(url).searchParams.get('status') === 'FT'));
   const enriched = result.opportunities[0];
   assert.equal(enriched.historicalContext.source, 'api-football');
   assert.equal(enriched.sportingAnalysis.homeForm.wins, 1);
+  // The mock's season-scoped response returns the exact same fixtures already counted in the
+  // recent-form fetch, so the season band must dedupe to the same real total, never double-count.
+  assert.equal(enriched.sportingAnalysis.homeForm.bands.season.matches, enriched.sportingAnalysis.homeForm.bands.last20.matches);
   assert.equal(enriched.marketAnalysis.bet365Reference.bookmaker, 'Bet365');
   assert.equal(enriched.intelligenceEvidence.resolution.method, 'date_window');
   assert.ok(enriched.sportingThesis.length >= 40);

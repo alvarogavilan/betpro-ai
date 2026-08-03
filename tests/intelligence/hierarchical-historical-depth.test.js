@@ -1,15 +1,16 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
 
-function row({ isHome, scored, conceded, id }) {
+function row({ isHome, scored, conceded, id, leagueId = 39, leagueCountry = 'England' }) {
   return {
     fixture: { id, date: `2026-0${1 + (id % 8)}-01T18:00:00Z`, status: { short: 'FT' } },
     teams: { home: { id: isHome ? TEAM_ID : OPPONENT_ID }, away: { id: isHome ? OPPONENT_ID : TEAM_ID } },
-    goals: { home: isHome ? scored : conceded, away: isHome ? conceded : scored }
+    goals: { home: isHome ? scored : conceded, away: isHome ? conceded : scored },
+    league: { id: leagueId, country: leagueCountry }
   };
 }
 
@@ -107,4 +108,58 @@ test('deriveFirstLegContext never matches a same-competition meeting outside the
   const knockoutStage = knockoutStageContext(secondLegFixture().league);
   const tooOld = [h2hRow({ id: 3, date: '2025-01-01T20:00:00Z', homeId: HOME_ID, homeName: "O'Higgins", awayId: AWAY_ID, awayName: 'Boca Juniors', homeGoals: 2, awayGoals: 2 })];
   assert.deepEqual(deriveFirstLegContext(tooOld, secondLegFixture(), knockoutStage, HOME_ID, AWAY_ID), { verified: false, reason: 'FIRST_LEG_NOT_FOUND_IN_AVAILABLE_H2H' });
+});
+
+// OBJETIVO 2 (2026-08-03): "cinco partidos recientes no son suficientes si existen más datos
+// disponibles" -- a real season-level band, merged from a separately-fetched season row set,
+// must surface genuine depth beyond the fixed 20-match window rather than silently capping it.
+test('summarizeForm merges a real season band beyond the last-20 window, deduping fixtures already present in both fetches', () => {
+  const seasonExtra = Array.from({ length: 8 }, (_, i) => row({ isHome: true, scored: 1, conceded: 1, id: i + 100 }));
+  // Overlapping fixture ids (1-5) must be counted once, not twice.
+  const overlap = rows.slice(0, 5);
+  const form = summarizeForm(rows, TEAM_ID, 'home', { seasonRows: [...overlap, ...seasonExtra] });
+  assert.equal(form.bands.season.matches, 15 + 8, 'season band = the 15 already-fetched matches plus the 8 genuinely new ones, overlap deduped');
+  assert.equal(form.seasonSampleSizeAvailable, 23);
+  // The rolling 5/10/20 bands are untouched by the season merge.
+  assert.equal(form.bands.last20.matches, 15);
+});
+
+test('summarizeForm never fabricates season depth when no season rows were fetched (e.g. unknown season)', () => {
+  const form = summarizeForm(rows, TEAM_ID, 'home', { seasonRows: [] });
+  assert.equal(form.bands.season.matches, form.bands.last20.matches);
+  assert.equal(form.seasonSampleSizeAvailable, form.sampleSizeAvailable);
+});
+
+// Competition relevance: a match in the SAME competition as the evaluated fixture must count
+// more toward the weighted average than a same-country-but-different-competition match, which
+// in turn must count more than an unrelated foreign competition -- using only the real
+// league.id/league.country already present on each fetched row.
+test('weightedFormProfile weighs a same-competition match more than a same-country match, and a same-country match more than a foreign one', () => {
+  const targetCompetition = { leagueId: 39, leagueCountry: 'England' };
+  const sameCompetition = [{ result: 'W', scored: 3, conceded: 0, venue: 'home', leagueId: 39, leagueCountry: 'England' }];
+  const sameCountryOnly = [{ result: 'W', scored: 3, conceded: 0, venue: 'home', leagueId: 48, leagueCountry: 'England' }];
+  const foreign = [{ result: 'W', scored: 3, conceded: 0, venue: 'home', leagueId: 61, leagueCountry: 'France' }];
+  const weak = [{ result: 'L', scored: 0, conceded: 2, venue: 'home', leagueId: 39, leagueCountry: 'England' }];
+  const profileFor = matches => weightedFormProfile([...matches, ...weak], 'home', targetCompetition).averageGoalsFor;
+  assert.ok(profileFor(sameCompetition) > profileFor(sameCountryOnly), 'a same-competition match must pull the average further than a same-country one');
+  assert.ok(profileFor(sameCountryOnly) > profileFor(foreign), 'a same-country match must pull the average further than an unrelated foreign one');
+  // Omitting targetCompetition entirely stays neutral (weight 1 for every match), unchanged
+  // from the pre-OBJETIVO-2 behavior -- existing callers that don't supply it are unaffected.
+  const neutral = weightedFormProfile([...sameCompetition, ...weak], 'home');
+  const withNeutralTarget = weightedFormProfile([...sameCompetition, ...weak], 'home', {});
+  assert.equal(neutral.averageGoalsFor, withNeutralTarget.averageGoalsFor);
+});
+
+test('seasonRowsForTeam fetches the full completed current season in a single real call, and never guesses when the season is unknown', async () => {
+  const calls = [];
+  const fetchImpl = async (url) => { calls.push(String(url)); return { ok: true, json: async () => ({ response: rows.slice(0, 8) }) }; };
+  const env = { BETPRO_API_FOOTBALL_KEY: 'test-key' };
+  const withSeason = await seasonRowsForTeam(TEAM_ID, { league: { season: 2026 } }, env, fetchImpl);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /season=2026/);
+  assert.match(calls[0], /status=FT/);
+  assert.equal(withSeason.rows.length, 8);
+  const withoutSeason = await seasonRowsForTeam(TEAM_ID, { league: {} }, env, fetchImpl);
+  assert.deepEqual(withoutSeason, { rows: [], attempts: [] });
+  assert.equal(calls.length, 1, 'no request at all is made when no real season is known');
 });
