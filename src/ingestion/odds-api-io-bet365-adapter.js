@@ -1,4 +1,5 @@
 const fullMarketNormalizer = require('./bet365-market-normalizer.js');
+const marketTaxonomy = require('./prematch-market-taxonomy.js');
 
 const BASE_URL = 'https://api.odds-api.io/v3';
 const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
@@ -28,7 +29,27 @@ const MARKET_ALIASES = Object.freeze({
   CARDS:'total_cards',
   'TOTAL CARDS':'total_cards'
 });
-const GOVERNED_PREMATCH_MARKETS = Object.freeze(new Set(['match_winner','both_teams_to_score','total_goals_over_2_5']));
+// 2026-08-03 (1X2-bias fix): previously only match_winner/both_teams_to_score/
+// total_goals_over_2_5 could ever get a real Bet365-verified 3-bookmaker consensus through
+// this module -- bet365-market-normalizer.js's normalizeBet365MarketRows() (used just below
+// in normalizeGovernedMarketsForBookmaker) already correctly parses double_chance, draw_no_bet,
+// asian_handicap, european_handicap, total_corners, and total_cards from real bookmaker
+// payloads, but pipelineCanonicalQuote() silently discarded every one of them before they
+// ever reached consensus -- regardless of how much real depth existed. That was the actual
+// structural cause of 1X2 dominating survivors: those three families were the ONLY ones this
+// module could ever produce a verified consensus for, no matter what real data was available.
+// Expanded to every family the normalizer already handles. MIN_VALID_BOOKMAKERS (3, via
+// books.size>=3 in governedConsensusMarket) is unchanged, Bet365 stays mandatory, and every
+// line-bearing family added here is grouped by its EXACT line (never merging e.g. a 2.5
+// handicap with a 3.0 handicap as the same market) -- see LINE_GROUPED_MARKETS below.
+const GOVERNED_PREMATCH_MARKETS = Object.freeze(new Set([
+  'match_winner','both_teams_to_score','total_goals_over_2_5',
+  'double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards'
+]));
+// total_goals_over_2_5 is excluded here: pipelineCanonicalQuote() already fixes its line at
+// exactly 2.5, so every quote tagged with that market name shares one line by construction --
+// it never needs per-call line grouping. These four genuinely carry a variable real line.
+const LINE_GROUPED_MARKETS = Object.freeze(new Set(['asian_handicap','european_handicap','total_corners','total_cards']));
 let pendingConsensusReferenceFeed = null;
 
 function clean(value) { return String(value || '').trim(); }
@@ -183,15 +204,23 @@ function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
 function quoteIdentity(quote = {}) {
   return [clean(quote.bookmaker).toLowerCase(),clean(quote.market),clean(quote.period || 'full_match'),clean(quote.selection),quote.line ?? '',clean(quote.team),clean(quote.player)].join('|');
 }
+const EXPANDED_GOVERNED_FAMILIES = Object.freeze(new Set(['double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards']));
 function pipelineCanonicalQuote(quote = {}) {
-  const family = clean(quote.market || quote.family);
+  const family = marketTaxonomy.canonicalMarketFamily(quote.market || quote.family);
   if (family === 'match_winner') return { ...quote, market:'match_winner', family:'match_winner', period:quote.period || 'full_match' };
-  if (family === 'btts' || family === 'both_teams_to_score') return { ...quote, market:'both_teams_to_score', family:'both_teams_to_score', period:quote.period || 'full_match' };
-  if (family === 'total_goals' || family === 'total_goals_over_2_5') {
-    if (Number(quote.line) !== 2.5) return null;
+  if (family === 'btts') return { ...quote, market:'both_teams_to_score', family:'both_teams_to_score', period:quote.period || 'full_match' };
+  if (family === 'total_goals') {
+    if (marketTaxonomy.finiteLine(quote.line) !== 2.5) return null;
     return { ...quote, market:'total_goals_over_2_5', family:'total_goals_over_2_5', period:quote.period || 'full_match', line:2.5 };
   }
-  return null;
+  if (!EXPANDED_GOVERNED_FAMILIES.has(family)) return null;
+  const required = marketTaxonomy.requiredSelectionsForMarket({ family });
+  const selection = clean(quote.selection);
+  if (!required || !required.includes(selection)) return null;
+  const lineRequired = marketTaxonomy.LINE_REQUIRED_FAMILIES.has(family);
+  const line = lineRequired ? marketTaxonomy.finiteLine(quote.line) : null;
+  if (lineRequired && line === null) return null;
+  return { ...quote, market:family, family, period:quote.period || 'full_match', selection, ...(lineRequired ? { line } : {}) };
 }
 function normalizeGovernedMarketsForBookmaker(bookmaker, markets = [], payload = {}, nowMs = Date.now()) {
   const freshMarkets = markets.flatMap(market => {
@@ -249,11 +278,28 @@ function mergeConsensusOdds(existingOdds = [], bet365Odds = []) {
   }
   return [...merged.values()];
 }
-function completeBookmakersForMarket(odds = [], market = 'match_winner') {
-  const requiredSelections = market === 'match_winner' ? ['home','draw','away'] : market === 'both_teams_to_score' ? ['yes','no'] : ['over','under'];
+// total_goals_over_2_5 / both_teams_to_score keep their historical literal required-selection
+// lists for a byte-identical result on the two families this already worked for; every other
+// governed family defers to the shared, already-tested taxonomy so a new family never needs
+// its own hand-written selection list here.
+function requiredSelectionsFor(market) {
+  if (market === 'total_goals_over_2_5') return ['over','under'];
+  if (market === 'both_teams_to_score') return ['yes','no'];
+  return marketTaxonomy.requiredSelectionsForMarket({ family:marketTaxonomy.canonicalMarketFamily(market) });
+}
+// `line` is only meaningful for LINE_GROUPED_MARKETS -- passing one for any other market is a
+// no-op. Omitting it (the historical default) considers every line together, which remains
+// safe for diagnostic-only call sites (e.g. "was Bet365 present at all for this market,
+// regardless of line") but must never be used to decide real consensus acceptance for a
+// line-bearing family -- governedConsensusMarket() below always supplies an exact line for
+// those.
+function completeBookmakersForMarket(odds = [], market = 'match_winner', line = null) {
+  const requiredSelections = requiredSelectionsFor(market) || ['home','draw','away'];
+  const filterByLine = LINE_GROUPED_MARKETS.has(market) && line !== null;
   const groups = new Map();
   for (const quote of odds) {
     if (clean(quote.market) !== market) continue;
+    if (filterByLine && Number(quote.line) !== Number(line)) continue;
     const key = clean(quote.bookmaker).toLowerCase();
     if (!key) continue;
     if (!groups.has(key)) groups.set(key,new Set());
@@ -261,15 +307,40 @@ function completeBookmakersForMarket(odds = [], market = 'match_winner') {
   }
   return new Set([...groups.entries()].filter(([,selections]) => requiredSelections.every(selection => selections.has(selection))).map(([bookmaker]) => bookmaker));
 }
+// Real bookmaker depth for a line-bearing family can only ever be judged one exact line at a
+// time -- otherwise a 2.5 handicap quote and a 3.0 handicap quote could be counted as if they
+// were the same market, exactly the identity-mixing this must never do. Anchored on Bet365's
+// own quoted line(s) for that family (the "Bet365-line-first" principle already used
+// elsewhere in this pipeline for the same reason): a line Bet365 never quotes could never
+// pass Bet365 verification downstream anyway.
+function bet365LinesForMarket(odds = [], market) {
+  const lines = new Set();
+  for (const quote of odds) {
+    if (clean(quote.market) !== market || clean(quote.bookmaker).toLowerCase() !== 'bet365') continue;
+    if (quote.line !== undefined && quote.line !== null && Number.isFinite(Number(quote.line))) lines.add(Number(quote.line));
+  }
+  return [...lines];
+}
 function governedConsensusMarket(odds = []) {
   for (const market of GOVERNED_PREMATCH_MARKETS) {
+    if (LINE_GROUPED_MARKETS.has(market)) {
+      for (const line of bet365LinesForMarket(odds, market)) {
+        const books = completeBookmakersForMarket(odds, market, line);
+        if (books.has('bet365') && books.size >= 3) return { market, line, bookmakers:books };
+      }
+      continue;
+    }
     const books = completeBookmakersForMarket(odds, market);
     if (books.has('bet365') && books.size >= 3) return { market, bookmakers:books };
   }
   return null;
 }
 function peerBookmakerCount(odds = []) {
-  return Math.max(...[...GOVERNED_PREMATCH_MARKETS].map(market => {
+  // Line-grouped families are excluded from this cost-optimization heuristic (it only ever
+  // picks a cheaper request mode, never accepts/rejects a market) -- a meaningful peer count
+  // for them requires knowing which exact line, which this heuristic has no reason to fix in
+  // advance.
+  return Math.max(...[...GOVERNED_PREMATCH_MARKETS].filter(market => !LINE_GROUPED_MARKETS.has(market)).map(market => {
     const books = completeBookmakersForMarket(odds,market);
     books.delete('bet365');
     return books.size;

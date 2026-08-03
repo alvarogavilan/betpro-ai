@@ -27,7 +27,24 @@ test('maps internal market families to the exact feed-pipeline contract',()=>{
   assert.equal(pipelineCanonicalQuote({market:'btts',selection:'yes',decimalOdd:1.8}).market,'both_teams_to_score');
   assert.equal(pipelineCanonicalQuote({market:'total_goals',line:2.5,selection:'over',decimalOdd:1.9}).market,'total_goals_over_2_5');
   assert.equal(pipelineCanonicalQuote({market:'total_goals',line:3.5,selection:'over',decimalOdd:2.1}),null);
-  assert.equal(pipelineCanonicalQuote({market:'double_chance',selection:'home_or_draw',decimalOdd:1.3}),null);
+  // 2026-08-03 (1X2-bias fix): double_chance (and draw_no_bet/asian_handicap/
+  // european_handicap/total_corners/total_cards) are no longer discarded -- they were the
+  // actual structural cause of 1X2 dominating every survivor, not merely a provider capacity
+  // issue. A real, correctly-selected quote for a governed alternative family must pass
+  // through unchanged.
+  const doubleChance=pipelineCanonicalQuote({market:'double_chance',selection:'home_or_draw',decimalOdd:1.3});
+  assert.equal(doubleChance.market,'double_chance');
+  assert.equal(doubleChance.selection,'home_or_draw');
+  assert.equal(pipelineCanonicalQuote({market:'double_chance',selection:'not_a_real_selection',decimalOdd:1.3}),null);
+  const handicap=pipelineCanonicalQuote({market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.95});
+  assert.equal(handicap.market,'asian_handicap');
+  assert.equal(handicap.line,-0.5);
+  // A handicap with no line at all can never be identified against a specific line -- reject,
+  // never default it to a fabricated value.
+  assert.equal(pipelineCanonicalQuote({market:'asian_handicap',selection:'home',decimalOdd:1.95}),null);
+  const cards=pipelineCanonicalQuote({market:'total_cards',selection:'over',line:4.5,decimalOdd:1.85});
+  assert.equal(cards.market,'total_cards');
+  assert.equal(cards.line,4.5);
 });
 
 test('normalizes only governed markets for every bookmaker, not Bet365 alone',()=>{
@@ -37,11 +54,20 @@ test('normalizes only governed markets for every bookmaker, not Bet365 alone',()
     Pinnacle:markets(2.02,3.08,4.02,1.76,1.94,1.91,1.89)
   }};
   const odds=normalizeAllGovernedMarkets({},payload,nowMs);
-  assert.equal(odds.some(row=>row.market==='btts'||row.market==='total_goals'||row.market==='double_chance'),false);
-  assert.deepEqual(new Set(odds.map(row=>row.market)),GOVERNED_PREMATCH_MARKETS);
+  assert.equal(odds.some(row=>row.market==='btts'||row.market==='total_goals'),false);
+  // double_chance is now a real, surfaced governed market -- no longer silently dropped.
+  assert.equal(odds.some(row=>row.market==='double_chance'),true);
+  // This fixture only exercises ML/BTTS/Totals/DoubleChance -- its produced markets are a
+  // subset of the full governed set (which also covers draw_no_bet/asian_handicap/
+  // european_handicap/total_corners/total_cards, not present in this particular fixture).
+  for(const market of new Set(odds.map(row=>row.market)))assert.ok(GOVERNED_PREMATCH_MARKETS.has(market),`${market} must be a recognized governed market`);
   assert.equal(completeBookmakersForMarket(odds,'match_winner').size,3);
   assert.equal(completeBookmakersForMarket(odds,'both_teams_to_score').size,3);
   assert.equal(completeBookmakersForMarket(odds,'total_goals_over_2_5').size,3);
+  // This fixture's Double Chance row only supplies one of the three real selections
+  // (home_or_draw), so no bookmaker is "complete" for it here -- covered with a full
+  // three-selection fixture in the dedicated test below instead.
+  assert.equal(completeBookmakersForMarket(odds,'double_chance').size,0);
 });
 
 test('accepts a consensus only when Bet365 and two peers are complete in the same market',()=>{
@@ -53,6 +79,59 @@ test('accepts a consensus only when Bet365 and two peers are complete in the sam
   assert.equal(governedConsensusMarket(mergeConsensusOdds([],complete)).market,'match_winner');
   const incomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='draw'));
   assert.equal(governedConsensusMarket(mergeConsensusOdds([],incomplete)),null);
+});
+
+// 2026-08-03 (1X2-bias fix): proves the actual objective -- the system can now select
+// non-1X2 markets when three real bookmakers (including Bet365) genuinely agree, using the
+// exact same MIN_VALID_BOOKMAKERS=3 / Bet365-mandatory rules as match_winner already had.
+// Nothing here relaxes those rules; it only stops discarding markets that already met them.
+test('accepts a real double_chance consensus once three bookmakers are genuinely complete',()=>{
+  const complete=['home_or_draw','away_or_draw','home_or_away'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'double_chance',selection,decimalOdd:1.3,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'double_chance',selection,decimalOdd:1.32,timestamp:fresh},
+    {bookmaker:'Pinnacle',market:'double_chance',selection,decimalOdd:1.31,timestamp:fresh}
+  ]);
+  const consensus=governedConsensusMarket(mergeConsensusOdds([],complete));
+  assert.equal(consensus.market,'double_chance');
+  const incomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='home_or_away'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],incomplete)),null);
+});
+
+// The critical safety property: a line-bearing family must never let bookmakers on DIFFERENT
+// real lines be counted together as if they were the same market, even when doing so would
+// produce an apparent "3 bookmakers". Anchored on Bet365's own quoted line specifically.
+test('asian_handicap consensus is anchored on the exact line Bet365 quotes -- never merges a different real line into apparent depth',()=>{
+  const sameLine=['home','away'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.9,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.92,timestamp:fresh}
+  ]);
+  // A third bookmaker quotes a genuinely DIFFERENT line (-1.0) -- must never count toward the
+  // -0.5 consensus that Bet365 actually quotes.
+  const differentLine=['home','away'].map(selection=>({bookmaker:'Pinnacle',market:'asian_handicap',selection,line:-1.0,decimalOdd:2.05,timestamp:fresh}));
+  const insufficient=governedConsensusMarket(mergeConsensusOdds([],[...sameLine,...differentLine]));
+  assert.equal(insufficient,null,'must not accept -0.5 as consensus with only 2 real bookmakers on that exact line, even though a 3rd bookmaker exists on a different real line');
+  // Once a THIRD bookmaker genuinely quotes the SAME -0.5 line Bet365 quotes, consensus forms.
+  const thirdOnSameLine=['home','away'].map(selection=>({bookmaker:'Pinnacle',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.95,timestamp:fresh}));
+  const accepted=governedConsensusMarket(mergeConsensusOdds([],[...sameLine,...thirdOnSameLine,...differentLine]));
+  assert.equal(accepted.market,'asian_handicap');
+  assert.equal(accepted.line,-0.5);
+});
+
+test('draw_no_bet and total_corners also produce valid canonical quotes eligible for real consensus',()=>{
+  const drawNoBet=['home','away'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'draw_no_bet',selection,decimalOdd:1.75,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'draw_no_bet',selection,decimalOdd:1.77,timestamp:fresh},
+    {bookmaker:'Pinnacle',market:'draw_no_bet',selection,decimalOdd:1.76,timestamp:fresh}
+  ]);
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],drawNoBet)).market,'draw_no_bet');
+  const corners=['over','under'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'total_corners',selection,line:9.5,decimalOdd:1.9,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'total_corners',selection,line:9.5,decimalOdd:1.92,timestamp:fresh},
+    {bookmaker:'Pinnacle',market:'total_corners',selection,line:9.5,decimalOdd:1.88,timestamp:fresh}
+  ]);
+  const cornersConsensus=governedConsensusMarket(mergeConsensusOdds([],corners));
+  assert.equal(cornersConsensus.market,'total_corners');
+  assert.equal(cornersConsensus.line,9.5);
 });
 
 test('selected-account recovery accepts complete BTTS consensus without spending API-Football quota',async()=>{
