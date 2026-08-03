@@ -1,8 +1,10 @@
 const { runFeedPickPipeline } = require('../ingestion/feed-pipeline');
-const { apiFootballRateSnapshot } = require('../intelligence/api-football-backpressure');
+const { apiFootballRateSnapshot, requestApiFootballStatus } = require('../intelligence/api-football-backpressure');
+const { DEFAULT_API_BASE } = require('../intelligence/intelligence-evidence-join');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 function text(value) { return String(value ?? '').trim(); }
+function finite(value) { if (value === null || value === undefined || value === '') return null; const parsed = Number(value); return Number.isFinite(parsed) ? parsed : null; }
 function json(body, status = 200) { return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS }); }
 function tokenFrom(request) { const bearer = text(request.headers.get('authorization')); return bearer.toLowerCase().startsWith('bearer ') ? text(bearer.slice(7)) : text(request.headers.get('x-admin-token')); }
 function sameText(left, right) { const a = text(left), b = text(right); if (!a || !b || a.length !== b.length) return false; let mismatch = 0; for (let i = 0; i < a.length; i += 1) mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i); return mismatch === 0; }
@@ -102,4 +104,57 @@ async function handlePrematchAuditOnlyScan(request, env = {}, fetchImpl = fetch)
   return json({ ok: true, ...result, diagnostics, safety: auditOnlySafety(result) });
 }
 
-module.exports = { handlePrematchAuditOnlyScan, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+// 2026-07-31 diagnosis (PR #812): API-Football's own account/subscription endpoint (/status)
+// is the cheapest, most stable real call for exactly one question -- "is this account active
+// and how much daily quota is left" -- without running any market scan. A single real call,
+// never retried, sharing the same queue/classifier as the full scan so a failure here is
+// diagnosed identically to one during a real scan.
+const PREVIOUS_API_FOOTBALL_CLASSIFICATION = 'DAILY_QUOTA_EXHAUSTED';
+async function handleApiFootballMinimalDiagnostic(request, env = {}, fetchImpl = fetch) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'POST' && request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const calledAt = new Date().toISOString();
+  const fingerprint = await keyFingerprint(env.BETPRO_API_FOOTBALL_KEY);
+  const apiKey = text(env.BETPRO_API_FOOTBALL_KEY);
+  if (!apiKey) return json({ ok: false, error: 'API_FOOTBALL_KEY_NOT_CONFIGURED', calledAt, keyFingerprint: fingerprint }, 424);
+  const endpointPath = '/status';
+  const url = `${DEFAULT_API_BASE}${endpointPath}`;
+  let account = null, httpStatus = null, providerMessage = null, classification = null, ok = false;
+  try {
+    const result = await requestApiFootballStatus({ url, headers: { accept: 'application/json', 'x-apisports-key': apiKey }, fetchImpl: guardedFetch(fetchImpl) });
+    account = result.account;
+    httpStatus = result.httpStatus ?? 200;
+    ok = true;
+  } catch (error) {
+    if (error?.observation) {
+      httpStatus = error.observation.httpStatus;
+      providerMessage = error.observation.providerErrorText;
+      classification = error.classification || error.observation.classification;
+    } else {
+      httpStatus = null;
+      providerMessage = text(error?.message);
+      classification = 'PROVIDER_UNAVAILABLE';
+    }
+  }
+  const snapshot = apiFootballRateSnapshot();
+  const requestsUsed = finite(account?.requests?.current);
+  const dailyLimit = finite(account?.requests?.limit_day);
+  return json({
+    ok,
+    calledAt,
+    keyFingerprint: fingerprint,
+    endpoint: endpointPath,
+    httpStatus,
+    providerMessage,
+    dailyLimit,
+    requestsUsed,
+    requestsRemaining: dailyLimit !== null && requestsUsed !== null ? Math.max(0, dailyLimit - requestsUsed) : null,
+    rateLimitHeaders: { limit: snapshot.limit, remaining: snapshot.remaining },
+    plan: { name: text(account?.subscription?.plan) || null, active: account?.subscription?.active === true, end: account?.subscription?.end || null },
+    classification,
+    comparisonToPreviousFailure: { previousClassification: PREVIOUS_API_FOOTBALL_CLASSIFICATION, resolved: ok === true },
+    safety: { mode: 'API_FOOTBALL_MINIMAL_DIAGNOSTIC', telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0 }
+  }, ok ? 200 : 424);
+}
+
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };

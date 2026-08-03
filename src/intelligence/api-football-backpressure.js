@@ -140,8 +140,31 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     throw new Error('api_football_request_failed');
   }
 
+  // 2026-07-31: the cheapest, most stable API-Football endpoint that exists specifically to
+  // answer "is this account active and how much daily quota is left" -- /status. Unlike
+  // requestRows(), it does NOT expect payload.response to be an array (API-Football's /status
+  // response shape is {account, subscription:{plan,end,active}, requests:{current,limit_day}}),
+  // and it never retries on a 429/daily-limit response -- a single real, minimal call, not a
+  // scan. Shares the same serialized queue and the same recordObservation()/classifier as
+  // requestRows(), so a failure here is diagnosed identically.
+  async function requestStatus({ url, headers = {}, fetchImpl = fetch } = {}) {
+    if (!url) throw new Error('api_football_url_required');
+    const response = await queuedRequest(() => fetchImpl(url, { headers }));
+    let payload = null;
+    try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
+    const detail = flattenErrors(payload?.errors);
+    if (!response?.ok || detail) {
+      const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+      const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
+      error.classification = observation.classification;
+      error.observation = observation;
+      throw error;
+    }
+    return { account: payload?.response ?? null, httpStatus: response?.status ?? null };
+  }
+
   function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved }; }
-  return { requestRows, snapshot };
+  return { requestRows, requestStatus, snapshot };
 }
 
 const singleton = createApiFootballBackpressure();
@@ -153,6 +176,7 @@ module.exports = {
   MAX_RETRIES,
   createApiFootballBackpressure,
   requestApiFootballRows: singleton.requestRows,
+  requestApiFootballStatus: singleton.requestStatus,
   apiFootballRateSnapshot: singleton.snapshot,
   isRateLimited,
   flattenErrors,

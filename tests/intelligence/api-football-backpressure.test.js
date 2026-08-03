@@ -133,3 +133,40 @@ test('requestRows records a redacted, differentiated observation on a real daily
   assert.equal(observed.classification, 'DAILY_QUOTA_EXHAUSTED');
   assert.ok(observed.observedAt);
 });
+
+// 2026-07-31: requestStatus() -- the minimal, single-call /status diagnostic used to confirm
+// a plan renewal without running any market scan. Unlike requestRows(), it accepts an object
+// (account/subscription/requests), never an array, and never retries.
+test('requestStatus returns the real account/subscription/requests shape on success, without recording a misleading error observation', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  const { account, httpStatus } = await limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ response:{ subscription:{ plan:'Pro', end:'2027-01-01', active:true }, requests:{ current:12, limit_day:7500 } } } })
+  });
+  assert.equal(account.subscription.active, true);
+  assert.equal(account.requests.limit_day, 7500);
+  assert.equal(httpStatus, 200);
+  // A clean success must never populate lastObserved with a fabricated error classification.
+  assert.equal(limiter.snapshot().lastObserved, null);
+});
+
+test('requestStatus classifies a real daily-quota-exhausted /status failure identically to requestRows', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await assert.rejects(() => limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ errors:{ requests:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' } } })
+  }), error => { assert.equal(error.classification, 'DAILY_QUOTA_EXHAUSTED'); return true; });
+});
+
+test('requestStatus never retries, unlike requestRows -- a single real call only', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  let calls = 0;
+  await assert.rejects(() => limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => { calls += 1; return response({ status:429, remaining:0, payload:{ errors:{ rateLimit:'Too many requests per minute' } } }); }
+  }));
+  assert.equal(calls, 1);
+});
