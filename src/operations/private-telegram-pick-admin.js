@@ -60,6 +60,7 @@ function formBandsSection(pub){
       formatBandLine('Forma inmediata (últimos 5)',form.bands?.last5,5),
       formatBandLine('Tendencia (últimos 10)',form.bands?.last10,10),
       formatBandLine('Base ampliada (últimos 20)',form.bands?.last20,20),
+      formatBandLine('Temporada actual completa',form.bands?.season),
       formatBandLine(`Rendimiento como ${venueLabel}`,form.venueSplit?.[venueKey])
     ];
   };
