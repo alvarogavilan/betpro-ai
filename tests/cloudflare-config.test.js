@@ -49,6 +49,10 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway');
   assert.equal(vars.BETPRO_THE_ODDS_API_MARKETS, 'h2h,totals,btts,spreads');
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
+  // 2026-08-03: BETPRO_LIVE_SKIP_PREMATCH_FEED must stay explicitly "false" in git -- keep_vars=true
+  // otherwise lets a stale out-of-band Cloudflare value (set during an earlier LIVE-only
+  // investigation) silently survive every deploy and force PREMATCH_DISABLED_LIVE_ONLY_ISOLATION.
+  assert.equal(vars.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'false');
 
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);

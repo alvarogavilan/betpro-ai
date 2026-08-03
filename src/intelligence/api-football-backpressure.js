@@ -11,11 +11,16 @@ function flattenErrors(value) { if (!value) return ''; if (typeof value === 'str
 function isRateLimited(status, detail) { return Number(status) === 429 || /too many requests|rate.?limit|requests per minute/i.test(text(detail)); }
 function redactedEndpoint(url) { try { return new URL(String(url)).pathname; } catch (_) { return null; } }
 
-// Differentiated provider-error classification (2026-07-31 diagnosis). Deliberately narrow:
-// DAILY_QUOTA_EXHAUSTED is only ever returned when there is unambiguous evidence -- an
-// explicit "remaining=0" header, or a provider message that literally names a DAILY limit
-// (not a generic "rate limit" phrase, which is MINUTE_RATE_LIMITED instead). A 403 with no
-// conclusive body text is deliberately left as FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED
+// Differentiated provider-error classification (2026-07-31 diagnosis; corrected 2026-08-03
+// after real production evidence -- audit-only scan run 30824642011 -- confirmed the bug this
+// comment used to describe as a feature). API-Football's X-RateLimit-Limit/X-RateLimit-Remaining
+// headers are the PER-MINUTE window (real observed evidence: headerRequestsLimit=300, matching
+// the account's per-minute plan tier, not the 7500/day budget reported separately by /status's
+// requests.limit_day). So headerRemaining===0 on its own is only ever real evidence of
+// MINUTE_RATE_LIMITED -- it must NEVER by itself produce DAILY_QUOTA_EXHAUSTED, which now fires
+// ONLY on an explicit provider message that literally names a DAILY limit (checked first, so a
+// real daily-limit message still wins even if a stale/zero header is also present). A 403 with
+// no conclusive body text is deliberately left as FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED
 // rather than guessed into either ENDPOINT_NOT_INCLUDED_IN_PLAN, FORBIDDEN_OR_PERMISSION_DENIED,
 // or DAILY_QUOTA_EXHAUSTED -- a real API-Football account can return a bare 403 for more than
 // one underlying reason, and inferring which one without body evidence would be exactly the
@@ -32,8 +37,8 @@ function classifyApiFootballError({ status = null, bodyErrorText = '', headerRem
   const numericStatus = Number(status);
   if (numericStatus >= 500) return 'PROVIDER_UNAVAILABLE';
   if (numericStatus === 401 || INVALID_KEY_TEXT_PATTERN.test(text_)) return 'INVALID_API_KEY';
-  if (headerRemaining === 0 || DAILY_QUOTA_TEXT_PATTERN.test(text_)) return 'DAILY_QUOTA_EXHAUSTED';
-  if (numericStatus === 429 || MINUTE_RATE_LIMIT_TEXT_PATTERN.test(text_)) return 'MINUTE_RATE_LIMITED';
+  if (DAILY_QUOTA_TEXT_PATTERN.test(text_)) return 'DAILY_QUOTA_EXHAUSTED';
+  if (numericStatus === 429 || MINUTE_RATE_LIMIT_TEXT_PATTERN.test(text_) || headerRemaining === 0) return 'MINUTE_RATE_LIMITED';
   if (numericStatus === 403) {
     if (ENDPOINT_NOT_INCLUDED_TEXT_PATTERN.test(text_)) return 'ENDPOINT_NOT_INCLUDED_IN_PLAN';
     if (PERMISSION_DENIED_TEXT_PATTERN.test(text_)) return 'FORBIDDEN_OR_PERMISSION_DENIED';
