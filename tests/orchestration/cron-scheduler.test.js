@@ -103,7 +103,7 @@ test('cron scheduler runs the full dry-run feed to pick pipeline and persists st
   assert.equal(result.ok, true);
   assert.equal(result.dryRun, true);
   assert.equal(result.metrics.opportunitiesAccepted, 3);
-  assert.equal(result.metrics.bestPickId, 'INGEST-fx-1001-match_winner-Real-Madrid-FixtureBook');
+  assert.equal(result.metrics.bestPickId, 'INGEST-fx-1001-match_winner-full_match--Real-Madrid-FixtureBook');
   assert.equal(result.cadence.intervalMinutes,15);
   assert.equal(result.cadence.mode,'candidate_follow_up');
   const status = await scheduler.schedulerStatus(e);
@@ -169,7 +169,7 @@ test('public provider errors are reduced to stable safe categories',()=>{
 });
 
 test('public pick status route is GET-only and isolated from publication routes',()=>{
-  const router=fs.readFileSync('src/runtime/worker-router.js','utf8');
+  const router=fs.readFileSync('src/runtime/worker-router-base.js','utf8');
   const route=router.indexOf("p === '/api/operations/pick-status'");
   assert.ok(route>=0);
   const excerpt=router.slice(route,route+320);
@@ -179,15 +179,15 @@ test('public pick status route is GET-only and isolated from publication routes'
   assert.doesNotMatch(excerpt,/deliver|publish|send|telegram/i);
 });
 
-test('cron scheduler detects unchanged forced runs for deduplication', async () => {
+test('forced scans remain observable even when the payload is unchanged', async () => {
   const e = env();
   await scheduler.runCronScheduler({ env: e, nowMs:Date.parse('2026-07-21T18:00:00.000Z') });
   const second = await scheduler.runCronScheduler({ env: e, force:true, nowMs:Date.parse('2026-07-21T18:01:00.000Z') });
   assert.equal(second.skipped, false);
   assert.equal(second.changes.hasChanges, false);
   const status = await scheduler.schedulerStatus(e);
-  assert.equal(status.state.deduplication.skippedUnchanged, true);
-  assert.equal(status.auditLast.type, 'scheduler_unchanged');
+  assert.equal(status.state.deduplication.skippedUnchanged, false);
+  assert.equal(status.auditLast.type, 'scheduler_completed');
 });
 
 test('detectChanges reports new events and changed odds', () => {
