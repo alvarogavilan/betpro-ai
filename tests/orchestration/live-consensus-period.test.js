@@ -11,9 +11,12 @@ function event(){return{fixtureId:777,competition:'Test League',homeTeam:'Alpha'
 function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
 
 test('LIVE market identity separates first-half and full-time lines',async()=>{
-  const {liveMarketIdentity}=await loadModule();
-  assert.notEqual(liveMarketIdentity(candidate('1h')),liveMarketIdentity({...candidate('live'),market:'total_goals_live'}));
-  assert.match(liveMarketIdentity(candidate('1h')),/\|1h$/);
+  const {exactLiveQuotes}=await loadModule();
+  const quotes=[quote('Bet365','1h'),quote('Bet365','live',2.01)];
+  const firstHalf=exactLiveQuotes(candidate('1h'),quotes);
+  const fullTime=exactLiveQuotes({...candidate('live'),market:'total_goals_live'},quotes);
+  assert.deepEqual(firstHalf.map(item=>item.period),['1h']);
+  assert.deepEqual(fullTime.map(item=>item.period),['live']);
 });
 
 test('exact LIVE quotes require market, selection, line and period',async()=>{
