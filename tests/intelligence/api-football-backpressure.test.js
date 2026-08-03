@@ -92,13 +92,25 @@ test('classifyApiFootballError: a bare 403 with no conclusive body text is FORBI
   assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
   assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'Something went wrong.' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
 });
-test('classifyApiFootballError: HTTP 429 or a minute-scoped rate-limit phrase is MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED', () => {
+// 2026-08-03: corrected after real production evidence (audit-only scan run 30824642011) showed
+// the EXACT real minute-limit message classified as DAILY_QUOTA_EXHAUSTED because headerRemaining
+// was checked (and matched) before the minute-scoped text/429 check. X-RateLimit-Remaining is
+// confirmed to be API-Football's PER-MINUTE counter (limit observed as 300, not the 7500/day
+// budget), so it must never by itself imply a DAILY exhaustion.
+test('classifyApiFootballError: HTTP 429, a minute-scoped rate-limit phrase, or a bare remaining=0 header is MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED', () => {
   assert.equal(classifyApiFootballError({ status:429, bodyErrorText:'' }), 'MINUTE_RATE_LIMITED');
   assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' }), 'MINUTE_RATE_LIMITED');
+  // The exact real production case: the real minute-limit message AND a zero header together
+  // must still resolve to MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Too many requests. You have exceeded the limit of requests per minute of your subscription.', headerRemaining:0 }), 'MINUTE_RATE_LIMITED');
+  // A bare remaining=0 header with no daily-specific text at all is also MINUTE_RATE_LIMITED --
+  // the header itself is never a daily signal.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Some unrelated functional error', headerRemaining:0 }), 'MINUTE_RATE_LIMITED');
 });
-test('classifyApiFootballError: DAILY_QUOTA_EXHAUSTED only fires on remaining=0 or an explicit daily-limit message', () => {
+test('classifyApiFootballError: DAILY_QUOTA_EXHAUSTED only fires on an explicit daily-limit message, never on the per-minute header alone', () => {
   assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' }), 'DAILY_QUOTA_EXHAUSTED');
-  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Some unrelated functional error', headerRemaining:0 }), 'DAILY_QUOTA_EXHAUSTED');
+  // A real daily-limit message must still win even if a stale/zero header is also present.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.', headerRemaining:0 }), 'DAILY_QUOTA_EXHAUSTED');
   // The same generic "rate limit" wording without the word "day"/"daily" must NOT be
   // misclassified as a daily quota -- it stays MINUTE_RATE_LIMITED.
   assert.notEqual(classifyApiFootballError({ status:200, bodyErrorText:'rate limit exceeded' }), 'DAILY_QUOTA_EXHAUSTED');
