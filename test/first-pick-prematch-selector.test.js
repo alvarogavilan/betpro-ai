@@ -33,10 +33,11 @@ test('watcher chooses stronger non-1X2 market after comparing the governed marke
 
 test('watcher fails closed when supplied multimarket candidates lack exact evidence',()=>{
   const incomplete={sporting:evidence.sporting,market:evidence.market,historical:evidence.historical};
-  const readiness={ready:true,bestPick:{...common,market:'match_winner',selection:'home',odds:2},prematchMarketCandidates:[
-    {...common,marketFamily:'corners',market:'corners',selection:'over',line:9.5,bet365Odds:2,modelProbability:0.57,evidence:incomplete},
-    {...common,marketFamily:'totals',market:'totals',selection:'over',line:2.5,bet365Odds:2,modelProbability:0.57,evidence:incomplete},
-    {...common,marketFamily:'both_teams_to_score',market:'both_teams_to_score',selection:'yes',bet365Odds:2,modelProbability:0.57,evidence:incomplete}
+  const incompleteCommon={...common,evidence:incomplete,historicalContext:incomplete.historical,sportingAnalysis:incomplete.sporting,marketAnalysis:incomplete.market};
+  const readiness={ready:true,bestPick:{...incompleteCommon,market:'match_winner',selection:'home',odds:2},prematchMarketCandidates:[
+    {...incompleteCommon,marketFamily:'corners',market:'corners',selection:'over',line:9.5,bet365Odds:2,modelProbability:0.57},
+    {...incompleteCommon,marketFamily:'totals',market:'totals',selection:'over',line:2.5,bet365Odds:2,modelProbability:0.57},
+    {...incompleteCommon,marketFamily:'both_teams_to_score',market:'both_teams_to_score',selection:'yes',bet365Odds:2,modelProbability:0.57}
   ]};
   const selected=selectWatcherPrematchPick(readiness,now);
   assert.equal(selected.pick,null);
