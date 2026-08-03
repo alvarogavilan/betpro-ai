@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, marketAnalysis, fetchConfirmedAbsences, fetchStandingsContext, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, calendarCongestionContext, marketAnalysis, fetchConfirmedAbsences, fetchStandingsContext, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
@@ -262,4 +262,47 @@ test('fetchStandingsContext returns null when neither team appears in the real s
   const fetchImpl = async () => ({ ok: true, json: async () => ({ response: [{ league: { standings: [[{ rank: 1, team: { id: 999 }, points: 90 }]] } }] }) });
   const result = await fetchStandingsContext(39, 2026, 40, 41, { BETPRO_API_FOOTBALL_KEY: 'test' }, fetchImpl);
   assert.equal(result, null);
+});
+
+// "Carga de calendario" (2026-08-03): distinct from rest-days-since-last-match -- counts real
+// matches played inside a 14-day window before kickoff, from fixture dates already fetched.
+function daysAgoIso(days) { return new Date(Date.parse('2026-08-05T20:00:00Z') - days * 86400000).toISOString(); }
+test('calendarCongestionContext counts real matches within the window, never estimating beyond what was actually fetched', () => {
+  const homeRows = [1, 4, 8, 20].map((daysAgo, i) => completedFor(HOME, 999, daysAgoIso(daysAgo), i + 500));
+  const awayRows = [3].map((daysAgo, i) => completedFor(AWAY, 999, daysAgoIso(daysAgo), i + 600));
+  const context = calendarCongestionContext(upcomingFixture(), homeRows, awayRows, HOME, AWAY);
+  // 1, 4 and 8 days ago fall inside the 14-day window; 20 days ago does not.
+  assert.equal(context.homeMatches, 3);
+  assert.equal(context.awayMatches, 1);
+  assert.equal(context.windowDays, 14);
+});
+test('calendarCongestionContext never fabricates a count when no fixture kickoff is known', () => {
+  const context = calendarCongestionContext({ fixture: {} }, [completedFor(HOME, 999, daysAgoIso(1), 501)], [], HOME, AWAY);
+  assert.equal(context.homeMatches, null);
+  assert.equal(context.awayMatches, null);
+});
+test('buildRisks (via joinIntelligenceEvidence) discloses a real calendar-congestion risk when a team played 3+ real matches in the last 14 days', async () => {
+  const { joinIntelligenceEvidence } = require('../../src/intelligence/intelligence-evidence-join');
+  const kickoff = '2026-08-05T20:00:00.000Z';
+  function row(id, homeId, home, awayId, away, homeGoals, awayGoals, status, date) { return { fixture: { id, date, status: { short: status }, venue: { name: 'Test Ground' }, referee: 'Ref' }, league: { id: 10, name: 'Test League', season: 2026 }, teams: { home: { id: homeId, name: home }, away: { id: awayId, name: away } }, goals: { home: homeGoals, away: awayGoals } }; }
+  function resp(rows) { return { ok: true, status: 200, json: async () => ({ response: rows }) }; }
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return resp([row(100, 1, 'Congested FC', 2, 'Rival', null, null, 'NS', kickoff)]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return resp([
+      row(1, 1, 'Congested FC', 9, 'Opp A', 1, 0, 'FT', daysAgoIso(2)),
+      row(2, 9, 'Opp B', 1, 'Congested FC', 1, 1, 'FT', daysAgoIso(6)),
+      row(3, 1, 'Congested FC', 9, 'Opp C', 2, 2, 'FT', daysAgoIso(10))
+    ]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return resp([row(4, 2, 'Rival', 9, 'Opp D', 1, 0, 'FT', daysAgoIso(9))]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return resp([]);
+    if (parsed.pathname.endsWith('/injuries') || parsed.pathname.endsWith('/standings')) return resp([]);
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const opportunity = { eventId: 'congestion-event', homeTeam: 'Congested FC', awayTeam: 'Rival', kickoff, market: 'match_winner', selection: 'home', availableOdds: [{ bookmaker: 'Bet365', decimalOdd: 2, quoteTimestamp: kickoff }] };
+  const result = await joinIntelligenceEvidence([opportunity], { BETPRO_API_FOOTBALL_KEY: 'secret' }, fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.congestionContext.homeMatches, 3);
+  assert.ok(enriched.risks.some(risk => risk.includes('carga de calendario') && risk.includes('local')));
 });
