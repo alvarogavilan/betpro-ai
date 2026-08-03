@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, marketAnalysis, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
@@ -191,4 +191,17 @@ test('restDaysContext ignores a fetched row that is not actually before the fixt
   const homeRows = [completedFor(HOME, 999, '2026-08-10T20:00:00Z', 1)]; // AFTER the fixture kickoff -- must not be used
   const context = restDaysContext(upcomingFixture(), homeRows, [], HOME, AWAY);
   assert.equal(context.homeRestDays, null);
+});
+
+// OBJETIVO 4 (2026-08-03): marketAnalysis() must pass through discardedMarketConsensus
+// (attached upstream in odds-api-io-bet365-adapter.js when a real alternative market also
+// reached genuine consensus) as discardedMarkets, so it reaches the human-reviewed dossier.
+test('marketAnalysis surfaces real discardedMarketConsensus entries as discardedMarkets, capped at 8, never fabricating one when absent', () => {
+  const withAlternative = marketAnalysis({ market: 'match_winner', selection: 'home', discardedMarketConsensus: [{ market: 'double_chance', bookmakerCount: 3, selections: [{ selection: 'home_or_draw', averageOdd: 1.3, impliedProbabilityPct: 40.69 }] }] });
+  assert.equal(withAlternative.discardedMarkets.length, 1);
+  assert.equal(withAlternative.discardedMarkets[0].market, 'double_chance');
+  const withoutAlternative = marketAnalysis({ market: 'match_winner', selection: 'home' });
+  assert.deepEqual(withoutAlternative.discardedMarkets, []);
+  const capped = marketAnalysis({ market: 'match_winner', selection: 'home', discardedMarketConsensus: Array.from({ length: 12 }, (_, i) => ({ market: `alt_${i}` })) });
+  assert.equal(capped.discardedMarkets.length, 8);
 });

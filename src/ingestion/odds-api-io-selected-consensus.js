@@ -51,13 +51,13 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
     const providerOdds=adapter.normalizeAllGovernedMarkets(event,oddsResponse.body,nowMs);
     let candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)};
     let consensus=adapter.governedConsensusMarket(candidate.odds);
-    if(consensus){accepted.push({...candidate,consensusMarket:consensus.market});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}
+    if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}
     let matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
     if(matchWinnerBooks.has('bet365')&&matchWinnerBooks.size<3&&discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
       discovery.apiFootballThirdSourceAttempts++;
       const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,[...matchWinnerBooks]);
       discovery.apiFootballThirdBookmaker=third.diagnostics;discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...third.diagnostics});
-      if(third.event){candidate={...candidate,...third.event,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){accepted.push({...candidate,consensusMarket:consensus.market});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
+      if(third.event){candidate={...candidate,...third.event,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
       if(third.diagnostics?.rateLimited){discovery.rateLimited=true;break;}
       matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
     }
