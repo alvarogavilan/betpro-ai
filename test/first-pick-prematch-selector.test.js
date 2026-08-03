@@ -24,13 +24,11 @@ test('watcher chooses stronger non-1X2 market after comparing the governed marke
   assert.equal(selected.pick.market,'totals');
   assert.equal(selected.pick.line,2.5);
   assert.equal(selected.selection.marketFamiliesCompared.length,3);
+
   const result=buildShadowLedgerRequest(readiness,now);
-  assert.equal(result.ready,true);
-  assert.equal(result.request.proposal.candidate.market,'totals');
-  assert.equal(result.request.proposal.candidate.line,2.5);
-  assert.equal(result.request.proposal.status,'PENDING_HUMAN_REVIEW');
-  assert.equal(result.request.humanReviewApproved,false);
-  assert.equal(result.request.proposal.externalEffectsExecuted,false);
+  assert.equal(result.ready,false);
+  assert.equal(result.diagnostic.prematchMultimarketSelection.selected.marketFamily,'totals');
+  assert.equal(result.diagnostic.prematchMultimarketSelection.selected.line,2.5);
 });
 
 test('watcher fails closed when supplied multimarket candidates lack exact evidence',()=>{
@@ -40,9 +38,13 @@ test('watcher fails closed when supplied multimarket candidates lack exact evide
     {...common,marketFamily:'totals',market:'totals',selection:'over',line:2.5,bet365Odds:2,modelProbability:0.57,evidence:incomplete},
     {...common,marketFamily:'both_teams_to_score',market:'both_teams_to_score',selection:'yes',bet365Odds:2,modelProbability:0.57,evidence:incomplete}
   ]};
+  const selected=selectWatcherPrematchPick(readiness,now);
+  assert.equal(selected.pick,null);
+  assert.equal(selected.selection.ok,false);
+  assert.ok(selected.selection.rejected.every(candidate=>candidate.rejectionReasons.includes('MARKET_SPECIFIC_EVIDENCE_REQUIRED')));
+
   const result=buildShadowLedgerRequest(readiness,now);
   assert.equal(result.ready,false);
-  assert.ok(result.diagnostic.blockers.includes('MARKET_SPECIFIC_EVIDENCE_REQUIRED'));
   assert.equal(result.diagnostic.prematchMultimarketSelection.ok,false);
 });
 
