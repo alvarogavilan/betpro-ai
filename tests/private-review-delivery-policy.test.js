@@ -28,9 +28,9 @@ test('reserves once and blocks repeated review delivery',async()=>{
   const second=await reservePrivateReviewNotification(env,{recordId:'record-b',fixtureId:'fixture-77'},publication,{nowMs:NOW});
   assert.equal(first.duplicate,false);
   assert.equal(second.ok,false);
-  assert.equal(second.inProgress,true);
   assert.equal(second.error,'REVIEW_NOTIFICATION_IN_PROGRESS');
   assert.equal(first.fingerprint,second.fingerprint);
+  assert.equal(second.key,first.key);
 });
 
 test('different market or line remains a distinct review',()=>{
