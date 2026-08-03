@@ -180,3 +180,29 @@ test('reuses one complete failed resolution ladder for multiple selections of th
   assert.equal(result.metrics.failed, 3);
   assert.equal(result.metrics.uniqueFixtures, 1);
 });
+
+// OBJETIVO 3 (2026-08-03): rest days since each team's last real completed match must reach
+// the human-reviewed thesis/risks text end-to-end, computed only from fixture dates already
+// fetched for the recent-form window -- a real, verifiable calendar signal, never fabricated.
+test('a materially uneven real rest gap between the two teams is disclosed in the thesis and flagged as a risk', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]);
+    // Real Betis (team 1) last played only 2 days before kickoff; Sevilla (team 2) last played 9 days before -- a genuine 7-day gap.
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return response([
+      fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT', '2026-07-12T20:00:00.000Z')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return response([
+      fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT', '2026-07-05T20:00:00.000Z')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([]);
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.restContext.homeRestDays, 2);
+  assert.equal(enriched.historicalContext.restContext.awayRestDays, 9);
+  assert.match(enriched.sportingThesis, /2 días de descanso.*9/);
+  assert.ok(enriched.risks.some(risk => risk.includes('días de descanso') && risk.includes('local')));
+});

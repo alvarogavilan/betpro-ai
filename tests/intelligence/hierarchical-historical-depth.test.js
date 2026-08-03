@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
+const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsForTeam, seasonRowsForTeam, weightedFormProfile, restDaysContext, HISTORICAL_DEPTH_LIMIT } = require('../../src/intelligence/intelligence-evidence-join');
 
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
@@ -162,4 +162,33 @@ test('seasonRowsForTeam fetches the full completed current season in a single re
   const withoutSeason = await seasonRowsForTeam(TEAM_ID, { league: {} }, env, fetchImpl);
   assert.deepEqual(withoutSeason, { rows: [], attempts: [] });
   assert.equal(calls.length, 1, 'no request at all is made when no real season is known');
+});
+
+// OBJETIVO 3 (2026-08-03): rest days since each team's last real completed match, computed
+// only from fixture dates already fetched -- never a new lookup, never a fabricated value.
+const HOME = 40, AWAY = 41;
+function upcomingFixture(kickoff = '2026-08-05T20:00:00Z') { return { fixture: { id: 900, date: kickoff } }; }
+function completedFor(teamId, opponentId, daysBeforeKickoffIso, id) { return { fixture: { id, date: daysBeforeKickoffIso, status: { short: 'FT' } }, teams: { home: { id: teamId }, away: { id: opponentId } }, goals: { home: 1, away: 0 } }; }
+
+test('restDaysContext computes real rest days for each team from their own most recent completed match, never guessing', () => {
+  const homeRows = [completedFor(HOME, 999, '2026-07-29T20:00:00Z', 1)]; // 7 days before kickoff
+  const awayRows = [completedFor(AWAY, 999, '2026-08-02T20:00:00Z', 2)]; // 3 days before kickoff
+  const context = restDaysContext(upcomingFixture(), homeRows, awayRows, HOME, AWAY);
+  assert.equal(context.homeRestDays, 7);
+  assert.equal(context.awayRestDays, 3);
+  assert.equal(context.restDaysDeltaAbs, 4);
+  assert.equal(context.homeLastMatchDate, '2026-07-29T20:00:00Z');
+});
+
+test('restDaysContext never fabricates a value when no prior completed match exists in the fetched window', () => {
+  const context = restDaysContext(upcomingFixture(), [], [], HOME, AWAY);
+  assert.equal(context.homeRestDays, null);
+  assert.equal(context.awayRestDays, null);
+  assert.equal(context.restDaysDeltaAbs, null);
+});
+
+test('restDaysContext ignores a fetched row that is not actually before the fixture kickoff (e.g. stale/future data)', () => {
+  const homeRows = [completedFor(HOME, 999, '2026-08-10T20:00:00Z', 1)]; // AFTER the fixture kickoff -- must not be used
+  const context = restDaysContext(upcomingFixture(), homeRows, [], HOME, AWAY);
+  assert.equal(context.homeRestDays, null);
 });
