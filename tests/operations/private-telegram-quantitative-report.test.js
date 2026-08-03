@@ -39,7 +39,7 @@ test('private review displays the complete grounded quantitative profile',()=>{
   assert.match(message,/mejor cuota observable es 2\.06 en Pinnacle/i);
   assert.match(message,/profundidad contrastada alcanza 3 operadores/i);
   assert.match(message,/dispersión del consenso es 3\.0%/i);
-  assert.match(message,/Calidad técnica del expediente: 72\.0%/i);
+  assert.match(message,/Calidad técnica del expediente:<\/b> 72\.0%/i);
   assert.match(message,/calidad de datos 91\.0%/i);
   assert.match(message,/riesgo cuantificado 31\.0%/i);
   assert.ok(message.length<4096,`rich private report length ${message.length} exceeds Telegram limit`);
