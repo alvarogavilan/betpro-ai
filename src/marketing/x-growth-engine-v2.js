@@ -34,6 +34,15 @@ function cycleIndex(date, length) {
   return Math.abs(days) % length;
 }
 
+function stableId(value) {
+  let hash = 2166136261;
+  for (const character of text(value)) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 const CONTENT = Object.freeze({
   9: Object.freeze([
     {
@@ -47,7 +56,7 @@ const CONTENT = Object.freeze({
   ]),
   13: Object.freeze([
     {
-      content: '🔎 RADAR BETPRO AI\n\nAntes de señalar un partido revisamos:\n• Bet365 verificable\n• contraste con más mercados\n• bajas y alineaciones\n• tesis deportiva\n• precio mínimo\n\nSíguenos para ver el proceso, no solo el resultado. #Futbol',
+      content: '🔎 RADAR BETPRO AI\n\nAntes de señalar un partido revisamos Bet365, contraste de mercado, bajas, alineaciones, tesis deportiva y precio mínimo.\n\nSíguenos para ver el proceso, no solo el resultado. #Futbol',
       evidenceReference: 'betpro-growth:radar-checklist:v2'
     },
     {
@@ -88,13 +97,26 @@ function buildTemplate(now, slot, env = {}) {
   return content.length <= 280 ? { ...variant, content, date: local.date, slot } : variant;
 }
 
-async function chooseGrowthContent(env, now, slot, options = {}) {
-  if (slot !== 9) {
-    const verified = await buildVerifiedPipelinePost(env, slot, options);
-    if (verified.ok) return verified;
-  }
-  const fallback = buildTemplate(now, slot, env);
-  return fallback ? { ok: true, ...fallback, strategy: 'FOLLOWER_GROWTH_V2_FALLBACK' } : null;
+async function enqueueSelected(env, selected, now, local, options = {}) {
+  const reference = text(selected.evidenceReference);
+  const result = await enqueueMarketingPost(env, {
+    id: `x-growth-event-${local.date}-${stableId(reference)}`,
+    kind: 'INSIGHT',
+    content: selected.content,
+    evidenceReference: reference,
+    automaticPolicyRequested: true,
+    scheduledFor: now
+  }, { ...options, now });
+
+  return {
+    ...result,
+    scheduled: result.ok === true,
+    strategy: selected.strategy || 'FOLLOWER_GROWTH_V4',
+    evidenceSource: selected.strategy === 'VERIFIED_PIPELINE_PROOF' ? 'PUBLIC_PICK_STATUS' : 'GOVERNED_FALLBACK',
+    date: local.date,
+    slot: selected.slot ?? null,
+    eventDriven: selected.strategy === 'VERIFIED_PIPELINE_PROOF'
+  };
 }
 
 export async function scheduleFollowerGrowthPost(env = {}, options = {}) {
@@ -104,30 +126,21 @@ export async function scheduleFollowerGrowthPost(env = {}, options = {}) {
 
   const now = text(options.now) || new Date().toISOString();
   const local = madridParts(now);
+
+  // Every scheduler cycle first checks for a material, verified runtime change.
+  // Duplicate-content and spacing policies remain enforced by x-marketing-os.
+  const proofMode = local.hour >= 21 ? 21 : 18;
+  const verified = await buildVerifiedPipelinePost(env, proofMode, options);
+  if (verified.ok) return enqueueSelected(env, verified, now, local, options);
+
+  // Fixed slots are now only a fallback when no verified event-driven content exists.
   const slot = [...SLOTS].reverse().find((hour) => hour <= local.hour);
-  if (slot === undefined) return { ok: true, scheduled: false, skipped: 'no_due_growth_slot' };
+  if (slot === undefined) return { ok: true, scheduled: false, skipped: 'no_verified_event_or_due_fallback' };
 
-  const selected = await chooseGrowthContent(env, now, slot, options);
-  if (!selected) return { ok: false, scheduled: false, blockers: ['X_GROWTH_CONTENT_REQUIRED'] };
-
-  const result = await enqueueMarketingPost(env, {
-    id: `x-growth-v3-${local.date}-${String(slot).padStart(2, '0')}`,
-    kind: 'INSIGHT',
-    content: selected.content,
-    evidenceReference: selected.evidenceReference,
-    automaticPolicyRequested: true,
-    scheduledFor: now
-  }, { ...options, now });
-
-  return {
-    ...result,
-    scheduled: result.ok === true,
-    strategy: selected.strategy || 'FOLLOWER_GROWTH_V3',
-    evidenceSource: selected.strategy === 'VERIFIED_PIPELINE_PROOF' ? 'PUBLIC_PICK_STATUS' : 'GOVERNED_FALLBACK',
-    date: local.date,
-    slot
-  };
+  const fallback = buildTemplate(now, slot, env);
+  if (!fallback) return { ok: false, scheduled: false, blockers: ['X_GROWTH_CONTENT_REQUIRED'] };
+  return enqueueSelected(env, { ok: true, ...fallback, strategy: 'FOLLOWER_GROWTH_V4_FALLBACK', slot }, now, local, options);
 }
 
-export { CONTENT, buildTemplate, chooseGrowthContent, madridParts };
+export { CONTENT, buildTemplate, madridParts, stableId };
 export default { scheduleFollowerGrowthPost };
