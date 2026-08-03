@@ -7,6 +7,7 @@ import { handleXPublicFailureStatus } from '../operations/x-public-failure-statu
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
+import { scheduleFollowerGrowthPost } from '../marketing/x-growth-engine-v2.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
@@ -112,6 +113,19 @@ export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWor
   return [initial[0],followUpResult[0],initial[1]];
 }
 
+async function runDefaultScheduledCycle(controller,env,ctx){
+  const now=new Date(Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now()).toISOString();
+  const growth=await Promise.resolve(scheduleFollowerGrowthPost(env,{now})).catch(error=>({ok:false,error:String(error?.message||error)}));
+  const remaining=await Promise.allSettled([
+    worker.scheduled(controller,env,ctx),
+    runAutomaticShadowSettlement(env)
+  ]);
+  return [
+    {status:growth?.ok===false?'rejected':'fulfilled',value:growth},
+    ...remaining
+  ];
+}
+
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
@@ -140,9 +154,6 @@ export default {
       return runLiveScheduledCycle({controller,env,ctx});
     }
 
-    return Promise.allSettled([
-      worker.scheduled(controller, env, ctx),
-      runAutomaticShadowSettlement(env)
-    ]);
+    return runDefaultScheduledCycle(controller,env,ctx);
   }
 };
