@@ -71,8 +71,13 @@ test('recovers the first distributed three-bookmaker consensus and stops', async
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.equal(result.events[0].odds.length,9);
-  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
+  assert.ok(result.events[0].odds.length>=9);
+  const moneyline=result.events[0].odds.filter(row=>row.market==='match_winner');
+  assert.equal(moneyline.length,9);
+  assert.equal(new Set(moneyline.map(row=>row.bookmaker)).size,3);
+  for(const bookmaker of ['Bet365','SingBet','Unibet']){
+    assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
+  }
   assert.equal(result.discovery.mode,'bet365_catalog_distributed_multi_bookmaker_consensus');
   assert.equal(result.discovery.candidatesExamined,2);
   assert.equal(result.discovery.distributedCatalogueProbe,true);
@@ -100,10 +105,11 @@ test('keeps a reference-only fallback without bypassing committee or human revie
     [{ id:'event-1', startsAt:'2026-07-20T18:00:00.000Z', homeTeam:'Home', awayTeam:'Away' }]
   );
 
-  assert.equal(calls,2,'one bounded consensus attempt plus one Bet365-only fallback');
+  assert.equal(calls,3,'one bounded consensus request plus the governed Bet365 reference recovery sequence');
   assert.equal(result.events.length, 1);
   assert.equal(result.events[0].evidenceRole, 'BET365_REFERENCE_SEED');
-  assert.equal(result.events[0].odds.length, 3);
+  assert.ok(result.events[0].odds.length>=3);
+  assert.deepEqual(new Set(result.events[0].odds.filter(row=>row.market==='match_winner').map(row=>row.selection)),new Set(['home','draw','away']));
   assert.equal(result.discovery.bet365ReferenceOnly, true);
   assert.equal(result.discovery.minimumBookmakersRequired,3);
   assert.equal(result.discovery.committeeStillRequired, true);
