@@ -1,4 +1,5 @@
 import { enqueueMarketingPost } from './x-marketing-os.js';
+import { buildVerifiedPipelinePost } from './x-pipeline-proof-content.js';
 
 const SLOTS = Object.freeze([9, 13, 18, 21]);
 const text = (value) => String(value ?? '').trim();
@@ -87,6 +88,15 @@ function buildTemplate(now, slot, env = {}) {
   return content.length <= 280 ? { ...variant, content, date: local.date, slot } : variant;
 }
 
+async function chooseGrowthContent(env, now, slot, options = {}) {
+  if (slot !== 9) {
+    const verified = await buildVerifiedPipelinePost(env, slot, options);
+    if (verified.ok) return verified;
+  }
+  const fallback = buildTemplate(now, slot, env);
+  return fallback ? { ok: true, ...fallback, strategy: 'FOLLOWER_GROWTH_V2_FALLBACK' } : null;
+}
+
 export async function scheduleFollowerGrowthPost(env = {}, options = {}) {
   if (!enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)) {
     return { ok: true, scheduled: false, skipped: 'x_automatic_policy_disabled' };
@@ -97,14 +107,14 @@ export async function scheduleFollowerGrowthPost(env = {}, options = {}) {
   const slot = [...SLOTS].reverse().find((hour) => hour <= local.hour);
   if (slot === undefined) return { ok: true, scheduled: false, skipped: 'no_due_growth_slot' };
 
-  const template = buildTemplate(now, slot, env);
-  if (!template) return { ok: false, scheduled: false, blockers: ['X_GROWTH_TEMPLATE_REQUIRED'] };
+  const selected = await chooseGrowthContent(env, now, slot, options);
+  if (!selected) return { ok: false, scheduled: false, blockers: ['X_GROWTH_CONTENT_REQUIRED'] };
 
   const result = await enqueueMarketingPost(env, {
-    id: `x-growth-v2-${local.date}-${String(slot).padStart(2, '0')}`,
+    id: `x-growth-v3-${local.date}-${String(slot).padStart(2, '0')}`,
     kind: 'INSIGHT',
-    content: template.content,
-    evidenceReference: template.evidenceReference,
+    content: selected.content,
+    evidenceReference: selected.evidenceReference,
     automaticPolicyRequested: true,
     scheduledFor: now
   }, { ...options, now });
@@ -112,11 +122,12 @@ export async function scheduleFollowerGrowthPost(env = {}, options = {}) {
   return {
     ...result,
     scheduled: result.ok === true,
-    strategy: 'FOLLOWER_GROWTH_V2',
+    strategy: selected.strategy || 'FOLLOWER_GROWTH_V3',
+    evidenceSource: selected.strategy === 'VERIFIED_PIPELINE_PROOF' ? 'PUBLIC_PICK_STATUS' : 'GOVERNED_FALLBACK',
     date: local.date,
     slot
   };
 }
 
-export { CONTENT, buildTemplate, madridParts };
+export { CONTENT, buildTemplate, chooseGrowthContent, madridParts };
 export default { scheduleFollowerGrowthPost };
