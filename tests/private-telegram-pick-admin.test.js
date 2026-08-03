@@ -49,6 +49,21 @@ test('renders real per-selection average odd + implied probability for a discard
   assert.match(payload.telegramHtml,/consenso de mercado/);
 });
 
+// "Motor de decisión y selección" fix (2026-08-03): a discarded-market entry can also be a
+// FULLY MODELED real alternative for this same fixture (pick-pipeline-orchestrator.js's
+// evaluatedAlternative()) -- e.g. the "draw" selection of match_winner, which really completed
+// the whole pipeline but lost to the chosen selection's higher expected value. Its own real
+// modelProbabilityPct/expectedValuePct must be rendered directly, never just a bare market name.
+test('renders a fully modeled real alternative (own modelProbability/expectedValue) for the same fixture, not just a market-implied one',async()=>{
+  const record={...baseRecord,publication:{...baseRecord.publication,discardedMarkets:[{market:'match_winner',selection:'draw',odd:3.2,modelProbabilityPct:28,expectedValuePct:-4,expectedEdgePct:-2,confidencePct:55,reason:'Alcanzó consenso real de mercado y completó la evaluación del modelo deportivo (probabilidad estimada 28%, valor esperado -4%), pero resultó inferior a la selección elegida para este mismo partido.'}]}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(record)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/Empate/);
+  assert.match(payload.telegramHtml,/@3\.2/);
+  assert.match(payload.telegramHtml,/modelo: 28% prob\. · EV -4%/);
+  assert.match(payload.telegramHtml,/resultó inferior a la selección elegida/);
+});
+
 // 2026-07-30 incident: a message showed only "Confianza estimada: 90.01%" next to the
 // market/selection, which reads as a 90% chance of winning -- the real win probability was
 // far lower (27.97%). Probability of the selection and the analysis's data-completeness

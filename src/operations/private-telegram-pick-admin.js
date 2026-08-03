@@ -72,7 +72,22 @@ function committeeRows(pub){ const votes=Array.isArray(pub?.committee?.votes)?pu
 // probability computed upstream (odds-api-io-bet365-adapter.js's discardedMarketConsensus) for
 // an alternative market that ALSO reached genuine consensus on this same fixture -- never a
 // fabricated number, only what was actually observed across the real consensus bookmakers.
-function discardedMarketDetailLine(item,pub){ if(!Array.isArray(item.selections)||!item.selections.length)return null; const itemPub={...pub,market:item.market,family:item.market,line:item.line}; const parts=item.selections.filter(entry=>entry.averageOdd!==null&&entry.averageOdd!==undefined).map(entry=>{ const label=friendlySelection(entry.selection,itemPub); const prob=entry.impliedProbabilityPct!==null&&entry.impliedProbabilityPct!==undefined?` (${html(entry.impliedProbabilityPct)}%)`:''; return `${html(label)} ${html(entry.averageOdd)}${prob}`; }); return parts.length?parts.join(' · '):null; }
+// "Motor de decisión y selección" fix (2026-08-03): a discarded-market entry can now also be a
+// FULLY MODELED real alternative (pick-pipeline-orchestrator.js's evaluatedAlternative()) -- a
+// genuinely different real fixture candidate (different market family, or a different
+// selection of the same one) that completed the whole sporting-probability + consensus
+// pipeline but lost to a higher-EV selection for this exact match. Its own real
+// modelProbabilityPct/expectedValuePct are rendered directly; this is strictly better evidence
+// than the market-implied-only `selections[]` shape (OBJETIVO 4) below, so it is checked first.
+function discardedMarketDetailLine(item,pub){
+  if(item.modelProbabilityPct!==null&&item.modelProbabilityPct!==undefined){
+    const itemPub={...pub,market:item.market,family:item.market,line:item.line};
+    const label=friendlySelection(item.selection,itemPub);
+    const oddText=item.odd!==null&&item.odd!==undefined?` @${html(item.odd)}`:'';
+    const evText=item.expectedValuePct!==null&&item.expectedValuePct!==undefined?`${item.expectedValuePct>=0?'+':''}${html(item.expectedValuePct)}%`:'—';
+    return `${html(label)}${oddText} — modelo: ${html(item.modelProbabilityPct)}% prob. · EV ${evText}`;
+  }
+  if(!Array.isArray(item.selections)||!item.selections.length)return null; const itemPub={...pub,market:item.market,family:item.market,line:item.line}; const parts=item.selections.filter(entry=>entry.averageOdd!==null&&entry.averageOdd!==undefined).map(entry=>{ const label=friendlySelection(entry.selection,itemPub); const prob=entry.impliedProbabilityPct!==null&&entry.impliedProbabilityPct!==undefined?` (${html(entry.impliedProbabilityPct)}%)`:''; return `${html(label)} ${html(entry.averageOdd)}${prob}`; }); return parts.length?parts.join(' · '):null; }
 function discardedRows(pub){ const values=pub.discardedMarkets||pub.marketIntelligence?.discardedMarkets||pub.marketIntelligence?.discardedCandidates; if(!Array.isArray(values)||values.length===0)return ['• No se afirma que otros mercados fueran comparados: el candidato recibido contiene únicamente la alternativa seleccionada.']; return values.slice(0,8).map(item=>{ if(typeof item==='string')return `• ${html(sanitize(item))}`; const reason=sanitize(item.reason||item.rejectionReason||(Array.isArray(item.rejectionReasons)?item.rejectionReasons.join(', '):'')); const detail=discardedMarketDetailLine(item,pub); if(!reason&&!detail)return null; const depthNote=Number.isFinite(item.bookmakerCount)?` <i>(${html(item.bookmakerCount)} casas en consenso real)</i>`:''; const detailLine=detail?` — ${detail}`:''; return `• <b>${html(friendlyMarket(item.market||item.name||'Alternativa'))}${depthNote}:</b>${detailLine}${reason?` ${html(reason)}`:''}`; }).filter(Boolean); }
 function contextLines(pub){ const context=pub.context||pub.news||pub.environment||{},news=Array.isArray(pub.newsItems)?pub.newsItems:Array.isArray(context.news)?context.news:[],lines=[]; for(const item of news.slice(0,4)){ if(item?.verified===true||item?.sourceVerified===true||typeof item==='string'){ const rendered=sanitize(item?.summary||item); if(rendered)lines.push(rendered); } } return lines.length?lines:['No consta ninguna novedad verificada que obligue a modificar la valoración.']; }
 function narrativeInput(pub){ return {...pub,modelProbability:pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability,edge:pub.edge??pub.marketIntelligence?.selectedEdge,evidence:{historical:pub.evidence?.historical,sporting:pub.evidence?.statistical||pub.evidence?.sporting,market:pub.evidence?.market,liveStatistics:pub.evidence?.liveStatistics}}; }
