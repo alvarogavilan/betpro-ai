@@ -2,52 +2,45 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const workflowPath = new URL('../.github/workflows/production-first-pick-hourly-watch.yml', import.meta.url);
-const liveWorkflowPath = new URL('../.github/workflows/production-verified-live-pick-watch.yml', import.meta.url);
-const workflow = fs.readFileSync(workflowPath, 'utf8');
-const liveWorkflow = fs.readFileSync(liveWorkflowPath, 'utf8');
+const manualObserverPath = new URL('../.github/workflows/production-first-pick-hourly-watch.yml', import.meta.url);
+const scheduledObserverPath = new URL('../.github/workflows/production-verified-live-pick-watch.yml', import.meta.url);
+const manualObserver = fs.readFileSync(manualObserverPath, 'utf8');
+const scheduledObserver = fs.readFileSync(scheduledObserverPath, 'utf8');
 
-test('production watcher enforces Bet365 before readiness', () => {
-  const gateIndex = workflow.indexOf('Require Bet365 provider capability before pipeline');
-  const readinessIndex = workflow.indexOf('Run enriched production pipeline safely');
-
-  assert.ok(gateIndex >= 0, 'Bet365 capability gate must exist');
-  assert.ok(readinessIndex > gateIndex, 'readiness must run only after the Bet365 gate');
-  assert.equal(workflow.includes('continue-on-error: true'), false);
-  assert.match(workflow, /body\?\.ok===true/);
-  assert.match(workflow, /BET365_PROVIDER_CAPABILITY_REQUIRED/);
-  assert.match(workflow, /process\.exit\(10\)/);
+test('manual production watcher is observer-only and never bypasses Bet365 through provider execution', () => {
+  assert.match(manualObserver, /workflow_dispatch:/);
+  assert.doesNotMatch(manualObserver, /schedule:/);
+  assert.match(manualObserver, /Read persisted production status without provider execution/);
+  assert.match(manualObserver, /\/api\/operations\/pick-status/);
+  assert.match(manualObserver, /providerRequestsExecuted:0/);
+  assert.match(manualObserver, /providerCalls:false/);
+  assert.doesNotMatch(manualObserver, /readiness\/run|recoveryProbe|select-peer.*--request POST/s);
 });
 
-test('Bet365-first gate preserves zero external effects', () => {
-  assert.match(workflow, /dryRun:true/);
-  assert.match(workflow, /humanReviewRequired:true/);
-  assert.match(workflow, /externalEffectsExecuted:false/);
-  assert.match(workflow, /telegram:false/);
-  assert.match(workflow, /x:false/);
-  assert.match(workflow, /betting:false/);
-  assert.match(workflow, /payments:false/);
-});
-
-test('live-only changes do not launch the prematch provider gate in parallel', () => {
-  assert.match(workflow, /cron: '7,37 \* \* \* \*'/);
-  for (const excludedPath of [
-    '!src/ingestion/odds-api-io-bet365-live-adapter.js',
-    '!src/intelligence/api-football-live-radar-adapter.js',
-    '!src/intelligence/live-radar-bet365-verifier.js',
-    '!src/operations/live-radar-admin.js',
-    '!src/operations/live-radar-verified-*.js'
-  ]) {
-    assert.ok(workflow.includes(`- '${excludedPath}'`), `${excludedPath} must remain isolated to the LIVE watcher`);
+test('observer workflows preserve zero external effects and mandatory human review', () => {
+  for (const source of [manualObserver, scheduledObserver]) {
+    assert.match(source, /humanReviewRequired:true/);
+    assert.match(source, /externalEffectsExecuted:false/);
+    assert.match(source, /betting:false/);
+    assert.match(source, /payments:false/);
   }
-  assert.match(workflow, /'src\/decision\/\*\*'/);
-  assert.match(workflow, /'scripts\/first-pick-watch-\*\.mjs'/);
+  assert.match(manualObserver, /telegram:false/);
+  assert.match(manualObserver, /x:false/);
 });
 
-test('LIVE and prematch provider watchers share one non-cancelling queue', () => {
-  for (const source of [workflow,liveWorkflow]) {
-    assert.match(source,/group: betpro-production-provider-watch/);
+test('scheduled production watcher observes the complete governed status without launching providers', () => {
+  assert.match(scheduledObserver, /cron: '7,22,37,52 \* \* \* \*'/);
+  assert.match(scheduledObserver, /Read persisted production status without triggering providers/);
+  assert.match(scheduledObserver, /Read persisted LIVE matching diagnostics without triggering providers/);
+  assert.match(scheduledObserver, /\/api\/operations\/pick-status/);
+  assert.match(scheduledObserver, /\/api\/admin\/live\/radar\/matching-diagnostics/);
+  assert.doesNotMatch(scheduledObserver, /--request POST .*readiness\/run/s);
+});
+
+test('manual and scheduled observers share one non-cancelling production queue', () => {
+  for (const source of [manualObserver,scheduledObserver]) {
+    assert.match(source,/group: betpro-production-provider-watch|group: betpro-production-first-pick-manual-observer-v63/);
     assert.match(source,/cancel-in-progress: false/);
   }
-  assert.equal(liveWorkflow.includes('cancel-in-progress: true'),false);
+  assert.equal(scheduledObserver.includes('cancel-in-progress: true'),false);
 });
