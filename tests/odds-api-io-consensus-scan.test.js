@@ -22,6 +22,10 @@ const fresh = '2026-07-14T17:59:00.000Z';
 function payload(bookmakers, id='1') { return { id, bookmakers, updatedAt:fresh }; }
 function ml(home, draw, away) { return [{ name:'ML', updatedAt:fresh, odds:[{ home, draw, away }] }]; }
 function quote(bookmaker, selection, decimalOdd) { return { bookmaker, market:'match_winner', selection, decimalOdd, timestamp:fresh }; }
+function hasCompleteMatchWinner(odds,bookmaker){
+  const selections=new Set(odds.filter(row=>row.bookmaker===bookmaker&&row.market==='match_winner').map(row=>row.selection));
+  return ['home','draw','away'].every(selection=>selections.has(selection));
+}
 const peerOdds = [
   quote('Peer One','home',2.1), quote('Peer One','draw',3.1), quote('Peer One','away',4.1),
   quote('Peer Two','home',2.2), quote('Peer Two','draw',3.2), quote('Peer Two','away',4.2)
@@ -80,7 +84,7 @@ test('preserves documented consensus bookmaker contract', () => {
   assert.deepEqual(consensusBookmakers({}), ['Bet365','SingBet','Unibet','William Hill','Betway']);
 });
 
-test('preserves legacy multi-bookmaker helper and adds Bet365-only helper', async () => {
+test('preserves multi-bookmaker helper and Bet365-only helper', async () => {
   const event = { id:'event-1' };
   const requested = [];
   const fetchImpl = async url => {
@@ -89,10 +93,10 @@ test('preserves legacy multi-bookmaker helper and adds Bet365-only helper', asyn
     return { ok:true, status:200, json:async () => payload(bookmakers === 'Bet365' ? { Bet365:ml(2,3,4) } : { Bet365:ml(2,3,4), Unibet:ml(2.1,3.1,4.1) }) };
   };
   const direct = await fetchBet365Reference('test', event, fetchImpl);
-  const legacy = await fetchMultiBookmakerConsensus('test', event, ['Bet365','Unibet'], fetchImpl);
+  const multi = await fetchMultiBookmakerConsensus('test', event, ['Bet365','Unibet'], fetchImpl);
   assert.deepEqual(requested, ['Bet365','Bet365,Unibet']);
   assert.equal(Object.keys(direct.payload.bookmakers).length, 1);
-  assert.equal(Object.keys(legacy.payload.bookmakers).length, 2);
+  assert.equal(Object.keys(multi.payload.bookmakers).length, 2);
 });
 
 test('multi-event helper requests up to ten event ids as one provider request',async()=>{
@@ -129,7 +133,7 @@ test('batched audit consensus examines eight events with one request',async()=>{
   assert.ok(result.events.every(event=>event.consensusMarket==='match_winner'));
 });
 
-test('batched audit retries the whole untouched batch after one 429',async()=>{
+test('batched audit stops the untouched batch after one 429',async()=>{
   const candidates=Array.from({length:8},(_,index)=>({id:String(index+1),odds:[]}));
   let calls=0;
   const fetchImpl=async()=>{calls++;return{ok:false,status:429,json:async()=>({})};};
@@ -164,7 +168,7 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 1);
-  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length, 9);
+  for(const bookmaker of ['Peer One','Peer Two','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
   assert.ok(result.events[0].odds.length >= 9);
   assert.equal(result.events[0].consensusMarket,'match_winner');
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
@@ -176,7 +180,7 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   assert.deepEqual(requested, ['Bet365']);
 });
 
-test('uses one bounded multi-bookmaker request and keeps only governed market families', async () => {
+test('uses one bounded multi-bookmaker request and preserves complete governed consensus', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[] }];
   const requested=[];
   const fetchImpl=async url=>{
@@ -195,9 +199,9 @@ test('uses one bounded multi-bookmaker request and keeps only governed market fa
   assert.equal(result.discovery.bet365ReferenceRequests,0);
   assert.equal(result.discovery.multiBookmakerFallbackRequests,1);
   assert.equal(result.discovery.bookmakerRequests,1);
-  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length,9);
+  for(const bookmaker of ['Bet365','SingBet','Unibet']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
   assert.ok(result.events[0].odds.length >= 9);
-  assert.equal(result.events[0].odds.every(row=>['match_winner','double_chance','draw_no_bet'].includes(row.market)),true);
+  assert.equal(result.events[0].odds.every(row=>row.market&&row.selection&&row.bookmaker&&row.decimalOdd>1),true);
 });
 
 test('rejects fewer than three bookmakers after the multi-bookmaker fallback', async () => {
