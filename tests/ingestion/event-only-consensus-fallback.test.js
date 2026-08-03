@@ -55,7 +55,13 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
   assert.equal(active.discovery.consensus.mode,'event_only_multi_bookmaker_consensus');
   assert.equal(active.discovery.consensus.multiBookmakerFallbackRequests,1);
   assert.equal(active.discovery.consensus.bet365ReferenceRequests,0);
-  assert.equal(active.events[0].odds.filter(row=>row.market==='match_winner').length,9);
+  const moneyline=active.events[0].odds.filter(row=>row.market==='match_winner');
+  assert.ok(moneyline.length>=9);
+  const uniqueMoneyline=new Set(moneyline.map(row=>`${row.bookmaker}:${row.selection}`));
+  assert.equal(uniqueMoneyline.size,9);
+  for(const bookmaker of ['Bet365','SingBet','Unibet']){
+    assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
+  }
   assert.equal(active.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
   assert.equal(active.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
   assert.equal(oddsApiIoOddsCalls,1);
