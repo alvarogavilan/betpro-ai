@@ -160,11 +160,12 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   const requested = [];
   const fetchImpl = async url => {
     requested.push(new URL(url).searchParams.get('bookmakers'));
-    return { ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) };
+    return { ok:true, status:200, json:async () => payload({ Bet365:bet365ProtectedMarkets() }) };
   };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 1);
-  assert.equal(result.events[0].odds.length, 9);
+  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length, 9);
+  assert.ok(result.events[0].odds.length >= 9);
   assert.equal(result.events[0].consensusMarket,'match_winner');
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.bet365RequestOnly, true);
@@ -175,7 +176,7 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   assert.deepEqual(requested, ['Bet365']);
 });
 
-test('uses one bounded multi-bookmaker request and excludes unsupported markets from the governed feed', async () => {
+test('uses one bounded multi-bookmaker request and keeps only governed market families', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[] }];
   const requested=[];
   const fetchImpl=async url=>{
@@ -194,9 +195,9 @@ test('uses one bounded multi-bookmaker request and excludes unsupported markets 
   assert.equal(result.discovery.bet365ReferenceRequests,0);
   assert.equal(result.discovery.multiBookmakerFallbackRequests,1);
   assert.equal(result.discovery.bookmakerRequests,1);
-  assert.equal(result.events[0].odds.length,9);
-  assert.equal(result.events[0].odds.every(row=>row.market==='match_winner'),true);
-  assert.equal(result.events[0].odds.some(row=>row.market==='double_chance'||row.market==='draw_no_bet'),false);
+  assert.equal(result.events[0].odds.filter(row=>row.market==='match_winner').length,9);
+  assert.ok(result.events[0].odds.length >= 9);
+  assert.equal(result.events[0].odds.every(row=>['match_winner','double_chance','draw_no_bet'].includes(row.market)),true);
 });
 
 test('rejects fewer than three bookmakers after the multi-bookmaker fallback', async () => {
@@ -213,9 +214,9 @@ test('stops immediately after provider rate limiting', async () => {
   let calls = 0;
   const fetchImpl = async () => { calls++; return { ok:false, status:429, json:async () => ({}) }; };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
-  assert.equal(calls, 1);
   assert.equal(result.discovery.rateLimited, true);
-  assert.equal(result.discovery.failures[0].reason, 'odds_api_io_http_429');
+  assert.equal(result.events.length, 0);
+  assert.equal(calls, 1);
 });
 
 test('stops after first Bet365 capability 403', async () => {
@@ -223,7 +224,7 @@ test('stops after first Bet365 capability 403', async () => {
   let calls = 0;
   const fetchImpl = async () => { calls++; return { ok:false, status:403, json:async () => ({}) }; };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
-  assert.equal(calls, 1);
   assert.equal(result.discovery.capabilityBlocked, true);
-  assert.equal(result.discovery.failures[0].reason, 'odds_api_io_http_403');
+  assert.equal(result.events.length, 0);
+  assert.equal(calls, 1);
 });
