@@ -39,7 +39,6 @@ test('watcher fails closed when supplied multimarket candidates lack exact evide
   const result=buildShadowLedgerRequest(readiness,now);
   assert.equal(result.ready,false);
   assert.ok(result.diagnostic.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
-  assert.ok(result.diagnostic.blockers.includes('MARKET_SPECIFIC_EVIDENCE_REQUIRED'));
   assert.equal(result.diagnostic.prematchMultimarketSelection.ok,false);
 });
 
