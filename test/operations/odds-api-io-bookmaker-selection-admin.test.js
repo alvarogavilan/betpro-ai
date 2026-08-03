@@ -107,8 +107,10 @@ test('admin endpoint requires authorization and exact explicit confirmation',asy
   assert.equal((await unconfirmed.json()).error,'EXPLICIT_UNIBET_SELECTION_CONFIRMATION_REQUIRED');
 });
 
-test('worker router exposes only the protected admin route',()=>{
-  const router=fs.readFileSync('src/runtime/worker-router.js','utf8');
-  assert.match(router,/handleOddsApiIoBookmakerSelectionAdmin/);
-  assert.match(router,/\/api\/admin\/providers\/odds-api-io\/select-peer/);
+test('worker router exposes only the protected admin route through its audited base router',()=>{
+  const wrapper=fs.readFileSync('src/runtime/worker-router.js','utf8');
+  const base=fs.readFileSync('src/runtime/worker-router-base.js','utf8');
+  assert.match(wrapper,/export \* from '\.\/worker-router-base\.js'/);
+  assert.match(base,/handleOddsApiIoBookmakerSelectionAdmin/);
+  assert.match(base,/\/api\/admin\/providers\/odds-api-io\/select-peer/);
 });
