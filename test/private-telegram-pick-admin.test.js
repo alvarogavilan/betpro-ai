@@ -20,7 +20,7 @@ test('requires explicit human approval',async()=>{
 });
 
 test('previews a professional Spanish review request without provider or internal labels',async()=>{
-  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),{BETPRO_ADMIN_TOKEN:'secret',BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private-chat',LIVE_KV:kvWith(baseRecord)});
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),{BETPRO_ADMIN_TOKEN:'secret',BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private-chat',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium-chat',LIVE_KV:kvWith(baseRecord)});
   assert.equal(response.status,200); const payload=await response.json();
   assert.match(payload.telegramHtml,/REVISIÓN PROFESIONAL NECESARIA/); assert.match(payload.telegramHtml,/Resultado final \(1X2\)/); assert.match(payload.telegramHtml,/TESIS PROFESIONAL/); assert.match(payload.telegramHtml,/EVIDENCIA HISTÓRICA/); assert.match(payload.telegramHtml,/CONTEXTO VERIFICADO/); assert.match(payload.telegramHtml,/COMITÉ/);
   assert.match(payload.telegramHtml,/Análisis deportivo/); assert.match(payload.telegramHtml,/Revisión crítica/); assert.doesNotMatch(payload.telegramHtml,/API-Football|Odds-API|match_winner|devils_advocate/); assert.equal(payload.telegramReadiness.ready,true);
