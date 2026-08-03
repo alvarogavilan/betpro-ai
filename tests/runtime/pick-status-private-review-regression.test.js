@@ -51,10 +51,11 @@ test('public pick status combines scheduler aggregates with redacted handoff onl
   assert.equal(JSON.stringify(status).includes('secret-pick'),false);
 });
 
-test('worker router restores GET-only public pick status route',()=>{
-  const source=fs.readFileSync('src/runtime/worker-router.js','utf8');
-  assert.match(source,/p === '\/api\/operations\/pick-status'/);
-  assert.match(source,/request\.method==='GET'/);
-  assert.match(source,/method_not_allowed/);
-  assert.match(source,/persistPrivateReviewStatus\(env,privateReviewHandoff\)/);
+test('worker router preserves the GET-only public pick status route',()=>{
+  const wrapper=fs.readFileSync('src/runtime/worker-router.js','utf8');
+  const base=fs.readFileSync('src/runtime/worker-router-base.js','utf8');
+  assert.match(wrapper,/url\.pathname==='\/api\/operations\/pick-status'/);
+  assert.match(wrapper,/request\.method!=='GET'/);
+  assert.match(wrapper,/method_not_allowed/);
+  assert.match(base,/persistPrivateReviewStatus\(env,privateReviewHandoff\)/);
 });
