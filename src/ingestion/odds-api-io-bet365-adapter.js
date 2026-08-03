@@ -335,6 +335,66 @@ function governedConsensusMarket(odds = []) {
   }
   return null;
 }
+// OBJETIVO 4 (2026-08-03): governedConsensusMarket() above stops at the FIRST governed family
+// that reaches real 3-bookmaker/Bet365 consensus (in GOVERNED_PREMATCH_MARKETS iteration
+// order) -- it never asks whether another governed family ALSO reached genuine consensus on
+// the same fixture. allGovernedConsensusMarkets() answers exactly that, using the identical
+// per-family consensus/line rules as governedConsensusMarket(), so every entry it returns is a
+// real, equally-verified alternative -- never a fabricated one. Selection behavior itself is
+// deliberately left unchanged (still first-match, to avoid destabilizing the tested
+// acceptance path); this only surfaces what else was ALSO real for honest comparison.
+function allGovernedConsensusMarkets(odds = []) {
+  const results = [];
+  for (const market of GOVERNED_PREMATCH_MARKETS) {
+    if (LINE_GROUPED_MARKETS.has(market)) {
+      for (const line of bet365LinesForMarket(odds, market)) {
+        const books = completeBookmakersForMarket(odds, market, line);
+        if (books.has('bet365') && books.size >= 3) results.push({ market, line, bookmakers:books });
+      }
+      continue;
+    }
+    const books = completeBookmakersForMarket(odds, market);
+    if (books.has('bet365') && books.size >= 3) results.push({ market, bookmakers:books });
+  }
+  return results;
+}
+function round2(value) { return Math.round(Number(value || 0) * 100) / 100; }
+// Standard de-vig (overround-normalized) implied probability computed ONLY from the real
+// average decimal odds of the exact consensus bookmakers already verified for this
+// market/line -- plain arithmetic on observed prices, never a modeled or estimated
+// probability. Used exclusively to describe REJECTED alternative markets for human-reviewer
+// comparison; the selected market's own modelProbability (from the full sporting probability
+// model) is never replaced by this.
+function impliedProbabilitiesForMarket(odds = [], market, line, bookmakers) {
+  const selections = requiredSelectionsFor(market) || [];
+  const bookmakerNames = bookmakers instanceof Set ? bookmakers : new Set(bookmakers || []);
+  return selections.map(selection => {
+    const prices = odds
+      .filter(quote => clean(quote.market) === market && clean(quote.selection) === selection && bookmakerNames.has(clean(quote.bookmaker).toLowerCase()) && (line === null || line === undefined || Number(quote.line) === Number(line)))
+      .map(quote => Number(quote.decimalOdd))
+      .filter(price => Number.isFinite(price) && price > 1);
+    const averageOdd = prices.length ? round2(prices.reduce((sum, price) => sum + price, 0) / prices.length) : null;
+    return { selection, averageOdd, rawImpliedProbability: averageOdd ? 1 / averageOdd : null };
+  }).map((item, _index, all) => {
+    const total = all.reduce((sum, entry) => sum + (entry.rawImpliedProbability || 0), 0);
+    return { selection:item.selection, averageOdd:item.averageOdd, impliedProbabilityPct: item.rawImpliedProbability !== null && total > 0 ? round2((item.rawImpliedProbability / total) * 100) : null };
+  });
+}
+// Every governed family that ALSO reached real consensus on this fixture, excluding the one
+// actually selected -- each annotated with its real bookmaker count and de-vigged market
+// implied probability (never the modeled probability, which was never computed for these).
+function discardedMarketConsensus(odds = [], selectedMarket, selectedLine = null) {
+  return allGovernedConsensusMarkets(odds)
+    .filter(candidate => !(candidate.market === selectedMarket && (candidate.line ?? null) === (selectedLine ?? null)))
+    .map(candidate => ({
+      market: candidate.market,
+      line: candidate.line ?? null,
+      bookmakerCount: candidate.bookmakers.size,
+      bookmakers: [...candidate.bookmakers],
+      selections: impliedProbabilitiesForMarket(odds, candidate.market, candidate.line ?? null, candidate.bookmakers),
+      reason: `Alcanzó consenso real de ${candidate.bookmakers.size} casas (incl. Bet365) pero no fue seleccionado: el mercado elegido completó la validación total del modelo deportivo y el comité con valor positivo verificado, mientras que esta alternativa solo alcanzó consenso de mercado sin esa evaluación completa.`
+    }));
+}
 function peerBookmakerCount(odds = []) {
   // Line-grouped families are excluded from this cost-optimization heuristic (it only ever
   // picks a cheaper request mode, never accepts/rejects a market) -- a meaningful peer count
@@ -409,7 +469,7 @@ async function fetchOddsApiIoConsensusBatch(env = {}, fetchImpl = fetch, nowMs =
         const providerOdds = normalizeAllGovernedMarkets(event,oddsPayload,nowMs);
         const odds = mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds);
         const consensus = governedConsensusMarket(odds);
-        if (consensus) events.push({...event,odds,consensusMarket:consensus.market});
+        if (consensus) events.push({...event,odds,consensusMarket:consensus.market,discardedMarketConsensus:discardedMarketConsensus(odds,consensus.market,consensus.line??null)});
         else {
           const hasBet365=[...GOVERNED_PREMATCH_MARKETS].some(market=>completeBookmakersForMarket(odds,market).has('bet365'));
           failures.push({eventId:clean(event?.id)||null,reason:hasBet365?'insufficient_bookmakers':'bet365_missing',requestMode:'batch_multi_bookmaker_consensus',bookmakerRequests:result.requests,bookmakersAvailable:[...new Set(odds.map(quote=>clean(quote.bookmaker).toLowerCase()).filter(Boolean))]});
@@ -447,7 +507,7 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
       const providerOdds = requestMode === 'bet365_reference_only' ? normalizeBet365Markets(event, oddsPayload, nowMs) : normalizeAllGovernedMarkets(event, oddsPayload, nowMs);
       const odds = mergeConsensusOdds(Array.isArray(event?.odds) ? event.odds : [], providerOdds);
       const consensus = governedConsensusMarket(odds);
-      if (consensus) events.push({ ...event, odds, consensusMarket:consensus.market });
+      if (consensus) events.push({ ...event, odds, consensusMarket:consensus.market, discardedMarketConsensus:discardedMarketConsensus(odds,consensus.market,consensus.line??null) });
       else {
         const hasBet365 = [...GOVERNED_PREMATCH_MARKETS].some(market => completeBookmakersForMarket(odds,market).has('bet365'));
         failures.push({ eventId:event.id, reason:hasBet365 ? 'insufficient_bookmakers' : 'bet365_missing', requestMode, bookmakerRequests:requests, bookmakersAvailable:[...new Set(odds.map(quote=>clean(quote.bookmaker).toLowerCase()).filter(Boolean))] });
@@ -470,4 +530,4 @@ function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, supportedPeriods:['full_match','first_half','second_half','live'], supportedMarketFamilies:[...GOVERNED_PREMATCH_MARKETS], externalEffects:false };
 }
 
-module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus };
+module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus };

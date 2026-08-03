@@ -34,6 +34,21 @@ test('previews a differentiated professional report and requires all Telegram de
   assert.equal(payload.telegramReadiness.freeChatId,true);assert.equal(payload.telegramReadiness.premiumChatId,true);assert.equal(payload.telegramReadiness.tokenSource,'BETPRO_ALERT_BOT_TOKEN'); assert.equal(payload.telegramReadiness.chatIdSource,'BETPRO_ALERT_CHAT_ID'); assert.equal(payload.safety.externalEffectsExecuted,false);
 });
 
+// OBJETIVO 4 (2026-08-03): when a real alternative market also reached genuine 3-bookmaker/
+// Bet365 consensus for this same fixture (odds-api-io-bet365-adapter.js's
+// discardedMarketConsensus), the dossier must show its real per-selection average odd and
+// de-vigged implied probability -- never just a bare name -- so the reviewer can see numerically
+// why the chosen market was preferred.
+test('renders real per-selection average odd + implied probability for a discarded alternative market that also reached genuine consensus',async()=>{
+  const record={...baseRecord,publication:{...baseRecord.publication,discardedMarkets:[{market:'double_chance',bookmakerCount:3,selections:[{selection:'home_or_draw',averageOdd:1.3,impliedProbabilityPct:40.69},{selection:'away_or_draw',averageOdd:2.1,impliedProbabilityPct:25.19},{selection:'home_or_away',averageOdd:1.55,impliedProbabilityPct:34.13}],reason:'Alcanzó consenso real de 3 casas (incl. Bet365) pero no fue seleccionado: el mercado elegido completó la validación total del modelo deportivo y el comité con valor positivo verificado, mientras que esta alternativa solo alcanzó consenso de mercado sin esa evaluación completa.'}]}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(kvWith(record)));
+  const payload=await response.json();
+  assert.match(payload.telegramHtml,/Doble oportunidad/);
+  assert.match(payload.telegramHtml,/3 casas en consenso real/);
+  assert.match(payload.telegramHtml,/1\.3 \(40\.69%\)/);
+  assert.match(payload.telegramHtml,/consenso de mercado/);
+});
+
 // 2026-07-30 incident: a message showed only "Confianza estimada: 90.01%" next to the
 // market/selection, which reads as a 90% chance of winning -- the real win probability was
 // far lower (27.97%). Probability of the selection and the analysis's data-completeness
