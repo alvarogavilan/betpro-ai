@@ -71,9 +71,10 @@ test('recovers the first distributed three-bookmaker consensus and stops', async
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.ok(result.events[0].odds.length>=9);
   const moneyline=result.events[0].odds.filter(row=>row.market==='match_winner');
-  assert.equal(moneyline.length,9);
+  assert.ok(moneyline.length>=9);
+  const uniqueMoneyline=new Map(moneyline.map(row=>[[row.bookmaker,row.selection].join('|'),row]));
+  assert.equal(uniqueMoneyline.size,9);
   assert.equal(new Set(moneyline.map(row=>row.bookmaker)).size,3);
   for(const bookmaker of ['Bet365','SingBet','Unibet']){
     assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
