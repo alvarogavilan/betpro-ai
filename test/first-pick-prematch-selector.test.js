@@ -32,8 +32,8 @@ test('watcher chooses stronger non-1X2 market after comparing the governed marke
 });
 
 test('watcher fails closed when supplied multimarket candidates lack exact evidence',()=>{
-  const incomplete={sporting:evidence.sporting,market:evidence.market,historical:evidence.historical};
-  const incompleteCommon={...common,evidence:incomplete,historicalContext:incomplete.historical,sportingAnalysis:incomplete.sporting,marketAnalysis:incomplete.market};
+  const incomplete={sporting:evidence.sporting,historical:evidence.historical};
+  const incompleteCommon={...common,evidence:incomplete,historicalContext:incomplete.historical,sportingAnalysis:incomplete.sporting,marketAnalysis:null};
   const readiness={ready:true,bestPick:{...incompleteCommon,market:'match_winner',selection:'home',odds:2},prematchMarketCandidates:[
     {...incompleteCommon,marketFamily:'corners',market:'corners',selection:'over',line:9.5,bet365Odds:2,modelProbability:0.57},
     {...incompleteCommon,marketFamily:'totals',market:'totals',selection:'over',line:2.5,bet365Odds:2,modelProbability:0.57},
@@ -42,6 +42,7 @@ test('watcher fails closed when supplied multimarket candidates lack exact evide
   const selected=selectWatcherPrematchPick(readiness,now);
   assert.equal(selected.pick,null);
   assert.equal(selected.selection.ok,false);
+  assert.ok(selected.selection.rejected.every(candidate=>candidate.rejectionReasons.includes('MARKET_EVIDENCE_REQUIRED')));
   assert.ok(selected.selection.rejected.every(candidate=>candidate.rejectionReasons.includes('MARKET_SPECIFIC_EVIDENCE_REQUIRED')));
 
   const result=buildShadowLedgerRequest(readiness,now);
