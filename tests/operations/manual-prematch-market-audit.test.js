@@ -90,7 +90,7 @@ test('manual runtime remains prematch-only and clears fixed bookmakers',async()=
 });
 
 test('one-minute audit cron is inert when the current cycle is already completed',async()=>{
-  const {STATE_KEY,VERSION}=await loadAudit(),{MANUAL_AUDIT_CRON,runScheduledManualPrematchAudit}=await loadRouter(),kv=memoryStore(),scheduledTime=Date.now(),completedAt=new Date(scheduledTime).toISOString();
+  const {STATE_KEY,VERSION}=await loadAudit(),{MANUAL_AUDIT_CRON,runScheduledManualPrematchAudit}=await loadRouter(),kv=memoryStore(),nowMs=Date.now(),scheduledTime=new Date(nowMs).getUTCMinutes()%15===0?nowMs+60_000:nowMs,completedAt=new Date(scheduledTime).toISOString();
   await kv.put(STATE_KEY,JSON.stringify({version:VERSION,initialized:true,status:'completed',dateMadrid:madridDate(scheduledTime),windowStartsAt:new Date(scheduledTime-60_000).toISOString(),windowEndsAt:new Date(scheduledTime+24*60*60*1000).toISOString(),completedAt,catalog:[],cursor:0,result:{ready:false,nearestBlocker:'NO_VALID_OPPORTUNITIES',picksReadyForReview:0}}));
   const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON,scheduledTime},normalizeRuntimeEnv:()=>{}});
   assert.equal(completed.reason,'manual_prematch_audit_completed');
