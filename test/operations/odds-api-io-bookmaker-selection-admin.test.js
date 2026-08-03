@@ -4,17 +4,17 @@ import test from 'node:test';
 import {
   ensureThirdConsensusBookmaker,
   handleOddsApiIoBookmakerSelectionAdmin,
-  selectedBookmakerStatus
+  selectionState
 } from '../../src/operations/odds-api-io-bookmaker-selection-admin.js';
 
 function response(body,status=200){return{ok:status>=200&&status<300,status,json:async()=>body};}
 
 test('recognizes Bet365, Winamax FR and Unibet as a governed account-selected set',()=>{
-  const status=selectedBookmakerStatus(['Bet365','Winamax FR','Unibet']);
+  const status=selectionState({selectedBookmakers:['Bet365','Winamax FR','Unibet']});
   assert.equal(status.bet365Selected,true);
   assert.equal(status.targetSelected,true);
   assert.equal(status.accountConsensusReady,true);
-  assert.equal(status.selectedCount,3);
+  assert.equal(status.selected.length,3);
 });
 
 test('selects allowlisted Unibet once and verifies the account-selected three-bookmaker set',async()=>{
@@ -24,7 +24,7 @@ test('selects allowlisted Unibet once and verifies the account-selected three-bo
     async(_url,options={})=>{
       calls.push(options.method||'GET');
       if((options.method||'GET')==='PUT')return response({selectedBookmakers:['Bet365','Winamax FR','Unibet']});
-      return response({selectedBookmakers:['Bet365','Winamax FR']});
+      return calls.length===1?response({selectedBookmakers:['Bet365','Winamax FR']}):response({selectedBookmakers:['Bet365','Winamax FR','Unibet']});
     }
   );
   assert.equal(result.ok,true);
@@ -48,7 +48,7 @@ test('is idempotent and never mutates when the account-selected set is already r
 test('fails closed without Bet365 and reports a rejected Unibet account mutation',async()=>{
   const rejectedCalls=[];
   const rejected=await ensureThirdConsensusBookmaker(
-    {BETPRO_ODDS_API_IO_KEY:'test'},
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'configured'},
     async(_url,options={})=>{
       const method=options.method||'GET';
       rejectedCalls.push(method);
