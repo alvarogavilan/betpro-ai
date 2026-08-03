@@ -49,6 +49,13 @@ function classifyApiFootballError({ status = null, bodyErrorText = '', headerRem
 }
 
 function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now() } = {}) {
+  // PRIORITY 2 (2026-08-03, "prevenir la recurrencia"): a live counter of what this module has
+  // actually done with real network calls, so a scan's real use of API-Football can be audited
+  // without re-deriving it from logs. planned = every requestRows/requestStatus invocation;
+  // executed = real fetchImpl calls actually made (planned + retries); retried = bounded retries
+  // actually taken; rateLimited = responses this module classified as a real rate limit;
+  // successful = calls that returned usable rows/account data.
+  const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0 };
   const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null };
 
   function updateRateState(response) {
@@ -108,7 +115,9 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
 
   async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    metrics.planned += 1;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+      metrics.executed += 1;
       const response = await queuedRequest(() => fetchImpl(url, { headers }));
       const responseMetadata = typeof onResponse === 'function' ? onResponse(response) : null;
       let payload = null;
@@ -116,15 +125,16 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       const detail = flattenErrors(payload?.errors);
       if (isRateLimited(response?.status, detail)) {
         state.remaining = 0;
+        metrics.rateLimited += 1;
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
-        if (attempt < MAX_RETRIES) { await sleepImpl(retryDelayMs(response)); continue; }
+        if (attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(retryDelayMs(response)); continue; }
         const error = new Error('api_football_rate_limited');
         error.rateLimited = true;
         error.providerQuota = responseMetadata;
         error.classification = observation.classification;
         throw error;
       }
-      if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { await sleepImpl(FALLBACK_RETRY_MS); continue; }
+      if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(FALLBACK_RETRY_MS); continue; }
       if (!response?.ok) {
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
         const error = new Error(`api_football_http_${response?.status || 'unknown'}`);
@@ -140,6 +150,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         throw error;
       }
       if (!Array.isArray(payload?.response)) throw new Error('api_football_invalid_response');
+      metrics.successful += 1;
       return payload.response;
     }
     throw new Error('api_football_request_failed');
@@ -154,21 +165,25 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // requestRows(), so a failure here is diagnosed identically.
   async function requestStatus({ url, headers = {}, fetchImpl = fetch } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    metrics.planned += 1;
+    metrics.executed += 1;
     const response = await queuedRequest(() => fetchImpl(url, { headers }));
     let payload = null;
     try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
     const detail = flattenErrors(payload?.errors);
     if (!response?.ok || detail) {
+      if (isRateLimited(response?.status, detail)) metrics.rateLimited += 1;
       const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
       const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
       error.classification = observation.classification;
       error.observation = observation;
       throw error;
     }
+    metrics.successful += 1;
     return { account: payload?.response ?? null, httpStatus: response?.status ?? null };
   }
 
-  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved }; }
+  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved, metrics: { ...metrics } }; }
   return { requestRows, requestStatus, snapshot };
 }
 
