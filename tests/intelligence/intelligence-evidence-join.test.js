@@ -53,9 +53,11 @@ test('joins API-Football historical and sporting evidence without weakening comm
   const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => { calls.push(url); return baseFetch(url, options); });
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.metrics.failed, 0);
-  // 6 pre-existing calls (3 date-window days + home/away recent + h2h) plus 2 new OBJETIVO-2
-  // season-level calls (one per team) -- a real, additional round-trip, not a regression.
-  assert.equal(calls.length, 8);
+  // 6 pre-existing calls (3 date-window days + home/away recent + h2h) plus 2 OBJETIVO-2
+  // season-level calls (one per team) plus 2 more real calls for confirmed absences
+  // (/injuries?fixture=) and standings (/standings?league=&season=) -- both fail closed against
+  // this mock's unmatched-URL branch, proving they're attempted but never crash the join.
+  assert.equal(calls.length, 10);
   assert.ok(calls.some(url => new URL(url).searchParams.get('season') === '2026' && new URL(url).searchParams.get('status') === 'FT'));
   const enriched = result.opportunities[0];
   assert.equal(enriched.historicalContext.source, 'api-football');
@@ -205,4 +207,33 @@ test('a materially uneven real rest gap between the two teams is disclosed in th
   assert.equal(enriched.historicalContext.restContext.awayRestDays, 9);
   assert.match(enriched.sportingThesis, /2 días de descanso.*9/);
   assert.ok(enriched.risks.some(risk => risk.includes('días de descanso') && risk.includes('local')));
+});
+
+// "Bajas confirmadas" + "motivación" (2026-08-03): real API-Football /injuries and /standings
+// data must reach the human-reviewed thesis end-to-end, never fabricated when unavailable.
+test('real confirmed absences and standings context reach the professional thesis end-to-end', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return response([fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT')]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return response([fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT')]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([]);
+    if (parsed.pathname.endsWith('/injuries')) return response([
+      { player: { name: 'Delantero Local', type: 'Missing Fixture', reason: 'Injury' }, team: { id: 1 } }
+    ]);
+    if (parsed.pathname.endsWith('/standings')) return { ok: true, status: 200, json: async () => ({ response: [{ league: { standings: [[
+      { rank: 3, team: { id: 1 }, points: 55, description: 'Promotion - Champions League (Group Stage)' },
+      { rank: 15, team: { id: 2 }, points: 30, description: null }
+    ]] } }] }) };
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.confirmedAbsences.verified, true);
+  assert.equal(enriched.historicalContext.confirmedAbsences.homeAbsences[0].name, 'Delantero Local');
+  assert.equal(enriched.historicalContext.standingsContext.homeStanding.rank, 3);
+  assert.match(enriched.sportingThesis, /Bajas confirmadas por API-Football.*Delantero Local \(Injury\)/);
+  assert.match(enriched.sportingThesis, /el local ocupa la posición 3 con 55 puntos \(Promotion - Champions League \(Group Stage\)\)/);
+  assert.match(enriched.sportingThesis, /el visitante ocupa la posición 15 con 30 puntos/);
 });
