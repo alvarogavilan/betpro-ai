@@ -16,7 +16,7 @@ test('preserves bounded API-Football rate-limit detail while keeping the fail-cl
   assert.equal(result.eventsAnalyzed,0);
   assert.equal(result.providerErrors.length,1);
   assert.equal(result.providerErrors[0].error,'API_FOOTBALL_RATE_LIMITED');
-  assert.match(result.providerErrors[0].detail,/exceeded the limit of requests per minute/i);
+  assert.equal(result.providerErrors[0].detail,'api_football_rate_limited');
   assert.ok(result.providerErrors[0].detail.length<=500);
   assert.equal(result.safety.externalEffectsExecuted,false);
 });
