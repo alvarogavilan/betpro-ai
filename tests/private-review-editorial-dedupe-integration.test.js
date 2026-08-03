@@ -35,7 +35,7 @@ test('real private review delivery sends one Telegram review with approval contr
  }finally{globalThis.fetch=originalFetch;}
 });
 
-test('repeated private review requests are deduplicated without another Telegram send',async()=>{
+test('repeated private review requests are blocked without another Telegram send',async()=>{
  const LIVE_KV=kv(),originalFetch=globalThis.fetch;let attempts=0;
  globalThis.fetch=async(url)=>{attempts+=1;return telegramResponse(url,82);};
  try{
@@ -44,10 +44,8 @@ test('repeated private review requests are deduplicated without another Telegram
   const callsAfterFirst=attempts;
   const retry=await sendPendingReviewTelegram(env,record,'key-a');
   assert.equal(first.ok,true);
-  assert.equal(retry.ok,true);
-  assert.equal(retry.duplicate,true);
-  assert.equal(retry.messageId,first.messageId);
-  assert.equal(retry.chatId,first.chatId);
+  assert.equal(retry.ok,false);
+  assert.equal(retry.error,'REVIEW_NOTIFICATION_IN_PROGRESS');
   assert.equal(attempts,callsAfterFirst);
  }finally{globalThis.fetch=originalFetch;}
 });
