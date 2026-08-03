@@ -19,10 +19,10 @@ test('prematch and LIVE use the same governed multi-bookmaker basket',()=>{
   assert.ok(bookmakers.includes('William Hill'));
 });
 
-test('v14 preserves peer coverage and forces a bounded governed scan',()=>{
+test('v14 preserves peer coverage and forces a bounded governed multimarket scan',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_REGIONS'),'eu,uk');
-  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h');
+  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h,totals,btts,spreads');
   assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION'),'2026-07-23-prematch-consensus-bookmakers-v14');
   assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS'),'3');
   assert.equal(quotedVar(wrangler,'BETPRO_CRON_DRY_RUN'),'true');
@@ -32,6 +32,6 @@ test('v14 preserves peer coverage and forces a bounded governed scan',()=>{
 test('prematch adapter consumes the configured basket and retains the three-bookmaker Bet365 gate',()=>{
   const adapter=fs.readFileSync('src/ingestion/odds-api-io-bet365-adapter.js','utf8');
   assert.match(adapter,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS/);
-  assert.match(adapter,/bookmakers\.size\s*>=\s*3/);
+  assert.match(adapter,/books\.size\s*>=\s*3/);
   assert.match(adapter,/hasBet365/);
 });
