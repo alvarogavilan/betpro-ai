@@ -61,7 +61,7 @@ test('primary provider healthy blocks remote run without three complete bookmake
 test('fallback to secondary provider is observed', async () => {
   let primaryCalls=0,secondaryCalls=0;
   const report = await readiness.buildReadinessReport({
-    env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }),
+    env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test', BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS:'api-football' }),
     body:{ provider:'the-odds-api', confirmRemote:true },
     fetchImpl: async input=>{
       const url=new URL(input);
