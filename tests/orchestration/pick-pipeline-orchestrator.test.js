@@ -106,4 +106,9 @@ test('consolidates multiple real opportunities for the same fixture into one win
   assert.equal(alternative.expectedValuePct, 4);
   assert.match(alternative.reason, /consenso real de mercado/);
   assert.equal(result.metrics.consolidatedAlternativeOpportunities, 1);
+  // Priority 4: the narrative itself must state the comparison explicitly, with both EV numbers
+  // coming straight from each candidate's own real modeled output.
+  const comparisonFactor = result.bestPick.explanation.grounded.marketFactors.find(factor => factor.includes('Comparación explícita de mercados'));
+  assert.ok(comparisonFactor, 'expected an explicit market-comparison sentence in marketFactors');
+  assert.match(comparisonFactor, /double_chance.*\+9%.*match_winner.*\+4%/);
 });
