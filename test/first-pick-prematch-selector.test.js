@@ -11,7 +11,7 @@ const evidence={
   marketSpecific:{metric:'market-specific'}
 };
 const committee={approved:true,thesis:'Tesis deportiva suficientemente desarrollada y específica para el mercado seleccionado.',risks:['varianza']};
-const common={fixtureId:'fixture-1',homeTeam:'Local',awayTeam:'Visitante',kickoffAt:'2026-07-18T18:00:00.000Z',observedAt:now,live:false,bet365Verified:true,evidence,sportsThesis:'La lectura deportiva combina forma reciente, contexto competitivo y señales específicas del mercado exacto sin convertir la ventaja estimada en una certeza.',historicalContext:evidence.historical,sportingAnalysis:evidence.sporting,marketAnalysis:evidence.market,committee};
+const common={eventId:'fixture-1',fixture:{home:'Local',away:'Visitante',kickoff:'2026-07-18T18:00:00.000Z'},kickoffAt:'2026-07-18T18:00:00.000Z',observedAt:now,live:false,bet365Verified:true,evidence,sportsThesis:'La lectura deportiva combina forma reciente, contexto competitivo y señales específicas del mercado exacto sin convertir la ventaja estimada en una certeza.',historicalContext:evidence.historical,sportingAnalysis:evidence.sporting,marketAnalysis:evidence.market,committee};
 
 test('watcher chooses stronger non-1X2 market before Shadow Ledger normalization',()=>{
   const readiness={ready:true,bestPick:{...common,market:'match_winner',selection:'away',odds:2.25,modelProbability:0.48},prematchMarketCandidates:[
@@ -38,7 +38,8 @@ test('watcher fails closed when supplied multimarket candidates lack exact evide
   ]};
   const result=buildShadowLedgerRequest(readiness,now);
   assert.equal(result.ready,false);
-  assert.ok(result.diagnostic.blockers.includes('NO_POSITIVE_VERIFIED_PREMATCH_MARKET'));
+  assert.ok(result.diagnostic.blockers.includes('PREMATCH_MARKET_COMPARISON_REQUIRED'));
+  assert.ok(result.diagnostic.blockers.includes('MARKET_SPECIFIC_EVIDENCE_REQUIRED'));
   assert.equal(result.diagnostic.prematchMultimarketSelection.ok,false);
 });
 
