@@ -78,7 +78,7 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
     calls.push(JSON.parse(options.body));
     return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:101,chat:{id:'private'}}})};
   };
-  const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private'},status,{fetchImpl});
+  const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'private'},status,{fetchImpl});
   assert.equal(result.notified,true);
   assert.equal(calls.length,1);
   assert.match(calls[0].text,/catálogo Bet365 3/);
