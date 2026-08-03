@@ -32,8 +32,12 @@ function classifyApiFootballError({ status = null, bodyErrorText = '', headerRem
   const numericStatus = Number(status);
   if (numericStatus >= 500) return 'PROVIDER_UNAVAILABLE';
   if (numericStatus === 401 || INVALID_KEY_TEXT_PATTERN.test(text_)) return 'INVALID_API_KEY';
+  // API-Football uses X-RateLimit-Remaining for its minute bucket. When that header is zero
+  // together with an explicit minute-scoped provider message, the message is the stronger,
+  // unambiguous signal. Classify it before the generic remaining=0 fallback so a 60-second
+  // throttle can never disable the provider as if the whole daily plan were exhausted.
+  if (MINUTE_RATE_LIMIT_TEXT_PATTERN.test(text_) || numericStatus === 429) return 'MINUTE_RATE_LIMITED';
   if (headerRemaining === 0 || DAILY_QUOTA_TEXT_PATTERN.test(text_)) return 'DAILY_QUOTA_EXHAUSTED';
-  if (numericStatus === 429 || MINUTE_RATE_LIMIT_TEXT_PATTERN.test(text_)) return 'MINUTE_RATE_LIMITED';
   if (numericStatus === 403) {
     if (ENDPOINT_NOT_INCLUDED_TEXT_PATTERN.test(text_)) return 'ENDPOINT_NOT_INCLUDED_IN_PLAN';
     if (PERMISSION_DENIED_TEXT_PATTERN.test(text_)) return 'FORBIDDEN_OR_PERMISSION_DENIED';
