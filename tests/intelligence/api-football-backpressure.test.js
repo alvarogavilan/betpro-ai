@@ -40,7 +40,36 @@ test('serializes concurrent evidence requests and spaces them from the observed 
   assert.deepEqual(calls,['https://api.test/first','https://api.test/second']);
   assert.equal(clock.waits.length,1);
   assert.ok(clock.waits[0] >= 6000);
-  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null });
+  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null,metrics:{ planned:2,executed:2,retried:0,rateLimited:0,successful:2 } });
+});
+
+// PRIORITY 2 (2026-08-03, "exponer métricas"): a real, live audit trail of what this module
+// actually did with the provider -- planned vs executed (retries make these diverge),
+// retried, rateLimited and successful -- so a scan's provider usage is auditable from
+// snapshot() alone, without re-deriving it from logs.
+test('snapshot().metrics counts planned/executed/retried/rateLimited/successful across a real retry-then-succeed cycle', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  let calls = 0;
+  await limiter.requestRows({
+    url:'https://api.test/retry-metrics',
+    fetchImpl:async () => {
+      calls += 1;
+      return calls === 1
+        ? response({ status:429,remaining:0,retryAfter:0,payload:{ errors:{ rateLimit:'Too many requests per minute' } } })
+        : response({ remaining:9,payload:{ response:[{ fixture:{ id:1 } }] } });
+    }
+  });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:2,retried:1,rateLimited:1,successful:1 });
+});
+test('snapshot().metrics counts a requestStatus call identically to requestRows, without ever incrementing retried', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl:async () => response({ status:200,remaining:9,payload:{ response:{ subscription:{ active:true }, requests:{ current:1,limit_day:7500 } } } })
+  });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:1,retried:0,rateLimited:0,successful:1 });
 });
 
 test('waits for the next provider window and retries a real HTTP 429 only once', async () => {

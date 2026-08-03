@@ -237,3 +237,43 @@ test('real confirmed absences and standings context reach the professional thesi
   assert.match(enriched.sportingThesis, /el local ocupa la posición 3 con 55 puntos \(Promotion - Champions League \(Group Stage\)\)/);
   assert.match(enriched.sportingThesis, /el visitante ocupa la posición 15 con 30 puntos/);
 });
+
+function fakeKv() {
+  const store = new Map();
+  return {
+    store,
+    async get(key, options) { const raw = store.get(key); if (raw === undefined) return null; return options?.type === 'json' ? JSON.parse(raw) : raw; },
+    async put(key, value) { store.set(key, value); }
+  };
+}
+
+// PRIORITY 2 (2026-08-03, "reutilizar cache ... entre invocaciones"): a fresh
+// joinIntelligenceEvidence() call (a new scan/cron tick, its own empty in-memory Map) must reuse
+// evidence a PREVIOUS call already stored in KV for the exact same fixture, instead of re-running
+// the whole fixtures/h2h/season/injuries/standings fan-out.
+test('a second joinIntelligenceEvidence call reuses KV-cached shared evidence instead of re-fetching', async () => {
+  const kv = fakeKv();
+  const calls = [], baseFetch = evidenceFetch();
+  const env = { ...apiEnv(), LIVE_KV: kv };
+  const fetchImpl = async (url, options) => { calls.push(url); return baseFetch(url, options); };
+  const first = await joinIntelligenceEvidence([realOpportunity()], env, fetchImpl);
+  assert.equal(first.metrics.joined, 1);
+  assert.equal(first.metrics.cacheMisses, 1);
+  assert.equal(first.metrics.cacheHits, 0);
+  assert.ok(kv.store.size > 0, 'a successful fetch must populate the KV cache');
+  const callsAfterFirst = calls.length;
+  const second = await joinIntelligenceEvidence([realOpportunity()], env, fetchImpl);
+  assert.equal(second.metrics.joined, 1);
+  assert.equal(second.metrics.cacheHits, 1, 'the second, separate call must reuse the KV entry the first call wrote');
+  assert.equal(second.metrics.cacheMisses, 0);
+  assert.equal(calls.length, callsAfterFirst, 'a KV hit must skip every real provider fetch for that fixture');
+  assert.equal(second.opportunities[0].historicalContext.fixtureId, first.opportunities[0].historicalContext.fixtureId);
+});
+
+test('joinIntelligenceEvidence works exactly as before when env has no LIVE_KV (test/legacy callers)', async () => {
+  const baseFetch = evidenceFetch();
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => baseFetch(url, options));
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.cacheHits, 0);
+  assert.equal(result.metrics.cacheMisses, 1);
+});

@@ -381,5 +381,34 @@ async function fetchSharedFixtureEvidence(opportunity, env, fetchImpl = fetch) {
 }
 function selectionEvidence(opportunity, shared) { const market = marketAnalysis(opportunity); const homeForm = shared.sportingAnalysis.homeForm, awayForm = shared.sportingAnalysis.awayForm, h2h = shared.historicalContext.headToHead, restContext = shared.historicalContext.restContext || null, congestionContext = shared.historicalContext.congestionContext || null, confirmedAbsences = shared.historicalContext.confirmedAbsences || null, standingsContext = shared.historicalContext.standingsContext || null; return { ...shared, marketAnalysis: market, sportingThesis: buildThesis(opportunity, homeForm, awayForm, h2h, restContext, confirmedAbsences, standingsContext), risks: buildRisks(homeForm, awayForm, h2h, market, restContext, congestionContext) }; }
 async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) { return selectionEvidence(opportunity, await fetchSharedFixtureEvidence(opportunity, env, fetchImpl)); }
-async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl = fetch) { if (!text(env.BETPRO_API_FOOTBALL_KEY)) return { opportunities, metrics: { requested: false, joined: 0, failed: opportunities.length, errors: ['API_FOOTBALL_NOT_CONFIGURED'] } }; const cache = new Map(), errors = [], output = []; let joined = 0; for (const opportunity of opportunities) { const key = [canonicalTeam(opportunity.homeTeam), canonicalTeam(opportunity.awayTeam), text(opportunity.kickoff || opportunity.startTime)].join('|'); if (!cache.has(key)) cache.set(key, fetchSharedFixtureEvidence(opportunity, env, fetchImpl)); try { const shared = await cache.get(key); output.push({ ...opportunity, ...selectionEvidence(opportunity, shared) }); joined++; } catch (error) { const message = text(error?.message || error), diagnostics = error?.diagnostics || null; errors.push({ eventId: opportunity.eventId || null, error: message, diagnostics }); output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v4', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } }); } } return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, errors } }; }
-module.exports = { DEFAULT_API_BASE, MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, HISTORICAL_DEPTH_LIMIT, H2H_LIMIT, RECENCY_DECAY, OFF_VENUE_WEIGHT_MULTIPLIER, VERIFIED_TEAM_ALIASES, VERIFIED_TEAM_SEARCH_TERMS, repairMojibake, normalizedTeamText, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, teamSearchTerms, resolveTeamCandidates, fixtureRowsForTeamCandidates, fixtureDiagnostics, resolveFixture, recentRowsForTeam, seasonRowsForTeam, summarizeForm, weightedFormProfile, summarizeH2h, knockoutStageContext, deriveFirstLegContext, restDaysContext, calendarCongestionContext, fetchConfirmedAbsences, fetchStandingsContext, marketAnalysis, fetchSharedFixtureEvidence, selectionEvidence, fetchEvidenceForFixture, joinIntelligenceEvidence };
+const KV_EVIDENCE_KEY_PREFIX = 'betpro:evidence:shared:v1:';
+const KV_EVIDENCE_MIN_TTL_SECONDS = 60;
+// PRIORITY 2 (2026-08-03, "reutilizar cache de fixtures/statistics/standings/injuries/form entre
+// invocaciones"): the in-memory `cache` Map in joinIntelligenceEvidence() already dedupes repeat
+// requests for the SAME fixture within a single scan call, but a fresh scan/cron tick starts a
+// brand new Map -- so back-to-back ticks re-fetch identical evidence for a fixture still inside
+// its governed freshness window. This adds a real KV-backed layer on top of that: a hit here
+// avoids the entire fetchSharedFixtureEvidence() fan-out (fixtures/h2h/season/injuries/standings)
+// for a fixture already fetched by an earlier tick, bounded by the SAME freshness window the
+// provider layer already uses (BETPRO_PROVIDER_FRESHNESS_SECONDS) so cached evidence never
+// outlives what this system already treats as fresh. Only successful evidence is ever cached;
+// KV is optional (env.LIVE_KV absent -- e.g. in tests) falls back to a real fetch every time.
+async function cachedSharedFixtureEvidence(key, opportunity, env, fetchImpl, cacheStats) {
+  const kv = env?.LIVE_KV;
+  const kvKey = `${KV_EVIDENCE_KEY_PREFIX}${key}`;
+  if (kv && typeof kv.get === 'function') {
+    try {
+      const cached = await kv.get(kvKey, { type: 'json' });
+      if (cached) { cacheStats.hits += 1; return cached; }
+    } catch (_) { /* fall through to a real fetch on any KV read failure */ }
+  }
+  cacheStats.misses += 1;
+  const shared = await fetchSharedFixtureEvidence(opportunity, env, fetchImpl);
+  if (kv && typeof kv.put === 'function') {
+    const ttlSeconds = Math.max(KV_EVIDENCE_MIN_TTL_SECONDS, finite(env.BETPRO_PROVIDER_FRESHNESS_SECONDS) || 900);
+    try { await kv.put(kvKey, JSON.stringify(shared), { expirationTtl: ttlSeconds }); } catch (_) { /* caching is best-effort, never blocks the real result */ }
+  }
+  return shared;
+}
+async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl = fetch) { if (!text(env.BETPRO_API_FOOTBALL_KEY)) return { opportunities, metrics: { requested: false, joined: 0, failed: opportunities.length, errors: ['API_FOOTBALL_NOT_CONFIGURED'] } }; const cache = new Map(), errors = [], output = []; const cacheStats = { hits: 0, misses: 0 }; let joined = 0, deduplicated = 0; for (const opportunity of opportunities) { const key = [canonicalTeam(opportunity.homeTeam), canonicalTeam(opportunity.awayTeam), text(opportunity.kickoff || opportunity.startTime)].join('|'); if (!cache.has(key)) cache.set(key, cachedSharedFixtureEvidence(key, opportunity, env, fetchImpl, cacheStats)); else deduplicated++; try { const shared = await cache.get(key); output.push({ ...opportunity, ...selectionEvidence(opportunity, shared) }); joined++; } catch (error) { const message = text(error?.message || error), diagnostics = error?.diagnostics || null; errors.push({ eventId: opportunity.eventId || null, error: message, diagnostics }); output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v4', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } }); } } return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, deduplicated, cacheHits: cacheStats.hits, cacheMisses: cacheStats.misses, errors } }; }
+module.exports = { DEFAULT_API_BASE, MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, HISTORICAL_DEPTH_LIMIT, H2H_LIMIT, RECENCY_DECAY, OFF_VENUE_WEIGHT_MULTIPLIER, VERIFIED_TEAM_ALIASES, VERIFIED_TEAM_SEARCH_TERMS, repairMojibake, normalizedTeamText, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, teamSearchTerms, resolveTeamCandidates, fixtureRowsForTeamCandidates, fixtureDiagnostics, resolveFixture, recentRowsForTeam, seasonRowsForTeam, summarizeForm, weightedFormProfile, summarizeH2h, knockoutStageContext, deriveFirstLegContext, restDaysContext, calendarCongestionContext, fetchConfirmedAbsences, fetchStandingsContext, marketAnalysis, fetchSharedFixtureEvidence, cachedSharedFixtureEvidence, selectionEvidence, fetchEvidenceForFixture, joinIntelligenceEvidence };
