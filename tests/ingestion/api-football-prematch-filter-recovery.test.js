@@ -80,8 +80,19 @@ test('rejects events beyond the next twenty-four hours and exposes provider payl
     return response({errors:[],response:[fixture(30,far)]});
   },NOW);
   assert.deepEqual(empty.events,[]);
+  // 2026-08-04: since #766 routed this call through the shared requestApiFootballRows() queue,
+  // a real rate-limit-shaped error ("Too many requests") is now caught by isRateLimited() and
+  // retried once before rejecting -- a more correct outcome than the old direct-fetch passthrough
+  // (a bare `api_football_error_${text}` string with no retry, no classification, invisible to
+  // the shared per-minute budget). Confirmed via classifyApiFootballError's own MINUTE_RATE_LIMITED
+  // pattern (tests/intelligence/api-football-backpressure.test.js), not guessed.
   await assert.rejects(
     ()=>fetchProviderFeed(env('https://legacy.invalid/fixtures?live=all'),async()=>response({errors:{rateLimit:'Too many requests'},response:[]}),NOW),
-    /api_football_error_Too many requests/
+    error=>{
+      assert.equal(error.message,'api_football_rate_limited');
+      assert.equal(error.rateLimited,true);
+      assert.equal(error.classification,'MINUTE_RATE_LIMITED');
+      return true;
+    }
   );
 });

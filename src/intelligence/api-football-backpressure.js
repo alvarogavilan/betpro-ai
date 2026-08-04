@@ -113,7 +113,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return run;
   }
 
-  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse } = {}) {
+  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false } = {}) {
     if (!url) throw new Error('api_football_url_required');
     metrics.planned += 1;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
@@ -151,7 +151,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       }
       if (!Array.isArray(payload?.response)) throw new Error('api_football_invalid_response');
       metrics.successful += 1;
-      return payload.response;
+      return returnPayload ? payload : payload.response;
     }
     throw new Error('api_football_request_failed');
   }

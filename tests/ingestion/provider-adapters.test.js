@@ -1,6 +1,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { fetchProviderFeed, providerConfig, providerStatus, fromTheOddsApi, fromApiFootball, normalizeSelection } = require('../../src/ingestion/provider-adapters');
+const { createApiFootballBackpressure } = require('../../src/intelligence/api-football-backpressure');
+
+function fakeClock(){let current=1000;const waits=[];return{now:()=>current,waits,async sleep(ms){waits.push(ms);current+=ms;}};}
+function fakeHeaders(values={}){const normalized=new Map(Object.entries(values).map(([key,value])=>[key.toLowerCase(),String(value)]));return{get(name){return normalized.get(String(name).toLowerCase())??null;}};}
+function fakeResponse({remaining=9,limit=10,payload={errors:{},response:[]}}={}){return{ok:true,status:200,headers:fakeHeaders({'x-ratelimit-limit':limit,'x-ratelimit-remaining':remaining}),async json(){return payload;}};}
 
 test('generic provider uses env URL and bearer token without requiring code changes', async () => {
   const env = { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://provider.test/feed', BETPRO_FEED_PROVIDER_TOKEN: 'fake' };
@@ -84,6 +89,35 @@ test('api-football fetch enriches odds rows with batched fixture metadata', asyn
   assert.equal(feed.events[0].awayTeam, 'Valencia');
   assert.equal(feed.events[0].startsAt, '2099-08-12T18:00:00.000Z');
   assert.equal(feed.events[0].odds[0].selection, 'home');
+});
+
+// Diagnosis: this is the PREMATCH feed ingestion path's own API-Football fetch (a 4th instance of
+// the same "untracked direct fetch invisible to the shared per-minute budget" defect already fixed
+// this session in current-team-news, automatic-shadow-settlement, and targeted-live-history), now
+// reachable via provider-orchestrator.js whenever API-Football is the selected/fallback provider.
+test('api-football prematch feed routes through the shared API-Football backpressure queue instead of an untracked direct fetch', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  // Simulate another real, already-queued API-Football consumer having just observed a
+  // nearly-exhausted per-minute budget.
+  await limiter.requestRows({ url: 'https://api.test/live-lane-consumer', fetchImpl: async () => fakeResponse({ remaining: 1 }) });
+  const waitsBefore = clock.waits.length;
+  const env = {
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_API_FOOTBALL_KEY: 'fake-key',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2099-08-12'
+  };
+  const now = Date.parse('2099-08-12T12:00:00.000Z');
+  const fetchImpl = async () => fakeResponse({ remaining: 5, payload: { errors: {}, response: [{
+    fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' },
+    teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } },
+    bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }] }] }]
+  }] } });
+  const feed = await fetchProviderFeed(env, fetchImpl, now, limiter.requestRows);
+  assert.equal(feed.events.length, 1);
+  assert.equal(feed.events[0].homeTeam, 'Real Madrid');
+  assert.ok(clock.waits.length > waitsBefore, 'the prematch feed lookup must wait on the same shared queue state a real API-Football consumer already established, instead of firing as an untracked direct fetch invisible to it');
 });
 
 test('api-football adapter drops rows still missing required fixture metadata', () => {

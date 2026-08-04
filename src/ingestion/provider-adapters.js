@@ -1,5 +1,6 @@
 const fullMarketNormalizer = require('./bet365-market-normalizer.js');
 const marketTaxonomy = require('./prematch-market-taxonomy.js');
+const { requestApiFootballRows } = require('../intelligence/api-football-backpressure.js');
 
 const DEFAULT_TIMEOUT_MS = 3000;
 const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
@@ -21,9 +22,19 @@ function requireSecret(env,key){const value=clean(env[key]);if(!value)throw new 
 function requireUrl(env,key='BETPRO_FEED_PROVIDER_URL'){const value=clean(env[key]);if(!value)throw new Error(`provider_missing_env_${key}`);return value;}
 function withQuery(url,params={}){const parsed=new URL(url);for(const [key,value] of Object.entries(params))if(value!==undefined&&value!==null&&value!=='')parsed.searchParams.set(key,value);return parsed.toString();}
 function timeoutMs(env={}){const value=Number(env.BETPRO_FEED_TIMEOUT_MS||DEFAULT_TIMEOUT_MS);return Number.isFinite(value)&&value>0?value:DEFAULT_TIMEOUT_MS;}
-async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fetch}={}){
+// requestRows routes API-Football calls through the shared cross-consumer backpressure queue
+// (api-football-backpressure.js) instead of firing untracked direct fetches invisible to it.
+// returnPayload:true asks the queue for the full {response,errors,paging} body (this file's own
+// pagination/error handling needs `paging.total`, unlike the queue's default array-only contract).
+async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fetch,requestRows=null}={}){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
-  try{const response=await fetchImpl(url,{signal:controller.signal,headers:{accept:'application/json',...headers}});if(!response||!response.ok)throw new Error(`provider_http_${response?.status||'unknown'}`);return await response.json().catch(()=>{throw new Error('provider_invalid_json');});}
+  try{
+    if(requestRows){
+      const timedFetch=(requestUrl,init={})=>fetchImpl(requestUrl,{...init,signal:controller.signal});
+      return await requestRows({url,headers:{accept:'application/json',...headers},fetchImpl:timedFetch,returnPayload:true});
+    }
+    const response=await fetchImpl(url,{signal:controller.signal,headers:{accept:'application/json',...headers}});if(!response||!response.ok)throw new Error(`provider_http_${response?.status||'unknown'}`);return await response.json().catch(()=>{throw new Error('provider_invalid_json');});
+  }
   finally{clearTimeout(timer);}
 }
 function marketName(key=''){
@@ -88,11 +99,11 @@ function apiFootballPrematchUrls(env={},nowMs=Date.now()){
 }
 function apiFootballPageUrl(url,page=1){const parsed=new URL(url);parsed.searchParams.set('page',String(Math.max(1,Math.floor(Number(page)||1))));return parsed.toString();}
 function chunk(values,size){const groups=[];for(let index=0;index<values.length;index+=size)groups.push(values.slice(index,index+size));return groups;}
-async function enrichApiFootballRows(data,cfg,fetchImpl=fetch){
+async function enrichApiFootballRows(data,cfg,fetchImpl=fetch,requestRows=requestApiFootballRows){
   const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');
   const missingIds=[...new Set(rows.filter(row=>!hasApiFootballTeams(row)).map(apiFootballFixtureId).filter(Boolean))];if(!missingIds.length)return data;
   const lookup=new Map();
-  for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
+  for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl,requestRows});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
 function apiFootballMarkets(book={},timestamp=null){
@@ -117,20 +128,20 @@ function providerConfig(env={},nowMs=Date.now()){
   if(provider===PROVIDERS.apiFootball){const apiKey=requireSecret(env,'BETPRO_API_FOOTBALL_KEY'),urls=apiFootballPrematchUrls(env,nowMs);return{provider,url:urls[0],urls,headers:{'x-apisports-key':apiKey},timeout:timeoutMs(env),secretEnv:['BETPRO_API_FOOTBALL_KEY']};}
   return{provider:PROVIDERS.generic,url:requireUrl(env),headers:env.BETPRO_FEED_PROVIDER_TOKEN?{authorization:`Bearer ${env.BETPRO_FEED_PROVIDER_TOKEN}`}:{},timeout:timeoutMs(env),secretEnv:env.BETPRO_FEED_PROVIDER_TOKEN?['BETPRO_FEED_PROVIDER_TOKEN']:[]};
 }
-async function fetchApiFootballPrematchFeed(cfg,fetchImpl=fetch,nowMs=Date.now()){
+async function fetchApiFootballPrematchFeed(cfg,fetchImpl=fetch,nowMs=Date.now(),requestRows=requestApiFootballRows){
   const attempts=[],events=[],seen=new Set();let stoppedEarly=false;
   for(const baseUrl of cfg.urls.slice(0,API_FOOTBALL_MAX_PREMATCH_DATES)){
     let page=1,totalPages=1;
     while(page<=Math.min(totalPages,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE)&&events.length<API_FOOTBALL_MAX_PREMATCH_ROWS){
-      const url=apiFootballPageUrl(baseUrl,page),data=await fetchJson(url,{headers:cfg.headers,timeout:cfg.timeout,fetchImpl}),providerError=apiFootballErrors(data);if(providerError)throw new Error(`api_football_error_${providerError}`);const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');totalPages=Math.max(1,Math.floor(Number(data?.paging?.total)||1));const attempt={url:new URL(url).pathname,date:new URL(url).searchParams.get('date')||null,page,totalPages,oddsRows:rows.length,eventsAccepted:0};attempts.push(attempt);
-      if(rows.length){const remaining=API_FOOTBALL_MAX_PREMATCH_ROWS-events.length,enriched=await enrichApiFootballRows({...data,response:rows.slice(0,remaining)},{...cfg,url},fetchImpl),normalized=fromApiFootball(enriched,cfg,nowMs),accepted=normalized.events.filter(event=>withinApiFootballPrematchHorizon(event,nowMs));for(const event of accepted){const identity=event.id||`${event.homeTeam}|${event.awayTeam}|${event.startsAt}`;if(!identity||seen.has(identity))continue;seen.add(identity);events.push(event);}attempt.eventsAccepted=accepted.length;}
+      const url=apiFootballPageUrl(baseUrl,page),data=await fetchJson(url,{headers:cfg.headers,timeout:cfg.timeout,fetchImpl,requestRows}),providerError=apiFootballErrors(data);if(providerError)throw new Error(`api_football_error_${providerError}`);const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');totalPages=Math.max(1,Math.floor(Number(data?.paging?.total)||1));const attempt={url:new URL(url).pathname,date:new URL(url).searchParams.get('date')||null,page,totalPages,oddsRows:rows.length,eventsAccepted:0};attempts.push(attempt);
+      if(rows.length){const remaining=API_FOOTBALL_MAX_PREMATCH_ROWS-events.length,enriched=await enrichApiFootballRows({...data,response:rows.slice(0,remaining)},{...cfg,url},fetchImpl,requestRows),normalized=fromApiFootball(enriched,cfg,nowMs),accepted=normalized.events.filter(event=>withinApiFootballPrematchHorizon(event,nowMs));for(const event of accepted){const identity=event.id||`${event.homeTeam}|${event.awayTeam}|${event.startsAt}`;if(!identity||seen.has(identity))continue;seen.add(identity);events.push(event);}attempt.eventsAccepted=accepted.length;}
       if(!rows.length||page>=totalPages)break;page+=1;
     }
     if(totalPages>API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE||events.length>=API_FOOTBALL_MAX_PREMATCH_ROWS)stoppedEarly=true;if(events.length>=API_FOOTBALL_MAX_PREMATCH_ROWS)break;
   }
   return{source:PROVIDERS.apiFootball,fetchedAt:nowIso(nowMs),events,discovery:{mode:'official_paginated_complete_prematch_market',attempts,maxDateProbes:API_FOOTBALL_MAX_PREMATCH_DATES,maxPagesPerDate:API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,maxRows:API_FOOTBALL_MAX_PREMATCH_ROWS,stoppedEarly,analyzedMarketFamilies:[...marketTaxonomy.ANALYZED_PREMATCH_MARKET_FAMILIES]}};
 }
-async function fetchProviderFeed(env={},fetchImpl=fetch,nowMs=Date.now()){const cfg=providerConfig(env,nowMs);if(cfg.provider===PROVIDERS.apiFootball)return fetchApiFootballPrematchFeed(cfg,fetchImpl,nowMs);const data=await fetchJson(cfg.url,{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});if(cfg.provider===PROVIDERS.theOddsApi)return fromTheOddsApi(data,cfg);return fromGeneric(data,cfg);}
+async function fetchProviderFeed(env={},fetchImpl=fetch,nowMs=Date.now(),requestRows=requestApiFootballRows){const cfg=providerConfig(env,nowMs);if(cfg.provider===PROVIDERS.apiFootball)return fetchApiFootballPrematchFeed(cfg,fetchImpl,nowMs,requestRows);const data=await fetchJson(cfg.url,{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});if(cfg.provider===PROVIDERS.theOddsApi)return fromTheOddsApi(data,cfg);return fromGeneric(data,cfg);}
 function providerStatus(env={}){let cfg=null,error=null;try{cfg=providerConfig(env);}catch(value){error=String(value?.message||value);}return{enabled:envFlag(env.BETPRO_FEED_PROVIDER_ENABLED),provider:configuredProvider(env),configured:!!cfg,error,timeoutMs:timeoutMs(env),secrets:cfg?.secretEnv?.map(key=>({key,value:redact(env[key])}))||[],analyzedMarketFamilies:[...marketTaxonomy.ANALYZED_PREMATCH_MARKET_FAMILIES]};}
 
 module.exports={PROVIDERS,API_FOOTBALL_BASE_URL,API_FOOTBALL_MAX_PREMATCH_DATES,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,API_FOOTBALL_MAX_PREMATCH_ROWS,API_FOOTBALL_PREMATCH_HORIZON_MS,providerConfig,providerStatus,fetchProviderFeed,fetchApiFootballPrematchFeed,apiFootballPrematchUrls,apiFootballPageUrl,configuredApiFootballFilters,utcDate,fromGeneric,fromTheOddsApi,fromApiFootball,enrichApiFootballRows,apiFootballFixturesUrl,apiFootballErrors,withinApiFootballPrematchHorizon,apiFootballMarkets,marketName,normalizeSelection,totalLine};

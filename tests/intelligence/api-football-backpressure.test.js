@@ -108,6 +108,20 @@ test('treats API-Football rate-limit errors inside a 200 payload as a bounded re
   assert.ok(clock.waits.reduce((sum,value)=>sum+value,0) >= 60000);
 });
 
+// provider-adapters.js's own pagination/error handling needs paging.total and errors from the
+// full raw payload, unlike every other consumer which only needs the parsed response rows -- this
+// option lets it share the same queue/gating state without losing that metadata.
+test('returnPayload exposes the full parsed body instead of just the response rows, without changing the default contract', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  const payload = { response:[{ fixture:{ id:1 } }], paging:{ current:1,total:3 }, errors:{} };
+  const fetchImpl = async () => response({ remaining:9, payload });
+  const rowsOnly = await limiter.requestRows({ url:'https://api.test/rows-only', fetchImpl });
+  assert.deepEqual(rowsOnly, payload.response);
+  const fullPayload = await limiter.requestRows({ url:'https://api.test/full-payload', fetchImpl, returnPayload:true });
+  assert.deepEqual(fullPayload, payload);
+});
+
 // 2026-07-31 diagnosis: classification must be evidence-based, never inferred from a bare
 // HTTP 403 or a generic "rate limit"-sounding phrase alone. Each case below pins exactly the
 // evidence required for its category, per the explicit anti-inference rule for 403s.
