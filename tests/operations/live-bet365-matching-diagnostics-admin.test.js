@@ -101,6 +101,55 @@ test('verificationTraceEntries redacts to counts and canonical identifiers only,
   assert.ok(fx2.rawPayload.bet365RowsFresh===0 || fx2.rawPayload.bet365RowsFresh>0,'signal-required fixtures still surface raw payload counts for contrast, independent of the payload having data');
 });
 
+// 2026-08-04 (issue #837 follow-through): real evidence -- this endpoint used to call
+// runVerifiedLiveRadarScan directly, unconditionally attempting real API-Football calls on every
+// GET despite the calling workflow's own comment ("without triggering providers"), and was polled
+// 4x/hour plus on every push, competing with the PREMATCH path for the same shared per-minute
+// budget. It must now serve the last persisted verified-scan snapshot without ever calling fetch.
+test('serves the persisted verified-scan snapshot without ever calling fetch (genuinely read-only)',async()=>{
+  const originalFetch=global.fetch;
+  global.fetch=()=>{throw new Error('matching diagnostics admin must never call fetch -- it must be genuinely read-only');};
+  try{
+    class SnapshotKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value){ this.map.set(key,value); } }
+    const kv=new SnapshotKV();
+    const snapshotResult={
+      generatedAt:'2026-08-04T18:00:00.000Z',
+      bet365Verification:{ automaticFeed:{ diagnostics:{
+        matches:[{ fixtureId:555,matched:true,eventId:'evt-555' }],
+        queryTargetDetails:[{ fixtureId:555,homeTeam:'River Plate',awayTeam:'Boca Juniors',competition:'Test League' }],
+        catalogEventDetails:[{ eventId:'evt-555' }]
+      } } },
+      bet365PipelineTrace:[{ fixtureId:555,eventId:'evt-555',lostAt:null }],
+      bet365PipelineTraceSummary:{ total:1,fullyMatched:1,lostAt:{} },
+      events:[]
+    };
+    await kv.put('betpro:live-api:verified-scan-snapshot-v1',JSON.stringify({ savedAt:Date.now()-45_000,result:snapshotResult }));
+    const response=await handleLiveBet365MatchingDiagnosticsAdmin(request({ token:'secret' }),{ BETPRO_ADMIN_TOKEN:'secret',LIVE_KV:kv });
+    const body=await response.json();
+    assert.equal(response.status,200);
+    assert.equal(body.ok,true);
+    assert.equal(body.snapshotAvailable,true);
+    assert.ok(body.snapshotAgeSeconds>=44&&body.snapshotAgeSeconds<=60,'reports a real, honest snapshot age');
+    assert.deepEqual(body.matches,[{ fixtureId:555,matched:true,eventId:'evt-555' }]);
+    assert.deepEqual(body.queryTargets,[{ fixtureId:555,homeTeam:'River Plate',awayTeam:'Boca Juniors',competition:'Test League' }]);
+    assert.deepEqual(body.pipelineTrace,[{ fixtureId:555,eventId:'evt-555',lostAt:null }]);
+  }finally{ global.fetch=originalFetch; }
+});
+
+test('reports snapshotAvailable:false with the existing safe empty shape when no real scan has ever completed, still without calling fetch',async()=>{
+  const originalFetch=global.fetch;
+  global.fetch=()=>{throw new Error('matching diagnostics admin must never call fetch -- it must be genuinely read-only');};
+  try{
+    const response=await handleLiveBet365MatchingDiagnosticsAdmin(request({ token:'secret' }),{ BETPRO_ADMIN_TOKEN:'secret',LIVE_KV:new MemoryKV() });
+    const body=await response.json();
+    assert.equal(response.status,200);
+    assert.equal(body.ok,true);
+    assert.equal(body.snapshotAvailable,false);
+    assert.equal(body.snapshotAgeSeconds,null);
+    assert.deepEqual(body.matches,[]);
+  }finally{ global.fetch=originalFetch; }
+});
+
 test('verificationTraceEntries runs synchronously with no network call and no mutation of the scan result',()=>{
   const originalFetch=global.fetch;
   global.fetch=()=>{throw new Error('verificationTraceEntries must never call fetch');};

@@ -127,6 +127,38 @@ test('pinpoints the exact pipeline stage where each live fixture is lost, distin
   assert.ok(unmatched.every(entry=>entry.reason==='BET365_LIVE_EVENT_NOT_FOUND'));
 });
 
+// 2026-08-04 (issue #837 follow-through): the diagnostics-admin endpoint used to trigger its own
+// real scan on every GET; it now must serve the last real, successful scan from a persisted
+// snapshot instead. This proves the real (governed-cycle) entrypoint actually writes that
+// snapshot, and that a failed base scan (no api key) never overwrites a prior real snapshot with
+// an empty/degraded one.
+test('persists a real successful scan to the verified-scan snapshot for the read-only diagnostics endpoint',async()=>{
+  const { runVerifiedLiveRadarScan,readVerifiedScanSnapshot }=await loadModule();
+  class MemoryKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value){ this.map.set(key,value); } }
+  const kv=new MemoryKV();
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
+    throw new Error(`unexpected_${url}`);
+  };
+  const env={ BETPRO_API_FOOTBALL_KEY:'verified-scan-snapshot-key-555',BETPRO_ODDS_API_IO_KEY:'odds-api-io-test-key',LIVE_KV:kv };
+  const result=await runVerifiedLiveRadarScan(env,{ fetchImpl,requestRows:directRequestRows,limit:1 });
+  assert.equal(result.ok,true);
+  const snapshot=await readVerifiedScanSnapshot(env);
+  assert.ok(snapshot,'a real successful scan must persist a snapshot');
+  assert.equal(snapshot.result.bet365Verification.automaticFeed.diagnostics.queryTargetDetails[0].homeTeam,'River Plate');
+});
+
+test('a failed base scan (no api key) never persists a snapshot',async()=>{
+  const { runVerifiedLiveRadarScan,readVerifiedScanSnapshot }=await loadModule();
+  class MemoryKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value){ this.map.set(key,value); } }
+  const kv=new MemoryKV();
+  const env={ LIVE_KV:kv };
+  const result=await runVerifiedLiveRadarScan(env,{ limit:1 });
+  assert.equal(result.ok,false);
+  assert.equal(await readVerifiedScanSnapshot(env),null);
+});
+
 test('bet365PipelineTrace covers the payload-fetch and markets-received stages directly',async()=>{
   const { bet365PipelineTrace,bet365PipelineTraceSummary }=await loadModule();
   const baseEvents=[
