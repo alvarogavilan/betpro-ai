@@ -4,6 +4,7 @@ const {
   MAX_THIRD_QUOTE_AGE_MS,
   exactFixtureMatch,
   completeBookmakerGroups,
+  rejectedQuoteDiagnostics,
   fetchApiFootballThirdBookmaker
 } = require('../../src/ingestion/api-football-third-bookmaker');
 
@@ -100,6 +101,55 @@ test('rejects a complete bookmaker when its source timestamp exceeds fifteen min
   assert.equal(result.diagnostics.completeBookmakers[0].bookmaker,'Pinnacle');
   assert.equal(result.diagnostics.completeBookmakers[0].fresh,false);
   assert.equal(result.diagnostics.failures[0].reason,'API_FOOTBALL_THIRD_BOOKMAKER_QUOTES_STALE');
+});
+
+test('a duplicate regional record for the same bookmaker brand is never counted twice (issue #837 req 5/7)',()=>{
+  const rows=[
+    {market:'match_winner',selection:'home',decimalOdd:2.1,bookmaker:'Pinnacle',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'match_winner',selection:'draw',decimalOdd:3.2,bookmaker:'Pinnacle',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'match_winner',selection:'away',decimalOdd:3.4,bookmaker:'Pinnacle',timestamp:'2026-07-20T19:59:00Z'},
+    // Same brand, different casing/regional record -- must merge into the same group, not a second one.
+    {market:'match_winner',selection:'home',decimalOdd:2.09,bookmaker:'PINNACLE',timestamp:'2026-07-20T19:59:30Z'},
+    {market:'match_winner',selection:'draw',decimalOdd:3.22,bookmaker:'pinnacle',timestamp:'2026-07-20T19:59:30Z'},
+    {market:'match_winner',selection:'away',decimalOdd:3.41,bookmaker:'Pinnacle ',timestamp:'2026-07-20T19:59:30Z'}
+  ];
+  const groups=completeBookmakerGroups(rows,['bet365','Winamax FR'],{nowMs:Date.parse('2026-07-20T20:00:00Z'),maxQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS});
+  assert.equal(groups.length,1);
+  assert.equal(groups[0].name,'Pinnacle');
+});
+
+test('rows for the wrong market, wrong line, or missing selections never count toward the third bookmaker (issue #837 req 4)',()=>{
+  const rows=[
+    // Right bookmaker, right selections, but a different market entirely.
+    {market:'double_chance',selection:'home_or_draw',decimalOdd:1.3,bookmaker:'Unibet',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'double_chance',selection:'away_or_draw',decimalOdd:1.9,bookmaker:'Unibet',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'double_chance',selection:'home_or_away',decimalOdd:1.1,bookmaker:'Unibet',timestamp:'2026-07-20T19:59:00Z'},
+    // Right market and selections, but the wrong line for a line-grouped market request.
+    {market:'total_goals',selection:'over',line:3.5,decimalOdd:2.0,bookmaker:'Betfair',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'total_goals',selection:'under',line:3.5,decimalOdd:1.8,bookmaker:'Betfair',timestamp:'2026-07-20T19:59:00Z'},
+    // Right market, right line, but missing one required selection.
+    {market:'total_goals',selection:'over',line:2.5,decimalOdd:1.9,bookmaker:'William Hill',timestamp:'2026-07-20T19:59:00Z'}
+  ];
+  const nowMs=Date.parse('2026-07-20T20:00:00Z');
+  const groups=completeBookmakerGroups(rows,['bet365','Winamax FR'],{nowMs,maxQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,market:'total_goals',line:2.5,requiredSelections:['over','under']});
+  assert.equal(groups.length,0);
+  const diagnostics=rejectedQuoteDiagnostics(rows,['bet365','Winamax FR'],{nowMs,maxQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,market:'total_goals',line:2.5,requiredSelections:['over','under']});
+  const byName=Object.fromEntries(diagnostics.map(item=>[item.bookmaker,item]));
+  assert.equal(byName.Unibet.rejectionReason,'WRONG_MARKET_OR_LINE');
+  assert.equal(byName.Unibet.exactIdentityMatch,false);
+  assert.equal(byName.Betfair.rejectionReason,'WRONG_MARKET_OR_LINE');
+  assert.equal(byName['William Hill'].rejectionReason,'INCOMPLETE_SELECTIONS');
+});
+
+test('generalizes to a fixed non-match_winner governed market with an exact line match (issue #837 req 3/4)',()=>{
+  const rows=[
+    {market:'total_goals',selection:'over',line:2.5,decimalOdd:1.95,bookmaker:'Betfair',timestamp:'2026-07-20T19:59:00Z'},
+    {market:'total_goals',selection:'under',line:2.5,decimalOdd:1.90,bookmaker:'Betfair',timestamp:'2026-07-20T19:59:00Z'}
+  ];
+  const groups=completeBookmakerGroups(rows,['bet365','Winamax FR'],{nowMs:Date.parse('2026-07-20T20:00:00Z'),maxQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,market:'total_goals',line:2.5,requiredSelections:['over','under']});
+  assert.equal(groups.length,1);
+  assert.equal(groups[0].name,'Betfair');
+  assert.deepEqual([...groups[0].rows.keys()].sort(),['over','under']);
 });
 
 test('reports API-Football rate limits without inventing a bookmaker',async()=>{
