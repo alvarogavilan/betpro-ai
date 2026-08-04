@@ -77,7 +77,7 @@ test('public X status route is GET-only and precedes the admin route',async()=>{
   const postResponse=await handleXMarketingPublicStatus(new Request('https://example.test/api/marketing/x/status',{method:'POST'}),readyEnv());
   assert.equal(postResponse.status,405);
   assert.equal((await postResponse.json()).error,'method_not_allowed');
-  const router=fs.readFileSync('src/runtime/worker-router.js','utf8');
+  const router=fs.readFileSync('src/runtime/worker-router-base.js','utf8');
   const publicRoute=router.indexOf("p === '/api/marketing/x/status'");
   const adminRoute=router.indexOf("p.startsWith('/api/admin/marketing/x/')");
   assert.ok(publicRoute>=0&&adminRoute>publicRoute);

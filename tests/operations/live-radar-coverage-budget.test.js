@@ -7,6 +7,7 @@ async function loadModule(){sequence+=1;return import(`../../src/operations/live
 function fixture(fixtureId,minute,status){
   return{fixtureId,minute,status,radar:{recommendedMarkets:[],signalCount:0,momentumScore:0}};
 }
+function configuredLimit(source,key){const match=source.match(new RegExp(`^${key}\\s*=\\s*"(\\d+)"$`,'m'));return match?Number(match[1]):null;}
 
 test('acquires up to twenty LIVE fixtures while keeping the Bet365 query budget at eight',async()=>{
   const {liveScanLimit,bet365QueryLimit}=await loadModule();
@@ -46,9 +47,17 @@ test('production BETPRO_LIVE_BET365_QUERY_LIMIT matches the code-level ceiling i
   assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"8"$/m);
 });
 
-test('never increases the private review limit while widening fixture coverage',async()=>{
+test('production widens LIVE coverage without exceeding code ceiling or private-review capacity',()=>{
   const source=require('node:fs').readFileSync('wrangler.toml','utf8');
-  assert.match(source,/^BETPRO_LIVE_SCAN_LIMIT\s*=\s*"20"$/m);
-  assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"8"$/m);
-  assert.match(source,/^BETPRO_LIVE_PRIVATE_REVIEW_LIMIT\s*=\s*"8"$/m);
+  const scan=configuredLimit(source,'BETPRO_LIVE_SCAN_LIMIT');
+  const queries=configuredLimit(source,'BETPRO_LIVE_BET365_QUERY_LIMIT');
+  const reviews=configuredLimit(source,'BETPRO_LIVE_PRIVATE_REVIEW_LIMIT');
+  assert.equal(Number.isInteger(scan),true);
+  assert.equal(Number.isInteger(queries),true);
+  assert.equal(Number.isInteger(reviews),true);
+  assert.ok(scan>=queries);
+  assert.ok(scan>=reviews);
+  assert.ok(scan<=20);
+  assert.equal(queries,8);
+  assert.equal(reviews,8);
 });

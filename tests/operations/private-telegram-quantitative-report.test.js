@@ -39,17 +39,19 @@ test('private review displays the complete grounded quantitative profile',()=>{
   assert.match(message,/mejor cuota observable es 2\.06 en Pinnacle/i);
   assert.match(message,/profundidad contrastada alcanza 3 operadores/i);
   assert.match(message,/dispersión del consenso es 3\.0%/i);
-  assert.match(message,/Confianza 72\.0%/i);
+  assert.match(message,/Calidad técnica del expediente:<\/b> 72\.0%/i);
   assert.match(message,/calidad de datos 91\.0%/i);
   assert.match(message,/riesgo cuantificado 31\.0%/i);
   assert.ok(message.length<4096,`rich private report length ${message.length} exceeds Telegram limit`);
 });
 
 test('missing optional metrics are omitted rather than rendered as undefined or NaN',()=>{
-  const pub=publication({modelProbability:null,edge:null,expectedValue:null,fairOdds:null,minimumAcceptableOdd:null,bestAvailableOdds:null,bestAvailableBookmaker:'',dataQuality:null,consensusTrace:{},availableOdds:[]});
+  const base=publication();
+  const pub=publication({modelProbability:null,edge:null,expectedValue:null,fairOdds:null,minimumAcceptableOdd:null,bestAvailableOdds:null,bestAvailableBookmaker:'',dataQuality:null,consensusTrace:{},availableOdds:[],evidence:{...base.evidence,market:{bookmakers:3,impliedProbability:0.5}}});
   const message=buildPendingReviewMessage({recordId:'record-min'},pub);
   assert.doesNotMatch(message,/undefined|NaN|null/i);
   assert.match(message,/Bet365 2 implica 50\.0%/);
   assert.doesNotMatch(message,/probabilidad propia es/i);
+  assert.doesNotMatch(message,/calidad de datos/i);
   assert.ok(message.length<4096);
 });

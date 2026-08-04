@@ -10,10 +10,12 @@ function candidate(period='1h'){return{market:'first_half_total_goals_live',sele
 function event(){return{fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:32,scoreline:'0-0',radar:{signalCount:5,dominantSide:'home',momentumScore:73,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home','possession:home'],suggestedThesis:'Alpha presenta presión observable de primera parte.',values:{home:{xg:0.85,shotsOnTarget:4,totalShots:9,corners:4,possession:59},away:{xg:0.35,shotsOnTarget:1,totalShots:4,corners:1,possession:41}}}};}
 function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
 
-test('LIVE market identity separates first-half and full-time lines',async()=>{
-  const {liveMarketIdentity}=await loadModule();
-  assert.notEqual(liveMarketIdentity(candidate('1h')),liveMarketIdentity({...candidate('live'),market:'total_goals_live'}));
-  assert.match(liveMarketIdentity(candidate('1h')),/\|1h$/);
+test('LIVE market identity excludes full-time quotes from a first-half line',async()=>{
+  const {exactLiveQuotes}=await loadModule();
+  const quotes=[quote('Bet365','1h'),quote('Winamax FR','live',2.01)];
+  const firstHalf=exactLiveQuotes(candidate('1h'),quotes);
+  assert.deepEqual(firstHalf.map(item=>item.period),['1h']);
+  assert.deepEqual(firstHalf.map(item=>item.bookmaker),['Bet365']);
 });
 
 test('exact LIVE quotes require market, selection, line and period',async()=>{

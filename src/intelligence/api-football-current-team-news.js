@@ -2,6 +2,11 @@ import { requestApiFootballRows } from './api-football-backpressure.js';
 
 const API_FOOTBALL_BASE_URL='https://v3.football.api-sports.io';
 const DEFAULT_TIMEOUT_MS=5000;
+// Official starting lineups are only published by competitions ~60-75 minutes
+// before kickoff -- their absence outside that window is normal, not a
+// verification failure. Absences/suspensions reporting has no such gate and
+// can be checked at any point in the prematch window.
+const LINEUP_PUBLICATION_WINDOW_MS=90*60*1000;
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
@@ -49,6 +54,14 @@ function fixtureIdFromPick(pick={}){
 function existingEvidence(pick={}){
   return object(pick?.dossier?.evidence?.currentTeamNews||pick?.dossier?.currentTeamNewsEvidence||pick?.source?.opportunity?.currentTeamNewsEvidence);
 }
+function kickoffMs(pick={}){
+  const parsed=Date.parse(pick?.fixture?.kickoff||pick?.dossier?.evidenceJoin?.kickoff||'');
+  return Number.isFinite(parsed)?parsed:null;
+}
+function withinLineupPublicationWindow(pick={},nowMs=Date.now()){
+  const kickoff=kickoffMs(pick);
+  return kickoff!==null&&kickoff-nowMs<=LINEUP_PUBLICATION_WINDOW_MS;
+}
 function teamName(row={}){return text(row?.team?.name||row?.team?.team_name);}
 function starters(row={}){return list(row?.startXI||row?.start_xi).map(item=>object(item?.player||item)).filter(player=>text(player.id||player.name));}
 function substitutes(row={}){return list(row?.substitutes).map(item=>object(item?.player||item)).filter(player=>text(player.id||player.name));}
@@ -88,33 +101,66 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   const requestRows=options.requestRows||requestApiFootballRows;
   const timeout=timeoutMs(env);
   const verifiedAt=iso(options.now)||new Date().toISOString();
+  // Lineups and injuries/suspensions are queried and evaluated independently:
+  // official lineups genuinely do not exist yet outside LINEUP_PUBLICATION_WINDOW_MS
+  // of kickoff (a real-world publication timing constraint, not a technical
+  // failure), while injuries/suspensions reporting has no such gate. Discarding
+  // the injuries result whenever lineups are merely early would conflate "not
+  // yet verifiable" with "verification failed" and waste a real, obtainable
+  // check every single cycle.
+  const sources=[];
+  let lineupsResult;
   try{
     const lineupRows=await fetchJson(`${base}/fixtures/lineups?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout,requestRows});
+    sources.push({provider:'API-Football',endpoint:'/fixtures/lineups',fixtureId,checkedAt:verifiedAt});
     const lineups=lineupRows.map(lineupSummary);
     const completeLineups=lineups.filter(row=>row.team.name&&row.starters.length===11&&row.coach.name);
-    if(completeLineups.length<2)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE']};
-    const injuryRows=await fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout,requestRows});
-    const injuries=injuryRows.map(injurySummary);
-    const suspensions=injuryRows.filter(suspensionLike).map(injurySummary);
-    const evidence={
-      verified:true,
-      verifiedAt,
-      sources:[
-        {provider:'API-Football',endpoint:'/fixtures/lineups',fixtureId,checkedAt:verifiedAt},
-        {provider:'API-Football',endpoint:'/injuries',fixtureId,checkedAt:verifiedAt}
-      ],
-      lineups:{status:'VERIFIED',teams:completeLineups},
-      absences:{status:'VERIFIED',checked:true,count:injuries.length,players:injuries},
-      suspensions:{status:'VERIFIED',checked:true,count:suspensions.length,players:suspensions},
-      rotations:{status:'VERIFIED',checkedFrom:'official_current_starting_xi_and_bench',teams:completeLineups.map(row=>({team:row.team,formation:row.formation,starters:row.starters,substitutes:row.substitutes}))},
-      coachContext:{status:'VERIFIED',checkedFrom:'official_fixture_lineup',teams:completeLineups.map(row=>({team:row.team,coach:row.coach,formation:row.formation}))},
-      unresolvedCriticalRisks:[]
-    };
-    return{ok:true,pick:attachEvidence(pick,evidence),evidence,reused:false,blockers:[]};
+    lineupsResult={completeLineups,error:null};
   }catch(error){
-    return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_SOURCE_FAILED'],error:text(error?.message||error)};
+    lineupsResult={completeLineups:[],error:text(error?.message||error)};
   }
+  let injuriesResult;
+  try{
+    const injuryRows=await fetchJson(`${base}/injuries?fixture=${encodeURIComponent(fixtureId)}`,{apiKey,fetchImpl,timeout,requestRows});
+    sources.push({provider:'API-Football',endpoint:'/injuries',fixtureId,checkedAt:verifiedAt});
+    injuriesResult={injuries:injuryRows.map(injurySummary),suspensions:injuryRows.filter(suspensionLike).map(injurySummary),error:null};
+  }catch(error){
+    injuriesResult={injuries:[],suspensions:[],error:text(error?.message||error)};
+  }
+  if(lineupsResult.error&&injuriesResult.error){
+    return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_SOURCE_FAILED'],error:`lineups: ${lineupsResult.error} | injuries: ${injuriesResult.error}`};
+  }
+  const {completeLineups}=lineupsResult,lineupsComplete=completeLineups.length>=2;
+  const lineupsPending=!lineupsComplete&&!lineupsResult.error&&!withinLineupPublicationWindow(pick,Date.parse(verifiedAt));
+  const lineupStatus=lineupsComplete?'VERIFIED':lineupsPending?'PENDING_OFFICIAL_LINEUPS':lineupsResult.error?'SOURCE_FAILED':'UNAVAILABLE';
+  const absencesVerified=!injuriesResult.error;
+  const verified=lineupsComplete&&absencesVerified;
+  // A demonstrable, explicit conclusion so "no relevant news found" (sources
+  // reached, nothing to report) is never confused with "could not verify"
+  // (source unreachable) or "not yet verifiable" (lineups not published yet).
+  const conclusion=verified?'NO_RELEVANT_VERIFIED_TEAM_NEWS':lineupsPending&&absencesVerified?'NOT_YET_VERIFIABLE_PENDING_KICKOFF_WINDOW':'CURRENT_TEAM_NEWS_NOT_VERIFIED';
+  const evidence={
+    verified,
+    conclusion,
+    verifiedAt,
+    sources,
+    lineups:lineupsComplete?{status:'VERIFIED',teams:completeLineups}:{status:lineupStatus,teams:[],reason:lineupsPending?'lineups_not_yet_published':lineupsResult.error||'incomplete_official_lineups',earliestExpectedAt:lineupsPending?new Date((kickoffMs(pick)||0)-LINEUP_PUBLICATION_WINDOW_MS).toISOString():null},
+    absences:absencesVerified?{status:'VERIFIED',checked:true,count:injuriesResult.injuries.length,players:injuriesResult.injuries}:{status:'SOURCE_FAILED',checked:false,count:0,players:[]},
+    suspensions:absencesVerified?{status:'VERIFIED',checked:true,count:injuriesResult.suspensions.length,players:injuriesResult.suspensions}:{status:'SOURCE_FAILED',checked:false,count:0,players:[]},
+    rotations:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_current_starting_xi_and_bench',teams:completeLineups.map(row=>({team:row.team,formation:row.formation,starters:row.starters,substitutes:row.substitutes}))}:{status:lineupStatus,teams:[]},
+    coachContext:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_fixture_lineup',teams:completeLineups.map(row=>({team:row.team,coach:row.coach,formation:row.formation}))}:{status:lineupStatus,teams:[]},
+    unresolvedCriticalRisks:[]
+  };
+  if(evidence.verified)return{ok:true,pick:attachEvidence(pick,evidence),evidence,reused:false,blockers:[]};
+  const blockers=[];
+  if(!absencesVerified)blockers.push('CURRENT_TEAM_NEWS_ABSENCES_SOURCE_FAILED');
+  if(!lineupsComplete){
+    if(lineupStatus==='SOURCE_FAILED')blockers.push('CURRENT_TEAM_NEWS_LINEUPS_SOURCE_FAILED');
+    else if(lineupStatus==='PENDING_OFFICIAL_LINEUPS')blockers.push('CURRENT_TEAM_NEWS_LINEUPS_PENDING_KICKOFF_WINDOW');
+    else blockers.push('CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE');
+  }
+  return{ok:false,pick:attachEvidence(pick,evidence),evidence,reused:false,blockers};
 }
 
-export{validExistingEvidence,apiErrors,fixtureIdFromPick,existingEvidence,attachEvidence,lineupSummary,injurySummary,suspensionLike};
+export{validExistingEvidence,apiErrors,fixtureIdFromPick,existingEvidence,attachEvidence,lineupSummary,injurySummary,suspensionLike,kickoffMs,withinLineupPublicationWindow,LINEUP_PUBLICATION_WINDOW_MS};
 export default{enrichPickWithApiFootballCurrentTeamNews};

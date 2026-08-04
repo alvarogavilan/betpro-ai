@@ -44,18 +44,18 @@ test('manual governed scan requires authentication and explicit confirmation',as
   assert.equal((await handleManualGovernedPickScan(new Request('https://example.test/api/admin/picks/scan-now',{method:'POST',headers:{'x-admin-token':'admin-secret','content-type':'application/json'},body:'{}'}),{BETPRO_ADMIN_TOKEN:'admin-secret'},scheduler)).status,409);
 });
 
-test('production config activates bounded July 25 all-market scan and preserves LIVE',()=>{
+test('production config preserves the current bounded governed scan and both lanes',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-25-manual-all-markets-scan-v49"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v95"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE\s*=\s*"25"$/m);
   assert.match(config,/^BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED\s*=\s*"true"$/m);
-  assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED\s*=\s*"true"$/m);
-  assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID\s*=\s*"2026-07-25"$/m);
+  assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED\s*=\s*"true"$/m);
+  assert.match(config,/^BETPRO_LIVE_SKIP_PREMATCH_FEED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_MARKETS\s*=\s*"h2h,totals,btts,spreads"$/m);
-  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "\* \* \* \* \*"\]$/m);
+  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "7 \* \* \* \*"\]$/m);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });

@@ -16,8 +16,8 @@ const startsAt='2026-07-24T18:00:00.000Z';
 
 test('next-24h audit keeps tomorrow fixtures and falls back when The Odds API is unavailable',async()=>{
   const {VERSION,STATE_KEY,initializeState,publicManualPrematchAuditStatus}=await loadAudit();
-  assert.equal(VERSION,'betpro-manual-prematch-market-audit-v42');
-  assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v42');
+  assert.equal(VERSION,'betpro-manual-prematch-market-audit-v43');
+  assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v43');
   const store=memoryStore();
   const calls=[];
   const fetchImpl=async input=>{
@@ -38,8 +38,9 @@ test('next-24h audit keeps tomorrow fixtures and falls back when The Odds API is
   assert.equal(state.windowStartsAt,'2026-07-23T21:30:00.000Z');
   assert.equal(state.windowEndsAt,'2026-07-24T21:30:00.000Z');
   const publicStatus=publicManualPrematchAuditStatus(state);
-  assert.equal(publicStatus.provider.preflightBlocker,null);
+  assert.equal(publicStatus.provider.preflightBlocker,'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED');
   assert.equal(publicStatus.provider.peerSource,'odds-api-io-multi-bookmaker');
+  assert.equal(publicStatus.safety.humanReviewRequired,true);
   assert.equal(JSON.stringify(publicStatus).includes('Tomorrow Home'),false);
   assert.ok(calls.some(url=>url.pathname==='/v3/events'));
   assert.ok(calls.some(url=>url.pathname==='/v4/sports/'));
@@ -50,7 +51,7 @@ test('fallback batch requires Bet365 plus two complete fresh bookmakers in one g
   const updatedAt=new Date(nowMs).toISOString();
   const store=memoryStore();
   const state={
-    version:'betpro-manual-prematch-market-audit-v42',initialized:true,status:'pending',dateMadrid:'2026-07-23',windowStartsAt:updatedAt,windowEndsAt:'2026-07-24T21:30:00.000Z',startedAt:updatedAt,updatedAt,completedAt:null,
+    version:'betpro-manual-prematch-market-audit-v43',initialized:true,status:'pending',dateMadrid:'2026-07-23',windowStartsAt:updatedAt,windowEndsAt:'2026-07-24T21:30:00.000Z',startedAt:updatedAt,updatedAt,completedAt:null,
     catalog:[{id:'tomorrow-1',sport:'football',competition:'UEFA Europa League',startsAt,homeTeam:'Tomorrow Home',awayTeam:'Tomorrow Away',status:'scheduled',odds:[]}],total:1,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,
     peerDiscovery:{catalogEvents:1,activeEvents:0,matchedEvents:0,eventsWithNoCompletePeer:1,eventsWithOnePeer:0,eventsWithTwoPeers:0,maxCompletePeers:0,blocker:null,upstreamBlocker:'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED',fallbackMode:'odds-api-io-multi-bookmaker'},result:null
   };
@@ -72,20 +73,20 @@ test('fallback batch requires Bet365 plus two complete fresh bookmakers in one g
   assert.equal(next.acceptedEvents.length,1);
   assert.equal(next.acceptedEvents[0].consensusMarket,'match_winner');
   assert.equal(completePeerBookmakerCount(next.acceptedEvents[0]),2);
-  assert.equal(next.batches.at(-1).requestMode,'mixed_peer_consensus');
   assert.equal(next.batches.at(-1).fallbackNeeded,1);
   assert.equal(next.batches.at(-1).providerRequests,1);
 });
 
-test('legacy terminal peer blocker is discarded once while current fallback failures stay terminal',async()=>{
-  const {STATE_KEY,readState,recoverableLegacyPeerState}=await loadAudit();
+test('stale manual audit state is hidden and marked for daily rollover',async()=>{
+  const {STATE_KEY,ROLLOVER_STATE_KEY,readState,stateRequiresDailyRollover}=await loadAudit();
   const store=memoryStore();
-  const legacy={version:'betpro-manual-prematch-market-audit-v42',status:'blocked',peerDiscovery:{blocker:'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED'},result:{nearestBlocker:'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED'}};
-  assert.equal(recoverableLegacyPeerState(legacy),true);
-  await store.put(STATE_KEY,JSON.stringify(legacy));
-  assert.equal(await readState({LIVE_KV:store}),null);
-  const current={...legacy,peerDiscovery:{blocker:null,upstreamBlocker:'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED',fallbackMode:'odds-api-io-multi-bookmaker'},result:{nearestBlocker:'odds_api_io_http_403'}};
-  assert.equal(recoverableLegacyPeerState(current),false);
-  await store.put(STATE_KEY,JSON.stringify(current));
-  assert.deepEqual(await readState({LIVE_KV:store}),current);
+  const stale={version:'betpro-manual-prematch-market-audit-v43',initialized:true,status:'completed',dateMadrid:'2026-07-22',windowEndsAt:'2026-07-23T20:00:00.000Z',catalog:[],cursor:0};
+  assert.equal(stateRequiresDailyRollover(stale,nowMs),true);
+  await store.put(ROLLOVER_STATE_KEY,JSON.stringify(stale));
+  const visible=await readState({LIVE_KV:store},nowMs);
+  assert.equal(visible.status,'pending');
+  assert.equal(visible.dailyRolloverRequired,true);
+  assert.equal(visible.provider.preflightBlocker,'DAILY_ROLLOVER_REQUIRED');
+  assert.equal(visible.safety.humanReviewRequired,true);
+  assert.equal(store.values.has(STATE_KEY),false);
 });

@@ -33,3 +33,36 @@ test('half-line goal totals use the same bounded hybrid value calculation',()=>{
   assert.ok(adjusted.consensusTrace.sportingModel.sportingProbabilityPct>60);
   assert.ok(adjusted.expectedValue>0);
 });
+
+// 2026-07-30: deriveLambdas used to read only the flat, last-5-based averageGoalsFor/Against
+// even after the pipeline started fetching real 5/10/20 depth -- the extra data was fetched
+// but never actually influenced the sporting probability. Now deriveLambdas prefers
+// home.weighted/away.weighted (recency + venue-weighted blend over the real fetched depth,
+// see weightedFormProfile in intelligence-evidence-join.js) when present.
+test('a weighted 5/10/20 + venue-relevant form profile produces a genuinely different (recalculated) probability than the flat last-5 average, not a cosmetic relabel', () => {
+  const { weightedFormProfile } = require('../../src/intelligence/intelligence-evidence-join.js');
+  // Home team: strong in its most recent 5 (attacking), but its deeper/home-specific record is
+  // much weaker -- exactly the kind of signal a flat 5-match average would miss entirely.
+  const homeResults = [
+    ...Array.from({ length: 5 }, () => ({ result: 'W', scored: 3, conceded: 0, venue: 'away' })),
+    ...Array.from({ length: 10 }, () => ({ result: 'L', scored: 0, conceded: 2, venue: 'home' }))
+  ];
+  const homeWeighted = weightedFormProfile(homeResults, 'home');
+  // Away team's weighted profile reproduces its existing flat stats exactly (5 matches, same
+  // venue throughout), so only the home side's weighting changes what the model sees.
+  const awayResults = Array.from({ length: 5 }, () => ({ result: 'L', scored: 1, conceded: 2.88, venue: 'away' }));
+  const awayWeighted = weightedFormProfile(awayResults, 'away');
+  const unweightedEvent = baseEvent();
+  const weightedEvent = baseEvent({ sportingAnalysis: { homeForm: { ...unweightedEvent.sportingAnalysis.homeForm, weighted: homeWeighted }, awayForm: { ...unweightedEvent.sportingAnalysis.awayForm, weighted: awayWeighted } } });
+
+  const before = model.applySportingProbabilityModel(unweightedEvent);
+  const after = model.applySportingProbabilityModel(weightedEvent);
+
+  assert.notEqual(after.consensusTrace.sportingModel.sportingProbabilityPct, before.consensusTrace.sportingModel.sportingProbabilityPct);
+  assert.equal(after.consensusTrace.sportingModel.weightedInputs, true);
+  assert.equal(before.consensusTrace.sportingModel.weightedInputs, false);
+  assert.ok(after.consensusTrace.sportingModel.homeEffectiveSampleSize > 0);
+  // The weighted home attack estimate must reflect the weaker, venue-relevant matches more than
+  // the flat average would (which was fed a stronger, unweighted 1.3 goals-for input).
+  assert.ok(after.consensusTrace.sportingModel.homeExpectedGoals < before.consensusTrace.sportingModel.homeExpectedGoals);
+});

@@ -6,6 +6,7 @@ function hasReceipt(value={}){return value.messageId!==null&&value.messageId!==u
 
 const CREDENTIAL_PAIRS=Object.freeze([
   {token:'BETPRO_PRIVATE_REVIEW_BOT_TOKEN',chat:'BETPRO_PRIVATE_REVIEW_CHAT_ID',privateDestination:true},
+  {token:'BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN',chat:'BETPRO_PRIVATE_TELEGRAM_CHAT_ID',privateDestination:true},
   {token:'BETPRO_TELEGRAM_BOT_TOKEN',chat:'BETPRO_TELEGRAM_PRIVATE_CHAT_ID',privateDestination:true},
   {token:'PRIVATE_BOT_TOKEN',chat:'PRIVATE_CHAT_ID',privateDestination:true},
   {token:'BETPRO_TELEGRAM_BOT_TOKEN',chat:'BETPRO_TELEGRAM_CHAT_ID',privateDestination:true},

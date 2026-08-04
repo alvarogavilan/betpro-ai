@@ -18,7 +18,7 @@ test('scheduled event runs only the safe feed orchestrator by default', async ()
   const calls = [];
   await makeWorker(calls).scheduled({ cron: '*/15 * * * *' }, {}, {});
 
-  assert.deepEqual(calls, ['normalize', 'feed']);
+  assert.deepEqual(calls, ['normalize', 'normalize', 'feed']);
 });
 
 test('scheduled event requires explicit flags for legacy marketing and operational jobs', async () => {
@@ -33,5 +33,5 @@ test('scheduled event requires explicit flags for legacy marketing and operation
     {}
   );
 
-  assert.deepEqual(calls, ['normalize', 'legacy', 'marketing', 'operational', 'feed']);
+  assert.deepEqual(calls, ['normalize', 'normalize', 'legacy', 'marketing', 'operational', 'feed']);
 });

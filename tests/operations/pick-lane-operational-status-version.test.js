@@ -2,11 +2,13 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 
-test('coverage v10 emits one fresh redacted Telegram diagnostic through status v6',()=>{
+test('current status emits one fresh redacted Telegram diagnostic through private review delivery',()=>{
   const source=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
-  assert.match(source,/PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v5'/);
-  assert.match(source,/STATUS_VERSION='betpro-pick-lanes-status-v6'/);
+  assert.match(source,/PICK_LANE_TELEGRAM_STATUS_KEY='scheduler:pick-lanes:telegram-status:v12'/);
+  assert.match(source,/STATUS_VERSION='betpro-pick-lanes-status-v14'/);
   assert.match(source,/remappedStore/);
-  assert.doesNotMatch(source,/messageId\s*:/);
-  assert.doesNotMatch(source,/chatId\s*:/);
+  assert.match(source,/PRIVATE_REVIEW_DESTINATION_REQUIRED/);
+  assert.match(source,/privateDestination:true/);
+  assert.match(source,/messageReceiptPresent/);
+  assert.match(source,/chatReceiptPresent/);
 });

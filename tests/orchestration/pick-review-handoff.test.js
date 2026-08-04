@@ -31,7 +31,7 @@ function validPick(overrides={}){
     marketSelectionReason:'El resultado final conserva el mayor margen de valor después de comparar probabilidad, cuota y riesgo frente a las alternativas.',
     discardedMarkets:[{market:'draw_no_bet',reason:'edge_inferior'},{market:'double_chance',reason:'expected_value_inferior'}],
     explanation:{grounded:{summary:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.',risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.']}},
-    committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
+    committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
     dossier:{
       eventId:'fixture-1',competition:'Liga de prueba',
       evidence:{
@@ -40,7 +40,7 @@ function validPick(overrides={}){
         market:{market:'match_winner',selection,bookmakers:3,bet365Reference:{decimalOdd:2.05}},
         news:{verified:true,sources:['official']}
       },
-      committee:{approved:true,vetoes:[],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
+      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
     },
     source:{opportunity:{eventId:'fixture-1',market:'match_winner',selection,quoteTimestamp:'2026-07-21T12:00:00.000Z',evidenceReference:'evidence-fixture-1'}},
     generatedAt:'2026-07-21T12:00:05.000Z',
@@ -77,15 +77,15 @@ test('normalizes and derives the complete quantitative pricing profile without i
   assert.match(candidate.marketSelectionReason,/mayor margen de valor/);
 });
 
-test('omits unavailable optional quantitative values instead of fabricating them',()=>{
+test('blocks rather than fabricating a candidate when core quantitative metrics are unavailable (2026-07-30 incident hardening)',()=>{
   const pick=validPick({intelligence:{confidencePct:68,riskPct:34},availableOdds:undefined,consensusTrace:undefined,marketComparison:undefined,discardedMarkets:undefined,marketSelectionReason:undefined});
   const result=proposalFromCanonicalPick(pick,{now:'2026-07-21T12:00:10.000Z'});
-  assert.equal(result.ok,true);
-  assert.equal(result.proposal.candidate.modelProbability,null);
-  assert.equal(result.proposal.candidate.edge,null);
-  assert.equal(result.proposal.candidate.expectedValue,null);
-  assert.equal(result.proposal.candidate.fairOdds,null);
-  assert.deepEqual(result.proposal.candidate.availableOdds,[]);
+  assert.equal(result.ok,false);
+  assert.equal(result.proposal,null);
+  assert.equal(result.blockers.includes('OWN_PROBABILITY_NOT_POSITIVE'),true);
+  assert.equal(result.blockers.includes('FAIR_ODDS_INVALID'),true);
+  assert.equal(result.blockers.includes('EXPECTED_VALUE_NOT_POSITIVE'),true);
+  assert.equal(result.blockers.includes('EDGE_NOT_POSITIVE'),true);
 });
 
 test('fails closed before persistence or Telegram when evidence is incomplete',async()=>{
@@ -126,6 +126,41 @@ test('persists first, requests private review and stores the real Telegram recei
   assert.equal(stored.telegram.reviewMessageId,321);
   assert.equal(stored.telegram.reviewChatId,'654');
   assert.equal(stored.auditTrail.at(-1).event,'PRIVATE_REVIEW_REQUESTED');
+});
+
+test('a Telegram delivery failure marks NOTIFICATION_FAILED but never deletes, downgrades or hides the persisted PENDING_HUMAN_REVIEW record',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const key='betpro:shadow:picks:record-telegram-down';
+  const record={recordId:'record-telegram-down',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',telegram:{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},auditTrail:[]};
+  const dependencies={
+    persistShadowPickRecord:async()=>({ok:true,persisted:true,key,record}),
+    sendPendingReviewTelegram:async()=>({ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED',blockers:['PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED']})
+  };
+  const result=await handoffBestPickToPrivateReview({env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-21T12:00:10.000Z'},dependencies});
+  assert.equal(result.ok,false);
+  assert.equal(result.persisted,true);
+  assert.equal(result.reviewRequested,false);
+  assert.equal(result.notificationStatus,'NOTIFICATION_FAILED');
+  assert.equal(result.blockers.includes('PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED'),true);
+  const stored=JSON.parse(await LIVE_KV.get(key));
+  assert.equal(stored.state,'SHADOW_PENDING_HUMAN_REVIEW');
+  assert.equal(stored.telegram.notificationStatus,'NOTIFICATION_FAILED');
+  assert.equal(stored.telegram.reviewRequested,false);
+  assert.equal(stored.auditTrail.at(-1).event,'PRIVATE_REVIEW_NOTIFICATION_FAILED');
+
+  const retryDependencies={
+    persistShadowPickRecord:async()=>({ok:false,persisted:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],key,record:stored}),
+    sendPendingReviewTelegram:async()=>({ok:true,messageId:987,chatId:'654',reviewId:'review-recovered'})
+  };
+  const retried=await handoffBestPickToPrivateReview({env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-21T13:00:00.000Z'},dependencies:retryDependencies});
+  assert.equal(retried.ok,true);
+  assert.equal(retried.recordId,'record-telegram-down');
+  assert.equal(retried.notificationStatus,'NOTIFICATION_RECEIPT_VERIFIED');
+  const recovered=JSON.parse(await LIVE_KV.get(key));
+  assert.equal(recovered.state,'SHADOW_PENDING_HUMAN_REVIEW');
+  assert.equal(recovered.telegram.reviewRequested,true);
+  assert.equal(recovered.telegram.notificationStatus,'NOTIFICATION_RECEIPT_VERIFIED');
+  assert.equal(recovered.auditTrail.filter(entry=>entry.event==='PRIVATE_REVIEW_REQUESTED'||entry.event==='PRIVATE_REVIEW_RETRIED_FROM_PENDING').length,1);
 });
 
 test('does not create external effects when automation is disabled',async()=>{

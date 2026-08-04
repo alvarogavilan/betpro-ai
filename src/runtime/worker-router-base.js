@@ -15,9 +15,10 @@ import { handleApprovedPickDeliveryAdmin } from '../operations/approved-pick-del
 import { handleLiveAutoDeliveryAdmin } from '../operations/live-auto-delivery-admin.js';
 import { handleCombinationPickAdmin } from '../operations/combination-pick-admin.js';
 import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
-import { handlePrivateTelegramPickAdmin } from '../operations/private-telegram-pick-admin.js';
+import { handlePrivateTelegramPickAdmin, handleTelegramWebhookDiagnosticsAdmin } from '../operations/private-telegram-pick-admin.js';
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
+import { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic } from '../operations/prematch-audit-only-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
@@ -85,7 +86,7 @@ export async function readinessPipelineEnvironment(request,env={}){
   return { ...env, BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET:String(base+1), BETPRO_PROVIDER_PIPELINE_QUOTE_UNIT:'1', BETPRO_PROVIDER_PIPELINE_QUOTE_BASE_BUDGET:String(base) };
 }
 function redactedPrivateReviewStatus(result={}){
-  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
+  return {at:new Date().toISOString(),attempted:result?.attempted===true,ok:result?.ok===true,stage:result?.stage||null,skipped:result?.skipped||null,persisted:result?.persisted===true,reviewRequested:result?.reviewRequested===true,notificationStatus:result?.notificationStatus||null,messageReceiptPresent:result?.messageId!==null&&result?.messageId!==undefined,chatReceiptPresent:result?.chatId!==null&&result?.chatId!==undefined,idempotent:result?.idempotent===true,duplicate:result?.duplicate===true,blockers:Array.isArray(result?.blockers)?result.blockers.slice(0,10):[],error:result?.error||null};
 }
 function hasVerifiedPrivateReceipt(status={}){return status?.reviewRequested===true&&status?.messageReceiptPresent===true&&status?.chatReceiptPresent===true;}
 async function readJsonKey(store,key){if(!store?.get)return null;try{const raw=await store.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
@@ -222,8 +223,11 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
       if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
+      if (p === '/api/admin/picks/audit-only-scan') return handlePrematchAuditOnlyScan(request, env);
+      if (p === '/api/admin/picks/audit-only-diagnostic') return handleApiFootballMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
+      if (p === '/api/admin/picks/review/webhook-diagnostics') return handleTelegramWebhookDiagnosticsAdmin(request, env);
       if (p === '/api/admin/picks/review/decision') return handleHumanReviewDecisionAdmin(request, env);
       if (p === '/api/admin/picks/deliver') return handleApprovedPickDeliveryAdmin(request, env);
       if (p === '/api/admin/picks/live-auto-deliver') return handleLiveAutoDeliveryAdmin(request, env);

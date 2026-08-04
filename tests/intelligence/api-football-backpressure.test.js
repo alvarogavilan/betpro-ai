@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createApiFootballBackpressure } = require('../../src/intelligence/api-football-backpressure');
+const { createApiFootballBackpressure, classifyApiFootballError } = require('../../src/intelligence/api-football-backpressure');
 
 function headers(values = {}) {
   const normalized = new Map(Object.entries(values).map(([key,value]) => [key.toLowerCase(),String(value)]));
@@ -40,7 +40,36 @@ test('serializes concurrent evidence requests and spaces them from the observed 
   assert.deepEqual(calls,['https://api.test/first','https://api.test/second']);
   assert.equal(clock.waits.length,1);
   assert.ok(clock.waits[0] >= 6000);
-  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9 });
+  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null,metrics:{ planned:2,executed:2,retried:0,rateLimited:0,successful:2 } });
+});
+
+// PRIORITY 2 (2026-08-03, "exponer métricas"): a real, live audit trail of what this module
+// actually did with the provider -- planned vs executed (retries make these diverge),
+// retried, rateLimited and successful -- so a scan's provider usage is auditable from
+// snapshot() alone, without re-deriving it from logs.
+test('snapshot().metrics counts planned/executed/retried/rateLimited/successful across a real retry-then-succeed cycle', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  let calls = 0;
+  await limiter.requestRows({
+    url:'https://api.test/retry-metrics',
+    fetchImpl:async () => {
+      calls += 1;
+      return calls === 1
+        ? response({ status:429,remaining:0,retryAfter:0,payload:{ errors:{ rateLimit:'Too many requests per minute' } } })
+        : response({ remaining:9,payload:{ response:[{ fixture:{ id:1 } }] } });
+    }
+  });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:2,retried:1,rateLimited:1,successful:1 });
+});
+test('snapshot().metrics counts a requestStatus call identically to requestRows, without ever incrementing retried', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl:async () => response({ status:200,remaining:9,payload:{ response:{ subscription:{ active:true }, requests:{ current:1,limit_day:7500 } } } })
+  });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:1,retried:0,rateLimited:0,successful:1 });
 });
 
 test('waits for the next provider window and retries a real HTTP 429 only once', async () => {
@@ -91,4 +120,108 @@ test('returnPayload exposes the full parsed body instead of just the response ro
   assert.deepEqual(rowsOnly, payload.response);
   const fullPayload = await limiter.requestRows({ url:'https://api.test/full-payload', fetchImpl, returnPayload:true });
   assert.deepEqual(fullPayload, payload);
+});
+
+// 2026-07-31 diagnosis: classification must be evidence-based, never inferred from a bare
+// HTTP 403 or a generic "rate limit"-sounding phrase alone. Each case below pins exactly the
+// evidence required for its category, per the explicit anti-inference rule for 403s.
+test('classifyApiFootballError: 403 explicitly naming a plan/subscription restriction is ENDPOINT_NOT_INCLUDED_IN_PLAN', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'This endpoint is not included in your subscription plan.' }), 'ENDPOINT_NOT_INCLUDED_IN_PLAN');
+});
+test('classifyApiFootballError: 403 explicitly naming permission/access denial is FORBIDDEN_OR_PERMISSION_DENIED', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'Access denied for this account.' }), 'FORBIDDEN_OR_PERMISSION_DENIED');
+});
+test('classifyApiFootballError: a bare 403 with no conclusive body text is FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED, never guessed', () => {
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
+  assert.equal(classifyApiFootballError({ status:403, bodyErrorText:'Something went wrong.' }), 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED');
+});
+// 2026-08-03: corrected after real production evidence (audit-only scan run 30824642011) showed
+// the EXACT real minute-limit message classified as DAILY_QUOTA_EXHAUSTED because headerRemaining
+// was checked (and matched) before the minute-scoped text/429 check. X-RateLimit-Remaining is
+// confirmed to be API-Football's PER-MINUTE counter (limit observed as 300, not the 7500/day
+// budget), so it must never by itself imply a DAILY exhaustion.
+test('classifyApiFootballError: HTTP 429, a minute-scoped rate-limit phrase, or a bare remaining=0 header is MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED', () => {
+  assert.equal(classifyApiFootballError({ status:429, bodyErrorText:'' }), 'MINUTE_RATE_LIMITED');
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' }), 'MINUTE_RATE_LIMITED');
+  // The exact real production case: the real minute-limit message AND a zero header together
+  // must still resolve to MINUTE_RATE_LIMITED, never DAILY_QUOTA_EXHAUSTED.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Too many requests. You have exceeded the limit of requests per minute of your subscription.', headerRemaining:0 }), 'MINUTE_RATE_LIMITED');
+  // A bare remaining=0 header with no daily-specific text at all is also MINUTE_RATE_LIMITED --
+  // the header itself is never a daily signal.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Some unrelated functional error', headerRemaining:0 }), 'MINUTE_RATE_LIMITED');
+});
+test('classifyApiFootballError: DAILY_QUOTA_EXHAUSTED only fires on an explicit daily-limit message, never on the per-minute header alone', () => {
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' }), 'DAILY_QUOTA_EXHAUSTED');
+  // A real daily-limit message must still win even if a stale/zero header is also present.
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.', headerRemaining:0 }), 'DAILY_QUOTA_EXHAUSTED');
+  // The same generic "rate limit" wording without the word "day"/"daily" must NOT be
+  // misclassified as a daily quota -- it stays MINUTE_RATE_LIMITED.
+  assert.notEqual(classifyApiFootballError({ status:200, bodyErrorText:'rate limit exceeded' }), 'DAILY_QUOTA_EXHAUSTED');
+});
+test('classifyApiFootballError: HTTP 401 or an explicit invalid-key message is INVALID_API_KEY', () => {
+  assert.equal(classifyApiFootballError({ status:401, bodyErrorText:'' }), 'INVALID_API_KEY');
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'Invalid API key provided.' }), 'INVALID_API_KEY');
+});
+test('classifyApiFootballError: an explicit internal cooldown flag is COOLDOWN_ACTIVE regardless of any other field', () => {
+  assert.equal(classifyApiFootballError({ status:200, bodyErrorText:'', cooldownActive:true }), 'COOLDOWN_ACTIVE');
+});
+test('classifyApiFootballError: no HTTP response at all (network failure) or a 5xx is PROVIDER_UNAVAILABLE', () => {
+  assert.equal(classifyApiFootballError({ status:null, bodyErrorText:'' }), 'PROVIDER_UNAVAILABLE');
+  assert.equal(classifyApiFootballError({ status:503, bodyErrorText:'' }), 'PROVIDER_UNAVAILABLE');
+});
+test('classifyApiFootballError: an unrecognized non-403 error with body text is FUNCTIONAL_ENDPOINT_ERROR; with none at all is UNKNOWN_PROVIDER_ERROR', () => {
+  assert.equal(classifyApiFootballError({ status:400, bodyErrorText:'Invalid fixture id supplied.' }), 'FUNCTIONAL_ENDPOINT_ERROR');
+  assert.equal(classifyApiFootballError({ status:400, bodyErrorText:'' }), 'UNKNOWN_PROVIDER_ERROR');
+});
+
+test('requestRows records a redacted, differentiated observation on a real daily-quota-style failure, exposed via snapshot()', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await assert.rejects(() => limiter.requestRows({
+    url:'https://v3.football.api-sports.io/fixtures?team=501&last=20',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ errors:{ requests:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' } } })
+  }));
+  const observed = limiter.snapshot().lastObserved;
+  assert.equal(observed.endpoint, '/fixtures');
+  assert.equal(observed.httpStatus, 200);
+  assert.match(observed.providerErrorText, /request limit for the day/);
+  assert.equal(observed.classification, 'DAILY_QUOTA_EXHAUSTED');
+  assert.ok(observed.observedAt);
+});
+
+// 2026-07-31: requestStatus() -- the minimal, single-call /status diagnostic used to confirm
+// a plan renewal without running any market scan. Unlike requestRows(), it accepts an object
+// (account/subscription/requests), never an array, and never retries.
+test('requestStatus returns the real account/subscription/requests shape on success, without recording a misleading error observation', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  const { account, httpStatus } = await limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ response:{ subscription:{ plan:'Pro', end:'2027-01-01', active:true }, requests:{ current:12, limit_day:7500 } } } })
+  });
+  assert.equal(account.subscription.active, true);
+  assert.equal(account.requests.limit_day, 7500);
+  assert.equal(httpStatus, 200);
+  // A clean success must never populate lastObserved with a fabricated error classification.
+  assert.equal(limiter.snapshot().lastObserved, null);
+});
+
+test('requestStatus classifies a real daily-quota-exhausted /status failure identically to requestRows', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  await assert.rejects(() => limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => response({ status:200, remaining:9, payload:{ errors:{ requests:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' } } })
+  }), error => { assert.equal(error.classification, 'DAILY_QUOTA_EXHAUSTED'); return true; });
+});
+
+test('requestStatus never retries, unlike requestRows -- a single real call only', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  let calls = 0;
+  await assert.rejects(() => limiter.requestStatus({
+    url:'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => { calls += 1; return response({ status:429, remaining:0, payload:{ errors:{ rateLimit:'Too many requests per minute' } } }); }
+  }));
+  assert.equal(calls, 1);
 });

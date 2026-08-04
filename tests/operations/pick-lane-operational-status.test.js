@@ -50,6 +50,10 @@ function feed(){return{
   picks:[{id:'private-one'},{id:'private-two'}]
 };}
 
+function privateTelegramEnv(kv){
+  return{LIVE_KV:kv,BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN:'token',BETPRO_PRIVATE_TELEGRAM_CHAT_ID:'chat'};
+}
+
 test('builds exact redacted telemetry from the same governed cycle',()=>{
   const status=buildPickLaneOperationalStatus({
     schedulerResult:{ok:true,skipped:false,metrics:{eventsReceived:9,opportunitiesAccepted:27,opportunitiesRejected:3,providerError:null}},
@@ -122,12 +126,13 @@ test('message exposes the exact stage counts without private identifiers',()=>{
 
 test('telegram notification is idempotent by exact operational signature',async()=>{
   const kv=new MemoryKV(),calls=[];
-  const env={LIVE_KV:kv,BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'chat'};
+  const env=privateTelegramEnv(kv);
   const status=buildPickLaneOperationalStatus({schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}});
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:99,chat:{id:'chat'}}})};};
   const first=await notifyPickLaneOperationalStatus(env,status,{fetchImpl});
   const second=await notifyPickLaneOperationalStatus(env,status,{fetchImpl});
   assert.equal(first.notified,true);
+  assert.equal(first.privateDestination,true);
   assert.equal(second.idempotent,true);
   assert.equal(calls.length,1);
   assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
@@ -135,11 +140,12 @@ test('telegram notification is idempotent by exact operational signature',async(
 
 test('authoritative reporter persists and notifies the exact sports cycle',async()=>{
   const kv=new MemoryKV(),calls=[];
-  const env={LIVE_KV:kv,BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'chat'};
+  const env=privateTelegramEnv(kv);
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:100,chat:{id:'chat'}}})};};
   const result=await reportPickLaneOperationalCycle(env,{schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}},{fetchImpl});
   assert.equal(result.persistence.persisted,true);
   assert.equal(result.notification.notified,true);
+  assert.equal(result.notification.privateDestination,true);
   assert.equal(result.notification.messageReceiptPresent,true);
   assert.ok(await kv.get(PICK_LANE_STATUS_KEY));
   assert.equal(calls.length,1);

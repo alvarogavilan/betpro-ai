@@ -1,3 +1,10 @@
+const { canonicalMarketFamily } = require('../ingestion/prematch-market-taxonomy');
+// Markets with no concept of a line at all -- unlike LINE_REQUIRED_FAMILIES (which
+// would need every provider alias, e.g. "totals"/"h2h", mapped to stay accurate),
+// this is intentionally a narrow, unambiguous allowlist so the check never
+// false-positives on a real line-bearing market it doesn't recognize by name.
+const NO_LINE_FAMILIES = new Set(['match_winner', 'h2h', 'double_chance', 'draw_no_bet', 'btts', 'both_teams_to_score']);
+
 function text(value){ return String(value ?? '').trim(); }
 function finite(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function probability(value){ const parsed=finite(value); return parsed===null?null:Math.abs(parsed)>1?parsed/100:parsed; }
@@ -9,6 +16,41 @@ function nowIso(options={}){ return text(options.now)||new Date().toISOString();
 function hasTelegramReceipt(value={}){ return value.messageId!==null&&value.messageId!==undefined&&Boolean(text(value.chatId)); }
 function stableHash(value){ const input=JSON.stringify(value); let hash=2166136261; for(let index=0;index<input.length;index+=1){ hash^=input.charCodeAt(index); hash=Math.imul(hash,16777619); } return (hash>>>0).toString(16).padStart(8,'0'); }
 function safeJson(value){ try{return JSON.parse(value);}catch{return null;} }
+function isNoLineFamily(family){ return NO_LINE_FAMILIES.has(family); }
+function upstreamBlockedSignal(...sources){
+  for(const source of sources){
+    const value=object(source); if(!value)continue;
+    if(text(value.radarState).toUpperCase()==='BLOCKED')return true;
+    if(text(value.ruleStatus).toUpperCase()==='BLOCKED')return true;
+    if((Array.isArray(value.reasonCodes)&&value.reasonCodes.length)||(Array.isArray(value.blockedReasons)&&value.blockedReasons.length))return true;
+  }
+  return false;
+}
+// Mandatory mathematical-consistency gate (2026-07-30 incident: a Gremio vs Club
+// Bolivar match_winner/draw candidate reached PENDING_HUMAN_REVIEW with
+// modelProbability=0, fairOdds<=0, expectedValue=-100%, edge=-19%, dataQuality=0%
+// and an unrelated line=0 rendered onto a 1X2 selection, while confidence (92.56%)
+// came from a correctly-wired field sitting right next to fields that were never
+// populated. None of this is a threshold to relax: these are internal
+// contradictions that must always hard-block, regardless of which upstream stage
+// produced them.
+function impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}){
+  const blockers=[];
+  const {modelProbability,impliedProbability,edge,expectedValue,fairOdds,dataQuality,confidence}=quantitative;
+  if(upstreamBlocked)blockers.push('UPSTREAM_MODEL_BLOCKED_SIGNAL_IGNORED');
+  if(modelProbability===null||modelProbability<=0)blockers.push('OWN_PROBABILITY_NOT_POSITIVE');
+  if(fairOdds===null||!Number.isFinite(fairOdds)||fairOdds<=1)blockers.push('FAIR_ODDS_INVALID');
+  if(expectedValue===null||expectedValue<=0)blockers.push('EXPECTED_VALUE_NOT_POSITIVE');
+  if(edge===null||edge<=0)blockers.push('EDGE_NOT_POSITIVE');
+  if(dataQuality===null||dataQuality<=0)blockers.push('DATA_QUALITY_NOT_POSITIVE');
+  if(isNoLineFamily(family)&&line!==null&&line!==undefined&&text(line)!=='')blockers.push('LINE_NOT_APPLICABLE_TO_SELECTION');
+  if(modelProbability!==null&&impliedProbability!==null&&edge!==null){
+    const expectedEdge=modelProbability-impliedProbability;
+    if(Math.abs(expectedEdge-edge)>0.0005)blockers.push('EDGE_INCONSISTENT_WITH_PROBABILITIES');
+  }
+  if(confidence!==null&&confidence>=70&&(dataQuality===null||dataQuality<=20||(expectedValue!==null&&expectedValue<=0)))blockers.push('CONFIDENCE_INCONSISTENT_WITH_DIAGNOSTICS');
+  return blockers;
+}
 
 const LATEST_SHADOW_POINTER_KEY='betpro:shadow:picks:latest';
 const DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS=900;
@@ -25,7 +67,9 @@ function proposalFromCanonicalPick(pick={},options={}){
   const grounded=object(pick?.explanation?.grounded)||{};
   const fixtureId=text(pick.eventId||dossier.eventId||source.eventId);
   const market=text(pick?.market?.name||source.market||dossier.market);
+  const family=canonicalMarketFamily(pick?.market?.family||source.family||market);
   const selection=text(source.selection||dossier.selection||pick?.market?.selection);
+  const line=(value=>Number.isFinite(Number(value))?Number(value):null)(pick?.market?.line??source.line??dossier.line);
   const observedAt=text(odds.referenceBookmakerOddTimestamp||source.quoteTimestamp||pick.generatedAt||nowIso(options));
   const referenceOdd=finite(odds.referenceBookmakerOdd??odds.price);
   const sportsThesis=text(committee.thesis||source.sportingThesis||grounded.summary||grounded.thesis);
@@ -69,8 +113,10 @@ function proposalFromCanonicalPick(pick={},options={}){
   if(sportsThesis.length<80)blockers.push('SUBSTANTIVE_SPORTS_THESIS_REQUIRED');
   if(!risks.length)blockers.push('MATERIAL_RISKS_REQUIRED');
   if(!observedAt||Number.isNaN(Date.parse(observedAt)))blockers.push('OBSERVED_AT_REQUIRED');
-  if(blockers.length)return{ok:false,blockers,proposal:null,evidenceHash:null};
   const quantitative={modelProbability,impliedProbability,edge,expectedValue,fairOdds,minimumAcceptableOdd,confidence,risk,riskLevel,dataQuality};
+  const upstreamBlocked=upstreamBlockedSignal(pick,source,dossier);
+  blockers.push(...impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}));
+  if(blockers.length)return{ok:false,blockers:[...new Set(blockers)],proposal:null,evidenceHash:null};
   const candidate={
     fixtureId,homeTeam:text(fixture.home),awayTeam:text(fixture.away),competition:text(pick.competition||dossier.competition),division:text(pick.division||dossier.division),kickoff:text(fixture.kickoff),
     market,selection,line:pick?.market?.line??source.line??dossier.line??'',odds:referenceOdd,bookmaker:'Bet365',observedAt:new Date(observedAt).toISOString(),bet365Verified:true,
@@ -127,21 +173,46 @@ async function readLatestShadowRecord(env={}){
   return record?{key,record}:null;
 }
 
+// Telegram delivery is a transport attempt layered on top of an already-persisted
+// SHADOW_PENDING_HUMAN_REVIEW record (see persistShadowPickRecord, called before this
+// function ever runs). A failure here must never delete, downgrade, or hide that
+// persisted state -- it only records a notificationStatus on the same record so the
+// candidate remains visible and retryable. record.state is intentionally left untouched
+// on every failure branch below.
+async function markNotificationFailed({env={},record,key,options={},error}={}){
+  if(!env?.LIVE_KV?.put)return;
+  const at=nowIso(options);
+  const updated={...record,telegram:{...(record.telegram||{}),notificationStatus:'NOTIFICATION_FAILED',lastNotificationError:text(error).slice(0,160),lastNotificationAttemptAt:at},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PRIVATE_REVIEW_NOTIFICATION_FAILED',at,error:text(error).slice(0,160)}]};
+  try{await env.LIVE_KV.put(key,JSON.stringify(updated));}catch{}
+}
+
 async function deliverPendingRecord({env={},record,key,options={},loaded,safety,persisted=false,recovery=false}={}){
-  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,recoveredPendingReview:recovery,safety};
+  if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,notificationStatus:record?.telegram?.notificationStatus||null,recoveredPendingReview:recovery,safety};
   const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
-  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,recoveredPendingReview:recovery,safety};
+  if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
   const sent=await loaded.sendPendingReviewTelegram(env,record,key);
-  if(!sent?.ok)return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:sent?.error||'TELEGRAM_REVIEW_SEND_FAILED',blockers:sent?.blockers||[],recoveredPendingReview:recovery,safety};
+  if(!sent?.ok){
+    const error=sent?.error||'TELEGRAM_REVIEW_SEND_FAILED';
+    await markNotificationFailed({env,record,key,options,error});
+    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error,blockers:sent?.blockers||[],notificationStatus:'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
+  }
   const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
-  if(!hasTelegramReceipt(receipt))return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],recoveredPendingReview:recovery,safety};
+  if(!hasTelegramReceipt(receipt)){
+    // A duplicate-suppressed send with no receipt is genuinely ambiguous -- the original
+    // attempt this is deduped against may have succeeded, so the ledger is left exactly as
+    // it was rather than speculatively recorded as failed (see
+    // pick-review-receipt-recovery.test.js: "never reports a receiptless duplicate as a
+    // delivered review"). Only a real, non-duplicate failure to obtain a receipt is marked.
+    if(sent.duplicate!==true)await markNotificationFailed({env,record,key,options,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED'});
+    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],notificationStatus:sent.duplicate===true?(record?.telegram?.notificationStatus||null):'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
+  }
   const at=nowIso(options),auditEvent=sent.duplicate===true?'PRIVATE_REVIEW_RECEIPT_RECONCILED':recovery?'PRIVATE_REVIEW_RETRIED_FROM_PENDING':'PRIVATE_REVIEW_REQUESTED';
-  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
+  const updated={...record,telegram:{...(record.telegram||{}),sent:false,reviewRequested:true,reviewRequestedAt:record?.telegram?.reviewRequestedAt||at,reviewMessageId:receipt.messageId,reviewChatId:receipt.chatId,reviewId:sent.reviewId??record?.telegram?.reviewId??null,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',lastNotificationError:null},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:auditEvent,at,messageId:receipt.messageId,chatId:receipt.chatId}]};
   if(env?.LIVE_KV?.put){
     await env.LIVE_KV.put(key,JSON.stringify(updated));
     await env.LIVE_KV.put(LATEST_SHADOW_POINTER_KEY,JSON.stringify({key,recordId:updated.recordId,createdAt:updated.createdAt,state:updated.state}));
   }
-  return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,recoveredPendingReview:recovery,safety};
+  return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
 }
 
 async function reconcileLatestPendingReview({env={},options={},dependencies=null,safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false}}={}){

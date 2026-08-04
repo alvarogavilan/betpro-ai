@@ -9,9 +9,54 @@ function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 function header(response, name) { try { return response?.headers?.get?.(name) ?? response?.headers?.get?.(name.toLowerCase()) ?? null; } catch (_) { return null; } }
 function flattenErrors(value) { if (!value) return ''; if (typeof value === 'string') return value; if (Array.isArray(value)) return value.map(flattenErrors).filter(Boolean).join(' | '); if (typeof value === 'object') return Object.values(value).map(flattenErrors).filter(Boolean).join(' | '); return text(value); }
 function isRateLimited(status, detail) { return Number(status) === 429 || /too many requests|rate.?limit|requests per minute/i.test(text(detail)); }
+function redactedEndpoint(url) { try { return new URL(String(url)).pathname; } catch (_) { return null; } }
+
+// Differentiated provider-error classification (2026-07-31 diagnosis; corrected 2026-08-03
+// after real production evidence -- audit-only scan run 30824642011 -- confirmed the bug this
+// comment used to describe as a feature). API-Football's X-RateLimit-Limit/X-RateLimit-Remaining
+// headers are the PER-MINUTE window (real observed evidence: headerRequestsLimit=300, matching
+// the account's per-minute plan tier, not the 7500/day budget reported separately by /status's
+// requests.limit_day). So headerRemaining===0 on its own is only ever real evidence of
+// MINUTE_RATE_LIMITED -- it must NEVER by itself produce DAILY_QUOTA_EXHAUSTED, which now fires
+// ONLY on an explicit provider message that literally names a DAILY limit (checked first, so a
+// real daily-limit message still wins even if a stale/zero header is also present). A 403 with
+// no conclusive body text is deliberately left as FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED
+// rather than guessed into either ENDPOINT_NOT_INCLUDED_IN_PLAN, FORBIDDEN_OR_PERMISSION_DENIED,
+// or DAILY_QUOTA_EXHAUSTED -- a real API-Football account can return a bare 403 for more than
+// one underlying reason, and inferring which one without body evidence would be exactly the
+// kind of unproven claim this diagnosis exists to stop making.
+const DAILY_QUOTA_TEXT_PATTERN = /request limit for the day|daily (request )?limit|requests limit.*\bday\b|daily quota/i;
+const MINUTE_RATE_LIMIT_TEXT_PATTERN = /too many requests|rate.?limit|requests per minute/i;
+const ENDPOINT_NOT_INCLUDED_TEXT_PATTERN = /not (included|available) in your (plan|subscription)|endpoint.*not.*available.*plan|upgrade.*plan.*(this )?endpoint/i;
+const PERMISSION_DENIED_TEXT_PATTERN = /permission denied|access denied|not authorized|forbidden\b/i;
+const INVALID_KEY_TEXT_PATTERN = /invalid.*(api.?key|token)|api key.*invalid|unauthorized/i;
+function classifyApiFootballError({ status = null, bodyErrorText = '', headerRemaining = null, cooldownActive = false } = {}) {
+  const text_ = text(bodyErrorText);
+  if (cooldownActive) return 'COOLDOWN_ACTIVE';
+  if (status === null || status === undefined) return 'PROVIDER_UNAVAILABLE';
+  const numericStatus = Number(status);
+  if (numericStatus >= 500) return 'PROVIDER_UNAVAILABLE';
+  if (numericStatus === 401 || INVALID_KEY_TEXT_PATTERN.test(text_)) return 'INVALID_API_KEY';
+  if (DAILY_QUOTA_TEXT_PATTERN.test(text_)) return 'DAILY_QUOTA_EXHAUSTED';
+  if (numericStatus === 429 || MINUTE_RATE_LIMIT_TEXT_PATTERN.test(text_) || headerRemaining === 0) return 'MINUTE_RATE_LIMITED';
+  if (numericStatus === 403) {
+    if (ENDPOINT_NOT_INCLUDED_TEXT_PATTERN.test(text_)) return 'ENDPOINT_NOT_INCLUDED_IN_PLAN';
+    if (PERMISSION_DENIED_TEXT_PATTERN.test(text_)) return 'FORBIDDEN_OR_PERMISSION_DENIED';
+    return 'FORBIDDEN_OR_PLAN_RESTRICTION_UNCONFIRMED';
+  }
+  if (text_) return 'FUNCTIONAL_ENDPOINT_ERROR';
+  return 'UNKNOWN_PROVIDER_ERROR';
+}
 
 function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now() } = {}) {
-  const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null };
+  // PRIORITY 2 (2026-08-03, "prevenir la recurrencia"): a live counter of what this module has
+  // actually done with real network calls, so a scan's real use of API-Football can be audited
+  // without re-deriving it from logs. planned = every requestRows/requestStatus invocation;
+  // executed = real fetchImpl calls actually made (planned + retries); retried = bounded retries
+  // actually taken; rateLimited = responses this module classified as a real rate limit;
+  // successful = calls that returned usable rows/account data.
+  const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0 };
+  const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null };
 
   function updateRateState(response) {
     const observedAt = now();
@@ -22,6 +67,23 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       if (state.remaining === null || remaining > state.remaining) state.windowStartedAt = observedAt;
       state.remaining = remaining;
     }
+  }
+  // Every real response this module observes -- success or failure -- updates a single
+  // redacted diagnostic record: exactly what a future audit needs to distinguish daily
+  // quota / minute rate limit / plan restriction / invalid key / provider outage, without
+  // ever needing a fresh guess. Never includes the API key or full query string.
+  function recordObservation({ url, response, status, bodyErrorText, cooldownActive }) {
+    state.lastObserved = {
+      endpoint: redactedEndpoint(url),
+      httpStatus: status ?? null,
+      providerErrorText: text(bodyErrorText) || null,
+      headerRequestsLimit: state.limit,
+      headerRequestsRemaining: state.remaining,
+      retryAfterSeconds: response ? finite(header(response, 'Retry-After')) : null,
+      observedAt: new Date(now()).toISOString(),
+      classification: classifyApiFootballError({ status, bodyErrorText, headerRemaining: state.remaining, cooldownActive })
+    };
+    return state.lastObserved;
   }
 
   function gapMs() { return state.limit && state.limit > 0 ? Math.ceil(RATE_WINDOW_MS / state.limit) + 25 : 0; }
@@ -53,7 +115,9 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
 
   async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    metrics.planned += 1;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+      metrics.executed += 1;
       const response = await queuedRequest(() => fetchImpl(url, { headers }));
       const responseMetadata = typeof onResponse === 'function' ? onResponse(response) : null;
       let payload = null;
@@ -61,31 +125,66 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       const detail = flattenErrors(payload?.errors);
       if (isRateLimited(response?.status, detail)) {
         state.remaining = 0;
-        if (attempt < MAX_RETRIES) { await sleepImpl(retryDelayMs(response)); continue; }
+        metrics.rateLimited += 1;
+        const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+        if (attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(retryDelayMs(response)); continue; }
         const error = new Error('api_football_rate_limited');
         error.rateLimited = true;
         error.providerQuota = responseMetadata;
+        error.classification = observation.classification;
         throw error;
       }
-      if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { await sleepImpl(FALLBACK_RETRY_MS); continue; }
+      if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(FALLBACK_RETRY_MS); continue; }
       if (!response?.ok) {
+        const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
         const error = new Error(`api_football_http_${response?.status || 'unknown'}`);
         error.providerQuota = responseMetadata;
+        error.classification = observation.classification;
         throw error;
       }
       if (detail) {
+        const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
         const error = new Error(`api_football_error_${detail}`);
         error.providerQuota = responseMetadata;
+        error.classification = observation.classification;
         throw error;
       }
       if (!Array.isArray(payload?.response)) throw new Error('api_football_invalid_response');
+      metrics.successful += 1;
       return returnPayload ? payload : payload.response;
     }
     throw new Error('api_football_request_failed');
   }
 
-  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining }; }
-  return { requestRows, snapshot };
+  // 2026-07-31: the cheapest, most stable API-Football endpoint that exists specifically to
+  // answer "is this account active and how much daily quota is left" -- /status. Unlike
+  // requestRows(), it does NOT expect payload.response to be an array (API-Football's /status
+  // response shape is {account, subscription:{plan,end,active}, requests:{current,limit_day}}),
+  // and it never retries on a 429/daily-limit response -- a single real, minimal call, not a
+  // scan. Shares the same serialized queue and the same recordObservation()/classifier as
+  // requestRows(), so a failure here is diagnosed identically.
+  async function requestStatus({ url, headers = {}, fetchImpl = fetch } = {}) {
+    if (!url) throw new Error('api_football_url_required');
+    metrics.planned += 1;
+    metrics.executed += 1;
+    const response = await queuedRequest(() => fetchImpl(url, { headers }));
+    let payload = null;
+    try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
+    const detail = flattenErrors(payload?.errors);
+    if (!response?.ok || detail) {
+      if (isRateLimited(response?.status, detail)) metrics.rateLimited += 1;
+      const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+      const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
+      error.classification = observation.classification;
+      error.observation = observation;
+      throw error;
+    }
+    metrics.successful += 1;
+    return { account: payload?.response ?? null, httpStatus: response?.status ?? null };
+  }
+
+  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved, metrics: { ...metrics } }; }
+  return { requestRows, requestStatus, snapshot };
 }
 
 const singleton = createApiFootballBackpressure();
@@ -97,7 +196,9 @@ module.exports = {
   MAX_RETRIES,
   createApiFootballBackpressure,
   requestApiFootballRows: singleton.requestRows,
+  requestApiFootballStatus: singleton.requestStatus,
   apiFootballRateSnapshot: singleton.snapshot,
   isRateLimited,
-  flattenErrors
+  flattenErrors,
+  classifyApiFootballError
 };

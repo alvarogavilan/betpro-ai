@@ -13,6 +13,15 @@ function requiredOAuthSecrets(env = {}) {
     accessTokenSecret: text(env.BETPRO_X_ACCESS_TOKEN_SECRET)
   };
 }
+function safeXApiError(payload = {}) {
+  const detail = text(payload?.detail || payload?.error || payload?.title || payload?.errors?.[0]?.message);
+  const type = text(payload?.type || payload?.errors?.[0]?.code);
+  return {
+    title: text(payload?.title) || null,
+    detail: detail ? detail.slice(0, 240) : null,
+    type: type ? type.slice(0, 160) : null
+  };
+}
 
 function rotateLeft(value, bits) { return ((value << bits) | (value >>> (32 - bits))) >>> 0; }
 function sha1(input) {
@@ -116,8 +125,12 @@ export async function publishApprovedXPost(input = {}, env = {}, options = {}) {
   if (validation.replyToPostId) body.reply = { in_reply_to_tweet_id: validation.replyToPostId };
   const response = await fetchImpl(X_POST_URL, { method: 'POST', headers: { authorization: buildOAuth1Authorization('POST', X_POST_URL, validation.credentials, options), 'content-type': 'application/json' }, body: JSON.stringify(body) });
   let payload = {}; try { payload = await response.json(); } catch {}
-  if (!response.ok || !text(payload?.data?.id)) return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PUBLICATION'], httpStatus: response.status, externalEffectsExecuted: false };
+  if (!response.ok || !text(payload?.data?.id)) {
+    const apiError = safeXApiError(payload);
+    console.error('BETPRO_X_PUBLICATION_REJECTED', JSON.stringify({ httpStatus: response.status, ...apiError }));
+    return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PUBLICATION'], httpStatus: response.status, apiError, externalEffectsExecuted: false };
+  }
   return { ok: true, channel: 'X', postId: text(payload.data.id), approvalMode: validation.approvalMode, replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
 }
-export { PROHIBITED_CLAIMS };
+export { PROHIBITED_CLAIMS, safeXApiError };
 export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost };

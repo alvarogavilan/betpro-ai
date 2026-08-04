@@ -45,6 +45,16 @@ test('integrates with orchestratePickPipeline and returns complete dry-run outpu
   assert.ok(result.metrics.bestPickId);
 });
 
+test('match_winner quotes never carry a line, even when the raw quote supplies one', () => {
+  const { accepted } = normalizeFeed({
+    source: 'fixture', fetchedAt: new Date().toISOString(),
+    events: [{ id: 'evt-1x2', sport: 'football', competition: 'Test', startsAt: new Date(Date.now() + 3600_000).toISOString(), homeTeam: 'A', awayTeam: 'B', status: 'scheduled',
+      odds: [{ bookmaker: 'Bet365', market: 'match_winner', family: 'match_winner', selection: 'draw', line: 0, decimalOdd: 3.4, timestamp: new Date().toISOString() }] }]
+  });
+  assert.equal(accepted.length, 1);
+  assert.equal(accepted[0].line, null);
+});
+
 test('fixture mode is the default', async () => {
   const result = await runFeedPickPipeline({ env: {} });
   assert.equal(result.source, 'fixture');

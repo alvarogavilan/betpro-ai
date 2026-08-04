@@ -53,10 +53,18 @@ test('joins API-Football historical and sporting evidence without weakening comm
   const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => { calls.push(url); return baseFetch(url, options); });
   assert.equal(result.metrics.joined, 1);
   assert.equal(result.metrics.failed, 0);
-  assert.equal(calls.length, 6);
+  // 6 pre-existing calls (3 date-window days + home/away recent + h2h) plus 2 OBJETIVO-2
+  // season-level calls (one per team) plus 2 more real calls for confirmed absences
+  // (/injuries?fixture=) and standings (/standings?league=&season=) -- both fail closed against
+  // this mock's unmatched-URL branch, proving they're attempted but never crash the join.
+  assert.equal(calls.length, 10);
+  assert.ok(calls.some(url => new URL(url).searchParams.get('season') === '2026' && new URL(url).searchParams.get('status') === 'FT'));
   const enriched = result.opportunities[0];
   assert.equal(enriched.historicalContext.source, 'api-football');
   assert.equal(enriched.sportingAnalysis.homeForm.wins, 1);
+  // The mock's season-scoped response returns the exact same fixtures already counted in the
+  // recent-form fetch, so the season band must dedupe to the same real total, never double-count.
+  assert.equal(enriched.sportingAnalysis.homeForm.bands.season.matches, enriched.sportingAnalysis.homeForm.bands.last20.matches);
   assert.equal(enriched.marketAnalysis.bet365Reference.bookmaker, 'Bet365');
   assert.equal(enriched.intelligenceEvidence.resolution.method, 'date_window');
   assert.ok(enriched.sportingThesis.length >= 40);
@@ -173,4 +181,99 @@ test('reuses one complete failed resolution ladder for multiple selections of th
   assert.equal(calls, 5);
   assert.equal(result.metrics.failed, 3);
   assert.equal(result.metrics.uniqueFixtures, 1);
+});
+
+// OBJETIVO 3 (2026-08-03): rest days since each team's last real completed match must reach
+// the human-reviewed thesis/risks text end-to-end, computed only from fixture dates already
+// fetched for the recent-form window -- a real, verifiable calendar signal, never fabricated.
+test('a materially uneven real rest gap between the two teams is disclosed in the thesis and flagged as a risk', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]);
+    // Real Betis (team 1) last played only 2 days before kickoff; Sevilla (team 2) last played 9 days before -- a genuine 7-day gap.
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return response([
+      fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT', '2026-07-12T20:00:00.000Z')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return response([
+      fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT', '2026-07-05T20:00:00.000Z')
+    ]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([]);
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.restContext.homeRestDays, 2);
+  assert.equal(enriched.historicalContext.restContext.awayRestDays, 9);
+  assert.match(enriched.sportingThesis, /2 días de descanso.*9/);
+  assert.ok(enriched.risks.some(risk => risk.includes('días de descanso') && risk.includes('local')));
+});
+
+// "Bajas confirmadas" + "motivación" (2026-08-03): real API-Football /injuries and /standings
+// data must reach the human-reviewed thesis end-to-end, never fabricated when unavailable.
+test('real confirmed absences and standings context reach the professional thesis end-to-end', async () => {
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([fixtureRow(100, 1, 'Real Betis', 2, 'Sevilla')]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '1') return response([fixtureRow(1, 1, 'Real Betis', 3, 'Team A', 2, 0, 'FT')]);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.get('team') === '2') return response([fixtureRow(3, 2, 'Sevilla', 5, 'Team C', 0, 1, 'FT')]);
+    if (parsed.pathname.endsWith('/fixtures/headtohead')) return response([]);
+    if (parsed.pathname.endsWith('/injuries')) return response([
+      { player: { name: 'Delantero Local', type: 'Missing Fixture', reason: 'Injury' }, team: { id: 1 } }
+    ]);
+    if (parsed.pathname.endsWith('/standings')) return { ok: true, status: 200, json: async () => ({ response: [{ league: { standings: [[
+      { rank: 3, team: { id: 1 }, points: 55, description: 'Promotion - Champions League (Group Stage)' },
+      { rank: 15, team: { id: 2 }, points: 30, description: null }
+    ]] } }] }) };
+    throw new Error(`unexpected_url_${parsed.pathname}_${parsed.search}`);
+  };
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), fetchImpl);
+  assert.equal(result.metrics.joined, 1);
+  const enriched = result.opportunities[0];
+  assert.equal(enriched.historicalContext.confirmedAbsences.verified, true);
+  assert.equal(enriched.historicalContext.confirmedAbsences.homeAbsences[0].name, 'Delantero Local');
+  assert.equal(enriched.historicalContext.standingsContext.homeStanding.rank, 3);
+  assert.match(enriched.sportingThesis, /Bajas confirmadas por API-Football.*Delantero Local \(Injury\)/);
+  assert.match(enriched.sportingThesis, /el local ocupa la posición 3 con 55 puntos \(Promotion - Champions League \(Group Stage\)\)/);
+  assert.match(enriched.sportingThesis, /el visitante ocupa la posición 15 con 30 puntos/);
+});
+
+function fakeKv() {
+  const store = new Map();
+  return {
+    store,
+    async get(key, options) { const raw = store.get(key); if (raw === undefined) return null; return options?.type === 'json' ? JSON.parse(raw) : raw; },
+    async put(key, value) { store.set(key, value); }
+  };
+}
+
+// PRIORITY 2 (2026-08-03, "reutilizar cache ... entre invocaciones"): a fresh
+// joinIntelligenceEvidence() call (a new scan/cron tick, its own empty in-memory Map) must reuse
+// evidence a PREVIOUS call already stored in KV for the exact same fixture, instead of re-running
+// the whole fixtures/h2h/season/injuries/standings fan-out.
+test('a second joinIntelligenceEvidence call reuses KV-cached shared evidence instead of re-fetching', async () => {
+  const kv = fakeKv();
+  const calls = [], baseFetch = evidenceFetch();
+  const env = { ...apiEnv(), LIVE_KV: kv };
+  const fetchImpl = async (url, options) => { calls.push(url); return baseFetch(url, options); };
+  const first = await joinIntelligenceEvidence([realOpportunity()], env, fetchImpl);
+  assert.equal(first.metrics.joined, 1);
+  assert.equal(first.metrics.cacheMisses, 1);
+  assert.equal(first.metrics.cacheHits, 0);
+  assert.ok(kv.store.size > 0, 'a successful fetch must populate the KV cache');
+  const callsAfterFirst = calls.length;
+  const second = await joinIntelligenceEvidence([realOpportunity()], env, fetchImpl);
+  assert.equal(second.metrics.joined, 1);
+  assert.equal(second.metrics.cacheHits, 1, 'the second, separate call must reuse the KV entry the first call wrote');
+  assert.equal(second.metrics.cacheMisses, 0);
+  assert.equal(calls.length, callsAfterFirst, 'a KV hit must skip every real provider fetch for that fixture');
+  assert.equal(second.opportunities[0].historicalContext.fixtureId, first.opportunities[0].historicalContext.fixtureId);
+});
+
+test('joinIntelligenceEvidence works exactly as before when env has no LIVE_KV (test/legacy callers)', async () => {
+  const baseFetch = evidenceFetch();
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), async (url, options) => baseFetch(url, options));
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.cacheHits, 0);
+  assert.equal(result.metrics.cacheMisses, 1);
 });

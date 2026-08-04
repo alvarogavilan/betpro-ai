@@ -20,7 +20,10 @@ test('requests completed fixtures before unfiltered recent-form fallbacks', asyn
   const fetchImpl = async url => {
     const params = Object.fromEntries(new URL(url).searchParams);
     requested.push(params);
-    const response = params.status === 'FT' && params.last === '5'
+    // The primary attempt now requests last:20 (HISTORICAL_DEPTH_LIMIT) instead of last:5 --
+    // same single request, but it lets summarizeForm compute real 5/10/20-match bands instead
+    // of permanently discarding everything beyond the first 5 fixtures.
+    const response = params.status === 'FT' && params.last === '20'
       ? [completedFixture(7001, 77)]
       : [];
     return { ok: true, status: 200, json: async () => ({ response }) };
@@ -34,7 +37,7 @@ test('requests completed fixtures before unfiltered recent-form fallbacks', asyn
 
   assert.equal(result.rows.length, 1);
   assert.equal(result.rows[0].fixture.id, 7001);
-  assert.deepEqual(requested[0], { team: '77', last: '5', status: 'FT' });
+  assert.deepEqual(requested[0], { team: '77', last: '20', status: 'FT' });
   assert.equal(requested.length, 1);
 });
 
