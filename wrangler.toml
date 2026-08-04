@@ -1,11 +1,11 @@
-# Deployment marker: august-4-prematch-scan-v95-2026-08-04
+# Deployment marker: august-4-prematch-scan-v96-2026-08-04
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v95-2026-08-04"
+BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v96-2026-08-04"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -38,7 +38,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v95"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v96"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
@@ -47,12 +47,9 @@ BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 # was never in this file, but `keep_vars = true` (above) preserves any var already set directly
 # on the Worker that isn't declared here -- so a temporary BETPRO_LIVE_SKIP_PREMATCH_FEED=true
 # set during an earlier LIVE-only investigation survived every subsequent deploy silently,
-# permanently forcing the scheduled cron into liveOnlyAdaptiveSkip() (worker-router.js) and
-# reporting PREMATCH_DISABLED_LIVE_ONLY_ISOLATION as the prematch lane's nearestBlocker on every
-# real production tick (confirmed live via the public-production-status-mirror snapshot at
-# 2026-08-03T17:20:19Z, deployed SHA 44461c876acd4c8c32a1f013044e18ce8f3169db). Declaring it here
-# forces the next deploy to overwrite it for real, keeps it git-tracked, and prevents it from
-# silently reappearing again.
+# permanently forcing the scheduled cron into liveOnlyAdaptiveSkip() and reporting
+# PREMATCH_DISABLED_LIVE_ONLY_ISOLATION on every real production tick. Declaring it here forces
+# the deploy to overwrite it, keeps it git-tracked, and prevents it from silently reappearing.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 
 [[kv_namespaces]]
