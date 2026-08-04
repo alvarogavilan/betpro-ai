@@ -26,13 +26,22 @@ function timeoutMs(env={}){const value=Number(env.BETPRO_FEED_TIMEOUT_MS||DEFAUL
 // (api-football-backpressure.js) instead of firing untracked direct fetches invisible to it.
 // returnPayload:true asks the queue for the full {response,errors,paging} body (this file's own
 // pagination/error handling needs `paging.total`, unlike the queue's default array-only contract).
+// 2026-08-04: real production evidence (every scan observed today) showed the api-football
+// primary-provider path failing 100% of the time with errorType:TIMEOUT after ~60s across 13-16
+// requests, while the exact same real API-Football account responded in well under a second on
+// every OTHER call site this session. Root cause: this abort timer used to start the instant
+// fetchJson() was called -- BEFORE the request ever entered the shared backpressure queue -- so
+// under any real queue contention (routine; the queue's own lowRemainingWait can legitimately
+// wait up to the full 60s per-minute reset) the timer could fire while the request was still
+// queued, aborting it before the real network call ever began. The queued path already has its
+// own real per-minute-based pacing (api-football-backpressure.js) and never needs a second,
+// shorter clock racing against it -- the third-bookmaker recovery path, which reliably succeeds
+// under the same contention, has never wrapped its queued fetchImpl in a timeout for this exact
+// reason. The direct (non-queued) branch below is unaffected and keeps its timeout as before.
 async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fetch,requestRows=null}={}){
+  if(requestRows) return requestRows({url,headers:{accept:'application/json',...headers},fetchImpl,returnPayload:true});
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   try{
-    if(requestRows){
-      const timedFetch=(requestUrl,init={})=>fetchImpl(requestUrl,{...init,signal:controller.signal});
-      return await requestRows({url,headers:{accept:'application/json',...headers},fetchImpl:timedFetch,returnPayload:true});
-    }
     const response=await fetchImpl(url,{signal:controller.signal,headers:{accept:'application/json',...headers}});if(!response||!response.ok)throw new Error(`provider_http_${response?.status||'unknown'}`);return await response.json().catch(()=>{throw new Error('provider_invalid_json');});
   }
   finally{clearTimeout(timer);}
