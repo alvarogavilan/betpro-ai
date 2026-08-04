@@ -2,13 +2,16 @@ const { fetchApiFootballThirdBookmaker } = require('./api-football-third-bookmak
 
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
-// 2026-08-04 (issue #837 follow-through): raised from 2 after real production evidence -- API-
-// Football Pro confirmed with 7500/day and ample per-minute headroom even mid-scan (296-299/300
-// observed) -- showed a cap of 2 let the search stop after only 2 of 10 real candidates, both
-// coincidentally stale, without ever reaching the other 8. This only widens how many real
-// candidates get a fair attempt; it never touches MIN_VALID_BOOKMAKERS, Bet365-mandatory,
-// freshness, or exact market/selection/line identity.
-const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=8;
+// 2026-08-04: briefly raised to 8 after real evidence that a cap of 2 stopped the search after
+// only 2 of 10 real candidates. Reverted back to 2 after the very next real scan in a clean
+// (non-cron) window showed the higher cap alone was enough to exhaust API-Football's real
+// per-minute budget within a single scan (ALL_PROVIDERS_FAILED, MINUTE_RATE_LIMITED) -- a
+// self-inflicted regression, not an improvement. The real next blocker (see issue #837 follow-up)
+// is that the PRIMARY api-football provider attempt in provider-orchestrator.js fails 100% of the
+// time across every real scan observed this session (0 successes, 13-16 requests, ~60s to time
+// out) before ever falling back -- that is the actual budget being wasted, and needs its own fix
+// before this cap is raised again.
+const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
 const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR','Unibet']);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
 const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));

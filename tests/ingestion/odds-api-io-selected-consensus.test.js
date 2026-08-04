@@ -330,7 +330,7 @@ test('skips a stale third bookmaker and accepts the second candidate only when i
   );
 
   const recovery=result.discovery.selectedBookmakerConsensus;
-  assert.equal(MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,8);
+  assert.equal(MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,2);
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'event-fresh');
   assert.equal(result.events[0].apiFootballFixture.fixture.id,702);
