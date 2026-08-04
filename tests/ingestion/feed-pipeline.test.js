@@ -65,6 +65,24 @@ test('remote provider is blocked without explicit configuration', async () => {
   await assert.rejects(() => fetchRemoteFeed({}), /remote_provider_not_configured/);
 });
 
+// 2026-08-04 (issue #837 follow-through): the narrow, higher-value remote/PREMATCH pipeline
+// reserves a critical window on the shared real API-Football per-minute budget so lower-priority
+// consumers (the LIVE lane) defer to their own cache instead of competing for it. Only the remote
+// (real-provider) path is critical enough to reserve -- the local fixture-mode path never touches
+// the real API-Football queue at all.
+test('the remote pipeline reserves a critical priority window; fixture mode never does', async () => {
+  const { criticalWindowActive } = require('../../src/intelligence/api-football-priority-reservation');
+  class MemoryKV { constructor(){ this.map=new Map(); } async get(k){ return this.map.get(k) ?? null; } async put(k,v){ this.map.set(k,v); } }
+
+  const remoteKv = new MemoryKV();
+  await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', LIVE_KV: remoteKv }, fetchImpl: async () => ({ ok: false, status: 502 }) });
+  assert.equal(await criticalWindowActive({ LIVE_KV: remoteKv }, Date.now()), true);
+
+  const fixtureKv = new MemoryKV();
+  await runFeedPickPipeline({ env: { LIVE_KV: fixtureKv } });
+  assert.equal(await criticalWindowActive({ LIVE_KV: fixtureKv }, Date.now()), false);
+});
+
 test('handles HTTP provider errors without throwing from the high-level pipeline', async () => {
   const result = await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed' }, fetchImpl: async () => ({ ok: false, status: 502 }) });
   assert.equal(result.ok, false);

@@ -1,10 +1,12 @@
 import adapter from '../intelligence/api-football-live-radar-adapter.js';
 import catalog from '../intelligence/live-market-catalog.js';
 import backpressure from '../intelligence/api-football-backpressure.js';
+import priorityReservation from '../intelligence/api-football-priority-reservation.js';
 
 const { buildApiFootballLiveRadar } = adapter;
 const { catalogueSummary } = catalog;
 const { requestApiFootballRows, apiFootballRateSnapshot } = backpressure;
+const { criticalWindowActive } = priorityReservation;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_LIMIT = 8;
@@ -112,7 +114,7 @@ async function writeScanSnapshot(env,result,now=Date.now(),scope=scanScope(env))
   }catch(_){}
 }
 
-function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[],staleTtlMs=FULL_SCAN_STALE_TTL_MS }={}){
+function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[],staleTtlMs=FULL_SCAN_STALE_TTL_MS,deferredForPriority=false }={}){
   const ageMs=Math.max(0,Date.now()-snapshot.savedAt);
   const events=Array.isArray(snapshot?.result?.events) ? snapshot.result.events.slice(0,limit) : [];
   const candidates=events.filter(event=>event.radar?.allowed && Array.isArray(event.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length>0);
@@ -127,7 +129,7 @@ function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[],staleTtlMs
     events,
     candidates,
     providerErrors:providerErrors.length ? providerErrors : (snapshot.result?.providerErrors || []),
-    scanCache:{ ...snapshot.result?.scanCache,reused:true,stale,ageSeconds:Math.round(ageMs/1000),ttlSeconds:SCAN_CACHE_TTL_MS/1000,staleTtlSeconds:staleTtlMs/1000 },
+    scanCache:{ ...snapshot.result?.scanCache,reused:true,stale,deferredForPriority,ageSeconds:Math.round(ageMs/1000),ttlSeconds:SCAN_CACHE_TTL_MS/1000,staleTtlSeconds:staleTtlMs/1000 },
     generatedAt:new Date().toISOString()
   };
 }
@@ -221,6 +223,11 @@ export async function runLiveRadarScan(env={},options={}){
   const staleTtlMs=deferStatistics ? FIXTURES_ONLY_SCAN_STALE_TTL_MS : FULL_SCAN_STALE_TTL_MS;
   const scanSnapshot=await readScanSnapshot(env,scope);
   if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit,{ staleTtlMs });
+  // 2026-08-04 (issue #837 follow-through): if the narrow, higher-value PREMATCH/third-bookmaker
+  // recovery path has an active reservation on the shared real per-minute budget, defer to the
+  // existing stale-snapshot fallback instead of competing for it -- but only when a usable stale
+  // snapshot actually exists, so a cold LIVE lane is never left with nothing to serve.
+  if(scanSnapshot && await criticalWindowActive(env,now)) return reuseSnapshot(scanSnapshot,limit,{ stale:true,deferredForPriority:true,staleTtlMs });
 
   const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[],scope };
   const providerErrors=[];

@@ -1,0 +1,42 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { reserveCriticalWindow, criticalWindowActive, RESERVATION_KEY, DEFAULT_RESERVATION_TTL_MS } = require('../../src/intelligence/api-football-priority-reservation');
+
+class MemoryKV {
+  constructor() { this.map = new Map(); }
+  async get(key) { return this.map.get(key) ?? null; }
+  async put(key, value) { this.map.set(key, value); }
+}
+
+test('reserving a critical window makes it active until it expires', async () => {
+  const env = { LIVE_KV: new MemoryKV() };
+  const now = Date.parse('2026-08-04T18:00:00.000Z');
+  const reservation = await reserveCriticalWindow(env, now, 10_000);
+  assert.equal(reservation.reserved, true);
+  assert.equal(await criticalWindowActive(env, now), true);
+  assert.equal(await criticalWindowActive(env, now + 5_000), true);
+  assert.equal(await criticalWindowActive(env, now + 10_001), false);
+});
+
+test('no reservation means the window is never active', async () => {
+  const env = { LIVE_KV: new MemoryKV() };
+  assert.equal(await criticalWindowActive(env, Date.now()), false);
+});
+
+test('missing KV binding fails closed to reserved:false and active:false rather than throwing', async () => {
+  const env = {};
+  const reservation = await reserveCriticalWindow(env, Date.now());
+  assert.equal(reservation.reserved, false);
+  assert.equal(await criticalWindowActive(env, Date.now()), false);
+});
+
+test('a corrupted KV entry is treated as no active reservation, not an error', async () => {
+  const kv = new MemoryKV();
+  await kv.put(RESERVATION_KEY, 'not-json');
+  const env = { LIVE_KV: kv };
+  assert.equal(await criticalWindowActive(env, Date.now()), false);
+});
+
+test('the default reservation TTL covers the worst-case real scan duration observed this session (~3 minutes)', () => {
+  assert.ok(DEFAULT_RESERVATION_TTL_MS >= 180_000);
+});
