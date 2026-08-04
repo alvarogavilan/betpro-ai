@@ -2,6 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFootballMemoryRecord } from '../../src/intelligence/football-memory-engine.js';
 import { handleInternalPickAdmin } from '../../src/operations/internal-pick-admin.js';
+import { criticalWindowActive } from '../../src/intelligence/api-football-priority-reservation.js';
+
+class MemoryKV {
+  constructor(){ this.map = new Map(); }
+  async get(key,options){ const raw=this.map.get(key) ?? null; return options?.type==='json'&&raw?JSON.parse(raw):raw; }
+  async put(key,value){ this.map.set(key,value); }
+}
 
 function memory(id, outcome = 'won') {
   return buildFootballMemoryRecord({
@@ -144,6 +151,49 @@ test('fixture route returns 422 with full trace when a veto occurs', async () =>
   assert.equal(result.ok, false);
   assert.ok(result.run.blockers.includes('PROVIDER_DISAGREEMENT'));
   assert.equal(result.run.externalEffectsExecuted, false);
+});
+
+// 2026-08-04 (issue #837 follow-through): a manual, zero-provider-call reservation trigger, so a
+// true isolated-window API-Football diagnostic can be taken with the LIVE lane (governed radar
+// scan and the legacy scanAndCacheMatches cron cycle) known to be deferring for the duration.
+test('reserve-quiet-window activates the shared priority reservation with zero provider calls', async () => {
+  const kv = new MemoryKV();
+  const originalFetch = global.fetch;
+  global.fetch = () => { throw new Error('reserve-quiet-window must never call fetch'); };
+  try {
+    const response = await handleInternalPickAdmin(
+      request('test', {}, 'POST', '/api/admin/picks/reserve-quiet-window'),
+      { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }
+    );
+    const result = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(result.ok, true);
+    assert.equal(result.reservation.reserved, true);
+    assert.equal(result.externalEffectsExecuted, false);
+    assert.equal(await criticalWindowActive({ LIVE_KV: kv }, Date.now()), true);
+  } finally { global.fetch = originalFetch; }
+});
+
+test('reserve-quiet-window accepts a custom ttlMs', async () => {
+  const kv = new MemoryKV();
+  const now = Date.parse('2026-08-04T22:00:00.000Z');
+  const response = await handleInternalPickAdmin(
+    request('test', { ttlMs: 180_000 }, 'POST', '/api/admin/picks/reserve-quiet-window'),
+    { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }
+  );
+  const result = await response.json();
+  assert.equal(result.ok, true);
+  assert.ok(await criticalWindowActive({ LIVE_KV: kv }, now));
+});
+
+test('reserve-quiet-window rejects unauthorized requests without reserving anything', async () => {
+  const kv = new MemoryKV();
+  const response = await handleInternalPickAdmin(
+    request('wrong', {}, 'POST', '/api/admin/picks/reserve-quiet-window'),
+    { BETPRO_ADMIN_TOKEN: 'test', LIVE_KV: kv }
+  );
+  assert.equal(response.status, 401);
+  assert.equal(await criticalWindowActive({ LIVE_KV: kv }, Date.now()), false);
 });
 
 test('GET cannot build or run proposals', async () => {
