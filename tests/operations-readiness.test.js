@@ -26,6 +26,19 @@ test('readiness fixture is ready with best pick, previews, audit and no external
   assert.doesNotThrow(() => JSON.stringify(report));
 });
 
+// Issue #837: a production BETPRO_PROVIDER_<ID>_PRIORITY override must be verifiable with a
+// zero-provider-cost call -- this asserts priority/fallbackProviderIds are visible in the
+// readiness report's provider status without ever needing a real remote provider attempt.
+test('readiness exposes provider priority overrides with zero remote provider calls', async () => {
+  const report = await readiness.buildReadinessReport({
+    env: env({ BETPRO_PROVIDER_API_FOOTBALL_PRIORITY:'20', BETPRO_FEED_PROVIDER_ENABLED:'true' }),
+    body:{}
+  });
+  const apiFootball = report.providerStatus.providers.find(p => p.providerId === 'api-football');
+  assert.equal(apiFootball.priority, 20);
+  assert.deepEqual(apiFootball.fallbackProviderIds, ['the-odds-api','generic']);
+});
+
 test('readiness blocks Cloudflare launch without persistent KV binding', async () => {
   const report = await readiness.buildReadinessReport({ env: { BETPRO_ADMIN_TOKEN:'test' }, body:{} });
   assert.equal(report.ready, false);
