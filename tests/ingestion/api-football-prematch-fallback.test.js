@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {
   API_FOOTBALL_BASE_URL,
   API_FOOTBALL_MAX_PREMATCH_ROWS,
+  API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,
   apiFootballPrematchUrls,
   fetchProviderFeed,
   providerConfig
@@ -80,6 +81,33 @@ test('fallback queries at most two dates and enriches the exact fixture through 
   assert.equal(feed.events[0].awayTeam,'Away FC');
   assert.deepEqual(feed.events[0].odds.map(row=>row.selection),['home','draw','away']);
   assert.equal(feed.events[0].odds.every(row=>row.bookmaker==='Book Three'),true);
+});
+
+// 2026-08-04: real production evidence -- every real invocation observed this session showed
+// this broad, unfiltered discovery path never once producing a usable candidate while its full
+// pagination depth (previously 10 pages/date) let it legitimately occupy the real shared
+// per-minute budget for minutes at a time, starving the actually-productive the-odds-api +
+// third-bookmaker recovery path. This proves the bound is real (not just a renamed constant):
+// a date with more pages than the limit stops fetching at the limit, not at the true page count.
+test('pagination for a single date stops at the reduced page bound, not at the provider-reported total',async()=>{
+  assert.equal(API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,3);
+  const seen=[];
+  const trueTotalPages=API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE+2;
+  const feed=await fetchProviderFeed(env({BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds?date=2099-08-12'}),async url=>{
+    const parsed=new URL(url);
+    seen.push(Number(parsed.searchParams.get('page')));
+    return response({paging:{total:trueTotalPages},response:[{
+      fixture:{id:seen.length,date:'2099-08-12T23:40:00.000Z'},
+      league:{name:'Test League'},
+      teams:{home:{name:`Home ${seen.length}`},away:{name:`Away ${seen.length}`}},
+      update:'2099-08-12T23:29:00.000Z',
+      bookmakers:[{name:'Book Three',bets:[{name:'Match Winner',values:[{value:'Home',odd:'2.1'}]}]}]
+    }]});
+  },NOW);
+  assert.equal(seen.length,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE);
+  assert.deepEqual(seen,Array.from({length:API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE},(_,index)=>index+1));
+  assert.equal(feed.discovery.stoppedEarly,true);
+  assert.equal(feed.discovery.maxPagesPerDate,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE);
 });
 
 test('prematch response intake is hard-capped before fixture enrichment',async()=>{

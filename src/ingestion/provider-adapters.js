@@ -6,7 +6,17 @@ const DEFAULT_TIMEOUT_MS = 3000;
 const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
 const API_FOOTBALL_BASE_URL = 'https://v3.football.api-sports.io';
 const API_FOOTBALL_MAX_PREMATCH_DATES = 2;
-const API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE = 10;
+// 2026-08-04: reduced from 10 (up to 20 real requests per attempt across both dates) after real
+// production evidence -- every real invocation observed this session, dozens across several
+// hours -- showed this broad, unfiltered "/odds?date=X" discovery path never once producing a
+// usable candidate, while its full pagination depth let it legitimately occupy the real shared
+// per-minute budget for minutes at a time (observed: MINUTE_RATE_LIMITED persisting continuously
+// for 4+ minutes across several retries), starving the narrow, actually-productive the-odds-api +
+// third-bookmaker recovery path of real per-minute headroom. Unlike API_FOOTBALL_MAX_PREMATCH_DATES
+// (real date-window coverage -- today and tomorrow, kept unchanged), this is purely how many pages
+// of a single date's results get fetched before giving up; it does not change what counts as a
+// valid candidate, Bet365-mandatory, MIN_VALID_BOOKMAKERS, freshness, or market identity.
+const API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE = 3;
 const API_FOOTBALL_MAX_PREMATCH_ROWS = 250;
 const API_FOOTBALL_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
 const API_FOOTBALL_FILTER_KEYS = Object.freeze(['fixture','date','league','season','bookmaker','bet']);
