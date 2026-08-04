@@ -123,6 +123,21 @@ test('marketNeedingThirdBookmaker returns null when no governed market has exact
   assert.equal(marketNeedingThirdBookmaker(adapter,[{market:'double_chance',selection:'home_or_draw',decimalOdd:1.3,bookmaker:'Bet365',timestamp:fresh}]),null);
 });
 
+test('marketNeedingThirdBookmaker never targets a fragmented/line-grouped market even when it is the only bet365+1 candidate (CEO 2026-08-04 directive)',()=>{
+  const fresh='2026-07-20T18:59:00.000Z';
+  const odds=[
+    {market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.9,bookmaker:'Bet365',timestamp:fresh},
+    {market:'asian_handicap',selection:'away',line:-0.5,decimalOdd:1.95,bookmaker:'Bet365',timestamp:fresh},
+    {market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.88,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'asian_handicap',selection:'away',line:-0.5,decimalOdd:1.97,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'total_corners',selection:'over',line:9.5,decimalOdd:1.9,bookmaker:'Bet365',timestamp:fresh},
+    {market:'total_corners',selection:'under',line:9.5,decimalOdd:1.9,bookmaker:'Bet365',timestamp:fresh},
+    {market:'total_corners',selection:'over',line:9.5,decimalOdd:1.85,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'total_corners',selection:'under',line:9.5,decimalOdd:1.95,bookmaker:'Winamax FR',timestamp:fresh}
+  ];
+  assert.equal(marketNeedingThirdBookmaker(adapter,odds),null);
+});
+
 test('reads account-selected bookmakers and accepts only Bet365 plus two peers',async()=>{
   const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',calls=[];
   const fetchImpl=async(url,options={})=>{
@@ -342,6 +357,40 @@ test('skips a stale third bookmaker and accepts the second candidate only when i
   assert.equal(recovery.apiFootballThirdBookmakers[1].bookmaker,'Pinnacle');
   assert.equal(calls.filter(call=>call.host==='v3.football.api-sports.io').length,4);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
+});
+
+test('every logged attempt carries competition/fixture/kickoff identity plus age in seconds (issue #837 req 6)',async()=>{
+  installSelectedConsensusRecovery(adapter);
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOdds(fresh)]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await adapter.fetchOddsApiIoConsensusFeed(
+    {
+      BETPRO_ODDS_API_IO_KEY:'test',
+      BETPRO_API_FOOTBALL_KEY:'test',
+      BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds',
+      BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'
+    },
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff,competition:'Test League'}]
+  );
+
+  const attempt=result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmakers[0];
+  assert.equal(attempt.competition,'Test League');
+  assert.equal(attempt.homeTeam,'Home');
+  assert.equal(attempt.awayTeam,'Away');
+  assert.equal(attempt.kickoffAt,kickoff);
+  assert.equal(typeof attempt.maxQuoteAgeSeconds,'number');
+  assert.ok(attempt.maxQuoteAgeSeconds>=0);
 });
 
 test('provider orchestrator uses selected consensus before Bet365-only fallback',async()=>{
