@@ -120,6 +120,44 @@ test('api-football prematch feed routes through the shared API-Football backpres
   assert.ok(clock.waits.length > waitsBefore, 'the prematch feed lookup must wait on the same shared queue state a real API-Football consumer already established, instead of firing as an untracked direct fetch invisible to it');
 });
 
+// 2026-08-04: real production evidence -- every scan observed today -- showed this exact path
+// failing 100% of the time with TIMEOUT after ~60s across 13-16 requests, while the same real
+// API-Football account responded in under a second on every other call site this session. Root
+// cause: the abort timer used to start the instant fetchJson() was called, BEFORE the request
+// ever entered the shared backpressure queue, so it could (and, per real evidence, reliably did)
+// fire while the request was still queued -- aborting it before the real network call ever began.
+test('api-football prematch feed survives real queue wait longer than the configured provider timeout', async () => {
+  const env = {
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_API_FOOTBALL_KEY: 'fake-key',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2099-08-12',
+    BETPRO_FEED_TIMEOUT_MS: '10'
+  };
+  const now = Date.parse('2099-08-12T12:00:00.000Z');
+  const requestRows = async ({ fetchImpl }) => {
+    // Simulate the shared queue making this consumer wait behind other real traffic for longer
+    // than the configured 10ms provider timeout -- exactly the scenario a real, busy per-minute
+    // queue produces -- before the real network call even fires.
+    await new Promise(resolve => setTimeout(resolve, 30));
+    const response = await fetchImpl('https://v3.football.api-sports.io/odds?date=2099-08-12', {});
+    return response.json();
+  };
+  // Matches real fetch()/undici semantics: a request made against an already-aborted signal
+  // rejects immediately with an AbortError, regardless of how long it would otherwise have taken.
+  const fetchImpl = async (url, init = {}) => {
+    if (init.signal?.aborted) { const error = new Error('The operation was aborted'); error.name = 'AbortError'; throw error; }
+    return { ok: true, status: 200, json: async () => ({ errors: {}, response: [{
+      fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' },
+      teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } },
+      bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }] }] }]
+    }] }) };
+  };
+  const feed = await fetchProviderFeed(env, fetchImpl, now, requestRows);
+  assert.equal(feed.events.length, 1);
+  assert.equal(feed.events[0].homeTeam, 'Real Madrid');
+});
+
 test('api-football adapter drops rows still missing required fixture metadata', () => {
   const raw = fromApiFootball({ response: [{ fixture: { id: 10 }, update: '2099-08-12T12:00:00.000Z', bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '1.8' }] }] }] }] });
   assert.deepEqual(raw.events, []);
