@@ -14,8 +14,13 @@ test('routes The Odds API fallback through the paid API-Football plan', () => {
   assert.equal(value('BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS'), 'api-football,generic');
 });
 
-test('assigns the verified 7500 daily allowance only to API-Football', () => {
-  assert.equal(value('BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET'), '7500');
+// 2026-08-04: raised from 7500 to 75000 after real production evidence confirmed the account
+// upgraded from Pro to Ultra (dailyLimit:75000, verified via /status headers, keyFingerprint
+// 810974923d97, plan.name:"Ultra"). The old 7500 exactly matched the real Pro-plan entitlement at
+// the time it was set, but left unchanged it would now artificially under-cap the real, already-
+// paid-for Ultra entitlement by 10x as daily usage accumulates.
+test('assigns the verified 75000 daily allowance only to API-Football', () => {
+  assert.equal(value('BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET'), '75000');
   assert.equal(value('BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET'), '50');
   assert.equal(value('BETPRO_PROVIDER_DAILY_BUDGET'), '50');
 });
