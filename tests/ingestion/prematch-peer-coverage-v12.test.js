@@ -42,5 +42,5 @@ test('production requests two bookmaker regions and the governed prematch market
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   assert.match(wrangler,/BETPRO_THE_ODDS_API_REGIONS = "eu,uk"/);
   assert.match(wrangler,/BETPRO_THE_ODDS_API_MARKETS = "h2h,totals,btts,spreads"/);
-  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-07-27-ordered-prematch-handoff-v94"/);
+  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v95"/);
 });
