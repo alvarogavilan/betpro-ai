@@ -46,7 +46,9 @@ test('manual governed scan requires authentication and explicit confirmation',as
 
 test('production config preserves the current bounded governed scan and both lanes',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v95"$/m);
+  // 2026-08-04: bumped on every forced Cloudflare redeploy (v94, v95, v96, ... latest via #834)
+  // -- match the shape instead of an exact version, which would otherwise break on every bump.
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v\d+"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);

@@ -92,7 +92,11 @@ test('current production campaign lets Cloudflare own governed consensus and bou
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
   assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"/);
-  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v95"/);
+  // 2026-08-04: this marker is bumped on every forced Cloudflare redeploy (v94, v95, v96, ...
+  // #834 was the latest) to bust Workers Builds' cache -- pinning the exact string here breaks
+  // this test deterministically on every future bump for no real coverage gain. Match the shape
+  // instead of the exact version.
+  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"\d{4}-\d{2}-\d{2}-prematch-all-markets-v\d+"/);
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);

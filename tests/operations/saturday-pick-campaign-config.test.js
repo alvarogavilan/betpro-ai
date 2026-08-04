@@ -5,8 +5,11 @@ const fs=require('node:fs');
 const wrangler=fs.readFileSync('wrangler.toml','utf8');
 
 test('current governed campaign preserves Bet365 consensus and dry-run safety',()=>{
-  assert.match(wrangler,/august-4-prematch-scan-v95-2026-08-04/);
-  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v95"/);
+  // 2026-08-04: these deployment/campaign markers bump on every forced Cloudflare redeploy
+  // (v94, v95, v96, ... latest via #834) to bust Workers Builds' cache -- match the shape
+  // instead of an exact version, which would otherwise break this test on every future bump.
+  assert.match(wrangler,/august-4-prematch-scan-v\d+-2026-08-04/);
+  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v\d+"/);
   assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"/);
   assert.match(wrangler,/crons = \["\*\/15 \* \* \* \*", "7 \* \* \* \*"\]/);
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
