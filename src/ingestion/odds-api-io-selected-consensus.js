@@ -2,7 +2,13 @@ const { fetchApiFootballThirdBookmaker } = require('./api-football-third-bookmak
 
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
-const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
+// 2026-08-04 (issue #837 follow-through): raised from 2 after real production evidence -- API-
+// Football Pro confirmed with 7500/day and ample per-minute headroom even mid-scan (296-299/300
+// observed) -- showed a cap of 2 let the search stop after only 2 of 10 real candidates, both
+// coincidentally stale, without ever reaching the other 8. This only widens how many real
+// candidates get a fair attempt; it never touches MIN_VALID_BOOKMAKERS, Bet365-mandatory,
+// freshness, or exact market/selection/line identity.
+const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=8;
 const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR','Unibet']);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
 const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));
