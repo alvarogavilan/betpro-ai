@@ -37,7 +37,7 @@ test('prematch can use the explicitly configured API-Football fallback when The 
   const selected = await selectProvider(env, 'auto');
   assert.equal(selected?.providerId, 'api-football');
   assert.equal(selected?.configured, true);
-  assert.equal(selected?.dailyRequestBudget, 7500);
+  assert.equal(selected?.dailyRequestBudget, 75000);
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
 });
 
