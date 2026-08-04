@@ -25,6 +25,16 @@ test('requires explicit human approval',async()=>{
   assert.equal(response.status,409); assert.ok((await response.json()).blockers.includes('EXPLICIT_HUMAN_APPROVAL_REQUIRED'));
 });
 
+// Ported from the now-retired test/private-telegram-pick-admin.test.js duplicate (2026-08-04):
+// private-telegram-pick-admin.js's validate() blocks odds>=3.5 unless deepEvidence(pub) holds
+// (sportsThesis>=80 chars AND historical AND sporting AND market evidence all present) -- this
+// was the only real coverage the legacy file had that this maintained file was missing.
+test('blocks high odds when reinforced historical sporting and market evidence is incomplete',async()=>{
+  const highOdds={...baseRecord,odds:4,publication:{...baseRecord.publication,odds:4,evidence:{sporting:{homeAdvantage:true},market:{bookmakers:8}}}};
+  const response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:highOdds.recordId}),{BETPRO_ADMIN_TOKEN:ADMIN_VALUE,LIVE_KV:kvWith(highOdds)});
+  assert.equal(response.status,409); assert.ok((await response.json()).blockers.includes('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'));
+});
+
 test('previews a differentiated professional report and requires all Telegram destinations',async()=>{
   const LIVE_KV=kvWith(baseRecord),response=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review/preview',null,'GET'),fullEnv(LIVE_KV));
   assert.equal(response.status,200); const payload=await response.json();
