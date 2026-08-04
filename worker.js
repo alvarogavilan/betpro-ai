@@ -5,6 +5,7 @@ import { createBetProWorker } from './src/runtime/worker-router.js';
 import feedPipeline from './src/ingestion/feed-pipeline.js';
 import cronScheduler from './src/orchestration/cron-scheduler.js';
 import readinessService from './src/operations/readiness-service.js';
+import { criticalWindowActive } from './src/intelligence/api-football-priority-reservation.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -3603,6 +3604,24 @@ async function scanAndCacheMatches(env, opts) {
   const debug = { totalLive: 0, scanned: 0, errors: [] };
   if (express) debug.modo = 'exprés (manual, sin verificación de resultados)';
   const cycleStart = Date.now();
+
+  // Issue #837 follow-through (2026-08-04): este ciclo heredado del cron automático comparte la
+  // MISMA cuenta y cuota real de API-Football que el sistema gobernado (PREMATCH/tercer bookmaker),
+  // pero corría siempre, sin conocer la reserva de prioridad de PR #844. Evidencia real: escaneos
+  // PREMATCH limpios, fuera de cualquier frontera de cron, seguían recibiendo MINUTE_RATE_LIMITED
+  // incluso tras corregir el resto de consumidores conocidos. Solo el ciclo AUTOMÁTICO del cron se
+  // difiere (nunca el exprés, que el usuario pide a mano) -- se omite ese ciclo entero, sin tocar
+  // el candado, y el siguiente cron normal (~15 min después) vuelve a correr con profundidad,
+  // frecuencia, MAX_MATCHES_SCAN, ventanas, Bet365, frescura, comité y revisión humana intactos.
+  if (!express) {
+    let deferredForPriority = false;
+    try { deferredForPriority = await criticalWindowActive(env, cycleStart); } catch (e) {}
+    if (deferredForPriority) {
+      debug.deferredReason = 'PREMATCH_PRIORITY_RESERVATION';
+      if (env.LIVE_KV) { try { await env.LIVE_KV.put('lastScanDebug', JSON.stringify({ ...debug, at: Date.now() }), { expirationTtl: 3600 }); } catch (e) {} }
+      return debug;
+    }
+  }
 
   if (env.LIVE_KV) {
     try {
@@ -8853,6 +8872,8 @@ const NEW_WORKER = { async fetch(request, env, ctx) { normalizeRuntimeEnv(env); 
   return json({ok:false,error:'not_found',availableRoutes:ROUTES},404);
  } catch(e) { return json({ok:false,error:String(e?.message||e),version:VERSION},500); } } };
 
+
+export { scanAndCacheMatches };
 
 export default createBetProWorker({
   legacyWorker: LEGACY_WORKER,
