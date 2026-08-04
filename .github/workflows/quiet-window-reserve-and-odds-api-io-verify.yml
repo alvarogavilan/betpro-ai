@@ -1,0 +1,90 @@
+name: Reserve Quiet Window + Odds-API.io Deep Verify
+
+# Two independent, zero-API-Football-cost diagnostics, run together on demand:
+#   1. Activates the PR #844 priority reservation directly (KV write only) via
+#      /api/admin/picks/reserve-quiet-window, so the LIVE lane (governed radar scan and the
+#      legacy scanAndCacheMatches cron cycle, per PR #846) defers to its own cached/stale
+#      fallback for the duration, without needing a real PREMATCH scan to trigger it.
+#   2. A single, real, capability-probing call to odds-api.io via
+#      /api/admin/providers/odds-api-io/verify?deepProbe=true -- captures its own real
+#      rate-limit headers (limit/remaining/reset) so a 429 there can be classified precisely
+#      instead of guessed at. Uses its own KV-persisted cooldown: if a prior 429 already set a
+#      cooldown, this returns the cached real evidence with zero new odds-api.io calls.
+# Never touches API-Football itself. Never touches The Odds API. No Telegram, no Shadow Ledger,
+# no publication, no betting, no payments.
+
+on:
+  workflow_dispatch:
+    inputs:
+      quietWindowTtlMs:
+        description: 'Reservation duration in milliseconds'
+        required: false
+        default: '360000'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-quiet-window-reserve-and-odds-api-io-verify
+  cancel-in-progress: false
+
+jobs:
+  reserve-and-verify:
+    name: Reserve quiet window (zero API-Football cost) + verify odds-api.io with its own headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      QUIET_WINDOW_TTL_MS: ${{ github.event.inputs.quietWindowTtlMs || '360000' }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Reserve the shared priority quiet window (zero provider calls)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
+            --output reserve-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/reserve-quiet-window" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data "{\"ttlMs\": ${QUIET_WINDOW_TTL_MS}}")
+          echo "Reserve HTTP status: $http_status"
+          echo "--- RESERVE RESULT (full JSON) ---"
+          cat reserve-result.json
+          echo "--- END RESERVE RESULT ---"
+          test "$http_status" = "200"
+
+      - name: Verify odds-api.io with a single deep capability probe (its own real headers)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 60 \
+            --output odds-api-io-verify-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/providers/odds-api-io/verify" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"deepProbe": true}')
+          echo "Odds-api.io verify HTTP status: $http_status"
+          echo "--- ODDS-API.IO VERIFY RESULT (full JSON) ---"
+          cat odds-api-io-verify-result.json
+          echo "--- END ODDS-API.IO VERIFY RESULT ---"
+
+      - name: Upload results as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiet-window-reserve-and-odds-api-io-verify-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            reserve-result.json
+            odds-api-io-verify-result.json
