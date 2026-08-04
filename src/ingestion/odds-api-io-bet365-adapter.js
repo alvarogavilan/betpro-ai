@@ -85,6 +85,34 @@ function insidePrematchWindow(event, nowMs = Date.now()) {
   const untilKickoff = kickoffMs - nowMs;
   return Number.isFinite(kickoffMs) && untilKickoff >= 0 && untilKickoff <= MAX_PREMATCH_HORIZON_MS;
 }
+// 2026-08-04 (issue #837, CEO candidate-prioritization directive): among fixtures already inside
+// the 24h prematch horizon (insidePrematchWindow above), real high-liquidity, near-kickoff
+// fixtures are the ones a bookmaker actually re-quotes often enough to still be fresh by the
+// time a downstream consensus/third-bookmaker call reaches them -- MAX_SCAN_LIMIT/scanLimit in
+// the consensus callers below only ever examine the first few candidates, so their order
+// directly decides which real API-Football calls get spent. This never estimates or invents a
+// competition's real liquidity: it only recognizes well-known top-flight domestic leagues and
+// major European club competitions by name; anything unrecognized keeps its natural
+// (kickoff-only) order and is never excluded, only not moved to the front.
+const HIGH_LIQUIDITY_COMPETITION_PATTERNS = Object.freeze([
+  /premier league/i, /la ?liga/i, /serie a/i, /bundesliga/i, /ligue 1/i,
+  /champions league/i, /europa league/i, /conference league/i,
+  /eredivisie/i, /primeira liga/i, /liga portugal/i, /championship/i
+]);
+function competitionLiquidityScore(competition) {
+  const name = clean(competition);
+  if (!name) return 0;
+  return HIGH_LIQUIDITY_COMPETITION_PATTERNS.some(pattern => pattern.test(name)) ? 1 : 0;
+}
+function prioritizeCandidates(events = []) {
+  return (Array.isArray(events) ? [...events] : []).sort((a, b) => {
+    const liquidityDelta = competitionLiquidityScore(b.competition) - competitionLiquidityScore(a.competition);
+    if (liquidityDelta !== 0) return liquidityDelta;
+    const kickoffA = Date.parse(a.startsAt || '');
+    const kickoffB = Date.parse(b.startsAt || '');
+    return (Number.isFinite(kickoffA) ? kickoffA : Infinity) - (Number.isFinite(kickoffB) ? kickoffB : Infinity);
+  });
+}
 function normalizeCatalogEvent(event = {}) {
   return { id:clean(event.id), sport:'football', competition:clean(event.league?.name || event.league || event.competition || ''), startsAt:event.date || event.startsAt, homeTeam:clean(event.home || event.homeTeam), awayTeam:clean(event.away || event.awayTeam), status:'scheduled' };
 }
@@ -115,17 +143,17 @@ async function fetchBet365PrematchEvents(env = {}, fetchImpl = fetch, nowMs = Da
   const apiKey = requireKey(env);
   const cached = await readCatalogCache(env);
   const freshCached = usableCachedCatalog(cached, nowMs, CATALOG_FRESH_TTL_MS);
-  if (freshCached) return freshCached;
+  if (freshCached) return prioritizeCandidates(freshCached);
   try {
     const payload = await fetchJson(apiUrl('/events', { apiKey, sport:'football', status:'pending', bookmaker:'Bet365', limit:eventLimit(env) }), fetchImpl);
     if (!Array.isArray(payload)) throw new Error('odds_api_io_invalid_events_response');
     const events = payload.filter(event => insidePrematchWindow(event, nowMs)).map(normalizeCatalogEvent);
     await writeCatalogCache(env, events, nowMs);
-    return events;
+    return prioritizeCandidates(events);
   } catch (error) {
     if (clean(error?.message || error) === 'odds_api_io_http_429') {
       const staleCached = usableCachedCatalog(cached, nowMs, CATALOG_STALE_FALLBACK_TTL_MS);
-      if (staleCached) return staleCached;
+      if (staleCached) return prioritizeCandidates(staleCached);
     }
     throw error;
   }
@@ -530,4 +558,4 @@ function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, supportedPeriods:['full_match','first_half','second_half','live'], supportedMarketFamilies:[...GOVERNED_PREMATCH_MARKETS], externalEffects:false };
 }
 
-module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus };
+module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,HIGH_LIQUIDITY_COMPETITION_PATTERNS,competitionLiquidityScore,prioritizeCandidates,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus };
