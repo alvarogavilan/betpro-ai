@@ -45,8 +45,12 @@ function runtimeEnvironment(){
 function configuration(env={}, provider='auto'){
   return { adminToken: presence(env.BETPRO_ADMIN_TOKEN), feedProviderEnabled: flag(env.BETPRO_FEED_PROVIDER_ENABLED), selectedProvider: provider === 'auto' ? (env.BETPRO_FEED_PROVIDER || 'auto') : provider, credentials: SECRET_KEYS.map(key => ({ key, present: has(env[key]) })), genericProviderUrl: presence(env.BETPRO_FEED_PROVIDER_URL), kvAvailable: !!env.LIVE_KV, schedulerEnabled: flag(env.BETPRO_CRON_ENABLED || env.BETPRO_SCHEDULER_ENABLED), xPublishingEnabled: flag(env.BETPRO_X_PUBLISH_ENABLED || env.X_PUBLISH_ENABLED || env.TWITTER_PUBLISH_ENABLED), telegramEnabled: has(env.TELEGRAM_BOT_TOKEN) && (has(env.TELEGRAM_CHAT_ID) || has(env.TELEGRAM_CHANNEL_ID)), dryRunForced: true, fixtureDefault: true };
 }
+// priority/fallbackProviderIds are operational routing metadata (never secrets) -- exposing them
+// lets a zero-provider-cost readiness call (source:'fixture', no remote fetch) confirm whether a
+// production BETPRO_PROVIDER_<ID>_PRIORITY override has actually propagated, without spending a
+// single real provider request to find out.
 function safeProviderStatus(providerHealth=[]){
-  return providerHealth.map(p => ({ providerId:p.providerId, enabled:!!p.enabled, configured:!!p.configured, healthStatus:p.healthStatus || null, error:p.error || null, quota:p.quota || null, freshness:p.freshness || null, secrets:Array.isArray(p.secrets) ? p.secrets.map(s => ({ key:s.key, present: has(s.value) })) : [] }));
+  return providerHealth.map(p => ({ providerId:p.providerId, enabled:!!p.enabled, configured:!!p.configured, priority:Number.isFinite(p.priority)?p.priority:null, fallbackProviderIds:Array.isArray(p.fallbackProviderIds)?p.fallbackProviderIds:[], healthStatus:p.healthStatus || null, error:p.error || null, quota:p.quota || null, freshness:p.freshness || null, secrets:Array.isArray(p.secrets) ? p.secrets.map(s => ({ key:s.key, present: has(s.value) })) : [] }));
 }
 function boundedBlockedCandidates(blocked=[]){
   return (Array.isArray(blocked) ? blocked : []).slice(0, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS).map(item => ({
