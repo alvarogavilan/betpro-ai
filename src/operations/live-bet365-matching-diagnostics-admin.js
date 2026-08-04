@@ -1,5 +1,4 @@
-import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
-import { verifiedLiveScanOptions } from './live-radar-verified-admin.js';
+import { readVerifiedScanSnapshot } from './live-radar-verified-scan.js';
 import { readPickLaneOperationalStatus } from './pick-lane-operational-status.js';
 
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
@@ -50,6 +49,13 @@ function verificationTraceEntries(result={}){
     });
 }
 
+// Genuinely read-only: serves the last real, persisted verified-scan snapshot instead of
+// triggering a fresh one. This endpoint used to call runVerifiedLiveRadarScan directly, which
+// unconditionally attempts real API-Football statistics-recovery calls on every invocation --
+// real evidence showed it being polled 4x/hour (production-verified-live-pick-watch.yml's
+// schedule) plus on every push touching src/runtime/**|src/operations/**, silently competing
+// with the PREMATCH/third-bookmaker recovery path for the same shared per-minute budget despite
+// that workflow's own comment promising it reads status "without triggering providers".
 export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
   const fixedSafety=safety();
   if(request.method!=='GET') return json({ ok:false,error:'method_not_allowed',safety:fixedSafety },405);
@@ -59,25 +65,23 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
     const pickLaneStatus=await readPickLaneOperationalStatus(env);
     rejectionReasons=list(object(pickLaneStatus?.scheduler).rejectionReasons);
   }catch(_){}
-  try{
-    const result=await runVerifiedLiveRadarScan(env,verifiedLiveScanOptions({}));
-    const diagnostics=object(object(object(result?.bet365Verification).automaticFeed).diagnostics);
-    return json({
-      ok:true,
-      at:new Date().toISOString(),
-      matches:list(diagnostics.matches),
-      queryTargets:list(diagnostics.queryTargetDetails),
-      catalogEvents:list(diagnostics.catalogEventDetails),
-      pipelineTrace:list(result?.bet365PipelineTrace),
-      pipelineTraceSummary:object(result?.bet365PipelineTraceSummary),
-      verificationTrace:verificationTraceEntries(result),
-      scheduler:{ rejectionReasons },
-      safety:fixedSafety
-    });
-  }catch(error){
-    const detail=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
-    return json({ ok:false,error:'LIVE_BET365_MATCHING_DIAGNOSTICS_FAILED',detail,scheduler:{ rejectionReasons },safety:fixedSafety },424);
-  }
+  const snapshot=await readVerifiedScanSnapshot(env);
+  const result=snapshot?.result||null;
+  const diagnostics=object(object(object(result?.bet365Verification).automaticFeed).diagnostics);
+  return json({
+    ok:true,
+    at:new Date().toISOString(),
+    snapshotAvailable:Boolean(snapshot),
+    snapshotAgeSeconds:snapshot?Math.round(Math.max(0,Date.now()-snapshot.savedAt)/1000):null,
+    matches:list(diagnostics.matches),
+    queryTargets:list(diagnostics.queryTargetDetails),
+    catalogEvents:list(diagnostics.catalogEventDetails),
+    pipelineTrace:list(result?.bet365PipelineTrace),
+    pipelineTraceSummary:object(result?.bet365PipelineTraceSummary),
+    verificationTrace:verificationTraceEntries(result||{}),
+    scheduler:{ rejectionReasons },
+    safety:fixedSafety
+  });
 }
 
 export { verificationTraceEntries };
