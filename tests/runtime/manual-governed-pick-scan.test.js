@@ -46,7 +46,7 @@ test('manual governed scan requires authentication and explicit confirmation',as
 
 test('production config preserves the current bounded governed scan and both lanes',()=>{
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-27-ordered-prematch-handoff-v94"$/m);
+  assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v95"$/m);
   assert.match(config,/^BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"$/m);
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
