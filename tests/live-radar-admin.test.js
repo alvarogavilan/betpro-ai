@@ -162,6 +162,56 @@ test('live radar scan keeps other fixtures when one statistics request is rate l
   assert.equal(result.providerErrors.length,1);
 });
 
+// 2026-08-04 (issue #837 follow-through): real production evidence showed the shared real per-
+// minute API-Football budget essentially always near-saturated by concurrent LIVE lane traffic,
+// starving the narrow, higher-value PREMATCH/third-bookmaker recovery path. This proves the LIVE
+// lane genuinely defers to its own existing stale-snapshot fallback -- instead of making fresh
+// real calls -- whenever that critical path holds an active reservation.
+test('live radar scan defers to a stale snapshot instead of making fresh calls when a priority reservation is active',async()=>{
+  // Each runLiveRadarScan invocation resolves its scan snapshot from an in-process memory cache
+  // before ever consulting KV, so simulating "aged but not expired" staleness (as a real second,
+  // independent Worker invocation minutes later would see) requires loading a genuinely separate
+  // module instance for the second call -- its own memory cache starts empty and must read the
+  // (deliberately aged) KV-persisted snapshot directly, exactly like a fresh invocation would.
+  const { runLiveRadarScan:firstScan }=await loadModule();
+  const { reserveCriticalWindow }=await import('../src/intelligence/api-football-priority-reservation.js');
+  const store=new Map();
+  const kv={
+    async get(key,options){ const raw=store.get(key); return options?.type==='json'&&raw ? JSON.parse(raw) : raw ?? null; },
+    async put(key,value){ store.set(key,value); }
+  };
+  const env={ BETPRO_API_FOOTBALL_KEY:'priority-test-key',LIVE_KV:kv };
+  let fetchCalls=0;
+  const fetchImpl=async url=>{
+    fetchCalls+=1;
+    if(url.endsWith('/fixtures?live=all')) return jsonResponse([liveFixture()]);
+    if(url.includes('/fixtures/statistics?fixture=123')) return jsonResponse(liveStatistics());
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const first=await firstScan(env,{ fetchImpl,limit:4 });
+  assert.equal(first.ok,true);
+  const callsAfterFirstScan=fetchCalls;
+  assert.ok(callsAfterFirstScan>0);
+
+  // Age the KV-persisted scan snapshot past the 60s fresh-cache window (but still within the
+  // stale fallback window) so the next, independent invocation would otherwise make fresh calls.
+  const snapshotEntry=[...store.entries()].find(([key])=>key.includes('scan-snapshot'));
+  assert.ok(snapshotEntry,'expected a scan snapshot to have been persisted');
+  const [snapshotKey,snapshotRaw]=snapshotEntry;
+  const snapshot=JSON.parse(snapshotRaw);
+  snapshot.savedAt=Date.now()-70_000;
+  store.set(snapshotKey,JSON.stringify(snapshot));
+
+  await reserveCriticalWindow(env,Date.now(),60_000);
+  const { runLiveRadarScan:secondScan }=await loadModule();
+  const second=await secondScan(env,{ fetchImpl,limit:4 });
+  assert.equal(fetchCalls,callsAfterFirstScan,'no fresh real requests should be made while the critical reservation is active');
+  assert.equal(second.ok,true);
+  assert.equal(second.scanCache.deferredForPriority,true);
+  assert.equal(second.scanCache.stale,true);
+  assert.equal(second.eventsAnalyzed,1);
+});
+
 test('live radar admin scan fails closed without API-Football credentials',async()=>{
   const { runLiveRadarScan }=await loadModule();
   const result=await runLiveRadarScan({}, { fetchImpl:async()=>{ throw new Error('must_not_call'); } });
