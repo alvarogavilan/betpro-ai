@@ -6,6 +6,7 @@ const {
   MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,
   extractSelectedBookmakers,
   selectedConsensusNames,
+  marketNeedingThirdBookmaker,
   fetchSelectedBookmakerConsensus,
   installSelectedConsensusRecovery
 } = require('../../src/ingestion/odds-api-io-selected-consensus');
@@ -54,6 +55,23 @@ function apiFootballOdds(fresh,fixtureId=777,bookmaker='Pinnacle'){
     ]}]
   }]};
 }
+function apiFootballOddsBtts(fresh,fixtureId=777,bookmaker='Pinnacle'){
+  return {league:{name:'Test League'},fixture:{id:fixtureId},update:fresh,bookmakers:[{
+    id:42,name:bookmaker,bets:[{id:8,name:'Both Teams To Score',values:[
+      {value:'Yes',odd:'1.90'},
+      {value:'No',odd:'1.90'}
+    ]}]
+  }]};
+}
+function bttsMarket(updatedAt,yes,no){
+  return [{name:'Both Teams To Score',updatedAt,odds:[{yes,no}]}];
+}
+function bttsOnlyPayload(fresh){
+  return {updatedAt:fresh,bookmakers:{
+    Bet365:bttsMarket(fresh,1.85,1.95),
+    'Winamax FR':bttsMarket(fresh,1.83,1.97)
+  }};
+}
 function uniqueMoneyline(rows){
   const unique=new Map();
   for(const row of rows||[]){
@@ -68,6 +86,41 @@ test('extracts selected bookmaker names from supported response shapes',()=>{
   assert.deepEqual(extractSelectedBookmakers({data:{selectedBookmakers:[{name:'Bet365'},{bookmaker:'Unibet'}]}}),['Bet365','Unibet']);
   assert.deepEqual(extractSelectedBookmakers({Bet365:true,Unibet:{selected:true},Other:false}),['Bet365','Unibet']);
   assert.deepEqual(selectedConsensusNames(['Bet365','SingBet','Unibet','Betway'],['bet365','Unibet','Betway','Other']),['bet365','Unibet','Betway']);
+});
+
+test('marketNeedingThirdBookmaker prefers a fixed governed market over a fragmented handicap one (issue #837 req 3)',()=>{
+  const fresh='2026-07-20T18:59:00.000Z';
+  const odds=[
+    // match_winner: only Bet365 -- not a bet365+1-peer situation, so it must never be returned here
+    // (the existing match_winner-specific gate in fetchSelectedBookmakerConsensus already owns it).
+    {market:'match_winner',selection:'home',decimalOdd:2.1,bookmaker:'Bet365',timestamp:fresh},
+    // double_chance: Bet365 + Winamax FR already agree -- exactly one peer, needs a third. This is a
+    // fixed market (no line) and comes before asian_handicap in GOVERNED_PREMATCH_MARKETS, so it must
+    // be the one returned even though asian_handicap below also has bet365+1 peer.
+    {market:'double_chance',selection:'home_or_draw',decimalOdd:1.3,bookmaker:'Bet365',timestamp:fresh},
+    {market:'double_chance',selection:'away_or_draw',decimalOdd:1.9,bookmaker:'Bet365',timestamp:fresh},
+    {market:'double_chance',selection:'home_or_away',decimalOdd:1.1,bookmaker:'Bet365',timestamp:fresh},
+    {market:'double_chance',selection:'home_or_draw',decimalOdd:1.32,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'double_chance',selection:'away_or_draw',decimalOdd:1.92,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'double_chance',selection:'home_or_away',decimalOdd:1.12,bookmaker:'Winamax FR',timestamp:fresh},
+    // asian_handicap: also bet365+1 peer, but fragmented/line-grouped -- must be skipped in favour
+    // of double_chance above.
+    {market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.9,bookmaker:'Bet365',timestamp:fresh},
+    {market:'asian_handicap',selection:'away',line:-0.5,decimalOdd:1.95,bookmaker:'Bet365',timestamp:fresh},
+    {market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.88,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'asian_handicap',selection:'away',line:-0.5,decimalOdd:1.97,bookmaker:'Winamax FR',timestamp:fresh}
+  ];
+  const need=marketNeedingThirdBookmaker(adapter,odds);
+  assert.equal(need.market,'double_chance');
+  assert.equal(need.line,null);
+  assert.deepEqual(need.requiredSelections,['home_or_draw','away_or_draw','home_or_away']);
+  assert.deepEqual([...need.existing].sort(),['bet365','winamax fr']);
+});
+
+test('marketNeedingThirdBookmaker returns null when no governed market has exactly bet365 plus one peer',()=>{
+  assert.equal(marketNeedingThirdBookmaker(adapter,[]),null);
+  const fresh='2026-07-20T18:59:00.000Z';
+  assert.equal(marketNeedingThirdBookmaker(adapter,[{market:'double_chance',selection:'home_or_draw',decimalOdd:1.3,bookmaker:'Bet365',timestamp:fresh}]),null);
 });
 
 test('reads account-selected bookmakers and accepts only Bet365 plus two peers',async()=>{
@@ -191,6 +244,50 @@ test('completes Bet365 and Winamax with one fresh real API-Football bookmaker',a
     assert.deepEqual(new Set(moneylineRows.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
   }
   assert.equal(calls.some(call=>call.method==='PUT'),false);
+});
+
+test('completes a fixed non-match_winner governed market (both_teams_to_score) via the API-Football market-name alias (issue #837 req 3)',async()=>{
+  installSelectedConsensusRecovery(adapter);
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString(),calls=[];
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    calls.push({host:parsed.hostname,path:parsed.pathname,bookmakers,query:Object.fromEntries(parsed.searchParams),method:options.method||'GET'});
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    // No match_winner data anywhere -- only both_teams_to_score, so the fallback below is the only
+    // path that can ever complete this candidate.
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(bttsOnlyPayload(fresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOddsBtts(fresh)]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await adapter.fetchOddsApiIoConsensusFeed(
+    {
+      BETPRO_ODDS_API_IO_KEY:'test',
+      BETPRO_API_FOOTBALL_KEY:'test',
+      BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds',
+      BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'
+    },
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff}]
+  );
+
+  assert.equal(result.events.length,1);
+  assert.equal(result.discovery.selectedBookmakerConsensus.eventsAccepted,1);
+  assert.equal(result.discovery.selectedBookmakerConsensus.acceptedMarket,'both_teams_to_score');
+  assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdSourceAttempts,1);
+  // Queried API-Football with its own family name ('btts'), never the governed name -- that's the
+  // exact mismatch this test guards against.
+  assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmaker.market,'btts');
+  assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmaker.bookmaker,'Pinnacle');
+  const bttsRows=result.events[0].odds.filter(row=>row.market==='both_teams_to_score');
+  assert.deepEqual([...new Set(bttsRows.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
+  for(const bookmaker of ['Bet365','Pinnacle','Winamax FR']){
+    assert.deepEqual(new Set(bttsRows.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['yes','no']));
+  }
+  assert.equal(result.events[0].odds.some(row=>row.market==='btts'),false);
 });
 
 test('skips a stale third bookmaker and accepts the second candidate only when its full 1X2 is fresh',async()=>{
