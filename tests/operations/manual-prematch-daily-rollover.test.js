@@ -19,7 +19,7 @@ test('a previous Madrid matchday cannot remain terminal in the current audit',as
   assert.equal(visible.status,'pending');
   assert.equal(visible.initialized,false);
   assert.equal(visible.dailyRolloverRequired,true);
-  assert.equal(visible.result,null);
+  assert.deepEqual(visible.result,{ready:false,nearestBlocker:'DAILY_ROLLOVER_REQUIRED',picksReadyForReview:0});
 
   const executionStore=remappedStore(kv,nowMs,{execution:true});
   assert.equal(await executionStore.get(STATE_KEY),null);

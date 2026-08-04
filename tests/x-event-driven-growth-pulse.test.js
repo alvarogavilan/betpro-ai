@@ -24,7 +24,7 @@ function env() {
 
 function status({ received = 1, rejected = 1, blocker = 'INSUFFICIENT_BOOKMAKERS' } = {}) {
   return {
-    observedAt: '2026-08-03T15:38:00.000Z',
+    observedAt: new Date().toISOString(),
     pickLanes: {
       prematch: { eventsReceived: 0, opportunitiesRejected: 0 },
       live: {

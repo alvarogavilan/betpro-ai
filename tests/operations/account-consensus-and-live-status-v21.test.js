@@ -27,7 +27,7 @@ test('account-selected Unibet completes the governed set even when the configure
   );
 });
 
-test('Telegram v10 sends exact LIVE verification diagnostics instead of the generic blocker',async()=>{
+test('Telegram status sends exact LIVE verification diagnostics instead of the generic blocker',async()=>{
   const governedCycle={
     prematch:[],
     live:{
@@ -70,7 +70,7 @@ test('Telegram v10 sends exact LIVE verification diagnostics instead of the gene
     privateReviewSummary:{failed:0}
   });
   assert.equal(status.version,STATUS_VERSION);
-  assert.equal(status.version,'betpro-pick-lanes-status-v10');
+  assert.equal(status.version,'betpro-pick-lanes-status-v14');
   assert.equal(status.live.nearestBlocker,'BET365_LIVE_EVENT_NOT_FOUND');
 
   const kv=new MemoryKV(),calls=[];
@@ -78,7 +78,7 @@ test('Telegram v10 sends exact LIVE verification diagnostics instead of the gene
     calls.push(JSON.parse(options.body));
     return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:101,chat:{id:'private'}}})};
   };
-  const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_ALERT_BOT_TOKEN:'token',BETPRO_ALERT_CHAT_ID:'private'},status,{fetchImpl});
+  const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'private'},status,{fetchImpl});
   assert.equal(result.notified,true);
   assert.equal(calls.length,1);
   assert.match(calls[0].text,/catálogo Bet365 3/);
@@ -88,11 +88,11 @@ test('Telegram v10 sends exact LIVE verification diagnostics instead of the gene
   assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
 });
 
-test('production campaign v23 lets Cloudflare own Unibet selection and bounded retry',async()=>{
+test('current production campaign lets Cloudflare own governed consensus and bounded retry',async()=>{
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
   assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"/);
-  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-07-23-cloudflare-unibet-account-consensus-v23"/);
+  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"2026-08-04-prematch-all-markets-v95"/);
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);

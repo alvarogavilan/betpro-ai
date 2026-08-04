@@ -89,7 +89,7 @@ export function rankGrowthFormats(results = [], options = {}) {
   }
 
   return [...groups.values()]
-    .map(scoreGrowthResult)
+    .map((group) => ({ ...scoreGrowthResult(group), posts: group.posts }))
     .sort((left, right) => right.score - left.score || right.followersGained - left.followersGained || right.impressions - left.impressions)
     .map((item, index) => ({ ...item, rank: index + 1 }));
 }

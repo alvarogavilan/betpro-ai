@@ -63,7 +63,7 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.equal(first.actionableEvents,1);
   assert.equal(first.candidates[0].radar.dominantSide,'home');
   assert.ok(first.candidates[0].radar.recommendedMarkets.some(item=>item.market==='next_goal'));
-  assert.equal(first.marketCoverage.signalFamiliesCatalogued,8);
+  assert.equal(first.marketCoverage.signalFamiliesCatalogued,9);
   assert.ok(first.marketCoverage.fullMarketCatalog.definitions>=30);
   assert.ok(first.marketCoverage.fullMarketCatalog.periods.includes('first_half'));
   assert.ok(first.marketCoverage.fullMarketCatalog.periods.includes('second_half'));

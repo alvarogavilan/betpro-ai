@@ -63,5 +63,9 @@ test('enqueues approved content through protected route and exposes queue audit'
 
 test('scheduled processing remains disabled unless explicit flag is true', async () => {
   const result = await runScheduledXMarketing(env());
-  assert.deepEqual(result, { ok: true, processed: false, skipped: 'x_marketing_queue_disabled' });
+  assert.equal(result.ok, true);
+  assert.equal(result.processed, false);
+  assert.equal(result.skipped, 'x_marketing_queue_disabled');
+  assert.equal(result.operationalNotification?.notified, false);
+  assert.equal(result.operationalNotification?.skipped, 'private_telegram_not_configured');
 });

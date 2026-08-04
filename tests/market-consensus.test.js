@@ -13,7 +13,7 @@ function matchWinner(bookmaker, home, draw, away, timestamp = new Date().toISOSt
   ];
 }
 
-test('Market Consensus v1 derives real traceable metrics from at least three complete bookmakers', () => {
+test('Market Consensus derives real traceable metrics from at least three complete bookmakers', () => {
   const raw = event([
     ...matchWinner('book-a', 2.1, 3.4, 3.5),
     ...matchWinner('book-b', 2.05, 3.5, 3.6),
@@ -23,7 +23,7 @@ test('Market Consensus v1 derives real traceable metrics from at least three com
   assert.equal(rejected.length, 0);
   assert.equal(accepted.length, 3);
   const home = accepted.find(item => item.selection === 'home');
-  assert.equal(home.consensusTrace.model, 'market-consensus-v1');
+  assert.equal(home.consensusTrace.model, 'market-consensus-v2-exact-identity');
   assert.equal(home.availableOdds.length, 3);
   assert.deepEqual(home.availableOdds.map(odd => odd.bookmaker), ['book-a', 'book-b', 'book-c']);
   assert.equal(home.metricsSource.modelProbabilityPct, 'market_consensus_no_vig');
@@ -33,7 +33,7 @@ test('Market Consensus v1 derives real traceable metrics from at least three com
   assert.equal(home.expectedEdge, Math.round((home.modelProbabilityPct - (100 / home.odd)) * 100) / 100);
 });
 
-test('Market Consensus v1 blocks markets with fewer than three valid bookmakers', () => {
+test('Market Consensus blocks markets with fewer than three valid bookmakers', () => {
   const raw = event([
     ...matchWinner('book-a', 2.1, 3.4, 3.5),
     ...matchWinner('book-b', 2.05, 3.5, 3.6)
@@ -44,7 +44,7 @@ test('Market Consensus v1 blocks markets with fewer than three valid bookmakers'
   assert.equal(rejected.filter(item => item.reason === 'insufficient_bookmakers').length, 6);
 });
 
-test('Market Consensus v1 blocks incomplete, invalid, stale, unstable, and non-positive value opportunities', () => {
+test('Market Consensus blocks incomplete, invalid, stale, unstable, and non-positive value opportunities', () => {
   const stale = new Date(Date.now() - 20 * 60 * 1000).toISOString();
   assert.equal(normalizeFeed(event(matchWinner('book-a', 2, 3, 4, stale)), { requireRealMetrics: true }).rejected[0].reason, 'stale_quote');
   assert.ok(normalizeFeed(event([...matchWinner('book-a', 2, 3, 4), ...matchWinner('book-b', 2, 3, 4), { bookmaker: 'book-c', market: 'match_winner', selection: 'home', decimalOdd: 2, timestamp: new Date().toISOString() }]), { requireRealMetrics: true }).accepted.every(item => item.blockedReasons.includes('MARKET_INCOMPLETE') || item.blockedReasons.includes('INSUFFICIENT_BOOKMAKERS')));
@@ -58,13 +58,7 @@ test('Market Consensus v1 blocks incomplete, invalid, stale, unstable, and non-p
   assert.ok(noValue.accepted.some(item => item.blockedReasons.includes('NON_POSITIVE_EXPECTED_VALUE') || item.blockedReasons.includes('NON_POSITIVE_EDGE')));
 });
 
-test('Market Consensus v1 merges one bookmaker\'s quotes across selections regardless of name casing', () => {
-  // Realistic production shape: Bet365's reference-only odds (hardcoded 'Bet365' in
-  // odds-api-io-bet365-adapter.js's normalizeBet365Markets/fetchBet365Reference) get merged
-  // alongside the same bookmaker's markets pulled from the multi-bookmaker fallback batch
-  // (odds-api-io-bet365-adapter.js's normalizeAllGovernedMarkets, which uses the provider's raw,
-  // un-normalized bookmaker key as-is). If that raw key differs only in case ('bet365' vs
-  // 'Bet365'), a genuinely complete Bet365 quote set must still count as one bookmaker.
+test('Market Consensus merges one bookmaker\'s quotes across selections regardless of name casing', () => {
   const raw = event([
     { bookmaker: 'Bet365', market: 'match_winner', selection: 'home', decimalOdd: 2.1, timestamp: new Date().toISOString() },
     { bookmaker: 'Bet365', market: 'match_winner', selection: 'draw', decimalOdd: 3.4, timestamp: new Date().toISOString() },

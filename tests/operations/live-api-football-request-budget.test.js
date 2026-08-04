@@ -40,7 +40,7 @@ test('governed LIVE statistics recovery is capped at two fixtures and one reques
   assert.equal(result.diagnostics.rateLimitRetries.length,0);
 });
 
-test('a provider minute limit stops recovery after the first request',async()=>{
+test('a provider minute limit stops recovery after one bounded retry on the first fixture',async()=>{
   let calls=0;
   const result=await recoverMatchedFixtureStatistics(
     {BETPRO_API_FOOTBALL_KEY:'test'},
@@ -48,7 +48,7 @@ test('a provider minute limit stops recovery after the first request',async()=>{
     payloads,
     {requireBet365Match:true,fetchImpl:async()=>{calls+=1;return{ok:true,status:200,json:async()=>({errors:{rateLimit:'Too many requests. You have exceeded the limit of requests per minute.'},response:[]})};}}
   );
-  assert.equal(calls,1);
+  assert.equal(calls,2);
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[1]);
   assert.equal(result.diagnostics.rateLimitRetries.length,0);

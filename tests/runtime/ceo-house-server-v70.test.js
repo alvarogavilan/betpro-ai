@@ -8,7 +8,7 @@ test('CEO house GET is usable without JavaScript',async()=>{
   const html=await response.text();
   assert.equal(response.status,200);
   assert.match(html,/method="post"/);
-  assert.match(html,/Esta versión funciona incluso con JavaScript desactivado/);
+  assert.match(html,/Sin JavaScript/);
   assert.match(html,new RegExp(BUILD));
   assert.doesNotMatch(html,/<script/i);
 });
@@ -27,5 +27,5 @@ test('LIVE and PREMATCH runtime lanes preserve governed routing',()=>{
   assert.equal(live.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED,'true');
   assert.equal(prematch.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED,'false');
   assert.equal(prematch.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED,'false');
-  assert.equal(prematch.BETPRO_CRON_DAY_INTERVAL_MINUTES,'240');
+  assert.equal(prematch.BETPRO_CRON_DAY_INTERVAL_MINUTES,'60');
 });

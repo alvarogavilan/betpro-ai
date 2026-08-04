@@ -11,9 +11,10 @@ function quote(bookmaker,selection,decimalOdd,updatedAt,market='match_winner',ex
 function onePeerOdds(bookmaker,updatedAt){return[quote(bookmaker,'home',2.18,updatedAt),quote(bookmaker,'draw',3.25,updatedAt),quote(bookmaker,'away',3.45,updatedAt)];}
 function peerOdds(updatedAt){return[...onePeerOdds('Winamax FR',updatedAt),...onePeerOdds('Unibet',updatedAt)];}
 function bet365Payload(updatedAt,id){return{id,updatedAt,bookmakers:{Bet365:[{name:'ML',updatedAt,odds:[{home:2.2,draw:3.2,away:3.4}]},{name:'First Half Total Goals',updatedAt,odds:[{selection:'Over 1.5',odd:2.1},{selection:'Under 1.5',odd:1.72}]},{name:'Total Corners',updatedAt,odds:[{selection:'Over 9.5',odd:1.95},{selection:'Under 9.5',odd:1.85}]}]}};}
+function madridDate(nowMs){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(nowMs));}
 function pendingState(nowMs,ids=['a','b']){
-  const startsAt='2026-07-24T18:00:00.000Z',updatedAt=new Date(nowMs).toISOString(),catalog=ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:peerOdds(updatedAt)}));
-  return{version:'betpro-manual-prematch-market-audit-v43',initialized:true,status:'pending',dateMadrid:'2026-07-24',windowStartsAt:updatedAt,windowEndsAt:'2026-07-25T12:00:00.000Z',startedAt:updatedAt,updatedAt,completedAt:null,catalog,cursor:0,acceptedEvents:[],marketAnalysisEvents:catalog,analysisSummary:{eventsAnalyzed:ids.length,quotesAnalyzed:ids.length*6,families:{match_winner:{}},positiveValueOpportunities:0},failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,peerDiscovery:{catalogEvents:ids.length,activeEvents:ids.length,theOddsApiEvents:ids.length,apiFootballEvents:0,apiFootballError:null,matchedEvents:ids.length,eventsWithNoCompletePeer:0,eventsWithOnePeer:0,eventsWithTwoPeers:ids.length,maxCompletePeers:2,blocker:null,nearestError:null,sportsScanned:2,oddsSportsRequested:1,successfulSports:1,sourceMode:'multi_provider_peers',regions:'eu,uk',markets:'complete_provider_market'},result:null};
+  const updatedAt=new Date(nowMs).toISOString(),startsAt=new Date(nowMs+6*60*60*1000).toISOString(),windowEndsAt=new Date(nowMs+24*60*60*1000).toISOString(),catalog=ids.map(id=>({id,sport:'football',competition:id.toUpperCase(),startsAt,homeTeam:`Home ${id}`,awayTeam:`Away ${id}`,status:'scheduled',odds:peerOdds(updatedAt)}));
+  return{version:'betpro-manual-prematch-market-audit-v43',initialized:true,status:'pending',dateMadrid:madridDate(nowMs),windowStartsAt:updatedAt,windowEndsAt,startedAt:updatedAt,updatedAt,completedAt:null,catalog,cursor:0,acceptedEvents:[],marketAnalysisEvents:catalog,analysisSummary:{eventsAnalyzed:ids.length,quotesAnalyzed:ids.length*6,families:{match_winner:{}},positiveValueOpportunities:0},failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,peerDiscovery:{catalogEvents:ids.length,activeEvents:ids.length,theOddsApiEvents:ids.length,apiFootballEvents:0,apiFootballError:null,matchedEvents:ids.length,eventsWithNoCompletePeer:0,eventsWithOnePeer:0,eventsWithTwoPeers:ids.length,maxCompletePeers:2,blocker:null,nearestError:null,sportsScanned:2,oddsSportsRequested:1,successfulSports:1,sourceMode:'multi_provider_peers',regions:'eu,uk',markets:'complete_provider_market'},result:null};
 }
 
 test('manual audit v43 adds Bet365 and preserves first-half and corners analysis',async()=>{
@@ -88,19 +89,19 @@ test('manual runtime remains prematch-only and clears fixed bookmakers',async()=
   assert.equal(activePeerConsensusReceipt().accountMutationRequired,false);
 });
 
-test('one-minute audit cron is inert when already completed',async()=>{
-  const {STATE_KEY}=await loadAudit(),{MANUAL_AUDIT_CRON,runScheduledManualPrematchAudit}=await loadRouter(),kv=memoryStore();
-  await kv.put(STATE_KEY,JSON.stringify({version:'betpro-manual-prematch-market-audit-v43',status:'completed'}));
-  const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON,scheduledTime:Date.parse('2026-07-24T12:16:00.000Z')},normalizeRuntimeEnv:()=>{}});
+test('one-minute audit cron is inert when the current cycle is already completed',async()=>{
+  const {STATE_KEY,VERSION}=await loadAudit(),{MANUAL_AUDIT_CRON,runScheduledManualPrematchAudit}=await loadRouter(),kv=memoryStore(),nowMs=Date.now(),scheduledTime=new Date(nowMs).getUTCMinutes()%15===0?nowMs+60_000:nowMs,completedAt=new Date(scheduledTime).toISOString();
+  await kv.put(STATE_KEY,JSON.stringify({version:VERSION,initialized:true,status:'completed',dateMadrid:madridDate(scheduledTime),windowStartsAt:new Date(scheduledTime-60_000).toISOString(),windowEndsAt:new Date(scheduledTime+24*60*60*1000).toISOString(),completedAt,catalog:[],cursor:0,result:{ready:false,nearestBlocker:'NO_VALID_OPPORTUNITIES',picksReadyForReview:0}}));
+  const completed=await runScheduledManualPrematchAudit({env:{LIVE_KV:kv,BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED:'true'},controller:{cron:MANUAL_AUDIT_CRON,scheduledTime},normalizeRuntimeEnv:()=>{}});
   assert.equal(completed.reason,'manual_prematch_audit_completed');
 });
 
-test('operational Telegram line shows complete market progress without candidate identity',async()=>{
+test('operational Telegram line shows current complete-market progress without candidate identity',async()=>{
   const [{STATE_KEY},{attachManualPrematchAudit,manualAuditLine,pickLaneOperationalSignature}]=await Promise.all([loadAudit(),loadPickLaneStatus()]);
-  const kv=memoryStore(),state=pendingState(Date.parse('2026-07-24T12:00:00.000Z'),Array.from({length:20},(_,index)=>`private-${index}`));state.cursor=8;state.analysisSummary={eventsAnalyzed:20,quotesAnalyzed:400,families:{match_winner:{},total_goals:{},asian_handicap:{},total_corners:{},total_cards:{}},positiveValueOpportunities:3};await kv.put(STATE_KEY,JSON.stringify(state));
+  const nowMs=Date.now(),kv=memoryStore(),state=pendingState(nowMs,Array.from({length:20},(_,index)=>`private-${index}`));state.cursor=8;state.analysisSummary={eventsAnalyzed:20,quotesAnalyzed:400,families:{match_winner:{},total_goals:{},asian_handicap:{},total_corners:{},total_cards:{}},positiveValueOpportunities:3};await kv.put(STATE_KEY,JSON.stringify(state));
   const attached=await attachManualPrematchAudit({LIVE_KV:kv},{prematch:{},live:{}}),line=manualAuditLine(attached);
   assert.equal(attached.manualPrematchAudit.version,'betpro-manual-prematch-market-audit-v43');
-  assert.match(line,/mercados 5/);
+  assert.match(line,/familias 5/);
   assert.match(line,/cuotas 400/);
   assert.match(line,/value 3/);
   assert.equal(JSON.stringify(attached.manualPrematchAudit).includes('private-'),false);

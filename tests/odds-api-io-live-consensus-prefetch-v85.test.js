@@ -47,10 +47,24 @@ test('does not spend a Bet365 fallback request after rate limiting',async()=>{
 test('stops the matched LIVE odds batch on the first 429 and stores the shared cooldown',async()=>{
   const nowMs=Date.parse('2026-07-25T21:30:00.000Z');
   const kv=new MemoryKV();
-  await kv.put(prefetch.CATALOG_CACHE_KEY,JSON.stringify({fetchedAt:'2026-07-25T21:25:00.000Z',events:[{id:'event-a',startsAt:'2026-07-25T21:00:00.000Z',homeTeam:'Alpha',awayTeam:'Beta'},{id:'event-b',startsAt:'2026-07-25T21:05:00.000Z',homeTeam:'Gamma',awayTeam:'Delta'}]}));
   const calls=[];
-  const result=await prefetch.fetchBet365LivePayloads({BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv,BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000'},[{fixtureId:1,homeTeam:'Alpha',awayTeam:'Beta'},{fixtureId:2,homeTeam:'Gamma',awayTeam:'Delta'}],async url=>{calls.push(url);return response({error:'Rate limit exceeded'},{ok:false,status:429,headers:{'retry-after':'60','x-ratelimit-remaining':'0'}});},nowMs);
-  assert.equal(calls.length,1);
+  const catalog=[{id:'event-a',startsAt:'2026-07-25T21:00:00.000Z',homeTeam:'Alpha',awayTeam:'Beta'},{id:'event-b',startsAt:'2026-07-25T21:05:00.000Z',homeTeam:'Gamma',awayTeam:'Delta'}];
+  const result=await prefetch.fetchBet365LivePayloads(
+    {BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv,BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS:'60000'},
+    [
+      {fixtureId:1,startsAt:'2026-07-25T21:00:00.000Z',homeTeam:'Alpha',awayTeam:'Beta'},
+      {fixtureId:2,startsAt:'2026-07-25T21:05:00.000Z',homeTeam:'Gamma',awayTeam:'Delta'}
+    ],
+    async url=>{
+      calls.push(url);
+      const parsed=new URL(url);
+      if(parsed.pathname==='/v3/events')return response(catalog);
+      if(parsed.pathname==='/v3/odds')return response({error:'Rate limit exceeded'},{ok:false,status:429,headers:{'retry-after':'60','x-ratelimit-remaining':'0'}});
+      throw new Error(`unexpected_${parsed.pathname}`);
+    },
+    nowMs
+  );
+  assert.equal(calls.filter(url=>new URL(url).pathname==='/v3/odds').length,1);
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.equal(result.diagnostics.matches.length,1);
   assert.equal(result.diagnostics.matches[0].fixtureId,1);
@@ -61,11 +75,6 @@ test('stops the matched LIVE odds batch on the first 429 and stores the shared c
   assert.deepEqual(result.payloads,{});
 });
 
-// Diagnosis: production LIVE payloads show bet365CatalogEvents>0 but bet365MatchedFixtures:0
-// (nearestBlocker BET365_LIVE_EVENT_NOT_FOUND) with no way to see WHICH catalog events or WHICH
-// query targets were actually compared -- diagnostics.catalogEvents was only ever a count.
-// This is the real production LIVE path (fetchBet365LivePayloads defined in THIS file shadows
-// the base adapter's own export via the `...liveAdapter` spread in module.exports below).
 test('exposes the normalized catalog event identities used for matching, not just a count',async()=>{
   const nowMs=Date.parse('2026-07-25T21:30:00.000Z');
   const kv=new MemoryKV();

@@ -58,14 +58,27 @@ test('primary provider healthy blocks remote run without three complete bookmake
   assert.ok(report.metrics.blockedInsufficientBookmakers > 0 || report.metrics.blockedIncompleteMarket > 0);
 });
 
-test('fallback to secondary provider is observed', async () => {
-  let calls=0;
-  const report = await readiness.buildReadinessReport({ env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }), body:{ provider:'the-odds-api', confirmRemote:true }, fetchImpl: async()=>{ calls++; if(calls===1) throw new Error('provider_http_500'); return { ok:true, json: async()=>({ response:[{ fixture:{ id:'af1', date:new Date(Date.now()+86400000).toISOString() }, league:{ name:'Liga' }, teams:{ home:{ name:'A' }, away:{ name:'B' } }, update:new Date().toISOString(), bookmakers:[{ name:'Book', bets:[{ name:'match_winner', values:[{ value:'A', odd:'2.1' }] }] }] }] }) }; } });
+test('readiness fails closed when the requested primary provider fails', async () => {
+  let primaryCalls=0;
+  const report = await readiness.buildReadinessReport({
+    env: env({ BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_THE_ODDS_API_KEY:'k', BETPRO_API_FOOTBALL_KEY:'k', BETPRO_API_FOOTBALL_URL:'https://api-football.test' }),
+    body:{ provider:'the-odds-api', confirmRemote:true },
+    fetchImpl: async input=>{
+      const url=new URL(input);
+      if(url.hostname==='api.the-odds-api.com'){
+        primaryCalls++;
+        throw new Error('provider_http_500');
+      }
+      throw new Error(`unexpected_provider_${url.hostname}`);
+    }
+  });
+  assert.ok(primaryCalls > 0);
   assert.equal(report.ready, false);
-  assert.equal(report.provider.fallbackUsed, true);
-  assert.equal(report.provider.selected, 'api-football');
+  assert.equal(report.provider.requested, 'the-odds-api');
+  assert.equal(report.provider.fallbackUsed, false);
   assert.ok(Array.isArray(report.blockers) && report.blockers.length > 0);
   assert.equal(report.bestPick ?? null, null);
+  assert.deepEqual(report.externalEffects, readiness.EXTERNAL_EFFECTS);
 });
 
 test('all providers fail, empty, stale, duplicate, no valid and blocked cases produce blockers', async () => {

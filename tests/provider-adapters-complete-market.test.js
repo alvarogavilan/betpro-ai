@@ -11,12 +11,12 @@ function oddsRow(id,date){return{fixture:{id,date},league:{name:'League'},teams:
   {name:'Total Cards',values:[{value:'Over 4.5',odd:'2.00'},{value:'Under 4.5',odd:'1.80'}]}
 ]}]};}
 
-test('API-Football paginates all bounded pages instead of stopping after twenty rows',async()=>{
+test('API-Football paginates all bounded pages and retains only events inside the prematch horizon',async()=>{
   const now=Date.parse('2026-07-24T12:00:00.000Z'),calls=[];
   const cfg={provider:'api-football',urls:['https://v3.football.api-sports.io/odds?date=2026-07-24&page=1'],url:'https://v3.football.api-sports.io/odds?date=2026-07-24&page=1',headers:{},timeout:3000};
   const result=await adapters.fetchApiFootballPrematchFeed(cfg,async url=>{const parsed=new URL(url);calls.push(parsed);const page=Number(parsed.searchParams.get('page'));return response({paging:{current:page,total:3},response:[oddsRow(page,`2026-07-24T1${page}:00:00.000Z`)]});},now);
   assert.equal(calls.length,3);
-  assert.equal(result.events.length,3);
+  assert.equal(result.events.length,2,'the 11:00 event is already outside the forward-looking prematch horizon');
   assert.equal(result.discovery.mode,'official_paginated_complete_prematch_market');
   assert.deepEqual(result.discovery.attempts.map(item=>item.page),[1,2,3]);
 });

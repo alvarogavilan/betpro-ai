@@ -8,8 +8,8 @@ const {
 }=require('../../src/ingestion/the-odds-api-active-football');
 
 function quotedVar(source,name){
-  const match=source.match(new RegExp(`^${name}\\s*=\\s*"([^"]+)"$`,'m'));
-  return match?.[1]||null;
+  const match=source.match(new RegExp(`^${name}\\s*=\\s*"([^"]*)"$`,'m'));
+  return match?.[1]??null;
 }
 
 test('explicit bookmaker selection overrides regions, deduplicates and stays capped at ten',()=>{
@@ -50,15 +50,12 @@ test('odds request sends explicit bookmakers and never the fallback regions',asy
   assert.equal(requestedUrl.searchParams.get('commenceTimeTo'),'2026-07-24T00:00:00.000Z');
 });
 
-test('production v16 keeps the ten-bookmaker acquisition basket and launches the insufficient-consensus recovery',()=>{
+test('production uses governed regions and full prematch market coverage',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
-  const bookmakers=quotedVar(wrangler,'BETPRO_THE_ODDS_API_BOOKMAKERS').split(',');
-  assert.equal(bookmakers.length,10);
-  assert.ok(bookmakers.includes('williamhill'));
-  assert.ok(bookmakers.includes('winamax_fr'));
-  assert.ok(bookmakers.includes('pinnacle'));
-  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h');
-  assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION'),'2026-07-23-insufficient-consensus-recovery-v16');
+  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_BOOKMAKERS'),'');
+  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_REGIONS'),'eu,uk');
+  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h,totals,btts,spreads');
+  assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION'),'2026-08-04-prematch-all-markets-v95');
   assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS'),'3');
   assert.equal(quotedVar(wrangler,'BETPRO_CRON_DRY_RUN'),'true');
   assert.equal(quotedVar(wrangler,'BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED'),'true');

@@ -54,6 +54,14 @@ function apiFootballOdds(fresh,fixtureId=777,bookmaker='Pinnacle'){
     ]}]
   }]};
 }
+function uniqueMoneyline(rows){
+  const unique=new Map();
+  for(const row of rows||[]){
+    if(row?.market!=='match_winner')continue;
+    unique.set(`${row.bookmaker}:${row.selection}`,row);
+  }
+  return [...unique.values()];
+}
 
 test('extracts selected bookmaker names from supported response shapes',()=>{
   assert.deepEqual(extractSelectedBookmakers({bookmakers:['Bet365','Unibet','Betway']}),['Bet365','Unibet','Betway']);
@@ -83,8 +91,12 @@ test('reads account-selected bookmakers and accepts only Bet365 plus two peers',
   assert.equal(result.events.length,1);
   assert.equal(result.discovery.eventsAccepted,1);
   assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Unibet','Betway']);
-  assert.equal(result.events[0].odds.length,9);
-  assert.equal(new Set(result.events[0].odds.map(row=>row.bookmaker)).size,3);
+  const moneylineRows=uniqueMoneyline(result.events[0].odds);
+  assert.equal(moneylineRows.length,9);
+  assert.equal(new Set(moneylineRows.map(row=>row.bookmaker)).size,3);
+  for(const bookmaker of ['Bet365','Unibet','Betway']){
+    assert.deepEqual(new Set(moneylineRows.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
+  }
   assert.deepEqual(calls.map(call=>call.method),['GET','GET']);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
   assert.equal(calls[1].bookmakers,'Bet365,Unibet,Betway');
@@ -173,7 +185,11 @@ test('completes Bet365 and Winamax with one fresh real API-Football bookmaker',a
   assert.equal(result.discovery.selectedBookmakerConsensus.apiFootballThirdBookmaker.bookmaker,'Pinnacle');
   assert.equal(result.events[0].apiFootballFixture.fixture.id,777);
   assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
-  assert.equal(result.events[0].odds.length,9);
+  const moneylineRows=uniqueMoneyline(result.events[0].odds);
+  assert.equal(moneylineRows.length,9);
+  for(const bookmaker of ['Bet365','Pinnacle','Winamax FR']){
+    assert.deepEqual(new Set(moneylineRows.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
+  }
   assert.equal(calls.some(call=>call.method==='PUT'),false);
 });
 

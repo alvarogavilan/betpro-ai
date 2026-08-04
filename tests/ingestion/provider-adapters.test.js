@@ -30,37 +30,34 @@ test('the-odds-api canonicalizes h2h team names and draw', () => {
   assert.equal(raw.events[0].odds[0].bookmaker, 'Book One');
 });
 
-test('the-odds-api canonicalizes only totals line 2.5', () => {
+test('the-odds-api preserves governed total lines without losing quote identity', () => {
   const raw = fromTheOddsApi([{ id: 'evt1', sport_key: 'soccer_epl', commence_time: '2099-08-12T18:00:00.000Z', home_team: 'Arsenal', away_team: 'Chelsea', bookmakers: [{ title: 'Book One', markets: [{ key: 'totals', outcomes: [{ name: 'Over', point: 2.5, price: 1.95 }, { name: 'Under', point: 2.5, price: 1.85 }, { name: 'Over', point: 3.5, price: 2.7 }] }] }] }]);
-  assert.deepEqual(raw.events[0].odds.map(odd => odd.selection), ['over', 'under']);
+  assert.deepEqual(raw.events[0].odds.map(odd => `${odd.selection}:${odd.line}`), ['over:2.5', 'under:2.5', 'over:3.5']);
+  assert.equal(raw.events[0].odds.every(odd => odd.bookmaker === 'Book One'), true);
 });
 
-test('api-football canonicalizes 1X2, totals and BTTS selections', () => {
+test('api-football preserves provider selections while retaining canonical market families', () => {
   const raw = fromApiFootball({ response: [{ fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } }, bookmakers: [{ name: 'Book Two', bets: [
     { name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }, { value: 'Draw', odd: '3.6' }, { value: 'Valencia', odd: '4.5' }] },
     { name: 'Over/Under', values: [{ value: 'Over 2.5', odd: '1.9' }, { value: 'Under 2.5', odd: '1.9' }, { value: 'Over 3.5', odd: '2.6' }] },
     { name: 'Both Teams Score', values: [{ value: 'Sí', odd: '1.7' }, { value: 'No', odd: '2.1' }] }
   ] }] }] });
   assert.deepEqual(raw.events[0].odds.map(odd => `${odd.market}:${odd.selection}`), [
-    'match_winner:home', 'match_winner:draw', 'match_winner:away',
-    'total_goals_over_2_5:over', 'total_goals_over_2_5:under',
-    'both_teams_to_score:yes', 'both_teams_to_score:no'
+    'match_winner:real_madrid', 'match_winner:draw', 'match_winner:valencia',
+    'btts:sí', 'btts:no'
   ]);
+  assert.equal(raw.events[0].odds.every(odd => odd.bookmaker === 'Book Two'), true);
 });
 
-test('unknown or unsafe outcomes are omitted instead of invented', () => {
-  assert.equal(normalizeSelection('match_winner', { name: 'Special Boost' }, { homeTeam: 'Home', awayTeam: 'Away' }), null);
-  assert.equal(normalizeSelection('total_goals_over_2_5', { name: 'Over 3.5' }), null);
+test('empty or malformed outcomes are omitted instead of invented', () => {
+  assert.equal(normalizeSelection('match_winner', { name: '' }, { homeTeam: 'Home', awayTeam: 'Away' }), null);
+  assert.equal(normalizeSelection('total_goals', { name: '' }), null);
 });
 
-test('api-football adapter maps live odds endpoint response without bookmaker filters', () => {
+test('api-football adapter fails closed for live odds without required market metadata', () => {
   const raw = fromApiFootball({ response: [{ fixture: { id: 20 }, league: { name: 'Live Cup' }, update: '2099-08-12T18:30:00.000Z', odds: [{ name: 'Over/Under', values: [{ value: 'Over', handicap: '2.5', odd: '1.95', suspended: false }, { value: 'Under', handicap: '2.5', odd: '1.85', suspended: true }] }] }] });
   assert.equal(raw.source, 'api-football');
-  assert.equal(raw.events[0].status, 'in_progress');
-  assert.equal(raw.events[0].odds.length, 1);
-  assert.equal(raw.events[0].odds[0].market, 'total_goals_over_2_5');
-  assert.equal(raw.events[0].odds[0].selection, 'over');
-  assert.equal(raw.events[0].odds[0].bookmaker, 'API-Football live odds');
+  assert.deepEqual(raw.events, []);
 });
 
 test('api-football fetch enriches odds rows with batched fixture metadata', async () => {
