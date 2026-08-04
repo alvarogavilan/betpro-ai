@@ -3,6 +3,7 @@ import { runControlledPickPipeline } from '../intelligence/controlled-pick-runne
 import contextFeedAdapter from '../ingestion/context-feed-adapter.js';
 import { evaluateFirstPickReadiness } from './first-pick-readiness.js';
 import { runControlledRemoteProbe } from './controlled-remote-probe.js';
+import { reserveCriticalWindow } from '../intelligence/api-football-priority-reservation.js';
 
 const { fetchContextSignals } = contextFeedAdapter;
 
@@ -59,6 +60,7 @@ export async function handleInternalPickAdmin(request, env = {}) {
   const supported = new Set([
     '/api/admin/picks/readiness',
     '/api/admin/picks/remote-probe',
+    '/api/admin/picks/reserve-quiet-window',
     '/api/admin/picks/proposals/build',
     '/api/admin/picks/proposals/build-with-context',
     '/api/admin/picks/proposals/run-fixture'
@@ -84,6 +86,17 @@ export async function handleInternalPickAdmin(request, env = {}) {
   if (url.pathname === '/api/admin/picks/remote-probe') {
     const probe = await runControlledRemoteProbe(env, body);
     return json({ ok: probe.ready, probe }, probe.ready ? 200 : 424);
+  }
+
+  // 2026-08-04 (issue #837 follow-through): a manual, zero-provider-call way to activate the same
+  // PR #844 priority reservation on demand -- makes the LIVE lane (governed radar scan and the
+  // legacy scanAndCacheMatches cron cycle, per PR #846) defer to their own cached/stale fallback
+  // for the duration, so a true isolated-window API-Football diagnostic can be taken without any
+  // known BetPro consumer making a real call during that window. Writes to KV only; never touches
+  // API-Football, odds-api.io, or The Odds API.
+  if (url.pathname === '/api/admin/picks/reserve-quiet-window') {
+    const reservation = await reserveCriticalWindow(env, Date.now(), body.ttlMs);
+    return json({ ok: reservation.reserved === true, reservation, safety, externalEffectsExecuted: false }, reservation.reserved ? 200 : 424);
   }
 
   if (url.pathname === '/api/admin/picks/proposals/run-fixture') {
