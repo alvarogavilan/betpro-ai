@@ -55,7 +55,7 @@ test('production uses governed regions and full prematch market coverage',()=>{
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_BOOKMAKERS'),'');
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_REGIONS'),'eu,uk');
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h,totals,btts,spreads');
-  assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION'),'2026-08-04-prematch-all-markets-v95');
+  assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION'),'2026-08-04-prematch-all-markets-v96');
   assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS'),'3');
   assert.equal(quotedVar(wrangler,'BETPRO_CRON_DRY_RUN'),'true');
   assert.equal(quotedVar(wrangler,'BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED'),'true');
