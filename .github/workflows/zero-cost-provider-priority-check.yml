@@ -1,0 +1,71 @@
+name: Zero-Cost Provider Priority Check
+
+# Read-only, zero-remote-provider-call check of the real production provider routing order
+# (priority, fallbackProviderIds) exposed by readiness-service.js's safeProviderStatus(). Calls
+# /api/operations/readiness/run with source:'fixture' -- registry(env) reads only KV + env vars,
+# never a real API-Football/The-Odds-API/odds-api.io request -- so a Cloudflare
+# BETPRO_PROVIDER_<ID>_PRIORITY override can be confirmed without spending a single provider call.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-zero-cost-provider-priority-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Confirm real provider priority/fallback order (zero provider calls)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run the zero-remote-call readiness check
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
+            --output readiness-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/operations/readiness/run" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"source":"fixture","dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+          echo "HTTP status: $http_status"
+          test "$http_status" = "200"
+
+      - name: Print real provider routing order
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "
+            const fs=require('fs');
+            const result=JSON.parse(fs.readFileSync('readiness-result.json','utf8'));
+            const providers=result.providerStatus?.providers||[];
+            console.log('--- REAL PROVIDER ROUTING ORDER (zero provider calls) ---');
+            for (const p of [...providers].sort((a,b)=>(a.priority??999)-(b.priority??999))) {
+              console.log(JSON.stringify({ providerId:p.providerId, priority:p.priority, enabled:p.enabled, configured:p.configured, fallbackProviderIds:p.fallbackProviderIds }));
+            }
+            console.log('--- END ---');
+          "
+
+      - name: Upload result as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zero-cost-provider-priority-check-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: readiness-result.json
