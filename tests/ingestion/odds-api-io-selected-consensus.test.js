@@ -393,6 +393,49 @@ test('every logged attempt carries competition/fixture/kickoff identity plus age
   assert.ok(attempt.maxQuoteAgeSeconds>=0);
 });
 
+// Issue #837 (CEO 2026-08-06 directive): "la prioridad del presupuesto debe seguir al
+// candidato, no el orden del escaneo" -- a candidate that already has Bet365 + one real peer
+// (closer to MIN_VALID_BOOKMAKERS=3) must get a real API-Football third-bookmaker attempt
+// before a candidate that only has Bet365, even if the two-peer candidate appears LATER in the
+// scan order. Three candidates, MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2: A and B only have
+// Bet365 (scanned first and second); C already has Bet365+Winamax FR (scanned last). The two
+// real API-Football attempts must go to C first, then A (A ties B on existingBookmakerCount but
+// wins the stable-sort tie-break by original scan order) -- B must never be attempted.
+test('spends the bounded API-Football budget on the candidate closest to 3 bookmakers first, not scan order (issue #837)',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z';
+  const eventA=event(now,'event-a','Alpha United','Beta Town',60);
+  const eventB=event(now,'event-b','Charlie City','Delta Rovers',75);
+  const eventC=event(now,'event-c','Gamma Athletic','Epsilon Town',90);
+  function oneBookPayload(){return{updatedAt:fresh,bookmakers:{Bet365:moneyline(fresh,2.1,3.2,3.4)}};}
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers'),eventId=parsed.searchParams.get('eventId');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR'){
+      if(eventId==='event-c')return response(twoBookPayload(fresh));
+      return response(oneBookPayload());
+    }
+    // No real fixture ever matches -- every API-Football third-bookmaker attempt fails cleanly
+    // with FIXTURE_NOT_FOUND. Irrelevant to this test, which only asserts WHICH events get a
+    // real attempt and in what order, not whether the attempt itself succeeds.
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'test',BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds'},
+    fetchImpl,
+    now,
+    [eventA,eventB,eventC],
+    ['Bet365','SingBet','Unibet','William Hill','Betway']
+  );
+
+  assert.equal(result.discovery.apiFootballThirdSourceAttempts,2);
+  assert.deepEqual(result.discovery.apiFootballThirdBookmakers.map(entry=>entry.eventId),['event-c','event-a']);
+});
+
 test('provider orchestrator uses selected consensus before Bet365-only fallback',async()=>{
   const now=Date.now(),kickoff=new Date(now+60*60*1000).toISOString(),fresh=new Date(now-60*1000).toISOString(),calls=[];
   const env={
