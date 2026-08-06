@@ -36,3 +36,53 @@ test('The Odds API market request variants degrade to h2h without dropping the s
   assert.equal(variants('totals'),'total_goals');
   assert.equal(variants('btts'),'btts');
 });
+
+// 2026-08-06 real evidence (audit-only scan run 31130500220): planned 5, executed 6, retried 1,
+// rateLimited 2, successful 4 -- yet the whole api-football attempt was thrown away and the
+// governed cycle declared ALL_PROVIDERS_FAILED with eventsReceived=0, discarding 4 real,
+// already-parsed odds pages the moment a later page hit a real rate limit.
+function rateLimitError(retryAfterSeconds=null){const error=new Error('api_football_rate_limited');error.rateLimited=true;error.classification='MINUTE_RATE_LIMITED';error.retryAfterSeconds=retryAfterSeconds;return error;}
+const unusedFetchImpl=async()=>{throw new Error('fetchImpl must not be called directly when requestRows is supplied');};
+
+test('preserves already-accepted API-Football events when a later page hits a real rate limit, instead of discarding them',async()=>{
+  const now=Date.parse('2026-07-24T12:00:00.000Z');
+  const cfg={provider:'api-football',urls:['https://v3.football.api-sports.io/odds?date=2026-07-24&page=1'],url:'https://v3.football.api-sports.io/odds?date=2026-07-24&page=1',headers:{},timeout:3000};
+  let calls=0;
+  const requestRows=async()=>{
+    calls+=1;
+    if(calls===1)return{paging:{current:1,total:3},response:[oddsRow(1,'2026-07-24T18:00:00.000Z')]};
+    throw rateLimitError();
+  };
+  const result=await adapters.fetchApiFootballPrematchFeed(cfg,unusedFetchImpl,now,requestRows);
+  assert.equal(calls,2,'stops at the first rate limit, never retries into it');
+  assert.equal(result.events.length,1,'the already-successful first page is preserved');
+  assert.equal(result.discovery.partialCoverage,true);
+  assert.equal(result.discovery.rateLimited.classification,'MINUTE_RATE_LIMITED');
+});
+
+test('still declares failure when a rate limit hits before any API-Football event has been collected',async()=>{
+  const now=Date.parse('2026-07-24T12:00:00.000Z');
+  const cfg={provider:'api-football',urls:['https://v3.football.api-sports.io/odds?date=2026-07-24&page=1'],url:'https://v3.football.api-sports.io/odds?date=2026-07-24&page=1',headers:{},timeout:3000};
+  const requestRows=async()=>{throw rateLimitError();};
+  await assert.rejects(
+    adapters.fetchApiFootballPrematchFeed(cfg,unusedFetchImpl,now,requestRows),
+    /api_football_rate_limited/,
+    'nothing usable was ever obtained, so this must still surface as a real failure'
+  );
+});
+
+test('a rate limit during team-fixture enrichment falls back to the raw page instead of discarding the whole date',async()=>{
+  const now=Date.parse('2026-07-24T12:00:00.000Z');
+  const cfg={provider:'api-football',urls:['https://v3.football.api-sports.io/odds?date=2026-07-24&page=1'],url:'https://v3.football.api-sports.io/odds?date=2026-07-24&page=1',headers:{},timeout:3000};
+  const incompleteRow={...oddsRow(2,'2026-07-24T18:00:00.000Z'),teams:undefined};
+  let calls=0;
+  const requestRows=async()=>{
+    calls+=1;
+    if(calls===1)return{paging:{current:1,total:1},response:[incompleteRow]};
+    throw rateLimitError(); // the missing-teams fixture-enrichment lookup
+  };
+  const result=await adapters.fetchApiFootballPrematchFeed(cfg,unusedFetchImpl,now,requestRows);
+  assert.equal(calls,2);
+  assert.equal(result.events.length,0,'the row lacks team names once enrichment is skipped, so it is correctly filtered -- not fabricated');
+  assert.equal(result.discovery.stoppedEarly,false);
+});

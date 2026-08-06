@@ -90,7 +90,36 @@ test('waits for the next provider window and retries a real HTTP 429 only once',
   assert.ok(clock.waits.reduce((sum,value)=>sum+value,0) >= 60000);
 });
 
-test('treats API-Football rate-limit errors inside a 200 payload as a bounded retry', async () => {
+// 2026-08-06 real evidence (audit-only scan run 31130500220): a real API-Football rate-limit
+// error inside a 200 payload, with no Retry-After header, still triggered the one bounded retry
+// -- which waited ~60s for a window real concurrent traffic kept saturated, failed again, and
+// discarded 4 already-successful responses when the caller (fetchApiFootballPrematchFeed)
+// treated the whole attempt as failed. A blind retry with no explicit provider signal is worse
+// than failing fast: it burns wall-clock and an extra rate-limited request for a retry with no
+// real chance of success. Retrying is now conditional on an explicit, actionable Retry-After.
+test('does not retry a rate-limit error inside a 200 payload when no Retry-After header is present', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  let calls = 0;
+  await assert.rejects(
+    limiter.requestRows({
+      url:'https://api.test/payload-limit',
+      fetchImpl:async () => {
+        calls += 1;
+        return response({ status:200,remaining:0,payload:{ errors:{ requests:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' },response:[] } });
+      }
+    }),
+    error => {
+      assert.equal(error.message,'api_football_rate_limited');
+      assert.equal(error.retryAfterSeconds,null);
+      return true;
+    }
+  );
+  assert.equal(calls,1,'no blind retry without an explicit Retry-After signal');
+  assert.equal(clock.waits.length,0);
+});
+
+test('retries a rate-limit error inside a 200 payload when an explicit, actionable Retry-After header is present', async () => {
   const clock = fakeClock();
   const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
   let calls = 0;
@@ -99,13 +128,12 @@ test('treats API-Football rate-limit errors inside a 200 payload as a bounded re
     fetchImpl:async () => {
       calls += 1;
       return calls === 1
-        ? response({ status:200,remaining:0,payload:{ errors:{ requests:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' },response:[] } })
+        ? response({ status:200,remaining:0,retryAfter:1,payload:{ errors:{ requests:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' },response:[] } })
         : response({ remaining:9,payload:{ response:[{ team:{ id:7 } }] } });
     }
   });
   assert.equal(calls,2);
   assert.equal(rows[0].team.id,7);
-  assert.ok(clock.waits.reduce((sum,value)=>sum+value,0) >= 60000);
 });
 
 // provider-adapters.js's own pagination/error handling needs paging.total and errors from the

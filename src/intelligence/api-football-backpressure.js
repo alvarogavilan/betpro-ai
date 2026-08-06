@@ -127,11 +127,22 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         state.remaining = 0;
         metrics.rateLimited += 1;
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
-        if (attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(retryDelayMs(response)); continue; }
+        // 2026-08-06 real evidence (audit-only scan run 31130500220): a bare per-minute 429 with
+        // no Retry-After header still triggered the one bounded retry, which waited ~60s
+        // (untilResetMs()) for a window that real, concurrent traffic kept saturated the whole
+        // time -- the retry landed on the SAME exhausted window and failed again, burning an
+        // extra rate-limited request and nearly a full minute of wall-clock for a retry that had
+        // no real signal it would succeed. Only retry when the provider gave an explicit,
+        // actionable Retry-After -- a blind retry with no such signal is strictly worse than
+        // failing fast and letting the caller preserve whatever it already collected.
+        const retryAfterSeconds = finite(header(response, 'Retry-After'));
+        const hasActionableRetryAfter = retryAfterSeconds !== null && retryAfterSeconds >= 0 && retryAfterSeconds * 1000 <= RATE_WINDOW_MS;
+        if (attempt < MAX_RETRIES && hasActionableRetryAfter) { metrics.retried += 1; await sleepImpl(retryDelayMs(response)); continue; }
         const error = new Error('api_football_rate_limited');
         error.rateLimited = true;
         error.providerQuota = responseMetadata;
         error.classification = observation.classification;
+        error.retryAfterSeconds = retryAfterSeconds;
         throw error;
       }
       if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(FALLBACK_RETRY_MS); continue; }
