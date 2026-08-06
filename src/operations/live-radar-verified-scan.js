@@ -5,6 +5,7 @@ import backpressure from '../intelligence/api-football-backpressure.js';
 import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
 import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
+import { criticalWindowActive } from '../intelligence/api-football-priority-reservation.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
@@ -209,12 +210,21 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   };
   if (!base?.ok) return base;
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
-  let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null };
+  let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null,deferredForPriority:false };
   const bet365Targets = prioritizedBet365Targets(base.events || [],queryLimit);
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
-    automaticFeed.attempted=true;
-    try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))}; }
-    catch (error) { automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]'); }
+    // 2026-08-06 (issue #837): the PREMATCH quiet-window reservation (api-football-priority-
+    // reservation.js) previously only gated LIVE's API-Football calls (live-radar-admin.js) --
+    // this odds-api.io Bet365 payload fetch ran unconditionally, so LIVE kept competing for the
+    // same shared odds-api.io per-minute budget during a reserved PREMATCH critical window,
+    // confirmed by three consecutive real scans failing with RATE_LIMITED even after reserving.
+    if (await criticalWindowActive(env,nowMs)) {
+      automaticFeed.deferredForPriority=true;
+    } else {
+      automaticFeed.attempted=true;
+      try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))}; }
+      catch (error) { automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]'); }
+    }
   }
   const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
   const recoveredBase = { ...base,events:recovered.events };

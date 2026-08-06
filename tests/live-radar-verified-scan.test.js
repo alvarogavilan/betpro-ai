@@ -73,6 +73,54 @@ test('verified live scan defers a provider minute limit to the next cron without
 // targets actually compared against the Bet365/odds-api-io catalog, with no team identity to
 // inspect why the match failed. queryTargetDetails carries the same identity fields
 // (home/away team names, competition) the matching logic itself used.
+// 2026-08-06 (issue #837): the PREMATCH quiet-window reservation used to gate only LIVE's
+// API-Football calls (live-radar-admin.js); this automatic odds-api.io Bet365 payload fetch ran
+// unconditionally, so LIVE kept consuming the same shared odds-api.io per-minute budget during a
+// reserved PREMATCH critical window -- confirmed by three consecutive real production scans
+// failing with RATE_LIMITED even after reserving. This proves LIVE now defers instead of calling
+// odds-api.io while the reservation is active.
+test('defers the automatic odds-api.io Bet365 fetch while a PREMATCH critical window is reserved',async()=>{
+  const { runVerifiedLiveRadarScan }=await loadModule();
+  const { reserveCriticalWindow }=require('../src/intelligence/api-football-priority-reservation');
+  class MemoryKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value,options){ this.map.set(key,value); } }
+  const kv=new MemoryKV();
+  const now=Date.now();
+  await reserveCriticalWindow({ LIVE_KV:kv },now,60_000);
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    throw new Error(`unexpected_odds_api_io_call_during_reserved_window_${url}`);
+  };
+  const result=await runVerifiedLiveRadarScan(
+    { BETPRO_API_FOOTBALL_KEY:'verified-scan-defer-key-555',BETPRO_ODDS_API_IO_KEY:'odds-api-io-defer-key',LIVE_KV:kv },
+    { fetchImpl,requestRows:directRequestRows,limit:1,nowMs:now }
+  );
+  assert.equal(result.ok,true);
+  assert.equal(result.bet365Verification.automaticFeed.attempted,false);
+  assert.equal(result.bet365Verification.automaticFeed.deferredForPriority,true);
+  assert.equal(result.bet365Verification.automaticFeed.diagnostics,null);
+});
+
+test('makes the automatic odds-api.io Bet365 fetch once the reserved critical window expires',async()=>{
+  const { runVerifiedLiveRadarScan }=await loadModule();
+  const { reserveCriticalWindow }=require('../src/intelligence/api-football-priority-reservation');
+  class MemoryKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value,options){ this.map.set(key,value); } }
+  const kv=new MemoryKV();
+  const now=Date.now();
+  await reserveCriticalWindow({ LIVE_KV:kv },now,1_000);
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await runVerifiedLiveRadarScan(
+    { BETPRO_API_FOOTBALL_KEY:'verified-scan-expired-key-555',BETPRO_ODDS_API_IO_KEY:'odds-api-io-expired-key',LIVE_KV:kv },
+    { fetchImpl,requestRows:directRequestRows,limit:1,nowMs:now+5_000 }
+  );
+  assert.equal(result.ok,true);
+  assert.equal(result.bet365Verification.automaticFeed.attempted,true);
+  assert.equal(result.bet365Verification.automaticFeed.deferredForPriority,false);
+});
+
 test('reports the team identity of every automatic Bet365 query target, not just fixture ids',async()=>{
   const { runVerifiedLiveRadarScan }=await loadModule();
   const fetchImpl=async url=>{
