@@ -94,16 +94,41 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   if(!usable.some(name=>name.toLowerCase()==='bet365')||usable.length<2){discovery.selectionInsufficient=true;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKERS_INSUFFICIENT',available:selected,usable,minimumSelectedRequired:2});return{events:[],discovery};}
   discovery.thirdBookmakerRequired=usable.length<3;
   const accepted=[];
+  // Phase 1 (issue #837, CEO 2026-08-06 directive: "la prioridad del presupuesto debe seguir
+  // al candidato, no el orden del escaneo"): make the cheap odds-api.io lookup for every scanned
+  // candidate first, WITHOUT spending any real API-Football call yet. Organic (already-3-real-
+  // bookmaker) consensus is still accepted immediately here -- it never touches the API-Football
+  // budget, so it can never be reordered out of turn.
+  const pending=[];
   for(const event of candidates.slice(0,MAX_SCAN_LIMIT)){
     discovery.candidatesExamined++;
     const oddsResponse=await requestJson(apiUrl('/odds',{apiKey,eventId:event.id,bookmakers:usable.join(',')}),fetchImpl);
     if(!oddsResponse.ok){const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});if(oddsResponse.status===429){discovery.rateLimited=true;break;}if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}continue;}
     const providerOdds=adapter.normalizeAllGovernedMarkets(event,oddsResponse.body,nowMs);
-    let candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)};
-    let consensus=adapter.governedConsensusMarket(candidate.odds);
+    const candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)};
+    const consensus=adapter.governedConsensusMarket(candidate.odds);
     if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}
-    let matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
-    if(matchWinnerBooks.has('bet365')&&matchWinnerBooks.size<3&&discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
+    const matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
+    const needsMatchWinnerThird=matchWinnerBooks.has('bet365')&&matchWinnerBooks.size<3;
+    const otherMarketNeed=needsMatchWinnerThird?null:marketNeedingThirdBookmaker(adapter,candidate.odds);
+    if(!needsMatchWinnerThird&&!otherMarketNeed){discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason:anyBet365Coverage(adapter,candidate.odds)?'THIRD_BOOKMAKER_UNAVAILABLE':'BET365_MISSING',bookmakersAvailable:allBookmakers(candidate.odds),matchWinnerBookmakers:[...matchWinnerBooks]});continue;}
+    // existingBookmakerCount: how close this candidate already is to MIN_VALID_BOOKMAKERS=3
+    // before any API-Football spend -- used only to ORDER the limited real third-bookmaker
+    // attempts below (a candidate that already has Bet365 + one real peer is far more likely to
+    // reach 3 with a single extra call than one that still needs two). Never relaxes
+    // MIN_VALID_BOOKMAKERS=3, Bet365-mandatory, market identity or the 900s freshness gate.
+    const existingBookmakerCount=needsMatchWinnerThird?matchWinnerBooks.size:2;
+    pending.push({event,candidate,matchWinnerBooks,needsMatchWinnerThird,existingBookmakerCount});
+  }
+  // Phase 2: spend the bounded real API-Football third-bookmaker budget on whichever pending
+  // candidates are objectively closest to 3 real bookmakers first. A stable sort keeps the
+  // original scan (liquidity/kickoff) order as the tie-breaker between equally-close candidates.
+  const prioritized=[...pending].sort((a,b)=>b.existingBookmakerCount-a.existingBookmakerCount);
+  for(const item of prioritized){
+    const {event}=item;
+    let {candidate,matchWinnerBooks,needsMatchWinnerThird}=item;
+    let consensus=null;
+    if(needsMatchWinnerThird&&discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
       discovery.apiFootballThirdSourceAttempts++;
       const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,[...matchWinnerBooks]);
       discovery.apiFootballThirdBookmaker=third.diagnostics;discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
