@@ -27,7 +27,15 @@ function prematchRuntimeEnv(env = {}) {
     BETPRO_CRON_DAY_INTERVAL_MINUTES: String(env.BETPRO_CRON_DAY_INTERVAL_MINUTES || '60'),
     BETPRO_LIVE_SKIP_PREMATCH_FEED: 'false',
     BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
-    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false'
+    BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false',
+    // Dedicated hourly PREMATCH_CRON tick is authoritative: the real cron fires every hour, but
+    // the adaptive night cadence (up to 120 minutes overnight, src/orchestration/cron-scheduler.js
+    // scanCadence()) was silently skipping every other hourly tick with reason:'adaptive_cadence',
+    // producing eventsReceived=0 and every provider NOT_ATTEMPTED even though the trigger itself
+    // ran successfully. This flag makes runCronScheduler() bypass only that temporal gate for this
+    // specific tick -- locks, real provider rate limits/cooldowns and every downstream governance
+    // gate remain untouched. LIVE_CRON must never set this.
+    BETPRO_PREMATCH_CRON_AUTHORITATIVE: 'true'
   };
 }
 

@@ -138,6 +138,54 @@ test('forced diagnostics bypass adaptive cadence without changing configured int
   assert.equal(forced.cadence.intervalMinutes,15,'fixture candidate keeps rapid follow-up after a forced run');
 });
 
+// Real production evidence (2026-08-06): the hourly PREMATCH_CRON ('7 * * * *') completed
+// successfully every time, but half its ticks still finished with reason:'adaptive_cadence',
+// eventsReceived=0 and every provider NOT_ATTEMPTED -- the real cron fires hourly, but the
+// overnight cadence (120 minutes, see 'adaptive cadence reserves provider capacity' above) only
+// lets one tick out of every two actually reach the pipeline. BETPRO_PREMATCH_CRON_AUTHORITATIVE
+// (set only by prematchRuntimeEnv() for this specific trigger) fixes exactly that gate.
+function overnightPreviousState(finishedAt) {
+  return { status:'completed', source:'remote', finishedAt, metrics:{eventsReceived:0,opportunitiesAccepted:0,opportunitiesRejected:0,picksReadyForReview:0,bestPickId:null,providerError:null}, snapshot:{eventIds:[],oddsByKey:{},fingerprint:'previous'} };
+}
+test('BETPRO_PREMATCH_CRON_AUTHORITATIVE runs the real pipeline even when the overnight cadence is not yet due', async () => {
+  const e=env({BETPRO_PREMATCH_CRON_AUTHORITATIVE:'true'});
+  await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify(overnightPreviousState('2026-07-21T01:00:00.000Z')));
+  const calls=[];
+  const result=await scheduler.runCronScheduler({
+    env:e,controller:{cron:'7 * * * *'},nowMs:Date.parse('2026-07-21T02:00:00.000Z'),
+    pipelineRunner:async options=>{calls.push(options);return emptyPipeline(options);}
+  });
+  assert.equal(result.cadence.mode,'overnight');
+  assert.equal(result.cadence.due,false,'precondition: only 60 of the required 120 overnight minutes have passed');
+  assert.equal(result.skipped,false,'the authoritative PREMATCH tick must run despite the cadence not being due');
+  assert.equal(calls.length,1,'the pipeline must actually be invoked, not short-circuited');
+});
+test('a PREMATCH_CRON authoritative cycle can never finish as adaptive_cadence', async () => {
+  const e=env({BETPRO_PREMATCH_CRON_AUTHORITATIVE:'true'});
+  await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify(overnightPreviousState('2026-07-21T01:00:00.000Z')));
+  const result=await scheduler.runCronScheduler({env:e,controller:{cron:'7 * * * *'},nowMs:Date.parse('2026-07-21T02:00:00.000Z')});
+  assert.notEqual(result.reason,'adaptive_cadence');
+});
+test('BETPRO_PREMATCH_CRON_AUTHORITATIVE does not bypass a real active lock', async () => {
+  const e=env({BETPRO_PREMATCH_CRON_AUTHORITATIVE:'true'});
+  await scheduler.acquireLock(e,'other-owner-run',Date.parse('2026-07-21T02:00:00.000Z'));
+  const result=await scheduler.runCronScheduler({env:e,controller:{cron:'7 * * * *'},nowMs:Date.parse('2026-07-21T02:00:01.000Z')});
+  assert.equal(result.skipped,true);
+  assert.equal(result.reason,'lock_active');
+  assert.equal(result.lockOwner,'other-owner-run');
+});
+test('BETPRO_PREMATCH_CRON_AUTHORITATIVE still surfaces a real provider rate limit instead of masking it', async () => {
+  const e=env({BETPRO_PREMATCH_CRON_AUTHORITATIVE:'true'});
+  await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify(overnightPreviousState('2026-07-21T01:00:00.000Z')));
+  const result=await scheduler.runCronScheduler({
+    env:e,controller:{cron:'7 * * * *'},nowMs:Date.parse('2026-07-21T02:00:00.000Z'),
+    pipelineRunner:async options=>({ok:false,source:options.source,eventsReceived:0,opportunitiesAccepted:0,opportunitiesRejected:0,picks:[],bestPick:null,metrics:{providerError:'Too many requests per minute'}})
+  });
+  assert.equal(result.skipped,false,'the tick still ran -- the rate limit is a real result, not a skip');
+  assert.equal(result.ok,false);
+  assert.equal(result.metrics.providerError,'Too many requests per minute');
+});
+
 test('public cron status reveals readiness counts but never candidate identity or raw provider errors', async () => {
   const e=env({BETPRO_FEED_PROVIDER_ENABLED:'true',BETPRO_FEED_PROVIDER:'api-football',BETPRO_API_FOOTBALL_KEY:'configured'});
   await e.LIVE_KV.put(scheduler.STATE_KEY,JSON.stringify({status:'completed_with_provider_error',source:'remote',dryRun:true,finishedAt:'2026-07-21T00:29:00.000Z',metrics:{eventsReceived:8,opportunitiesAccepted:4,opportunitiesRejected:12,picksReadyForReview:1,bestPickId:'private-event:market:selection',providerError:'api_football_error_Too many requests per minute token=do-not-expose'}}));

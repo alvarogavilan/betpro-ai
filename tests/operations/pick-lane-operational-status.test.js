@@ -67,6 +67,7 @@ test('builds exact redacted telemetry from the same governed cycle',()=>{
   assert.equal(status.scheduler.eventsReceived,9);
   assert.equal(status.prematch.candidates,2);
   assert.equal(status.prematch.verifiedReceipts,1);
+  assert.equal(status.prematch.attempted,true,'THE_ODDS_API/pick-status-observability.js reads this to report attempted:true');
   assert.equal(status.live.attempted,true);
   assert.equal(status.live.verifiedReceipts,1);
   assert.equal(status.combination.reviewRequested,true);
@@ -109,8 +110,41 @@ test('LIVE-only provider isolation is reported distinctly from a plain adaptive-
   });
   assert.equal(status.prematch.nearestBlocker,'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION');
   assert.notEqual(status.prematch.nearestBlocker,'adaptive_cadence');
+  assert.equal(status.prematch.attempted,false,'a skipped scheduler result must never claim PREMATCH was attempted');
   assert.equal(status.live.attempted,true);
   assert.equal(status.live.fixturesReceived,12);
+});
+
+test('a real PREMATCH cycle is never overwritten by a later LIVE-only tick, and each lane keeps its own real-run timestamp',async()=>{
+  const kv=new MemoryKV();
+  const env={LIVE_KV:kv};
+  const prematchCycle=governed();
+  const prematchResult=await reportPickLaneOperationalCycle(env,{
+    schedulerResult:{ok:true,skipped:false,metrics:{eventsReceived:9,opportunitiesAccepted:27,opportunitiesRejected:3,providerError:null}},
+    feedResult:feed(),
+    governedCycle:prematchCycle,
+    privateReviewSummary:{failed:0}
+  },{fetchImpl:async()=>({ok:true,status:200,json:async()=>({ok:true,result:{message_id:1,chat:{id:'chat'}}})})});
+  assert.equal(prematchResult.status.prematch.attempted,true);
+  assert.equal(prematchResult.status.prematch.candidates,2);
+
+  const liveOnlyCycle=governed();
+  liveOnlyCycle.prematch=[];
+  liveOnlyCycle.metrics.prematchCandidates=0;
+  liveOnlyCycle.metrics.prematchReviewsRequested=0;
+  const liveOnlyResult=await reportPickLaneOperationalCycle(env,{
+    schedulerResult:{ok:true,skipped:true,reason:'adaptive_cadence',liveOnly:true,source:'live_provider_isolation',metrics:{}},
+    feedResult:feed(),
+    governedCycle:liveOnlyCycle,
+    privateReviewSummary:{failed:0}
+  },{fetchImpl:async()=>({ok:true,status:200,json:async()=>({ok:true,result:{message_id:2,chat:{id:'chat'}}})})});
+  assert.equal(liveOnlyResult.status.prematch.attempted,false,'this tick itself genuinely skipped PREMATCH');
+
+  const persisted=JSON.parse(await kv.get(PICK_LANE_STATUS_KEY));
+  assert.equal(persisted.prematch.candidates,2,'the real PREMATCH result from the earlier tick must survive the LIVE-only tick');
+  assert.notEqual(persisted.prematch.nearestBlocker,'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION','the persisted PREMATCH section must not be replaced by the LIVE tick skip label');
+  assert.equal(persisted.lastRealPrematchRunAt,prematchResult.status.at,'PREMATCH keeps its own real-run timestamp, unaffected by the later LIVE tick');
+  assert.equal(persisted.lastRealLiveRunAt,liveOnlyResult.status.at,'LIVE gets its own real-run timestamp from the tick that actually attempted it');
 });
 
 test('message exposes the exact stage counts without private identifiers',()=>{

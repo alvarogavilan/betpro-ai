@@ -60,6 +60,7 @@ export function buildPickLaneOperationalStatus({schedulerResult={},feedResult={}
   const prematchBlockers=unique([...blockersFromResults(prematch),...list(currentFeed?.blockers)]);
   const prematchCandidates=number(governedCycle?.metrics?.prematchCandidates,prematch.length);
   const prematchLane={
+    attempted:schedulerResult?.skipped!==true,
     candidates:prematchCandidates,
     reviewsRequested:number(governedCycle?.metrics?.prematchReviewsRequested,prematch.filter(entry=>entry?.result?.reviewRequested===true).length),
     verifiedReceipts:prematchReceipts,
@@ -148,7 +149,39 @@ export async function collectPickLaneOperationalStatus(env={},options={}){
   return status;
 }
 
-export async function persistPickLaneOperationalStatus(env={},status={}){if(!env?.LIVE_KV?.put)return{ok:false,persisted:false,skipped:'LIVE_KV_REQUIRED'};await env.LIVE_KV.put(PICK_LANE_STATUS_KEY,JSON.stringify(status),{expirationTtl:60*60*24*30});return{ok:true,persisted:true};}
+// Cloudflare's own crons confirm both PREMATCH_CRON ('7 * * * *', 1x/hour) and LIVE_CRON
+// ('*/15 * * * *', 4x/hour) fire on schedule and complete -- but every tick, of either kind,
+// used to persistPickLaneOperationalStatus() by fully overwriting this single KV key. A LIVE_CRON
+// tick deliberately never attempts PREMATCH (see liveRuntimeEnv() in
+// src/runtime/live-prematch-schedule-v50.js), so its write clobbered whatever real PREMATCH
+// result the last hourly tick had just produced -- the public endpoint kept echoing the LIVE
+// tick's "skipped" PREMATCH section 4 times out of every 5 reads. Merge instead: a lane's
+// persisted section is only replaced when THIS cycle genuinely attempted that lane; otherwise the
+// previously persisted section (and its own lastRealRunAt) survives untouched.
+async function previousPickLaneOperationalStatus(env){
+  if(!env?.LIVE_KV?.get)return null;
+  try{const raw=await env.LIVE_KV.get(PICK_LANE_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}
+}
+function mergedLaneSection(current={},previous={},attempted,at){
+  if(attempted)return{...current,lastRealRunAt:at};
+  return{...object(previous),lastRealRunAt:object(previous).lastRealRunAt||null};
+}
+export async function persistPickLaneOperationalStatus(env={},status={}){
+  if(!env?.LIVE_KV?.put)return{ok:false,persisted:false,skipped:'LIVE_KV_REQUIRED'};
+  const previous=await previousPickLaneOperationalStatus(env);
+  const at=text(status.at)||new Date().toISOString();
+  const prematchAttempted=status?.prematch?.attempted===true;
+  const liveAttempted=status?.live?.attempted===true;
+  const merged={
+    ...status,
+    prematch:mergedLaneSection(status.prematch,previous?.prematch,prematchAttempted,at),
+    live:mergedLaneSection(status.live,previous?.live,liveAttempted,at),
+    lastRealPrematchRunAt:prematchAttempted?at:(object(previous?.prematch).lastRealRunAt||null),
+    lastRealLiveRunAt:liveAttempted?at:(object(previous?.live).lastRealRunAt||null)
+  };
+  await env.LIVE_KV.put(PICK_LANE_STATUS_KEY,JSON.stringify(merged),{expirationTtl:60*60*24*30});
+  return{ok:true,persisted:true};
+}
 export async function readPickLaneOperationalStatus(env={}){if(!env?.LIVE_KV?.get)return null;try{const raw=await env.LIVE_KV.get(PICK_LANE_STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
 export function pickLaneOperationalSignature(status={}){return JSON.stringify({version:status.version,scheduler:status.scheduler,prematch:status.prematch,live:status.live,combination:status.combination,overall:status.overall});}
 function blockerText(value){return text(value)||'NINGUNO';}

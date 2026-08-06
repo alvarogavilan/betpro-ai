@@ -29,6 +29,7 @@ test('LIVE runtime reserves providers for the radar lane', () => {
   assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '240');
   assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'true');
   assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'generic');
+  assert.notEqual(env.BETPRO_PREMATCH_CRON_AUTHORITATIVE, 'true', 'LIVE_CRON must never authoritatively bypass the PREMATCH cadence gate');
 });
 
 test('PREMATCH runtime retains the complete configured provider path', () => {
@@ -47,4 +48,5 @@ test('PREMATCH runtime retains the complete configured provider path', () => {
   assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '60');
   assert.equal(env.BETPRO_PROVIDER_API_FOOTBALL_DISABLED, 'false');
   assert.equal(env.BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS, 'api-football,generic');
+  assert.equal(env.BETPRO_PREMATCH_CRON_AUTHORITATIVE, 'true', 'the dedicated hourly PREMATCH tick must authoritatively bypass only the adaptive-cadence gate');
 });
