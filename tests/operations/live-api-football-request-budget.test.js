@@ -40,7 +40,12 @@ test('governed LIVE statistics recovery is capped at two fixtures and one reques
   assert.equal(result.diagnostics.rateLimitRetries.length,0);
 });
 
-test('a provider minute limit stops recovery after one bounded retry on the first fixture',async()=>{
+// 2026-08-06 real evidence (audit-only scan run 31130500220): a real per-minute rate limit with
+// no Retry-After header used to still trigger requestApiFootballRows()'s one bounded retry,
+// wasting a real, doomed extra request. api-football-backpressure.js now only retries when the
+// provider gave an explicit, actionable Retry-After -- with none here, the first response is
+// final and this fixture's recovery attempt stops immediately.
+test('a provider minute limit with no Retry-After stops recovery on the first fixture without a doomed retry',async()=>{
   let calls=0;
   const result=await recoverMatchedFixtureStatistics(
     {BETPRO_API_FOOTBALL_KEY:'test'},
@@ -48,7 +53,7 @@ test('a provider minute limit stops recovery after one bounded retry on the firs
     payloads,
     {requireBet365Match:true,fetchImpl:async()=>{calls+=1;return{ok:true,status:200,json:async()=>({errors:{rateLimit:'Too many requests. You have exceeded the limit of requests per minute.'},response:[]})};}}
   );
-  assert.equal(calls,2);
+  assert.equal(calls,1,'no blind retry without an explicit Retry-After signal');
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[1]);
   assert.equal(result.diagnostics.rateLimitRetries.length,0);

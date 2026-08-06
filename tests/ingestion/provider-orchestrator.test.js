@@ -83,6 +83,30 @@ test('todos los proveedores fallan devuelve bloqueado', async()=>{
   assert.equal(out.errorType, 'ALL_PROVIDERS_FAILED');
 });
 
+// 2026-08-06 real evidence (audit-only scan run 31130500220): API-Football planned 5, executed 6,
+// successful 4, rateLimited 2 in the same real cycle -- yet the whole attempt used to be thrown
+// away by fetchApiFootballPrematchFeed the moment the rate-limited page hit, so this exact same
+// scenario (real, already-parsed odds on an earlier page, a real 429 on a later one) would have
+// reached this orchestrator as attempt.ok=false and produced ALL_PROVIDERS_FAILED with zero
+// events -- even though real, governable odds had already been obtained.
+test('datos parciales reales de API-Football (una página válida, la siguiente con 429) evitan ALL_PROVIDERS_FAILED', async()=>{
+  let calls=0;
+  const out = await orchestrateProviderFetch({
+    env:env(),
+    allowRemote:true,
+    requestedProvider:'api-football',
+    fetchImpl:async()=>{
+      calls++;
+      if(calls===1) return response({ paging:{current:1,total:2}, response:[{ fixture:{id:'f1',date:future()}, league:{name:'L'}, teams:{home:{name:'A'},away:{name:'B'}}, bookmakers:[{ name:'Book', bets:[{ name:'match_winner', values:[{ value:'A', odd:'2.2'}] }] }] }] });
+      return response({},429);
+    }
+  });
+  assert.equal(out.ok, true, 'the already-obtained page must count as a real success, not ALL_PROVIDERS_FAILED');
+  assert.notEqual(out.errorType, 'ALL_PROVIDERS_FAILED');
+  assert.equal(out.selectedProvider, 'api-football');
+  assert.equal(out.raw.events.length, 1);
+});
+
 test('presupuesto diario agotado bloquea llamadas', async()=>{
   const e=env({ BETPRO_PROVIDER_DAILY_BUDGET:'0' });
   let calls=0;
