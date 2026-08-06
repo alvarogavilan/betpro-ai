@@ -515,17 +515,53 @@ async function fetchOddsApiIoConsensusBatch(env = {}, fetchImpl = fetch, nowMs =
   if(events.length)pendingConsensusReferenceFeed={apiKey,expiresAt:nowMs+REFERENCE_CACHE_TTL_MS,feed:{source:'odds-api-io-bet365',fetchedAt:feed.fetchedAt,events}};
   return feed;
 }
+// 2026-08-06 (issue #837, CEO funnel-analysis directive): real production evidence -- two
+// separate real scans 21 minutes apart both examined exactly 1 of 10 real candidates before a
+// real 429 stopped the cycle, and BOTH times it was the exact same eventId. The scan order
+// (prioritizeCandidates, liquidity+kickoff) is deterministic, so index 0 was always retried
+// while the other 9 real candidates were never even attempted. A first 429 can reflect a real
+// account-level per-minute limit already exhausted -- continuing to call within the same cycle
+// would just produce more 429s, so the cycle must still stop immediately (unchanged). What was
+// missing is memory ACROSS cycles: a KV-persisted rotation cursor tied to a fingerprint of the
+// current candidate order, so the NEXT cycle starts right after wherever this one stopped
+// instead of always retrying the same doomed first candidate. The fingerprint naturally expires
+// the cursor the moment the catalog's real membership or order changes.
+const CONSENSUS_CURSOR_KEY = 'provider:odds-api-io:consensus-cursor:v1';
+const CONSENSUS_CURSOR_TTL_SECONDS = 6 * 60 * 60;
+function candidateFingerprint(candidates = []) { return candidates.map(event => clean(event?.id)).join(','); }
+async function readConsensusCursor(env = {}) {
+  const store = catalogStore(env);
+  if (!store?.get) return null;
+  try { return JSON.parse(await store.get(CONSENSUS_CURSOR_KEY)); } catch (_) { return null; }
+}
+async function writeConsensusCursor(env = {}, cursor = {}) {
+  const store = catalogStore(env);
+  if (!store?.put) return;
+  try { await store.put(CONSENSUS_CURSOR_KEY, JSON.stringify(cursor), { expirationTtl:CONSENSUS_CURSOR_TTL_SECONDS }); } catch (_) {}
+}
+function rotatedFromIndex(candidates = [], startIndex = 0) {
+  if (!candidates.length) return [];
+  const index = ((Math.floor(startIndex) % candidates.length) + candidates.length) % candidates.length;
+  return [...candidates.slice(index), ...candidates.slice(0, index)];
+}
 async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
   const apiKey = requireKey(env);
   const requestedBookmakers = consensusBookmakers(env);
   const candidates = Array.isArray(candidatesInput) ? candidatesInput : await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
   const { acceptedLimit, scanLimit } = consensusLimits(env, candidates.length);
+  const fingerprint = candidateFingerprint(candidates);
+  const storedCursor = await readConsensusCursor(env);
+  const candidateCursorBefore = storedCursor && storedCursor.fingerprint === fingerprint ? Math.max(0, Math.floor(Number(storedCursor.index) || 0)) : 0;
+  const candidateStartIndex = candidates.length ? candidateCursorBefore % candidates.length : 0;
+  const scanOrder = rotatedFromIndex(candidates, candidateStartIndex).slice(0, scanLimit);
   const events = [];
   const failures = [];
+  const candidateIdsExamined = [];
   let candidatesExamined = 0, bookmakerRequests = 0, bet365ReferenceRequests = 0, multiBookmakerFallbackRequests = 0, rateLimited = false, capabilityBlocked = false;
-  for (const event of candidates.slice(0, scanLimit)) {
+  for (const event of scanOrder) {
     if (events.length >= acceptedLimit || rateLimited || capabilityBlocked) break;
     candidatesExamined++;
+    candidateIdsExamined.push(clean(event?.id));
     const requestMode = consensusRequestMode(event);
     try {
       const result = requestMode === 'bet365_reference_only' ? await fetchBet365Reference(apiKey, event, fetchImpl) : await fetchMultiBookmakerConsensus(apiKey, event, requestedBookmakers, fetchImpl);
@@ -549,8 +585,11 @@ async function fetchOddsApiIoConsensusFeed(env = {}, fetchImpl = fetch, nowMs = 
       if (reason === 'odds_api_io_http_403') capabilityBlocked = true;
     }
   }
+  const candidateCursorAfter = candidates.length ? (candidateStartIndex + candidatesExamined) % candidates.length : 0;
+  await writeConsensusCursor(env, { fingerprint, index:candidateCursorAfter, updatedAt:nowIso(nowMs) });
+  const partialValidEventsPreserved = (rateLimited || capabilityBlocked) ? events.length : null;
   const mode = multiBookmakerFallbackRequests > 0 ? 'event_only_multi_bookmaker_consensus' : 'active_consensus_plus_bet365_reference';
-  const feed = { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode, candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, governedMarkets:[...GOVERNED_PREMATCH_MARKETS], bet365RequestOnly:multiBookmakerFallbackRequests === 0, bookmakerRequests, bet365ReferenceRequests, multiBookmakerFallbackRequests, rateLimited, capabilityBlocked, failures } };
+  const feed = { source:'odds-api-io-consensus', fetchedAt:nowIso(nowMs), events, discovery:{ mode, candidatesReceived:candidates.length, candidatesExamined, acceptedLimit, scanLimit:Math.min(scanLimit,candidates.length), eventsAccepted:events.length, requestedBookmakers, governedMarkets:[...GOVERNED_PREMATCH_MARKETS], bet365RequestOnly:multiBookmakerFallbackRequests === 0, bookmakerRequests, bet365ReferenceRequests, multiBookmakerFallbackRequests, rateLimited, capabilityBlocked, failures, candidateStartIndex, candidateCursorBefore, candidateCursorAfter, candidateIdsExamined, partialValidEventsPreserved } };
   if (events.length) pendingConsensusReferenceFeed = { apiKey, expiresAt:nowMs + REFERENCE_CACHE_TTL_MS, feed:{ source:'odds-api-io-bet365', fetchedAt:feed.fetchedAt, events } };
   return feed;
 }
@@ -558,4 +597,4 @@ function providerStatus(env = {}) {
   return { providerId:'odds-api-io-bet365', configured:!!clean(env.BETPRO_ODDS_API_IO_KEY), bookmaker:'Bet365', sport:'football', prematchHorizonHours:24, maxQuoteAgeMinutes:15, supportedPeriods:['full_match','first_half','second_half','live'], supportedMarketFamilies:[...GOVERNED_PREMATCH_MARKETS], externalEffects:false };
 }
 
-module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,HIGH_LIQUIDITY_COMPETITION_PATTERNS,competitionLiquidityScore,prioritizeCandidates,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus };
+module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,HIGH_LIQUIDITY_COMPETITION_PATTERNS,competitionLiquidityScore,prioritizeCandidates,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus,CONSENSUS_CURSOR_KEY,CONSENSUS_CURSOR_TTL_SECONDS,candidateFingerprint,readConsensusCursor,writeConsensusCursor,rotatedFromIndex };

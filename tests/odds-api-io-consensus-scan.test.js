@@ -232,3 +232,72 @@ test('stops after first Bet365 capability 403', async () => {
   assert.equal(result.events.length, 0);
   assert.equal(calls, 1);
 });
+
+// 2026-08-06 (issue #837, CEO funnel-analysis directive): real production evidence -- two real
+// scans 21 minutes apart both examined exactly 1 of 10 real candidates before a real 429, and
+// BOTH times it was the exact same eventId, because the scan always restarted at index 0. A
+// first 429 can reflect a real account-level per-minute limit already exhausted, so stopping the
+// CYCLE immediately stays correct -- but the NEXT cycle must not retry the same doomed
+// candidate. These tests prove the persisted rotation cursor fixes exactly that, without
+// weakening the immediate-stop-on-429 behavior within a single cycle.
+class MemoryKV { constructor(){ this.map=new Map(); } async get(key){ return this.map.has(key)?this.map.get(key):null; } async put(key,value){ this.map.set(key,value); } }
+
+test('a 429 on the first candidate makes the next cycle start at the second candidate', async () => {
+  const kv = new MemoryKV();
+  const candidates = [{ id:'first', odds:peerOdds }, { id:'second', odds:peerOdds }];
+  let calls = 0;
+  const fetchImpl = async () => { calls++; return { ok:false, status:429, json:async () => ({}) }; };
+  const first = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs, candidates);
+  assert.equal(first.discovery.candidateIdsExamined[0], 'first');
+  assert.equal(first.discovery.candidateStartIndex, 0);
+  assert.equal(first.discovery.candidateCursorAfter, 1);
+  assert.equal(calls, 1);
+  const second = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs + 60_000, candidates);
+  assert.equal(second.discovery.candidateStartIndex, 1);
+  assert.equal(second.discovery.candidateIdsExamined[0], 'second');
+  assert.equal(calls, 2);
+});
+
+test('rotates through every candidate across cycles instead of always repeating the first', async () => {
+  const kv = new MemoryKV();
+  const candidates = ['a','b','c'].map(id => ({ id, odds:peerOdds }));
+  const fetchImpl = async () => ({ ok:false, status:429, json:async () => ({}) });
+  const examinedFirstIds = [];
+  for (let cycle = 0; cycle < 3; cycle++) {
+    const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs + cycle * 60_000, candidates);
+    examinedFirstIds.push(result.discovery.candidateIdsExamined[0]);
+  }
+  assert.deepEqual(examinedFirstIds, ['a','b','c']);
+  // wraps back to the start after a full rotation
+  const fourth = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs + 3 * 60_000, candidates);
+  assert.equal(fourth.discovery.candidateIdsExamined[0], 'a');
+});
+
+test('a change in the candidate catalog resets the rotation cursor to the start', async () => {
+  const kv = new MemoryKV();
+  const candidates = [{ id:'first', odds:peerOdds }, { id:'second', odds:peerOdds }];
+  const fetchImpl = async () => ({ ok:false, status:429, json:async () => ({}) });
+  await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs, candidates);
+  const newCandidates = [{ id:'third', odds:peerOdds }, { id:'fourth', odds:peerOdds }];
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', LIVE_KV:kv }, fetchImpl, nowMs + 60_000, newCandidates);
+  assert.equal(result.discovery.candidateStartIndex, 0);
+  assert.equal(result.discovery.candidateIdsExamined[0], 'third');
+});
+
+test('preserves a valid event examined before a later candidate hits a real 429', async () => {
+  const candidates = [
+    { id:'good', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds },
+    { id:'blocked', odds:peerOdds }
+  ];
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls++;
+    if (calls === 1) return { ok:true, status:200, json:async () => payload({ Bet365:bet365ProtectedMarkets() }) };
+    return { ok:false, status:429, json:async () => ({}) };
+  };
+  const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
+  assert.equal(result.discovery.rateLimited, true);
+  assert.equal(result.events.length, 1);
+  assert.equal(result.events[0].id, 'good');
+  assert.equal(result.discovery.partialValidEventsPreserved, 1);
+});

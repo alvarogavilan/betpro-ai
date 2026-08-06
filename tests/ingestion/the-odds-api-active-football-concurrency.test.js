@@ -2,7 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   mapWithConcurrency,
-  fetchActiveTheOddsApiFootball
+  fetchActiveTheOddsApiFootball,
+  CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS
 } = require('../../src/ingestion/the-odds-api-active-football');
 
 function response(data, status = 200) {
@@ -113,4 +114,42 @@ test('preserves free event candidates when the quota-consuming odds endpoint ret
   assert.equal(out.discovery.eventCandidates,1);
   assert.equal(out.discovery.overlappingEvents,1);
   assert.equal(out.discovery.oddsRequestFailures[0].error,'provider_http_401');
+});
+
+// 2026-08-06 (issue #837, CEO funnel-analysis directive): real evidence -- two real scans 21
+// minutes apart both returned an identical, stable HTTP 401 for exactly these four sport keys
+// from this provider's own /odds endpoint, every single time, while other sport keys in the
+// same scan either succeeded or hit a real (transient) 429. This proves the confirmed-bad sport
+// keys are skipped without ever spending a real, doomed HTTP call on them, while sport keys not
+// on that list are still queried normally in the same scan.
+test('skips the odds request for confirmed-unauthorized sport keys without aborting other sport keys',async()=>{
+  const now=Date.parse('2026-07-14T12:00:00.000Z');
+  const kickoff='2026-07-14T18:00:00.000Z';
+  const [firstUnauthorized]=[...CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS];
+  const sports=[
+    { key:firstUnauthorized,title:'Unauthorized League',group:'Soccer',active:true,has_outrights:false },
+    { key:'soccer_healthy',title:'Healthy League',group:'Soccer',active:true,has_outrights:false }
+  ];
+  let oddsCallsForUnauthorized=0;
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v4/sports/') return response(sports);
+    if(parsed.pathname===`/v4/sports/${firstUnauthorized}/events`) return response([{ id:'u1',sport_key:firstUnauthorized,commence_time:kickoff,home_team:'UHome',away_team:'UAway' }]);
+    if(parsed.pathname==='/v4/sports/soccer_healthy/events') return response([{ id:'h1',sport_key:'soccer_healthy',commence_time:kickoff,home_team:'HHome',away_team:'HAway' }]);
+    if(parsed.pathname===`/v4/sports/${firstUnauthorized}/odds/`){ oddsCallsForUnauthorized++; return response({},401); }
+    if(parsed.pathname==='/v4/sports/soccer_healthy/odds/') return response([{
+      id:'h1',sport_key:'soccer_healthy',sport_title:'Healthy League',commence_time:kickoff,home_team:'HHome',away_team:'HAway',
+      bookmakers:[{ key:'book',title:'Book',last_update:'2026-07-14T12:00:00.000Z',markets:[{ key:'h2h',outcomes:[{ name:'Home',price:2.1 },{ name:'Draw',price:3.2 },{ name:'Away',price:3.4 }] }] }]
+    }]);
+    throw new Error(`unexpected_url:${url}`);
+  };
+  const out=await fetchActiveTheOddsApiFootball({ BETPRO_THE_ODDS_API_KEY:'key',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'2',BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1' },fetchImpl,now,[]);
+  assert.equal(oddsCallsForUnauthorized,0);
+  assert.deepEqual(out.discovery.sportKeysSkippedByPersistent401,[firstUnauthorized]);
+  assert.equal(out.discovery.oddsRequestFailures.length,0);
+  assert.equal(out.discovery.successfulSportKeys.includes('soccer_healthy'),true);
+  assert.equal(out.events.length,1);
+  assert.equal(out.events[0].homeTeam,'HHome');
+  // the skipped competition's real events are still surfaced for other providers to match against
+  assert.equal(out.eventCandidates.some(candidate=>candidate.id==='u1'),true);
 });
