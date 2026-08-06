@@ -131,3 +131,34 @@ test('LIVE_CRON runs the governed live cycle exactly once per tick, without re-i
   assert.equal(LIVE_KV.putCounts.get(STATE_KEY) || 0, 0, 'LIVE_CRON must not re-run the prematch feed orchestrator (by design, quota isolation)');
   assert.equal(LIVE_KV.putCounts.get(PRIVATE_REVIEW_STATUS_KEY), 1, 'the governed live lane must run exactly once per LIVE_CRON tick, not zero or twice');
 });
+
+// Real production evidence (2026-08-06): PREMATCH_CRON fired hourly and completed every time
+// (confirmed via Cloudflare's own cron execution log), yet every other tick still finished with
+// scheduler.reason==='adaptive_cadence', eventsReceived=0, and every provider NOT_ATTEMPTED. Root
+// cause: the real cron fires every hour, but scanCadence()'s own overnight interval (120 minutes,
+// Europe/Madrid) only lets one hourly tick out of every two actually reach the pipeline -- the
+// PREMATCH_CRON trigger being hourly says nothing about how often the pipeline itself runs.
+// BETPRO_PREMATCH_CRON_AUTHORITATIVE (prematchRuntimeEnv(), live-prematch-schedule-v50.js) fixes
+// exactly this, end to end through the real worker.scheduled() entrypoint -- not just the isolated
+// cron-scheduler.js unit.
+test('a second PREMATCH_CRON tick well inside the configured interval still runs for real, instead of finishing as adaptive_cadence', async () => {
+  const LIVE_KV = countingKv();
+  const env = { ...BASE_ENV, LIVE_KV };
+  const firstTick = Date.parse('2026-07-27T22:07:00.000Z');
+  await worker.scheduled({ cron: PREMATCH_CRON, scheduledTime: firstTick }, env, CTX);
+  const firstState = JSON.parse(LIVE_KV._raw.get(STATE_KEY));
+  // The fixture pipeline always surfaces a real candidate, which keeps cadence at the fastest
+  // (15-minute, 'candidate_follow_up') mode -- a real overnight idle window is covered precisely
+  // (previousState with no candidate, mode 'overnight') by the isolated cron-scheduler.js unit
+  // tests above. This end-to-end test instead proves the same mechanism through the real
+  // worker.scheduled() entrypoint: a tick that arrives before ANY configured interval has
+  // elapsed must still run, not be skipped.
+  const secondTick = firstTick + 5 * 60_000; // 5 minutes later -- not due under any configured cadence (min 15)
+  await worker.scheduled({ cron: PREMATCH_CRON, scheduledTime: secondTick }, env, CTX);
+  const secondState = JSON.parse(LIVE_KV._raw.get(STATE_KEY));
+  assert.notEqual(secondState.finishedAt, firstState.finishedAt, 'the second hourly tick must genuinely run, not be skipped by the cadence gate');
+  assert.equal(LIVE_KV.putCounts.get(STATE_KEY), 2, 'both hourly PREMATCH ticks must reach the pipeline, not just the first');
+
+  const status = await schedulerPublicStatus(env, { nowMs: secondTick });
+  assert.notEqual(status.scheduler.status, 'not_run');
+});

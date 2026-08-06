@@ -34,6 +34,12 @@ function kv(env) { return env?.LIVE_KV || env?.BETPRO_MEMORY || null; }
 function schedulerEnabled(env = {}) { return env.BETPRO_CRON_ENABLED === 'true' || env.BETPRO_SCHEDULER_ENABLED === 'true'; }
 function dryRunEnabled(env = {}, options = {}) { return options.dryRun !== false && env.BETPRO_CRON_DRY_RUN !== 'false'; }
 function clean(value){ return String(value ?? '').trim(); }
+// Set only by prematchRuntimeEnv() (src/runtime/live-prematch-schedule-v50.js) for the dedicated
+// hourly PREMATCH_CRON ('7 * * * *') tick. It bypasses only the adaptive-cadence temporal gate
+// below -- the lock, real provider rate limits/cooldowns inside pipelineRunner, and every
+// downstream governance gate (Bet365, 3-bookmaker minimum, freshness, Value, evidence, committee,
+// Shadow Ledger, human review) are untouched. LIVE_CRON ('*/15 * * * *') never sets this.
+function prematchCronAuthoritative(env = {}) { return clean(env.BETPRO_PREMATCH_CRON_AUTHORITATIVE).toLowerCase() === 'true'; }
 function remoteProviderConfigured(env = {}) {
   if (env.BETPRO_FEED_PROVIDER_ENABLED !== 'true') return false;
   if (clean(env.BETPRO_ODDS_API_IO_KEY)) return true;
@@ -207,7 +213,8 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
   try {
     const previousState = (await readState(env)).state;
     const cadence = scanCadence(env, previousState, nowMs);
-    if (!force && !cadence.due) {
+    const cadenceOverride = force || prematchCronAuthoritative(env);
+    if (!cadenceOverride && !cadence.due) {
       const skipped = { ok: true, skipped: true, reason: 'adaptive_cadence', runId, version: SCHEDULER_VERSION, dryRun: effectiveDryRun, startedAt, cron: controller?.cron || null, cadence };
       await audit(env, 'scheduler_cadence_skipped', skipped, nowMs);
       return skipped;
@@ -335,5 +342,6 @@ module.exports = {
   runCronScheduler,
   schedulerStatus,
   publicProviderError,
-  schedulerPublicStatus
+  schedulerPublicStatus,
+  prematchCronAuthoritative
 };

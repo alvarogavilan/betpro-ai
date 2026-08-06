@@ -22,6 +22,18 @@ test('preserves a versioned additive schema without receipt identifiers',()=>{
   assert.equal('chatId' in result,false);
 });
 
+test('THE_ODDS_API reports attempted:true only when the PREMATCH lane genuinely ran',()=>{
+  const skipped=observability.buildPickStatusObservability(status({attempted:false,fixturesReceived:0,nearestBlocker:'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION'},{}));
+  const theOddsApiSkipped=skipped.providers.find(entry=>entry.provider==='THE_ODDS_API');
+  assert.equal(theOddsApiSkipped.attempted,false);
+  assert.equal(theOddsApiSkipped.response,'NOT_ATTEMPTED');
+
+  const attempted=observability.buildPickStatusObservability(status({attempted:true,fixturesReceived:9,nearestBlocker:null},{}));
+  const theOddsApiAttempted=attempted.providers.find(entry=>entry.provider==='THE_ODDS_API');
+  assert.equal(theOddsApiAttempted.attempted,true,'a genuinely executed PREMATCH_CRON cycle must report the primary provider as attempted');
+  assert.equal(theOddsApiAttempted.freshDataObtained,true);
+});
+
 test('zero fixtures creates cycle blocker but no ghost candidate',()=>{
   const result=observability.buildPickStatusObservability(status({fixturesReceived:0,nearestBlocker:'THE_ODDS_API_RATE_LIMITED'},{}));
   assert.equal(result.funnel.prematch.fixturesReceived,0);
