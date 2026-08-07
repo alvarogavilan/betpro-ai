@@ -212,6 +212,28 @@ test('live radar scan defers to a stale snapshot instead of making fresh calls w
   assert.equal(second.eventsAnalyzed,1);
 });
 
+// 2026-08-07 (issue #837 follow-through): real evidence (audit-only scan runs 31170928056 and
+// 31171800249) showed the deferral above only helps once a stale snapshot exists. On a cold
+// cache -- the exact state of a fresh Worker isolate, a freshly expired KV snapshot, or a scope
+// fingerprint that changed after a deploy -- the previous code had nothing to fall back on and
+// made real calls anyway, competing with the PREMATCH critical window it was supposed to respect.
+test('live radar scan defers with zero real calls when a priority reservation is active and no snapshot exists to fall back on',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const { reserveCriticalWindow }=await import('../src/intelligence/api-football-priority-reservation.js');
+  const env={ BETPRO_API_FOOTBALL_KEY:'cold-cache-priority-test-key',LIVE_KV:kvMock() };
+  await reserveCriticalWindow(env,Date.now(),60_000);
+  let fetchCalls=0;
+  const fetchImpl=async url=>{ fetchCalls+=1; throw new Error(`must_not_call_${url}`); };
+  const result=await runLiveRadarScan(env,{ fetchImpl,limit:4 });
+  assert.equal(fetchCalls,0,'no real provider requests should be made while a priority reservation is active with no snapshot to reuse');
+  assert.equal(result.ok,true);
+  assert.equal(result.degraded,true);
+  assert.equal(result.eventsAnalyzed,0);
+  assert.equal(result.events.length,0);
+  assert.equal(result.scanCache.deferredForPriority,true);
+  assert.equal(result.scanCache.stale,false);
+});
+
 test('live radar admin scan fails closed without API-Football credentials',async()=>{
   const { runLiveRadarScan }=await loadModule();
   const result=await runLiveRadarScan({}, { fetchImpl:async()=>{ throw new Error('must_not_call'); } });
