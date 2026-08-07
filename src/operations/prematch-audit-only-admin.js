@@ -1,6 +1,7 @@
 const { runFeedPickPipeline } = require('../ingestion/feed-pipeline');
 const { apiFootballRateSnapshot, requestApiFootballStatus } = require('../intelligence/api-football-backpressure');
 const { DEFAULT_API_BASE } = require('../intelligence/intelligence-evidence-join');
+const { extractSelectedBookmakers } = require('../ingestion/odds-api-io-selected-consensus');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 function text(value) { return String(value ?? '').trim(); }
@@ -157,4 +158,50 @@ async function handleApiFootballMinimalDiagnostic(request, env = {}, fetchImpl =
   }, ok ? 200 : 424);
 }
 
-module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+// 2026-08-07 (issue #837, CEO directive): confirm which of five real possibilities explains
+// why the pipeline never sees a 3rd real bookmaker via odds-api.io -- (1) the Worker is using a
+// stale API key, (2) Cloudflare holds a different secret than expected, (3) an active Ultra plan
+// is real but the request itself filters bookmakers, (4) the API returns more bookmakers and the
+// pipeline discards them, or (5) the Ultra plan isn't actually being used. A single, real,
+// read-only GET to odds-api.io's own /bookmakers/selected using the exact production
+// BETPRO_ODDS_API_IO_KEY, returning the RAW response body verbatim (not just the names this
+// codebase's own selectedConsensusNames() filter extracts) plus a keyFingerprint so this can be
+// compared against whatever key value the account owner confirms was actually rotated onto the
+// Ultra plan. Deliberately GET-only -- unlike odds-api-io-bookmaker-selection-admin.js, this
+// endpoint never calls /bookmakers/selected/select and can never mutate the account.
+const ODDS_API_IO_BASE_URL = 'https://api.odds-api.io/v3';
+async function handleOddsApiIoAccountDiagnostic(request, env = {}, fetchImpl = fetch) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'POST' && request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const calledAt = new Date().toISOString();
+  const fingerprint = await keyFingerprint(env.BETPRO_ODDS_API_IO_KEY);
+  const apiKey = text(env.BETPRO_ODDS_API_IO_KEY);
+  if (!apiKey) return json({ ok: false, error: 'ODDS_API_IO_KEY_NOT_CONFIGURED', calledAt, keyFingerprint: fingerprint }, 424);
+  const endpointPath = '/bookmakers/selected';
+  const url = `${ODDS_API_IO_BASE_URL}${endpointPath}?apiKey=${encodeURIComponent(apiKey)}`;
+  let httpStatus = null, rawResponseBody = null, ok = false, error = null;
+  try {
+    const response = await guardedFetch(fetchImpl)(url, { headers: { accept: 'application/json' } });
+    httpStatus = Number(response?.status || 0);
+    ok = response?.ok === true;
+    try { rawResponseBody = await response.json(); } catch { rawResponseBody = null; }
+  } catch (err) {
+    error = text(err?.message || err);
+  }
+  const selectedBookmakers = extractSelectedBookmakers(rawResponseBody);
+  return json({
+    ok,
+    calledAt,
+    keyFingerprint: fingerprint,
+    endpoint: endpointPath,
+    httpStatus,
+    error,
+    // Verbatim provider response -- only ever bookmaker names/plan metadata, never a secret.
+    rawResponseBody,
+    selectedBookmakers,
+    selectedBookmakerCount: selectedBookmakers.length,
+    safety: { mode: 'ODDS_API_IO_ACCOUNT_DIAGNOSTIC', telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0, mutatesAccount: false, httpMethodUsed: 'GET' }
+  }, ok ? 200 : (httpStatus || 424));
+}
+
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
