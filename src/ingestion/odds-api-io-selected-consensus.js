@@ -2,6 +2,18 @@ const { fetchApiFootballThirdBookmaker } = require('./api-football-third-bookmak
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 
 const BASE_URL='https://api.odds-api.io/v3';
+// Issue #837 CTO directive 2026-08-07 (second round): real evidence -- two separate real scans
+// both showed /bookmakers/selected succeeding, immediately followed (same cycle, no gap) by the
+// per-candidate /odds call for that exact real roster getting odds_api_io_http_429. The account's
+// real selected-bookmaker roster is effectively static operational metadata (confirmed unchanged
+// -- Bet365 + Winamax FR -- across this entire multi-hour session), so caching it removes one of
+// the two back-to-back real odds-api.io calls entirely for any cycle within the cache window,
+// leaving only the single real price-fetch call. Mirrors the exact TTL shape already proven for
+// the Bet365 catalog cache (odds-api-io-bet365-adapter.js CATALOG_FRESH_TTL_MS/
+// CATALOG_STALE_FALLBACK_TTL_MS).
+const SELECTED_BOOKMAKERS_CACHE_KEY='provider:odds-api-io:selected-bookmakers:v1';
+const SELECTED_BOOKMAKERS_FRESH_TTL_MS=10*60*1000;
+const SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS=6*60*60*1000;
 const MAX_SCAN_LIMIT=12;
 // 2026-08-04: briefly raised to 8 after real evidence that a cap of 2 stopped the search after
 // only 2 of 10 real candidates. Reverted back to 2 after the very next real scan in a clean
@@ -104,13 +116,50 @@ function shouldAttemptSelectedConsensusRecovery(feed={}){
   if(feed?.discovery?.capabilityBlocked===true)return true;
   return (Array.isArray(feed?.discovery?.failures)?feed.discovery.failures:[]).some(failure=>RECOVERABLE_CONSENSUS_FAILURES.has(failureReason(failure)));
 }
+function selectedBookmakersStore(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
+async function readSelectedBookmakersCache(env={}){
+  const store=selectedBookmakersStore(env);
+  if(!store?.get)return null;
+  try{
+    const raw=await store.get(SELECTED_BOOKMAKERS_CACHE_KEY);
+    const parsed=raw?JSON.parse(raw):null;
+    return parsed&&Array.isArray(parsed.selected)&&Number.isFinite(Date.parse(parsed.fetchedAt||''))?parsed:null;
+  }catch(_){return null;}
+}
+async function writeSelectedBookmakersCache(env={},selected=[],nowMs=Date.now()){
+  const store=selectedBookmakersStore(env);
+  if(!store?.put)return;
+  try{await store.put(SELECTED_BOOKMAKERS_CACHE_KEY,JSON.stringify({fetchedAt:new Date(nowMs).toISOString(),selected}),{expirationTtl:Math.ceil(SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS/1000)});}catch(_){}
+}
+function usableCachedSelectedBookmakers(cached,nowMs=Date.now(),maxAgeMs=SELECTED_BOOKMAKERS_FRESH_TTL_MS){
+  if(!cached)return null;
+  const ageMs=nowMs-Date.parse(cached.fetchedAt||'');
+  if(!Number.isFinite(ageMs)||ageMs<0||ageMs>maxAgeMs)return null;
+  return cached.selected;
+}
+async function accountSelectedBookmakers(env,fetchImpl,nowMs,discovery){
+  const cached=await readSelectedBookmakersCache(env);
+  const fresh=usableCachedSelectedBookmakers(cached,nowMs,SELECTED_BOOKMAKERS_FRESH_TTL_MS);
+  if(fresh){discovery.selectedEndpointStatus=200;discovery.selectedBookmakersSource='cache';return{ok:true,selected:fresh};}
+  const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey:clean(env.BETPRO_ODDS_API_IO_KEY)}),fetchImpl);
+  discovery.selectedEndpointStatus=selectedResponse.status;
+  discovery.selectedBookmakersSource='live';
+  if(!selectedResponse.ok){
+    const stale=usableCachedSelectedBookmakers(cached,nowMs,SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS);
+    if(stale&&selectedResponse.status===429){discovery.selectedBookmakersSource='stale_cache_after_rate_limit';return{ok:true,selected:stale};}
+    return{ok:false,status:selectedResponse.status};
+  }
+  const selected=extractSelectedBookmakers(selectedResponse.body);
+  await writeSelectedBookmakersCache(env,selected,nowMs);
+  return{ok:true,selected};
+}
 async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,nowMs=Date.now(),events=[],requestedBookmakers=[]){
   const apiKey=clean(env.BETPRO_ODDS_API_IO_KEY),candidates=Array.isArray(events)?events:[],requested=uniqueNames(requestedBookmakers);
-  const discovery={attempted:true,selectedEndpointStatus:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,acceptedMarket:null,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[]};
+  const discovery={attempted:true,selectedEndpointStatus:null,selectedBookmakersSource:null,requestedBookmakers:requested,selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidates.length,candidatesExamined:0,eventsAccepted:0,acceptedMarket:null,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[]};
   if(!apiKey){discovery.capabilityBlocked=true;discovery.failures.push({reason:'provider_missing_env_BETPRO_ODDS_API_IO_KEY'});return{events:[],discovery};}
-  const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);discovery.selectedEndpointStatus=selectedResponse.status;
-  if(!selectedResponse.ok){discovery.rateLimited=selectedResponse.status===429;discovery.capabilityBlocked=selectedResponse.status===401||selectedResponse.status===403;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:`odds_api_io_http_${selectedResponse.status||'unknown'}`});return{events:[],discovery};}
-  const selected=extractSelectedBookmakers(selectedResponse.body),usable=selectedConsensusNames(requested,selected);discovery.selectedBookmakers=selected;discovery.usableBookmakers=usable;
+  const rosterResult=await accountSelectedBookmakers(env,fetchImpl,nowMs,discovery);
+  if(!rosterResult.ok){discovery.rateLimited=rosterResult.status===429;discovery.capabilityBlocked=rosterResult.status===401||rosterResult.status===403;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:`odds_api_io_http_${rosterResult.status||'unknown'}`});return{events:[],discovery};}
+  const selected=rosterResult.selected,usable=selectedConsensusNames(requested,selected);discovery.selectedBookmakers=selected;discovery.usableBookmakers=usable;
   // Issue #837 CTO directive 2026-08-07: Bet365 alone (no real peer selected on the account) is
   // still a usable real reference -- the remaining bookmaker(s) can come from API-Football (see
   // requiredAdditionalBookmakers in api-football-third-bookmaker.js, which already asks for as
@@ -238,4 +287,4 @@ function installSelectedConsensusRecovery(adapter){
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});return adapter;
 }
-module.exports={BASE_URL,MAX_SCAN_LIMIT,MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,ACCOUNT_SELECTED_PEER_ALLOWLIST,RECOVERABLE_CONSENSUS_FAILURES,collectNames,extractSelectedBookmakers,selectedConsensusNames,bookmakerSet,allBookmakers,anyBet365Coverage,failureReason,attemptContext,ageSeconds,marketNeedingThirdBookmaker,shouldAttemptSelectedConsensusRecovery,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery,exactMarketKey,bookmakersByProviderFromOdds,canonicalDistinctBookmakerCount};
+module.exports={BASE_URL,MAX_SCAN_LIMIT,MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,ACCOUNT_SELECTED_PEER_ALLOWLIST,RECOVERABLE_CONSENSUS_FAILURES,SELECTED_BOOKMAKERS_CACHE_KEY,SELECTED_BOOKMAKERS_FRESH_TTL_MS,SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS,collectNames,extractSelectedBookmakers,selectedConsensusNames,bookmakerSet,allBookmakers,anyBet365Coverage,failureReason,attemptContext,ageSeconds,marketNeedingThirdBookmaker,shouldAttemptSelectedConsensusRecovery,readSelectedBookmakersCache,writeSelectedBookmakersCache,accountSelectedBookmakers,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery,exactMarketKey,bookmakersByProviderFromOdds,canonicalDistinctBookmakerCount};
