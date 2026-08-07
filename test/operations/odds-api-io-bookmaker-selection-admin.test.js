@@ -96,6 +96,10 @@ test('fails closed without Bet365 and reports a rejected Unibet account mutation
   assert.equal(rejected.mutated,false);
   assert.equal(rejected.crossProviderFallbackAvailable,true);
   assert.deepEqual(rejectedCalls,['GET','PUT']);
+  // 2026-08-07 real evidence (issue #837): a real 403 from odds-api.io's own /select endpoint
+  // must surface its exact response body, not just the bare status -- the body was already
+  // being fetched and silently dropped before this fix.
+  assert.deepEqual(rejected.providerResponseBody,{error:'not allowed'});
 });
 
 test('admin endpoint requires authorization and exact explicit confirmation',async()=>{

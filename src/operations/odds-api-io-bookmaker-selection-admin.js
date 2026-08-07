@@ -39,7 +39,11 @@ export async function ensureThirdConsensusBookmaker(env={},fetchImpl=fetch,nowMs
   }
   const selectResponse=await providerCall(fetchImpl,endpoint('/bookmakers/selected/select',apiKey,{bookmakers:TARGET_BOOKMAKER}),{method:'PUT'});
   if(!selectResponse.ok){
-    const result={ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:selectResponse.status||424,target:TARGET_BOOKMAKER,mode:'ACCOUNT_SELECTION_REQUIRED',before,after:before,crossProviderFallbackAvailable:crossProviderReady(env,before),providerStatuses:{readBefore:beforeResponse.status,select:selectResponse.status,readAfter:null},mutated:false,at};
+    // 2026-08-07 (issue #837, CEO directive): the real rejection reason from odds-api.io itself
+    // (e.g. "plan does not include this bookmaker") was already being fetched into
+    // selectResponse.body but silently dropped -- the caller only ever saw a bare httpStatus.
+    // Surface it verbatim so a real 403/4xx rejection is diagnosable without guessing.
+    const result={ok:false,error:'BOOKMAKER_SELECTION_FAILED',httpStatus:selectResponse.status||424,providerResponseBody:selectResponse.body,target:TARGET_BOOKMAKER,mode:'ACCOUNT_SELECTION_REQUIRED',before,after:before,crossProviderFallbackAvailable:crossProviderReady(env,before),providerStatuses:{readBefore:beforeResponse.status,select:selectResponse.status,readAfter:null},mutated:false,at};
     await writeAudit(env,result);
     return result;
   }
