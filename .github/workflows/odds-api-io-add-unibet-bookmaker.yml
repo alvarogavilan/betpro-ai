@@ -1,0 +1,81 @@
+name: Odds-API.io Add Unibet Bookmaker (explicitly authorized account mutation)
+
+# Issue #837: CEO explicitly authorized adding Unibet to the odds-api.io account's selected
+# bookmakers, via the already-existing, already-deployed ensureThirdConsensusBookmaker
+# (odds-api-io-bookmaker-selection-admin.js), reached through
+# /api/admin/providers/odds-api-io/select-peer. This is a REAL account mutation -- it can call
+# PUT /bookmakers/selected/select on the live odds-api.io account. It requires an explicit
+# {"confirmed":true,"bookmaker":"Unibet"} body and is idempotent (a no-op if Unibet, or 3+
+# bookmakers, are already selected). Bet365 and Winamax FR are never removed -- the underlying
+# provider call only ever adds a bookmaker, never removes one. Result can contain real account
+# state, so it is printed only to this job's own log and uploaded as an artifact -- never posted
+# to a public issue.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-odds-api-io-add-unibet-bookmaker
+  cancel-in-progress: false
+
+jobs:
+  add-unibet:
+    name: Real, explicitly-authorized odds-api.io account mutation (add Unibet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Add Unibet to the account's selected bookmakers (explicitly confirmed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
+            --output add-unibet-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/providers/odds-api-io/select-peer" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"confirmed":true,"bookmaker":"Unibet"}')
+          echo "HTTP status: $http_status"
+          echo '--- ADD UNIBET RESULT (full JSON) ---'
+          cat add-unibet-result.json
+          echo '--- END ADD UNIBET RESULT ---'
+
+      - name: Independently re-verify via the read-only account diagnostic (separate code path)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
+            --output verify-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/odds-api-io-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          echo "Verify HTTP status: $http_status"
+          echo '--- INDEPENDENT VERIFICATION RESULT (full JSON) ---'
+          cat verify-result.json
+          echo '--- END INDEPENDENT VERIFICATION RESULT ---'
+
+      - name: Upload results as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-api-io-add-unibet-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            add-unibet-result.json
+            verify-result.json
