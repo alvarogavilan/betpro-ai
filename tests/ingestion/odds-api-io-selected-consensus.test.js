@@ -11,7 +11,8 @@ const {
   installSelectedConsensusRecovery,
   exactMarketKey,
   bookmakersByProviderFromOdds,
-  canonicalDistinctBookmakerCount
+  canonicalDistinctBookmakerCount,
+  SELECTED_BOOKMAKERS_FRESH_TTL_MS
 } = require('../../src/ingestion/odds-api-io-selected-consensus');
 
 class MemoryKV {
@@ -685,4 +686,94 @@ test('Bet365 obtained once from odds-api.io + 2 real peers from API-Football => 
   const bookmakersByProvider=result.events[0].bookmakersByProvider;
   assert.deepEqual(bookmakersByProvider,{'odds-api-io':['bet365'],'api-football':['pinnacle','unibet']});
   assert.equal(result.events[0].canonicalDistinctBookmakers,3);
+});
+
+// ---------------------------------------------------------------------------------------------
+// CTO directive 2026-08-07 (second round, issue #837): real evidence -- two separate real scans
+// showed /bookmakers/selected succeeding, immediately followed (same cycle, no gap) by the
+// per-candidate /odds call for that exact real roster getting odds_api_io_http_429. The account's
+// real selected-bookmaker roster is static operational metadata (confirmed unchanged all
+// session), so caching it removes one of the two back-to-back real odds-api.io calls entirely for
+// any cycle within the cache window.
+// ---------------------------------------------------------------------------------------------
+
+test('a fresh cached selected-bookmaker roster is reused -- no /bookmakers/selected request at all',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',calls=[];
+  const kv=new MemoryKV();
+  await kv.put('provider:odds-api-io:selected-bookmakers:v1',JSON.stringify({fetchedAt:new Date(now-60_000).toISOString(),selected:['Bet365','Winamax FR']}));
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    calls.push({path:parsed.pathname,bookmakers,method:options.method||'GET'});
+    if(parsed.pathname.endsWith('/bookmakers/selected'))throw new Error('must_not_call_bookmakers_selected_when_a_fresh_cache_exists');
+    if(bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},
+    fetchImpl,
+    now,
+    [event(now)],
+    ['Bet365','SingBet','Unibet','William Hill','Betway']
+  );
+
+  assert.equal(result.discovery.selectedBookmakersSource,'cache');
+  assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Winamax FR']);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].bookmakers,'Bet365,Winamax FR');
+});
+
+test('a real /bookmakers/selected success is cached and reused by the next call within the same process',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z';
+  const kv=new MemoryKV();
+  let selectedCalls=0;
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.pathname.endsWith('/bookmakers/selected')){selectedCalls++;return response({selectedBookmakers:['Bet365','Winamax FR']});}
+    if(bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    throw new Error(`unexpected_request:${url}`);
+  };
+  const env={BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv};
+
+  const first=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,now,[event(now)],['Bet365']);
+  assert.equal(first.discovery.selectedBookmakersSource,'live');
+  assert.equal(selectedCalls,1);
+
+  const second=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,now+30_000,[event(now)],['Bet365']);
+  assert.equal(second.discovery.selectedBookmakersSource,'cache');
+  assert.equal(selectedCalls,1,'the second call must reuse the cached roster instead of calling /bookmakers/selected again');
+});
+
+test('an expired cached roster is not reused -- a fresh /bookmakers/selected call is made',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z';
+  const kv=new MemoryKV();
+  await kv.put('provider:odds-api-io:selected-bookmakers:v1',JSON.stringify({fetchedAt:new Date(now-SELECTED_BOOKMAKERS_FRESH_TTL_MS-1000).toISOString(),selected:['Bet365','Winamax FR']}));
+  let selectedCalls=0;
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.pathname.endsWith('/bookmakers/selected')){selectedCalls++;return response({selectedBookmakers:['Bet365','Winamax FR']});}
+    if(bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},fetchImpl,now,[event(now)],['Bet365']);
+  assert.equal(result.discovery.selectedBookmakersSource,'live');
+  assert.equal(selectedCalls,1);
+});
+
+test('a real /bookmakers/selected 429 falls back to a stale cached roster instead of failing closed',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z';
+  const kv=new MemoryKV();
+  await kv.put('provider:odds-api-io:selected-bookmakers:v1',JSON.stringify({fetchedAt:new Date(now-SELECTED_BOOKMAKERS_FRESH_TTL_MS-1000).toISOString(),selected:['Bet365','Winamax FR']}));
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.pathname.endsWith('/bookmakers/selected'))return response({message:'rate limited'},429);
+    if(bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},fetchImpl,now,[event(now)],['Bet365']);
+  assert.equal(result.discovery.selectedBookmakersSource,'stale_cache_after_rate_limit');
+  assert.deepEqual(result.discovery.usableBookmakers,['Bet365','Winamax FR']);
 });
