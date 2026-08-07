@@ -111,7 +111,11 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   const selectedResponse=await requestJson(apiUrl('/bookmakers/selected',{apiKey}),fetchImpl);discovery.selectedEndpointStatus=selectedResponse.status;
   if(!selectedResponse.ok){discovery.rateLimited=selectedResponse.status===429;discovery.capabilityBlocked=selectedResponse.status===401||selectedResponse.status===403;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:`odds_api_io_http_${selectedResponse.status||'unknown'}`});return{events:[],discovery};}
   const selected=extractSelectedBookmakers(selectedResponse.body),usable=selectedConsensusNames(requested,selected);discovery.selectedBookmakers=selected;discovery.usableBookmakers=usable;
-  if(!usable.some(name=>name.toLowerCase()==='bet365')||usable.length<2){discovery.selectionInsufficient=true;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKERS_INSUFFICIENT',available:selected,usable,minimumSelectedRequired:2});return{events:[],discovery};}
+  // Issue #837 CTO directive 2026-08-07: Bet365 alone (no real peer selected on the account) is
+  // still a usable real reference -- the remaining bookmaker(s) can come from API-Football (see
+  // requiredAdditionalBookmakers in api-football-third-bookmaker.js, which already asks for as
+  // many as are missing, not just one). Only a genuinely missing Bet365 selection is insufficient.
+  if(!usable.some(name=>name.toLowerCase()==='bet365')){discovery.selectionInsufficient=true;discovery.failures.push({stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKERS_INSUFFICIENT',available:selected,usable,minimumSelectedRequired:1});return{events:[],discovery};}
   discovery.thirdBookmakerRequired=usable.length<3;
   const accepted=[];
   // Phase 1 (issue #837, CEO 2026-08-06 directive: "la prioridad del presupuesto debe seguir
@@ -176,15 +180,61 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   if(!accepted.length&&discovery.thirdBookmakerRequired)discovery.selectionInsufficient=true;
   return{events:accepted,discovery};
 }
-function failedRecovery(error,candidateCount=0){return{attempted:true,selectedEndpointStatus:null,requestedBookmakers:[],selectedBookmakers:[],usableBookmakers:[],governedSelectedPeerAllowlist:[...ACCOUNT_SELECTED_PEER_ALLOWLIST],candidatesReceived:candidateCount,candidatesExamined:0,eventsAccepted:0,acceptedMarket:null,rateLimited:false,capabilityBlocked:false,selectionInsufficient:false,thirdBookmakerRequired:false,apiFootballThirdSourceAttempts:0,apiFootballThirdBookmaker:null,apiFootballThirdBookmakers:[],failures:[{stage:'SELECTED_BOOKMAKERS',reason:'SELECTED_BOOKMAKER_RECOVERY_FAILED',detail:clean(error?.message||error).slice(0,160)}]};}
+function selectedConsensusFeedShape(adapter,candidates,requestedBookmakers,recovery,nowMs){
+  const discovery=recovery.discovery;
+  const mode=discovery.eventsAccepted>0
+    ?(discovery.apiFootballThirdSourceAttempts>0?'cross_provider_three_bookmaker_consensus':'account_selected_multi_bookmaker_consensus')
+    :(discovery.selectionInsufficient?'account_selected_bookmakers_insufficient':'account_selected_consensus_no_candidate_completed');
+  return{
+    source:'odds-api-io-consensus',
+    fetchedAt:new Date(nowMs).toISOString(),
+    events:recovery.events,
+    discovery:{
+      mode,
+      candidatesReceived:candidates.length,
+      candidatesExamined:discovery.candidatesExamined,
+      acceptedLimit:candidates.length,
+      scanLimit:candidates.length,
+      eventsAccepted:discovery.eventsAccepted,
+      requestedBookmakers,
+      governedMarkets:Array.isArray(adapter?.GOVERNED_PREMATCH_MARKETS)?[...adapter.GOVERNED_PREMATCH_MARKETS]:[...(adapter?.GOVERNED_PREMATCH_MARKETS||[])],
+      bet365RequestOnly:true,
+      bookmakerRequests:1+discovery.candidatesExamined,
+      bet365ReferenceRequests:0,
+      multiBookmakerFallbackRequests:0,
+      rateLimited:discovery.rateLimited,
+      capabilityBlocked:discovery.capabilityBlocked,
+      failures:discovery.failures,
+      selectedBookmakerConsensus:discovery,
+      recoveryTriggeredBy:'primary_account_selected_consensus'
+    }
+  };
+}
 function installSelectedConsensusRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
   const original=adapter.fetchOddsApiIoConsensusFeed;if(typeof original!=='function')return adapter;
   adapter.fetchOddsApiIoConsensusFeed=async function(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=null){
-    const feed=await original.call(adapter,env,fetchImpl,nowMs,candidatesInput);
-    if(!shouldAttemptSelectedConsensusRecovery(feed))return feed;
     const candidates=Array.isArray(candidatesInput)?candidatesInput:[];
-    try{const recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,feed.discovery.requestedBookmakers||[]);const mode=recovery.events.length?(recovery.discovery.apiFootballThirdSourceAttempts>0?'cross_provider_three_bookmaker_consensus':'account_selected_multi_bookmaker_consensus'):feed.discovery.mode;return{...feed,events:recovery.events,discovery:{...feed.discovery,selectedBookmakerConsensus:recovery.discovery,eventsAccepted:recovery.events.length,capabilityBlocked:recovery.events.length?false:feed.discovery.capabilityBlocked,mode,recoveryTriggeredBy:feed.discovery.capabilityBlocked===true?'capability_blocked':'insufficient_bookmakers'}};}catch(error){return{...feed,discovery:{...feed.discovery,selectedBookmakerConsensus:failedRecovery(error,candidates.length),recoveryTriggeredBy:feed.discovery.capabilityBlocked===true?'capability_blocked':'insufficient_bookmakers'}};}
+    const requestedBookmakers=typeof adapter.consensusBookmakers==='function'?adapter.consensusBookmakers(env):[];
+    let recovery=null;
+    try{recovery=await fetchSelectedBookmakerConsensus(adapter,env,fetchImpl,nowMs,candidates,requestedBookmakers);}catch(_){recovery=null;}
+    // Issue #837 CTO directive 2026-08-07: real evidence (audit-only scan runs 31170928056 and
+    // 31171800249, both minutes after the LIVE-lane coordination fix in PR #862 deployed) showed
+    // the OLD wasteful bundle-of-6-bookmaker request 429'd the account even though the account's
+    // own Bet365 catalog fetch had *just* succeeded moments earlier in the same cycle -- the
+    // account's own real, tight per-request quota, not a coordination bug. The lean path above
+    // (fetchSelectedBookmakerConsensus) asks the account only for the bookmakers it genuinely has
+    // selected in ONE combined request, then fills any remaining slot(s) from API-Football --
+    // never the wasteful 6-name bundle -- so it is now the PRIMARY path. The old bundle request is
+    // only ever attempted as a last resort, when the account's real Bet365 reference genuinely
+    // could not be established this way (its own /bookmakers/selected call failed outright or came
+    // back without a usable Bet365 selection) -- never merely because a candidate didn't reach 3
+    // bookmakers, and never after a rate limit (that would just spend more of the same tight quota
+    // for nothing, exactly the mistake this fix removes).
+    const bet365ReferenceUnavailable=!recovery||(recovery.discovery.rateLimited!==true&&(recovery.discovery.capabilityBlocked===true||recovery.discovery.selectionInsufficient===true));
+    if(!bet365ReferenceUnavailable)return selectedConsensusFeedShape(adapter,candidates,requestedBookmakers,recovery,nowMs);
+    const feed=await original.call(adapter,env,fetchImpl,nowMs,candidatesInput);
+    return{...feed,discovery:{...feed.discovery,selectedBookmakerAttempt:recovery?recovery.discovery:null,recoveryTriggeredBy:'bet365_reference_unavailable_via_selected_bookmakers'}};
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});return adapter;
 }
