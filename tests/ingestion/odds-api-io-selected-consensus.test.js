@@ -173,12 +173,12 @@ test('reads account-selected bookmakers and accepts only Bet365 plus two peers',
   assert.equal(calls[1].bookmakers,'Bet365,Unibet,Betway');
 });
 
-test('fails closed when the account has fewer than two usable selected bookmakers',async()=>{
+test('fails closed when the account has no Bet365 selected at all',async()=>{
   const now=Date.parse('2026-07-20T19:00:00.000Z'),calls=[];
   const result=await fetchSelectedBookmakerConsensus(
     adapter,
     {BETPRO_ODDS_API_IO_KEY:'test'},
-    async(url,options={})=>{calls.push({url,method:options.method||'GET'});return response({bookmakers:['Bet365']});},
+    async(url,options={})=>{calls.push({url,method:options.method||'GET'});return response({bookmakers:['Unibet','Betway']});},
     now,
     [event(now)],
     ['Bet365','Unibet','Betway']
@@ -186,19 +186,48 @@ test('fails closed when the account has fewer than two usable selected bookmaker
 
   assert.equal(result.events.length,0);
   assert.equal(result.discovery.selectionInsufficient,true);
-  assert.deepEqual(result.discovery.usableBookmakers,['Bet365']);
+  assert.deepEqual(result.discovery.usableBookmakers,['Unibet','Betway']);
   assert.equal(calls.length,1);
   assert.equal(calls[0].method,'GET');
 });
 
-test('wrapper recovers a hardcoded bundle 403 with the selected account set',async()=>{
+// Issue #837 CTO directive 2026-08-07: Bet365 alone (the account's real minimum) is now
+// sufficient to proceed -- the remaining bookmaker(s) come from API-Football, never from a
+// second odds-api.io call. requiredAdditionalBookmakers already asks for as many as are missing
+// (2, when only Bet365 exists), not just one.
+test('Bet365 alone is a usable selected bookmaker -- proceeds to request candidate odds instead of failing closed',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),calls=[];
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test'},
+    async(url,options={})=>{
+      const parsed=new URL(url);
+      calls.push({path:parsed.pathname,bookmakers:parsed.searchParams.get('bookmakers'),method:options.method||'GET'});
+      if(parsed.pathname.endsWith('/bookmakers/selected'))return response({bookmakers:['Bet365']});
+      return response({message:'no odds available'},404);
+    },
+    now,
+    [event(now)],
+    ['Bet365','Unibet','Betway']
+  );
+
+  assert.deepEqual(result.discovery.usableBookmakers,['Bet365']);
+  assert.equal(calls.length,2);
+  assert.equal(calls[1].bookmakers,'Bet365');
+});
+
+// Issue #837 CTO directive 2026-08-07: the wrapper now tries the lean, account-real-roster path
+// FIRST and never even attempts the wasteful bundle-of-6-bookmaker request when it succeeds --
+// real evidence showed that bundle request 429ing the account's own tight quota was the actual
+// remaining blocker after the LIVE-lane coordination fix (PR #862).
+test('wrapper uses the lean selected-bookmaker path directly and never attempts the wasteful bundle request when it succeeds',async()=>{
   installSelectedConsensusRecovery(adapter);
   const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',calls=[];
   const fetchImpl=async(url,options={})=>{
     const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
     calls.push({path:parsed.pathname,bookmakers,method:options.method||'GET'});
     if(parsed.pathname.endsWith('/bookmakers/selected'))return response(selectedPayload());
-    if(bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')throw new Error('the wasteful bundle request must never be attempted when the lean path succeeds');
     if(bookmakers==='Bet365,Unibet,Betway')return response(consensusPayload(fresh));
     throw new Error(`unexpected_request:${url}`);
   };
@@ -215,7 +244,6 @@ test('wrapper recovers a hardcoded bundle 403 with the selected account set',asy
   assert.equal(result.discovery.capabilityBlocked,false);
   assert.equal(result.discovery.selectedBookmakerConsensus.eventsAccepted,1);
   assert.deepEqual(calls.map(call=>call.bookmakers),[
-    'Bet365,SingBet,Unibet,William Hill,Betway',
     null,
     'Bet365,Unibet,Betway'
   ]);
@@ -591,4 +619,70 @@ test('bookmakersByProviderFromOdds/canonicalDistinctBookmakerCount collapse a Be
   const byProvider=bookmakersByProviderFromOdds(odds,'match_winner');
   assert.deepEqual(byProvider,{'odds-api-io':['bet365','winamax fr'],'api-football':['bet365','unibet']});
   assert.equal(canonicalDistinctBookmakerCount(byProvider),3);
+});
+
+// ---------------------------------------------------------------------------------------------
+// CTO directive 2026-08-07 (issue #837): "odds-api.io fuente exclusiva de referencia Bet365 --
+// no ejecutar la segunda llamada multi-bookmaker cuando Bet365 ya está disponible y cross-provider
+// consensus está habilitado". Real evidence: two clean audit-only scans right after PR #862
+// deployed both 429'd on that exact second (wasteful, 6-bookmaker) odds-api.io request, even
+// though the account's own Bet365 catalog fetch had just succeeded moments earlier. The wrapper
+// (installSelectedConsensusRecovery) now tries the lean, real-account-roster path FIRST and only
+// falls back to the wasteful bundle request when Bet365 itself genuinely cannot be established
+// that way. Of the CTO's 6 mandatory scenarios: "duplicado de marca entre providers no aumenta el
+// count" is covered above ('Bet365 (odds-api.io) + a Bet365 feed-tier duplicate...'), "línea/mercado
+// distintos no se unen" is covered above ('a real API-Football bookmaker quoting a different
+// market...'), "quote stale no cuenta" is covered by 'skips a stale third bookmaker...', and "si
+// falta Bet365 falla cerrado" is covered by 'fails closed when the account has no Bet365 selected
+// at all'. This test covers the two new ones: Bet365 obtained once from odds-api.io plus two real
+// peers from API-Football, with only one real odds-api.io /odds request in the whole flow.
+// ---------------------------------------------------------------------------------------------
+
+function apiFootballOddsTwoBookmakers(fresh,fixtureId,names){
+  return {league:{name:'Test League'},fixture:{id:fixtureId},update:fresh,bookmakers:names.map((name,index)=>({
+    id:42+index,name,bets:[{id:1,name:'Match Winner',values:[
+      {value:'Home',odd:String(2.1+index*0.05)},
+      {value:'Draw',odd:String(3.2+index*0.05)},
+      {value:'Away',odd:String(3.4+index*0.05)}
+    ]}]
+  }))};
+}
+
+test('Bet365 obtained once from odds-api.io + 2 real peers from API-Football => valid consensus with only one odds-api.io /odds request',async()=>{
+  installSelectedConsensusRecovery(adapter);
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const oddsApiIoOddsCalls=[];
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365']});
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/odds')){
+      oddsApiIoOddsCalls.push(bookmakers);
+      if(bookmakers==='Bet365')return response({updatedAt:fresh,bookmakers:{Bet365:moneyline(fresh,2.1,3.2,3.4)}});
+      throw new Error(`the wasteful bundle request must never be attempted: bookmakers=${bookmakers}`);
+    }
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOddsTwoBookmakers(fresh,777,['Pinnacle','Unibet'])]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await adapter.fetchOddsApiIoConsensusFeed(
+    {
+      BETPRO_ODDS_API_IO_KEY:'test',
+      BETPRO_API_FOOTBALL_KEY:'test',
+      BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds',
+      BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'
+    },
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff}]
+  );
+
+  assert.equal(result.events.length,1);
+  assert.equal(result.discovery.mode,'cross_provider_three_bookmaker_consensus');
+  assert.deepEqual(oddsApiIoOddsCalls,['Bet365']);
+  const bookmakers=[...new Set(result.events[0].odds.filter(row=>row.market==='match_winner').map(row=>row.bookmaker))].sort();
+  assert.deepEqual(bookmakers,['Bet365','Pinnacle','Unibet']);
+  const bookmakersByProvider=result.events[0].bookmakersByProvider;
+  assert.deepEqual(bookmakersByProvider,{'odds-api-io':['bet365'],'api-football':['pinnacle','unibet']});
+  assert.equal(result.events[0].canonicalDistinctBookmakers,3);
 });
