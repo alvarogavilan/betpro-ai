@@ -1,0 +1,81 @@
+name: Odds-API.io Account Diagnostic
+
+# Issue #837: single, real, read-only GET to odds-api.io's own /bookmakers/selected using the
+# production BETPRO_ODDS_API_IO_KEY, via /api/admin/picks/odds-api-io-account-diagnostic
+# (prematch-audit-only-admin.js). Never mutates the account (no PUT is ever issued). The result
+# can contain the account's real plan/bookmaker roster, so it is printed to this job's own log
+# and uploaded as a workflow artifact only -- never posted to a public issue or comment.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-odds-api-io-account-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  account-diagnostic:
+    name: Real read-only odds-api.io account diagnostic (no mutation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run the real account diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 30 \
+            --output odds-api-io-account-diagnostic-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/odds-api-io-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          echo "HTTP status: $http_status"
+          test -s odds-api-io-account-diagnostic-result.json
+
+      - name: Verify no account mutation was ever attempted, before trusting or printing anything
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "
+            const fs=require('fs');
+            const result=JSON.parse(fs.readFileSync('odds-api-io-account-diagnostic-result.json','utf8'));
+            const safety=result.safety||{};
+            const checks={
+              mode: safety.mode==='ODDS_API_IO_ACCOUNT_DIAGNOSTIC',
+              mutatesAccount: safety.mutatesAccount===false,
+              httpMethodUsed: safety.httpMethodUsed==='GET'
+            };
+            const failed=Object.entries(checks).filter(([,ok])=>!ok).map(([name])=>name);
+            if(failed.length){ console.error('SAFETY CHECK FAILED:', failed.join(', ')); process.exit(1); }
+            console.log('Confirmed: read-only GET, no account mutation.');
+          "
+
+      - name: Print full result to this job's own log (private -- never posted to an issue)
+        shell: bash
+        run: |
+          echo '--- ODDS-API.IO ACCOUNT DIAGNOSTIC RESULT (full JSON) ---'
+          cat odds-api-io-account-diagnostic-result.json
+          echo '--- END ODDS-API.IO ACCOUNT DIAGNOSTIC RESULT ---'
+
+      - name: Upload result as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-api-io-account-diagnostic-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: odds-api-io-account-diagnostic-result.json
