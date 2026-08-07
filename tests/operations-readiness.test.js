@@ -98,9 +98,15 @@ test('all providers fail, empty, stale, duplicate, no valid and blocked cases pr
   const base = { BETPRO_FEED_PROVIDER_ENABLED:'true', BETPRO_FEED_PROVIDER_URL:'https://generic.test' };
   const empty = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson({ source:'generic', events:[] }) });
   assert.ok(empty.blockers.includes('ALL_PROVIDERS_FAILED'));
+  // Issue #837: a provider-level all-or-nothing freshness gate used to discard this entire
+  // valid HTTP response (real fixture included) as ALL_PROVIDERS_FAILED. The fixture must now
+  // survive so the correct, existing per-quote freshness gate in buildMarketConsensus() can
+  // reject it -- surfacing as no valid opportunities / no best pick, not a provider failure.
   const staleFeed = futureFeed(); staleFeed.events[0].odds[0].timestamp = new Date(Date.now()-3600_000).toISOString();
   const stale = await readiness.buildReadinessReport({ env: env({ ...base, BETPRO_PROVIDER_FRESHNESS_SECONDS:'1' }), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(staleFeed) });
-  assert.ok(stale.blockers.includes('ALL_PROVIDERS_FAILED'));
+  assert.equal(stale.blockers.includes('ALL_PROVIDERS_FAILED'), false, 'a valid HTTP response with a real fixture must not be reported as a provider failure');
+  assert.ok(stale.blockers.includes('NO_VALID_OPPORTUNITIES'));
+  assert.equal(stale.bestPick ?? null, null);
   const dup = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed({ odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString() }] })) });
   assert.equal(dup.deduplication.duplicates, 1);
   const invalid = futureFeed(); invalid.events[0].odds[0].market='unknown';
