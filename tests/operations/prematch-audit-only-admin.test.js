@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -191,4 +191,59 @@ test('handleApiFootballMinimalDiagnostic reports the real DAILY_QUOTA_EXHAUSTED 
   assert.equal(payload.classification, 'DAILY_QUOTA_EXHAUSTED');
   assert.match(payload.providerMessage, /request limit for the day/);
   assert.equal(payload.comparisonToPreviousFailure.resolved, false);
+});
+
+// 2026-08-07 (issue #837, CEO directive): confirm which real bookmakers the production
+// odds-api.io key actually returns from its own account endpoint, without ever mutating the
+// account (GET only -- unlike odds-api-io-bookmaker-selection-admin.js's PUT path).
+test('handleOddsApiIoAccountDiagnostic requires the admin token', async () => {
+  const response = await handleOddsApiIoAccountDiagnostic(new Request('https://example.test/api/admin/picks/odds-api-io-account-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handleOddsApiIoAccountDiagnostic reports 424 when the key is not configured, without ever calling the provider', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ({}) }; };
+  const response = await handleOddsApiIoAccountDiagnostic(request('/api/admin/picks/odds-api-io-account-diagnostic', { method: 'POST' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN }, fetchImpl);
+  assert.equal(response.status, 424);
+  assert.equal((await response.json()).error, 'ODDS_API_IO_KEY_NOT_CONFIGURED');
+  assert.equal(calls, 0);
+});
+
+test('handleOddsApiIoAccountDiagnostic makes exactly one real GET to /bookmakers/selected and returns the raw body verbatim, never mutating the account', async () => {
+  let calls = 0, method = null;
+  const fetchImpl = async (url, init) => {
+    calls += 1;
+    method = init?.method || 'GET';
+    assert.match(String(url), /\/bookmakers\/selected\?apiKey=/);
+    assert.doesNotMatch(String(url).replace(/apiKey=[^&]*/, 'apiKey=REDACTED'), /real-production-odds-api-io-key/);
+    return { ok: true, status: 200, json: async () => ({ selected: ['Bet365', 'Winamax FR'], plan: 'Ultra', capabilities: { maxSelectedBookmakers: 5 } }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_ODDS_API_IO_KEY: 'real-production-odds-api-io-key' };
+  const response = await handleOddsApiIoAccountDiagnostic(request('/api/admin/picks/odds-api-io-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(payload.endpoint, '/bookmakers/selected');
+  assert.equal(payload.httpStatus, 200);
+  assert.equal(calls, 1, 'exactly one real call');
+  assert.equal(method, 'GET', 'never a mutating PUT');
+  assert.deepEqual(payload.rawResponseBody, { selected: ['Bet365', 'Winamax FR'], plan: 'Ultra', capabilities: { maxSelectedBookmakers: 5 } });
+  assert.deepEqual(payload.selectedBookmakers.sort(), ['Bet365', 'Winamax FR'].sort());
+  assert.equal(payload.selectedBookmakerCount, 2);
+  assert.equal(payload.keyFingerprint.length, 12);
+  assert.equal(payload.safety.mutatesAccount, false);
+  assert.equal(payload.safety.httpMethodUsed, 'GET');
+  assert.doesNotMatch(JSON.stringify(payload), /real-production-odds-api-io-key/);
+});
+
+test('handleOddsApiIoAccountDiagnostic surfaces a real provider failure (e.g. 401 on a stale/rotated key) without throwing', async () => {
+  const fetchImpl = async () => ({ ok: false, status: 401, json: async () => ({ error: 'invalid api key' }) });
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_ODDS_API_IO_KEY: 'stale-key-value' };
+  const response = await handleOddsApiIoAccountDiagnostic(request('/api/admin/picks/odds-api-io-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 401);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.httpStatus, 401);
+  assert.deepEqual(payload.rawResponseBody, { error: 'invalid api key' });
 });
