@@ -227,7 +227,37 @@ export async function runLiveRadarScan(env={},options={}){
   // recovery path has an active reservation on the shared real per-minute budget, defer to the
   // existing stale-snapshot fallback instead of competing for it -- but only when a usable stale
   // snapshot actually exists, so a cold LIVE lane is never left with nothing to serve.
-  if(scanSnapshot && await criticalWindowActive(env,now)) return reuseSnapshot(scanSnapshot,limit,{ stale:true,deferredForPriority:true,staleTtlMs });
+  const priorityHoldsWindow=await criticalWindowActive(env,now);
+  if(scanSnapshot && priorityHoldsWindow) return reuseSnapshot(scanSnapshot,limit,{ stale:true,deferredForPriority:true,staleTtlMs });
+  // 2026-08-07 (issue #837 follow-through): real evidence (audit-only scan runs 31170928056 and
+  // 31171800249, both minutes after a PREMATCH reservation was in effect) showed the deferral
+  // above only protects the shared real per-minute budget when a stale snapshot already exists to
+  // fall back on. On a cold cache -- KV snapshot TTL expired, scope fingerprint changed after a
+  // deploy, or the first LIVE tick since a restart -- the reservation was silently ignored and
+  // this function fell straight into the real /fixtures?live=all + per-fixture /fixtures/statistics
+  // loop below, still competing for the exact budget the PREMATCH critical window exists to
+  // protect. Defer unconditionally instead: with nothing to fall back on, report zero events
+  // (honest, not fabricated) rather than make real calls during an active reservation.
+  if(!scanSnapshot && priorityHoldsWindow){
+    return {
+      ok:true,
+      degraded:true,
+      partial:true,
+      mode:'api-football-live-radar-deferred-no-snapshot-v1',
+      liveFixturesReceived:0,
+      eventsAnalyzed:0,
+      actionableEvents:0,
+      events:[],
+      candidates:[],
+      providerErrors:[],
+      providerDiagnostics:{ sharedBackpressure:true,sharedRateState:apiFootballRateSnapshot() },
+      marketCoverage:coverageSummary([]),
+      cache:{ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[],scope },
+      scanCache:{ reused:false,stale:false,deferredForPriority:true,ageSeconds:0,ttlSeconds:SCAN_CACHE_TTL_MS/1000,staleTtlSeconds:staleTtlMs/1000,scope },
+      safety:safety(),
+      generatedAt:new Date().toISOString()
+    };
+  }
 
   const cache={ hits:0,misses:0,staleFallbacks:0,upstreamAttempts:0,upstreamRequests:0,rateLimits:0,ttlSeconds:CACHE_TTL_MS/1000,kvEnabled:Boolean(env?.LIVE_KV?.get&&env?.LIVE_KV?.put),responses:[],scope };
   const providerErrors=[];
