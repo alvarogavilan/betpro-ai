@@ -8,6 +8,7 @@ const { joinIntelligenceEvidence } = require('../intelligence/intelligence-evide
 const taxonomy = require('./prematch-market-taxonomy');
 const marketNormalizer = require('./bet365-market-normalizer');
 const { reserveCriticalWindow } = require('../intelligence/api-football-priority-reservation');
+const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 
 const ALLOWED_MARKETS = new Set([...taxonomy.AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES, 'total_goals_over_2_5', 'both_teams_to_score']);
 const ALLOWED_STATUS = new Set(['scheduled', 'not_started', 'pre_match']);
@@ -50,12 +51,10 @@ function consensusKey(item){return[String(item.eventId).toLowerCase(),taxonomy.m
 // fake its way past MIN_VALID_BOOKMAKERS=3. Only a trailing parenthetical qualifier on the Bet365
 // name itself is collapsed here (e.g. "Bet365 (no latency)", "Bet365 (delayed)") -- any other
 // bookmaker's own parenthetical suffix is left untouched, since there is no evidence any other
-// brand exhibits this duplicate-feed-tier pattern.
-function canonicalBookmakerKey(name){
-  const raw=String(name||'').trim().toLowerCase();
-  const withoutQualifier=raw.replace(/\s*\([^)]*\)\s*$/,'').trim();
-  return withoutQualifier==='bet365'?withoutQualifier:raw;
-}
+// brand exhibits this duplicate-feed-tier pattern. Shared with the cross-provider third-
+// bookmaker consensus (odds-api-io-bet365-adapter.js, api-football-third-bookmaker.js) via
+// bookmaker-canonicalization.js so the same brand is never double-counted regardless of which
+// provider supplied which row.
 function quoteAgeMs(timestamp,nowMs=Date.now()){return nowMs-Date.parse(timestamp);}
 function dedupKey(item){return[item.eventId,taxonomy.marketIdentity(item),item.selection,item.bookmaker].map(value=>String(value).toLowerCase()).join('|');}
 function reject(rejections,reason,item){rejections.push({reason,item});}

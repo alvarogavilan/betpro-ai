@@ -1,4 +1,5 @@
 const { fetchApiFootballThirdBookmaker } = require('./api-football-third-bookmaker');
+const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_SCAN_LIMIT=12;
@@ -36,6 +37,25 @@ function bookmakerSet(odds=[],adapter=null){
   return new Set(odds.filter(row=>clean(row?.market)==='match_winner').map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean));
 }
 function allBookmakers(odds=[]){return [...new Set((Array.isArray(odds)?odds:[]).map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean))];}
+// Provenance (issue #837 CTO directive): for the exact accepted market/line, show which real
+// canonical bookmaker came from which provider -- e.g. {"odds-api-io":["bet365","winamax fr"],
+// "api-football":["unibet"]} -- and the total distinct canonical count, so the CEO's requested
+// bookmakersByProvider/canonicalDistinctBookmakers fields are never guessed after the fact.
+function exactMarketKey(eventId,market,line,period='full_match'){return [clean(eventId).toLowerCase(),clean(market),clean(period),line===null||line===undefined?'':String(line)].join('|');}
+function bookmakersByProviderFromOdds(odds=[],market,line=null){
+  const byProvider=new Map(),seen=new Set();
+  for(const row of Array.isArray(odds)?odds:[]){
+    if(clean(row?.market)!==market)continue;
+    if(line!==null&&line!==undefined&&Number(row?.line)!==Number(line))continue;
+    const canonical=canonicalBookmakerKey(row?.bookmaker);if(!canonical)continue;
+    const provider=clean(row?.sourceProvider)||'unknown';
+    const dedupeKey=`${provider}|${canonical}`;if(seen.has(dedupeKey))continue;seen.add(dedupeKey);
+    if(!byProvider.has(provider))byProvider.set(provider,new Set());
+    byProvider.get(provider).add(canonical);
+  }
+  return Object.fromEntries([...byProvider.entries()].map(([provider,names])=>[provider,[...names].sort()]));
+}
+function canonicalDistinctBookmakerCount(bookmakersByProvider={}){return new Set(Object.values(bookmakersByProvider).flat()).size;}
 function anyBet365Coverage(adapter,odds=[]){return [...(adapter?.GOVERNED_PREMATCH_MARKETS||[])].some(market=>adapter.completeBookmakersForMarket(odds,market).has('bet365'));}
 function failureReason(failure={}){return clean(failure.reason||failure.code||failure.detail);}
 // Issue #837 req 6 (CEO 2026-08-04 directive): every attempt logged during selected-consensus
@@ -107,7 +127,7 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
     const providerOdds=adapter.normalizeAllGovernedMarkets(event,oddsResponse.body,nowMs);
     const candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)};
     const consensus=adapter.governedConsensusMarket(candidate.odds);
-    if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}
+    if(consensus){const bookmakersByProvider=bookmakersByProviderFromOdds(candidate.odds,consensus.market,consensus.line??null);accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[],bookmakersByProvider,canonicalDistinctBookmakers:canonicalDistinctBookmakerCount(bookmakersByProvider),exactMarketKey:exactMarketKey(event.id,consensus.market,consensus.line??null)});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}
     const matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
     const needsMatchWinnerThird=matchWinnerBooks.has('bet365')&&matchWinnerBooks.size<3;
     const otherMarketNeed=needsMatchWinnerThird?null:marketNeedingThirdBookmaker(adapter,candidate.odds);
@@ -132,7 +152,7 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
       discovery.apiFootballThirdSourceAttempts++;
       const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,[...matchWinnerBooks]);
       discovery.apiFootballThirdBookmaker=third.diagnostics;discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
-      if(third.event){candidate={...candidate,...third.event,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
+      if(third.event){candidate={...candidate,...third.event,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){const bookmakersByProvider=bookmakersByProviderFromOdds(candidate.odds,consensus.market,consensus.line??null);accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[],bookmakersByProvider,canonicalDistinctBookmakers:canonicalDistinctBookmakerCount(bookmakersByProvider),exactMarketKey:exactMarketKey(event.id,consensus.market,consensus.line??null)});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
       if(third.diagnostics?.rateLimited){discovery.rateLimited=true;break;}
       matchWinnerBooks=bookmakerSet(candidate.odds,adapter);
     }
@@ -147,7 +167,7 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
         // renamed back (or dropped if it fails re-validation) before governedConsensusMarket() sees it.
         const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,candidate,otherMarketNeed.existing,{market:otherMarketNeed.apiFootballMarket,line:otherMarketNeed.line,requiredSelections:otherMarketNeed.requiredSelections});
         discovery.apiFootballThirdBookmaker=discovery.apiFootballThirdBookmaker||third.diagnostics;discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
-        if(third.event){candidate={...candidate,apiFootballFixture:third.event.apiFootballFixture,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[]});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
+        if(third.event){candidate={...candidate,apiFootballFixture:third.event.apiFootballFixture,odds:adapter.mergeConsensusOdds(candidate.odds,third.odds)};consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){const bookmakersByProvider=bookmakersByProviderFromOdds(candidate.odds,consensus.market,consensus.line??null);accepted.push({...candidate,consensusMarket:consensus.market,discardedMarketConsensus:adapter?.discardedMarketConsensus?.(candidate.odds,consensus.market,consensus.line??null)||[],bookmakersByProvider,canonicalDistinctBookmakers:canonicalDistinctBookmakerCount(bookmakersByProvider),exactMarketKey:exactMarketKey(event.id,consensus.market,consensus.line??null)});discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}
         if(third.diagnostics?.rateLimited){discovery.rateLimited=true;break;}
       }
     }
@@ -168,4 +188,4 @@ function installSelectedConsensusRecovery(adapter){
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});return adapter;
 }
-module.exports={BASE_URL,MAX_SCAN_LIMIT,MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,ACCOUNT_SELECTED_PEER_ALLOWLIST,RECOVERABLE_CONSENSUS_FAILURES,collectNames,extractSelectedBookmakers,selectedConsensusNames,bookmakerSet,allBookmakers,anyBet365Coverage,failureReason,attemptContext,ageSeconds,marketNeedingThirdBookmaker,shouldAttemptSelectedConsensusRecovery,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery};
+module.exports={BASE_URL,MAX_SCAN_LIMIT,MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,ACCOUNT_SELECTED_PEER_ALLOWLIST,RECOVERABLE_CONSENSUS_FAILURES,collectNames,extractSelectedBookmakers,selectedConsensusNames,bookmakerSet,allBookmakers,anyBet365Coverage,failureReason,attemptContext,ageSeconds,marketNeedingThirdBookmaker,shouldAttemptSelectedConsensusRecovery,fetchSelectedBookmakerConsensus,installSelectedConsensusRecovery,exactMarketKey,bookmakersByProviderFromOdds,canonicalDistinctBookmakerCount};

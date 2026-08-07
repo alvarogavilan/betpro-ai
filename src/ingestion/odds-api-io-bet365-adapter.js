@@ -1,5 +1,6 @@
 const fullMarketNormalizer = require('./bet365-market-normalizer.js');
 const marketTaxonomy = require('./prematch-market-taxonomy.js');
+const { canonicalBookmakerKey } = require('./bookmaker-canonicalization.js');
 
 const BASE_URL = 'https://api.odds-api.io/v3';
 const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
@@ -288,7 +289,11 @@ function normalizeAllGovernedMarkets(event, payload, nowMs = Date.now()) {
     }
     quotes.push(...normalizeGovernedMarketsForBookmaker(bookmaker, markets, payload, nowMs));
   }
-  return mergeConsensusOdds([], quotes);
+  // Provenance (issue #837 CTO directive): every quote sourced from odds-api.io's own /odds
+  // response is tagged here, the single point where its raw payload becomes governed quote
+  // rows, so a cross-provider merge (mergeConsensusOdds with an API-Football third bookmaker)
+  // can report bookmakersByProvider truthfully.
+  return mergeConsensusOdds([], quotes).map(quote => ({ ...quote, sourceProvider: quote.sourceProvider || 'odds-api-io' }));
 }
 function normalizeAllMoneylines(event, payload, nowMs = Date.now()) {
   return normalizeAllGovernedMarkets(event, payload, nowMs).filter(quote => quote.market === 'match_winner');
@@ -328,7 +333,10 @@ function completeBookmakersForMarket(odds = [], market = 'match_winner', line = 
   for (const quote of odds) {
     if (clean(quote.market) !== market) continue;
     if (filterByLine && Number(quote.line) !== Number(line)) continue;
-    const key = clean(quote.bookmaker).toLowerCase();
+    // Canonicalized (issue #837, 2026-08-07): a Bet365 feed-tier duplicate (e.g. "Bet365 (no
+    // latency)") from ANY provider must collapse into the same 'bet365' key here too, or a
+    // cross-provider third-bookmaker attempt could count the same real brand twice.
+    const key = canonicalBookmakerKey(quote.bookmaker);
     if (!key) continue;
     if (!groups.has(key)) groups.set(key,new Set());
     groups.get(key).add(clean(quote.selection));
@@ -344,7 +352,7 @@ function completeBookmakersForMarket(odds = [], market = 'match_winner', line = 
 function bet365LinesForMarket(odds = [], market) {
   const lines = new Set();
   for (const quote of odds) {
-    if (clean(quote.market) !== market || clean(quote.bookmaker).toLowerCase() !== 'bet365') continue;
+    if (clean(quote.market) !== market || canonicalBookmakerKey(quote.bookmaker) !== 'bet365') continue;
     if (quote.line !== undefined && quote.line !== null && Number.isFinite(Number(quote.line))) lines.add(Number(quote.line));
   }
   return [...lines];
@@ -398,7 +406,7 @@ function impliedProbabilitiesForMarket(odds = [], market, line, bookmakers) {
   const bookmakerNames = bookmakers instanceof Set ? bookmakers : new Set(bookmakers || []);
   return selections.map(selection => {
     const prices = odds
-      .filter(quote => clean(quote.market) === market && clean(quote.selection) === selection && bookmakerNames.has(clean(quote.bookmaker).toLowerCase()) && (line === null || line === undefined || Number(quote.line) === Number(line)))
+      .filter(quote => clean(quote.market) === market && clean(quote.selection) === selection && bookmakerNames.has(canonicalBookmakerKey(quote.bookmaker)) && (line === null || line === undefined || Number(quote.line) === Number(line)))
       .map(quote => Number(quote.decimalOdd))
       .filter(price => Number.isFinite(price) && price > 1);
     const averageOdd = prices.length ? round2(prices.reduce((sum, price) => sum + price, 0) / prices.length) : null;

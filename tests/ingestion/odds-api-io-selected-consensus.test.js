@@ -8,7 +8,10 @@ const {
   selectedConsensusNames,
   marketNeedingThirdBookmaker,
   fetchSelectedBookmakerConsensus,
-  installSelectedConsensusRecovery
+  installSelectedConsensusRecovery,
+  exactMarketKey,
+  bookmakersByProviderFromOdds,
+  canonicalDistinctBookmakerCount
 } = require('../../src/ingestion/odds-api-io-selected-consensus');
 
 class MemoryKV {
@@ -467,4 +470,125 @@ test('provider orchestrator uses selected consensus before Bet365-only fallback'
   assert.equal(result.raw.runtimeDiagnostics.discovery.consensus.selectedBookmakerConsensus.eventsAccepted,1);
   assert.equal(result.raw.runtimeDiagnostics.discovery.bet365Seed??null,null);
   assert.equal(calls.some(call=>call.method==='PUT'),false);
+});
+
+// ---------------------------------------------------------------------------------------------
+// CTO directive 2026-08-07 (issue #837): "3 BOOKMAKERS REALES, no 3 bookmakers provenientes del
+// mismo provider". Cross-provider consensus is already wired end-to-end (see the tests above);
+// these cover the CEO's explicit mandatory scenarios for canonicalization, exact-identity, and
+// provenance across odds-api.io + API-Football.
+// ---------------------------------------------------------------------------------------------
+
+test('Bet365 + Winamax FR (odds-api.io) + Unibet (API-Football) => 3 real distinct bookmakers, bookmakersByProvider and canonicalDistinctBookmakers report the real cross-provider mix',async()=>{
+  installSelectedConsensusRecovery(adapter);
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOdds(fresh,777,'Unibet')]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'test',BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds'},
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff}],
+    ['Bet365','SingBet','Unibet','William Hill','Betway']
+  );
+
+  assert.equal(result.events.length,1);
+  assert.equal(result.discovery.selectionInsufficient,false);
+  assert.equal(result.discovery.eventsAccepted,1);
+  const accepted=result.events[0];
+  assert.deepEqual(accepted.bookmakersByProvider,{'odds-api-io':['bet365','winamax fr'],'api-football':['unibet']});
+  assert.equal(accepted.canonicalDistinctBookmakers,3);
+  assert.equal(accepted.exactMarketKey,exactMarketKey(event(now).id,'match_winner',null));
+});
+
+test('Bet365 (odds-api.io) + a Bet365 feed-tier duplicate from API-Football + Winamax FR => only 2 real distinct bookmakers, stays blocked',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    // API-Football's own raw feed relabels the same real Bet365 price under a feed-tier
+    // qualifier -- canonicalBookmakerKey() must collapse it into the already-excluded 'bet365'
+    // key, not accept it as a genuinely new third bookmaker.
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOdds(fresh,777,'Bet365 (no latency)')]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'test',BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds'},
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff}],
+    ['Bet365','SingBet','Unibet','William Hill','Betway']
+  );
+
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.selectionInsufficient,true);
+  assert.equal(result.discovery.apiFootballThirdBookmaker.failures[0].reason,'API_FOOTBALL_COMPLETE_BOOKMAKERS_INSUFFICIENT');
+  assert.deepEqual(result.discovery.apiFootballThirdBookmaker.failures[0].availableBookmakers,[]);
+});
+
+test('a real API-Football bookmaker quoting a different market never completes match_winner consensus (no cross-market merge)',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const fetchImpl=async(url,options={})=>{
+    const parsed=new URL(url),bookmakers=parsed.searchParams.get('bookmakers');
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,SingBet,Unibet,William Hill,Betway')return response({message:'bundle not available'},403);
+    if(parsed.hostname==='api.odds-api.io'&&bookmakers==='Bet365,Winamax FR')return response(twoBookPayload(fresh));
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff)]});
+    // A genuinely new, distinct bookmaker (Unibet) -- but only for both_teams_to_score, never
+    // for the match_winner identity this attempt actually needs.
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds')return response({response:[apiFootballOddsBtts(fresh,777,'Unibet')]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(
+    adapter,
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'test',BETPRO_API_FOOTBALL_URL:'https://v3.football.api-sports.io/odds'},
+    fetchImpl,
+    now,
+    [{...event(now),startsAt:kickoff}],
+    ['Bet365','SingBet','Unibet','William Hill','Betway']
+  );
+
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.apiFootballThirdBookmaker.failures[0].reason,'API_FOOTBALL_COMPLETE_BOOKMAKERS_INSUFFICIENT');
+});
+
+test('Bet365 absent => stays blocked even when 3 other real distinct bookmakers quote the exact same market/selection/line',()=>{
+  const fresh='2026-07-20T18:59:00.000Z';
+  const odds=[
+    ...['home','draw','away'].map(selection=>({market:'match_winner',selection,decimalOdd:2,bookmaker:'Winamax FR',timestamp:fresh})),
+    ...['home','draw','away'].map(selection=>({market:'match_winner',selection,decimalOdd:2.1,bookmaker:'Unibet',timestamp:fresh})),
+    ...['home','draw','away'].map(selection=>({market:'match_winner',selection,decimalOdd:2.2,bookmaker:'Pinnacle',timestamp:fresh}))
+  ];
+  assert.equal(adapter.completeBookmakersForMarket(odds,'match_winner').size,3);
+  assert.equal(adapter.governedConsensusMarket(odds),null);
+});
+
+test('bookmakersByProviderFromOdds/canonicalDistinctBookmakerCount collapse a Bet365 feed-tier duplicate across providers and never leak an unrelated market',()=>{
+  const fresh='2026-07-20T18:59:00.000Z';
+  const odds=[
+    {market:'match_winner',selection:'home',decimalOdd:2.1,bookmaker:'Bet365',timestamp:fresh,sourceProvider:'odds-api-io'},
+    {market:'match_winner',selection:'home',decimalOdd:2.1,bookmaker:'Bet365 (no latency)',timestamp:fresh,sourceProvider:'api-football'},
+    {market:'match_winner',selection:'home',decimalOdd:2.05,bookmaker:'Winamax FR',timestamp:fresh,sourceProvider:'odds-api-io'},
+    {market:'match_winner',selection:'home',decimalOdd:2.15,bookmaker:'Unibet',timestamp:fresh,sourceProvider:'api-football'},
+    // A different market for the same event must never be counted toward match_winner.
+    {market:'both_teams_to_score',selection:'yes',decimalOdd:1.9,bookmaker:'Pinnacle',timestamp:fresh,sourceProvider:'api-football'}
+  ];
+  const byProvider=bookmakersByProviderFromOdds(odds,'match_winner');
+  assert.deepEqual(byProvider,{'odds-api-io':['bet365','winamax fr'],'api-football':['bet365','unibet']});
+  assert.equal(canonicalDistinctBookmakerCount(byProvider),3);
 });
