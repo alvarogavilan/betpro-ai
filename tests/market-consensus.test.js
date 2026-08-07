@@ -75,6 +75,44 @@ test('Market Consensus merges one bookmaker\'s quotes across selections regardle
   assert.equal(home.availableOdds.length, 3);
 });
 
+test('Market Consensus collapses a Bet365 feed-tier duplicate ("Bet365 (no latency)") into the same bookmaker instead of counting it as a real second book', () => {
+  const raw = event([
+    ...matchWinner('Bet365', 3.4, 3.2, 2.2),
+    ...matchWinner('Bet365 (no latency)', 3.4, 3.2, 2.2),
+    ...matchWinner('Winamax FR', 3.25, 3.15, 2.25)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(accepted.every(item => item.blockedReasons.includes('INSUFFICIENT_BOOKMAKERS')), true);
+  assert.ok(rejected.some(item => item.reason === 'insufficient_bookmakers'));
+});
+
+test('Market Consensus still reaches consensus when a Bet365 feed-tier duplicate sits alongside two other real distinct bookmakers', () => {
+  const raw = event([
+    ...matchWinner('Bet365', 3.4, 3.2, 2.2),
+    ...matchWinner('Bet365 (no latency)', 3.4, 3.2, 2.2),
+    ...matchWinner('Winamax FR', 3.25, 3.15, 2.25),
+    ...matchWinner('Unibet', 3.3, 3.18, 2.22)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(rejected.filter(item => item.reason === 'insufficient_bookmakers').length, 0);
+  const home = accepted.find(item => item.selection === 'home');
+  assert.equal(home.consensusTrace.validBookmakers, 3);
+  assert.equal(home.availableOdds.length, 3);
+  assert.deepEqual(home.availableOdds.map(odd => odd.bookmaker).sort(), ['Bet365', 'Unibet', 'Winamax FR'].sort());
+});
+
+test('Market Consensus does not collapse an unrelated bookmaker\'s own parenthetical qualifier', () => {
+  const raw = event([
+    ...matchWinner('Pinnacle', 3.4, 3.2, 2.2),
+    ...matchWinner('Pinnacle (Asia)', 3.38, 3.19, 2.19),
+    ...matchWinner('Winamax FR', 3.25, 3.15, 2.25)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(rejected.filter(item => item.reason === 'insufficient_bookmakers').length, 0);
+  const home = accepted.find(item => item.selection === 'home');
+  assert.equal(home.consensusTrace.validBookmakers, 3);
+});
+
 test('remote pipeline keeps external effects disabled while producing consensus counters', async () => {
   const fetchImpl = async () => new Response(JSON.stringify(event([
     ...matchWinner('book-a', 2.1, 3.4, 3.5),
