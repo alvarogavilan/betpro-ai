@@ -113,6 +113,56 @@ test('Market Consensus does not collapse an unrelated bookmaker\'s own parenthet
   assert.equal(home.consensusTrace.validBookmakers, 3);
 });
 
+// 2026-08-07 (issue #837): before this fix, a provider whose ENTIRE raw response happened to
+// have zero quotes under the freshness window was thrown away wholesale by
+// provider-orchestrator.js as 'provider_stale_data' -- surfacing as ALL_PROVIDERS_FAILED /
+// eventsReceived:0, never even reaching this per-quote gate. Real production evidence
+// (production-pick-truth-run 21:29:02Z) showed exactly this: 20 consecutive api-football
+// failures classified STALE_DATA, not rate-limited. MAX_QUOTE_AGE_MS=900s is unchanged; the
+// fixture must now survive to be correctly rejected here, one quote at a time.
+test('ninguna quote fresca: el pipeline no produce un falso consenso ni un ALL_PROVIDERS_FAILED', async () => {
+  const stale = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+  const fetchImpl = async () => new Response(JSON.stringify(event([
+    ...matchWinner('book-a', 2.1, 3.4, 3.5, stale),
+    ...matchWinner('book-b', 2.05, 3.5, 3.6, stale),
+    ...matchWinner('book-c', 2.2, 3.3, 3.45, stale)
+  ])));
+  const env = { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER: 'generic', BETPRO_FEED_PROVIDER_URL: 'https://provider.test/feed' };
+  const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'generic', allowRemote: true, fetchImpl });
+  assert.equal(result.blockers.includes('ALL_PROVIDERS_FAILED'), false, 'a valid HTTP response with real fixtures must not be reported as a provider failure');
+  assert.equal(result.eventsReceived, 1, 'the fixture must reach the pipeline instead of being discarded upstream');
+  assert.equal(result.bestPick, null);
+  assert.equal(result.metrics.consensus.generated, 0);
+  assert.equal(result.metrics.consensus.blockedStale, 9, '3 bookmakers x 3 selections, all rejected as stale_quote');
+});
+
+test('mezcla de un bookmaker obsoleto y dos frescos: no alcanza MIN_VALID_BOOKMAKERS (solo cuentan las frescas)', async () => {
+  const stale = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+  const raw = event([
+    ...matchWinner('book-a', 2.1, 3.4, 3.5, stale),
+    ...matchWinner('book-b', 2.05, 3.5, 3.6),
+    ...matchWinner('book-c', 2.2, 3.3, 3.45)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(rejected.filter(item => item.reason === 'stale_quote').length, 3, 'only the stale bookmaker\'s 3 selection rows are rejected for staleness');
+  assert.equal(accepted.every(item => item.blockedReasons.includes('INSUFFICIENT_BOOKMAKERS')), true, 'two fresh bookmakers alone cannot pass MIN_VALID_BOOKMAKERS=3');
+  assert.equal(accepted.some(item => item.consensusTrace?.validBookmakers >= 3), false);
+});
+
+test('quote de Bet365 obsoleta: falla cerrado aunque existan otros bookmakers frescos', async () => {
+  const stale = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+  const raw = event([
+    ...matchWinner('Bet365', 2.1, 3.4, 3.5, stale),
+    ...matchWinner('Winamax FR', 2.05, 3.5, 3.6),
+    ...matchWinner('Unibet', 2.2, 3.3, 3.45)
+  ]);
+  const { accepted, rejected } = normalizeFeed(raw, { requireRealMetrics: true });
+  assert.equal(rejected.filter(item => item.reason === 'stale_quote').length, 3, 'Bet365\'s own 3 selection rows are rejected for staleness, never silently kept fresh');
+  assert.equal(accepted.some(item => item.bookmaker === 'Bet365'), false, 'a stale Bet365 quote must never surface as an accepted or blocked candidate, valid or otherwise');
+  assert.equal(accepted.length, 6, 'only the two fresh bookmakers (3 selections each) reach the blocked-consensus output');
+  assert.ok(accepted.every(item => item.blockedReasons.includes('INSUFFICIENT_BOOKMAKERS')), 'two fresh bookmakers alone still cannot pass MIN_VALID_BOOKMAKERS=3 without Bet365');
+});
+
 test('remote pipeline keeps external effects disabled while producing consensus counters', async () => {
   const fetchImpl = async () => new Response(JSON.stringify(event([
     ...matchWinner('book-a', 2.1, 3.4, 3.5),

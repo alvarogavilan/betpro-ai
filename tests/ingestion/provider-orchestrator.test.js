@@ -63,10 +63,45 @@ test('respuesta vacía', async()=>{
   assert.equal(out.attempts[0].errorType, 'EMPTY_RESPONSE');
 });
 
-test('datos obsoletos', async()=>{
+// 2026-08-07 (issue #837): real evidence (production-pick-truth-run 21:29:02Z, 20 consecutive
+// api-football failures) showed a provider whose entire raw response happened to have zero
+// quotes under the freshness window get thrown away wholesale as ALL_PROVIDERS_FAILED -- even
+// though it was a genuinely valid HTTP response with real fixtures. The per-quote freshness bar
+// (MAX_QUOTE_AGE_MS, unchanged) still applies -- correctly, once, at the right granularity -- in
+// feed-pipeline.js's buildMarketConsensus() (see tests/market-consensus.test.js's 'stale_quote'
+// coverage). This orchestrator-level gate must never re-decide freshness a second time by
+// discarding the whole provider.
+test('todas las quotes obsoletas ya no bloquean al proveedor: el fixture se conserva para el filtrado por quote', async()=>{
   const old = new Date(Date.now()-3600_000).toISOString();
   const out = await orchestrateProviderFetch({ env:env({ BETPRO_API_FOOTBALL_KEY:'' }), allowRemote:true, requestedProvider:'generic', fetchImpl:async()=>response(feed(old)) });
-  assert.equal(out.attempts[0].errorType, 'STALE_DATA');
+  assert.equal(out.ok, true, 'a valid HTTP response with real fixtures must not become a provider failure');
+  assert.equal(out.blocked, false);
+  assert.equal(out.raw.events.length, 1, 'the fixture must survive so buildMarketConsensus() can filter it by quote');
+  assert.equal(out.freshness.marketsAccepted, 0);
+  assert.equal(out.freshness.marketsDiscarded, 1);
+  assert.equal(out.attempts[0].ok, true);
+  assert.equal(out.attempts[0].freshness.marketsAccepted, 0);
+});
+
+test('mezcla de quotes frescas y obsoletas: solo las frescas cuentan como aceptadas a nivel de proveedor', async()=>{
+  const fresh = new Date().toISOString(), stale = new Date(Date.now()-3600_000).toISOString();
+  const mixed = { events:[{ id:'e1', sport:'football', competition:'Test', startsAt:future(), homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[
+    { market:'match_winner', selection:'home', decimalOdd:2.1, bookmaker:'book-a', timestamp:fresh },
+    { market:'match_winner', selection:'home', decimalOdd:2.0, bookmaker:'book-b', timestamp:stale }
+  ] }] };
+  const out = await orchestrateProviderFetch({ env:env({ BETPRO_API_FOOTBALL_KEY:'' }), allowRemote:true, requestedProvider:'generic', fetchImpl:async()=>response(mixed) });
+  assert.equal(out.ok, true);
+  assert.equal(out.freshness.marketsAccepted, 1);
+  assert.equal(out.freshness.marketsDiscarded, 1);
+  assert.equal(out.raw.events[0].odds.length, 2, 'both quotes stay on the fixture; per-quote rejection happens downstream, not here');
+});
+
+test('frontera de frescura de 900s: una quote exactamente en el límite cuenta como aceptada', async()=>{
+  const boundary = new Date(Date.now()-900_000).toISOString();
+  const out = await orchestrateProviderFetch({ env:env({ BETPRO_API_FOOTBALL_KEY:'' }), allowRemote:true, requestedProvider:'generic', fetchImpl:async()=>response(feed(boundary)) });
+  assert.equal(out.ok, true);
+  assert.equal(out.freshness.marketsAccepted, 1, 'exactly 900s old must still count as fresh (age<=windowSeconds)');
+  assert.equal(out.freshness.marketsDiscarded, 0);
 });
 
 test('fallback correcto usa siguiente proveedor', async()=>{
