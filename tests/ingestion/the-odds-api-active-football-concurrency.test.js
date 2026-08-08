@@ -153,3 +153,79 @@ test('skips the odds request for confirmed-unauthorized sport keys without abort
   // the skipped competition's real events are still surfaced for other providers to match against
   assert.equal(out.eventCandidates.some(candidate=>candidate.id==='u1'),true);
 });
+
+// 2026-08-08 (issue #837, CEO directive): real evidence -- two real scans ~1 hour apart (07:53Z
+// and 08:15Z) both returned an identical, stable HTTP 401 for exactly these three additional
+// sport keys, the same evidentiary bar already used for the original four. Confirms they are now
+// part of CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.
+test('the three newly-confirmed sport keys (bundesliga2/superettan/liga3) are recognized as unauthorized',()=>{
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_germany_bundesliga2'),true);
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_sweden_superettan'),true);
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_germany_liga3'),true);
+});
+
+// 2026-08-08 (issue #837, CEO directive): the real defect -- oddsSportLimit selection used to
+// pick from ALL eligible rows including confirmed-401 ones, so a doomed sport key with a higher
+// event count/overlap than a real, healthy sport key could still consume one of the scarce
+// oddsSportLimit slots, starving a real candidate of ever being tried. This test proves the fix:
+// with oddsSportLimit=3 and two confirmed-unauthorized sport keys deliberately given MORE events
+// than the three healthy sport keys (so the pre-fix selection would have picked them first), all
+// three healthy sport keys are still selected and queried for real odds -- none is crowded out.
+test('excludes confirmed-unauthorized sport keys from oddsSportLimit selection so freed slots go to real overlapping sports',async()=>{
+  const now=Date.parse('2026-07-14T12:00:00.000Z');
+  const kickoff='2026-07-14T18:00:00.000Z';
+  const unauthorizedKeys=['soccer_germany_bundesliga2','soccer_sweden_superettan'];
+  const healthyKeys=['soccer_zz_alpha','soccer_zz_beta','soccer_zz_gamma'];
+  const sports=[
+    ...unauthorizedKeys.map(key=>({ key,title:key,group:'Soccer',active:true,has_outrights:false })),
+    ...healthyKeys.map(key=>({ key,title:key,group:'Soccer',active:true,has_outrights:false }))
+  ];
+  const oddsCallsForUnauthorized=[];
+  const oddsCallsForHealthy=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v4/sports/') return response(sports);
+    for(const key of unauthorizedKeys){
+      if(parsed.pathname===`/v4/sports/${key}/events`){
+        // deliberately MORE events than any healthy sport key -- under the pre-fix selection
+        // (sorted by events.length in the no-target-events "active" fallback tier), these would
+        // rank ahead of every healthy sport key and consume oddsSportLimit slots first.
+        return response([0,1,2].map(index=>({ id:`${key}-${index}`,sport_key:key,commence_time:kickoff,home_team:`${key}-home-${index}`,away_team:`${key}-away-${index}` })));
+      }
+      if(parsed.pathname===`/v4/sports/${key}/odds/`){ oddsCallsForUnauthorized.push(key); return response({},401); }
+    }
+    for(const key of healthyKeys){
+      if(parsed.pathname===`/v4/sports/${key}/events`){
+        return response([{ id:`${key}-0`,sport_key:key,commence_time:kickoff,home_team:`${key}-home`,away_team:`${key}-away` }]);
+      }
+      if(parsed.pathname===`/v4/sports/${key}/odds/`){
+        oddsCallsForHealthy.push(key);
+        return response([{
+          id:`${key}-0`,sport_key:key,sport_title:key,commence_time:kickoff,home_team:`${key}-home`,away_team:`${key}-away`,
+          bookmakers:[{ key:'book',title:'Book',last_update:'2026-07-14T12:00:00.000Z',markets:[{ key:'h2h',outcomes:[{ name:`${key}-home`,price:2.1 },{ name:'Draw',price:3.2 },{ name:`${key}-away`,price:3.4 }] }] }]
+        }]);
+      }
+    }
+    throw new Error(`unexpected_url:${url}`);
+  };
+  const out=await fetchActiveTheOddsApiFootball({ BETPRO_THE_ODDS_API_KEY:'key',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'3',BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1' },fetchImpl,now,[]);
+
+  // 1. and 2.: the confirmed-unauthorized keys never consumed a slot -- zero real /odds/ calls,
+  // and neither appears among the sport keys actually selected for odds requests.
+  assert.deepEqual(oddsCallsForUnauthorized,[]);
+  assert.equal(out.discovery.selectedSportKeys.some(key=>unauthorizedKeys.includes(key)),false);
+  assert.deepEqual([...out.discovery.sportKeysSkippedByPersistent401].sort(),[...unauthorizedKeys].sort());
+
+  // 3.: all three freed slots went to the three real, healthy overlapping sport keys -- none was
+  // crowded out despite the unauthorized rows having a higher event count.
+  assert.deepEqual([...oddsCallsForHealthy].sort(),[...healthyKeys].sort());
+  assert.deepEqual([...out.discovery.selectedSportKeys].sort(),[...healthyKeys].sort());
+  assert.deepEqual([...out.discovery.successfulSportKeys].sort(),[...healthyKeys].sort());
+  assert.equal(out.events.length,3);
+
+  // 4.: no valid (non-unauthorized) key was accidentally excluded -- their real events are still
+  // present in eventCandidates, same as the unauthorized ones' events also remain present.
+  for(const key of [...unauthorizedKeys,...healthyKeys]){
+    assert.equal(out.eventCandidates.some(candidate=>candidate.id===`${key}-0`),true,`missing eventCandidate for ${key}`);
+  }
+});

@@ -19,11 +19,21 @@ const COMPETITION_NOISE=new Set(['soccer','football','futbol','league','liga','d
 // rate limit or a one-off. Their own /events discovery endpoint (a different, unaffected
 // endpoint) already works fine for them, so only the doomed /odds call is skipped here -- their
 // eventCandidates still feed real peer-bookmaker matching from other providers.
+// 2026-08-08 (issue #837, CEO directive): same evidentiary bar, three more confirmed -- two real
+// scans ~1 hour apart (07:53Z and 08:15Z) both returned an identical, stable HTTP 401 from /odds
+// for exactly these three sport keys every time. Added here for the same reason as the original
+// four: a sport key on this list is now also excluded from the oddsSportLimit selection itself
+// (see fetchActiveTheOddsApiFootball), not just skipped after being selected -- a scarce, real
+// odds-request slot must never be spent on a call already proven doomed; it goes to another real
+// overlapping sport key instead. eventCandidates are still preserved for these sport keys.
 const CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS=new Set([
   'soccer_concacaf_leagues_cup',
   'soccer_japan_j_league',
   'soccer_china_superleague',
-  'soccer_england_efl_cup'
+  'soccer_england_efl_cup',
+  'soccer_germany_bundesliga2',
+  'soccer_sweden_superettan',
+  'soccer_germany_liga3'
 ]);
 
 function clean(value){return String(value||'').trim();}
@@ -115,12 +125,17 @@ async function fetchActiveTheOddsApiFootball(env={},fetchImpl=fetch,nowMs=Date.n
       eventRows.push(...await mapWithConcurrency(restSports,discoveryConcurrency,sport=>eventsDiscoveryForSport(sport,discoveryParams)));
     }
   }
-  const eligibleRows=eventRows.filter(row=>row.events.length),overlappingRows=eligibleRows.filter(row=>row.overlap>0),selection=selectOddsSportRows(eventRows,targetEvents,oddsSportLimit),selected=selection.selected,discoveryTelemetry=eventsDiscoveryTelemetry(eventRows);
-  if(!selected.length)return{source:'the-odds-api',fetchedAt:new Date(nowMs).toISOString(),events:[],eventCandidates:[],discovery:{activeFootballSports:allFootball.length,sportsScanned:eventRows.length,sportsInside24h:0,oddsSportsRequested:0,eventCandidates:0,targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,overlappingSports:0,overlappingEvents:0,competitionTargetedSports:eventRows.filter(row=>row.targetScore>0).length,selectionMode:selection.mode,prioritizedSportKeys:football.slice(0,5).map(row=>row.key),eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({sportKey:row.sport.key,error:row.error,targetScore:row.targetScore})),eventsDiscoveryTelemetry:discoveryTelemetry,discoveryConcurrency,scanLimit,oddsSportLimit,guidedByBet365Catalog}};
-  const eventCandidates=selected.flatMap(({sport,events})=>events.map(event=>normalizeEventCandidate(event,sport))).filter(event=>event.id&&event.homeTeam&&event.awayTeam&&event.startsAt),oddsPayloads=[],successfulSportKeys=[],oddsRequestFailures=[],oddsWindowFallbackSportKeys=[],marketFallbacks=[],sportKeysSkippedByPersistent401=[];
+  const eligibleRows=eventRows.filter(row=>row.events.length),overlappingRows=eligibleRows.filter(row=>row.overlap>0);
+  // Issue #837 (CEO directive 2026-08-08): confirmed-401 sport keys are excluded from the pool
+  // BEFORE oddsSportLimit selection, not skipped afterward -- otherwise a doomed sport key still
+  // occupies one of the scarce oddsSportLimit slots and a real, potentially-successful overlapping
+  // sport key never gets a chance to be selected at all. Their real events are still preserved
+  // below (eventCandidates) so other providers can still match peer bookmakers against them.
+  const confirmedUnauthorizedRows=eligibleRows.filter(row=>CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),oddsEligibleRows=eventRows.filter(row=>!CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),selection=selectOddsSportRows(oddsEligibleRows,targetEvents,oddsSportLimit),selected=selection.selected,discoveryTelemetry=eventsDiscoveryTelemetry(eventRows),sportKeysSkippedByPersistent401=confirmedUnauthorizedRows.map(row=>row.sport.key);
+  if(!selected.length&&!confirmedUnauthorizedRows.length)return{source:'the-odds-api',fetchedAt:new Date(nowMs).toISOString(),events:[],eventCandidates:[],discovery:{activeFootballSports:allFootball.length,sportsScanned:eventRows.length,sportsInside24h:0,oddsSportsRequested:0,eventCandidates:0,targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,overlappingSports:0,overlappingEvents:0,competitionTargetedSports:eventRows.filter(row=>row.targetScore>0).length,selectionMode:selection.mode,prioritizedSportKeys:football.slice(0,5).map(row=>row.key),eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({sportKey:row.sport.key,error:row.error,targetScore:row.targetScore})),eventsDiscoveryTelemetry:discoveryTelemetry,discoveryConcurrency,scanLimit,oddsSportLimit,guidedByBet365Catalog,sportKeysSkippedByPersistent401}};
+  const eventCandidateRows=[...selected,...confirmedUnauthorizedRows],eventCandidates=eventCandidateRows.flatMap(({sport,events})=>events.map(event=>normalizeEventCandidate(event,sport))).filter(event=>event.id&&event.homeTeam&&event.awayTeam&&event.startsAt),oddsPayloads=[],successfulSportKeys=[],oddsRequestFailures=[],oddsWindowFallbackSportKeys=[],marketFallbacks=[];
   for(let index=0;index<selected.length;index++){
     const{sport}=selected[index];
-    if(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(sport.key)){sportKeysSkippedByPersistent401.push(sport.key);continue;}
     if(index>0)await sleep(discoveryDelayMs);
     try{const result=await fetchOddsForSport({sportKey:sport.key,apiKey,env,from,to,fetchImpl});oddsPayloads.push(result.rows);successfulSportKeys.push(sport.key);if(result.fallbackWithoutRemoteWindow)oddsWindowFallbackSportKeys.push(sport.key);marketFallbacks.push({sportKey:sport.key,marketsUsed:result.marketsUsed,attempts:result.marketAttempts});}catch(error){oddsRequestFailures.push({sportKey:sport.key,error:clean(error?.message||error),marketAttempts:error?.marketAttempts||[]});}
   }
