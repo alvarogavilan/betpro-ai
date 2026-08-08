@@ -67,15 +67,26 @@ function fixtureDecoratedOddsRows(payload={},fixture={}){
 }
 async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKey){
   const attempts=[],dates=[...new Set(candidates.map(candidateDate).filter(Boolean))].slice(0,MAX_DATES),fixturesByDate=new Map();
+  // Real evidence (issue #837, run 31269788863): the first date's FIXTURES call succeeded with
+  // 1213 rows (quota 449/450 remaining) but the second date immediately hit MINUTE_RATE_LIMITED --
+  // the old code discarded the entire attempt right there (targetCandidatesAttempted:0,
+  // recoveredEvents:0), throwing away a real, already-paid-for fixtures response instead of still
+  // matching candidates against it. Stop requesting further dates on a rate limit (never spend more
+  // of the same tight budget), but keep whatever dates already succeeded and proceed to the
+  // candidate-matching loop below, exactly like PR #872's "don't discard real data because of an
+  // unrelated narrow failure" fix.
+  let dateFetchRateLimited=false;
   for(const date of dates){
     const url=new URL('/fixtures',API_FOOTBALL_BASE_URL);url.searchParams.set('date',date);url.searchParams.set('timezone','UTC');
     try{const response=await requestPayload(fetchImpl,url.toString(),apiKey),rows=Array.isArray(response.payload?.response)?response.payload.response:[];fixturesByDate.set(date,rows);attempts.push({stage:'FIXTURES',date,ok:true,rows:rows.length,quota:response.quota||null});}
-    catch(error){attempts.push({stage:'FIXTURES',date,ok:false,error:String(error?.message||error),rateLimited:error?.rateLimited===true,classification:error?.classification||null,retryAfterSeconds:Number.isFinite(error?.retryAfterSeconds)?error.retryAfterSeconds:null,quota:error?.providerQuota||null,rateSnapshot:apiFootballRateSnapshot()});if(error?.rateLimited===true)return{events:[],attempts,targetCandidatesAttempted:0,rateLimited:true};}
+    catch(error){attempts.push({stage:'FIXTURES',date,ok:false,error:String(error?.message||error),rateLimited:error?.rateLimited===true,classification:error?.classification||null,retryAfterSeconds:Number.isFinite(error?.retryAfterSeconds)?error.retryAfterSeconds:null,quota:error?.providerQuota||null,rateSnapshot:apiFootballRateSnapshot()});if(error?.rateLimited===true){dateFetchRateLimited=true;break;}}
   }
   let targetCandidatesAttempted=0;
   for(const candidate of candidates){
     if(targetCandidatesAttempted>=MAX_TARGETED_CANDIDATES)break;
-    const date=candidateDate(candidate),fixtures=fixturesByDate.get(date)||[],matched=exactFixtureMatch(candidate,fixtures);
+    const date=candidateDate(candidate),fixtures=fixturesByDate.get(date);
+    if(!fixtures){attempts.push({stage:'FIXTURE_MATCH',candidateId:clean(candidate.id||candidate.eventId)||null,date,ok:false,reason:fixturesByDate.has(date)?'API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND':'API_FOOTBALL_FIXTURES_UNAVAILABLE_FOR_DATE'});continue;}
+    const matched=exactFixtureMatch(candidate,fixtures);
     if(!matched){attempts.push({stage:'FIXTURE_MATCH',candidateId:clean(candidate.id||candidate.eventId)||null,date,ok:false,reason:'API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND'});continue;}
     const fixtureId=matched?.fixture?.id;if(!fixtureId)continue;
     targetCandidatesAttempted+=1;
@@ -91,7 +102,7 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
       if(error?.rateLimited===true)return{events:[],attempts,targetCandidatesAttempted,rateLimited:true};
     }
   }
-  return{events:[],attempts,targetCandidatesAttempted,rateLimited:false};
+  return{events:[],attempts,targetCandidatesAttempted,rateLimited:dateFetchRateLimited};
 }
 async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date.now(),candidates=[]){
   const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY);
