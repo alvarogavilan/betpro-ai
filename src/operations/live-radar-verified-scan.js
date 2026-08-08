@@ -104,17 +104,18 @@ function bet365PipelineTraceSummary(trace = []) {
   return summary;
 }
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
-async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows) {
+async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows,store=null) {
   return requestRows({
     url:`${API_FOOTBALL_BASE}${path}`,
     headers:{ 'x-apisports-key':key },
-    fetchImpl
+    fetchImpl,
+    store
   });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
-async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows) {
+async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows,store=null) {
   try {
-    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows);
+    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows,store);
   } catch (error) {
     diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
     return null;
@@ -149,7 +150,7 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
     const fixtureId = event.fixtureId;
     diagnostics.targetedFixtureIds.push(fixtureId);
     const statisticsFailureStart = diagnostics.failed.length;
-    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows);
+    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows,env?.LIVE_KV);
     if (rateLimitFailureSince(diagnostics,statisticsFailureStart)) { diagnostics.stoppedAfterRateLimit=true; break; }
     if (!statistics || statistics.length === 0) {
       if (statistics) diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });
