@@ -46,7 +46,13 @@ function sameProviderFixture(left={}, right={}){
     && Number.isFinite(leftKickoff) && Number.isFinite(rightKickoff)
     && Math.abs(leftKickoff-rightKickoff)<=10*60*1000;
 }
-function quoteIdentity(quote={}){ return [quote.bookmaker,quote.market,quote.selection].map(value=>String(value||'').trim().toLowerCase()).join('|'); }
+// 2026-08-08 (issue #837): bookmaker+market+selection alone is not exact market identity --
+// two quotes for the same bookmaker/market/selection but a different line or period (e.g. a
+// -0.5 vs a -1.0 Asian Handicap, or first-half vs full-match) are DIFFERENT markets and must
+// never collapse onto each other when merging The Odds API's peer events with odds-api.io's
+// Bet365 reference. period/line are now part of the merge identity, matching the exact-identity
+// requirement (fixture/market/selection/line/period) the rest of the pipeline already enforces.
+function quoteIdentity(quote={}){ return [quote.bookmaker,quote.market,quote.selection,quote.period||'full_match',quote.line??''].map(value=>String(value??'').trim().toLowerCase()).join('|'); }
 function mergeProviderEvents(primary=[], secondary=[]){
   const merged=Array.isArray(primary)?primary.map(event=>({ ...event, odds:Array.isArray(event?.odds)?[...event.odds]:[] })) : [];
   for(const event of (Array.isArray(secondary)?secondary:[])){
@@ -99,7 +105,6 @@ function runtimeDiagnostics(raw={}, enabled=true){
     bet365ReferenceCatalog:raw.bet365ReferenceCatalog||null
   };
 }
-function rethrowRateLimit(error){ if(String(error?.message||error)==='odds_api_io_http_429') throw error; }
 function activeDiscoveryFailure(raw={}){
   const diagnostics=runtimeDiagnostics(raw,true);
   const seed=raw?.discovery?.bet365Seed||null;
@@ -114,12 +119,28 @@ function activeDiscoveryFailure(raw={}){
   error.bet365ReferenceCatalog=diagnostics.bet365ReferenceCatalog;
   return error;
 }
+// 2026-08-08 (issue #837, CEO directive): real evidence (bet365-the-odds-api-peer-test run,
+// 2026-08-08T07:17Z) showed a live odds-api.io 429 on the FIRST call this function ever makes
+// (fetchBet365PrematchEvents, the Bet365 reference catalog) aborting the entire function via
+// rethrowRateLimit -- so The Odds API's own real, independent discovery
+// (fetchActiveTheOddsApiFootball, which needs nothing from odds-api.io beyond an optional
+// targetEvents hint for sport-priority scoring) never even ran. The Odds API's peer-bookmaker
+// capability was never actually broken; it was never tried.
+//
+// Fix: odds-api.io failures at ANY of the three points below (the Bet365 catalog fetch, the
+// exact-price consensus fetch, or the per-event seed fetch) are now recorded but never rethrown
+// -- The Odds API's discovery always proceeds, with or without a Bet365-guided target list, and
+// always returns whatever real peer events it found. Bet365 stays mandatory: when no Bet365
+// reference could be joined this cycle, these events simply carry no Bet365 quote, and the
+// existing, unchanged crossProviderCoverage({required:true}) gate in feed-pipeline.js correctly
+// rejects them (BET365_REFERENCE_NOT_COVERED) rather than ever treating a peer-only event as a
+// valid candidate -- The Odds API is never a substitute for Bet365, only a peer completor.
 async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   const nowMs=Date.now();
   let targetEvents=[], bet365ReferenceError=null;
   if(String(runtimeEnv.BETPRO_ODDS_API_IO_KEY||'').trim()){
     try{ targetEvents=await bet365Adapter.fetchBet365PrematchEvents(runtimeEnv,fetchImpl,nowMs); }
-    catch(error){ bet365ReferenceError=String(error?.message||error); rethrowRateLimit(error); }
+    catch(error){ bet365ReferenceError=String(error?.message||error); }
   }
   const discoveryEnv=guidedDiscoveryEnv(runtimeEnv,targetEvents);
   const active=await fetchActiveTheOddsApiFootball(discoveryEnv,fetchImpl,nowMs,targetEvents);
@@ -142,18 +163,21 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
         active.events=mergedEvents;
         active.discovery.mode=oddsCandidates.length?'active_consensus_plus_bet365_reference':'event_only_multi_bookmaker_consensus';
       } else if(consensusDiscovery?.capabilityBlocked===true){
-        const seed=await fetchBet365SeedFeed(runtimeEnv,fetchImpl,nowMs,candidates,{skipConsensus:true,consensusDiscovery});
-        active.discovery.bet365Seed=seed.discovery;
-        if(Array.isArray(seed.events) && seed.events.length){
-          const activeEvents=Array.isArray(active?.events)?active.events:[];
-          active.events=mergeProviderEvents(activeEvents,seed.events);
-          active.discovery.mode='event_only_bet365_reference_after_consensus_capability_blocked';
-          active.discovery.bet365SeedEventsAdded=Math.max(0,active.events.length-activeEvents.length);
+        try{
+          const seed=await fetchBet365SeedFeed(runtimeEnv,fetchImpl,nowMs,candidates,{skipConsensus:true,consensusDiscovery});
+          active.discovery.bet365Seed=seed.discovery;
+          if(Array.isArray(seed.events) && seed.events.length){
+            const activeEvents=Array.isArray(active?.events)?active.events:[];
+            active.events=mergeProviderEvents(activeEvents,seed.events);
+            active.discovery.mode='event_only_bet365_reference_after_consensus_capability_blocked';
+            active.discovery.bet365SeedEventsAdded=Math.max(0,active.events.length-activeEvents.length);
+          }
+        }catch(seedError){
+          active.discovery.bet365SeedError=redactText(seedError?.message||seedError);
         }
       }
     }catch(error){
       active.discovery={ ...(active.discovery||{}), consensusCandidates:candidates.length, consensusAugmentationError:redactText(error?.message||error) };
-      rethrowRateLimit(error);
     }
   } else if(targetEvents.length>0){
     active.discovery={ ...(active.discovery||{}), consensusCandidates:0, consensusEventsReceived:0, consensusEventsAdded:0, consensusEventsMerged:0 };
@@ -168,7 +192,6 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
       }
     }catch(error){
       active.discovery.bet365SeedError=redactText(error?.message||error);
-      rethrowRateLimit(error);
     }
   }
   active.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
@@ -213,4 +236,4 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
   const lastDiagnostics=[...attempts].reverse().find(attempt=>attempt.runtimeDiagnostics)?.runtimeDiagnostics||null;
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[],runtimeDiagnostics:lastDiagnostics}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
-module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, activeDiscoveryFailure, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, rethrowRateLimit };
+module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, activeDiscoveryFailure, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, quoteIdentity };
