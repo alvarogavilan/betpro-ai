@@ -142,3 +142,78 @@ test('remote odds without explicit model metrics are blocked and never become pi
   assert.equal(result.externalEffects.betPlaced, false);
   assert.equal(result.externalEffects.paymentExecuted, false);
 });
+
+// Issue #837 (CEO directive): minimal diagnostic instrumentation for duplicate_opportunity --
+// purely additive telemetry capturing both sides of every dedupKey collision (capped at 20),
+// with zero effect on accepted/rejected/rejectionReasons/picks/bestPick.
+test('duplicateDiagnostics captures both sides of a real dedupKey collision', () => {
+  const { accepted, rejected, duplicateDiagnostics } = normalizeFeed(buildFixtureFeed());
+  assert.equal(accepted.length, 3);
+  assert.equal(rejected.filter(r => r.reason === 'duplicate_opportunity').length, 1);
+  assert.equal(duplicateDiagnostics.length, 1);
+
+  const entry = duplicateDiagnostics[0];
+  assert.equal(entry.firstSeen.eventId, 'fx-1001');
+  assert.equal(entry.firstSeen.bookmakerOriginal, 'FixtureBook');
+  assert.equal(entry.firstSeen.marketOriginal, 'match_winner');
+  assert.equal(entry.firstSeen.selectionOriginal, 'Real Madrid');
+  assert.equal(entry.firstSeen.quoteTimestamp, '2026-07-12T00:00:01.000Z');
+  assert.equal(entry.firstSeen.dedupKey, entry.dedupKey);
+
+  assert.equal(entry.duplicate.eventId, 'fx-1001');
+  assert.equal(entry.duplicate.bookmakerOriginal, 'FixtureBook');
+  assert.equal(entry.duplicate.marketOriginal, 'match_winner');
+  assert.equal(entry.duplicate.selectionOriginal, 'Real Madrid');
+  assert.equal(entry.duplicate.quoteTimestamp, '2026-07-12T00:00:03.000Z');
+  assert.equal(entry.duplicate.dedupKey, entry.dedupKey);
+
+  // Both sides collide on the exact same dedupKey the pipeline itself used to reject.
+  assert.equal(entry.dedupKey.startsWith('fx-1001|'), true);
+  assert.equal(entry.dedupKey.endsWith('|real madrid|fixturebook'), true);
+});
+
+test('duplicateDiagnostics is capped at 20 samples even with many collisions', () => {
+  const bookmaker = 'FixtureBook', timestamp = new Date().toISOString();
+  const odds = [];
+  for (let i = 0; i < 30; i++) {
+    odds.push({ market: 'match_winner', selection: 'Home', decimalOdd: 1.9, bookmaker, timestamp });
+  }
+  const feed = {
+    source: 'fixture', fetchedAt: timestamp,
+    events: [{ id: 'evt-mass-dup', sport: 'football', competition: 'Test', startsAt: new Date(Date.now() + 3600_000).toISOString(), homeTeam: 'A', awayTeam: 'B', status: 'scheduled', odds }]
+  };
+  const { rejected, duplicateDiagnostics } = normalizeFeed(feed);
+  assert.equal(rejected.filter(r => r.reason === 'duplicate_opportunity').length, 29);
+  assert.equal(duplicateDiagnostics.length, 20);
+});
+
+test('duplicateDiagnostics reveals when only bookmaker differs, so the two sides are NOT the same collision', () => {
+  const timestamp = new Date().toISOString(), startsAt = new Date(Date.now() + 3600_000).toISOString();
+  const feed = {
+    source: 'fixture', fetchedAt: timestamp,
+    events: [{ id: 'evt-diff-book', sport: 'football', competition: 'Test', startsAt, homeTeam: 'A', awayTeam: 'B', status: 'scheduled', odds: [
+      { market: 'match_winner', selection: 'Home', decimalOdd: 1.9, bookmaker: 'Pinnacle', timestamp },
+      { market: 'match_winner', selection: 'Home', decimalOdd: 1.95, bookmaker: 'Bet365', timestamp }
+    ] }]
+  };
+  const { accepted, rejected, duplicateDiagnostics } = normalizeFeed(feed);
+  assert.equal(accepted.length, 2);
+  assert.equal(rejected.filter(r => r.reason === 'duplicate_opportunity').length, 0);
+  assert.equal(duplicateDiagnostics.length, 0);
+});
+
+test('runFeedPickPipeline exposes duplicateOpportunityDiagnostics without altering accepted/rejected/picks/bestPick', async () => {
+  class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } async list({prefix}={}){ return { keys: [...this.map.keys()].filter(k => !prefix || k.startsWith(prefix)).map(name => ({ name })) }; } }
+  const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
+
+  assert.equal(result.opportunitiesAccepted, 3);
+  assert.equal(result.opportunitiesRejected, 5);
+  assert.equal(result.rejectionReasons.duplicate_opportunity, 1);
+  assert.equal(result.bestPick.eventId, 'fx-1001');
+  assert.equal(result.picks[0].id, result.bestPick.id);
+
+  assert.ok(Array.isArray(result.duplicateOpportunityDiagnostics));
+  assert.equal(result.duplicateOpportunityDiagnostics.length, 1);
+  assert.equal(result.duplicateOpportunityDiagnostics[0].firstSeen.eventId, 'fx-1001');
+  assert.equal(result.duplicateOpportunityDiagnostics[0].duplicate.eventId, 'fx-1001');
+});
