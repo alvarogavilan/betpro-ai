@@ -1,5 +1,6 @@
 const fullMarketNormalizer = require('./bet365-market-normalizer.js');
 const marketTaxonomy = require('./prematch-market-taxonomy.js');
+const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 const { requestApiFootballRows } = require('../intelligence/api-football-backpressure.js');
 
 const DEFAULT_TIMEOUT_MS = 3000;
@@ -90,15 +91,19 @@ function canonicalQuote(market,outcome,context,fields){
   return marketTaxonomy.analyzedMarketQuote(quote)?quote:null;
 }
 function fromGeneric(data,meta={}){if(!data||!Array.isArray(data.events))throw new Error('provider_invalid_response');return{...data,source:data.source||meta.provider||PROVIDERS.generic,fetchedAt:data.fetchedAt||nowIso()};}
+function theOddsApiQuoteIdentity(quote={}){return[canonicalBookmakerKey(quote.bookmaker),marketTaxonomy.marketIdentity(quote),clean(quote.selection).toLowerCase()].join('|');}
+function freshestTheOddsApiQuote(existing,candidate){const existingAt=Date.parse(existing?.timestamp||''),candidateAt=Date.parse(candidate?.timestamp||'');if(!Number.isFinite(existingAt))return candidate;if(!Number.isFinite(candidateAt))return existing;if(candidateAt>existingAt)return candidate;if(candidateAt<existingAt)return existing;return Number(candidate?.decimalOdd)>Number(existing?.decimalOdd)?candidate:existing;}
+function collapseTheOddsApiQuotes(quotes=[]){const collapsed=new Map();for(const quote of quotes){const key=theOddsApiQuoteIdentity(quote),existing=collapsed.get(key);collapsed.set(key,existing?freshestTheOddsApiQuote(existing,quote):quote);}return[...collapsed.values()];}
 function fromTheOddsApi(data,meta={}){
   if(!Array.isArray(data))throw new Error('provider_invalid_response');
   const fetchedAt=nowIso();
   const events=data.map(event=>{
     const context={homeTeam:clean(event.home_team),awayTeam:clean(event.away_team)};
-    return{id:clean(event.id),sport:clean(event.sport_key||event.sport_title||'football').toLowerCase(),competition:clean(event.sport_title||event.league||event.sport_key),startsAt:event.commence_time,homeTeam:context.homeTeam,awayTeam:context.awayTeam,status:'scheduled',odds:(Array.isArray(event.bookmakers)?event.bookmakers:[]).flatMap(book=>(Array.isArray(book.markets)?book.markets:[]).flatMap(market=>{
+    const odds=(Array.isArray(event.bookmakers)?event.bookmakers:[]).flatMap(book=>(Array.isArray(book.markets)?book.markets:[]).flatMap(market=>{
       const normalizedMarket=marketName(market.key);
       return(Array.isArray(market.outcomes)?market.outcomes:[]).map(outcome=>canonicalQuote(normalizedMarket,outcome,context,{decimalOdd:Number(outcome.price),bookmaker:clean(book.title||book.key||meta.provider),timestamp:book.last_update||market.last_update||fetchedAt})).filter(Boolean);
-    }))};
+    }));
+    return{id:clean(event.id),sport:clean(event.sport_key||event.sport_title||'football').toLowerCase(),competition:clean(event.sport_title||event.league||event.sport_key),startsAt:event.commence_time,homeTeam:context.homeTeam,awayTeam:context.awayTeam,status:'scheduled',odds:collapseTheOddsApiQuotes(odds)};
   });
   return{source:PROVIDERS.theOddsApi,fetchedAt,events};
 }
@@ -185,4 +190,4 @@ async function fetchApiFootballPrematchFeed(cfg,fetchImpl=fetch,nowMs=Date.now()
 async function fetchProviderFeed(env={},fetchImpl=fetch,nowMs=Date.now(),requestRows=requestApiFootballRows){const cfg=providerConfig(env,nowMs);if(cfg.provider===PROVIDERS.apiFootball)return fetchApiFootballPrematchFeed(cfg,fetchImpl,nowMs,requestRows);const data=await fetchJson(cfg.url,{headers:cfg.headers,timeout:cfg.timeout,fetchImpl});if(cfg.provider===PROVIDERS.theOddsApi)return fromTheOddsApi(data,cfg);return fromGeneric(data,cfg);}
 function providerStatus(env={}){let cfg=null,error=null;try{cfg=providerConfig(env);}catch(value){error=String(value?.message||value);}return{enabled:envFlag(env.BETPRO_FEED_PROVIDER_ENABLED),provider:configuredProvider(env),configured:!!cfg,error,timeoutMs:timeoutMs(env),secrets:cfg?.secretEnv?.map(key=>({key,value:redact(env[key])}))||[],analyzedMarketFamilies:[...marketTaxonomy.ANALYZED_PREMATCH_MARKET_FAMILIES]};}
 
-module.exports={PROVIDERS,API_FOOTBALL_BASE_URL,API_FOOTBALL_MAX_PREMATCH_DATES,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,API_FOOTBALL_MAX_PREMATCH_ROWS,API_FOOTBALL_PREMATCH_HORIZON_MS,providerConfig,providerStatus,fetchProviderFeed,fetchApiFootballPrematchFeed,apiFootballPrematchUrls,apiFootballPageUrl,configuredApiFootballFilters,utcDate,fromGeneric,fromTheOddsApi,fromApiFootball,enrichApiFootballRows,apiFootballFixturesUrl,apiFootballErrors,withinApiFootballPrematchHorizon,apiFootballMarkets,marketName,normalizeSelection,totalLine};
+module.exports={PROVIDERS,API_FOOTBALL_BASE_URL,API_FOOTBALL_MAX_PREMATCH_DATES,API_FOOTBALL_MAX_PREMATCH_PAGES_PER_DATE,API_FOOTBALL_MAX_PREMATCH_ROWS,API_FOOTBALL_PREMATCH_HORIZON_MS,providerConfig,providerStatus,fetchProviderFeed,fetchApiFootballPrematchFeed,apiFootballPrematchUrls,apiFootballPageUrl,configuredApiFootballFilters,utcDate,fromGeneric,fromTheOddsApi,fromApiFootball,enrichApiFootballRows,apiFootballFixturesUrl,apiFootballErrors,withinApiFootballPrematchHorizon,apiFootballMarkets,marketName,normalizeSelection,totalLine,collapseTheOddsApiQuotes};
