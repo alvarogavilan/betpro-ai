@@ -1,0 +1,66 @@
+name: The Odds API Key Diagnostic
+
+# Issue #837 (CEO directive): before touching any more sport-key filtering/selection code,
+# determine definitively whether BETPRO_THE_ODDS_API_KEY has functional football-odds access, via
+# a direct, isolated call -- never the full pipeline. Calls only
+# /api/admin/picks/the-odds-api-account-diagnostic (prematch-audit-only-admin.js's
+# handleTheOddsApiMinimalDiagnostic), which is GET-only against The Odds API, never mutates the
+# account, and never runs runFeedPickPipeline/consensus/Bet365 matching/Telegram/Shadow Ledger.
+# No app code is touched by this workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-the-odds-api-key-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Real isolated diagnostic of BETPRO_THE_ODDS_API_KEY (/sports then one /odds call)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run the real isolated diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 60 \
+            --output diagnostic-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/the-odds-api-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          echo "HTTP status: $http_status"
+          test -s diagnostic-result.json
+
+      - name: Print full result to this job's own log (private -- never posted to an issue)
+        if: always()
+        shell: bash
+        run: |
+          echo '--- THE ODDS API KEY DIAGNOSTIC RESULT (full JSON) ---'
+          cat diagnostic-result.json
+          echo '--- END THE ODDS API KEY DIAGNOSTIC RESULT ---'
+
+      - name: Upload result as a private workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-odds-api-key-diagnostic-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: error
+          path: diagnostic-result.json
