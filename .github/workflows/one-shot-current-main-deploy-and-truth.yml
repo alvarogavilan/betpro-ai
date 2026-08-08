@@ -1,5 +1,6 @@
 name: One-shot Current Main Deploy and Pick Truth
 
+# 2026-08-08 issue #837: retrigger after PR #881 batched odds-api.io selected-consensus price lookups.
 on:
   push:
     branches: [main]
