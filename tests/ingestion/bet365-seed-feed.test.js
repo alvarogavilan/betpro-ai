@@ -40,31 +40,28 @@ test('distributes the seed probe across the complete catalogue', () => {
   assert.equal(sampled.at(-1).id,'e200');
 });
 
-// Issue #837 CTO directive 2026-08-07: the wrapper now uses the account's real selected-bookmaker
-// roster (one /bookmakers/selected call, then one combined /odds call per candidate for exactly
-// those real bookmakers) instead of the wasteful bundle-of-6 request -- this is the real-world
-// shape of "distributes across the catalogue and stops at first success" today.
-test('recovers the first distributed three-bookmaker consensus and stops', async () => {
+test('recovers the first distributed three-bookmaker consensus from one batched odds request and stops', async () => {
   const now = Date.parse('2026-07-20T14:00:00.000Z');
   const fresh = '2026-07-20T13:59:00.000Z';
   const requested=[];
   const fetchImpl = async url => {
     const parsed=new URL(url);
     if(parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','SingBet','Unibet']});
-    const eventId=parsed.searchParams.get('eventId');
-    requested.push(eventId);
-    assert.equal(parsed.searchParams.get('bookmakers'),'Bet365,SingBet,Unibet');
-    if(eventId==='e19'){
-      return response({
+    if(parsed.pathname.endsWith('/odds/multi')){
+      const eventIds=parsed.searchParams.get('eventIds').split(',');
+      requested.push(eventIds);
+      assert.equal(parsed.searchParams.get('bookmakers'),'Bet365,SingBet,Unibet');
+      return response(eventIds.map(eventId=>eventId==='e19'?{
+        id:eventId,
         updatedAt:fresh,
         bookmakers:{
           Bet365:ml(fresh,2.1,3.2,3.4),
           SingBet:ml(fresh,2.15,3.1,3.35),
           Unibet:ml(fresh,2.05,3.25,3.5)
         }
-      });
+      }:{id:eventId,updatedAt:fresh,bookmakers:{Unibet:ml(fresh,2.2,3.1,3.4)}}));
     }
-    return response({ updatedAt:fresh,bookmakers:{Unibet:ml(fresh,2.2,3.1,3.4)} });
+    throw new Error(`unexpected_request:${url}`);
   };
   const result = await fetchBet365SeedFeed(
     { BETPRO_ODDS_API_IO_KEY:'secret' },
@@ -73,7 +70,9 @@ test('recovers the first distributed three-bookmaker consensus and stops', async
     catalogue(now)
   );
 
-  assert.deepEqual(requested,['e1','e19']);
+  assert.equal(requested.length,1);
+  assert.deepEqual(requested[0].slice(0,2),['e1','e19']);
+  assert.equal(requested[0].length,10);
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
