@@ -243,6 +243,79 @@ test('requestStatus classifies a real daily-quota-exhausted /status failure iden
   }), error => { assert.equal(error.classification, 'DAILY_QUOTA_EXHAUSTED'); return true; });
 });
 
+// Issue #837 (CEO directive, cross-isolate rate coordination): the singleton's own per-minute
+// state previously lived ONLY in this module's in-memory closure -- invisible to any other
+// Cloudflare isolate (a fresh HTTP request, the native scheduled() cron, a concurrent
+// GitHub-Actions-triggered admin call) hitting the SAME real API-Football account. An optional
+// KV-backed store now lets isolates share real cross-visibility on a best-effort basis.
+function memoryKv(initial = {}) {
+  const map = new Map(Object.entries(initial));
+  return {
+    map,
+    async get(key) { return map.has(key) ? map.get(key) : null; },
+    async put(key, value) { map.set(key, value); }
+  };
+}
+
+test('hydrates a more restrictive remaining count from a KV store within the same real window before pacing', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  // First call establishes this isolate's own window at t=1000 with remaining=9.
+  await limiter.requestRows({ url: 'https://api.test/first', fetchImpl: async () => response({ remaining: 9 }) });
+  // Another isolate already spent almost all of the SAME real window and persisted it to KV.
+  const store = memoryKv({ 'provider:api-football:rate-state:v1': JSON.stringify({ limit: 10, remaining: 1, windowStartedAt: 1000 }) });
+  await limiter.requestRows({ url: 'https://api.test/second', fetchImpl: async () => response({ remaining: 0 }), store });
+  // The hydrate step must have adopted remaining<=1 BEFORE this call, forcing a full-window wait
+  // instead of firing immediately as if 9 were still available.
+  assert.ok(clock.waits.some(ms => ms >= 55000), 'a stale, over-optimistic local view must not skip the wait a real concurrent isolate already earned');
+});
+
+test('adopts a newer window from KV when this isolate has not observed the reset yet', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  await limiter.requestRows({ url: 'https://api.test/first', fetchImpl: async () => response({ remaining: 1 }) });
+  const store = memoryKv({ 'provider:api-football:rate-state:v1': JSON.stringify({ limit: 10, remaining: 8, windowStartedAt: 5000 }) });
+  const calls = [];
+  await limiter.requestRows({ url: 'https://api.test/second', fetchImpl: async url => { calls.push(url); return response({ remaining: 7 }); }, store });
+  assert.deepEqual(calls, ['https://api.test/second']);
+  // A short inter-request pacing gap (derived from the limit) is expected and unrelated to this
+  // scenario -- what must NOT happen is a full ~61s wait for a window reset the KV state already
+  // proved unnecessary (remaining=8, well above the low-remaining threshold).
+  assert.ok(clock.waits.every(ms => ms < 55000), 'a newer real window observed by another isolate must be trusted, not re-waited for a full reset');
+});
+
+test('persists real observed state to the store after a response so other isolates can adopt it', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = memoryKv();
+  await limiter.requestRows({ url: 'https://api.test/persist', fetchImpl: async () => response({ limit: 300, remaining: 42 }), store });
+  const saved = JSON.parse(store.map.get('provider:api-football:rate-state:v1'));
+  assert.equal(saved.limit, 300);
+  assert.equal(saved.remaining, 42);
+  assert.equal(saved.windowStartedAt, clock.now());
+});
+
+test('requestRows behaves identically to before when no store is passed -- zero behavior change for existing callers', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const calls = [];
+  const fetchImpl = async url => { calls.push(url); return response({ remaining: 9 }); };
+  await Promise.all([
+    limiter.requestRows({ url: 'https://api.test/first', fetchImpl }),
+    limiter.requestRows({ url: 'https://api.test/second', fetchImpl })
+  ]);
+  assert.deepEqual(calls, ['https://api.test/first', 'https://api.test/second']);
+  assert.equal(clock.waits.length, 1);
+});
+
+test('a malformed or unreadable KV entry is ignored rather than breaking the request', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = { async get() { return 'not-json{{'; }, async put() { throw new Error('kv unavailable'); } };
+  const rows = await limiter.requestRows({ url: 'https://api.test/resilient', fetchImpl: async () => response({ remaining: 9, payload: { response: [{ ok: true }] } }), store });
+  assert.deepEqual(rows, [{ ok: true }]);
+});
+
 test('requestStatus never retries, unlike requestRows -- a single real call only', async () => {
   const clock = fakeClock();
   const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });

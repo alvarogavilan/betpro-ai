@@ -6,6 +6,7 @@ import feedPipeline from './src/ingestion/feed-pipeline.js';
 import cronScheduler from './src/orchestration/cron-scheduler.js';
 import readinessService from './src/operations/readiness-service.js';
 import { criticalWindowActive } from './src/intelligence/api-football-priority-reservation.js';
+import { RATE_STATE_KV_KEY as API_FOOTBALL_RATE_STATE_KV_KEY, RATE_STATE_KV_TTL_SECONDS as API_FOOTBALL_RATE_STATE_KV_TTL_SECONDS } from './src/intelligence/api-football-backpressure.js';
 // betpro-live-worker.js
 // Cloudflare Worker — endpoints on-demand (sin cron). Llama solo cuando el usuario lo pide desde la app.
 // Variable secreta necesaria: API_SPORTS_KEY (configurar en Cloudflare; nunca incluir el valor en el código).
@@ -126,6 +127,38 @@ function budgetLeft() {
   return !dl || Date.now() < dl;
 }
 
+// Issue #837 (CEO directive, cross-mechanism rate coordination): this legacy LIVE engine's own
+// per-minute tracking (rlMinuteLimit/rlMinuteRemaining/rlWindowStart above) was, and remains, an
+// isolate-local in-memory approximation -- but it previously had ZERO visibility into the real
+// consumption made by the newer src/intelligence/api-football-backpressure.js singleton (used by
+// PREMATCH, LIVE-radar statistics recovery and the Bet365 fallback), and vice versa. Both talk to
+// the SAME real API-Football account/key, so a "clean window" as seen by one mechanism could
+// already be exhausted by the other. Rather than merging the two rate-limit implementations (a
+// much larger, riskier change touching this file's entire LIVE engine), both now read/write the
+// SAME small KV blob before/after every real request -- real cross-visibility without changing
+// either mechanism's own pacing/retry decision logic.
+async function hydrateLegacyRateStateFromKv(env) {
+  if (!env?.LIVE_KV?.get) return;
+  let raw;
+  try { raw = await env.LIVE_KV.get(API_FOOTBALL_RATE_STATE_KV_KEY); } catch (e) { return; }
+  if (!raw) return;
+  let remote;
+  try { remote = JSON.parse(raw); } catch (e) { return; }
+  const remoteWindow = Number(remote?.windowStartedAt);
+  const remoteRemaining = Number(remote?.remaining);
+  const remoteLimit = Number(remote?.limit);
+  if (Number.isFinite(remoteLimit) && remoteLimit > 0 && rlMinuteLimit === null) rlMinuteLimit = remoteLimit;
+  if (!Number.isFinite(remoteWindow) || !Number.isFinite(remoteRemaining)) return;
+  if (!rlWindowStart || remoteWindow > rlWindowStart) { rlWindowStart = remoteWindow; rlMinuteRemaining = remoteRemaining; }
+  else if (remoteWindow === rlWindowStart && remoteRemaining < (rlMinuteRemaining ?? Infinity)) { rlMinuteRemaining = remoteRemaining; }
+}
+async function persistLegacyRateStateToKv(env) {
+  if (!env?.LIVE_KV?.put || !rlWindowStart) return;
+  try {
+    await env.LIVE_KV.put(API_FOOTBALL_RATE_STATE_KV_KEY, JSON.stringify({ limit: rlMinuteLimit, remaining: rlMinuteRemaining, windowStartedAt: rlWindowStart, observedAt: Date.now() }), { expirationTtl: API_FOOTBALL_RATE_STATE_KV_TTL_SECONDS });
+  } catch (e) {}
+}
+
 function updateRateLimitFromHeaders(r) {
   const lim = parseInt(r.headers.get('X-RateLimit-Limit') || '');
   if (!isNaN(lim) && lim > 0) rlMinuteLimit = lim;
@@ -192,11 +225,13 @@ async function apiGet(env, base, path, retriesLeft) {
   if (retriesLeft === undefined) retriesLeft = 2;
   const allowed = await checkDailyQuota(env);
   if (!allowed) throw new Error('Cuota diaria casi agotada (reservamos margen de seguridad). Se resetea a las 00:00 UTC.');
+  await hydrateLegacyRateStateFromKv(env);
   await paceApi(env);
   const r = await fetch(base + path, {
     headers: { 'x-apisports-key': env.API_SPORTS_KEY }
   });
   updateRateLimitFromHeaders(r);
+  await persistLegacyRateStateToKv(env);
   if (r.status === 429 || r.status === 403) {
     // El reintento de 2,5 s no servía: seguía dentro del MISMO minuto y volvía a chocar contra el
     // límite. Ahora esperamos directamente a que empiece la siguiente ventana del minuto.

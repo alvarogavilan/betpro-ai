@@ -39,7 +39,7 @@ function remapToCandidates(events=[],candidates=[]){
   }
   return mapped;
 }
-async function requestPayload(fetchImpl,url,apiKey){
+async function requestPayload(fetchImpl,url,apiKey,store){
   let quota=null;
   try{
     const payload=await requestApiFootballRows({
@@ -47,6 +47,7 @@ async function requestPayload(fetchImpl,url,apiKey){
       headers:{accept:'application/json','x-apisports-key':apiKey},
       fetchImpl,
       returnPayload:true,
+      store,
       onResponse(response){
         const read=name=>response?.headers?.get?.(name)??response?.headers?.get?.(name.toLowerCase())??null;
         quota={httpStatus:Number(response?.status)||null,requestLimit:read('x-ratelimit-requests-limit'),requestsRemaining:read('x-ratelimit-requests-remaining'),minuteLimit:read('x-ratelimit-limit'),minuteRemaining:read('x-ratelimit-remaining'),retryAfter:read('retry-after')};
@@ -78,7 +79,7 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
   let dateFetchRateLimited=false;
   for(const date of dates){
     const url=new URL('/fixtures',API_FOOTBALL_BASE_URL);url.searchParams.set('date',date);url.searchParams.set('timezone','UTC');
-    try{const response=await requestPayload(fetchImpl,url.toString(),apiKey),rows=Array.isArray(response.payload?.response)?response.payload.response:[];fixturesByDate.set(date,rows);attempts.push({stage:'FIXTURES',date,ok:true,rows:rows.length,quota:response.quota||null});}
+    try{const response=await requestPayload(fetchImpl,url.toString(),apiKey,env?.LIVE_KV),rows=Array.isArray(response.payload?.response)?response.payload.response:[];fixturesByDate.set(date,rows);attempts.push({stage:'FIXTURES',date,ok:true,rows:rows.length,quota:response.quota||null});}
     catch(error){attempts.push({stage:'FIXTURES',date,ok:false,error:String(error?.message||error),rateLimited:error?.rateLimited===true,classification:error?.classification||null,retryAfterSeconds:Number.isFinite(error?.retryAfterSeconds)?error.retryAfterSeconds:null,quota:error?.providerQuota||null,rateSnapshot:apiFootballRateSnapshot()});if(error?.rateLimited===true){dateFetchRateLimited=true;break;}}
   }
   let targetCandidatesAttempted=0;
@@ -92,7 +93,7 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
     targetCandidatesAttempted+=1;
     const url=new URL('/odds',API_FOOTBALL_BASE_URL);url.searchParams.set('fixture',String(fixtureId));url.searchParams.set('bookmaker',String(BET365_BOOKMAKER_ID));url.searchParams.set('page','1');
     try{
-      const response=await requestPayload(fetchImpl,url.toString(),apiKey),rows=fixtureDecoratedOddsRows(response.payload,matched);
+      const response=await requestPayload(fetchImpl,url.toString(),apiKey,env?.LIVE_KV),rows=fixtureDecoratedOddsRows(response.payload,matched);
       attempts.push({stage:'ODDS',candidateId:clean(candidate.id||candidate.eventId)||null,fixtureId,ok:true,rows:rows.length,quota:response.quota||null});
       const normalized=fromApiFootball({source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),response:rows},{provider:'api-football-bet365'},nowMs);
       const fresh=keepFreshBet365(normalized.events,nowMs),mapped=remapToCandidates(fresh,[candidate]);
@@ -114,7 +115,7 @@ async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date
   const attempts=[],events=[];
   for(let offset=0;offset<MAX_DATES;offset+=1){
     const url=new URL('/odds',API_FOOTBALL_BASE_URL);url.searchParams.set('date',utcDate(nowMs,offset));url.searchParams.set('timezone','UTC');url.searchParams.set('bookmaker',String(BET365_BOOKMAKER_ID));url.searchParams.set('page','1');
-    try{const response=await requestPayload(fetchImpl,url.toString(),apiKey),payload=response.payload,rows=Array.isArray(payload?.response)?payload.response:[];attempts.push({date:utcDate(nowMs,offset),ok:true,rows:rows.length,quota:response.quota||null});if(!rows.length)continue;const enriched=await enrichApiFootballRows(payload,{url:url.toString(),headers:{'x-apisports-key':apiKey},timeout:3000},fetchImpl,requestApiFootballRows);const normalized=fromApiFootball(enriched,{provider:'api-football-bet365'},nowMs);events.push(...keepFreshBet365(normalized.events,nowMs));}
+    try{const response=await requestPayload(fetchImpl,url.toString(),apiKey,env?.LIVE_KV),payload=response.payload,rows=Array.isArray(payload?.response)?payload.response:[];attempts.push({date:utcDate(nowMs,offset),ok:true,rows:rows.length,quota:response.quota||null});if(!rows.length)continue;const enriched=await enrichApiFootballRows(payload,{url:url.toString(),headers:{'x-apisports-key':apiKey},timeout:3000},fetchImpl,requestApiFootballRows);const normalized=fromApiFootball(enriched,{provider:'api-football-bet365'},nowMs);events.push(...keepFreshBet365(normalized.events,nowMs));}
     catch(error){attempts.push({date:utcDate(nowMs,offset),ok:false,error:String(error?.message||error),rateLimited:error?.rateLimited===true,classification:error?.classification||null,retryAfterSeconds:Number.isFinite(error?.retryAfterSeconds)?error.retryAfterSeconds:null,quota:error?.providerQuota||null,rateSnapshot:apiFootballRateSnapshot()});if(error?.rateLimited===true)break;}
   }
   const byFixture=new Map();for(const event of events){const key=[canonicalTeam(event.homeTeam),canonicalTeam(event.awayTeam),event.startsAt].join('|');if(!byFixture.has(key))byFixture.set(key,event);}const unique=[...byFixture.values()];

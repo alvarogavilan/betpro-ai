@@ -2,6 +2,21 @@ const RATE_WINDOW_MS = 60 * 1000;
 const RATE_BUFFER_MS = 250;
 const FALLBACK_RETRY_MS = 1000;
 const MAX_RETRIES = 1;
+// Issue #837 (CEO directive, cross-isolate rate coordination): this module's own per-minute
+// state (state.remaining/windowStartedAt below) previously lived ONLY in a module-level
+// in-memory singleton -- real protection only for calls that happen to land on the SAME warm
+// Cloudflare isolate. A fresh isolate (a new HTTP request, the native scheduled() cron firing
+// separately, a GitHub-Actions-triggered admin call) always starts with a blank slate, so it
+// has zero visibility into real requests another isolate just made against the SAME external
+// API-Football account/key -- exactly the repeated real-evidence pattern this session
+// ("BetPro shows 0 prior calls in THIS isolate, but the provider's very first response already
+// says remaining=0"). This optional KV-backed hydrate/persist layer is a best-effort (not
+// atomic -- two isolates can still race) but real improvement: before pacing a request, adopt
+// whichever of {this isolate's own state, the last state any isolate persisted to KV} is more
+// conservative for the current real window; after every real response, persist the freshest
+// state back. Callers that don't pass a store keep the exact prior in-memory-only behavior.
+const RATE_STATE_KV_KEY = 'provider:api-football:rate-state:v1';
+const RATE_STATE_KV_TTL_SECONDS = 90;
 
 function text(value) { return String(value ?? '').trim(); }
 function finite(value) { if (value === null || value === undefined || value === '') return null; const parsed = Number(value); return Number.isFinite(parsed) ? parsed : null; }
@@ -86,6 +101,35 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return state.lastObserved;
   }
 
+  async function hydrateFromStore(store) {
+    if (!store?.get) return;
+    let raw;
+    try { raw = await store.get(RATE_STATE_KV_KEY); } catch (_) { return; }
+    if (!raw) return;
+    let remote;
+    try { remote = JSON.parse(raw); } catch (_) { return; }
+    const remoteWindow = finite(remote?.windowStartedAt);
+    const remoteRemaining = finite(remote?.remaining);
+    const remoteLimit = finite(remote?.limit);
+    if (remoteLimit !== null && state.limit === null) state.limit = remoteLimit;
+    if (remoteWindow === null || remoteRemaining === null) return;
+    // A newer remote window always wins -- it reflects a real reset this isolate hasn't
+    // observed yet. Within the SAME window, the lower remaining count wins -- some other
+    // isolate already spent it, and pretending otherwise would just re-discover the real
+    // limit the hard way (a live rate-limited response).
+    if (!state.windowStartedAt || remoteWindow > state.windowStartedAt) {
+      state.windowStartedAt = remoteWindow;
+      state.remaining = remoteRemaining;
+    } else if (remoteWindow === state.windowStartedAt && remoteRemaining < (state.remaining ?? Infinity)) {
+      state.remaining = remoteRemaining;
+    }
+  }
+  async function persistToStore(store) {
+    if (!store?.put || !state.windowStartedAt) return;
+    try {
+      await store.put(RATE_STATE_KV_KEY, JSON.stringify({ limit: state.limit, remaining: state.remaining, windowStartedAt: state.windowStartedAt, observedAt: now() }), { expirationTtl: RATE_STATE_KV_TTL_SECONDS });
+    } catch (_) {}
+  }
   function gapMs() { return state.limit && state.limit > 0 ? Math.ceil(RATE_WINDOW_MS / state.limit) + 25 : 0; }
   function untilResetMs() {
     if (!state.windowStartedAt) return FALLBACK_RETRY_MS;
@@ -97,8 +141,9 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return state.remaining !== null && state.remaining <= 0 ? untilResetMs() : FALLBACK_RETRY_MS;
   }
 
-  async function queuedRequest(task) {
+  async function queuedRequest(task, store) {
     const run = state.queue.then(async () => {
+      await hydrateFromStore(store);
       const observedAt = now();
       const lowRemainingWait = state.remaining !== null && state.remaining <= 1 ? untilResetMs() : 0;
       const gapWait = state.lastRequestAt ? Math.max(0, state.lastRequestAt + gapMs() - observedAt) : 0;
@@ -107,18 +152,19 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       const response = await task();
       state.lastRequestAt = now();
       updateRateState(response);
+      await persistToStore(store);
       return response;
     });
     state.queue = run.catch(() => undefined);
     return run;
   }
 
-  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false } = {}) {
+  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false, store = null } = {}) {
     if (!url) throw new Error('api_football_url_required');
     metrics.planned += 1;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
       metrics.executed += 1;
-      const response = await queuedRequest(() => fetchImpl(url, { headers }));
+      const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
       const responseMetadata = typeof onResponse === 'function' ? onResponse(response) : null;
       let payload = null;
       try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
@@ -174,11 +220,11 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // and it never retries on a 429/daily-limit response -- a single real, minimal call, not a
   // scan. Shares the same serialized queue and the same recordObservation()/classifier as
   // requestRows(), so a failure here is diagnosed identically.
-  async function requestStatus({ url, headers = {}, fetchImpl = fetch } = {}) {
+  async function requestStatus({ url, headers = {}, fetchImpl = fetch, store = null } = {}) {
     if (!url) throw new Error('api_football_url_required');
     metrics.planned += 1;
     metrics.executed += 1;
-    const response = await queuedRequest(() => fetchImpl(url, { headers }));
+    const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
     let payload = null;
     try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
     const detail = flattenErrors(payload?.errors);
@@ -205,6 +251,8 @@ module.exports = {
   RATE_BUFFER_MS,
   FALLBACK_RETRY_MS,
   MAX_RETRIES,
+  RATE_STATE_KV_KEY,
+  RATE_STATE_KV_TTL_SECONDS,
   createApiFootballBackpressure,
   requestApiFootballRows: singleton.requestRows,
   requestApiFootballStatus: singleton.requestStatus,
