@@ -58,6 +58,6 @@ test('production config preserves the current bounded governed scan and both lan
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_LIVE_SKIP_PREMATCH_FEED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_MARKETS\s*=\s*"h2h,totals,btts,spreads"$/m);
-  assert.match(config,/^crons\s*=\s*\["\*\/15 \* \* \* \*", "7 \* \* \* \*"\]$/m);
+  assert.match(config,/^crons\s*=\s*\["10,25,40,55 \* \* \* \*", "7 \* \* \* \*"\]$/m);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });
