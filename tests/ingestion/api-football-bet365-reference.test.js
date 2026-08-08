@@ -49,3 +49,41 @@ test('candidate-aware fallback does not spend an odds call when no exact fixture
   assert.deepEqual(calls,['/fixtures']);
   assert.equal(result.discovery.attempts.some(item=>item.reason==='API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND'),true);
 });
+
+// Issue #837 real evidence (run 31269788863): the first date's FIXTURES call succeeded with real
+// rows (quota 449/450 remaining) but the second date's FIXTURES call hit a real MINUTE_RATE_LIMITED
+// 429 -- the fallback must still match candidates against the date that DID succeed instead of
+// discarding that real, already-paid-for response and giving up with zero attempts.
+test('a rate limit on a later date does not discard an earlier date\'s real successful fixtures',async()=>{
+  const candidateDay1={id:'day-1-event',homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};
+  const candidateDay2={id:'day-2-event',homeTeam:'Celtic',awayTeam:'Rangers',startsAt:'2099-01-02T15:00:00Z'};
+  const calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);calls.push({path:parsed.pathname,query:Object.fromEntries(parsed.searchParams)});
+    if(parsed.pathname==='/fixtures'&&parsed.searchParams.get('date')==='2099-01-01')return response({response:[{fixture:{id:777,date:'2099-01-01T15:00:00Z'},teams:{home:{name:'Dundee'},away:{name:'Aberdeen'}}}]});
+    if(parsed.pathname==='/fixtures'&&parsed.searchParams.get('date')==='2099-01-02')return response({error:'Too many requests. You have exceeded the limit of requests per minute of your subscription.'},429);
+    if(parsed.pathname==='/odds')return response({response:[{fixture:{id:777,date:'2099-01-01T15:00:00Z'},teams:{home:{name:'Dundee'},away:{name:'Aberdeen'}},update:'2099-01-01T12:08:00Z',bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.10'},{value:'Draw',odd:'3.20'},{value:'Away',odd:'3.40'}]}]}]}]});
+    throw new Error(`unexpected:${url}`);
+  };
+  const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[candidateDay1,candidateDay2]);
+  assert.equal(result.discovery.targetCandidatesAttempted,1);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].id,'day-1-event');
+  assert.equal(calls.filter(call=>call.path==='/fixtures').length,2,'must still request the second date once, then stop -- not skip it entirely');
+  assert.equal(calls.some(call=>call.path==='/odds'),true,'must still spend the odds call on the candidate matched from the successful date');
+  assert.equal(result.discovery.attempts.some(item=>item.stage==='FIXTURES'&&item.date==='2099-01-02'&&item.rateLimited===true),true,'the rate limit on the second date is still recorded in the attempts evidence trail');
+});
+
+test('a candidate whose own date never got fetched (rate limited) is reported as unavailable, not a fabricated no-match',async()=>{
+  const candidateRateLimitedDate={id:'day-2-only',homeTeam:'Celtic',awayTeam:'Rangers',startsAt:'2099-01-02T15:00:00Z'};
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/fixtures'&&parsed.searchParams.get('date')==='2099-01-02')return response({error:'Too many requests. You have exceeded the limit of requests per minute of your subscription.'},429);
+    throw new Error(`unexpected:${url}`);
+  };
+  const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[candidateRateLimitedDate]);
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.targetCandidatesAttempted,0);
+  assert.equal(result.discovery.rateLimited,true,'no date ever succeeded, so the fallback honestly reports it was rate limited rather than silently reporting a clean no-match');
+  assert.equal(result.discovery.attempts.some(item=>item.stage==='FIXTURE_MATCH'&&item.reason==='API_FOOTBALL_FIXTURES_UNAVAILABLE_FOR_DATE'),true);
+});
