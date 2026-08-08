@@ -1,4 +1,4 @@
-# Fast isolated retry: no redeploy; exact current main is already live. Reserve API-Football, verify status, run one governed PREMATCH cycle, and persist any valid review candidate.
+# Fresh retry against deployed main d0816c14: no redeploy; reserve API-Football, verify status, run one governed PREMATCH cycle, and persist any valid review candidate.
 name: PR One-shot Current Main Production Truth
 
 on:
