@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -246,4 +246,124 @@ test('handleOddsApiIoAccountDiagnostic surfaces a real provider failure (e.g. 40
   assert.equal(payload.ok, false);
   assert.equal(payload.httpStatus, 401);
   assert.deepEqual(payload.rawResponseBody, { error: 'invalid api key' });
+});
+
+// 2026-08-08 (issue #837, CEO directive): a direct, isolated diagnostic of BETPRO_THE_ODDS_API_KEY
+// itself -- never the full pipeline -- to determine definitively whether the repeated real HTTP
+// 401s on /odds for sport keys /sports itself lists as active are a subscription/access
+// restriction on this key, before touching any more selection/filtering code.
+test('handleTheOddsApiMinimalDiagnostic requires the admin token', async () => {
+  const response = await handleTheOddsApiMinimalDiagnostic(new Request('https://example.test/api/admin/picks/the-odds-api-account-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handleTheOddsApiMinimalDiagnostic reports 424 when the key is not configured, without ever calling the provider', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ([]) }; };
+  const response = await handleTheOddsApiMinimalDiagnostic(request('/api/admin/picks/the-odds-api-account-diagnostic', { method: 'POST' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN }, fetchImpl);
+  assert.equal(response.status, 424);
+  assert.equal((await response.json()).error, 'THE_ODDS_API_KEY_NOT_CONFIGURED');
+  assert.equal(calls, 0);
+});
+
+test('handleTheOddsApiMinimalDiagnostic: real sports+odds success reports functional access, real headers, and never leaks the key', async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(String(url));
+    if (String(url).includes('/sports/?')) {
+      return {
+        ok: true, status: 200,
+        headers: { get: () => null },
+        json: async () => ([
+          { key: 'soccer_epl', group: 'Soccer', title: 'EPL', active: true, has_outrights: false },
+          { key: 'soccer_epl_winner', group: 'Soccer', title: 'EPL Winner', active: true, has_outrights: true },
+          { key: 'basketball_nba', group: 'Basketball', title: 'NBA', active: true, has_outrights: false }
+        ])
+      };
+    }
+    if (String(url).includes('/sports/soccer_epl/odds/')) {
+      return {
+        ok: true, status: 200,
+        headers: { get: (name) => ({ 'x-requests-remaining': '487', 'x-requests-used': '13' }[name.toLowerCase()] ?? null) },
+        json: async () => ([{
+          id: 'evt1', sport_key: 'soccer_epl', commence_time: '2026-08-08T18:00:00Z',
+          bookmakers: [
+            { key: 'unibet', title: 'Unibet', last_update: '2026-08-08T09:10:00Z', markets: [] },
+            { key: 'williamhill', title: 'William Hill', last_update: '2026-08-08T09:12:00Z', markets: [] }
+          ]
+        }])
+      };
+    }
+    throw new Error(`unexpected_url:${url}`);
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_THE_ODDS_API_KEY: 'real-production-odds-key' };
+  const response = await handleTheOddsApiMinimalDiagnostic(request('/api/admin/picks/the-odds-api-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(payload.conclusion, 'THE_ODDS_API_KEY_HAS_FUNCTIONAL_FOOTBALL_ODDS_ACCESS');
+  assert.equal(payload.sports.ok, true);
+  assert.equal(payload.sports.sportsCount, 3);
+  // outright-only and non-football sports are excluded from the football key list
+  assert.deepEqual(payload.sports.footballSportKeys.map(s => s.key), ['soccer_epl']);
+  assert.equal(payload.odds.probedSportKey, 'soccer_epl');
+  assert.equal(payload.odds.httpStatus, 200);
+  assert.equal(payload.odds.requestsRemaining, '487');
+  assert.equal(payload.odds.requestsUsed, '13');
+  assert.deepEqual(payload.odds.bookmakersReturned.sort(), ['unibet', 'williamhill'].sort());
+  assert.equal(payload.odds.bookmakerCount, 2);
+  assert.equal(payload.odds.lastUpdate, '2026-08-08T09:12:00Z');
+  assert.equal(payload.keyFingerprint.length, 12);
+  assert.equal(calls.length, 2, 'exactly one /sports call and one /odds call');
+  assert.doesNotMatch(JSON.stringify(payload), /real-production-odds-key/);
+});
+
+test('handleTheOddsApiMinimalDiagnostic: /sports itself failing (401) means the key/subscription is invalid and /odds is never called', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: false, status: 401, headers: { get: () => null }, json: async () => ({ message: 'Invalid API key.' }) }; };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_THE_ODDS_API_KEY: 'stale-odds-key' };
+  const response = await handleTheOddsApiMinimalDiagnostic(request('/api/admin/picks/the-odds-api-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 401);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.conclusion, 'THE_ODDS_API_KEY_OR_SUBSCRIPTION_INVALID');
+  assert.equal(payload.sports.httpStatus, 401);
+  assert.equal(payload.odds, null);
+  assert.equal(calls, 1, '/odds must never be called once /sports itself fails');
+});
+
+test('handleTheOddsApiMinimalDiagnostic: /sports succeeds but /odds 401s for a sport /sports just marked active -- a real subscription restriction, not a key problem', async () => {
+  const fetchImpl = async (url) => {
+    if (String(url).includes('/sports/?')) {
+      return { ok: true, status: 200, headers: { get: () => null }, json: async () => ([{ key: 'soccer_epl', group: 'Soccer', title: 'EPL', active: true, has_outrights: false }]) };
+    }
+    return { ok: false, status: 401, headers: { get: () => null }, json: async () => ({ message: 'This sport is not available for your subscription.' }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_THE_ODDS_API_KEY: 'real-production-odds-key' };
+  const response = await handleTheOddsApiMinimalDiagnostic(request('/api/admin/picks/the-odds-api-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 401);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.sports.ok, true, '/sports itself succeeded');
+  assert.equal(payload.odds.httpStatus, 401);
+  assert.equal(payload.odds.error, 'This sport is not available for your subscription.');
+  assert.equal(payload.conclusion, 'THE_ODDS_API_ODDS_ENDPOINT_SUBSCRIPTION_RESTRICTION');
+});
+
+test('handleTheOddsApiMinimalDiagnostic: no active football sport key returned means the odds probe is skipped rather than guessing one', async () => {
+  let oddsCalls = 0;
+  const fetchImpl = async (url) => {
+    if (String(url).includes('/sports/?')) {
+      return { ok: true, status: 200, headers: { get: () => null }, json: async () => ([{ key: 'soccer_epl', group: 'Soccer', title: 'EPL', active: false, has_outrights: false }]) };
+    }
+    oddsCalls += 1;
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => ([]) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_THE_ODDS_API_KEY: 'real-production-odds-key' };
+  const response = await handleTheOddsApiMinimalDiagnostic(request('/api/admin/picks/the-odds-api-account-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.conclusion, 'NO_ACTIVE_FOOTBALL_SPORT_KEY_RETURNED');
+  assert.equal(payload.odds, null);
+  assert.equal(oddsCalls, 0);
 });

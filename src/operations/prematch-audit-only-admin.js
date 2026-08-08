@@ -204,4 +204,91 @@ async function handleOddsApiIoAccountDiagnostic(request, env = {}, fetchImpl = f
   }, ok ? 200 : (httpStatus || 424));
 }
 
-module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+// 2026-08-08 (issue #837, CEO directive): a direct, isolated diagnostic of BETPRO_THE_ODDS_API_KEY
+// itself -- never the full pipeline -- to answer definitively whether the repeated real HTTP 401s
+// on /odds for sport keys /sports itself just listed as active are a subscription/access
+// restriction on this key, or something else. Step 1: GET /v4/sports/ (documented by The Odds API
+// as never consuming quota, win or lose). Step 2: pick exactly one football sport key /sports
+// itself marked active:true (never a hardcoded key -- a real, current answer every run). Step 3:
+// ONE minimal GET /v4/sports/{key}/odds/?regions=uk,eu&markets=h2h for that key, reporting the
+// verbatim HTTP outcome, the account's own x-requests-remaining/x-requests-used headers, and
+// whatever bookmakers/last_update the provider actually returned. Deliberately GET-only and never
+// touches the governed pipeline, consensus, Bet365 matching, Telegram, or the Shadow Ledger.
+const THE_ODDS_API_BASE_URL = 'https://api.the-odds-api.com/v4';
+function footballSportRow(row = {}) { return row?.active === true && row?.has_outrights !== true && (text(row?.group).toLowerCase() === 'soccer' || text(row?.key).startsWith('soccer_')); }
+async function handleTheOddsApiMinimalDiagnostic(request, env = {}, fetchImpl = fetch) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'POST' && request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const calledAt = new Date().toISOString();
+  const fingerprint = await keyFingerprint(env.BETPRO_THE_ODDS_API_KEY);
+  const apiKey = text(env.BETPRO_THE_ODDS_API_KEY);
+  const baseSafety = { mode: 'THE_ODDS_API_MINIMAL_DIAGNOSTIC', telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0, mutatesAccount: false, httpMethodUsed: 'GET' };
+  if (!apiKey) return json({ ok: false, error: 'THE_ODDS_API_KEY_NOT_CONFIGURED', calledAt, keyFingerprint: fingerprint, sports: null, odds: null, conclusion: 'THE_ODDS_API_KEY_NOT_CONFIGURED', safety: baseSafety }, 424);
+
+  const sportsUrl = `${THE_ODDS_API_BASE_URL}/sports/?apiKey=${encodeURIComponent(apiKey)}`;
+  let sportsHttpStatus = null, sportsError = null, sportsBody = null, sportsOk = false;
+  try {
+    const response = await guardedFetch(fetchImpl)(sportsUrl, { headers: { accept: 'application/json' } });
+    sportsHttpStatus = Number(response?.status || 0);
+    sportsOk = response?.ok === true;
+    try { sportsBody = await response.json(); } catch { sportsBody = null; }
+    if (!sportsOk) sportsError = sportsBody && typeof sportsBody === 'object' ? (text(sportsBody.message) || JSON.stringify(sportsBody)) : text(sportsBody);
+  } catch (err) {
+    sportsError = text(err?.message || err);
+  }
+  const allSports = Array.isArray(sportsBody) ? sportsBody : [];
+  const footballSportKeys = allSports.filter(footballSportRow).map(row => ({ key: text(row?.key), title: text(row?.title), group: text(row?.group), active: row?.active === true }));
+  const sportsDiagnostic = { ok: sportsOk, httpStatus: sportsHttpStatus, error: sportsOk ? null : sportsError, sportsCount: allSports.length, footballSportKeys };
+
+  if (!sportsOk) {
+    return json({ ok: false, calledAt, keyFingerprint: fingerprint, sports: sportsDiagnostic, odds: null, conclusion: 'THE_ODDS_API_KEY_OR_SUBSCRIPTION_INVALID', safety: baseSafety }, sportsHttpStatus || 424);
+  }
+
+  const probeSport = footballSportKeys.find(sport => sport.active === true) || null;
+  if (!probeSport) {
+    return json({ ok: true, calledAt, keyFingerprint: fingerprint, sports: sportsDiagnostic, odds: null, conclusion: 'NO_ACTIVE_FOOTBALL_SPORT_KEY_RETURNED', safety: baseSafety }, 200);
+  }
+
+  const oddsUrl = `${THE_ODDS_API_BASE_URL}/sports/${encodeURIComponent(probeSport.key)}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=uk,eu&markets=h2h`;
+  let oddsHttpStatus = null, oddsError = null, oddsBody = null, oddsOk = false, requestsRemaining = null, requestsUsed = null;
+  try {
+    const response = await guardedFetch(fetchImpl)(oddsUrl, { headers: { accept: 'application/json' } });
+    oddsHttpStatus = Number(response?.status || 0);
+    oddsOk = response?.ok === true;
+    requestsRemaining = text(response?.headers?.get?.('x-requests-remaining')) || null;
+    requestsUsed = text(response?.headers?.get?.('x-requests-used')) || null;
+    try { oddsBody = await response.json(); } catch { oddsBody = null; }
+    if (!oddsOk) oddsError = oddsBody && typeof oddsBody === 'object' ? (text(oddsBody.message) || JSON.stringify(oddsBody)) : text(oddsBody);
+  } catch (err) {
+    oddsError = text(err?.message || err);
+  }
+  const oddsEvents = Array.isArray(oddsBody) ? oddsBody : [];
+  const bookmakersReturned = [...new Set(oddsEvents.flatMap(event => Array.isArray(event?.bookmakers) ? event.bookmakers.map(b => text(b?.key) || text(b?.title)) : []).filter(Boolean))];
+  const lastUpdate = oddsEvents.flatMap(event => Array.isArray(event?.bookmakers) ? event.bookmakers.map(b => b?.last_update) : []).filter(Boolean).sort().slice(-1)[0] || null;
+
+  let conclusion;
+  if (oddsOk) conclusion = 'THE_ODDS_API_KEY_HAS_FUNCTIONAL_FOOTBALL_ODDS_ACCESS';
+  else if (oddsHttpStatus === 401 || oddsHttpStatus === 403) conclusion = 'THE_ODDS_API_ODDS_ENDPOINT_SUBSCRIPTION_RESTRICTION';
+  else conclusion = 'THE_ODDS_API_ODDS_ENDPOINT_UNEXPECTED_FAILURE';
+
+  return json({
+    ok: oddsOk,
+    calledAt,
+    keyFingerprint: fingerprint,
+    sports: sportsDiagnostic,
+    odds: {
+      probedSportKey: probeSport.key,
+      httpStatus: oddsHttpStatus,
+      error: oddsOk ? null : oddsError,
+      requestsRemaining,
+      requestsUsed,
+      bookmakersReturned,
+      bookmakerCount: bookmakersReturned.length,
+      lastUpdate
+    },
+    conclusion,
+    safety: baseSafety
+  }, oddsOk ? 200 : (oddsHttpStatus || 424));
+}
+
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
