@@ -1,0 +1,150 @@
+name: Bet365 Reference + The Odds API Peer Completion Test
+
+# Issue #837 (CEO directive): a single, targeted, real test of whether The Odds API
+# (BETPRO_THE_ODDS_API_KEY, already configured and paid for) can supply 2 real, fresh (<=900s)
+# peer bookmakers to complete Bet365's own real reference price into a 3-canonical-bookmaker
+# consensus -- using ONLY the already-existing audit-only diagnostic path
+# (/api/admin/picks/audit-only-scan, requestedProvider:"the-odds-api"), which structurally
+# cannot reach Telegram or the Shadow Ledger (guardedFetch/guardedKv). No app code is touched.
+# Bet365 remains the mandatory reference, sourced only from odds-api.io's real Bet365 catalog
+# (cached, resilient) -- never substituted by The Odds API. The Odds API is used only for peer
+# completion via its own already-built multi-competition sport/event discovery
+# (fetchActiveTheOddsApiFootball, called unconditionally inside activeDiscoveryFeed regardless
+# of odds-api.io's per-event Bet365-price-fetch outcome).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-bet365-the-odds-api-peer-test
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Real audit-only scan targeted at The Odds API's active discovery path
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run the real audit-only scan targeted at the-odds-api
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http_status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 480 \
+            --output scan-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/audit-only-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"requestedProvider":"the-odds-api"}')
+          echo "HTTP status: $http_status"
+          test -s scan-result.json
+
+      - name: Verify structural safety before trusting or printing anything
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "
+            const fs=require('fs');
+            const result=JSON.parse(fs.readFileSync('scan-result.json','utf8'));
+            const safety=result.safety||{};
+            const checks={
+              mode: safety.mode==='AUDIT_ONLY_REAL_MARKET_SCAN',
+              telegramPrivateSent: safety.telegramPrivateSent===false,
+              telegramFreeSent: safety.telegramFreeSent===false,
+              telegramPremiumSent: safety.telegramPremiumSent===false,
+              shadowLedgerRecordsCreated: safety.shadowLedgerRecordsCreated===0,
+              telegramRouteStructurallyBlocked: result.diagnostics?.telegramRouteStructurallyBlocked===true,
+              shadowLedgerWriteStructurallyBlocked: result.diagnostics?.shadowLedgerWriteStructurallyBlocked===true
+            };
+            const failed=Object.entries(checks).filter(([,ok])=>!ok).map(([name])=>name);
+            if(failed.length){ console.error('SAFETY CHECK FAILED:', failed.join(', ')); process.exit(1); }
+            console.log('Confirmed: audit-only, structurally blocked from Telegram and Shadow Ledger.');
+          "
+
+      - name: Extract the literal fields the CEO asked for
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}};
+          const result=read('scan-result.json')||{};
+          const orch=result.attempts||[];
+          const theOddsApiAttempt=orch.find(a=>a.providerId==='the-odds-api')||null;
+          const diag=theOddsApiAttempt?.runtimeDiagnostics||null;
+          const discovery=diag?.discovery||{};
+          const bet365Catalog=discovery.bet365ReferenceCatalog||null;
+          const consensus=discovery.consensus||null;
+          // The pipeline result never exposes the raw per-provider feed directly -- only its
+          // post-consensus candidates (result.picks: passed; result.blocked: rejected/blocked,
+          // each still carrying its own bookmaker/quoteTimestamp/availableOdds since
+          // buildMarketConsensus() spreads the source quote into every emitted candidate).
+          const candidates=[...(Array.isArray(result.picks)?result.picks:[]),...(Array.isArray(result.blocked)?result.blocked:[])];
+          const nowMs=Date.now();
+          const quoteAges=[];
+          const bookmakerSet=new Set();
+          for(const item of candidates){
+            if(Array.isArray(item.availableOdds)&&item.availableOdds.length){
+              for(const odd of item.availableOdds){
+                bookmakerSet.add(String(odd.bookmaker||'').trim());
+                quoteAges.push({bookmaker:odd.bookmaker,market:item.market,selection:item.selection,ageSeconds:Math.round((nowMs-Date.parse(odd.quoteTimestamp||''))/1000)});
+              }
+            } else if(item.bookmaker){
+              bookmakerSet.add(String(item.bookmaker).trim());
+              quoteAges.push({bookmaker:item.bookmaker,market:item.market,selection:item.selection,ageSeconds:Math.round((nowMs-Date.parse(item.quoteTimestamp||''))/1000)});
+            }
+          }
+          const distinctBookmakers=[...bookmakerSet].filter(Boolean);
+          const summary={
+            ok:result.ok,
+            selectedProvider:result.selectedProvider,
+            errorType:result.errorType,
+            fallbackUsed:result.fallbackUsed,
+            attemptOk:theOddsApiAttempt?.ok,
+            attemptErrorType:theOddsApiAttempt?.errorType,
+            attemptError:theOddsApiAttempt?.error,
+            bet365ReferencePresent:Number(bet365Catalog?.events||0)>0,
+            bet365ReferenceCatalogEvents:bet365Catalog?.events??null,
+            bet365ReferenceError:bet365Catalog?.error??null,
+            theOddsApiEventsReceivedOverall:result.eventsReceived,
+            theOddsApiDiscoveryMode:discovery.mode||null,
+            consensusEventsAdded:discovery.consensusEventsAdded??null,
+            consensusAugmentationError:discovery.consensusAugmentationError??null,
+            distinctBookmakersAcrossReturnedEvents:distinctBookmakers,
+            canonicalDistinctBookmakerCount:distinctBookmakers.length,
+            sampleQuoteAgesSeconds:quoteAges.slice(0,30),
+            freshnessOfAttempt:theOddsApiAttempt?.freshness||null,
+            eventsReceivedOverall:result.eventsReceived,
+            opportunitiesAccepted:result.opportunitiesAccepted,
+            bestPickPresent:Boolean(result.bestPick),
+            blockers:result.blockers||[]
+          };
+          console.log('--- LITERAL RESULT (CEO-requested fields) ---');
+          console.log(JSON.stringify(summary,null,2));
+          fs.writeFileSync('summary.json',JSON.stringify(summary,null,2));
+          NODE
+
+      - name: Upload full evidence (private artifact only, never posted to a public issue)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bet365-the-odds-api-peer-test-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            scan-result.json
+            summary.json
