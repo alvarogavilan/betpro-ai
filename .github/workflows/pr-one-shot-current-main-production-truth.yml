@@ -1,3 +1,4 @@
+# retry after API-Football minute-rate window
 name: PR One-shot Current Main Production Truth
 
 on:
