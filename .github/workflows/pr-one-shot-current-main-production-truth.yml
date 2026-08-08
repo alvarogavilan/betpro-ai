@@ -1,3 +1,4 @@
+# final retry: reserve and drain API-Football minute window before exact-current-main production truth
 name: PR One-shot Current Main Production Truth
 
 on:
@@ -57,6 +58,20 @@ jobs:
       - name: Wait for Worker propagation
         run: sleep 15
 
+      - name: Reserve API-Football quiet window and drain current minute
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/picks/reserve-quiet-window" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"ttlMs":240000}' \
+            --output quiet-window.json
+          cat quiet-window.json
+          sleep 70
+
       - name: Check private Telegram readiness without blocking PREMATCH
         shell: bash
         run: |
@@ -69,9 +84,6 @@ jobs:
             --write-out '%{http_code}')
           echo "telegram_readiness_http_status=$status"
           cat telegram-private-readiness.json || true
-          # Telegram readiness is diagnostic here. A missing private-review credential must not
-          # prevent us from evaluating the governed PREMATCH pipeline and discovering a valid pick.
-          # Human review remains mandatory and persistence scripts will still fail closed if delivery is unavailable.
           exit 0
 
       - name: Run exactly one governed PREMATCH production cycle
@@ -108,14 +120,14 @@ jobs:
             const accumulator=read('prematch-accumulator.json')||{};
             const combination=read('prematch-combination-lifecycle.json')||{};
             const shadow=read('prematch-shadow-ledger.json')||{};
-            const consensus=prematch?.metrics?.consensus||{};
+            const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
             const result={
               generatedAt:new Date().toISOString(),
               workflowRunId:context.runId,
-              deployedMainSha:'09c293859525c40285263952794d756756f8d63f',
+              deployedMainSha:'3f70c9d6f70e5438e1ea65c869e653190dc47047',
               telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},
-              prematch:{ready:prematch.ready===true,eventsReceived:prematch.eventsReceived??null,opportunitiesAccepted:prematch.opportunitiesAccepted??null,rejectionReasons:prematch.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null,intelligenceEvidence:consensus.intelligenceEvidence||null},
-              accumulator:{status:accumulator.status||null,reason:accumulator.reason||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0},
+              prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??prematch.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??prematch.opportunitiesAccepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||prematch.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null,intelligenceEvidence:consensus.intelligenceEvidence||null},
+              accumulator:{status:accumulator.status||null,reason:accumulator.reason||accumulator.accumulator||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??accumulator.legs??0},
               combination:{status:combination.status||combination?.record?.state||null,privateReview:combination.privateReview||null,error:combination.error||null},
               shadow:{state:shadow?.record?.state||null,persisted:shadow.persisted===true,privateReview:shadow.privateReview||null,error:shadow.error||null},
               safety:{bet365Mandatory:true,minValidBookmakers:3,maxQuoteAgeMs:900000,humanReviewRequired:true,automaticBetting:false,payments:false}
@@ -134,6 +146,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
           path: |
+            quiet-window.json
             telegram-private-readiness.json
             prematch-readiness.json
             prematch-accumulator.json
