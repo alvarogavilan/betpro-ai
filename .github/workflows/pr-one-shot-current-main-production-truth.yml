@@ -1,4 +1,4 @@
-# retry after API-Football minute-rate window
+# exact API-Football Bet365 rate-limit diagnostic run
 name: PR One-shot Current Main Production Truth
 
 on:
@@ -110,7 +110,7 @@ jobs:
             const result={
               generatedAt:new Date().toISOString(),
               workflowRunId:context.runId,
-              deployedMainSha:'8541bbd892172c9a5f2043a9dcabe4ba0742bcfa',
+              deployedMainSha:'3f70c9d6f70e5438e1ea65c869e653190dc47047',
               telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},
               prematch:{ready:prematch.ready===true,eventsReceived:prematch.eventsReceived??null,opportunitiesAccepted:prematch.opportunitiesAccepted??null,rejectionReasons:prematch.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null,intelligenceEvidence:consensus.intelligenceEvidence||null},
               accumulator:{status:accumulator.status||null,reason:accumulator.reason||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0},
