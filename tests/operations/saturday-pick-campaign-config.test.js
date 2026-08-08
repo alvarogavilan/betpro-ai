@@ -11,7 +11,7 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   assert.match(wrangler,/august-4-prematch-scan-v\d+-2026-08-04/);
   assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v\d+"/);
   assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"/);
-  assert.match(wrangler,/crons = \["\*\/15 \* \* \* \*", "7 \* \* \* \*"\]/);
+  assert.match(wrangler,/crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*"\]/);
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
   assert.match(wrangler,/BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"/);
   assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"/);
