@@ -11,7 +11,7 @@ function clean(value){return String(value ?? '').trim();}
 function utcDate(nowMs,offset=0){return new Date(nowMs + offset*24*60*60*1000).toISOString().slice(0,10);}
 function quoteTime(row={}){const parsed=Date.parse(row.timestamp || row.quoteTimestamp || '');return Number.isFinite(parsed)?parsed:null;}
 function canonicalTeam(value){return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
-function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;if(a===b)return true;const aa=a.split(' ').filter(Boolean),bb=b.split(' ').filter(Boolean),small=aa.length<=bb.length?aa:bb,large=new Set(aa.length<=bb.length?bb:aa),distinctive=small.filter(token=>token.length>=5);return distinctive.length>0&&small.every(token=>large.has(token));}
+function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);return Boolean(a&&b&&a===b);}
 function kickoffMs(event={}){return Date.parse(event.startsAt||event.startTime||event.kickoff||event.commenceTime||'');}
 function sameFixture(left={},right={}){const a=kickoffMs(left),b=kickoffMs(right);return teamCompatible(left.homeTeam||left.home,right.homeTeam||right.home)&&teamCompatible(left.awayTeam||left.away,right.awayTeam||right.away)&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=MAX_KICKOFF_SKEW_MS;}
 function isFreshBet365(row={},nowMs=Date.now()){
