@@ -1,6 +1,6 @@
 name: One-shot Current Main Deploy and Pick Truth
 
-# 2026-08-08 issue #837: retrigger after PR #881 batched odds-api.io selected-consensus price lookups.
+# 2026-08-08 issue #837: deploy exact main, never let Telegram readiness suppress market discovery.
 on:
   push:
     branches: [main]
@@ -58,16 +58,19 @@ jobs:
       - name: Wait for propagation
         run: sleep 15
 
-      - name: Preflight private Telegram delivery
+      - name: Check private Telegram readiness without blocking PREMATCH
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --fail-with-body --silent --show-error --location \
+          status=$(curl --silent --show-error --location \
             "$base/api/admin/picks/review/readiness" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --output telegram-private-readiness.json
-          cat telegram-private-readiness.json
+            --output telegram-private-readiness.json \
+            --write-out '%{http_code}')
+          echo "telegram_readiness_http_status=$status"
+          cat telegram-private-readiness.json || true
+          exit 0
 
       - name: Run exactly one real governed PREMATCH cycle
         shell: bash
@@ -83,16 +86,16 @@ jobs:
           cat prematch-readiness.json
 
       - name: Build governed accumulator candidate
-        shell: bash
-        run: node scripts/build-prematch-accumulator-candidate.mjs prematch-readiness.json prematch-accumulator.json
+        if: always()
+        run: node scripts/build-prematch-accumulator-candidate.mjs prematch-readiness.json prematch-accumulator.json || true
 
       - name: Persist combination and request private human review
-        shell: bash
-        run: node scripts/persist-prematch-combination-candidate.mjs prematch-accumulator.json prematch-combination-lifecycle.json
+        if: always()
+        run: node scripts/persist-prematch-combination-candidate.mjs prematch-accumulator.json prematch-combination-lifecycle.json || true
 
       - name: Persist single prematch candidate in Shadow Ledger and request private review
-        shell: bash
-        run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json
+        if: always()
+        run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json || true
 
       - name: Build and publish exact production result
         if: always()
@@ -106,7 +109,7 @@ jobs:
             const accumulator=read('prematch-accumulator.json')||{};
             const combination=read('prematch-combination-lifecycle.json')||{};
             const shadow=read('prematch-shadow-ledger.json')||{};
-            const consensus=prematch?.metrics?.consensus||{};
+            const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
             const payload={
               generatedAt:new Date().toISOString(),
               workflowRunId:context.runId,
@@ -114,9 +117,9 @@ jobs:
               telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},
               prematch:{
                 ready:prematch.ready===true,
-                eventsReceived:prematch.eventsReceived??null,
-                opportunitiesAccepted:prematch.opportunitiesAccepted??null,
-                rejectionReasons:prematch.rejectionReasons||{},
+                eventsReceived:prematch?.ingestion?.eventsReceived??prematch.eventsReceived??null,
+                opportunitiesAccepted:prematch?.normalization?.accepted??prematch.opportunitiesAccepted??null,
+                rejectionReasons:prematch?.normalization?.rejectionReasons||prematch.rejectionReasons||{},
                 blockers:prematch.blockers||[],
                 bestPick:prematch.bestPick||null,
                 coverage:consensus.coverage||null,
