@@ -1,4 +1,4 @@
-# final retry: reserve and drain API-Football minute window before exact-current-main production truth
+# retry after latest Bet365 fallback telemetry; reserve and drain API-Football minute window before exact-current-main production truth
 name: PR One-shot Current Main Production Truth
 
 on:
