@@ -1,6 +1,8 @@
 name: One-shot Current Main Deploy and Pick Truth
 
-# 2026-08-08 issue #837: deploy exact main, never let Telegram readiness suppress market discovery.
+# 2026-08-08 issue #837: deploy exact main, then isolate the governed PREMATCH scan in a fresh
+# provider minute window so unrelated deployment/preflight traffic cannot consume API-Football's
+# minute budget immediately before the candidate-aware Bet365 recovery starts.
 on:
   push:
     branches: [main]
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   deploy-and-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
@@ -72,6 +74,15 @@ jobs:
           cat telegram-private-readiness.json || true
           exit 0
 
+      - name: Isolate PREMATCH in a fresh API-Football minute window
+        shell: bash
+        run: |
+          # Production truth on run 31268250867 showed the very first targeted /fixtures request
+          # already receiving MINUTE_RATE_LIMITED. Waiting a complete provider minute here is an
+          # operational isolation measure only: no pick threshold, freshness rule, bookmaker
+          # requirement, evidence gate or committee rule changes.
+          sleep 65
+
       - name: Run exactly one real governed PREMATCH cycle
         shell: bash
         run: |
@@ -110,34 +121,12 @@ jobs:
             const combination=read('prematch-combination-lifecycle.json')||{};
             const shadow=read('prematch-shadow-ledger.json')||{};
             const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
-            const payload={
-              generatedAt:new Date().toISOString(),
-              workflowRunId:context.runId,
-              sha:context.sha,
+            const payload={generatedAt:new Date().toISOString(),workflowRunId:context.runId,sha:context.sha,
               telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},
-              prematch:{
-                ready:prematch.ready===true,
-                eventsReceived:prematch?.ingestion?.eventsReceived??prematch.eventsReceived??null,
-                opportunitiesAccepted:prematch?.normalization?.accepted??prematch.opportunitiesAccepted??null,
-                rejectionReasons:prematch?.normalization?.rejectionReasons||prematch.rejectionReasons||{},
-                blockers:prematch.blockers||[],
-                bestPick:prematch.bestPick||null,
-                coverage:consensus.coverage||null,
-                bet365Reference:consensus.bet365Reference||null,
-                preNormalizationRecovery:consensus.preNormalizationRecovery||null,
-                intelligenceEvidence:consensus.intelligenceEvidence||null
-              },
-              accumulator:{status:accumulator.status||null,reason:accumulator.reason||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0},
-              combination:{status:combination.status||combination?.record?.state||null,privateReview:combination.privateReview||null,error:combination.error||null},
-              shadow:{state:shadow?.record?.state||null,persisted:shadow.persisted===true,privateReview:shadow.privateReview||null,error:shadow.error||null},
-              safety:{bet365Mandatory:true,minValidBookmakers:3,maxQuoteAgeMs:900000,humanReviewRequired:true,automaticBetting:false,payments:false}
-            };
-            const bestPresent=Boolean(payload.prematch.bestPick);
-            const reviewReached=payload.shadow.state==='SHADOW_PENDING_HUMAN_REVIEW'||payload.accumulator.status==='PENDING_HUMAN_REVIEW'||payload.combination.privateReview?.ok===true;
-            payload.outcome=reviewReached?'PENDING_HUMAN_REVIEW_REACHED':bestPresent?'BEST_PICK_FOUND_REVIEW_LIFECYCLE_BLOCKED':'NO_PICK_NEXT_BLOCKER_RECORDED';
-            const body=['Updated by one-shot exact-main deployment + one governed PREMATCH cycle.','','```json',JSON.stringify(payload,null,2),'```'].join('\n');
-            await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body});
-            console.log(JSON.stringify(payload));
+              prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??prematch.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??prematch.opportunitiesAccepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||prematch.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null,intelligenceEvidence:consensus.intelligenceEvidence||null},
+              accumulator:{status:accumulator.status||null,reason:accumulator.reason||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0},combination:{status:combination.status||combination?.record?.state||null,privateReview:combination.privateReview||null,error:combination.error||null},shadow:{state:shadow?.record?.state||null,persisted:shadow.persisted===true,privateReview:shadow.privateReview||null,error:shadow.error||null},safety:{bet365Mandatory:true,minValidBookmakers:3,maxQuoteAgeMs:900000,humanReviewRequired:true,automaticBetting:false,payments:false}};
+            const bestPresent=Boolean(payload.prematch.bestPick);const reviewReached=payload.shadow.state==='SHADOW_PENDING_HUMAN_REVIEW'||payload.accumulator.status==='PENDING_HUMAN_REVIEW'||payload.combination.privateReview?.ok===true;payload.outcome=reviewReached?'PENDING_HUMAN_REVIEW_REACHED':bestPresent?'BEST_PICK_FOUND_REVIEW_LIFECYCLE_BLOCKED':'NO_PICK_NEXT_BLOCKER_RECORDED';
+            const body=['Updated by one-shot exact-main deployment + one governed PREMATCH cycle.','','```json',JSON.stringify(payload,null,2),'```'].join('\n');await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body});console.log(JSON.stringify(payload));
 
       - name: Upload exact evidence
         if: always()
