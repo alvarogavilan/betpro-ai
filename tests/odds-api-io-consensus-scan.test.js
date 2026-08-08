@@ -133,6 +133,59 @@ test('batched audit consensus examines eight events with one request',async()=>{
   assert.ok(result.events.every(event=>event.consensusMarket==='match_winner'));
 });
 
+// 2026-08-08 (issue #837, CEO directive): real evidence -- with the new BETPRO_THE_ODDS_API_KEY
+// active, The Odds API's own per-event feed already carries real, fresh peer bookmakers (e.g.
+// eventsAccepted:2, freshness 8-139s) before this batch call ever runs. odds-api.io's own account
+// view is narrower (often just Bet365 alone for a given event) and used to NOT reach a real
+// 3-bookmaker consensus on its own -- but the merge (event.odds, already containing the caller's
+// real peers, unioned with whatever odds-api.io just returned) does. The candidate's real peers
+// must never be discarded just because odds-api.io's own narrow view alone falls short.
+test('a real Bet365 quote is preserved and merged with the candidate\'s own real peer bookmaker even when the combined total is still short of 3',async()=>{
+  const onePeer=[quote('Peer One','home',2.1),quote('Peer One','draw',3.1),quote('Peer One','away',4.1)];
+  const candidates=[{
+    id:'1',
+    homeTeam:'Dundee FC',
+    awayTeam:'Aberdeen FC',
+    startsAt:'2026-07-14T20:00:00.000Z',
+    odds:onePeer
+  }];
+  let calls=0;
+  const fetchImpl=async()=>{calls++;return{ok:true,status:200,json:async()=>[payload({Bet365:ml(2,3,4)},'1')]};};
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
+  assert.equal(calls,1);
+  assert.equal(result.events.length,1,'the merged event must not be discarded even though this narrow view alone is short of 3');
+  assert.equal(result.events[0].consensusMarket,null,'this narrow batch view alone never claims a selected consensus market');
+  for(const bookmaker of ['Peer One','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
+  // the real diagnostic failure is still recorded too, for visibility, alongside the preserved merge
+  assert.equal(result.discovery.failures.length,1);
+  assert.equal(result.discovery.failures[0].reason,'insufficient_bookmakers');
+});
+test('a real Bet365 quote merged with the candidate\'s own two real peers already reaches 3 and is accepted as a full consensus, unaffected by this fix',async()=>{
+  const candidates=[{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
+  const fetchImpl=async()=>({ok:true,status:200,json:async()=>[payload({Bet365:ml(2,3,4)},'1')]});
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].consensusMarket,'match_winner');
+  for(const bookmaker of ['Peer One','Peer Two','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
+  assert.equal(result.discovery.failures.length,0);
+});
+
+test('a real Bet365 quote is still preserved even when the candidate had no prior real peers at all',async()=>{
+  const candidates=[{ id:'1', odds:[] }];
+  const fetchImpl=async()=>({ok:true,status:200,json:async()=>[payload({Bet365:ml(2,3,4)},'1')]});
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
+  assert.equal(result.events.length,1);
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+});
+
+test('no Bet365 at all in the merge means nothing new to preserve -- the candidate stays unenriched',async()=>{
+  const candidates=[{ id:'1', odds:peerOdds }];
+  const fetchImpl=async()=>({ok:true,status:200,json:async()=>[payload({ 'Peer Three':ml(2,3,4) },'1')]});
+  const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
+  assert.equal(result.events.length,0);
+  assert.equal(result.discovery.failures[0].reason,'bet365_missing');
+});
+
 test('batched audit stops the untouched batch after one 429',async()=>{
   const candidates=Array.from({length:8},(_,index)=>({id:String(index+1),odds:[]}));
   let calls=0;

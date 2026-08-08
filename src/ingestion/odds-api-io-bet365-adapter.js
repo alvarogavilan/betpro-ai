@@ -509,6 +509,19 @@ async function fetchOddsApiIoConsensusBatch(env = {}, fetchImpl = fetch, nowMs =
         else {
           const hasBet365=[...GOVERNED_PREMATCH_MARKETS].some(market=>completeBookmakersForMarket(odds,market).has('bet365'));
           failures.push({eventId:clean(event?.id)||null,reason:hasBet365?'insufficient_bookmakers':'bet365_missing',requestMode:'batch_multi_bookmaker_consensus',bookmakerRequests:result.requests,bookmakersAvailable:[...new Set(odds.map(quote=>clean(quote.bookmaker).toLowerCase()).filter(Boolean))]});
+          // Issue #837 (CEO directive): this narrow batch view alone (odds-api.io's own limited
+          // account roster, requested for just this one candidate) not reaching a real 3-bookmaker
+          // consensus on its own must never discard the merge -- event.odds already carries the
+          // caller's OWN real peer bookmakers (e.g. The Odds API's own rich per-event feed, often
+          // many more real distinct bookmakers than odds-api.io's account ever returns), and odds
+          // already includes whatever real Bet365/peer quotes this call just added. Only the final
+          // pipeline consensus (feed-pipeline.js buildMarketConsensus, exact market/line identity,
+          // full multi-market visibility) is the source of truth for whether 3 real bookmakers
+          // exist -- dropping a real, fresh, already-merged Bet365 quote here just because this
+          // narrow check alone didn't pass was silently discarding it: enrichWithBet365's later,
+          // separate reference-only join never re-folds Bet365 back into the bookmaker count, so a
+          // real Bet365 quote lost here could never combine with the caller's real peers again.
+          if (hasBet365) events.push({...event,odds,consensusMarket:null,discardedMarketConsensus:[]});
         }
       }
     } catch (error) {
