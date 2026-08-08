@@ -59,4 +59,10 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-crons = ["*/15 * * * *", "7 * * * *"]
+# Keep the full 4 LIVE cycles/hour, but phase them around the hourly PREMATCH cycle at :07.
+# The legacy LIVE cycle has a hard 10.5-minute budget. With the old */15 schedule, the :00
+# cycle could still be consuming API-Football when PREMATCH started at :07, because that LIVE
+# invocation began before the KV priority reservation existed. At :55 the preceding LIVE cycle
+# must end by ~:05:30; the next LIVE cycle at :10 starts while PREMATCH's 4-minute reservation
+# is still active and therefore defers via the existing #844/#846/#862 protections.
+crons = ["10,25,40,55 * * * *", "7 * * * *"]
