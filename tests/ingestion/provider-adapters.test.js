@@ -158,6 +158,42 @@ test('api-football prematch feed survives real queue wait longer than the config
   assert.equal(feed.events[0].homeTeam, 'Real Madrid');
 });
 
+// Issue #837 (CEO directive, cross-isolate rate coordination): real evidence tonight showed this
+// exact path (the automatic api-football fallback taken whenever The Odds API's own daily budget
+// is exhausted) still hitting a real MINUTE_RATE_LIMITED on its very first request in a fresh
+// isolate, because it never passed env.LIVE_KV through to the shared backpressure singleton --
+// so it could never benefit from another isolate's already-persisted real rate state.
+function memoryKv(initial = {}) {
+  const map = new Map(Object.entries(initial));
+  return { map, async get(key) { return map.has(key) ? map.get(key) : null; }, async put(key, value) { map.set(key, value); } };
+}
+test('api-football prematch feed threads env.LIVE_KV through to the shared backpressure singleton as a cross-isolate store', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = memoryKv({ 'provider:api-football:rate-state:v1': JSON.stringify({ limit: 10, remaining: 1, windowStartedAt: 1000 }) });
+  const env = {
+    BETPRO_FEED_PROVIDER_ENABLED: 'true',
+    BETPRO_FEED_PROVIDER: 'api-football',
+    BETPRO_API_FOOTBALL_KEY: 'fake-key',
+    BETPRO_API_FOOTBALL_URL: 'https://v3.football.api-sports.io/odds?date=2099-08-12',
+    LIVE_KV: store
+  };
+  const now = Date.parse('2099-08-12T12:00:00.000Z');
+  const fetchImpl = async () => fakeResponse({ remaining: 5, payload: { errors: {}, response: [{
+    fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' },
+    teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } },
+    bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }] }] }]
+  }] } });
+  const feed = await fetchProviderFeed(env, fetchImpl, now, limiter.requestRows);
+  assert.equal(feed.events.length, 1);
+  // This isolate's own in-memory state started blank (never called requestRows before), but the
+  // KV store already recorded another isolate's real remaining=1 within the current window --
+  // the request must have waited for that, proving the store was actually threaded through
+  // rather than silently dropped anywhere along fetchProviderFeed -> fetchApiFootballPrematchFeed
+  // -> fetchJson -> requestRows.
+  assert.ok(clock.waits.some(ms => ms >= 55000), 'a real cross-isolate low-remaining state persisted in KV must be honored, not ignored');
+});
+
 test('api-football adapter drops rows still missing required fixture metadata', () => {
   const raw = fromApiFootball({ response: [{ fixture: { id: 10 }, update: '2099-08-12T12:00:00.000Z', bookmakers: [{ name: 'Book Two', bets: [{ name: 'Match Winner', values: [{ value: 'Home', odd: '1.8' }] }] }] }] });
   assert.deepEqual(raw.events, []);
