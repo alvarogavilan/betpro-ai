@@ -164,6 +164,17 @@ test('the three newly-confirmed sport keys (bundesliga2/superettan/liga3) are re
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_germany_liga3'),true);
 });
 
+// 2026-08-08 (issue #837, CEO directive, second confirmation round): real evidence -- two real
+// scans ~7 minutes apart (08:49Z and 08:56Z), made possible by the slot-freeing fix above landing
+// real odds requests on these three sport keys for the first time this session, both returned an
+// identical, stable HTTP 401 for exactly these three. Confirms they are now part of
+// CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.
+test('the three second-round-confirmed sport keys (korea_kleague1/poland_ekstraklasa/sweden_allsvenskan) are recognized as unauthorized',()=>{
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_korea_kleague1'),true);
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_poland_ekstraklasa'),true);
+  assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_sweden_allsvenskan'),true);
+});
+
 // 2026-08-08 (issue #837, CEO directive): the real defect -- oddsSportLimit selection used to
 // pick from ALL eligible rows including confirmed-401 ones, so a doomed sport key with a higher
 // event count/overlap than a real, healthy sport key could still consume one of the scarce

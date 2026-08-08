@@ -26,6 +26,11 @@ const COMPETITION_NOISE=new Set(['soccer','football','futbol','league','liga','d
 // (see fetchActiveTheOddsApiFootball), not just skipped after being selected -- a scarce, real
 // odds-request slot must never be spent on a call already proven doomed; it goes to another real
 // overlapping sport key instead. eventCandidates are still preserved for these sport keys.
+// 2026-08-08 (issue #837, CEO directive, second confirmation round): three more confirmed -- the
+// oddsSportLimit-exclusion fix above freed real slots that landed on these three sport keys for
+// the first time this session, and two separate real scans ~7 minutes apart (08:49Z and 08:56Z)
+// both returned an identical, stable HTTP 401 from /odds for exactly these three every time, the
+// same evidentiary bar as every other entry in this set.
 const CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS=new Set([
   'soccer_concacaf_leagues_cup',
   'soccer_japan_j_league',
@@ -33,7 +38,10 @@ const CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS=new Set([
   'soccer_england_efl_cup',
   'soccer_germany_bundesliga2',
   'soccer_sweden_superettan',
-  'soccer_germany_liga3'
+  'soccer_germany_liga3',
+  'soccer_korea_kleague1',
+  'soccer_poland_ekstraklasa',
+  'soccer_sweden_allsvenskan'
 ]);
 
 function clean(value){return String(value||'').trim();}
