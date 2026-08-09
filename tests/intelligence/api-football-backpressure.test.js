@@ -94,28 +94,77 @@ test('waits for the next provider window and retries a real HTTP 429 only once',
 // error inside a 200 payload, with no Retry-After header, still triggered the one bounded retry
 // -- which waited ~60s for a window real concurrent traffic kept saturated, failed again, and
 // discarded 4 already-successful responses when the caller (fetchApiFootballPrematchFeed)
-// treated the whole attempt as failed. A blind retry with no explicit provider signal is worse
-// than failing fast: it burns wall-clock and an extra rate-limited request for a retry with no
-// real chance of success. Retrying is now conditional on an explicit, actionable Retry-After.
-test('does not retry a rate-limit error inside a 200 payload when no Retry-After header is present', async () => {
+// treated the whole attempt as failed. That reasoning assumed a bare MINUTE_RATE_LIMITED with no
+// Retry-After always meant OUR OWN account had genuinely exhausted its real per-minute window.
+//
+// 2026-08-09 (issue #837, CEO-directed follow-up, authoritative dashboard evidence): a real
+// production cycle hit exactly this response shape after only 2-3 real requests from this
+// module's own paced queue -- far too few to exhaust a real 450/min account window -- while the
+// live dashboard confirmed only 321/75,000 daily requests used. API-Football's own docs confirm
+// rate limiting factors in the calling IP address, and Cloudflare Workers share a rotating
+// egress IP pool across every tenant, so a brief IP-scoped block unrelated to our own account
+// usage is the evidence-consistent explanation, and should clear in seconds -- so a MINUTE_RATE_
+// LIMITED response with no Retry-After now gets one short, bounded retry instead of failing fast.
+test('retries once, with a short bounded delay, a MINUTE_RATE_LIMITED response with no Retry-After header', async () => {
   const clock = fakeClock();
-  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep });
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep, randomImpl:() => 0 });
+  let calls = 0;
+  const rows = await limiter.requestRows({
+    url:'https://api.test/payload-limit',
+    fetchImpl:async () => {
+      calls += 1;
+      return calls === 1
+        ? response({ status:200,remaining:0,payload:{ errors:{ requests:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' },response:[] } })
+        : response({ remaining:9,payload:{ response:[{ fixture:{ id:99 } }] } });
+    }
+  });
+  assert.equal(calls,2,'a short bounded retry now gets a real second chance');
+  assert.equal(rows[0].fixture.id,99);
+  // The short retry delay itself (exactly SHORT_RETRY_BASE_MS with randomImpl stubbed to 0) must
+  // be present; any other wait is just this fixture's normal inter-request gap pacing (derived
+  // from the default test limit), not a near-full-window wait -- the whole point of the fix.
+  assert.ok(clock.waits.includes(1500),`expected the short retry delay (1500ms) among the waits, got ${JSON.stringify(clock.waits)}`);
+  assert.ok(clock.waits.every(ms => ms < 10000),`no wait should approach a near-full-window delay, got ${JSON.stringify(clock.waits)}`);
+});
+
+test('still fails fast without retrying when a MINUTE_RATE_LIMITED response repeats even after the short retry', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep, randomImpl:() => 0 });
   let calls = 0;
   await assert.rejects(
     limiter.requestRows({
-      url:'https://api.test/payload-limit',
+      url:'https://api.test/payload-limit-still-limited',
       fetchImpl:async () => {
         calls += 1;
         return response({ status:200,remaining:0,payload:{ errors:{ requests:'Too many requests. You have exceeded the limit of requests per minute of your subscription.' },response:[] } });
       }
     }),
-    error => {
-      assert.equal(error.message,'api_football_rate_limited');
-      assert.equal(error.retryAfterSeconds,null);
-      return true;
-    }
+    error => { assert.equal(error.message,'api_football_rate_limited'); return true; }
   );
-  assert.equal(calls,1,'no blind retry without an explicit Retry-After signal');
+  assert.equal(calls,2,'bounded to exactly one retry, matching MAX_RETRIES');
+});
+
+// A genuine DAILY_QUOTA_EXHAUSTED cannot possibly clear within seconds -- the short-retry
+// mitigation must never apply to it, preserving the original fail-fast behavior for a real
+// non-recoverable-soon case. Uses a literal 429 (rather than a bare 200+body, which never even
+// enters the rate-limited branch for this exact daily-only phrasing -- see isRateLimited) so this
+// exercises the same branch and retry decision as the MINUTE_RATE_LIMITED tests above, isolating
+// exactly the one variable under test: the classification.
+test('does not retry a DAILY_QUOTA_EXHAUSTED response even without a Retry-After header', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now:clock.now, sleepImpl:clock.sleep, randomImpl:() => 0 });
+  let calls = 0;
+  await assert.rejects(
+    limiter.requestRows({
+      url:'https://api.test/daily-quota',
+      fetchImpl:async () => {
+        calls += 1;
+        return response({ status:429,remaining:0,payload:{ errors:{ requests:'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.' },response:[] } });
+      }
+    }),
+    error => { assert.equal(error.message,'api_football_rate_limited'); assert.equal(error.classification,'DAILY_QUOTA_EXHAUSTED'); return true; }
+  );
+  assert.equal(calls,1,'no retry at all for a real daily quota exhaustion');
   assert.equal(clock.waits.length,0);
 });
 
@@ -338,18 +387,20 @@ test('requestStatus never retries, unlike requestRows -- a single real call only
 // consecutive real requests in the same cycle, both rate-limited, zero gap, zero successes.
 test('a bare 429 with no rate-limit headers still forces a real full-window wait on the next request, not the 1s fallback', async () => {
   const clock = fakeClock();
-  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep, randomImpl: () => 0 });
   let calls = 0;
   await assert.rejects(limiter.requestRows({
     url: 'https://api.test/bare-429',
     fetchImpl: async () => { calls += 1; return response({ status: 429, remaining: null, limit: null, payload: { errors: { rateLimit: 'Too many requests per minute' } } }); }
   }));
-  assert.equal(calls, 1);
+  // 2 calls, not 1: the first rate-limited response now also spends its one short, bounded
+  // retry (see the short-retry evidence comment in requestRows()) before genuinely failing.
+  assert.equal(calls, 2);
   await limiter.requestRows({
     url: 'https://api.test/bare-429-second',
     fetchImpl: async () => { calls += 1; return response({ remaining: 9, payload: { response: [{ fixture: { id: 1 } }] } }); }
   });
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
   assert.ok(clock.waits.some(ms => ms >= 55000), `expected a real full-window wait before the next request, got ${JSON.stringify(clock.waits)}`);
 });
 
@@ -396,18 +447,20 @@ function rateLimitedOkResponse() {
 }
 test('a real per-minute limit signaled via HTTP 200 with a body message still forces a real full-window wait, not the 1s fallback', async () => {
   const clock = fakeClock();
-  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep, randomImpl: () => 0 });
   let calls = 0;
   await assert.rejects(limiter.requestRows({
     url: 'https://api.test/200-rate-limited',
     fetchImpl: async () => { calls += 1; return rateLimitedOkResponse(); }
   }));
-  assert.equal(calls, 1);
+  // 2 calls, not 1: the one short, bounded retry runs first (and fails again here, since this
+  // fetchImpl always returns the same rate-limited response) before the real fail-fast.
+  assert.equal(calls, 2);
   await limiter.requestRows({
     url: 'https://api.test/200-rate-limited-second',
     fetchImpl: async () => { calls += 1; return response({ remaining: 9, payload: { response: [{ fixture: { id: 1 } }] } }); }
   });
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
   assert.ok(clock.waits.some(ms => ms >= 55000), `expected a real full-window wait before the next request, got ${JSON.stringify(clock.waits)}`);
 });
 

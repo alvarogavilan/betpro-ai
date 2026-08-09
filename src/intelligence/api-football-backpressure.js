@@ -2,6 +2,11 @@ const RATE_WINDOW_MS = 60 * 1000;
 const RATE_BUFFER_MS = 250;
 const FALLBACK_RETRY_MS = 1000;
 const MAX_RETRIES = 1;
+// 2026-08-09 (issue #837): a short, bounded retry window for a MINUTE_RATE_LIMITED response that
+// carries no actionable Retry-After -- see the real-evidence comment on the retry decision in
+// requestRows() below for why this is now believed to be recoverable in seconds, not ~60s.
+const SHORT_RETRY_BASE_MS = 1500;
+const SHORT_RETRY_JITTER_MS = 1000;
 // Issue #837 (CEO directive, cross-isolate rate coordination): this module's own per-minute
 // state (state.remaining/windowStartedAt below) previously lived ONLY in a module-level
 // in-memory singleton -- real protection only for calls that happen to land on the SAME warm
@@ -63,7 +68,7 @@ function classifyApiFootballError({ status = null, bodyErrorText = '', headerRem
   return 'UNKNOWN_PROVIDER_ERROR';
 }
 
-function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now() } = {}) {
+function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now(), randomImpl = Math.random } = {}) {
   // PRIORITY 2 (2026-08-03, "prevenir la recurrencia"): a live counter of what this module has
   // actually done with real network calls, so a scan's real use of API-Football can be audited
   // without re-deriving it from logs. planned = every requestRows/requestStatus invocation;
@@ -169,11 +174,17 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return state.remaining !== null && state.remaining <= 0 ? untilResetMs() : FALLBACK_RETRY_MS;
   }
 
-  async function queuedRequest(task, store) {
+  async function queuedRequest(task, store, { skipLowRemainingWait = false } = {}) {
     const run = state.queue.then(async () => {
       await hydrateFromStore(store);
       const observedAt = now();
-      const lowRemainingWait = state.remaining !== null && state.remaining <= 1 ? untilResetMs() : 0;
+      // skipLowRemainingWait: used only by requestRows()'s short-retry probe (see the real-
+      // evidence comment there) -- that probe exists specifically to test whether a suspected
+      // shared-egress-IP blip has already cleared, in seconds. Without this, the probe's own
+      // queuedRequest call would see the very state.remaining<=1 this module just recorded and
+      // force the same ~60s untilResetMs() wait a genuine account exhaustion would need, silently
+      // turning the "short" retry into the full wait it was designed to avoid.
+      const lowRemainingWait = !skipLowRemainingWait && state.remaining !== null && state.remaining <= 1 ? untilResetMs() : 0;
       const gapWait = state.lastRequestAt ? Math.max(0, state.lastRequestAt + gapMs() - observedAt) : 0;
       const waitMs = Math.max(lowRemainingWait, gapWait);
       if (waitMs > 0) await sleepImpl(waitMs);
@@ -190,9 +201,11 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false, store = null } = {}) {
     if (!url) throw new Error('api_football_url_required');
     metrics.planned += 1;
+    let skipLowRemainingWaitNextAttempt = false;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
       metrics.executed += 1;
-      const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
+      const response = await queuedRequest(() => fetchImpl(url, { headers }), store, { skipLowRemainingWait: skipLowRemainingWaitNextAttempt });
+      skipLowRemainingWaitNextAttempt = false;
       const responseMetadata = typeof onResponse === 'function' ? onResponse(response) : null;
       let payload = null;
       try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
@@ -212,12 +225,33 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         // (untilResetMs()) for a window that real, concurrent traffic kept saturated the whole
         // time -- the retry landed on the SAME exhausted window and failed again, burning an
         // extra rate-limited request and nearly a full minute of wall-clock for a retry that had
-        // no real signal it would succeed. Only retry when the provider gave an explicit,
-        // actionable Retry-After -- a blind retry with no such signal is strictly worse than
-        // failing fast and letting the caller preserve whatever it already collected.
+        // no real signal it would succeed. That reasoning assumed a bare MINUTE_RATE_LIMITED
+        // response with no Retry-After always meant OUR OWN account had genuinely exhausted its
+        // real per-minute window.
+        //
+        // 2026-08-09 (issue #837, CEO-directed follow-up with authoritative dashboard evidence):
+        // a real production validation cycle showed exactly this response shape (remaining=0,
+        // no Retry-After) after this module's own paced, serialized queue had issued only 2-3
+        // real requests all cycle -- mathematically far too few to exhaust a real 450/min (Ultra
+        // plan) window on our own. The account's real dashboard confirmed only 321 of 75,000
+        // daily requests used at that time, ruling out our own account activity as the cause.
+        // API-Football's own documentation confirms rate limiting "takes into account the IP
+        // address used to make the calls" -- Cloudflare Workers share a rotating egress IP pool
+        // across every Workers tenant, so a brief IP-scoped block unrelated to our own account
+        // usage is a real, evidence-consistent explanation, and it should clear in seconds, not
+        // the ~60s a genuine account-level exhaustion would need. A short, bounded retry now
+        // gives that kind of blip a real chance to clear, at a bounded worst-case cost of one
+        // extra short-delayed attempt (never applied to DAILY_QUOTA_EXHAUSTED, which no short
+        // wait could ever fix -- only a genuinely per-minute-scoped classification qualifies).
         const retryAfterSeconds = finite(header(response, 'Retry-After'));
         const hasActionableRetryAfter = retryAfterSeconds !== null && retryAfterSeconds >= 0 && retryAfterSeconds * 1000 <= RATE_WINDOW_MS;
-        if (attempt < MAX_RETRIES && hasActionableRetryAfter) { metrics.retried += 1; await sleepImpl(retryDelayMs(response)); continue; }
+        const shortRetryEligible = observation.classification === 'MINUTE_RATE_LIMITED' && !hasActionableRetryAfter;
+        if (attempt < MAX_RETRIES && (hasActionableRetryAfter || shortRetryEligible)) {
+          metrics.retried += 1;
+          if (shortRetryEligible && !hasActionableRetryAfter) skipLowRemainingWaitNextAttempt = true;
+          await sleepImpl(hasActionableRetryAfter ? retryDelayMs(response) : SHORT_RETRY_BASE_MS + Math.floor(randomImpl() * SHORT_RETRY_JITTER_MS));
+          continue;
+        }
         const error = new Error('api_football_rate_limited');
         error.rateLimited = true;
         error.providerQuota = responseMetadata;
@@ -289,6 +323,8 @@ module.exports = {
   RATE_BUFFER_MS,
   FALLBACK_RETRY_MS,
   MAX_RETRIES,
+  SHORT_RETRY_BASE_MS,
+  SHORT_RETRY_JITTER_MS,
   RATE_STATE_KV_KEY,
   RATE_STATE_KV_TTL_SECONDS,
   createApiFootballBackpressure,
