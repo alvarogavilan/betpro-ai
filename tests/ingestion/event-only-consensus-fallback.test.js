@@ -12,7 +12,12 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
   const now=Date.now();
   const kickoff=new Date(now+60*60*1000).toISOString();
   const fresh=new Date(now-60*1000).toISOString();
-  const env={ BETPRO_THE_ODDS_API_KEY:'test',BETPRO_ODDS_API_IO_KEY:'test' };
+  // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests this
+  // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
+  // Bet365 and Winamax FR selected) -- this test still exercises the still-valid multi-bookmaker
+  // consensus merge logic with a hypothetical wider bundle, configured explicitly here so it is
+  // decoupled from the (now narrower) production default.
+  const env={ BETPRO_THE_ODDS_API_KEY:'test',BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway' };
   let oddsApiIoOddsCalls=0;
   const requestedBookmakers=[];
   const fetchImpl=async url=>{

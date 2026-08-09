@@ -51,8 +51,11 @@ function auditShowsOddsApiIoRateLimit(entry={}){
   const discovery=entry?.runtimeDiagnostics?.discovery||{};
   const consensus=discovery?.consensus||discovery?.bet365Seed?.consensus||{};
   return consensus?.rateLimited===true
+    || consensus?.capabilityBlocked===true
     || clean(discovery?.consensusAugmentationError)==='odds_api_io_http_429'
-    || clean(discovery?.bet365SeedError)==='odds_api_io_http_429';
+    || clean(discovery?.consensusAugmentationError)==='odds_api_io_http_403'
+    || clean(discovery?.bet365SeedError)==='odds_api_io_http_429'
+    || clean(discovery?.bet365SeedError)==='odds_api_io_http_403';
 }
 async function knownUpstreamOddsApiIoRateLimit(env={},nowMs=Date.now()){
   const kv=store(env);if(!kv?.get)return null;
@@ -81,7 +84,13 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
   const result=await base.fetchOddsApiIoConsensusBatch(env,fetchImpl,nowMs,candidatesInput);
   if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
-  if(result?.discovery?.rateLimited!==true)return result;
+  // 2026-08-09 (issue #837, CEO architectural directive): odds-api.io must be an opportunistic,
+  // non-blocking Bet365 supplement -- a real HTTP 403 (the account's plan not covering a
+  // requested bookmaker, confirmed by a live account diagnostic) previously only triggered this
+  // cache/API-Football recovery path when the base adapter reported rateLimited (429); a
+  // capability-blocked (403) result fell straight through with empty events and never got the
+  // same recovery attempt this same cycle, even though it is exactly as recoverable as a 429.
+  if(result?.discovery?.rateLimited!==true && result?.discovery?.capabilityBlocked!==true)return result;
   const cached=await cachedEventsForCandidates(env,candidatesInput,nowMs);
   if(cached.length){
     const existing=new Map((Array.isArray(result.events)?result.events:[]).map(event=>[clean(event.id||event.eventId),event]));

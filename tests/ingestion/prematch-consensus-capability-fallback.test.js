@@ -17,6 +17,12 @@ function env(){
     BETPRO_FEED_PROVIDER_ENABLED:'true',
     BETPRO_THE_ODDS_API_KEY:'test',
     BETPRO_ODDS_API_IO_KEY:'test',
+    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests this
+    // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
+    // Bet365 and Winamax FR selected) -- this test still exercises the still-valid, still-real
+    // capability-blocked-then-Bet365-only-fallback path by configuring the wide bundle
+    // explicitly, decoupled from the (now narrower) production default.
+    BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway',
     BETPRO_API_FOOTBALL_KEY:'',
     BETPRO_FEED_PROVIDER_URL:'',
     BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1',
