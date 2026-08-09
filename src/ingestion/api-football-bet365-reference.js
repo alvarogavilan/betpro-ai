@@ -6,7 +6,15 @@ const { exactFixtureMatch } = require('./api-football-third-bookmaker');
 const BET365_BOOKMAKER_ID = 8;
 const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const MAX_DATES = 2;
-const MAX_TARGETED_CANDIDATES = 2;
+// 2026-08-09 (issue #837, PR #922 real production evidence, run 31328794007 against main
+// 145ae309 at a timing offset clear of the hourly PREMATCH cron): with the fixture-ID-first
+// lookup, a real cycle completed 5 of 6 planned real requests before external per-minute
+// contention cut it short -- the 2 same-date candidates actually tried both failed the
+// (unchanged) 15-minute freshness gate honestly, not a rate limit, leaving up to 13 more
+// real same-date candidates never attempted despite real headroom. Raising the per-date cap
+// spends more of that already-evidenced headroom searching for a genuinely fresh quote; it
+// does not touch MAX_QUOTE_AGE_MS, Bet365-mandatory, or any bookmaker-count threshold.
+const MAX_TARGETED_CANDIDATES = 6;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 
 function clean(value){return String(value ?? '').trim();}
