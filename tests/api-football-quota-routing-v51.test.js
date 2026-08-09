@@ -19,9 +19,17 @@ test('routes The Odds API fallback through the paid API-Football plan', () => {
 // 810974923d97, plan.name:"Ultra"). The old 7500 exactly matched the real Pro-plan entitlement at
 // the time it was set, but left unchanged it would now artificially under-cap the real, already-
 // paid-for Ultra entitlement by 10x as daily usage accumulates.
-test('assigns the verified 75000 daily allowance only to API-Football', () => {
+//
+// 2026-08-09 (issue #837, CEO architectural directive): The Odds API's internal budget raised
+// from 50 to 300 after a live account diagnostic confirmed 18,978 of a real ~20,000 request
+// allowance still remaining (1,022 used across the whole billing period so far) -- a real
+// governed production validation cycle this session showed the-odds-api provider entirely
+// skipped (quota.remaining:0) for the rest of the day after only a handful of real calls, even
+// though the real account had ample capacity. 300/day stays comfortably conservative against the
+// real ~20,000 monthly allowance.
+test('assigns the verified real allowances to each real paid provider', () => {
   assert.equal(value('BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET'), '75000');
-  assert.equal(value('BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET'), '50');
+  assert.equal(value('BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET'), '300');
   assert.equal(value('BETPRO_PROVIDER_DAILY_BUDGET'), '50');
 });
 
