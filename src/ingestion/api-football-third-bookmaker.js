@@ -8,6 +8,7 @@ const MAX_THIRD_QUOTE_AGE_MS=15*60*1000;
 const MAX_API_FOOTBALL_BOOKMAKERS=2;
 const REQUIRED_SELECTIONS=Object.freeze(['home','draw','away']);
 const DEFAULT_MARKET='match_winner';
+const FIXTURE_CYCLE_CACHE=new WeakMap();
 // Bounded, non-secret age buckets for the per-bookmaker rejection diagnostics (issue #837 req 9)
 // -- coarse enough to never need updating when MAX_THIRD_QUOTE_AGE_MS changes, precise enough to
 // show at a glance whether a rejected quote missed freshness by minutes or by hours.
@@ -34,6 +35,14 @@ async function requestJson(fetchImpl,url,apiKey){
     const detail=clean(error?.message||error),rateLimited=error?.rateLimited===true||/rate|too many requests/i.test(detail);
     return{ok:false,status:rateLimited?429:0,body:null,detail,rateLimited};
   }
+}
+function fixtureCycleStore(fetchImpl,nowMs){
+  if(typeof fetchImpl!=='function')return null;
+  const existing=FIXTURE_CYCLE_CACHE.get(fetchImpl);
+  if(existing?.nowMs===nowMs)return existing.responses;
+  const responses=new Map();
+  FIXTURE_CYCLE_CACHE.set(fetchImpl,{nowMs,responses});
+  return responses;
 }
 // market/line/requiredSelections generalize this beyond match_winner (issue #837 req 3) so a
 // caller can ask for any already-governed fixed market (double_chance, both_teams_to_score,
@@ -69,11 +78,14 @@ function requiredAdditionalBookmakers(excludedBookmakers=[]){const existing=new 
 
 async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.now(),event={},excludedBookmakers=[],marketSpec={}){
   const market=clean(marketSpec.market)||DEFAULT_MARKET,line=marketSpec.line===undefined?null:marketSpec.line,requiredSelections=Array.isArray(marketSpec.requiredSelections)&&marketSpec.requiredSelections.length?marketSpec.requiredSelections:REQUIRED_SELECTIONS;
-  const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),requiredBookmakers=requiredAdditionalBookmakers(excludedBookmakers),diagnostics={attempted:false,apiBase:base,market,line,fixtureDate:null,fixturesReceived:0,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,bookmakers:[],requiredBookmakers,selectedBookmakers:0,quoteTimestamp:null,maxQuoteAgeMs:null,maxAllowedQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,completeBookmakers:[],rejectedQuotes:[],rateLimited:false,backpressure:true,failures:[]};
+  const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),base=apiBase(env),requiredBookmakers=requiredAdditionalBookmakers(excludedBookmakers),diagnostics={attempted:false,apiBase:base,market,line,fixtureDate:null,fixturesReceived:0,fixturesSource:null,fixtureMatched:false,fixtureId:null,oddsRowsReceived:0,bookmaker:null,bookmakers:[],requiredBookmakers,selectedBookmakers:0,quoteTimestamp:null,maxQuoteAgeMs:null,maxAllowedQuoteAgeMs:MAX_THIRD_QUOTE_AGE_MS,completeBookmakers:[],rejectedQuotes:[],rateLimited:false,backpressure:true,failures:[]};
   if(!apiKey){diagnostics.failures.push({stage:'CONFIGURATION',reason:'API_FOOTBALL_KEY_REQUIRED'});return{event:null,odds:[],diagnostics};}
   const kickoff=eventKickoff(event);if(!Number.isFinite(kickoff)){diagnostics.failures.push({stage:'FIXTURE_MATCH',reason:'VALID_KICKOFF_REQUIRED'});return{event:null,odds:[],diagnostics};}
   diagnostics.attempted=true;diagnostics.fixtureDate=new Date(kickoff).toISOString().slice(0,10);
-  const fixturesResponse=await requestJson(fetchImpl,apiUrl(base,'/fixtures',{date:diagnostics.fixtureDate,timezone:'UTC'}),apiKey);
+  const fixtureUrl=apiUrl(base,'/fixtures',{date:diagnostics.fixtureDate,timezone:'UTC'}),cycleStore=fixtureCycleStore(fetchImpl,nowMs);
+  let fixturesResponse=cycleStore?.get(fixtureUrl)||null;
+  diagnostics.fixturesSource=fixturesResponse?'cycle_cache':'remote';
+  if(!fixturesResponse){fixturesResponse=await requestJson(fetchImpl,fixtureUrl,apiKey);if(fixturesResponse.ok)cycleStore?.set(fixtureUrl,fixturesResponse);}
   if(!fixturesResponse.ok){diagnostics.rateLimited=fixturesResponse.rateLimited;diagnostics.failures.push({stage:'FIXTURES',reason:fixturesResponse.rateLimited?'API_FOOTBALL_RATE_LIMITED':`API_FOOTBALL_FIXTURES_HTTP_${fixturesResponse.status||'UNKNOWN'}`,detail:fixturesResponse.detail||null});return{event:null,odds:[],diagnostics};}
   const fixtures=Array.isArray(fixturesResponse.body?.response)?fixturesResponse.body.response:[];diagnostics.fixturesReceived=fixtures.length;
   const matched=exactFixtureMatch(event,fixtures);if(!matched){diagnostics.failures.push({stage:'FIXTURE_MATCH',reason:'API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND'});return{event:null,odds:[],diagnostics};}
@@ -96,4 +108,4 @@ async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.
   return{event:{...event,apiFootballFixture:compactFixture(matched),odds:[...(Array.isArray(event.odds)?event.odds:[]),...odds]},odds,diagnostics};
 }
 
-module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,MAX_THIRD_QUOTE_AGE_MS,MAX_API_FOOTBALL_BOOKMAKERS,REQUIRED_SELECTIONS,DEFAULT_MARKET,canonicalTeam,teamCompatible,exactFixtureMatch,requestJson,completeBookmakerGroups,completeBookmakerDiagnostics,rejectedQuoteDiagnostics,compactFixture,requiredAdditionalBookmakers,fetchApiFootballThirdBookmaker};
+module.exports={DEFAULT_API_BASE,MAX_KICKOFF_DELTA_MS,MAX_THIRD_QUOTE_AGE_MS,MAX_API_FOOTBALL_BOOKMAKERS,REQUIRED_SELECTIONS,DEFAULT_MARKET,canonicalTeam,teamCompatible,exactFixtureMatch,requestJson,fixtureCycleStore,completeBookmakerGroups,completeBookmakerDiagnostics,rejectedQuoteDiagnostics,compactFixture,requiredAdditionalBookmakers,fetchApiFootballThirdBookmaker};
