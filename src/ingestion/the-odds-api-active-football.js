@@ -57,14 +57,7 @@ async function providerHttpError(response){
   return error;
 }
 async function fetchJson(url,fetchImpl=fetch){for(let attempt=0;attempt<2;attempt++){const response=await fetchImpl(url,{headers:{accept:'application/json'}});if(response?.ok)return response.json().catch(()=>{throw new Error('provider_invalid_json');});if(response?.status===429&&attempt===0){const retryAfterSeconds=Number(response?.headers?.get?.('retry-after')),delay=Number.isFinite(retryAfterSeconds)&&retryAfterSeconds>0?Math.min(retryAfterSeconds*1000,2000):500;await sleep(delay);continue;}throw await providerHttpError(response);}throw new Error('provider_http_429');}
-// The Odds API's /events endpoint rejects commenceTimeFrom/To with milliseconds
-// (HTTP 422, error_code INVALID_COMMENCE_TIME_FROM/TO) -- it requires exactly
-// YYYY-MM-DDTHH:MM:SSZ. Confirmed with a real, zero-credit production call.
 function commenceTimeParam(ms){return new Date(ms).toISOString().replace(/\.\d{3}Z$/,'Z');}
-// A commenceTime-format error is structural (the same for every sport key, not
-// sport-specific) -- once seen, further /events calls with the same params
-// would fail identically. This lets the caller stop after a single probe call
-// instead of repeating a known-bad request across every remaining sport.
 function isStructuralEventsFormatError(providerErrorCode){return /COMMENCE_TIME/i.test(clean(providerErrorCode));}
 function footballSport(row={}){return row.active===true&&row.has_outrights!==true&&(clean(row.group).toLowerCase()==='soccer'||clean(row.key).startsWith('soccer_'));}
 function withinWindow(event={},nowMs=Date.now()){const kickoff=Date.parse(event.commence_time||''),delta=kickoff-nowMs;return Number.isFinite(kickoff)&&delta>=0&&delta<=MAX_PREMATCH_HORIZON_MS;}
@@ -113,8 +106,6 @@ function eventsDiscoveryTelemetry(eventRows){
     sportsUseful:attempted.filter(row=>row.events.length>0).length,
     sportsFailed:attempted.filter(row=>row.error).length,
     sportsSkippedByCircuitBreaker:eventRows.filter(row=>row.skipped).length,
-    // Confirmed with real production evidence: /sports/ and /sports/{key}/events
-    // never consume The Odds API credits, regardless of success or failure.
     creditsConsumed:0
   };
 }
@@ -134,21 +125,20 @@ async function fetchActiveTheOddsApiFootball(env={},fetchImpl=fetch,nowMs=Date.n
     }
   }
   const eligibleRows=eventRows.filter(row=>row.events.length),overlappingRows=eligibleRows.filter(row=>row.overlap>0);
-  // Issue #837 (CEO directive 2026-08-08): confirmed-401 sport keys are excluded from the pool
-  // BEFORE oddsSportLimit selection, not skipped afterward -- otherwise a doomed sport key still
-  // occupies one of the scarce oddsSportLimit slots and a real, potentially-successful overlapping
-  // sport key never gets a chance to be selected at all. Their real events are still preserved
-  // below (eventCandidates) so other providers can still match peer bookmakers against them.
-  const confirmedUnauthorizedRows=eligibleRows.filter(row=>CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),oddsEligibleRows=eventRows.filter(row=>!CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),selection=selectOddsSportRows(oddsEligibleRows,targetEvents,oddsSportLimit),selected=selection.selected,discoveryTelemetry=eventsDiscoveryTelemetry(eventRows),sportKeysSkippedByPersistent401=confirmedUnauthorizedRows.map(row=>row.sport.key);
+  const confirmedUnauthorizedRows=eligibleRows.filter(row=>CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),oddsEligibleRows=eventRows.filter(row=>!CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(row.sport.key)),selection=selectOddsSportRows(oddsEligibleRows,targetEvents,MAX_GUIDED_ODDS_SPORT_LIMIT),selected=selection.selected,discoveryTelemetry=eventsDiscoveryTelemetry(eventRows),sportKeysSkippedByPersistent401=confirmedUnauthorizedRows.map(row=>row.sport.key);
   if(!selected.length&&!confirmedUnauthorizedRows.length)return{source:'the-odds-api',fetchedAt:new Date(nowMs).toISOString(),events:[],eventCandidates:[],discovery:{activeFootballSports:allFootball.length,sportsScanned:eventRows.length,sportsInside24h:0,oddsSportsRequested:0,eventCandidates:0,targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,overlappingSports:0,overlappingEvents:0,competitionTargetedSports:eventRows.filter(row=>row.targetScore>0).length,selectionMode:selection.mode,prioritizedSportKeys:football.slice(0,5).map(row=>row.key),eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({sportKey:row.sport.key,error:row.error,targetScore:row.targetScore})),eventsDiscoveryTelemetry:discoveryTelemetry,discoveryConcurrency,scanLimit,oddsSportLimit,guidedByBet365Catalog,sportKeysSkippedByPersistent401}};
-  const eventCandidateRows=[...selected,...confirmedUnauthorizedRows],eventCandidates=eventCandidateRows.flatMap(({sport,events})=>events.map(event=>normalizeEventCandidate(event,sport))).filter(event=>event.id&&event.homeTeam&&event.awayTeam&&event.startsAt),oddsPayloads=[],successfulSportKeys=[],oddsRequestFailures=[],oddsWindowFallbackSportKeys=[],marketFallbacks=[];
+  const eventCandidateRows=[...selected,...confirmedUnauthorizedRows],eventCandidates=eventCandidateRows.flatMap(({sport,events})=>events.map(event=>normalizeEventCandidate(event,sport))).filter(event=>event.id&&event.homeTeam&&event.awayTeam&&event.startsAt),oddsPayloads=[],successfulSportKeys=[],attemptedSportKeys=[],oddsRequestFailures=[],oddsWindowFallbackSportKeys=[],marketFallbacks=[];
+  const maxOddsAttempts=Math.min(selected.length,Math.max(oddsSportLimit,oddsSportLimit*3));
   for(let index=0;index<selected.length;index++){
+    if(successfulSportKeys.length>=oddsSportLimit||attemptedSportKeys.length>=maxOddsAttempts)break;
     const{sport}=selected[index];
-    if(index>0)await sleep(discoveryDelayMs);
+    if(attemptedSportKeys.length>0)await sleep(discoveryDelayMs);
+    attemptedSportKeys.push(sport.key);
     try{const result=await fetchOddsForSport({sportKey:sport.key,apiKey,env,from,to,fetchImpl});oddsPayloads.push(result.rows);successfulSportKeys.push(sport.key);if(result.fallbackWithoutRemoteWindow)oddsWindowFallbackSportKeys.push(sport.key);marketFallbacks.push({sportKey:sport.key,marketsUsed:result.marketsUsed,attempts:result.marketAttempts});}catch(error){oddsRequestFailures.push({sportKey:sport.key,error:clean(error?.message||error),marketAttempts:error?.marketAttempts||[]});}
   }
   const combined=oddsPayloads.flatMap(rows=>Array.isArray(rows)?rows:[]).filter(event=>clean(event.sport_key).startsWith('soccer_')&&withinWindow(event,nowMs)),normalized=fromTheOddsApi(combined,{provider:'the-odds-api'});
-  return{...normalized,events:normalized.events.map(event=>({...event,sport:'football'})),eventCandidates,discovery:{activeFootballSports:allFootball.length,sportsScanned:eventRows.length,sportsInside24h:eligibleRows.length,oddsSportsRequested:selected.length,eventCandidates:eventCandidates.length,selectedSportKeys:selected.map(row=>row.sport.key),prioritizedSportKeys:football.slice(0,5).map(row=>row.key),successfulSportKeys,oddsRequestFailures,sportKeysSkippedByPersistent401,oddsWindowFallbackSportKeys,marketFallbacks,eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({sportKey:row.sport.key,error:row.error,targetScore:row.targetScore})),eventsDiscoveryTelemetry:discoveryTelemetry,targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,overlappingSports:overlappingRows.length,overlappingEvents:selected.reduce((sum,row)=>sum+Number(row.overlap||0),0),competitionTargetedSports:eventRows.filter(row=>row.targetScore>0).length,guidedByBet365:overlappingRows.length>0,guidedByBet365Catalog,selectionMode:selection.mode,requestMode:'bounded_parallel_event_discovery_targeted_direct_odds_with_market_degradation',discoveryDelayMs,discoveryConcurrency,scanLimit,oddsSportLimit}};
+  const attemptedRows=selected.filter(row=>attemptedSportKeys.includes(row.sport.key));
+  return{...normalized,events:normalized.events.map(event=>({...event,sport:'football'})),eventCandidates,discovery:{activeFootballSports:allFootball.length,sportsScanned:eventRows.length,sportsInside24h:eligibleRows.length,oddsSportsRequested:attemptedSportKeys.length,eventCandidates:eventCandidates.length,selectedSportKeys:attemptedSportKeys,successfulSportKeys,oddsRequestFailures,sportKeysSkippedByPersistent401,oddsWindowFallbackSportKeys,marketFallbacks,eventRequestFailures:eventRows.filter(row=>row.error).map(row=>({sportKey:row.sport.key,error:row.error,targetScore:row.targetScore})),eventsDiscoveryTelemetry:discoveryTelemetry,targetEvents:Array.isArray(targetEvents)?targetEvents.length:0,overlappingSports:overlappingRows.length,overlappingEvents:attemptedRows.reduce((sum,row)=>sum+Number(row.overlap||0),0),competitionTargetedSports:eventRows.filter(row=>row.targetScore>0).length,guidedByBet365:overlappingRows.length>0,guidedByBet365Catalog,selectionMode:selection.mode,requestMode:'bounded_parallel_event_discovery_dynamic_peer_refill',discoveryDelayMs,discoveryConcurrency,scanLimit,oddsSportLimit,maxOddsAttempts}};
 }
 
 module.exports={BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_KICKOFF_SKEW_MS,DEFAULT_SPORT_SCAN_LIMIT,DEFAULT_ODDS_SPORT_LIMIT,MAX_GUIDED_ODDS_SPORT_LIMIT,DEFAULT_DISCOVERY_DELAY_MS,DEFAULT_DISCOVERY_CONCURRENCY,MAX_EXPLICIT_BOOKMAKERS,CLUB_NOISE,CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS,footballSport,withinWindow,normalizeEventCandidate,canonicalTeam,distinctiveTokens,teamCompatible,competitionTokens,targetSportScore,prioritizeFootballSports,sameFixture,overlapCount,resolveDiscoveryLimits,selectOddsSportRows,mapWithConcurrency,oddsSourceParams,marketRequestVariants,fetchOddsForSport,fetchActiveTheOddsApiFootball,commenceTimeParam,isStructuralEventsFormatError,eventsDiscoveryForSport,eventsDiscoveryTelemetry};
