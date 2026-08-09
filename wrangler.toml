@@ -15,7 +15,17 @@ BETPRO_CRON_DAY_INTERVAL_MINUTES = "60"
 BETPRO_PROVIDER_FRESHNESS_SECONDS = "900"
 BETPRO_PROVIDER_API_FOOTBALL_DISABLED = "false"
 BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "api-football,generic"
-BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET = "50"
+# 2026-08-09 (issue #837, CEO architectural directive): real evidence -- a live, read-only
+# BETPRO_THE_ODDS_API_KEY account diagnostic run this session showed 18,978 of a real ~20,000
+# request allowance still remaining (1,022 used across the whole billing period so far), yet this
+# INTERNAL daily-budget knob (separate from the real account limit) was set to only 50 -- a real
+# governed production validation cycle this session showed the-odds-api provider entirely skipped
+# for the rest of the day (quota.remaining:0) after a small number of real calls, even though the
+# real account had ample capacity, starving the primary discovery provider the CEO wants to carry
+# peers #2/#3. Raised to a value still comfortably conservative against the real ~20,000 monthly
+# allowance (well under the sustainable ~600-900/day implied by real usage-to-date) while no longer
+# starving normal hourly PREMATCH operation after only a handful of real calls.
+BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET = "300"
 BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET = "75000"
 BETPRO_PROVIDER_DAILY_BUDGET = "50"
 BETPRO_THE_ODDS_API_REGIONS = "eu,uk"
