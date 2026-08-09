@@ -24,7 +24,7 @@ function withBet365(item, odd = 2.1) {
     bet365Reference: {
       bookmaker: 'Bet365',
       decimalOdd: odd,
-      quoteTimestamp: '2026-07-14T18:58:00.000Z'
+      quoteTimestamp: new Date(Date.now() - 120_000).toISOString()
     }
   };
 }
@@ -61,7 +61,7 @@ test('rejects malformed or non-executable Bet365 references', () => {
   assert.equal(hasValidBet365Reference(withBet365(candidate('b', 'home'), 1)), false);
   assert.equal(hasValidBet365Reference({
     ...candidate('c', 'home'),
-    bet365Reference: { bookmaker: 'Other', decimalOdd: 2, quoteTimestamp: '2026-07-14T18:58:00.000Z' }
+    bet365Reference: { bookmaker: 'Other', decimalOdd: 2, quoteTimestamp: new Date(Date.now() - 120_000).toISOString() }
   }), false);
 });
 
