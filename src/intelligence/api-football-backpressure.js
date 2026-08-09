@@ -73,6 +73,28 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0 };
   const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null };
 
+  // 2026-08-09 real evidence (issue #837, PR #919 validation run 31324821631 against main
+  // 42507cba, fetchTargetedCandidateBet365's paginated Bet365 recovery): API-Football sometimes
+  // signals its per-minute limit with HTTP 200 and a body message ("Too many requests. You have
+  // exceeded the limit of requests per minute of your subscription.") instead of a literal 429,
+  // and with no X-RateLimit-* headers either. requestRows()'s isRateLimited(status, detail)
+  // already detects this via its text-pattern fallback and correctly throws -- but the previous
+  // 429-only branch below never fired for a 200 status, so windowStartedAt (and therefore
+  // persistToStore()'s cross-isolate write, guarded on the same falsy windowStartedAt) never ran
+  // for this exact real response shape. Extracted so both the header/429 path below and
+  // requestRows's broader text-pattern detection (run separately, after the body is parsed)
+  // force the same conservative window.
+  function forceConservativeWindow(observedAt) {
+    // Treat "now" as a conservative window start whenever the currently tracked window
+    // wouldn't itself already explain a real, still-active rate limit -- this forces a real
+    // full-window wait and lets the exhaustion persist to the shared KV state, without
+    // discarding a genuinely still-active window established by an earlier header-based
+    // observation (repeated rate-limit responses inside the same real window must not keep
+    // pushing the deadline forward indefinitely).
+    state.remaining = 0;
+    const stillWithinTrackedWindow = state.windowStartedAt && (observedAt - state.windowStartedAt) < RATE_WINDOW_MS + RATE_BUFFER_MS;
+    if (!stillWithinTrackedWindow) state.windowStartedAt = observedAt;
+  }
   function updateRateState(response) {
     const observedAt = now();
     const limit = finite(header(response, 'X-RateLimit-Limit'));
@@ -82,25 +104,11 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       if (state.remaining === null || remaining > state.remaining) state.windowStartedAt = observedAt;
       state.remaining = remaining;
     } else if (Number(response?.status) === 429) {
-      // 2026-08-09 real evidence (audit-only scan run 31285230532, issue #837): API-Football
-      // sometimes returns a bare 429 with NO X-RateLimit-* headers at all
-      // (headerRequestsLimit/headerRequestsRemaining both observed null). Without a
-      // windowStartedAt, untilResetMs() falls back to FALLBACK_RETRY_MS (1s, meant for
-      // transient 5xx) instead of a real ~60s window wait, AND persistToStore() silently drops
-      // the observation (guarded on `!state.windowStartedAt`, which is true for the default 0)
-      // -- so a real, confirmed exhaustion was invisible to every other isolate and got retried
-      // by THIS isolate within ~1s of itself. Real evidence: two consecutive real requests in
-      // the same cycle, both rate-limited, zero successful retries
-      // (metrics: planned=2, executed=2, rateLimited=2, successful=0).
-      // Treat "now" as a conservative window start whenever the currently tracked window
-      // wouldn't itself already explain a real, still-active rate limit -- this forces a real
-      // full-window wait and lets the exhaustion persist to the shared KV state, without
-      // discarding a genuinely still-active window established by an earlier header-based
-      // observation (repeated 429s inside the same real window must not keep pushing the
-      // deadline forward indefinitely).
-      state.remaining = 0;
-      const stillWithinTrackedWindow = state.windowStartedAt && (observedAt - state.windowStartedAt) < RATE_WINDOW_MS + RATE_BUFFER_MS;
-      if (!stillWithinTrackedWindow) state.windowStartedAt = observedAt;
+      // Real evidence (audit-only scan run 31285230532): a bare 429 with NO X-RateLimit-*
+      // headers at all. Without this, untilResetMs() falls back to FALLBACK_RETRY_MS (1s,
+      // meant for transient 5xx) instead of a real ~60s wait, and the exhaustion never
+      // persists cross-isolate.
+      forceConservativeWindow(observedAt);
     }
   }
   // Every real response this module observes -- success or failure -- updates a single
@@ -190,7 +198,13 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
       const detail = flattenErrors(payload?.errors);
       if (isRateLimited(response?.status, detail)) {
-        state.remaining = 0;
+        // Covers both a literal 429 (already handled by updateRateState above) and a real,
+        // observed API-Football shape where the rate limit is signaled with HTTP 200 and a
+        // body message instead -- updateRateState can't see the body (it runs before it's
+        // parsed), so without this the exhaustion never gets a real windowStartedAt and never
+        // persists cross-isolate for that response shape.
+        forceConservativeWindow(now());
+        await persistToStore(store);
         metrics.rateLimited += 1;
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
         // 2026-08-06 real evidence (audit-only scan run 31130500220): a bare per-minute 429 with
@@ -249,7 +263,11 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
     const detail = flattenErrors(payload?.errors);
     if (!response?.ok || detail) {
-      if (isRateLimited(response?.status, detail)) metrics.rateLimited += 1;
+      if (isRateLimited(response?.status, detail)) {
+        forceConservativeWindow(now());
+        await persistToStore(store);
+        metrics.rateLimited += 1;
+      }
       const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
       const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
       error.classification = observation.classification;

@@ -380,3 +380,65 @@ test('a repeated headerless 429 inside the same already-tracked window does not 
   }));
   assert.equal(limiter.snapshot().windowStartedAt, windowStartedAt, 'a still-active, header-established window must not be overwritten by a later headerless 429');
 });
+
+// 2026-08-09 real evidence (issue #837, PR #919 validation run 31324821631 against main
+// 42507cba, fetchTargetedCandidateBet365's paginated Bet365 recovery): API-Football's real
+// per-minute limit was signaled with HTTP 200 (not 429) and a body message ("Too many requests.
+// You have exceeded the limit of requests per minute of your subscription."), with no
+// X-RateLimit-* headers either. requestRows()'s isRateLimited(status, detail) already detects
+// this via its text-pattern fallback and correctly throws, but before this fix, only a literal
+// 429 status ever forced a conservative windowStartedAt -- a 200-status rate-limit message left
+// windowStartedAt at its falsy default, so the exhaustion never persisted cross-isolate and the
+// very next request retried almost immediately (real symptom: this exact call was the one
+// blocking the paginated Bet365 recovery that #918 added).
+function rateLimitedOkResponse() {
+  return response({ status: 200, remaining: null, limit: null, payload: { errors: { rateLimit: 'Too many requests. You have exceeded the limit of requests per minute of your subscription.' } } });
+}
+test('a real per-minute limit signaled via HTTP 200 with a body message still forces a real full-window wait, not the 1s fallback', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  let calls = 0;
+  await assert.rejects(limiter.requestRows({
+    url: 'https://api.test/200-rate-limited',
+    fetchImpl: async () => { calls += 1; return rateLimitedOkResponse(); }
+  }));
+  assert.equal(calls, 1);
+  await limiter.requestRows({
+    url: 'https://api.test/200-rate-limited-second',
+    fetchImpl: async () => { calls += 1; return response({ remaining: 9, payload: { response: [{ fixture: { id: 1 } }] } }); }
+  });
+  assert.equal(calls, 2);
+  assert.ok(clock.waits.some(ms => ms >= 55000), `expected a real full-window wait before the next request, got ${JSON.stringify(clock.waits)}`);
+});
+
+test('persists the exhaustion to the shared store even when the rate limit was signaled via HTTP 200 with a body message', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = memoryKv();
+  await assert.rejects(limiter.requestRows({
+    url: 'https://api.test/200-rate-limited-persist',
+    fetchImpl: async () => rateLimitedOkResponse(),
+    store
+  }));
+  const raw = store.map.get('provider:api-football:rate-state:v1');
+  assert.ok(raw, 'expected the real exhaustion to be persisted to the shared store even for a 200-status rate-limit message');
+  const saved = JSON.parse(raw);
+  assert.equal(saved.remaining, 0);
+  assert.ok(saved.windowStartedAt > 0, 'windowStartedAt must not stay at the falsy default of 0');
+});
+
+test('requestStatus also forces a real window and persists when the rate limit is signaled via HTTP 200 with a body message', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = memoryKv();
+  await assert.rejects(limiter.requestStatus({
+    url: 'https://v3.football.api-sports.io/status',
+    fetchImpl: async () => rateLimitedOkResponse(),
+    store
+  }));
+  assert.equal(limiter.snapshot().metrics.rateLimited, 1);
+  const raw = store.map.get('provider:api-football:rate-state:v1');
+  assert.ok(raw, 'expected requestStatus to persist the exhaustion too');
+  const saved = JSON.parse(raw);
+  assert.ok(saved.windowStartedAt > 0);
+});
