@@ -15,7 +15,7 @@ test('reports real per-family requested/normalized/eligible counts, never fabric
     rejectedEntry('missing_required_fields', { event: {}, quote: {} })
   ];
   const accepted = [
-    { family: 'match_winner', consensusTrace: { validBookmakers: 3 }, bet365Reference: { bookmaker: 'Bet365', decimalOdd: 3.7, quoteTimestamp: '2026-07-30T12:00:00.000Z' }, radarState: 'ANALYZE', ruleStatus: 'PASSED' },
+    { family: 'match_winner', consensusTrace: { validBookmakers: 3 }, bet365Reference: { bookmaker: 'Bet365', decimalOdd: 3.7, quoteTimestamp: new Date(Date.now() - 120_000).toISOString() }, radarState: 'ANALYZE', ruleStatus: 'PASSED' },
     { family: 'btts', consensusTrace: { validBookmakers: 2 }, radarState: 'BLOCKED', ruleStatus: 'BLOCKED' }
   ];
   const picks = [{ market: { family: 'match_winner' } }];
