@@ -85,7 +85,11 @@ async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.
   const fixtureUrl=apiUrl(base,'/fixtures',{date:diagnostics.fixtureDate,timezone:'UTC'}),cycleStore=fixtureCycleStore(fetchImpl,nowMs);
   let fixturesResponse=cycleStore?.get(fixtureUrl)||null;
   diagnostics.fixturesSource=fixturesResponse?'cycle_cache':'remote';
-  if(!fixturesResponse){fixturesResponse=await requestJson(fetchImpl,fixtureUrl,apiKey);if(fixturesResponse.ok)cycleStore?.set(fixtureUrl,fixturesResponse);}
+  if(!fixturesResponse){
+    fixturesResponse=await requestJson(fetchImpl,fixtureUrl,apiKey);
+    const fixtureRows=Array.isArray(fixturesResponse.body?.response)?fixturesResponse.body.response:[];
+    if(fixturesResponse.ok&&fixtureRows.length>1)cycleStore?.set(fixtureUrl,fixturesResponse);
+  }
   if(!fixturesResponse.ok){diagnostics.rateLimited=fixturesResponse.rateLimited;diagnostics.failures.push({stage:'FIXTURES',reason:fixturesResponse.rateLimited?'API_FOOTBALL_RATE_LIMITED':`API_FOOTBALL_FIXTURES_HTTP_${fixturesResponse.status||'UNKNOWN'}`,detail:fixturesResponse.detail||null});return{event:null,odds:[],diagnostics};}
   const fixtures=Array.isArray(fixturesResponse.body?.response)?fixturesResponse.body.response:[];diagnostics.fixturesReceived=fixtures.length;
   const matched=exactFixtureMatch(event,fixtures);if(!matched){diagnostics.failures.push({stage:'FIXTURE_MATCH',reason:'API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND'});return{event:null,odds:[],diagnostics};}
