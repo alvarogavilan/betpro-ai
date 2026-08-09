@@ -326,3 +326,57 @@ test('requestStatus never retries, unlike requestRows -- a single real call only
   }));
   assert.equal(calls, 1);
 });
+
+// 2026-08-09 real evidence (audit-only scan run 31285230532, issue #837): API-Football
+// returned a bare 429 with NO X-RateLimit-Limit/X-RateLimit-Remaining headers at all
+// (real observation: headerRequestsLimit=null, headerRequestsRemaining=0 only because the
+// module fabricated it after the fact). Before this fix, updateRateState() only ever set
+// windowStartedAt from a real header-based observation, so a headerless 429 left
+// windowStartedAt at its default 0 -- untilResetMs() then fell back to FALLBACK_RETRY_MS (1s,
+// meant for transient 5xx) instead of a real ~60s wait, and persistToStore() silently skipped
+// writing to KV (guarded on the same falsy windowStartedAt). Real production symptom: two
+// consecutive real requests in the same cycle, both rate-limited, zero gap, zero successes.
+test('a bare 429 with no rate-limit headers still forces a real full-window wait on the next request, not the 1s fallback', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  let calls = 0;
+  await assert.rejects(limiter.requestRows({
+    url: 'https://api.test/bare-429',
+    fetchImpl: async () => { calls += 1; return response({ status: 429, remaining: null, limit: null, payload: { errors: { rateLimit: 'Too many requests per minute' } } }); }
+  }));
+  assert.equal(calls, 1);
+  await limiter.requestRows({
+    url: 'https://api.test/bare-429-second',
+    fetchImpl: async () => { calls += 1; return response({ remaining: 9, payload: { response: [{ fixture: { id: 1 } }] } }); }
+  });
+  assert.equal(calls, 2);
+  assert.ok(clock.waits.some(ms => ms >= 55000), `expected a real full-window wait before the next request, got ${JSON.stringify(clock.waits)}`);
+});
+
+test('persists the exhaustion to the shared store even when the 429 carried no rate-limit headers', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  const store = memoryKv();
+  await assert.rejects(limiter.requestRows({
+    url: 'https://api.test/bare-429-persist',
+    fetchImpl: async () => response({ status: 429, remaining: null, limit: null, payload: { errors: { rateLimit: 'Too many requests per minute' } } }),
+    store
+  }));
+  const raw = store.map.get('provider:api-football:rate-state:v1');
+  assert.ok(raw, 'expected the real exhaustion to be persisted to the shared store even without header data');
+  const saved = JSON.parse(raw);
+  assert.equal(saved.remaining, 0);
+  assert.ok(saved.windowStartedAt > 0, 'windowStartedAt must not stay at the falsy default of 0');
+});
+
+test('a repeated headerless 429 inside the same already-tracked window does not keep pushing the wait deadline forward', async () => {
+  const clock = fakeClock();
+  const limiter = createApiFootballBackpressure({ now: clock.now, sleepImpl: clock.sleep });
+  await limiter.requestRows({ url: 'https://api.test/establish-window', fetchImpl: async () => response({ remaining: 9 }) });
+  const windowStartedAt = limiter.snapshot().windowStartedAt;
+  await assert.rejects(limiter.requestRows({
+    url: 'https://api.test/bare-429-same-window',
+    fetchImpl: async () => response({ status: 429, remaining: null, limit: null, payload: { errors: { rateLimit: 'Too many requests per minute' } } })
+  }));
+  assert.equal(limiter.snapshot().windowStartedAt, windowStartedAt, 'a still-active, header-established window must not be overwritten by a later headerless 429');
+});

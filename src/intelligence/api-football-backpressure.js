@@ -81,6 +81,26 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     if (remaining !== null) {
       if (state.remaining === null || remaining > state.remaining) state.windowStartedAt = observedAt;
       state.remaining = remaining;
+    } else if (Number(response?.status) === 429) {
+      // 2026-08-09 real evidence (audit-only scan run 31285230532, issue #837): API-Football
+      // sometimes returns a bare 429 with NO X-RateLimit-* headers at all
+      // (headerRequestsLimit/headerRequestsRemaining both observed null). Without a
+      // windowStartedAt, untilResetMs() falls back to FALLBACK_RETRY_MS (1s, meant for
+      // transient 5xx) instead of a real ~60s window wait, AND persistToStore() silently drops
+      // the observation (guarded on `!state.windowStartedAt`, which is true for the default 0)
+      // -- so a real, confirmed exhaustion was invisible to every other isolate and got retried
+      // by THIS isolate within ~1s of itself. Real evidence: two consecutive real requests in
+      // the same cycle, both rate-limited, zero successful retries
+      // (metrics: planned=2, executed=2, rateLimited=2, successful=0).
+      // Treat "now" as a conservative window start whenever the currently tracked window
+      // wouldn't itself already explain a real, still-active rate limit -- this forces a real
+      // full-window wait and lets the exhaustion persist to the shared KV state, without
+      // discarding a genuinely still-active window established by an earlier header-based
+      // observation (repeated 429s inside the same real window must not keep pushing the
+      // deadline forward indefinitely).
+      state.remaining = 0;
+      const stillWithinTrackedWindow = state.windowStartedAt && (observedAt - state.windowStartedAt) < RATE_WINDOW_MS + RATE_BUFFER_MS;
+      if (!stillWithinTrackedWindow) state.windowStartedAt = observedAt;
     }
   }
   // Every real response this module observes -- success or failure -- updates a single
