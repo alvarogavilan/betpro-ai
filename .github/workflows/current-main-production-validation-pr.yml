@@ -58,8 +58,19 @@ jobs:
           echo "telegram_readiness_http_status=$status"
           cat telegram-private-readiness.json || true
           exit 0
-      - name: Isolate PREMATCH in a fresh API-Football minute window
-        run: sleep 65
+      - name: Reserve real API-Football quiet window and drain current minute
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/picks/reserve-quiet-window" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"ttlMs":240000}' \
+            --output quiet-window.json
+          cat quiet-window.json
+          sleep 70
       - name: Run exactly one real governed PREMATCH cycle
         shell: bash
         run: |
@@ -102,6 +113,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
           path: |
+            quiet-window.json
             telegram-private-readiness.json
             prematch-readiness.json
             prematch-accumulator.json
