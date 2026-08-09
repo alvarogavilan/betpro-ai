@@ -71,3 +71,37 @@ test('a rate-limited odds-by-fixture request is reported honestly with zero reco
   const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[candidate]);
   assert.equal(result.events.length,0);assert.equal(result.discovery.rateLimited,true);assert.equal(result.discovery.attempts.some(item=>item.stage==='ODDS_FIXTURE'&&item.rateLimited===true),true);
 });
+
+// 2026-08-09 (issue #837, PR #922 real production evidence, run 31328794007): a clean-timing
+// real cycle showed the first 2 same-date candidates both fail the unchanged 15-minute freshness
+// gate honestly (stale/missing Bet365 quotes) while real per-minute headroom remained -- proving
+// the old per-date cap of 2 gave up before exhausting real candidates that had a chance at a
+// genuinely fresh quote. MAX_TARGETED_CANDIDATES now allows trying a 3rd same-date candidate
+// without touching MAX_QUOTE_AGE_MS or any bookmaker-count threshold.
+test('does not give up after 2 same-date candidates: keeps trying until a genuinely fresh Bet365 quote is found',async()=>{
+  const staleCandidate1={id:'stale-1',homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};
+  const staleCandidate2={id:'stale-2',homeTeam:'Celtic',awayTeam:'Rangers',startsAt:'2099-01-01T15:00:00Z'};
+  const freshCandidate={id:'fresh-3',homeTeam:'Hearts',awayTeam:'Hibs',startsAt:'2099-01-01T15:00:00Z'};
+  const fixturesResponse={response:[
+    fixturesPayload({id:777,home:'Dundee',away:'Aberdeen'}).response[0],
+    fixturesPayload({id:888,home:'Celtic',away:'Rangers'}).response[0],
+    fixturesPayload({id:999,home:'Hearts',away:'Hibs'}).response[0]
+  ]};
+  const staleOdds=fixtureId=>({response:[{fixture:{id:fixtureId,date:'2099-01-01T15:00:00Z'},league:{name:'Test League'},teams:{home:{name:'x'},away:{name:'y'}},update:'2099-01-01T11:00:00Z',bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.10'}]}]}]}]});
+  const calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);calls.push(parsed.pathname+':'+(parsed.searchParams.get('fixture')||''));
+    if(parsed.pathname==='/fixtures')return response(fixturesResponse);
+    if(parsed.pathname==='/odds'){
+      const fixtureId=Number(parsed.searchParams.get('fixture'));
+      if(fixtureId===999)return response(bet365OddsPayload({id:999,home:'Hearts',away:'Hibs'}));
+      return response(staleOdds(fixtureId));
+    }
+    throw new Error(`unexpected:${url}`);
+  };
+  const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[staleCandidate1,staleCandidate2,freshCandidate]);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].id,'fresh-3');
+  assert.deepEqual(calls,['/fixtures:','/odds:777','/odds:888','/odds:999']);
+  assert.equal(result.discovery.attempts.filter(item=>item.stage==='CANDIDATE_MATCH'&&item.reason==='API_FOOTBALL_BET365_QUOTE_NOT_FRESH_OR_MISSING').length,2);
+});
