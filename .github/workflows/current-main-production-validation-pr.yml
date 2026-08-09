@@ -14,6 +14,7 @@ permissions:
 jobs:
   validate-current-main:
     runs-on: ubuntu-latest
+    environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
