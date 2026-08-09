@@ -1,0 +1,68 @@
+name: Deploy current main trigger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/deploy-current-main-trigger'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  deploy-current-main:
+    runs-on: ubuntu-latest
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Validate required secrets
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
+          done
+      - name: Install
+        run: npm ci
+      - name: Validate exact current main
+        run: npm run ci
+      - name: Deploy exact current main
+        run: npm run deploy
+      - name: Wait for propagation
+        run: sleep 8
+      - name: Run one governed readiness cycle
+        id: readiness
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
+            --request POST "$base/api/operations/readiness/run" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat readiness.json || true
+          exit 0
+      - name: Report exact deployed SHA and readiness to issue 837
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const fs=require('node:fs');
+            let readiness=null;
+            try{readiness=JSON.parse(fs.readFileSync('readiness.json','utf8'));}catch{}
+            const sha=require('child_process').execSync('git rev-parse HEAD').toString().trim();
+            const body=['Current-main deploy trigger completed.','','- deployedMainSha: `'+sha+'`','- readinessHttp: `${{ steps.readiness.outputs.http }}`','- ready: `'+String(readiness?.ready===true)+'`','- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`','- eventsReceived: `'+String(readiness?.ingestion?.eventsReceived??null)+'`','- opportunitiesAccepted: `'+String(readiness?.normalization?.accepted??null)+'`','- bestPick: `'+(readiness?.bestPick?'present':'null')+'`'].join('\n');
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:837,body});
