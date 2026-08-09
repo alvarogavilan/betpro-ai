@@ -42,10 +42,19 @@ test('governed LIVE statistics recovery is capped at two fixtures and one reques
 
 // 2026-08-06 real evidence (audit-only scan run 31130500220): a real per-minute rate limit with
 // no Retry-After header used to still trigger requestApiFootballRows()'s one bounded retry,
-// wasting a real, doomed extra request. api-football-backpressure.js now only retries when the
-// provider gave an explicit, actionable Retry-After -- with none here, the first response is
-// final and this fixture's recovery attempt stops immediately.
-test('a provider minute limit with no Retry-After stops recovery on the first fixture without a doomed retry',async()=>{
+// wasting a real, doomed extra request. api-football-backpressure.js only retried when the
+// provider gave an explicit, actionable Retry-After -- with none here, the first response used
+// to be final and this fixture's recovery attempt stopped immediately.
+//
+// 2026-08-09 (issue #837, CEO-directed follow-up, authoritative dashboard evidence): a real
+// production cycle showed this exact response shape (MINUTE_RATE_LIMITED, no Retry-After) after
+// only 2-3 real requests -- far too few to exhaust a real account-level per-minute window -- while
+// the live API-Football dashboard confirmed only 321/75,000 daily requests used. API-Football's
+// own docs confirm rate limiting factors in the calling IP address, and Cloudflare Workers share a
+// rotating egress IP pool, so this is far more likely a brief shared-IP blip than a genuine
+// exhaustion. api-football-backpressure.js now gives a MINUTE_RATE_LIMITED response with no
+// Retry-After one short (seconds, not ~60s), bounded retry before finally stopping.
+test('a provider minute limit with no Retry-After gets one short bounded retry, then stops recovery on the first fixture',async()=>{
   let calls=0;
   const result=await recoverMatchedFixtureStatistics(
     {BETPRO_API_FOOTBALL_KEY:'test'},
@@ -53,7 +62,7 @@ test('a provider minute limit with no Retry-After stops recovery on the first fi
     payloads,
     {requireBet365Match:true,fetchImpl:async()=>{calls+=1;return{ok:true,status:200,json:async()=>({errors:{rateLimit:'Too many requests. You have exceeded the limit of requests per minute.'},response:[]})};}}
   );
-  assert.equal(calls,1,'no blind retry without an explicit Retry-After signal');
+  assert.equal(calls,2,'one short bounded retry now attempted before stopping, matching MAX_RETRIES');
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[1]);
   assert.equal(result.diagnostics.rateLimitRetries.length,0);
