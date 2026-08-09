@@ -4,6 +4,8 @@ const { fetchApiFootballBet365Reference } = require('./api-football-bet365-refer
 
 const BET365_REFERENCE_CACHE_KEY = 'provider:bet365:fresh-reference-feed:v1';
 const BET365_REFERENCE_CACHE_TTL_SECONDS = 15 * 60;
+const PROVIDER_AUDIT_LAST_KEY = 'provider:audit:last';
+const KNOWN_RATE_LIMIT_MAX_AGE_MS = 2 * 60 * 1000;
 const MAX_QUOTE_AGE_MS = Number(base.MAX_QUOTE_AGE_MS || 15 * 60 * 1000);
 
 function clean(value){return String(value ?? '').trim();}
@@ -45,8 +47,38 @@ async function cachedEventsForCandidates(env={},candidates=[],nowMs=Date.now()){
   const ids=candidateIds(candidates),events=await readCache(env,nowMs);return ids.size?events.filter(event=>ids.has(clean(event.id))):events;
 }
 function addRecoveryDiagnostics(discovery={},count=0,apiFootball=null){return{...discovery,bet365ReferenceCache:{attempted:true,recoveredEvents:count,strictQuoteFreshnessMs:MAX_QUOTE_AGE_MS,key:BET365_REFERENCE_CACHE_KEY},apiFootballBet365Fallback:apiFootball};}
+function auditShowsOddsApiIoRateLimit(entry={}){
+  const discovery=entry?.runtimeDiagnostics?.discovery||{};
+  const consensus=discovery?.consensus||discovery?.bet365Seed?.consensus||{};
+  return consensus?.rateLimited===true
+    || clean(discovery?.consensusAugmentationError)==='odds_api_io_http_429'
+    || clean(discovery?.bet365SeedError)==='odds_api_io_http_429';
+}
+async function knownUpstreamOddsApiIoRateLimit(env={},nowMs=Date.now()){
+  const kv=store(env);if(!kv?.get)return null;
+  try{
+    const raw=await kv.get(PROVIDER_AUDIT_LAST_KEY),entry=raw?JSON.parse(raw):null;
+    const at=Date.parse(entry?.at||''),age=nowMs-at;
+    if(entry?.type!=='provider_attempt_completed'||entry?.providerId!=='the-odds-api'||!Number.isFinite(age)||age<0||age>KNOWN_RATE_LIMIT_MAX_AGE_MS||!auditShowsOddsApiIoRateLimit(entry))return null;
+    return{at:entry.at,ageMs:age,source:'provider_attempt_completed'};
+  }catch{return null;}
+}
+async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=[],upstreamRateLimit=null){
+  const baseDiscovery={mode:'known_upstream_odds_api_io_429_recovery',rateLimited:true,upstreamRateLimitReused:true,oddsApiIoRequestSkipped:true,upstreamRateLimit};
+  const cached=await cachedEventsForCandidates(env,candidatesInput,nowMs);
+  if(cached.length){
+    const existing=new Map();
+    for(const cachedEvent of cached){const id=clean(cachedEvent.id);const candidate=(Array.isArray(candidatesInput)?candidatesInput:[]).find(row=>clean(row?.id||row?.eventId)===id);if(!candidate)continue;const odds=base.mergeConsensusOdds(Array.isArray(candidate.odds)?candidate.odds:[],cachedEvent.odds);existing.set(id,{...candidate,odds,bet365ReferenceCacheRecovered:true});}
+    return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[...existing.values()],discovery:addRecoveryDiagnostics(baseDiscovery,cached.length,null)};
+  }
+  const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,candidatesInput);
+  if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{source:'api-football-bet365-reference',fetchedAt:new Date(nowMs).toISOString(),events:fallback.events,discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback.discovery||null)};}
+  return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[],discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback?.discovery||null)};
+}
 
 async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=[]){
+  const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
+  if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
   const result=await base.fetchOddsApiIoConsensusBatch(env,fetchImpl,nowMs,candidatesInput);
   if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
   if(result?.discovery?.rateLimited!==true)return result;
@@ -62,6 +94,13 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
 }
 
 async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
+  const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
+  if(upstreamRateLimit){
+    const cached=await readCache(env,nowMs);if(cached.length)return{source:'odds-api-io-bet365-cache',fetchedAt:new Date(nowMs).toISOString(),events:cached,discovery:{mode:'fresh_bet365_reference_cache_after_known_429',recoveredEvents:cached.length,strictQuoteFreshnessMs:MAX_QUOTE_AGE_MS,upstreamRateLimitReused:true,oddsApiIoRequestSkipped:true}};
+    const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs);
+    if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{...fallback,discovery:{...(fallback.discovery||{}),mode:'api_football_fresh_bet365_after_known_odds_api_io_429',upstreamRateLimitReused:true,oddsApiIoRequestSkipped:true}};}
+    throw new Error('odds_api_io_http_429');
+  }
   try{const result=await base.fetchBet365PrematchFeed(env,fetchImpl,nowMs);if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);return result;}
   catch(error){
     if(clean(error?.message||error)!=='odds_api_io_http_429')throw error;
@@ -72,4 +111,4 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
   }
 }
 
-module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,readCache,writeCache,mergeEvents,freshBet365Quote,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
+module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,readCache,writeCache,mergeEvents,freshBet365Quote,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
