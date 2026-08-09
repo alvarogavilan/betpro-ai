@@ -89,6 +89,35 @@ jobs:
         run: node scripts/persist-prematch-combination-candidate.mjs prematch-accumulator.json prematch-combination-lifecycle.json || true
       - name: Persist single prematch candidate in Shadow Ledger and request private review
         run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json || true
+      - name: Let PREMATCH priority reservation expire before LIVE verification
+        run: sleep 110
+      - name: Run exactly one real verified LIVE cycle
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}' \
+            --output live-verified-scan.json \
+            --write-out '%{http_code}')
+          echo "$status" > live-verified-scan-http.txt
+          cat live-verified-scan.json || true
+          exit 0
+      - name: Persist verified LIVE candidate in Shadow Ledger
+        run: node scripts/persist-live-auto-candidate.mjs live-verified-shadow-ledger.json live-verified-scan.json || true
+      - name: Request private review for any newly-persisted candidate
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { requestPrivateReviewTelegram } from './scripts/request-private-review-telegram.mjs';
+          import { writeFileSync } from 'node:fs';
+          const result=await requestPrivateReviewTelegram({base:process.env.BETPRO_WORKER_BASE_URL,adminToken:process.env.BETPRO_ADMIN_TOKEN});
+          writeFileSync('private-review-request.json',JSON.stringify(result,null,2));
+          console.log(JSON.stringify({ok:result?.ok===true,httpStatus:result?.httpStatus??null,error:result?.error??null,blockers:result?.blockers||[]}));
+          NODE
       - name: Print exact production result
         uses: actions/github-script@v7
         with:
@@ -101,9 +130,12 @@ jobs:
             const accumulator=read('prematch-accumulator.json')||{};
             const combination=read('prematch-combination-lifecycle.json')||{};
             const shadow=read('prematch-shadow-ledger.json')||{};
+            const live=read('live-verified-scan.json')||{};
+            const liveShadow=read('live-verified-shadow-ledger.json')||{};
+            const privateReview=read('private-review-request.json')||{};
             const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
             const sha=require('child_process').execSync('git rev-parse HEAD').toString().trim();
-            const payload={deployedMainSha:sha,workflowRunId:context.runId,telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null},accumulator,combination,shadow};
+            const payload={deployedMainSha:sha,workflowRunId:context.runId,telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null},live:{ok:live.ok===true,liveFixturesReceived:live.liveFixturesReceived??null,actionableEvents:live.actionableEvents??null,picksReady:live.picksReady??null,verifiedCandidates:Array.isArray(live.verifiedCandidates)?live.verifiedCandidates:[],marketCoverage:live.marketCoverage||null,bet365Verification:live.bet365Verification||null},accumulator,combination,shadow,liveShadow,privateReview};
             console.log('BETPRO_CURRENT_MAIN_RESULT='+JSON.stringify(payload));
       - name: Upload exact evidence
         if: always()
@@ -119,3 +151,7 @@ jobs:
             prematch-accumulator.json
             prematch-combination-lifecycle.json
             prematch-shadow-ledger.json
+            live-verified-scan.json
+            live-verified-scan-http.txt
+            live-verified-shadow-ledger.json
+            private-review-request.json
