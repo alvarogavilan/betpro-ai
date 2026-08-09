@@ -234,7 +234,12 @@ test('wrapper uses the lean selected-bookmaker path directly and never attempts 
   };
 
   const result=await adapter.fetchOddsApiIoConsensusFeed(
-    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1'},
+    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests the
+    // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
+    // Bet365 and Winamax FR selected) -- this test exercises the still-valid selected-bookmaker
+    // recovery intersecting a hypothetical wider requested basket with the account's real
+    // selection, configured explicitly here so it is decoupled from the narrower default.
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'1',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway'},
     fetchImpl,
     now,
     [event(now)]
@@ -474,6 +479,12 @@ test('provider orchestrator uses selected consensus before Bet365-only fallback'
     BETPRO_FEED_PROVIDER_ENABLED:'true',
     BETPRO_THE_ODDS_API_KEY:'test',
     BETPRO_ODDS_API_IO_KEY:'test',
+    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests this
+    // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
+    // Bet365 and Winamax FR selected) -- this test still exercises the still-valid
+    // selected-bookmaker recovery intersecting a hypothetical wider requested basket with the
+    // account's real selection, configured explicitly here so it is decoupled from the default.
+    BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway',
     BETPRO_API_FOOTBALL_KEY:'',
     BETPRO_FEED_PROVIDER_URL:'',
     BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1',

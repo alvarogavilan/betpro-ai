@@ -80,8 +80,11 @@ test('consensusLimits separates accepted target from bounded catalog scan', () =
   assert.deepEqual(consensusLimits({ BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'2', BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:'9' }, 20), { acceptedLimit:2, scanLimit:9 });
 });
 
+// 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed this
+// odds-api.io plan only has Bet365 and Winamax FR selected -- the default basket must request
+// only what the account actually has, not names that make the whole request capability-blocked.
 test('preserves documented consensus bookmaker contract', () => {
-  assert.deepEqual(consensusBookmakers({}), ['Bet365','SingBet','Unibet','William Hill','Betway']);
+  assert.deepEqual(consensusBookmakers({}), ['Bet365','Winamax FR']);
 });
 
 test('preserves multi-bookmaker helper and Bet365-only helper', async () => {
@@ -244,7 +247,7 @@ test('uses one bounded multi-bookmaker request and preserves complete governed c
       Unibet:ml(2.2,3.2,4.2)
     }) };
   };
-  const result=await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' },fetchImpl,nowMs,candidates);
+  const result=await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway' },fetchImpl,nowMs,candidates);
   assert.equal(result.events.length,1);
   assert.deepEqual(requested,['Bet365,SingBet,Unibet,William Hill,Betway']);
   assert.equal(result.discovery.mode,'event_only_multi_bookmaker_consensus');

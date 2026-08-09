@@ -64,7 +64,12 @@ test('recovers the first distributed three-bookmaker consensus from one batched 
     throw new Error(`unexpected_request:${url}`);
   };
   const result = await fetchBet365SeedFeed(
-    { BETPRO_ODDS_API_IO_KEY:'secret' },
+    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests a wide
+    // bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
+    // Bet365 and Winamax FR selected) -- this test still exercises the still-valid
+    // three-bookmaker batched-consensus-then-stop behavior for a hypothetical account with a
+    // different real selection, configured explicitly here so it is decoupled from the default.
+    { BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet' },
     fetchImpl,
     now,
     catalogue(now)

@@ -45,8 +45,11 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT, '8');
   assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
-  assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway');
-  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway');
+  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
+  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
+  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
+  assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
+  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
   assert.equal(vars.BETPRO_THE_ODDS_API_MARKETS, 'h2h,totals,btts,spreads');
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
   // 2026-08-03: BETPRO_LIVE_SKIP_PREMATCH_FEED must stay explicitly "false" in git -- keep_vars=true

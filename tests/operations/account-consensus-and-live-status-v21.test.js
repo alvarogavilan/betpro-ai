@@ -91,7 +91,10 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
 test('current production campaign lets Cloudflare own governed consensus and bounded retry',async()=>{
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"/);
+  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
+  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
+  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
+  assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR"/);
   // 2026-08-04: this marker is bumped on every forced Cloudflare redeploy (v94, v95, v96, ...
   // #834 was the latest) to bust Workers Builds' cache -- pinning the exact string here breaks
   // this test deterministically on every future bump for no real coverage gain. Match the shape

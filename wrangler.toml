@@ -37,8 +37,17 @@ BETPRO_LIVE_SCAN_LIMIT = "12"
 BETPRO_LIVE_BET365_QUERY_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"
+# 2026-08-09 (issue #837, CEO architectural directive): real evidence -- a live, read-only
+# odds-api.io account diagnostic (/bookmakers/selected) confirms this account's real, current
+# plan only has Bet365 and Winamax FR selected. Requesting the other 4 names below (not enabled
+# on this plan) made the whole multi-bookmaker consensus request capability-blocked (real HTTP
+# 403), discarding the request entirely instead of returning the 2 real bookmakers the account
+# does have. odds-api.io is an opportunistic, non-blocking Bet365 supplement now (The Odds API
+# supplies real peers #2/#3 directly in its own feed; API-Football does targeted Bet365
+# recovery) -- requesting only what the account can actually serve lets it succeed more often
+# instead of failing outright on names it was never going to return.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v96"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"

@@ -7,16 +7,19 @@ function quotedVar(source,name){
   return match?.[1]||null;
 }
 
-test('prematch and LIVE use the same governed multi-bookmaker basket',()=>{
+// 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
+// odds-api.io's real plan only has Bet365 and Winamax FR selected -- requesting names the plan
+// doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
+// odds-api.io is now an opportunistic, non-blocking Bet365 supplement only; The Odds API's own
+// raw feed supplies real peers #2/#3 directly, and the unchanged MIN_VALID_BOOKMAKERS=3 /
+// Bet365-mandatory gate is enforced downstream in feed-pipeline.js, not by this basket size.
+test('prematch and LIVE request only the bookmakers this odds-api.io account actually has selected',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   const prematch=quotedVar(wrangler,'BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS');
   const live=quotedVar(wrangler,'BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS');
   assert.equal(prematch,live);
   const bookmakers=prematch.split(',').map(value=>value.trim()).filter(Boolean);
-  assert.equal(bookmakers[0],'Bet365');
-  assert.ok(new Set(bookmakers.map(value=>value.toLowerCase())).size>=3);
-  assert.ok(bookmakers.includes('Winamax FR'));
-  assert.ok(bookmakers.includes('William Hill'));
+  assert.deepEqual(bookmakers,['Bet365','Winamax FR']);
 });
 
 test('production preserves peer coverage and forces a bounded governed multimarket scan',()=>{

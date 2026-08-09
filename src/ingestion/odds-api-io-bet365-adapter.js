@@ -8,7 +8,10 @@ const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const DEFAULT_EVENT_LIMIT = 200;
 const MAX_EVENT_LIMIT = 250;
 const MAX_MULTI_EVENT_IDS = 10;
-const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365,SingBet,Unibet,William Hill,Betway';
+// 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed this
+// odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan doesn't
+// cover makes the whole multi-bookmaker request capability-blocked (real HTTP 403).
+const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365,Winamax FR';
 const REFERENCE_CACHE_TTL_MS = 60 * 1000;
 const CATALOG_CACHE_KEY = 'provider:odds-api-io:bet365-catalog:v1';
 const CATALOG_FRESH_TTL_MS = 10 * 60 * 1000;

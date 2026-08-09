@@ -15,5 +15,8 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
   assert.match(wrangler,/BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"/);
   assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"/);
-  assert.match(wrangler,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"/);
+  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
+  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
+  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
+  assert.match(wrangler,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"/);
 });
