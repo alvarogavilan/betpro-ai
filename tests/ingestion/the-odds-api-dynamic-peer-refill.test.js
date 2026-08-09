@@ -19,7 +19,7 @@ test('refills an odds sport slot after runtime 401 instead of stopping at the fi
       if(parsed.pathname===`/v4/sports/${key}/events`)return response([{id:`${key}-event`,sport_key:key,commence_time:kickoff,home_team:`${key}-home`,away_team:`${key}-away`}]);
       if(parsed.pathname===`/v4/sports/${key}/odds/`){
         oddsCalls.push(key);
-        if(key!=='soccer_zz_healthy')return response({message:'not authorized'},401);
+        if(key!=='soccer_zz_healthy')return response({error_code:'UNAUTHORIZED_SPORT',message:'not authorized'},401);
         return response(oddsEvent(key,`${key}-event`,kickoff));
       }
     }
@@ -29,6 +29,9 @@ test('refills an odds sport slot after runtime 401 instead of stopping at the fi
   assert.deepEqual(oddsCalls,keys);
   assert.deepEqual(out.discovery.selectedSportKeys,keys);
   assert.deepEqual(out.discovery.successfulSportKeys,['soccer_zz_healthy']);
+  assert.equal(out.discovery.oddsRequestFailures.length,2);
+  assert.equal(out.discovery.oddsRequestFailures[0].providerErrorCode,'UNAUTHORIZED_SPORT');
+  assert.equal(out.discovery.oddsRequestFailures[0].providerMessage,'not authorized');
   assert.equal(out.events.length,1);
   assert.equal(new Set(out.events[0].odds.map(q=>q.bookmaker)).size,2);
   assert.equal(out.discovery.requestMode,'bounded_parallel_event_discovery_targeted_direct_odds_with_market_degradation');
