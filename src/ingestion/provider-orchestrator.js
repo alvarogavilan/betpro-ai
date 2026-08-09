@@ -23,7 +23,7 @@ function redactText(value){ return String(value || '').replace(/(apiKey=)[^&\s]+
 function providerEnv(env, providerId){ return { ...env, BETPRO_FEED_PROVIDER: providerId, BETPRO_FEED_PROVIDER_ENABLED:'true' }; }
 function guidedDiscoveryEnv(env={}, targetEvents=[]){
   if(!Array.isArray(targetEvents) || targetEvents.length===0) return env;
-  return { ...env, BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'40', BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'5' };
+  return { ...env, BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT:'40' };
 }
 function canonicalFixtureTeam(value){ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|fk|pfc)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' '); }
 function fixtureTeamCompatible(left,right){
