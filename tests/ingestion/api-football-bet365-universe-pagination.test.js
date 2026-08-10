@@ -37,7 +37,7 @@ test('Bet365-first universe hard-caps provider paging at three pages per date',a
   assert.equal(result.events.length,0);
 });
 
-test('rate limit on a later universe page stops safely without fabricating a Bet365 event',async()=>{
+test('rate limit on a later universe page stops safely without advancing beyond that page',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
     const parsed=new URL(url),page=Number(parsed.searchParams.get('page'));
@@ -46,7 +46,9 @@ test('rate limit on a later universe page stops safely without fabricating a Bet
     return response({errors:{rateLimit:'Too many requests. You have exceeded the limit of requests per minute of your subscription.'}},429);
   };
   const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[]);
-  assert.deepEqual(calls,[1,2]);
+  assert.equal(calls[0],1);
+  assert.equal(calls.slice(1).every(page=>page===2),true,'shared backpressure may retry page 2 but pagination must never advance to page 3');
+  assert.equal(calls.includes(3),false);
   assert.equal(result.events.length,0);
   assert.equal(result.discovery.rateLimited,true);
   assert.equal(result.discovery.attempts.some(item=>item.page===2&&item.ok===false&&item.rateLimited===true),true);
