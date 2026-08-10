@@ -149,7 +149,10 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install dependencies reproducibly
         run: npm ci
-      - name: Set BETPRO_API_FOOTBALL_PROXY_BASE_URL on the Worker
-        run: printf '%s' "https://104-248-133-214.sslip.io" | npx wrangler secret put BETPRO_API_FOOTBALL_PROXY_BASE_URL --config wrangler.toml
+      # Deploy BEFORE setting the secret: wrangler refuses `secret put` against a Worker whose
+      # latest version isn't the one currently deployed ("Secret edit failed... latest version
+      # of your Worker isn't currently deployed" -- real error hit on the first attempt here).
       - name: Deploy exact current main Worker
         run: npm run deploy
+      - name: Set BETPRO_API_FOOTBALL_PROXY_BASE_URL on the Worker
+        run: printf '%s' "https://104-248-133-214.sslip.io" | npx wrangler secret put BETPRO_API_FOOTBALL_PROXY_BASE_URL --config wrangler.toml
