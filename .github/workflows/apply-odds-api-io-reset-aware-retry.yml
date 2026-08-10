@@ -1,6 +1,11 @@
 name: Apply odds-api.io reset-aware retry
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-odds-api-io-reset-aware-retry.yml'
+      - '.github/odds-api-io-reset-aware-retry-trigger'
   push:
     branches: [fix/odds-api-io-reset-aware-retry]
     paths:
@@ -60,11 +65,10 @@ async function fetchJson(url, fetchImpl = fetch) {
 """
           if old not in s: raise SystemExit('fetchJson target not found')
           s=s.replace(old,new,1)
-          marker='module.exports = {'
-          idx=s.rfind(marker)
-          if idx < 0: raise SystemExit('exports target not found')
-          s=s[:idx]+s[idx:].replace('module.exports = {','module.exports = { MAX_429_RETRY_WAIT_MS,DEFAULT_429_RETRY_WAIT_MS,oddsApiIo429RetryDelayMs,fetchJson,',1)
-          p.write_text(s)
+          oldexp="module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,HIGH_LIQUIDITY_COMPETITION_PATTERNS,competitionLiquidityScore,prioritizeCandidates,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus,CONSENSUS_CURSOR_KEY,CONSENSUS_CURSOR_TTL_SECONDS,candidateFingerprint,readConsensusCursor,writeConsensusCursor,rotatedFromIndex };"
+          newexp="module.exports = { BASE_URL,MAX_PREMATCH_HORIZON_MS,MAX_QUOTE_AGE_MS,DEFAULT_EVENT_LIMIT,MAX_EVENT_LIMIT,MAX_MULTI_EVENT_IDS,DEFAULT_CONSENSUS_BOOKMAKERS,REFERENCE_CACHE_TTL_MS,CATALOG_CACHE_KEY,CATALOG_FRESH_TTL_MS,CATALOG_STALE_FALLBACK_TTL_MS,MAX_429_RETRY_WAIT_MS,DEFAULT_429_RETRY_WAIT_MS,oddsApiIo429RetryDelayMs,fetchJson,MARKET_ALIASES,GOVERNED_PREMATCH_MARKETS,LINE_GROUPED_MARKETS,HIGH_LIQUIDITY_COMPETITION_PATTERNS,competitionLiquidityScore,prioritizeCandidates,requiredSelectionsFor,bet365LinesForMarket,fetchBet365PrematchEvents,fetchBet365PrematchFeed,fetchOddsApiIoConsensusFeed,fetchOddsApiIoConsensusBatch,fetchBet365Reference,fetchMultiBookmakerConsensus,fetchMultiEventConsensus,mergeConsensusOdds,completeBookmakersForMarket,governedConsensusMarket,allGovernedConsensusMarkets,impliedProbabilitiesForMarket,discardedMarketConsensus,peerBookmakerCount,consensusRequestMode,normalizeCatalogEvent,normalizeMoneyline,normalizeAllMoneylines,normalizeAllGovernedMarkets,normalizeBet365Markets,normalizeFullBet365Markets,normalizeAlternativeMarkets,normalizeAlternativeMarketsForBookmaker,normalizeGovernedMarketsForBookmaker,pipelineCanonicalQuote,canonicalAlternativeMarket,canonicalAlternativeSelection,quoteIdentity,insidePrematchWindow,eventLimit,consensusLimits,consensusBookmakers,providerStatus,CONSENSUS_CURSOR_KEY,CONSENSUS_CURSOR_TTL_SECONDS,candidateFingerprint,readConsensusCursor,writeConsensusCursor,rotatedFromIndex };"
+          if oldexp not in s: raise SystemExit('module exports target not found')
+          p.write_text(s.replace(oldexp,newexp,1))
           Path('tests/odds-api-io-reset-aware-retry.test.js').write_text("""const test=require('node:test');
 const assert=require('node:assert/strict');
 const {fetchJson,oddsApiIo429RetryDelayMs,MAX_429_RETRY_WAIT_MS}=require('../src/ingestion/odds-api-io-bet365-adapter');
@@ -74,7 +78,7 @@ test('429 reset beyond governed wait fails immediately without retry',async()=>{
 test('reset header delay is derived without changing freshness or bookmaker rules',()=>{const now=Date.now(),reset=new Date(now+5000).toISOString();const delay=oddsApiIo429RetryDelayMs(response(429,{}, {'x-ratelimit-reset':reset}),now);assert.ok(delay>=5000&&delay<=5500);});
 """)
           PY
-          rm -f .github/odds-api-io-reset-aware-retry-trigger .github/workflows/apply-odds-api-io-reset-aware-retry.yml
+          rm -f .github/workflows/apply-odds-api-io-reset-aware-retry.yml .github/odds-api-io-reset-aware-retry-trigger
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
