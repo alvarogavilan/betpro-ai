@@ -1,4 +1,5 @@
 import { requestApiFootballRows } from './api-football-backpressure.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const CACHE_PREFIX='live:targeted-history:v1:';
@@ -64,7 +65,7 @@ async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now(),
   const key=apiKey(env);
   if(!key||!id)return{ready:false,teamId:id,fixtures:[],seasons:[],blockers:[!key?'API_FOOTBALL_KEY_REQUIRED':'TEAM_ID_REQUIRED'],cacheHit:false};
   const budget=await claimTargetedHistoryRequest(env,nowMs);
-  const url=new URL('/fixtures',API_BASE);url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT-AET-PEN');
+  const url=new URL('/fixtures',resolveApiFootballBaseUrl(env));url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT-AET-PEN');
   const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl});
   const fixtures=list(rows).filter(completed).map(row=>compactFixture(row,id)).filter(item=>item.externalId&&item.season&&item.observedAt);
   const availableSeasons=seasons(fixtures),ready=fixtures.length>0&&availableSeasons.length>=2;

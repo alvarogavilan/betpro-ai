@@ -51,6 +51,27 @@ test('candidate-aware fallback reports honestly when no exact fixture exists in 
   assert.equal(result.events.length,0);assert.equal(result.discovery.targetCandidatesAttempted,1);assert.deepEqual(calls,['/fixtures'],'no odds request is made when the fixture catalogue has no exact match');assert.equal(result.discovery.attempts.some(item=>item.stage==='CANDIDATE_MATCH'&&item.reason==='API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND'),true);
 });
 
+// 2026-08-09 (issue #837, CEO architectural directive): this is the CEO's #1 priority real
+// consumer -- targeted Bet365 recovery must go out through the configured dedicated proxy IP
+// instead of Cloudflare Workers' shared egress IP pool, using the exact same API key and
+// endpoints/parameters, only the network path changes.
+test('candidate-aware Bet365 fallback routes both /fixtures and /odds through the configured API-Football proxy base URL',async()=>{
+  const candidate={id:'the-odds-event',homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};
+  const calls=[];
+  const fetchImpl=async url=>{const parsed=new URL(url);calls.push({origin:parsed.origin,path:parsed.pathname});if(parsed.pathname==='/fixtures')return response(fixturesPayload());if(parsed.pathname==='/odds')return response(bet365OddsPayload());throw new Error(`unexpected:${url}`);};
+  const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test',BETPRO_API_FOOTBALL_PROXY_BASE_URL:'https://api-football-proxy.example.com'},fetchImpl,now,[candidate]);
+  assert.equal(result.events.length,1,'the proxy must not change what counts as a matched candidate');
+  assert.deepEqual(calls.map(call=>call.origin),['https://api-football-proxy.example.com','https://api-football-proxy.example.com']);
+});
+
+test('candidate-aware Bet365 fallback uses the official endpoint directly when no proxy is configured',async()=>{
+  const candidate={id:'the-odds-event',homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};
+  const calls=[];
+  const fetchImpl=async url=>{const parsed=new URL(url);calls.push(parsed.origin);if(parsed.pathname==='/fixtures')return response(fixturesPayload());if(parsed.pathname==='/odds')return response(bet365OddsPayload());throw new Error(`unexpected:${url}`);};
+  await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[candidate]);
+  assert.deepEqual(calls,['https://v3.football.api-sports.io','https://v3.football.api-sports.io']);
+});
+
 test('a rate limit on a later date does not discard an earlier date direct odds recovery',async()=>{
   const day1={id:'day-1-event',homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};const day2={id:'day-2-event',homeTeam:'Celtic',awayTeam:'Rangers',startsAt:'2099-01-02T15:00:00Z'};const calls=[];
   const fetchImpl=async url=>{const parsed=new URL(url);calls.push({path:parsed.pathname,query:Object.fromEntries(parsed.searchParams)});if(parsed.pathname==='/fixtures'&&parsed.searchParams.get('date')==='2099-01-01')return response(fixturesPayload());if(parsed.pathname==='/odds')return response(bet365OddsPayload());if(parsed.pathname==='/fixtures'&&parsed.searchParams.get('date')==='2099-01-02')return response({error:'Too many requests. You have exceeded the limit of requests per minute of your subscription.'},429);throw new Error(`unexpected:${url}`);};

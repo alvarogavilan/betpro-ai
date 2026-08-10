@@ -1,4 +1,5 @@
 const { requestApiFootballRows } = require('./api-football-backpressure');
+const { resolveApiFootballBaseUrl } = require('../ingestion/api-football-proxy-base-url');
 const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const RECENT_MATCH_LIMIT = 5;
@@ -56,7 +57,12 @@ function normalizedTeamText(value) { return repairMojibake(value).normalize('NFD
 function canonicalTeam(value) { const normalized = normalizedTeamText(value); return VERIFIED_TEAM_ALIASES.get(normalized) || normalized; }
 function teamTokens(value) { return canonicalTeam(value).split(' ').filter(Boolean); }
 function compatibleTeam(left, right) { const a = canonicalTeam(left), b = canonicalTeam(right); if (!a || !b) return false; if (a === b) return true; const aTokens = teamTokens(a), bTokens = teamTokens(b); const smaller = aTokens.length <= bTokens.length ? aTokens : bTokens; const larger = new Set(aTokens.length <= bTokens.length ? bTokens : aTokens); const distinctive = smaller.filter(token => token.length >= 5 && !GENERIC_TEAM_TOKENS.has(token)); return distinctive.length > 0 && smaller.every(token => larger.has(token)); }
-function apiBase(env = {}) { const configured = text(env.BETPRO_API_FOOTBALL_URL); if (!configured) return DEFAULT_API_BASE; const url = new URL(configured); const versionMatch = url.pathname.match(/^\/(v\d+)(?:\/|$)/i); if (versionMatch) return `${url.origin}/${versionMatch[1]}`; if (/^v\d+\./i.test(url.hostname)) return url.origin; return `${url.origin}/v3`; }
+function legacyApiBase(env = {}) { const configured = text(env.BETPRO_API_FOOTBALL_URL); if (!configured) return DEFAULT_API_BASE; const url = new URL(configured); const versionMatch = url.pathname.match(/^\/(v\d+)(?:\/|$)/i); if (versionMatch) return `${url.origin}/${versionMatch[1]}`; if (/^v\d+\./i.test(url.hostname)) return url.origin; return `${url.origin}/v3`; }
+// 2026-08-09 (issue #837, CEO architectural directive): BETPRO_API_FOOTBALL_PROXY_BASE_URL is the
+// one, unified control the CEO configures to route every real API-Football consumer through a
+// dedicated fixed egress IP -- it always wins when set; this file's existing BETPRO_API_FOOTBALL_URL
+// override keeps working unchanged as a fallback when the new var isn't set.
+function apiBase(env = {}) { return resolveApiFootballBaseUrl(env, legacyApiBase(env)); }
 function apiKey(env = {}) { const key = text(env.BETPRO_API_FOOTBALL_KEY); if (!key) throw new Error('provider_missing_env_BETPRO_API_FOOTBALL_KEY'); return key; }
 function endpoint(env, path, params = {}) { const url = new URL(`${apiBase(env)}${path}`); for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value); return url.toString(); }
 async function fetchApiFootball(env, path, params, fetchImpl = fetch) { return requestApiFootballRows({ url:endpoint(env,path,params),headers:{ accept:'application/json','x-apisports-key':apiKey(env) },fetchImpl }); }

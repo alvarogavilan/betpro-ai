@@ -6,6 +6,7 @@ import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js
 import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
 import { criticalWindowActive } from '../intelligence/api-football-priority-reservation.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
@@ -104,18 +105,22 @@ function bet365PipelineTraceSummary(trace = []) {
   return summary;
 }
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
-async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows,store=null) {
+// 2026-08-09 (issue #837, CEO architectural directive): apiBase defaults to the official host
+// (unchanged behavior) unless the caller resolves BETPRO_API_FOOTBALL_PROXY_BASE_URL from env and
+// threads it through, routing this real per-tick LIVE statistics-recovery consumer through the
+// same dedicated fixed egress IP as every other real API-Football call.
+async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
   return requestRows({
-    url:`${API_FOOTBALL_BASE}${path}`,
+    url:`${apiBase}${path}`,
     headers:{ 'x-apisports-key':key },
     fetchImpl,
     store
   });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
-async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows,store=null) {
+async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
   try {
-    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows,store);
+    return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows,store,apiBase);
   } catch (error) {
     diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:String(error?.message || error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]') });
     return null;
@@ -145,12 +150,13 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
   const fetchImpl = options.fetchImpl || fetch;
   const requestRows = options.requestRows || requestApiFootballRows;
+  const apiBase = resolveApiFootballBaseUrl(env);
   const replacements = new Map();
   for (const event of targets) {
     const fixtureId = event.fixtureId;
     diagnostics.targetedFixtureIds.push(fixtureId);
     const statisticsFailureStart = diagnostics.failed.length;
-    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows,env?.LIVE_KV);
+    const statistics = await requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows,env?.LIVE_KV,apiBase);
     if (rateLimitFailureSince(diagnostics,statisticsFailureStart)) { diagnostics.stoppedAfterRateLimit=true; break; }
     if (!statistics || statistics.length === 0) {
       if (statistics) diagnostics.failed.push({ fixtureId,stage:'statistics',attempt:1,error:'LIVE_STATS_EMPTY' });

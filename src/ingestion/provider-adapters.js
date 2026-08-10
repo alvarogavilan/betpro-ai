@@ -2,6 +2,7 @@ const fullMarketNormalizer = require('./bet365-market-normalizer.js');
 const marketTaxonomy = require('./prematch-market-taxonomy.js');
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 const { requestApiFootballRows } = require('../intelligence/api-football-backpressure.js');
+const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url.js');
 
 const DEFAULT_TIMEOUT_MS = 3000;
 const API_FOOTBALL_FIXTURE_BATCH_SIZE = 20;
@@ -116,10 +117,10 @@ function configuredApiFootballFilters(env={},nowMs=Date.now()){
   try{const configured=new URL(raw);if(configured.origin!==API_FOOTBALL_BASE_URL||!/^\/odds\/?$/i.test(configured.pathname))return{};const filters=Object.fromEntries(API_FOOTBALL_FILTER_KEYS.flatMap(key=>configured.searchParams.has(key)?[[key,clean(configured.searchParams.get(key))]]:[]));const allowedDates=new Set([utcDate(nowMs,0),utcDate(nowMs,1)]);if(filters.date&&!allowedDates.has(filters.date))delete filters.date;if(filters.season&&!filters.league)delete filters.season;return Boolean(filters.fixture||filters.date||(filters.league&&filters.season))?filters:{};}catch{return{};}
 }
 function apiFootballPrematchUrls(env={},nowMs=Date.now()){
-  const filters=configuredApiFootballFilters(env,nowMs),build=extra=>withQuery(`${API_FOOTBALL_BASE_URL}/odds`,{...filters,...extra,timezone:'UTC',page:1});
+  const base=resolveApiFootballBaseUrl(env),filters=configuredApiFootballFilters(env,nowMs),build=extra=>withQuery(`${base}/odds`,{...filters,...extra,timezone:'UTC',page:1});
   if(filters.fixture||filters.date)return[build({})];
   if(filters.league&&filters.season)return Array.from({length:API_FOOTBALL_MAX_PREMATCH_DATES},(_,offset)=>build({date:utcDate(nowMs,offset)}));
-  return Array.from({length:API_FOOTBALL_MAX_PREMATCH_DATES},(_,offset)=>withQuery(`${API_FOOTBALL_BASE_URL}/odds`,{date:utcDate(nowMs,offset),timezone:'UTC',page:1}));
+  return Array.from({length:API_FOOTBALL_MAX_PREMATCH_DATES},(_,offset)=>withQuery(`${base}/odds`,{date:utcDate(nowMs,offset),timezone:'UTC',page:1}));
 }
 function apiFootballPageUrl(url,page=1){const parsed=new URL(url);parsed.searchParams.set('page',String(Math.max(1,Math.floor(Number(page)||1))));return parsed.toString();}
 function chunk(values,size){const groups=[];for(let index=0;index<values.length;index+=size)groups.push(values.slice(index,index+size));return groups;}
