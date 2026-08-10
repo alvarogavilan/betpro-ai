@@ -10,6 +10,14 @@ function response(status,payload,headers={}){
     async json(){return payload;}
   };
 }
+function memoryKv(){
+  const values=new Map();
+  return{
+    async get(key){return values.get(key)??null;},
+    async put(key,value){values.set(key,value);},
+    values
+  };
+}
 
 test('nearby Retry-After permits exactly one same-cycle retry',async()=>{
   let calls=0;
@@ -49,4 +57,38 @@ test('retry delay parser accepts ISO x-ratelimit-reset without touching freshnes
   const delay=resilient.oddsApiIoRetryDelayMs(response(429,{}, {'x-ratelimit-reset':reset}),now);
   assert.ok(delay>=5000&&delay<=5500);
   assert.equal(resilient.MAX_QUOTE_AGE_MS,15*60*1000);
+});
+
+test('far 429 persists provider reset in KV',async()=>{
+  const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+45*60*1000).toISOString();
+  const fetchImpl=async url=>String(url).includes('odds-api')
+    ? response(429,{error:'rate'},{'x-ratelimit-reset':reset})
+    : response(200,{paging:{current:1,total:1},response:[]});
+  const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',LIVE_KV:kv},fetchImpl,now,[{id:'e1',odds:[]}]);
+  const stored=JSON.parse(await kv.get(resilient.ODDS_API_IO_COOLDOWN_KEY));
+  assert.equal(stored.resetAt,reset);
+  assert.equal(stored.reason,'odds_api_io_http_429');
+  assert.equal(out.discovery.rateLimitRetry.reason,'RESET_OUTSIDE_BOUNDED_WAIT');
+  assert.equal(out.discovery.persistentCooldown.resetAt,reset);
+});
+
+test('subsequent cycle inside persisted cooldown skips odds-api.io entirely',async()=>{
+  const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+45*60*1000).toISOString();
+  await kv.put(resilient.ODDS_API_IO_COOLDOWN_KEY,JSON.stringify({resetAt:reset,observedAt:new Date(now).toISOString(),reason:'odds_api_io_http_429'}));
+  let oddsApiIoCalls=0;
+  const fetchImpl=async url=>{
+    if(String(url).includes('odds-api')){oddsApiIoCalls++;return response(500,{error:'must not call'});}
+    return response(200,{paging:{current:1,total:1},response:[]});
+  };
+  const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',BETPRO_API_FOOTBALL_KEY:'af',LIVE_KV:kv},fetchImpl,now+60_000,[{id:'e1',odds:[]}]);
+  assert.equal(oddsApiIoCalls,0);
+  assert.equal(out.discovery.oddsApiIoRequestSkipped,true);
+  assert.equal(out.discovery.upstreamRateLimit.source,'persistent_429_reset');
+});
+
+test('persisted cooldown expires naturally at reset time',async()=>{
+  const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+60_000).toISOString();
+  await kv.put(resilient.ODDS_API_IO_COOLDOWN_KEY,JSON.stringify({resetAt:reset,observedAt:new Date(now).toISOString(),reason:'odds_api_io_http_429'}));
+  assert.ok(await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+59_000));
+  assert.equal(await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+60_000),null);
 });
