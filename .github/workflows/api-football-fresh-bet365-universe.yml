@@ -1,0 +1,83 @@
+name: API-Football fresh Bet365 universe
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/api-football-fresh-bet365-request'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+      API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Scan real API-Football Bet365 rows for strict 900s freshness
+        shell: bash
+        run: |
+          set -euo pipefail
+          key="${BETPRO_API_FOOTBALL_KEY:-${API_SPORTS_KEY:-}}"
+          [[ -n "$key" ]] || { echo '::error::API-Football key unavailable'; exit 1; }
+          base='https://104-248-133-214.sslip.io'
+          mkdir -p /tmp/bet365-universe
+          today="$(date -u +%F)"
+          tomorrow="$(date -u -d '+1 day' +%F)"
+          for d in "$today" "$tomorrow"; do
+            for page in 1 2 3; do
+              code="$(curl --silent --show-error --output "/tmp/bet365-universe/${d}-${page}.json" --write-out '%{http_code}' --max-time 30 "$base/odds?date=$d&timezone=UTC&bookmaker=8&page=$page" -H "x-apisports-key: $key")"
+              echo "odds date=$d page=$page http=$code"
+              [[ "$code" == '200' ]] || exit 1
+              total="$(node -e "const x=require('/tmp/bet365-universe/${d}-${page}.json'); console.log(x?.paging?.total||1)")"
+              [[ "$page" -lt "$total" ]] || break
+            done
+          done
+          node <<'NODE'
+          const fs=require('fs'),path=require('path');
+          const now=Date.now(),maxAge=900000,dir='/tmp/bet365-universe';
+          const rows=[];
+          for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.json'))){
+            const body=JSON.parse(fs.readFileSync(path.join(dir,name),'utf8'));
+            for(const row of Array.isArray(body.response)?body.response:[]){
+              const updated=row.update||row.updatedAt||row.fixture?.date||null;
+              const t=Date.parse(updated||''); const age=Number.isFinite(t)?now-t:NaN;
+              const books=Array.isArray(row.bookmakers)?row.bookmakers:[];
+              const bet365=books.find(b=>Number(b.id)===8||String(b.name||'').toLowerCase().includes('bet365'));
+              if(!bet365||!Number.isFinite(age)||age<0||age>maxAge) continue;
+              rows.push({fixtureId:row.fixture?.id??null,kickoff:row.fixture?.date??null,leagueId:row.league?.id??null,league:row.league?.name??null,country:row.league?.country??null,updatedAt:updated,quoteAgeSeconds:Math.round(age/1000),betCount:Array.isArray(bet365.bets)?bet365.bets.length:0});
+            }
+          }
+          const unique=[...new Map(rows.map(r=>[String(r.fixtureId),r])).values()].sort((a,b)=>a.quoteAgeSeconds-b.quoteAgeSeconds);
+          fs.writeFileSync('/tmp/bet365-universe/fresh.json',JSON.stringify({scannedAt:new Date(now).toISOString(),maxQuoteAgeSeconds:900,freshCount:unique.length,fixtures:unique.slice(0,30)},null,2));
+          console.log('FRESH_BET365_SUMMARY='+JSON.stringify({freshCount:unique.length,fixtures:unique.slice(0,15)}));
+          NODE
+          ids="$(node -e "const x=require('/tmp/bet365-universe/fresh.json'); console.log(x.fixtures.slice(0,20).map(r=>r.fixtureId).filter(Boolean).join('-'))")"
+          if [[ -n "$ids" ]]; then
+            code="$(curl --silent --show-error --output /tmp/bet365-universe/fixtures.json --write-out '%{http_code}' --max-time 30 "$base/fixtures?ids=$ids&timezone=UTC" -H "x-apisports-key: $key")"
+            echo "fixtures http=$code"
+            [[ "$code" == '200' ]] || exit 1
+            node <<'NODE'
+            const fs=require('fs');
+            const fresh=JSON.parse(fs.readFileSync('/tmp/bet365-universe/fresh.json','utf8'));
+            const body=JSON.parse(fs.readFileSync('/tmp/bet365-universe/fixtures.json','utf8'));
+            const byId=new Map((body.response||[]).map(r=>[String(r.fixture?.id),r]));
+            const fixtures=fresh.fixtures.map(x=>{const r=byId.get(String(x.fixtureId));return {...x,homeTeam:r?.teams?.home?.name||null,awayTeam:r?.teams?.away?.name||null,status:r?.fixture?.status?.short||null};});
+            const out={...fresh,fixtures}; fs.writeFileSync('/tmp/bet365-universe/fresh-with-fixtures.json',JSON.stringify(out,null,2));
+            console.log('FRESH_BET365_FIXTURES='+JSON.stringify({freshCount:out.freshCount,fixtures:fixtures.slice(0,15)}));
+            NODE
+          else
+            cp /tmp/bet365-universe/fresh.json /tmp/bet365-universe/fresh-with-fixtures.json
+          fi
+      - name: Upload strict-fresh Bet365 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-fresh-bet365-${{ github.run_id }}
+          retention-days: 2
+          path: /tmp/bet365-universe/fresh-with-fixtures.json
