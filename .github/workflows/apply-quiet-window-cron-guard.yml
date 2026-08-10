@@ -1,0 +1,47 @@
+name: Apply quiet-window cron guard
+
+on:
+  push:
+    branches:
+      - fix/quiet-window-blocks-governed-cron
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    if: github.event.head_commit.message != 'fix: make governed cron respect critical quiet window'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/quiet-window-blocks-governed-cron
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Patch governed cron guard
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/runtime/worker-router.js')
+          s=p.read_text()
+          old="""async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){\n  const state=await readBoundedForceState(env);\n  const bookmakerSelection=activePeerConsensusReceipt();\n  const runtimeEnv=runtimeWithoutLegacyForce(env);\n"""
+          new="""async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){\n  const runtimeEnv=runtimeWithoutLegacyForce(env);\n  const priorityReservation=await import('../intelligence/api-football-priority-reservation.js');\n  if(await priorityReservation.criticalWindowActive(runtimeEnv)){\n    return{ok:true,skipped:true,reason:'critical_quiet_window_reserved',bookmakerSelection:activePeerConsensusReceipt(),forceOnce:{configured:false,pending:false,recorded:false,consumed:false,deferred:true}};\n  }\n  const state=await readBoundedForceState(env);\n  const bookmakerSelection=activePeerConsensusReceipt();\n"""
+          if old not in s:
+              raise SystemExit('target snippet not found')
+          p.write_text(s.replace(old,new,1))
+          PY
+      - name: Validate syntax and focused tests
+        run: |
+          npm ci
+          node --check src/runtime/worker-router.js
+          npm test -- --test-name-pattern='quiet|priority|cron' || npm test
+      - name: Remove one-shot patch workflow and commit
+        run: |
+          git rm .github/workflows/apply-quiet-window-cron-guard.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/runtime/worker-router.js
+          git commit -m 'fix: make governed cron respect critical quiet window'
+          git push origin HEAD:fix/quiet-window-blocks-governed-cron
