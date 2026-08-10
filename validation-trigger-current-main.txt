@@ -1,0 +1,1 @@
+exact current main post-reset validation
