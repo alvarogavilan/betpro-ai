@@ -60,7 +60,7 @@ function auditShowsOddsApiIoRateLimit(entry={}){
     || clean(discovery?.bet365SeedError)==='odds_api_io_http_403';
 }
 function oddsApiIoRetryDelayMs(response,nowMs=Date.now()){
-  if(!response)return ODDS_API_IO_DEFAULT_RETRY_WAIT_MS;
+  if(!response)return null;
   const read=name=>response?.headers?.get?.(name)??response?.headers?.get?.(String(name).toLowerCase())??null;
   const retryAfter=read('retry-after');
   const retrySeconds=Number(retryAfter);
@@ -76,6 +76,11 @@ function oddsApiIoRetryDelayMs(response,nowMs=Date.now()){
 }
 function capture429Fetch(fetchImpl,capture){return async(...args)=>{const response=await fetchImpl(...args);if(Number(response?.status)===429)capture.response=response;return response;};}
 async function sleep(ms){if(ms>0)await new Promise(resolve=>setTimeout(resolve,ms));}
+function mergeCachedIntoCandidates(result={},cached=[],candidatesInput=[]){
+  const existing=new Map((Array.isArray(result.events)?result.events:[]).map(event=>[clean(event.id||event.eventId),event]));
+  for(const cachedEvent of cached){const id=clean(cachedEvent.id);const candidate=(Array.isArray(candidatesInput)?candidatesInput:[]).find(row=>clean(row?.id||row?.eventId)===id);if(!candidate)continue;const current=existing.get(id),odds=base.mergeConsensusOdds(Array.isArray(candidate.odds)?candidate.odds:[],cachedEvent.odds);existing.set(id,{...candidate,...current,odds,bet365ReferenceCacheRecovered:true});}
+  return [...existing.values()];
+}
 async function knownUpstreamOddsApiIoRateLimit(env={},nowMs=Date.now()){
   const kv=store(env);if(!kv?.get)return null;
   try{
@@ -89,9 +94,8 @@ async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Dat
   const baseDiscovery={mode:'known_upstream_odds_api_io_429_recovery',rateLimited:true,upstreamRateLimitReused:true,oddsApiIoRequestSkipped:true,upstreamRateLimit};
   const cached=await cachedEventsForCandidates(env,candidatesInput,nowMs);
   if(cached.length){
-    const existing=new Map();
-    for(const cachedEvent of cached){const id=clean(cachedEvent.id);const candidate=(Array.isArray(candidatesInput)?candidatesInput:[]).find(row=>clean(row?.id||row?.eventId)===id);if(!candidate)continue;const odds=base.mergeConsensusOdds(Array.isArray(candidate.odds)?candidate.odds:[],cachedEvent.odds);existing.set(id,{...candidate,odds,bet365ReferenceCacheRecovered:true});}
-    return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[...existing.values()],discovery:addRecoveryDiagnostics(baseDiscovery,cached.length,null)};
+    const events=mergeCachedIntoCandidates({events:[]},cached,candidatesInput);
+    return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events,discovery:addRecoveryDiagnostics(baseDiscovery,cached.length,null)};
   }
   const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,candidatesInput);
   if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{source:'api-football-bet365-reference',fetchedAt:new Date(nowMs).toISOString(),events:fallback.events,discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback.discovery||null)};}
@@ -103,31 +107,26 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
   const firstCapture={response:null};
   let result=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,firstCapture),nowMs,candidatesInput);
+  if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
   if(result?.discovery?.rateLimited===true){
+    const cachedBeforeRetry=await cachedEventsForCandidates(env,candidatesInput,Date.now());
+    if(cachedBeforeRetry.length){
+      return{...result,events:mergeCachedIntoCandidates(result,cachedBeforeRetry,candidatesInput),discovery:addRecoveryDiagnostics({...result.discovery,rateLimitRetry:{attempted:false,firstAttemptRateLimited:true,reason:'FRESH_CACHE_AVAILABLE'}},cachedBeforeRetry.length,null)};
+    }
     const delayMs=oddsApiIoRetryDelayMs(firstCapture.response,Date.now());
-    if(Number.isFinite(delayMs)&&delayMs>=0&&delayMs<=ODDS_API_IO_MAX_RETRY_WAIT_MS){
+    if(firstCapture.response&&Number.isFinite(delayMs)&&delayMs>=0&&delayMs<=ODDS_API_IO_MAX_RETRY_WAIT_MS){
       await sleep(delayMs);
       const retryCapture={response:null};
       const retry=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,retryCapture),Date.now(),candidatesInput);
       result={...retry,discovery:{...(retry?.discovery||{}),rateLimitRetry:{attempted:true,delayMs,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,recovered:Array.isArray(retry?.events)&&retry.events.length>0,stillRateLimited:retry?.discovery?.rateLimited===true}}};
-    }else{
+      if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,Date.now());
+    }else if(firstCapture.response){
       result={...result,discovery:{...(result?.discovery||{}),rateLimitRetry:{attempted:false,delayMs:Number.isFinite(delayMs)?delayMs:null,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,reason:'RESET_OUTSIDE_BOUNDED_WAIT'}}};
     }
   }
-  if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,Date.now());
-  // 2026-08-09 (issue #837, CEO architectural directive): odds-api.io must be an opportunistic,
-  // non-blocking Bet365 supplement -- a real HTTP 403 (the account's plan not covering a
-  // requested bookmaker, confirmed by a live account diagnostic) previously only triggered this
-  // cache/API-Football recovery path when the base adapter reported rateLimited (429); a
-  // capability-blocked (403) result fell straight through with empty events and never got the
-  // same recovery attempt this same cycle, even though it is exactly as recoverable as a 429.
   if(result?.discovery?.rateLimited!==true && result?.discovery?.capabilityBlocked!==true)return result;
   const cached=await cachedEventsForCandidates(env,candidatesInput,Date.now());
-  if(cached.length){
-    const existing=new Map((Array.isArray(result.events)?result.events:[]).map(event=>[clean(event.id||event.eventId),event]));
-    for(const cachedEvent of cached){const id=clean(cachedEvent.id);const candidate=(Array.isArray(candidatesInput)?candidatesInput:[]).find(row=>clean(row?.id||row?.eventId)===id);if(!candidate)continue;const current=existing.get(id),odds=base.mergeConsensusOdds(Array.isArray(candidate.odds)?candidate.odds:[],cachedEvent.odds);existing.set(id,{...candidate,...current,odds,bet365ReferenceCacheRecovered:true});}
-    return{...result,events:[...existing.values()],discovery:addRecoveryDiagnostics(result.discovery,cached.length,null)};
-  }
+  if(cached.length)return{...result,events:mergeCachedIntoCandidates(result,cached,candidatesInput),discovery:addRecoveryDiagnostics(result.discovery,cached.length,null)};
   const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,Date.now(),candidatesInput);
   if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,Date.now());return{...result,events:fallback.events,discovery:addRecoveryDiagnostics(result.discovery,0,fallback.discovery||null)};}
   return{...result,discovery:addRecoveryDiagnostics(result.discovery,0,fallback?.discovery||null)};
