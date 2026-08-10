@@ -1,5 +1,6 @@
 import { memoryStore } from '../services/memory-service.js';
 import { upsertLibraryEntity } from './football-library.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
 const MODEL = 'global-football-backfill-v1';
 const PROVIDER = 'api-football';
@@ -13,7 +14,11 @@ function list(value) { return Array.isArray(value) ? value.filter(Boolean) : [];
 function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
 function bool(value) { return value === true || String(value || '').toLowerCase() === 'true'; }
 function nowIso() { return new Date().toISOString(); }
-function apiBase(env = {}) { return text(env.BETPRO_API_FOOTBALL_BASE_URL) || 'https://v3.football.api-sports.io'; }
+// 2026-08-09 (issue #837, CEO architectural directive): BETPRO_API_FOOTBALL_PROXY_BASE_URL is the
+// one, unified control the CEO configures to route every real API-Football consumer through a
+// dedicated fixed egress IP -- it always wins when set; this file's existing
+// BETPRO_API_FOOTBALL_BASE_URL override keeps working unchanged as a fallback.
+function apiBase(env = {}) { return resolveApiFootballBaseUrl(env, text(env.BETPRO_API_FOOTBALL_BASE_URL) || 'https://v3.football.api-sports.io'); }
 function apiKey(env = {}) { return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY); }
 function cursorKey(competitionId, season) { return `library:v1:backfill:${encodeURIComponent(competitionId)}:${encodeURIComponent(season)}`; }
 function catalogKey() { return 'library:v1:competition-catalog'; }

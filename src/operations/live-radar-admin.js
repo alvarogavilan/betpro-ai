@@ -2,6 +2,7 @@ import adapter from '../intelligence/api-football-live-radar-adapter.js';
 import catalog from '../intelligence/live-market-catalog.js';
 import backpressure from '../intelligence/api-football-backpressure.js';
 import priorityReservation from '../intelligence/api-football-priority-reservation.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
 const { buildApiFootballLiveRadar } = adapter;
 const { catalogueSummary } = catalog;
@@ -26,7 +27,7 @@ function json(body,status=200){ return new Response(JSON.stringify(body),{ statu
 function tokenFrom(request){ const bearer=text(request.headers.get('authorization')); return bearer.toLowerCase().startsWith('bearer ') ? text(bearer.slice(7)) : text(request.headers.get('x-admin-token')); }
 function sameText(left,right){ const a=text(left),b=text(right); if(!a||!b||a.length!==b.length) return false; let mismatch=0; for(let i=0;i<a.length;i++) mismatch|=a.charCodeAt(i)^b.charCodeAt(i); return mismatch===0; }
 function apiKey(env={}){ return text(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY); }
-function apiBase(env={}){
+function legacyApiBase(env={}){
   const configured=text(env.BETPRO_API_FOOTBALL_URL);
   if(!configured) return DEFAULT_API_BASE;
   try{
@@ -37,6 +38,11 @@ function apiBase(env={}){
     return DEFAULT_API_BASE;
   }
 }
+// 2026-08-09 (issue #837, CEO architectural directive): BETPRO_API_FOOTBALL_PROXY_BASE_URL is the
+// one, unified control the CEO configures to route every real API-Football consumer through a
+// dedicated fixed egress IP -- it always wins when set; this file's existing BETPRO_API_FOOTBALL_URL
+// override keeps working unchanged as a fallback when the new var isn't set.
+function apiBase(env={}){ return resolveApiFootballBaseUrl(env,legacyApiBase(env)); }
 function safeLimit(value){ const parsed=Number(value); return Number.isFinite(parsed) ? Math.max(1,Math.min(MAX_LIMIT,Math.floor(parsed))) : DEFAULT_LIMIT; }
 function safety(){ return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true }; }
 function errorDetail(error){ return String(error?.message||error); }

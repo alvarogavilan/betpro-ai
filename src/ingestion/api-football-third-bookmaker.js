@@ -1,6 +1,7 @@
 const { fromApiFootball } = require('./provider-adapters');
 const { requestApiFootballRows } = require('../intelligence/api-football-backpressure');
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
+const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 
 const DEFAULT_API_BASE='https://v3.football.api-sports.io';
 const MAX_KICKOFF_DELTA_MS=20*60*1000;
@@ -16,7 +17,12 @@ const AGE_BUCKETS=Object.freeze([[MAX_THIRD_QUOTE_AGE_MS,'fresh_0_15m'],[60*60*1
 function ageBucket(ageMs){if(!Number.isFinite(ageMs)||ageMs<0)return'unknown';for(const[maxMs,label] of AGE_BUCKETS)if(ageMs<=maxMs)return label;return'stale_4h_plus';}
 function clean(value){return String(value??'').trim();}
 function dateMs(value){const parsed=Date.parse(value||'');return Number.isFinite(parsed)?parsed:null;}
-function apiBase(env={}){const configured=clean(env.BETPRO_API_FOOTBALL_URL);if(!configured)return DEFAULT_API_BASE;try{const url=new URL(configured);return `${url.protocol}//${url.host}`;}catch{return DEFAULT_API_BASE;}}
+function legacyApiBase(env={}){const configured=clean(env.BETPRO_API_FOOTBALL_URL);if(!configured)return DEFAULT_API_BASE;try{const url=new URL(configured);return `${url.protocol}//${url.host}`;}catch{return DEFAULT_API_BASE;}}
+// 2026-08-09 (issue #837, CEO architectural directive): BETPRO_API_FOOTBALL_PROXY_BASE_URL is the
+// one, unified control the CEO configures to route every real API-Football consumer through a
+// dedicated fixed egress IP -- it always wins when set (and enforces HTTPS); this file's existing
+// BETPRO_API_FOOTBALL_URL override keeps working unchanged as a fallback when the new var isn't set.
+function apiBase(env={}){return resolveApiFootballBaseUrl(env,legacyApiBase(env));}
 function apiUrl(base,path,params={}){const url=new URL(path,`${base}/`);for(const [key,value] of Object.entries(params))if(value!==undefined&&value!==null&&value!=='')url.searchParams.set(key,String(value));return url.toString();}
 function canonicalTeam(value){return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|fk|pfc|ac|cd)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;if(a===b)return true;const aTokens=a.split(' ').filter(Boolean),bTokens=b.split(' ').filter(Boolean),smaller=aTokens.length<=bTokens.length?aTokens:bTokens,larger=new Set(aTokens.length<=bTokens.length?bTokens:aTokens),distinctive=smaller.filter(token=>token.length>=5);return distinctive.length>0&&smaller.every(token=>larger.has(token));}

@@ -1,4 +1,5 @@
 import { requestApiFootballRows } from './api-football-backpressure.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
 const API_FOOTBALL_BASE_URL='https://v3.football.api-sports.io';
 const DEFAULT_TIMEOUT_MS=5000;
@@ -96,7 +97,11 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   const apiKey=text(env.BETPRO_API_FOOTBALL_KEY);
   if(!fixtureId)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_FIXTURE_ID_REQUIRED']};
   if(!apiKey)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_API_FOOTBALL_KEY_REQUIRED']};
-  const base=text(env.BETPRO_API_FOOTBALL_BASE_URL)||API_FOOTBALL_BASE_URL;
+  // 2026-08-09 (issue #837, CEO architectural directive): BETPRO_API_FOOTBALL_PROXY_BASE_URL is
+  // the one, unified control the CEO configures to route every real API-Football consumer
+  // through a dedicated fixed egress IP -- it always wins when set; this file's existing
+  // BETPRO_API_FOOTBALL_BASE_URL override keeps working unchanged as a fallback.
+  const base=resolveApiFootballBaseUrl(env,text(env.BETPRO_API_FOOTBALL_BASE_URL)||API_FOOTBALL_BASE_URL);
   const fetchImpl=options.fetchImpl||fetch;
   const requestRows=options.requestRows||requestApiFootballRows;
   const timeout=timeoutMs(env);

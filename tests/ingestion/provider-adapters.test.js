@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fetchProviderFeed, providerConfig, providerStatus, fromTheOddsApi, fromApiFootball, normalizeSelection } = require('../../src/ingestion/provider-adapters');
+const { fetchProviderFeed, providerConfig, providerStatus, fromTheOddsApi, fromApiFootball, normalizeSelection, apiFootballPrematchUrls, API_FOOTBALL_BASE_URL } = require('../../src/ingestion/provider-adapters');
 const { createApiFootballBackpressure } = require('../../src/intelligence/api-football-backpressure');
 
 function fakeClock(){let current=1000;const waits=[];return{now:()=>current,waits,async sleep(ms){waits.push(ms);current+=ms;}};}
@@ -17,6 +17,28 @@ test('generic provider uses env URL and bearer token without requiring code chan
   assert.equal(feed.source, 'vendor');
   assert.equal(seen.url, 'https://provider.test/feed');
   assert.equal(seen.headers.authorization, 'Bearer fake');
+});
+
+// 2026-08-09 (issue #837, CEO architectural directive): API-Football Ultra must go out through a
+// dedicated fixed public IP (a proxy) instead of Cloudflare Workers' shared egress IP pool.
+// apiFootballPrematchUrls -- the real PREMATCH discovery/ingestion path -- must use the
+// configured proxy when BETPRO_API_FOOTBALL_PROXY_BASE_URL is set, and fall back to the official
+// endpoint (byte-identical to before this feature existed) when it isn't.
+test('apiFootballPrematchUrls routes through the configured API-Football proxy base URL', () => {
+  const urls = apiFootballPrematchUrls({ BETPRO_API_FOOTBALL_PROXY_BASE_URL: 'https://api-football-proxy.example.com' }, Date.parse('2099-08-12T00:00:00.000Z'));
+  assert.ok(urls.length > 0);
+  for (const url of urls) assert.equal(new URL(url).origin, 'https://api-football-proxy.example.com');
+});
+
+test('apiFootballPrematchUrls uses the official endpoint directly when no proxy is configured', () => {
+  const urls = apiFootballPrematchUrls({}, Date.parse('2099-08-12T00:00:00.000Z'));
+  assert.ok(urls.length > 0);
+  for (const url of urls) assert.equal(new URL(url).origin, new URL(API_FOOTBALL_BASE_URL).origin);
+});
+
+test('apiFootballPrematchUrls refuses a non-HTTPS configured proxy and falls back to the official endpoint', () => {
+  const urls = apiFootballPrematchUrls({ BETPRO_API_FOOTBALL_PROXY_BASE_URL: 'http://insecure-proxy.example.com' }, Date.parse('2099-08-12T00:00:00.000Z'));
+  for (const url of urls) assert.equal(new URL(url).origin, new URL(API_FOOTBALL_BASE_URL).origin);
 });
 
 test('provider status redacts configured secrets', () => {
