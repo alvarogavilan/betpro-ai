@@ -94,7 +94,7 @@ async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Dat
     return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[...existing.values()],discovery:addRecoveryDiagnostics(baseDiscovery,cached.length,null)};
   }
   const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,candidatesInput);
-  if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{source:'api-football-bet365-reference',fetchedAt:new Date(nowMs).toISOString(),events:fallback.events,discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback.discovery||null)};
+  if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{source:'api-football-bet365-reference',fetchedAt:new Date(nowMs).toISOString(),events:fallback.events,discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback.discovery||null)};}
   return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[],discovery:addRecoveryDiagnostics(baseDiscovery,0,fallback?.discovery||null)};
 }
 
