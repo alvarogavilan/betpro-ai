@@ -63,14 +63,14 @@ function oddsApiIoRetryDelayMs(response,nowMs=Date.now()){
   if(!response)return null;
   const read=name=>response?.headers?.get?.(name)??response?.headers?.get?.(String(name).toLowerCase())??null;
   const retryAfter=read('retry-after');
-  const retrySeconds=Number(retryAfter);
+  const retrySeconds=retryAfter===null||retryAfter===''?NaN:Number(retryAfter);
   if(Number.isFinite(retrySeconds)&&retrySeconds>=0)return Math.ceil(retrySeconds*1000)+250;
   const retryDate=Date.parse(retryAfter||'');
   if(Number.isFinite(retryDate))return Math.max(0,retryDate-nowMs)+250;
   const reset=read('x-ratelimit-reset');
   const resetDate=Date.parse(reset||'');
   if(Number.isFinite(resetDate))return Math.max(0,resetDate-nowMs)+250;
-  const resetEpoch=Number(reset);
+  const resetEpoch=reset===null||reset===''?NaN:Number(reset);
   if(Number.isFinite(resetEpoch)&&resetEpoch>0){const resetMs=resetEpoch>1e12?resetEpoch:resetEpoch*1000;return Math.max(0,resetMs-nowMs)+250;}
   return ODDS_API_IO_DEFAULT_RETRY_WAIT_MS;
 }
@@ -109,26 +109,26 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   let result=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,firstCapture),nowMs,candidatesInput);
   if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
   if(result?.discovery?.rateLimited===true){
-    const cachedBeforeRetry=await cachedEventsForCandidates(env,candidatesInput,Date.now());
+    const cachedBeforeRetry=await cachedEventsForCandidates(env,candidatesInput,nowMs);
     if(cachedBeforeRetry.length){
       return{...result,events:mergeCachedIntoCandidates(result,cachedBeforeRetry,candidatesInput),discovery:addRecoveryDiagnostics({...result.discovery,rateLimitRetry:{attempted:false,firstAttemptRateLimited:true,reason:'FRESH_CACHE_AVAILABLE'}},cachedBeforeRetry.length,null)};
     }
-    const delayMs=oddsApiIoRetryDelayMs(firstCapture.response,Date.now());
+    const delayMs=oddsApiIoRetryDelayMs(firstCapture.response,nowMs);
     if(firstCapture.response&&Number.isFinite(delayMs)&&delayMs>=0&&delayMs<=ODDS_API_IO_MAX_RETRY_WAIT_MS){
       await sleep(delayMs);
       const retryCapture={response:null};
-      const retry=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,retryCapture),Date.now(),candidatesInput);
+      const retry=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,retryCapture),nowMs,candidatesInput);
       result={...retry,discovery:{...(retry?.discovery||{}),rateLimitRetry:{attempted:true,delayMs,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,recovered:Array.isArray(retry?.events)&&retry.events.length>0,stillRateLimited:retry?.discovery?.rateLimited===true}}};
-      if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,Date.now());
+      if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
     }else if(firstCapture.response){
       result={...result,discovery:{...(result?.discovery||{}),rateLimitRetry:{attempted:false,delayMs:Number.isFinite(delayMs)?delayMs:null,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,reason:'RESET_OUTSIDE_BOUNDED_WAIT'}}};
     }
   }
   if(result?.discovery?.rateLimited!==true && result?.discovery?.capabilityBlocked!==true)return result;
-  const cached=await cachedEventsForCandidates(env,candidatesInput,Date.now());
+  const cached=await cachedEventsForCandidates(env,candidatesInput,nowMs);
   if(cached.length)return{...result,events:mergeCachedIntoCandidates(result,cached,candidatesInput),discovery:addRecoveryDiagnostics(result.discovery,cached.length,null)};
-  const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,Date.now(),candidatesInput);
-  if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,Date.now());return{...result,events:fallback.events,discovery:addRecoveryDiagnostics(result.discovery,0,fallback.discovery||null)};}
+  const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,candidatesInput);
+  if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{...result,events:fallback.events,discovery:addRecoveryDiagnostics(result.discovery,0,fallback.discovery||null)};}
   return{...result,discovery:addRecoveryDiagnostics(result.discovery,0,fallback?.discovery||null)};
 }
 
