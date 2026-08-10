@@ -74,14 +74,14 @@ jobs:
           echo "telegram_readiness_http_status=$status"
           cat telegram-private-readiness.json || true
           exit 0
-      - name: Reserve real API-Football quiet window and drain current minute
+      - name: Reserve critical provider quiet window across reset boundary
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
           curl --fail-with-body --silent --show-error --location --request POST "$base/api/admin/picks/reserve-quiet-window" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"ttlMs":240000}' --output quiet-window.json
           cat quiet-window.json
-          sleep 70
+          sleep 180
       - name: Run exactly one real governed PREMATCH cycle
         shell: bash
         run: |
