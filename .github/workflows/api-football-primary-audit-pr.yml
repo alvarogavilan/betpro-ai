@@ -1,0 +1,64 @@
+name: API-Football primary audit PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/api-football-primary-audit-request'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]]
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]]
+      - name: Reserve quiet window and drain current API-Football minute
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/picks/reserve-quiet-window" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"ttlMs":240000}' \
+            --output quiet-window.json
+          sleep 70
+      - name: Run isolated API-Football primary real-market audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/picks/audit-only-scan?provider=api-football" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"requestedProvider":"api-football"}' \
+            --output api-football-primary-audit.json
+          node - <<'NODE'
+          const fs=require('fs');
+          const x=JSON.parse(fs.readFileSync('api-football-primary-audit.json','utf8'));
+          const c=x?.metrics?.consensus||{};
+          const out={ok:x.ok,ready:x.ready,selectedProvider:x.selectedProvider,eventsReceived:x.eventsReceived,opportunitiesAccepted:x.opportunitiesAccepted,opportunitiesRejected:x.opportunitiesRejected,rejectionReasons:x.rejectionReasons,bestPick:x.bestPick||null,coverage:c.coverage||null,bet365Reference:c.bet365Reference||null,providerError:x?.metrics?.providerError||null,apiFootballRateSnapshot:x?.diagnostics?.apiFootballRateSnapshot||null,safety:x.safety||null};
+          console.log('API_FOOTBALL_PRIMARY_AUDIT='+JSON.stringify(out));
+          NODE
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-primary-audit-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            quiet-window.json
+            api-football-primary-audit.json
