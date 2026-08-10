@@ -6,6 +6,11 @@ on:
     paths:
       - '.github/workflows/diagnose-bet365-source-20260810.yml'
       - '.github/diagnose-bet365-source-trigger'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/diagnose-bet365-source-20260810.yml'
+      - '.github/diagnose-bet365-source-trigger'
 
 permissions:
   contents: read
@@ -24,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, urllib.parse, urllib.request, datetime
+          import json, os, urllib.parse, urllib.request
           def get(url, headers=None):
               req=urllib.request.Request(url, headers=headers or {})
               with urllib.request.urlopen(req, timeout=20) as r:
