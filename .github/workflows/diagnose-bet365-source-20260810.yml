@@ -1,0 +1,57 @@
+name: Diagnose Bet365 source freshness
+
+on:
+  push:
+    branches: [ops/diagnose-bet365-source-20260810]
+    paths:
+      - '.github/workflows/diagnose-bet365-source-20260810.yml'
+      - '.github/diagnose-bet365-source-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    environment: production
+    runs-on: ubuntu-latest
+    env:
+      THE_ODDS_API_KEY: ${{ secrets.BETPRO_THE_ODDS_API_KEY }}
+      API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check fresh Bet365 availability without exposing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request, datetime
+          def get(url, headers=None):
+              req=urllib.request.Request(url, headers=headers or {})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.status, dict(r.headers), json.loads(r.read().decode())
+          key=os.environ.get('THE_ODDS_API_KEY','')
+          if key:
+              sport='soccer_uefa_champs_league_qualification'
+              q=urllib.parse.urlencode({'apiKey':key,'regions':'eu,uk','markets':'h2h','oddsFormat':'decimal','dateFormat':'iso'})
+              try:
+                  status,headers,data=get(f'https://api.the-odds-api.com/v4/sports/{sport}/odds?{q}')
+                  rows=[]
+                  for ev in data if isinstance(data,list) else []:
+                      books=[{'key':b.get('key'),'title':b.get('title'),'last_update':b.get('last_update')} for b in ev.get('bookmakers',[])]
+                      bet365=[b for b in books if 'bet365' in str(b.get('key','')).lower() or 'bet365' in str(b.get('title','')).lower()]
+                      rows.append({'event':ev.get('id'),'home':ev.get('home_team'),'away':ev.get('away_team'),'commence_time':ev.get('commence_time'),'bookmakerCount':len(books),'bet365':bet365,'bookmakers':[b.get('title') for b in books]})
+                  print('THE_ODDS_API_BET365_DIAGNOSTIC='+json.dumps({'httpStatus':status,'events':rows},separators=(',',':')))
+              except Exception as e:
+                  print('THE_ODDS_API_BET365_DIAGNOSTIC='+json.dumps({'error':str(e)}))
+          af=os.environ.get('API_FOOTBALL_KEY','')
+          if af:
+              for fixture in [1607170,1607172,1493061,1493049,1520805,1548989,1575453,1561348]:
+                  try:
+                      status,headers,data=get(f'https://v3.football.api-sports.io/odds?fixture={fixture}&bookmaker=8&page=1',{'x-apisports-key':af})
+                      out=[]
+                      for row in data.get('response',[]) if isinstance(data,dict) else []:
+                          out.append({'fixture':row.get('fixture',{}).get('id') if isinstance(row.get('fixture'),dict) else row.get('fixture'),'update':row.get('update'),'bookmakers':[{'id':b.get('id'),'name':b.get('name'),'bets':len(b.get('bets',[]))} for b in row.get('bookmakers',[])]})
+                      print('API_FOOTBALL_BET365_DIAGNOSTIC='+json.dumps({'fixture':fixture,'httpStatus':status,'rows':out,'minuteRemaining':headers.get('x-ratelimit-remaining')},separators=(',',':')))
+                  except Exception as e:
+                      print('API_FOOTBALL_BET365_DIAGNOSTIC='+json.dumps({'fixture':fixture,'error':str(e)}))
+          PY
