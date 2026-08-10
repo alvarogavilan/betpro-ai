@@ -16,11 +16,11 @@ test('without a Bet365 catalog, configured limits below the default are honored'
   }, []), { scanLimit: 24, oddsSportLimit: 2, guidedByBet365Catalog: false });
 });
 
-test('without a Bet365 catalog, configured limits above the default are capped at the default', () => {
+test('without a Bet365 catalog, configured limits up to the hard cap are honored', () => {
   assert.deepEqual(resolveDiscoveryLimits({
     BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT: '90',
     BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT: '20'
-  }, []), { scanLimit: DEFAULT_SPORT_SCAN_LIMIT, oddsSportLimit: DEFAULT_ODDS_SPORT_LIMIT, guidedByBet365Catalog: false });
+  }, []), { scanLimit: DEFAULT_SPORT_SCAN_LIMIT, oddsSportLimit: MAX_GUIDED_ODDS_SPORT_LIMIT, guidedByBet365Catalog: false });
 });
 
 test('with no configuration, both lanes fall back to their defaults', () => {
