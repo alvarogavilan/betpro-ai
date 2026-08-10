@@ -140,6 +140,85 @@ test('Bet365 stale (>15min) no cuenta como referencia, aunque el proveedor la de
   assert.equal(bookmakers.length, 2);
 });
 
+// 2026-08-10 (issue #837, CEO directive): production evidence (run 31412936900, main ef2da6e)
+// showed The Odds API finding 9 real, fresh peer-only events while odds-api.io was 429'd --
+// zero Bet365 coverage, zero candidates, despite API-Football's own targeted Bet365 fallback
+// having real headroom (minuteRemaining 417-449 of 450) and finding real, fresh quotes for
+// fixtures The Odds API never surfaced. Root cause: discovery only ever asked "does odds-api.io's
+// Bet365 catalog contain this Odds-API fixture?" -- when that catalog was empty, no Bet365-first
+// path ever ran. These tests cover the new fallback: when odds-api.io produced no Bet365 catalog
+// this cycle (candidates.length===0 and targetEvents.length===0, whatever the reason) and
+// API-Football is configured, fetchApiFootballBet365Reference(...,[]) (already-existing, already
+// freshness-gated code, MAX_QUOTE_AGE_MS unchanged) becomes the Bet365-first seed instead.
+function apiFootballBet365OddsResponse({home=REAL_MADRID,away=BARCELONA,kickoff=futureKickoff(),update}={}){
+  return { response:[{ fixture:{ id:9001, date:kickoff }, league:{ name:'La Liga' }, teams:{ home:{name:home}, away:{name:away} }, update, bookmakers:[{ id:8, name:'Bet365', bets:[{ id:1, name:'Match Winner', values:[{ value:'Home', odd:'2.00' },{ value:'Draw', odd:'3.25' },{ value:'Away', odd:'3.60' }] }] }] }] };
+}
+function apiFootballRoutes(oddsResponse){
+  return [[p=>p.hostname==='v3.football.api-sports.io'&&p.pathname==='/odds', () => response(oddsResponse)]];
+}
+
+test('odds-api.io 429 + API-Football encuentra Bet365 fresca + The Odds API encuentra 2 peers: candidato con 3 bookmakers', async()=>{
+  const kickoff=futureKickoff(), freshIso=new Date().toISOString();
+  const e=env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
+  const fetchImpl=routedFetch([
+    [p=>p.hostname==='api.odds-api.io'&&p.pathname==='/v3/events', () => response({}, 429)],
+    ...theOddsApiRoutes({ kickoff, freshIso }),
+    ...apiFootballRoutes(apiFootballBet365OddsResponse({ kickoff, update:freshIso }))
+  ]);
+  const result=await activeDiscoveryFeed(e, fetchImpl);
+  assert.equal(result.events.length, 1, 'the API-Football Bet365 seed must merge into the same real fixture, not create a duplicate');
+  const bookmakers=[...new Set(result.events[0].odds.map(q=>q.bookmaker))];
+  assert.equal(bookmakers.length, 3, 'Bet365 (API-Football) + 2 real fresh peers (The Odds API) = 3 canonical bookmakers');
+  assert.equal(bookmakers.some(b=>b.toLowerCase()==='bet365'), true);
+  assert.equal(result.discovery.mode, 'api_football_bet365_seed_after_odds_api_io_unavailable');
+});
+
+test('API-Football Bet365 stale (>900s) vía el seed nunca cuenta como referencia', async()=>{
+  const kickoff=futureKickoff(), freshIso=new Date().toISOString(), stale=new Date(Date.now()-20*60_000).toISOString();
+  const e=env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
+  const fetchImpl=routedFetch([
+    [p=>p.hostname==='api.odds-api.io'&&p.pathname==='/v3/events', () => response({}, 429)],
+    ...theOddsApiRoutes({ kickoff, freshIso }),
+    ...apiFootballRoutes(apiFootballBet365OddsResponse({ kickoff, update:stale }))
+  ]);
+  const result=await activeDiscoveryFeed(e, fetchImpl);
+  assert.equal(result.events.length, 1);
+  const bookmakers=[...new Set(result.events[0].odds.map(q=>q.bookmaker))];
+  assert.equal(bookmakers.length, 2, 'a stale API-Football Bet365 quote must never be joined in as a valid reference');
+  assert.equal(bookmakers.some(b=>b.toLowerCase()==='bet365'), false);
+});
+
+test('API-Football Bet365 seed sin fixture exacto en The Odds API: nunca se mezcla con un fixture distinto', async()=>{
+  const kickoff=futureKickoff(), freshIso=new Date().toISOString();
+  const e=env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
+  const fetchImpl=routedFetch([
+    [p=>p.hostname==='api.odds-api.io'&&p.pathname==='/v3/events', () => response({}, 429)],
+    ...theOddsApiRoutes({ kickoff, freshIso }),
+    ...apiFootballRoutes(apiFootballBet365OddsResponse({ home:'Sevilla', away:'Betis', update:freshIso }))
+  ]);
+  const result=await activeDiscoveryFeed(e, fetchImpl);
+  assert.equal(result.events.length, 2, 'the unmatched API-Football fixture must be appended standalone, never merged into an unrelated fixture');
+  const realMadridEvent=result.events.find(event=>event.homeTeam===REAL_MADRID);
+  const sevillaEvent=result.events.find(event=>event.homeTeam==='Sevilla');
+  assert.equal([...new Set(realMadridEvent.odds.map(q=>q.bookmaker))].length, 2, 'the original real peer fixture keeps only its own 2 real peer bookmakers');
+  assert.equal([...new Set(sevillaEvent.odds.map(q=>q.bookmaker))].some(b=>b.toLowerCase()==='bet365'), true, 'the standalone Bet365-only fixture is present, not fabricated into the wrong event');
+});
+
+test('API-Football sin cuotas Bet365 disponibles: el discovery sigue fail-closed sin Bet365', async()=>{
+  const kickoff=futureKickoff(), freshIso=new Date().toISOString();
+  const e=env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
+  const fetchImpl=routedFetch([
+    [p=>p.hostname==='api.odds-api.io'&&p.pathname==='/v3/events', () => response({}, 429)],
+    ...theOddsApiRoutes({ kickoff, freshIso }),
+    ...apiFootballRoutes({ response:[] })
+  ]);
+  const result=await activeDiscoveryFeed(e, fetchImpl);
+  assert.equal(result.events.length, 1);
+  const bookmakers=[...new Set(result.events[0].odds.map(q=>q.bookmaker))];
+  assert.equal(bookmakers.length, 2, 'no Bet365 quote must be fabricated when API-Football genuinely has none fresh');
+  assert.equal(bookmakers.some(b=>b.toLowerCase()==='bet365'), false);
+});
+
 test('The Odds API falla por completo: no rompe la ruta -- orchestrateProviderFetch cae a api-football', async()=>{
   const e=env();
   const fetchImpl=routedFetch([
