@@ -19,6 +19,10 @@ jobs:
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BETPRO_ALERT_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
+      BETPRO_ALERT_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - name: Checkout exact current main
         uses: actions/checkout@v4
@@ -40,6 +44,25 @@ jobs:
         run: npm ci
       - name: Deploy exact current main Worker
         run: npm run deploy
+      - name: Sync proven private Telegram secrets to Worker when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          sync_secret() {
+            local name="$1"
+            local value="${!name:-}"
+            printf '%s' "$value" | npx wrangler secret put "$name" --config wrangler.toml >/dev/null
+            echo "$name synced"
+          }
+          if [[ -n "${BETPRO_ALERT_BOT_TOKEN:-}" && -n "${BETPRO_ALERT_CHAT_ID:-}" ]]; then
+            sync_secret BETPRO_ALERT_BOT_TOKEN
+            sync_secret BETPRO_ALERT_CHAT_ID
+          elif [[ -n "${TELEGRAM_BOT_TOKEN:-}" && -n "${TELEGRAM_CHAT_ID:-}" ]]; then
+            sync_secret TELEGRAM_BOT_TOKEN
+            sync_secret TELEGRAM_CHAT_ID
+          else
+            echo "No complete private Telegram credential pair available in GitHub production secrets; leaving Worker unchanged."
+          fi
       - name: Wait for propagation
         run: sleep 15
       - name: Check private Telegram readiness without blocking PREMATCH
