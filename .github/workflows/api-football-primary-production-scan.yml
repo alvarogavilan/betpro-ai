@@ -1,0 +1,52 @@
+name: API-Football primary production scan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/api-football-primary-scan-request'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]] || { echo '::error::BETPRO_WORKER_BASE_URL missing'; exit 1; }
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::BETPRO_ADMIN_TOKEN missing'; exit 1; }
+      - name: Reserve API-Football quiet window
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location --request POST "$base/api/admin/picks/reserve-quiet-window" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"ttlMs":240000}' --output quiet.json
+          cat quiet.json
+          sleep 70
+      - name: Run real governed API-Football-primary PREMATCH
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location --request POST "$base/api/operations/readiness/run" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"source":"remote","provider":"api-football","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' --output api-football-primary.json
+          node <<'NODE'
+          const x=require('./api-football-primary.json');
+          const c=x?.normalization?.consensus||{};
+          console.log('API_FOOTBALL_PRIMARY_RESULT='+JSON.stringify({ready:x.ready===true,blockers:x.blockers||[],eventsReceived:x?.ingestion?.eventsReceived??null,accepted:x?.normalization?.accepted??null,rejected:x?.normalization?.rejected??null,rejectionReasons:x?.normalization?.rejectionReasons||{},bestPick:x.bestPick||null,provider:x?.provider||null,coverage:c.coverage||null,bet365Reference:c.bet365Reference||null,preNormalizationRecovery:c.preNormalizationRecovery||null,blockedCandidates:x.blockedCandidates||[]}));
+          NODE
+      - name: Upload exact evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-primary-production-${{ github.run_id }}
+          retention-days: 2
+          path: |
+            quiet.json
+            api-football-primary.json
