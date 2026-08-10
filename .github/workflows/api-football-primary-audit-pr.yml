@@ -23,6 +23,24 @@ jobs:
           set -euo pipefail
           [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]]
           [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]]
+      - name: Read latest Shadow Ledger review record without provider calls
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/review/latest" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output latest-shadow-review.json \
+            --write-out '%{http_code}')
+          echo "latest_shadow_http=$status"
+          node - <<'NODE'
+          const fs=require('fs');
+          let x={}; try{x=JSON.parse(fs.readFileSync('latest-shadow-review.json','utf8'))}catch{}
+          const r=x?.record||{};
+          console.log('LATEST_SHADOW_REVIEW='+JSON.stringify({ok:x.ok===true,recordId:r.recordId||null,state:r.state||null,createdAt:r.createdAt||null,market:r.market||null,selection:r.selection||null,odds:r.odds??null,bet365Verified:r.publication?.bet365Verified??null,committeeApproved:r.publication?.committeeApproved??null,notificationStatus:r.telegram?.notificationStatus||null,humanReviewRequired:r.humanReviewRequired??null}));
+          NODE
+          exit 0
       - name: Reserve quiet window and drain current API-Football minute
         shell: bash
         run: |
@@ -60,5 +78,6 @@ jobs:
           name: api-football-primary-audit-${{ github.run_id }}
           retention-days: 7
           path: |
+            latest-shadow-review.json
             quiet-window.json
             api-football-primary-audit.json
