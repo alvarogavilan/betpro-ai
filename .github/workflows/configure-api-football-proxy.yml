@@ -90,3 +90,30 @@ jobs:
           done
           echo "Proxy did not become reachable over HTTPS."
           exit 1
+
+      # Real end-to-end proof the proxy correctly forwards the API key header and returns a
+      # genuine authenticated API-Football response -- never prints the key itself (GitHub
+      # Actions masks any registered secret value in logs automatically).
+      - name: Real authenticated call through the proxy (no key printed)
+        env:
+          BETPRO_API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+        run: |
+          set -euo pipefail
+          key="${BETPRO_API_FOOTBALL_KEY:-${API_SPORTS_KEY:-}}"
+          if [ -z "$key" ]; then
+            echo "No API-Football key secret available (BETPRO_API_FOOTBALL_KEY / API_SPORTS_KEY) -- skipping authenticated check."
+            exit 0
+          fi
+          code="$(curl --silent --show-error --output /tmp/proxy-auth-body --write-out '%{http_code}' --connect-timeout 10 --max-time 20 https://104-248-133-214.sslip.io/status -H "x-apisports-key: $key")"
+          echo "Authenticated call through proxy returned HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "Unexpected status; body follows (key never included in this output):"
+            cat /tmp/proxy-auth-body
+            exit 1
+          fi
+          if ! grep -q '"response"' /tmp/proxy-auth-body; then
+            echo "HTTP 200 but body does not look like a real API-Football /status response."
+            exit 1
+          fi
+          echo "Real authenticated API-Football response received through the proxy."
