@@ -117,3 +117,39 @@ jobs:
             exit 1
           fi
           echo "Real authenticated API-Football response received through the proxy."
+
+  # Only runs once the proxy is confirmed reachable over real HTTPS (job above succeeded).
+  # Sets BETPRO_API_FOOTBALL_PROXY_BASE_URL as a persistent Cloudflare Worker secret (never
+  # committed to wrangler.toml / git -- same out-of-band mechanism already used for API keys,
+  # preserved across deploys) and deploys the exact current main Worker so it takes effect.
+  point-worker-at-proxy-and-deploy:
+    needs: configure
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Validate required secrets
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
+          done
+      - name: Checkout exact current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies reproducibly
+        run: npm ci
+      - name: Set BETPRO_API_FOOTBALL_PROXY_BASE_URL on the Worker
+        run: printf '%s' "https://104-248-133-214.sslip.io" | npx wrangler secret put BETPRO_API_FOOTBALL_PROXY_BASE_URL --config wrangler.toml
+      - name: Deploy exact current main Worker
+        run: npm run deploy
