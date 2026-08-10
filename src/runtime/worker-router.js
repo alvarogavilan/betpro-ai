@@ -146,9 +146,17 @@ function liveOnlyAdaptiveSkip(controller={}){
 }
 
 async function runBoundedGovernedFeed({env={},controller={},scheduledFeedOrchestrator}={}){
+  const runtimeEnv=runtimeWithoutLegacyForce(env);
+  const { criticalWindowActive }=await import('../intelligence/api-football-priority-reservation.js');
+  if(await criticalWindowActive(runtimeEnv)){
+    return{
+      ok:true,skipped:true,reason:'critical_quiet_window_reserved',
+      bookmakerSelection:activePeerConsensusReceipt(),
+      forceOnce:{configured:false,pending:false,recorded:false,consumed:false,deferred:true}
+    };
+  }
   const state=await readBoundedForceState(env);
   const bookmakerSelection=activePeerConsensusReceipt();
-  const runtimeEnv=runtimeWithoutLegacyForce(env);
   const orchestrator=async args=>{
     const common={...args,env:runtimeEnv,controller:args?.controller||controller};
     if(liveOnlyFeedBypassEnabled(runtimeEnv))return liveOnlyAdaptiveSkip(common.controller);
