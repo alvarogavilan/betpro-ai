@@ -2,6 +2,7 @@ const { PROVIDERS, fetchProviderFeed, providerStatus } = require('./provider-ada
 const { fetchActiveTheOddsApiFootball } = require('./the-odds-api-active-football');
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 const { fetchBet365SeedFeed } = require('./bet365-seed-feed');
+const { fetchApiFootballBet365Reference } = require('./api-football-bet365-reference');
 
 const HEALTH = Object.freeze({ DISABLED:'DISABLED', NOT_CONFIGURED:'NOT_CONFIGURED', HEALTHY:'HEALTHY', DEGRADED:'DEGRADED', UNHEALTHY:'UNHEALTHY', RATE_LIMITED:'RATE_LIMITED', STALE:'STALE' });
 const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED' });
@@ -192,6 +193,35 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
       }
     }catch(error){
       active.discovery.bet365SeedError=redactText(error?.message||error);
+    }
+  } else if(String(runtimeEnv.BETPRO_API_FOOTBALL_KEY||'').trim() && Array.isArray(active?.events) && active.events.length>0){
+    // 2026-08-10 (issue #837, CEO directive): when odds-api.io delivers no Bet365 catalog at all
+    // this cycle (missing key, 429, or an empty real response -- targetEvents.length===0 here
+    // either way) and The Odds API already found real peer fixtures on its own, API-Football's
+    // own real Bet365-only universe scan (fetchApiFootballBet365Reference with candidates=[],
+    // already used elsewhere in the codebase, unchanged MAX_QUOTE_AGE_MS=900000 freshness gate)
+    // becomes the Bet365-first seed instead. mergeProviderEvents keeps The Odds API's own peer
+    // odds (primary) and only adds matching API-Football Bet365 quotes via quoteIdentity dedup --
+    // an API-Football event with no exact fixture match in The Odds API is appended standalone
+    // (Bet365-only, no peers) and is naturally rejected downstream for insufficient bookmakers,
+    // never fabricated or force-mixed into an unrelated fixture.
+    active.discovery={ ...(active.discovery||{}), consensusCandidates:0, consensusEventsReceived:0, consensusEventsAdded:0, consensusEventsMerged:0 };
+    try{
+      const apiFootballSeed=await fetchApiFootballBet365Reference(runtimeEnv,fetchImpl,nowMs,[]);
+      const apiFootballEvents=Array.isArray(apiFootballSeed?.events)?apiFootballSeed.events:[];
+      active.discovery.apiFootballBet365Seed=apiFootballSeed?.discovery||null;
+      if(apiFootballEvents.length){
+        const activeEvents=Array.isArray(active?.events)?active.events:[];
+        const mergedEvents=mergeProviderEvents(activeEvents,apiFootballEvents);
+        const added=Math.max(0,mergedEvents.length-activeEvents.length);
+        const merged=Math.max(0,apiFootballEvents.length-added);
+        active.events=mergedEvents;
+        active.discovery.mode='api_football_bet365_seed_after_odds_api_io_unavailable';
+        active.discovery.apiFootballBet365SeedEventsAdded=added;
+        active.discovery.apiFootballBet365SeedEventsMerged=merged;
+      }
+    }catch(error){
+      active.discovery.apiFootballBet365SeedError=redactText(error?.message||error);
     }
   }
   active.bet365ReferenceCatalog={ events:targetEvents.length, error:bet365ReferenceError };
