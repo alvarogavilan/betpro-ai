@@ -25,13 +25,13 @@ test('preserves deterministic key ordering when no competition matches', () => {
   assert.deepEqual(ranked.map(row => row.key), ['soccer_a','soccer_z']);
 });
 
-test('keeps the normal guided limit at five but permits an explicit audit expansion to twenty',()=>{
+test('keeps the default at five but permits a configured expansion to twenty with or without a Bet365 catalog',()=>{
   const targets=[{competition:'Uruguay Primera Division'}];
   assert.equal(MAX_GUIDED_ODDS_SPORT_LIMIT,20);
   assert.deepEqual(resolveDiscoveryLimits({},targets),{scanLimit:40,oddsSportLimit:5,guidedByBet365Catalog:true});
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},targets),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:true});
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'99'},targets),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:true});
-  assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},[]),{scanLimit:40,oddsSportLimit:5,guidedByBet365Catalog:false});
+  assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},[]),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:false});
 });
 
 test('uses competition-targeted sports even when free event discovery failed',()=>{
