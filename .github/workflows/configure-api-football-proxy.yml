@@ -1,0 +1,66 @@
+name: Configure API-Football Proxy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate required secret
+        env:
+          SSH_PASSWORD: ${{ secrets.BETPRO_DROPLET_ROOT_PASSWORD }}
+        run: |
+          test -n "$SSH_PASSWORD" || { echo "Missing repository secret BETPRO_DROPLET_ROOT_PASSWORD"; exit 1; }
+
+      - name: Configure Caddy proxy over SSH
+        env:
+          SSH_PASSWORD: ${{ secrets.BETPRO_DROPLET_ROOT_PASSWORD }}
+          HOST: 104.248.133.214
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
+          export SSHPASS="$SSH_PASSWORD"
+          sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 root@"$HOST" 'bash -se' <<'REMOTE'
+          set -euo pipefail
+          install -d -m 755 /etc/caddy
+          cat > /etc/caddy/Caddyfile <<'CADDY'
+          104-248-133-214.sslip.io {
+              reverse_proxy https://v3.football.api-sports.io {
+                  header_up Host v3.football.api-sports.io
+                  transport http {
+                      tls_server_name v3.football.api-sports.io
+                  }
+              }
+              header {
+                  -Server
+                  Cache-Control "no-store"
+              }
+              log {
+                  output discard
+              }
+          }
+          CADDY
+          caddy fmt --overwrite /etc/caddy/Caddyfile
+          caddy validate --config /etc/caddy/Caddyfile
+          systemctl reload caddy
+          systemctl is-active --quiet caddy
+          REMOTE
+
+      - name: Verify public HTTPS proxy
+        run: |
+          set -euo pipefail
+          for i in {1..12}; do
+            code="$(curl --silent --show-error --output /tmp/proxy-body --write-out '%{http_code}' --connect-timeout 10 --max-time 20 https://104-248-133-214.sslip.io/status || true)"
+            if [ "$code" != "000" ]; then
+              echo "Proxy reachable over HTTPS (HTTP $code)."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Proxy did not become reachable over HTTPS."
+          exit 1
