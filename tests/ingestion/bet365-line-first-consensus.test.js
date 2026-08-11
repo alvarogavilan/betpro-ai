@@ -12,13 +12,6 @@ function quote({ bookmaker, line, over, under, eventId = 'evt-1' }) {
   ];
 }
 
-// Realistic fragmentation: Bet365 and two other books quote the standard 2.5 line; two more
-// books only quote alternate lines (2.25, 2.75) that Bet365 never offers for this fixture.
-// Those alternate-line candidates could never pass Bet365 verification downstream regardless
-// (BET365_REFERENCE_NOT_COVERED), so they are dead ends either way -- the fix's real, honest
-// effect is routing them to a clear, correct rejection reason instead of letting them churn
-// through as ordinary "insufficient_bookmakers" noise indistinguishable from a genuine
-// depth shortfall on the line that actually matters.
 const accepted = [
   ...quote({ bookmaker: 'Bet365', line: 2.5, over: 1.9, under: 1.95 }),
   ...quote({ bookmaker: 'Pinnacle', line: 2.5, over: 1.88, under: 1.98 }),
@@ -27,7 +20,7 @@ const accepted = [
   ...quote({ bookmaker: 'Betway', line: 2.75, over: 2.1, under: 1.72 })
 ];
 
-test('restricts candidate generation to the exact line Bet365 quotes, never merging distinct lines', () => {
+test('restricts candidate generation to exact lines genuinely quoted by Bet365, never merging distinct lines', () => {
   const rejected = [];
   const output = buildMarketConsensus(accepted, rejected, NOW);
   assert.equal(output.some(item => item.line === 2.5 && item.family === 'total_goals'), true, 'the Bet365-matching line still produces a candidate');
@@ -38,18 +31,35 @@ test('restricts candidate generation to the exact line Bet365 quotes, never merg
   assert.ok(skipped.every(entry => [2.25, 2.75].includes(entry.item.line)));
 });
 
+test('preserves every exact Bet365 line when Bet365 legitimately quotes multiple lines for one market family', () => {
+  const rejected = [];
+  const multiLine = [
+    ...quote({ bookmaker: 'Bet365', line: 2.5, over: 1.9, under: 1.95 }),
+    ...quote({ bookmaker: 'Pinnacle', line: 2.5, over: 1.88, under: 1.98 }),
+    ...quote({ bookmaker: 'Unibet', line: 2.5, over: 1.92, under: 1.93 }),
+    ...quote({ bookmaker: 'Bet365', line: 3.5, over: 2.15, under: 1.7 }),
+    ...quote({ bookmaker: 'Pinnacle', line: 3.5, over: 2.12, under: 1.72 }),
+    ...quote({ bookmaker: 'Unibet', line: 3.5, over: 2.18, under: 1.69 }),
+    ...quote({ bookmaker: 'William Hill', line: 4.5, over: 3.1, under: 1.35 })
+  ];
+  const output = buildMarketConsensus(multiLine, rejected, NOW);
+  const genuineSecondLine = output.filter(item => item.line === 3.5);
+  assert.equal(genuineSecondLine.length > 0, true, 'the second exact Bet365 line remains eligible');
+  assert.ok(genuineSecondLine.every(item => item.consensusTrace.validBookmakers === 3));
+  assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 3.5), false);
+  assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 4.5), true, 'an unquoted line remains fail-closed');
+});
+
 test('when Bet365 does not quote the market at all, every line is still considered exactly as before', () => {
   const rejected = [];
   const noBet365 = accepted.filter(item => item.bookmaker !== 'Bet365');
-  const output = buildMarketConsensus(noBet365, rejected, NOW);
+  buildMarketConsensus(noBet365, rejected, NOW);
   assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped'), false);
 });
 
-test('honest limit: this does not manufacture bookmaker depth on the Bet365 line -- it only stops doomed alternate-line candidates from consuming insufficient_bookmakers churn', () => {
+test('honest limit: this does not manufacture bookmaker depth on the Bet365 line', () => {
   const rejected = [];
   const output = buildMarketConsensus(accepted, rejected, NOW);
-  // Only 3 real bookmakers (Bet365, Pinnacle, Unibet) ever agreed on 2.5 -- the fix does not
-  // and cannot conjure a 4th. MIN_VALID_BOOKMAKERS is unchanged and no line was merged.
   const line25 = output.find(item => item.line === 2.5 && item.selection === 'over');
   assert.equal(line25.consensusTrace.validBookmakers, 3);
   assert.equal(line25.consensusTrace.minValidBookmakers, 3);
