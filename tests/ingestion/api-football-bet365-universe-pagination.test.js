@@ -22,7 +22,7 @@ test('Bet365-first universe reaches page 2 when page 1 is stale and recovers onl
   assert.equal(result.discovery.attempts.some(item=>item.page===2&&item.ok===true),true);
 });
 
-test('Bet365-first universe hard-caps provider paging at three pages per date',async()=>{
+test('Bet365-first universe hard-caps provider paging at ten pages per date',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
     const parsed=new URL(url),page=Number(parsed.searchParams.get('page'));
@@ -30,10 +30,12 @@ test('Bet365-first universe hard-caps provider paging at three pages per date',a
     return response({paging:{current:page,total:99},response:[]});
   };
   const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[]);
-  assert.equal(reference.MAX_UNIVERSE_PAGES_PER_DATE,3);
-  assert.equal(calls.length,6,'two dates x three pages maximum');
-  assert.deepEqual(calls.map(call=>call.page),[1,2,3,1,2,3]);
-  assert.equal(result.discovery.maxPagesPerDate,3);
+  assert.equal(reference.MAX_UNIVERSE_PAGES_PER_DATE,10);
+  assert.equal(calls.length,20,'two dates x ten pages maximum');
+  assert.deepEqual(calls.slice(0,10).map(call=>call.page),[1,2,3,4,5,6,7,8,9,10]);
+  assert.deepEqual(calls.slice(10).map(call=>call.page),[1,2,3,4,5,6,7,8,9,10]);
+  assert.equal(result.discovery.maxPagesPerDate,10);
+  assert.equal(result.discovery.attempts[0].providerTotalPages,99);
   assert.equal(result.events.length,0);
 });
 
@@ -42,7 +44,7 @@ test('rate limit on a later universe page stops safely without advancing beyond 
   const fetchImpl=async url=>{
     const parsed=new URL(url),page=Number(parsed.searchParams.get('page'));
     calls.push(page);
-    if(page===1)return response(payload({page:1,total:3,update:'2099-01-01T11:00:00Z'}));
+    if(page===1)return response(payload({page:1,total:10,update:'2099-01-01T11:00:00Z'}));
     return response({errors:{rateLimit:'Too many requests. You have exceeded the limit of requests per minute of your subscription.'}},429);
   };
   const result=await reference.fetchApiFootballBet365Reference({BETPRO_API_FOOTBALL_KEY:'test'},fetchImpl,now,[]);

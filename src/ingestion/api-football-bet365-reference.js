@@ -7,10 +7,12 @@ const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 const BET365_BOOKMAKER_ID = 8;
 const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const MAX_DATES = 2;
-// Evidence-backed cap shared with provider-adapters.js' broad API-Football prematch path:
-// escape the provider's default first page without letting a universe scan monopolize the
-// shared minute budget. This does not change freshness or any acceptance threshold.
-const MAX_UNIVERSE_PAGES_PER_DATE = 3;
+// Bounded Bet365-first universe scan. Production run 31484473557 on 2026-08-11
+// traversed the previous three-page cap for both dates with 439+ requests/minute
+// still available and recovered no fresh Bet365 event. Ten pages/date remains a
+// small fraction of the observed minute budget, while shared backpressure still
+// fails closed on a real provider rate limit. No freshness or acceptance gate changes.
+const MAX_UNIVERSE_PAGES_PER_DATE = 10;
 // 2026-08-09 (issue #837, PR #922 real production evidence, run 31328794007 against main
 // 145ae309 at a timing offset clear of the hourly PREMATCH cron): with the fixture-ID-first
 // lookup, a real cycle completed 5 of 6 planned real requests before external per-minute
@@ -160,7 +162,7 @@ async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date
         const response=await requestPayload(fetchImpl,url.toString(),apiKey,env?.LIVE_KV),payload=response.payload,rows=Array.isArray(payload?.response)?payload.response:[];
         const providerTotal=Number(payload?.paging?.total);
         totalPages=Number.isFinite(providerTotal)&&providerTotal>0?Math.min(Math.floor(providerTotal),MAX_UNIVERSE_PAGES_PER_DATE):1;
-        attempts.push({date,page,ok:true,rows:rows.length,totalPages,quota:response.quota||null});
+        attempts.push({date,page,ok:true,rows:rows.length,totalPages,providerTotalPages:Number.isFinite(providerTotal)?Math.floor(providerTotal):null,quota:response.quota||null});
         if(rows.length){
           const enriched=await enrichApiFootballRows(payload,{url:url.toString(),headers:{'x-apisports-key':apiKey},timeout:3000},fetchImpl,requestApiFootballRows,env?.LIVE_KV);
           const normalized=fromApiFootball(enriched,{provider:'api-football-bet365'},nowMs);
