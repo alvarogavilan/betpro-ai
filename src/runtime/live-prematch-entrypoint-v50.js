@@ -147,7 +147,7 @@ export default {
     if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return capturePrivateTelegramBootstrapUpdate(request,env).then(async captured=>captured||worker.fetch(request,await withPrivateReviewTelegramEnv(env),ctx));
     if(path.startsWith('/api/admin/picks/review/')) return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
-    if(path==='/live/ceo-centre') return ceoHouseServerResponse(env);
+    if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
     if(path==='/assets/ceo-house.js') return request.method==='GET'
