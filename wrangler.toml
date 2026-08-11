@@ -1,11 +1,11 @@
-# Deployment marker: august-4-prematch-scan-v99-2026-08-04
+# Deployment marker: august-4-prematch-scan-v100-2026-08-04
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v99-2026-08-04"
+BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v100-2026-08-04"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -63,9 +63,9 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 # instead of failing outright on names it was never going to return.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v99"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v100"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 # 2026-08-03: explicitly declared "false" to retire a stale out-of-band Cloudflare var. This key
@@ -84,5 +84,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Keep the normal LIVE and PREMATCH schedules after the bounded v99 force-scan window.
-crons = ["10,25,40,55 * * * *", "7 * * * *"]
+# Temporary one-minute trigger for the bounded v100 post-pagination campaign; MAX_ATTEMPTS remains 3.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
