@@ -1,0 +1,5 @@
+trigger: post-v99-fast-production-validation
+purpose: deploy exact current main after bounded third-bookmaker headroom change and run one governed PREMATCH/LIVE production validation
+must_merge: false
+expected_main: 23d170df8ac08735807f8abd196da6273cbb13d6
+focus: apiFootballThirdSourceAttemptLimit, apiFootballThirdSourceAttempts, apiFootballThirdBookmakers, nearestBlocker, pendingHumanReview, verifiedPrivateReceipt
