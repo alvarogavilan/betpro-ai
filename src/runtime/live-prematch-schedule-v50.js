@@ -1,4 +1,4 @@
-const LIVE_CRON = '*/15 * * * *';
+const LIVE_CRON = '10,25,40,55 * * * *';
 const PREMATCH_CRON = '7 * * * *';
 const INTERNAL_LIVE_CRON = 'betpro-live-every-fifteen-minutes-v70';
 
