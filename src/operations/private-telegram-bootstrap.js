@@ -15,9 +15,10 @@ function startCommand(value){const raw=text(value);const match=raw.match(/^\/sta
 function chatFromUpdate(update={}){const message=update?.message||update?.edited_message||update?.callback_query?.message||null;const chat=message?.chat||null;return chat?.type==='private'&&chat?.id!==undefined&&chat?.id!==null?String(chat.id):null;}
 function commandFromUpdate(update={}){const message=update?.message||update?.edited_message||null;return startCommand(message?.text);}
 async function readStoredChat(env={}){if(!env?.LIVE_KV?.get)return null;const raw=await env.LIVE_KV.get(CHAT_KEY);if(!raw)return null;try{const parsed=JSON.parse(raw);return text(parsed?.chatId);}catch{return text(raw);}}
+function hasExplicitPrivateChat(env={}){return Boolean(text(env.BETPRO_PRIVATE_REVIEW_CHAT_ID||env.BETPRO_PRIVATE_TELEGRAM_CHAT_ID||env.BETPRO_TELEGRAM_PRIVATE_CHAT_ID||env.PRIVATE_CHAT_ID||env.TELEGRAM_CHAT_ID));}
 
 export async function withPrivateReviewTelegramEnv(env={}){
-  if(text(env.TELEGRAM_CHAT_ID)||text(env.BETPRO_ALERT_CHAT_ID))return env;
+  if(hasExplicitPrivateChat(env))return env;
   const chatId=await readStoredChat(env);
   return chatId?{...env,TELEGRAM_CHAT_ID:chatId}:env;
 }
