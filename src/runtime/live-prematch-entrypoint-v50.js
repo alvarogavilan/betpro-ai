@@ -7,6 +7,7 @@ import { handleXPublicFailureStatus } from '../operations/x-public-failure-statu
 import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-settlement.js';
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
+import { handlePrivateTelegramBootstrap, capturePrivateTelegramBootstrapUpdate, withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { scheduleFollowerGrowthPost } from '../marketing/x-growth-engine-v2.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
@@ -129,6 +130,9 @@ async function runDefaultScheduledCycle(controller,env,ctx){
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
+    if(path==='/api/admin/telegram/private/bootstrap') return handlePrivateTelegramBootstrap(request,env);
+    if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return capturePrivateTelegramBootstrapUpdate(request,env).then(async captured=>captured||worker.fetch(request,await withPrivateReviewTelegramEnv(env),ctx));
+    if(path.startsWith('/api/admin/picks/review/')) return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
