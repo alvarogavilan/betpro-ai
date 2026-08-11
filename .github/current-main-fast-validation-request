@@ -1,0 +1,3 @@
+trigger: single-post-reset-validation-20260811-1406
+purpose: run one isolated governed PREMATCH/LIVE validation after odds-api.io reset on exact current main
+must_merge: false
