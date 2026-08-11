@@ -141,11 +141,6 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   discovery.thirdBookmakerRequired=usable.length<3;
   const accepted=[],pending=[],scanCandidates=candidates.slice(0,MAX_SCAN_LIMIT);
 
-  // Issue #837 (2026-08-08): the account path previously made one /odds request per candidate,
-  // so a full 12-candidate scan could spend 12 price calls before the bounded API-Football phase.
-  // odds-api.io exposes /odds/multi for up to 10 event IDs in one request. When the scan exceeds
-  // that batch size, use the already-tested adapter helper and reduce 12 price calls to 2. Small
-  // scans retain their proven single-event path to avoid changing their latency/diagnostic shape.
   const multiLimit=Math.max(1,Number(adapter?.MAX_MULTI_EVENT_IDS)||10);
   if(scanCandidates.length>multiLimit&&typeof adapter?.fetchMultiEventConsensus==='function'){
     discovery.batchRequest=true;
@@ -179,30 +174,33 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
         discovery.candidatesExamined++;
         discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});
         if(oddsResponse.status===429){
-          // Production run 31468379368 proved the selected roster can be valid while the exact
-          // odds-api.io price request is account-rate-limited. The event already carries fresh
-          // independent peer quotes from The Odds API. Reuse the existing bounded API-Football
-          // exact-fixture recovery once here. Exclude only bookmakers that already count as
-          // complete on the target 1X2 identity; a brand seen only on another market or with an
-          // incomplete 1X2 must remain eligible to supply the missing exact third bookmaker.
-          if(discovery.apiFootballThirdSourceAttempts<thirdSourceAttemptLimit){
+          discovery.rateLimited=true;
+          const startIndex=Math.max(0,scanCandidates.indexOf(event));
+          const recoveryCandidates=scanCandidates.slice(startIndex).sort((left,right)=>{
+            const leftBooks=bookmakerSet(left?.odds||[],adapter),rightBooks=bookmakerSet(right?.odds||[],adapter);
+            const leftScore=(leftBooks.has('bet365')?100:0)+leftBooks.size;
+            const rightScore=(rightBooks.has('bet365')?100:0)+rightBooks.size;
+            return rightScore-leftScore;
+          });
+          for(const recoveryEvent of recoveryCandidates){
+            if(discovery.apiFootballThirdSourceAttempts>=thirdSourceAttemptLimit)break;
             discovery.apiFootballThirdSourceAttempts++;
-            const existing=[...bookmakerSet(event.odds||[],adapter)];
-            const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,event,existing);
+            const existing=[...bookmakerSet(recoveryEvent.odds||[],adapter)];
+            const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,recoveryEvent,existing);
             discovery.apiFootballThirdBookmaker=third.diagnostics;
-            discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
+            discovery.apiFootballThirdBookmakers.push({eventId:recoveryEvent.id||null,...attemptContext(recoveryEvent),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
             if(third.event){
-              const candidate={...event,...third.event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],third.odds)};
+              const candidate={...recoveryEvent,...third.event,odds:adapter.mergeConsensusOdds(Array.isArray(recoveryEvent?.odds)?recoveryEvent.odds:[],third.odds)};
               const consensus=adapter.governedConsensusMarket(candidate.odds);
               if(consensus){
-                accepted.push(acceptedCandidate(adapter,event,candidate,consensus));
+                accepted.push(acceptedCandidate(adapter,recoveryEvent,candidate,consensus));
                 discovery.eventsAccepted=1;
                 discovery.acceptedMarket=consensus.market;
                 break;
               }
             }
+            if(third.diagnostics?.rateLimited)break;
           }
-          discovery.rateLimited=true;
           break;
         }
         if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}
