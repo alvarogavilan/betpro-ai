@@ -100,7 +100,8 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
   const promoteToPrematch=sentinelResult?.shouldTriggerPrematch===true;
   const targetController=promoteToPrematch?controllerWithCron(controller,PREMATCH_CRON):controllerWithCron(controller,INTERNAL_LIVE_CRON);
-  const targetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime):liveRuntimeEnv(env);
+  const rawTargetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime):liveRuntimeEnv(env);
+  const targetEnv=await withPrivateReviewTelegramEnv(rawTargetEnv);
   const initial=await Promise.allSettled([
     workerRunner(targetController,targetEnv,ctx),
     settlementRunner(env)
@@ -108,7 +109,7 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   if(promoteToPrematch&&initial[0]?.status==='fulfilled'&&sentinelResult?.signature){
     await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
   }
-  const followUpResult=await Promise.allSettled([followUpRunner(env)]);
+  const followUpResult=await Promise.allSettled([followUpRunner(targetEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
 
@@ -117,12 +118,12 @@ export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWor
   const followUpRunner=followUp||followUpCachedPrematchReview;
   const settlementRunner=settle||runAutomaticShadowSettlement;
   const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
-  const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime);
+  const runtimeEnv=await withPrivateReviewTelegramEnv(prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime));
   const initial=await Promise.allSettled([
     workerRunner(controller,runtimeEnv,ctx),
     settlementRunner(env)
   ]);
-  const followUpResult=await Promise.allSettled([followUpRunner(env)]);
+  const followUpResult=await Promise.allSettled([followUpRunner(runtimeEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
 
@@ -146,7 +147,7 @@ export default {
     if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return capturePrivateTelegramBootstrapUpdate(request,env).then(async captured=>captured||worker.fetch(request,await withPrivateReviewTelegramEnv(env),ctx));
     if(path.startsWith('/api/admin/picks/review/')) return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
-    if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
+    if(path==='/live/ceo-centre') return ceoHouseServerResponse(env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
     if(path==='/assets/ceo-house.js') return request.method==='GET'
