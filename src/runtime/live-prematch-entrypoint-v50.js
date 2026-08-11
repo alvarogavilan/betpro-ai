@@ -8,6 +8,7 @@ import { runAutomaticShadowSettlement } from '../operations/automatic-shadow-set
 import { buildPickStatusObservability } from '../operations/pick-status-observability.js';
 import { followUpCachedPrematchReview } from '../operations/cached-prematch-review-followup.js';
 import { handlePrivateTelegramBootstrap, capturePrivateTelegramBootstrapUpdate, withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
+import { runBet365FreshnessSentinel, markBet365FreshnessTriggered } from '../operations/bet365-freshness-sentinel.js';
 import { scheduleFollowerGrowthPost } from '../marketing/x-growth-engine-v2.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
@@ -88,14 +89,25 @@ async function ceoHqResponse(request,env,ctx){
   return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});
 }
 
-export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
+export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null,sentinel=null,markSentinel=null}={}){
   const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));
   const followUpRunner=followUp||followUpCachedPrematchReview;
   const settlementRunner=settle||runAutomaticShadowSettlement;
+  const sentinelRunner=sentinel||runBet365FreshnessSentinel;
+  const marker=markSentinel||markBet365FreshnessTriggered;
+  const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
+  let sentinelResult={ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
+  try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
+  const promoteToPrematch=sentinelResult?.shouldTriggerPrematch===true;
+  const targetController=promoteToPrematch?controllerWithCron(controller,PREMATCH_CRON):controllerWithCron(controller,INTERNAL_LIVE_CRON);
+  const targetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime):liveRuntimeEnv(env);
   const initial=await Promise.allSettled([
-    workerRunner(controllerWithCron(controller,INTERNAL_LIVE_CRON),liveRuntimeEnv(env),ctx),
+    workerRunner(targetController,targetEnv,ctx),
     settlementRunner(env)
   ]);
+  if(promoteToPrematch&&initial[0]?.status==='fulfilled'&&sentinelResult?.signature){
+    await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
+  }
   const followUpResult=await Promise.allSettled([followUpRunner(env)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
