@@ -1,0 +1,81 @@
+name: Apply selected-price 429 API-Football recovery
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.pull_request.head.ref == 'fix/selected-price-429-api-football-recovery'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply exact runtime patch and regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/ingestion/odds-api-io-selected-consensus.js')
+          s=p.read_text()
+          marker='selected_price_429_api_football_recovery_v1'
+          if marker not in s:
+              old="if(!oddsResponse.ok){const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;discovery.candidatesExamined++;discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});if(oddsResponse.status===429){discovery.rateLimited=true;break;}if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}continue;}"
+              new="if(!oddsResponse.ok){const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;discovery.candidatesExamined++;discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});if(oddsResponse.status===429){/* selected_price_429_api_football_recovery_v1: price endpoint rate-limited after a real Bet365 catalog/roster lookup. The candidate already carries The Odds API's fresh peer odds. Spend at most one of the existing bounded API-Football third-source attempts on the exact same fixture, excluding every peer brand already counted. fetchApiFootballThirdBookmaker enforces exact fixture/market identity and the unchanged 900s freshness gate; governedConsensusMarket still requires Bet365 + >=3 canonical bookmakers. */if(discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){discovery.apiFootballThirdSourceAttempts++;const existing=allBookmakers(event.odds||[]);const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,event,existing);discovery.apiFootballThirdBookmaker=third.diagnostics;discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});if(third.event){const candidate={...event,...third.event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],third.odds)};const consensus=adapter.governedConsensusMarket(candidate.odds);if(consensus){accepted.push(acceptedCandidate(adapter,event,candidate,consensus));discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;break;}}}discovery.rateLimited=true;break;}if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}continue;}"
+              if old not in s:
+                  raise SystemExit('exact runtime target not found')
+              p.write_text(s.replace(old,new,1))
+
+          t=Path('tests/ingestion/odds-api-io-selected-consensus.test.js')
+          ts=t.read_text()
+          test_marker='429 price fallback can complete Bet365 via API-Football'
+          if test_marker not in ts:
+              ts += r'''
+
+test('429 price fallback can complete Bet365 via API-Football without relaxing 3-bookmaker or freshness gates',async()=>{
+  const now=Date.parse('2026-07-20T19:00:00.000Z'),fresh='2026-07-20T18:59:00.000Z',kickoff=new Date(now+60*60*1000).toISOString();
+  const peerEvent={...event(now,'event-429','Home','Away',60),odds:[
+    {market:'match_winner',selection:'home',decimalOdd:2.08,bookmaker:'Unibet',timestamp:fresh},
+    {market:'match_winner',selection:'draw',decimalOdd:3.22,bookmaker:'Unibet',timestamp:fresh},
+    {market:'match_winner',selection:'away',decimalOdd:3.45,bookmaker:'Unibet',timestamp:fresh},
+    {market:'match_winner',selection:'home',decimalOdd:2.10,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'match_winner',selection:'draw',decimalOdd:3.20,bookmaker:'Winamax FR',timestamp:fresh},
+    {market:'match_winner',selection:'away',decimalOdd:3.40,bookmaker:'Winamax FR',timestamp:fresh}
+  ]};
+  const calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);calls.push(parsed.toString());
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({bookmakers:['Bet365','Winamax FR']});
+    if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/odds'))return response({message:'rate limited'},429);
+    if(parsed.pathname==='/fixtures')return response({response:[apiFootballFixture(kickoff,777,'Home','Away')]});
+    if(parsed.pathname==='/odds')return response({response:[apiFootballOdds(fresh,777,'Bet365')]});
+    throw new Error(`unexpected_request:${url}`);
+  };
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test',BETPRO_API_FOOTBALL_KEY:'api-football-test'},fetchImpl,now,[peerEvent],['Bet365','Winamax FR']);
+  assert.equal(result.events.length,1);
+  assert.equal(result.discovery.apiFootballThirdSourceAttempts,1);
+  assert.equal(result.events[0].canonicalDistinctBookmakers>=3,true);
+  assert.equal(result.events[0].odds.some(row=>String(row.bookmaker).toLowerCase()==='bet365'),true);
+});
+'''
+              t.write_text(ts)
+          PY
+          node --test tests/ingestion/odds-api-io-selected-consensus.test.js
+          git config user.name 'betpro-ci-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add src/ingestion/odds-api-io-selected-consensus.js tests/ingestion/odds-api-io-selected-consensus.test.js
+          if git diff --cached --quiet; then
+            echo 'Patch already applied.'
+            exit 0
+          fi
+          git commit -m 'Recover Bet365 via API-Football when selected price endpoint is 429'
+          git push origin HEAD:${{ github.event.pull_request.head.ref }}
