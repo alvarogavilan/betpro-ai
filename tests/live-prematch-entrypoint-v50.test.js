@@ -9,7 +9,7 @@ import {
 } from '../src/runtime/live-prematch-schedule-v50.js';
 
 test('separates LIVE and PREMATCH schedules', () => {
-  assert.equal(LIVE_CRON, '*/15 * * * *');
+  assert.equal(LIVE_CRON, '10,25,40,55 * * * *');
   assert.equal(PREMATCH_CRON, '7 * * * *');
   assert.equal(INTERNAL_LIVE_CRON, 'betpro-live-every-fifteen-minutes-v70');
 });
