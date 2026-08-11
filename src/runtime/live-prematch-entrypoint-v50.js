@@ -100,8 +100,8 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
   const promoteToPrematch=sentinelResult?.shouldTriggerPrematch===true;
   const targetController=promoteToPrematch?controllerWithCron(controller,PREMATCH_CRON):controllerWithCron(controller,INTERNAL_LIVE_CRON);
-  const rawTargetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime):liveRuntimeEnv(env);
-  const targetEnv=await withPrivateReviewTelegramEnv(rawTargetEnv);
+  const hydratedEnv=await withPrivateReviewTelegramEnv(env);
+  const targetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime):liveRuntimeEnv(hydratedEnv);
   const initial=await Promise.allSettled([
     workerRunner(targetController,targetEnv,ctx),
     settlementRunner(env)
@@ -109,7 +109,7 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   if(promoteToPrematch&&initial[0]?.status==='fulfilled'&&sentinelResult?.signature){
     await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
   }
-  const followUpResult=await Promise.allSettled([followUpRunner(targetEnv)]);
+  const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
 
@@ -118,12 +118,13 @@ export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWor
   const followUpRunner=followUp||followUpCachedPrematchReview;
   const settlementRunner=settle||runAutomaticShadowSettlement;
   const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
-  const runtimeEnv=await withPrivateReviewTelegramEnv(prematchCatalogRetentionEnv(prematchRuntimeEnv(env),scheduledTime));
+  const hydratedEnv=await withPrivateReviewTelegramEnv(env);
+  const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);
   const initial=await Promise.allSettled([
     workerRunner(controller,runtimeEnv,ctx),
     settlementRunner(env)
   ]);
-  const followUpResult=await Promise.allSettled([followUpRunner(runtimeEnv)]);
+  const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
 
