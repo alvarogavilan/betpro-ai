@@ -127,7 +127,7 @@ function processOddsPayload(adapter,discovery,pending,accepted,event,oddsPayload
   const candidate={...event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],providerOdds)};
   const consensus=adapter.governedConsensusMarket(candidate.odds);
   if(consensus){accepted.push(acceptedCandidate(adapter,event,candidate,consensus));discovery.eventsAccepted=1;discovery.acceptedMarket=consensus.market;return true;}
-  queueCandidateForThirdBookmaker(adapter,discovery,pending,accepted,event,candidate);
+  queueCandidateForThirdBookmaker(adapter,discovery,pending,event,candidate);
   return false;
 }
 async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,nowMs=Date.now(),events=[],requestedBookmakers=[]){
