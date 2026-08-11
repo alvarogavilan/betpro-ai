@@ -54,5 +54,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# One-minute trigger is temporary and must be removed immediately after the first deployed v106 tick.
-crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
+# Normal LIVE and PREMATCH schedules restored after the bounded v106 scan window.
+crons = ["10,25,40,55 * * * *", "7 * * * *"]
