@@ -1,3 +1,4 @@
-trigger: post-reset-fast-validation-20260811-1356
+trigger: post-reset-fast-validation-20260811-1356-retry2
 purpose: deploy exact current main after odds-api.io reset and run one governed PREMATCH/LIVE production validation
 must_merge: false
+retry_reason: prior run failed before any workflow step; retry after reset with no application change
