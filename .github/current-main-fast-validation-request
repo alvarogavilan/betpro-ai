@@ -1,0 +1,3 @@
+trigger: post-reset-fast-validation-20260811-1356
+purpose: deploy exact current main after odds-api.io reset and run one governed PREMATCH/LIVE production validation
+must_merge: false
