@@ -54,6 +54,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Temporary extra one-minute trigger only for the bounded v103 force-once campaign.
-# It is removed immediately after the first post-deploy production tick is observed.
-crons = ["10,25,40,55 * * * *", "7 * * * *", "* * * * *"]
+# Normal LIVE and PREMATCH schedules restored after the bounded v103 scan window.
+crons = ["10,25,40,55 * * * *", "7 * * * *"]
