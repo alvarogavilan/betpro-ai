@@ -1,0 +1,46 @@
+name: Private Telegram bootstrap PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/private-telegram-bootstrap-request'
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap-private-telegram:
+    if: contains(github.event.pull_request.title, 'Trigger private Telegram bootstrap')
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
+          done
+      - name: Create secure private Telegram bootstrap session
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/telegram/private/bootstrap" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}' \
+            --output private-telegram-bootstrap.json
+          cat private-telegram-bootstrap.json
+      - name: Upload bootstrap receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-telegram-bootstrap-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: error
+          path: private-telegram-bootstrap.json
