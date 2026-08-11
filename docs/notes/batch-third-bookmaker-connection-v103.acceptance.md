@@ -1,0 +1,1 @@
+Acceptance: production must show the resilient batch path connected to selected-roster recovery and either (a) at least one exact market with Bet365 plus two distinct complete peers, or (b) a new explicit downstream blocker. No acceptance threshold is relaxed.
