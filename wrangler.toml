@@ -1,11 +1,11 @@
-# Deployment marker: august-4-prematch-scan-v100-2026-08-04
+# Deployment marker: august-4-prematch-scan-v101-2026-08-04
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v100-2026-08-04"
+BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v101-2026-08-04"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -28,10 +28,8 @@ BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "api-football,generic"
 BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET = "300"
 BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET = "75000"
 BETPRO_PROVIDER_DAILY_BUDGET = "50"
-# Current production evidence (2026-08-11): seven real PREMATCH events all stopped at
-# insufficient_bookmakers while the recovery code could try only two candidates. Keep the
-# historical default at 2 in code/tests, but allow production up to four attempts. The helper
-# hard-caps this value at 4 and aborts immediately on API-Football rate-limit telemetry.
+# Production may spend up to four bounded targeted API-Football third-bookmaker attempts.
+# Code hard-caps this at 4 and fails closed immediately on provider rate-limit telemetry.
 BETPRO_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS = "4"
 BETPRO_THE_ODDS_API_REGIONS = "eu,uk"
 BETPRO_THE_ODDS_API_BOOKMAKERS = ""
@@ -52,29 +50,17 @@ BETPRO_LIVE_SCAN_LIMIT = "12"
 BETPRO_LIVE_BET365_QUERY_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-# 2026-08-09 (issue #837, CEO architectural directive): real evidence -- a live, read-only
-# odds-api.io account diagnostic (/bookmakers/selected) confirms this account's real, current
-# plan only has Bet365 and Winamax FR selected. Requesting the other 4 names below (not enabled
-# on this plan) made the whole multi-bookmaker consensus request capability-blocked (real HTTP
-# 403), discarding the request entirely instead of returning the 2 real bookmakers the account
-# does have. odds-api.io is an opportunistic, non-blocking Bet365 supplement now (The Odds API
-# supplies real peers #2/#3 directly in its own feed; API-Football does targeted Bet365
-# recovery) -- requesting only what the account can actually serve lets it succeed more often
-# instead of failing outright on names it was never going to return.
+# odds-api.io account currently exposes only Bet365 and Winamax FR on the selected-bookmakers
+# endpoint; API-Football remains the bounded targeted third-bookmaker recovery path.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v100"
+# One bounded post-#988 campaign. DRY RUN stays enabled and MAX_ATTEMPTS stays 3.
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v101"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
-# 2026-08-03: explicitly declared "false" to retire a stale out-of-band Cloudflare var. This key
-# was never in this file, but `keep_vars = true` (above) preserves any var already set directly
-# on the Worker that isn't declared here -- so a temporary BETPRO_LIVE_SKIP_PREMATCH_FEED=true
-# set during an earlier LIVE-only investigation survived every subsequent deploy silently,
-# permanently forcing the scheduled cron into liveOnlyAdaptiveSkip() and reporting
-# PREMATCH_DISABLED_LIVE_ONLY_ISOLATION on every real production tick. Declaring it here forces
-# the deploy to overwrite it, keeps it git-tracked, and prevents it from silently reappearing.
+# Explicitly retire any stale out-of-band LIVE-only isolation var preserved by keep_vars.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 
 [[kv_namespaces]]
@@ -84,5 +70,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Keep the normal LIVE and PREMATCH schedules after the bounded v100 force-scan window.
-crons = ["10,25,40,55 * * * *", "7 * * * *"]
+# Temporary one-minute trigger for bounded v101; normal LIVE/PREMATCH schedules remain present.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
