@@ -182,12 +182,12 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
           // Production run 31468379368 proved the selected roster can be valid while the exact
           // odds-api.io price request is account-rate-limited. The event already carries fresh
           // independent peer quotes from The Odds API. Reuse the existing bounded API-Football
-          // exact-fixture recovery once here, excluding all peer brands already present. The
-          // helper keeps the same exact fixture/market identity and <=900s quote freshness; the
-          // final governedConsensusMarket still requires Bet365 plus >=3 canonical bookmakers.
+          // exact-fixture recovery once here. Exclude only bookmakers that already count as
+          // complete on the target 1X2 identity; a brand seen only on another market or with an
+          // incomplete 1X2 must remain eligible to supply the missing exact third bookmaker.
           if(discovery.apiFootballThirdSourceAttempts<thirdSourceAttemptLimit){
             discovery.apiFootballThirdSourceAttempts++;
-            const existing=allBookmakers(event.odds||[]);
+            const existing=[...bookmakerSet(event.odds||[],adapter)];
             const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,event,existing);
             discovery.apiFootballThirdBookmaker=third.diagnostics;
             discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
