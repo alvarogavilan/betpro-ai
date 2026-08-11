@@ -1,0 +1,3 @@
+trigger: post-reset-validate-main-8d780f7-20260811-1358
+purpose: run one governed PREMATCH/LIVE validation immediately after odds-api.io reset on exact current main
+must_merge: false
