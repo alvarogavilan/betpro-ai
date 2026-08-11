@@ -1,6 +1,7 @@
 const base = require('./odds-api-io-bet365-adapter');
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 const { fetchApiFootballBet365Reference } = require('./api-football-bet365-reference');
+const { fetchSelectedBookmakerConsensus } = require('./odds-api-io-selected-consensus');
 
 const BET365_REFERENCE_CACHE_KEY = 'provider:bet365:fresh-reference-feed:v1';
 const BET365_REFERENCE_CACHE_TTL_SECONDS = 15 * 60;
@@ -50,6 +51,11 @@ async function cachedEventsForCandidates(env={},candidates=[],nowMs=Date.now()){
   const ids=candidateIds(candidates),events=await readCache(env,nowMs);return ids.size?events.filter(event=>ids.has(clean(event.id))):events;
 }
 function addRecoveryDiagnostics(discovery={},count=0,apiFootball=null){return{...discovery,bet365ReferenceCache:{attempted:true,recoveredEvents:count,strictQuoteFreshnessMs:MAX_QUOTE_AGE_MS,key:BET365_REFERENCE_CACHE_KEY},apiFootballBet365Fallback:apiFootball};}
+function selectedBatchFeed(recovery={},nowMs=Date.now(),candidateCount=0){
+  const discovery=recovery?.discovery||{},events=Array.isArray(recovery?.events)?recovery.events:[];
+  const mode=events.length?(discovery.apiFootballThirdSourceAttempts>0?'cross_provider_three_bookmaker_consensus':'account_selected_multi_bookmaker_consensus'):(discovery.selectionInsufficient?'account_selected_bookmakers_insufficient':'account_selected_consensus_no_candidate_completed');
+  return{source:'odds-api-io-selected-consensus-batch',fetchedAt:new Date(nowMs).toISOString(),events,discovery:{...discovery,mode,candidatesReceived:candidateCount,eventsAccepted:events.length,batchRecoveryConnected:true,recoveryTriggeredBy:'real_feed_pipeline_batch'}};
+}
 function auditShowsOddsApiIoRateLimit(entry={}){
   const discovery=entry?.runtimeDiagnostics?.discovery||{};
   const consensus=discovery?.consensus||discovery?.bet365Seed?.consensus||{};
@@ -123,6 +129,22 @@ async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Dat
 async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=[]){
   const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
   if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
+
+  // The real PREMATCH feed pipeline calls this BATCH function, not fetchOddsApiIoConsensusFeed.
+  // Use the already-governed selected-roster recovery here so Bet365 + the account's real peer(s)
+  // can be completed by bounded API-Football third-bookmaker recovery before normalizeFeed rejects
+  // the market for insufficient depth. This is the missing wiring that previously left the
+  // selected-consensus recovery isolated from production's seven-event path.
+  try{
+    const selected=await fetchSelectedBookmakerConsensus(base,env,fetchImpl,nowMs,candidatesInput,base.consensusBookmakers(env));
+    const rosterEstablished=selected?.discovery?.selectedEndpointStatus===200||['cache','stale_cache_after_rate_limit'].includes(selected?.discovery?.selectedBookmakersSource);
+    if(rosterEstablished){
+      const feed=selectedBatchFeed(selected,nowMs,Array.isArray(candidatesInput)?candidatesInput.length:0);
+      if(feed.events.length)await writeCache(env,feed.events,nowMs);
+      return feed;
+    }
+  }catch(_){/* fall through to the proven resilient legacy path */}
+
   const firstCapture={response:null};
   let result=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,firstCapture),nowMs,candidatesInput);
   if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
@@ -172,4 +194,4 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
   }
 }
 
-module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
+module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
