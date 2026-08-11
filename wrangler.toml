@@ -1,11 +1,11 @@
-# Deployment marker: selected-price-429-bet365-first-v104-2026-08-11
+# Deployment marker: bet365-depth-priority-v105-2026-08-11
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "selected-price-429-bet365-first-v104-2026-08-11"
+BETPRO_RUNTIME_BUILD = "bet365-depth-priority-v105-2026-08-11"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -40,7 +40,7 @@ BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-11-selected-price-429-bet365-first-v104"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-11-bet365-depth-priority-v105"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
@@ -54,5 +54,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Normal LIVE and PREMATCH schedules restored after the bounded v104 scan tick.
-crons = ["10,25,40,55 * * * *", "7 * * * *"]
+# One-minute trigger is temporary and must be removed immediately after the first deployed tick.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
