@@ -1,0 +1,4 @@
+trigger=pr956-post-merge
+main_sha=91bb6e7f0937386e9860c6d0f04d8ac74a78878c
+requested_at=2026-08-11T07:46:00Z
+must_not_merge=true
