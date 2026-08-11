@@ -7,12 +7,13 @@ const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 const BET365_BOOKMAKER_ID = 8;
 const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const MAX_DATES = 2;
-// Bounded Bet365-first universe scan. Production run 31484473557 on 2026-08-11
-// traversed the previous three-page cap for both dates with 439+ requests/minute
-// still available and recovered no fresh Bet365 event. Ten pages/date remains a
-// small fraction of the observed minute budget, while shared backpressure still
-// fails closed on a real provider rate limit. No freshness or acceptance gate changes.
-const MAX_UNIVERSE_PAGES_PER_DATE = 10;
+// Bounded Bet365-first universe scan. Production run 31486275685 on 2026-08-11
+// traversed all 10 allowed pages for the current date while API-Football declared
+// 15 real pages and still had 418+ requests/minute remaining after the full governed
+// cycle. Twenty pages/date covers the observed provider universe with headroom while
+// shared backpressure still fails closed on a real provider rate limit. No freshness
+// or acceptance gate changes.
+const MAX_UNIVERSE_PAGES_PER_DATE = 20;
 // 2026-08-09 (issue #837, PR #922 real production evidence, run 31328794007 against main
 // 145ae309 at a timing offset clear of the hourly PREMATCH cron): with the fixture-ID-first
 // lookup, a real cycle completed 5 of 6 planned real requests before external per-minute
