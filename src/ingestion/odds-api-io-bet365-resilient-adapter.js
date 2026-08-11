@@ -130,15 +130,20 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
   if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
 
-  // The real PREMATCH feed pipeline calls this BATCH function, not fetchOddsApiIoConsensusFeed.
-  // Use the already-governed selected-roster recovery here so Bet365 + the account's real peer(s)
-  // can be completed by bounded API-Football third-bookmaker recovery before normalizeFeed rejects
-  // the market for insufficient depth. This is the missing wiring that previously left the
-  // selected-consensus recovery isolated from production's seven-event path.
+  // Production calls this batch path. The selected-roster recovery is primary because it asks
+  // odds-api.io only for bookmakers the account actually exposes. If that price request itself
+  // is rate-limited before Bet365 is acquired, immediately restore the resilient Bet365-first
+  // path: fresh Bet365 cache or targeted API-Football bookmaker=8, while preserving the existing
+  // The Odds API peer quotes already attached to candidates. Never spend another odds-api.io
+  // price request merely because the selected roster was readable.
   try{
     const selected=await fetchSelectedBookmakerConsensus(base,env,fetchImpl,nowMs,candidatesInput,base.consensusBookmakers(env));
     const rosterEstablished=selected?.discovery?.selectedEndpointStatus===200||['cache','stale_cache_after_rate_limit'].includes(selected?.discovery?.selectedBookmakersSource);
     if(rosterEstablished){
+      if(selected?.discovery?.rateLimited===true&&(!Array.isArray(selected?.events)||selected.events.length===0)){
+        const recovered=await recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,{source:'selected_price_429',selectedBookmakersSource:selected.discovery.selectedBookmakersSource||null});
+        return{...recovered,discovery:{...(recovered.discovery||{}),batchRecoveryConnected:true,recoveryTriggeredBy:'selected_price_429_bet365_first',selectedBookmakerConsensus:selected.discovery}};
+      }
       const feed=selectedBatchFeed(selected,nowMs,Array.isArray(candidatesInput)?candidatesInput.length:0);
       if(feed.events.length)await writeCache(env,feed.events,nowMs);
       return feed;
@@ -163,7 +168,7 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
       if(result?.discovery?.rateLimited===true)await persistOddsApiIoCooldown(env,retryCapture.response,nowMs);
     }else if(firstCapture.response){
       const cooldown=await persistOddsApiIoCooldown(env,firstCapture.response,nowMs);
-      result={...result,discovery:{...(result?.discovery||{}),rateLimitRetry:{attempted:false,delayMs:Number.isFinite(delayMs)?delayMs:null,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,reason:'RESET_OUTSIDE_BOUNDED_WAIT'},persistentCooldown:cooldown}};
+      result={...result,discovery:{...(result.discovery||{}),rateLimitRetry:{attempted:false,delayMs:Number.isFinite(delayMs)?delayMs:null,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,reason:'RESET_OUTSIDE_BOUNDED_WAIT'},persistentCooldown:cooldown}};
     }
   }
   if(result?.discovery?.rateLimited!==true && result?.discovery?.capabilityBlocked!==true)return result;
