@@ -1,11 +1,11 @@
-# Deployment marker: august-4-prematch-scan-v96-2026-08-04
+# Deployment marker: august-4-prematch-scan-v97-2026-08-04
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v96-2026-08-04"
+BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v97-2026-08-04"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -58,9 +58,12 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 # instead of failing outright on names it was never going to return.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v96"
+# Temporary bounded post-#983 campaign: rotate the one-time governed scan marker and re-enable
+# the legacy minute audit only long enough to force one immediate production truth cycle while
+# GitHub Actions runners are unavailable. MAX_ATTEMPTS remains 3; automatic betting/payments stay off.
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v97"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 # 2026-08-03: explicitly declared "false" to retire a stale out-of-band Cloudflare var. This key
@@ -79,10 +82,7 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Keep the full 4 LIVE cycles/hour, but phase them around the hourly PREMATCH cycle at :07.
-# The legacy LIVE cycle has a hard 10.5-minute budget. With the old */15 schedule, the :00
-# cycle could still be consuming API-Football when PREMATCH started at :07, because that LIVE
-# invocation began before the KV priority reservation existed. At :55 the preceding LIVE cycle
-# must end by ~:05:30; the next LIVE cycle at :10 starts while PREMATCH's 4-minute reservation
-# is still active and therefore defers via the existing #844/#846/#862 protections.
-crons = ["10,25,40,55 * * * *", "7 * * * *"]
+# Temporary one-minute trigger forces the bounded one-time governed campaign while Actions cannot
+# start runners. The campaign itself remains max 3 attempts and dry-run; remove this trigger once
+# post-#983 production truth is captured so it cannot collide with the normal LIVE cadence.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
