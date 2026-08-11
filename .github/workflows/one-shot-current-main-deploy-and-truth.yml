@@ -3,6 +3,7 @@ name: One-shot Current Main Deploy and Pick Truth
 # 2026-08-08 issue #837: deploy exact main, then isolate the governed PREMATCH scan in a fresh
 # provider minute window so unrelated deployment/preflight traffic cannot consume API-Football's
 # minute budget immediately before the candidate-aware Bet365 recovery starts.
+# 2026-08-11 post-reset trigger: no-op workflow comment only; no pick/runtime logic change.
 on:
   push:
     branches: [main]
