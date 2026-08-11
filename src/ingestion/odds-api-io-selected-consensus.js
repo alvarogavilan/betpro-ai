@@ -172,7 +172,40 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
     for(const event of scanCandidates){
       discovery.oddsApiIoPriceRequests++;
       const oddsResponse=await requestJson(apiUrl('/odds',{apiKey,eventId:event.id,bookmakers:usable.join(',')}),fetchImpl);
-      if(!oddsResponse.ok){const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;discovery.candidatesExamined++;discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});if(oddsResponse.status===429){discovery.rateLimited=true;break;}if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}continue;}
+      if(!oddsResponse.ok){
+        const reason=`odds_api_io_http_${oddsResponse.status||'unknown'}`;
+        discovery.candidatesExamined++;
+        discovery.failures.push({stage:'SELECTED_CONSENSUS',eventId:event.id,...attemptContext(event),reason,bookmakers:usable});
+        if(oddsResponse.status===429){
+          // Production run 31468379368 proved the selected roster can be valid while the exact
+          // odds-api.io price request is account-rate-limited. The event already carries fresh
+          // independent peer quotes from The Odds API. Reuse the existing bounded API-Football
+          // exact-fixture recovery once here, excluding all peer brands already present. The
+          // helper keeps the same exact fixture/market identity and <=900s quote freshness; the
+          // final governedConsensusMarket still requires Bet365 plus >=3 canonical bookmakers.
+          if(discovery.apiFootballThirdSourceAttempts<MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS){
+            discovery.apiFootballThirdSourceAttempts++;
+            const existing=allBookmakers(event.odds||[]);
+            const third=await fetchApiFootballThirdBookmaker(env,fetchImpl,nowMs,event,existing);
+            discovery.apiFootballThirdBookmaker=third.diagnostics;
+            discovery.apiFootballThirdBookmakers.push({eventId:event.id||null,...attemptContext(event),maxQuoteAgeSeconds:ageSeconds(third.diagnostics?.maxQuoteAgeMs),...third.diagnostics});
+            if(third.event){
+              const candidate={...event,...third.event,odds:adapter.mergeConsensusOdds(Array.isArray(event?.odds)?event.odds:[],third.odds)};
+              const consensus=adapter.governedConsensusMarket(candidate.odds);
+              if(consensus){
+                accepted.push(acceptedCandidate(adapter,event,candidate,consensus));
+                discovery.eventsAccepted=1;
+                discovery.acceptedMarket=consensus.market;
+                break;
+              }
+            }
+          }
+          discovery.rateLimited=true;
+          break;
+        }
+        if(oddsResponse.status===401||oddsResponse.status===403){discovery.capabilityBlocked=true;break;}
+        continue;
+      }
       if(processOddsPayload(adapter,discovery,pending,accepted,event,oddsResponse.body,nowMs,{batchRequest:false}))break;
     }
   }
