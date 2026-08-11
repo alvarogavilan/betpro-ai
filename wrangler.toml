@@ -1,11 +1,11 @@
-# Deployment marker: august-4-prematch-scan-v98-2026-08-04
+# Deployment marker: august-4-prematch-scan-v99-2026-08-04
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
 [vars]
-BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v98-2026-08-04"
+BETPRO_RUNTIME_BUILD = "august-4-prematch-scan-v99-2026-08-04"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -28,6 +28,11 @@ BETPRO_PROVIDER_THE_ODDS_API_FALLBACKS = "api-football,generic"
 BETPRO_PROVIDER_THE_ODDS_API_DAILY_BUDGET = "300"
 BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET = "75000"
 BETPRO_PROVIDER_DAILY_BUDGET = "50"
+# Current production evidence (2026-08-11): seven real PREMATCH events all stopped at
+# insufficient_bookmakers while the recovery code could try only two candidates. Keep the
+# historical default at 2 in code/tests, but allow production up to four attempts. The helper
+# hard-caps this value at 4 and aborts immediately on API-Football rate-limit telemetry.
+BETPRO_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS = "4"
 BETPRO_THE_ODDS_API_REGIONS = "eu,uk"
 BETPRO_THE_ODDS_API_BOOKMAKERS = ""
 BETPRO_THE_ODDS_API_MARKETS = "h2h,totals,btts,spreads"
@@ -58,9 +63,11 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 # instead of failing outright on names it was never going to return.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v98"
+# One bounded post-change production campaign. The trigger below is temporary; MAX_ATTEMPTS
+# remains 3 and DRY RUN remains enabled. Remove the one-minute trigger after production truth.
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v99"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 # 2026-08-03: explicitly declared "false" to retire a stale out-of-band Cloudflare var. This key
@@ -79,6 +86,6 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Keep the full 4 LIVE cycles/hour, phased around the hourly PREMATCH cycle at :07.
-# The temporary one-minute trigger used for the bounded v98 diagnostic window is removed again.
-crons = ["10,25,40,55 * * * *", "7 * * * *"]
+# Temporary one-minute trigger for the bounded v99 post-recovery-cap campaign. The campaign
+# itself is capped at 3 attempts; normal PREMATCH/LIVE schedules remain present in parallel.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
