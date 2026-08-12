@@ -54,5 +54,5 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# Temporary one-minute trigger for exactly one bounded v109 PREMATCH diagnostic window.
-crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *"]
+# Normal LIVE and PREMATCH schedules restored after the bounded v109 diagnostic window.
+crons = ["10,25,40,55 * * * *", "7 * * * *"]
