@@ -1,0 +1,134 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { enrichWithBet365, hasValidBet365Reference } = require('../../src/ingestion/feed-pipeline');
+
+// Kickoff and quote timestamps are computed relative to the real clock (not a fixed future
+// date) because enrichWithBet365 -> fetchApiFootballBet365Reference's freshness gate compares
+// the mocked Bet365 quote's timestamp against the real Date.now() -- a fixed year-2099 fixture
+// would always read as "in the future relative to now", making age negative and failing the
+// age >= 0 freshness check regardless of how fresh the mock intends to be.
+const KICKOFF = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString();
+
+function response(payload, status = 200) {
+  return { ok: status >= 200 && status < 300, status, headers: { get: () => null }, json: async () => payload };
+}
+function fixturesPayload({ id = 777, home = 'Real Betis', away = 'Sevilla', date = KICKOFF } = {}) {
+  return { response: [{ fixture: { id, date }, league: { name: 'Test League' }, teams: { home: { name: home }, away: { name: away } } }] };
+}
+function bet365OddsPayload({ id = 777, home = 'Real Betis', away = 'Sevilla', date = KICKOFF, update } = {}) {
+  const freshUpdate = update || new Date(Date.now() - 2 * 60 * 1000).toISOString();
+  return { response: [{ fixture: { id, date }, league: { name: 'Test League' }, teams: { home: { name: home }, away: { name: away } }, update: freshUpdate, bookmakers: [{ id: 8, name: 'Bet365', bets: [{ id: 1, name: 'Match Winner', values: [{ value: 'Home', odd: '2.10' }, { value: 'Draw', odd: '3.20' }, { value: 'Away', odd: '3.40' }] }] }] }] };
+}
+function opportunity({ eventId, homeTeam, awayTeam, selection, odd, kickoff = KICKOFF }) {
+  return {
+    opportunityId: `blocked-${eventId}-${selection}`,
+    eventId, homeTeam, awayTeam, kickoff,
+    market: 'match_winner', selection, odd, entryOdd: odd, currentOdd: odd,
+    bookmaker: 'Pinnacle', provider: 'Pinnacle',
+    quoteTimestamp: new Date(Date.now() - 60_000).toISOString(),
+    radarState: 'BLOCKED', ruleStatus: 'BLOCKED',
+    blockedReasons: ['INSUFFICIENT_BOOKMAKERS'], reasonCodes: ['INSUFFICIENT_BOOKMAKERS']
+  };
+}
+
+function apiFootballFetch(calls, { hasBet365 = true } = {}) {
+  return async url => {
+    const parsed = new URL(url);
+    calls.push(parsed.pathname);
+    if (parsed.pathname === '/fixtures') return response(fixturesPayload());
+    if (parsed.pathname === '/odds') return hasBet365 ? response(bet365OddsPayload()) : response({ response: [] });
+    throw new Error(`unexpected_api_football_call:${url}`);
+  };
+}
+
+// Real production evidence (2026-08-12, paid-provider capability audit): API-Football's Ultra
+// plan carries genuine Bet365 quotes while the-odds-api.com's own eu/uk feed never does, so
+// Bet365 must be tried against API-Football first, and odds-api.io must never be a requirement.
+test('API-Football (paid) resolves Bet365 without ever calling odds-api.io', async () => {
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const calls = [];
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'api.odds-api.io') throw new Error('odds-api.io must never be called when API-Football already covers Bet365');
+    return apiFootballFetch(calls)(url);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.unmatched, 0);
+  assert.equal(result.accepted.every(hasValidBet365Reference), true);
+  assert.equal(result.metrics.diagnostics.primary, 'api-football-ultra');
+  assert.deepEqual(calls, ['/fixtures', '/odds']);
+});
+
+test('Bet365 is still resolved via API-Football when odds-api.io has no key configured at all', async () => {
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const calls = [];
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: apiFootballFetch(calls) });
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.accepted.every(hasValidBet365Reference), true);
+  assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
+});
+
+test('falls back to odds-api.io only for candidates API-Football could not cover, never blocking on its absence', async () => {
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const oddsApiIoCalls = [];
+  // odds-api.io's real contract is /v3/events (returns a bare array of catalog events) followed
+  // by one /v3/odds?eventId=...&bookmakers=Bet365 request per candidate (bookmakers keyed object,
+  // not a flat odds array) -- mirrors src/ingestion/odds-api-io-bet365-adapter.js exactly so this
+  // test exercises the real response shape instead of an invented one.
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'api.odds-api.io') {
+      oddsApiIoCalls.push(parsed.pathname);
+      if (parsed.pathname === '/v3/events') return response([{ id: 'evt-1', date: KICKOFF, home: 'Real Betis', away: 'Sevilla', league: { name: 'Test League' } }]);
+      if (parsed.pathname === '/v3/odds') {
+        const fresh = new Date(Date.now() - 30_000).toISOString();
+        return response({ updatedAt: fresh, bookmakers: { Bet365: [{ name: 'ML', updatedAt: fresh, odds: [{ home: 2.05, draw: 3.10, away: 3.30 }] }] } });
+      }
+      return response({});
+    }
+    return apiFootballFetch([], { hasBet365: false })(url);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(result.metrics.diagnostics.primary, 'api-football-ultra');
+  assert.equal(result.metrics.diagnostics.fallback, 'odds-api-io');
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.accepted.every(hasValidBet365Reference), true);
+  assert.deepEqual(oddsApiIoCalls, ['/v3/events', '/v3/odds']);
+});
+
+test('gracefully reports zero coverage when neither provider has real data, without throwing', async () => {
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'api.odds-api.io') return response({ events: [] });
+    return apiFootballFetch([], { hasBet365: false })(url);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(result.metrics.unmatched, 1);
+  assert.equal(result.accepted.every(item => !hasValidBet365Reference(item)), true);
+});
+
+test('every distinct event in the same cycle gets a real API-Football attempt, not just the first', async () => {
+  const accepted = [
+    opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }),
+    opportunity({ eventId: 'evt-2', homeTeam: 'Villarreal', awayTeam: 'Getafe', selection: 'home', odd: 1.9 })
+  ];
+  const fixturesByEvent = { 'Real Betis': fixturesPayload({ id: 777, home: 'Real Betis', away: 'Sevilla' }), 'Villarreal': fixturesPayload({ id: 888, home: 'Villarreal', away: 'Getafe' }) };
+  const calls = [];
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    calls.push(parsed.pathname + ':' + (parsed.searchParams.get('fixture') || ''));
+    if (parsed.pathname === '/fixtures') return response({ response: [...fixturesByEvent['Real Betis'].response, ...fixturesByEvent['Villarreal'].response] });
+    if (parsed.pathname === '/odds') {
+      const fixtureId = Number(parsed.searchParams.get('fixture'));
+      if (fixtureId === 777) return response(bet365OddsPayload({ id: 777, home: 'Real Betis', away: 'Sevilla' }));
+      if (fixtureId === 888) return response(bet365OddsPayload({ id: 888, home: 'Villarreal', away: 'Getafe' }));
+    }
+    throw new Error(`unexpected:${url}`);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(result.metrics.joined, 2, 'both distinct events get a real Bet365 match, not just the first');
+  assert.equal(result.accepted.every(hasValidBet365Reference), true);
+  assert.equal(calls.filter(c => c.startsWith('/odds:')).length, 2, 'a real odds request was made per distinct event');
+});
