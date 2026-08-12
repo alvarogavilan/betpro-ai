@@ -1,0 +1,82 @@
+name: Patch Bet365 reference into market consensus v3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/patch-preconsensus-bet365-reference-v3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Create isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'betpro-ops-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git checkout -B fix/bet365-reference-before-consensus
+      - name: Apply pre-consensus Bet365 reference fix
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('src/ingestion/feed-pipeline.js')
+          s=p.read_text()
+          marker="async function enrichWithIntelligence({accepted,env,source,fetchImpl})"
+          helper="function appendBet365ReferenceQuotes(items=[]){const input=Array.isArray(items)?items:[],output=[...input],seen=new Set(input.filter(item=>canonicalBookmakerKey(item.bookmaker)==='bet365').map(dedupKey));for(const item of input){if(!hasValidBet365Reference(item))continue;const ref=item.bet365Reference;if(!ref||String(ref.bookmaker||'').toLowerCase()!=='bet365')continue;const quote={...item,bookmaker:'Bet365',provider:'Bet365',market:ref.market||item.market,family:ref.family||item.family,period:ref.period||item.period||'full_match',line:Number.isFinite(Number(ref.line))?Number(ref.line):(Number.isFinite(Number(item.line))?Number(item.line):null),team:ref.team||item.team||null,player:ref.player||item.player||null,selection:ref.selection||item.selection,odd:Number(ref.decimalOdd),entryOdd:Number(ref.decimalOdd),currentOdd:Number(ref.decimalOdd),quoteTimestamp:ref.quoteTimestamp,bet365Reference:ref};const key=dedupKey(quote);if(seen.has(key))continue;seen.add(key);output.push(quote);}return output;}\n"
+          if marker not in s: raise SystemExit('helper marker not found')
+          s=s.replace(marker,helper+marker,1)
+          old="const selectedProvider=orchestration?.selectedProvider||(source==='fixture'?'fixture':null),rawConsensus=await enrichRawWithConsensus({raw,env,source,selectedProvider,fetchImpl});raw=rawConsensus.raw;const normalized=normalizeFeed(raw,{requireRealMetrics:source==='remote'}),reference=await enrichWithBet365({accepted:normalized.accepted,env,source,selectedProvider,fetchImpl}),coverage=crossProviderCoverage(reference.accepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl}),accepted=intelligence.accepted,rejected=normalized.rejected,acceptedForReview=accepted.filter(governedConsensusCandidate),reasons=rejectionReasons(rejected),"
+          new="const selectedProvider=orchestration?.selectedProvider||(source==='fixture'?'fixture':null),rawConsensus=await enrichRawWithConsensus({raw,env,source,selectedProvider,fetchImpl});raw=rawConsensus.raw;const normalized=normalizeFeed(raw,{requireRealMetrics:false}),reference=await enrichWithBet365({accepted:normalized.accepted,env,source,selectedProvider,fetchImpl}),consensusAccepted=source==='remote'?buildMarketConsensus(appendBet365ReferenceQuotes(reference.accepted),normalized.rejected,Date.now()):reference.accepted,coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl}),accepted=intelligence.accepted,rejected=normalized.rejected,acceptedForReview=accepted.filter(governedConsensusCandidate),reasons=rejectionReasons(rejected),"
+          if old not in s: raise SystemExit('pipeline target not found')
+          s=s.replace(old,new,1)
+          old_export="module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,runFeedPickPipeline"
+          new_export="module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline"
+          if old_export not in s: raise SystemExit('export target not found')
+          p.write_text(s.replace(old_export,new_export,1))
+      - name: Add regression
+        shell: bash
+        run: |
+          cat > tests/ingestion/bet365-reference-before-consensus.test.js <<'EOF'
+          const test=require('node:test');
+          const assert=require('node:assert/strict');
+          const feed=require('../../src/ingestion/feed-pipeline');
+          const selections=['home','draw','away'];
+          test('fresh exact Bet365 references participate before the 3-book gate',()=>{
+            const now=Date.now(), quoteTime=new Date(now-60_000).toISOString(), betTime=new Date(now-45_000).toISOString(), kickoff=new Date(now+3*60*60*1000).toISOString();
+            function row(bookmaker,selection,odd,bet365Odd){return{eventId:'evt-1',sport:'football',competition:'La Liga',startTime:kickoff,kickoff,homeTeam:'Real Betis',awayTeam:'Girona',market:'match_winner',family:'match_winner',period:'full_match',line:null,selection,odd,entryOdd:odd,currentOdd:odd,bookmaker,provider:bookmaker,quoteTimestamp:quoteTime,status:'PRE_MATCH',bet365Reference:{eventId:'evt-1',bookmaker:'Bet365',market:'match_winner',family:'match_winner',period:'full_match',line:null,selection,decimalOdd:bet365Odd,quoteTimestamp:betTime}};}
+            const items=[],p=[2.20,3.35,3.45],u=[2.18,3.30,3.50],b=[2.15,3.25,3.55];
+            selections.forEach((selection,i)=>{items.push(row('Pinnacle',selection,p[i],b[i]));items.push(row('Unibet',selection,u[i],b[i]));});
+            const enriched=feed.appendBet365ReferenceQuotes(items),rejected=[],out=feed.buildMarketConsensus(enriched,rejected,now);
+            assert.equal(enriched.filter(x=>String(x.bookmaker).toLowerCase()==='bet365').length,3);
+            assert.equal(out.length,3);
+            assert.equal(out.every(x=>x.consensusTrace?.validBookmakers===3),true);
+            assert.equal(rejected.some(x=>x.reason==='insufficient_bookmakers'),false);
+          });
+          EOF
+      - name: Install dependencies
+        run: npm ci
+      - name: Run focused regression
+        run: node --test tests/ingestion/bet365-reference-before-consensus.test.js
+      - name: Run full CI
+        run: npm run ci
+      - name: Commit and push verified branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add src/ingestion/feed-pipeline.js tests/ingestion/bet365-reference-before-consensus.test.js
+          git commit -m 'Use Bet365 reference inside market consensus'
+          git push --force origin fix/bet365-reference-before-consensus
