@@ -5,6 +5,8 @@ name: One-shot Current Main Deploy and Pick Truth
 # minute budget immediately before the candidate-aware Bet365 recovery starts.
 # 2026-08-11 post-reset trigger: no-op workflow comment only; no pick/runtime logic change.
 # 2026-08-12 billing-unblocked trigger: deploy exact safe main and run one governed PREMATCH truth cycle.
+# 2026-08-12 post-#1013 trigger: real paging.total bug fixed and merged; deploy exact main and run
+# one governed PREMATCH truth cycle again. No pick/runtime logic change in this trigger itself.
 on:
   push:
     branches: [main]
