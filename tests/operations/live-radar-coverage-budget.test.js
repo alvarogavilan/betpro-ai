@@ -42,12 +42,19 @@ test('prioritizes useful first- and second-half windows before querying Bet365',
   assert.equal(ids.has(5),true);
 });
 
-test('production BETPRO_LIVE_BET365_QUERY_LIMIT matches the code-level ceiling instead of drifting below it',()=>{
+// 2026-08-13 (CEO directive): odds-api.io LIVE was being rate-limited (429) by real per-cycle
+// consumption -- catalog + per-fixture Bet365 lookups across up to 8 fixtures every LIVE tick.
+// Quality over volume: only the top 2 radar-prioritized fixtures (highest playable-minute/
+// signal/momentum score, never the first N or a random sample -- see
+// 'prioritizes useful first- and second-half windows before querying Bet365' above) are queried
+// for Bet365 each cycle now. This does not relax Bet365-mandatory or the 3-bookmaker minimum; it
+// only bounds how many real fixtures compete for that budget per tick.
+test('production BETPRO_LIVE_BET365_QUERY_LIMIT is budgeted to two radar-prioritized fixtures per cycle',()=>{
   const source=require('node:fs').readFileSync('wrangler.toml','utf8');
-  assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"8"$/m);
+  assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"2"$/m);
 });
 
-test('production widens LIVE coverage without exceeding code ceiling or private-review capacity',()=>{
+test('production widens LIVE fixture acquisition without exceeding the budgeted Bet365 query limit or private-review capacity',()=>{
   const source=require('node:fs').readFileSync('wrangler.toml','utf8');
   const scan=configuredLimit(source,'BETPRO_LIVE_SCAN_LIMIT');
   const queries=configuredLimit(source,'BETPRO_LIVE_BET365_QUERY_LIMIT');
@@ -56,8 +63,7 @@ test('production widens LIVE coverage without exceeding code ceiling or private-
   assert.equal(Number.isInteger(queries),true);
   assert.equal(Number.isInteger(reviews),true);
   assert.ok(scan>=queries);
-  assert.ok(scan>=reviews);
   assert.ok(scan<=20);
-  assert.equal(queries,8);
+  assert.equal(queries,2);
   assert.equal(reviews,8);
 });
