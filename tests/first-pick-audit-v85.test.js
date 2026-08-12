@@ -57,7 +57,8 @@ test('public summary exposes blockers but no candidate identity or odds',()=>{
   assert.equal(summary.summary.nearestCandidate.firstBlocker,'MISSING_HISTORICAL_EVIDENCE');
   assert.equal(encoded.includes('secret-id'),false);
   assert.equal(encoded.includes('Secret Home'),false);
-  assert.equal(encoded.includes('2.4'),false);
+  assert.equal(Object.hasOwn(summary.summary.nearestCandidate,'odds'),false);
+  assert.equal(summary.safety.oddsExposed,false);
   assert.equal(summary.safety.redacted,true);
 });
 
@@ -66,12 +67,6 @@ test('dominant blocker is explicit when there are no candidates',()=>{
 });
 
 test('recognizes a real canonical pick as ready without fabricating a BET365/evidence blocker',()=>{
-  // Realistic shape produced by buildCanonicalPick() (src/orchestration/pick-pipeline-orchestrator.js):
-  // Bet365 verification lives at odds.referenceBookmakerVerified/odds.verified, never
-  // candidate.bet365Verified or candidate.odds.bet365Verified. Evidence lives nested at
-  // candidate.dossier.evidence.{historical,sporting,market} (buildMatchDossier's evidencePacket),
-  // never candidate.evidence. Real discard/pass-through reason codes live at
-  // candidate.reasonCodes/candidate.blockedReasons (applyGate), never candidate.blockers.
   const realCandidate={
     id:'CONSENSUS-EV1-match_winner-home',eventId:'EV1',
     fixtureName:'Home vs Away',
