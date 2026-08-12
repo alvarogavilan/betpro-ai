@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { reserveCriticalWindow, criticalWindowActive, RESERVATION_KEY, DEFAULT_RESERVATION_TTL_MS } = require('../../src/intelligence/api-football-priority-reservation');
+const { reserveCriticalWindow, criticalWindowActive, RESERVATION_KEY, PREMATCH_COMPLETION_KEY, DEFAULT_RESERVATION_TTL_MS } = require('../../src/intelligence/api-football-priority-reservation');
 
 class MemoryKV {
   constructor() { this.map = new Map(); }
@@ -16,6 +16,41 @@ test('reserving a critical window makes it active until it expires', async () =>
   assert.equal(await criticalWindowActive(env, now), true);
   assert.equal(await criticalWindowActive(env, now + 5_000), true);
   assert.equal(await criticalWindowActive(env, now + 10_001), false);
+});
+
+test('the same governed cycle releases priority once its PREMATCH pipeline is durably complete', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const reservedAt = Date.parse('2026-08-13T00:00:00.000Z');
+  await reserveCriticalWindow(env, reservedAt, 240_000);
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    fetchedAt: new Date(reservedAt).toISOString(),
+    startedAt: new Date(reservedAt).toISOString(),
+    completedAt: new Date(reservedAt + 52_000).toISOString()
+  }));
+  assert.equal(await criticalWindowActive(env, reservedAt + 52_001), false);
+});
+
+test('an older PREMATCH completion cannot release a newer concurrent reservation', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const oldStart = Date.parse('2026-08-13T00:00:00.000Z');
+  const newerReservation = oldStart + 60_000;
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    startedAt: new Date(oldStart).toISOString(),
+    completedAt: new Date(oldStart + 90_000).toISOString()
+  }));
+  await reserveCriticalWindow(env, newerReservation, 240_000);
+  assert.equal(await criticalWindowActive(env, newerReservation + 31_000), true);
+});
+
+test('an incomplete PREMATCH record never releases the reservation', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const now = Date.parse('2026-08-13T00:00:00.000Z');
+  await reserveCriticalWindow(env, now, 240_000);
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({ startedAt: new Date(now).toISOString(), completedAt: null }));
+  assert.equal(await criticalWindowActive(env, now + 10_000), true);
 });
 
 test('no reservation means the window is never active', async () => {
