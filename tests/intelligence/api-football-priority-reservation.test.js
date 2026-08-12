@@ -18,17 +18,31 @@ test('reserving a critical window makes it active until it expires', async () =>
   assert.equal(await criticalWindowActive(env, now + 10_001), false);
 });
 
-test('the same governed cycle releases priority once its PREMATCH pipeline is durably complete', async () => {
+test('the same governed cycle releases priority once its PREMATCH pipeline completes successfully', async () => {
   const kv = new MemoryKV();
   const env = { LIVE_KV: kv };
   const reservedAt = Date.parse('2026-08-13T00:00:00.000Z');
   await reserveCriticalWindow(env, reservedAt, 240_000);
   await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: true,
     fetchedAt: new Date(reservedAt).toISOString(),
     startedAt: new Date(reservedAt).toISOString(),
     completedAt: new Date(reservedAt + 52_000).toISOString()
   }));
   assert.equal(await criticalWindowActive(env, reservedAt + 52_001), false);
+});
+
+test('a failed PREMATCH completion keeps the reservation active', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const reservedAt = Date.parse('2026-08-13T00:00:00.000Z');
+  await reserveCriticalWindow(env, reservedAt, 240_000);
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: false,
+    startedAt: new Date(reservedAt).toISOString(),
+    completedAt: new Date(reservedAt + 20_000).toISOString()
+  }));
+  assert.equal(await criticalWindowActive(env, reservedAt + 20_001), true);
 });
 
 test('an older PREMATCH completion cannot release a newer concurrent reservation', async () => {
@@ -37,6 +51,7 @@ test('an older PREMATCH completion cannot release a newer concurrent reservation
   const oldStart = Date.parse('2026-08-13T00:00:00.000Z');
   const newerReservation = oldStart + 60_000;
   await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: true,
     startedAt: new Date(oldStart).toISOString(),
     completedAt: new Date(oldStart + 90_000).toISOString()
   }));
@@ -49,7 +64,7 @@ test('an incomplete PREMATCH record never releases the reservation', async () =>
   const env = { LIVE_KV: kv };
   const now = Date.parse('2026-08-13T00:00:00.000Z');
   await reserveCriticalWindow(env, now, 240_000);
-  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({ startedAt: new Date(now).toISOString(), completedAt: null }));
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({ ok: true, startedAt: new Date(now).toISOString(), completedAt: null }));
   assert.equal(await criticalWindowActive(env, now + 10_000), true);
 });
 
