@@ -74,17 +74,30 @@ test('retry delay parser accepts ISO x-ratelimit-reset without touching freshnes
   assert.equal(resilient.MAX_QUOTE_AGE_MS,15*60*1000);
 });
 
-test('far 429 persists provider reset in KV',async()=>{
+test('far 429 persists provider reset in KV along with the real rate-limit context',async()=>{
   const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+45*60*1000).toISOString();
   const fetchImpl=async url=>String(url).includes('odds-api')
-    ? response(429,{error:'rate'},{'x-ratelimit-reset':reset})
+    ? response(429,{error:'daily quota exceeded'},{'x-ratelimit-reset':reset,'x-ratelimit-limit':'5000','x-ratelimit-remaining':'0'})
     : response(200,{paging:{current:1,total:1},response:[]});
   const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',LIVE_KV:kv},fetchImpl,now,[{id:'e1',odds:[]}]);
   const stored=JSON.parse(await kv.get(resilient.ODDS_API_IO_COOLDOWN_KEY));
   assert.equal(stored.resetAt,reset);
   assert.equal(stored.reason,'odds_api_io_http_429');
+  assert.equal(stored.rateLimitContext.limit,'5000');
+  assert.equal(stored.rateLimitContext.remaining,'0');
+  assert.equal(stored.rateLimitContext.errorMessage,'daily quota exceeded');
   assert.equal(out.discovery.rateLimitRetry.reason,'RESET_OUTSIDE_BOUNDED_WAIT');
   assert.equal(out.discovery.persistentCooldown.resetAt,reset);
+  assert.equal(out.discovery.persistentCooldown.rateLimitContext.remaining,'0');
+});
+
+test('a subsequent cycle reading the persisted cooldown still sees the same rate-limit context',async()=>{
+  const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+60_000).toISOString();
+  await kv.put(resilient.ODDS_API_IO_COOLDOWN_KEY,JSON.stringify({resetAt:reset,observedAt:new Date(now).toISOString(),reason:'odds_api_io_http_429',rateLimitContext:{limit:'5000',remaining:'0',errorMessage:'daily quota exceeded'}}));
+  const cooldown=await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+30_000);
+  assert.equal(cooldown.rateLimitContext.limit,'5000');
+  assert.equal(cooldown.rateLimitContext.remaining,'0');
+  assert.equal(cooldown.rateLimitContext.errorMessage,'daily quota exceeded');
 });
 
 test('subsequent cycle inside persisted cooldown skips odds-api.io entirely',async()=>{

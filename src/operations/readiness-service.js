@@ -53,6 +53,15 @@ function configuration(env={}, provider='auto'){
 function safeProviderStatus(providerHealth=[]){
   return providerHealth.map(p => ({ providerId:p.providerId, enabled:!!p.enabled, configured:!!p.configured, priority:Number.isFinite(p.priority)?p.priority:null, fallbackProviderIds:Array.isArray(p.fallbackProviderIds)?p.fallbackProviderIds:[], healthStatus:p.healthStatus || null, error:p.error || null, quota:p.quota || null, freshness:p.freshness || null, secrets:Array.isArray(p.secrets) ? p.secrets.map(s => ({ key:s.key, present: has(s.value) })) : [] }));
 }
+// result.blocked (pipeline.discarded) only ever contains candidates that already passed the
+// Bet365-coverage gate; whenever that gate itself rejects everything (the common case while
+// odds-api.io is rate-limited), buildMarketConsensus's own insufficient_bookmakers/market_incomplete
+// rows -- carrying the real bookmakerBreakdown -- never reach it. preCoverageBlocked is the
+// pre-coverage buildMarketConsensus output, so this merges both sources (deduped by reference,
+// since a candidate that passes coverage but is later re-discarded can appear in both).
+function combineBlockedSources(primary=[], secondary=[]){
+  return [...new Set([...(Array.isArray(primary)?primary:[]),...(Array.isArray(secondary)?secondary:[])])];
+}
 function blockedCandidateDiagnosticsLimit(body={}){
   const requested = Number(body?.diagnosticsLimit);
   if (!Number.isFinite(requested) || requested <= 0) return MAX_BLOCKED_CANDIDATE_DIAGNOSTICS;
@@ -144,7 +153,7 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   const started=Date.now(); const timestamp=nowIso(); const source = body.source === 'remote' || body.remote === true || body.provider ? 'remote' : 'fixture'; const provider = body.provider || body.requestedProvider || 'auto'; const confirmRemote = explicitConfirmation(body.confirmRemote); const publishRequested = !!(body.publish || body.autopublish || body.telegramSend || body.xPublish || body.externalEffects);
   const runtimeEnv=providerRecoveryEnvironment(env,body);
   const cfg = configuration(runtimeEnv, provider); const healthStart=Date.now(); const providerHealth = await registry(runtimeEnv); const healthMs=ms(healthStart); const runStart=Date.now(); const result = await feedPipeline.runFeedPickPipeline({ env:runtimeEnv, source, requestedProvider: provider, allowRemote: source === 'remote' && confirmRemote, fetchImpl }); const runMs=ms(runStart);
-  const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const diagnostics = summarizeBlocked(result); const blockedCandidates = boundedBlockedCandidates(result.blocked, blockedCandidateDiagnosticsLimit(body)); const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
+  const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const diagnostics = summarizeBlocked(result); const blockedCandidates = boundedBlockedCandidates(combineBlockedSources(result.blocked, result.preCoverageBlocked), blockedCandidateDiagnosticsLimit(body)); const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
   const fingerprint = stableHash({ timestamp, source, provider, selectedProvider: result.selectedProvider, bestPick: result.bestPick?.id || null, blockers });
   const status = await operationalReadinessStatus(runtimeEnv, { configuration:cfg, providerHealth, blockers, warnings });
   const recoveryUnits=recoveryProbeUnits(body),recoveryRequested=recoveryUnits>0;
@@ -158,4 +167,4 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   return report;
 }
 async function readinessStatus(env={}){ return { ok:true, dryRun:true, timestamp:nowIso(), ...(await operationalReadinessStatus(env)), note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
-module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, blockedCandidateDiagnosticsLimit, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP };
+module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, combineBlockedSources, blockedCandidateDiagnosticsLimit, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP };

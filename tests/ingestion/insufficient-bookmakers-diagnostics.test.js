@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildMarketConsensus } = require('../../src/ingestion/feed-pipeline');
+const feed = require('../../src/ingestion/feed-pipeline');
+const { buildMarketConsensus, appendBet365ReferenceQuotes, crossProviderCoverage } = feed;
 const readiness = require('../../src/operations/readiness-service');
 
 const NOW = Date.parse('2026-08-12T12:00:00.000Z');
@@ -60,6 +61,42 @@ test('boundedBlockedCandidates surfaces the breakdown and respects the default 5
   assert.equal(bounded[0].validBookmakerCount, 1);
   assert.equal(bounded[0].requiredBookmakerCount, 3);
   assert.deepEqual(bounded[0].bookmakerBreakdown, [{ canonicalBookmaker: 'bet365', complete: true }]);
+});
+
+test('when zero candidates carry real Bet365 coverage this cycle, crossProviderCoverage filters out every row -- but the pre-coverage bookmakerBreakdown diagnostics still exist on buildMarketConsensus output', () => {
+  // Real production evidence (workflow run 31610647035, post-#1018): a governed cycle with
+  // insufficient_bookmakers:40 in rejectionReasons still returned blockedCandidates:[] from the
+  // readiness endpoint, because result.blocked only ever contains candidates that already passed
+  // this same coverage gate. Reproduces that exact shape: two real peers, zero Bet365 reference.
+  const accepted = [
+    row({ bookmaker: 'Pinnacle', selection: 'home', odd: 2.1 }),
+    row({ bookmaker: 'Pinnacle', selection: 'draw', odd: 3.3 }),
+    row({ bookmaker: 'Pinnacle', selection: 'away', odd: 3.6 }),
+    row({ bookmaker: 'Unibet', selection: 'home', odd: 2.15 }),
+    row({ bookmaker: 'Unibet', selection: 'draw', odd: 3.25 }),
+    row({ bookmaker: 'Unibet', selection: 'away', odd: 3.5 })
+  ];
+  const consensusAccepted = buildMarketConsensus(appendBet365ReferenceQuotes(accepted), [], NOW);
+  const preCoverageBlocked = consensusAccepted.filter(item => item.radarState === 'BLOCKED');
+  assert.ok(preCoverageBlocked.length > 0, 'buildMarketConsensus still blocks the group for insufficient_bookmakers');
+  assert.ok(preCoverageBlocked[0].bookmakerBreakdown, 'the real breakdown is attached at this stage');
+
+  const coverage = crossProviderCoverage(consensusAccepted, { required: true });
+  assert.equal(coverage.covered.length, 0, 'every row is coverage-filtered when no real Bet365 reference exists this cycle');
+
+  const combined = readiness.combineBlockedSources(coverage.covered, preCoverageBlocked);
+  assert.equal(combined.length, preCoverageBlocked.length, 'preCoverageBlocked recovers the diagnostics that coverage filtering would otherwise discard entirely');
+});
+
+test('combineBlockedSources merges two blocked lists without duplicating shared object references', () => {
+  const shared = { eventId: 'shared' };
+  const onlyPrimary = { eventId: 'primary-only' };
+  const onlySecondary = { eventId: 'secondary-only' };
+  const combined = readiness.combineBlockedSources([shared, onlyPrimary], [shared, onlySecondary]);
+  assert.equal(combined.length, 3);
+  assert.ok(combined.includes(shared));
+  assert.ok(combined.includes(onlyPrimary));
+  assert.ok(combined.includes(onlySecondary));
 });
 
 test('an explicit diagnosticsLimit request expands the sample up to the safety cap', () => {
