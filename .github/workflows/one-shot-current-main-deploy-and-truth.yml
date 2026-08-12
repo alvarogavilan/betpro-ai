@@ -37,6 +37,8 @@ name: One-shot Current Main Deploy and Pick Truth
 # threshold/rule change in this trigger itself.
 # 2026-08-12 verified post-#1023 production trigger: run exact merged main with API-Football Ultra
 # as primary Bet365 source while odds-api.io FREE remains exhausted; no threshold/runtime logic change.
+# 2026-08-12 post-fixture-alias-fix trigger: deploy exact main after conservative one-edit-distance
+# fixture-name reconciliation (e.g. Al-Hazem/Al-Hazm) and run exactly one governed PREMATCH truth cycle.
 on:
   push:
     branches: [main]
