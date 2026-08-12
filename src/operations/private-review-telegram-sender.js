@@ -35,7 +35,7 @@ export async function reconcilePrivateReviewReceipt(env={},result={}){
   return result;
 }
 function retryableCredentialFailure(result={}){return result?.ok!==true&&!result?.inProgress&&!result?.duplicate&&RETRYABLE_CREDENTIAL_ERRORS.has(text(result?.error));}
-function attemptSummary(credentials,result={}){return{tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,privateDestination:credentials.privateDestination,ok:result?.ok===true,error:result?.error||null,httpStatus:result?.httpStatus??null};}
+function attemptSummary(credentials,result={}){return{tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,privateDestination:credentials.privateDestination,ok:result?.ok===true,error:result?.error||null,httpStatus:result?.httpStatus??null,errorCode:Number.isFinite(result?.errorCode)?result.errorCode:null,description:text(result?.detail).slice(0,200)||null};}
 function alertCredentials(env={}){const token=text(env.BETPRO_ALERT_BOT_TOKEN),chatId=text(env.BETPRO_ALERT_CHAT_ID);return{token,chatId,configured:Boolean(token&&chatId)};}
 function pickIdentity(record={},key=''){return text(record.recordId||record.id||record.pickId||key||record?.publication?.recordId);}
 function alertCopyMessage(record={}){
@@ -51,7 +51,26 @@ function alertCopyMessage(record={}){
 async function telegramSend(token,chatId,message,fetchImpl=fetch){
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={};try{body=await response.json();}catch{}
-  return response.ok&&body?.ok===true?{ok:true,messageId:body?.result?.message_id??null,chatId:String(body?.result?.chat?.id??chatId)}:{ok:false,error:'ALERT_COPY_SEND_FAILED',httpStatus:response.status,detail:text(body?.description)};
+  const errorCode=Number(body?.error_code);
+  return response.ok&&body?.ok===true?{ok:true,messageId:body?.result?.message_id??null,chatId:String(body?.result?.chat?.id??chatId)}:{ok:false,error:'ALERT_COPY_SEND_FAILED',httpStatus:response.status,errorCode:Number.isFinite(errorCode)?errorCode:null,detail:text(body?.description)};
+}
+function chatIdMatches(expected,returned){return text(expected)===text(returned);}
+// A safe, non-destructive proof of real Telegram delivery: sends a clearly-labeled TEST
+// message through the exact same credential-resolution path as a real pending-review
+// notification, but never touches Shadow Ledger, LIVE_KV, or any pick/review state -- so it
+// can be run at any time (including with zero real candidates) to confirm the bot can
+// actually reach the private chat before waiting on the first real pick.
+export async function sendPrivateReviewTestMessage(env={},fetchImpl=fetch){
+  const pairs=privateReviewTelegramCredentialPairs(env);
+  if(!pairs.length)return{ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED',attempts:[]};
+  const message='🧪 <b>BETPRO AI — PRUEBA DE TRANSPORTE TELEGRAM</b>\n\nEste es un mensaje de PRUEBA de conectividad del sistema de revisión privada.\nNO es un pick real. No requiere ninguna acción ni aprobación.';
+  const attempts=[];
+  for(const credentials of pairs){
+    const result=await telegramSend(credentials.token,credentials.chatId,message,fetchImpl);
+    attempts.push({tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,ok:result.ok===true,httpStatus:result.httpStatus??null,errorCode:Number.isFinite(result.errorCode)?result.errorCode:null,description:text(result.detail).slice(0,200)||null});
+    if(result.ok===true)return{ok:true,messageId:result.messageId,tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,chatIdMatch:chatIdMatches(credentials.chatId,result.chatId),attempts};
+  }
+  return{ok:false,error:'ALL_CREDENTIAL_PAIRS_FAILED',attempts};
 }
 export async function sendValidatedPickAlertCopy(env={},record={},key='',privateCredentials={},options={}){
   const alert=alertCredentials(env);if(!alert.configured)return{ok:true,skipped:true,reason:'ALERT_DESTINATION_NOT_CONFIGURED'};
@@ -81,4 +100,4 @@ export async function sendPendingReviewTelegram(env={},record,key,options={}){
 }
 
 export{CREDENTIAL_PAIRS,RETRYABLE_CREDENTIAL_ERRORS,ALERT_COPY_KEY_PREFIX,retryableCredentialFailure,alertCopyMessage};
-export default{privateReviewTelegramCredentialPairs,privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendValidatedPickAlertCopy,sendPendingReviewTelegram};
+export default{privateReviewTelegramCredentialPairs,privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendValidatedPickAlertCopy,sendPendingReviewTelegram,sendPrivateReviewTestMessage};

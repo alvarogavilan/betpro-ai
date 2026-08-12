@@ -17,7 +17,7 @@ import { handleCombinationPickAdmin } from '../operations/combination-pick-admin
 import { handleCombinationReviewAdmin } from '../operations/combination-review-admin.js';
 import { handlePrivateTelegramPickAdmin, handleTelegramWebhookDiagnosticsAdmin } from '../operations/private-telegram-pick-admin.js';
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
-import { handlePrivateTelegramReadinessAdmin } from '../operations/private-telegram-readiness-admin.js';
+import { handlePrivateTelegramReadinessAdmin, handlePrivateReviewTelegramTestAdmin } from '../operations/private-telegram-readiness-admin.js';
 import { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic } from '../operations/prematch-audit-only-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
@@ -229,6 +229,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/picks/the-odds-api-account-diagnostic') return handleTheOddsApiMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
+      if (p === '/api/admin/picks/review/telegram-test') return handlePrivateReviewTelegramTestAdmin(request, env);
       if (p === '/api/admin/picks/review/webhook-diagnostics') return handleTelegramWebhookDiagnosticsAdmin(request, env);
       if (p === '/api/admin/picks/review/decision') return handleHumanReviewDecisionAdmin(request, env);
       if (p === '/api/admin/picks/deliver') return handleApprovedPickDeliveryAdmin(request, env);
