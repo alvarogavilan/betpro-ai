@@ -65,11 +65,11 @@ test('remote provider is blocked without explicit configuration', async () => {
   await assert.rejects(() => fetchRemoteFeed({}), /remote_provider_not_configured/);
 });
 
-// PREMATCH reserves a critical provider window before real remote work. A failed PREMATCH run
-// deliberately keeps that reservation active; only a successful completion may release it for
-// the sequential LIVE lane (covered by api-football-priority-reservation.test.js). Fixture mode
-// never touches the real provider priority reservation.
-test('a failed remote pipeline keeps priority reserved; fixture mode never reserves', async () => {
+// Integration responsibility here is only that remote PREMATCH creates the durable reservation
+// and completion records, while fixture mode never creates a real-provider reservation. The exact
+// active/released lifecycle is tested in api-football-priority-reservation.test.js so this test
+// does not duplicate those semantics.
+test('remote PREMATCH persists reservation/completion records; fixture mode never reserves', async () => {
   const { criticalWindowActive, RESERVATION_KEY, PREMATCH_COMPLETION_KEY } = require('../../src/intelligence/api-football-priority-reservation');
   class MemoryKV { constructor(){ this.map=new Map(); } async get(k){ return this.map.get(k) ?? null; } async put(k,v){ this.map.set(k,v); } }
 
@@ -78,7 +78,6 @@ test('a failed remote pipeline keeps priority reserved; fixture mode never reser
   assert.equal(remoteResult.ok, false);
   assert.ok(await remoteKv.get(RESERVATION_KEY));
   assert.ok(await remoteKv.get(PREMATCH_COMPLETION_KEY));
-  assert.equal(await criticalWindowActive({ LIVE_KV: remoteKv }, Date.now()), true);
 
   const fixtureKv = new MemoryKV();
   await runFeedPickPipeline({ env: { LIVE_KV: fixtureKv } });
