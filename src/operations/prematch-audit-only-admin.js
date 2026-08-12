@@ -1,7 +1,8 @@
 const { runFeedPickPipeline } = require('../ingestion/feed-pipeline');
-const { apiFootballRateSnapshot, requestApiFootballStatus } = require('../intelligence/api-football-backpressure');
+const { apiFootballRateSnapshot, requestApiFootballStatus, requestApiFootballRows } = require('../intelligence/api-football-backpressure');
 const { DEFAULT_API_BASE } = require('../intelligence/intelligence-evidence-join');
 const { extractSelectedBookmakers } = require('../ingestion/odds-api-io-selected-consensus');
+const { resolveApiFootballBaseUrl } = require('../ingestion/api-football-proxy-base-url');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 function text(value) { return String(value ?? '').trim(); }
@@ -204,6 +205,77 @@ async function handleOddsApiIoAccountDiagnostic(request, env = {}, fetchImpl = f
   }, ok ? 200 : (httpStatus || 424));
 }
 
+// 2026-08-12 (issue #421, CEO directive): before building any LIVE Bet365 path against
+// API-Football, we must know for real -- not guess -- whether its live-odds endpoint actually
+// carries bookmaker-attributed quotes (specifically Bet365, id 8) at all, since the codebase's
+// existing fromApiFootball() live branch (apiFootballLiveOdds) has never actually been exercised
+// against a real live-odds response: it names every quote after a single synthetic "bookmaker"
+// (meta.bookmaker) rather than any real per-bookmaker id from the response, which is only
+// correct if the real endpoint genuinely returns one blended feed with no bookmaker attribution.
+// Two real, GET-only, secret-free calls: (1) /fixtures?live=all to find a real in-play fixture
+// right now (nothing to probe otherwise -- live odds without a live fixture id is meaningless),
+// (2) /odds/live?fixture=ID for that fixture, reporting the verbatim raw shape of the first row
+// so this can be read directly instead of assumed. Never touches the governed pipeline,
+// consensus, Telegram, or the Shadow Ledger.
+async function handleApiFootballLiveOddsDiagnostic(request, env = {}, fetchImpl = fetch) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'POST' && request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const calledAt = new Date().toISOString();
+  const fingerprint = await keyFingerprint(env.BETPRO_API_FOOTBALL_KEY);
+  const apiKey = text(env.BETPRO_API_FOOTBALL_KEY);
+  const baseSafety = { mode: 'API_FOOTBALL_LIVE_ODDS_DIAGNOSTIC', telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0, mutatesAccount: false, httpMethodUsed: 'GET' };
+  if (!apiKey) return json({ ok: false, error: 'API_FOOTBALL_KEY_NOT_CONFIGURED', calledAt, keyFingerprint: fingerprint, safety: baseSafety }, 424);
+  const base = resolveApiFootballBaseUrl(env);
+  const headers = { accept: 'application/json', 'x-apisports-key': apiKey };
+  const liveFixturesUrl = `${base}/fixtures?live=all`;
+  let liveFixturesRows = [], liveFixturesHttpStatus = null, liveFixturesError = null;
+  try {
+    const payload = await requestApiFootballRows({ url: liveFixturesUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV });
+    liveFixturesRows = Array.isArray(payload?.response) ? payload.response : [];
+    liveFixturesHttpStatus = 200;
+  } catch (error) {
+    liveFixturesHttpStatus = Number(error?.observation?.httpStatus) || null;
+    liveFixturesError = text(error?.message || error);
+  }
+  const liveFixtures = liveFixturesRows.map(row => ({ fixtureId: row?.fixture?.id ?? null, status: row?.fixture?.status?.short || null, elapsed: row?.fixture?.status?.elapsed ?? null, homeTeam: text(row?.teams?.home?.name) || null, awayTeam: text(row?.teams?.away?.name) || null, competition: text(row?.league?.name) || null }));
+  if (!liveFixtures.length) {
+    return json({ ok: liveFixturesHttpStatus === 200, calledAt, keyFingerprint: fingerprint, liveFixturesHttpStatus, liveFixturesError, liveFixturesCount: 0, liveFixtures: [], oddsLive: null, conclusion: 'NO_REAL_LIVE_FIXTURE_RIGHT_NOW', safety: baseSafety }, liveFixturesHttpStatus || 424);
+  }
+  const probeFixture = liveFixtures[0];
+  const oddsLiveUrl = `${base}/odds/live?fixture=${encodeURIComponent(probeFixture.fixtureId)}`;
+  let oddsLiveRows = [], oddsLiveHttpStatus = null, oddsLiveError = null;
+  try {
+    const payload = await requestApiFootballRows({ url: oddsLiveUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV });
+    oddsLiveRows = Array.isArray(payload?.response) ? payload.response : [];
+    oddsLiveHttpStatus = 200;
+  } catch (error) {
+    oddsLiveHttpStatus = Number(error?.observation?.httpStatus) || null;
+    oddsLiveError = text(error?.message || error);
+  }
+  const firstRow = oddsLiveRows[0] || null;
+  const rowHasBookmakersArray = Array.isArray(firstRow?.bookmakers);
+  const bookmakerIdsPresent = rowHasBookmakersArray ? firstRow.bookmakers.map(book => Number(book?.id)).filter(Number.isFinite) : null;
+  const bet365PresentById8 = rowHasBookmakersArray ? bookmakerIdsPresent.includes(8) : null;
+  const flatOddsSample = !rowHasBookmakersArray && Array.isArray(firstRow?.odds) ? firstRow.odds.slice(0, 3).map(bet => ({ id: bet?.id ?? null, name: bet?.name ?? null, valuesSample: Array.isArray(bet?.values) ? bet.values.slice(0, 3) : null })) : null;
+  let conclusion;
+  if (oddsLiveHttpStatus !== 200) conclusion = 'API_FOOTBALL_LIVE_ODDS_ENDPOINT_UNAVAILABLE_OR_NOT_ENTITLED';
+  else if (!firstRow) conclusion = 'API_FOOTBALL_LIVE_ODDS_EMPTY_FOR_THIS_REAL_FIXTURE_RIGHT_NOW';
+  else if (rowHasBookmakersArray) conclusion = bet365PresentById8 ? 'API_FOOTBALL_LIVE_ODDS_CARRIES_REAL_PER_BOOKMAKER_BET365' : 'API_FOOTBALL_LIVE_ODDS_HAS_BOOKMAKERS_BUT_NOT_BET365';
+  else conclusion = 'API_FOOTBALL_LIVE_ODDS_IS_A_SINGLE_BLENDED_FEED_NO_REAL_BOOKMAKER_ATTRIBUTION';
+  return json({
+    ok: oddsLiveHttpStatus === 200,
+    calledAt,
+    keyFingerprint: fingerprint,
+    liveFixturesHttpStatus,
+    liveFixturesCount: liveFixtures.length,
+    liveFixtures: liveFixtures.slice(0, 5),
+    probeFixtureId: probeFixture.fixtureId,
+    oddsLive: { httpStatus: oddsLiveHttpStatus, error: oddsLiveError, rowsReturned: oddsLiveRows.length, rowHasBookmakersArray, bookmakerIdsPresent, bet365PresentById8, flatOddsSample, rawFirstRow: firstRow },
+    conclusion,
+    safety: baseSafety
+  }, oddsLiveHttpStatus || 424);
+}
+
 // 2026-08-08 (issue #837, CEO directive): a direct, isolated diagnostic of BETPRO_THE_ODDS_API_KEY
 // itself -- never the full pipeline -- to answer definitively whether the repeated real HTTP 401s
 // on /odds for sport keys /sports itself just listed as active are a subscription/access
@@ -291,4 +363,4 @@ async function handleTheOddsApiMinimalDiagnostic(request, env = {}, fetchImpl = 
   }, oddsOk ? 200 : (oddsHttpStatus || 424));
 }
 
-module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };

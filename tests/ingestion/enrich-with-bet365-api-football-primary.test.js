@@ -131,4 +131,7 @@ test('every distinct event in the same cycle gets a real API-Football attempt, n
   assert.equal(result.metrics.joined, 2, 'both distinct events get a real Bet365 match, not just the first');
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
   assert.equal(calls.filter(c => c.startsWith('/odds:')).length, 2, 'a real odds request was made per distinct event');
+  // 2026-08-12 CEO efficiency directive: both events share the same real date, so the batched
+  // targeted lookup must request /fixtures for that date exactly once, not once per event.
+  assert.equal(calls.filter(c => c.startsWith('/fixtures')).length, 1, 'the shared date\'s fixture catalogue is only requested once for the whole batch');
 });
