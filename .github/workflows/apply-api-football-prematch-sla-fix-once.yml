@@ -79,12 +79,24 @@ jobs:
           t = t.replace("update:'2099-01-01T11:00:00Z'", "update:'2099-01-01T09:00:00Z'")
           t = t.replace("item.rawBet365.freshWithin900s===false", "item.rawBet365.freshWithinProviderWindow===false")
           if t == original_t:
-              raise SystemExit('test patch made no changes')
+              raise SystemExit('reference test patch made no changes')
           test.write_text(t)
+
+          universe = Path('tests/ingestion/api-football-bet365-universe-pagination.test.js')
+          u = universe.read_text()
+          original_u = u
+          u = u.replace("update='2099-01-01T11:00:00Z'", "update='2099-01-01T09:00:00Z'")
+          u = u.replace("page===1?'2099-01-01T11:00:00Z':'2099-01-01T12:08:00Z'", "page===1?'2099-01-01T09:00:00Z':'2099-01-01T12:08:00Z'")
+          u = u.replace("update:'2099-01-01T11:00:00Z'", "update:'2099-01-01T09:00:00Z'")
+          if u == original_u:
+              raise SystemExit('universe test patch made no changes')
+          universe.write_text(u)
           PY
 
       - name: Run focused regression tests
-        run: node --test tests/ingestion/api-football-bet365-reference.test.js
+        run: |
+          node --test tests/ingestion/api-football-bet365-reference.test.js
+          node --test tests/ingestion/api-football-bet365-universe-pagination.test.js
 
       - name: Run full CI
         run: npm run ci
@@ -101,6 +113,6 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/ingestion/api-football-bet365-reference.js tests/ingestion/api-football-bet365-reference.test.js .github/workflows/one-shot-current-main-deploy-and-truth.yml
+          git add src/ingestion/api-football-bet365-reference.js tests/ingestion/api-football-bet365-reference.test.js tests/ingestion/api-football-bet365-universe-pagination.test.js .github/workflows/one-shot-current-main-deploy-and-truth.yml
           git commit -m 'Align API-Football prematch Bet365 freshness with provider SLA'
           git push origin HEAD:main
