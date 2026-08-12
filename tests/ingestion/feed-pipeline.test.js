@@ -65,18 +65,19 @@ test('remote provider is blocked without explicit configuration', async () => {
   await assert.rejects(() => fetchRemoteFeed({}), /remote_provider_not_configured/);
 });
 
-// 2026-08-04 (issue #837 follow-through): the narrow, higher-value remote/PREMATCH pipeline
-// reserves a critical window on the shared real API-Football per-minute budget so lower-priority
-// consumers (the LIVE lane) defer to their own cache instead of competing for it. Only the remote
-// (real-provider) path is critical enough to reserve -- the local fixture-mode path never touches
-// the real API-Football queue at all.
-test('the remote pipeline reserves a critical priority window; fixture mode never does', async () => {
-  const { criticalWindowActive } = require('../../src/intelligence/api-football-priority-reservation');
+// The real remote/PREMATCH pipeline reserves a critical window while provider work is active.
+// Once that same PREMATCH run has durably persisted completedAt, the reservation is logically
+// released so the sequential LIVE lane can acquire real quotes instead of self-deferring.
+// Fixture mode never touches the real provider priority reservation.
+test('the remote pipeline releases priority after completion; fixture mode never reserves', async () => {
+  const { criticalWindowActive, RESERVATION_KEY, PREMATCH_COMPLETION_KEY } = require('../../src/intelligence/api-football-priority-reservation');
   class MemoryKV { constructor(){ this.map=new Map(); } async get(k){ return this.map.get(k) ?? null; } async put(k,v){ this.map.set(k,v); } }
 
   const remoteKv = new MemoryKV();
   await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', LIVE_KV: remoteKv }, fetchImpl: async () => ({ ok: false, status: 502 }) });
-  assert.equal(await criticalWindowActive({ LIVE_KV: remoteKv }, Date.now()), true);
+  assert.ok(await remoteKv.get(RESERVATION_KEY));
+  assert.ok(await remoteKv.get(PREMATCH_COMPLETION_KEY));
+  assert.equal(await criticalWindowActive({ LIVE_KV: remoteKv }, Date.now()), false);
 
   const fixtureKv = new MemoryKV();
   await runFeedPickPipeline({ env: { LIVE_KV: fixtureKv } });
@@ -167,7 +168,6 @@ test('duplicateDiagnostics captures both sides of a real dedupKey collision', ()
   assert.equal(entry.duplicate.quoteTimestamp, '2026-07-12T00:00:03.000Z');
   assert.equal(entry.duplicate.dedupKey, entry.dedupKey);
 
-  // Both sides collide on the exact same dedupKey the pipeline itself used to reject.
   assert.equal(entry.dedupKey.startsWith('fx-1001|'), true);
   assert.equal(entry.dedupKey.endsWith('|real madrid|fixturebook'), true);
 });
