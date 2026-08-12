@@ -105,12 +105,27 @@ function oddsApiIoRetryDelayMs(response,nowMs=Date.now()){
 }
 function capture429Fetch(fetchImpl,capture){return async(...args)=>{const response=await fetchImpl(...args);if(Number(response?.status)===429)capture.response=response;return response;};}
 async function sleep(ms){if(ms>0)await new Promise(resolve=>setTimeout(resolve,ms));}
+// The provider's own 429 response carries the real distinction between a short temporal window,
+// an endpoint-specific cap, and true plan/account quota exhaustion (x-ratelimit-limit/-remaining
+// plus a body message), but nothing previously captured it -- every persisted cooldown only ever
+// recorded the reset timestamp, so "why" always had to be guessed instead of read.
+async function extractRateLimitContext(response){
+  if(!response)return null;
+  const read=name=>response?.headers?.get?.(name)??response?.headers?.get?.(String(name).toLowerCase())??null;
+  const context={limit:read('x-ratelimit-limit'),remaining:read('x-ratelimit-remaining'),reset:read('x-ratelimit-reset'),retryAfter:read('retry-after'),errorMessage:null};
+  try{
+    const clone=typeof response.clone==='function'?response.clone():response;
+    const body=await clone.json().catch(()=>null);
+    if(body&&typeof body==='object')context.errorMessage=typeof body.error==='string'?body.error:(typeof body.message==='string'?body.message:null);
+  }catch{}
+  return context;
+}
 async function readOddsApiIoCooldown(env={},nowMs=Date.now()){
   const kv=store(env);if(!kv?.get)return null;
   try{
     const raw=await kv.get(ODDS_API_IO_COOLDOWN_KEY),entry=raw?JSON.parse(raw):null,resetAtMs=Date.parse(entry?.resetAt||'');
     if(!Number.isFinite(resetAtMs)||resetAtMs<=nowMs)return null;
-    return{resetAt:entry.resetAt,remainingMs:resetAtMs-nowMs,source:'persistent_429_reset'};
+    return{resetAt:entry.resetAt,remainingMs:resetAtMs-nowMs,source:'persistent_429_reset',rateLimitContext:entry.rateLimitContext||null};
   }catch{return null;}
 }
 async function persistOddsApiIoCooldown(env={},response,nowMs=Date.now()){
@@ -118,7 +133,8 @@ async function persistOddsApiIoCooldown(env={},response,nowMs=Date.now()){
   const delayMs=oddsApiIoRetryDelayMs(response,nowMs);
   if(!Number.isFinite(delayMs)||delayMs<=ODDS_API_IO_MAX_RETRY_WAIT_MS)return null;
   const resetAtMs=nowMs+Math.max(0,delayMs-250),resetAt=new Date(resetAtMs).toISOString();
-  const entry={resetAt,observedAt:new Date(nowMs).toISOString(),reason:'odds_api_io_http_429'};
+  const rateLimitContext=await extractRateLimitContext(response);
+  const entry={resetAt,observedAt:new Date(nowMs).toISOString(),reason:'odds_api_io_http_429',rateLimitContext};
   try{await kv.put(ODDS_API_IO_COOLDOWN_KEY,JSON.stringify(entry),{expirationTtl:Math.max(60,Math.ceil((resetAtMs-nowMs)/1000)+60)});return{...entry,remainingMs:resetAtMs-nowMs};}catch{return null;}
 }
 function mergeCachedIntoCandidates(result={},cached=[],candidatesInput=[]){
@@ -227,4 +243,4 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
   }
 }
 
-module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
+module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,extractRateLimitContext,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
