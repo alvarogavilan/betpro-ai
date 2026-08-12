@@ -18,9 +18,11 @@
 // per-minute window.
 
 const RESERVATION_KEY = 'api-football:priority-reservation:v1';
+const PREMATCH_COMPLETION_KEY = 'feed:ingestion:last-preview:v1';
 const DEFAULT_RESERVATION_TTL_MS = 240_000; // covers the worst-case real scan duration observed (~3 min) plus buffer
 
 function kv(env = {}) { return env?.LIVE_KV; }
+function safeJson(value) { try { return JSON.parse(value); } catch (_) { return null; } }
 
 async function reserveCriticalWindow(env = {}, nowMs = Date.now(), ttlMs = DEFAULT_RESERVATION_TTL_MS) {
   const store = kv(env);
@@ -34,17 +36,40 @@ async function reserveCriticalWindow(env = {}, nowMs = Date.now(), ttlMs = DEFAU
   }
 }
 
+function completedAfterReservation(completion = {}, reservation = {}) {
+  const reservedAt = Number(reservation?.reservedAt);
+  const startedAt = Date.parse(completion?.startedAt || completion?.fetchedAt || '');
+  const completedAt = Date.parse(completion?.completedAt || '');
+  return Number.isFinite(reservedAt)
+    && Number.isFinite(startedAt)
+    && Number.isFinite(completedAt)
+    && startedAt >= reservedAt
+    && completedAt >= startedAt;
+}
+
 async function criticalWindowActive(env = {}, nowMs = Date.now()) {
   const store = kv(env);
   if (!store?.get) return false;
   try {
     const raw = await store.get(RESERVATION_KEY);
     if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return Number.isFinite(parsed?.expiresAt) && parsed.expiresAt > nowMs;
+    const parsed = safeJson(raw);
+    if (!Number.isFinite(parsed?.expiresAt) || parsed.expiresAt <= nowMs) return false;
+
+    // 2026-08-13: a governed cycle runs PREMATCH and then LIVE sequentially. PREMATCH reserves
+    // this window at its start, but runFeedPickPipeline persists PREMATCH_COMPLETION_KEY only after
+    // all of its remote provider work and downstream pipeline processing are complete. Therefore a
+    // completion whose own startedAt is at/after this reservation proves the protected owner has
+    // finished and LIVE may proceed without waiting for the conservative 4-minute TTL. If another
+    // isolate has since overwritten RESERVATION_KEY with a newer reservation, an older completion
+    // cannot satisfy startedAt >= reservedAt, so the newer PREMATCH remains protected.
+    const completionRaw = await store.get(PREMATCH_COMPLETION_KEY);
+    const completion = completionRaw ? safeJson(completionRaw) : null;
+    if (completion && completedAfterReservation(completion, parsed)) return false;
+    return true;
   } catch (_) {
     return false;
   }
 }
 
-module.exports = { RESERVATION_KEY, DEFAULT_RESERVATION_TTL_MS, reserveCriticalWindow, criticalWindowActive };
+module.exports = { RESERVATION_KEY, PREMATCH_COMPLETION_KEY, DEFAULT_RESERVATION_TTL_MS, reserveCriticalWindow, completedAfterReservation, criticalWindowActive };
