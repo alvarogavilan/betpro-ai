@@ -23,6 +23,12 @@ name: One-shot Current Main Deploy and Pick Truth
 # bare count; this run also requests diagnosticsLimit=300 so the real per-candidate distribution can
 # be read directly from issue #421 instead of only the previous 5-item sample. Timed to land after the
 # odds-api.io persisted cooldown resets at 15:08:02Z. No threshold/rule change in this trigger itself.
+# 2026-08-12 post-#1019 trigger: the previous cycle (run 31610647035) hit a fresh odds-api.io 429
+# immediately after the prior reset, persisting a cooldown until 16:17:48Z with zero rate-limit
+# context captured; a real 429 from this point on will now record x-ratelimit-limit/-remaining and
+# the body error message, and any insufficient_bookmakers/market_incomplete rows will survive even
+# if Bet365 coverage filters every candidate this cycle. Timed to land after 16:17:48Z. No
+# threshold/rule change in this trigger itself.
 on:
   push:
     branches: [main]
