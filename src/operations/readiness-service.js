@@ -5,6 +5,7 @@ const { registry } = require('../ingestion/provider-orchestrator');
 const EXTERNAL_EFFECTS = Object.freeze({ xPublished: false, telegramSent: false, betPlaced: false, paymentExecuted: false });
 const SECRET_KEYS = ['BETPRO_THE_ODDS_API_KEY','BETPRO_API_FOOTBALL_KEY','BETPRO_FEED_PROVIDER_TOKEN'];
 const MAX_BLOCKED_CANDIDATE_DIAGNOSTICS = 5;
+const MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP = 300;
 const MAX_PROVIDER_RECOVERY_UNITS = 2;
 function nowIso(){ return new Date().toISOString(); }
 function flag(v){ return v === true || String(v || '').toLowerCase() === 'true'; }
@@ -52,16 +53,28 @@ function configuration(env={}, provider='auto'){
 function safeProviderStatus(providerHealth=[]){
   return providerHealth.map(p => ({ providerId:p.providerId, enabled:!!p.enabled, configured:!!p.configured, priority:Number.isFinite(p.priority)?p.priority:null, fallbackProviderIds:Array.isArray(p.fallbackProviderIds)?p.fallbackProviderIds:[], healthStatus:p.healthStatus || null, error:p.error || null, quota:p.quota || null, freshness:p.freshness || null, secrets:Array.isArray(p.secrets) ? p.secrets.map(s => ({ key:s.key, present: has(s.value) })) : [] }));
 }
-function boundedBlockedCandidates(blocked=[]){
-  return (Array.isArray(blocked) ? blocked : []).slice(0, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS).map(item => ({
+function blockedCandidateDiagnosticsLimit(body={}){
+  const requested = Number(body?.diagnosticsLimit);
+  if (!Number.isFinite(requested) || requested <= 0) return MAX_BLOCKED_CANDIDATE_DIAGNOSTICS;
+  return Math.min(Math.trunc(requested), MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP);
+}
+function boundedBlockedCandidates(blocked=[], limit=MAX_BLOCKED_CANDIDATE_DIAGNOSTICS){
+  return (Array.isArray(blocked) ? blocked : []).slice(0, limit).map(item => ({
     eventId: item?.eventId || item?.fixtureId || null,
     homeTeam: item?.homeTeam || item?.home || null,
     awayTeam: item?.awayTeam || item?.away || null,
     kickoff: item?.kickoff || item?.startTime || null,
     market: item?.market || null,
     selection: item?.selection || null,
+    line: Number.isFinite(Number(item?.line)) ? Number(item.line) : null,
     bookmaker: item?.bookmaker || item?.provider || null,
     reasonCodes: [...new Set([...(item?.reasonCodes || []), ...(item?.blockedReasons || []), ...(item?.blockers || [])])],
+    marketIdentity: item?.marketIdentity || null,
+    validBookmakerCount: Number.isFinite(item?.validBookmakerCount) ? item.validBookmakerCount : null,
+    requiredBookmakerCount: Number.isFinite(item?.requiredBookmakerCount) ? item.requiredBookmakerCount : null,
+    selectionsPresent: Array.isArray(item?.selectionsPresent) ? item.selectionsPresent : null,
+    selectionsMissing: Array.isArray(item?.selectionsMissing) ? item.selectionsMissing : null,
+    bookmakerBreakdown: Array.isArray(item?.bookmakerBreakdown) ? item.bookmakerBreakdown : null,
     intelligenceEvidence: item?.intelligenceEvidence || null,
     bet365Reference: item?.bet365Reference || null
   }));
@@ -131,7 +144,7 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   const started=Date.now(); const timestamp=nowIso(); const source = body.source === 'remote' || body.remote === true || body.provider ? 'remote' : 'fixture'; const provider = body.provider || body.requestedProvider || 'auto'; const confirmRemote = explicitConfirmation(body.confirmRemote); const publishRequested = !!(body.publish || body.autopublish || body.telegramSend || body.xPublish || body.externalEffects);
   const runtimeEnv=providerRecoveryEnvironment(env,body);
   const cfg = configuration(runtimeEnv, provider); const healthStart=Date.now(); const providerHealth = await registry(runtimeEnv); const healthMs=ms(healthStart); const runStart=Date.now(); const result = await feedPipeline.runFeedPickPipeline({ env:runtimeEnv, source, requestedProvider: provider, allowRemote: source === 'remote' && confirmRemote, fetchImpl }); const runMs=ms(runStart);
-  const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const diagnostics = summarizeBlocked(result); const blockedCandidates = boundedBlockedCandidates(result.blocked); const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
+  const clv = result.bestPick?.clv || result.picks?.[0]?.clv || null; const kelly = result.bestPick?.kelly || result.picks?.[0]?.kelly || null; const diagnostics = summarizeBlocked(result); const blockedCandidates = boundedBlockedCandidates(result.blocked, blockedCandidateDiagnosticsLimit(body)); const { blockers, warnings } = blockersFrom(result, cfg, { source, confirmRemote, publishRequested }); if (source === 'remote' && providerHealth.length && providerHealth.every(p => p.healthStatus !== 'HEALTHY')) blockers.push('ALL_PROVIDERS_UNHEALTHY');
   const fingerprint = stableHash({ timestamp, source, provider, selectedProvider: result.selectedProvider, bestPick: result.bestPick?.id || null, blockers });
   const status = await operationalReadinessStatus(runtimeEnv, { configuration:cfg, providerHealth, blockers, warnings });
   const recoveryUnits=recoveryProbeUnits(body),recoveryRequested=recoveryUnits>0;
@@ -145,4 +158,4 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   return report;
 }
 async function readinessStatus(env={}){ return { ok:true, dryRun:true, timestamp:nowIso(), ...(await operationalReadinessStatus(env)), note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
-module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS };
+module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, blockedCandidateDiagnosticsLimit, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP };
