@@ -160,22 +160,25 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   // path: fresh Bet365 cache or targeted API-Football bookmaker=8, while preserving the existing
   // The Odds API peer quotes already attached to candidates. Never spend another odds-api.io
   // price request merely because the selected roster was readable.
+  let selectedRateLimitDiscovery=null;
   try{
     const selected=await fetchSelectedBookmakerConsensus(base,env,fetchImpl,nowMs,candidatesInput,base.consensusBookmakers(env));
     const rosterEstablished=selected?.discovery?.selectedEndpointStatus===200||['cache','stale_cache_after_rate_limit'].includes(selected?.discovery?.selectedBookmakersSource);
     if(rosterEstablished){
       if(selected?.discovery?.rateLimited===true&&(!Array.isArray(selected?.events)||selected.events.length===0)){
-        const recovered=await recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,{source:'selected_price_429',selectedBookmakersSource:selected.discovery.selectedBookmakersSource||null});
-        return{...recovered,discovery:{...(recovered.discovery||{}),batchRecoveryConnected:true,recoveryTriggeredBy:'selected_price_429_bet365_first',selectedBookmakerConsensus:selected.discovery}};
+        selectedRateLimitDiscovery=selected.discovery;
+      }else{
+        const feed=selectedBatchFeed(selected,nowMs,Array.isArray(candidatesInput)?candidatesInput.length:0);
+        if(feed.events.length)await writeCache(env,feed.events,nowMs);
+        return feed;
       }
-      const feed=selectedBatchFeed(selected,nowMs,Array.isArray(candidatesInput)?candidatesInput.length:0);
-      if(feed.events.length)await writeCache(env,feed.events,nowMs);
-      return feed;
     }
   }catch(_){/* fall through to the proven resilient legacy path */}
 
+  const selectedRecoveryMeta=()=>selectedRateLimitDiscovery?{batchRecoveryConnected:true,recoveryTriggeredBy:'selected_price_429_reset_aware_multi',selectedBookmakerConsensus:selectedRateLimitDiscovery}:{};
   const firstCapture={response:null};
   let result=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,firstCapture),nowMs,candidatesInput);
+  if(selectedRateLimitDiscovery)result={...result,discovery:{...(result?.discovery||{}),...selectedRecoveryMeta()}};
   if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
   if(result?.discovery?.rateLimited===true){
     const cachedBeforeRetry=await cachedEventsForCandidates(env,candidatesInput,nowMs);
@@ -187,7 +190,7 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
       await sleep(delayMs);
       const retryCapture={response:null};
       const retry=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,retryCapture),nowMs,candidatesInput);
-      result={...retry,discovery:{...(retry?.discovery||{}),rateLimitRetry:{attempted:true,delayMs,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,recovered:Array.isArray(retry?.events)&&retry.events.length>0,stillRateLimited:retry?.discovery?.rateLimited===true}}};
+      result={...retry,discovery:{...(retry?.discovery||{}),...selectedRecoveryMeta(),rateLimitRetry:{attempted:true,delayMs,maxWaitMs:ODDS_API_IO_MAX_RETRY_WAIT_MS,firstAttemptRateLimited:true,recovered:Array.isArray(retry?.events)&&retry.events.length>0,stillRateLimited:retry?.discovery?.rateLimited===true}}};
       if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);
       if(result?.discovery?.rateLimited===true)await persistOddsApiIoCooldown(env,retryCapture.response,nowMs);
     }else if(firstCapture.response){

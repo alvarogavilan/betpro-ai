@@ -107,3 +107,27 @@ test('persisted cooldown expires naturally at reset time',async()=>{
   assert.ok(await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+59_000));
   assert.equal(await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+60_000),null);
 });
+test('selected price 429 falls through to multi endpoint and gets exactly one bounded reset-aware retry',async()=>{
+  const now=Date.now(),kv=memoryKv();
+  let singleCalls=0,multiCalls=0;
+  const fetchImpl=async url=>{
+    const parsed=new URL(String(url));
+    if(parsed.pathname.endsWith('/bookmakers/selected'))return response(200,{selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.pathname.endsWith('/odds/multi')){
+      multiCalls++;
+      return multiCalls===1
+        ? response(429,{error:'rate'},{'retry-after':'0','x-ratelimit-limit':'5000','x-ratelimit-remaining':'0'})
+        : response(200,[]);
+    }
+    if(parsed.pathname.endsWith('/odds')){singleCalls++;return response(429,{error:'rate'});}
+    throw new Error(`unexpected_request:${url}`);
+  };
+  const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',LIVE_KV:kv},fetchImpl,now,[{id:'e1',odds:[]}]);
+  assert.equal(singleCalls,1);
+  assert.equal(multiCalls,2);
+  assert.equal(out.discovery.rateLimited,false);
+  assert.equal(out.discovery.rateLimitRetry.attempted,true);
+  assert.equal(out.discovery.rateLimitRetry.stillRateLimited,false);
+  assert.equal(out.discovery.recoveryTriggeredBy,'selected_price_429_reset_aware_multi');
+  assert.equal(out.discovery.selectedBookmakerConsensus.rateLimited,true);
+});
