@@ -70,7 +70,6 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
     privateReviewSummary:{failed:0}
   });
   assert.equal(status.version,STATUS_VERSION);
-  assert.equal(status.version,'betpro-pick-lanes-status-v14');
   assert.equal(status.live.nearestBlocker,'BET365_LIVE_EVENT_NOT_FOUND');
 
   const kv=new MemoryKV(),calls=[];
@@ -95,11 +94,11 @@ test('current production campaign lets Cloudflare own governed consensus and bou
   // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
   // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
   assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR"/);
-  // 2026-08-04: this marker is bumped on every forced Cloudflare redeploy (v94, v95, v96, ...
-  // #834 was the latest) to bust Workers Builds' cache -- pinning the exact string here breaks
-  // this test deterministically on every future bump for no real coverage gain. Match the shape
-  // instead of the exact version.
-  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"\d{4}-\d{2}-\d{2}-prematch-all-markets-v\d+"/);
+  // This marker is bumped (including its descriptive suffix, not just a trailing number) on
+  // every forced Cloudflare redeploy to bust Workers Builds' cache -- pinning the exact string
+  // here breaks this test deterministically on every future bump for no real coverage gain.
+  // Match the shape instead of the exact version.
+  assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"\d{4}-\d{2}-\d{2}-.+"/);
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);

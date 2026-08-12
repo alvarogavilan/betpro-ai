@@ -19,13 +19,22 @@ function memoryKv(){
   };
 }
 
-test('nearby Retry-After permits exactly one same-cycle retry',async()=>{
+// The selected-bookmaker-roster check (/bookmakers/selected) runs before the legacy retry path
+// on every real call now -- give it its own deterministic, non-429 failure so `calls` below keeps
+// counting exactly what each test asserts about: the legacy price-request retry sequence.
+function rosterUnavailableThenCount(){
   let calls=0;
-  const fetchImpl=async()=>++calls===1
-    ? response(429,{error:'rate'},{'retry-after':'0'})
-    : response(200,[]);
+  return{fetchImpl:async url=>{
+    if(String(url).includes('/bookmakers/selected'))return response(500,{error:'roster_unavailable'});
+    calls++;
+    return calls===1?response(429,{error:'rate'},{'retry-after':'0'}):response(200,[]);
+  },getCalls:()=>calls};
+}
+
+test('nearby Retry-After permits exactly one same-cycle retry',async()=>{
+  const {fetchImpl,getCalls}=rosterUnavailableThenCount();
   const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k'},fetchImpl,Date.now(),[{id:'e1',odds:[]}]);
-  assert.equal(calls,2);
+  assert.equal(getCalls(),2);
   assert.equal(out.discovery.rateLimited,false);
   assert.deepEqual(out.discovery.rateLimitRetry,{attempted:true,delayMs:250,maxWaitMs:65000,firstAttemptRateLimited:true,recovered:false,stillRateLimited:false});
 });
@@ -33,7 +42,10 @@ test('nearby Retry-After permits exactly one same-cycle retry',async()=>{
 test('reset outside bounded wait does not make a second odds-api.io request',async()=>{
   let calls=0;
   const far=new Date(Date.now()+130000).toISOString();
-  const fetchImpl=async()=>{calls++;return response(429,{error:'rate'},{'x-ratelimit-reset':far});};
+  const fetchImpl=async url=>{
+    if(String(url).includes('/bookmakers/selected'))return response(500,{error:'roster_unavailable'});
+    calls++;return response(429,{error:'rate'},{'x-ratelimit-reset':far});
+  };
   const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k'},fetchImpl,Date.now(),[{id:'e1',odds:[]}]);
   assert.equal(calls,1);
   assert.equal(out.discovery.rateLimited,true);
@@ -43,7 +55,10 @@ test('reset outside bounded wait does not make a second odds-api.io request',asy
 
 test('second 429 still falls through after only one retry',async()=>{
   let calls=0;
-  const fetchImpl=async()=>{calls++;return response(429,{error:'rate'},{'retry-after':'0'});};
+  const fetchImpl=async url=>{
+    if(String(url).includes('/bookmakers/selected'))return response(500,{error:'roster_unavailable'});
+    calls++;return response(429,{error:'rate'},{'retry-after':'0'});
+  };
   const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k'},fetchImpl,Date.now(),[{id:'e1',odds:[]}]);
   assert.equal(calls,2);
   assert.equal(out.discovery.rateLimited,true);

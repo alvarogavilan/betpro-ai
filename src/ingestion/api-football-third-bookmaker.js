@@ -29,8 +29,11 @@ function eventKickoff(event={}){return dateMs(event.startsAt||event.kickoff||eve
 function exactFixtureMatch(event={},fixtures=[]){const kickoff=eventKickoff(event);if(!Number.isFinite(kickoff))return null;const matches=(Array.isArray(fixtures)?fixtures:[]).flatMap(row=>{const candidateKickoff=fixtureKickoff(row);if(!Number.isFinite(candidateKickoff)||Math.abs(candidateKickoff-kickoff)>MAX_KICKOFF_DELTA_MS)return[];if(!teamCompatible(eventHome(event),fixtureHome(row))||!teamCompatible(eventAway(event),fixtureAway(row)))return[];return[{row,deltaMs:Math.abs(candidateKickoff-kickoff)}];}).sort((a,b)=>a.deltaMs-b.deltaMs);return matches[0]?.row||null;}
 async function requestJson(fetchImpl,url,apiKey){
   try{
-    const rows=await requestApiFootballRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl});
-    return{ok:true,status:200,body:{response:rows},detail:null,rateLimited:false};
+    // returnPayload:true keeps the full API-Football envelope (paging included), not just the
+    // extracted response rows -- the odds pagination loop below needs paging.total to know when a
+    // real page is the last one instead of always retrying up to the hard cap.
+    const payload=await requestApiFootballRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl,returnPayload:true});
+    return{ok:true,status:200,body:payload,detail:null,rateLimited:false};
   }catch(error){
     const detail=clean(error?.message||error),rateLimited=error?.rateLimited===true||/rate|too many requests/i.test(detail);
     return{ok:false,status:rateLimited?429:0,body:null,detail,rateLimited};
@@ -65,6 +68,7 @@ function rejectedQuoteDiagnostics(odds=[],excludedBookmakers=[],options={}){
 function mergeFixtureIntoOddsRow(oddsRow={},fixtureRow={}){return{...oddsRow,fixture:fixtureRow.fixture,teams:fixtureRow.teams,league:oddsRow.league||fixtureRow.league};}
 function compactFixture(row={}){return{fixture:{id:row?.fixture?.id??null,date:row?.fixture?.date??null,status:row?.fixture?.status??null,venue:row?.fixture?.venue??null,referee:row?.fixture?.referee??null},league:row?.league??null,teams:row?.teams??null};}
 function requiredAdditionalBookmakers(excludedBookmakers=[]){const existing=new Set(excludedBookmakers.map(value=>canonicalBookmakerKey(value)).filter(Boolean)).size;return Math.max(1,Math.min(MAX_API_FOOTBALL_BOOKMAKERS,3-existing));}
+function normalizedOddsAcrossRows(normalized={}){return(Array.isArray(normalized?.events)?normalized.events:[]).flatMap(item=>Array.isArray(item?.odds)?item.odds:[]);}
 
 async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.now(),event={},excludedBookmakers=[],marketSpec={}){
   const market=clean(marketSpec.market)||DEFAULT_MARKET,line=marketSpec.line===undefined?null:marketSpec.line,requiredSelections=Array.isArray(marketSpec.requiredSelections)&&marketSpec.requiredSelections.length?marketSpec.requiredSelections:REQUIRED_SELECTIONS;
@@ -93,11 +97,19 @@ async function fetchApiFootballThirdBookmaker(env={},fetchImpl=fetch,nowMs=Date.
     const pageRows=Array.isArray(oddsResponse.body?.response)?oddsResponse.body.response:[];
     if(!pageRows.length)break;
     accumulatedRows.push(...pageRows);
-    const pageNormalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:accumulatedRows.map(row=>mergeFixtureIntoOddsRow(row,matched))}),pageOdds=pageNormalized.events?.[0]?.odds||[];
+    const pageNormalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:accumulatedRows.map(row=>mergeFixtureIntoOddsRow(row,matched))}),pageOdds=normalizedOddsAcrossRows(pageNormalized);
     if(completeBookmakerGroups(pageOdds,excludedBookmakers,groupOptions).length>=requiredBookmakers)break;
+    // Real evidence (issue #837): a genuinely single-page fixture (e.g. a stale-only quote that can
+    // never satisfy freshness regardless of how many times it's re-requested) was being re-fetched up
+    // to MAX_TARGETED_ODDS_PAGES times even though API-Football's own response already reports there is
+    // no further page -- wasting real, rate-limited requests. Stop as soon as the provider's own
+    // paging.total says this was the last real page; a missing/invalid paging.total (never observed on
+    // a real API-Football response, but defensive here) leaves the existing hard-cap loop unchanged.
+    const totalPages=Number(oddsResponse.body?.paging?.total);
+    if(Number.isFinite(totalPages)&&totalPages>0&&page>=totalPages)break;
   }
   diagnostics.oddsRowsReceived=accumulatedRows.length;
-  const normalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:accumulatedRows.map(row=>mergeFixtureIntoOddsRow(row,matched))}),normalizedOdds=normalized.events?.[0]?.odds||[];
+  const normalized=fromApiFootball({source:'api-football-third-bookmaker',fetchedAt:new Date(nowMs).toISOString(),response:accumulatedRows.map(row=>mergeFixtureIntoOddsRow(row,matched))}),normalizedOdds=normalizedOddsAcrossRows(normalized);
   diagnostics.completeBookmakers=completeBookmakerDiagnostics(normalizedOdds,excludedBookmakers,nowMs,groupOptions);
   diagnostics.rejectedQuotes=rejectedQuoteDiagnostics(normalizedOdds,excludedBookmakers,groupOptions);
   const groups=completeBookmakerGroups(normalizedOdds,excludedBookmakers,groupOptions);

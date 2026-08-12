@@ -364,8 +364,11 @@ test('skips a stale third bookmaker and accepts the second candidate only when i
       fixtureProbe++;
       return response({response:[fixtureProbe===1?firstFixture:secondFixture]});
     }
-    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='701')return response({response:[apiFootballOdds(stale,701,'10Bet')]});
-    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='702')return response({response:[apiFootballOdds(fresh,702,'Pinnacle')]});
+    // Real API-Football /odds responses always carry paging.total -- a single real bookmaker row for
+    // one exact fixture is genuinely a one-page result, so paging:{current:1,total:1} here matches
+    // production, not a simplification for the test's sake.
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='701')return response({paging:{current:1,total:1},response:[apiFootballOdds(stale,701,'10Bet')]});
+    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='702')return response({paging:{current:1,total:1},response:[apiFootballOdds(fresh,702,'Pinnacle')]});
     throw new Error(`unexpected_request:${url}`);
   };
 
