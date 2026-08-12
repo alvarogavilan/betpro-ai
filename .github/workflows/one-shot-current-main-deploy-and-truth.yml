@@ -18,6 +18,11 @@ name: One-shot Current Main Deploy and Pick Truth
 # 2026-08-12 post-odds-api.io-reset trigger: the previous run landed mid-cooldown (persisted reset at
 # 14:07:59Z) with zero Bet365 reference data to work with; rerun now that odds-api.io is available
 # again, to observe PR #1016 against real live Bet365 reference data.
+# 2026-08-12 post-#1018 trigger: insufficient_bookmakers/market_incomplete rejections now carry a real
+# per-bookmaker breakdown (canonical bookmaker, selections present/missing, freshness) instead of a
+# bare count; this run also requests diagnosticsLimit=300 so the real per-candidate distribution can
+# be read directly from issue #421 instead of only the previous 5-item sample. Timed to land after the
+# odds-api.io persisted cooldown resets at 15:08:02Z. No threshold/rule change in this trigger itself.
 on:
   push:
     branches: [main]
@@ -107,7 +112,7 @@ jobs:
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
+            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false,"diagnosticsLimit":300}' \
             --output prematch-readiness.json
           cat prematch-readiness.json
 
