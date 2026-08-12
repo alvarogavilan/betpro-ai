@@ -1,0 +1,149 @@
+name: Paid Provider Capability Audit (one-off)
+
+# 2026-08-12 CEO architectural directive: BetPro already pays for two data providers (API-Football
+# Ultra confirmed via issue #837's real account/subscription check; the-odds-api plan unconfirmed)
+# while odds-api.io is FREE (500 req/day) and has been the single point of failure blocking every
+# real pick this session. Before migrating anything, get the real, current, secret-free answer from
+# each provider's own account/subscription endpoints -- never guessed -- using the three read-only
+# diagnostic admin routes already built for exactly this (handleApiFootballMinimalDiagnostic,
+# handleTheOddsApiMinimalDiagnostic, handleOddsApiIoAccountDiagnostic). Deploys exact main first so
+# the just-raised API-Football third-source attempt cap (12) is live, then makes exactly one real
+# read-only call to each provider's own account endpoint. No pick/runtime logic change in the
+# workflow itself.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paid-provider-capability-audit-once.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-paid-provider-capability-audit-once
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout exact main commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Install dependencies reproducibly
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+
+      - name: Validate exact deployed candidate
+        run: npm run ci
+
+      - name: Deploy exact current main Worker
+        run: npm run deploy
+
+      - name: Wait for propagation
+        run: sleep 15
+
+      - name: API-Football real account/subscription status
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/audit-only-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output api-football-diagnostic.json \
+            --write-out '%{http_code}')
+          echo "api_football_diagnostic_http_status=$status"
+          cat api-football-diagnostic.json || true
+          exit 0
+
+      - name: the-odds-api.com real account/bookmaker coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/the-odds-api-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output the-odds-api-diagnostic.json \
+            --write-out '%{http_code}')
+          echo "the_odds_api_diagnostic_http_status=$status"
+          cat the-odds-api-diagnostic.json || true
+          exit 0
+
+      - name: odds-api.io real account/selected-bookmakers status
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/odds-api-io-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output odds-api-io-diagnostic.json \
+            --write-out '%{http_code}')
+          echo "odds_api_io_diagnostic_http_status=$status"
+          cat odds-api-io-diagnostic.json || true
+          exit 0
+
+      - name: Publish redacted capability audit
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+            const apiFootball=read('api-football-diagnostic.json')||{};
+            const theOddsApi=read('the-odds-api-diagnostic.json')||{};
+            const oddsApiIo=read('odds-api-io-diagnostic.json')||{};
+            const payload={
+              generatedAt:new Date().toISOString(),workflowRunId:context.runId,sha:context.sha,
+              apiFootball:{ok:apiFootball.ok===true,plan:apiFootball.plan||null,dailyLimit:apiFootball.dailyLimit??null,requestsUsed:apiFootball.requestsUsed??null,requestsRemaining:apiFootball.requestsRemaining??null,httpStatus:apiFootball.httpStatus??null,classification:apiFootball.classification||null},
+              theOddsApi:{ok:theOddsApi.ok===true,footballSportKeysCount:theOddsApi?.sports?.footballSportKeys?.length??null,probedSportKey:theOddsApi?.odds?.probedSportKey||null,bookmakersReturned:theOddsApi?.odds?.bookmakersReturned||[],bookmakerCount:theOddsApi?.odds?.bookmakerCount??null,lastUpdate:theOddsApi?.odds?.lastUpdate||null,requestsRemaining:theOddsApi?.odds?.requestsRemaining||null,requestsUsed:theOddsApi?.odds?.requestsUsed||null,conclusion:theOddsApi.conclusion||null},
+              oddsApiIo:{ok:oddsApiIo.ok===true,httpStatus:oddsApiIo.httpStatus??null,selectedBookmakers:oddsApiIo.selectedBookmakers||[],selectedBookmakerCount:oddsApiIo.selectedBookmakerCount??null,rawResponseBody:oddsApiIo.rawResponseBody||null}
+            };
+            const bet365InTheOddsApi=payload.theOddsApi.bookmakersReturned.some(b=>String(b).toLowerCase().includes('bet365'));
+            const body=[
+              'Paid provider capability audit (real, secret-free, read-only production calls).',
+              '',
+              `the-odds-api.com bookmakers include Bet365: ${bet365InTheOddsApi ? 'YES' : 'NO'}`,
+              '',
+              '```json',JSON.stringify(payload,null,2),'```'
+            ].join('\n');
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body});
+            console.log(JSON.stringify(payload));
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paid-provider-capability-audit-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            api-football-diagnostic.json
+            the-odds-api-diagnostic.json
+            odds-api-io-diagnostic.json

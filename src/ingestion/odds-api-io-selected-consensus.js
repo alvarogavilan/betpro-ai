@@ -7,7 +7,14 @@ const SELECTED_BOOKMAKERS_FRESH_TTL_MS=10*60*1000;
 const SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS=6*60*60*1000;
 const MAX_SCAN_LIMIT=12;
 const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
-const MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=4;
+// 2026-08-12 CEO architectural directive: BetPro already pays for API-Football (75,000
+// req/day budget) but this ceiling previously matched odds-api.io's free-tier scarcity
+// (4), meaning even a full governed cycle of MAX_SCAN_LIMIT candidates could only ever get
+// a real API-Football Bet365 attempt for the first 4 -- the rest silently never got a
+// chance at the paid provider at all. Raised to match MAX_SCAN_LIMIT so every candidate
+// actually scanned this cycle gets a real attempt; still explicitly bounded (never
+// unlimited) and still only ever consulted for candidates genuinely missing a third book.
+const MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=12;
 const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR','Unibet']);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
 const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));
