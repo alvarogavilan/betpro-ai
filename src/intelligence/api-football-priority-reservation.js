@@ -18,9 +18,11 @@
 // per-minute window.
 
 const RESERVATION_KEY = 'api-football:priority-reservation:v1';
+const PREMATCH_COMPLETION_KEY = 'feed:ingestion:last-preview:v1';
 const DEFAULT_RESERVATION_TTL_MS = 240_000; // covers the worst-case real scan duration observed (~3 min) plus buffer
 
 function kv(env = {}) { return env?.LIVE_KV; }
+function safeJson(value) { try { return JSON.parse(value); } catch (_) { return null; } }
 
 async function reserveCriticalWindow(env = {}, nowMs = Date.now(), ttlMs = DEFAULT_RESERVATION_TTL_MS) {
   const store = kv(env);
@@ -34,17 +36,40 @@ async function reserveCriticalWindow(env = {}, nowMs = Date.now(), ttlMs = DEFAU
   }
 }
 
+function completedAfterReservation(completion = {}, reservation = {}) {
+  const reservedAt = Number(reservation?.reservedAt);
+  const startedAt = Date.parse(completion?.startedAt || completion?.fetchedAt || '');
+  const completedAt = Date.parse(completion?.completedAt || '');
+  return completion?.ok === true
+    && Number.isFinite(reservedAt)
+    && Number.isFinite(startedAt)
+    && Number.isFinite(completedAt)
+    && startedAt >= reservedAt
+    && completedAt >= startedAt;
+}
+
 async function criticalWindowActive(env = {}, nowMs = Date.now()) {
   const store = kv(env);
   if (!store?.get) return false;
   try {
     const raw = await store.get(RESERVATION_KEY);
     if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return Number.isFinite(parsed?.expiresAt) && parsed.expiresAt > nowMs;
+    const parsed = safeJson(raw);
+    if (!Number.isFinite(parsed?.expiresAt) || parsed.expiresAt <= nowMs) return false;
+
+    // A governed cycle invokes PREMATCH before LIVE. runFeedPickPipeline persists this completion
+    // snapshot only after its remote provider work and downstream processing have finished. A
+    // successful completion whose startedAt is at/after the reservation therefore proves that the
+    // protected PREMATCH owner has finished and the sequential LIVE lane may use the provider
+    // window immediately. Failed PREMATCH runs keep the conservative reservation; an older
+    // completion cannot release a newer concurrent reservation because startedAt < reservedAt.
+    const completionRaw = await store.get(PREMATCH_COMPLETION_KEY);
+    const completion = completionRaw ? safeJson(completionRaw) : null;
+    if (completion && completedAfterReservation(completion, parsed)) return false;
+    return true;
   } catch (_) {
     return false;
   }
 }
 
-module.exports = { RESERVATION_KEY, DEFAULT_RESERVATION_TTL_MS, reserveCriticalWindow, criticalWindowActive };
+module.exports = { RESERVATION_KEY, PREMATCH_COMPLETION_KEY, DEFAULT_RESERVATION_TTL_MS, reserveCriticalWindow, completedAfterReservation, criticalWindowActive };

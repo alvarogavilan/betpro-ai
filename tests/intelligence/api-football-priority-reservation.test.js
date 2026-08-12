@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { reserveCriticalWindow, criticalWindowActive, RESERVATION_KEY, DEFAULT_RESERVATION_TTL_MS } = require('../../src/intelligence/api-football-priority-reservation');
+const { reserveCriticalWindow, criticalWindowActive, RESERVATION_KEY, PREMATCH_COMPLETION_KEY, DEFAULT_RESERVATION_TTL_MS } = require('../../src/intelligence/api-football-priority-reservation');
 
 class MemoryKV {
   constructor() { this.map = new Map(); }
@@ -16,6 +16,47 @@ test('reserving a critical window makes it active until it expires', async () =>
   assert.equal(await criticalWindowActive(env, now), true);
   assert.equal(await criticalWindowActive(env, now + 5_000), true);
   assert.equal(await criticalWindowActive(env, now + 10_001), false);
+});
+
+test('successful PREMATCH completion releases the same governed-cycle reservation for LIVE', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const reservedAt = Date.parse('2026-08-13T00:00:00.000Z');
+  await reserveCriticalWindow(env, reservedAt, 240_000);
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: true,
+    fetchedAt: new Date(reservedAt).toISOString(),
+    startedAt: new Date(reservedAt).toISOString(),
+    completedAt: new Date(reservedAt + 52_000).toISOString()
+  }));
+  assert.equal(await criticalWindowActive(env, reservedAt + 52_001), false);
+});
+
+test('failed PREMATCH keeps the conservative reservation active', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const reservedAt = Date.parse('2026-08-13T00:00:00.000Z');
+  await reserveCriticalWindow(env, reservedAt, 240_000);
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: false,
+    startedAt: new Date(reservedAt).toISOString(),
+    completedAt: new Date(reservedAt + 20_000).toISOString()
+  }));
+  assert.equal(await criticalWindowActive(env, reservedAt + 20_001), true);
+});
+
+test('an older completion cannot release a newer concurrent PREMATCH reservation', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const oldStart = Date.parse('2026-08-13T00:00:00.000Z');
+  await kv.put(PREMATCH_COMPLETION_KEY, JSON.stringify({
+    ok: true,
+    startedAt: new Date(oldStart).toISOString(),
+    completedAt: new Date(oldStart + 90_000).toISOString()
+  }));
+  const newerReservation = oldStart + 60_000;
+  await reserveCriticalWindow(env, newerReservation, 240_000);
+  assert.equal(await criticalWindowActive(env, newerReservation + 31_000), true);
 });
 
 test('no reservation means the window is never active', async () => {
