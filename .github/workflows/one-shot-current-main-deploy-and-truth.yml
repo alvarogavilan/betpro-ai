@@ -7,6 +7,8 @@ name: One-shot Current Main Deploy and Pick Truth
 # 2026-08-12 billing-unblocked trigger: deploy exact safe main and run one governed PREMATCH truth cycle.
 # 2026-08-12 post-#1013 trigger: real paging.total bug fixed and merged; deploy exact main and run
 # one governed PREMATCH truth cycle again. No pick/runtime logic change in this trigger itself.
+# 2026-08-12 post-hourly-reset trigger: rerun exactly once after the observed odds-api.io 429 window;
+# no pick/runtime logic change in this trigger itself.
 on:
   push:
     branches: [main]
