@@ -12,6 +12,9 @@ name: One-shot Current Main Deploy and Pick Truth
 # 2026-08-12 post-#1014 trigger: selected-roster 429 now routes through the reset-aware /odds/multi
 # recovery instead of jumping straight to the API-Football fallback; deploy exact main and run one
 # real governed PREMATCH cycle to observe it against production.
+# 2026-08-12 post-#1016 trigger: Bet365 reference now materializes into a real quote row before the
+# >=3-bookmaker consensus gate runs, instead of arriving too late to be counted; deploy exact main
+# and run one real governed PREMATCH cycle to observe it against production.
 on:
   push:
     branches: [main]
