@@ -13,10 +13,10 @@ function status(version=STATUS_VERSION){return{version,at:'2026-07-22T10:30:00.0
 const PREVIOUS_OPERATIONAL_SIGNATURE='betpro-pick-lanes-status-v13:previous-operational-signature';
 
 test('current operational version forces one fresh Telegram diagnostic',()=>{
-  assert.equal(STATUS_VERSION,'betpro-pick-lanes-status-v14');
-  assert.equal(PICK_LANE_TELEGRAM_STATUS_KEY,'scheduler:pick-lanes:telegram-status:v12');
+  assert.equal(STATUS_VERSION,'betpro-pick-lanes-status-v16');
+  assert.equal(PICK_LANE_TELEGRAM_STATUS_KEY,'scheduler:pick-lanes:telegram-status:v14');
   assert.notEqual(PREVIOUS_OPERATIONAL_SIGNATURE,pickLaneOperationalSignature(status()));
-  assert.match(buildPickLaneOperationalTelegramMessage(status()),/betpro-pick-lanes-status-v14/);
+  assert.match(buildPickLaneOperationalTelegramMessage(status()),/betpro-pick-lanes-status-v16/);
 });
 
 test('refreshed telemetry notifies once through private review and then becomes idempotent',async()=>{
@@ -29,6 +29,6 @@ test('refreshed telemetry notifies once through private review and then becomes 
   assert.equal(first.privateDestination,true);
   assert.equal(second.idempotent,true);
   assert.equal(calls.length,1);
-  assert.match(calls[0].text,/betpro-pick-lanes-status-v14/);
+  assert.match(calls[0].text,/betpro-pick-lanes-status-v16/);
   assert.match(calls[0].text,/destino privado sí/);
 });

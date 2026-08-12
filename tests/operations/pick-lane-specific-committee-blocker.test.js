@@ -41,18 +41,18 @@ test('status v14 exposes the specific governed cause without candidate details',
     combination:{attempted:false,legCount:0,reviewRequested:false,verifiedReceipt:false,nearestBlocker:'TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED'},
     overall:{verifiedReceipts:0}
   });
-  assert.equal(status.version,'betpro-pick-lanes-status-v14');
+  assert.equal(status.version,'betpro-pick-lanes-status-v16');
   assert.equal(status.prematch.nearestBlocker,'NON_POSITIVE_EXPECTED_VALUE');
   const message=module.buildPickLaneOperationalTelegramMessage(status);
-  assert.match(message,/betpro-pick-lanes-status-v14/);
+  assert.match(message,/betpro-pick-lanes-status-v16/);
   assert.match(message,/bloqueo NON_POSITIVE_EXPECTED_VALUE/);
   assert.doesNotMatch(message,/fixtureId|selection|decimalOdd|messageId|chatId/i);
 });
 
 test('production wrapper rotates the Telegram idempotency key for one fresh diagnosis',()=>{
   const source=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
-  assert.match(source,/scheduler:pick-lanes:telegram-status:v12/);
-  assert.match(source,/betpro-pick-lanes-status-v14/);
+  assert.match(source,/scheduler:pick-lanes:telegram-status:v14/);
+  assert.match(source,/betpro-pick-lanes-status-v16/);
   assert.match(source,/unknown_market/);
   assert.match(source,/MISSING_\[A-Z0-9_\]\+_EVIDENCE/);
   assert.match(source,/COMMITTEE_VETO_\[A-Z0-9_\]\+/);

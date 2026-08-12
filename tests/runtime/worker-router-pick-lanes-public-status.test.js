@@ -12,7 +12,7 @@ class MemoryKV{
 
 function redactedPickLanes(){return{
   ok:true,
-  version:'betpro-pick-lanes-status-v14',
+  version:'betpro-pick-lanes-status-v16',
   at:'2026-07-22T02:00:00.000Z',
   scheduler:{status:'completed',source:'remote',selectedProvider:'the-odds-api',eventsReceived:18,opportunitiesAccepted:4,opportunitiesRejected:14,providerError:null,rejectionReasons:[{reason:'NO_VALUE',count:9}]},
   prematch:{candidates:1,reviewsRequested:1,verifiedReceipts:1,failed:0,eventsReceived:18,opportunitiesAccepted:4,opportunitiesRejected:14,blockers:[],nearestBlocker:null},
@@ -36,7 +36,7 @@ function environment(pickLanes=redactedPickLanes()){
 test('public pick status includes the persisted redacted prematch LIVE and combination lanes',async()=>{
   const {publicPickStatus}=await loadModule();
   const status=await publicPickStatus(environment());
-  assert.equal(status.pickLanes.version,'betpro-pick-lanes-status-v14');
+  assert.equal(status.pickLanes.version,'betpro-pick-lanes-status-v16');
   assert.equal(status.pickLanes.prematch.reviewsRequested,1);
   assert.equal(status.pickLanes.live.nearestBlocker,'THREE_BOOKMAKER_CONSENSUS_REQUIRED');
   assert.equal(status.pickLanes.combination.nearestBlocker,'TWO_ELIGIBLE_DISTINCT_PICKS_REQUIRED');

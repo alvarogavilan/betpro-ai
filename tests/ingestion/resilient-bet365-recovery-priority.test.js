@@ -37,7 +37,7 @@ test('seventh candidate with two exact complete peers is tried first instead of 
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'e7');
   assert.deepEqual(oddsFixtureCalls,[707],'closest-to-consensus candidate must consume the first targeted Bet365 request');
-  assert.equal(result.discovery.bet365RecoveryPrioritization.mode,'complete_peer_depth_then_kickoff');
+  assert.equal(result.discovery.bet365RecoveryPrioritization.mode,'complete_exact_line_peer_depth_then_kickoff');
   assert.equal(result.discovery.bet365RecoveryPrioritization.candidatesReceived,7);
   assert.equal(result.discovery.bet365RecoveryPrioritization.topPeerDepth,2);
   const books=new Set(result.events[0].odds.filter(row=>row.market==='match_winner').map(row=>String(row.bookmaker).toLowerCase()));

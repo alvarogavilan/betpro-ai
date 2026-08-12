@@ -138,7 +138,10 @@ test('a real PREMATCH cycle is never overwritten by a later LIVE-only tick, and 
     governedCycle:liveOnlyCycle,
     privateReviewSummary:{failed:0}
   },{fetchImpl:async()=>({ok:true,status:200,json:async()=>({ok:true,result:{message_id:2,chat:{id:'chat'}}})})});
-  assert.equal(liveOnlyResult.status.prematch.attempted,false,'this tick itself genuinely skipped PREMATCH');
+  // reportPickLaneOperationalCycle notifies/returns the merged persisted view (see "Notify Telegram
+  // from merged persisted lane status"), so this tick's own return value already reflects the
+  // rolled-forward PREMATCH section from the real earlier tick, not a same-tick-only build.
+  assert.equal(liveOnlyResult.status.prematch.attempted,true,'the rolled-forward PREMATCH section still reflects the last real attempt, not this LIVE-only tick');
 
   const persisted=JSON.parse(await kv.get(PICK_LANE_STATUS_KEY));
   assert.equal(persisted.prematch.candidates,2,'the real PREMATCH result from the earlier tick must survive the LIVE-only tick');

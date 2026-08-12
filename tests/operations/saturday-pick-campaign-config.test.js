@@ -5,11 +5,11 @@ const fs=require('node:fs');
 const wrangler=fs.readFileSync('wrangler.toml','utf8');
 
 test('current governed campaign preserves Bet365 consensus and dry-run safety',()=>{
-  // 2026-08-04: these deployment/campaign markers bump on every forced Cloudflare redeploy
-  // (v94, v95, v96, ... latest via #834) to bust Workers Builds' cache -- match the shape
-  // instead of an exact version, which would otherwise break this test on every future bump.
-  assert.match(wrangler,/august-4-prematch-scan-v\d+-2026-08-04/);
-  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-04-prematch-all-markets-v\d+"/);
+  // These deployment/campaign markers bump (including their descriptive suffix, not just a
+  // trailing number) on every forced Cloudflare redeploy to bust Workers Builds' cache -- match
+  // the shape instead of an exact string, which would otherwise break this test on every bump.
+  assert.match(wrangler,/# Deployment marker: .+-v\d+-\d{4}-\d{2}-\d{2}/);
+  assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "\d{4}-\d{2}-\d{2}-.+"/);
   assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"/);
   assert.match(wrangler,/crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*"\]/);
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
