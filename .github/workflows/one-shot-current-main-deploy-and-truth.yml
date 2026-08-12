@@ -4,6 +4,7 @@ name: One-shot Current Main Deploy and Pick Truth
 # provider minute window so unrelated deployment/preflight traffic cannot consume API-Football's
 # minute budget immediately before the candidate-aware Bet365 recovery starts.
 # 2026-08-11 post-reset trigger: no-op workflow comment only; no pick/runtime logic change.
+# 2026-08-12 billing-unblocked trigger: deploy exact safe main and run one governed PREMATCH truth cycle.
 on:
   push:
     branches: [main]
