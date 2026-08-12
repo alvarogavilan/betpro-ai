@@ -1,4 +1,4 @@
-import {privateReviewTelegramCredentials} from './private-review-telegram-sender.js';
+import {privateReviewTelegramCredentials,sendPrivateReviewTestMessage} from './private-review-telegram-sender.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function text(value){return String(value??'').trim();}
@@ -14,4 +14,16 @@ export function privateTelegramReadiness(env={}){
   return{ok:blockers.length===0,ready:blockers.length===0,tokenConfigured:Boolean(credentials.token),privateChatConfigured:Boolean(credentials.chatId),privateDestination:credentials.privateDestination===true,kvReady,tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,blockers,safety:{privateOnly:true,humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false}};
 }
 export async function handlePrivateTelegramReadinessAdmin(request,env={}){if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized'},401);if(request.method!=='GET')return json({ok:false,error:'method_not_allowed'},405);const result=privateTelegramReadiness(env);return json(result,result.ready?200:424);}
-export default{privateTelegramReadiness,handlePrivateTelegramReadinessAdmin};
+// A real, redacted proof of Telegram delivery -- distinct from privateTelegramReadiness above,
+// which only confirms credentials are *configured*. This sends an actual, clearly-labeled TEST
+// message through the real private-review credential resolution and never touches Shadow
+// Ledger/LIVE_KV, so it can be run safely at any time, including with zero real pick candidates.
+// The response never includes the bot token or chat id -- only source labels, a boolean
+// chatIdMatch, and Telegram's own httpStatus/errorCode/description on failure.
+export async function handlePrivateReviewTelegramTestAdmin(request,env={}){
+  if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN))return json({ok:false,error:'unauthorized'},401);
+  if(request.method!=='POST')return json({ok:false,error:'method_not_allowed'},405);
+  const result=await sendPrivateReviewTestMessage(env);
+  return json({...result,test:true,safety:{shadowLedgerTouched:false,liveKvTouched:false,realPick:false}},result.ok?200:424);
+}
+export default{privateTelegramReadiness,handlePrivateTelegramReadinessAdmin,handlePrivateReviewTelegramTestAdmin};

@@ -1,0 +1,129 @@
+name: Telegram Private Review Transport Test (one-off)
+
+# 2026-08-12 CEO directive: "no vale telegram ready = true, quiero evidencia de entrega real."
+# Every one-shot cycle's privateReview stage has repeatedly reported TELEGRAM_SEND_FAILED while
+# retrying delivery of an already-persisted SHADOW_PENDING_HUMAN_REVIEW record, and the existing
+# readiness check only confirms credentials are *configured*, not that a real send succeeds. This
+# workflow deploys exact main (so the new /api/admin/picks/review/telegram-test route exists) and
+# sends one real, clearly-labeled TEST message through the private-review credential path -- never
+# touching Shadow Ledger or any pick state -- to prove or disprove real delivery before waiting on
+# the first real pick. Triggered manually via push to this exact file path; not part of the
+# recurring one-shot so it never spams the private chat on every deploy.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-transport-test-once.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-telegram-transport-test-once
+  cancel-in-progress: false
+
+jobs:
+  test-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout exact main commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Install dependencies reproducibly
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+
+      - name: Validate exact deployed candidate
+        run: npm run ci
+
+      - name: Deploy exact current main Worker
+        run: npm run deploy
+
+      - name: Wait for propagation
+        run: sleep 15
+
+      - name: Check Telegram webhook diagnostics before sending
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/review/webhook-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output telegram-webhook-diagnostics.json \
+            --write-out '%{http_code}')
+          echo "telegram_webhook_diagnostics_http_status=$status"
+          cat telegram-webhook-diagnostics.json || true
+          exit 0
+
+      - name: Send one real, clearly-labeled TEST message (no Shadow Ledger, no pick state)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --request POST "$base/api/admin/picks/review/telegram-test" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output telegram-transport-test.json \
+            --write-out '%{http_code}')
+          echo "telegram_transport_test_http_status=$status"
+          cat telegram-transport-test.json || true
+          exit 0
+
+      - name: Publish redacted result
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+            const webhook=read('telegram-webhook-diagnostics.json')||{};
+            const test=read('telegram-transport-test.json')||{};
+            const payload={
+              generatedAt:new Date().toISOString(),workflowRunId:context.runId,sha:context.sha,
+              webhookDiagnostics:{ok:webhook.ok===true,lastErrorMessage:webhook.lastErrorMessage||null,lastErrorDate:webhook.lastErrorDate||null,pendingUpdateCount:webhook.pendingUpdateCount??null,urlConfigured:Boolean(webhook.url)},
+              transportTest:{ok:test.ok===true,error:test.error||null,messageId:test.messageId||null,chatIdMatch:test.chatIdMatch??null,tokenSource:test.tokenSource||null,chatIdSource:test.chatIdSource||null,attempts:Array.isArray(test.attempts)?test.attempts.map(a=>({tokenSource:a.tokenSource,chatIdSource:a.chatIdSource,ok:a.ok,httpStatus:a.httpStatus,errorCode:a.errorCode,description:a.description})):[],safety:test.safety||null}
+            };
+            const body=[
+              'Telegram private review transport test (one-off, does not replace the PREMATCH truth snapshot above).',
+              '',
+              payload.transportTest.ok?'REAL TELEGRAM DELIVERY CONFIRMED: a live TEST message reached the private chat.':'REAL TELEGRAM DELIVERY FAILED: see attempts below for the exact Telegram-side reason per credential pair.',
+              '','```json',JSON.stringify(payload,null,2),'```'
+            ].join('\n');
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body});
+            console.log(JSON.stringify(payload));
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-transport-test-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            telegram-webhook-diagnostics.json
+            telegram-transport-test.json

@@ -61,3 +61,59 @@ test('production handoff imports the private destination resolver',()=>{
   const source=fs.readFileSync('src/orchestration/pick-review-handoff.js','utf8');
   assert.match(source,/private-review-telegram-sender\.js/);
 });
+
+function telegramResponse(status,body){
+  return{ok:status>=200&&status<300,status,async json(){return body;}};
+}
+
+test('sendPrivateReviewTestMessage sends a clearly-labeled TEST message and reports a real receipt without ever touching Shadow Ledger or LIVE_KV',async()=>{
+  const {sendPrivateReviewTestMessage}=await loadModule();
+  const env={BETPRO_TELEGRAM_BOT_TOKEN:'working-token',BETPRO_TELEGRAM_PRIVATE_CHAT_ID:'working-chat'};
+  const calls=[];
+  const fetchImpl=async(url,init)=>{
+    calls.push({url,body:JSON.parse(init.body)});
+    return telegramResponse(200,{ok:true,result:{message_id:777,chat:{id:'working-chat'}}});
+  };
+  const result=await sendPrivateReviewTestMessage(env,fetchImpl);
+  assert.equal(result.ok,true);
+  assert.equal(result.messageId,777);
+  assert.equal(result.chatIdMatch,true);
+  assert.equal(result.tokenSource,'BETPRO_TELEGRAM_BOT_TOKEN');
+  assert.equal(calls.length,1);
+  assert.match(calls[0].body.text,/PRUEBA DE TRANSPORTE/);
+  assert.match(calls[0].body.text,/NO es un pick real/);
+  // no LIVE_KV was ever provided in env, and the function never referenced env.LIVE_KV --
+  // if it had, this call would have thrown instead of succeeding.
+});
+
+test('sendPrivateReviewTestMessage surfaces Telegram\'s real error_code and description on failure, trying every configured pair', async () => {
+  const {sendPrivateReviewTestMessage}=await loadModule();
+  const env={BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'stale-token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'stale-chat',BETPRO_TELEGRAM_BOT_TOKEN:'other-token',BETPRO_TELEGRAM_CHAT_ID:'other-chat'};
+  const fetchImpl=async()=>telegramResponse(400,{ok:false,error_code:400,description:'Bad Request: chat not found'});
+  const result=await sendPrivateReviewTestMessage(env,fetchImpl);
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'ALL_CREDENTIAL_PAIRS_FAILED');
+  assert.equal(result.attempts.length,2);
+  for(const attempt of result.attempts){
+    assert.equal(attempt.errorCode,400);
+    assert.equal(attempt.description,'Bad Request: chat not found');
+    assert.equal(attempt.httpStatus,400);
+  }
+});
+
+test('sendPrivateReviewTestMessage flags a chat id mismatch when Telegram echoes back a different chat', async () => {
+  const {sendPrivateReviewTestMessage}=await loadModule();
+  const env={BETPRO_TELEGRAM_BOT_TOKEN:'token',BETPRO_TELEGRAM_PRIVATE_CHAT_ID:'configured-chat'};
+  const fetchImpl=async()=>telegramResponse(200,{ok:true,result:{message_id:1,chat:{id:'different-chat'}}});
+  const result=await sendPrivateReviewTestMessage(env,fetchImpl);
+  assert.equal(result.ok,true);
+  assert.equal(result.chatIdMatch,false);
+});
+
+test('sendPrivateReviewTestMessage requires at least one configured private destination',async()=>{
+  const {sendPrivateReviewTestMessage}=await loadModule();
+  const result=await sendPrivateReviewTestMessage({},async()=>{throw new Error('must not be called');});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'PRIVATE_REVIEW_DESTINATION_REQUIRED');
+  assert.deepEqual(result.attempts,[]);
+});

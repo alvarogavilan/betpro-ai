@@ -179,10 +179,19 @@ async function readLatestShadowRecord(env={}){
 // persisted state -- it only records a notificationStatus on the same record so the
 // candidate remains visible and retryable. record.state is intentionally left untouched
 // on every failure branch below.
-async function markNotificationFailed({env={},record,key,options={},error}={}){
+// sendPendingReviewTelegram already captures Telegram's own httpStatus/errorCode/description
+// (see private-telegram-pick-admin.js's sendPrivateTelegram) -- previously only the generic
+// error code (e.g. "TELEGRAM_SEND_FAILED") reached this point and got persisted, so a real
+// send failure (bad token, wrong chat, bot blocked) was indistinguishable from any other
+// failure in both the readiness output and the persisted record. diagnostics carries that
+// real detail through so it survives in the ledger for the next readiness check to read.
+function notificationFailureDiagnostics(sent={}){
+  return{code:text(sent?.error||'TELEGRAM_REVIEW_SEND_FAILED'),httpStatus:Number.isFinite(sent?.httpStatus)?sent.httpStatus:null,errorCode:Number.isFinite(sent?.errorCode)?sent.errorCode:null,description:text(sent?.detail).slice(0,200)||null};
+}
+async function markNotificationFailed({env={},record,key,options={},error,diagnostics=null}={}){
   if(!env?.LIVE_KV?.put)return;
-  const at=nowIso(options);
-  const updated={...record,telegram:{...(record.telegram||{}),notificationStatus:'NOTIFICATION_FAILED',lastNotificationError:text(error).slice(0,160),lastNotificationAttemptAt:at},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PRIVATE_REVIEW_NOTIFICATION_FAILED',at,error:text(error).slice(0,160)}]};
+  const at=nowIso(options),summary=diagnostics||notificationFailureDiagnostics({error});
+  const updated={...record,telegram:{...(record.telegram||{}),notificationStatus:'NOTIFICATION_FAILED',lastNotificationError:summary.code,lastNotificationErrorDetail:summary,lastNotificationAttemptAt:at},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PRIVATE_REVIEW_NOTIFICATION_FAILED',at,error:summary.code,httpStatus:summary.httpStatus,errorCode:summary.errorCode}]};
   try{await env.LIVE_KV.put(key,JSON.stringify(updated));}catch{}
 }
 
@@ -192,9 +201,9 @@ async function deliverPendingRecord({env={},record,key,options={},loaded,safety,
   if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
   const sent=await loaded.sendPendingReviewTelegram(env,record,key);
   if(!sent?.ok){
-    const error=sent?.error||'TELEGRAM_REVIEW_SEND_FAILED';
-    await markNotificationFailed({env,record,key,options,error});
-    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error,blockers:sent?.blockers||[],notificationStatus:'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
+    const diagnostics=notificationFailureDiagnostics(sent);
+    await markNotificationFailed({env,record,key,options,error:diagnostics.code,diagnostics});
+    return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:diagnostics.code,errorDetail:diagnostics,blockers:sent?.blockers||[],notificationStatus:'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
   }
   const receipt={messageId:sent.messageId??null,chatId:sent.chatId??null};
   if(!hasTelegramReceipt(receipt)){
