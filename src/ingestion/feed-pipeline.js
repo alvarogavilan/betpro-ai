@@ -88,25 +88,21 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}
   const inline=reuseInlineBet365References(accepted),uncovered=inline.opportunities.filter(item=>!hasValidBet365Reference(item));
   if(!uncovered.length)return{accepted:inline.opportunities,metrics:{requested:false,reused:inline.reused,joined:inline.opportunities.length,unmatched:0,error:null,diagnostics:{source:'inline_provider_quote',remoteRequestAvoided:true}}};
   const nowMs=Date.now();
-  // fetchApiFootballBet365Reference's targeted mode returns as soon as it finds one fresh
-  // match (by design, for its original single-candidate recovery callers) -- a governed cycle
-  // can have several distinct events still missing Bet365, so this calls it once per unique
-  // event (bounded, same MAX_SCAN_LIMIT=12 convention used for the third-bookmaker recovery
-  // loop) instead of once for the whole uncovered list, or every event past the first would
-  // silently never get a real API-Football attempt at all.
+  // 2026-08-12 CEO efficiency directive (issue #421, real run 31626910130): fetchTargetedCandidateBet365
+  // now accumulates every match in a single pass instead of returning on the first one, so a
+  // governed cycle's distinct events (bounded, same MAX_SCAN_LIMIT=12 convention used for the
+  // third-bookmaker recovery loop) are passed to fetchApiFootballBet365Reference in ONE call --
+  // previously calling it once per event forced a redundant /fixtures request per event even
+  // when several events shared the same real date (7 events, 2 real dates, 7 real /fixtures
+  // requests). One call now issues at most one /fixtures request per distinct date.
   const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()].slice(0,12);
-  const apiFootballEvents=[],apiFootballAttempts=[];
-  let apiFootballError=null,apiFootballRateLimited=false;
-  for(const candidate of uniqueEventCandidates){
-    if(apiFootballRateLimited)break;
-    try{
-      const result=await fetchApiFootballBet365Reference(env,fetchImpl||fetch,nowMs,[candidate]);
-      apiFootballAttempts.push({eventId:candidate.eventId,recovered:Array.isArray(result?.events)&&result.events.length>0,discovery:result?.discovery||null});
-      if(Array.isArray(result?.events)&&result.events.length)apiFootballEvents.push(...result.events);
-      if(result?.discovery?.rateLimited===true)apiFootballRateLimited=true;
-    }catch(error){apiFootballError=String(error?.message||error);apiFootballAttempts.push({eventId:candidate.eventId,recovered:false,error:apiFootballError});}
-  }
-  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:true,uniqueEventsAttempted:uniqueEventCandidates.length,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballRateLimited,attempts:apiFootballAttempts}};
+  let apiFootballEvents=[],apiFootballError=null,apiFootballDiscovery=null;
+  try{
+    const result=await fetchApiFootballBet365Reference(env,fetchImpl||fetch,nowMs,uniqueEventCandidates,{stopAtFirstMatch:false});
+    apiFootballEvents=Array.isArray(result?.events)?result.events:[];
+    apiFootballDiscovery=result?.discovery||null;
+  }catch(error){apiFootballError=String(error?.message||error);}
+  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:true,uniqueEventsAttempted:uniqueEventCandidates.length,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballDiscovery?.rateLimited===true,...apiFootballDiscovery}};
   const apiFootballJoin=apiFootballEvents.length?joinBet365Feed(uncovered,apiFootballFeed,nowMs):{opportunities:uncovered,joined:0,unmatched:uncovered.length,diagnostics:null};
   const apiFootballById=new Map(apiFootballJoin.opportunities.map(item=>[item.opportunityId,item])),afMerged=inline.opportunities.map(item=>hasValidBet365Reference(item)?item:(apiFootballById.get(item.opportunityId)||item)),stillUncovered=afMerged.filter(item=>!hasValidBet365Reference(item));
   const primaryDiagnostics={primary:'api-football-ultra',inlineReused:inline.reused,apiFootball:apiFootballFeed?.discovery||null,apiFootballError};

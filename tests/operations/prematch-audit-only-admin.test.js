@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -191,6 +191,80 @@ test('handleApiFootballMinimalDiagnostic reports the real DAILY_QUOTA_EXHAUSTED 
   assert.equal(payload.classification, 'DAILY_QUOTA_EXHAUSTED');
   assert.match(payload.providerMessage, /request limit for the day/);
   assert.equal(payload.comparisonToPreviousFailure.resolved, false);
+});
+
+// 2026-08-12 (issue #421, CEO directive): before building a LIVE Bet365 path against API-Football
+// we must know for real whether its live-odds endpoint carries per-bookmaker attribution at all --
+// these exercise all three real possibilities honestly instead of assuming one.
+test('handleApiFootballLiveOddsDiagnostic requires the admin token', async () => {
+  const response = await handleApiFootballLiveOddsDiagnostic(new Request('https://example.test/api/admin/picks/api-football-live-odds-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handleApiFootballLiveOddsDiagnostic reports 424 when the key is not configured, without ever calling the provider', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ({ response: [] }) }; };
+  const response = await handleApiFootballLiveOddsDiagnostic(request('/api/admin/picks/api-football-live-odds-diagnostic', { method: 'POST' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN }, fetchImpl);
+  assert.equal(response.status, 424);
+  assert.equal((await response.json()).error, 'API_FOOTBALL_KEY_NOT_CONFIGURED');
+  assert.equal(calls, 0);
+});
+
+test('handleApiFootballLiveOddsDiagnostic reports honestly when no real live fixture exists right now, without guessing', async () => {
+  const fetchImpl = async url => { assert.match(String(url), /\/fixtures\?live=all$/); return { ok: true, status: 200, json: async () => ({ response: [] }) }; };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballLiveOddsDiagnostic(request('/api/admin/picks/api-football-live-odds-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.liveFixturesCount, 0);
+  assert.equal(payload.conclusion, 'NO_REAL_LIVE_FIXTURE_RIGHT_NOW');
+  assert.equal(payload.oddsLive, null);
+});
+
+test('handleApiFootballLiveOddsDiagnostic confirms real per-bookmaker Bet365 attribution when the response actually has one', async () => {
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(String(url));
+    if (String(url).includes('/fixtures?live=all')) return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555, status: { short: '1H', elapsed: 23 } }, teams: { home: { name: 'Home FC' }, away: { name: 'Away FC' } }, league: { name: 'Test League' } }] }) };
+    if (String(url).includes('/odds/live?fixture=555')) return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555 }, bookmakers: [{ id: 8, name: 'Bet365', bets: [] }, { id: 2, name: 'Other', bets: [] }] }] }) };
+    throw new Error(`unexpected:${url}`);
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballLiveOddsDiagnostic(request('/api/admin/picks/api-football-live-odds-diagnostic', { method: 'POST' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.liveFixturesCount, 1);
+  assert.equal(payload.probeFixtureId, 555);
+  assert.equal(payload.oddsLive.rowHasBookmakersArray, true);
+  assert.deepEqual(payload.oddsLive.bookmakerIdsPresent, [8, 2]);
+  assert.equal(payload.oddsLive.bet365PresentById8, true);
+  assert.equal(payload.conclusion, 'API_FOOTBALL_LIVE_ODDS_CARRIES_REAL_PER_BOOKMAKER_BET365');
+  assert.equal(calls.length, 2, 'exactly one /fixtures?live=all call and one /odds/live call');
+});
+
+test('handleApiFootballLiveOddsDiagnostic reports honestly when the live feed has bookmakers but none is Bet365', async () => {
+  const fetchImpl = async url => {
+    if (String(url).includes('/fixtures?live=all')) return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555, status: { short: '1H', elapsed: 23 } }, teams: { home: { name: 'Home FC' }, away: { name: 'Away FC' } }, league: { name: 'Test League' } }] }) };
+    return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555 }, bookmakers: [{ id: 2, name: 'Other', bets: [] }] }] }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballLiveOddsDiagnostic(request('/api/admin/picks/api-football-live-odds-diagnostic', { method: 'POST' }), env, fetchImpl);
+  const payload = await response.json();
+  assert.equal(payload.oddsLive.bet365PresentById8, false);
+  assert.equal(payload.conclusion, 'API_FOOTBALL_LIVE_ODDS_HAS_BOOKMAKERS_BUT_NOT_BET365');
+});
+
+test('handleApiFootballLiveOddsDiagnostic reports honestly when the live feed is a single blended feed with no real bookmaker attribution', async () => {
+  const fetchImpl = async url => {
+    if (String(url).includes('/fixtures?live=all')) return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555, status: { short: '1H', elapsed: 23 } }, teams: { home: { name: 'Home FC' }, away: { name: 'Away FC' } }, league: { name: 'Test League' } }] }) };
+    return { ok: true, status: 200, json: async () => ({ response: [{ fixture: { id: 555 }, odds: [{ id: 1, name: 'Match Winner', values: [{ value: 'Home', odd: '2.10' }] }] }] }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_API_FOOTBALL_KEY: 'real-production-key-value' };
+  const response = await handleApiFootballLiveOddsDiagnostic(request('/api/admin/picks/api-football-live-odds-diagnostic', { method: 'POST' }), env, fetchImpl);
+  const payload = await response.json();
+  assert.equal(payload.oddsLive.rowHasBookmakersArray, false);
+  assert.ok(Array.isArray(payload.oddsLive.flatOddsSample));
+  assert.equal(payload.conclusion, 'API_FOOTBALL_LIVE_ODDS_IS_A_SINGLE_BLENDED_FEED_NO_REAL_BOOKMAKER_ATTRIBUTION');
 });
 
 // 2026-08-07 (issue #837, CEO directive): confirm which real bookmakers the production

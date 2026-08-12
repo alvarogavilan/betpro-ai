@@ -124,5 +124,7 @@ test('does not give up after 2 same-date candidates: keeps trying until a genuin
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'fresh-3');
   assert.deepEqual(calls,['/fixtures:','/odds:777','/odds:888','/odds:999']);
-  assert.equal(result.discovery.attempts.filter(item=>item.stage==='CANDIDATE_MATCH'&&item.reason==='API_FOOTBALL_BET365_QUOTE_NOT_FRESH_OR_MISSING').length,2);
+  const staleMatches=result.discovery.attempts.filter(item=>item.stage==='CANDIDATE_MATCH'&&item.reason==='API_FOOTBALL_BET365_QUOTE_STALE');
+  assert.equal(staleMatches.length,2);
+  assert.equal(staleMatches.every(item=>item.rawBet365.bet365BookmakerPresent===true&&item.rawBet365.freshWithin900s===false),true);
 });
