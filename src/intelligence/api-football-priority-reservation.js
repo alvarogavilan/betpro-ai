@@ -40,7 +40,8 @@ function completedAfterReservation(completion = {}, reservation = {}) {
   const reservedAt = Number(reservation?.reservedAt);
   const startedAt = Date.parse(completion?.startedAt || completion?.fetchedAt || '');
   const completedAt = Date.parse(completion?.completedAt || '');
-  return Number.isFinite(reservedAt)
+  return completion?.ok === true
+    && Number.isFinite(reservedAt)
     && Number.isFinite(startedAt)
     && Number.isFinite(completedAt)
     && startedAt >= reservedAt
@@ -56,13 +57,13 @@ async function criticalWindowActive(env = {}, nowMs = Date.now()) {
     const parsed = safeJson(raw);
     if (!Number.isFinite(parsed?.expiresAt) || parsed.expiresAt <= nowMs) return false;
 
-    // 2026-08-13: a governed cycle runs PREMATCH and then LIVE sequentially. PREMATCH reserves
-    // this window at its start, but runFeedPickPipeline persists PREMATCH_COMPLETION_KEY only after
-    // all of its remote provider work and downstream pipeline processing are complete. Therefore a
-    // completion whose own startedAt is at/after this reservation proves the protected owner has
-    // finished and LIVE may proceed without waiting for the conservative 4-minute TTL. If another
-    // isolate has since overwritten RESERVATION_KEY with a newer reservation, an older completion
-    // cannot satisfy startedAt >= reservedAt, so the newer PREMATCH remains protected.
+    // 2026-08-13: the governed cycle runs PREMATCH then LIVE sequentially. PREMATCH writes the
+    // feed completion snapshot only after all of its remote provider work and pipeline processing
+    // finish. A SUCCESSFUL completion (ok:true) whose startedAt is at/after this reservation proves
+    // that reservation's protected PREMATCH owner has finished, so the immediately-following LIVE
+    // lane may proceed without waiting out the conservative 4-minute TTL. Failed PREMATCH runs keep
+    // the reservation active. A newer concurrent reservation also remains protected because an
+    // older completion cannot satisfy startedAt >= reservedAt.
     const completionRaw = await store.get(PREMATCH_COMPLETION_KEY);
     const completion = completionRaw ? safeJson(completionRaw) : null;
     if (completion && completedAfterReservation(completion, parsed)) return false;
