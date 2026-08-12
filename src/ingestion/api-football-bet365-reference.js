@@ -5,7 +5,9 @@ const { exactFixtureMatch } = require('./api-football-third-bookmaker');
 const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 
 const BET365_BOOKMAKER_ID = 8;
-const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
+// API-Football documents PREMATCH /odds as updating every 3 hours.
+// This window is provider-specific: it does NOT change LIVE freshness or other providers.
+const MAX_QUOTE_AGE_MS = 3 * 60 * 60 * 1000;
 const MAX_DATES = 2;
 // Bounded Bet365-first universe scan. Production run 31486275685 on 2026-08-11
 // traversed all 10 allowed pages for the current date while API-Football declared
@@ -68,12 +70,12 @@ function nearestFixtureRows(candidate={},fixtureRows=[],limit=3){
 // -- purely additive diagnostics, never used to relax the unchanged 900s freshness gate.
 function rawBet365RowDiagnostic(rows=[],nowMs=Date.now()){
   const row=Array.isArray(rows)?rows[0]:null;
-  if(!row)return{fixtureRowPresent:false,bet365BookmakerPresent:false,rawUpdate:null,ageSeconds:null,freshWithin900s:false,betNames:[],matchWinnerValues:null};
+  if(!row)return{fixtureRowPresent:false,bet365BookmakerPresent:false,rawUpdate:null,ageSeconds:null,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null};
   const bet365=(Array.isArray(row.bookmakers)?row.bookmakers:[]).find(book=>Number(book?.id)===BET365_BOOKMAKER_ID||canonicalBookmakerKey(book?.name)==='bet365');
   const rawUpdate=row.update||null;
   const ageMs=rawUpdate?nowMs-Date.parse(rawUpdate):null;
   const ageSeconds=Number.isFinite(ageMs)?Math.round(ageMs/1000):null;
-  if(!bet365)return{fixtureRowPresent:true,bet365BookmakerPresent:false,rawUpdate,ageSeconds,freshWithin900s:false,betNames:[],matchWinnerValues:null};
+  if(!bet365)return{fixtureRowPresent:true,bet365BookmakerPresent:false,rawUpdate,ageSeconds,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null};
   const bets=Array.isArray(bet365.bets)?bet365.bets:[];
   const matchWinner=bets.find(bet=>clean(bet?.name).toLowerCase()==='match winner'||clean(bet?.name).toLowerCase()==='1x2');
   return{
@@ -82,6 +84,8 @@ function rawBet365RowDiagnostic(rows=[],nowMs=Date.now()){
     rawUpdate,
     ageSeconds,
     freshWithin900s:Number.isFinite(ageSeconds)&&ageSeconds>=0&&ageSeconds<=900,
+    freshWithinProviderWindow:Number.isFinite(ageSeconds)&&ageSeconds>=0&&ageSeconds*1000<=MAX_QUOTE_AGE_MS,
+    maxQuoteAgeMs:MAX_QUOTE_AGE_MS,
     betNames:bets.map(bet=>clean(bet?.name)).filter(Boolean),
     matchWinnerValues:matchWinner?(Array.isArray(matchWinner.values)?matchWinner.values.map(value=>({value:value?.value,odd:value?.odd})):[]):null
   };
@@ -197,7 +201,7 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
         }
         if(!matched){
           const rawDiag=rows.length?rawDiagnostic:null;
-          const reason=!rows.length?'API_FOOTBALL_NO_ODDS_ROW_FOR_FIXTURE':(!rawDiag.bet365BookmakerPresent?'API_FOOTBALL_BET365_NOT_IN_RESPONSE':(!rawDiag.freshWithin900s?'API_FOOTBALL_BET365_QUOTE_STALE':'API_FOOTBALL_BET365_MATCH_WINNER_MARKET_MISSING'));
+          const reason=!rows.length?'API_FOOTBALL_NO_ODDS_ROW_FOR_FIXTURE':(!rawDiag.bet365BookmakerPresent?'API_FOOTBALL_BET365_NOT_IN_RESPONSE':(!rawDiag.freshWithinProviderWindow?'API_FOOTBALL_BET365_QUOTE_STALE':'API_FOOTBALL_BET365_MATCH_WINNER_MARKET_MISSING'));
           attempts.push({stage:'CANDIDATE_MATCH',candidateId,...candidateIdentity,date,fixtureId,ok:false,reason,rawBet365:rawDiag});
         }
       }catch(error){

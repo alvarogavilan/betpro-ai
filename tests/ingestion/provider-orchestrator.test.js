@@ -173,8 +173,8 @@ test('odds-api.io 429 + API-Football encuentra Bet365 fresca + The Odds API encu
   assert.equal(result.discovery.mode, 'api_football_bet365_seed_after_odds_api_io_unavailable');
 });
 
-test('API-Football Bet365 stale (>900s) vía el seed nunca cuenta como referencia', async()=>{
-  const kickoff=futureKickoff(), freshIso=new Date().toISOString(), stale=new Date(Date.now()-20*60_000).toISOString();
+test('API-Football Bet365 fuera de su ventana PREMATCH de 3h vía el seed nunca cuenta como referencia', async()=>{
+  const kickoff=futureKickoff(), freshIso=new Date().toISOString(), stale=new Date(Date.now()-4*60*60_000).toISOString();
   const e=env({ BETPRO_ODDS_API_IO_KEY:'bet365-key' });
   const fetchImpl=routedFetch([
     [p=>p.hostname==='api.odds-api.io'&&p.pathname==='/v3/events', () => response({}, 429)],

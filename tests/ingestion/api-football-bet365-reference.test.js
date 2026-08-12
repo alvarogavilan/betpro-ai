@@ -7,7 +7,7 @@ function response(payload,status=200){return{ok:status>=200&&status<300,status,h
 function fixturesPayload({id=777,home='Dundee',away='Aberdeen',date='2099-01-01T15:00:00Z'}={}){return{response:[{fixture:{id,date},league:{name:'Test League'},teams:{home:{name:home},away:{name:away}}}]};}
 function bet365OddsPayload({id=777,home='Dundee',away='Aberdeen',date='2099-01-01T15:00:00Z'}={}){return{response:[{fixture:{id,date},league:{name:'Test League'},teams:{home:{name:home},away:{name:away}},update:'2099-01-01T12:08:00Z',bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.10'},{value:'Draw',odd:'3.20'},{value:'Away',odd:'3.40'}]}]}]}]};}
 
-test('isFreshBet365 accepts only real Bet365 quotes inside the unchanged 15-minute window',()=>{assert.equal(reference.isFreshBet365({bookmaker:'Bet365',decimalOdd:2.1,timestamp:'2099-01-01T12:05:00Z'},now),true);assert.equal(reference.isFreshBet365({bookmaker:'Bet365',decimalOdd:2.1,timestamp:'2099-01-01T11:54:00Z'},now),false);assert.equal(reference.isFreshBet365({bookmaker:'Other',decimalOdd:2.1,timestamp:'2099-01-01T12:05:00Z'},now),false);});
+test('isFreshBet365 uses API-Football PREMATCH three-hour provider window without weakening bookmaker identity',()=>{assert.equal(reference.isFreshBet365({bookmaker:'Bet365',decimalOdd:2.1,timestamp:'2099-01-01T12:05:00Z'},now),true);assert.equal(reference.isFreshBet365({bookmaker:'Bet365',decimalOdd:2.1,timestamp:'2099-01-01T09:11:00Z'},now),true);assert.equal(reference.isFreshBet365({bookmaker:'Bet365',decimalOdd:2.1,timestamp:'2099-01-01T09:09:00Z'},now),false);assert.equal(reference.isFreshBet365({bookmaker:'Other',decimalOdd:2.1,timestamp:'2099-01-01T12:05:00Z'},now),false);});
 
 test('sameFixture tolerates harmless club-name noise but keeps kickoff matching strict',()=>{const candidate={homeTeam:'Dundee FC',awayTeam:'Aberdeen FC',startsAt:'2099-01-01T15:00:00Z'};assert.equal(reference.sameFixture(candidate,{homeTeam:'Dundee',awayTeam:'Aberdeen',startsAt:'2099-01-01T15:08:00Z'}),true);assert.equal(reference.sameFixture(candidate,{homeTeam:'Dundee',awayTeam:'Aberdeen',startsAt:'2099-01-01T15:11:00Z'}),false);assert.equal(reference.sameFixture(candidate,{homeTeam:'Dundee United',awayTeam:'Aberdeen',startsAt:'2099-01-01T15:00:00Z'}),false);});
 
@@ -108,7 +108,7 @@ test('does not give up after 2 same-date candidates: keeps trying until a genuin
     fixturesPayload({id:888,home:'Celtic',away:'Rangers'}).response[0],
     fixturesPayload({id:999,home:'Hearts',away:'Hibs'}).response[0]
   ]};
-  const staleOdds=fixtureId=>({response:[{fixture:{id:fixtureId,date:'2099-01-01T15:00:00Z'},league:{name:'Test League'},teams:{home:{name:'x'},away:{name:'y'}},update:'2099-01-01T11:00:00Z',bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.10'}]}]}]}]});
+  const staleOdds=fixtureId=>({response:[{fixture:{id:fixtureId,date:'2099-01-01T15:00:00Z'},league:{name:'Test League'},teams:{home:{name:'x'},away:{name:'y'}},update:'2099-01-01T09:00:00Z',bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.10'}]}]}]}]});
   const calls=[];
   const fetchImpl=async url=>{
     const parsed=new URL(url);calls.push(parsed.pathname+':'+(parsed.searchParams.get('fixture')||''));
@@ -126,5 +126,5 @@ test('does not give up after 2 same-date candidates: keeps trying until a genuin
   assert.deepEqual(calls,['/fixtures:','/odds:777','/odds:888','/odds:999']);
   const staleMatches=result.discovery.attempts.filter(item=>item.stage==='CANDIDATE_MATCH'&&item.reason==='API_FOOTBALL_BET365_QUOTE_STALE');
   assert.equal(staleMatches.length,2);
-  assert.equal(staleMatches.every(item=>item.rawBet365.bet365BookmakerPresent===true&&item.rawBet365.freshWithin900s===false),true);
+  assert.equal(staleMatches.every(item=>item.rawBet365.bet365BookmakerPresent===true&&item.rawBet365.freshWithinProviderWindow===false),true);
 });
