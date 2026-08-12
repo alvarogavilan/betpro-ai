@@ -40,7 +40,8 @@ function completedAfterReservation(completion = {}, reservation = {}) {
   const reservedAt = Number(reservation?.reservedAt);
   const startedAt = Date.parse(completion?.startedAt || completion?.fetchedAt || '');
   const completedAt = Date.parse(completion?.completedAt || '');
-  return Number.isFinite(reservedAt)
+  return completion?.ok === true
+    && Number.isFinite(reservedAt)
     && Number.isFinite(startedAt)
     && Number.isFinite(completedAt)
     && startedAt >= reservedAt
@@ -58,10 +59,10 @@ async function criticalWindowActive(env = {}, nowMs = Date.now()) {
 
     // 2026-08-13: the governed cycle runs PREMATCH then LIVE sequentially. PREMATCH writes the
     // feed completion snapshot only after all remote-provider work and downstream pipeline work
-    // has finished. Completion -- successful or not -- proves that reservation's protected owner
-    // is no longer consuming the shared window, so LIVE may proceed without waiting out the full
-    // conservative TTL. A newer concurrent reservation remains protected because an older
-    // completion cannot satisfy startedAt >= reservedAt for the newer owner.
+    // has finished. A successful completion (ok:true) whose startedAt is at/after this reservation
+    // proves the protected PREMATCH owner has finished, so the immediately-following LIVE lane may
+    // proceed without waiting out the conservative 4-minute TTL. A failed PREMATCH keeps the
+    // reservation active, and an older completion cannot release a newer concurrent reservation.
     const completionRaw = await store.get(PREMATCH_COMPLETION_KEY);
     const completion = completionRaw ? safeJson(completionRaw) : null;
     if (completion && completedAfterReservation(completion, parsed)) return false;
