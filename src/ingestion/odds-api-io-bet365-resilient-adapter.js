@@ -125,16 +125,27 @@ async function readOddsApiIoCooldown(env={},nowMs=Date.now()){
   try{
     const raw=await kv.get(ODDS_API_IO_COOLDOWN_KEY),entry=raw?JSON.parse(raw):null,resetAtMs=Date.parse(entry?.resetAt||'');
     if(!Number.isFinite(resetAtMs)||resetAtMs<=nowMs)return null;
-    return{resetAt:entry.resetAt,remainingMs:resetAtMs-nowMs,source:'persistent_429_reset',rateLimitContext:entry.rateLimitContext||null};
+    return{resetAt:entry.resetAt,remainingMs:resetAtMs-nowMs,source:'persistent_429_reset',rateLimitContext:entry.rateLimitContext||null,dailyQuotaExhausted:entry.dailyQuotaExhausted===true};
   }catch{return null;}
 }
+// Real production evidence (2026-08-12T16:28:04Z): odds-api.io's own error body reads "You've
+// hit the free plan's daily limit of 500 requests. It resets at midnight UTC." while the
+// x-ratelimit-reset header still only reflects the much shorter *hourly* window -- so honoring
+// only the header re-armed a same-day retry every ~hour that was guaranteed to 429 again until
+// the real daily reset. When the body signals a daily-quota exhaustion, the cooldown now runs
+// at least until the next UTC midnight regardless of what the header claims.
+function nextUtcMidnightMs(nowMs){const date=new Date(nowMs);return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()+1,0,0,0,0);}
+function isDailyQuotaExhausted(message){const text=String(message||'').toLowerCase();return text.includes('daily limit')||text.includes('resets at midnight');}
 async function persistOddsApiIoCooldown(env={},response,nowMs=Date.now()){
   const kv=store(env);if(!kv?.put||!response||Number(response?.status)!==429)return null;
   const delayMs=oddsApiIoRetryDelayMs(response,nowMs);
   if(!Number.isFinite(delayMs)||delayMs<=ODDS_API_IO_MAX_RETRY_WAIT_MS)return null;
-  const resetAtMs=nowMs+Math.max(0,delayMs-250),resetAt=new Date(resetAtMs).toISOString();
   const rateLimitContext=await extractRateLimitContext(response);
-  const entry={resetAt,observedAt:new Date(nowMs).toISOString(),reason:'odds_api_io_http_429',rateLimitContext};
+  const dailyQuotaExhausted=isDailyQuotaExhausted(rateLimitContext?.errorMessage);
+  const headerResetAtMs=nowMs+Math.max(0,delayMs-250);
+  const resetAtMs=dailyQuotaExhausted?Math.max(headerResetAtMs,nextUtcMidnightMs(nowMs)):headerResetAtMs;
+  const resetAt=new Date(resetAtMs).toISOString();
+  const entry={resetAt,observedAt:new Date(nowMs).toISOString(),reason:'odds_api_io_http_429',rateLimitContext,dailyQuotaExhausted};
   try{await kv.put(ODDS_API_IO_COOLDOWN_KEY,JSON.stringify(entry),{expirationTtl:Math.max(60,Math.ceil((resetAtMs-nowMs)/1000)+60)});return{...entry,remainingMs:resetAtMs-nowMs};}catch{return null;}
 }
 function mergeCachedIntoCandidates(result={},cached=[],candidatesInput=[]){
@@ -243,4 +254,4 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
   }
 }
 
-module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,extractRateLimitContext,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
+module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,extractRateLimitContext,isDailyQuotaExhausted,nextUtcMidnightMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
