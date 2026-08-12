@@ -66,15 +66,17 @@ test('remote provider is blocked without explicit configuration', async () => {
 });
 
 // The real remote/PREMATCH pipeline reserves a critical window while provider work is active.
-// Once that same PREMATCH run has durably persisted completedAt, the reservation is logically
-// released so the sequential LIVE lane can acquire real quotes instead of self-deferring.
+// Once that same PREMATCH run has durably persisted a successful completedAt, the reservation is
+// logically released so the sequential LIVE lane can acquire real quotes instead of self-deferring.
 // Fixture mode never touches the real provider priority reservation.
-test('the remote pipeline releases priority after completion; fixture mode never reserves', async () => {
+test('the remote pipeline releases priority after successful completion; fixture mode never reserves', async () => {
   const { criticalWindowActive, RESERVATION_KEY, PREMATCH_COMPLETION_KEY } = require('../../src/intelligence/api-football-priority-reservation');
   class MemoryKV { constructor(){ this.map=new Map(); } async get(k){ return this.map.get(k) ?? null; } async put(k,v){ this.map.set(k,v); } }
 
   const remoteKv = new MemoryKV();
-  await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', LIVE_KV: remoteKv }, fetchImpl: async () => ({ ok: false, status: 502 }) });
+  const remoteFeed = { source: 'generic', fetchedAt: new Date().toISOString(), events: [] };
+  const remoteResult = await runFeedPickPipeline({ source: 'remote', allowRemote: true, env: { BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER_URL: 'https://example.test/feed', LIVE_KV: remoteKv }, fetchImpl: async () => ({ ok: true, status: 200, json: async () => remoteFeed }) });
+  assert.equal(remoteResult.ok, true);
   assert.ok(await remoteKv.get(RESERVATION_KEY));
   assert.ok(await remoteKv.get(PREMATCH_COMPLETION_KEY));
   assert.equal(await criticalWindowActive({ LIVE_KV: remoteKv }, Date.now()), false);
