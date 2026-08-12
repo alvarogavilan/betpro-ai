@@ -91,6 +91,44 @@ test('far 429 persists provider reset in KV along with the real rate-limit conte
   assert.equal(out.discovery.persistentCooldown.rateLimitContext.remaining,'0');
 });
 
+test('a daily-quota-exhausted 429 persists a cooldown through the next UTC midnight even when the header claims a much shorter reset',async()=>{
+  // Real production evidence (2026-08-12T16:28:04Z): odds-api.io's body read "You've hit the
+  // free plan's daily limit of 500 requests. It resets at midnight UTC." while x-ratelimit-reset
+  // only reflected the much shorter hourly window -- honoring only the header would have re-armed
+  // a same-day retry that was guaranteed to 429 again until the real daily reset.
+  const now=Date.parse('2026-08-12T16:28:04.636Z'),kv=memoryKv();
+  const hourlyReset=new Date(Date.parse('2026-08-12T17:25:42.000Z')).toISOString();
+  const fetchImpl=async url=>String(url).includes('odds-api')
+    ? response(429,{error:"You've hit the free plan's daily limit of 500 requests. It resets at midnight UTC. To get 5,000 requests an hour, upgrade at https://odds-api.io/dashboard"},{'x-ratelimit-reset':hourlyReset,'x-ratelimit-limit':'100','x-ratelimit-remaining':'96'})
+    : response(200,{paging:{current:1,total:1},response:[]});
+  const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',LIVE_KV:kv},fetchImpl,now,[{id:'e1',odds:[]}]);
+  const stored=JSON.parse(await kv.get(resilient.ODDS_API_IO_COOLDOWN_KEY));
+  assert.equal(stored.dailyQuotaExhausted,true);
+  assert.equal(stored.resetAt,'2026-08-13T00:00:00.000Z','the cooldown runs past the misleading hourly reset, to real UTC midnight');
+  assert.equal(out.discovery.persistentCooldown.resetAt,'2026-08-13T00:00:00.000Z');
+  const cooldown=await resilient.readOddsApiIoCooldown({LIVE_KV:kv},now+60_000);
+  assert.equal(cooldown.dailyQuotaExhausted,true);
+  assert.equal(cooldown.resetAt,'2026-08-13T00:00:00.000Z');
+});
+
+test('an hourly 429 with no daily-quota wording never gets pushed out to midnight',async()=>{
+  const now=Date.parse('2026-08-12T16:28:04.636Z'),kv=memoryKv(),reset=new Date(now+45*60*1000).toISOString();
+  const fetchImpl=async url=>String(url).includes('odds-api')
+    ? response(429,{error:'rate limited, try again shortly'},{'x-ratelimit-reset':reset})
+    : response(200,{paging:{current:1,total:1},response:[]});
+  const out=await resilient.fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'k',LIVE_KV:kv},fetchImpl,now,[{id:'e1',odds:[]}]);
+  const stored=JSON.parse(await kv.get(resilient.ODDS_API_IO_COOLDOWN_KEY));
+  assert.equal(stored.dailyQuotaExhausted,false);
+  assert.equal(stored.resetAt,reset);
+  assert.equal(out.discovery.persistentCooldown.resetAt,reset);
+});
+
+test('isDailyQuotaExhausted recognizes the real odds-api.io wording and ignores unrelated messages',()=>{
+  assert.equal(resilient.isDailyQuotaExhausted("You've hit the free plan's daily limit of 500 requests. It resets at midnight UTC."),true);
+  assert.equal(resilient.isDailyQuotaExhausted('Too many requests, slow down'),false);
+  assert.equal(resilient.isDailyQuotaExhausted(null),false);
+});
+
 test('a subsequent cycle reading the persisted cooldown still sees the same rate-limit context',async()=>{
   const now=Date.parse('2099-01-01T12:00:00Z'),kv=memoryKv(),reset=new Date(now+60_000).toISOString();
   await kv.put(resilient.ODDS_API_IO_COOLDOWN_KEY,JSON.stringify({resetAt:reset,observedAt:new Date(now).toISOString(),reason:'odds_api_io_http_429',rateLimitContext:{limit:'5000',remaining:'0',errorMessage:'daily quota exceeded'}}));
