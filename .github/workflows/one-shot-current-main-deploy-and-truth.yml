@@ -35,6 +35,8 @@ name: One-shot Current Main Deploy and Pick Truth
 # the body error message, and any insufficient_bookmakers/market_incomplete rows will survive even
 # if Bet365 coverage filters every candidate this cycle. Timed to land after 16:17:48Z. No
 # threshold/rule change in this trigger itself.
+# 2026-08-12 verified post-#1023 production trigger: run exact merged main with API-Football Ultra
+# as primary Bet365 source while odds-api.io FREE remains exhausted; no threshold/runtime logic change.
 on:
   push:
     branches: [main]
