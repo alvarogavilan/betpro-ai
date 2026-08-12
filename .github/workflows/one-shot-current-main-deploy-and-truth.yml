@@ -100,6 +100,27 @@ jobs:
           cat telegram-private-readiness.json || true
           exit 0
 
+      # Issue #254's autonomous controller has repeatedly reported privateReview.error:
+      # TELEGRAM_SEND_FAILED while retrying delivery of an already-persisted
+      # SHADOW_PENDING_HUMAN_REVIEW record -- readiness (above) only checks that credentials are
+      # *configured*, not that a real send succeeds. getWebhookInfo's own lastErrorMessage is a
+      # secret-free, read-only Telegram-side diagnostic (see handleTelegramWebhookDiagnosticsAdmin)
+      # that reveals the real reason (bad token, wrong chat, bot blocked, etc.) without ever
+      # exposing the bot token or chat id.
+      - name: Check Telegram webhook diagnostics for the real send failure reason
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            "$base/api/admin/picks/review/webhook-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output telegram-webhook-diagnostics.json \
+            --write-out '%{http_code}')
+          echo "telegram_webhook_diagnostics_http_status=$status"
+          cat telegram-webhook-diagnostics.json || true
+          exit 0
+
       - name: Isolate PREMATCH in a fresh API-Football minute window
         shell: bash
         run: |
@@ -142,13 +163,14 @@ jobs:
             const fs=require('node:fs');
             const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
             const telegram=read('telegram-private-readiness.json')||{};
+            const telegramWebhook=read('telegram-webhook-diagnostics.json')||{};
             const prematch=read('prematch-readiness.json')||{};
             const accumulator=read('prematch-accumulator.json')||{};
             const combination=read('prematch-combination-lifecycle.json')||{};
             const shadow=read('prematch-shadow-ledger.json')||{};
             const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
             const payload={generatedAt:new Date().toISOString(),workflowRunId:context.runId,sha:context.sha,
-              telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},
+              telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[],webhookLastErrorMessage:telegramWebhook.lastErrorMessage||null,webhookLastErrorDate:telegramWebhook.lastErrorDate||null,webhookPendingUpdateCount:telegramWebhook.pendingUpdateCount??null,webhookUrlConfigured:Boolean(telegramWebhook.url)},
               prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??prematch.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??prematch.opportunitiesAccepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||prematch.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null,intelligenceEvidence:consensus.intelligenceEvidence||null},
               accumulator:{status:accumulator.status||null,reason:accumulator.reason||null,eligibleLegs:accumulator.eligibleLegs??accumulator.legCount??0},combination:{status:combination.status||combination?.record?.state||null,privateReview:combination.privateReview||null,error:combination.error||null},shadow:{state:shadow?.record?.state||null,persisted:shadow.persisted===true,privateReview:shadow.privateReview||null,error:shadow.error||null},safety:{bet365Mandatory:true,minValidBookmakers:3,maxQuoteAgeMs:900000,humanReviewRequired:true,automaticBetting:false,payments:false}};
             const bestPresent=Boolean(payload.prematch.bestPick);const reviewReached=payload.shadow.state==='SHADOW_PENDING_HUMAN_REVIEW'||payload.accumulator.status==='PENDING_HUMAN_REVIEW'||payload.combination.privateReview?.ok===true;payload.outcome=reviewReached?'PENDING_HUMAN_REVIEW_REACHED':bestPresent?'BEST_PICK_FOUND_REVIEW_LIFECYCLE_BLOCKED':'NO_PICK_NEXT_BLOCKER_RECORDED';
@@ -163,6 +185,7 @@ jobs:
           if-no-files-found: ignore
           path: |
             telegram-private-readiness.json
+            telegram-webhook-diagnostics.json
             prematch-readiness.json
             prematch-accumulator.json
             prematch-combination-lifecycle.json
