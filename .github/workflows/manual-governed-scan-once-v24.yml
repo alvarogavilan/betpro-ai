@@ -147,3 +147,5 @@ jobs:
             manual-governed-scan*.txt
             manual-pick-status*.json
             manual-pick-status*.txt
+
+# MANUAL_GOVERNED_SCAN_TRIGGER=20260812T2312_CEST
