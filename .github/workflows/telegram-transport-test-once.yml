@@ -9,6 +9,7 @@ name: Telegram Private Review Transport Test (one-off)
 # touching Shadow Ledger or any pick state -- to prove or disprove real delivery before waiting on
 # the first real pick. Triggered manually via push to this exact file path; not part of the
 # recurring one-shot so it never spams the private chat on every deploy.
+# 2026-08-12 first trigger (post-#1020): running now to get the first real proof of delivery.
 on:
   push:
     branches: [main]
