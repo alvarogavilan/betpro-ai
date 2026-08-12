@@ -125,4 +125,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/ingestion/api-football-bet365-reference.js tests/ingestion/api-football-bet365-reference.test.js tests/ingestion/api-football-bet365-universe-pagination.test.js tests/ingestion/provider-orchestrator.test.js .github/workflows/one-shot-current-main-deploy-and-truth.yml
           git commit -m 'Align API-Football prematch Bet365 freshness with provider SLA'
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
