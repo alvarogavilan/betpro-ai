@@ -27,15 +27,56 @@ function canonicalTeam(value) {
     .replace(/\s+/g, ' ');
 }
 function teamTokens(value) { return canonicalTeam(value).split(' ').filter(Boolean); }
+function oneEditApart(left, right) {
+  if (left === right) return true;
+  if (Math.abs(left.length - right.length) > 1) return false;
+  if (left.length < 4 || right.length < 4) return false;
+  if (left.slice(0, 2) !== right.slice(0, 2)) return false;
+  const a = left.length <= right.length ? left : right;
+  const b = left.length <= right.length ? right : left;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i += 1; j += 1; continue; }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length === b.length) { i += 1; j += 1; }
+    else { j += 1; }
+  }
+  if (i < a.length || j < b.length) edits += 1;
+  return edits === 1;
+}
 function compatibleTeam(left, right) {
   const a = canonicalTeam(left), b = canonicalTeam(right);
   if (!a || !b) return false;
   if (a === b) return true;
   const aTokens = teamTokens(a), bTokens = teamTokens(b);
   const smaller = aTokens.length <= bTokens.length ? aTokens : bTokens;
-  const larger = new Set(aTokens.length <= bTokens.length ? bTokens : aTokens);
+  const largerTokens = aTokens.length <= bTokens.length ? bTokens : aTokens;
+  const larger = new Set(largerTokens);
   const distinctive = smaller.filter(token => token.length >= 5 && !GENERIC_TEAM_TOKENS.has(token));
-  return distinctive.length > 0 && smaller.every(token => larger.has(token));
+  if (distinctive.length > 0 && smaller.every(token => larger.has(token))) return true;
+
+  // Conservative provider spelling/transliteration tolerance. We only permit this fallback when
+  // both canonical names have the same token count, all tokens can be paired one-to-one and at
+  // most one token differs by a single edit. sameFixture() still requires BOTH teams plus kickoff,
+  // so this fixes variants such as Al-Hazem/Al-Hazm without opening broad fuzzy matching.
+  if (aTokens.length !== bTokens.length) return false;
+  const used = new Set();
+  let fuzzyMatches = 0;
+  let distinctiveMatched = false;
+  for (const token of aTokens) {
+    let index = bTokens.findIndex((candidate, candidateIndex) => !used.has(candidateIndex) && candidate === token);
+    if (index < 0) {
+      index = bTokens.findIndex((candidate, candidateIndex) => !used.has(candidateIndex) && oneEditApart(token, candidate));
+      if (index < 0) return false;
+      fuzzyMatches += 1;
+      if (fuzzyMatches > 1) return false;
+    }
+    const candidate = bTokens[index];
+    if ((token.length >= 4 || candidate.length >= 4) && !GENERIC_TEAM_TOKENS.has(token) && !GENERIC_TEAM_TOKENS.has(candidate)) distinctiveMatched = true;
+    used.add(index);
+  }
+  return fuzzyMatches === 1 && distinctiveMatched;
 }
 function kickoffMs(value) { return Date.parse(value || ''); }
 function sameTeams(opportunity = {}, event = {}) {
@@ -303,6 +344,7 @@ module.exports = {
   PROTECTED_RESULT_DEFINITIONS,
   canonicalTeam,
   teamTokens,
+  oneEditApart,
   compatibleTeam,
   sameTeams,
   sameFixture,
