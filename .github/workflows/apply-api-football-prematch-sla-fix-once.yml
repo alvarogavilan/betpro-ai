@@ -91,12 +91,22 @@ jobs:
           if u == original_u:
               raise SystemExit('universe test patch made no changes')
           universe.write_text(u)
+
+          orchestrator = Path('tests/ingestion/provider-orchestrator.test.js')
+          o = orchestrator.read_text()
+          original_o = o
+          o = o.replace("test('API-Football Bet365 stale (>900s) vía el seed nunca cuenta como referencia', async()=>{\n  const kickoff=futureKickoff(), freshIso=new Date().toISOString(), stale=new Date(Date.now()-20*60_000).toISOString();",
+                        "test('API-Football Bet365 fuera de su ventana PREMATCH de 3h vía el seed nunca cuenta como referencia', async()=>{\n  const kickoff=futureKickoff(), freshIso=new Date().toISOString(), stale=new Date(Date.now()-4*60*60_000).toISOString();")
+          if o == original_o:
+              raise SystemExit('provider orchestrator test patch made no changes')
+          orchestrator.write_text(o)
           PY
 
       - name: Run focused regression tests
         run: |
           node --test tests/ingestion/api-football-bet365-reference.test.js
           node --test tests/ingestion/api-football-bet365-universe-pagination.test.js
+          node --test tests/ingestion/provider-orchestrator.test.js
 
       - name: Run full CI
         run: npm run ci
@@ -113,6 +123,6 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/ingestion/api-football-bet365-reference.js tests/ingestion/api-football-bet365-reference.test.js tests/ingestion/api-football-bet365-universe-pagination.test.js .github/workflows/one-shot-current-main-deploy-and-truth.yml
+          git add src/ingestion/api-football-bet365-reference.js tests/ingestion/api-football-bet365-reference.test.js tests/ingestion/api-football-bet365-universe-pagination.test.js tests/ingestion/provider-orchestrator.test.js .github/workflows/one-shot-current-main-deploy-and-truth.yml
           git commit -m 'Align API-Football prematch Bet365 freshness with provider SLA'
           git push origin HEAD:main
