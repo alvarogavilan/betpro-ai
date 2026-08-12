@@ -9,6 +9,9 @@ name: One-shot Current Main Deploy and Pick Truth
 # one governed PREMATCH truth cycle again. No pick/runtime logic change in this trigger itself.
 # 2026-08-12 post-hourly-reset trigger: rerun exactly once after the observed odds-api.io 429 window;
 # no pick/runtime logic change in this trigger itself.
+# 2026-08-12 post-#1014 trigger: selected-roster 429 now routes through the reset-aware /odds/multi
+# recovery instead of jumping straight to the API-Football fallback; deploy exact main and run one
+# real governed PREMATCH cycle to observe it against production.
 on:
   push:
     branches: [main]
