@@ -15,6 +15,9 @@ name: One-shot Current Main Deploy and Pick Truth
 # 2026-08-12 post-#1016 trigger: Bet365 reference now materializes into a real quote row before the
 # >=3-bookmaker consensus gate runs, instead of arriving too late to be counted; deploy exact main
 # and run one real governed PREMATCH cycle to observe it against production.
+# 2026-08-12 post-odds-api.io-reset trigger: the previous run landed mid-cooldown (persisted reset at
+# 14:07:59Z) with zero Bet365 reference data to work with; rerun now that odds-api.io is available
+# again, to observe PR #1016 against real live Bet365 reference data.
 on:
   push:
     branches: [main]
