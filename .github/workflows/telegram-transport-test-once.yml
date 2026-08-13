@@ -10,6 +10,12 @@ name: Telegram Private Review Transport Test (one-off)
 # the first real pick. Triggered manually via push to this exact file path; not part of the
 # recurring one-shot so it never spams the private chat on every deploy.
 # 2026-08-12 first trigger (post-#1020): running now to get the first real proof of delivery.
+# 2026-08-13 re-check: a real governed scan-now cycle (run 31652906680) reported a private-review
+# candidate failing with PRIVATE_REVIEW_DESTINATION_REQUIRED / PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED
+# despite this exact credential path (privateReviewTelegramCredentialPairs) confirming real delivery
+# earlier via TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID -- re-running to get a fresh, direct answer on
+# whether that credential pair still resolves right now, before assuming either a real regression
+# or a stale/unrelated candidate replay.
 on:
   push:
     branches: [main]
