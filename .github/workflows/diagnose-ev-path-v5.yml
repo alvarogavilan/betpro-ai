@@ -1,0 +1,49 @@
+name: Diagnose EV path v5
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/diagnose-ev-path-v5.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-buttons-spanish-quality-v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Reapply reviewed production patch
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          src=Path('.github/workflows/apply-telegram-buttons-spanish-quality-v1.yml').read_text()
+          start="          python3 <<'PY'\n"; end="\n          PY\n\n      - name: Add regression tests"
+          block=src.split(start,1)[1].split(end,1)[0]
+          block='\n'.join(line[10:] if line.startswith('          ') else line for line in block.splitlines())
+          exec(compile(block,'patch','exec'),{})
+          PY
+      - run: npm ci
+      - name: Instrument failing fixture without changing assertions
+        shell: bash
+        run: |
+          cp tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js /tmp/t.js
+          python3 <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/t.js')
+          s=p.read_text().replace("require('../../src/intelligence/intelligence-evidence-join')","require(process.cwd() + '/src/intelligence/intelligence-evidence-join')").replace("require('../../src/ingestion/feed-pipeline')","require(process.cwd() + '/src/ingestion/feed-pipeline')")
+          needle="  assert.equal(result.metrics.consensus.intelligenceEvidence.failed, 0, `evidence join failures: ${JSON.stringify(result.metrics.consensus.intelligenceEvidence.errors)}`);"
+          diag="""  console.log('EV_TRACE='+JSON.stringify({picks:result.picks?.map(p=>({market:p.market,selection:p.selection,expectedValue:p.expectedValue,expectedEdge:p.expectedEdge,blockedReasons:p.blockedReasons,reasonCodes:p.reasonCodes})),bestPick:result.bestPick?{market:result.bestPick.market,selection:result.bestPick.selection,expectedValue:result.bestPick.expectedValue,expectedEdge:result.bestPick.expectedEdge}:null,opportunities:(result.opportunities||result.candidates||[]).map(o=>({market:o.market,selection:o.selection,expectedValue:o.expectedValue,expectedEdge:o.expectedEdge,blocked:o.blocked,blockedReasons:o.blockedReasons,reasonCodes:o.reasonCodes})),metrics:result.metrics},null,2));\n"""+needle
+          if needle not in s: raise SystemExit('instrumentation anchor missing')
+          p.write_text(s.replace(needle,diag,1))
+          PY
+          node --test /tmp/t.js
