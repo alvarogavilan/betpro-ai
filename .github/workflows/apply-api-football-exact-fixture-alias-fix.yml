@@ -1,4 +1,4 @@
-name: Apply PREMATCH CPU gate fix
+name: Diagnose PREMATCH CPU gate regression
 
 on:
   push:
@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  patch-test-push:
+  diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Gate expensive intelligence behind market eligibility
+      - name: Apply candidate CPU gate in workspace only
         shell: bash
         run: |
           set -euo pipefail
@@ -41,36 +41,7 @@ jobs:
               raise SystemExit('expected feed-pipeline sequence not found; refusing blind patch')
           path.write_text(text.replace(old,new,1))
           PY
-      - name: Add focused regression
-        shell: bash
-        run: |
-          cat > test/feed-pipeline-intelligence-gate.test.js <<'EOF'
-          const assert=require('node:assert/strict');
-          const test=require('node:test');
-          const fs=require('node:fs');
-          const path=require('node:path');
-
-          test('remote feed gates expensive intelligence to governed market candidates only',()=>{
-            const source=fs.readFileSync(path.join(__dirname,'../src/ingestion/feed-pipeline.js'),'utf8');
-            assert.match(source,/intelligenceEligible=coverage\.covered\.filter\(governedConsensusCandidate\)/);
-            assert.match(source,/enrichWithIntelligence\(\{accepted:intelligenceEligible,env,source,fetchImpl\}\)/);
-            assert.doesNotMatch(source,/enrichWithIntelligence\(\{accepted:coverage\.covered,env,source,fetchImpl\}\)/);
-          });
-          EOF
       - name: Install
         run: npm ci
-      - name: Focused regression
-        run: node --test test/feed-pipeline-intelligence-gate.test.js
-      - name: Full CI
-        run: npm run ci
-      - name: Restore temporary workflow and commit tested patch only
-        shell: bash
-        run: |
-          set -euo pipefail
-          git checkout origin/main -- .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/ingestion/feed-pipeline.js test/feed-pipeline-intelligence-gate.test.js .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
-          git diff --cached --quiet && { echo 'No changes to commit'; exit 0; }
-          git commit -m 'fix: gate PREMATCH intelligence behind market eligibility'
-          git push origin HEAD:fix/prematch-cpu-gate-v1
+      - name: Run exact failing ingestion test with full output
+        run: node --test tests/ingestion/feed-pipeline.test.js
