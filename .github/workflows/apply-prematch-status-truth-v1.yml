@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   patch-and-validate:
-    if: github.event.head_commit.message != 'fix: separate PREMATCH truth from skipped scheduler attempts'
+    if: "${{ github.event.head_commit.message != 'fix: separate PREMATCH truth from skipped scheduler attempts' }}"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,9 +35,7 @@ jobs:
             status=status.replace(marker,helper+marker);
           }
           const returnMarker='return{...status,version:STATUS_VERSION,prematch:';
-          if(status.includes(returnMarker)){
-            status=status.replace(returnMarker,'const latestAttempt=latestAttemptSummary(status),lastRealPrematch=prematchTruthSummary(status);return{...status,version:STATUS_VERSION,latestAttempt,lastRealPrematch,prematch:');
-          }
+          if(status.includes(returnMarker)) status=status.replace(returnMarker,'const latestAttempt=latestAttemptSummary(status),lastRealPrematch=prematchTruthSummary(status);return{...status,version:STATUS_VERSION,latestAttempt,lastRealPrematch,prematch:');
           if(!status.includes('function prematchTruthLine(')){
             const marker='function liveLine(status={}){';
             if(!status.includes(marker)) throw new Error('liveLine marker not found');
@@ -57,9 +55,7 @@ jobs:
             if(!audit.includes('export{VERSION,')) throw new Error('named export marker not found: '+audit.slice(-1200));
             audit=audit.replace('export{VERSION,','export{GOVERNED_PREMATCH_MARKETS,VERSION,');
           }
-          if(!/export default\{[^}]*GOVERNED_PREMATCH_MARKETS/.test(audit)){
-            if(audit.includes('export default{VERSION,')) audit=audit.replace('export default{VERSION,','export default{GOVERNED_PREMATCH_MARKETS,VERSION,');
-          }
+          if(!/export default\{[^}]*GOVERNED_PREMATCH_MARKETS/.test(audit)&&audit.includes('export default{VERSION,')) audit=audit.replace('export default{VERSION,','export default{GOVERNED_PREMATCH_MARKETS,VERSION,');
           fs.writeFileSync(auditPath,audit);
 
           const test=`import assert from 'node:assert/strict';\nimport {refreshed,buildPickLaneOperationalTelegramMessage} from '../src/operations/pick-lane-operational-status.js';\n\nconst status=refreshed({\n  version:'old',\n  scheduler:{skipped:true,reason:'adaptive_cadence',source:'live_provider_isolation',status:'skipped',eventsReceived:0,opportunitiesAccepted:0,opportunitiesRejected:0},\n  prematch:{attempted:true,eventsReceived:7,opportunitiesAccepted:4,opportunitiesRejected:940,candidates:1,reviewsRequested:1,verifiedReceipts:1,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',lastRealRunAt:'2026-08-13T12:08:33.803Z',blockers:['NON_POSITIVE_EXPECTED_VALUE']},\n  live:{attempted:false,blockers:[],providerErrors:[]},combination:{},overall:{}\n});\nassert.equal(status.latestAttempt.skipped,true);\nassert.equal(status.latestAttempt.eventsReceived,0);\nassert.equal(status.lastRealPrematch.eventsReceived,7);\nassert.equal(status.lastRealPrematch.opportunitiesAccepted,4);\nconst message=buildPickLaneOperationalTelegramMessage(status,{token:'x',chatId:'y',privateDestination:true,tokenSource:'test',chatIdSource:'test'});\nassert.match(message,/PREMATCH REAL: partidos 7/);\nassert.match(message,/último intento omitido adaptive_cadence/);\nassert.doesNotMatch(message,/Proveedor: eventos 0/);\nconsole.log('pick-lane-prematch-truth ok');\n`;
