@@ -28,7 +28,8 @@ function settlementDestinations(record={}){
   const fanout=Array.isArray(record?.telegram?.publicFanout)?record.telegram.publicFanout:[];
   const delivered=fanout.filter(item=>item?.ok===true&&!item?.skipped).map(item=>clean(item.channel)).filter(Boolean);
   if(delivered.length)return normalizeTelegramDestinations(delivered);
-  return normalizeTelegramDestinations(record?.humanReviewDecision?.destinations||[]);
+  const decided=Array.isArray(record?.humanReviewDecision?.destinations)?record.humanReviewDecision.destinations.filter(Boolean):[];
+  return decided.length?normalizeTelegramDestinations(decided):[];
 }
 function settlementMessage(record={},resolved={}){
   const pub=record.publication||{},outcome=clean(resolved.outcome).toUpperCase();
