@@ -1,0 +1,21 @@
+name: Diagnose user-facing pick duplicate v2
+on:
+  push:
+    branches: [fix/telegram-x-quality-v2]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate duplicate notification and X integration points
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '=== DUPLICATE PHRASES ==='
+          grep -RniE 'PICK VALIDADO|Filtros BetPro superados|pendiente de revisión humana|aprobación se realiza únicamente|Telegram privado de revisión' --exclude-dir=.git . || true
+          echo '=== X PUBLISHER CALLERS ==='
+          grep -RniE 'publishApprovedXPost|renderPickForChannel.*x|x-controlled-publisher' --exclude-dir=.git src worker.js tests || true
+          echo '=== REVIEW SENDERS ==='
+          grep -RniE 'sendPendingReviewTelegram|SHADOW_PENDING_HUMAN_REVIEW' --exclude-dir=.git src worker.js | head -n 200 || true
