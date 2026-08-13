@@ -103,17 +103,21 @@ async function telegramSendOne(fetchImpl,token,chatId,chunk){
 async function telegramSend(fetchImpl,credentials,chatId,message){
   const chunks=splitTelegramMessage(message),attempts=[];
   for(const credential of credentials){
-    let last=null,failed=null;
+    let last=null,failed=null,sentChunks=0;
     for(const chunk of chunks){
       const sent=await telegramSendOne(fetchImpl,credential.token,chatId,chunk);
       if(!sent.ok){failed=sent;break;}
-      last=sent;
+      sentChunks+=1;last=sent;
     }
-    attempts.push({tokenSource:credential.source,ok:!failed,status:failed?.status??null,error:failed?.error??null});
-    if(!failed&&last)return{...last,tokenSource:credential.source,credentialAttempts:attempts};
+    attempts.push({tokenSource:credential.source,ok:!failed,sentChunks,status:failed?.status??null,error:failed?.error??null});
+    if(!failed&&last)return{...last,tokenSource:credential.source,sentChunks,credentialAttempts:attempts};
+    // Once any chunk was accepted by Telegram, never retry the complete dossier with a
+    // different bot: doing so would duplicate the already-delivered chunks. The callback
+    // remains incomplete and can be retried through the normal channel idempotency flow.
+    if(sentChunks>0)return{ok:false,status:failed?.status??0,error:failed?.error||'TELEGRAM_PARTIAL_CHUNK_DELIVERY',sentChunks,partial:true,tokenSource:credential.source,credentialAttempts:attempts};
   }
   const lastAttempt=attempts[attempts.length-1]||{};
-  return{ok:false,status:lastAttempt.status??0,error:lastAttempt.error||'TELEGRAM_SEND_FAILED',credentialAttempts:attempts};
+  return{ok:false,status:lastAttempt.status??0,error:lastAttempt.error||'TELEGRAM_SEND_FAILED',sentChunks:0,credentialAttempts:attempts};
 }
 
 async function readLiveFreeCounter(env,at){
