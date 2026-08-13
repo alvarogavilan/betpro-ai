@@ -146,7 +146,17 @@ export default {
     const path=new URL(request.url).pathname;
     if(path==='/api/admin/telegram/private/bootstrap') return handlePrivateTelegramBootstrap(request,env);
     if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return capturePrivateTelegramBootstrapUpdate(request,env).then(async captured=>captured||worker.fetch(request,await withPrivateReviewTelegramEnv(env),ctx));
-    if(path.startsWith('/api/admin/picks/review/')) return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
+    // 2026-08-13 real production evidence (issue #616, run 31652906680): a governed scan-now
+    // cycle produced a real, fully-qualified pick (picksReadyForReview:1, all upstream gates
+    // already passed) but its private-review handoff failed with PRIVATE_REVIEW_DESTINATION_REQUIRED
+    // -- the scheduled cron paths (runPrematchScheduledCycle/runLiveScheduledCycle above) and the
+    // /api/admin/picks/review/* routes all hydrate a KV-bootstrapped TELEGRAM_CHAT_ID via
+    // withPrivateReviewTelegramEnv before dispatching, but /api/admin/picks/scan-now fell through
+    // to the unhydrated branch below, so a real chat linked only via the bootstrap flow (not a
+    // literal Cloudflare secret) was invisible to privateReviewTelegramCredentialPairs() on this
+    // one path. This affects only this manual/one-shot entry point; the real scheduled cron cycle
+    // was never affected.
+    if(path.startsWith('/api/admin/picks/review/')||path==='/api/admin/picks/scan-now') return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
