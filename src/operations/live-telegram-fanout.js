@@ -66,6 +66,17 @@ export function buildApprovedTelegramMessage(record={},publication={}){
   ].filter(value=>value!==null&&value!==undefined).join('\n');
 }
 
+export function telegramTokenCandidates(env={}){
+  const specs=[
+    ['TELEGRAM_BOT_TOKEN',env.TELEGRAM_BOT_TOKEN],
+    ['BETPRO_ALERT_BOT_TOKEN',env.BETPRO_ALERT_BOT_TOKEN],
+    ['BETPRO_TELEGRAM_BOT_TOKEN',env.BETPRO_TELEGRAM_BOT_TOKEN]
+  ];
+  const seen=new Set(),candidates=[];
+  for(const [source,value] of specs){const token=text(value);if(!token||seen.has(token))continue;seen.add(token);candidates.push({token,source});}
+  return candidates;
+}
+
 function validate(record={},publication={},env={},destinations=[]){
   const blockers=[];
   if(!immutableApproval(record))blockers.push('IMMUTABLE_HUMAN_APPROVAL_REQUIRED');
@@ -75,31 +86,34 @@ function validate(record={},publication={},env={},destinations=[]){
   if(!text(publication.market)||!text(publication.selection))blockers.push('MARKET_SELECTION_REQUIRED');
   const odds=number(publication.odds??record.odds);
   if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
-  if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+  if(!telegramTokenCandidates(env).length)blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
   if(destinations.includes('free')&&!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');
   if(destinations.includes('premium')&&!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)blockers.push('LIVE_KV_REQUIRED');
   return blockers;
 }
 
-// 2026-08-13 real production incident (issue #616): the same oversized dossier that broke
-// private-review delivery with HTTP 400 "message is too long" reaches this public/premium
-// fanout unchanged once approved -- split it the same way, on line boundaries only, so no
-// evidence is ever dropped or truncated (see telegram-message-splitter.js).
 async function telegramSendOne(fetchImpl,token,chatId,chunk){
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:chunk,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={}; try{body=await response.json();}catch{}
-  return response?.ok&&body?.ok!==false?{ok:true,messageId:body?.result?.message_id??null}:{ok:false,status:response?.status??0,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
+  return response?.ok&&body?.ok===true&&body?.result?.message_id!==undefined
+    ?{ok:true,messageId:body.result.message_id,chatId:text(body?.result?.chat?.id||chatId)}
+    :{ok:false,status:response?.status??0,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
 }
-async function telegramSend(fetchImpl,token,chatId,message){
-  const chunks=splitTelegramMessage(message);
-  let last=null;
-  for(const chunk of chunks){
-    const sent=await telegramSendOne(fetchImpl,token,chatId,chunk);
-    if(!sent.ok)return sent;
-    last=sent;
+async function telegramSend(fetchImpl,credentials,chatId,message){
+  const chunks=splitTelegramMessage(message),attempts=[];
+  for(const credential of credentials){
+    let last=null,failed=null;
+    for(const chunk of chunks){
+      const sent=await telegramSendOne(fetchImpl,credential.token,chatId,chunk);
+      if(!sent.ok){failed=sent;break;}
+      last=sent;
+    }
+    attempts.push({tokenSource:credential.source,ok:!failed,status:failed?.status??null,error:failed?.error??null});
+    if(!failed&&last)return{...last,tokenSource:credential.source,credentialAttempts:attempts};
   }
-  return last;
+  const lastAttempt=attempts[attempts.length-1]||{};
+  return{ok:false,status:lastAttempt.status??0,error:lastAttempt.error||'TELEGRAM_SEND_FAILED',credentialAttempts:attempts};
 }
 
 async function readLiveFreeCounter(env,at){
@@ -127,7 +141,7 @@ export async function publishApprovedPickToPublicTelegram(env={},record={},publi
   const blockers=validate(record,publication,env,destinations);
   const pickType=live(publication)?'live':'prematch';
   if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,pickType,destinations,blockers,externalEffectsExecuted:false,results:[]};
-  const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),fetchImpl=options.fetchImpl||fetch;
+  const credentials=telegramTokenCandidates(env),fetchImpl=options.fetchImpl||fetch;
   const rendered=text(message)||buildApprovedTelegramMessage(record,publication);
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.line??''}:${publication.odds}`);
   const chatIds={free:text(env.BETPRO_TELEGRAM_FREE_CHAT_ID),premium:text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)};
@@ -144,10 +158,10 @@ export async function publishApprovedPickToPublicTelegram(env={},record={},publi
         continue;
       }
     }
-    const sent=await telegramSend(fetchImpl,token,chatId,rendered);
+    const sent=await telegramSend(fetchImpl,credentials,chatId,rendered);
     results.push({channel,chatId,...sent,duplicate:false});
     if(sent.ok){
-      await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatId,messageId:sent.messageId,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:604800});
+      await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatId,messageId:sent.messageId,tokenSource:sent.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:604800});
       if(liveFreeReservation)await commitLiveFreePublication(env,liveFreeReservation,fingerprint,options.at);
     }
   }
@@ -159,4 +173,4 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
   return publishApprovedPickToPublicTelegram(env,record,publication,message,options);
 }
 
-export default {publishApprovedPickToPublicTelegram,publishApprovedLiveToPublicTelegram,buildApprovedTelegramMessage,buildAutomaticLiveTelegramMessage,normalizeTelegramDestinations};
+export default {publishApprovedPickToPublicTelegram,publishApprovedLiveToPublicTelegram,buildApprovedTelegramMessage,buildAutomaticLiveTelegramMessage,normalizeTelegramDestinations,telegramTokenCandidates};
