@@ -1,0 +1,28 @@
+name: Correct approval EV unit
+on:
+  push:
+    branches: [fix/telegram-x-quality-v2]
+    paths: ['.github/workflows/fix-ev-unit-v2.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-x-quality-v2
+      - shell: python
+        run: |
+          from pathlib import Path
+          p=Path('src/operations/private-telegram-pick-admin.js'); s=p.read_text()
+          old="function approvalExpectedValuePct(pub={}){ const raw=number(pub.expectedValue); if(raw===null)return null; return Math.abs(raw)<=1?raw*100:raw; }"
+          new="function approvalExpectedValuePct(pub={}){ return number(pub.expectedValue); }"
+          if old not in s: raise SystemExit('EV unit anchor missing')
+          p.write_text(s.replace(old,new,1))
+      - run: |
+          git config user.name betpro-ai-cto
+          git config user.email actions@users.noreply.github.com
+          git add src/operations/private-telegram-pick-admin.js
+          git commit -m 'Treat expected value consistently as percentage points'
+          git push origin HEAD:fix/telegram-x-quality-v2
