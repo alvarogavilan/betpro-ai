@@ -2,3 +2,4 @@ deploy exact main after fixing /api/admin/picks/scan-now missing private Telegra
 deploy exact main after exposing real Telegram send-failure diagnostics in shadow pick history (#1030) — 2026-08-13T09:49+02:00
 deploy exact main after merging Telegram/X quality hardening (#1032) — 2026-08-13T14:50+02:00
 deploy exact main after PREMATCH truth + provider-free readiness (#1043 #1044) — 2026-08-13T15:59+02:00
+deploy exact main after making readiness status strictly read-only (#1045) — 2026-08-13T16:29+02:00
