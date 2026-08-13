@@ -1,0 +1,80 @@
+name: Apply Telegram X quality v2
+on:
+  push:
+    branches: [fix/telegram-x-quality-v2]
+    paths:
+      - '.github/workflows/apply-telegram-x-quality-v2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-x-quality-v2
+      - name: Patch governed approval flow
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('src/operations/private-telegram-pick-admin.js')
+          s=p.read_text()
+          old="import marketTaxonomy from '../ingestion/prematch-market-taxonomy.js';"
+          new="import marketTaxonomy from '../ingestion/prematch-market-taxonomy.js';\nimport { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';"
+          if new not in s:
+              if old not in s: raise SystemExit('import anchor not found')
+              s=s.replace(old,new,1)
+
+          old_validate="function validate(record,pub,body){ const blockers=[]; if(body?.approved!==true)blockers.push('EXPLICIT_HUMAN_APPROVAL_REQUIRED'); if(text(record?.state)!=='SHADOW_PENDING_HUMAN_REVIEW')blockers.push('RECORD_NOT_PENDING_HUMAN_REVIEW'); if(record?.humanReviewRequired!==true)blockers.push('HUMAN_REVIEW_REQUIRED'); if(!pub.homeTeam||!pub.awayTeam)blockers.push('TEAMS_REQUIRED'); if(!pub.market||!pub.selection)blockers.push('MARKET_SELECTION_REQUIRED'); if(pub.odds===null||pub.odds<=1)blockers.push('VALID_ODDS_REQUIRED'); if(pub.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED'); if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED'); if(pub.odds>=3.5&&!deepEvidence(pub))blockers.push('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'); return blockers; }"
+          new_validate="""function approvalExpectedValuePct(pub={}){ const raw=number(pub.expectedValue); if(raw===null)return null; return Math.abs(raw)<=1?raw*100:raw; }
+function approvalMarketAgeSeconds(record={},now=Date.now()){ const observed=Date.parse(text(record.observedAt)); return Number.isFinite(observed)?Math.max(0,(now-observed)/1000):null; }
+function validate(record,pub,body){ const blockers=[]; if(body?.approved!==true)blockers.push('EXPLICIT_HUMAN_APPROVAL_REQUIRED'); if(text(record?.state)!=='SHADOW_PENDING_HUMAN_REVIEW')blockers.push('RECORD_NOT_PENDING_HUMAN_REVIEW'); if(record?.humanReviewRequired!==true)blockers.push('HUMAN_REVIEW_REQUIRED'); if(!pub.homeTeam||!pub.awayTeam)blockers.push('TEAMS_REQUIRED'); if(!pub.market||!pub.selection)blockers.push('MARKET_SELECTION_REQUIRED'); if(pub.odds===null||pub.odds<=1)blockers.push('VALID_ODDS_REQUIRED'); if(pub.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED'); if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED'); const evPct=approvalExpectedValuePct(pub); if(evPct===null||evPct<2)blockers.push('EXPECTED_VALUE_BELOW_APPROVAL_FLOOR'); const age=approvalMarketAgeSeconds(record); if(age===null||age>900)blockers.push('MARKET_EVIDENCE_STALE'); const minOdd=number(pub.minimumAcceptableOdd); if(minOdd!==null&&pub.odds!==null&&pub.odds<minOdd)blockers.push('BET365_ODDS_BELOW_MINIMUM'); if(pub.odds>=3.5&&!deepEvidence(pub))blockers.push('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'); return [...new Set(blockers)]; }"""
+          if 'EXPECTED_VALUE_BELOW_APPROVAL_FLOOR' not in s:
+              if old_validate not in s: raise SystemExit('validate anchor not found')
+              s=s.replace(old_validate,new_validate,1)
+
+          anchor="async function publishApproved(record,pub,env,source,destinationInput){"
+          helper="""function xPublishingConfigured(env={}){ return ['BETPRO_X_CONSUMER_KEY','BETPRO_X_CONSUMER_SECRET','BETPRO_X_ACCESS_TOKEN','BETPRO_X_ACCESS_TOKEN_SECRET'].every(key=>Boolean(text(env[key]))); }
+function xFriendlySelection(pub={}){ const key=text(pub.selection).toLowerCase(); if(key==='home')return text(pub.homeTeam)||'Victoria local'; if(key==='away')return text(pub.awayTeam)||'Victoria visitante'; if(key==='draw')return 'Empate'; return friendlySelection(pub.selection,pub); }
+function buildApprovedXContent(record={},pub={}){ const ev=approvalExpectedValuePct(pub),evText=ev===null?'':` · Value +${ev.toFixed(1)}%`; const market=friendlyMarket(pub.market),selection=xFriendlySelection(pub),odds=number(pub.odds??record.odds); const core=`⚽ ${text(pub.homeTeam)} – ${text(pub.awayTeam)}\\n🎯 ${selection} (${market})\\n💰 Bet365 @${odds?.toFixed?.(2)||odds}${evText}\\n🤖 Pick validado por BETPRO AI`; return core.length<=280?core:`⚽ ${text(pub.homeTeam)} – ${text(pub.awayTeam)}\\n🎯 ${selection}\\n💰 Bet365 @${odds?.toFixed?.(2)||odds}${evText}\\n🤖 BETPRO AI`; }
+async function publishApprovedPickToX(env={},record={},pub={}){ if(!xPublishingConfigured(env))return{ok:true,skipped:true,reason:'X_NOT_CONFIGURED',externalEffectsExecuted:false}; const kv=env?.LIVE_KV,key=`betpro:x:approved-published:${text(record.recordId)}`; if(kv?.get&&await kv.get(key))return{ok:true,skipped:true,duplicate:true,idempotent:true,reason:'X_ALREADY_PUBLISHED',externalEffectsExecuted:false}; const result=await publishApprovedXPost({state:'PENDING_HUMAN_REVIEW',humanReviewApproved:true,approvedBy:'Alvaro',approvalReference:`telegram:${text(record.recordId)}`,evidenceReference:text(pub.evidenceReference||record.evidenceHash||record.recordId),content:buildApprovedXContent(record,pub),externalEffectsExecuted:false},env); if(result.ok&&kv?.put)await kv.put(key,JSON.stringify({postId:result.postId,publishedAt:new Date().toISOString(),recordId:record.recordId}),{expirationTtl:604800}); return result; }
+"""
+          if 'function xPublishingConfigured' not in s:
+              if anchor not in s: raise SystemExit('publish anchor not found')
+              s=s.replace(anchor,helper+anchor,1)
+
+          old="""  const fanoutResults=delivery.fanout?.results||[],decision=delivery.decision;
+  const updated={...record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewRequired:false,humanReviewApproved:true,humanReviewApprovedAt:now,humanReviewDecision:decision,publication:pub,telegram:{...(record.telegram||{}),sent:true,sentAt:now,messageId:delivery.privateResult.messageId,chatId:delivery.privateResult.chatId,approvalMessageId:delivery.privateResult.messageId,approvalChatId:delivery.privateResult.chatId,publicFanout:fanoutResults},externalEffectsExecuted:true,auditTrail:appendAudit(record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{source:'telegram_button',messageId:delivery.privateResult.messageId,destinations,publicFanout:fanoutResults})};
+  await persist(env,{key:mapping.key,record},updated);
+  const freeSkipped=fanoutResults.some(item=>item.channel==='free'&&item.reason==='DAILY_FREE_LIVE_LIMIT_REACHED');
+  await answerCallback(credentials.token,callback.id,freeSkipped?'Pick aprobado. Gratis alcanzó el máximo diario; enviado a Premium.':`Pick aprobado y enviado a ${destinationText(destinations)}.`);
+  await telegramCall(credentials.token,'editMessageReplyMarkup',{chat_id:credentials.chatId,message_id:callback.message.message_id,reply_markup:{inline_keyboard:[]}});
+  return json({ok:true,state:updated.state,fanout:delivery.fanout});"""
+          new="""  const fanoutResults=delivery.fanout?.results||[],decision=delivery.decision;
+  const xResult=destinations.includes('free')?await publishApprovedPickToX(env,record,pub):{ok:true,skipped:true,reason:'FREE_DESTINATION_NOT_SELECTED',externalEffectsExecuted:false};
+  if(xResult.ok!==true){
+    const pending={...record,telegram:{...(record.telegram||{}),approvalMessageId:delivery.privateResult.messageId,approvalChatId:delivery.privateResult.chatId,publicFanout:fanoutResults},x:{...(record.x||{}),sent:false,lastError:xResult,updatedAt:now},auditTrail:appendAudit(record,'APPROVED_TELEGRAM_X_PENDING_RETRY',now,{source:'telegram_button',destinations,publicFanout:fanoutResults,x:xResult})};
+    await persist(env,{key:mapping.key,record},pending);
+    await answerCallback(credentials.token,callback.id,'Telegram enviado. X no pudo publicarse; vuelve a pulsar para reintentar solo X.');
+    return json({ok:false,error:'X_PUBLICATION_FAILED_AFTER_TELEGRAM',fanout:delivery.fanout,x:xResult},424);
+  }
+  const updated={...record,state:'HUMAN_APPROVED_TELEGRAM_SENT',humanReviewRequired:false,humanReviewApproved:true,humanReviewApprovedAt:now,humanReviewDecision:decision,publication:pub,telegram:{...(record.telegram||{}),sent:true,sentAt:now,messageId:delivery.privateResult.messageId,chatId:delivery.privateResult.chatId,approvalMessageId:delivery.privateResult.messageId,approvalChatId:delivery.privateResult.chatId,publicFanout:fanoutResults},x:{...(record.x||{}),sent:xResult.skipped!==true,postId:xResult.postId||null,publishedAt:xResult.skipped!==true?now:null,result:xResult},externalEffectsExecuted:true,auditTrail:appendAudit(record,'HUMAN_APPROVED_TELEGRAM_SENT',now,{source:'telegram_button',messageId:delivery.privateResult.messageId,destinations,publicFanout:fanoutResults,x:xResult})};
+  await persist(env,{key:mapping.key,record},updated);
+  const freeSkipped=fanoutResults.some(item=>item.channel==='free'&&item.reason==='DAILY_FREE_LIVE_LIMIT_REACHED');
+  const xSuffix=destinations.includes('free')&&!xResult.skipped?' y publicado en X':'';
+  await answerCallback(credentials.token,callback.id,freeSkipped?'Pick aprobado. Gratis alcanzó el máximo diario; enviado a Premium.':`Pick aprobado y enviado a ${destinationText(destinations)}${xSuffix}.`);
+  await telegramCall(credentials.token,'editMessageReplyMarkup',{chat_id:credentials.chatId,message_id:callback.message.message_id,reply_markup:{inline_keyboard:[]}});
+  return json({ok:true,state:updated.state,fanout:delivery.fanout,x:xResult});"""
+          if 'X_PUBLICATION_FAILED_AFTER_TELEGRAM' not in s:
+              if old not in s: raise SystemExit('success block anchor not found')
+              s=s.replace(old,new,1)
+
+          p.write_text(s)
+      - name: Commit patch
+        run: |
+          git config user.name betpro-ai-bot
+          git config user.email betpro-ai-bot@users.noreply.github.com
+          git add src/operations/private-telegram-pick-admin.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Revalidate EV freshness and publish free picks to X"
+          git push origin HEAD:fix/telegram-x-quality-v2
