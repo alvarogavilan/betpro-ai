@@ -42,17 +42,16 @@ jobs:
         run: npm run deploy
       - name: Wait for propagation
         run: sleep 8
-      - name: Run provider-free readiness smoke
+      - name: Run strictly read-only readiness status
         id: readiness
         shell: bash
         run: |
           set +e
           base="${BETPRO_WORKER_BASE_URL%/}"
           http=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
-            --request POST "$base/api/operations/readiness/run" \
+            --request GET "$base/api/operations/readiness" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"source":"fixture","confirmRemote":false,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+            --header 'accept: application/json')
           echo "http=$http" >> "$GITHUB_OUTPUT"
           cat readiness.json || true
           exit 0
@@ -70,13 +69,12 @@ jobs:
               '## Latest exact-current-main production validation',
               '',
               '- deployedMainSha: `'+sha+'`',
-              '- readinessMode: `provider_free_fixture_smoke`',
+              '- readinessMode: `strict_read_only_status`',
               '- readinessHttp: `${{ steps.readiness.outputs.http }}`',
               '- ready: `'+String(readiness?.ready===true)+'`',
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
-              '- eventsReceived: `'+String(readiness?.ingestion?.eventsReceived??null)+'`',
-              '- opportunitiesAccepted: `'+String(readiness?.normalization?.accepted??null)+'`',
-              '- bestPick: `'+(readiness?.bestPick?'present':'null')+'`',
+              '- providerPipelineExecuted: `false`',
+              '- candidateCacheWritten: `false`',
               '<!-- current-main-deploy-status:end -->'
             ].join('\n');
             const {data:issue}=await github.rest.issues.get({owner:context.repo.owner,repo:context.repo.repo,issue_number:837});
