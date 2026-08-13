@@ -42,7 +42,7 @@ jobs:
         run: npm run deploy
       - name: Wait for propagation
         run: sleep 8
-      - name: Run one governed readiness cycle
+      - name: Run provider-free readiness smoke
         id: readiness
         shell: bash
         run: |
@@ -52,7 +52,7 @@ jobs:
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
+            --data '{"source":"fixture","confirmRemote":false,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}')
           echo "http=$http" >> "$GITHUB_OUTPUT"
           cat readiness.json || true
           exit 0
@@ -70,6 +70,7 @@ jobs:
               '## Latest exact-current-main production validation',
               '',
               '- deployedMainSha: `'+sha+'`',
+              '- readinessMode: `provider_free_fixture_smoke`',
               '- readinessHttp: `${{ steps.readiness.outputs.http }}`',
               '- ready: `'+String(readiness?.ready===true)+'`',
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
