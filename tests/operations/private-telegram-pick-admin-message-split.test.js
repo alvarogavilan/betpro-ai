@@ -60,11 +60,12 @@ function hugeRecord(){
   const hugeThesis='Contexto competitivo detallado. '.repeat(400);
   const manyDiscarded=Array.from({length:8},(_,i)=>({market:`market_${i}`,reason:`Motivo detallado del descarte número ${i} con contexto suficiente para el analista humano.`}));
   const manyVotes=Array.from({length:6},(_,i)=>`Departamento ${i}: aprobación con justificación extensa número ${i}.`);
-  // reservePrivateReviewNotification requires a real, still-open prematch temporal window
-  // (kickoff in the future, within 24h) or a live pick -- an arbitrary past kickoff is treated
-  // as an expired/duplicate opportunity and never actually attempts a send.
+  // The approval endpoint deliberately revalidates evidence freshness at click time. Keep this
+  // transport-only fixture fresh so the test exercises Telegram splitting instead of correctly
+  // being rejected by the 900-second market-evidence gate.
+  const observedAt=new Date().toISOString();
   const futureKickoff=new Date(Date.now()+6*60*60*1000).toISOString();
-  return {...baseRecord,publication:{...baseRecord.publication,kickoff:futureKickoff,sportsThesis:hugeThesis,discardedMarkets:manyDiscarded,committee:{...baseRecord.publication.committee,votes:manyVotes}}};
+  return {...baseRecord,observedAt,publication:{...baseRecord.publication,kickoff:futureKickoff,bet365UpdatedAt:observedAt,sportsThesis:hugeThesis,discardedMarkets:manyDiscarded,committee:{...baseRecord.publication.committee,votes:manyVotes}}};
 }
 
 test('a real oversized SHADOW_PENDING_HUMAN_REVIEW dossier is delivered as multiple sequential Telegram messages instead of failing with message-is-too-long, and the approve/reject keyboard lands on the last chunk',async()=>{
