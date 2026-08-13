@@ -1,1 +1,1 @@
-deploy exact current main with LIVE Bet365 quota budget, dedicated LIVE catalog cache, freshness cooldown fix, and raised CPU ceiling (PR #1028) — retry after fixing missing environment:production on this workflow — 2026-08-13T02:12+02:00
+deploy exact main after fixing /api/admin/picks/scan-now missing private Telegram chat hydration (#1029) — 2026-08-13T02:25+02:00
