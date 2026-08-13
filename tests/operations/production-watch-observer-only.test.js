@@ -23,7 +23,7 @@ test('production watcher observes persisted status without triggering provider s
 test('Cloudflare remains the only scheduled provider executor',()=>{
   const source=workflow();
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(config,/^crons\s*=\s*\["10,25,40,55 \* \* \* \*", "7 \* \* \* \*"\]$/m);
+  assert.match(config,/^crons\s*=\s*\["10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]$/m);
   assert.match(source,/scheduleOffsetMinutes:\[7,22,37,52\]/);
   assert.doesNotMatch(source,/cron:\s*'\*\/15 \* \* \* \*'/);
 });

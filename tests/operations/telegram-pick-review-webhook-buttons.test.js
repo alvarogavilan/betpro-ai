@@ -23,10 +23,11 @@ async function reviewIdFor(recordId){
 }
 function baseEnv(LIVE_KV){return {BETPRO_ADMIN_TOKEN:ADMIN_VALUE,BETPRO_ALERT_BOT_TOKEN:BOT_VALUE,BETPRO_ALERT_CHAT_ID:CHAT_VALUE,BETPRO_TELEGRAM_FREE_CHAT_ID:FREE_VALUE,BETPRO_TELEGRAM_PREMIUM_CHAT_ID:PREMIUM_VALUE,LIVE_KV};}
 function baseRecord(recordId){
+  const observedAt=new Date().toISOString();
   return {
     recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId:'fixture-ohiggins-boca',market:'match_winner',selection:'home',odds:3,
-    createdAt:'2026-07-30T00:00:00.000Z',observedAt:'2026-07-29T23:44:45.272Z',humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,
-    publication:{homeTeam:'O’Higgins',awayTeam:'Boca Juniors',competition:'Copa Sudamericana',market:'match_winner',selection:'home',odds:3,bookmaker:'Bet365',confidence:78,sportsThesis:'O’Higgins necesita remontar el global tras perder la ida por la mínima diferencia frente a Boca Juniors, que puede plantear un enfoque más conservador con la ventaja.',verdict:'APPROVED',bet365Verified:true,committeeApproved:true,committee:{approved:true,votes:[],vetoes:[]},evidence:{historical:{sampleSize:5},sporting:{homeAdvantage:true},market:{bookmakers:5}},risks:['La remontada exige un planteamiento ofensivo con riesgo defensivo asociado.'],telegram:{sent:false}},
+    createdAt:observedAt,observedAt,humanReviewRequired:true,humanReviewApproved:false,externalEffectsExecuted:false,
+    publication:{homeTeam:'O’Higgins',awayTeam:'Boca Juniors',competition:'Copa Sudamericana',market:'match_winner',selection:'home',odds:3,bookmaker:'Bet365',expectedValue:4.2,minimumAcceptableOdd:2.8,confidence:78,sportsThesis:'O’Higgins necesita remontar el global tras perder la ida por la mínima diferencia frente a Boca Juniors, que puede plantear un enfoque más conservador con la ventaja.',verdict:'APPROVED',bet365Verified:true,committeeApproved:true,committee:{approved:true,votes:[],vetoes:[]},evidence:{historical:{sampleSize:5},sporting:{homeAdvantage:true},market:{bookmakers:5}},risks:['La remontada exige un planteamiento ofensivo con riesgo defensivo asociado.'],telegram:{sent:false}},
     telegram:{sent:false},auditTrail:[]
   };
 }
@@ -127,15 +128,11 @@ test('a partial fanout failure (Premium fails, Gratis succeeds) persists progres
     assert.equal(freeResult.ok,true);
     assert.equal(premiumResult.ok,false);
     assert.equal(calls.some(c=>c.url.includes('answerCallbackQuery')),true);
-    // The keyboard must stay clickable -- editMessageReplyMarkup only fires on full success/reject.
     assert.equal(calls.some(c=>c.url.includes('editMessageReplyMarkup')),false);
     const stored=JSON.parse(LIVE_KV.store.get(key));
     assert.equal(stored.state,'SHADOW_PENDING_HUMAN_REVIEW');
     assert.equal(typeof stored.telegram.approvalMessageId,'number');
     const approvalMessageIdAfterFirstAttempt=stored.telegram.approvalMessageId;
-
-    // Retry the SAME button: Premium now succeeds. Gratis must not be re-sent (already
-    // completed), and the private "PICK APROBADO" confirmation must not be re-sent either.
     const sendMessageCallsBeforeRetry=calls.filter(c=>c.url.includes('sendMessage')).length;
     const retryResponse=await handleTelegramPickReviewWebhook(callbackRequest(data,CHAT_VALUE,556,'cbq-2'),baseEnv(LIVE_KV));
     assert.equal(retryResponse.status,200);

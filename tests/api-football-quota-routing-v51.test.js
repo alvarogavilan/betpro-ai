@@ -33,7 +33,8 @@ test('assigns the verified real allowances to each real paid provider', () => {
   assert.equal(value('BETPRO_PROVIDER_DAILY_BUDGET'), '50');
 });
 
-test('preserves four LIVE cycles per hour while separating them from PREMATCH at minute 7', () => {
-  assert.match(wrangler, /crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*"\]/);
+test('preserves four LIVE cycles per hour, PREMATCH at minute 7, and isolated settlement checks every five minutes', () => {
+  assert.match(wrangler, /crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
   assert.equal(value('BETPRO_CRON_DRY_RUN'), 'true');
+  assert.equal(value('BETPRO_AUTO_SETTLEMENT_ENABLED'), 'true');
 });
