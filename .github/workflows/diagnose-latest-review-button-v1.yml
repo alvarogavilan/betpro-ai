@@ -1,0 +1,85 @@
+name: Diagnose latest review button v1
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/diagnose-latest-review-button-v1.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+      - name: Read webhook diagnostics and latest shadow history
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location \
+            "$base/api/admin/picks/review/webhook-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output webhook.json
+          curl --silent --show-error --location \
+            "$base/api/admin/picks/history" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output history.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=name=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return {}}};
+          const webhook=read('webhook.json');
+          const history=read('history.json');
+          const rows=Array.isArray(history?.results)?history.results:Array.isArray(history?.items)?history.items:[];
+          const latest=rows[0]||{};
+          const pub=latest.publication||{};
+          const marketEvidence=pub.evidence?.market||latest.evidence?.market||{};
+          const decision=latest.humanReviewDecision||{};
+          const telegram=latest.telegram||{};
+          const summary={
+            webhook:{
+              ok:webhook.ok===true,
+              urlConfigured:Boolean(webhook.url),
+              pendingUpdateCount:webhook.pendingUpdateCount??null,
+              lastErrorDate:webhook.lastErrorDate??null,
+              lastErrorMessage:webhook.lastErrorMessage??null
+            },
+            latest:{
+              recordId:latest.recordId||null,
+              state:latest.state||null,
+              market:latest.market||pub.market||null,
+              selection:latest.selection||pub.selection||null,
+              odds:latest.odds??pub.odds??null,
+              edge:pub.edge??pub.marketIntelligence?.selectedEdge??marketEvidence.edge??latest.edge??null,
+              expectedValue:pub.expectedValue??latest.expectedValue??null,
+              modelProbability:pub.modelProbability??pub.probability??marketEvidence.modelProbability??null,
+              bookmakerCount:marketEvidence.bookmakers??null,
+              decisionDestinations:decision.destinations??null,
+              telegramSent:telegram.sent??null,
+              telegramPublicFanout:Array.isArray(telegram.publicFanout)?telegram.publicFanout.map(x=>({channel:x.channel,ok:x.ok,duplicate:x.duplicate,skipped:x.skipped,reason:x.reason,status:x.status,error:x.error})):null,
+              lastNotificationError:telegram.lastNotificationError??null,
+              lastNotificationErrorDetail:telegram.lastNotificationErrorDetail??null
+            }
+          };
+          console.log(JSON.stringify(summary,null,2));
+          fs.writeFileSync('summary.json',JSON.stringify(summary,null,2));
+          NODE
+      - name: Upload diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: latest-review-button-diagnostic-${{ github.run_id }}
+          retention-days: 2
+          path: summary.json
