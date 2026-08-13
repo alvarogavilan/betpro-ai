@@ -1,1 +1,2 @@
 deploy exact main after fixing /api/admin/picks/scan-now missing private Telegram chat hydration (#1029) — 2026-08-13T02:25+02:00
+deploy exact main after exposing real Telegram send-failure diagnostics in shadow pick history (#1030) — 2026-08-13T09:49+02:00
