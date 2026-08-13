@@ -1,0 +1,32 @@
+name: Run isolated batch recovery patch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/run-isolated-batch-recovery-patch.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/batch-429-api-football-recovery-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: python3 scripts/apply-batch-429-recovery-v1.py
+      - run: npm run ci
+      - name: Commit validated runtime change
+        shell: bash
+        run: |
+          git config user.name betpro-ai-bot
+          git config user.email actions@users.noreply.github.com
+          rm scripts/apply-batch-429-recovery-v1.py
+          git add src/ingestion/odds-api-io-selected-consensus.js scripts/apply-batch-429-recovery-v1.py
+          git commit -m 'fix: recover third bookmaker after batched rate limit'
+          git push origin HEAD:fix/batch-429-api-football-recovery-v1
