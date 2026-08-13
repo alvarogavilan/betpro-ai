@@ -1,0 +1,98 @@
+name: Finalize Telegram buttons Spanish quality v3
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/finalize-telegram-buttons-spanish-quality-v3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-buttons-spanish-quality-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply reviewed production patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          src=Path('.github/workflows/apply-telegram-buttons-spanish-quality-v1.yml').read_text()
+          start="          python3 <<'PY'\n"
+          end="\n          PY\n\n      - name: Add regression tests"
+          block=src.split(start,1)[1].split(end,1)[0]
+          block='\n'.join(line[10:] if line.startswith('          ') else line for line in block.splitlines())
+          exec(compile(block,'telegram-quality-v1-patch','exec'),{})
+          PY
+      - name: Add regressions and remove temporary branch-only workflows
+        shell: bash
+        run: |
+          cat > tests/operations/telegram-button-quality-v1.test.js <<'EOF'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import { publishApprovedPickToPublicTelegram } from '../../src/operations/live-telegram-fanout.js';
+          import { buildPendingReviewMessage } from '../../src/operations/private-telegram-pick-admin.js';
+          import { createRequire } from 'node:module';
+          const require=createRequire(import.meta.url);
+          const {normalizeOpportunity,MIN_ACTIONABLE_EXPECTED_VALUE_PCT}=require('../../src/opportunities/opportunity-normalizer.js');
+          function kv(){const m=new Map();return{async get(k){return m.get(k)??null},async put(k,v){m.set(k,String(v))}}}
+          const record={recordId:'r1',state:'SHADOW_APPROVED',humanReviewApproved:true,humanReviewDecision:{decision:'APPROVE'}};
+          const publication={homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,bet365Verified:true,committeeApproved:true};
+          test('public fanout falls back to alternate configured bot before any chunk is sent',async()=>{
+            const calls=[];
+            const fetchImpl=async(url)=>{
+              calls.push(String(url));
+              if(String(url).includes('primary-fixture-token')) return new Response(JSON.stringify({ok:false,description:'Forbidden'}),{status:403,headers:{'content-type':'application/json'}});
+              return new Response(JSON.stringify({ok:true,result:{message_id:77}}),{status:200,headers:{'content-type':'application/json'}});
+            };
+            const env={TELEGRAM_BOT_TOKEN:'primary-fixture-token',BETPRO_ALERT_BOT_TOKEN:'fallback-fixture-token',BETPRO_TELEGRAM_FREE_CHAT_ID:'free-chat',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium-chat',LIVE_KV:kv()};
+            const result=await publishApprovedPickToPublicTelegram(env,record,publication,'mensaje',{destinations:['free','premium'],fetchImpl});
+            assert.equal(result.ok,true);
+            assert.ok(result.results.every(x=>x.ok===true&&x.tokenFallbackUsed===true));
+            assert.ok(calls.some(x=>x.includes('primary-fixture-token')));
+            assert.ok(calls.some(x=>x.includes('fallback-fixture-token')));
+          });
+          test('BETPRO blocks negligible positive EV below two percent',()=>{
+            assert.equal(MIN_ACTIONABLE_EXPECTED_VALUE_PCT,2);
+            const weak=normalizeOpportunity({eventId:'e',market:'match_winner',selection:'away',odd:2.9,expectedValue:0.1,expectedEdge:0.1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(weak.blocked,true);
+            assert.ok(weak.blockedReasons.includes('INSUFFICIENT_EXPECTED_VALUE'));
+            const valid=normalizeOpportunity({eventId:'e',market:'totals',selection:'over',odd:1.9,expectedValue:2,expectedEdge:1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(valid.blocked,false);
+          });
+          test('private dossier exposes value in clear Spanish quantitative fields',()=>{
+            const msg=buildPendingReviewMessage({recordId:'x',state:'SHADOW_PENDING_HUMAN_REVIEW'}, {homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,modelProbability:0.37,confidence:80,bet365Verified:true,committeeApproved:true,sportsThesis:'La selección se sostiene en una superioridad competitiva documentada y en un precio contrastado.',evidence:{market:{bookmakers:3,modelProbability:0.37},historical:{summary:'muestra verificada'},sporting:{summary:'datos verificados'}},committee:{approved:true,votes:[],vetoes:[]}});
+            for(const phrase of ['PRECIO Y VALOR','Probabilidad implícita Bet365','Probabilidad estimada BETPRO','Ventaja del modelo','EV teórico','Cuota justa estimada']) assert.match(msg,new RegExp(phrase));
+          });
+          EOF
+          rm -f \
+            .github/workflows/diagnose-latest-review-button-v1.yml \
+            .github/workflows/apply-telegram-buttons-spanish-quality-v1.yml \
+            .github/workflows/apply-telegram-buttons-spanish-quality-v2.yml \
+            .github/workflows/finalize-telegram-buttons-spanish-quality-v3.yml
+      - run: npm ci
+      - name: Focused regressions
+        run: node --test tests/operations/telegram-button-quality-v1.test.js tests/operations/private-telegram-pick-admin-message-split.test.js
+      - name: Full CI
+        run: npm run ci
+      - name: Commit tested production changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'betpro-ci'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'Fix Telegram review fanout and strengthen pick quality'
+          git push origin HEAD:fix/telegram-buttons-spanish-quality-v1
