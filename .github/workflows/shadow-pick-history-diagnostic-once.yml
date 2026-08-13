@@ -1,0 +1,92 @@
+name: Shadow Pick History Diagnostic (one-off)
+
+# 2026-08-13 CEO directive: a real governed scan-now cycle produced a candidate whose
+# privateReview handoff fails with the bare code TELEGRAM_SEND_FAILED. PR #1030 exposed the
+# real httpStatus/errorCode/description that pick-review-handoff.js already computes but
+# /api/admin/picks/history previously dropped -- this workflow reads that endpoint against the
+# real deployed worker (direct network access from the interactive session is blocked) so the
+# real Telegram-side rejection reason can finally be diagnosed. Read-only: no Shadow Ledger
+# writes, no Telegram sends, no pick state changes. Triggered manually via push to this exact
+# file path, same convention as the other one-off diagnostics in this directory.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shadow-pick-history-diagnostic-once.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-shadow-pick-history-diagnostic-once
+  cancel-in-progress: false
+
+jobs:
+  read-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      RESULT_ISSUE: '616'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Read shadow pick history (read-only, no sends, no state changes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location \
+            --output shadow-pick-history.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/history?limit=25" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "shadow_pick_history_http_status=$status" > shadow-pick-history-http.txt
+          cat shadow-pick-history-http.txt
+
+      - name: Publish redacted result
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+            const history=read('shadow-pick-history.json')||{};
+            const results=Array.isArray(history.results)?history.results:[];
+            const telegramSummary=results.map(r=>({recordId:r.recordId,state:r.state,fixtureId:r.fixtureId,createdAt:r.createdAt,telegram:r.telegram||null}));
+            const payload={
+              generatedAt:new Date().toISOString(),
+              workflowRunId:context.runId,
+              sha:context.sha,
+              total:history.total??null,
+              resultsReturned:results.length,
+              telegramSummary
+            };
+            const body=[
+              'Shadow pick history Telegram diagnostic (one-off, read-only -- no sends, no state changes).',
+              '',
+              '```json',JSON.stringify(payload,null,2),'```'
+            ].join('\n');
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:Number(process.env.RESULT_ISSUE),body});
+            console.log(JSON.stringify(payload));
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-pick-history-diagnostic-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            shadow-pick-history*.json
+            shadow-pick-history*.txt
