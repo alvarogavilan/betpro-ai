@@ -1,0 +1,172 @@
+name: Apply Telegram buttons Spanish quality v1
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/apply-telegram-buttons-spanish-quality-v1.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch-test-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-buttons-spanish-quality-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Patch production code
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          # 1) Public Telegram fanout: safely fall back to the alternate configured bot
+          # only when the primary bot failed before sending any chunk.
+          p=Path('src/operations/live-telegram-fanout.js')
+          s=p.read_text()
+          anchor="function escapeHtml(value){ return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }\n"
+          insert="""function escapeHtml(value){ return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }\nfunction telegramTokenCandidates(env={}){ return [...new Set([text(env.TELEGRAM_BOT_TOKEN),text(env.BETPRO_ALERT_BOT_TOKEN)].filter(Boolean))]; }\n"""
+          if anchor not in s: raise SystemExit('live fanout anchor not found')
+          s=s.replace(anchor,insert,1)
+          old="""async function telegramSend(fetchImpl,token,chatId,message){\n  const chunks=splitTelegramMessage(message);\n  let last=null;\n  for(const chunk of chunks){\n    const sent=await telegramSendOne(fetchImpl,token,chatId,chunk);\n    if(!sent.ok)return sent;\n    last=sent;\n  }\n  return last;\n}\n"""
+          new="""async function telegramSend(fetchImpl,token,chatId,message){\n  const chunks=splitTelegramMessage(message);\n  let last=null,sentChunks=0;\n  for(const chunk of chunks){\n    const sent=await telegramSendOne(fetchImpl,token,chatId,chunk);\n    if(!sent.ok)return {...sent,sentChunks};\n    sentChunks+=1;\n    last=sent;\n  }\n  return {...last,sentChunks};\n}\nasync function telegramSendWithFallback(fetchImpl,tokens,chatId,message){\n  let last={ok:false,status:0,error:'TELEGRAM_BOT_TOKEN_REQUIRED',sentChunks:0};\n  for(let index=0;index<tokens.length;index+=1){\n    const sent=await telegramSend(fetchImpl,tokens[index],chatId,message);\n    if(sent.ok)return {...sent,tokenFallbackUsed:index>0};\n    last={...sent,tokenFallbackUsed:index>0};\n    // Never retry a whole dossier with another bot after a partial send: that could duplicate chunks.\n    if(Number(sent.sentChunks||0)>0)return last;\n  }\n  return last;\n}\n"""
+          if old not in s: raise SystemExit('telegramSend block not found')
+          s=s.replace(old,new,1)
+          old_token="const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),fetchImpl=options.fetchImpl||fetch;"
+          new_token="const tokens=telegramTokenCandidates(env),fetchImpl=options.fetchImpl||fetch;"
+          if old_token not in s: raise SystemExit('fanout token selector not found')
+          s=s.replace(old_token,new_token,1)
+          old_send="const sent=await telegramSend(fetchImpl,token,chatId,rendered);"
+          new_send="const sent=await telegramSendWithFallback(fetchImpl,tokens,chatId,rendered);"
+          if old_send not in s: raise SystemExit('fanout send call not found')
+          s=s.replace(old_send,new_send,1)
+          p.write_text(s)
+
+          # 2) Private review: human-readable Spanish form + explicit value metrics + webhook 200 on handled failures.
+          p=Path('src/operations/private-telegram-pick-admin.js')
+          s=p.read_text()
+          pat=r"function formatBandLine\(label,band,nominal\)\{.*?\n\}"
+          repl="""function pluralEs(value,singular,plural){ return Number(value)===1?singular:plural; }\nfunction decimalEs(value,digits=1){ const n=number(value); return n===null?'—':n.toFixed(digits).replace('.',',').replace(/,0$/,''); }\nfunction formatBandLine(label,band,nominal){\n  if(!band)return `• ${label}: no disponible en este expediente.`;\n  if(!band.matches)return `• ${label}: sin partidos verificados en la muestra.`;\n  const note=nominal&&band.matches<nominal?` <i>(muestra real: ${html(band.matches)} de ${html(nominal)} solicitados)</i>`:'';\n  const result=`${html(band.wins)} ${pluralEs(band.wins,'victoria','victorias')} · ${html(band.draws)} ${pluralEs(band.draws,'empate','empates')} · ${html(band.losses)} ${pluralEs(band.losses,'derrota','derrotas')}`;\n  return `• <b>${label}</b>${note}: ${html(band.matches)} partidos · ${result}\\n  ⚽ Goles: ${html(band.goalsFor)} a favor · ${html(band.goalsAgainst)} en contra · media ${html(decimalEs(band.averageGoalsFor))}-${html(decimalEs(band.averageGoalsAgainst))}`;\n}"""
+          s2,n=re.subn(pat,repl,s,count=1,flags=re.S)
+          if n!=1: raise SystemExit(f'formatBandLine patch count {n}')
+          s=s2
+
+          # Expand conservative phrase-level localization. Do not translate team/competition names.
+          marker="['Selection-specific evidence confirmed','Evidencia específica de la selección confirmada']"
+          if marker in s:
+            replacement=marker+",['wins','victorias'],['win','victoria'],['draws','empates'],['draw','empate'],['losses','derrotas'],['loss','derrota'],['goals for','goles a favor'],['goals against','goles en contra'],['expected value','valor esperado'],['model probability','probabilidad estimada'],['implied probability','probabilidad implícita'],['approved','aprobado'],['rejected','rechazado'],['no veto','sin vetos'],['home form','forma del equipo local'],['away form','forma del equipo visitante']"
+            s=s.replace(marker,replacement,1)
+
+          # Add explicit, unambiguous pricing/value section.
+          anchor="function narrativeInput(pub){ return {...pub,modelProbability:pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability,edge:pub.edge??pub.marketIntelligence?.selectedEdge,evidence:{historical:pub.evidence?.historical,sporting:pub.evidence?.statistical||pub.evidence?.sporting,market:pub.evidence?.market,liveStatistics:pub.evidence?.liveStatistics}}; }"
+          addition=anchor+"""\nfunction probabilityUnit(value){ const n=number(value); if(n===null)return null; return Math.abs(n)>1?n/100:n; }\nfunction percentEs(value,digits=2){ const n=number(value); if(n===null)return '—'; return `${(n*100).toFixed(digits).replace('.',',')}%`; }\nfunction valueSummaryLines(pub){\n  const odds=number(pub.odds),marketProbability=odds&&odds>1?1/odds:null;\n  const modelProbability=probabilityUnit(pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability);\n  const suppliedEdge=probabilityUnit(pub.edge??pub.marketIntelligence?.selectedEdge??pub.evidence?.market?.edge);\n  const edge=modelProbability!==null&&marketProbability!==null?modelProbability-marketProbability:suppliedEdge;\n  const suppliedEv=probabilityUnit(pub.expectedValue??pub.intelligence?.expectedValuePct);\n  const ev=modelProbability!==null&&odds!==null?modelProbability*odds-1:suppliedEv;\n  const fair=modelProbability&&modelProbability>0?1/modelProbability:number(pub.fairOdds??pub.fairOdd);\n  const lines=['💎 <b>PRECIO Y VALOR</b>'];\n  if(marketProbability!==null)lines.push(`• Probabilidad implícita Bet365: <b>${html(percentEs(marketProbability))}</b>`);\n  if(modelProbability!==null)lines.push(`• Probabilidad estimada BETPRO: <b>${html(percentEs(modelProbability))}</b>`);\n  if(edge!==null)lines.push(`• Ventaja del modelo: <b>${edge>=0?'+':''}${html(percentEs(edge))}</b> puntos sobre el precio`);\n  if(ev!==null)lines.push(`• EV teórico: <b>${ev>=0?'+':''}${html(percentEs(ev))}</b>`);\n  if(fair!==null)lines.push(`• Cuota justa estimada: <b>${html(decimalEs(fair,2))}</b>`);\n  if((edge!==null&&edge<0.01)||(ev!==null&&ev<0.02))lines.push('⚠️ <b>Margen demasiado fino:</b> una ventaja tan pequeña no debe superar el nuevo filtro de calidad operativo.');\n  return lines;\n}"""
+          if anchor not in s: raise SystemExit('narrativeInput anchor not found')
+          s=s.replace(anchor,addition,1)
+          old="""'','🧭 <b>LECTURA DIFERENCIAL</b>',html(sanitize(n.opening)),'','🧠 <b>TESIS PROFESIONAL</b>',html(sanitize(pub.sportsThesis||n.thesis)),'','💎 <b>DÓNDE ESTÁ EL VALOR</b>',html(sanitize(n.value))"""
+          new="""'','🧭 <b>LECTURA DIFERENCIAL</b>',html(sanitize(n.opening)),'','🧠 <b>TESIS PROFESIONAL</b>',html(sanitize(pub.sportsThesis||n.thesis)),'',...valueSummaryLines(pub)"""
+          if old not in s: raise SystemExit('baseLines value block not found')
+          s=s.replace(old,new,1)
+
+          # Telegram webhook transport must acknowledge a handled callback with HTTP 200 even when
+          # the business publication failed; the callback answer itself carries the human-readable error.
+          old="return json({ok:false,error:delivery.error,blockers:delivery.blockers||delivery.fanout?.blockers||[],partial:delivery.partial===true,privateResult:delivery.privateResult,fanout:delivery.fanout},424);"
+          new="return json({ok:false,handled:true,error:delivery.error,blockers:delivery.blockers||delivery.fanout?.blockers||[],partial:delivery.partial===true,privateResult:delivery.privateResult,fanout:delivery.fanout});"
+          if old not in s: raise SystemExit('callback 424 return not found')
+          s=s.replace(old,new,1)
+          p.write_text(s)
+
+          # 3) Quality gate: +0.1% EV is statistically too thin to surface as a BETPRO pick.
+          p=Path('src/opportunities/opportunity-normalizer.js')
+          s=p.read_text()
+          anchor="const RADAR_STATES = ['OPPORTUNITY', 'ANALYZE', 'WATCH', 'IGNORED', 'BLOCKED'];\n"
+          if anchor not in s: raise SystemExit('opportunity normalizer anchor not found')
+          s=s.replace(anchor,anchor+"const MIN_ACTIONABLE_EXPECTED_VALUE_PCT = 2;\n",1)
+          old="""  if (scores.expectedValue <= 0) {\n    reasonCodes.push('NON_POSITIVE_EXPECTED_VALUE');\n    blockedReasons.push('NON_POSITIVE_EXPECTED_VALUE');\n  }\n"""
+          new="""  if (scores.expectedValue <= 0) {\n    reasonCodes.push('NON_POSITIVE_EXPECTED_VALUE');\n    blockedReasons.push('NON_POSITIVE_EXPECTED_VALUE');\n  } else if (scores.expectedValue < MIN_ACTIONABLE_EXPECTED_VALUE_PCT) {\n    reasonCodes.push('INSUFFICIENT_EXPECTED_VALUE');\n    blockedReasons.push('INSUFFICIENT_EXPECTED_VALUE');\n  }\n"""
+          if old not in s: raise SystemExit('positive EV gate not found')
+          s=s.replace(old,new,1)
+          s=s.replace("module.exports = { RADAR_STATES, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus, normalizeDecimalOdd };","module.exports = { RADAR_STATES, MIN_ACTIONABLE_EXPECTED_VALUE_PCT, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus, normalizeDecimalOdd };",1)
+          p.write_text(s)
+          PY
+
+      - name: Add regression tests
+        shell: bash
+        run: |
+          cat > tests/operations/telegram-button-quality-v1.test.js <<'EOF'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import { publishApprovedPickToPublicTelegram } from '../../src/operations/live-telegram-fanout.js';
+          import { buildPendingReviewMessage } from '../../src/operations/private-telegram-pick-admin.js';
+          import { createRequire } from 'node:module';
+          const require=createRequire(import.meta.url);
+          const {normalizeOpportunity,MIN_ACTIONABLE_EXPECTED_VALUE_PCT}=require('../../src/opportunities/opportunity-normalizer.js');
+
+          function kv(){const m=new Map();return{async get(k){return m.get(k)??null},async put(k,v){m.set(k,String(v))}}}
+          const record={recordId:'r1',state:'SHADOW_APPROVED',humanReviewApproved:true,humanReviewDecision:{decision:'APPROVE'}};
+          const publication={homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,bet365Verified:true,committeeApproved:true};
+
+          test('public fanout falls back to alert bot when canonical bot cannot post before any chunk is sent',async()=>{
+            const calls=[];
+            const fetchImpl=async(url,init)=>{
+              calls.push(String(url));
+              if(String(url).includes('CANONICAL'))return new Response(JSON.stringify({ok:false,description:'Forbidden: bot is not a member'}),{status:403,headers:{'content-type':'application/json'}});
+              return new Response(JSON.stringify({ok:true,result:{message_id:77}}),{status:200,headers:{'content-type':'application/json'}});
+            };
+            const env={TELEGRAM_BOT_TOKEN:'CANONICAL',BETPRO_ALERT_BOT_TOKEN:'ALERT',BETPRO_TELEGRAM_FREE_CHAT_ID:'FREE',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'PREMIUM',LIVE_KV:kv()};
+            const result=await publishApprovedPickToPublicTelegram(env,record,publication,'mensaje',{destinations:['free','premium'],fetchImpl});
+            assert.equal(result.ok,true);
+            assert.equal(result.results.length,2);
+            assert.ok(result.results.every(x=>x.ok===true&&x.tokenFallbackUsed===true));
+            assert.ok(calls.some(x=>x.includes('CANONICAL')));
+            assert.ok(calls.some(x=>x.includes('ALERT')));
+          });
+
+          test('BETPRO rejects positive but negligible EV below the operational 2 percent floor',()=>{
+            assert.equal(MIN_ACTIONABLE_EXPECTED_VALUE_PCT,2);
+            const weak=normalizeOpportunity({eventId:'e',market:'match_winner',selection:'away',odd:2.9,expectedValue:0.1,expectedEdge:0.1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(weak.blocked,true);
+            assert.ok(weak.blockedReasons.includes('INSUFFICIENT_EXPECTED_VALUE'));
+            const valid=normalizeOpportunity({eventId:'e',market:'totals',selection:'over',odd:1.9,expectedValue:2,expectedEdge:1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(valid.blocked,false);
+          });
+
+          test('private dossier renders form in natural Spanish and exposes value metrics explicitly',()=>{
+            const msg=buildPendingReviewMessage({recordId:'x',state:'SHADOW_PENDING_HUMAN_REVIEW'}, {
+              homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,modelProbability:0.37,confidence:80,bet365Verified:true,committeeApproved:true,
+              sportsThesis:'La selección se sostiene en una superioridad competitiva documentada y en un precio de mercado contrastado con varias casas.',
+              formBands:{last5:{matches:5,wins:3,draws:1,losses:1,goalsFor:8,goalsAgainst:4,averageGoalsFor:1.6,averageGoalsAgainst:0.8}},
+              evidence:{market:{bookmakers:3,modelProbability:0.37},historical:{summary:'muestra verificada'},sporting:{summary:'datos verificados'}},committee:{approved:true,votes:[],vetoes:[]}
+            });
+            assert.match(msg,/3 victorias · 1 empate · 1 derrota/);
+            assert.match(msg,/PRECIO Y VALOR/);
+            assert.match(msg,/Probabilidad implícita Bet365/);
+            assert.match(msg,/EV teórico/);
+            assert.doesNotMatch(msg,/3V-1E-1D/);
+          });
+          EOF
+      - name: Install dependencies
+        run: npm ci
+      - name: Run focused regressions
+        run: node --test tests/operations/telegram-button-quality-v1.test.js tests/operations/private-telegram-pick-admin-message-split.test.js
+      - name: Run full CI
+        run: npm run ci
+      - name: Commit tested changes back to branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'betpro-ci'
+          git config user.email 'actions@users.noreply.github.com'
+          git add src/operations/live-telegram-fanout.js src/operations/private-telegram-pick-admin.js src/opportunities/opportunity-normalizer.js tests/operations/telegram-button-quality-v1.test.js
+          git diff --cached --quiet && exit 0
+          git commit -m 'Fix Telegram review fanout and tighten pick value quality'
+          git push origin HEAD:fix/telegram-buttons-spanish-quality-v1
