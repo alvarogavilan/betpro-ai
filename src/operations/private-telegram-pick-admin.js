@@ -2,6 +2,7 @@ import { buildProfessionalTipsterNarrative } from '../editorial/professional-tip
 import { localizeKickoff } from '../editorial/kickoff-localization.js';
 import { reservePrivateReviewNotification,releasePrivateReviewNotification } from './private-review-delivery-policy.js';
 import { normalizeTelegramDestinations,publishApprovedPickToPublicTelegram } from './live-telegram-fanout.js';
+import { splitTelegramMessage,TELEGRAM_TEXT_LIMIT } from './telegram-message-splitter.js';
 import marketTaxonomy from '../ingestion/prematch-market-taxonomy.js';
 
 const JSON_HEADERS={ 'content-type':'application/json; charset=utf-8','cache-control':'no-store' };
@@ -110,7 +111,31 @@ function telegramCredentials(env={}){ const alertToken=text(env.BETPRO_ALERT_BOT
 async function telegramCall(token,method,payload){ const response=await fetch(`https://api.telegram.org/bot${token}/${method}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}); let body=null; try{body=await response.json();}catch{} return {ok:response.ok&&body?.ok===true,status:response.status,body}; }
 async function hmac(secret,value){ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']); const signed=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(value)); return [...new Uint8Array(signed)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,12); }
 async function reviewId(recordId){ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(recordId)); return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16); }
-async function sendPrivateTelegram(env,message,replyMarkup){ const credentials=telegramCredentials(env),{token,chatId}=credentials; if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'}; if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'}; const result=await telegramCall(token,'sendMessage',{chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true,...(replyMarkup?{reply_markup:replyMarkup}:{})}); const errorCode=number(result.body?.error_code); if(!result.ok)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:result.status,errorCode,detail:text(result.body?.description)}; const messageId=number(result.body?.result?.message_id); if(messageId===null)return {ok:false,error:'TELEGRAM_MESSAGE_ID_MISSING',httpStatus:result.status,errorCode,detail:text(result.body?.description)}; return {ok:true,messageId,chatId:String(result.body?.result?.chat?.id??chatId),credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource}}; }
+// 2026-08-13 real production incident (issue #616): a real, fully-qualified candidate
+// (Bet365 verified, committee approved, all gates passed) repeatedly failed Telegram delivery
+// with HTTP 400 "Bad Request: message is too long" -- baseLines() legitimately builds a rich
+// dossier (form bands, historical/market evidence, discarded alternatives, committee rows) that
+// can exceed Telegram's hard 4096-character sendMessage limit. The fix must never drop or
+// truncate any of that required evidence, so the message is split into multiple sequential
+// messages instead (see telegram-message-splitter.js). The interactive approve/reject keyboard
+// is attached to the LAST chunk so the reviewer reads the full dossier before being able to act.
+async function sendPrivateTelegram(env,message,replyMarkup){
+  const credentials=telegramCredentials(env),{token,chatId}=credentials;
+  if(!token)return {ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'};
+  if(!chatId)return {ok:false,error:'TELEGRAM_CHAT_ID_REQUIRED'};
+  const chunks=splitTelegramMessage(message);
+  let final=null;
+  for(let i=0;i<chunks.length;i+=1){
+    const isLast=i===chunks.length-1;
+    const result=await telegramCall(token,'sendMessage',{chat_id:chatId,text:chunks[i],parse_mode:'HTML',disable_web_page_preview:true,...(isLast&&replyMarkup?{reply_markup:replyMarkup}:{})});
+    const errorCode=number(result.body?.error_code);
+    if(!result.ok)return {ok:false,error:'TELEGRAM_SEND_FAILED',httpStatus:result.status,errorCode,detail:text(result.body?.description),chunkIndex:i,chunkCount:chunks.length};
+    final=result;
+  }
+  const messageId=number(final.body?.result?.message_id);
+  if(messageId===null)return {ok:false,error:'TELEGRAM_MESSAGE_ID_MISSING',httpStatus:final.status,errorCode:number(final.body?.error_code),detail:text(final.body?.description)};
+  return {ok:true,messageId,chatId:String(final.body?.result?.chat?.id??chatId),credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource},chunkCount:chunks.length};
+}
 function isLive(pub={}){ return pub.live===true||text(pub.status).toLowerCase().includes('live'); }
 function destinationsForAction(action,pub){ if(isLive(pub))return ['free','premium']; if(action==='f')return ['free']; if(action==='p')return ['premium']; return ['free','premium']; }
 function destinationText(destinations){ if(destinations.length===1&&destinations[0]==='free')return 'Gratis'; if(destinations.length===1&&destinations[0]==='premium')return 'Premium'; return 'Gratis y Premium'; }
@@ -250,4 +275,5 @@ export async function handlePrivateTelegramPickAdmin(request,env={}){
   await persist(env,latest,updated);
   return json({ok:true,state:updated.state,telegram:updated.telegram,fanout:delivery.fanout,safety:safety(true)});
 }
-export default {handlePrivateTelegramPickAdmin,handleTelegramPickReviewWebhook,handleTelegramWebhookDiagnosticsAdmin,sendPendingReviewTelegram,buildDetailedPrivatePickMessage,buildPendingReviewMessage};
+export {splitTelegramMessage,TELEGRAM_TEXT_LIMIT};
+export default {handlePrivateTelegramPickAdmin,handleTelegramPickReviewWebhook,handleTelegramWebhookDiagnosticsAdmin,sendPendingReviewTelegram,buildDetailedPrivatePickMessage,buildPendingReviewMessage,splitTelegramMessage,TELEGRAM_TEXT_LIMIT};

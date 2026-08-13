@@ -1,3 +1,5 @@
+import { splitTelegramMessage } from './telegram-message-splitter.js';
+
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function live(publication={}){ return publication.live===true||text(publication.status).toLowerCase().includes('live'); }
@@ -80,10 +82,24 @@ function validate(record={},publication={},env={},destinations=[]){
   return blockers;
 }
 
-async function telegramSend(fetchImpl,token,chatId,message){
-  const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
+// 2026-08-13 real production incident (issue #616): the same oversized dossier that broke
+// private-review delivery with HTTP 400 "message is too long" reaches this public/premium
+// fanout unchanged once approved -- split it the same way, on line boundaries only, so no
+// evidence is ever dropped or truncated (see telegram-message-splitter.js).
+async function telegramSendOne(fetchImpl,token,chatId,chunk){
+  const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:chunk,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={}; try{body=await response.json();}catch{}
   return response?.ok&&body?.ok!==false?{ok:true,messageId:body?.result?.message_id??null}:{ok:false,status:response?.status??0,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
+}
+async function telegramSend(fetchImpl,token,chatId,message){
+  const chunks=splitTelegramMessage(message);
+  let last=null;
+  for(const chunk of chunks){
+    const sent=await telegramSendOne(fetchImpl,token,chatId,chunk);
+    if(!sent.ok)return sent;
+    last=sent;
+  }
+  return last;
 }
 
 async function readLiveFreeCounter(env,at){
