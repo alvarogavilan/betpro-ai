@@ -1,4 +1,4 @@
-name: Diagnose PREMATCH CPU gate regression
+name: Apply PREMATCH CPU gate preserving blocked diagnostics
 
 on:
   push:
@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  diagnose:
+  patch-test-push:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Apply candidate CPU gate in workspace only
+      - name: Gate expensive intelligence while preserving blocked candidates
         shell: bash
         run: |
           set -euo pipefail
@@ -36,12 +36,60 @@ jobs:
           path=Path('src/ingestion/feed-pipeline.js')
           text=path.read_text()
           old="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl}),accepted=intelligence.accepted"
-          new="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligenceEligible=coverage.covered.filter(governedConsensusCandidate),intelligence=await enrichWithIntelligence({accepted:intelligenceEligible,env,source,fetchImpl}),accepted=intelligence.accepted"
+          new="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligenceEligible=coverage.covered.filter(governedConsensusCandidate),intelligence=await enrichWithIntelligence({accepted:intelligenceEligible,env,source,fetchImpl}),intelligenceById=new Map(intelligence.accepted.map(item=>[item.opportunityId,item])),accepted=coverage.covered.map(item=>governedConsensusCandidate(item)?(intelligenceById.get(item.opportunityId)||item):item)"
           if old not in text:
               raise SystemExit('expected feed-pipeline sequence not found; refusing blind patch')
           path.write_text(text.replace(old,new,1))
           PY
+      - name: Add focused regression
+        shell: bash
+        run: |
+          cat > test/feed-pipeline-intelligence-gate.test.js <<'EOF'
+          const assert=require('node:assert/strict');
+          const test=require('node:test');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const pipeline=require('../src/ingestion/feed-pipeline.js');
+          const taxonomy=require('../src/ingestion/prematch-market-taxonomy.js');
+
+          test('expensive intelligence is gated to governed candidates while blocked candidates remain in pipeline output',()=>{
+            const source=fs.readFileSync(path.join(__dirname,'../src/ingestion/feed-pipeline.js'),'utf8');
+            assert.match(source,/intelligenceEligible=coverage\.covered\.filter\(governedConsensusCandidate\)/);
+            assert.match(source,/enrichWithIntelligence\(\{accepted:intelligenceEligible,env,source,fetchImpl\}\)/);
+            assert.match(source,/accepted=coverage\.covered\.map\(item=>governedConsensusCandidate\(item\)\?/);
+            assert.doesNotMatch(source,/enrichWithIntelligence\(\{accepted:coverage\.covered,env,source,fetchImpl\}\)/);
+            assert.equal(pipeline.governedConsensusCandidate({radarState:'BLOCKED',ruleStatus:'BLOCKED'}),false);
+            assert.equal(pipeline.governedConsensusCandidate({radarState:'ANALYZE',ruleStatus:'PASSED'}),true);
+          });
+
+          test('CPU gate remains market-family agnostic across governed non-1X2 prematch families',()=>{
+            const governed=[
+              {family:'total_goals',period:'full_match',line:2.5,selection:'over'},
+              {family:'btts',period:'full_match',selection:'yes'},
+              {family:'asian_handicap',period:'full_match',line:-0.5,selection:'home'},
+              {family:'total_corners',period:'full_match',line:9.5,selection:'over'},
+              {family:'total_cards',period:'first_half',line:2.5,selection:'over'}
+            ];
+            for(const quote of governed){
+              assert.equal(taxonomy.autoEligibleMarketQuote(quote),true,JSON.stringify(quote));
+              assert.equal(pipeline.governedConsensusCandidate({...quote,radarState:'ANALYZE',ruleStatus:'PASSED'}),true);
+            }
+          });
+          EOF
       - name: Install
         run: npm ci
-      - name: Run exact failing ingestion test with full output
-        run: node --test tests/ingestion/feed-pipeline.test.js
+      - name: Focused regression
+        run: node --test test/feed-pipeline-intelligence-gate.test.js tests/ingestion/feed-pipeline.test.js
+      - name: Full CI
+        run: npm run ci
+      - name: Restore temporary workflow and commit tested patch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout origin/main -- .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/ingestion/feed-pipeline.js test/feed-pipeline-intelligence-gate.test.js .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
+          git diff --cached --quiet && { echo 'No changes to commit'; exit 0; }
+          git commit -m 'fix: gate PREMATCH intelligence after market consensus'
+          git push origin HEAD:fix/prematch-cpu-gate-v1
