@@ -96,8 +96,12 @@ const env = {
 test('a real fixture whose odds-side team name differs from API-Football\'s official name still reaches a governed pick', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
   assert.equal(result.metrics.consensus.intelligenceEvidence.failed, 0, `evidence join failures: ${JSON.stringify(result.metrics.consensus.intelligenceEvidence.errors)}`);
-  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 3);
-  assert.ok(result.picks.length > 0, 'expected at least one governed pick, none of the three real match-winner opportunities survived to review');
+  // One 1X2 selection is already mathematically blocked before intelligence; only the two
+  // selections still eligible to advance should consume the expensive evidence join.
+  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 2);
+  assert.equal(result.metrics.consensus.intelligenceEvidence.skippedBlocked, 1);
+  assert.equal(result.metrics.consensus.intelligenceEvidence.candidatesRequested, 2);
+  assert.ok(result.picks.length > 0, 'expected at least one governed pick, none of the eligible real match-winner opportunities survived to review');
   assert.ok(result.bestPick);
   assert.equal(result.bestPick.dossier?.committee?.approved, true);
 });
