@@ -1,0 +1,54 @@
+name: Diagnose CI abbreviation v4
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/diagnose-ci-abbreviation-v4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run exact failing test on untouched main
+        run: node --test tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js
+
+  patched-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-buttons-spanish-quality-v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Reapply reviewed production patch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          src=Path('.github/workflows/apply-telegram-buttons-spanish-quality-v1.yml').read_text()
+          start="          python3 <<'PY'\n"
+          end="\n          PY\n\n      - name: Add regression tests"
+          block=src.split(start,1)[1].split(end,1)[0]
+          block='\n'.join(line[10:] if line.startswith('          ') else line for line in block.splitlines())
+          exec(compile(block,'telegram-quality-v1-patch','exec'),{})
+          PY
+      - run: npm ci
+      - name: Run exact failing test with patch applied
+        run: node --test tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js
