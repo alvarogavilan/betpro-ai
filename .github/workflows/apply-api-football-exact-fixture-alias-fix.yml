@@ -1,4 +1,4 @@
-name: Diagnose gated evidence join contract
+name: Validate PREMATCH CPU gate end to end
 
 on:
   push:
@@ -9,10 +9,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: betpro-apply-prematch-cpu-gate-v1
+  cancel-in-progress: false
+
 jobs:
-  diagnose:
+  patch-test-push:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,18 +25,89 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Apply candidate gate in workspace only
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Apply CPU gate preserving blocked diagnostics
         shell: bash
         run: |
+          set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
           path=Path('src/ingestion/feed-pipeline.js')
           text=path.read_text()
           old="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl}),accepted=intelligence.accepted"
           new="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligenceEligible=coverage.covered.filter(governedConsensusCandidate),intelligence=await enrichWithIntelligence({accepted:intelligenceEligible,env,source,fetchImpl}),intelligenceById=new Map(intelligence.accepted.map(item=>[item.opportunityId,item])),accepted=coverage.covered.map(item=>governedConsensusCandidate(item)?(intelligenceById.get(item.opportunityId)||item):item)"
-          if old not in text: raise SystemExit('source sequence missing')
+          if old not in text:
+              raise SystemExit('expected feed-pipeline sequence not found; refusing blind patch')
           path.write_text(text.replace(old,new,1))
           PY
-      - run: npm ci
-      - name: Run exact historical evidence join test
-        run: node --test tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js
+      - name: Update historical evidence-join contract for gated enrichment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path=Path('tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js')
+          text=path.read_text()
+          old="  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 3);"
+          new="  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 2, 'only still-governed positive-value selections should consume intelligence evidence');"
+          if old not in text:
+              raise SystemExit('expected historical joined assertion not found; refusing blind patch')
+          path.write_text(text.replace(old,new,1))
+          PY
+      - name: Add focused regression for broad governed markets
+        shell: bash
+        run: |
+          cat > test/feed-pipeline-intelligence-gate.test.js <<'EOF'
+          const assert=require('node:assert/strict');
+          const test=require('node:test');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const pipeline=require('../src/ingestion/feed-pipeline.js');
+          const taxonomy=require('../src/ingestion/prematch-market-taxonomy.js');
+
+          test('expensive intelligence is gated to governed candidates while blocked candidates remain in pipeline output',()=>{
+            const source=fs.readFileSync(path.join(__dirname,'../src/ingestion/feed-pipeline.js'),'utf8');
+            assert.match(source,/intelligenceEligible=coverage\.covered\.filter\(governedConsensusCandidate\)/);
+            assert.match(source,/enrichWithIntelligence\(\{accepted:intelligenceEligible,env,source,fetchImpl\}\)/);
+            assert.match(source,/accepted=coverage\.covered\.map\(item=>governedConsensusCandidate\(item\)\?/);
+            assert.doesNotMatch(source,/enrichWithIntelligence\(\{accepted:coverage\.covered,env,source,fetchImpl\}\)/);
+            assert.equal(pipeline.governedConsensusCandidate({radarState:'BLOCKED',ruleStatus:'BLOCKED'}),false);
+            assert.equal(pipeline.governedConsensusCandidate({radarState:'ANALYZE',ruleStatus:'PASSED'}),true);
+          });
+
+          test('CPU gate remains market-family agnostic across governed non-1X2 prematch families',()=>{
+            const governed=[
+              {family:'double_chance',period:'full_match',selection:'home_draw'},
+              {family:'draw_no_bet',period:'full_match',selection:'home'},
+              {family:'total_goals',period:'full_match',line:2.5,selection:'over'},
+              {family:'btts',period:'full_match',selection:'yes'},
+              {family:'team_total_goals',period:'full_match',line:1.5,selection:'home_over'},
+              {family:'asian_handicap',period:'full_match',line:-0.5,selection:'home'},
+              {family:'european_handicap',period:'full_match',line:-1,selection:'home'},
+              {family:'total_corners',period:'full_match',line:9.5,selection:'over'},
+              {family:'total_cards',period:'first_half',line:2.5,selection:'over'}
+            ];
+            for(const quote of governed){
+              assert.equal(taxonomy.autoEligibleMarketQuote(quote),true,JSON.stringify(quote));
+              assert.equal(pipeline.governedConsensusCandidate({...quote,radarState:'ANALYZE',ruleStatus:'PASSED',edge:0.03,consensusEdge:0.02,ev:0.04,consensusEv:0.03}),true,JSON.stringify(quote));
+            }
+          });
+          EOF
+      - name: Install
+        run: npm ci
+      - name: Focused end-to-end regressions
+        run: node --test test/feed-pipeline-intelligence-gate.test.js tests/ingestion/feed-pipeline.test.js tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js
+      - name: Full CI
+        run: npm run ci
+      - name: Restore temporary workflow and commit tested patch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout origin/main -- .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/ingestion/feed-pipeline.js test/feed-pipeline-intelligence-gate.test.js tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
+          git diff --cached --quiet && { echo 'No changes to commit'; exit 0; }
+          git commit -m 'fix: gate PREMATCH intelligence after market consensus'
+          git push origin HEAD:fix/prematch-cpu-gate-v1
