@@ -15,10 +15,12 @@ const ODDS_API_IO_DEFAULT_RETRY_WAIT_MS = 2 * 1000;
 function clean(value){return String(value ?? '').trim();}
 function store(env={}){return env?.LIVE_KV || env?.BETPRO_MEMORY || null;}
 function quoteTime(row={}){const parsed=Date.parse(row.timestamp || row.quoteTimestamp || '');return Number.isFinite(parsed)?parsed:null;}
-function freshBet365Quote(row={},nowMs=Date.now()){
-  if(canonicalBookmakerKey(row.bookmaker) !== 'bet365') return false;
+function freshQuote(row={},nowMs=Date.now()){
   const stamp=quoteTime(row),age=stamp===null?NaN:nowMs-stamp;
   return Number.isFinite(age)&&age>=0&&age<=MAX_QUOTE_AGE_MS&&Number(row.decimalOdd)>1;
+}
+function freshBet365Quote(row={},nowMs=Date.now()){
+  return canonicalBookmakerKey(row.bookmaker) === 'bet365' && freshQuote(row,nowMs);
 }
 function compactEvent(event={},nowMs=Date.now()){
   const odds=(Array.isArray(event.odds)?event.odds:[]).filter(row=>freshBet365Quote(row,nowMs));
@@ -74,9 +76,18 @@ function lineAwarePeerBookmakerCount(odds=[]){
 function bet365RecoveryPeerDepth(event={}){
   try{return lineAwarePeerBookmakerCount(Array.isArray(event?.odds)?event.odds:[]);}catch{return 0;}
 }
+function bet365RecoveryFreshPeerDepth(event={},nowMs=Date.now()){
+  try{
+    const freshRows=(Array.isArray(event?.odds)?event.odds:[]).filter(row=>freshQuote(row,nowMs));
+    return lineAwarePeerBookmakerCount(freshRows);
+  }catch{return 0;}
+}
 function kickoffTime(event={}){const parsed=Date.parse(event?.startsAt||event?.startTime||event?.kickoff||'');return Number.isFinite(parsed)?parsed:Number.MAX_SAFE_INTEGER;}
-function prioritizeBet365RecoveryCandidates(candidates=[]){
-  return (Array.isArray(candidates)?candidates:[]).map((event,index)=>({event,index,depth:bet365RecoveryPeerDepth(event),kickoff:kickoffTime(event)})).sort((a,b)=>b.depth-a.depth||a.kickoff-b.kickoff||a.index-b.index).map(entry=>entry.event);
+function prioritizeBet365RecoveryCandidates(candidates=[],nowMs=Date.now()){
+  return (Array.isArray(candidates)?candidates:[])
+    .map((event,index)=>({event,index,freshDepth:bet365RecoveryFreshPeerDepth(event,nowMs),depth:bet365RecoveryPeerDepth(event),kickoff:kickoffTime(event)}))
+    .sort((a,b)=>b.freshDepth-a.freshDepth||b.depth-a.depth||a.kickoff-b.kickoff||a.index-b.index)
+    .map(entry=>entry.event);
 }
 function auditShowsOddsApiIoRateLimit(entry={}){
   const discovery=entry?.runtimeDiagnostics?.discovery||{};
@@ -105,10 +116,6 @@ function oddsApiIoRetryDelayMs(response,nowMs=Date.now()){
 }
 function capture429Fetch(fetchImpl,capture){return async(...args)=>{const response=await fetchImpl(...args);if(Number(response?.status)===429)capture.response=response;return response;};}
 async function sleep(ms){if(ms>0)await new Promise(resolve=>setTimeout(resolve,ms));}
-// The provider's own 429 response carries the real distinction between a short temporal window,
-// an endpoint-specific cap, and true plan/account quota exhaustion (x-ratelimit-limit/-remaining
-// plus a body message), but nothing previously captured it -- every persisted cooldown only ever
-// recorded the reset timestamp, so "why" always had to be guessed instead of read.
 async function extractRateLimitContext(response){
   if(!response)return null;
   const read=name=>response?.headers?.get?.(name)??response?.headers?.get?.(String(name).toLowerCase())??null;
@@ -128,12 +135,6 @@ async function readOddsApiIoCooldown(env={},nowMs=Date.now()){
     return{resetAt:entry.resetAt,remainingMs:resetAtMs-nowMs,source:'persistent_429_reset',rateLimitContext:entry.rateLimitContext||null,dailyQuotaExhausted:entry.dailyQuotaExhausted===true};
   }catch{return null;}
 }
-// Real production evidence (2026-08-12T16:28:04Z): odds-api.io's own error body reads "You've
-// hit the free plan's daily limit of 500 requests. It resets at midnight UTC." while the
-// x-ratelimit-reset header still only reflects the much shorter *hourly* window -- so honoring
-// only the header re-armed a same-day retry every ~hour that was guaranteed to 429 again until
-// the real daily reset. When the body signals a daily-quota exhaustion, the cooldown now runs
-// at least until the next UTC midnight regardless of what the header claims.
 function nextUtcMidnightMs(nowMs){const date=new Date(nowMs);return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()+1,0,0,0,0);}
 function isDailyQuotaExhausted(message){const text=String(message||'').toLowerCase();return text.includes('daily limit')||text.includes('resets at midnight');}
 async function persistOddsApiIoCooldown(env={},response,nowMs=Date.now()){
@@ -170,9 +171,9 @@ async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Dat
     const events=mergeCachedIntoCandidates({events:[]},cached,candidatesInput);
     return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events,discovery:addRecoveryDiagnostics(baseDiscovery,cached.length,null)};
   }
-  const prioritizedCandidates=prioritizeBet365RecoveryCandidates(candidatesInput),topPeerDepth=bet365RecoveryPeerDepth(prioritizedCandidates[0]);
+  const prioritizedCandidates=prioritizeBet365RecoveryCandidates(candidatesInput,nowMs),topPeerDepth=bet365RecoveryPeerDepth(prioritizedCandidates[0]),topFreshPeerDepth=bet365RecoveryFreshPeerDepth(prioritizedCandidates[0],nowMs);
   const fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,prioritizedCandidates);
-  const discovery=addRecoveryDiagnostics({...baseDiscovery,bet365RecoveryPrioritization:{mode:'complete_exact_line_peer_depth_then_kickoff',candidatesReceived:Array.isArray(candidatesInput)?candidatesInput.length:0,topPeerDepth}},0,fallback?.discovery||null);
+  const discovery=addRecoveryDiagnostics({...baseDiscovery,bet365RecoveryPrioritization:{mode:'fresh_complete_peer_depth_then_total_depth_then_kickoff',candidatesReceived:Array.isArray(candidatesInput)?candidatesInput.length:0,topFreshPeerDepth,topPeerDepth}},0,fallback?.discovery||null);
   if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{source:'api-football-bet365-reference',fetchedAt:new Date(nowMs).toISOString(),events:fallback.events,discovery};}
   return{source:'odds-api-io-known-rate-limit-recovery',fetchedAt:new Date(nowMs).toISOString(),events:[],discovery};
 }
@@ -180,13 +181,6 @@ async function recoverConsensusWithoutOddsApiIo(env={},fetchImpl=fetch,nowMs=Dat
 async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=[]){
   const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
   if(upstreamRateLimit)return recoverConsensusWithoutOddsApiIo(env,fetchImpl,nowMs,candidatesInput,upstreamRateLimit);
-
-  // Production calls this batch path. The selected-roster recovery is primary because it asks
-  // odds-api.io only for bookmakers the account actually exposes. If that price request itself
-  // is rate-limited before Bet365 is acquired, immediately restore the resilient Bet365-first
-  // path: fresh Bet365 cache or targeted API-Football bookmaker=8, while preserving the existing
-  // The Odds API peer quotes already attached to candidates. Never spend another odds-api.io
-  // price request merely because the selected roster was readable.
   let selectedRateLimitDiscovery=null;
   try{
     const selected=await fetchSelectedBookmakerConsensus(base,env,fetchImpl,nowMs,candidatesInput,base.consensusBookmakers(env));
@@ -200,8 +194,7 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
         return feed;
       }
     }
-  }catch(_){/* fall through to the proven resilient legacy path */}
-
+  }catch(_){}
   const selectedRecoveryMeta=()=>selectedRateLimitDiscovery?{batchRecoveryConnected:true,recoveryTriggeredBy:'selected_price_429_reset_aware_multi',selectedBookmakerConsensus:selectedRateLimitDiscovery}:{};
   const firstCapture={response:null};
   let result=await base.fetchOddsApiIoConsensusBatch(env,capture429Fetch(fetchImpl,firstCapture),nowMs,candidatesInput);
@@ -228,8 +221,8 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   if(result?.discovery?.rateLimited!==true && result?.discovery?.capabilityBlocked!==true)return result;
   const cached=await cachedEventsForCandidates(env,candidatesInput,nowMs);
   if(cached.length)return{...result,events:mergeCachedIntoCandidates(result,cached,candidatesInput),discovery:addRecoveryDiagnostics(result.discovery,cached.length,null)};
-  const prioritizedCandidates=prioritizeBet365RecoveryCandidates(candidatesInput),fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,prioritizedCandidates);
-  const recoveryDiscovery=addRecoveryDiagnostics({...result.discovery,bet365RecoveryPrioritization:{mode:'complete_exact_line_peer_depth_then_kickoff',candidatesReceived:Array.isArray(candidatesInput)?candidatesInput.length:0,topPeerDepth:bet365RecoveryPeerDepth(prioritizedCandidates[0])}},0,fallback?.discovery||null);
+  const prioritizedCandidates=prioritizeBet365RecoveryCandidates(candidatesInput,nowMs),fallback=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,prioritizedCandidates);
+  const recoveryDiscovery=addRecoveryDiagnostics({...result.discovery,bet365RecoveryPrioritization:{mode:'fresh_complete_peer_depth_then_total_depth_then_kickoff',candidatesReceived:Array.isArray(candidatesInput)?candidatesInput.length:0,topFreshPeerDepth:bet365RecoveryFreshPeerDepth(prioritizedCandidates[0],nowMs),topPeerDepth:bet365RecoveryPeerDepth(prioritizedCandidates[0])}},0,fallback?.discovery||null);
   if(Array.isArray(fallback?.events)&&fallback.events.length){await writeCache(env,fallback.events,nowMs);return{...result,events:fallback.events,discovery:recoveryDiscovery};}
   return{...result,discovery:recoveryDiscovery};
 }
@@ -254,4 +247,4 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
   }
 }
 
-module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,extractRateLimitContext,isDailyQuotaExhausted,nextUtcMidnightMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
+module.exports={...base,BET365_REFERENCE_CACHE_KEY,BET365_REFERENCE_CACHE_TTL_SECONDS,PROVIDER_AUDIT_LAST_KEY,ODDS_API_IO_COOLDOWN_KEY,KNOWN_RATE_LIMIT_MAX_AGE_MS,ODDS_API_IO_MAX_RETRY_WAIT_MS,ODDS_API_IO_DEFAULT_RETRY_WAIT_MS,oddsApiIoRetryDelayMs,extractRateLimitContext,isDailyQuotaExhausted,nextUtcMidnightMs,capture429Fetch,readOddsApiIoCooldown,persistOddsApiIoCooldown,readCache,writeCache,mergeEvents,freshQuote,freshBet365Quote,lineAwarePeerBookmakerCount,bet365RecoveryPeerDepth,bet365RecoveryFreshPeerDepth,prioritizeBet365RecoveryCandidates,auditShowsOddsApiIoRateLimit,knownUpstreamOddsApiIoRateLimit,recoverConsensusWithoutOddsApiIo,selectedBatchFeed,fetchOddsApiIoConsensusBatch,fetchBet365PrematchFeed};
