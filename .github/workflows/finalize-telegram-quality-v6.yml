@@ -1,0 +1,133 @@
+name: Finalize Telegram quality v6
+
+on:
+  push:
+    branches: [fix/telegram-buttons-spanish-quality-v1]
+    paths:
+      - '.github/workflows/finalize-telegram-quality-v6.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/telegram-buttons-spanish-quality-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply reviewed production patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          src=Path('.github/workflows/apply-telegram-buttons-spanish-quality-v1.yml').read_text()
+          start="          python3 <<'PY'\n"
+          end="\n          PY\n\n      - name: Add regression tests"
+          block=src.split(start,1)[1].split(end,1)[0]
+          block='\n'.join(line[10:] if line.startswith('          ') else line for line in block.splitlines())
+          exec(compile(block,'telegram-quality-v1-patch','exec'),{})
+          PY
+      - name: Add approval-time EV guard and improve Spanish localization
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          p=Path('src/operations/private-telegram-pick-admin.js')
+          s=p.read_text()
+          old="function appendAudit(record,event,at,details={}){ return [...(Array.isArray(record?.auditTrail)?record.auditTrail:[]),{event,at,...details}]; }"
+          new="""function publicationExpectedValuePct(pub={}){ return number(pub.expectedValuePct??pub.expectedValue??pub.intelligence?.expectedValuePct??pub.intelligence?.expectedValue??pub.marketAnalysis?.expectedValuePct??pub.evidence?.market?.expectedValuePct); }\nfunction appendAudit(record,event,at,details={}){ return [...(Array.isArray(record?.auditTrail)?record.auditTrail:[]),{event,at,...details}]; }"""
+          if old not in s: raise SystemExit('appendAudit anchor missing')
+          s=s.replace(old,new,1)
+          old="if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED'); if(pub.odds>=3.5&&!deepEvidence(pub))blockers.push('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'); return blockers;"
+          new="if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED'); const expectedValuePct=publicationExpectedValuePct(pub); if(expectedValuePct===null)blockers.push('EXPECTED_VALUE_REQUIRED'); else if(expectedValuePct<2)blockers.push('INSUFFICIENT_EXPECTED_VALUE'); if(pub.odds>=3.5&&!deepEvidence(pub))blockers.push('HIGH_ODDS_REINFORCED_EVIDENCE_REQUIRED'); return blockers;"
+          if old not in s: raise SystemExit('validate anchor missing')
+          s=s.replace(old,new,1)
+          # Translate recurring upstream phrases conservatively; never alter club/competition names.
+          old="[/devils_advocate/gi,'revisión crítica']]"
+          new="""[/devils_advocate/gi,'revisión crítica'],[/market consensus/gi,'consenso de mercado'],[/historical evidence/gi,'evidencia histórica'],[/sporting evidence/gi,'evidencia deportiva'],[/verified evidence/gi,'evidencia verificada'],[/recent form/gi,'forma reciente'],[/sample size/gi,'tamaño de muestra'],[/bookmakers/gi,'casas de apuestas'],[/confidence/gi,'confianza'],[/expected value/gi,'valor esperado'],[/implied probability/gi,'probabilidad implícita'],[/model probability/gi,'probabilidad estimada'],[/no veto/gi,'sin vetos'],[/approved/gi,'aprobado'],[/rejected/gi,'rechazado'],[/wins/gi,'victorias'],[/draws/gi,'empates'],[/losses/gi,'derrotas'],[/goals for/gi,'goles a favor'],[/goals against/gi,'goles en contra']]"""
+          if old not in s: raise SystemExit('translations anchor missing')
+          s=s.replace(old,new,1)
+          p.write_text(s)
+
+          # The legacy alias test is about team-name joining, not accepting sub-2% value.
+          # Give its mocked home side genuinely stronger sporting evidence so it still reaches
+          # a pick under the new quality floor rather than weakening the floor.
+          p=Path('tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js')
+          s=p.read_text()
+          old="""function recentFormRows(teamId, teamName) {\n  const opponents = ['Chelsea', 'Newcastle', 'Everton', 'Wolves', 'Brighton'];\n  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1)));\n}"""
+          new="""function recentFormRows(teamId, teamName) {\n  const opponents = ['Chelsea', 'Newcastle', 'Everton', 'Wolves', 'Brighton'];\n  // Keep this alias-regression fixture well above the operational EV floor: the test's\n  // purpose is Man City ↔ Manchester City evidence joining, not marginal-value acceptance.\n  const homeSide = teamId === HOME_ID;\n  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, homeSide ? 3 : 1, homeSide ? 0 : 2, 7 * (i + 1)));\n}"""
+          if old not in s: raise SystemExit('legacy fixture anchor missing')
+          p.write_text(s.replace(old,new,1))
+          PY
+      - name: Add final regressions
+        shell: bash
+        run: |
+          cat > tests/operations/telegram-button-quality-v1.test.js <<'EOF'
+          import test from 'node:test';
+          import assert from 'node:assert/strict';
+          import { publishApprovedPickToPublicTelegram } from '../../src/operations/live-telegram-fanout.js';
+          import { buildPendingReviewMessage } from '../../src/operations/private-telegram-pick-admin.js';
+          import { createRequire } from 'node:module';
+          const require=createRequire(import.meta.url);
+          const {normalizeOpportunity,MIN_ACTIONABLE_EXPECTED_VALUE_PCT}=require('../../src/opportunities/opportunity-normalizer.js');
+          function kv(){const m=new Map();return{async get(k){return m.get(k)??null},async put(k,v){m.set(k,String(v))}}}
+          const record={recordId:'r1',state:'SHADOW_APPROVED',humanReviewApproved:true,humanReviewDecision:{decision:'APPROVE'}};
+          const publication={homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,bet365Verified:true,committeeApproved:true};
+          test('public fanout falls back to alternate configured bot before any chunk is sent',async()=>{
+            const calls=[];
+            const fetchImpl=async(url)=>{
+              calls.push(String(url));
+              if(String(url).includes('primary-fixture-token')) return new Response(JSON.stringify({ok:false,description:'Forbidden'}),{status:403,headers:{'content-type':'application/json'}});
+              return new Response(JSON.stringify({ok:true,result:{message_id:77}}),{status:200,headers:{'content-type':'application/json'}});
+            };
+            const env={TELEGRAM_BOT_TOKEN:'primary-fixture-token',BETPRO_ALERT_BOT_TOKEN:'fallback-fixture-token',BETPRO_TELEGRAM_FREE_CHAT_ID:'free-chat',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium-chat',LIVE_KV:kv()};
+            const result=await publishApprovedPickToPublicTelegram(env,record,publication,'mensaje',{destinations:['free','premium'],fetchImpl});
+            assert.equal(result.ok,true);
+            assert.ok(result.results.every(x=>x.ok===true&&x.tokenFallbackUsed===true));
+            assert.ok(calls.some(x=>x.includes('primary-fixture-token')));
+            assert.ok(calls.some(x=>x.includes('fallback-fixture-token')));
+          });
+          test('new opportunities below +2 percent EV are blocked',()=>{
+            assert.equal(MIN_ACTIONABLE_EXPECTED_VALUE_PCT,2);
+            const weak=normalizeOpportunity({eventId:'e',market:'match_winner',selection:'away',odd:2.9,expectedValue:0.1,expectedEdge:0.1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(weak.blocked,true);
+            assert.ok(weak.blockedReasons.includes('INSUFFICIENT_EXPECTED_VALUE'));
+            const valid=normalizeOpportunity({eventId:'e',market:'totals',selection:'over',odd:1.9,expectedValue:2,expectedEdge:1,confidence:90,dataQuality:90,overallScore:90,risk:20,ruleStatus:'PASSED'});
+            assert.equal(valid.blocked,false);
+          });
+          test('private dossier exposes price and value in clear Spanish quantitative fields',()=>{
+            const msg=buildPendingReviewMessage({recordId:'x',state:'SHADOW_PENDING_HUMAN_REVIEW'}, {homeTeam:'Local',awayTeam:'Visitante',market:'match_winner',selection:'away',odds:2.9,modelProbability:0.37,expectedValue:7.3,confidence:80,bet365Verified:true,committeeApproved:true,sportsThesis:'La selección se sostiene en una superioridad competitiva documentada y en un precio contrastado.',evidence:{market:{bookmakers:3,modelProbability:0.37},historical:{summary:'muestra verificada'},sporting:{summary:'datos verificados'}},committee:{approved:true,votes:[],vetoes:[]}});
+            for(const phrase of ['PRECIO Y VALOR','Probabilidad implícita Bet365','Probabilidad estimada BETPRO','Ventaja del modelo','EV teórico','Cuota justa estimada']) assert.match(msg,new RegExp(phrase));
+          });
+          EOF
+          # Temporary branch-only machinery must never reach main or the secrets scanner.
+          rm -f .github/workflows/diagnose-latest-review-button-v1.yml \
+            .github/workflows/apply-telegram-buttons-spanish-quality-v1.yml \
+            .github/workflows/apply-telegram-buttons-spanish-quality-v2.yml \
+            .github/workflows/finalize-telegram-buttons-spanish-quality-v3.yml \
+            .github/workflows/diagnose-ci-abbreviation-v4.yml \
+            .github/workflows/diagnose-ev-path-v5.yml \
+            .github/workflows/finalize-telegram-quality-v6.yml
+      - run: npm ci
+      - name: Focused Telegram and EV regressions
+        run: node --test tests/operations/telegram-button-quality-v1.test.js tests/operations/private-telegram-pick-admin-message-split.test.js tests/ingestion/prematch-evidence-join-major-club-abbreviations.test.js
+      - name: Full CI
+        run: npm run ci
+      - name: Commit tested production changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'betpro-ci'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'Fix Telegram approval delivery and enforce meaningful value'
+          git push origin HEAD:fix/telegram-buttons-spanish-quality-v1
