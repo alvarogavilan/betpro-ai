@@ -1,8 +1,8 @@
-name: Apply API-Football exact fixture alias fix
+name: Apply PREMATCH CPU gate fix
 
 on:
   push:
-    branches: [main]
+    branches: [fix/prematch-cpu-gate-v1]
     paths:
       - '.github/workflows/apply-api-football-exact-fixture-alias-fix.yml'
 
@@ -10,76 +10,67 @@ permissions:
   contents: write
 
 concurrency:
-  group: betpro-apply-api-football-exact-fixture-alias-fix
+  group: betpro-apply-prematch-cpu-gate-v1
   cancel-in-progress: false
 
 jobs:
   patch-test-push:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: fix/prematch-cpu-gate-v1
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Apply conservative alias reconciliation to the matcher actually used by API-Football Bet365 recovery
+      - name: Gate expensive intelligence behind market eligibility
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          path=Path('src/ingestion/api-football-third-bookmaker.js')
+          path=Path('src/ingestion/feed-pipeline.js')
           text=path.read_text()
-          old="function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;if(a===b)return true;const aTokens=a.split(' ').filter(Boolean),bTokens=b.split(' ').filter(Boolean),smaller=aTokens.length<=bTokens.length?aTokens:bTokens,larger=new Set(aTokens.length<=bTokens.length?bTokens:aTokens),distinctive=smaller.filter(token=>token.length>=5);return distinctive.length>0&&smaller.every(token=>larger.has(token));}"
-          new="function oneEditApart(left,right){const a=clean(left),b=clean(right);if(a===b)return true;if(Math.abs(a.length-b.length)>1||Math.min(a.length,b.length)<4)return false;if(a.length===b.length){let differences=0;for(let i=0;i<a.length;i+=1){if(a[i]!==b[i]&&++differences>1)return false;}return differences===1;}const shorter=a.length<b.length?a:b,longer=a.length<b.length?b:a;let i=0,j=0,skips=0;while(i<shorter.length&&j<longer.length){if(shorter[i]===longer[j]){i+=1;j+=1;continue;}if(++skips>1)return false;j+=1;}return true;}\nfunction teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;if(a===b)return true;const aTokens=a.split(' ').filter(Boolean),bTokens=b.split(' ').filter(Boolean),smaller=aTokens.length<=bTokens.length?aTokens:bTokens,largerTokens=aTokens.length<=bTokens.length?bTokens:aTokens,larger=new Set(largerTokens),distinctive=smaller.filter(token=>token.length>=5);if(distinctive.length>0&&smaller.every(token=>larger.has(token)))return true;if(aTokens.length!==bTokens.length)return false;let exactTokens=0;for(let i=0;i<aTokens.length;i+=1){if(aTokens[i]===bTokens[i]){exactTokens+=1;continue;}if(!oneEditApart(aTokens[i],bTokens[i]))return false;}return exactTokens>0||aTokens.length===1;}"
+          old="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligence=await enrichWithIntelligence({accepted:coverage.covered,env,source,fetchImpl}),accepted=intelligence.accepted"
+          new="coverage=crossProviderCoverage(consensusAccepted,{required:source==='remote'&&selectedProvider==='the-odds-api'}),intelligenceEligible=coverage.covered.filter(governedConsensusCandidate),intelligence=await enrichWithIntelligence({accepted:intelligenceEligible,env,source,fetchImpl}),accepted=intelligence.accepted"
           if old not in text:
-              raise SystemExit('expected teamCompatible source not found; refusing blind patch')
+              raise SystemExit('expected feed-pipeline sequence not found; refusing blind patch')
           path.write_text(text.replace(old,new,1))
           PY
-      - name: Add focused production-shape regression tests
+      - name: Add focused regression
         shell: bash
         run: |
-          cat > test/api-football-third-bookmaker-fixture-alias.test.js <<'EOF'
+          cat > test/feed-pipeline-intelligence-gate.test.js <<'EOF'
           const assert=require('node:assert/strict');
           const test=require('node:test');
-          const matcher=require('../src/ingestion/api-football-third-bookmaker.js');
+          const fs=require('node:fs');
+          const path=require('node:path');
 
-          const kickoff='2026-08-13T16:15:00.000Z';
-          const fixture={fixture:{id:1602972,date:'2026-08-13T16:15:00+00:00'},teams:{home:{name:'Abha'},away:{name:'Al-Hazm'}}};
-
-          test('matches real provider transliteration Abha Club vs Abha and Al-Hazem vs Al-Hazm',()=>{
-            const event={homeTeam:'Abha Club',awayTeam:'Al-Hazem',startsAt:kickoff};
-            assert.equal(matcher.exactFixtureMatch(event,[fixture])?.fixture?.id,1602972);
-          });
-
-          test('still fails closed when opponent is a different club',()=>{
-            const event={homeTeam:'Abha Club',awayTeam:'Al-Ahli',startsAt:kickoff};
-            assert.equal(matcher.exactFixtureMatch(event,[fixture]),null);
-          });
-
-          test('still fails closed outside kickoff tolerance',()=>{
-            const event={homeTeam:'Abha Club',awayTeam:'Al-Hazem',startsAt:'2026-08-13T17:00:00.000Z'};
-            assert.equal(matcher.exactFixtureMatch(event,[fixture]),null);
+          test('remote feed gates expensive intelligence to governed market candidates only',()=>{
+            const source=fs.readFileSync(path.join(__dirname,'../src/ingestion/feed-pipeline.js'),'utf8');
+            assert.match(source,/intelligenceEligible=coverage\.covered\.filter\(governedConsensusCandidate\)/);
+            assert.match(source,/enrichWithIntelligence\(\{accepted:intelligenceEligible,env,source,fetchImpl\}\)/);
+            assert.doesNotMatch(source,/enrichWithIntelligence\(\{accepted:coverage\.covered,env,source,fetchImpl\}\)/);
           });
           EOF
       - name: Install
         run: npm ci
       - name: Focused regression
-        run: node --test test/api-football-third-bookmaker-fixture-alias.test.js
+        run: node --test test/feed-pipeline-intelligence-gate.test.js
       - name: Full CI
         run: npm run ci
-      - name: Commit exact tested patch
+      - name: Restore temporary workflow and commit tested patch only
         shell: bash
         run: |
           set -euo pipefail
+          git checkout origin/main -- .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/ingestion/api-football-third-bookmaker.js test/api-football-third-bookmaker-fixture-alias.test.js
+          git add src/ingestion/feed-pipeline.js test/feed-pipeline-intelligence-gate.test.js .github/workflows/apply-api-football-exact-fixture-alias-fix.yml
           git diff --cached --quiet && { echo 'No changes to commit'; exit 0; }
-          git commit -m 'fix: reconcile conservative API-Football fixture aliases'
-          git push origin HEAD:main
+          git commit -m 'fix: gate PREMATCH intelligence behind market eligibility'
+          git push origin HEAD:fix/prematch-cpu-gate-v1
