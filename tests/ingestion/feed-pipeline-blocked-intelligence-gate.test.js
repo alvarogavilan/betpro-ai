@@ -1,15 +1,20 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 
-const { enrichWithIntelligence } = require('../../src/ingestion/feed-pipeline');
+const { enrichWithIntelligence, stillPlausiblePick } = require('../../src/ingestion/feed-pipeline');
 
+// stillPlausiblePick (the cheap governed boundary before expensive intelligence evidence) checks
+// real consensus/Bet365/EV fields that buildMarketConsensus always populates for a real ANALYZE/
+// PASSED candidate by the time it reaches enrichWithIntelligence -- this fixture mirrors that
+// real shape (not a simplified stand-in) so these tests exercise the actual governed boundary.
 function candidate(overrides = {}) {
+  const now = new Date().toISOString();
   return {
     opportunityId: overrides.opportunityId || 'candidate-1',
     eventId: overrides.eventId || 'event-1',
     homeTeam: 'Real Sociedad',
     awayTeam: 'Villarreal',
-    kickoff: '2026-08-14T18:00:00.000Z',
+    kickoff: new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString(),
     market: 'match_winner',
     family: 'match_winner',
     period: 'full_match',
@@ -17,6 +22,16 @@ function candidate(overrides = {}) {
     bookmaker: 'Bet365',
     radarState: 'ANALYZE',
     ruleStatus: 'PASSED',
+    modelProbabilityPct: 55,
+    fairOdd: 1.82,
+    expectedValue: 8,
+    expectedEdge: 4,
+    availableOdds: [
+      { bookmaker: 'Bet365', decimalOdd: 2.05, quoteTimestamp: now },
+      { bookmaker: 'Marathonbet', decimalOdd: 1.95, quoteTimestamp: now },
+      { bookmaker: 'Unibet', decimalOdd: 2, quoteTimestamp: now }
+    ],
+    consensusTrace: { model: 'market-consensus-v2-exact-identity', validBookmakers: 3 },
     ...overrides
   };
 }
@@ -66,4 +81,50 @@ test('preserves blocked candidates and order while routing only eligible candida
   assert.equal(result.metrics.skippedBlocked, 2);
   assert.equal(result.metrics.candidatesRequested, 1);
   assert.equal(result.metrics.requested, false);
+});
+
+// 2026-08-14 CEO architecture directive: expensive per-fixture sporting evidence must be spent
+// ONLY on candidates that could still realistically become a real pick -- stillPlausiblePick is
+// the explicit, governed boundary. These cover the checks that governedConsensusCandidate alone
+// never verified (kickoff still in the future at THIS exact point, real Bet365 freshness, real
+// >=3-bookmaker consensus depth, a real computable fair probability, real positive EV).
+test('stillPlausiblePick rejects a candidate whose kickoff has already passed, even if never explicitly BLOCKED', () => {
+  const started = candidate({ kickoff: new Date(Date.now() - 60_000).toISOString() });
+  assert.equal(stillPlausiblePick(started), false);
+});
+
+test('stillPlausiblePick rejects a candidate with no valid fresh Bet365 reference', () => {
+  const noBet365 = candidate({ availableOdds: [{ bookmaker: 'Marathonbet', decimalOdd: 1.95, quoteTimestamp: new Date().toISOString() }, { bookmaker: 'Unibet', decimalOdd: 2, quoteTimestamp: new Date().toISOString() }] });
+  assert.equal(stillPlausiblePick(noBet365), false);
+});
+
+test('stillPlausiblePick rejects a candidate with fewer than 3 real valid bookmakers in its own consensus trace', () => {
+  const thin = candidate({ consensusTrace: { model: 'market-consensus-v2-exact-identity', validBookmakers: 2 } });
+  assert.equal(stillPlausiblePick(thin), false);
+});
+
+test('stillPlausiblePick rejects a candidate with non-positive expected value or edge', () => {
+  assert.equal(stillPlausiblePick(candidate({ expectedValue: 0 })), false);
+  assert.equal(stillPlausiblePick(candidate({ expectedEdge: -1 })), false);
+});
+
+test('stillPlausiblePick rejects a candidate missing a computable fair probability', () => {
+  assert.equal(stillPlausiblePick(candidate({ modelProbabilityPct: undefined })), false);
+  assert.equal(stillPlausiblePick(candidate({ fairOdd: undefined })), false);
+});
+
+test('stillPlausiblePick accepts a real, complete, still-future, EV-positive, Bet365-verified, 3-bookmaker candidate', () => {
+  assert.equal(stillPlausiblePick(candidate()), true);
+});
+
+test('the pipeline never caps the NUMBER of eligible candidates -- every one that passes the cheap gates gets full evidence, no global top-K', async () => {
+  const calls = [];
+  const eligibleCandidates = Array.from({ length: 5 }, (_, i) => candidate({ opportunityId: `evt-${i}`, eventId: `event-${i}`, homeTeam: `Team ${i}A`, awayTeam: `Team ${i}B` }));
+  const result = await enrichWithIntelligence({
+    accepted: eligibleCandidates,
+    source: 'remote',
+    env: { BETPRO_API_FOOTBALL_KEY: 'test' },
+    fetchImpl: async url => { calls.push(url); return { ok: true, status: 200, json: async () => ({ response: [] }) }; }
+  });
+  assert.equal(result.metrics.candidatesRequested, 5, 'all 5 real eligible candidates must be sent to evidence gathering, never truncated by a global top-K');
 });
