@@ -66,6 +66,32 @@ test('enrichWithBet365 skips the real external Bet365 lookup entirely when no ca
   assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 1);
 });
 
+test('enrichWithBet365 reports sub-stage progress via onSubStage right before and after the real external Bet365 lookup', async () => {
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.pathname === '/fixtures') return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [{ fixture: { id: 777, date: KICKOFF }, league: { name: 'Test League' }, teams: { home: { name: 'Real Betis' }, away: { name: 'Sevilla' } } }] }) };
+    if (parsed.pathname === '/odds') return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [] }) };
+    throw new Error(`unexpected:${url}`);
+  };
+  const accepted = [...completeBookmaker('evt-1', 'Pinnacle'), ...completeBookmaker('evt-1', 'Marathonbet')];
+  const events = [];
+  const onSubStage = async (name, detail) => { events.push({ name, detail }); };
+  await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl, onSubStage });
+  const names = events.map(e => e.name);
+  assert.deepEqual(names, ['bet365CandidatesFiltered', 'apiFootballBet365LookupStarting', 'apiFootballBet365LookupCompleted']);
+  assert.equal(events[0].detail.decisiveEventCandidates, 1);
+  assert.equal(events[0].detail.skippedNoBet365Potential, 0);
+});
+
+test('enrichWithBet365 reports bet365CandidatesFiltered but skips the lookup-start/complete markers when nothing is decisive', async () => {
+  const accepted = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
+  const events = [];
+  const onSubStage = async (name, detail) => { events.push({ name, detail }); };
+  await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: async () => { throw new Error('must never be called'); }, onSubStage });
+  assert.deepEqual(events.map(e => e.name), ['bet365CandidatesFiltered']);
+  assert.equal(events[0].detail.skippedNoBet365Potential, 1);
+});
+
 test('enrichWithBet365 still attempts the real external Bet365 lookup for a candidate that genuinely has decisive potential, alongside one that does not', async () => {
   const calls = [];
   const fetchImpl = async url => {
