@@ -48,6 +48,8 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # retrigger measures whether the pipeline now completes inside the platform wall-clock budget and,
 # if still killed inside joinIntelligenceEvidence, what real per-fixture call volume the new
 # metrics reveal -- still without capping candidate count via any global top-K.
+# 2026-08-15 retrigger after #1058 deploy: measure whether governed/deduped odds-api.io Bet365
+# recovery removes the unbounded catalog loop and lets the real PREMATCH scan finish.
 on:
   push:
     branches: [main]
