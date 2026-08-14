@@ -83,6 +83,38 @@ async function enrichRawWithConsensus({raw,env={},source,selectedProvider,fetchI
 // missing Bet365 after inline reuse; odds-api.io is only ever consulted afterward, as an
 // OPTIONAL_BEST_EFFORT_FALLBACK for whatever API-Football didn't cover, and only when a key is
 // actually configured -- its absence, 429, or exhausted daily quota never blocks this function.
+// 2026-08-14 CEO diagnostic directive: real KV-persisted stage progress from a killed production
+// run (workflow 31808663589) showed normalizeFeed completing at cumulativeMs=41906 and then no
+// further stage ever completing before the platform killed the request at ~221s -- meaning
+// enrichWithBet365 alone consumed roughly 179 of those seconds. Its real API-Football calls are
+// serialized through a shared per-minute rate limiter (api-football-backpressure.js) that can
+// force a queued request to await the FULL remaining rate-limit window (up to ~60s) when cross-
+// isolate KV state shows the shared account near its per-minute cap -- and every one of up to 12
+// candidate events was attempted regardless of whether a fresh Bet365 quote could ever let that
+// event reach MIN_VALID_BOOKMAKERS. This cheap, no-I/O pre-filter (pure in-memory grouping over
+// data already fetched, no network calls) skips the expensive/rate-limited external lookup for
+// any event where no market group already has at least MIN_VALID_BOOKMAKERS-1 OTHER bookmakers
+// carrying every required selection -- for such an event, a fresh Bet365 quote could not possibly
+// push it past insufficient_bookmakers, so buildMarketConsensus would reject it anyway. Never
+// changes MIN_VALID_BOOKMAKERS, freshness, Bet365-mandatory, EV, or any other gate -- it only
+// stops paying for a network round-trip whose real outcome is already decided by data already in
+// hand. Deliberately ignores per-quote freshness here (more permissive, never prunes a candidate
+// that could actually succeed) since buildMarketConsensus re-checks staleness authoritatively.
+function eventHasBet365DecisivePotential(accepted,eventId){
+  const rowsForEvent=accepted.filter(row=>String(row.eventId)===String(eventId));
+  const byMarket=new Map();
+  for(const row of rowsForEvent){const key=consensusKey(row);if(!byMarket.has(key))byMarket.set(key,[]);byMarket.get(key).push(row);}
+  for(const rows of byMarket.values()){
+    const required=requiredSelections(rows[0]);
+    if(!required)continue;
+    const byBook=new Map();
+    for(const row of rows){const bookKey=canonicalBookmakerKey(row.bookmaker);if(bookKey==='bet365')continue;if(!byBook.has(bookKey))byBook.set(bookKey,new Set());byBook.get(bookKey).add(canonicalSelection(row.selection));}
+    let complete=0;
+    for(const selections of byBook.values())if(required.every(selection=>selections.has(selection)))complete+=1;
+    if(complete>=MIN_VALID_BOOKMAKERS-1)return true;
+  }
+  return false;
+}
 async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}){
   if(source!=='remote'||selectedProvider!=='the-odds-api')return{accepted,metrics:{requested:false,reused:0,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
   const inline=reuseInlineBet365References(accepted),uncovered=inline.opportunities.filter(item=>!hasValidBet365Reference(item));
@@ -95,14 +127,18 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl}
   // previously calling it once per event forced a redundant /fixtures request per event even
   // when several events shared the same real date (7 events, 2 real dates, 7 real /fixtures
   // requests). One call now issues at most one /fixtures request per distinct date.
-  const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()].slice(0,12);
+  const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()];
+  const decisiveEventCandidates=uniqueEventCandidates.filter(item=>eventHasBet365DecisivePotential(inline.opportunities,item.eventId)).slice(0,12);
+  const skippedNoBet365Potential=uniqueEventCandidates.length-decisiveEventCandidates.length;
   let apiFootballEvents=[],apiFootballError=null,apiFootballDiscovery=null;
-  try{
-    const result=await fetchApiFootballBet365Reference(env,fetchImpl||fetch,nowMs,uniqueEventCandidates,{stopAtFirstMatch:false});
-    apiFootballEvents=Array.isArray(result?.events)?result.events:[];
-    apiFootballDiscovery=result?.discovery||null;
-  }catch(error){apiFootballError=String(error?.message||error);}
-  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:true,uniqueEventsAttempted:uniqueEventCandidates.length,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballDiscovery?.rateLimited===true,...apiFootballDiscovery}};
+  if(decisiveEventCandidates.length){
+    try{
+      const result=await fetchApiFootballBet365Reference(env,fetchImpl||fetch,nowMs,decisiveEventCandidates,{stopAtFirstMatch:false});
+      apiFootballEvents=Array.isArray(result?.events)?result.events:[];
+      apiFootballDiscovery=result?.discovery||null;
+    }catch(error){apiFootballError=String(error?.message||error);}
+  }
+  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:decisiveEventCandidates.length>0,uniqueEventsAttempted:decisiveEventCandidates.length,skippedNoBet365Potential,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballDiscovery?.rateLimited===true,...apiFootballDiscovery}};
   const apiFootballJoin=apiFootballEvents.length?joinBet365Feed(uncovered,apiFootballFeed,nowMs):{opportunities:uncovered,joined:0,unmatched:uncovered.length,diagnostics:null};
   const apiFootballById=new Map(apiFootballJoin.opportunities.map(item=>[item.opportunityId,item])),afMerged=inline.opportunities.map(item=>hasValidBet365Reference(item)?item:(apiFootballById.get(item.opportunityId)||item)),stillUncovered=afMerged.filter(item=>!hasValidBet365Reference(item));
   const primaryDiagnostics={primary:'api-football-ultra',inlineReused:inline.reused,apiFootball:apiFootballFeed?.discovery||null,apiFootballError};
@@ -147,4 +183,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress};
+module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress,eventHasBet365DecisivePotential};

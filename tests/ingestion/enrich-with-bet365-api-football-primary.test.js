@@ -30,6 +30,29 @@ function opportunity({ eventId, homeTeam, awayTeam, selection, odd, kickoff = KI
     blockedReasons: ['INSUFFICIENT_BOOKMAKERS'], reasonCodes: ['INSUFFICIENT_BOOKMAKERS']
   };
 }
+// enrichWithBet365 now skips the expensive/rate-limited external Bet365 lookup for an event
+// whose market can't reach MIN_VALID_BOOKMAKERS=3 even with a fresh Bet365 quote added (real
+// production evidence: a killed run spent ~179 of ~221s inside this stage attempting candidates
+// with no real chance of completing). These tests exercise the JOIN mechanism itself, so each
+// candidate event needs two OTHER bookmakers already carrying the complete match_winner
+// selection set -- otherwise the pre-filter (correctly) never lets the join be attempted.
+function completeOtherBookmakerQuotes({ eventId, homeTeam, awayTeam, bookmaker, kickoff = KICKOFF }) {
+  return ['home', 'draw', 'away'].map(selection => ({
+    opportunityId: `depth-${eventId}-${bookmaker}-${selection}`,
+    eventId, homeTeam, awayTeam, kickoff,
+    market: 'match_winner', selection, odd: 2, entryOdd: 2, currentOdd: 2,
+    bookmaker, provider: bookmaker,
+    quoteTimestamp: new Date(Date.now() - 60_000).toISOString(),
+    radarState: 'BLOCKED', ruleStatus: 'BLOCKED',
+    blockedReasons: ['INSUFFICIENT_BOOKMAKERS'], reasonCodes: ['INSUFFICIENT_BOOKMAKERS']
+  }));
+}
+function withBet365DecisivePotential(eventId, homeTeam, awayTeam, kickoff = KICKOFF) {
+  return [
+    ...completeOtherBookmakerQuotes({ eventId, homeTeam, awayTeam, bookmaker: 'Marathonbet', kickoff }),
+    ...completeOtherBookmakerQuotes({ eventId, homeTeam, awayTeam, bookmaker: 'Unibet', kickoff })
+  ];
+}
 
 function apiFootballFetch(calls, { hasBet365 = true } = {}) {
   return async url => {
@@ -45,7 +68,7 @@ function apiFootballFetch(calls, { hasBet365 = true } = {}) {
 // plan carries genuine Bet365 quotes while the-odds-api.com's own eu/uk feed never does, so
 // Bet365 must be tried against API-Football first, and odds-api.io must never be a requirement.
 test('API-Football (paid) resolves Bet365 without ever calling odds-api.io', async () => {
-  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }), ...withBet365DecisivePotential('evt-1', 'Real Betis', 'Sevilla')];
   const calls = [];
   const fetchImpl = async url => {
     const parsed = new URL(url);
@@ -53,7 +76,7 @@ test('API-Football (paid) resolves Bet365 without ever calling odds-api.io', asy
     return apiFootballFetch(calls)(url);
   };
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
-  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.joined, 7);
   assert.equal(result.metrics.unmatched, 0);
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
   assert.equal(result.metrics.diagnostics.primary, 'api-football-ultra');
@@ -61,10 +84,10 @@ test('API-Football (paid) resolves Bet365 without ever calling odds-api.io', asy
 });
 
 test('Bet365 is still resolved via API-Football when odds-api.io has no key configured at all', async () => {
-  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }), ...withBet365DecisivePotential('evt-1', 'Real Betis', 'Sevilla')];
   const calls = [];
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: apiFootballFetch(calls) });
-  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.joined, 7);
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
   assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
 });
@@ -112,7 +135,9 @@ test('gracefully reports zero coverage when neither provider has real data, with
 test('every distinct event in the same cycle gets a real API-Football attempt, not just the first', async () => {
   const accepted = [
     opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }),
-    opportunity({ eventId: 'evt-2', homeTeam: 'Villarreal', awayTeam: 'Getafe', selection: 'home', odd: 1.9 })
+    ...withBet365DecisivePotential('evt-1', 'Real Betis', 'Sevilla'),
+    opportunity({ eventId: 'evt-2', homeTeam: 'Villarreal', awayTeam: 'Getafe', selection: 'home', odd: 1.9 }),
+    ...withBet365DecisivePotential('evt-2', 'Villarreal', 'Getafe')
   ];
   const fixturesByEvent = { 'Real Betis': fixturesPayload({ id: 777, home: 'Real Betis', away: 'Sevilla' }), 'Villarreal': fixturesPayload({ id: 888, home: 'Villarreal', away: 'Getafe' }) };
   const calls = [];
@@ -128,7 +153,7 @@ test('every distinct event in the same cycle gets a real API-Football attempt, n
     throw new Error(`unexpected:${url}`);
   };
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
-  assert.equal(result.metrics.joined, 2, 'both distinct events get a real Bet365 match, not just the first');
+  assert.equal(result.metrics.joined, 14, 'both distinct events get a real Bet365 match, not just the first, across every real quote row for each event');
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
   assert.equal(calls.filter(c => c.startsWith('/odds:')).length, 2, 'a real odds request was made per distinct event');
   // 2026-08-12 CEO efficiency directive: both events share the same real date, so the batched
