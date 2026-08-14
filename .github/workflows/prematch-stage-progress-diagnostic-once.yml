@@ -35,6 +35,19 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # (the next real per-candidate serialized external-I/O loop: team resolution, H2H, recent form,
 # standings, injuries per distinct fixture) so this retrigger can show whether THAT stage is now
 # the real bottleneck.
+# 2026-08-14 fifth retrigger: CEO architecture directive -- expensive per-fixture sporting evidence
+# must be spent ONLY on candidates that can still realistically become a real pick, and evidence
+# must be deduplicated/coalesced across fixtures/teams instead of repeated per market. #1057
+# (deployed SHA fe24971e6655a457f2550c764397a3a3878ea992, issue #837 confirms deployedMainSha
+# matches, ready=true, blockers=[]) adds stillPlausiblePick as the explicit cheap governed boundary
+# before joinIntelligenceEvidence (future kickoff, governed market, fresh Bet365, >=3 valid
+# bookmakers, computable fair probability, positive EV, no prior veto -- all no-I/O checks), plus
+# cross-fixture team-ID single-flight coalescing and real call-tracking. joinIntelligenceEvidence's
+# metrics now include requestedEvidenceCalls, uniqueEvidenceCalls, coalescedCalls and
+# callsPerFixture, and its intelligenceEvidenceCompleted sub-stage marker reports the same. This
+# retrigger measures whether the pipeline now completes inside the platform wall-clock budget and,
+# if still killed inside joinIntelligenceEvidence, what real per-fixture call volume the new
+# metrics reveal -- still without capping candidate count via any global top-K.
 on:
   push:
     branches: [main]
