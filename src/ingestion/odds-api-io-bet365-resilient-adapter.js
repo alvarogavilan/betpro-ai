@@ -227,7 +227,7 @@ async function fetchOddsApiIoConsensusBatch(env={},fetchImpl=fetch,nowMs=Date.no
   return{...result,discovery:recoveryDiscovery};
 }
 
-async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
+async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now(),candidatesInput=null){
   const upstreamRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs);
   if(upstreamRateLimit){
     const cached=await readCache(env,nowMs);if(cached.length)return{source:'odds-api-io-bet365-cache',fetchedAt:new Date(nowMs).toISOString(),events:cached,discovery:{mode:'fresh_bet365_reference_cache_after_known_429',recoveredEvents:cached.length,strictQuoteFreshnessMs:MAX_QUOTE_AGE_MS,upstreamRateLimitReused:true,oddsApiIoRequestSkipped:true,upstreamRateLimit}};
@@ -236,7 +236,7 @@ async function fetchBet365PrematchFeed(env={},fetchImpl=fetch,nowMs=Date.now()){
     throw new Error('odds_api_io_http_429');
   }
   const capture={response:null};
-  try{const result=await base.fetchBet365PrematchFeed(env,capture429Fetch(fetchImpl,capture),nowMs);if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);return result;}
+  try{const result=await base.fetchBet365PrematchFeed(env,capture429Fetch(fetchImpl,capture),nowMs,candidatesInput);if(Array.isArray(result?.events)&&result.events.length)await writeCache(env,result.events,nowMs);return result;}
   catch(error){
     if(clean(error?.message||error)!=='odds_api_io_http_429')throw error;
     await persistOddsApiIoCooldown(env,capture.response,nowMs);

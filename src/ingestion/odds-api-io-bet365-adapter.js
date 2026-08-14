@@ -1,6 +1,7 @@
 const fullMarketNormalizer = require('./bet365-market-normalizer.js');
 const marketTaxonomy = require('./prematch-market-taxonomy.js');
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization.js');
+const { sameFixture } = require('./bet365-reference-joiner.js');
 
 const BASE_URL = 'https://api.odds-api.io/v3';
 const MAX_PREMATCH_HORIZON_MS = 24 * 60 * 60 * 1000;
@@ -452,18 +453,32 @@ function takeConsensusReferenceFeed(apiKey, nowMs = Date.now()) {
   if (!cached || cached.apiKey !== apiKey || cached.expiresAt < nowMs) return null;
   return cached.feed;
 }
-async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date.now()) {
+// 2026-08-14 CEO diagnostic directive: real killed run 31824685360 stalled inside this exact call
+// (last stage enrichWithBet365:oddsApiIoFallbackStarting, ~170s unaccounted for). Root cause: this
+// function always fetched odds-api.io's OWN catalog (up to DEFAULT_EVENT_LIMIT=200 events) and
+// issued one real, sequential /odds HTTP request PER catalog event -- completely unbounded by
+// which real fixtures the caller still needs Bet365 for. joinBet365Feed's own match check already
+// requires sameFixture() to pass before any candidate can join, so a catalog event that can never
+// pass sameFixture() against any of the caller's real candidates could never have produced a real
+// match anyway -- pre-filtering the catalog by the SAME predicate before spending a real network
+// round-trip on it drops zero real coverage, it only stops paying for round-trips whose outcome is
+// already decided. candidatesInput is optional and backward compatible: omitting it (existing
+// callers/tests) preserves the prior full-catalog behavior exactly.
+async function fetchBet365PrematchFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), candidatesInput = null) {
   const apiKey = requireKey(env);
   const cachedFeed = takeConsensusReferenceFeed(apiKey, nowMs);
   if (cachedFeed) return cachedFeed;
-  const candidates = await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
+  const catalog = await fetchBet365PrematchEvents(env, fetchImpl, nowMs);
+  const targeted = Array.isArray(candidatesInput) && candidatesInput.length
+    ? catalog.filter(event => candidatesInput.some(candidate => sameFixture(candidate, event)))
+    : catalog;
   const events = [];
-  for (const event of candidates) {
+  for (const event of targeted) {
     const oddsPayload = await fetchJson(apiUrl('/odds', { apiKey, eventId:event.id, bookmakers:'Bet365' }), fetchImpl);
     const odds = normalizeBet365Markets(event, oddsPayload, nowMs);
     if (odds.length) events.push({ ...event, odds });
   }
-  return { source:'odds-api-io-bet365', fetchedAt:nowIso(nowMs), events };
+  return { source:'odds-api-io-bet365', fetchedAt:nowIso(nowMs), events, discovery:{catalogSize:catalog.length,targetedEvents:targeted.length,requestedEvents:targeted.length,candidatesInputCount:Array.isArray(candidatesInput)?candidatesInput.length:null} };
 }
 function consensusLimits(env = {}, candidateCount = 0) {
   return { acceptedLimit:Math.max(1, Math.min(10, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT || 5))), scanLimit:Math.max(1, Math.min(20, Number(env.BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT || candidateCount || 20))) };
