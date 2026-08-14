@@ -9,3 +9,4 @@ deploy exact main after fresh-peer Bet365 recovery priority (#1048) — 2026-08-
 deploy exact main after unifying PREMATCH direct/cron sport budget (#1049, #1050) — 2026-08-14T00:50+02:00
 deploy exact main after event_not_allowed_or_started real diagnostic sample (#1051) — 2026-08-14T13:14+02:00
 deploy exact main after real per-stage pipeline timing diagnostic (#1052) — 2026-08-14T14:46+02:00
+deploy exact main after KV-persisted stage progress survives Cloudflare kill (#1053) — 2026-08-14T16:06+02:00
