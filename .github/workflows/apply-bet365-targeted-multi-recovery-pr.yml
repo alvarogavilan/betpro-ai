@@ -1,0 +1,97 @@
+name: Apply batched Bet365 targeted recovery PR
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-bet365-targeted-multi-recovery-pr.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Patch targeted Bet365 recovery to use /odds/multi batches
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="fix/batch-targeted-bet365-recovery"
+          git checkout -b "$branch"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/ingestion/odds-api-io-bet365-adapter.js')
+          s=p.read_text()
+          old="""  const events = [];
+  for (const event of targeted) {
+    const oddsPayload = await fetchJson(apiUrl('/odds', { apiKey, eventId:event.id, bookmakers:'Bet365' }), fetchImpl);
+    const odds = normalizeBet365Markets(event, oddsPayload, nowMs);
+    if (odds.length) events.push({ ...event, odds });
+  }
+  return { source:'odds-api-io-bet365', fetchedAt:nowIso(nowMs), events, discovery:{catalogSize:catalog.length,targetedEvents:targeted.length,requestedEvents:targeted.length,candidatesInputCount:Array.isArray(candidatesInput)?candidatesInput.length:null} };
+"""
+          new="""  // 2026-08-15 production fix: run 31849326026 still hit Cloudflare 503 after #1058.
+  // The targeted catalog was correct, but this path still paid one serialized /odds round-trip
+  // per matched fixture. odds-api.io already exposes /odds/multi (MAX_MULTI_EVENT_IDS=10) and
+  // this module already uses it for governed consensus. Batch every targeted fixture through
+  // that same real endpoint: no candidate cap, no gate change, complete target coverage, up to
+  // 10x fewer network round-trips. A provider 429/403 remains authoritative and is handled by
+  // the resilient wrapper exactly as before.
+  const events = [];
+  let batchRequests = 0;
+  for (let index=0; index<targeted.length; index+=MAX_MULTI_EVENT_IDS) {
+    const batch=targeted.slice(index,index+MAX_MULTI_EVENT_IDS);
+    const result=await fetchMultiEventConsensus(apiKey,batch,['Bet365'],fetchImpl);
+    batchRequests+=result.requests.length;
+    const byId=new Map(result.payload.map(item=>[clean(item?.id),item]).filter(([id])=>id));
+    for (const event of batch) {
+      const oddsPayload=byId.get(clean(event?.id));
+      if (!oddsPayload) continue;
+      const odds=normalizeBet365Markets(event,oddsPayload,nowMs);
+      if (odds.length) events.push({ ...event, odds });
+    }
+  }
+  return { source:'odds-api-io-bet365', fetchedAt:nowIso(nowMs), events, discovery:{catalogSize:catalog.length,targetedEvents:targeted.length,requestedEvents:targeted.length,batchRequests,candidatesInputCount:Array.isArray(candidatesInput)?candidatesInput.length:null} };
+"""
+          if old not in s:
+              raise SystemExit('target fetchBet365PrematchFeed snippet not found')
+          p.write_text(s.replace(old,new,1))
+
+          t=Path('test/ingestion/odds-api-io-bet365-adapter.test.js')
+          x=t.read_text()
+          x=x.replace("if (parsed.pathname === '/v3/odds') {\n        const fresh", "if (parsed.pathname === '/v3/odds/multi') {\n        const fresh")
+          x=x.replace("return response({ updatedAt: fresh, bookmakers: { Bet365: [{ name:'ML', updatedAt: fresh, odds: [{ home: 2.05, draw: 3.10, away: 3.30 }] }] } });", "return response([{ id:'evt-1', updatedAt: fresh, bookmakers: { Bet365: [{ name:'ML', updatedAt: fresh, odds: [{ home: 2.05, draw: 3.10, away: 3.30 }] }] } }]);")
+          x=x.replace("assert.equal(oddsApiIoCalls.filter(pathname => pathname === '/v3/odds').length, 1);", "assert.equal(oddsApiIoCalls.filter(pathname => pathname === '/v3/odds/multi').length, 1);")
+          x=x.replace("return response({ id:123, bookmakers:{ Bet365:[\n      { name:'ML', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ home:'2.00', draw:'3.20', away:'3.60' }] }\n    ] } });", "return response([{ id:'123', bookmakers:{ Bet365:[\n      { name:'ML', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ home:'2.00', draw:'3.20', away:'3.60' }] }\n    ] } }]);")
+          x=x.replace("const oddsRequests = urls.filter(url => url.includes('eventId='));\n  assert.equal(oddsRequests.length, 1);\n  assert.match(oddsRequests[0], /eventId=123/);", "const oddsRequests = urls.filter(url => url.includes('/odds/multi'));\n  assert.equal(oddsRequests.length, 1);\n  assert.match(oddsRequests[0], /eventIds=123/);")
+          # Preserve the backward-compatibility test semantics: no candidatesInput still covers
+          # the whole catalog, now in one multi request rather than N serialized requests.
+          x=x.replace("const oddsRequests = urls.filter(url => url.includes('eventId='));\n  assert.equal(oddsRequests.length, 2);", "const oddsRequests = urls.filter(url => url.includes('/odds/multi'));\n  assert.equal(oddsRequests.length, 1);\n  assert.match(oddsRequests[0], /eventIds=123%2C456|eventIds=123%252C456/);")
+          t.write_text(x)
+          PY
+          npm ci
+          node --test test/ingestion/odds-api-io-bet365-adapter.test.js tests/ingestion/enrich-with-bet365-api-football-primary.test.js
+          git add src/ingestion/odds-api-io-bet365-adapter.js test/ingestion/odds-api-io-bet365-adapter.test.js
+          git config user.name "betpro-ai-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Batch targeted Bet365 recovery via odds multi endpoint"
+          git push origin "$branch"
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh pr create \
+            --base main \
+            --head fix/batch-targeted-bet365-recovery \
+            --title "Batch targeted Bet365 recovery requests" \
+            --body "Production run 31849326026 still hit HTTP 503 after #1058. The fallback correctly reduced 19,681 raw uncovered rows to 1,179 unique recovery keys and skipped 13,120 impossible rows, but fetchBet365PrematchFeed still serialized one /odds request per targeted fixture. This change uses the existing odds-api.io /odds/multi contract in chunks of MAX_MULTI_EVENT_IDS=10, preserving every targeted fixture and all pick gates while reducing external round-trips by up to 10x. No Bet365, bookmaker-count, freshness, EV, evidence, committee, or human-review gate changes."
