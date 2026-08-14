@@ -8,6 +8,8 @@ name: PREMATCH Audit-Only Scan Diagnostic (one-off)
 # block any Telegram send or Shadow Ledger write -- real provider calls only, no side effects).
 # This workflow runs that real scan once and posts the redacted result to issue #616 so the real
 # cause (genuine late kickoff vs. a timestamp/mapping/pipeline-delay bug) can finally be seen.
+# 2026-08-14 retrigger: PR #1052 added real per-stage timing (stageDurationsMs) after the first
+# real run hit a real HTTP 503 (Cloudflare wall-clock limit) at 226s with zero data returned.
 on:
   push:
     branches: [main]
