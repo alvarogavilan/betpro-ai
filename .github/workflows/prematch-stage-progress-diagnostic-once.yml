@@ -14,6 +14,12 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # SHA 1b6c0160404f0d3fe30762af890fc4839fd5a999) was actually live, so stageProgress read back
 # null (correctly -- nothing had been written yet). Deploy confirmed live via issue #837
 # (deployedMainSha 1b6c016, ready=true). Retriggering now against the real deployed code.
+# 2026-08-14 second retrigger: run 31808663589 against 1b6c016 revealed the real bottleneck --
+# enrichWithBet365 alone consumed ~179 of ~221 real seconds before the kill. #1054 (deployed SHA
+# a32cd72c578a25ae107d02909e5effecd3d7aaf5, issue #837 confirms ready=true) skips the expensive
+# external Bet365 lookup for events that can never reach MIN_VALID_BOOKMAKERS=3 even with a fresh
+# Bet365 quote. Retriggering to measure the real effect: does the scan now complete inside the
+# platform wall-clock limit, and if not, which real stage is now the dominant cost.
 on:
   push:
     branches: [main]
