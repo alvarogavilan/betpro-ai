@@ -1,0 +1,114 @@
+name: PREMATCH Stage Progress Diagnostic (one-off)
+
+# 2026-08-14 CEO directive: three consecutive real audit-only scans (runs 31799292370,
+# 31805714009 among them) all hit a genuine Cloudflare wall-clock kill at ~226-232s -- the
+# request is terminated before the Worker can ever send a response, so a response-only field
+# (stageDurationsMs, added in #1052) never reaches the client on a run that doesn't finish in
+# time. runFeedPickPipeline now writes its real per-stage progress incrementally to
+# STAGE_PROGRESS_CACHE_KEY (source==='remote' only) as each stage genuinely completes, and a new
+# read-only endpoint (/api/admin/picks/stage-progress-diagnostic) exposes it. This workflow
+# triggers one real scan (expected to 503 again), then reads back whatever real progress
+# survived the kill, so the actual bottleneck stage can finally be identified from evidence
+# instead of guessed -- explicitly NOT by raising the timeout again.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prematch-stage-progress-diagnostic-once.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-prematch-stage-progress-diagnostic-once
+  cancel-in-progress: false
+
+jobs:
+  stage-progress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      RESULT_ISSUE: '616'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Trigger one real read-only PREMATCH audit-only scan (expected to 503 again on the platform wall-clock limit)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --max-time 480 \
+            --output audit-only-scan.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/audit-only-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}' || echo "000")
+          echo "audit_only_scan_http_status=$status" > audit-only-scan-http.txt
+          cat audit-only-scan-http.txt
+
+      - name: Read back real incremental stage progress (survives the kill even when the scan above never returns)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --max-time 60 \
+            --output stage-progress.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/stage-progress-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN")
+          echo "stage_progress_http_status=$status" > stage-progress-http.txt
+          cat stage-progress-http.txt
+
+      - name: Publish redacted result
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
+            const scan=read('audit-only-scan.json')||{};
+            const progress=read('stage-progress.json')||{};
+            const payload={
+              generatedAt:new Date().toISOString(),
+              workflowRunId:context.runId,
+              sha:context.sha,
+              scanOk:scan.ok??null,
+              scanDurationMs:scan.durationMs??null,
+              scanStageDurationsMs:scan.stageDurationsMs??null,
+              stageProgressOk:progress.ok??null,
+              stageProgressCacheKey:progress.cacheKey??null,
+              stageProgress:progress.progress??null
+            };
+            const body=[
+              'PREMATCH stage progress diagnostic (one-off, read-only -- real provider calls, no Telegram, no Shadow Ledger writes).',
+              '',
+              'stageProgress reveals the last real stage a killed scan reached, and the real per-stage timing up to that point -- read back from KV after the scan itself was terminated by the platform wall-clock limit.',
+              '',
+              '```json',JSON.stringify(payload,null,2),'```'
+            ].join('\n');
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:Number(process.env.RESULT_ISSUE),body});
+            console.log(JSON.stringify(payload));
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prematch-stage-progress-diagnostic-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            audit-only-scan*.json
+            audit-only-scan*.txt
+            stage-progress*.json
+            stage-progress*.txt

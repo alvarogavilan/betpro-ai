@@ -1,4 +1,4 @@
-const { runFeedPickPipeline } = require('../ingestion/feed-pipeline');
+const { runFeedPickPipeline, STAGE_PROGRESS_CACHE_KEY } = require('../ingestion/feed-pipeline');
 const { apiFootballRateSnapshot, requestApiFootballStatus, requestApiFootballRows } = require('../intelligence/api-football-backpressure');
 const { DEFAULT_API_BASE } = require('../intelligence/intelligence-evidence-join');
 const { extractSelectedBookmakers } = require('../ingestion/odds-api-io-selected-consensus');
@@ -363,4 +363,27 @@ async function handleTheOddsApiMinimalDiagnostic(request, env = {}, fetchImpl = 
   }, oddsOk ? 200 : (oddsHttpStatus || 424));
 }
 
-module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+// 2026-08-14 (CEO directive): two consecutive real audit-only scans both hit a genuine
+// Cloudflare platform wall-clock kill at ~226-232s -- the request is terminated before the
+// Worker can ever send a response, so a response-only field (stageDurationsMs, added in #1052)
+// can never reach the client on a run that doesn't finish in time. runFeedPickPipeline now
+// writes its real per-stage progress incrementally to STAGE_PROGRESS_CACHE_KEY (source==='remote'
+// only) as each stage genuinely completes, so this endpoint can read back whatever real progress
+// survived a kill -- never fabricated, never advanced past what the last successful stage
+// actually reported. A plain read-only GET against LIVE_KV; this endpoint cannot trigger a scan
+// itself and has no side effects.
+async function handlePrematchStageProgressDiagnostic(request, env = {}) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  if (!env?.LIVE_KV?.get) return json({ ok: false, error: 'LIVE_KV_NOT_CONFIGURED', progress: null }, 424);
+  let progress = null, parseError = null;
+  try {
+    const raw = await env.LIVE_KV.get(STAGE_PROGRESS_CACHE_KEY);
+    if (raw) progress = JSON.parse(raw);
+  } catch (error) {
+    parseError = text(error?.message || error);
+  }
+  return json({ ok: true, cacheKey: STAGE_PROGRESS_CACHE_KEY, progress, parseError, safety: { mode: 'PREMATCH_STAGE_PROGRESS_DIAGNOSTIC', readOnly: true, telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0 } });
+}
+
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };

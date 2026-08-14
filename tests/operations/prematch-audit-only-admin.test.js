@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { STAGE_PROGRESS_CACHE_KEY } = require('../../src/ingestion/feed-pipeline');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
 
@@ -440,4 +441,69 @@ test('handleTheOddsApiMinimalDiagnostic: no active football sport key returned m
   assert.equal(payload.conclusion, 'NO_ACTIVE_FOOTBALL_SPORT_KEY_RETURNED');
   assert.equal(payload.odds, null);
   assert.equal(oddsCalls, 0);
+});
+
+// 2026-08-14 (CEO directive): two consecutive real audit-only scans both hit a genuine
+// Cloudflare wall-clock kill (~226-232s) before any response -- including stageDurationsMs --
+// could ever reach the client. This endpoint reads back the real incremental progress
+// runFeedPickPipeline now persists to KV as each stage genuinely completes, so a killed run's
+// last real stage can be identified after the fact instead of guessed.
+test('handlePrematchStageProgressDiagnostic requires the admin token', async () => {
+  const response = await handlePrematchStageProgressDiagnostic(new Request('https://example.test/api/admin/picks/stage-progress-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handlePrematchStageProgressDiagnostic rejects non-GET methods', async () => {
+  const response = await handlePrematchStageProgressDiagnostic(request('/api/admin/picks/stage-progress-diagnostic', { method: 'POST' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 405);
+});
+
+test('handlePrematchStageProgressDiagnostic reports LIVE_KV_NOT_CONFIGURED when no KV binding is present', async () => {
+  const response = await handlePrematchStageProgressDiagnostic(request('/api/admin/picks/stage-progress-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 424);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.error, 'LIVE_KV_NOT_CONFIGURED');
+});
+
+test('handlePrematchStageProgressDiagnostic returns null progress, never fabricated, when no real scan has written the key yet', async () => {
+  const LIVE_KV = { async get() { return null; } };
+  const response = await handlePrematchStageProgressDiagnostic(request('/api/admin/picks/stage-progress-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, LIVE_KV });
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(payload.cacheKey, STAGE_PROGRESS_CACHE_KEY);
+  assert.equal(payload.progress, null);
+});
+
+test('handlePrematchStageProgressDiagnostic reads back the exact real progress a killed run persisted, unmodified', async () => {
+  const realProgress = { fetchedAt: '2026-08-14T10:00:00.000Z', lastStage: 'enrichWithBet365', cumulativeMs: 91234, stageDurationsMs: { reserveCriticalWindow: 12, providerDiscoveryAndOddsFetch: 40100, enrichRawWithConsensus: 900, normalizeFeed: 5, enrichWithBet365: 50217 }, at: '2026-08-14T10:01:31.234Z' };
+  const store = new Map([[STAGE_PROGRESS_CACHE_KEY, JSON.stringify(realProgress)]]);
+  const LIVE_KV = { async get(key) { return store.get(key) ?? null; } };
+  const response = await handlePrematchStageProgressDiagnostic(request('/api/admin/picks/stage-progress-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, LIVE_KV });
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.deepEqual(payload.progress, realProgress);
+  assert.equal(payload.progress.lastStage, 'enrichWithBet365', 'must reveal the real last-completed stage of a killed run, not fabricate one');
+});
+
+test('a real remote scan (source=remote) writes real incremental progress to STAGE_PROGRESS_CACHE_KEY as each stage completes, ending with lastStage=completed', async () => {
+  const kvStore = new Map();
+  const LIVE_KV = { async get(key) { return kvStore.get(key) ?? null; }, async put(key, value) { kvStore.set(key, value); }, async delete(key) { kvStore.delete(key); } };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_FEED_PROVIDER_ENABLED: 'true', BETPRO_FEED_PROVIDER: 'the-odds-api', BETPRO_THE_ODDS_API_KEY: 'test-the-odds-api-key', LIVE_KV };
+  const fetchImpl = async () => ({ ok: false, status: 500, json: async () => ({}), text: async () => '' });
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = fetchImpl;
+  try {
+    await handlePrematchAuditOnlyScan(request('/api/admin/picks/audit-only-scan', { method: 'POST', body: { requestedProvider: 'the-odds-api' } }), env, fetchImpl);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const raw = kvStore.get(STAGE_PROGRESS_CACHE_KEY);
+  assert.ok(raw, 'a real remote scan must write real incremental progress, even when the underlying provider call itself fails');
+  const progress = JSON.parse(raw);
+  assert.equal(progress.lastStage, 'completed');
+  assert.ok(progress.stageDurationsMs && typeof progress.stageDurationsMs === 'object');
+  assert.ok('providerDiscoveryAndOddsFetch' in progress.stageDurationsMs);
 });
