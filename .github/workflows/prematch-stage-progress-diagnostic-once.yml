@@ -20,6 +20,13 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # external Bet365 lookup for events that can never reach MIN_VALID_BOOKMAKERS=3 even with a fresh
 # Bet365 quote. Retriggering to measure the real effect: does the scan now complete inside the
 # platform wall-clock limit, and if not, which real stage is now the dominant cost.
+# 2026-08-14 third retrigger: run 31811457002 against 1054's deploy showed the SAME ~44s
+# cumulative at normalizeFeed and the stall persisted -- meaning either the pre-filter found
+# nothing to skip in this real cycle, or a genuinely decisive candidate still hit the shared
+# per-minute rate-limit wait. #1055 (deployed SHA 730dfb779af971a5a9eba103f9811cea70ed6f6e, issue
+# #837 confirms ready=true) adds onSubStage markers INSIDE enrichWithBet365 (candidate filtering,
+# API-Football lookup start/end, odds-api.io fallback start/end) so this retrigger can finally
+# show exactly which real sub-step the ~180s goes into.
 on:
   push:
     branches: [main]
