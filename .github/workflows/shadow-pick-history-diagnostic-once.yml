@@ -63,17 +63,33 @@ jobs:
             const read=(name)=>{try{return JSON.parse(fs.readFileSync(name,'utf8'))}catch{return null}};
             const history=read('shadow-pick-history.json')||{};
             const results=Array.isArray(history.results)?history.results:[];
-            const telegramSummary=results.map(r=>({recordId:r.recordId,state:r.state,fixtureId:r.fixtureId,createdAt:r.createdAt,telegram:r.telegram||null}));
+            // Full funnel-comparison fields per record -- never fixture/team identity beyond
+            // what /api/admin/picks/history already exposes as safe (no raw odds numbers beyond
+            // what publicRecord() already redacts, no telegram chat/message ids).
+            const funnelSummary=results.map(r=>({
+              recordId:r.recordId,state:r.state,createdAt:r.createdAt,observedAt:r.observedAt,
+              competition:r.competition,kickoff:r.kickoff,live:r.live,
+              market:r.market,selection:r.selection,line:r.line,bookmaker:r.bookmaker,
+              bet365Verified:r.bet365Verified,committeeApproved:r.committeeApproved,
+              committeeVerdict:r.committee?.verdict||null,vetoes:r.committee?.vetoes||[],
+              probability:r.probability||null,
+              evidenceComplete:{historical:Boolean(r.evidence?.historical),sporting:Boolean(r.evidence?.sporting),market:Boolean(r.evidence?.market)},
+              humanReviewApproved:r.humanReviewApproved,
+              telegram:r.telegram||null,
+              outcome:r.outcome||null,officialResult:r.officialResult||null,settledAt:r.settledAt||null
+            }));
+            const verified=funnelSummary.filter(r=>r.telegram?.reviewRequested===true||r.telegram?.notificationStatus==='NOTIFICATION_RECEIPT_VERIFIED');
             const payload={
               generatedAt:new Date().toISOString(),
               workflowRunId:context.runId,
               sha:context.sha,
               total:history.total??null,
               resultsReturned:results.length,
-              telegramSummary
+              verifiedReviewRequestedRecords:verified,
+              funnelSummary
             };
             const body=[
-              'Shadow pick history Telegram diagnostic (one-off, read-only -- no sends, no state changes).',
+              'Shadow pick history full funnel diagnostic (one-off, read-only -- no sends, no state changes).',
               '',
               '```json',JSON.stringify(payload,null,2),'```'
             ].join('\n');
