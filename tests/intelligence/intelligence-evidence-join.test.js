@@ -109,6 +109,51 @@ test('reports cacheHit=true and ok=false via onSubStage for a deduplicated fixtu
   assert.equal(progress[1].detail.cacheHit, true, 'the second opportunity shares the same fixture key, so it reuses the first lookup instead of retrying');
 });
 
+// 2026-08-14 CEO architecture directive: expensive sporting evidence must be progressive and
+// governed -- never capped by a global top-K, but deduplicated, cached, and coalesced so the
+// same real fixture/team data is never fetched more than necessary. These prove the new metrics
+// and the cross-fixture team-ID single-flight are real, not just returned as zero/placeholder.
+test('reports requestedEvidenceCalls, uniqueEvidenceCalls, and callsPerFixture for a real single-fixture join', async () => {
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), evidenceFetch());
+  assert.equal(result.metrics.requestedEvidenceCalls, 1);
+  assert.equal(result.metrics.callsPerFixture.length, 1);
+  assert.ok(result.metrics.callsPerFixture[0].calls > 0, 'the one real fixture must report a real positive number of network calls it took to resolve');
+  assert.equal(result.metrics.uniqueEvidenceCalls, result.metrics.callsPerFixture[0].calls);
+  assert.equal(result.metrics.coalescedCalls, 0, 'a single fixture with no shared team has nothing to coalesce');
+});
+
+test('a KV-cache-hit fixture makes zero real evidence calls and is excluded from callsPerFixture', async () => {
+  const store = new Map();
+  const env = { ...apiEnv(), LIVE_KV: { async get(key) { return store.get(key) ?? null; }, async put(key, value) { store.set(key, value); } } };
+  await joinIntelligenceEvidence([realOpportunity()], env, evidenceFetch());
+  let calls = 0;
+  const countingFetch = async (...args) => { calls += 1; return evidenceFetch()(...args); };
+  const second = await joinIntelligenceEvidence([realOpportunity()], env, countingFetch);
+  assert.equal(calls, 0, 'a real KV cache hit must never make a real network call');
+  assert.equal(second.metrics.cacheHits, 1);
+  assert.equal(second.metrics.callsPerFixture.length, 0, 'a KV-cache-hit fixture makes zero real calls, so it never appears in callsPerFixture');
+  assert.equal(second.metrics.uniqueEvidenceCalls, 0);
+});
+
+test('coalesces repeated real team-ID resolution across distinct fixtures sharing a team in the same cycle, without reducing which fixtures are attempted', async () => {
+  const teamSearchCalls = [];
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.pathname.endsWith('/fixtures') && parsed.searchParams.has('date')) return response([]);
+    if (parsed.pathname.endsWith('/teams')) { teamSearchCalls.push(parsed.searchParams.get('search')); return response([]); }
+    if (parsed.pathname.endsWith('/fixtures')) return response([]);
+    return response([]);
+  };
+  const opportunities = [
+    realOpportunity({ eventId: 'evt-a', homeTeam: 'Real Betis', awayTeam: 'Sevilla' }),
+    realOpportunity({ eventId: 'evt-b', homeTeam: 'Real Betis', awayTeam: 'Valencia' })
+  ];
+  const result = await joinIntelligenceEvidence(opportunities, apiEnv(), fetchImpl);
+  assert.equal(result.metrics.requestedEvidenceCalls, 2, 'both fixtures must still be genuinely attempted -- coalescing never reduces which fixtures get evidence');
+  assert.equal(result.metrics.uniqueFixtures, 2);
+  assert.equal(result.metrics.coalescedCalls, 1, 'the second fixture\'s home team (Real Betis) is already cached from the first fixture, so its own real team search is skipped exactly once');
+});
+
 test('finds the exact fixture on an adjacent API-Football UTC date without widening kickoff tolerance', async () => {
   const requestedDates = [];
   const fetchImpl = evidenceFetch(date => { requestedDates.push(date); return date === '2026-07-15' ? [fixtureRow(300, 1, 'Real Betis', 2, 'Sevilla')] : []; });
