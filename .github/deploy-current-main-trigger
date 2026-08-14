@@ -12,3 +12,4 @@ deploy exact main after real per-stage pipeline timing diagnostic (#1052) — 20
 deploy exact main after KV-persisted stage progress survives Cloudflare kill (#1053) — 2026-08-14T16:06+02:00
 deploy exact main after skipping doomed Bet365 lookups, real bottleneck fix (#1054) — 2026-08-14T16:39+02:00
 deploy exact main after Bet365 sub-stage progress visibility (#1055) — 2026-08-14T17:07+02:00
+deploy exact main after intelligence evidence sub-stage progress visibility (#1056) — 2026-08-14T17:41+02:00
