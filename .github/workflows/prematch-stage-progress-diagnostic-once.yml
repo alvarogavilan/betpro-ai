@@ -10,6 +10,10 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # triggers one real scan (expected to 503 again), then reads back whatever real progress
 # survived the kill, so the actual bottleneck stage can finally be identified from evidence
 # instead of guessed -- explicitly NOT by raising the timeout again.
+# 2026-08-14 retrigger: the first run (31807822134) fired before the KV-write deploy (#1053,
+# SHA 1b6c0160404f0d3fe30762af890fc4839fd5a999) was actually live, so stageProgress read back
+# null (correctly -- nothing had been written yet). Deploy confirmed live via issue #837
+# (deployedMainSha 1b6c016, ready=true). Retriggering now against the real deployed code.
 on:
   push:
     branches: [main]
