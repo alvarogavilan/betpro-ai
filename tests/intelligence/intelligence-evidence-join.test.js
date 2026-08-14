@@ -76,6 +76,39 @@ test('joins API-Football historical and sporting evidence without weakening comm
   assert.deepEqual(dossier.committee.vetoes, []);
 });
 
+// 2026-08-14 CEO diagnostic directive: after enrichWithBet365's own bottleneck was fixed, a
+// killed production run's last stage boundary was still enrichWithBet365 with nothing later ever
+// completing -- meaning the remaining wall-clock time went somewhere after Bet365 join, and this
+// per-candidate real-evidence loop is the next serialized external-I/O stage in the pipeline.
+test('reports real per-opportunity progress via onSubStage, without changing the joined result', async () => {
+  const events = [];
+  const onSubStage = async (name, detail) => { events.push({ name, detail }); };
+  const result = await joinIntelligenceEvidence([realOpportunity()], apiEnv(), evidenceFetch(), onSubStage);
+  assert.equal(result.metrics.joined, 1);
+  assert.equal(events[0].name, 'intelligenceEvidenceStarting');
+  assert.equal(events[0].detail.opportunities, 1);
+  assert.equal(events[1].name, 'intelligenceEvidenceProgress');
+  assert.equal(events[1].detail.index, 1);
+  assert.equal(events[1].detail.total, 1);
+  assert.equal(events[1].detail.ok, true);
+  assert.equal(events[1].detail.cacheHit, false);
+  assert.equal(events[events.length - 1].name, 'intelligenceEvidenceCompleted');
+  assert.equal(events[events.length - 1].detail.joined, 1);
+});
+
+test('reports cacheHit=true and ok=false via onSubStage for a deduplicated fixture whose lookup failed', async () => {
+  const events = [];
+  const onSubStage = async (name, detail) => { events.push({ name, detail }); };
+  const failingFetch = async () => { throw new Error('provider_unavailable'); };
+  const opportunities = [realOpportunity({ eventId: 'evt-a' }), realOpportunity({ eventId: 'evt-b' })];
+  await joinIntelligenceEvidence(opportunities, apiEnv(), failingFetch, onSubStage);
+  const progress = events.filter(e => e.name === 'intelligenceEvidenceProgress');
+  assert.equal(progress.length, 2);
+  assert.equal(progress[0].detail.cacheHit, false);
+  assert.equal(progress[0].detail.ok, false);
+  assert.equal(progress[1].detail.cacheHit, true, 'the second opportunity shares the same fixture key, so it reuses the first lookup instead of retrying');
+});
+
 test('finds the exact fixture on an adjacent API-Football UTC date without widening kickoff tolerance', async () => {
   const requestedDates = [];
   const fetchImpl = evidenceFetch(date => { requestedDates.push(date); return date === '2026-07-15' ? [fixtureRow(300, 1, 'Real Betis', 2, 'Sevilla')] : []; });
