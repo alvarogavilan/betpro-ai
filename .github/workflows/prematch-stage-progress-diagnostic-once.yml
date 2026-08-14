@@ -27,6 +27,14 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # #837 confirms ready=true) adds onSubStage markers INSIDE enrichWithBet365 (candidate filtering,
 # API-Football lookup start/end, odds-api.io fallback start/end) so this retrigger can finally
 # show exactly which real sub-step the ~180s goes into.
+# 2026-08-14 fourth retrigger: run 31813776096 against 1055's deploy showed enrichWithBet365's own
+# primary API-Football lookup completing fast and cleanly (~7s, 3 events recovered, no rate
+# limiting) -- confirming #1054's pre-filter works -- but no LATER stage boundary ever completed,
+# leaving ~150s unaccounted for. #1056 (deployed SHA 5c5fa25f41da5b43b2127e9a037d93aeb0a606a7,
+# issue #837 confirms ready=true) adds the same onSubStage visibility to joinIntelligenceEvidence
+# (the next real per-candidate serialized external-I/O loop: team resolution, H2H, recent form,
+# standings, injuries per distinct fixture) so this retrigger can show whether THAT stage is now
+# the real bottleneck.
 on:
   push:
     branches: [main]
