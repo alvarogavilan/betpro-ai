@@ -25,7 +25,7 @@ concurrency:
 jobs:
   audit-only-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --max-time 120 \
+          status=$(curl --silent --show-error --location --max-time 480 \
             --output audit-only-scan.json \
             --write-out '%{http_code}' \
             --request POST "$base/api/admin/picks/audit-only-scan" \
