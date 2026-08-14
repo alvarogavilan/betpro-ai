@@ -6,3 +6,4 @@ deploy exact main after making readiness status strictly read-only (#1045) — 2
 deploy exact main after skipping blocked PREMATCH intelligence enrichment (#1046) — 2026-08-13T18:03+02:00
 deploy exact main after batched third-bookmaker recovery fix (#1047) — 2026-08-13T18:54+02:00
 deploy exact main after fresh-peer Bet365 recovery priority (#1048) — 2026-08-13T19:22+02:00
+deploy exact main after unifying PREMATCH direct/cron sport budget (#1049, #1050) — 2026-08-14T00:50+02:00
