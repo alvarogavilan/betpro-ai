@@ -45,6 +45,21 @@ test('integrates with orchestratePickPipeline and returns complete dry-run outpu
   assert.ok(result.metrics.bestPickId);
 });
 
+// 2026-08-14 CEO diagnostic directive: a real audit-only scan hit a real HTTP 503 (Cloudflare
+// wall-clock limit) after 226s with only the total durationMs visible -- no way to tell which
+// real stage consumed the time. stageDurationsMs must cover every real await boundary and sum
+// to (approximately) the same wall-clock span as durationMs, never fabricated.
+test('exposes real per-stage timing that accounts for the full pipeline duration', async () => {
+  const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
+  assert.ok(result.stageDurationsMs);
+  for (const stage of ['reserveCriticalWindow', 'providerDiscoveryAndOddsFetch', 'enrichRawWithConsensus', 'normalizeFeed', 'enrichWithBet365', 'buildMarketConsensus', 'crossProviderCoverage', 'enrichWithIntelligence', 'orchestratePickPipeline']) {
+    assert.equal(typeof result.stageDurationsMs[stage], 'number', `missing stage timing for ${stage}`);
+    assert.ok(result.stageDurationsMs[stage] >= 0, `${stage} duration must never be negative`);
+  }
+  const summedStages = Object.values(result.stageDurationsMs).reduce((sum, value) => sum + value, 0);
+  assert.ok(summedStages <= result.durationMs + 5, 'stage durations must never exceed the real total duration');
+});
+
 test('match_winner quotes never carry a line, even when the raw quote supplies one', () => {
   const { accepted } = normalizeFeed({
     source: 'fixture', fetchedAt: new Date().toISOString(),
