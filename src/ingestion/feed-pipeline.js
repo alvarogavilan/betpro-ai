@@ -176,15 +176,45 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   const apiFootballJoin=apiFootballEvents.length?joinBet365Feed(uncovered,apiFootballFeed,nowMs):{opportunities:uncovered,joined:0,unmatched:uncovered.length,diagnostics:null};
   const apiFootballById=new Map(apiFootballJoin.opportunities.map(item=>[item.opportunityId,item])),afMerged=inline.opportunities.map(item=>hasValidBet365Reference(item)?item:(apiFootballById.get(item.opportunityId)||item)),stillUncovered=afMerged.filter(item=>!hasValidBet365Reference(item));
   const primaryDiagnostics={primary:'api-football-ultra',inlineReused:inline.reused,apiFootball:apiFootballFeed?.discovery||null,apiFootballError};
-  if(!stillUncovered.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:stillUncovered.length?apiFootballError:null,diagnostics:{...primaryDiagnostics,fallback:stillUncovered.length?'odds_api_io_not_configured':'not_needed'}}};
-  await emit('oddsApiIoFallbackStarting',{stillUncovered:stillUncovered.length});
+  // 2026-08-14 CEO diagnostic directive: real killed run 31824685360 reported stillUncovered=7543
+  // rows entering this fallback, and the kill happened INSIDE the fetchBet365PrematchFeed call
+  // (never reached oddsApiIoFallbackCompleted). stillUncovered is a per-ROW count (many rows per
+  // real fixture across markets/selections/bookmakers), not a real recovery-request count -- a
+  // single Bet365 lookup for one fixture can cover every row that shares that fixture+market+
+  // selection identity. Before spending anything on recovery: (1) skip whole fixtures that can
+  // never reach MIN_VALID_BOOKMAKERS even with a fresh Bet365 quote (same eventHasBet365DecisivePotential
+  // check already applied to the API-Football primary path in #1054, now applied here too -- it
+  // was never applied to this fallback before), then (2) dedupe by fixture+market/selection
+  // identity so only ONE representative row per real recovery need is sent into the expensive
+  // fetch+join, and the recovered reference is reused across every other row sharing that same
+  // identity. Never changes which fixtures/markets are eligible -- only how many times the same
+  // real recovery work gets attempted.
+  const rawUncovered=stillUncovered.length;
+  const impossibleEventIds=new Set([...new Set(stillUncovered.map(item=>String(item.eventId)))].filter(eventId=>!eventHasBet365DecisivePotential(inline.opportunities,eventId)));
+  const skippedImpossibleRecovery=stillUncovered.filter(item=>impossibleEventIds.has(String(item.eventId))).length;
+  const recoverable=stillUncovered.filter(item=>!impossibleEventIds.has(String(item.eventId)));
+  const recoveryKey=item=>`${consensusKey(item)}|${canonicalSelection(item.selection)}`;
+  const uniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];
+  const uniqueRecoveryKeys=uniqueRecoveryEntries.length;
+  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,skippedImpossibleRecovery};
+  if(!uniqueRecoveryEntries.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:uniqueRecoveryEntries.length?apiFootballError:null,diagnostics:{...primaryDiagnostics,fallback:uniqueRecoveryEntries.length?'odds_api_io_not_configured':'not_needed',...governedDiagnostics,recoveryRequests:0,reusedBet365References:0}}};
+  await emit('oddsApiIoFallbackStarting',{stillUncovered:stillUncovered.length,...governedDiagnostics});
   try{
-    const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch,nowMs),joined=joinBet365Feed(stillUncovered,feed,nowMs),byId=new Map(joined.opportunities.map(item=>[item.opportunityId,item])),merged=afMerged.map(item=>hasValidBet365Reference(item)?item:(byId.get(item.opportunityId)||item));
-    await emit('oddsApiIoFallbackCompleted',{joined:joined.joined,unmatched:joined.unmatched});
-    return{accepted:merged,metrics:{requested:true,reused:inline.reused,events:feed.events.length,joined:inline.reused+apiFootballJoin.joined+joined.joined,unmatched:joined.unmatched,error:null,diagnostics:{...primaryDiagnostics,fallback:'odds-api-io',remote:joined.diagnostics||null,feedDiscovery:feed.discovery||null}}};
+    const feed=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl||fetch,nowMs,uniqueRecoveryEntries),joined=joinBet365Feed(uniqueRecoveryEntries,feed,nowMs),byKey=new Map(joined.opportunities.map(item=>[recoveryKey(item),item]));
+    let reusedBet365References=0;
+    const merged=afMerged.map(item=>{
+      if(hasValidBet365Reference(item))return item;
+      const recovered=byKey.get(recoveryKey(item));
+      if(!recovered||!hasValidBet365Reference(recovered))return item;
+      if(recovered.opportunityId!==item.opportunityId)reusedBet365References+=1;
+      return{...item,bet365Reference:recovered.bet365Reference};
+    });
+    const unmatched=merged.filter(item=>!hasValidBet365Reference(item)).length,rowsJoined=stillUncovered.length-unmatched,recoveryRequests=feed.discovery?.requestedEvents??feed.events.length;
+    await emit('oddsApiIoFallbackCompleted',{joined:rowsJoined,unmatched,recoveryRequests,reusedBet365References});
+    return{accepted:merged,metrics:{requested:true,reused:inline.reused,events:feed.events.length,joined:inline.reused+apiFootballJoin.joined+rowsJoined,unmatched,error:null,diagnostics:{...primaryDiagnostics,fallback:'odds-api-io',remote:joined.diagnostics||null,feedDiscovery:feed.discovery||null,...governedDiagnostics,recoveryRequests,reusedBet365References}}};
   }catch(error){
     await emit('oddsApiIoFallbackCompleted',{error:String(error?.message||error)});
-    return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:String(error?.message||error),diagnostics:{...primaryDiagnostics,fallback:'odds-api-io',fallbackError:String(error?.message||error)}}};
+    return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:String(error?.message||error),diagnostics:{...primaryDiagnostics,fallback:'odds-api-io',fallbackError:String(error?.message||error),...governedDiagnostics,recoveryRequests:0,reusedBet365References:0}}};
   }
 }
 function appendBet365ReferenceQuotes(items=[]){const input=Array.isArray(items)?items:[],output=[...input],seen=new Set(input.filter(item=>canonicalBookmakerKey(item.bookmaker)==='bet365').map(dedupKey));for(const item of input){if(!hasValidBet365Reference(item))continue;const ref=item.bet365Reference;if(!ref||String(ref.bookmaker||'').toLowerCase()!=='bet365')continue;const quote={...item,bookmaker:'Bet365',provider:'Bet365',market:ref.market||item.market,family:ref.family||item.family,period:ref.period||item.period||'full_match',line:Number.isFinite(Number(ref.line))?Number(ref.line):(Number.isFinite(Number(item.line))?Number(item.line):null),team:ref.team||item.team||null,player:ref.player||item.player||null,selection:ref.selection||item.selection,odd:Number(ref.decimalOdd),entryOdd:Number(ref.decimalOdd),currentOdd:Number(ref.decimalOdd),quoteTimestamp:ref.quoteTimestamp,bet365Reference:ref};const key=dedupKey(quote);if(seen.has(key))continue;seen.add(key);output.push(quote);}return output;}

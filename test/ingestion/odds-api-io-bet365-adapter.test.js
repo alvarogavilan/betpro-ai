@@ -59,6 +59,52 @@ test('fetches upcoming football events and requests Bet365 only', async () => {
   assert.match(urls[1], /bookmakers=Bet365/);
 });
 
+// 2026-08-14 CEO diagnostic directive: real killed run 31824685360 stalled inside this exact
+// function because it unconditionally requested odds for its ENTIRE catalog (up to 200 events),
+// unrelated to which real fixtures the caller still needed. Passing candidatesInput now
+// pre-filters the catalog by the same fixture-matching predicate joinBet365Feed itself uses, so a
+// catalog event that could never join any real candidate never gets a wasted /odds request.
+test('with candidatesInput, only requests odds for catalog events matching a real candidate fixture', async () => {
+  const urls = [];
+  const fetchImpl = async url => {
+    urls.push(url);
+    if (url.includes('/events?')) {
+      return response([
+        { id:123, home:'Betis', away:'Sevilla', date:'2026-07-14T20:00:00.000Z', status:'pending', league:{ name:'Friendly' } },
+        { id:456, home:'Ajax', away:'PSV', date:'2026-07-14T20:00:00.000Z', status:'pending', league:{ name:'Eredivisie' } }
+      ]);
+    }
+    return response({ id:123, bookmakers:{ Bet365:[
+      { name:'ML', updatedAt:'2026-07-14T09:58:00.000Z', odds:[{ home:'2.00', draw:'3.20', away:'3.60' }] }
+    ] } });
+  };
+  const candidatesInput = [{ eventId:'evt-1', homeTeam:'Betis', awayTeam:'Sevilla', kickoff:'2026-07-14T20:00:00.000Z' }];
+  const feed = await fetchBet365PrematchFeed({ BETPRO_ODDS_API_IO_KEY:'secret-key' }, fetchImpl, NOW, candidatesInput);
+  assert.equal(feed.events.length, 1);
+  assert.equal(feed.discovery.catalogSize, 2);
+  assert.equal(feed.discovery.requestedEvents, 1);
+  const oddsRequests = urls.filter(url => url.includes('eventId='));
+  assert.equal(oddsRequests.length, 1);
+  assert.match(oddsRequests[0], /eventId=123/);
+});
+
+test('with no candidatesInput, preserves the original full-catalog behavior', async () => {
+  const urls = [];
+  const fetchImpl = async url => {
+    urls.push(url);
+    if (url.includes('/events?')) {
+      return response([
+        { id:123, home:'Betis', away:'Sevilla', date:'2026-07-14T20:00:00.000Z', status:'pending', league:{ name:'Friendly' } },
+        { id:456, home:'Ajax', away:'PSV', date:'2026-07-14T20:00:00.000Z', status:'pending', league:{ name:'Eredivisie' } }
+      ]);
+    }
+    return response({ id:123, bookmakers:{} });
+  };
+  const feed = await fetchBet365PrematchFeed({ BETPRO_ODDS_API_IO_KEY:'secret-key' }, fetchImpl, NOW);
+  const oddsRequests = urls.filter(url => url.includes('eventId='));
+  assert.equal(oddsRequests.length, 2);
+});
+
 test('status exposes configuration without exposing the key', () => {
   const status = providerStatus({ BETPRO_ODDS_API_IO_KEY:'secret-key' });
   assert.equal(status.configured, true);

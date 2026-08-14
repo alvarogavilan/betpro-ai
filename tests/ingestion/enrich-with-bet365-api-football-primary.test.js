@@ -92,8 +92,12 @@ test('Bet365 is still resolved via API-Football when odds-api.io has no key conf
   assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
 });
 
+// The odds-api.io fallback now applies the same decisive-potential gate as the API-Football
+// primary path (2026-08-14 CEO diagnostic directive, real killed run 31824685360) -- recovery is
+// only worth attempting for a fixture that could still realistically reach MIN_VALID_BOOKMAKERS,
+// so this fixture needs the same real other-bookmaker depth as the primary-path tests above.
 test('falls back to odds-api.io only for candidates API-Football could not cover, never blocking on its absence', async () => {
-  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }), ...withBet365DecisivePotential('evt-1', 'Real Betis', 'Sevilla')];
   const oddsApiIoCalls = [];
   // odds-api.io's real contract is /v3/events (returns a bare array of catalog events) followed
   // by one /v3/odds?eventId=...&bookmakers=Bet365 request per candidate (bookmakers keyed object,
@@ -115,8 +119,13 @@ test('falls back to odds-api.io only for candidates API-Football could not cover
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
   assert.equal(result.metrics.diagnostics.primary, 'api-football-ultra');
   assert.equal(result.metrics.diagnostics.fallback, 'odds-api-io');
-  assert.equal(result.metrics.joined, 1);
+  assert.equal(result.metrics.joined, 7);
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
+  // 3 unique fixture+market/selection recovery keys (home/draw/away), each reused across every
+  // row sharing that identity (2-3 rows per selection = 7 rows total) -- never one recovery
+  // attempt per row.
+  assert.equal(result.metrics.diagnostics.uniqueRecoveryKeys, 3);
+  assert.equal(result.metrics.diagnostics.reusedBet365References, 4);
   assert.deepEqual(oddsApiIoCalls, ['/v3/events', '/v3/odds']);
 });
 
@@ -130,6 +139,60 @@ test('gracefully reports zero coverage when neither provider has real data, with
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
   assert.equal(result.metrics.unmatched, 1);
   assert.equal(result.accepted.every(item => !hasValidBet365Reference(item)), true);
+});
+
+// 2026-08-14 CEO diagnostic directive: a single event with no decisive Bet365 potential must
+// never reach the real odds-api.io network call at all -- the odds-api.io fallback now applies
+// the same cheap eventHasBet365DecisivePotential gate already used for the API-Football primary
+// path, so recovery is skipped entirely (not attempted and failed) for a hopeless event.
+test('skips the odds-api.io fallback entirely (no real network call) for an event with no decisive Bet365 potential', async () => {
+  const accepted = [opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 })];
+  let oddsApiIoCalled = false;
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'api.odds-api.io') { oddsApiIoCalled = true; return response({ events: [] }); }
+    return apiFootballFetch([], { hasBet365: false })(url);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(oddsApiIoCalled, false);
+  assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
+  assert.equal(result.metrics.diagnostics.rawUncovered, 1);
+  assert.equal(result.metrics.diagnostics.uniqueRecoveryKeys, 0);
+  assert.equal(result.metrics.diagnostics.skippedImpossibleRecovery, 1);
+});
+
+// Mixed cycle: one event genuinely worth recovering, one that can never reach 3 bookmakers.
+// The hopeless event must be excluded from the real odds-api.io request without blocking or
+// reducing recovery for the genuinely eligible event.
+test('mixed cycle: recovers a decisive event via odds-api.io while skipping a hopeless one, reporting accurate counts', async () => {
+  const accepted = [
+    opportunity({ eventId: 'evt-1', homeTeam: 'Real Betis', awayTeam: 'Sevilla', selection: 'home', odd: 2.2 }),
+    ...withBet365DecisivePotential('evt-1', 'Real Betis', 'Sevilla'),
+    opportunity({ eventId: 'evt-2', homeTeam: 'Villarreal', awayTeam: 'Getafe', selection: 'home', odd: 1.9 })
+  ];
+  const oddsApiIoCalls = [];
+  const fetchImpl = async url => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'api.odds-api.io') {
+      oddsApiIoCalls.push(parsed.pathname);
+      if (parsed.pathname === '/v3/events') return response([{ id: 'evt-1', date: KICKOFF, home: 'Real Betis', away: 'Sevilla', league: { name: 'Test League' } }]);
+      if (parsed.pathname === '/v3/odds') {
+        const fresh = new Date(Date.now() - 30_000).toISOString();
+        return response({ updatedAt: fresh, bookmakers: { Bet365: [{ name: 'ML', updatedAt: fresh, odds: [{ home: 2.05, draw: 3.10, away: 3.30 }] }] } });
+      }
+      return response({});
+    }
+    return apiFootballFetch([], { hasBet365: false })(url);
+  };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  assert.equal(result.metrics.diagnostics.rawUncovered, 8);
+  assert.equal(result.metrics.diagnostics.skippedImpossibleRecovery, 1);
+  assert.equal(result.metrics.diagnostics.uniqueRecoveryKeys, 3);
+  assert.equal(oddsApiIoCalls.filter(pathname => pathname === '/v3/odds').length, 1);
+  const evt1Items = result.accepted.filter(item => item.eventId === 'evt-1');
+  const evt2Items = result.accepted.filter(item => item.eventId === 'evt-2');
+  assert.equal(evt1Items.every(hasValidBet365Reference), true);
+  assert.equal(evt2Items.every(item => !hasValidBet365Reference(item)), true);
 });
 
 test('every distinct event in the same cycle gets a real API-Football attempt, not just the first', async () => {
