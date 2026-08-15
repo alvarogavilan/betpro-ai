@@ -1,0 +1,50 @@
+name: Ensure Third Consensus Bookmaker v112
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ensure-third-consensus-bookmaker-v112.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ensure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Select Unibet as third consensus bookmaker
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || exit 1
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --max-time 90 \
+            --output selection-result.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/providers/odds-api-io/select-peer" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"confirmed":true,"bookmaker":"Unibet"}')
+          echo "$status" > selection-http.txt
+          node <<'NODE'
+          const fs=require('fs'); let x={}; try{x=JSON.parse(fs.readFileSync('selection-result.json','utf8'));}catch{}
+          console.log('SELECTION_RESULT='+JSON.stringify({httpStatus:Number(fs.readFileSync('selection-http.txt','utf8').trim()),ok:x.ok===true,error:x.error||null,mutated:x.mutated===true,idempotent:x.idempotent===true,target:x.target||null,mode:x.mode||null,beforeSelected:x?.before?.selected||[],afterSelected:x?.after?.selected||[],accountConsensusReady:x?.after?.accountConsensusReady===true||x?.before?.accountConsensusReady===true}));
+          if(!x.ok) process.exit(1);
+          NODE
+
+      - name: Upload private selection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: third-consensus-bookmaker-v112-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: warn
+          path: |
+            selection-result.json
+            selection-http.txt
