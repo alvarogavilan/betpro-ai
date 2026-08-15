@@ -1,0 +1,136 @@
+name: Apply Deploy PREMATCH CPU v115
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-deploy-prematch-cpu-v115.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: betpro-apply-deploy-prematch-cpu-v115
+  cancel-in-progress: false
+
+jobs:
+  patch-test-deploy-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
+          done
+
+      - name: Apply linear CPU-index patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/apply-prematch-cpu-index-v115.py
+          node --check src/ingestion/feed-pipeline.js
+          node --check src/ingestion/bet365-reference-joiner.js
+          git diff --check
+
+      - name: Full validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run check:syntax
+          npm test
+          npx wrangler deploy --config wrangler.toml --dry-run
+
+      - name: Commit proven v115
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'betpro-ai-automation'
+          git config user.email 'actions@users.noreply.github.com'
+          git add src/ingestion/feed-pipeline.js src/ingestion/bet365-reference-joiner.js wrangler.toml
+          git diff --cached --check
+          git commit -m 'Index PREMATCH Bet365 joins to eliminate CPU blowup'
+          git push origin HEAD:main
+
+      - name: Deploy exact proven v115
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run deploy
+          sleep 8
+
+      - name: Real PREMATCH production proof
+        id: proof
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --max-time 360 \
+            --output prematch-v115.json \
+            --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/audit-only-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          rc=$?
+          echo "http=$status" >> "$GITHUB_OUTPUT"
+          echo "curl_rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "HTTP=$status CURL_RC=$rc"
+          cat prematch-v115.json 2>/dev/null || true
+          exit 0
+
+      - name: Read stage progress
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location --max-time 45 \
+            --request GET "$base/api/admin/picks/stage-progress-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output stage-progress-v115.json
+          cat stage-progress-v115.json 2>/dev/null || true
+          exit 0
+
+      - name: Assert v115 production result
+        shell: bash
+        run: |
+          set -euo pipefail
+          http='${{ steps.proof.outputs.http }}'
+          [[ "$http" == "200" ]] || { echo "::error::v115 PREMATCH proof HTTP $http"; exit 1; }
+          node - <<'NODE'
+          const fs=require('fs');
+          const body=JSON.parse(fs.readFileSync('prematch-v115.json','utf8'));
+          const pick=body.bestPick||null;
+          console.log(JSON.stringify({ok:body.ok,ready:body.ready,durationMs:body.durationMs,stageDurationsMs:body.stageDurationsMs,opportunitiesAccepted:body.opportunitiesAccepted,opportunitiesRejected:body.opportunitiesRejected,blockers:body.blockers,bestPick:pick?{opportunityId:pick.opportunityId,eventId:pick.eventId,homeTeam:pick.homeTeam,awayTeam:pick.awayTeam,kickoff:pick.kickoff,market:pick.market,selection:pick.selection,odd:pick.odd,bookmaker:pick.bookmaker,expectedValue:pick.expectedValue,expectedEdge:pick.expectedEdge,confidence:pick.confidence}:null},null,2));
+          if(body?.ok!==true) process.exit(2);
+          NODE
+
+      - name: Upload v115 proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prematch-v115-proof-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            prematch-v115.json
+            stage-progress-v115.json
