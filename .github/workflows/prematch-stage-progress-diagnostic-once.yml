@@ -50,6 +50,8 @@ name: PREMATCH Stage Progress Diagnostic (one-off)
 # metrics reveal -- still without capping candidate count via any global top-K.
 # 2026-08-15 retrigger after #1058 deploy: measure whether governed/deduped odds-api.io Bet365
 # recovery removes the unbounded catalog loop and lets the real PREMATCH scan finish.
+# 2026-08-15 v113 production retrigger: measure exact surviving stage/substage after bounded
+# cross-provider Bet365 recovery is deployed; this is diagnostic-only and never publishes picks.
 on:
   push:
     branches: [main]
