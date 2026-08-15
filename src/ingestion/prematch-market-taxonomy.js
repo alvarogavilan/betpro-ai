@@ -27,14 +27,36 @@ const TEAM_REQUIRED_FAMILIES=Object.freeze(new Set(['team_total_goals','team_cor
 const PLAYER_REQUIRED_FAMILIES=Object.freeze(new Set(['player_goals','player_shots','player_shots_on_target','player_cards','player_assists','goalkeeper_saves']));
 
 function clean(value){return String(value??'').trim();}
-function canonicalMarketFamily(value){const market=clean(value).toLowerCase();if(market==='total_goals_over_2_5')return'total_goals';if(market==='both_teams_to_score')return'btts';return market;}
-function canonicalPeriod(value){const period=clean(value).toLowerCase();return period||'full_match';}
+function enumLabel(value){return clean(value).toLowerCase().replace(/[\/_-]+/g,' ').replace(/[^a-z0-9.+ ]+/g,' ').replace(/\s+/g,' ').trim();}
+function enumKey(value){return enumLabel(value).replace(/\s+/g,'_');}
+const FAMILY_ALIASES=Object.freeze({
+  '1x2':'match_winner','moneyline':'match_winner','money_line':'match_winner','match_result':'match_winner','full_time_result':'match_winner',
+  'total_goals_over_2.5':'total_goals','total_goals_over_2_5':'total_goals','over_under_goals':'total_goals','goals_over_under':'total_goals','totals':'total_goals','ou':'total_goals',
+  'both_teams_to_score':'btts','both_teams_score':'btts','both_teams_to_score_btts':'btts',
+  'team_totals':'team_total_goals','team_total':'team_total_goals',
+  'asian_spread':'asian_handicap','spread':'asian_handicap','spreads':'asian_handicap','ah':'asian_handicap',
+  '3_way_handicap':'european_handicap','three_way_handicap':'european_handicap',
+  'corners_total':'total_corners','corner_total':'total_corners','total_corner':'total_corners',
+  'cards_total':'total_cards','card_total':'total_cards','total_card':'total_cards',
+  'shots_total':'total_shots','total_shot':'total_shots','shots_on_goal':'shots_on_target',
+  'keeper_saves':'goalkeeper_saves','goalkeeper_save':'goalkeeper_saves'
+});
+function canonicalMarketFamily(value){
+  const key=enumKey(value);
+  if(!key)return'';
+  return FAMILY_ALIASES[key]||key;
+}
+function canonicalPeriod(value){
+  const key=enumKey(value);
+  if(!key)return'full_match';
+  if(['full_match','full_time','match','90_minutes','90_min','ft','prematch','pre_match'].includes(key))return'full_match';
+  if(['first_half','1st_half','1h','half_time','halftime','ht','first_45','minutes_1_45'].includes(key))return'first_half';
+  if(['second_half','2nd_half','2h','second_45','minutes_46_90'].includes(key))return'second_half';
+  if(['live','in_play','inplay'].includes(key))return'live';
+  return key;
+}
 function finiteLine(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function canonicalMarketLine(family,line,selection){
-  // A line is only meaningful for families that actually use one (handicaps,
-  // totals, ...). Anything else -- match_winner/double_chance/btts/etc -- must
-  // never carry a stray line through identity or rendering, even a literal 0,
-  // regardless of what a raw provider quote happened to attach.
   if(!LINE_REQUIRED_FAMILIES.has(family)&&!TWO_WAY_HANDICAP_FAMILIES.has(family))return null;
   const parsed=finiteLine(line);if(parsed===null)return null;
   const normalized=TWO_WAY_HANDICAP_FAMILIES.has(family)&&clean(selection).toLowerCase()==='away'?-parsed:parsed;
@@ -58,7 +80,7 @@ function requiredSelectionsForMarket(value={}){
   if(LINE_REQUIRED_FAMILIES.has(family)||['total_corners','total_cards','team_total_goals','team_corners','team_cards'].includes(family))return['over','under'];
   return null;
 }
-function analyzedMarketQuote(quote={}){return ANALYZED_PREMATCH_MARKET_FAMILIES.has(clean(quote.family||quote.market).toLowerCase())||ANALYZED_PREMATCH_MARKET_FAMILIES.has(canonicalMarketFamily(quote.family||quote.market));}
+function analyzedMarketQuote(quote={}){return ANALYZED_PREMATCH_MARKET_FAMILIES.has(canonicalMarketFamily(quote.family||quote.market));}
 function autoEligibleMarketQuote(quote={}){const dimensions=marketDimensions(quote),required=requiredSelectionsForMarket(quote);if(!AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES.has(dimensions.family)||!AUTO_ELIGIBLE_PERIODS.has(dimensions.period)||!required)return false;if(LINE_REQUIRED_FAMILIES.has(dimensions.family)&&dimensions.line===null)return false;if(TEAM_REQUIRED_FAMILIES.has(dimensions.family)&&!dimensions.team)return false;if(PLAYER_REQUIRED_FAMILIES.has(dimensions.family))return false;return true;}
 function sameMarketIdentity(left={},right={}){return marketIdentity(left)===marketIdentity(right);}
 function displayMarketIdentity(value={}){const dimensions=marketDimensions(value),parts=[dimensions.family,dimensions.period];if(dimensions.line!==null)parts.push(`line_${dimensions.line}`);if(dimensions.team)parts.push(`team_${dimensions.team}`);if(dimensions.player)parts.push(`player_${dimensions.player}`);return parts.join(':');}
