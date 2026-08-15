@@ -194,9 +194,25 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   const skippedImpossibleRecovery=stillUncovered.filter(item=>impossibleEventIds.has(String(item.eventId))).length;
   const recoverable=stillUncovered.filter(item=>!impossibleEventIds.has(String(item.eventId)));
   const recoveryKey=item=>`${consensusKey(item)}|${canonicalSelection(item.selection)}`;
-  const uniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];
+  const allUniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];
+  // Bound recovery by DISTINCT fixtures so one scan cannot exceed the Worker wall-clock.
+  // Every selected fixture retains every exact governed market/selection identity; only
+  // excess fixtures are deferred to later cycles. Quality gates remain unchanged.
+  const recoveryEventLimit=Math.max(1,Math.min(12,Math.floor(Number(env.BETPRO_BET365_FALLBACK_EVENT_LIMIT||8))||8));
+  const recoveryEventStats=new Map();
+  for(const item of allUniqueRecoveryEntries){
+    const eventId=String(item.eventId),kickoffMs=Date.parse(item.kickoff||item.startTime||item.startsAt||'');
+    const current=recoveryEventStats.get(eventId)||{eventId,keys:0,kickoffMs:Number.isFinite(kickoffMs)?kickoffMs:Number.MAX_SAFE_INTEGER};
+    current.keys+=1;
+    recoveryEventStats.set(eventId,current);
+  }
+  const selectedRecoveryEventIds=new Set([...recoveryEventStats.values()]
+    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId))
+    .slice(0,recoveryEventLimit)
+    .map(entry=>entry.eventId));
+  const uniqueRecoveryEntries=allUniqueRecoveryEntries.filter(item=>selectedRecoveryEventIds.has(String(item.eventId)));
   const uniqueRecoveryKeys=uniqueRecoveryEntries.length;
-  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,skippedImpossibleRecovery};
+  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size)};
   if(!uniqueRecoveryEntries.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:uniqueRecoveryEntries.length?apiFootballError:null,diagnostics:{...primaryDiagnostics,fallback:uniqueRecoveryEntries.length?'odds_api_io_not_configured':'not_needed',...governedDiagnostics,recoveryRequests:0,reusedBet365References:0}}};
   await emit('oddsApiIoFallbackStarting',{stillUncovered:stillUncovered.length,...governedDiagnostics});
   try{
