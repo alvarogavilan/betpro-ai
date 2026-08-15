@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - .github/workflows/apply-bet365-decisive-index-v115.yml
+      - scripts/apply-bet365-decisive-index-v115.js
 
 permissions:
   contents: write
