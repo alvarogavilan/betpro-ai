@@ -1,0 +1,84 @@
+name: Verified LIVE Scan Now v112
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-verified-scan-now-v112.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-verified-live-scan-now
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+
+      - name: Run bounded verified LIVE scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 420 \
+            --output live-verified-scan.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/live/radar/verified-scan" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{"limit":12}')
+          echo "$status" > live-verified-scan-http.txt
+          echo "HTTP status: $status"
+          test -s live-verified-scan.json
+
+      - name: Print redacted funnel summary
+        if: always()
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          let x={}; try{x=JSON.parse(fs.readFileSync('live-verified-scan.json','utf8'));}catch{}
+          const d=x?.bet365Verification?.automaticFeed?.diagnostics||{};
+          const summary={
+            ok:x.ok===true,
+            error:x.error||null,
+            liveFixturesReceived:x.liveFixturesReceived??null,
+            eventsAnalyzed:x.eventsAnalyzed??null,
+            actionableEvents:x.actionableEvents??null,
+            picksReady:x.picksReady??null,
+            catalogEvents:d.catalogEvents??null,
+            queryTargets:x?.coverageBudget?.bet365QueryTargets??null,
+            matchedFixtures:(d.matches||[]).filter(m=>m.matched===true).length,
+            payloadFixtures:(d.matches||[]).filter(m=>m.bet365Payload===true).length,
+            stoppedAfterRateLimit:d.stoppedAfterRateLimit===true,
+            marketCoverage:x.marketCoverage||null,
+            pipelineTraceSummary:x.bet365PipelineTraceSummary||null,
+            blockers:[...new Set((x.events||[]).flatMap(e=>e?.radar?.blockers||[]))].slice(0,20),
+            safety:x.safety||null
+          };
+          console.log('VERIFIED_LIVE_SUMMARY='+JSON.stringify(summary));
+          NODE
+
+      - name: Upload private evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-live-scan-v112-${{ github.run_id }}
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            live-verified-scan.json
+            live-verified-scan-http.txt
