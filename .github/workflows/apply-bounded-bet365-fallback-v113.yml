@@ -65,9 +65,10 @@ jobs:
           w = Path('wrangler.toml')
           t = w.read_text()
           t = t.replace('BETPRO_RUNTIME_BUILD = "live-coverage-consensus-v112-2026-08-15"', 'BETPRO_RUNTIME_BUILD = "bounded-recovery-cross-provider-v113-2026-08-15"')
+          t = t.replace('BETPRO_LIVE_BET365_QUERY_LIMIT = "8"', 'BETPRO_LIVE_BET365_QUERY_LIMIT = "2"')
           t = t.replace('BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"', 'BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"')
           t = t.replace('BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-15-live-coverage-consensus-v112"', 'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-15-bounded-recovery-cross-provider-v113"')
-          anchor = 'BETPRO_LIVE_BET365_QUERY_LIMIT = "8"\n'
+          anchor = 'BETPRO_LIVE_BET365_QUERY_LIMIT = "2"\n'
           if 'BETPRO_BET365_FALLBACK_EVENT_LIMIT' not in t:
               if anchor not in t:
                   raise SystemExit('wrangler fallback-limit anchor not found')
