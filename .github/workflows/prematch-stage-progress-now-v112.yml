@@ -1,0 +1,38 @@
+name: PREMATCH Stage Progress Now v112
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prematch-stage-progress-now-v112.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Read stage progress
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location --max-time 30 \
+            --request GET "$base/api/admin/picks/stage-progress-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output stage-progress.json
+          cat stage-progress.json
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prematch-stage-progress-v112-${{ github.run_id }}
+          retention-days: 2
+          path: stage-progress.json
