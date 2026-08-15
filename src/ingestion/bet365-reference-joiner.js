@@ -271,27 +271,60 @@ function targetDiagnostic(opportunity = {}) {
     selection: text(opportunity.selection) || null
   };
 }
+const MAX_JOIN_DIAGNOSTIC_SAMPLES = 50;
+function fixtureResolutionKey(opportunity = {}) {
+  return [
+    text(opportunity.eventId),
+    canonicalTeam(opportunity.homeTeam || opportunity.home),
+    canonicalTeam(opportunity.awayTeam || opportunity.away),
+    text(opportunity.kickoff || opportunity.startTime || opportunity.startsAt)
+  ].join('|');
+}
+function buildFixtureResolution(opportunity = {}, candidates = []) {
+  const teamCandidate = candidates.find(({ event }) => sameTeams(opportunity, event)) || null;
+  const fixtureCandidates = candidates.filter(({ event }) => sameFixture(opportunity, event));
+  const bet365ByMarketSelection = new Map();
+  for (const candidate of fixtureCandidates) {
+    const quote = candidate.quote || {};
+    if (!isBet365(quote.bookmaker)) continue;
+    const key = [text(quote.market), text(quote.selection)].join('|');
+    if (!bet365ByMarketSelection.has(key)) bet365ByMarketSelection.set(key, candidate);
+  }
+  return { teamCandidate, fixtureCandidate: fixtureCandidates[0] || null, bet365ByMarketSelection, nearest: null };
+}
 function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
   const candidates = referenceCandidates(feed);
+  const fixtureCache = new Map();
   let joined = 0;
   let teamMatches = 0;
   let fixtureMatches = 0;
   let marketSelectionMatches = 0;
+  let unmatchedDiagnosticsTotal = 0;
   const unmatchedDetails = [];
-  const enriched = opportunities.map(opportunity => {
-    const teamCandidate = candidates.find(({ event }) => sameTeams(opportunity, event));
-    if (teamCandidate) teamMatches += 1;
-    const fixtureCandidate = candidates.find(({ event }) => sameFixture(opportunity, event));
-    if (fixtureCandidate) fixtureMatches += 1;
-    const match = candidates.find(({ event, quote }) => sameFixture(opportunity, event) && isBet365(quote.bookmaker) && text(opportunity.market) === text(quote.market) && text(opportunity.selection) === text(quote.selection));
+  const enriched = [];
+  for (const opportunity of opportunities) {
+    const fixtureKey = fixtureResolutionKey(opportunity);
+    let resolution = fixtureCache.get(fixtureKey);
+    if (!resolution) {
+      resolution = buildFixtureResolution(opportunity, candidates);
+      fixtureCache.set(fixtureKey, resolution);
+    }
+    if (resolution.teamCandidate) teamMatches += 1;
+    if (resolution.fixtureCandidate) fixtureMatches += 1;
+    const matchKey = [text(opportunity.market), text(opportunity.selection)].join('|');
+    const match = resolution.bet365ByMarketSelection.get(matchKey) || null;
     if (!match) {
-      const detail = {
-        eventId: opportunity.eventId || null,
-        target: targetDiagnostic(opportunity),
-        nearestCandidates: nearestCandidates(opportunity, candidates)
-      };
-      unmatchedDetails.push(detail);
-      return { ...opportunity, bet365JoinDiagnostics: detail };
+      unmatchedDiagnosticsTotal += 1;
+      if (unmatchedDetails.length < MAX_JOIN_DIAGNOSTIC_SAMPLES) {
+        if (resolution.nearest === null) resolution.nearest = nearestCandidates(opportunity, candidates);
+        unmatchedDetails.push({
+          eventId: opportunity.eventId || null,
+          target: targetDiagnostic(opportunity),
+          nearestCandidates: resolution.nearest
+        });
+      }
+      enriched.push({ ...opportunity, bet365JoinDiagnostics: unmatchedDetails.length <= MAX_JOIN_DIAGNOSTIC_SAMPLES ? unmatchedDetails[unmatchedDetails.length - 1] : { eventId: opportunity.eventId || null, target: targetDiagnostic(opportunity), diagnosticsSampled: false } });
+      continue;
     }
     marketSelectionMatches += 1;
     const candidate = {
@@ -306,6 +339,7 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     };
     const result = joinBet365Reference(opportunity, candidate, nowMs);
     if (!result.joined) {
+      unmatchedDiagnosticsTotal += 1;
       const detail = {
         eventId: opportunity.eventId || null,
         target: targetDiagnostic(opportunity),
@@ -313,12 +347,13 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
         contractBlockers: result.blockers || [],
         nearestCandidates: [candidateDiagnostic(opportunity, match)]
       };
-      unmatchedDetails.push(detail);
-      return { ...opportunity, bet365JoinDiagnostics: detail };
+      if (unmatchedDetails.length < MAX_JOIN_DIAGNOSTIC_SAMPLES) unmatchedDetails.push(detail);
+      enriched.push({ ...opportunity, bet365JoinDiagnostics: detail });
+      continue;
     }
     joined += 1;
-    return result.opportunity;
-  });
+    enriched.push(result.opportunity);
+  }
   const derived = deriveProtectedResultOpportunities(enriched, feed, nowMs);
   return {
     opportunities: [...enriched, ...derived],
@@ -326,11 +361,14 @@ function joinBet365Feed(opportunities = [], feed = {}, nowMs = Date.now()) {
     unmatched: Math.max(0, opportunities.length - joined),
     diagnostics: {
       candidates: candidates.length,
+      fixtureResolutionCacheEntries: fixtureCache.size,
       teamMatches,
       fixtureMatches,
       marketSelectionMatches,
       protectedResultMarketsDerived: derived.length,
       protectedResultFamilies: [...new Set(derived.map(item => item.market))],
+      unmatchedDiagnosticsTotal,
+      unmatchedDetailsTruncated: Math.max(0, unmatchedDiagnosticsTotal - unmatchedDetails.length),
       unmatchedDetails
     }
   };

@@ -121,20 +121,36 @@ async function enrichRawWithConsensus({raw,env={},source,selectedProvider,fetchI
 // stops paying for a network round-trip whose real outcome is already decided by data already in
 // hand. Deliberately ignores per-quote freshness here (more permissive, never prunes a candidate
 // that could actually succeed) since buildMarketConsensus re-checks staleness authoritatively.
-function eventHasBet365DecisivePotential(accepted,eventId){
-  const rowsForEvent=accepted.filter(row=>String(row.eventId)===String(eventId));
-  const byMarket=new Map();
-  for(const row of rowsForEvent){const key=consensusKey(row);if(!byMarket.has(key))byMarket.set(key,[]);byMarket.get(key).push(row);}
-  for(const rows of byMarket.values()){
-    const required=requiredSelections(rows[0]);
-    if(!required)continue;
-    const byBook=new Map();
-    for(const row of rows){const bookKey=canonicalBookmakerKey(row.bookmaker);if(bookKey==='bet365')continue;if(!byBook.has(bookKey))byBook.set(bookKey,new Set());byBook.get(bookKey).add(canonicalSelection(row.selection));}
-    let complete=0;
-    for(const selections of byBook.values())if(required.every(selection=>selections.has(selection)))complete+=1;
-    if(complete>=MIN_VALID_BOOKMAKERS-1)return true;
+function buildBet365DecisivePotentialIndex(accepted=[]){
+  const byEvent=new Map();
+  for(const row of Array.isArray(accepted)?accepted:[]){
+    const eventId=String(row.eventId),marketKey=consensusKey(row),bookKey=canonicalBookmakerKey(row.bookmaker);
+    if(bookKey==='bet365')continue;
+    if(!byEvent.has(eventId))byEvent.set(eventId,new Map());
+    const markets=byEvent.get(eventId);
+    if(!markets.has(marketKey))markets.set(marketKey,{sample:row,byBook:new Map()});
+    const market=markets.get(marketKey);
+    if(!market.byBook.has(bookKey))market.byBook.set(bookKey,new Set());
+    market.byBook.get(bookKey).add(canonicalSelection(row.selection));
   }
-  return false;
+  const decisive=new Set();
+  for(const[eventId,markets]of byEvent.entries()){
+    for(const market of markets.values()){
+      const required=requiredSelections(market.sample);
+      if(!required)continue;
+      let complete=0;
+      for(const selections of market.byBook.values()){
+        if(required.every(selection=>selections.has(selection)))complete+=1;
+        if(complete>=MIN_VALID_BOOKMAKERS-1){decisive.add(eventId);break;}
+      }
+      if(decisive.has(eventId))break;
+    }
+  }
+  return decisive;
+}
+function eventHasBet365DecisivePotential(accepted,eventId,index=null){
+  const decisive=index instanceof Set?index:buildBet365DecisivePotentialIndex(accepted);
+  return decisive.has(String(eventId));
 }
 // 2026-08-14 CEO diagnostic directive: two consecutive real killed runs (workflows 31808663589,
 // 31811457002 -- the second against #1054's deployed pre-filter fix) both stalled with
@@ -159,7 +175,8 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   // when several events shared the same real date (7 events, 2 real dates, 7 real /fixtures
   // requests). One call now issues at most one /fixtures request per distinct date.
   const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()];
-  const decisiveEventCandidates=uniqueEventCandidates.filter(item=>eventHasBet365DecisivePotential(inline.opportunities,item.eventId)).slice(0,12);
+  const decisivePotentialEventIds=buildBet365DecisivePotentialIndex(inline.opportunities);
+  const decisiveEventCandidates=uniqueEventCandidates.filter(item=>decisivePotentialEventIds.has(String(item.eventId))).slice(0,12);
   const skippedNoBet365Potential=uniqueEventCandidates.length-decisiveEventCandidates.length;
   await emit('bet365CandidatesFiltered',{uniqueEventCandidates:uniqueEventCandidates.length,decisiveEventCandidates:decisiveEventCandidates.length,skippedNoBet365Potential});
   let apiFootballEvents=[],apiFootballError=null,apiFootballDiscovery=null;
@@ -190,7 +207,7 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   // identity. Never changes which fixtures/markets are eligible -- only how many times the same
   // real recovery work gets attempted.
   const rawUncovered=stillUncovered.length;
-  const impossibleEventIds=new Set([...new Set(stillUncovered.map(item=>String(item.eventId)))].filter(eventId=>!eventHasBet365DecisivePotential(inline.opportunities,eventId)));
+  const impossibleEventIds=new Set([...new Set(stillUncovered.map(item=>String(item.eventId)))].filter(eventId=>!decisivePotentialEventIds.has(eventId)));
   const skippedImpossibleRecovery=stillUncovered.filter(item=>impossibleEventIds.has(String(item.eventId))).length;
   const recoverable=stillUncovered.filter(item=>!impossibleEventIds.has(String(item.eventId)));
   const recoveryKey=item=>`${consensusKey(item)}|${canonicalSelection(item.selection)}`;
