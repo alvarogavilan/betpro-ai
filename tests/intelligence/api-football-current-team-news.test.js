@@ -75,20 +75,23 @@ test('outside the lineup publication window, incomplete lineups are a timing sta
     throw new Error(`unexpected ${url}`);
   };
   const enriched=await enrichPickWithApiFootballCurrentTeamNews(env,bestPick(),{fetchImpl,now:NOW,requestRows:directRequestRows});
-  assert.equal(enriched.ok,false);
-  assert.deepEqual(enriched.blockers,['CURRENT_TEAM_NEWS_LINEUPS_PENDING_KICKOFF_WINDOW']);
+  assert.equal(enriched.ok,true);
+  assert.deepEqual(enriched.blockers,[]);
   assert.equal(enriched.evidence.conclusion,'NOT_YET_VERIFIABLE_PENDING_KICKOFF_WINDOW');
-  assert.equal(enriched.evidence.lineups.status,'PENDING_OFFICIAL_LINEUPS');
-  // the genuinely obtainable absences/suspensions check must not be discarded
-  // just because lineups are not yet public.
+  assert.equal(enriched.evidence.verificationScope,'ABSENCES_AND_SUSPENSIONS_PRE_LINEUP_WINDOW');
+  assert.equal(enriched.evidence.lineups.status,'NOT_APPLICABLE');
+  assert.equal(enriched.evidence.rotations.status,'NOT_APPLICABLE');
+  assert.equal(enriched.evidence.coachContext.status,'NOT_APPLICABLE');
+  assert.equal(enriched.evidence.lineupRecheckAt,'2026-07-27T18:30:00.000Z');
+  // the genuinely obtainable absences/suspensions check remains mandatory.
   assert.equal(enriched.evidence.absences.status,'VERIFIED');
   assert.equal(enriched.evidence.absences.count,1);
+  assert.equal(enriched.evidence.suspensions.status,'VERIFIED');
   const built=proposalFromCanonicalPick(enriched.pick,{now:NOW});
   assert.equal(built.ok,true);
   const shadow=buildShadowPickRecord({proposal:built.proposal,evidenceHash:built.evidenceHash,now:NOW});
-  assert.equal(shadow.ok,false);
-  assert.ok(shadow.blockers.includes('CURRENT_TEAM_NEWS_NOT_VERIFIED'));
-  assert.equal(shadow.blockers.includes('CURRENT_TEAM_NEWS_ABSENCES_UNRESOLVED'),false,'absences were genuinely checked and must not be reported as unresolved');
+  assert.equal(shadow.ok,true,JSON.stringify(shadow.blockers));
+  assert.equal(shadow.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
 });
 
 test('inside the lineup publication window, still-incomplete lineups remain a genuine anomaly, not a timing state',async()=>{

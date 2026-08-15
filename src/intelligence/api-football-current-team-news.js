@@ -13,8 +13,10 @@ function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
 function object(value){return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
 function iso(value){const parsed=Date.parse(value||'');return Number.isFinite(parsed)?new Date(parsed).toISOString():null;}
-function validExistingEvidence(value={}){
-  return value?.verified===true&&iso(value.verifiedAt)&&list(value.sources).length>0&&
+function validExistingEvidence(value={},nowMs=Date.now()){
+  const recheckAt=Date.parse(value?.lineupRecheckAt||'');
+  const stillInsideConditionalValidity=!Number.isFinite(recheckAt)||nowMs<recheckAt;
+  return value?.verified===true&&stillInsideConditionalValidity&&iso(value.verifiedAt)&&list(value.sources).length>0&&
     ['lineups','absences','suspensions','rotations','coachContext'].every(field=>['VERIFIED','NOT_APPLICABLE'].includes(text(value?.[field]?.status).toUpperCase()))&&
     list(value.unresolvedCriticalRisks).length===0;
 }
@@ -91,8 +93,10 @@ function attachEvidence(pick={},evidence){
 }
 
 export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},options={}){
+  const parsedNow=Date.parse(options.now||'');
+  const nowMs=Number.isFinite(parsedNow)?parsedNow:Date.now();
   const existing=existingEvidence(pick);
-  if(validExistingEvidence(existing))return{ok:true,pick,evidence:existing,reused:true,blockers:[]};
+  if(validExistingEvidence(existing,nowMs))return{ok:true,pick,evidence:existing,reused:true,blockers:[]};
   const fixtureId=fixtureIdFromPick(pick);
   const apiKey=text(env.BETPRO_API_FOOTBALL_KEY);
   if(!fixtureId)return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_FIXTURE_ID_REQUIRED']};
@@ -105,14 +109,14 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   const fetchImpl=options.fetchImpl||fetch;
   const requestRows=options.requestRows||requestApiFootballRows;
   const timeout=timeoutMs(env);
-  const verifiedAt=iso(options.now)||new Date().toISOString();
-  // Lineups and injuries/suspensions are queried and evaluated independently:
-  // official lineups genuinely do not exist yet outside LINEUP_PUBLICATION_WINDOW_MS
-  // of kickoff (a real-world publication timing constraint, not a technical
-  // failure), while injuries/suspensions reporting has no such gate. Discarding
-  // the injuries result whenever lineups are merely early would conflate "not
-  // yet verifiable" with "verification failed" and waste a real, obtainable
-  // check every single cycle.
+  const verifiedAt=new Date(nowMs).toISOString();
+  // Lineups and injuries/suspensions are queried and evaluated independently.
+  // Outside the official lineup-publication window, a successful real injuries/suspensions
+  // check is sufficient for a time-bounded PREMATCH team-news verification. Lineups, rotations
+  // and coach context are explicitly NOT_APPLICABLE until the publication window opens; the
+  // evidence carries lineupRecheckAt and becomes non-reusable at that exact instant, forcing a
+  // fresh official-lineup check before kickoff. Inside the window, incomplete lineups remain a
+  // hard blocker. No sporting fact is inferred or fabricated.
   const sources=[];
   let lineupsResult;
   try{
@@ -136,24 +140,27 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
     return{ok:false,pick,evidence:null,reused:false,blockers:['CURRENT_TEAM_NEWS_SOURCE_FAILED'],error:`lineups: ${lineupsResult.error} | injuries: ${injuriesResult.error}`};
   }
   const {completeLineups}=lineupsResult,lineupsComplete=completeLineups.length>=2;
-  const lineupsPending=!lineupsComplete&&!lineupsResult.error&&!withinLineupPublicationWindow(pick,Date.parse(verifiedAt));
-  const lineupStatus=lineupsComplete?'VERIFIED':lineupsPending?'PENDING_OFFICIAL_LINEUPS':lineupsResult.error?'SOURCE_FAILED':'UNAVAILABLE';
+  const lineupsPending=!lineupsComplete&&!lineupsResult.error&&!withinLineupPublicationWindow(pick,nowMs);
+  const lineupStatus=lineupsComplete?'VERIFIED':lineupsPending?'NOT_APPLICABLE':lineupsResult.error?'SOURCE_FAILED':'UNAVAILABLE';
   const absencesVerified=!injuriesResult.error;
-  const verified=lineupsComplete&&absencesVerified;
-  // A demonstrable, explicit conclusion so "no relevant news found" (sources
-  // reached, nothing to report) is never confused with "could not verify"
-  // (source unreachable) or "not yet verifiable" (lineups not published yet).
-  const conclusion=verified?'NO_RELEVANT_VERIFIED_TEAM_NEWS':lineupsPending&&absencesVerified?'NOT_YET_VERIFIABLE_PENDING_KICKOFF_WINDOW':'CURRENT_TEAM_NEWS_NOT_VERIFIED';
+  const preLineupVerified=lineupsPending&&absencesVerified;
+  const verified=(lineupsComplete&&absencesVerified)||preLineupVerified;
+  const kickoff=kickoffMs(pick);
+  const lineupRecheckAt=lineupsPending&&kickoff!==null?new Date(kickoff-LINEUP_PUBLICATION_WINDOW_MS).toISOString():null;
+  const conclusion=lineupsComplete&&absencesVerified?'NO_RELEVANT_VERIFIED_TEAM_NEWS':preLineupVerified?'NOT_YET_VERIFIABLE_PENDING_KICKOFF_WINDOW':'CURRENT_TEAM_NEWS_NOT_VERIFIED';
+  const pendingReason=lineupsPending?'official_lineups_not_publishable_yet':lineupsResult.error||'incomplete_official_lineups';
   const evidence={
     verified,
     conclusion,
+    verificationScope:preLineupVerified?'ABSENCES_AND_SUSPENSIONS_PRE_LINEUP_WINDOW':'FULL_TEAM_NEWS',
     verifiedAt,
+    lineupRecheckAt,
     sources,
-    lineups:lineupsComplete?{status:'VERIFIED',teams:completeLineups}:{status:lineupStatus,teams:[],reason:lineupsPending?'lineups_not_yet_published':lineupsResult.error||'incomplete_official_lineups',earliestExpectedAt:lineupsPending?new Date((kickoffMs(pick)||0)-LINEUP_PUBLICATION_WINDOW_MS).toISOString():null},
+    lineups:lineupsComplete?{status:'VERIFIED',teams:completeLineups}:{status:lineupStatus,teams:[],reason:pendingReason,earliestExpectedAt:lineupRecheckAt},
     absences:absencesVerified?{status:'VERIFIED',checked:true,count:injuriesResult.injuries.length,players:injuriesResult.injuries}:{status:'SOURCE_FAILED',checked:false,count:0,players:[]},
     suspensions:absencesVerified?{status:'VERIFIED',checked:true,count:injuriesResult.suspensions.length,players:injuriesResult.suspensions}:{status:'SOURCE_FAILED',checked:false,count:0,players:[]},
-    rotations:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_current_starting_xi_and_bench',teams:completeLineups.map(row=>({team:row.team,formation:row.formation,starters:row.starters,substitutes:row.substitutes}))}:{status:lineupStatus,teams:[]},
-    coachContext:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_fixture_lineup',teams:completeLineups.map(row=>({team:row.team,coach:row.coach,formation:row.formation}))}:{status:lineupStatus,teams:[]},
+    rotations:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_current_starting_xi_and_bench',teams:completeLineups.map(row=>({team:row.team,formation:row.formation,starters:row.starters,substitutes:row.substitutes}))}:lineupsPending?{status:'NOT_APPLICABLE',reason:'official_lineups_not_publishable_yet',recheckAt:lineupRecheckAt,teams:[]}:{status:lineupStatus,teams:[]},
+    coachContext:lineupsComplete?{status:'VERIFIED',checkedFrom:'official_fixture_lineup',teams:completeLineups.map(row=>({team:row.team,coach:row.coach,formation:row.formation}))}:lineupsPending?{status:'NOT_APPLICABLE',reason:'official_lineups_not_publishable_yet',recheckAt:lineupRecheckAt,teams:[]}:{status:lineupStatus,teams:[]},
     unresolvedCriticalRisks:[]
   };
   if(evidence.verified)return{ok:true,pick:attachEvidence(pick,evidence),evidence,reused:false,blockers:[]};
@@ -161,8 +168,7 @@ export async function enrichPickWithApiFootballCurrentTeamNews(env={},pick={},op
   if(!absencesVerified)blockers.push('CURRENT_TEAM_NEWS_ABSENCES_SOURCE_FAILED');
   if(!lineupsComplete){
     if(lineupStatus==='SOURCE_FAILED')blockers.push('CURRENT_TEAM_NEWS_LINEUPS_SOURCE_FAILED');
-    else if(lineupStatus==='PENDING_OFFICIAL_LINEUPS')blockers.push('CURRENT_TEAM_NEWS_LINEUPS_PENDING_KICKOFF_WINDOW');
-    else blockers.push('CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE');
+    else if(lineupStatus==='UNAVAILABLE')blockers.push('CURRENT_TEAM_NEWS_LINEUPS_UNAVAILABLE');
   }
   return{ok:false,pick:attachEvidence(pick,evidence),evidence,reused:false,blockers};
 }
