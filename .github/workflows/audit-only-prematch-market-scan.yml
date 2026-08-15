@@ -11,6 +11,10 @@ name: Audit-Only Prematch Market Scan
 # candidate detail.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-only-prematch-market-scan.yml'
   workflow_dispatch:
 
 permissions:
@@ -94,3 +98,5 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           path: audit-only-scan-result.json
+
+# MARKET_CLASSIFICATION_DIAGNOSTIC=20260815T1135_CEST
