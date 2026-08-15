@@ -32,35 +32,33 @@ jobs:
 
           p = Path('src/ingestion/feed-pipeline.js')
           s = p.read_text()
-          start_marker = "  const uniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];"
-          end_marker = "  if(!uniqueRecoveryEntries.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())"
+          start_marker = "const uniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];"
+          end_marker = "if(!uniqueRecoveryEntries.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())"
           start = s.find(start_marker)
           end = s.find(end_marker, start)
           if start < 0 or end < 0:
               raise SystemExit('feed-pipeline recovery anchors not found')
-          lines = [
-              "  const allUniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];",
-              "  // Bound recovery by DISTINCT fixtures so one scan cannot exceed the Worker wall-clock.",
-              "  // Every selected fixture retains every exact governed market/selection identity; only",
-              "  // excess fixtures are deferred to later cycles. Quality gates remain unchanged.",
-              "  const recoveryEventLimit=Math.max(1,Math.min(12,Math.floor(Number(env.BETPRO_BET365_FALLBACK_EVENT_LIMIT||8))||8));",
-              "  const recoveryEventStats=new Map();",
-              "  for(const item of allUniqueRecoveryEntries){",
-              "    const eventId=String(item.eventId),kickoffMs=Date.parse(item.kickoff||item.startTime||item.startsAt||'');",
-              "    const current=recoveryEventStats.get(eventId)||{eventId,keys:0,kickoffMs:Number.isFinite(kickoffMs)?kickoffMs:Number.MAX_SAFE_INTEGER};",
-              "    current.keys+=1;",
-              "    recoveryEventStats.set(eventId,current);",
-              "  }",
-              "  const selectedRecoveryEventIds=new Set([...recoveryEventStats.values()]",
-              "    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId))",
-              "    .slice(0,recoveryEventLimit)",
-              "    .map(entry=>entry.eventId));",
-              "  const uniqueRecoveryEntries=allUniqueRecoveryEntries.filter(item=>selectedRecoveryEventIds.has(String(item.eventId)));",
-              "  const uniqueRecoveryKeys=uniqueRecoveryEntries.length;",
-              "  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size)};",
-              ""
-          ]
-          p.write_text(s[:start] + '\n'.join(lines) + s[end:])
+          replacement = """const allUniqueRecoveryEntries=[...new Map(recoverable.map(item=>[recoveryKey(item),item])).values()];
+  // Bound recovery by DISTINCT fixtures so one scan cannot exceed the Worker wall-clock.
+  // Every selected fixture retains every exact governed market/selection identity; only
+  // excess fixtures are deferred to later cycles. Quality gates remain unchanged.
+  const recoveryEventLimit=Math.max(1,Math.min(12,Math.floor(Number(env.BETPRO_BET365_FALLBACK_EVENT_LIMIT||8))||8));
+  const recoveryEventStats=new Map();
+  for(const item of allUniqueRecoveryEntries){
+    const eventId=String(item.eventId),kickoffMs=Date.parse(item.kickoff||item.startTime||item.startsAt||'');
+    const current=recoveryEventStats.get(eventId)||{eventId,keys:0,kickoffMs:Number.isFinite(kickoffMs)?kickoffMs:Number.MAX_SAFE_INTEGER};
+    current.keys+=1;
+    recoveryEventStats.set(eventId,current);
+  }
+  const selectedRecoveryEventIds=new Set([...recoveryEventStats.values()]
+    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId))
+    .slice(0,recoveryEventLimit)
+    .map(entry=>entry.eventId));
+  const uniqueRecoveryEntries=allUniqueRecoveryEntries.filter(item=>selectedRecoveryEventIds.has(String(item.eventId)));
+  const uniqueRecoveryKeys=uniqueRecoveryEntries.length;
+  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size)};
+  """
+          p.write_text(s[:start] + replacement + s[end:])
 
           w = Path('wrangler.toml')
           t = w.read_text()
@@ -68,8 +66,8 @@ jobs:
           t = t.replace('BETPRO_LIVE_BET365_QUERY_LIMIT = "8"', 'BETPRO_LIVE_BET365_QUERY_LIMIT = "2"')
           t = t.replace('BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway"', 'BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"')
           t = t.replace('BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-15-live-coverage-consensus-v112"', 'BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-15-bounded-recovery-cross-provider-v113"')
-          anchor = 'BETPRO_LIVE_BET365_QUERY_LIMIT = "2"\n'
           if 'BETPRO_BET365_FALLBACK_EVENT_LIMIT' not in t:
+              anchor = 'BETPRO_LIVE_BET365_QUERY_LIMIT = "2"\n'
               if anchor not in t:
                   raise SystemExit('wrangler fallback-limit anchor not found')
               t = t.replace(anchor, anchor + 'BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"\n', 1)
