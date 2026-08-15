@@ -1,0 +1,53 @@
+name: PREMATCH Provider Diagnostics v112
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prematch-provider-diagnostics-v112.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Probe The Odds API and odds-api.io
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || exit 1
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location --max-time 90 \
+            --request GET "$base/api/admin/picks/the-odds-api-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output the-odds-api.json
+          curl --silent --show-error --location --max-time 90 \
+            --request GET "$base/api/admin/picks/odds-api-io-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --output odds-api-io.json
+          node <<'NODE'
+          const fs=require('fs');
+          const read=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return {}}};
+          const a=read('the-odds-api.json'), b=read('odds-api-io.json');
+          console.log('THE_ODDS_API='+JSON.stringify({ok:a.ok,conclusion:a.conclusion,sportsStatus:a?.sports?.httpStatus,oddsStatus:a?.odds?.httpStatus,remaining:a?.odds?.requestsRemaining,used:a?.odds?.requestsUsed,bookmakerCount:a?.odds?.bookmakerCount,lastUpdate:a?.odds?.lastUpdate,error:a?.odds?.error||a?.sports?.error||null}));
+          console.log('ODDS_API_IO='+JSON.stringify({ok:b.ok,httpStatus:b.httpStatus,selectedBookmakerCount:b.selectedBookmakerCount,selectedBookmakers:b.selectedBookmakers,error:b.error||null}));
+          NODE
+
+      - name: Upload private diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prematch-provider-diagnostics-v112-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: warn
+          path: |
+            the-odds-api.json
+            odds-api-io.json
