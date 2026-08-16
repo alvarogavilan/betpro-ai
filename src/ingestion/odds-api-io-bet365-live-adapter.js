@@ -132,12 +132,24 @@ function matchLiveEvent(fixture={},events=[]){
 }
 function store(env={}){ return env.LIVE_KV || env.BETPRO_MEMORY || null; }
 function cooldownDuration(env={}){ const configured=Number(env.BETPRO_ODDS_API_IO_VERIFY_COOLDOWN_MS); return Number.isFinite(configured)&&configured>=0?Math.min(MAX_RATE_LIMIT_COOLDOWN_MS,configured):DEFAULT_RATE_LIMIT_COOLDOWN_MS; }
+function nextUtcMidnightMs(nowMs=Date.now()){
+  const date=new Date(nowMs);
+  return Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()+1,0,0,0,0);
+}
+function isDailyQuotaExhausted(detail){
+  const value=text(detail).toLowerCase();
+  return value.includes('daily limit')||value.includes('resets at midnight');
+}
 function cooldownTarget(env={},nowMs=Date.now(),rateLimit={}){
   const resetMs=parseResetMs(rateLimit?.reset);
-  if(Number.isFinite(resetMs)&&resetMs>nowMs) return { untilMs:Math.min(resetMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'x-ratelimit-reset' };
+  if(isDailyQuotaExhausted(rateLimit?.detail)){
+    const providerResetMs=Number.isFinite(resetMs)&&resetMs>nowMs?resetMs:nowMs;
+    return { untilMs:Math.max(providerResetMs,nextUtcMidnightMs(nowMs)),source:'daily-quota-midnight-utc',dailyQuotaExhausted:true };
+  }
+  if(Number.isFinite(resetMs)&&resetMs>nowMs) return { untilMs:Math.min(resetMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'x-ratelimit-reset',dailyQuotaExhausted:false };
   const retryAfterMs=parseRetryAfterMs(rateLimit?.retryAfter,nowMs);
-  if(Number.isFinite(retryAfterMs)&&retryAfterMs>nowMs) return { untilMs:Math.min(retryAfterMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'retry-after' };
-  return { untilMs:nowMs+cooldownDuration(env),source:'configured-fallback' };
+  if(Number.isFinite(retryAfterMs)&&retryAfterMs>nowMs) return { untilMs:Math.min(retryAfterMs,nowMs+MAX_RATE_LIMIT_COOLDOWN_MS),source:'retry-after',dailyQuotaExhausted:false };
+  return { untilMs:nowMs+cooldownDuration(env),source:'configured-fallback',dailyQuotaExhausted:false };
 }
 async function readCooldown(env={},nowMs=Date.now()){
   const kv=store(env);
@@ -156,7 +168,7 @@ async function writeCooldown(env={},nowMs=Date.now(),rateLimit={}){
   const durationMs=Math.max(1000,target.untilMs-nowMs);
   const until=new Date(target.untilMs).toISOString();
   const stored={
-    until,reason:'ODDS_API_IO_RATE_LIMITED',source:target.source,
+    until,reason:'ODDS_API_IO_RATE_LIMITED',source:target.source,dailyQuotaExhausted:target.dailyQuotaExhausted===true,
     limit:text(rateLimit?.limit)||null,remaining:text(rateLimit?.remaining)||null,reset:text(rateLimit?.reset)||null,retryAfter:text(rateLimit?.retryAfter)||null,
     detail:text(rateLimit?.detail).slice(0,200)||null
   };
