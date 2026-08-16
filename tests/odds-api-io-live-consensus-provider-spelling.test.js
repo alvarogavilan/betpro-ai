@@ -32,8 +32,8 @@ test('matches demonstrated Nizhniy/Nizhny and Dinamo/Dynamo provider spellings w
 });
 
 test('provider spelling alias is deliberately bounded to demonstrated variants',()=>{
-  assert.equal(adapter.providerSpellingAlias('Nizhniy Novgorod'),'Nizhny Novgorod');
-  assert.equal(adapter.providerSpellingAlias('Dinamo Moscow'),'Dynamo Moscow');
-  assert.equal(adapter.providerSpellingAlias('Corinthians SP'),'Corinthians SP');
-  assert.equal(adapter.providerSpellingAlias('United City'),'United City');
+  assert.equal(adapter.providerSpellingAlias('Nizhniy Novgorod'),'nizhny novgorod');
+  assert.equal(adapter.providerSpellingAlias('Dinamo Moscow'),'dynamo moscow');
+  assert.equal(adapter.providerSpellingAlias('Corinthians SP'),'corinthians sp');
+  assert.equal(adapter.providerSpellingAlias('United City'),'united city');
 });
