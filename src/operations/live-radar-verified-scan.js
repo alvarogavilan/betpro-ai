@@ -76,7 +76,7 @@ function prioritizedBet365Targets(events = [],limit = DEFAULT_BET365_QUERY_LIMIT
   return prioritizedBet365Candidates(events)
     .slice(0,Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(limit)||DEFAULT_BET365_QUERY_LIMIT)));
 }
-function catalogMatchedBet365Targets(events = [], catalogEvents = [], limit = DEFAULT_BET365_QUERY_LIMIT) {
+function catalogMatchedBet365Candidates(events = [], catalogEvents = []) {
   const priorityPool=prioritizedBet365Candidates(events);
   const matched=[];
   const unmatched=[];
@@ -84,7 +84,17 @@ function catalogMatchedBet365Targets(events = [], catalogEvents = [], limit = DE
     const match=matchLiveEvent(event,catalogEvents);
     (match?.matched===true?matched:unmatched).push(event);
   }
-  return [...matched,...unmatched].slice(0,Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(limit)||DEFAULT_BET365_QUERY_LIMIT)));
+  return [...matched,...unmatched];
+}
+function catalogMatchedBet365Targets(events = [], catalogEvents = [], limit = DEFAULT_BET365_QUERY_LIMIT) {
+  return catalogMatchedBet365Candidates(events,catalogEvents)
+    .slice(0,Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(limit)||DEFAULT_BET365_QUERY_LIMIT)));
+}
+function bet365AutomaticQueryPlan(events = [], queryLimit = DEFAULT_BET365_QUERY_LIMIT) {
+  return {
+    targets:prioritizedBet365Candidates(events),
+    maxOddsQueries:Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(queryLimit)||DEFAULT_BET365_QUERY_LIMIT))
+  };
 }
 function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) { return [...events].sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0)).slice(0,limit); }
 function rateLimitFailureSince(diagnostics = {}, startIndex = 0) { return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || ''))); }
@@ -249,15 +259,14 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   if (!base?.ok) return base;
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null,deferredForPriority:false };
-  let bet365Targets = prioritizedBet365Targets(base.events || [],queryLimit);
+  const automaticPlan = bet365AutomaticQueryPlan(base.events || [],queryLimit);
+  let bet365Targets = automaticPlan.targets;
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
-    // Reorder the bounded paid-query targets using only previously observed provider identity.
-    // This does not reuse quote data or accept a cached match as verification: fetchBet365LivePayloads
-    // still fetches/revalidates the provider catalog and performs the normal strict match before any
-    // odds payload is accepted. The cache is used only to avoid wasting the two paid query slots on
-    // fixtures that the provider catalog is already known not to contain.
+    // Cached provider identity may improve ordering, but never shrinks the fixture universe. The
+    // fresh catalog inside fetchBet365LivePayloads remains authoritative and the paid /odds budget
+    // is applied only after strict fresh-catalog matching.
     const catalogCache=await readLiveCatalogCache(env,nowMs);
-    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Targets(base.events || [],catalogCache.events,queryLimit);
+    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(base.events || [],catalogCache.events);
     // 2026-08-06 (issue #837): the PREMATCH quiet-window reservation (api-football-priority-
     // reservation.js) previously only gated LIVE's API-Football calls (live-radar-admin.js) --
     // this odds-api.io Bet365 payload fetch ran unconditionally, so LIVE kept competing for the
@@ -267,7 +276,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       automaticFeed.deferredForPriority=true;
     } else {
       automaticFeed.attempted=true;
-      try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))}; }
+      try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs,{ maxOddsQueries:automaticPlan.maxOddsQueries }); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))}; }
       catch (error) { automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]'); }
     }
   }
@@ -286,5 +295,5 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }
-export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Targets, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, providerQuoteCount, resolveCoverageBlocker, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
+export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Candidates, catalogMatchedBet365Targets, bet365AutomaticQueryPlan, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, providerQuoteCount, resolveCoverageBlocker, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
 export default { runVerifiedLiveRadarScan };

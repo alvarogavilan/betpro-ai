@@ -142,14 +142,11 @@ test('reports the team identity of every automatic Bet365 query target, not just
   assert.equal(diagnostics.matches[0].reason,'BET365_LIVE_EVENT_NOT_FOUND');
 });
 
-// Instrumentation: production reports fixturesReceived:8 / eventsAnalyzed:8 but
-// bet365QueryTargets:4 -- half of the live fixtures API-Football returns never even reach the
-// Bet365 matching step, dropped purely by the configured query budget (bet365QueryLimit), a
-// stage the previous diagnostics never distinguished from a genuine matching failure. This test
-// reproduces that exact 8-received/4-queried shape with a real bounded query limit (no catalog
-// coverage at all) and proves bet365PipelineTrace correctly separates the two distinct loss
-// points instead of reporting one aggregate "not matched" bucket.
-test('pinpoints the exact pipeline stage where each live fixture is lost, distinguishing the query budget from a real matching failure',async()=>{
+// The paid odds limit must not truncate catalog matching. With eight live fixtures and a paid
+// budget of four, all eight fixtures still reach fresh Bet365 identity matching. Because this
+// synthetic catalog is empty, zero /odds calls are spent and every fixture is classified as a
+// genuine matching miss rather than a query-budget exclusion.
+test('traces every live fixture through matching before applying the paid odds budget',async()=>{
   const { runVerifiedLiveRadarScan }=await loadModule();
   const liveFixtures=Array.from({ length:8 },(_,index)=>fixture(700+index,`Home ${index}`,`Away ${index}`));
   const fetchImpl=async url=>{
@@ -164,13 +161,14 @@ test('pinpoints the exact pipeline stage where each live fixture is lost, distin
   assert.equal(result.ok,true);
   assert.equal(result.coverageBudget.fixturesAcquired,8);
   assert.equal(result.coverageBudget.bet365QueryLimit,4);
-  assert.equal(result.coverageBudget.bet365QueryTargets,4);
+  assert.equal(result.coverageBudget.bet365QueryTargets,8);
+  assert.equal(result.bet365Verification.automaticFeed.diagnostics.oddsQueryLimit,4);
+  assert.equal(result.bet365Verification.automaticFeed.diagnostics.oddsQueryCount,0);
+  assert.deepEqual(result.bet365Verification.automaticFeed.diagnostics.oddsQueryFixtureIds,[]);
   assert.equal(result.bet365PipelineTrace.length,8);
   const byStage=result.bet365PipelineTrace.reduce((acc,entry)=>{ acc[entry.lostAt]=(acc[entry.lostAt]||0)+1; return acc; },{});
-  assert.deepEqual(byStage,{ query_target_selection:4,matching:4 });
-  assert.deepEqual(result.bet365PipelineTraceSummary,{ total:8,fullyMatched:0,lostAt:{ query_target_selection:4,matching:4 } });
-  const budgetExcluded=result.bet365PipelineTrace.filter(entry=>entry.lostAt==='query_target_selection');
-  assert.ok(budgetExcluded.every(entry=>entry.reason==='BET365_QUERY_TARGET_LIMIT_EXCLUDED'));
+  assert.deepEqual(byStage,{ matching:8 });
+  assert.deepEqual(result.bet365PipelineTraceSummary,{ total:8,fullyMatched:0,lostAt:{ matching:8 } });
   const unmatched=result.bet365PipelineTrace.filter(entry=>entry.lostAt==='matching');
   assert.ok(unmatched.every(entry=>entry.reason==='BET365_LIVE_EVENT_NOT_FOUND'));
 });
