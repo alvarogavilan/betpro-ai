@@ -82,3 +82,5 @@ jobs:
           path: |
             live-verified-scan.json
             live-verified-scan-http.txt
+
+# production-proof-trigger: catalog-first-live-budget-2026-08-17T10:47+02:00
