@@ -86,12 +86,27 @@ function oddsFixtureBudget(options={}){const configured=Number(options.maxOddsQu
 // alias layer deliberately tiny and identity-only; it does not lower fuzzy thresholds, reverse
 // teams, or relax any quote/market/pick gate.
 function providerSpellingAlias(value){return text(value).replace(/\bnizhniy\b/gi,'nizhny').replace(/\bdinamo\b/gi,'dynamo');}
+function normalizedIdentityTokens(value){return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);}
+function canonicalSquadQualifier(token){
+  if(/^u(?:1[5-9]|2[0-3])$/.test(token))return token;
+  if(['women','woman','w','femenino','femenina','fem','ladies'].includes(token))return'women';
+  if(['reserve','reserves','res'].includes(token))return'reserves';
+  if(['youth','academy'].includes(token))return'youth';
+  if(['ii','b'].includes(token))return'second';
+  return null;
+}
+function squadIdentitySignature(value){return[...new Set(normalizedIdentityTokens(value).map(canonicalSquadQualifier).filter(Boolean))].sort().join('|');}
+function teamSquadIdentityCompatible(left,right){return squadIdentitySignature(left)===squadIdentitySignature(right);}
+function rawFixtureTeams(fixture={}){return{home:text(fixture.homeTeam||fixture.home||fixture.teams?.home?.name),away:text(fixture.awayTeam||fixture.away||fixture.teams?.away?.name)};}
+function rawEventTeams(event={}){return{home:text(event.home||event.homeTeam||event.teams?.home?.name),away:text(event.away||event.awayTeam||event.teams?.away?.name)};}
+function fixtureSquadIdentityCompatible(fixture={},event={}){const a=rawFixtureTeams(fixture),b=rawEventTeams(event);return teamSquadIdentityCompatible(a.home,b.home)&&teamSquadIdentityCompatible(a.away,b.away);}
 function aliasFixture(fixture={}){return{...fixture,homeTeam:providerSpellingAlias(fixture.homeTeam),awayTeam:providerSpellingAlias(fixture.awayTeam)};}
 function aliasCatalog(events=[]){return(Array.isArray(events)?events:[]).map(event=>{const teams=liveAdapter.eventTeams(event);return{...event,home:providerSpellingAlias(teams.home),away:providerSpellingAlias(teams.away)};});}
 function matchLiveEvent(fixture={},events=[]){
-  const direct=liveAdapter.matchLiveEvent(fixture,events);
+  const compatibleEvents=(Array.isArray(events)?events:[]).filter(event=>fixtureSquadIdentityCompatible(fixture,event));
+  const direct=liveAdapter.matchLiveEvent(fixture,compatibleEvents);
   if(direct?.matched===true)return direct;
-  const aliased=liveAdapter.matchLiveEvent(aliasFixture(fixture),aliasCatalog(events));
+  const aliased=liveAdapter.matchLiveEvent(aliasFixture(fixture),aliasCatalog(compatibleEvents));
   if(aliased?.matched===true)return{...aliased,strategy:`provider_spelling_alias:${aliased.strategy||'exact_alias'}`};
   return direct;
 }
@@ -169,4 +184,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v90',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsQueryFixtureIds,matches}};
 }
 
-module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,aliasFixture,aliasCatalog,matchLiveEvent,fetchReusableOddsPayload,fetchBet365LivePayloads};
+module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,normalizedIdentityTokens,canonicalSquadQualifier,squadIdentitySignature,teamSquadIdentityCompatible,fixtureSquadIdentityCompatible,aliasFixture,aliasCatalog,matchLiveEvent,fetchReusableOddsPayload,fetchBet365LivePayloads};
