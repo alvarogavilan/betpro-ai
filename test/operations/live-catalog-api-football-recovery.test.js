@@ -4,6 +4,8 @@ import {
   catalogRecoveryDates,
   liveFixtureRow,
   activeRateLimitState,
+  fixtureToRadarEvent,
+  squadCompatibleCatalog,
   matchCatalogCoverageAcrossDateRows,
   matchCatalogBackedFixtures,
   recoverApiFootballLiveEventsFromBet365Catalog
@@ -51,6 +53,34 @@ test('date-row coverage diagnostics can identify a catalog fixture without makin
   assert.equal(result[0].liveEligible,false);
 });
 
+test('real Bulleen senior row is removed before matching against Bet365 U23 catalog',()=>{
+  const seniorRow=fixture({ id:1522163,status:'NS',home:'Bulleen Lions',away:'North Sunshine Eagles' });
+  seniorRow.league.name='Victoria NPL 2';
+  const u23Catalog=[{ id:'68161086',home:'Bulleen Lions U23',away:'North Sunshine Eagles U23',status:'live' }];
+  const radarEvent=fixtureToRadarEvent(seniorRow);
+  assert.deepEqual(squadCompatibleCatalog(radarEvent,u23Catalog),[]);
+  assert.deepEqual(matchCatalogCoverageAcrossDateRows([seniorRow],u23Catalog,20),[]);
+});
+
+test('even a LIVE senior row cannot enter recovery through a Bet365 U23 event',()=>{
+  const seniorLive=fixture({ id:1522163,status:'1H',home:'Bulleen Lions',away:'North Sunshine Eagles' });
+  const u23Catalog=[{ id:'68161086',home:'Bulleen Lions U23',away:'North Sunshine Eagles U23',status:'live' }];
+  const result=matchCatalogBackedFixtures([seniorLive],u23Catalog,20);
+  assert.equal(result.events.length,0);
+  assert.equal(result.matches.length,1);
+  assert.equal(result.matches[0].matched,false);
+  assert.equal(result.matches[0].reason,'BET365_LIVE_SQUAD_IDENTITY_MISMATCH');
+});
+
+test('matching U23 identities remain recoverable when the API-Football row is genuinely LIVE',()=>{
+  const u23Live=fixture({ id:777,status:'2H',home:'Bulleen Lions U23',away:'North Sunshine Eagles U23' });
+  const u23Catalog=[{ id:'68161086',home:'Bulleen Lions U23',away:'North Sunshine Eagles U23',status:'live' }];
+  const result=matchCatalogBackedFixtures([u23Live],u23Catalog,20);
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].fixtureId,777);
+  assert.equal(result.matches[0].matched,true);
+});
+
 test('catalog-backed recovery preserves strict identity matching with provider spelling aliases',()=>{
   const result=matchCatalogBackedFixtures([fixture()],catalog,20);
   assert.equal(result.events.length,1);
@@ -72,6 +102,7 @@ test('network recovery requests date fixtures and fails closed to catalog-matche
   assert.equal(requested.length,1);
   assert.match(requested[0],/\/fixtures\?date=2026-08-17$/);
   assert.equal(result.events.length,1);
+  assert.equal(result.diagnostics.source,'bet365_live_catalog_to_api_football_date_fixtures_v3');
   assert.equal(result.diagnostics.recoveredEvents,1);
   assert.equal(result.diagnostics.dateRowCatalogMatchedEvents,1);
   assert.equal(result.diagnostics.failClosed,true);
@@ -92,4 +123,21 @@ test('network recovery reports a matching date fixture with non-live status but 
   assert.equal(result.diagnostics.dateRowCatalogMatches.length,1);
   assert.equal(result.diagnostics.dateRowCatalogMatches[0].liveEligible,false);
   assert.equal(result.diagnostics.reason,'BET365_CATALOG_FIXTURE_FOUND_BUT_NOT_LIVE_IN_API_FOOTBALL');
+});
+
+test('network recovery classifies the real senior-vs-U23 case as not covered',async()=>{
+  const u23Catalog=[{ id:'68161086',home:'Bulleen Lions U23',away:'North Sunshine Eagles U23',startsAt:'2026-08-17T08:15:00Z',status:'live' }];
+  const result=await recoverApiFootballLiveEventsFromBet365Catalog(
+    { BETPRO_API_FOOTBALL_KEY:'test-key' },
+    u23Catalog,
+    {
+      nowMs:Date.parse('2026-08-17T10:10:00Z'),
+      requestRows:async()=>[fixture({id:1522163,status:'NS',home:'Bulleen Lions',away:'North Sunshine Eagles'})],
+      fetchImpl:async()=>{ throw new Error('unused'); }
+    }
+  );
+  assert.equal(result.events.length,0);
+  assert.equal(result.diagnostics.dateRowCatalogMatches.length,0);
+  assert.equal(result.diagnostics.dateRowCatalogMatchedEvents,0);
+  assert.equal(result.diagnostics.reason,'BET365_CATALOG_FIXTURE_NOT_COVERED_IN_API_FOOTBALL_DATE_ROWS');
 });
