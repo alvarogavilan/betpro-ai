@@ -136,9 +136,6 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       const fixtureId=fixture?.fixtureId;
       const matched=matchLiveEvent(fixture,catalog.events);
       if(!fixtureId||!matched.matched){matches.push({fixtureId,matched:false,reason:matched.reason,nearestCandidates:liveAdapter.nearestLiveCandidates(fixture,catalog.events)});continue;}
-      if(oddsQueryCount>=queryLimit){matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_ODDS_QUERY_BUDGET_EXCLUDED',matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});continue;}
-      oddsQueryCount+=1;
-      oddsQueryFixtureIds.push(fixtureId);
       const cached=await readCachedPayload(env,matched.event.id,nowMs);
       if(!cached){payloadCache.misses+=1;matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_LIVE_PAYLOAD_CACHE_MISSING',matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});continue;}
       payloadCache.hits+=1;
