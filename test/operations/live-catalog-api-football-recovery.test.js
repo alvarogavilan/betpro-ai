@@ -4,6 +4,7 @@ import {
   catalogRecoveryDates,
   liveFixtureRow,
   activeRateLimitState,
+  matchCatalogCoverageAcrossDateRows,
   matchCatalogBackedFixtures,
   recoverApiFootballLiveEventsFromBet365Catalog
 } from '../../src/operations/live-catalog-api-football-recovery.js';
@@ -42,6 +43,14 @@ test('catalog-first recovery will not spend another request inside an active rat
   assert.equal(activeRateLimitState(now,{ remaining:2,windowStartedAt:now-10_000 }),false);
 });
 
+test('date-row coverage diagnostics can identify a catalog fixture without making it live-eligible',()=>{
+  const result=matchCatalogCoverageAcrossDateRows([fixture({status:'FT'})],catalog,20);
+  assert.equal(result.length,1);
+  assert.equal(result[0].eventId,'bet365-1');
+  assert.equal(result[0].status,'FT');
+  assert.equal(result[0].liveEligible,false);
+});
+
 test('catalog-backed recovery preserves strict identity matching with provider spelling aliases',()=>{
   const result=matchCatalogBackedFixtures([fixture()],catalog,20);
   assert.equal(result.events.length,1);
@@ -64,5 +73,23 @@ test('network recovery requests date fixtures and fails closed to catalog-matche
   assert.match(requested[0],/\/fixtures\?date=2026-08-17$/);
   assert.equal(result.events.length,1);
   assert.equal(result.diagnostics.recoveredEvents,1);
+  assert.equal(result.diagnostics.dateRowCatalogMatchedEvents,1);
   assert.equal(result.diagnostics.failClosed,true);
+});
+
+test('network recovery reports a matching date fixture with non-live status but does not recover it',async()=>{
+  const result=await recoverApiFootballLiveEventsFromBet365Catalog(
+    { BETPRO_API_FOOTBALL_KEY:'test-key' },
+    catalog,
+    {
+      nowMs:Date.parse('2026-08-17T09:00:00Z'),
+      requestRows:async()=>[fixture({status:'FT'})],
+      fetchImpl:async()=>{ throw new Error('unused'); }
+    }
+  );
+  assert.equal(result.events.length,0);
+  assert.equal(result.diagnostics.recoveredEvents,0);
+  assert.equal(result.diagnostics.dateRowCatalogMatches.length,1);
+  assert.equal(result.diagnostics.dateRowCatalogMatches[0].liveEligible,false);
+  assert.equal(result.diagnostics.reason,'BET365_CATALOG_FIXTURE_FOUND_BUT_NOT_LIVE_IN_API_FOOTBALL');
 });
