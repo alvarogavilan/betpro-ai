@@ -6,7 +6,6 @@ PLIST="$HOME/Library/LaunchAgents/com.betpro.macnode.plist"
 SCRIPT="$REPO/ops/mac-node-heartbeat.sh"
 
 mkdir -p "$HOME/Library/LaunchAgents"
-chmod +x "$SCRIPT"
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
