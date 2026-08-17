@@ -191,6 +191,24 @@ function aggregateCoverage(events = []) {
   }
   return { quotedMarkets:quoted.size,bet365VerifiedMarkets:verified.size,signalsGenerated,picksReady,blocker:picksReady>0?null:'LIVE_MARKET_QUOTES_REQUIRED' };
 }
+function providerQuoteCount(diagnostics = {}) {
+  return Math.max(
+    Number(diagnostics?.bookmakerQuoteCount || 0),
+    Number(diagnostics?.bet365QuoteCount || 0),
+    Number(diagnostics?.quoteCount || 0),
+    Number(diagnostics?.lineCount || 0)
+  );
+}
+function resolveCoverageBlocker(coverage = {}, recovery = {}, automatic = {}) {
+  if (Number(coverage?.picksReady || 0) > 0) return null;
+  const signalsGenerated = Number(coverage?.signalsGenerated || 0);
+  const quoteCount = providerQuoteCount(automatic);
+  const failed = Array.isArray(recovery?.failed) ? recovery.failed : [];
+  const statisticsMissing = failed.some(item => String(item?.error || '') === 'LIVE_STATS_EMPTY');
+  if (quoteCount > 0 && signalsGenerated === 0 && statisticsMissing) return 'LIVE_STATS_MISSING';
+  if (quoteCount > 0 && signalsGenerated === 0) return 'LIVE_MARKET_SIGNAL_REQUIRED';
+  return 'LIVE_MARKET_QUOTES_REQUIRED';
+}
 function libraryCandidate(event = {}) { return { eventId:event.eventId || event.fixtureId,fixtureId:event.fixtureId,competition:event.competition || event.league?.name || event.fixture?.league?.name,competitionId:event.competitionId || event.league?.id || event.fixture?.league?.id,homeTeam:event.homeTeam || event.home || event.teams?.home?.name || event.fixture?.teams?.home?.name,awayTeam:event.awayTeam || event.away || event.teams?.away?.name || event.fixture?.teams?.away?.name,homeTeamId:event.homeTeamId || event.teams?.home?.id || event.fixture?.teams?.home?.id,awayTeamId:event.awayTeamId || event.teams?.away?.id || event.fixture?.teams?.away?.id }; }
 async function writeVerifiedScanSnapshot(env = {}, result = {}, now = Date.now()) {
   if (!env?.LIVE_KV?.put) return;
@@ -262,9 +280,11 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
   const pipelineTrace = automaticFeed.attempted ? bet365PipelineTrace(base.events || [],bet365Targets,automaticFeed?.diagnostics?.matches || [],events) : [];
-  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v7',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...aggregateCoverage(events) },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(base?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  const coverage = aggregateCoverage(events);
+  coverage.blocker = resolveCoverageBlocker(coverage,recovered.diagnostics,automaticFeed.diagnostics || {});
+  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v7',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(base?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }
-export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Targets, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
+export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Targets, recoverMatchedFixtureStatistics, attachLibraryEvidence, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, providerQuoteCount, resolveCoverageBlocker, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
 export default { runVerifiedLiveRadarScan };
