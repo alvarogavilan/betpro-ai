@@ -133,3 +133,41 @@ test('spends the LIVE odds budget only after fresh catalog matching',async()=>{
   assert.deepEqual(Object.keys(result.payloads),['3','4']);
   assert.equal(result.diagnostics.matches.find(item=>item.fixtureId===5).reason,'BET365_ODDS_QUERY_BUDGET_EXCLUDED');
 });
+
+test('reuses every fresh cached matched payload during cooldown without spending the paid odds budget',async()=>{
+  const nowMs=Date.parse('2026-08-17T07:00:00.000Z');
+  const kv=new MemoryKV();
+  const env={BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv};
+  const fixtures=[
+    {fixtureId:3,homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
+    {fixtureId:4,homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
+    {fixtureId:5,homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
+  ];
+  const catalog=[
+    {id:'event-3',homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
+    {id:'event-4',homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
+    {id:'event-5',homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
+  ];
+
+  await kv.put(prefetch.RATE_LIMIT_COOLDOWN_KEY,JSON.stringify({
+    until:'2026-08-17T07:10:00.000Z',
+    reason:'ODDS_API_IO_RATE_LIMITED',
+    source:'retry-after'
+  }));
+  await prefetch.writeLiveCatalogCache(env,catalog,nowMs-60_000);
+  for(const event of catalog) await prefetch.writeCachedPayload(env,event.id,payload(),nowMs-60_000);
+
+  let networkCalls=0;
+  const result=await prefetch.fetchBet365LivePayloads(env,fixtures,async()=>{
+    networkCalls+=1;
+    throw new Error('network_should_be_suppressed_during_cooldown');
+  },nowMs,{maxOddsQueries:2});
+
+  assert.equal(networkCalls,0);
+  assert.equal(result.diagnostics.suppressedByCooldown,true);
+  assert.equal(result.diagnostics.oddsQueryLimit,2);
+  assert.equal(result.diagnostics.oddsQueryCount,0);
+  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,[]);
+  assert.equal(result.diagnostics.payloadCache.hits,3);
+  assert.deepEqual(Object.keys(result.payloads),['3','4','5']);
+});
