@@ -43,3 +43,21 @@ test('workflow contains the guarded event route before the probability/value rou
   assert.match(workflow, /\(\?:\^\|_\)EV\(\?:_\|\$\)/);
   assert.doesNotMatch(workflow, /\/VALUE\|PROBABILITY\|EDGE\|EV\//);
 });
+
+test('exploratory-only markets are classified as an intentional exclusion, never as an unclassified engine defect', () => {
+  assert.match(workflow, /MARKET_EXPLORATORY_ONLY/);
+  assert.match(workflow, /category:'EXPECTED_MARKET_EXCLUSION'/);
+  assert.match(workflow, /intentional exclusion, not a pick-engine defect/);
+  const exploratoryIndex = workflow.indexOf("category:'EXPECTED_MARKET_EXCLUSION'");
+  const unclassifiedIndex = workflow.indexOf("category:'UNCLASSIFIED_CURRENT_BLOCKER'");
+  assert.notEqual(exploratoryIndex, -1);
+  assert.notEqual(unclassifiedIndex, -1);
+  assert.ok(exploratoryIndex < unclassifiedIndex);
+});
+
+test('exploratory-only routing explicitly preserves automatic market eligibility boundaries', () => {
+  const routeLine = workflow.split('\n').find(line => line.includes("category:'EXPECTED_MARKET_EXCLUSION'"));
+  assert.ok(routeLine);
+  assert.match(routeLine, /Preserve the exploratory-only market boundary/);
+  assert.match(routeLine, /instead of widening automatic market eligibility/);
+});
