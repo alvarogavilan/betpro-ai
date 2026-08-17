@@ -5,9 +5,11 @@ const { exactFixtureMatch } = require('./api-football-third-bookmaker');
 const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 
 const BET365_BOOKMAKER_ID = 8;
-// API-Football documents PREMATCH /odds as updating every 3 hours.
-// This window is provider-specific: it does NOT change LIVE freshness or other providers.
-const MAX_QUOTE_AGE_MS = 3 * 60 * 60 * 1000;
+// BetPro's mandatory PREMATCH quote freshness remains 15 minutes. API-Football may
+// publish PREMATCH /odds less frequently, but a provider-fresh quote older than this
+// cannot pass the downstream pick gate and must not stop targeted recovery before a
+// later candidate with genuinely fresh Bet365 data gets a chance.
+const MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const MAX_DATES = 2;
 // Bounded Bet365-first universe scan. Production run 31486275685 on 2026-08-11
 // traversed all 10 allowed pages for the current date while API-Football declared
