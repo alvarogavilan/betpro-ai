@@ -7,6 +7,7 @@ import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
 import { criticalWindowActive } from '../intelligence/api-football-priority-reservation.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
+import { recoverApiFootballLiveEventsFromBet365Catalog } from './live-catalog-api-football-recovery.js';
 
 const { verifyRadarCandidates } = verifier;
 const { buildApiFootballLiveRadar } = radarAdapter;
@@ -22,15 +23,6 @@ const DEFAULT_LIVE_SCAN_LIMIT = 20;
 const MAX_LIVE_SCAN_LIMIT = 20;
 const DEFAULT_BET365_QUERY_LIMIT = 8;
 const MAX_BET365_QUERY_LIMIT = 8;
-// 2026-08-04 (issue #837 follow-through): real evidence -- production-verified-live-pick-watch.yml
-// polls /api/admin/live/radar/matching-diagnostics 4x/hour plus on every push to
-// src/runtime/**|src/operations/**, despite its own comment claiming this reads status "without
-// triggering providers". The handler actually called runVerifiedLiveRadarScan directly, which
-// unconditionally attempts up to statisticsRecoveryLimit real API-Football /fixtures/statistics
-// calls via recoverMatchedFixtureStatistics regardless of any cache freshness -- a previously
-// uncounted, always-fresh real consumer competing with the PREMATCH path for the same shared
-// per-minute budget. Persisting the real result here lets the diagnostics endpoint serve the last
-// real scan instead of triggering its own.
 const VERIFIED_SCAN_SNAPSHOT_KEY = 'betpro:live-api:verified-scan-snapshot-v1';
 const VERIFIED_SCAN_SNAPSHOT_KV_TTL_SECONDS = 1_500;
 
@@ -98,9 +90,6 @@ function bet365AutomaticQueryPlan(events = [], queryLimit = DEFAULT_BET365_QUERY
 }
 function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) { return [...events].sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0)).slice(0,limit); }
 function rateLimitFailureSince(diagnostics = {}, startIndex = 0) { return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || ''))); }
-// Instrumentation: traces every fixture API-Football reported as live through the exact stage it
-// dropped out of the Bet365 pipeline (query-target budget, identity matching, odds payload fetch,
-// or usable markets), so a fixture loss can be pinned down without guessing from aggregate counts.
 function bet365PipelineTrace(baseEvents = [],queryTargets = [],matchesDiagnostics = [],finalEvents = []) {
   const queryTargetIds = new Set(queryTargets.map(target => String(target.fixtureId)));
   const matchByFixtureId = new Map(matchesDiagnostics.map(match => [String(match.fixtureId),match]));
@@ -128,17 +117,8 @@ function bet365PipelineTraceSummary(trace = []) {
   return summary;
 }
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
-// 2026-08-09 (issue #837, CEO architectural directive): apiBase defaults to the official host
-// (unchanged behavior) unless the caller resolves BETPRO_API_FOOTBALL_PROXY_BASE_URL from env and
-// threads it through, routing this real per-tick LIVE statistics-recovery consumer through the
-// same dedicated fixed egress IP as every other real API-Football call.
 async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
-  return requestRows({
-    url:`${apiBase}${path}`,
-    headers:{ 'x-apisports-key':key },
-    fetchImpl,
-    store
-  });
+  return requestRows({ url:`${apiBase}${path}`,headers:{ 'x-apisports-key':key },fetchImpl,store });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
 async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
@@ -202,12 +182,7 @@ function aggregateCoverage(events = []) {
   return { quotedMarkets:quoted.size,bet365VerifiedMarkets:verified.size,signalsGenerated,picksReady,blocker:picksReady>0?null:'LIVE_MARKET_QUOTES_REQUIRED' };
 }
 function providerQuoteCount(diagnostics = {}) {
-  return Math.max(
-    Number(diagnostics?.bookmakerQuoteCount || 0),
-    Number(diagnostics?.bet365QuoteCount || 0),
-    Number(diagnostics?.quoteCount || 0),
-    Number(diagnostics?.lineCount || 0)
-  );
+  return Math.max(Number(diagnostics?.bookmakerQuoteCount || 0),Number(diagnostics?.bet365QuoteCount || 0),Number(diagnostics?.quoteCount || 0),Number(diagnostics?.lineCount || 0));
 }
 function resolveCoverageBlocker(coverage = {}, recovery = {}, automatic = {}) {
   if (Number(coverage?.picksReady || 0) > 0) return null;
@@ -249,49 +224,69 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const queryLimit = bet365QueryLimit(env,options);
   const base = await runLiveRadarScan(env, { ...options,limit:scanLimit,deferStatistics });
   const rateLimitErrors = apiFootballRateLimitErrors(base);
-  const apiFootballRetry = {
-    attempted:false,
-    delayMs:0,
-    recovered:false,
-    deferredToNextCron:rateLimitErrors.length > 0,
-    reason:rateLimitErrors.length > 0 ? 'RATE_LIMIT_RETRY_DEFERRED_TO_NEXT_CRON' : null
-  };
+  const apiFootballRetry = { attempted:false,delayMs:0,recovered:false,deferredToNextCron:rateLimitErrors.length > 0,reason:rateLimitErrors.length > 0 ? 'RATE_LIMIT_RETRY_DEFERRED_TO_NEXT_CRON' : null };
   if (!base?.ok) return base;
+
+  let workingBase = base;
+  let catalogCache = null;
+  let catalogFirstRecovery = { attempted:false,source:'bet365_live_catalog_to_api_football_date_fixtures_v1',catalogEvents:0,recoveredEvents:0,failClosed:true,reason:null };
+  let priorityWindowActive = false;
+  if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
+    catalogCache = await readLiveCatalogCache(env,nowMs);
+    priorityWindowActive = await criticalWindowActive(env,nowMs);
+    if (!(base?.events || []).length && catalogCache?.events?.length && !priorityWindowActive) {
+      const recoveredCatalogBase = await recoverApiFootballLiveEventsFromBet365Catalog(env,catalogCache.events,{ ...options,nowMs,limit:scanLimit });
+      catalogFirstRecovery = recoveredCatalogBase.diagnostics;
+      if (recoveredCatalogBase.events.length) {
+        workingBase = {
+          ...base,
+          mode:'api-football-live-radar-catalog-recovered-v1',
+          liveFixturesReceived:recoveredCatalogBase.events.length,
+          eventsAnalyzed:recoveredCatalogBase.events.length,
+          actionableEvents:0,
+          events:recoveredCatalogBase.events,
+          candidates:[]
+        };
+      }
+    } else if (!(base?.events || []).length && !catalogCache?.events?.length) {
+      catalogFirstRecovery = { ...catalogFirstRecovery,reason:'BET365_LIVE_CATALOG_CACHE_EMPTY' };
+    } else if (!(base?.events || []).length && priorityWindowActive) {
+      catalogFirstRecovery = { ...catalogFirstRecovery,catalogEvents:Number(catalogCache?.events?.length||0),reason:'PREMATCH_PRIORITY_WINDOW_ACTIVE' };
+    }
+  }
+
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null,deferredForPriority:false };
-  const automaticPlan = bet365AutomaticQueryPlan(base.events || [],queryLimit);
+  const automaticPlan = bet365AutomaticQueryPlan(workingBase.events || [],queryLimit);
   let bet365Targets = automaticPlan.targets;
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
-    // Cached provider identity may improve ordering, but never shrinks the fixture universe. The
-    // fresh catalog inside fetchBet365LivePayloads remains authoritative and the paid /odds budget
-    // is applied only after strict fresh-catalog matching.
-    const catalogCache=await readLiveCatalogCache(env,nowMs);
-    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(base.events || [],catalogCache.events);
-    // 2026-08-06 (issue #837): the PREMATCH quiet-window reservation (api-football-priority-
-    // reservation.js) previously only gated LIVE's API-Football calls (live-radar-admin.js) --
-    // this odds-api.io Bet365 payload fetch ran unconditionally, so LIVE kept competing for the
-    // same shared odds-api.io per-minute budget during a reserved PREMATCH critical window,
-    // confirmed by three consecutive real scans failing with RATE_LIMITED even after reserving.
-    if (await criticalWindowActive(env,nowMs)) {
+    if (!catalogCache) catalogCache=await readLiveCatalogCache(env,nowMs);
+    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(workingBase.events || [],catalogCache.events);
+    if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
       automaticFeed.deferredForPriority=true;
     } else {
       automaticFeed.attempted=true;
-      try { const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs,{ maxOddsQueries:automaticPlan.maxOddsQueries }); payloads=fetched.payloads; automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(base?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))}; }
-      catch (error) { automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]'); }
+      try {
+        const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs,{ maxOddsQueries:automaticPlan.maxOddsQueries });
+        payloads=fetched.payloads;
+        automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))};
+      } catch (error) {
+        automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
+      }
     }
   }
-  const recovered = await recoverMatchedFixtureStatistics(env,base,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
-  const recoveredBase = { ...base,events:recovered.events };
+  const recovered = await recoverMatchedFixtureStatistics(env,workingBase,payloads,{ ...options,requireBet365Match:automaticFeed.attempted });
+  const recoveredBase = { ...workingBase,events:recovered.events };
   const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
   const registryBootstrap = await bootstrapLiveRegistrySnapshot(verifiedEvents.filter(event => Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0),env,{ nowMs });
   const library = await attachLibraryEvidence(verifiedEvents,env);
   const events = library.events;
   const candidates = events.filter(event => event?.radar?.allowed && Array.isArray(event?.radar?.recommendedMarkets) && event.radar.recommendedMarkets.length > 0);
   const verifiedCandidates = candidates.filter(event => event?.radar?.marketCoverage?.completeForPick === true);
-  const pipelineTrace = automaticFeed.attempted ? bet365PipelineTrace(base.events || [],bet365Targets,automaticFeed?.diagnostics?.matches || [],events) : [];
+  const pipelineTrace = automaticFeed.attempted ? bet365PipelineTrace(workingBase.events || [],bet365Targets,automaticFeed?.diagnostics?.matches || [],events) : [];
   const coverage = aggregateCoverage(events);
   coverage.blocker = resolveCoverageBlocker(coverage,recovered.diagnostics,automaticFeed.diagnostics || {});
-  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v7',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(base.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(base?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(base.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v8',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(workingBase.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,registryBootstrap,apiFootballRetry,catalogFirstRecovery,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(workingBase?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(workingBase.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }
