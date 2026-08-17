@@ -3,13 +3,14 @@ import radarAdapter from '../intelligence/api-football-live-radar-adapter.js';
 import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 
-const { requestApiFootballRows } = backpressure;
+const { requestApiFootballRows, apiFootballRateSnapshot } = backpressure;
 const { buildApiFootballLiveRadar } = radarAdapter;
 const { matchLiveEvent } = liveAdapter;
 
 const LIVE_STATUS_SHORTS = new Set(['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE']);
 const MAX_RECOVERY_DATES = 2;
 const MAX_RECOVERED_EVENTS = 20;
+const RATE_STATE_HOLD_MS = 60_250;
 
 function apiFootballKey(env = {}) {
   return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim();
@@ -43,6 +44,16 @@ function fixtureStatusShort(fixture = {}) {
 
 function liveFixtureRow(fixture = {}) {
   return LIVE_STATUS_SHORTS.has(fixtureStatusShort(fixture));
+}
+
+function activeRateLimitState(nowMs = Date.now(), snapshot = apiFootballRateSnapshot()) {
+  const remaining = Number(snapshot?.remaining);
+  const windowStartedAt = Number(snapshot?.windowStartedAt);
+  return Number.isFinite(remaining)
+    && remaining <= 0
+    && Number.isFinite(windowStartedAt)
+    && windowStartedAt > 0
+    && nowMs - windowStartedAt < RATE_STATE_HOLD_MS;
 }
 
 function fixtureToRadarEvent(fixture = {}) {
@@ -92,6 +103,7 @@ function matchCatalogBackedFixtures(rows = [], catalogEvents = [], limit = MAX_R
 async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEvents = [], options = {}) {
   const catalog = Array.isArray(catalogEvents) ? catalogEvents : [];
   const limit = Math.max(1, Math.min(MAX_RECOVERED_EVENTS, Number(options.limit) || MAX_RECOVERED_EVENTS));
+  const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   const diagnostics = {
     attempted: false,
     source: 'bet365_live_catalog_to_api_football_date_fixtures_v1',
@@ -108,10 +120,11 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   if (!catalog.length) return { events: [], diagnostics: { ...diagnostics, reason: 'BET365_LIVE_CATALOG_EMPTY' } };
   const key = apiFootballKey(env);
   if (!key) return { events: [], diagnostics: { ...diagnostics, reason: 'API_FOOTBALL_KEY_MISSING' } };
+  if (activeRateLimitState(nowMs)) return { events: [], diagnostics: { ...diagnostics, reason: 'API_FOOTBALL_RATE_LIMIT_STATE_ACTIVE' } };
   const fetchImpl = options.fetchImpl || fetch;
   const requestRows = options.requestRows || requestApiFootballRows;
   const apiBase = resolveApiFootballBaseUrl(env);
-  const dates = catalogRecoveryDates(catalog, Number.isFinite(options.nowMs) ? options.nowMs : Date.now());
+  const dates = catalogRecoveryDates(catalog, nowMs);
   diagnostics.attempted = true;
   diagnostics.dates = dates;
   const rows = [];
@@ -139,5 +152,5 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   return { events: matched.events, diagnostics };
 }
 
-export { LIVE_STATUS_SHORTS, MAX_RECOVERY_DATES, MAX_RECOVERED_EVENTS, utcDateKey, catalogRecoveryDates, fixtureStatusShort, liveFixtureRow, fixtureToRadarEvent, matchCatalogBackedFixtures, recoverApiFootballLiveEventsFromBet365Catalog };
+export { LIVE_STATUS_SHORTS, MAX_RECOVERY_DATES, MAX_RECOVERED_EVENTS, RATE_STATE_HOLD_MS, utcDateKey, catalogRecoveryDates, fixtureStatusShort, liveFixtureRow, activeRateLimitState, fixtureToRadarEvent, matchCatalogBackedFixtures, recoverApiFootballLiveEventsFromBet365Catalog };
 export default { recoverApiFootballLiveEventsFromBet365Catalog };
