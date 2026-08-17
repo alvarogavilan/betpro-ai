@@ -94,3 +94,42 @@ test('exposes the normalized catalog event identities used for matching, not jus
   assert.equal(result.diagnostics.catalogEventDetails[0].away,'sevilla');
   assert.equal(result.diagnostics.matches[0].matched,false);
 });
+
+test('spends the LIVE odds budget only after fresh catalog matching',async()=>{
+  const nowMs=Date.parse('2026-08-17T06:30:00.000Z');
+  const kv=new MemoryKV();
+  const calls=[];
+  const fixtures=[
+    {fixtureId:1,homeTeam:'Missing One',awayTeam:'Missing Two'},
+    {fixtureId:2,homeTeam:'Also Missing',awayTeam:'Still Missing'},
+    {fixtureId:3,homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
+    {fixtureId:4,homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
+    {fixtureId:5,homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
+  ];
+  const catalog=[
+    {id:'event-3',homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
+    {id:'event-4',homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
+    {id:'event-5',homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
+  ];
+  const result=await prefetch.fetchBet365LivePayloads(
+    {BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},
+    fixtures,
+    async url=>{
+      calls.push(url);
+      const parsed=new URL(url);
+      if(parsed.pathname==='/v3/events')return response(catalog);
+      if(parsed.pathname==='/v3/odds')return response(payload());
+      throw new Error(`unexpected_${parsed.pathname}`);
+    },
+    nowMs,
+    {maxOddsQueries:2}
+  );
+  const oddsCalls=calls.filter(url=>new URL(url).pathname==='/v3/odds');
+  assert.equal(oddsCalls.length,2);
+  assert.deepEqual(oddsCalls.map(url=>new URL(url).searchParams.get('eventId')),['event-3','event-4']);
+  assert.equal(result.diagnostics.oddsQueryLimit,2);
+  assert.equal(result.diagnostics.oddsQueryCount,2);
+  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,[3,4]);
+  assert.deepEqual(Object.keys(result.payloads),['3','4']);
+  assert.equal(result.diagnostics.matches.find(item=>item.fixtureId===5).reason,'BET365_ODDS_QUERY_BUDGET_EXCLUDED');
+});
