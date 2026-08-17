@@ -61,3 +61,20 @@ test('exploratory-only routing explicitly preserves automatic market eligibility
   assert.match(routeLine, /Preserve the exploratory-only market boundary/);
   assert.match(routeLine, /instead of widening automatic market eligibility/);
 });
+
+test('controller skips an expected exploratory exclusion and searches ranked rejection reasons for an actionable blocker', () => {
+  assert.match(workflow, /reportedBlocker/);
+  assert.match(workflow, /fallbackCandidates/);
+  assert.match(workflow, /rejectionReasons/);
+  assert.match(workflow, /sort\(\(a,b\)=>b\.count-a\.count\|\|a\.index-b\.index\)/);
+  assert.match(workflow, /if\(route\.category==='EXPECTED_MARKET_EXCLUSION'\)/);
+  assert.match(workflow, /if\(candidateRoute\.category==='EXPECTED_MARKET_EXCLUSION'\)continue/);
+  assert.match(workflow, /blocker=candidate/);
+  assert.match(workflow, /route=candidateRoute/);
+});
+
+test('controller evidence records both the reported and actionable blockers', () => {
+  assert.match(workflow, /classification:\{reportedBlocker,blocker,category:route\.category/);
+  assert.match(workflow, /\*\*Reported blocker:\*\*/);
+  assert.match(workflow, /\*\*Current actionable blocker:\*\*/);
+});
