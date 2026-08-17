@@ -57,5 +57,5 @@ test('date recovery still rejects non-LIVE fixture statuses before downstream ve
   assert.equal(result.events.length,0);
   assert.equal(result.diagnostics.liveRowsReceived,0);
   assert.equal(result.diagnostics.dateRowCatalogMatchedEvents,1);
-  assert.equal(result.diagnostics.reason,'NO_API_FOOTBALL_LIVE_FIXTURES_ON_RECOVERY_DATES');
+  assert.equal(result.diagnostics.reason,'BET365_CATALOG_FIXTURE_FOUND_BUT_NOT_LIVE_IN_API_FOOTBALL');
 });
