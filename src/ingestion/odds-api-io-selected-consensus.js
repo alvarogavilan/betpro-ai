@@ -149,7 +149,7 @@ async function fetchSelectedBookmakerConsensus(adapter,env={},fetchImpl=fetch,no
   const accepted=[],pending=[],scanCandidates=candidates.slice(0,MAX_SCAN_LIMIT);
 
   const multiLimit=Math.max(1,Number(adapter?.MAX_MULTI_EVENT_IDS)||10);
-  if(scanCandidates.length>multiLimit&&typeof adapter?.fetchMultiEventConsensus==='function'){
+  if(scanCandidates.length>=multiLimit&&typeof adapter?.fetchMultiEventConsensus==='function'){
     discovery.batchRequest=true;
     for(let offset=0;offset<scanCandidates.length;offset+=multiLimit){
       if(accepted.length||discovery.rateLimited||discovery.capabilityBlocked)break;
