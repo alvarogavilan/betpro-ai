@@ -19,3 +19,4 @@ deploy exact main after time-bound PREMATCH team-news verification (#1059) — 2
 deploy exact main with bounded Bet365 recovery v113 — 2026-08-15T15:12+02:00
 deploy exact main with scoped known-429 Bet365 recovery v114 — 2026-08-15T18:45+02:00
 deploy exact main with indexed PREMATCH CPU fix v115 — 2026-08-15T21:34+02:00
+deploy exact main after LIVE catalog-first odds-budget fix — 2026-08-17T10:37+02:00
