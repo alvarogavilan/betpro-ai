@@ -40,7 +40,7 @@ test('section diagnostics never hide absent provenance or update dates',()=>{
 });
 
 test('protected Bible query includes a read-only completeness report',async()=>{
-  const response=await handleInteractiveBibleAdmin(new Request('https://worker/api/admin/bible/query?q=picks',{headers:{'x-admin-token':'admin'}}),{BETPRO_ADMIN_TOKEN:'admin'});
+  const response=await handleInteractiveBibleAdmin(new Request('https://worker/api/admin/bible/query?q=picks&staleAfterDays=365',{headers:{'x-admin-token':'admin'}}),{BETPRO_ADMIN_TOKEN:'admin'});
   assert.equal(response.status,200);
   const body=await response.json();
   assert.equal(body.readOnly,true);
