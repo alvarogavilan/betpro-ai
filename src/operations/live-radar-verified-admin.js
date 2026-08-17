@@ -4,7 +4,7 @@ const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
 const LIVE_BET365_STATS_RECOVERY_LIMIT = 2;
 const LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE = 1;
-const VERIFIED_LIVE_RUNTIME_REVISION = '2026-07-20-live-stats-second-target-budgeted-v5';
+const VERIFIED_LIVE_RUNTIME_REVISION = '2026-08-17-live-diagnostics-stats-bottleneck-v6';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
@@ -21,6 +21,42 @@ function sameText(left,right){
 }
 function safety(){
   return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true };
+}
+function numeric(value){ const parsed=Number(value); return Number.isFinite(parsed) ? parsed : 0; }
+
+// Provider quote ingestion and verified market signals are intentionally different stages.
+// Production can have fresh Bet365 quote rows but zero signals when LIVE sporting evidence is
+// missing. Expose both stages separately so watchers do not misdiagnose that state as a quote miss.
+export function verifiedLiveDiagnostics(result={}){
+  const automatic=result?.bet365Verification?.automaticFeed?.diagnostics||{};
+  const recovery=result?.matchedStatisticsRecovery||{};
+  const failed=Array.isArray(recovery?.failed)?recovery.failed:[];
+  const statisticsEmpty=failed.some(item=>text(item?.error)==='LIVE_STATS_EMPTY');
+  const statisticsMissing=statisticsEmpty || (Array.isArray(result?.events) && result.events.some(event=>text(event?.statisticsError).length>0));
+  const providerQuoteCount=Math.max(
+    numeric(automatic?.bookmakerQuoteCount),
+    numeric(automatic?.bet365QuoteCount),
+    numeric(automatic?.quoteCount),
+    numeric(automatic?.lineCount)
+  );
+  const signalsGenerated=numeric(result?.marketCoverage?.signalsGenerated);
+  const quotedMarkets=numeric(result?.marketCoverage?.quotedMarkets);
+  const payloadFixturesReceived=numeric(result?.bet365Verification?.payloadFixturesReceived);
+  let nearestBlocker=result?.marketCoverage?.blocker||null;
+  if(providerQuoteCount>0 && signalsGenerated===0 && statisticsMissing) nearestBlocker='LIVE_STATS_MISSING';
+  else if(providerQuoteCount>0 && signalsGenerated===0) nearestBlocker='LIVE_MARKET_SIGNAL_REQUIRED';
+  return {
+    providerQuoteCount,
+    bet365QuoteCount:numeric(automatic?.bet365QuoteCount),
+    payloadFixturesReceived,
+    signalsGenerated,
+    quotedMarkets,
+    statisticsRecoveryAttempted:recovery?.attempted===true,
+    statisticsTargetedFixtures:Array.isArray(recovery?.targetedFixtureIds)?recovery.targetedFixtureIds.length:0,
+    statisticsRecoveredFixtures:Array.isArray(recovery?.recoveredFixtureIds)?recovery.recoveredFixtureIds.length:0,
+    statisticsEmpty,
+    nearestBlocker
+  };
 }
 
 export function verifiedLiveScanOptions(body={}){
@@ -55,11 +91,11 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
       statisticsRecoveryLimit:LIVE_BET365_STATS_RECOVERY_LIMIT,
       emptyStatisticsAttemptsPerFixture:LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE
     };
-    return json({ ...result,runtimeConfig },result?.ok?200:424);
+    return json({ ...result,runtimeConfig,liveDiagnostics:verifiedLiveDiagnostics(result) },result?.ok?200:424);
   }catch(error){
     const detail=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
     return json({ ok:false,error:'VERIFIED_LIVE_RADAR_SCAN_FAILED',detail,safety:fixedSafety },424);
   }
 }
 
-export default { handleVerifiedLiveRadarAdmin,verifiedLiveScanOptions };
+export default { handleVerifiedLiveRadarAdmin,verifiedLiveScanOptions,verifiedLiveDiagnostics };
