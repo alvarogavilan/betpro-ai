@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   catalogRecoveryDates,
   liveFixtureRow,
+  activeRateLimitState,
   matchCatalogBackedFixtures,
   recoverApiFootballLiveEventsFromBet365Catalog
 } from '../../src/operations/live-catalog-api-football-recovery.js';
@@ -32,6 +33,13 @@ test('only genuine live API-Football statuses are accepted',()=>{
   assert.equal(liveFixtureRow(fixture({status:'2H'})),true);
   assert.equal(liveFixtureRow(fixture({status:'NS'})),false);
   assert.equal(liveFixtureRow(fixture({status:'FT'})),false);
+});
+
+test('catalog-first recovery will not spend another request inside an active rate-limit window',()=>{
+  const now=Date.parse('2026-08-17T09:00:00Z');
+  assert.equal(activeRateLimitState(now,{ remaining:0,windowStartedAt:now-10_000 }),true);
+  assert.equal(activeRateLimitState(now,{ remaining:0,windowStartedAt:now-70_000 }),false);
+  assert.equal(activeRateLimitState(now,{ remaining:2,windowStartedAt:now-10_000 }),false);
 });
 
 test('catalog-backed recovery preserves strict identity matching with provider spelling aliases',()=>{
