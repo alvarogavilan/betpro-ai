@@ -5,7 +5,7 @@ import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-
 
 const { requestApiFootballRows, apiFootballRateSnapshot } = backpressure;
 const { buildApiFootballLiveRadar } = radarAdapter;
-const { matchLiveEvent } = liveAdapter;
+const { matchLiveEvent, fixtureSquadIdentityCompatible } = liveAdapter;
 
 const LIVE_STATUS_SHORTS = new Set(['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE']);
 const MAX_RECOVERY_DATES = 2;
@@ -74,6 +74,10 @@ function fixtureToRadarEvent(fixture = {}) {
   };
 }
 
+function squadCompatibleCatalog(event = {}, catalogEvents = []) {
+  return (Array.isArray(catalogEvents) ? catalogEvents : []).filter(catalogEvent => fixtureSquadIdentityCompatible(event, catalogEvent));
+}
+
 function matchCatalogCoverageAcrossDateRows(rows = [], catalogEvents = [], limit = MAX_COVERAGE_DIAGNOSTICS) {
   const diagnostics = [];
   const seenFixtures = new Set();
@@ -81,7 +85,9 @@ function matchCatalogCoverageAcrossDateRows(rows = [], catalogEvents = [], limit
   for (const fixture of Array.isArray(rows) ? rows : []) {
     const event = fixtureToRadarEvent(fixture);
     if (!event.fixtureId || seenFixtures.has(String(event.fixtureId))) continue;
-    const match = matchLiveEvent(event, catalogEvents);
+    const compatibleCatalog = squadCompatibleCatalog(event, catalogEvents);
+    if (!compatibleCatalog.length) continue;
+    const match = matchLiveEvent(event, compatibleCatalog);
     if (match?.matched !== true) continue;
     seenFixtures.add(String(event.fixtureId));
     diagnostics.push({
@@ -109,7 +115,12 @@ function matchCatalogBackedFixtures(rows = [], catalogEvents = [], limit = MAX_R
     if (!liveFixtureRow(fixture)) continue;
     const event = fixtureToRadarEvent(fixture);
     if (!event.fixtureId || seenFixtures.has(String(event.fixtureId))) continue;
-    const match = matchLiveEvent(event, catalogEvents);
+    const compatibleCatalog = squadCompatibleCatalog(event, catalogEvents);
+    if (!compatibleCatalog.length) {
+      diagnostics.push({ fixtureId:event.fixtureId,homeTeam:event.homeTeam,awayTeam:event.awayTeam,matched:false,eventId:null,reason:'BET365_LIVE_SQUAD_IDENTITY_MISMATCH',strategy:null,score:null });
+      continue;
+    }
+    const match = matchLiveEvent(event, compatibleCatalog);
     diagnostics.push({
       fixtureId: event.fixtureId,
       homeTeam: event.homeTeam,
@@ -134,7 +145,7 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   const diagnostics = {
     attempted: false,
-    source: 'bet365_live_catalog_to_api_football_date_fixtures_v2',
+    source: 'bet365_live_catalog_to_api_football_date_fixtures_v3',
     catalogEvents: catalog.length,
     dates: [],
     requests: 0,
@@ -186,5 +197,5 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   return { events: matched.events, diagnostics };
 }
 
-export { LIVE_STATUS_SHORTS, MAX_RECOVERY_DATES, MAX_RECOVERED_EVENTS, MAX_COVERAGE_DIAGNOSTICS, RATE_STATE_HOLD_MS, utcDateKey, catalogRecoveryDates, fixtureStatusShort, liveFixtureRow, activeRateLimitState, fixtureToRadarEvent, matchCatalogCoverageAcrossDateRows, matchCatalogBackedFixtures, recoverApiFootballLiveEventsFromBet365Catalog };
+export { LIVE_STATUS_SHORTS, MAX_RECOVERY_DATES, MAX_RECOVERED_EVENTS, MAX_COVERAGE_DIAGNOSTICS, RATE_STATE_HOLD_MS, utcDateKey, catalogRecoveryDates, fixtureStatusShort, liveFixtureRow, activeRateLimitState, fixtureToRadarEvent, squadCompatibleCatalog, matchCatalogCoverageAcrossDateRows, matchCatalogBackedFixtures, recoverApiFootballLiveEventsFromBet365Catalog };
 export default { recoverApiFootballLiveEventsFromBet365Catalog };
