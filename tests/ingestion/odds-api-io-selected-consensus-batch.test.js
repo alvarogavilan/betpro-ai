@@ -39,6 +39,54 @@ test('12 selected-consensus candidates use two /odds/multi price calls and zero 
   assert.equal(result.events.length,0,'two bookmakers must still fail closed; batching never relaxes MIN_VALID_BOOKMAKERS=3');
 });
 
+test('exactly 10 selected-consensus candidates use one /odds/multi request and zero single-event requests',async()=>{
+  const now=Date.parse('2026-08-08T16:00:00.000Z'),fresh='2026-08-08T15:59:00.000Z';
+  const candidates=Array.from({length:10},(_,index)=>candidate(now,index+1));
+  const calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    calls.push({path:parsed.pathname,eventId:parsed.searchParams.get('eventId'),eventIds:parsed.searchParams.get('eventIds')});
+    if(parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.pathname.endsWith('/odds/multi')){
+      const ids=parsed.searchParams.get('eventIds').split(',');
+      assert.equal(ids.length,10,'exact provider capacity should be served by one batch');
+      return response(ids.map(id=>twoBookPayload(id,fresh)));
+    }
+    if(parsed.pathname.endsWith('/odds'))throw new Error('single-event odds call must not be used at exact batch capacity');
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,now,candidates,['Bet365','Winamax FR']);
+  assert.equal(result.discovery.batchRequest,true);
+  assert.equal(result.discovery.oddsApiIoPriceRequests,1);
+  assert.equal(result.discovery.candidatesExamined,10);
+  assert.equal(calls.filter(call=>call.path.endsWith('/odds/multi')).length,1);
+  assert.equal(calls.filter(call=>call.path.endsWith('/odds')).length,0);
+  assert.equal(result.events.length,0,'batch threshold change must not relax three-bookmaker consensus');
+});
+
+test('9 selected-consensus candidates preserve the individual request path below batch capacity',async()=>{
+  const now=Date.parse('2026-08-08T16:00:00.000Z'),fresh='2026-08-08T15:59:00.000Z';
+  const candidates=Array.from({length:9},(_,index)=>candidate(now,index+1));
+  const calls=[];
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    calls.push(parsed.pathname);
+    if(parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
+    if(parsed.pathname.endsWith('/odds/multi'))throw new Error('multi request must not be used below provider batch capacity');
+    if(parsed.pathname.endsWith('/odds'))return response(twoBookPayload(parsed.searchParams.get('eventId'),fresh));
+    throw new Error(`unexpected_request:${url}`);
+  };
+
+  const result=await fetchSelectedBookmakerConsensus(adapter,{BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,now,candidates,['Bet365','Winamax FR']);
+  assert.equal(result.discovery.batchRequest,false);
+  assert.equal(result.discovery.oddsApiIoPriceRequests,9);
+  assert.equal(result.discovery.candidatesExamined,9);
+  assert.equal(calls.filter(path=>path.endsWith('/odds/multi')).length,0);
+  assert.equal(calls.filter(path=>path.endsWith('/odds')).length,9);
+  assert.equal(result.events.length,0,'below-threshold behavior must remain fail-closed');
+});
+
 test('a 429 on the first /odds/multi call fails closed after exactly one price request and never falls back to per-event calls',async()=>{
   const now=Date.parse('2026-08-08T16:00:00.000Z');
   const candidates=Array.from({length:12},(_,index)=>candidate(now,index+1));
