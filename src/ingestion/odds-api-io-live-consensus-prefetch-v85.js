@@ -81,10 +81,6 @@ function catalogEventDetails(events=[]){return events.map(event=>({eventId:Strin
 function payloadBookmakers(payload={}){return Object.keys(payload?.bookmakers||{}).filter(Boolean);}
 function rateLimited(error){return Number(error?.status)===429||/429|rate.?limit|too many requests/i.test(String(error?.message||error));}
 function oddsFixtureBudget(options={}){const configured=Number(options.maxOddsQueries);return Number.isFinite(configured)&&configured>=1?Math.max(1,Math.floor(configured)):Infinity;}
-// Provider catalog evidence on 2026-08-16 showed two deterministic transliteration differences
-// that blocked otherwise identical LIVE fixtures: Nizhniy/Nizhny and Dinamo/Dynamo. Keep this
-// alias layer deliberately tiny and identity-only; it does not lower fuzzy thresholds, reverse
-// teams, or relax any quote/market/pick gate.
 function providerSpellingAlias(value){return text(value).replace(/\bnizhniy\b/gi,'nizhny').replace(/\bdinamo\b/gi,'dynamo');}
 function normalizedIdentityTokens(value){return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);}
 function canonicalSquadQualifier(token){
@@ -163,6 +159,15 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
     const fixtureId=fixture?.fixtureId;
     const matched=matchLiveEvent(fixture,catalog.events);
     if(!fixtureId||!matched.matched){matches.push({fixtureId,matched:false,reason:matched.reason,nearestCandidates:liveAdapter.nearestLiveCandidates(fixture,catalog.events)});continue;}
+    payloadCache.attempted=true;
+    const cached=await readCachedPayload(env,matched.event.id,nowMs);
+    if(cached){
+      payloadCache.hits+=1;
+      payloads[String(fixtureId)]=cached.payload;
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:'fresh_cache',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
+      continue;
+    }
+    payloadCache.misses+=1;
     if(oddsQueryCount>=queryLimit){matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_ODDS_QUERY_BUDGET_EXCLUDED',matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});continue;}
     oddsQueryCount+=1;
     oddsQueryFixtureIds.push(fixtureId);
