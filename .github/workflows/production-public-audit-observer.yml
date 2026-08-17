@@ -74,13 +74,14 @@ jobs:
             {match:/TELEGRAM|PRIVATE_REVIEW|RECEIPT/,category:'PRIVATE_REVIEW_DELIVERY',priority:2,action:'Repair only the private-review delivery or receipt persistence path. Keep the valid candidate unchanged.'},
             {match:/BET365|BOOKMAKER|EXACT_MARKET|MARKET_IDENTITY|QUOTE/,category:'BET365_OR_EXACT_MARKET',priority:3,action:'Correct the Bet365 exact market/selection/line join or quote freshness. Do not substitute another bookmaker for Bet365.'},
             {match:/API_FOOTBALL|FIXTURE|LIVE_STAT|STATISTICS|PROVIDER|RATE_LIMIT|QUOTA/,category:'PROVIDER_OR_LIVE_STATISTICS',priority:4,action:'Restore real fixture/statistics access using configured providers, cache and bounded retries. Do not fabricate fixtures or statistics.'},
-            {match:/HISTORICAL|SPORTING_EVIDENCE|MARKET_EVIDENCE|INTELLIGENCE_EVIDENCE|EVIDENCE_JOIN/,category:'EVIDENCE_JOIN',priority:5,action:'Repair only the missing historical, sporting or market evidence join for the already identified fixture.'},
-            {match:/VALUE|PROBABILITY|EDGE|EV/,category:'PROBABILITY_OR_VALUE',priority:6,action:'Audit probability, implied probability, edge and expected-value inputs. Do not lower thresholds merely to force a pick.'},
-            {match:/COMMITTEE|VETO|REJECTED/,category:'COMMITTEE_DECISION',priority:7,action:'Expose the exact committee veto and correct only invalid or missing inputs. Preserve legitimate vetoes and thresholds.'},
-            {match:/STALE|UNREADABLE|NO_CURRENT|AUDIT/,category:'OBSERVABILITY',priority:8,action:'Restore fresh persisted production evidence before changing the decision pipeline.'}
+            {match:/EVENT_NOT_ALLOWED_OR_STARTED|EVENT_ALREADY_STARTED|PREMATCH_EVENT_ALREADY_STARTED|EVENT_INELIGIBLE|STARTED_EVENT/,category:'EVENT_ELIGIBILITY',priority:5,action:'Audit event eligibility and scheduling boundaries. Exclude already-started or otherwise ineligible PREMATCH events before expensive evidence/Value work; do not widen allowed-event rules merely to force a pick.'},
+            {match:/HISTORICAL|SPORTING_EVIDENCE|MARKET_EVIDENCE|INTELLIGENCE_EVIDENCE|EVIDENCE_JOIN/,category:'EVIDENCE_JOIN',priority:6,action:'Repair only the missing historical, sporting or market evidence join for the already identified fixture.'},
+            {match:/VALUE|PROBABILITY|EDGE|(?:^|_)EV(?:_|$)/,category:'PROBABILITY_OR_VALUE',priority:7,action:'Audit probability, implied probability, edge and expected-value inputs. Do not lower thresholds merely to force a pick.'},
+            {match:/COMMITTEE|VETO|REJECTED/,category:'COMMITTEE_DECISION',priority:8,action:'Expose the exact committee veto and correct only invalid or missing inputs. Preserve legitimate vetoes and thresholds.'},
+            {match:/STALE|UNREADABLE|NO_CURRENT|AUDIT/,category:'OBSERVABILITY',priority:9,action:'Restore fresh persisted production evidence before changing the decision pipeline.'}
           ];
           const route=routes.find(item=>item.match.test(blocker))||{
-            category:'UNCLASSIFIED_CURRENT_BLOCKER',priority:9,
+            category:'UNCLASSIFIED_CURRENT_BLOCKER',priority:10,
             action:'Inspect the sanitized audit and current main runtime, then create one focused fix for the first reproducible blocker.'
           };
 
