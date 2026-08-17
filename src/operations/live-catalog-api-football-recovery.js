@@ -160,7 +160,7 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   const nowMs = Number.isFinite(options.nowMs) ? options.nowMs : Date.now();
   const diagnostics = {
     attempted: false,
-    source: 'bet365_live_catalog_to_api_football_date_fixtures_v4',
+    source: 'bet365_live_catalog_to_api_football_date_fixtures_v3',
     catalogEvents: catalog.length,
     dates: [],
     requests: 0,
@@ -208,9 +208,13 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
   const matched = matchCatalogBackedFixtures(rows, catalog, limit);
   diagnostics.matches = matched.matches;
   diagnostics.recoveredEvents = liveCandidates.length;
-  diagnostics.reason = liveCandidates.length
-    ? (matched.events.length ? null : 'API_FOOTBALL_LIVE_DATE_CANDIDATES_REQUIRE_DOWNSTREAM_BET365_VERIFY')
-    : 'NO_API_FOOTBALL_LIVE_FIXTURES_ON_RECOVERY_DATES';
+  if (liveCandidates.length) {
+    diagnostics.reason = matched.events.length ? null : 'API_FOOTBALL_LIVE_DATE_CANDIDATES_REQUIRE_DOWNSTREAM_BET365_VERIFY';
+  } else if (diagnostics.dateRowCatalogMatches.length) {
+    diagnostics.reason = 'BET365_CATALOG_FIXTURE_FOUND_BUT_NOT_LIVE_IN_API_FOOTBALL';
+  } else {
+    diagnostics.reason = 'BET365_CATALOG_FIXTURE_NOT_COVERED_IN_API_FOOTBALL_DATE_ROWS';
+  }
   return { events: liveCandidates, diagnostics };
 }
 
