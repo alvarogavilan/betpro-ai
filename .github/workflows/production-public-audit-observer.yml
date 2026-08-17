@@ -1,8 +1,8 @@
-name: Autonomous Production Operations Controller v75
+name: Autonomous Production Operations Controller v76
 
 # Cloudflare remains the sole recurring provider executor.
 # This controller only reads the sanitized public audit endpoint, classifies the
-# nearest blocker and maintains GitHub operational evidence. It performs zero
+# nearest actionable blocker and maintains GitHub operational evidence. It performs zero
 # provider, Shadow Ledger, Telegram, X, betting or payment calls.
 
 on:
@@ -17,7 +17,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: betpro-autonomous-production-operations-v75
+  group: betpro-autonomous-production-operations-v76
   cancel-in-progress: true
 
 env:
@@ -60,7 +60,7 @@ jobs:
           const readText=p=>{try{return fs.readFileSync(p,'utf8').trim();}catch{return '';}};
           const audit=readJson('production-audit.json');
           const httpStatus=Number(readText('production-audit-http.txt'))||null;
-          const blocker=String(
+          const reportedBlocker=String(
             audit?.nearestCurrentBlocker ||
             audit?.currentBlocker ||
             audit?.lanes?.prematch?.nearestBlocker ||
@@ -81,10 +81,38 @@ jobs:
             {match:/MARKET_EXPLORATORY_ONLY/,category:'EXPECTED_MARKET_EXCLUSION',priority:9,action:'Preserve the exploratory-only market boundary. This is an intentional exclusion, not a pick-engine defect; inspect the next actionable rejection or provider blocker instead of widening automatic market eligibility.'},
             {match:/STALE|UNREADABLE|NO_CURRENT|AUDIT/,category:'OBSERVABILITY',priority:10,action:'Restore fresh persisted production evidence before changing the decision pipeline.'}
           ];
-          const route=routes.find(item=>item.match.test(blocker))||{
+          const classify=blocker=>routes.find(item=>item.match.test(blocker))||{
             category:'UNCLASSIFIED_CURRENT_BLOCKER',priority:11,
             action:'Inspect the sanitized audit and current main runtime, then create one focused fix for the first reproducible blocker.'
           };
+          const normalizeBlocker=value=>String(value||'').trim().toUpperCase();
+          const rejectionRows=[
+            ...(Array.isArray(audit?.scheduler?.rejectionReasons)?audit.scheduler.rejectionReasons:[]),
+            ...(Array.isArray(audit?.lanes?.prematch?.rejectionReasons)?audit.lanes.prematch.rejectionReasons:[]),
+            ...(Array.isArray(audit?.prematch?.rejectionReasons)?audit.prematch.rejectionReasons:[])
+          ].map((row,index)=>({
+            blocker:normalizeBlocker(typeof row==='string'?row:(row?.reason||row?.code)),
+            count:Number(typeof row==='object'&&row!==null?row.count:0)||0,
+            index
+          })).filter(row=>row.blocker);
+          const fallbackCandidates=[
+            ...rejectionRows.sort((a,b)=>b.count-a.count||a.index-b.index).map(row=>row.blocker),
+            normalizeBlocker(audit?.lanes?.prematch?.nearestBlocker),
+            normalizeBlocker(audit?.lanes?.live?.nearestBlocker),
+            normalizeBlocker(audit?.provider?.error)
+          ].filter(Boolean);
+
+          let blocker=reportedBlocker;
+          let route=classify(blocker);
+          if(route.category==='EXPECTED_MARKET_EXCLUSION'){
+            for(const candidate of fallbackCandidates){
+              const candidateRoute=classify(candidate);
+              if(candidateRoute.category==='EXPECTED_MARKET_EXCLUSION')continue;
+              blocker=candidate;
+              route=candidateRoute;
+              break;
+            }
+          }
 
           const generatedAt=new Date().toISOString();
           const lastRunAt=audit?.freshness?.lastRunAt||audit?.scheduler?.lastRunAt||null;
@@ -99,9 +127,9 @@ jobs:
             sha:process.env.GITHUB_SHA,
             event:process.env.GITHUB_EVENT_NAME,
             observedAt:generatedAt,
-            mode:'autonomous_read_only_operations_controller_v75',
+            mode:'autonomous_read_only_operations_controller_v76',
             httpStatus,
-            classification:{blocker,category:route.category,priority:route.priority,recommendedAction:route.action},
+            classification:{reportedBlocker,blocker,category:route.category,priority:route.priority,recommendedAction:route.action},
             runtime:{build:audit?.build||null,lastRunAt,ageMinutes,stale,picksReadyForReview:picksReady,verifiedPrivateReceipt:verifiedReceipt},
             audit,
             safety:{providerRequestsExecuted:0,shadowWrites:0,telegramRequests:0,xRequests:0,betting:false,payments:false,thresholdsChanged:false}
@@ -113,7 +141,7 @@ jobs:
             : stale
               ? 'BLOCKED: production evidence is stale or unreadable.'
               : `BLOCKED at ${route.category}: ${blocker}`;
-          const actionBody=`## Autonomous operations status\n\n**Status:** ${status}\n\n**Priority:** ${route.priority}\n\n**Current blocker:** \`${blocker}\`\n\n**Required next action:** ${route.action}\n\n**Production build:** \`${audit?.build||'unknown'}\`\n\n**Last runtime cycle:** ${lastRunAt||'not reported'}\n\n**Audit age:** ${ageMinutes??'unknown'} minutes\n\n**Picks ready for review:** ${picksReady}\n\n**Verified private Telegram receipt:** ${verifiedReceipt?'yes':'no'}\n\n### Immutable safety boundary\nBet365, exact market identity, LIVE statistics, evidence, Value, committee vetoes and human review remain mandatory. No automatic betting or payments.\n\nRun: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          const actionBody=`## Autonomous operations status\n\n**Status:** ${status}\n\n**Priority:** ${route.priority}\n\n**Reported blocker:** \`${reportedBlocker}\`\n\n**Current actionable blocker:** \`${blocker}\`\n\n**Required next action:** ${route.action}\n\n**Production build:** \`${audit?.build||'unknown'}\`\n\n**Last runtime cycle:** ${lastRunAt||'not reported'}\n\n**Audit age:** ${ageMinutes??'unknown'} minutes\n\n**Picks ready for review:** ${picksReady}\n\n**Verified private Telegram receipt:** ${verifiedReceipt?'yes':'no'}\n\n### Immutable safety boundary\nBet365, exact market identity, LIVE statistics, evidence, Value, committee vetoes and human review remain mandatory. No automatic betting or payments.\n\nRun: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
           fs.writeFileSync('next-action.md',actionBody);
           NODE
 
@@ -124,7 +152,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by autonomous operations controller v75. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
+          body=$(printf 'Updated automatically by autonomous operations controller v76. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
           gh issue edit "$PRIMARY_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
 
       - name: Maintain one autonomous next-action issue
@@ -145,7 +173,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: autonomous-production-operations-v75-${{ github.run_id }}
+          name: autonomous-production-operations-v76-${{ github.run_id }}
           retention-days: 30
           if-no-files-found: error
           path: |
