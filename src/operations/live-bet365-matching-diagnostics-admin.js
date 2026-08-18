@@ -6,6 +6,7 @@ const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function list(value){ return Array.isArray(value) ? value : []; }
 function object(value){ return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
+function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:0; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
 function tokenFrom(request){
   const bearer=text(request.headers.get('authorization'));
@@ -20,6 +21,24 @@ function sameText(left,right){
 }
 function safety(){
   return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true,teamNamesExposed:true,oddsExposed:false,scopeAdminOnly:true };
+}
+function operationalLiveSummary(status={}){
+  const live=object(status?.live);
+  return {
+    lastRealRunAt:text(live.lastRealRunAt)||text(status?.lastRealLiveRunAt)||null,
+    fixturesReceived:number(live.fixturesReceived),
+    eventsAnalyzed:number(live.eventsAnalyzed),
+    catalogEvents:number(live.bet365CatalogEvents),
+    queryTargets:number(live.bet365QueryTargets),
+    matchedFixtures:number(live.bet365MatchedFixtures),
+    payloadFixtures:number(live.bet365PayloadFixtures),
+    statisticsRecovered:number(live.statisticsRecovered),
+    marketSignals:number(live.marketSignals),
+    quotedMarkets:number(live.quotedMarkets),
+    verifiedMarkets:number(live.verifiedMarkets),
+    blockers:list(live.blockers).map(text).filter(Boolean),
+    nearestBlocker:text(live.nearestBlocker)||null
+  };
 }
 // Redacted read-only trace: counts and canonical market/selection/line/period identifiers only,
 // derived entirely from data this same scan already computed in memory (no new provider call, no
@@ -61,18 +80,22 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
   if(request.method!=='GET') return json({ ok:false,error:'method_not_allowed',safety:fixedSafety },405);
   if(!sameText(tokenFrom(request),env.BETPRO_ADMIN_TOKEN)) return json({ ok:false,error:'unauthorized',safety:fixedSafety },401);
   let rejectionReasons=[];
+  let pickLaneStatus=null;
   try{
-    const pickLaneStatus=await readPickLaneOperationalStatus(env);
+    pickLaneStatus=await readPickLaneOperationalStatus(env);
     rejectionReasons=list(object(pickLaneStatus?.scheduler).rejectionReasons);
   }catch(_){}
   const snapshot=await readVerifiedScanSnapshot(env);
   const result=snapshot?.result||null;
   const diagnostics=object(object(object(result?.bet365Verification).automaticFeed).diagnostics);
+  const operationalLive=operationalLiveSummary(pickLaneStatus||{});
   return json({
     ok:true,
     at:new Date().toISOString(),
     snapshotAvailable:Boolean(snapshot),
     snapshotAgeSeconds:snapshot?Math.round(Math.max(0,Date.now()-snapshot.savedAt)/1000):null,
+    snapshotMissingReason:snapshot?null:'VERIFIED_SCAN_SNAPSHOT_UNAVAILABLE',
+    operationalLive,
     matches:list(diagnostics.matches),
     queryTargets:list(diagnostics.queryTargetDetails),
     catalogEvents:list(diagnostics.catalogEventDetails),
@@ -84,5 +107,5 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
   });
 }
 
-export { verificationTraceEntries };
-export default { handleLiveBet365MatchingDiagnosticsAdmin, verificationTraceEntries };
+export { verificationTraceEntries, operationalLiveSummary };
+export default { handleLiveBet365MatchingDiagnosticsAdmin, verificationTraceEntries, operationalLiveSummary };
