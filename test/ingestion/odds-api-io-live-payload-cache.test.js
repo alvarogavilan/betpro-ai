@@ -103,3 +103,37 @@ test('cooldown path still reuses only fresh cached payloads without provider odd
   assert.deepEqual(result.diagnostics.payloadCache,{attempted:true,hits:1,misses:0});
   assert.equal(result.diagnostics.matches[0].quoteMode,'fresh_cache_during_cooldown');
 });
+
+test('after the first 429 LIVE continues cache-only and harvests fresh later payloads without more provider calls', async()=>{
+  const laterCachedPayload=payload('later-cache');
+  const kv=memoryKv({
+    [prefetch.payloadCacheKey('event-6')]:JSON.stringify({eventId:'event-6',fetchedAt:new Date(NOW-3*60*1000).toISOString(),payload:laterCachedPayload})
+  });
+  const env={BETPRO_ODDS_API_IO_KEY:'secret',LIVE_KV:kv};
+  const fixtures=[
+    {fixtureId:'fixture-5',homeTeam:'Iota',awayTeam:'Kappa'},
+    {fixtureId:'fixture-6',homeTeam:'Lambda',awayTeam:'Mu'},
+    {fixtureId:'fixture-7',homeTeam:'Nu',awayTeam:'Xi'}
+  ];
+  const catalog={events:[
+    {id:'event-5',home:'Iota',away:'Kappa',date:'2026-08-17T14:30:00.000Z',status:'live'},
+    {id:'event-6',home:'Lambda',away:'Mu',date:'2026-08-17T14:30:00.000Z',status:'live'},
+    {id:'event-7',home:'Nu',away:'Xi',date:'2026-08-17T14:30:00.000Z',status:'live'}
+  ],attempts:[],suppressed:false,cooldown:null};
+  let providerCalls=0;
+  const fetchImpl=async()=>{providerCalls+=1;return response({message:'rate limited'},429);};
+
+  const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:3}));
+
+  assert.equal(providerCalls,1);
+  assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
+  assert.equal(result.diagnostics.oddsQueryCount,1);
+  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,['fixture-5']);
+  assert.deepEqual(result.diagnostics.payloadCache,{attempted:true,hits:1,misses:2});
+  assert.equal(result.payloads['fixture-6'].marker,'later-cache');
+  const laterCachedMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-6');
+  assert.equal(laterCachedMatch.quoteMode,'fresh_cache_after_rate_limit');
+  assert.equal(laterCachedMatch.cacheUsed,true);
+  const laterMissingMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-7');
+  assert.equal(laterMissingMatch.reason,'BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT');
+});
