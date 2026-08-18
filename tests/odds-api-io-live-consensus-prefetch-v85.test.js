@@ -44,7 +44,7 @@ test('does not spend a Bet365 fallback request after rate limiting',async()=>{
   assert.equal(calls,1);
 });
 
-test('stops the matched LIVE odds batch on the first 429 and stores the shared cooldown',async()=>{
+test('stops provider odds calls on the first 429 but continues cache-only diagnostics for later matches',async()=>{
   const nowMs=Date.parse('2026-07-25T21:30:00.000Z');
   const kv=new MemoryKV();
   const calls=[];
@@ -66,9 +66,11 @@ test('stops the matched LIVE odds batch on the first 429 and stores the shared c
   );
   assert.equal(calls.filter(url=>new URL(url).pathname==='/v3/odds').length,1);
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
-  assert.equal(result.diagnostics.matches.length,1);
+  assert.equal(result.diagnostics.matches.length,2);
   assert.equal(result.diagnostics.matches[0].fixtureId,1);
   assert.equal(result.diagnostics.matches[0].reason,'odds_api_io_http_429');
+  assert.equal(result.diagnostics.matches[1].fixtureId,2);
+  assert.equal(result.diagnostics.matches[1].reason,'BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT');
   assert.equal(result.diagnostics.cooldown.reason,'ODDS_API_IO_RATE_LIMITED');
   assert.equal(result.diagnostics.cooldown.source,'retry-after');
   assert.ok(await kv.get(prefetch.RATE_LIMIT_COOLDOWN_KEY));
