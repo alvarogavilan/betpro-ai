@@ -18,7 +18,7 @@ function laneCounts(raw={},lane='PREMATCH'){
   const funnel=zeroStages(stages);
   const fixtures=number(raw.fixturesReceived,number(raw.eventsReceived));
   funnel.fixturesReceived=fixtures;
-  funnel.fixturesIdentityMatched=number(raw.fixturesIdentityMatched,number(raw.eventsAnalyzed));
+  funnel.fixturesIdentityMatched=number(raw.fixturesIdentityMatched,live?number(raw.bet365MatchedFixtures,number(raw.eventsAnalyzed)):number(raw.eventsAnalyzed));
   funnel.fixturesWithinWindow=number(raw.fixturesWithinWindow,funnel.fixturesIdentityMatched);
   funnel.marketsReceived=number(raw.marketsReceived,number(raw.quotedMarkets));
   funnel.exactMarketsMatched=number(raw.exactMarketsMatched,number(raw.verifiedMarkets));
