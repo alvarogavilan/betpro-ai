@@ -43,15 +43,34 @@ function cycleBlockers(raw={},lane='PREMATCH'){
   if(!blockers.length&&nearest&&number(raw.fixturesReceived,number(raw.eventsReceived))===0)blockers.push(nearest);
   return [...new Set(blockers)].slice(0,12).map(code=>({stage:'fixturesReceived',code,detail:null,status:inferStatusFromBlocker(code)||'EVALUATED_AND_FAILED'}));
 }
+function mappedBlockerStage(blocker,stages=[]){
+  const code=text(blocker).toUpperCase();
+  if(!code)return null;
+  const mapping=[
+    [['FIXTURE','EVENT_NOT_ALLOWED','EVENT_ELIGIBILITY'],'fixturesIdentityMatched'],
+    [['WINDOW'],'fixturesWithinWindow'],
+    [['MARKET_IDENTITY'],'exactMarketsMatched'],
+    [['BET365'],'bet365Fresh'],
+    [['CONSENSUS','INDEPENDENT_MODEL','INSUFFICIENT_BOOKMAKERS'],'marketDepthEligible'],
+    [['HISTORICAL'],'historicalEvidenceComplete'],
+    [['SPORTING','TEAM_NEWS'],'sportingEvidenceComplete'],
+    [['MARKET_EVIDENCE'],'marketEvidenceComplete'],
+    [['STAT'],'currentStatisticsComplete'],
+    [['SIGNAL'],'currentSignalsGenerated'],
+    [['EXPECTED_VALUE','NON_POSITIVE_EDGE','EDGE_NOT_POSITIVE','VALUE'],'valuePassed'],
+    [['COMMITTEE'],'committeeApproved'],
+    [['SHADOW_LEDGER'],'shadowLedgerPersisted'],
+    [['TELEGRAM'],'telegramDelivered']
+  ];
+  for(const [needles,stage] of mapping){if(stages.includes(stage)&&needles.some(needle=>code.includes(needle)))return stage;}
+  return null;
+}
 function candidateBlockerCounts(raw={},stages=[]){
   const counts=zeroStages(stages);
   const total=number(raw.fixturesReceived,number(raw.eventsReceived));
   if(total<=0)return counts;
-  const nearest=text(raw.nearestBlocker);
-  if(!nearest)return counts;
-  const mapping=[['FIXTURE','fixturesIdentityMatched'],['WINDOW','fixturesWithinWindow'],['MARKET_IDENTITY','exactMarketsMatched'],['BET365','bet365Fresh'],['CONSENSUS','marketDepthEligible'],['INDEPENDENT_MODEL','marketDepthEligible'],['HISTORICAL','historicalEvidenceComplete'],['SPORTING','sportingEvidenceComplete'],['MARKET_EVIDENCE','marketEvidenceComplete'],['STAT','currentStatisticsComplete'],['SIGNAL','currentSignalsGenerated'],['VALUE','valuePassed'],['COMMITTEE','committeeApproved'],['SHADOW_LEDGER','shadowLedgerPersisted'],['TELEGRAM','telegramDelivered']];
-  const hit=mapping.find(([needle])=>nearest.includes(needle));
-  if(hit&&counts[hit[1]]!==undefined)counts[hit[1]]=1;
+  const stage=mappedBlockerStage(raw.nearestBlocker,stages);
+  if(stage&&counts[stage]!==undefined)counts[stage]=1;
   return counts;
 }
 function furthestCandidate(raw={},funnel={},stages=[]){
@@ -65,7 +84,9 @@ function furthestCandidate(raw={},funnel={},stages=[]){
 function nearestBlocker(raw={},lane='PREMATCH',candidate=null,cycles=[]){
   if(!candidate){const blocker=cycles[0]||null;return{route:`${lane}_NO_CANDIDATE`,stage:blocker?.stage||'fixturesReceived',status:blocker?.status||null,blockerCode:blocker?.code||null,blockerDetail:blocker?.detail||null};}
   const code=text(raw.nearestBlocker)||null;
-  return{route:routeName(lane,candidate.lane,true),stage:candidate.nextRequiredStage,status:inferStatusFromBlocker(code),blockerCode:code,blockerDetail:null};
+  const stages=lane==='LIVE'?LIVE_STAGES:COMMON_STAGES;
+  const mappedStage=mappedBlockerStage(code,stages);
+  return{route:routeName(lane,candidate.lane,true),stage:mappedStage||candidate.nextRequiredStage,status:inferStatusFromBlocker(code),blockerCode:code,blockerDetail:null};
 }
 function downstream(candidate,stages){if(!candidate)return stages.slice();const index=candidate.stageReached?stages.indexOf(candidate.stageReached):-1;return stages.slice(index+1);}
 function schedulerEntry(raw={},fallbackRoute){return{lastRun:raw.lastRun||raw.lastRunAt||raw.at||null,nextRun:raw.nextRun||raw.nextRunAt||null,routeExecuted:text(raw.routeExecuted||raw.cron)||fallbackRoute,conclusion:text(raw.conclusion)||(raw.skipped===true?'SKIPPED':raw.ok===false?'FAILED':'COMPLETED')};}
@@ -81,4 +102,4 @@ export function buildPickStatusObservability(status={},env={}){
   return{schemaVersion:SCHEMA_VERSION,evidenceAvailable:true,observedAt:new Date().toISOString(),runtimeVersion:text(status.version||env.BETPRO_RUNTIME_BUILD)||null,deploymentSha:text(env.BETPRO_DEPLOYMENT_SHA||env.CF_VERSION_METADATA?.id)||null,schedulers:{prematch:schedulerEntry(object(status.scheduler?.prematch),'prematch-governed-cycle'),live:schedulerEntry(object(status.scheduler?.live),'live-governed-cycle')},providers:providerEntries(status),cycleBlockers:{prematch:prematchCycles,live:liveCycles},funnel:{prematch:prematchFunnel,live:liveFunnel},furthestCandidate:{prematch:prematchCandidate,live:liveCandidate},candidateBlockerCounts:{prematch:candidateBlockerCounts(prematchRaw,COMMON_STAGES),live:candidateBlockerCounts(liveRaw,LIVE_STAGES)},nearestBlocker:{prematch:nearestBlocker(prematchRaw,'PREMATCH',prematchCandidate,prematchCycles),live:nearestBlocker(liveRaw,'LIVE',liveCandidate,liveCycles)},downstreamNotEvaluated:{prematch:downstream(prematchCandidate,COMMON_STAGES),live:downstream(liveCandidate,LIVE_STAGES)},privacy:{stableFixtureRefsExposed:false,teamNamesExposed:false,playerNamesExposed:false,telegramReceiptIdsExposed:false}};
 }
 
-export{SCHEMA_VERSION,COMMON_STAGES,LIVE_STAGES,zeroStages,inferStatusFromBlocker,laneCounts,cycleBlockers,candidateBlockerCounts,furthestCandidate,nearestBlocker,downstream};
+export{SCHEMA_VERSION,COMMON_STAGES,LIVE_STAGES,zeroStages,inferStatusFromBlocker,laneCounts,cycleBlockers,mappedBlockerStage,candidateBlockerCounts,furthestCandidate,nearestBlocker,downstream};
