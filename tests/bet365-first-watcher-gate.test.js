@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const manualObserverPath = new URL('../.github/workflows/production-first-pick-hourly-watch.yml', import.meta.url);
-const scheduledObserverPath = new URL('../.github/workflows/production-verified-live-pick-watch.yml', import.meta.url);
-const manualObserver = fs.readFileSync(manualObserverPath, 'utf8');
-const scheduledObserver = fs.readFileSync(scheduledObserverPath, 'utf8');
+const governedObserverPath = new URL('../.github/workflows/production-first-pick-hourly-watch.yml', import.meta.url);
+const fallbackObserverPath = new URL('../.github/workflows/manual-production-observer.yml', import.meta.url);
+const governedObserver = fs.readFileSync(governedObserverPath, 'utf8');
+const fallbackObserver = fs.readFileSync(fallbackObserverPath, 'utf8');
 function executable(source){return source.split('\n').filter(line=>!line.trim().startsWith('#')).join('\n');}
 
-test('manual production watcher is observer-only and never bypasses Bet365 through provider execution', () => {
-  const active=executable(manualObserver);
+test('governed production observer is manual-only and never bypasses Bet365 through provider execution', () => {
+  const active=executable(governedObserver);
   assert.match(active, /workflow_dispatch:/);
   assert.doesNotMatch(active, /schedule:/);
   assert.match(active, /Read persisted production status without provider execution/);
@@ -20,34 +20,41 @@ test('manual production watcher is observer-only and never bypasses Bet365 throu
   assert.doesNotMatch(active, /--request POST/);
 });
 
-test('observer workflows preserve zero provider effects and mandatory human review', () => {
-  const manual=executable(manualObserver),scheduled=executable(scheduledObserver);
-  assert.match(manual, /humanReviewRequired:true/);
-  assert.match(manual, /externalEffectsExecuted:false/);
-  assert.match(manual, /telegram:false/);
-  assert.match(manual, /x:false/);
-  assert.match(manual, /betting:false/);
-  assert.match(manual, /payments:false/);
-  assert.match(scheduled, /humanReviewRequired:true/);
-  assert.match(scheduled, /providerCalls:false/);
-  assert.match(scheduled, /automaticBetting:false/);
-  assert.match(scheduled, /payments:false/);
-  assert.match(scheduled, /providerRequestsExecuted:0/);
+test('manual production observers preserve zero provider and publication effects', () => {
+  const governed=executable(governedObserver),fallback=executable(fallbackObserver);
+  assert.match(governed, /humanReviewRequired:true/);
+  assert.match(governed, /externalEffectsExecuted:false/);
+  assert.match(governed, /telegram:false/);
+  assert.match(governed, /x:false/);
+  assert.match(governed, /betting:false/);
+  assert.match(governed, /payments:false/);
+  assert.match(fallback, /readOnly:true/);
+  assert.match(fallback, /providerCalls:false/);
+  assert.match(fallback, /telegram:false/);
+  assert.match(fallback, /xPublish:false/);
+  assert.match(fallback, /betting:false/);
+  assert.match(fallback, /payments:false/);
+  assert.doesNotMatch(fallback, /--request POST/);
 });
 
-test('scheduled production watcher observes the complete governed status without launching providers', () => {
-  const active=executable(scheduledObserver);
-  assert.match(active, /cron: '7,22,37,52 \* \* \* \*'/);
-  assert.match(active, /Read persisted production status without triggering providers/);
-  assert.match(active, /Read persisted LIVE matching diagnostics without triggering providers/);
+test('fallback production observer reads governed status and LIVE diagnostics without launching providers', () => {
+  const active=executable(fallbackObserver);
+  assert.match(active, /workflow_dispatch:/);
+  assert.doesNotMatch(active, /schedule:/);
   assert.match(active, /\/api\/operations\/pick-status/);
   assert.match(active, /\/api\/admin\/live\/radar\/matching-diagnostics/);
+  assert.doesNotMatch(active, /readiness\/run|recoveryProbe|select-peer/);
   assert.doesNotMatch(active, /--request POST/);
 });
 
-test('manual and scheduled observers use non-cancelling queues', () => {
-  for (const source of [manualObserver,scheduledObserver]) assert.match(source,/cancel-in-progress: false/);
-  assert.match(manualObserver,/group: betpro-production-first-pick-manual-observer-v63/);
-  assert.match(scheduledObserver,/group: betpro-production-provider-watch/);
-  assert.equal(scheduledObserver.includes('cancel-in-progress: true'),false);
+test('observer concurrency matches the zero-schedule manual topology', () => {
+  assert.match(governedObserver,/group: betpro-production-first-pick-manual-observer-v63/);
+  assert.match(governedObserver,/cancel-in-progress: false/);
+  assert.match(fallbackObserver,/group: betpro-manual-production-observer/);
+  assert.match(fallbackObserver,/cancel-in-progress: true/);
+  for (const source of [governedObserver,fallbackObserver]) {
+    const active=executable(source);
+    assert.match(active,/workflow_dispatch:/);
+    assert.doesNotMatch(active,/schedule:/);
+  }
 });
