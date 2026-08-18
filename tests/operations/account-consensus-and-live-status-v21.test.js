@@ -70,7 +70,7 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
     privateReviewSummary:{failed:0}
   });
   assert.equal(status.version,STATUS_VERSION);
-  assert.equal(status.live.nearestBlocker,'BET365_LIVE_EVENT_NOT_FOUND');
+  assert.equal(status.live.nearestBlocker,'odds_api_io_http_404');
 
   const kv=new MemoryKV(),calls=[];
   const fetchImpl=async(_url,options)=>{
@@ -82,7 +82,7 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
   assert.equal(calls.length,1);
   assert.match(calls[0].text,/catálogo Bet365 3/);
   assert.match(calls[0].text,/emparejados 1\/2/);
-  assert.match(calls[0].text,/bloqueo BET365_LIVE_EVENT_NOT_FOUND/);
+  assert.match(calls[0].text,/bloqueo odds_api_io_http_404/);
   assert.doesNotMatch(calls[0].text,/bloqueo NO_VERIFIED_LIVE_CANDIDATES/);
   assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
 });
