@@ -48,3 +48,46 @@ test('LIVE Bet365 identity count keeps using matched fixtures rather than analyz
   assert.equal(result.funnel.live.fixturesReceived,9);
   assert.equal(result.funnel.live.fixturesIdentityMatched,4);
 });
+
+test('ODDS_API_IO rate limit never marks API_FOOTBALL as rate limited', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{
+      live:{
+        attempted:true,
+        fixturesReceived:12,
+        bet365QueryTargets:12,
+        nearestBlocker:'ODDS_API_IO_RATE_LIMITED',
+        providerErrors:[]
+      }
+    }
+  });
+
+  const apiFootball=result.providers.find(row=>row.provider==='API_FOOTBALL');
+  const oddsApiIo=result.providers.find(row=>row.provider==='ODDS_API_IO');
+  assert.equal(apiFootball.response,'OK');
+  assert.equal(apiFootball.rateLimit.limited,false);
+  assert.equal(apiFootball.freshDataObtained,true);
+  assert.equal(oddsApiIo.response,'RATE_LIMITED');
+  assert.equal(oddsApiIo.rateLimit.limited,true);
+});
+
+test('API_FOOTBALL provider error still marks only API_FOOTBALL as rate limited', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{
+      live:{
+        attempted:true,
+        fixturesReceived:0,
+        bet365QueryTargets:0,
+        nearestBlocker:'API_FOOTBALL_RATE_LIMITED',
+        providerErrors:['API_FOOTBALL_RATE_LIMITED']
+      }
+    }
+  });
+
+  const apiFootball=result.providers.find(row=>row.provider==='API_FOOTBALL');
+  const oddsApiIo=result.providers.find(row=>row.provider==='ODDS_API_IO');
+  assert.equal(apiFootball.response,'RATE_LIMITED');
+  assert.equal(apiFootball.rateLimit.limited,true);
+  assert.equal(oddsApiIo.response,'NOT_ATTEMPTED');
+  assert.equal(oddsApiIo.rateLimit.limited,false);
+});
