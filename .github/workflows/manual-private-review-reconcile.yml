@@ -1,0 +1,52 @@
+name: Manual Private Review Reconcile
+
+# Cost policy: Cloudflare's governed cron is the primary PREMATCH/LIVE/combination
+# executor and private-review handoff owner. This workflow is recovery-only and
+# never runs on a timer.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-private-review-reconcile
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]] || { echo '::error::BETPRO_WORKER_BASE_URL missing'; exit 1; }
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::BETPRO_ADMIN_TOKEN missing'; exit 1; }
+
+      - name: Reconcile latest pending private human review
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            --request POST "$base/api/admin/picks/review/request" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}' \
+            --output private-review-reconcile.json
+          node -e "const x=require('./private-review-reconcile.json'); console.log(JSON.stringify({ok:x.ok===true,skipped:x.skipped??null,reason:x.reason??null,reviewRequested:x.reviewRequested===true,idempotent:x.idempotent===true,error:x.error??null}))"
+
+      - name: Upload bounded recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-private-review-reconcile-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: ignore
+          path: private-review-reconcile.json
