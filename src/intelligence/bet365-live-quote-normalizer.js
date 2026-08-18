@@ -1,4 +1,5 @@
 const MAX_LIVE_QUOTE_AGE_MS = 90 * 1000;
+const MAX_PICK_QUOTE_AGE_MS = 900 * 1000;
 
 const MARKET_ALIASES = Object.freeze({
   'NEXT GOAL':'next_goal',
@@ -61,6 +62,15 @@ function parseTimestamp(value){
     return Number.isFinite(milliseconds) ? milliseconds : NaN;
   }
   return Date.parse(value || '');
+}
+function timestampCandidate(market={},payload={},row={}){
+  if(row.updatedAt!==undefined&&row.updatedAt!==null&&row.updatedAt!=='') return { source:'row',value:row.updatedAt };
+  if(row.timestamp!==undefined&&row.timestamp!==null&&row.timestamp!=='') return { source:'row',value:row.timestamp };
+  if(market.updatedAt!==undefined&&market.updatedAt!==null&&market.updatedAt!=='') return { source:'market',value:market.updatedAt };
+  if(market.timestamp!==undefined&&market.timestamp!==null&&market.timestamp!=='') return { source:'market',value:market.timestamp };
+  if(payload.updatedAt!==undefined&&payload.updatedAt!==null&&payload.updatedAt!=='') return { source:'payload',value:payload.updatedAt };
+  if(payload.timestamp!==undefined&&payload.timestamp!==null&&payload.timestamp!=='') return { source:'payload',value:payload.timestamp };
+  return { source:'missing',value:null };
 }
 function freshTimestamp(market={},payload={},nowMs=Date.now(),row={}){
   const timestamp=row.updatedAt || row.timestamp || market.updatedAt || market.timestamp || payload.updatedAt || payload.timestamp || null;
@@ -126,6 +136,9 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
   const bookmakersReceived=Object.keys(payload?.bookmakers||{});
   const bet365Markets=bet365MarketRows(payload);
   let rowsRaw=0,rowsWithCanonicalMarket=0,rowsWithValidSelectionAndOdd=0,rowsFresh=0,rowsStaleDropped=0;
+  let timestampParseable=0,timestampUnparseable=0,timestampFuture=0,ageWithin90s=0,age90To900s=0,ageOver900s=0;
+  let youngestAgeSeconds=null,oldestAgeSeconds=null;
+  const timestampSourceCounts={ row:0,market:0,payload:0,missing:0 };
   const canonicalMarketsPresent=new Set(),selectionsPresent=new Set(),linesPresent=new Set(),periodsPresent=new Set();
   for(const market of bet365Markets){
     const marketName=canonicalMarket(market?.name||market?.market);
@@ -138,6 +151,25 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
         const decimalOdd=number(expanded.decimalOdd??expanded.odds??expanded.price??expanded.odd);
         if(!selection||!Number.isFinite(decimalOdd)||decimalOdd<=1)continue;
         rowsWithValidSelectionAndOdd+=1;
+        const candidate=timestampCandidate(market,payload,expanded);
+        timestampSourceCounts[candidate.source]+=1;
+        const parsed=parseTimestamp(candidate.value);
+        const ageMs=nowMs-parsed;
+        if(candidate.source==='missing'||!Number.isFinite(parsed)){
+          timestampUnparseable+=1;
+        }else{
+          timestampParseable+=1;
+          if(ageMs<0){
+            timestampFuture+=1;
+          }else{
+            const ageSeconds=ageMs/1000;
+            youngestAgeSeconds=youngestAgeSeconds===null?ageSeconds:Math.min(youngestAgeSeconds,ageSeconds);
+            oldestAgeSeconds=oldestAgeSeconds===null?ageSeconds:Math.max(oldestAgeSeconds,ageSeconds);
+            if(ageMs<=MAX_LIVE_QUOTE_AGE_MS) ageWithin90s+=1;
+            else if(ageMs<=MAX_PICK_QUOTE_AGE_MS) age90To900s+=1;
+            else ageOver900s+=1;
+          }
+        }
         const timestamp=freshTimestamp(market,payload,nowMs,expanded);
         if(!timestamp){rowsStaleDropped+=1;continue;}
         rowsFresh+=1;
@@ -158,6 +190,15 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
     bet365RowsWithValidSelectionAndOdd:rowsWithValidSelectionAndOdd,
     bet365RowsFresh:rowsFresh,
     bet365RowsStaleDropped:rowsStaleDropped,
+    bet365RowsTimestampParseable:timestampParseable,
+    bet365RowsTimestampUnparseable:timestampUnparseable,
+    bet365RowsTimestampFuture:timestampFuture,
+    bet365TimestampSourceCounts:timestampSourceCounts,
+    bet365RowsAgeWithin90s:ageWithin90s,
+    bet365RowsAge90To900s:age90To900s,
+    bet365RowsAgeOver900s:ageOver900s,
+    bet365YoungestAgeSeconds:youngestAgeSeconds,
+    bet365OldestAgeSeconds:oldestAgeSeconds,
     canonicalMarketsPresent:[...canonicalMarketsPresent].sort(),
     selectionsPresent:[...selectionsPresent].sort(),
     linesPresent:[...linesPresent].sort((a,b)=>a-b),
