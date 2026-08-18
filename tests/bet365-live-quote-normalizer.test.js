@@ -71,6 +71,46 @@ test('bet365PayloadDiagnostics distinguishes a row that exists but is dropped by
   assert.deepEqual(normalizeBet365LiveQuotes(payload(stale),nowMs),[]);
 });
 
+test('bet365PayloadDiagnostics exposes age bands without relaxing the existing 90 second LIVE gate',()=>{
+  const diagnosticPayload={ bookmakers:{ Bet365:[{ name:'Total Goals',period:'live',odds:[
+    { selection:'home',decimalOdd:2.01,updatedAt:new Date(nowMs-30_000).toISOString() },
+    { selection:'over',line:2.5,decimalOdd:1.91,updatedAt:new Date(nowMs-120_000).toISOString() },
+    { selection:'under',line:2.5,decimalOdd:1.95,updatedAt:new Date(nowMs-600_000).toISOString() },
+    { selection:'away',decimalOdd:2.2,updatedAt:new Date(nowMs-960_000).toISOString() },
+    { selection:'draw',decimalOdd:3.1 }
+  ] }] } };
+  const diagnostics=bet365PayloadDiagnostics(diagnosticPayload,nowMs);
+  assert.equal(diagnostics.bet365RowsWithValidSelectionAndOdd,5);
+  assert.equal(diagnostics.bet365RowsTimestampParseable,4);
+  assert.equal(diagnostics.bet365RowsTimestampUnparseable,1);
+  assert.equal(diagnostics.bet365RowsTimestampFuture,0);
+  assert.deepEqual(diagnostics.bet365TimestampSourceCounts,{ row:4,market:0,payload:0,missing:1 });
+  assert.equal(diagnostics.bet365RowsAgeWithin90s,1);
+  assert.equal(diagnostics.bet365RowsAge90To900s,2);
+  assert.equal(diagnostics.bet365RowsAgeOver900s,1);
+  assert.equal(diagnostics.bet365YoungestAgeSeconds,30);
+  assert.equal(diagnostics.bet365OldestAgeSeconds,960);
+  assert.equal(diagnostics.bet365RowsFresh,1);
+  assert.equal(diagnostics.bet365RowsStaleDropped,4);
+  assert.equal(normalizeBet365LiveQuotes(diagnosticPayload,nowMs).length,1);
+});
+
+test('bet365PayloadDiagnostics reports timestamp provenance with row then market then payload precedence',()=>{
+  const withMarketAndPayload={
+    updatedAt:new Date(nowMs-40_000).toISOString(),
+    bookmakers:{ Bet365:[
+      { name:'Next Goal',updatedAt:new Date(nowMs-50_000).toISOString(),odds:[{ selection:'home',decimalOdd:2.05 }] },
+      { name:'Total Goals',odds:[{ selection:'over',line:2.5,decimalOdd:1.91 }] },
+      { name:'Total Corners',updatedAt:'not-a-timestamp',odds:[{ selection:'under',line:9.5,decimalOdd:1.88 }] }
+    ] }
+  };
+  const diagnostics=bet365PayloadDiagnostics(withMarketAndPayload,nowMs);
+  assert.deepEqual(diagnostics.bet365TimestampSourceCounts,{ row:0,market:2,payload:1,missing:0 });
+  assert.equal(diagnostics.bet365RowsTimestampParseable,2);
+  assert.equal(diagnostics.bet365RowsTimestampUnparseable,1);
+  assert.equal(diagnostics.bet365RowsAgeWithin90s,2);
+});
+
 test('bet365PayloadDiagnostics runs synchronously over the given payload only, making no network call',()=>{
   const originalFetch=global.fetch;
   global.fetch=()=>{throw new Error('bet365PayloadDiagnostics must never call fetch');};
