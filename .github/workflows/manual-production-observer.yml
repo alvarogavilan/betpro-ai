@@ -1,0 +1,81 @@
+name: Manual Production Observer
+
+# Zero-schedule fallback. BetPro production automation belongs to Cloudflare;
+# this workflow exists only for an explicit human diagnostic request.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-production-observer
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Capture bounded public production state
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location "$base/api/operations/pick-status" -o pick-status.json
+          curl --fail-with-body --silent --show-error --location "$base/live/production-audit" -o production-audit.json
+          curl --fail-with-body --silent --show-error --location "$base/api/marketing/x/status" -o x-status.json
+
+      - name: Capture admin matching diagnostics when configured
+        if: env.BETPRO_ADMIN_TOKEN != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          curl --fail-with-body --silent --show-error --location \
+            "$base/api/admin/live/radar/matching-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            -o matching-diagnostics.json
+
+      - name: Build redacted summary
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const read=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}};
+          const pick=read('pick-status.json')||{};
+          const audit=read('production-audit.json')||{};
+          const x=read('x-status.json')||{};
+          const matching=read('matching-diagnostics.json');
+          const out={
+            generatedAt:new Date().toISOString(),
+            scheduler:pick.scheduler||null,
+            metrics:pick.metrics||null,
+            pickLanes:pick.pickLanes||null,
+            privateReview:pick.privateReview||null,
+            verifiedPrivateReceiptEver:pick.verifiedPrivateReceiptEver===true,
+            productionAudit:{ok:audit.ok===true,nearestBlocker:audit.nearestBlocker||null},
+            x:{state:x.state||x.status||null,nearestBlocker:x.nearestBlocker||null},
+            matching:matching?{ok:matching.ok===true,summary:matching.summary||null}:null,
+            safety:{readOnly:true,providerCalls:false,telegram:false,xPublish:false,betting:false,payments:false}
+          };
+          fs.writeFileSync('manual-production-observer-summary.json',JSON.stringify(out,null,2));
+          console.log(JSON.stringify(out,null,2));
+          NODE
+
+      - name: Upload short-lived evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-production-observer-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: ignore
+          path: |
+            pick-status.json
+            production-audit.json
+            x-status.json
+            matching-diagnostics.json
+            manual-production-observer-summary.json
