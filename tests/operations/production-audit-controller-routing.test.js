@@ -79,6 +79,23 @@ test('controller evidence records both the reported and actionable blockers', ()
   assert.match(workflow, /\*\*Current actionable blocker:\*\*/);
 });
 
+test('bookmaker-depth failure under provider rate limit routes to provider recovery instead of matching changes', () => {
+  assert.match(workflow, /const prematchRecovery=/);
+  assert.match(workflow, /const providerContext=/);
+  assert.match(workflow, /const providerRateLimited=prematchRecovery\?\.rateLimited===true/);
+  assert.match(workflow, /RATE_LIMIT\|QUOTA/);
+  assert.match(workflow, /INSUFFICIENT_BOOKMAKERS\|BOOKMAKER_DEPTH\|MARKET_DEPTH/);
+  assert.match(workflow, /if\(bookmakerDepthBlocked && providerRateLimited\)/);
+  assert.match(workflow, /category:'PROVIDER_OR_LIVE_STATISTICS'/);
+  assert.match(workflow, /before changing bookmaker-depth, Bet365, matching or freshness rules/);
+});
+
+test('provider-aware reroute preserves the original blocker and records context explicitly', () => {
+  assert.match(workflow, /classification:\{reportedBlocker,blocker,category:route\.category,priority:route\.priority,recommendedAction:route\.action,providerRateLimited,bookmakerDepthBlocked\}/);
+  assert.match(workflow, /\*\*Provider rate-limit context:\*\*/);
+  assert.doesNotMatch(workflow, /blocker='PROVIDER_RATE_LIMIT_BLOCKING_MARKET_DEPTH'/);
+});
+
 test('failed mandatory Value revalidation suppresses stale current PICK READY semantics', () => {
   assert.match(workflow, /const rawPicksReady=/);
   assert.match(workflow, /latestReview\?\.attempted===true/);
