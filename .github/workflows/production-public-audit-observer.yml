@@ -1,4 +1,4 @@
-name: Autonomous Production Operations Controller v76
+name: Autonomous Production Operations Controller v77
 
 # Cloudflare remains the sole recurring provider executor.
 # This controller only reads the sanitized public audit endpoint, classifies the
@@ -17,7 +17,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: betpro-autonomous-production-operations-v76
+  group: betpro-autonomous-production-operations-v77
   cancel-in-progress: true
 
 env:
@@ -118,7 +118,12 @@ jobs:
           const lastRunAt=audit?.freshness?.lastRunAt||audit?.scheduler?.lastRunAt||null;
           const ageMinutes=audit?.freshness?.ageMinutes??null;
           const stale=audit?.freshness?.stale===true || (Number.isFinite(Number(ageMinutes)) && Number(ageMinutes)>45);
-          const picksReady=Number(audit?.scheduler?.picksReadyForReview??audit?.counts?.picksReadyForReview??0);
+          const rawPicksReady=Number(audit?.scheduler?.picksReadyForReview??audit?.counts?.picksReadyForReview??0);
+          const latestReview=audit?.privateReview||audit?.lanes?.privateReview||{};
+          const latestReviewBlockers=(Array.isArray(latestReview?.blockers)?latestReview.blockers:[]).map(normalizeBlocker).filter(Boolean);
+          const latestValueRevalidationFailed=latestReview?.attempted===true && latestReview?.reviewRequested===false && latestReviewBlockers.some(code=>/(EXPECTED_VALUE|NON_POSITIVE_EXPECTED_VALUE|EDGE_NOT_POSITIVE|NON_POSITIVE_EDGE|VALUE_NOT_POSITIVE|(?:^|_)EV(?:_|$))/.test(code));
+          const picksReady=latestValueRevalidationFailed?0:rawPicksReady;
+          const readinessSuppressedReason=latestValueRevalidationFailed?'LATEST_MANDATORY_VALUE_REVALIDATION_FAILED':null;
           const verifiedReceipt=audit?.verifiedPrivateReceiptEver===true || audit?.privateReview?.verifiedReceiptPresent===true || audit?.privateReview?.verifiedPrivateReceiptEver===true;
 
           const evidence={
@@ -127,10 +132,10 @@ jobs:
             sha:process.env.GITHUB_SHA,
             event:process.env.GITHUB_EVENT_NAME,
             observedAt:generatedAt,
-            mode:'autonomous_read_only_operations_controller_v76',
+            mode:'autonomous_read_only_operations_controller_v77',
             httpStatus,
             classification:{reportedBlocker,blocker,category:route.category,priority:route.priority,recommendedAction:route.action},
-            runtime:{build:audit?.build||null,lastRunAt,ageMinutes,stale,picksReadyForReview:picksReady,verifiedPrivateReceipt:verifiedReceipt},
+            runtime:{build:audit?.build||null,lastRunAt,ageMinutes,stale,picksReadyForReview:picksReady,rawPicksReadyForReview:rawPicksReady,readinessSuppressedReason,verifiedPrivateReceipt:verifiedReceipt},
             audit,
             safety:{providerRequestsExecuted:0,shadowWrites:0,telegramRequests:0,xRequests:0,betting:false,payments:false,thresholdsChanged:false}
           };
@@ -141,7 +146,7 @@ jobs:
             : stale
               ? 'BLOCKED: production evidence is stale or unreadable.'
               : `BLOCKED at ${route.category}: ${blocker}`;
-          const actionBody=`## Autonomous operations status\n\n**Status:** ${status}\n\n**Priority:** ${route.priority}\n\n**Reported blocker:** \`${reportedBlocker}\`\n\n**Current actionable blocker:** \`${blocker}\`\n\n**Required next action:** ${route.action}\n\n**Production build:** \`${audit?.build||'unknown'}\`\n\n**Last runtime cycle:** ${lastRunAt||'not reported'}\n\n**Audit age:** ${ageMinutes??'unknown'} minutes\n\n**Picks ready for review:** ${picksReady}\n\n**Verified private Telegram receipt:** ${verifiedReceipt?'yes':'no'}\n\n### Immutable safety boundary\nBet365, exact market identity, LIVE statistics, evidence, Value, committee vetoes and human review remain mandatory. No automatic betting or payments.\n\nRun: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          const actionBody=`## Autonomous operations status\n\n**Status:** ${status}\n\n**Priority:** ${route.priority}\n\n**Reported blocker:** \`${reportedBlocker}\`\n\n**Current actionable blocker:** \`${blocker}\`\n\n**Required next action:** ${route.action}\n\n**Production build:** \`${audit?.build||'unknown'}\`\n\n**Last runtime cycle:** ${lastRunAt||'not reported'}\n\n**Audit age:** ${ageMinutes??'unknown'} minutes\n\n**Picks ready for review:** ${picksReady}\n\n**Raw persisted ready count:** ${rawPicksReady}\n\n**Readiness suppression:** ${readinessSuppressedReason||'none'}\n\n**Verified private Telegram receipt:** ${verifiedReceipt?'yes':'no'}\n\n### Immutable safety boundary\nBet365, exact market identity, LIVE statistics, evidence, Value, committee vetoes and human review remain mandatory. No automatic betting or payments.\n\nRun: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
           fs.writeFileSync('next-action.md',actionBody);
           NODE
 
@@ -152,7 +157,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body=$(printf 'Updated automatically by autonomous operations controller v76. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
+          body=$(printf 'Updated automatically by autonomous operations controller v77. Cloudflare remains the sole provider executor. This workflow made zero provider, pick-write, Telegram, X, betting or payment calls.\n\n%s\n\n<details><summary>Sanitized evidence</summary>\n\n```json\n%s\n```\n</details>' "$(cat next-action.md)" "$(cat production-audit-evidence.json)")
           gh issue edit "$PRIMARY_ISSUE" --repo "$GITHUB_REPOSITORY" --body "$body"
 
       - name: Maintain one autonomous next-action issue
@@ -173,7 +178,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: autonomous-production-operations-v76-${{ github.run_id }}
+          name: autonomous-production-operations-v77-${{ github.run_id }}
           retention-days: 30
           if-no-files-found: error
           path: |

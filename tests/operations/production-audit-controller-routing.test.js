@@ -78,3 +78,22 @@ test('controller evidence records both the reported and actionable blockers', ()
   assert.match(workflow, /\*\*Reported blocker:\*\*/);
   assert.match(workflow, /\*\*Current actionable blocker:\*\*/);
 });
+
+test('failed mandatory Value revalidation suppresses stale current PICK READY semantics', () => {
+  assert.match(workflow, /const rawPicksReady=/);
+  assert.match(workflow, /latestReview\?\.attempted===true/);
+  assert.match(workflow, /latestReview\?\.reviewRequested===false/);
+  assert.match(workflow, /latestReviewBlockers\.some/);
+  assert.match(workflow, /EXPECTED_VALUE/);
+  assert.match(workflow, /EDGE_NOT_POSITIVE/);
+  assert.match(workflow, /const picksReady=latestValueRevalidationFailed\?0:rawPicksReady/);
+  assert.match(workflow, /LATEST_MANDATORY_VALUE_REVALIDATION_FAILED/);
+});
+
+test('historical verified receipt remains evidence but does not override suppressed current readiness', () => {
+  assert.match(workflow, /const verifiedReceipt=audit\?\.verifiedPrivateReceiptEver===true/);
+  assert.match(workflow, /rawPicksReadyForReview:rawPicksReady/);
+  assert.match(workflow, /readinessSuppressedReason/);
+  assert.match(workflow, /const status = picksReady>0/);
+  assert.doesNotMatch(workflow, /const status = rawPicksReady>0/);
+});
