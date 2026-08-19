@@ -11,7 +11,6 @@ on:
       - '.github/*-request'
       - '.github/deploy-current-main-trigger'
       - '.github/unguided-odds-breadth-trigger'
-      - '.github/apply-bet365-universe-pagination-now'
   workflow_dispatch:
 
 permissions:
