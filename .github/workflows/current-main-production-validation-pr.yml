@@ -16,9 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate-current-main:
+  deploy-current-main:
     runs-on: ubuntu-latest
     environment: production
+    outputs:
+      deployed_sha: ${{ steps.capture_sha.outputs.sha }}
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
@@ -33,24 +35,36 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Capture immutable deploy SHA
+        id: capture_sha
+        shell: bash
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
+
       - name: Validate protected configuration
+        shell: bash
         run: |
           set -euo pipefail
           for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
             [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
           done
+
       - name: Install dependencies reproducibly
         run: npm ci
+
       - name: Validate exact deployed candidate
         run: npm run ci
+
       - name: Deploy exact current main Worker
         run: npm run deploy
+
       - name: Sync proven private Telegram secrets to Worker when available
         shell: bash
         run: |
@@ -70,8 +84,32 @@ jobs:
           else
             echo "No complete private Telegram credential pair available in GitHub production secrets; leaving Worker unchanged."
           fi
+
       - name: Wait for propagation
         run: sleep 15
+
+  prove-deployed-main:
+    needs: deploy-current-main
+    runs-on: ubuntu-slim
+    environment: production
+    timeout-minutes: 12
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      DEPLOYED_SHA: ${{ needs.deploy-current-main.outputs.deployed_sha }}
+    steps:
+      - name: Checkout the exact SHA that was deployed
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.deploy-current-main.outputs.deployed_sha }}
+
+      - name: Verify proof checkout matches deployed SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          [[ "$actual" == "$DEPLOYED_SHA" ]] || { echo "::error::Proof SHA $actual differs from deployed SHA $DEPLOYED_SHA"; exit 1; }
+
       - name: Check private Telegram readiness without blocking PREMATCH
         shell: bash
         run: |
@@ -85,6 +123,7 @@ jobs:
           echo "telegram_readiness_http_status=$status"
           cat telegram-private-readiness.json || true
           exit 0
+
       - name: Reserve real API-Football quiet window and drain current minute
         shell: bash
         run: |
@@ -98,6 +137,7 @@ jobs:
             --output quiet-window.json
           cat quiet-window.json
           sleep 70
+
       - name: Run exactly one real governed PREMATCH cycle
         shell: bash
         run: |
@@ -110,12 +150,16 @@ jobs:
             --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
             --output prematch-readiness.json
           cat prematch-readiness.json
+
       - name: Build governed accumulator candidate
         run: node scripts/build-prematch-accumulator-candidate.mjs prematch-readiness.json prematch-accumulator.json || true
+
       - name: Persist combination and request private human review
         run: node scripts/persist-prematch-combination-candidate.mjs prematch-accumulator.json prematch-combination-lifecycle.json || true
+
       - name: Persist single prematch candidate in Shadow Ledger and request private review
         run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json || true
+
       # live-radar-verified-scan re-checks criticalWindowActive itself. A successful PREMATCH
       # completion after this reservation releases priority immediately, while a failed/incomplete
       # PREMATCH keeps the reservation and LIVE safely defers. No fixed post-PREMATCH sleep needed.
@@ -134,8 +178,10 @@ jobs:
           echo "$status" > live-verified-scan-http.txt
           cat live-verified-scan.json || true
           exit 0
+
       - name: Persist verified LIVE candidate in Shadow Ledger
         run: node scripts/persist-live-auto-candidate.mjs live-verified-shadow-ledger.json live-verified-scan.json || true
+
       - name: Request private review for any newly-persisted candidate
         shell: bash
         run: |
@@ -146,6 +192,7 @@ jobs:
           writeFileSync('private-review-request.json',JSON.stringify(result,null,2));
           console.log(JSON.stringify({ok:result?.ok===true,httpStatus:result?.httpStatus??null,error:result?.error??null,blockers:result?.blockers||[]}));
           NODE
+
       - name: Print exact production result
         uses: actions/github-script@v7
         with:
@@ -162,9 +209,9 @@ jobs:
             const liveShadow=read('live-verified-shadow-ledger.json')||{};
             const privateReview=read('private-review-request.json')||{};
             const consensus=prematch?.normalization?.consensus||prematch?.metrics?.consensus||{};
-            const sha=require('child_process').execSync('git rev-parse HEAD').toString().trim();
-            const payload={deployedMainSha:sha,workflowRunId:context.runId,telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null},live:{ok:live.ok===true,liveFixturesReceived:live.liveFixturesReceived??null,actionableEvents:live.actionableEvents??null,picksReady:live.picksReady??null,verifiedCandidates:Array.isArray(live.verifiedCandidates)?live.verifiedCandidates:[],marketCoverage:live.marketCoverage||null,bet365Verification:live.bet365Verification||null},accumulator,combination,shadow,liveShadow,privateReview};
+            const payload={deployedMainSha:process.env.DEPLOYED_SHA,workflowRunId:context.runId,telegramPrivate:{ready:telegram.ready===true,blockers:telegram.blockers||[]},prematch:{ready:prematch.ready===true,eventsReceived:prematch?.ingestion?.eventsReceived??null,opportunitiesAccepted:prematch?.normalization?.accepted??null,rejectionReasons:prematch?.normalization?.rejectionReasons||{},blockers:prematch.blockers||[],bestPick:prematch.bestPick||null,coverage:consensus.coverage||null,bet365Reference:consensus.bet365Reference||null,preNormalizationRecovery:consensus.preNormalizationRecovery||null},live:{ok:live.ok===true,liveFixturesReceived:live.liveFixturesReceived??null,actionableEvents:live.actionableEvents??null,picksReady:live.picksReady??null,verifiedCandidates:Array.isArray(live.verifiedCandidates)?live.verifiedCandidates:[],marketCoverage:live.marketCoverage||null,bet365Verification:live.bet365Verification||null},accumulator,combination,shadow,liveShadow,privateReview};
             console.log('BETPRO_CURRENT_MAIN_RESULT='+JSON.stringify(payload));
+
       - name: Upload exact evidence
         if: always()
         uses: actions/upload-artifact@v4
