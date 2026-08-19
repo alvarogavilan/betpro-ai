@@ -1,10 +1,7 @@
 name: Verified LIVE Scan Now v112
 
+# Manual-only: a real LIVE provider scan must never run merely because workflow code changed.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/live-verified-scan-now-v112.yml'
   workflow_dispatch:
 
 permissions:
