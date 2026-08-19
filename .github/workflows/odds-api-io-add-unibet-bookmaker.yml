@@ -1,16 +1,8 @@
 name: Odds-API.io Add Unibet Bookmaker (explicitly authorized account mutation)
 
-# Issue #837: CEO explicitly authorized adding Unibet to the odds-api.io account's selected
-# bookmakers, via the already-existing, already-deployed ensureThirdConsensusBookmaker
-# (odds-api-io-bookmaker-selection-admin.js), reached through
-# /api/admin/providers/odds-api-io/select-peer. This is a REAL account mutation -- it can call
-# PUT /bookmakers/selected/select on the live odds-api.io account. It requires an explicit
-# {"confirmed":true,"bookmaker":"Unibet"} body and is idempotent (a no-op if Unibet, or 3+
-# bookmakers, are already selected). Bet365 and Winamax FR are never removed -- the underlying
-# provider call only ever adds a bookmaker, never removes one. Result can contain real account
-# state, so it is printed only to this job's own log and uploaded as an artifact -- never posted
-# to a public issue.
-
+# Explicitly-authorized, idempotent live account mutation. Bet365 and Winamax FR are never
+# removed; the operation only adds the requested peer when needed. Keep cancellation disabled
+# so a live account mutation is never interrupted halfway through.
 on:
   workflow_dispatch:
 
@@ -49,11 +41,9 @@ jobs:
             --header 'content-type: application/json' \
             --data '{"confirmed":true,"bookmaker":"Unibet"}')
           echo "HTTP status: $http_status"
-          echo '--- ADD UNIBET RESULT (full JSON) ---'
           cat add-unibet-result.json
-          echo '--- END ADD UNIBET RESULT ---'
 
-      - name: Independently re-verify via the read-only account diagnostic (separate code path)
+      - name: Independently re-verify via the read-only account diagnostic
         shell: bash
         run: |
           set -euo pipefail
@@ -65,16 +55,14 @@ jobs:
             --header 'content-type: application/json' \
             --data '{}')
           echo "Verify HTTP status: $http_status"
-          echo '--- INDEPENDENT VERIFICATION RESULT (full JSON) ---'
           cat verify-result.json
-          echo '--- END INDEPENDENT VERIFICATION RESULT ---'
 
-      - name: Upload results as a private workflow artifact
+      - name: Upload short-lived mutation evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: odds-api-io-add-unibet-${{ github.run_id }}
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: error
           path: |
             add-unibet-result.json
