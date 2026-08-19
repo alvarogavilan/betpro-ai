@@ -16,7 +16,7 @@ concurrency:
 jobs:
   bootstrap-private-telegram:
     if: contains(github.event.pull_request.title, 'Trigger private Telegram bootstrap')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
