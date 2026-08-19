@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment: production
     timeout-minutes: 3
     env:
