@@ -1,10 +1,7 @@
 name: PREMATCH Stage Progress Now v112
 
+# Manual-only readback of persisted production stage progress.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/prematch-stage-progress-now-v112.yml'
   workflow_dispatch:
 
 permissions:
