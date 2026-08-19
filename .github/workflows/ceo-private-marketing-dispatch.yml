@@ -1,8 +1,6 @@
-name: CEO Private Marketing Dispatch
+name: CEO Private Marketing Manual Dispatch
 
 on:
-  schedule:
-    - cron: '45 6,7,11,12,17,18 * * *'
   workflow_dispatch:
 
 permissions:
