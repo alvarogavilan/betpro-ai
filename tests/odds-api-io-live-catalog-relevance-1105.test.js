@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const prefetch=require('../src/ingestion/odds-api-io-live-consensus-prefetch-v85.js');
+const liveAdapter=require('../src/ingestion/odds-api-io-bet365-live-adapter.js');
 
 class MemoryKV{
   constructor(){this.map=new Map();}
@@ -77,4 +78,46 @@ test('does not substitute an unrelated dedicated cache when neither catalog can 
   assert.equal(resolved.dedicatedCatalogCache,null);
   assert.equal(resolved.catalog.events[0].id,unrelatedEvent.id);
   assert.equal(prefetch.matchLiveEvent(fixture,resolved.catalog.events).matched,false);
+});
+
+test('full LIVE prefetch uses relevant identity and payload caches after an unrelated partial catalog hits cooldown',async()=>{
+  const kv=new MemoryKV();
+  const env={BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv};
+  const previousFetchedAt=new Date(nowMs-60_000).toISOString();
+  const cachedPayload={updatedAt:new Date(nowMs-30_000).toISOString(),bookmakers:{Bet365:[]}};
+  await kv.put(prefetch.LIVE_CATALOG_CACHE_KEY,JSON.stringify({fetchedAt:previousFetchedAt,events:[matchingEvent]}));
+  await prefetch.writeCachedPayload(env,matchingEvent.id,cachedPayload,nowMs-30_000);
+
+  const originalFetchLiveCatalog=liveAdapter.fetchLiveCatalog;
+  liveAdapter.fetchLiveCatalog=async()=>({
+    events:[unrelatedEvent],
+    cooldown:{reason:'ODDS_API_IO_RATE_LIMITED'},
+    suppressed:false,
+    attempts:[{mode:'events_live',ok:true,count:1},{mode:'participant_search',ok:false,reason:'odds_api_io_http_429'}]
+  });
+
+  let networkCalls=0;
+  try{
+    const result=await prefetch.fetchBet365LivePayloads(env,[fixture],async()=>{
+      networkCalls+=1;
+      throw new Error('network_should_not_be_needed_with_fresh_payload_cache');
+    },nowMs,{maxOddsQueries:1});
+
+    assert.equal(networkCalls,0);
+    assert.equal(result.diagnostics.catalogCache?.used,true);
+    assert.equal(result.diagnostics.catalogCache?.source,'dedicated_live_catalog');
+    assert.equal(result.diagnostics.dedicatedCatalogCache?.used,true);
+    assert.equal(result.diagnostics.payloadCache.hits,1);
+    assert.equal(result.diagnostics.oddsQueryCount,0);
+    assert.equal(result.diagnostics.matches[0].matched,true);
+    assert.equal(result.diagnostics.matches[0].bet365Payload,true);
+    assert.equal(result.diagnostics.matches[0].cacheUsed,true);
+    assert.deepEqual(result.payloads['101'],cachedPayload);
+
+    const stored=JSON.parse(await kv.get(prefetch.LIVE_CATALOG_CACHE_KEY));
+    assert.equal(stored.fetchedAt,previousFetchedAt);
+    assert.deepEqual(stored.events,[matchingEvent]);
+  }finally{
+    liveAdapter.fetchLiveCatalog=originalFetchLiveCatalog;
+  }
 });
