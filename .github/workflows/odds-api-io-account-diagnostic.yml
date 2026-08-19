@@ -14,7 +14,7 @@ concurrency:
 jobs:
   account-diagnostic:
     name: Real read-only odds-api.io account diagnostic (no mutation)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     environment: production
     env:
