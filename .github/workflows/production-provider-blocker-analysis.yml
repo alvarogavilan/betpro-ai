@@ -1,9 +1,12 @@
-name: Production Provider Blocker Analysis
+name: Production Provider Blocker Analysis Manual
 
 on:
-  workflow_run:
-    workflows: ['Production Pick Truth Run']
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      truth_run_id:
+        description: 'Successful Production Pick Truth Run ID to analyze'
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -16,7 +19,6 @@ concurrency:
 
 jobs:
   analyze:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,7 +29,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ inputs.truth_run_id }}
           pattern: production-pick-truth-*
           path: evidence
           merge-multiple: true
@@ -68,6 +70,8 @@ jobs:
               '',
               `**Events received:** \`${analysis.evidence.eventsReceived}\``,
               '',
+              `**Source truth run:** \`${{ inputs.truth_run_id }}\``,
+              '',
               'This analysis is read-only and executes no publication, Telegram send, bet or payment.'
             ].join('\n');
             await github.rest.issues.update({
@@ -80,6 +84,6 @@ jobs:
       - name: Upload provider analysis
         uses: actions/upload-artifact@v4
         with:
-          name: provider-blocker-analysis-${{ github.event.workflow_run.id }}
+          name: provider-blocker-analysis-${{ inputs.truth_run_id }}
           retention-days: 14
           path: provider-blocker-analysis.json
