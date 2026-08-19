@@ -27,7 +27,7 @@ concurrency:
 jobs:
   certify:
     name: Certify deployed production first-pick path
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 12
     environment: production
     env:
