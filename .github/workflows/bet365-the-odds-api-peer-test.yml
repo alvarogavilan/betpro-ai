@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: betpro-bet365-the-odds-api-peer-test
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   probe:
@@ -89,10 +89,6 @@ jobs:
           const discovery=diag?.discovery||{};
           const bet365Catalog=discovery.bet365ReferenceCatalog||null;
           const consensus=discovery.consensus||null;
-          // The pipeline result never exposes the raw per-provider feed directly -- only its
-          // post-consensus candidates (result.picks: passed; result.blocked: rejected/blocked,
-          // each still carrying its own bookmaker/quoteTimestamp/availableOdds since
-          // buildMarketConsensus() spreads the source quote into every emitted candidate).
           const candidates=[...(Array.isArray(result.picks)?result.picks:[]),...(Array.isArray(result.blocked)?result.blocked:[])];
           const nowMs=Date.now();
           const quoteAges=[];
@@ -143,7 +139,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bet365-the-odds-api-peer-test-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: warn
           path: |
             scan-result.json
