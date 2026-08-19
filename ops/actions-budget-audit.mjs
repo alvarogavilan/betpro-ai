@@ -7,7 +7,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=process.env.BETPRO_REPO||path.resolve(here,'..');
 const workflows=path.join(repo,'.github','workflows');
 const stateDir=process.env.BETPRO_LOCAL_STATE_DIR||path.join(os.homedir(),'.betpro-ai-runtime');
-const enforceAutomaticBudget=String(process.env.BETPRO_ACTIONS_BUDGET_ENFORCE||'').trim()==='1';
+const enforceActionsBudget=String(process.env.BETPRO_ACTIONS_BUDGET_ENFORCE||'').trim()==='1';
 fs.mkdirSync(stateDir,{recursive:true});
 
 function estimatedRunsPerDay(cron){
@@ -76,9 +76,14 @@ for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort(
   }
 }
 const total=rows.reduce((sum,row)=>sum+row.estimatedRunsPerDay,0);
-const policyOk=rows.length===0&&automaticFollowUps.length===0&&selfTriggeringWorkflows.length===0;
+const policyOk=
+  rows.length===0&&
+  automaticFollowUps.length===0&&
+  selfTriggeringWorkflows.length===0&&
+  longArtifactRetention.length===0&&
+  manualDuplicateRiskWorkflows.length===0;
 const report={
-  version:'betpro-actions-budget-audit-v6',
+  version:'betpro-actions-budget-audit-v7',
   generatedAt:new Date().toISOString(),
   scheduledWorkflows:rows.length,
   estimatedScheduledRunsPerDay:total,
@@ -95,6 +100,8 @@ const report={
     scheduledRunsPerDayTarget:0,
     automaticFollowUpsTarget:0,
     selfTriggeringWorkflowsTarget:0,
+    unmarkedLongRetentionTarget:0,
+    unmarkedManualDuplicateRiskTarget:0,
     preferredArtifactRetentionDays:7,
     exceptionMarkersRequireReason:true,
     policyOk
@@ -109,7 +116,7 @@ for(const row of longArtifactRetention) console.log(`LONG_ARTIFACT_RETENTION ${r
 for(const row of intentionalLongArtifactRetention) console.log(`INTENTIONAL_LONG_RETENTION ${row.workflow} days=${row.maxRetentionDays} reason=${row.reason}`);
 for(const name of manualDuplicateRiskWorkflows) console.log(`MANUAL_DUPLICATE_RISK ${name}`);
 for(const row of intentionalNonCancelableWorkflows) console.log(`INTENTIONAL_NONCANCEL ${row.workflow} reason=${row.reason}`);
-if(enforceAutomaticBudget&&!policyOk){
-  console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: recurring schedules, workflow_run chains and self-triggering workflow edits are forbidden; Cloudflare owns recurring execution and GitHub is explicit CI/manual recovery only.');
+if(enforceActionsBudget&&!policyOk){
+  console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: recurring schedules, workflow_run chains, self-triggering workflow edits, unmarked long artifact retention, and unmarked duplicate-prone manual workflows are forbidden. Cloudflare owns recurring execution; GitHub is explicit CI/manual recovery only.');
   process.exit(2);
 }
