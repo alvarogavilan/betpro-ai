@@ -4,6 +4,14 @@ on:
   pull_request:
     branches:
       - main
+    # Operational marker PRs are buttons for existing production workflows, not
+    # code changes. If a PR contains any other changed path, GitHub still runs CI.
+    # This avoids paying for the full suite just to request a governed scan/deploy.
+    paths-ignore:
+      - '.github/*-request'
+      - '.github/deploy-current-main-trigger'
+      - '.github/unguided-odds-breadth-trigger'
+      - '.github/apply-bet365-universe-pagination-now'
   workflow_dispatch:
 
 permissions:
