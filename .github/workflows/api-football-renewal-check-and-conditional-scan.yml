@@ -9,8 +9,7 @@ name: API-Football Renewal Check + Conditional Audit-Only Scan
 #      /api/admin/picks/audit-only-scan -- same structural guarantees (guardedFetch blocks any
 #      Telegram call before it reaches the network, guardedKv blocks the one risky shared
 #      cache key). If step 1 fails, the workflow stops there -- no scan, no retries.
-# Results are printed to this job's own log and uploaded as an artifact only -- never posted
-# to a public issue, since they can contain real team names, odds, and candidate detail.
+# Results are printed to this job's own log and uploaded as a short-lived artifact only.
 
 on:
   workflow_dispatch:
@@ -20,7 +19,7 @@ permissions:
 
 concurrency:
   group: betpro-api-football-renewal-check-and-conditional-scan
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   renewal-check-and-conditional-scan:
@@ -132,7 +131,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: api-football-renewal-check-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: warn
           path: |
             diagnostic-result.json
