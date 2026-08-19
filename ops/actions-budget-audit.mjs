@@ -7,6 +7,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=process.env.BETPRO_REPO||path.resolve(here,'..');
 const workflows=path.join(repo,'.github','workflows');
 const stateDir=process.env.BETPRO_LOCAL_STATE_DIR||path.join(os.homedir(),'.betpro-ai-runtime');
+const enforceZeroSchedules=String(process.env.BETPRO_ACTIONS_BUDGET_ENFORCE||'').trim()==='1';
 fs.mkdirSync(stateDir,{recursive:true});
 
 function estimatedRunsPerDay(cron){
@@ -27,15 +28,37 @@ function estimatedRunsPerDay(cron){
 }
 
 const rows=[];
+const automaticFollowUps=[];
 for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort()){
   const text=fs.readFileSync(path.join(workflows,name),'utf8');
   const crons=[...text.matchAll(/cron:\s*['\"]([^'\"]+)['\"]/g)].map(m=>m[1]);
-  if(!crons.length)continue;
-  const estimates=crons.map(cron=>({cron,runsPerDay:estimatedRunsPerDay(cron)}));
-  rows.push({workflow:name,crons:estimates,estimatedRunsPerDay:estimates.reduce((sum,x)=>sum+(x.runsPerDay||0),0)});
+  if(crons.length){
+    const estimates=crons.map(cron=>({cron,runsPerDay:estimatedRunsPerDay(cron)}));
+    rows.push({workflow:name,crons:estimates,estimatedRunsPerDay:estimates.reduce((sum,x)=>sum+(x.runsPerDay||0),0)});
+  }
+  if(/^\s*workflow_run:\s*$/m.test(text)) automaticFollowUps.push(name);
 }
 const total=rows.reduce((sum,row)=>sum+row.estimatedRunsPerDay,0);
-const report={version:'betpro-actions-budget-audit-v1',generatedAt:new Date().toISOString(),scheduledWorkflows:rows.length,estimatedScheduledRunsPerDay:total,rows,policy:{cloudflarePrimary:true,githubActionsRole:'CI_MANUAL_RECOVERY_LOW_FREQUENCY_ONLY',warningRunsPerDay:24}};
+const policyOk=rows.length===0;
+const report={
+  version:'betpro-actions-budget-audit-v2',
+  generatedAt:new Date().toISOString(),
+  scheduledWorkflows:rows.length,
+  estimatedScheduledRunsPerDay:total,
+  automaticWorkflowRunFollowUps:automaticFollowUps,
+  rows,
+  policy:{
+    cloudflarePrimary:true,
+    githubActionsRole:'CI_MANUAL_RECOVERY_LOW_FREQUENCY_ONLY',
+    scheduledRunsPerDayTarget:0,
+    policyOk
+  }
+};
 fs.writeFileSync(path.join(stateDir,'actions-budget.json'),JSON.stringify(report,null,2)+'\n');
-console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total}`);
-for(const row of rows.filter(x=>x.estimatedRunsPerDay>24)) console.log(`WARNING ${row.workflow} estimatedRunsPerDay=${row.estimatedRunsPerDay}`);
+console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} policyOk=${policyOk}`);
+for(const row of rows) console.log(`SCHEDULED ${row.workflow} estimatedRunsPerDay=${row.estimatedRunsPerDay}`);
+for(const name of automaticFollowUps) console.log(`AUTOMATIC_FOLLOW_UP ${name}`);
+if(enforceZeroSchedules&&!policyOk){
+  console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: GitHub Actions schedules are forbidden; Cloudflare owns recurring execution.');
+  process.exit(2);
+}
