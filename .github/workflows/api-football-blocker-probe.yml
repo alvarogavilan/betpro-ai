@@ -9,6 +9,10 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: betpro-api-football-blocker-probe
+  cancel-in-progress: true
+
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -71,7 +75,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: api-football-blocker-probe-${{ github.run_id }}
-          retention-days: 7
+          retention-days: 3
           path: |
             api-football-probe.status
             api-football-probe.headers
