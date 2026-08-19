@@ -6,41 +6,26 @@ const { resolveApiFootballBaseUrl } = require('./api-football-proxy-base-url');
 
 const BET365_BOOKMAKER_ID = 8;
 // API-Football documents PREMATCH /odds as updating every 3 hours.
-// This is the provider-capability window only. Strict pick recovery callers may
-// request a smaller maxQuoteAgeMs (BetPro uses 900s) without changing other uses.
+// This is the provider-capability window only. Strict pick recovery callers use 900s.
 const MAX_QUOTE_AGE_MS = 3 * 60 * 60 * 1000;
+const PICK_RECOVERY_MAX_QUOTE_AGE_MS = 15 * 60 * 1000;
 const MAX_DATES = 2;
-// Bounded Bet365-first universe scan. Production run 31486275685 on 2026-08-11
-// traversed all 10 allowed pages for the current date while API-Football declared
-// 15 real pages and still had 418+ requests/minute remaining after the full governed
-// cycle. Twenty pages/date covers the observed provider universe with headroom while
-// shared backpressure still fails closed on a real provider rate limit. No freshness
-// or acceptance gate changes.
 const MAX_UNIVERSE_PAGES_PER_DATE = 20;
-// 2026-08-09 (issue #837, PR #922 real production evidence, run 31328794007 against main
-// 145ae309 at a timing offset clear of the hourly PREMATCH cron): with the fixture-ID-first
-// lookup, a real cycle completed 5 of 6 planned real requests before external per-minute
-// contention cut it short -- the 2 same-date candidates actually tried both failed the
-// (unchanged) 15-minute freshness gate honestly, not a rate limit, leaving up to 13 more
-// real same-date candidates never attempted despite real headroom. Raising the per-date cap
-// spends more of that already-evidenced headroom searching for a genuinely fresh quote; it
-// does not touch MAX_QUOTE_AGE_MS, Bet365-mandatory, or any bookmaker-count threshold.
-//
-// 2026-08-19: production now feeds 100+ PREMATCH events into this recovery while odds-api.io
-// can remain in a 429 cooldown and API-Football is healthy. Keeping the old cap at 6 meant a
-// prioritized candidate ranked 7th-12th on the same date could never even receive the real
-// fixture + Bet365 lookup despite the previously observed ~450 req/min provider headroom.
-// Twelve candidates/date keeps the recovery bounded (max ~26 requests across two dates:
-// one /fixtures catalogue plus up to twelve /odds lookups per date), preserves immediate
-// fail-closed backpressure on a real rate limit, and does not change the 900s pick freshness
-// requirement or any downstream acceptance gate.
 const MAX_TARGETED_CANDIDATES = 12;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 
 function clean(value){return String(value ?? '').trim();}
 function utcDate(nowMs,offset=0){return new Date(nowMs + offset*24*60*60*1000).toISOString().slice(0,10);}
 function quoteTime(row={}){const parsed=Date.parse(row.timestamp || row.quoteTimestamp || '');return Number.isFinite(parsed)?parsed:null;}
-function quoteAgeLimit(options={}){const configured=Number(options?.maxQuoteAgeMs);return Number.isFinite(configured)&&configured>=0?Math.min(configured,MAX_QUOTE_AGE_MS):MAX_QUOTE_AGE_MS;}
+function quoteAgeLimit(options={}){
+  const configured=Number(options?.maxQuoteAgeMs);
+  if(Number.isFinite(configured)&&configured>=0)return Math.min(configured,MAX_QUOTE_AGE_MS);
+  // stopAtFirstMatch:false is the governed multi-candidate pick recovery path used by
+  // enrichWithBet365. It must inherit the pick pipeline's unchanged <=900s contract rather
+  // than the provider's broader 3h capability window. Other callers keep the provider default.
+  if(options?.stopAtFirstMatch===false)return PICK_RECOVERY_MAX_QUOTE_AGE_MS;
+  return MAX_QUOTE_AGE_MS;
+}
 function canonicalTeam(value){return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);return Boolean(a&&b&&a===b);}
 function kickoffMs(event={}){return Date.parse(event.startsAt||event.startTime||event.kickoff||event.commenceTime||'');}
@@ -56,12 +41,6 @@ function keepFreshBet365(events=[],nowMs=Date.now(),maxQuoteAgeMs=MAX_QUOTE_AGE_
     return odds.length?[{...event,odds}]:[];
   });
 }
-// 2026-08-12 CEO directive (issue #421): "API_FOOTBALL_EXACT_FIXTURE_NOT_FOUND" alone cannot
-// distinguish a genuine coverage gap (API-Football simply never lists this fixture) from a real
-// alias/kickoff-skew bug (the fixture is there, close in time, but exactFixtureMatch's team-name
-// normalization didn't recognize it). This reports the nearest 3 same-date fixture rows by
-// kickoff delta regardless of team-name match, purely for diagnosis -- exactFixtureMatch's own
-// matching logic (and the 20-minute kickoff tolerance it enforces) is unchanged.
 function nearestFixtureRows(candidate={},fixtureRows=[],limit=3){
   const target=kickoffMs(candidate);
   if(!Number.isFinite(target))return[];
@@ -71,14 +50,6 @@ function nearestFixtureRows(candidate={},fixtureRows=[],limit=3){
     .sort((a,b)=>a.deltaMinutes-b.deltaMinutes)
     .slice(0,limit);
 }
-// 2026-08-12 CEO directive (issue #421): "API_FOOTBALL_BET365_QUOTE_NOT_FRESH_OR_MISSING" was a
-// real conclusion but an opaque one -- it never distinguished a genuinely missing Bet365 entry
-// from one that was present but simply older than the 15-minute freshness window, and never
-// exposed the raw quote so that could be verified rather than guessed. This inspects the raw
-// /odds?fixture=ID&bookmaker=8 response row (before any normalization) and reports exactly what
-// API-Football returned: whether bookmaker id 8 is present at all, its own real update
-// timestamp and age, which bet names it carries, and (when present) the raw Match Winner values
-// -- purely additive diagnostics, never used to relax the unchanged 900s freshness gate.
 function rawBet365RowDiagnostic(rows=[],nowMs=Date.now()){
   const row=Array.isArray(rows)?rows[0]:null;
   if(!row)return{fixtureRowPresent:false,bet365BookmakerPresent:false,rawUpdate:null,ageSeconds:null,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null};
@@ -141,29 +112,6 @@ function fixtureDecoratedOddsRows(payload={},fixture={}){
   }));
 }
 
-// 2026-08-09 real evidence (issue #837, PR #921 validation run 31326200150 against main
-// 554f57bf): the date+bookmaker pagination this function used until now has to scan EVERY
-// fixture with a Bet365 quote on a date hoping to stumble onto the exact target -- production
-// evidence showed the real per-minute budget exhausted after only 2 of up to 40 real pages,
-// before ever reaching a matching fixture. api-football-third-bookmaker.js (the sibling module
-// recovering a THIRD bookmaker) already solves this efficiently: resolve the specific real
-// fixture ID via one /fixtures?date=X request (matched with the exact same conservative
-// home/away/kickoff identity this module already enforces), then request
-// /odds?fixture=ID&bookmaker=8 directly -- exactly one targeted odds request per candidate
-// instead of up to 10 pages of every fixture on that date. Reuses that module's already-tested
-// exactFixtureMatch rather than duplicating fixture-matching logic.
-// 2026-08-12 CEO efficiency directive (issue #421, real run 31626910130): this used to return as
-// soon as it found ONE fresh match, which was fine for its original single-candidate recovery
-// callers (resilient-bet365-recovery-priority.test.js deliberately relies on that to spend only
-// one real request on the highest-priority candidate) but forced enrichWithBet365 to invoke this
-// whole function once PER EVENT to get multi-event coverage -- and every one of those calls
-// re-requested the SAME date's /fixtures catalogue from scratch (7 real events sharing only 2
-// real dates produced 7 real /fixtures requests instead of 2). stopAtFirstMatch defaults to true
-// so every existing reactive-recovery caller keeps its exact tested behavior; only
-// enrichWithBet365's new primary batch call opts into stopAtFirstMatch:false to accumulate every
-// match across a whole batch of events with exactly one /fixtures request per distinct date --
-// still bounded by MAX_DATES and MAX_TARGETED_CANDIDATES, still stops immediately on a real rate
-// limit either way.
 async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKey,options={}){
   const stopAtFirstMatch=options.stopAtFirstMatch!==false,maxQuoteAgeMs=quoteAgeLimit(options);
   const base=resolveApiFootballBaseUrl(env);
@@ -263,4 +211,4 @@ async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date
   return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:unique,discovery:{attempted:true,targetedCandidates:false,bookmakerId:BET365_BOOKMAKER_ID,maxQuoteAgeMs,attempts,recoveredEvents:unique.length,candidateMatchedEvents:0,maxPagesPerDate:MAX_UNIVERSE_PAGES_PER_DATE,rateLimited:universeRateLimited}};
 }
 
-module.exports={BET365_BOOKMAKER_ID,MAX_QUOTE_AGE_MS,MAX_KICKOFF_SKEW_MS,MAX_TARGETED_CANDIDATES,MAX_UNIVERSE_PAGES_PER_DATE,quoteAgeLimit,canonicalTeam,teamCompatible,sameFixture,isFreshBet365,keepFreshBet365,remapToCandidates,candidateDate,fixtureDecoratedOddsRows,rawBet365RowDiagnostic,nearestFixtureRows,fetchTargetedCandidateBet365,fetchApiFootballBet365Reference};
+module.exports={BET365_BOOKMAKER_ID,MAX_QUOTE_AGE_MS,PICK_RECOVERY_MAX_QUOTE_AGE_MS,MAX_KICKOFF_SKEW_MS,MAX_TARGETED_CANDIDATES,MAX_UNIVERSE_PAGES_PER_DATE,quoteAgeLimit,canonicalTeam,teamCompatible,sameFixture,isFreshBet365,keepFreshBet365,remapToCandidates,candidateDate,fixtureDecoratedOddsRows,rawBet365RowDiagnostic,nearestFixtureRows,fetchTargetedCandidateBet365,fetchApiFootballBet365Reference};
