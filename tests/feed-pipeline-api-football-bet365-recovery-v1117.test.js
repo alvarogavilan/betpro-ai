@@ -110,7 +110,7 @@ test('API-Football selected PREMATCH skips provider recovery when Bet365 cannot 
 
   assert.equal(fetchCalls, 0);
   assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), false);
-  assert.equal(result.metrics.diagnostics.skippedNoBet365Potential, 1);
+  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 1);
   assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
   assert.equal(result.accepted.some(row => row.bet365Reference), false);
 });
