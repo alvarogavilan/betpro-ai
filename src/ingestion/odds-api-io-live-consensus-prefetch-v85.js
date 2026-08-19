@@ -157,7 +157,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   const matches=[];
   const payloadCache={attempted:false,hits:0,misses:0};
   let oddsCooldown=catalog.cooldown||null;
-  let stoppedAfterRateLimit=false;
+  let stoppedAfterRateLimit=Boolean(catalog.cooldown);
   if(catalog.suppressed===true&&catalog.cooldown){
     payloadCache.attempted=true;
     for(const fixture of Array.isArray(fixtures)?fixtures:[]){
@@ -170,7 +170,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       payloads[String(fixtureId)]=cached.payload;
       matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:'fresh_cache_during_cooldown',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
     }
-    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v90',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:false,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsQueryFixtureIds,matches}};
+    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v90',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:true,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsQueryFixtureIds,matches}};
   }
   for(const fixture of Array.isArray(fixtures)?fixtures:[]){
     const fixtureId=fixture?.fixtureId;
