@@ -1,10 +1,8 @@
 name: Reserve Quiet Window + Odds-API.io Deep Verify
 
 # Two independent, zero-API-Football-cost diagnostics, run together on demand:
-#   1. Activates the priority reservation directly (KV write only) via
-#      /api/admin/picks/reserve-quiet-window.
-#   2. A single, real, capability-probing call to odds-api.io via
-#      /api/admin/providers/odds-api-io/verify?deepProbe=true.
+#   1. Activates the priority reservation directly (KV write only).
+#   2. Makes a single real capability-probing call to odds-api.io.
 # Never touches API-Football itself. Never touches The Odds API. No Telegram, no Shadow Ledger,
 # no publication, no betting, no payments.
 
@@ -26,7 +24,7 @@ concurrency:
 jobs:
   reserve-and-verify:
     name: Reserve quiet window (zero API-Football cost) + verify odds-api.io with its own headers
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     environment: production
     env:
