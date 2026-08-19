@@ -16,7 +16,7 @@ concurrency:
 jobs:
   check:
     name: Confirm real provider priority/fallback order (zero provider calls)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     environment: production
     env:
