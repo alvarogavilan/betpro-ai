@@ -33,6 +33,31 @@ function decisiveRows() {
   return rows;
 }
 
+function nonDecisiveRows() {
+  return decisiveRows().filter(row => row.bookmaker === 'Peer One');
+}
+
+function withFreshBet365References(rows) {
+  const quoteTimestamp = new Date().toISOString();
+  return rows.map(row => ({
+    ...row,
+    bet365Reference: {
+      eventId: row.eventId,
+      bookmaker: 'Bet365',
+      market: row.market,
+      family: row.family,
+      period: row.period,
+      line: null,
+      team: null,
+      player: null,
+      selection: row.selection,
+      decimalOdd: row.odd,
+      quoteTimestamp,
+      source: 'test_fresh_reference'
+    }
+  }));
+}
+
 test('API-Football selected PREMATCH enters governed Bet365 recovery for decisive missing-Bet365 consensus', async () => {
   const subStages = [];
   const result = await enrichWithBet365({
@@ -50,6 +75,44 @@ test('API-Football selected PREMATCH enters governed Bet365 recovery for decisiv
   assert.equal(subStages.some(stage => stage.name === 'bet365CandidatesFiltered'), true);
   assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), true);
   assert.equal(result.metrics.diagnostics.fallback, 'odds_api_io_not_configured');
+});
+
+test('API-Football selected PREMATCH reuses fresh Bet365 references without remote recovery', async () => {
+  let fetchCalls = 0;
+  const rows = withFreshBet365References(decisiveRows());
+  const result = await enrichWithBet365({
+    accepted: rows,
+    env: {},
+    source: 'remote',
+    selectedProvider: 'api-football',
+    fetchImpl: async () => { fetchCalls += 1; throw new Error('must not be called'); }
+  });
+
+  assert.equal(fetchCalls, 0);
+  assert.equal(result.metrics.requested, false);
+  assert.equal(result.metrics.unmatched, 0);
+  assert.equal(result.metrics.diagnostics.source, 'inline_provider_quote');
+  assert.equal(result.metrics.diagnostics.remoteRequestAvoided, true);
+  assert.equal(result.accepted.every(row => row.bet365Reference?.bookmaker === 'Bet365'), true);
+});
+
+test('API-Football selected PREMATCH skips provider recovery when Bet365 cannot make bookmaker depth decisive', async () => {
+  let fetchCalls = 0;
+  const subStages = [];
+  const result = await enrichWithBet365({
+    accepted: nonDecisiveRows(),
+    env: {},
+    source: 'remote',
+    selectedProvider: 'api-football',
+    fetchImpl: async () => { fetchCalls += 1; throw new Error('must not be called'); },
+    onSubStage: async (name, detail) => subStages.push({ name, detail })
+  });
+
+  assert.equal(fetchCalls, 0);
+  assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), false);
+  assert.equal(result.metrics.diagnostics.skippedNoBet365Potential, 1);
+  assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
+  assert.equal(result.accepted.some(row => row.bet365Reference), false);
 });
 
 test('unknown remote provider remains outside Bet365 recovery admission', async () => {
