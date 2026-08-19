@@ -9,12 +9,9 @@ name: Audit-Only Prematch Market Scan
 # result stays in this job's private log/artifact. A strictly whitelisted aggregate summary is
 # posted to issue #837 so autonomous remediation can act on real evidence without exposing
 # team names, fixture IDs, odds, picks, raw provider rows, or secret fingerprints.
+# Manual-only: real provider scans must never run merely because this workflow file changed.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/audit-only-prematch-market-scan.yml'
   workflow_dispatch:
 
 permissions:
@@ -42,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::$BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
 
       - name: Run the real audit-only scan
         shell: bash
