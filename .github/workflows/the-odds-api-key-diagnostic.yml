@@ -1,13 +1,7 @@
 name: The Odds API Key Diagnostic
 
-# Issue #837 (CEO directive): before touching any more sport-key filtering/selection code,
-# determine definitively whether BETPRO_THE_ODDS_API_KEY has functional football-odds access, via
-# a direct, isolated call -- never the full pipeline. Calls only
-# /api/admin/picks/the-odds-api-account-diagnostic (prematch-audit-only-admin.js's
-# handleTheOddsApiMinimalDiagnostic), which is GET-only against The Odds API, never mutates the
-# account, and never runs runFeedPickPipeline/consensus/Bet365 matching/Telegram/Shadow Ledger.
-# No app code is touched by this workflow.
-
+# Direct, isolated, manual diagnostic of The Odds API access. It never runs the full
+# pick pipeline, Telegram delivery or Shadow Ledger writes.
 on:
   workflow_dispatch:
 
@@ -16,7 +10,7 @@ permissions:
 
 concurrency:
   group: betpro-the-odds-api-key-diagnostic
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   probe:
@@ -48,7 +42,7 @@ jobs:
           echo "HTTP status: $http_status"
           test -s diagnostic-result.json
 
-      - name: Print full result to this job's own log (private -- never posted to an issue)
+      - name: Print full result to this job's own log
         if: always()
         shell: bash
         run: |
@@ -56,11 +50,11 @@ jobs:
           cat diagnostic-result.json
           echo '--- END THE ODDS API KEY DIAGNOSTIC RESULT ---'
 
-      - name: Upload result as a private workflow artifact
+      - name: Upload short-lived private evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: the-odds-api-key-diagnostic-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
           path: diagnostic-result.json
