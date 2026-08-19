@@ -1,27 +1,17 @@
-name: Paid Provider Capability Audit (one-off)
+name: Paid Provider Capability Audit Manual
 
-# 2026-08-12 CEO architectural directive: BetPro already pays for two data providers (API-Football
-# Ultra confirmed via issue #837's real account/subscription check; the-odds-api plan unconfirmed)
-# while odds-api.io is FREE (500 req/day) and has been the single point of failure blocking every
-# real pick this session. Before migrating anything, get the real, current, secret-free answer from
-# each provider's own account/subscription endpoints -- never guessed -- using the three read-only
-# diagnostic admin routes already built for exactly this (handleApiFootballMinimalDiagnostic,
-# handleTheOddsApiMinimalDiagnostic, handleOddsApiIoAccountDiagnostic). Deploys exact main first so
-# the just-raised API-Football third-source attempt cap (12) is live, then makes exactly one real
-# read-only call to each provider's own account endpoint. No pick/runtime logic change in the
-# workflow itself.
+# Read-only capability audit retained for explicit diagnostics only.
+# Manual-only: it deploys exact main and calls provider account endpoints, so it must never
+# execute merely because this workflow file changed.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/paid-provider-capability-audit-once.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: betpro-paid-provider-capability-audit-once
+  group: betpro-paid-provider-capability-audit-manual
   cancel-in-progress: false
 
 jobs:
