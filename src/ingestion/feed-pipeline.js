@@ -163,7 +163,7 @@ function eventHasBet365DecisivePotential(accepted,eventId,index=null){
 // else -- evidence, not a guess. Purely additive; never changes what gets attempted.
 async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,onSubStage}){
   const emit=async(name,detail)=>{if(typeof onSubStage==='function')await onSubStage(name,detail);};
-  if(source!=='remote'||selectedProvider!=='the-odds-api')return{accepted,metrics:{requested:false,reused:0,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
+  if(source!=='remote'||!['the-odds-api','api-football'].includes(selectedProvider))return{accepted,metrics:{requested:false,reused:0,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
   const inline=reuseInlineBet365References(accepted),uncovered=inline.opportunities.filter(item=>!hasValidBet365Reference(item));
   if(!uncovered.length)return{accepted:inline.opportunities,metrics:{requested:false,reused:inline.reused,joined:inline.opportunities.length,unmatched:0,error:null,diagnostics:{source:'inline_provider_quote',remoteRequestAvoided:true}}};
   const nowMs=Date.now();
