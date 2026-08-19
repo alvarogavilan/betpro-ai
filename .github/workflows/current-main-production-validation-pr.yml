@@ -116,8 +116,9 @@ jobs:
         run: node scripts/persist-prematch-combination-candidate.mjs prematch-accumulator.json prematch-combination-lifecycle.json || true
       - name: Persist single prematch candidate in Shadow Ledger and request private review
         run: node scripts/persist-prematch-review-candidate.mjs prematch-readiness.json prematch-shadow-ledger.json || true
-      - name: Let PREMATCH priority reservation expire before LIVE verification
-        run: sleep 110
+      # live-radar-verified-scan re-checks criticalWindowActive itself. A successful PREMATCH
+      # completion after this reservation releases priority immediately, while a failed/incomplete
+      # PREMATCH keeps the reservation and LIVE safely defers. No fixed post-PREMATCH sleep needed.
       - name: Run exactly one real verified LIVE cycle
         shell: bash
         run: |
