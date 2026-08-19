@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify-and-report:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment: production
     timeout-minutes: 8
     env:
