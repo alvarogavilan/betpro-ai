@@ -5,14 +5,12 @@ on:
     branches:
       - main
     # Operational marker PRs are buttons for existing production workflows, not
-    # code changes. Pure documentation also cannot alter runtime behavior. If a PR
-    # contains any other changed path, GitHub still enters CI.
+    # code changes. If a PR contains any other changed path, GitHub still enters CI.
+    # Documentation is intentionally NOT ignored: it receives the lightweight
+    # secret/whitespace/policy checks without paying for runtime validation.
     paths-ignore:
       - '.github/*-request'
       - '.github/deploy-current-main-trigger'
-      - '.github/unguided-odds-breadth-trigger'
-      - '**/*.md'
-      - 'docs/**'
   workflow_dispatch:
 
 permissions:
@@ -61,7 +59,7 @@ jobs:
             echo 'Runtime-impacting path detected: full validation required.'
           else
             echo 'heavy=false' >> "$GITHUB_OUTPUT"
-            echo 'Infrastructure-only PR: lightweight validation is sufficient.'
+            echo 'Documentation/infrastructure-only PR: lightweight validation is sufficient.'
           fi
 
       - name: Set up Node.js 22
