@@ -38,12 +38,19 @@ function retentionDays(text){
 }
 function manualDispatch(text){return /^\s*workflow_dispatch:\s*(?:$|\{)/m.test(text);}
 function duplicateCancellationEnabled(text){return /^\s*cancel-in-progress:\s*true\s*$/m.test(text);}
+function policyMarker(text,name){
+  const pattern=new RegExp(`^\\s*#\\s*${name}=([^\\n]+)$`,'m');
+  const match=text.match(pattern);
+  return match?String(match[1]).trim():null;
+}
 
 const rows=[];
 const automaticFollowUps=[];
 const selfTriggeringWorkflows=[];
 const longArtifactRetention=[];
+const intentionalLongArtifactRetention=[];
 const manualDuplicateRiskWorkflows=[];
+const intentionalNonCancelableWorkflows=[];
 for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort()){
   const text=fs.readFileSync(path.join(workflows,name),'utf8');
   const crons=[...text.matchAll(/cron:\s*['\"]([^'\"]+)['\"]/g)].map(m=>m[1]);
@@ -53,22 +60,34 @@ for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort(
   }
   if(/^\s*workflow_run:\s*$/m.test(text)) automaticFollowUps.push(name);
   if(referencesOwnWorkflow(text,name)) selfTriggeringWorkflows.push(name);
+
+  const nonCancelReason=policyMarker(text,'BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON');
+  const longRetentionReason=policyMarker(text,'BETPRO_ACTIONS_ALLOW_LONG_RETENTION_REASON');
   const retentions=retentionDays(text);
   const maxRetention=retentions.length?Math.max(...retentions):0;
-  if(maxRetention>7) longArtifactRetention.push({workflow:name,maxRetentionDays:maxRetention});
-  if(manualDispatch(text)&&!duplicateCancellationEnabled(text)) manualDuplicateRiskWorkflows.push(name);
+  if(maxRetention>7){
+    const row={workflow:name,maxRetentionDays:maxRetention,reason:longRetentionReason};
+    if(longRetentionReason) intentionalLongArtifactRetention.push(row);
+    else longArtifactRetention.push(row);
+  }
+  if(manualDispatch(text)&&!duplicateCancellationEnabled(text)){
+    if(nonCancelReason) intentionalNonCancelableWorkflows.push({workflow:name,reason:nonCancelReason});
+    else manualDuplicateRiskWorkflows.push(name);
+  }
 }
 const total=rows.reduce((sum,row)=>sum+row.estimatedRunsPerDay,0);
 const policyOk=rows.length===0&&automaticFollowUps.length===0&&selfTriggeringWorkflows.length===0;
 const report={
-  version:'betpro-actions-budget-audit-v5',
+  version:'betpro-actions-budget-audit-v6',
   generatedAt:new Date().toISOString(),
   scheduledWorkflows:rows.length,
   estimatedScheduledRunsPerDay:total,
   automaticWorkflowRunFollowUps:automaticFollowUps,
   selfTriggeringWorkflows,
   longArtifactRetention,
+  intentionalLongArtifactRetention,
   manualDuplicateRiskWorkflows,
+  intentionalNonCancelableWorkflows,
   rows,
   policy:{
     cloudflarePrimary:true,
@@ -77,16 +96,19 @@ const report={
     automaticFollowUpsTarget:0,
     selfTriggeringWorkflowsTarget:0,
     preferredArtifactRetentionDays:7,
+    exceptionMarkersRequireReason:true,
     policyOk
   }
 };
 fs.writeFileSync(path.join(stateDir,'actions-budget.json'),JSON.stringify(report,null,2)+'\n');
-console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} longRetention=${longArtifactRetention.length} manualDuplicateRisk=${manualDuplicateRiskWorkflows.length} policyOk=${policyOk}`);
+console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} longRetention=${longArtifactRetention.length} manualDuplicateRisk=${manualDuplicateRiskWorkflows.length} intentionalNonCancel=${intentionalNonCancelableWorkflows.length} policyOk=${policyOk}`);
 for(const row of rows) console.log(`SCHEDULED ${row.workflow} estimatedRunsPerDay=${row.estimatedRunsPerDay}`);
 for(const name of automaticFollowUps) console.log(`AUTOMATIC_FOLLOW_UP ${name}`);
 for(const name of selfTriggeringWorkflows) console.log(`SELF_TRIGGER ${name}`);
 for(const row of longArtifactRetention) console.log(`LONG_ARTIFACT_RETENTION ${row.workflow} days=${row.maxRetentionDays}`);
+for(const row of intentionalLongArtifactRetention) console.log(`INTENTIONAL_LONG_RETENTION ${row.workflow} days=${row.maxRetentionDays} reason=${row.reason}`);
 for(const name of manualDuplicateRiskWorkflows) console.log(`MANUAL_DUPLICATE_RISK ${name}`);
+for(const row of intentionalNonCancelableWorkflows) console.log(`INTENTIONAL_NONCANCEL ${row.workflow} reason=${row.reason}`);
 if(enforceAutomaticBudget&&!policyOk){
   console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: recurring schedules, workflow_run chains and self-triggering workflow edits are forbidden; Cloudflare owns recurring execution and GitHub is explicit CI/manual recovery only.');
   process.exit(2);
