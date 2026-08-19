@@ -9,7 +9,7 @@ permissions:
 
 concurrency:
   group: betpro-production-pick-truth
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   inspect:
@@ -206,7 +206,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: production-pick-truth-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 7
           if-no-files-found: error
           path: |
             telegram-private-readiness.json
