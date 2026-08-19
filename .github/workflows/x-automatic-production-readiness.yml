@@ -1,7 +1,8 @@
 name: X Automatic Production Readiness Manual
 
 # Cloudflare owns recurring X scheduling/queue processing through runScheduledXMarketing.
-# This GitHub workflow is retained only for explicit production verification/recovery.
+# GitHub is an explicit recovery/verification surface only. Keep this workflow single-job
+# so one manual verification cannot pay for a second reporter runner.
 on:
   workflow_dispatch:
 
@@ -14,42 +15,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  verify-and-report:
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 10
-    outputs:
-      summary: ${{ steps.publish_summary.outputs.json }}
+    timeout-minutes: 8
+    env:
+      BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - name: Validate protected runtime coordinates
-        env:
-          BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
-          ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+        shell: bash
         run: |
+          set -euo pipefail
           test -n "$BASE_URL"
           test -n "$ADMIN_TOKEN"
 
       - name: Read X automatic readiness
-        env:
-          BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
-          ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+        shell: bash
         run: |
-          curl --fail-with-body --silent --show-error \
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 45 \
             -H "Authorization: Bearer $ADMIN_TOKEN" \
             "$BASE_URL/api/admin/marketing/x/readiness" > x-readiness.json
           jq . x-readiness.json
 
       - name: Schedule governed growth content
-        env:
-          BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
-          ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+        shell: bash
         run: |
+          set -euo pipefail
           if [ "$(jq -r '.automaticReadiness.ready // false' x-readiness.json)" = "true" ]; then
-            curl --fail-with-body --silent --show-error -X POST \
+            curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 45 -X POST \
               -H "Authorization: Bearer $ADMIN_TOKEN" \
               -H 'Content-Type: application/json' \
               "$BASE_URL/api/admin/marketing/x/schedule-growth" > x-schedule.json
-            curl --fail-with-body --silent --show-error -X POST \
+            curl --fail-with-body --silent --show-error --connect-timeout 10 --max-time 45 -X POST \
               -H "Authorization: Bearer $ADMIN_TOKEN" \
               -H 'Content-Type: application/json' \
               "$BASE_URL/api/admin/marketing/x/process-next" > x-process.json
@@ -62,7 +61,9 @@ jobs:
 
       - name: Build redacted operational summary
         if: always()
+        shell: bash
         run: |
+          set -euo pipefail
           test -f x-readiness.json || printf '%s\n' '{"ok":true,"ready":false,"blockers":["X_READINESS_NOT_PRODUCED"],"automaticReadiness":{"ready":false,"blockers":["X_READINESS_NOT_PRODUCED"]}}' > x-readiness.json
           test -f x-schedule.json || printf '%s\n' '{"ok":true,"scheduled":false,"skipped":"workflow_stopped_before_schedule"}' > x-schedule.json
           test -f x-process.json || printf '%s\n' '{"ok":true,"processed":false,"skipped":"workflow_stopped_before_process"}' > x-process.json
@@ -75,91 +76,22 @@ jobs:
             '{runId:$runId,sha:$sha,readiness:$readiness[0],schedule:$schedule[0],process:$process[0],verifiedPostId:($process[0].result.postId // $process[0].post.result.postId // null)}' > x-production-summary.json
           jq . x-production-summary.json
 
-      - name: Publish redacted summary to independent reporter
-        id: publish_summary
-        if: always()
-        shell: bash
-        run: |
-          if test -f x-production-summary.json && jq -e . x-production-summary.json >/dev/null 2>&1; then
-            compact="$(jq -c . x-production-summary.json)"
-          else
-            compact='{"readiness":{"ready":false,"blockers":["X_SUMMARY_NOT_PRODUCED"],"automaticReadiness":{"ready":false,"blockers":["X_SUMMARY_NOT_PRODUCED"]}},"schedule":{"scheduled":false,"skipped":"summary_not_produced"},"process":{"processed":false,"skipped":"summary_not_produced"},"verifiedPostId":null}'
-          fi
-          {
-            echo 'json<<BETPRO_X_SUMMARY'
-            echo "$compact"
-            echo 'BETPRO_X_SUMMARY'
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Upload protected X readiness evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: x-automatic-production-readiness-${{ github.run_id }}
-          path: |
-            x-readiness.json
-            x-schedule.json
-            x-process.json
-            x-production-summary.json
-          if-no-files-found: warn
-          retention-days: 14
-
-  report:
-    name: Report X operational result
-    needs: verify
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Build independent redacted report
-        env:
-          PROTECTED_RESULT: ${{ needs.verify.result }}
-          PROTECTED_SUMMARY: ${{ needs.verify.outputs.summary }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -n "${PROTECTED_SUMMARY:-}" ] && printf '%s' "$PROTECTED_SUMMARY" | jq -e . >/dev/null 2>&1; then
-            printf '%s\n' "$PROTECTED_SUMMARY" | jq --arg protectedJobResult "${PROTECTED_RESULT:-unknown}" '. + {protectedJobResult:$protectedJobResult}' > x-operational-report.json
-          else
-            normalized="$(printf '%s' "${PROTECTED_RESULT:-unknown}" | tr '[:lower:]-' '[:upper:]_')"
-            blocker="X_PROTECTED_VERIFY_JOB_${normalized}"
-            jq -n \
-              --arg runId "${{ github.run_id }}" \
-              --arg sha "${{ github.sha }}" \
-              --arg protectedJobResult "${PROTECTED_RESULT:-unknown}" \
-              --arg blocker "$blocker" \
-              '{runId:$runId,sha:$sha,protectedJobResult:$protectedJobResult,readiness:{ok:true,ready:false,blockers:[$blocker],automaticReadiness:{ready:false,blockers:[$blocker]}},schedule:{ok:true,scheduled:false,skipped:"protected_job_unavailable"},process:{ok:true,processed:false,skipped:"protected_job_unavailable"},verifiedPostId:null}' > x-operational-report.json
-          fi
-          jq . x-operational-report.json
-
-      - name: Upload independent X operational report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: x-automatic-operational-report-${{ github.run_id }}
-          path: x-operational-report.json
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Update operational issue from independent reporter
+      - name: Update operational issue
         if: always()
         uses: actions/github-script@v7
-        env:
-          PROTECTED_RESULT: ${{ needs.verify.result }}
         with:
           script: |
             const fs = require('fs');
             let summary;
             try {
-              summary = fs.readFileSync('x-operational-report.json','utf8');
+              summary = fs.readFileSync('x-production-summary.json','utf8');
             } catch {
               summary = JSON.stringify({
                 runId: String(context.runId),
                 sha: context.sha,
-                protectedJobResult: process.env.PROTECTED_RESULT || 'unknown',
-                readiness: { ready: false, blockers: ['X_INDEPENDENT_REPORT_NOT_PRODUCED'] },
-                schedule: { scheduled: false, skipped: 'independent_report_unavailable' },
-                process: { processed: false, skipped: 'independent_report_unavailable' },
+                readiness: { ready: false, blockers: ['X_SUMMARY_NOT_PRODUCED'] },
+                schedule: { scheduled: false, skipped: 'summary_unavailable' },
+                process: { processed: false, skipped: 'summary_unavailable' },
                 verifiedPostId: null
               });
             }
@@ -177,3 +109,16 @@ jobs:
             const current = String(issue.data.body || '');
             const base = current.includes(marker) ? current.slice(0,current.indexOf(marker)) : current;
             await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body:`${base}${marker}${body.replace(/^## X automatic production readiness\n/,'')}`});
+
+      - name: Upload protected X readiness evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-automatic-production-readiness-${{ github.run_id }}
+          path: |
+            x-readiness.json
+            x-schedule.json
+            x-process.json
+            x-production-summary.json
+          if-no-files-found: warn
+          retention-days: 3
