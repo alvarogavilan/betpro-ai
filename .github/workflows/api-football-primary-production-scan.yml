@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betpro-api-football-primary-production-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   scan:
     runs-on: ubuntu-latest
