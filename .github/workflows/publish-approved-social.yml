@@ -1,5 +1,7 @@
 name: Publish Approved Social Content
 
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=human_approved_external_publication_must_not_be_interrupted_mid_send
+# BETPRO_ACTIONS_ALLOW_LONG_RETENTION_REASON=immutable_human_approved_publication_audit
 on:
   workflow_dispatch:
     inputs:
