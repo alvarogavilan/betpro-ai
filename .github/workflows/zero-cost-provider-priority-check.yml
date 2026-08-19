@@ -1,11 +1,8 @@
 name: Zero-Cost Provider Priority Check
 
 # Read-only, zero-remote-provider-call check of the real production provider routing order
-# (priority, fallbackProviderIds) exposed by readiness-service.js's safeProviderStatus(). Calls
-# /api/operations/readiness/run with source:'fixture' -- registry(env) reads only KV + env vars,
-# never a real API-Football/The-Odds-API/odds-api.io request -- so a Cloudflare
-# BETPRO_PROVIDER_<ID>_PRIORITY override can be confirmed without spending a single provider call.
-
+# (priority, fallbackProviderIds) exposed by readiness-service.js's safeProviderStatus().
+# Calls /api/operations/readiness/run with source:'fixture' and never calls remote providers.
 on:
   workflow_dispatch:
 
@@ -14,7 +11,7 @@ permissions:
 
 concurrency:
   group: betpro-zero-cost-provider-priority-check
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   check:
@@ -61,11 +58,11 @@ jobs:
             console.log('--- END ---');
           "
 
-      - name: Upload result as a private workflow artifact
+      - name: Upload short-lived private evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zero-cost-provider-priority-check-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: warn
           path: readiness-result.json
