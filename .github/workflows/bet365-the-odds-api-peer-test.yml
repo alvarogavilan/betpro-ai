@@ -8,9 +8,7 @@ name: Bet365 Reference + The Odds API Peer Completion Test
 # cannot reach Telegram or the Shadow Ledger (guardedFetch/guardedKv). No app code is touched.
 # Bet365 remains the mandatory reference, sourced only from odds-api.io's real Bet365 catalog
 # (cached, resilient) -- never substituted by The Odds API. The Odds API is used only for peer
-# completion via its own already-built multi-competition sport/event discovery
-# (fetchActiveTheOddsApiFootball, called unconditionally inside activeDiscoveryFeed regardless
-# of odds-api.io's per-event Bet365-price-fetch outcome).
+# completion via its own already-built multi-competition sport/event discovery.
 
 on:
   workflow_dispatch:
@@ -25,7 +23,7 @@ concurrency:
 jobs:
   probe:
     name: Real audit-only scan targeted at The Odds API's active discovery path
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     environment: production
     env:
@@ -88,7 +86,6 @@ jobs:
           const diag=theOddsApiAttempt?.runtimeDiagnostics||null;
           const discovery=diag?.discovery||{};
           const bet365Catalog=discovery.bet365ReferenceCatalog||null;
-          const consensus=discovery.consensus||null;
           const candidates=[...(Array.isArray(result.picks)?result.picks:[]),...(Array.isArray(result.blocked)?result.blocked:[])];
           const nowMs=Date.now();
           const quoteAges=[];
