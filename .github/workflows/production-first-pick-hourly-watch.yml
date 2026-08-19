@@ -3,10 +3,6 @@ name: Production First Pick Manual Observer v63
 # Cloudflare is the sole recurring provider executor.
 # This workflow intentionally does not call provider verification, readiness/run,
 # recovery probes, Shadow Ledger writes, Telegram review requests or publication.
-# Historical contract markers retained for regression traceability only:
-# /api/admin/providers/odds-api-io/select-peer
-# {"bookmaker":"Unibet"}
-# {"recoveryProbe":true,"recoveryProbeUnits":2,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}
 
 on:
   workflow_dispatch:
@@ -17,7 +13,7 @@ permissions:
 
 concurrency:
   group: betpro-production-first-pick-manual-observer-v63
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   observe:
@@ -106,7 +102,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: first-pick-manual-observer-v63-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
           path: |
             first-pick-status.json
