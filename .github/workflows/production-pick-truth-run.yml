@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   inspect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 12
     environment: production
     env:
@@ -36,10 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --silent --show-error --location \
-            "$base/api/admin/picks/review/readiness" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --output telegram-private-readiness.json
+          curl --silent --show-error --location "$base/api/admin/picks/review/readiness" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --output telegram-private-readiness.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const result=JSON.parse(fs.readFileSync('telegram-private-readiness.json','utf8'));
@@ -51,10 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --silent --show-error --location \
-            "$base/api/admin/marketing/x/readiness" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --output x-marketing-readiness.json
+          curl --silent --show-error --location "$base/api/admin/marketing/x/readiness" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --output x-marketing-readiness.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const result=JSON.parse(fs.readFileSync('x-marketing-readiness.json','utf8'));
@@ -66,12 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --fail-with-body --silent --show-error --location \
-            --request POST "$base/api/operations/readiness/run" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
-            --output prematch-readiness.json
+          curl --fail-with-body --silent --show-error --location --request POST "$base/api/operations/readiness/run" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' --output prematch-readiness.json
 
       - name: Build guarded prematch accumulator candidate
         shell: bash
@@ -91,8 +80,7 @@ jobs:
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
           for endpoint in top best debug-scan debug-top health quota-status; do
-            curl --fail-with-body --silent --show-error --location \
-              "$base/live/$endpoint" --output "live-$endpoint.json" || true
+            curl --fail-with-body --silent --show-error --location "$base/live/$endpoint" --output "live-$endpoint.json" || true
           done
 
       - name: Build one actionable diagnosis
@@ -116,9 +104,7 @@ jobs:
           const liveTop=Array.isArray(top.top)?top.top:[];
           const liveHigh=Array.isArray(top.highValue)?top.highValue:[];
           const diagnosis={
-            generatedAt:new Date().toISOString(),
-            runId:process.env.GITHUB_RUN_ID||null,
-            sha:process.env.GITHUB_SHA||null,
+            generatedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID||null,sha:process.env.GITHUB_SHA||null,
             telegramPrivate:{ready:telegram.ready===true,blockers:Array.isArray(telegram.blockers)?telegram.blockers:[],tokenConfigured:telegram.tokenConfigured===true,privateChatConfigured:telegram.privateChatConfigured===true,kvReady:telegram.kvReady===true},
             xMarketing:{ready:xMarketing.ready===true,blockers:Array.isArray(xMarketing.blockers)?xMarketing.blockers:[],queueEnabled:xMarketing.queueEnabled===true,storageReady:xMarketing.storageReady===true,credentialsComplete:xMarketing.credentials?.complete===true,queueDepth:xMarketing.queueDepth??null,errorCount:xMarketing.errorCount??null,externalEffectsExecuted:false},
             prematch:{ready:prematch.ready===true,bestPick:prematch.bestPick??null,blockers:blockers.length?blockers:(prematch.bestPick?[]:['NO_BEST_PICK']),accepted:prematch.opportunitiesAccepted??prematch.metrics?.accepted??null,intelligenceEvidence:prematch.metrics?.consensus?.intelligenceEvidence??null,bet365Reference:prematch.metrics?.consensus?.bet365Reference??null,shadowLedger:shadow},
@@ -126,21 +112,7 @@ jobs:
             live:{topCount:liveTop.length,highValueCount:liveHigh.length,best:best?.bestPick??best?.top?.[0]??liveTop[0]??null,scan:scan?.lastScanDebug??scan,candidates:debugTop?.partidos??[]},
             safety:{publish:false,telegramPublic:false,xAutomatic:false,betting:false,payments:false,humanReviewRequired:true}
           };
-          diagnosis.nextAction=diagnosis.telegramPrivate.ready!==true
-            ? `RESOLVE_TELEGRAM_PRIVATE:${diagnosis.telegramPrivate.blockers[0]||'UNKNOWN'}`
-            : combination?.privateReview?.ok===true
-              ? 'AWAIT_COMBINATION_HUMAN_REVIEW'
-              : accumulator.status==='PENDING_HUMAN_REVIEW'
-                ? `RESOLVE_COMBINATION_LIFECYCLE:${combination.error||'UNKNOWN'}`
-                : shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'
-                  ? 'AWAIT_PRIVATE_HUMAN_REVIEW'
-                  : prematch.bestPick
-                    ? 'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT'
-                    : diagnosis.live.best
-                      ? 'INSPECT_LIVE_AUTOMATIC_DELIVERY_RESULT'
-                      : blockers.length
-                        ? `RESOLVE:${blockers[0]}`
-                        : 'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
+          diagnosis.nextAction=diagnosis.telegramPrivate.ready!==true?`RESOLVE_TELEGRAM_PRIVATE:${diagnosis.telegramPrivate.blockers[0]||'UNKNOWN'}`:combination?.privateReview?.ok===true?'AWAIT_COMBINATION_HUMAN_REVIEW':accumulator.status==='PENDING_HUMAN_REVIEW'?`RESOLVE_COMBINATION_LIFECYCLE:${combination.error||'UNKNOWN'}`:shadow?.record?.state==='SHADOW_PENDING_HUMAN_REVIEW'?'AWAIT_PRIVATE_HUMAN_REVIEW':prematch.bestPick?'INSPECT_PREMATCH_SHADOW_LEDGER_RESULT':diagnosis.live.best?'INSPECT_LIVE_AUTOMATIC_DELIVERY_RESULT':blockers.length?`RESOLVE:${blockers[0]}`:'INSPECT_LIVE_SCAN_AND_MARKET_COVERAGE';
           fs.writeFileSync('production-pick-truth.json',JSON.stringify(diagnosis,null,2));
           console.log(JSON.stringify({telegramPrivateReady:diagnosis.telegramPrivate.ready,xMarketingReady:diagnosis.xMarketing.ready,xMarketingBlocker:diagnosis.xMarketing.blockers[0]||null,prematchReady:diagnosis.prematch.ready,prematchState:shadow?.record?.state??null,accumulatorStatus:diagnosis.accumulator.status,combinationReviewRequested:combination?.privateReview?.ok===true,liveTop:diagnosis.live.topCount,nextAction:diagnosis.nextAction}));
           NODE
@@ -153,53 +125,12 @@ jobs:
             const truth = JSON.parse(fs.readFileSync('production-pick-truth.json', 'utf8'));
             const list = (value) => Array.isArray(value) && value.length ? value.map(item => `\`${String(item)}\``).join(', ') : 'none';
             const body = [
-              'Updated automatically by the Production Pick Truth Run.',
-              '',
-              `Run: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-              '',
-              '```json',
-              JSON.stringify({
-                generatedAt: truth.generatedAt,
-                runId: truth.runId,
-                sha: truth.sha,
-                nextAction: truth.nextAction,
-                telegramPrivate: truth.telegramPrivate,
-                xMarketing: truth.xMarketing,
-                prematch: {
-                  ready: truth.prematch?.ready,
-                  blockers: truth.prematch?.blockers,
-                  accepted: truth.prematch?.accepted,
-                  bestPickPresent: Boolean(truth.prematch?.bestPick)
-                },
-                accumulator: {
-                  status: truth.accumulator?.status,
-                  reason: truth.accumulator?.reason,
-                  eligibleLegs: truth.accumulator?.eligibleLegs,
-                  combinedOdds: truth.accumulator?.combinedOdds
-                },
-                live: {
-                  topCount: truth.live?.topCount,
-                  highValueCount: truth.live?.highValueCount,
-                  bestPresent: Boolean(truth.live?.best)
-                },
-                safety: truth.safety
-              }, null, 2),
-              '```',
-              '',
-              `**Next action:** \`${truth.nextAction}\``,
-              '',
-              `**Telegram blockers:** ${list(truth.telegramPrivate?.blockers)}`,
-              '',
-              `**X blockers:** ${list(truth.xMarketing?.blockers)}`,
-              '',
-              `**Prematch blockers:** ${list(truth.prematch?.blockers)}`
+              'Updated automatically by the Production Pick Truth Run.','',
+              `Run: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,'','```json',
+              JSON.stringify({generatedAt:truth.generatedAt,runId:truth.runId,sha:truth.sha,nextAction:truth.nextAction,telegramPrivate:truth.telegramPrivate,xMarketing:truth.xMarketing,prematch:{ready:truth.prematch?.ready,blockers:truth.prematch?.blockers,accepted:truth.prematch?.accepted,bestPickPresent:Boolean(truth.prematch?.bestPick)},accumulator:{status:truth.accumulator?.status,reason:truth.accumulator?.reason,eligibleLegs:truth.accumulator?.eligibleLegs,combinedOdds:truth.accumulator?.combinedOdds},live:{topCount:truth.live?.topCount,highValueCount:truth.live?.highValueCount,bestPresent:Boolean(truth.live?.best)},safety:truth.safety},null,2),
+              '```','',`**Next action:** \`${truth.nextAction}\``,'',`**Telegram blockers:** ${list(truth.telegramPrivate?.blockers)}`,'',`**X blockers:** ${list(truth.xMarketing?.blockers)}`,'',`**Prematch blockers:** ${list(truth.prematch?.blockers)}`
             ].join('\n');
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: 421,
-              body
-            });
+            await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body});
 
       - name: Upload full evidence
         if: always()
