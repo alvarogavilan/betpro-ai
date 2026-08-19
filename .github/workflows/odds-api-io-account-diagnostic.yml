@@ -1,11 +1,6 @@
 name: Odds-API.io Account Diagnostic
 
-# Issue #837: single, real, read-only GET to odds-api.io's own /bookmakers/selected using the
-# production BETPRO_ODDS_API_IO_KEY, via /api/admin/picks/odds-api-io-account-diagnostic
-# (prematch-audit-only-admin.js). Never mutates the account (no PUT is ever issued). The result
-# can contain the account's real plan/bookmaker roster, so it is printed to this job's own log
-# and uploaded as a workflow artifact only -- never posted to a public issue or comment.
-
+# Single, real, read-only account diagnostic. Never mutates the account and remains manual-only.
 on:
   workflow_dispatch:
 
@@ -14,7 +9,7 @@ permissions:
 
 concurrency:
   group: betpro-odds-api-io-account-diagnostic
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   account-diagnostic:
@@ -46,7 +41,7 @@ jobs:
           echo "HTTP status: $http_status"
           test -s odds-api-io-account-diagnostic-result.json
 
-      - name: Verify no account mutation was ever attempted, before trusting or printing anything
+      - name: Verify no account mutation was ever attempted
         shell: bash
         run: |
           set -euo pipefail
@@ -64,18 +59,18 @@ jobs:
             console.log('Confirmed: read-only GET, no account mutation.');
           "
 
-      - name: Print full result to this job's own log (private -- never posted to an issue)
+      - name: Print full result to this job's own log
         shell: bash
         run: |
           echo '--- ODDS-API.IO ACCOUNT DIAGNOSTIC RESULT (full JSON) ---'
           cat odds-api-io-account-diagnostic-result.json
           echo '--- END ODDS-API.IO ACCOUNT DIAGNOSTIC RESULT ---'
 
-      - name: Upload result as a private workflow artifact
+      - name: Upload short-lived private evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: odds-api-io-account-diagnostic-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
           path: odds-api-io-account-diagnostic-result.json
