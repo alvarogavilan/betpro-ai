@@ -22,6 +22,29 @@ find_node(){
   return 1
 }
 
+mac_runner_eligibility(){
+  MACOS_VERSION="unavailable"
+  MACOS_ARCH="$(uname -m 2>/dev/null || echo unavailable)"
+  SELF_HOSTED_ELIGIBLE="no"
+  SELF_HOSTED_REASON="macos_version_unavailable"
+  if command -v sw_vers >/dev/null 2>&1; then
+    MACOS_VERSION="$(sw_vers -productVersion 2>/dev/null || echo unavailable)"
+    MACOS_MAJOR="$(printf '%s' "$MACOS_VERSION" | awk -F. '{print $1}')"
+    case "$MACOS_ARCH" in
+      x86_64|arm64) ARCH_OK=1 ;;
+      *) ARCH_OK=0 ;;
+    esac
+    if [ "$ARCH_OK" = "0" ]; then
+      SELF_HOSTED_REASON="unsupported_architecture"
+    elif [ "$MACOS_MAJOR" -ge 11 ] 2>/dev/null; then
+      SELF_HOSTED_ELIGIBLE="yes"
+      SELF_HOSTED_REASON="github_runner_supported_macos"
+    else
+      SELF_HOSTED_REASON="requires_macos_11_or_later"
+    fi
+  fi
+}
+
 cd "$REPO" || exit 1
 NODE_BIN="$(find_node || true)"
 SYNC="none"
@@ -54,6 +77,8 @@ else
   BUDGET_POLICY="fail"
 fi
 
+mac_runner_eligibility
+
 {
   echo "BETPRO_MAC_NODE=1"
   echo "timestamp=$(date '+%Y-%m-%d %H:%M:%S %z')"
@@ -66,5 +91,9 @@ fi
   echo "observer_exit=$OBSERVER_EXIT"
   echo "actions_budget_exit=$BUDGET_EXIT"
   echo "actions_budget_policy=$BUDGET_POLICY"
+  echo "macos_version=$MACOS_VERSION"
+  echo "macos_arch=$MACOS_ARCH"
+  echo "github_self_hosted_runner_eligible=$SELF_HOSTED_ELIGIBLE"
+  echo "github_self_hosted_runner_reason=$SELF_HOSTED_REASON"
   echo "env_file_present=$([ -f "$ENV_FILE" ] && echo yes || echo no)"
 } > "$STATE/heartbeat.txt"
