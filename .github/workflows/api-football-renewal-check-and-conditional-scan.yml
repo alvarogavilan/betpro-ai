@@ -6,10 +6,7 @@ name: API-Football Renewal Check + Conditional Audit-Only Scan
 #      market scan, and structurally cannot reach Telegram or the Shadow Ledger.
 #   2. ONLY if step 1 confirms the plan is active with real daily-quota margin, this workflow
 #      continues automatically into exactly one real multi-market audit-only scan via
-#      /api/admin/picks/audit-only-scan -- same structural guarantees (guardedFetch blocks any
-#      Telegram call before it reaches the network, guardedKv blocks the one risky shared
-#      cache key). If step 1 fails, the workflow stops there -- no scan, no retries.
-# Results are printed to this job's own log and uploaded as a short-lived artifact only.
+#      /api/admin/picks/audit-only-scan -- same structural guarantees.
 
 on:
   workflow_dispatch:
@@ -24,7 +21,7 @@ concurrency:
 jobs:
   renewal-check-and-conditional-scan:
     name: Confirm API-Football renewal, then (only if confirmed) run one audit-only scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     environment: production
     env:
@@ -49,9 +46,7 @@ jobs:
             --header 'content-type: application/json' \
             --data '{}')
           echo "Diagnostic HTTP status: $http_status"
-          echo "--- DIAGNOSTIC RESULT (full JSON) ---"
           cat diagnostic-result.json
-          echo "--- END DIAGNOSTIC RESULT ---"
 
       - name: Decide whether renewal is confirmed with real margin
         id: decision
@@ -66,9 +61,6 @@ jobs:
               && result.classification===null
               && (result.requestsRemaining===null || result.requestsRemaining>0);
             console.log('Renewal confirmed with margin:', confirmed);
-            console.log('classification:', result.classification);
-            console.log('plan.active:', result.plan?.active);
-            console.log('requestsRemaining:', result.requestsRemaining);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, 'confirmed=' + confirmed + '\n');
           "
 
@@ -112,19 +104,10 @@ jobs:
             console.log('All safety guarantees verified true.');
           "
 
-      - name: Print full scan result to this job's own log (private -- never posted to an issue)
-        if: steps.decision.outputs.confirmed == 'true'
-        shell: bash
-        run: |
-          echo '--- AUDIT-ONLY SCAN RESULT (full JSON) ---'
-          cat audit-only-scan-result.json
-          echo '--- END AUDIT-ONLY SCAN RESULT ---'
-
       - name: Report why the scan was skipped (renewal not confirmed)
         if: steps.decision.outputs.confirmed != 'true'
         shell: bash
-        run: |
-          echo '::warning::Renewal not confirmed with margin -- no audit-only scan was run. See the diagnostic result above for the exact classification and evidence.'
+        run: echo '::warning::Renewal not confirmed with margin -- no audit-only scan was run.'
 
       - name: Upload results as a private workflow artifact
         if: always()
