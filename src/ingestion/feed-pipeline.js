@@ -119,11 +119,13 @@ async function enrichRawWithConsensus({raw,env={},source,selectedProvider,fetchI
 // push it past insufficient_bookmakers, so buildMarketConsensus would reject it anyway. Never
 // changes MIN_VALID_BOOKMAKERS, freshness, Bet365-mandatory, EV, or any other gate -- it only
 // stops paying for a network round-trip whose real outcome is already decided by data already in
-// hand. Deliberately ignores per-quote freshness here (more permissive, never prunes a candidate
-// that could actually succeed) since buildMarketConsensus re-checks staleness authoritatively.
-function buildBet365DecisivePotentialIndex(accepted=[]){
+// hand. Per-quote freshness is now applied here with the SAME governed MAX_QUOTE_AGE_MS used by
+// buildMarketConsensus so stale/future/unparseable peers cannot consume scarce Bet365 recovery.
+function buildBet365DecisivePotentialIndex(accepted=[],nowMs=Date.now()){
   const byEvent=new Map();
   for(const row of Array.isArray(accepted)?accepted:[]){
+    const ageMs=quoteAgeMs(row.quoteTimestamp,nowMs);
+    if(!Number.isFinite(ageMs)||ageMs<0||ageMs>MAX_QUOTE_AGE_MS)continue;
     const eventId=String(row.eventId),marketKey=consensusKey(row),bookKey=canonicalBookmakerKey(row.bookmaker);
     if(bookKey==='bet365')continue;
     if(!byEvent.has(eventId))byEvent.set(eventId,new Map());
@@ -148,8 +150,8 @@ function buildBet365DecisivePotentialIndex(accepted=[]){
   }
   return decisive;
 }
-function eventHasBet365DecisivePotential(accepted,eventId,index=null){
-  const decisive=index instanceof Set?index:buildBet365DecisivePotentialIndex(accepted);
+function eventHasBet365DecisivePotential(accepted,eventId,index=null,nowMs=Date.now()){
+  const decisive=index instanceof Set?index:buildBet365DecisivePotentialIndex(accepted,nowMs);
   return decisive.has(String(eventId));
 }
 // 2026-08-14 CEO diagnostic directive: two consecutive real killed runs (workflows 31808663589,
@@ -175,7 +177,7 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   // when several events shared the same real date (7 events, 2 real dates, 7 real /fixtures
   // requests). One call now issues at most one /fixtures request per distinct date.
   const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()];
-  const decisivePotentialEventIds=buildBet365DecisivePotentialIndex(inline.opportunities);
+  const decisivePotentialEventIds=buildBet365DecisivePotentialIndex(inline.opportunities,nowMs);
   const decisiveEventCandidates=uniqueEventCandidates.filter(item=>decisivePotentialEventIds.has(String(item.eventId))).slice(0,12);
   const skippedNoBet365Potential=uniqueEventCandidates.length-decisiveEventCandidates.length;
   await emit('bet365CandidatesFiltered',{uniqueEventCandidates:uniqueEventCandidates.length,decisiveEventCandidates:decisiveEventCandidates.length,skippedNoBet365Potential});
@@ -283,4 +285,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress,eventHasBet365DecisivePotential,stillPlausiblePick};
+module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress,eventHasBet365DecisivePotential,buildBet365DecisivePotentialIndex,stillPlausiblePick};
