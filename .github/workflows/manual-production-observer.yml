@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   observe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     env:
       BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
