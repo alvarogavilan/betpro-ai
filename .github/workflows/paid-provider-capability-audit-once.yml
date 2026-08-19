@@ -1,8 +1,8 @@
 name: Paid Provider Capability Audit Manual
 
-# Read-only capability audit retained for explicit diagnostics only.
-# Manual-only: it deploys exact main and calls provider account endpoints, so it must never
-# execute merely because this workflow file changed.
+# Explicit, read-only provider capability diagnostic against the already-deployed Worker.
+# Cost policy: never install dependencies, run CI or deploy merely to read provider/account state.
+# Use the canonical deploy workflow separately when a deployment is actually required.
 on:
   workflow_dispatch:
 
@@ -12,92 +12,63 @@ permissions:
 
 concurrency:
   group: betpro-paid-provider-capability-audit-manual
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Checkout exact main commit
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: package-lock.json
-
       - name: Validate protected configuration
         shell: bash
         run: |
           set -euo pipefail
-          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
-
-      - name: Install dependencies reproducibly
-        shell: bash
-        run: |
-          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
-
-      - name: Validate exact deployed candidate
-        run: npm run ci
-
-      - name: Deploy exact current main Worker
-        run: npm run deploy
-
-      - name: Wait for propagation
-        run: sleep 15
 
       - name: API-Football real account/subscription status
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
+          status=$(curl --silent --show-error --location --connect-timeout 10 --max-time 45 \
             "$base/api/admin/picks/audit-only-diagnostic" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --output api-football-diagnostic.json \
             --write-out '%{http_code}')
           echo "api_football_diagnostic_http_status=$status"
           cat api-football-diagnostic.json || true
-          exit 0
 
       - name: the-odds-api.com real account/bookmaker coverage
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
+          status=$(curl --silent --show-error --location --connect-timeout 10 --max-time 45 \
             "$base/api/admin/picks/the-odds-api-account-diagnostic" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --output the-odds-api-diagnostic.json \
             --write-out '%{http_code}')
           echo "the_odds_api_diagnostic_http_status=$status"
           cat the-odds-api-diagnostic.json || true
-          exit 0
 
       - name: odds-api.io real account/selected-bookmakers status
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
+          status=$(curl --silent --show-error --location --connect-timeout 10 --max-time 45 \
             "$base/api/admin/picks/odds-api-io-account-diagnostic" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --output odds-api-io-diagnostic.json \
             --write-out '%{http_code}')
           echo "odds_api_io_diagnostic_http_status=$status"
           cat odds-api-io-diagnostic.json || true
-          exit 0
 
       - name: Publish redacted capability audit
         if: always()
@@ -131,7 +102,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: paid-provider-capability-audit-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: ignore
           path: |
             api-football-diagnostic.json
