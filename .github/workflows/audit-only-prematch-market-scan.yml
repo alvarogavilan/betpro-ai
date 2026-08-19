@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: betpro-audit-only-prematch-market-scan
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit-only-scan:
@@ -111,7 +111,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: audit-only-prematch-market-scan-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
           path: audit-only-scan-result.json
 
