@@ -28,8 +28,10 @@ function quoteAgeLimit(options={}){
 }
 function canonicalTeam(value){return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);return Boolean(a&&b&&a===b);}
+function sameTeamTokenShape(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;return a.split(' ').length===b.split(' ').length;}
 function kickoffMs(event={}){return Date.parse(event.startsAt||event.startTime||event.kickoff||event.commenceTime||'');}
-function sameFixture(left={},right={}){const a=kickoffMs(left),b=kickoffMs(right);return teamCompatible(left.homeTeam||left.home,right.homeTeam||right.home)&&teamCompatible(left.awayTeam||left.away,right.awayTeam||right.away)&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=MAX_KICKOFF_SKEW_MS;}
+function fixtureRow(event={}){return{fixture:{date:event.startsAt||event.startTime||event.kickoff||event.commenceTime||null},teams:{home:{name:event.homeTeam||event.home||''},away:{name:event.awayTeam||event.away||''}}};}
+function sameFixture(left={},right={}){const a=kickoffMs(left),b=kickoffMs(right);if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>MAX_KICKOFF_SKEW_MS)return false;if(!sameTeamTokenShape(left.homeTeam||left.home,right.homeTeam||right.home)||!sameTeamTokenShape(left.awayTeam||left.away,right.awayTeam||right.away))return false;return Boolean(exactFixtureMatch(left,[fixtureRow(right)]));}
 function isFreshBet365(row={},nowMs=Date.now(),maxQuoteAgeMs=MAX_QUOTE_AGE_MS){
   if(canonicalBookmakerKey(row.bookmaker)!=='bet365')return false;
   const stamp=quoteTime(row),age=stamp===null?NaN:nowMs-stamp,limit=Math.min(Math.max(0,Number(maxQuoteAgeMs)||0),MAX_QUOTE_AGE_MS);
