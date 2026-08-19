@@ -80,7 +80,14 @@ jobs:
         run: node scripts/check-secrets.mjs
 
       - name: Check whitespace errors
-        run: git diff --check HEAD^1 HEAD || git diff --check
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "pull_request" ]] && git rev-parse HEAD^1 >/dev/null 2>&1; then
+            git diff --check HEAD^1 HEAD
+          else
+            git diff --check
+          fi
 
       - name: Install dependencies reproducibly
         if: steps.scope.outputs.heavy == 'true'
