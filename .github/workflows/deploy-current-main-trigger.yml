@@ -10,6 +10,10 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: betpro-deploy-current-main
+  cancel-in-progress: true
+
 jobs:
   deploy-current-main:
     runs-on: ubuntu-latest
