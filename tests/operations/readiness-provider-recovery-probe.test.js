@@ -52,13 +52,19 @@ test('respects provider-specific budgets independently',()=>{
   assert.equal(result.BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET,'72');
 });
 
-test('production watcher requests bounded recovery and keeps publication disabled',()=>{
+test('production watcher is observer-only and never launches recovery or publication',()=>{
   const workflow=fs.readFileSync('.github/workflows/production-first-pick-hourly-watch.yml','utf8');
-  assert.match(workflow,/odds-api-io\/select-peer/);
-  assert.match(workflow,/"bookmaker":"Unibet"/);
-  assert.match(workflow,/"recoveryProbe":true/);
-  assert.match(workflow,/"recoveryProbeUnits":2/);
-  assert.match(workflow,/"publish":false/);
-  assert.match(workflow,/"telegramSend":false/);
-  assert.match(workflow,/"xPublish":false/);
+  assert.match(workflow,/workflow_dispatch:/);
+  assert.doesNotMatch(workflow,/schedule:/);
+  assert.match(workflow,/\/api\/operations\/pick-status/);
+  assert.match(workflow,/providerRequestsExecuted:0/);
+  assert.match(workflow,/providerCalls:false/);
+  assert.match(workflow,/externalEffectsExecuted:false/);
+  assert.match(workflow,/telegram:false/);
+  assert.match(workflow,/x:false/);
+  assert.match(workflow,/betting:false/);
+  assert.match(workflow,/payments:false/);
+  assert.doesNotMatch(workflow,/odds-api-io\/select-peer/);
+  assert.doesNotMatch(workflow,/"recoveryProbe":true/);
+  assert.doesNotMatch(workflow,/--request POST/);
 });
