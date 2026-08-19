@@ -6,6 +6,10 @@ on:
       - fix/prematch-fresh-peer-recovery-1120
     paths:
       - '.github/workflows/agent-patch-prematch-fresh-peer-recovery.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent-patch-prematch-fresh-peer-recovery.yml'
 
 permissions:
   contents: write
