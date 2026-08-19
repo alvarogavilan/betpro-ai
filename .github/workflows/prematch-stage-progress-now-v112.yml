@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betpro-prematch-stage-progress-read
+  cancel-in-progress: true
+
 jobs:
   read:
     runs-on: ubuntu-latest
