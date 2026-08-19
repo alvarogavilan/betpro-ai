@@ -11,6 +11,10 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: betpro-current-main-production-validation
+  cancel-in-progress: true
+
 jobs:
   validate-current-main:
     runs-on: ubuntu-latest
@@ -165,7 +169,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: current-main-production-validation-${{ github.run_id }}
-          retention-days: 14
+          retention-days: 7
           if-no-files-found: ignore
           path: |
             quiet-window.json
