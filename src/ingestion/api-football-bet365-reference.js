@@ -25,7 +25,16 @@ const MAX_UNIVERSE_PAGES_PER_DATE = 20;
 // real same-date candidates never attempted despite real headroom. Raising the per-date cap
 // spends more of that already-evidenced headroom searching for a genuinely fresh quote; it
 // does not touch MAX_QUOTE_AGE_MS, Bet365-mandatory, or any bookmaker-count threshold.
-const MAX_TARGETED_CANDIDATES = 6;
+//
+// 2026-08-19: production now feeds 100+ PREMATCH events into this recovery while odds-api.io
+// can remain in a 429 cooldown and API-Football is healthy. Keeping the old cap at 6 meant a
+// prioritized candidate ranked 7th-12th on the same date could never even receive the real
+// fixture + Bet365 lookup despite the previously observed ~450 req/min provider headroom.
+// Twelve candidates/date keeps the recovery bounded (max ~26 requests across two dates:
+// one /fixtures catalogue plus up to twelve /odds lookups per date), preserves immediate
+// fail-closed backpressure on a real rate limit, and does not change the 900s pick freshness
+// requirement or any downstream acceptance gate.
+const MAX_TARGETED_CANDIDATES = 12;
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 
 function clean(value){return String(value ?? '').trim();}
