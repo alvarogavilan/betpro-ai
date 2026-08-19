@@ -1,5 +1,6 @@
 name: CEO Private Marketing Manual Dispatch
 
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=in_flight_private_telegram_send_must_not_be_interrupted_or_replayed
 on:
   workflow_dispatch:
 
