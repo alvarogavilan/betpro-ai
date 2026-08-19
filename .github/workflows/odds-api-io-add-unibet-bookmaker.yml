@@ -1,5 +1,6 @@
 name: Odds-API.io Add Unibet Bookmaker (explicitly authorized account mutation)
 
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=live_provider_account_mutation_must_not_be_interrupted_mid_write
 # Explicitly-authorized, idempotent live account mutation. Bet365 and Winamax FR are never
 # removed; the operation only adds the requested peer when needed. Keep cancellation disabled
 # so a live account mutation is never interrupted halfway through.
