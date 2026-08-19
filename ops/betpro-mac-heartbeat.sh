@@ -42,8 +42,16 @@ BUDGET_EXIT=127
 if [ -n "$NODE_BIN" ]; then
   BETPRO_REPO="$REPO" BETPRO_LOCAL_STATE_DIR="$STATE" "$NODE_BIN" "$REPO/ops/betpro-local-observer.mjs" >> "$STATE/observer.log" 2>&1
   OBSERVER_EXIT=$?
-  BETPRO_REPO="$REPO" BETPRO_LOCAL_STATE_DIR="$STATE" "$NODE_BIN" "$REPO/ops/actions-budget-audit.mjs" >> "$STATE/actions-budget.log" 2>&1
+  BETPRO_ACTIONS_BUDGET_ENFORCE=1 BETPRO_REPO="$REPO" BETPRO_LOCAL_STATE_DIR="$STATE" "$NODE_BIN" "$REPO/ops/actions-budget-audit.mjs" >> "$STATE/actions-budget.log" 2>&1
   BUDGET_EXIT=$?
+fi
+
+if [ "$BUDGET_EXIT" = "0" ]; then
+  BUDGET_POLICY="pass"
+elif [ "$BUDGET_EXIT" = "127" ]; then
+  BUDGET_POLICY="unavailable"
+else
+  BUDGET_POLICY="fail"
 fi
 
 {
@@ -57,5 +65,6 @@ fi
   echo "sync_action=$SYNC"
   echo "observer_exit=$OBSERVER_EXIT"
   echo "actions_budget_exit=$BUDGET_EXIT"
+  echo "actions_budget_policy=$BUDGET_POLICY"
   echo "env_file_present=$([ -f "$ENV_FILE" ] && echo yes || echo no)"
 } > "$STATE/heartbeat.txt"
