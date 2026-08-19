@@ -75,10 +75,32 @@ test('audit-only summary exposes aggregate recovery evidence without leaking can
   assert.equal(summary.bet365Recovery.apiFootball.targetCandidatesAttempted, 12);
   assert.equal(summary.bet365Recovery.apiFootball.recoveredEvents, 2);
   assert.deepEqual(summary.rejectionReasons, { insufficient_bookmakers: 46, stale_quote: 174 });
+  assert.deepEqual(summary.dominantRejections, [
+    { code: 'stale_quote', count: 174 },
+    { code: 'insufficient_bookmakers', count: 46 }
+  ]);
   assert.equal(summary.safety.humanReviewRequired, true);
 
   const rendered = renderAuditOnlyPrematchSummary(result, { runId: 12345, headSha: 'abc123' });
   for (const forbidden of Object.values(sensitive).map(String)) assert.equal(rendered.includes(forbidden), false, `must not leak ${forbidden}`);
+});
+
+test('audit-only summary keeps dominant rejection evidence when explicit blockers are empty', () => {
+  const summary = buildAuditOnlyPrematchSummary({
+    ready: false,
+    blockers: [],
+    rejectionReasons: {
+      market_exploratory_only: 32116,
+      duplicate_opportunity: 5052,
+      stale_quote: 32664,
+      market_incomplete: 5693
+    }
+  });
+  assert.deepEqual(summary.blockers, []);
+  assert.deepEqual(summary.dominantRejections.slice(0, 2), [
+    { code: 'stale_quote', count: 32664 },
+    { code: 'market_exploratory_only', count: 32116 }
+  ]);
 });
 
 test('audit-only summary ignores unsafe blocker/rejection keys instead of echoing arbitrary text', () => {

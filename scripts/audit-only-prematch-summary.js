@@ -23,6 +23,11 @@ function buildAuditOnlyPrematchSummary(result = {}, meta = {}) {
   const blockers = Array.isArray(result?.blockers)
     ? result.blockers.map(value => String(value)).filter(value => /^[A-Z0-9_:-]+$/.test(value)).slice(0, 40)
     : [];
+  const dominantRejections = Object.entries(rejectionReasons)
+    .filter(([, count]) => Number(count) > 0)
+    .sort((left, right) => Number(right[1]) - Number(left[1]) || String(left[0]).localeCompare(String(right[0])))
+    .slice(0, 10)
+    .map(([code, count]) => ({ code, count: Number(count) }));
 
   return {
     schema: 'BETPRO_AUDIT_ONLY_PREMATCH_SANITIZED_V1',
@@ -38,6 +43,7 @@ function buildAuditOnlyPrematchSummary(result = {}, meta = {}) {
     opportunitiesRejected: finite(result?.opportunitiesRejected),
     blockers,
     rejectionReasons,
+    dominantRejections,
     consensus: {
       processed: finite(consensus?.processed),
       eligible: finite(consensus?.eligible),
