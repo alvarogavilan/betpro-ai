@@ -49,7 +49,7 @@ test('fallback production observer reads governed status and LIVE diagnostics wi
 
 test('observer concurrency matches the zero-schedule manual topology', () => {
   assert.match(governedObserver,/group: betpro-production-first-pick-manual-observer-v63/);
-  assert.match(governedObserver,/cancel-in-progress: false/);
+  assert.match(governedObserver,/cancel-in-progress: true/);
   assert.match(fallbackObserver,/group: betpro-manual-production-observer/);
   assert.match(fallbackObserver,/cancel-in-progress: true/);
   for (const source of [governedObserver,fallbackObserver]) {
