@@ -40,6 +40,11 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Enforce zero scheduled GitHub Actions
+        env:
+          BETPRO_ACTIONS_BUDGET_ENFORCE: '1'
+        run: node ops/actions-budget-audit.mjs
+
       - name: Install dependencies reproducibly
         shell: bash
         run: |
