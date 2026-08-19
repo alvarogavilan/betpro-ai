@@ -1,10 +1,16 @@
 name: Configure API-Football Proxy
 
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=remote_caddy_and_cloudflare_mutation_must_complete_atomically
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: betpro-configure-api-football-proxy
+  # Queue later requests instead of running two remote mutations in parallel or cancelling midway.
+  cancel-in-progress: false
 
 jobs:
   configure:
@@ -91,9 +97,6 @@ jobs:
           echo "Proxy did not become reachable over HTTPS."
           exit 1
 
-      # Real end-to-end proof the proxy correctly forwards the API key header and returns a
-      # genuine authenticated API-Football response -- never prints the key itself (GitHub
-      # Actions masks any registered secret value in logs automatically).
       - name: Real authenticated call through the proxy (no key printed)
         env:
           BETPRO_API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
@@ -118,10 +121,6 @@ jobs:
           fi
           echo "Real authenticated API-Football response received through the proxy."
 
-  # Only runs once the proxy is confirmed reachable over real HTTPS (job above succeeded).
-  # Sets BETPRO_API_FOOTBALL_PROXY_BASE_URL as a persistent Cloudflare Worker secret (never
-  # committed to wrangler.toml / git -- same out-of-band mechanism already used for API keys,
-  # preserved across deploys) and deploys the exact current main Worker so it takes effect.
   point-worker-at-proxy-and-deploy:
     needs: configure
     runs-on: ubuntu-latest
@@ -149,9 +148,8 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install dependencies reproducibly
         run: npm ci
-      # Deploy BEFORE setting the secret: wrangler refuses `secret put` against a Worker whose
-      # latest version isn't the one currently deployed ("Secret edit failed... latest version
-      # of your Worker isn't currently deployed" -- real error hit on the first attempt here).
+      # Deploy BEFORE setting the secret: wrangler refuses secret put against a Worker whose
+      # latest version is not the currently deployed version.
       - name: Deploy exact current main Worker
         run: npm run deploy
       - name: Set BETPRO_API_FOOTBALL_PROXY_BASE_URL on the Worker
