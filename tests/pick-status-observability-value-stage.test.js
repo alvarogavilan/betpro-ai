@@ -91,3 +91,25 @@ test('API_FOOTBALL provider error still marks only API_FOOTBALL as rate limited'
   assert.equal(oddsApiIo.response,'NOT_ATTEMPTED');
   assert.equal(oddsApiIo.rateLimit.limited,false);
 });
+
+test('attempted PREMATCH provider with returned events is reported OK instead of NOT_ATTEMPTED', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{prematch:{attempted:true,eventsReceived:104,providerError:null}}
+  });
+
+  const theOddsApi=result.providers.find(row=>row.provider==='THE_ODDS_API');
+  assert.equal(theOddsApi.attempted,true);
+  assert.equal(theOddsApi.response,'OK');
+  assert.equal(theOddsApi.freshDataObtained,true);
+});
+
+test('PREMATCH provider remains NOT_ATTEMPTED when the lane was not attempted', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{prematch:{attempted:false,eventsReceived:0}}
+  });
+
+  const theOddsApi=result.providers.find(row=>row.provider==='THE_ODDS_API');
+  assert.equal(theOddsApi.attempted,false);
+  assert.equal(theOddsApi.response,'NOT_ATTEMPTED');
+  assert.equal(theOddsApi.freshDataObtained,false);
+});
