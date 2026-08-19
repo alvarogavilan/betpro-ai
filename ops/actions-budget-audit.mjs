@@ -43,6 +43,7 @@ function policyMarker(text,name){
   const match=text.match(pattern);
   return match?String(match[1]).trim():null;
 }
+function runners(text){return [...text.matchAll(/^\s*runs-on:\s*([^\n#]+).*$/gm)].map(match=>String(match[1]).trim().replace(/^['"]|['"]$/g,''));}
 
 const rows=[];
 const automaticFollowUps=[];
@@ -51,6 +52,8 @@ const longArtifactRetention=[];
 const intentionalLongArtifactRetention=[];
 const manualDuplicateRiskWorkflows=[];
 const intentionalNonCancelableWorkflows=[];
+const runnerCounts={};
+const runnerWorkflows={};
 for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort()){
   const text=fs.readFileSync(path.join(workflows,name),'utf8');
   const crons=[...text.matchAll(/cron:\s*['\"]([^'\"]+)['\"]/g)].map(m=>m[1]);
@@ -60,6 +63,12 @@ for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort(
   }
   if(/^\s*workflow_run:\s*$/m.test(text)) automaticFollowUps.push(name);
   if(referencesOwnWorkflow(text,name)) selfTriggeringWorkflows.push(name);
+
+  for(const runner of runners(text)){
+    runnerCounts[runner]=(runnerCounts[runner]||0)+1;
+    if(!runnerWorkflows[runner])runnerWorkflows[runner]=[];
+    if(!runnerWorkflows[runner].includes(name))runnerWorkflows[runner].push(name);
+  }
 
   const nonCancelReason=policyMarker(text,'BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON');
   const longRetentionReason=policyMarker(text,'BETPRO_ACTIONS_ALLOW_LONG_RETENTION_REASON');
@@ -83,7 +92,7 @@ const policyOk=
   longArtifactRetention.length===0&&
   manualDuplicateRiskWorkflows.length===0;
 const report={
-  version:'betpro-actions-budget-audit-v7',
+  version:'betpro-actions-budget-audit-v8',
   generatedAt:new Date().toISOString(),
   scheduledWorkflows:rows.length,
   estimatedScheduledRunsPerDay:total,
@@ -93,6 +102,7 @@ const report={
   intentionalLongArtifactRetention,
   manualDuplicateRiskWorkflows,
   intentionalNonCancelableWorkflows,
+  runnerMix:{counts:runnerCounts,workflows:runnerWorkflows},
   rows,
   policy:{
     cloudflarePrimary:true,
@@ -103,12 +113,15 @@ const report={
     unmarkedLongRetentionTarget:0,
     unmarkedManualDuplicateRiskTarget:0,
     preferredArtifactRetentionDays:7,
+    lightweightRunnerPreference:'ubuntu-slim',
+    heavyRunnerPreference:'ubuntu-latest',
+    selfHostedEligibleMacPreferredWhenAvailable:true,
     exceptionMarkersRequireReason:true,
     policyOk
   }
 };
 fs.writeFileSync(path.join(stateDir,'actions-budget.json'),JSON.stringify(report,null,2)+'\n');
-console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} longRetention=${longArtifactRetention.length} manualDuplicateRisk=${manualDuplicateRiskWorkflows.length} intentionalNonCancel=${intentionalNonCancelableWorkflows.length} policyOk=${policyOk}`);
+console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} longRetention=${longArtifactRetention.length} manualDuplicateRisk=${manualDuplicateRiskWorkflows.length} slimJobs=${runnerCounts['ubuntu-slim']||0} standardLinuxJobs=${runnerCounts['ubuntu-latest']||0} policyOk=${policyOk}`);
 for(const row of rows) console.log(`SCHEDULED ${row.workflow} estimatedRunsPerDay=${row.estimatedRunsPerDay}`);
 for(const name of automaticFollowUps) console.log(`AUTOMATIC_FOLLOW_UP ${name}`);
 for(const name of selfTriggeringWorkflows) console.log(`SELF_TRIGGER ${name}`);
@@ -116,6 +129,7 @@ for(const row of longArtifactRetention) console.log(`LONG_ARTIFACT_RETENTION ${r
 for(const row of intentionalLongArtifactRetention) console.log(`INTENTIONAL_LONG_RETENTION ${row.workflow} days=${row.maxRetentionDays} reason=${row.reason}`);
 for(const name of manualDuplicateRiskWorkflows) console.log(`MANUAL_DUPLICATE_RISK ${name}`);
 for(const row of intentionalNonCancelableWorkflows) console.log(`INTENTIONAL_NONCANCEL ${row.workflow} reason=${row.reason}`);
+for(const [runner,count] of Object.entries(runnerCounts).sort()) console.log(`RUNNER_MIX ${runner} jobs=${count}`);
 if(enforceActionsBudget&&!policyOk){
   console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: recurring schedules, workflow_run chains, self-triggering workflow edits, unmarked long artifact retention, and unmarked duplicate-prone manual workflows are forbidden. Cloudflare owns recurring execution; GitHub is explicit CI/manual recovery only.');
   process.exit(2);
