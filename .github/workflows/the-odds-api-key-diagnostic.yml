@@ -15,7 +15,7 @@ concurrency:
 jobs:
   probe:
     name: Real isolated diagnostic of BETPRO_THE_ODDS_API_KEY (/sports then one /odds call)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     environment: production
     env:
