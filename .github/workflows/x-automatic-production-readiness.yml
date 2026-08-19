@@ -1,14 +1,9 @@
-name: X Automatic Production Readiness
+name: X Automatic Production Readiness Manual
 
+# Cloudflare owns recurring X scheduling/queue processing through runScheduledXMarketing.
+# This GitHub workflow is retained only for explicit production verification/recovery.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/marketing/**'
-      - 'src/operations/x-marketing-admin.js'
-      - 'wrangler.toml'
-      - '.github/workflows/x-automatic-production-readiness.yml'
 
 permissions:
   contents: read
@@ -26,10 +21,6 @@ jobs:
     outputs:
       summary: ${{ steps.publish_summary.outputs.json }}
     steps:
-      - name: Wait for stable Worker propagation
-        if: github.event_name == 'push'
-        run: sleep 120
-
       - name: Validate protected runtime coordinates
         env:
           BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
@@ -170,6 +161,19 @@ jobs:
                 schedule: { scheduled: false, skipped: 'independent_report_unavailable' },
                 process: { processed: false, skipped: 'independent_report_unavailable' },
                 verifiedPostId: null
-              }, null, 2);
+              });
             }
-            await github.rest.issues.update({owner: context.repo.owner,repo: context.repo.repo,issue_number: 492,body: `Updated automatically by the independent X operational reporter. No success is valid without a real X post ID.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n\`\`\`json\n${summary}\n\`\`\``});
+            const body = [
+              '## X automatic production readiness',
+              '',
+              `Run: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              '',
+              '```json',
+              summary,
+              '```'
+            ].join('\n');
+            const marker = '\n\n## X automatic production readiness\n';
+            const issue = await github.rest.issues.get({owner:context.repo.owner,repo:context.repo.repo,issue_number:421});
+            const current = String(issue.data.body || '');
+            const base = current.includes(marker) ? current.slice(0,current.indexOf(marker)) : current;
+            await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:421,body:`${base}${marker}${body.replace(/^## X automatic production readiness\n/,'')}`});
