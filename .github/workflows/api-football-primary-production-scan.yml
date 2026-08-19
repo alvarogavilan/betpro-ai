@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
