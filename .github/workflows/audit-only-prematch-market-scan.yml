@@ -2,13 +2,13 @@ name: Audit-Only Prematch Market Scan
 
 # Runs the real, multi-market prematch pipeline (real provider fetch, real consensus, real
 # Bet365 matching, real intelligence evidence, real committee evaluation) against production
-# purely for analysis. Structurally cannot notify or persist: it calls only
+# purely for analysis. Structurally cannot notify or persist pick state: it calls only
 # /api/admin/picks/audit-only-scan, which routes through prematch-audit-only-admin.js's
 # guardedFetch (blocks any api.telegram.org call before it reaches the network) and guardedKv
-# (blocks writes to the shared preview cache / Shadow Ledger / Telegram review keys). The
-# result is printed to this job's own log and uploaded as a workflow artifact only -- never
-# posted to a public issue or comment, since it can contain real team names, odds, and
-# candidate detail.
+# (blocks writes to the shared preview cache / Shadow Ledger / Telegram review keys). The full
+# result stays in this job's private log/artifact. A strictly whitelisted aggregate summary is
+# posted to issue #837 so autonomous remediation can act on real evidence without exposing
+# team names, fixture IDs, odds, picks, raw provider rows, or secret fingerprints.
 
 on:
   push:
@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: betpro-audit-only-prematch-market-scan
@@ -34,6 +35,9 @@ jobs:
       BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
+      - name: Checkout summary helper
+        uses: actions/checkout@v4
+
       - name: Validate protected secrets
         shell: bash
         run: |
@@ -83,6 +87,21 @@ jobs:
             console.log('All safety guarantees verified true.');
           "
 
+      - name: Build aggregate-only remediation summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/audit-only-prematch-summary.js audit-only-scan-result.json audit-only-scan-summary.md
+          cat audit-only-scan-summary.md
+
+      - name: Persist sanitized summary to PREMATCH technical lane
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh issue comment 837 --repo "$GITHUB_REPOSITORY" --body-file audit-only-scan-summary.md
+
       - name: Print full result to this job's own log (private -- never posted to an issue)
         shell: bash
         run: |
@@ -101,3 +120,4 @@ jobs:
 
 # MARKET_CLASSIFICATION_DIAGNOSTIC=20260815T1135_CEST
 # POST_1108_PRODUCTION_VERIFICATION=20260819T0929_CEST
+# SANITIZED_ACTIONABLE_SUMMARY=20260819T0955_CEST
