@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::$BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo "::error::BETPRO_ADMIN_TOKEN is not configured"; exit 1; }
 
       - name: Run the real audit-only scan
         shell: bash
