@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment: production
     env:
       BETPRO_API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
