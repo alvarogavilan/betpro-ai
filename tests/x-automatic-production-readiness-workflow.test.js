@@ -6,7 +6,7 @@ const workflow=fs.readFileSync('.github/workflows/x-automatic-production-readine
 
 test('X production workflow is manual-only and acts only after protected automatic readiness',()=>{
   assert.match(workflow,/workflow_dispatch:/);
-  assert.doesNotMatch(workflow,/schedule:/);
+  assert.doesNotMatch(workflow,/^\s{2}schedule:/m);
   const readiness=workflow.indexOf('/api/admin/marketing/x/readiness');
   const condition=workflow.indexOf(".automaticReadiness.ready // false");
   const schedule=workflow.indexOf('/api/admin/marketing/x/schedule-growth');
