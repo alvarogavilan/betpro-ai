@@ -5,12 +5,14 @@ on:
     branches:
       - main
     # Operational marker PRs are buttons for existing production workflows, not
-    # code changes. If a PR contains any other changed path, GitHub still runs CI.
-    # This avoids paying for the full suite just to request a governed scan/deploy.
+    # code changes. Pure documentation also cannot alter runtime behavior. If a PR
+    # contains any other changed path, GitHub still runs the complete CI suite.
     paths-ignore:
       - '.github/*-request'
       - '.github/deploy-current-main-trigger'
       - '.github/unguided-odds-breadth-trigger'
+      - '**/*.md'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +41,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - name: Enforce zero scheduled GitHub Actions
+      - name: Enforce zero accidental automatic GitHub Actions
         env:
           BETPRO_ACTIONS_BUDGET_ENFORCE: '1'
         run: node ops/actions-budget-audit.mjs
