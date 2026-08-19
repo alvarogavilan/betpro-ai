@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betpro-private-telegram-bootstrap-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   bootstrap-private-telegram:
     if: contains(github.event.pull_request.title, 'Trigger private Telegram bootstrap')
