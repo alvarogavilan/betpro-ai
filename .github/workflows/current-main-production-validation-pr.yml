@@ -85,9 +85,6 @@ jobs:
             echo "No complete private Telegram credential pair available in GitHub production secrets; leaving Worker unchanged."
           fi
 
-      - name: Wait for propagation
-        run: sleep 15
-
   prove-deployed-main:
     needs: deploy-current-main
     runs-on: ubuntu-slim
@@ -110,16 +107,15 @@ jobs:
           actual="$(git rev-parse HEAD)"
           [[ "$actual" == "$DEPLOYED_SHA" ]] || { echo "::error::Proof SHA $actual differs from deployed SHA $DEPLOYED_SHA"; exit 1; }
 
+      - name: Wait for deployed Worker propagation
+        run: sleep 15
+
       - name: Check private Telegram readiness without blocking PREMATCH
         shell: bash
         run: |
           set +e
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
-            "$base/api/admin/picks/review/readiness" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --output telegram-private-readiness.json \
-            --write-out '%{http_code}')
+          status=$(curl --silent --show-error --location "$base/api/admin/picks/review/readiness" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --output telegram-private-readiness.json --write-out '%{http_code}')
           echo "telegram_readiness_http_status=$status"
           cat telegram-private-readiness.json || true
           exit 0
@@ -129,12 +125,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --fail-with-body --silent --show-error --location \
-            --request POST "$base/api/admin/picks/reserve-quiet-window" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"ttlMs":240000}' \
-            --output quiet-window.json
+          curl --fail-with-body --silent --show-error --location --request POST "$base/api/admin/picks/reserve-quiet-window" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"ttlMs":240000}' --output quiet-window.json
           cat quiet-window.json
           sleep 70
 
@@ -143,12 +134,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          curl --fail-with-body --silent --show-error --location \
-            --request POST "$base/api/operations/readiness/run" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' \
-            --output prematch-readiness.json
+          curl --fail-with-body --silent --show-error --location --request POST "$base/api/operations/readiness/run" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{"source":"remote","confirmRemote":true,"dryRun":true,"publish":false,"autopublish":false,"telegramSend":false,"xPublish":false}' --output prematch-readiness.json
           cat prematch-readiness.json
 
       - name: Build governed accumulator candidate
@@ -168,13 +154,7 @@ jobs:
         run: |
           set +e
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location \
-            --request POST "$base/api/admin/live/radar/verified-scan" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data '{}' \
-            --output live-verified-scan.json \
-            --write-out '%{http_code}')
+          status=$(curl --silent --show-error --location --request POST "$base/api/admin/live/radar/verified-scan" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{}' --output live-verified-scan.json --write-out '%{http_code}')
           echo "$status" > live-verified-scan-http.txt
           cat live-verified-scan.json || true
           exit 0
