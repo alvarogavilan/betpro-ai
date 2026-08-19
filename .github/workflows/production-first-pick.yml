@@ -1,5 +1,8 @@
 name: Production First Pick
 
+# Manual production certification only. Deployment/CI belongs to the canonical
+# deploy-current-main workflow and must be requested separately when code changed.
+# This workflow spends Actions time only on the actual PREMATCH/LIVE first-pick path.
 on:
   workflow_dispatch:
     inputs:
@@ -19,36 +22,29 @@ permissions:
 
 concurrency:
   group: betpro-production-first-pick
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  deploy-and-certify:
-    name: Deploy and certify first-pick readiness
+  certify:
+    name: Certify deployed production first-pick path
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: package-lock.json
 
-      - name: Validate required GitHub secrets
+      - name: Validate required production coordinates
         shell: bash
         run: |
           set -euo pipefail
           missing=0
-          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
             if [[ -z "${!name:-}" ]]; then
               echo "::error::$name is not configured in the protected production environment"
               missing=1
@@ -65,26 +61,12 @@ jobs:
             exit 1
           fi
 
-      - name: Install dependencies reproducibly
-        shell: bash
-        run: |
-          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
-
-      - name: Run full validation suite
-        run: npm run ci
-
-      - name: Deploy current main-compatible Worker
-        run: npm run deploy
-
-      - name: Wait for Worker propagation
-        run: sleep 8
-
       - name: Run remote first-pick readiness
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output readiness.json --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 480 --output readiness.json --write-out '%{http_code}' \
             --request POST "$base/api/operations/readiness/run" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' \
@@ -113,7 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output verified-scan.json --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 420 --output verified-scan.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/live/radar/verified-scan" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' --data '{}')
@@ -167,7 +149,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output contextual-proposal.json --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 120 --output contextual-proposal.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/picks/proposals/build-with-context" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' --data-binary @contextual-proposal-request.json)
@@ -187,7 +169,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          status=$(curl --silent --show-error --location --output shadow-ledger.json --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --location --connect-timeout 15 --max-time 120 --output shadow-ledger.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/picks/shadow-ledger" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'content-type: application/json' --data-binary @shadow-ledger-request.json)
@@ -206,7 +188,7 @@ jobs:
         with:
           name: betpro-first-pick-evidence-${{ github.run_id }}
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
           path: |
             readiness.json
             verified-scan.json
