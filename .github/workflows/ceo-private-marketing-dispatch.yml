@@ -8,6 +8,7 @@ permissions:
 
 concurrency:
   group: betpro-ceo-private-marketing-dispatch
+  # Do not cancel an in-flight Telegram send: a replacement run could duplicate the message.
   cancel-in-progress: false
 
 jobs:
@@ -42,13 +43,13 @@ jobs:
         shell: bash
         run: node scripts/operations/send-ceo-telegram.mjs ceo-marketing-dispatch.json MARKETING
 
-      - name: Retain dispatch evidence
+      - name: Retain short-lived dispatch evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ceo-marketing-dispatch-${{ github.run_id }}
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
           path: |
             dispatch-result.json
             ceo-marketing-dispatch.json
