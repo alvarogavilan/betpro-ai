@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betpro-api-football-fresh-bet365-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   scan:
     runs-on: ubuntu-latest
