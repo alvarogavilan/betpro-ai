@@ -7,7 +7,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const repo=process.env.BETPRO_REPO||path.resolve(here,'..');
 const workflows=path.join(repo,'.github','workflows');
 const stateDir=process.env.BETPRO_LOCAL_STATE_DIR||path.join(os.homedir(),'.betpro-ai-runtime');
-const enforceZeroSchedules=String(process.env.BETPRO_ACTIONS_BUDGET_ENFORCE||'').trim()==='1';
+const enforceAutomaticBudget=String(process.env.BETPRO_ACTIONS_BUDGET_ENFORCE||'').trim()==='1';
 fs.mkdirSync(stateDir,{recursive:true});
 
 function estimatedRunsPerDay(cron){
@@ -48,9 +48,9 @@ for(const name of fs.readdirSync(workflows).filter(x=>/\.ya?ml$/i.test(x)).sort(
   if(referencesOwnWorkflow(text,name)) selfTriggeringWorkflows.push(name);
 }
 const total=rows.reduce((sum,row)=>sum+row.estimatedRunsPerDay,0);
-const policyOk=rows.length===0;
+const policyOk=rows.length===0&&automaticFollowUps.length===0&&selfTriggeringWorkflows.length===0;
 const report={
-  version:'betpro-actions-budget-audit-v3',
+  version:'betpro-actions-budget-audit-v4',
   generatedAt:new Date().toISOString(),
   scheduledWorkflows:rows.length,
   estimatedScheduledRunsPerDay:total,
@@ -63,15 +63,15 @@ const report={
     scheduledRunsPerDayTarget:0,
     automaticFollowUpsTarget:0,
     selfTriggeringWorkflowsTarget:0,
-    schedulePolicyOk:policyOk
+    policyOk
   }
 };
 fs.writeFileSync(path.join(stateDir,'actions-budget.json'),JSON.stringify(report,null,2)+'\n');
-console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} schedulePolicyOk=${policyOk}`);
+console.log(`BETPRO_ACTIONS_BUDGET scheduledWorkflows=${rows.length} estimatedRunsPerDay=${total} workflowRunFollowUps=${automaticFollowUps.length} selfTriggers=${selfTriggeringWorkflows.length} policyOk=${policyOk}`);
 for(const row of rows) console.log(`SCHEDULED ${row.workflow} estimatedRunsPerDay=${row.estimatedRunsPerDay}`);
 for(const name of automaticFollowUps) console.log(`AUTOMATIC_FOLLOW_UP ${name}`);
 for(const name of selfTriggeringWorkflows) console.log(`SELF_TRIGGER ${name}`);
-if(enforceZeroSchedules&&!policyOk){
-  console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: GitHub Actions schedules are forbidden; Cloudflare owns recurring execution.');
+if(enforceAutomaticBudget&&!policyOk){
+  console.error('BETPRO_ACTIONS_BUDGET_POLICY_FAILED: recurring schedules, workflow_run chains and self-triggering workflow edits are forbidden; Cloudflare owns recurring execution and GitHub is explicit CI/manual recovery only.');
   process.exit(2);
 }
