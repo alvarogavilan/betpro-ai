@@ -49,7 +49,7 @@ test('API-Football selected PREMATCH enters governed Bet365 recovery for decisiv
   assert.equal(result.accepted.some(row => row.bet365Reference), false);
   assert.equal(subStages.some(stage => stage.name === 'bet365CandidatesFiltered'), true);
   assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), true);
-  assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
+  assert.equal(result.metrics.diagnostics.fallback, 'odds_api_io_not_configured');
 });
 
 test('unknown remote provider remains outside Bet365 recovery admission', async () => {
