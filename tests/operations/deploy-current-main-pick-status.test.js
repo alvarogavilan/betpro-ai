@@ -16,16 +16,25 @@ test('exact-main deployment validation reads bounded persisted pick status witho
   assert.match(source,/candidateCacheWritten: `false`/);
 });
 
-test('deployment validation refuses to attribute a pre-deploy persisted snapshot to the new main',()=>{
+test('deployment validation refuses to attribute pre-deploy lane snapshots to the new main independently',()=>{
   const source=workflow();
 
   assert.match(source,/Record post-deploy boundary/);
   assert.match(source,/id: deploy_boundary/);
   assert.match(source,/deploymentBoundaryAt/);
   assert.match(source,/persistedLastRunMs/);
-  assert.match(source,/persistedLastRunMs>=deploymentBoundaryMs/);
-  assert.match(source,/pickStatusFromDeployedMain/);
+  assert.match(source,/prematchLastRealRunAt/);
+  assert.match(source,/liveLastRealRunAt/);
+  assert.match(source,/prematchLastRealRunMs>=deploymentBoundaryMs/);
+  assert.match(source,/liveLastRealRunMs>=deploymentBoundaryMs/);
+  assert.match(source,/prematchStatusFromDeployedMain/);
+  assert.match(source,/liveStatusFromDeployedMain/);
+  assert.match(source,/pickStatusFromDeployedMain=prematchStatusFromDeployedMain&&liveStatusFromDeployedMain/);
+  assert.match(source,/effectivePrematch/);
+  assert.match(source,/effectiveLive/);
   assert.match(source,/SNAPSHOT_PREDATES_DEPLOYMENT/);
+  assert.match(source,/persistedPrematchLastRealRunAt/);
+  assert.match(source,/persistedLiveLastRealRunAt/);
   assert.match(source,/prematchNearestBlockerObserved/);
   assert.match(source,/liveNearestBlockerObserved/);
 });
