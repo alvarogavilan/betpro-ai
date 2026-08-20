@@ -22,3 +22,4 @@ deploy exact main with indexed PREMATCH CPU fix v115 — 2026-08-15T21:34+02:00
 deploy exact main after LIVE catalog-first odds-budget fix — 2026-08-17T10:37+02:00
 deploy exact main after PREMATCH fresh-peer budgeting + governed Bet365 remap fixes (#1122 #1124) — 2026-08-19T22:10+02:00
 deploy exact main with bounded persisted pick-status snapshot after provider reset observability fixes (#1130 #1131) — 2026-08-20T07:40+02:00
+deploy exact main after LIVE no-fixtures blocker precedence fix (#1133) — 2026-08-20T12:05+02:00
