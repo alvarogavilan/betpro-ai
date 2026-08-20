@@ -27,3 +27,4 @@ deploy exact main after rejecting pre-deploy pick snapshots as current-runtime e
 deploy exact main after lane-specific PREMATCH/LIVE snapshot validation (#1139) — 2026-08-20T16:45Z
 deploy exact main with bounded post-deploy pick-status polling (#1142) — 2026-08-20T18:20Z
 deploy exact main with both-lane post-deploy validation (#1145) — 2026-08-20T20:45Z
+deploy exact main after LIVE cache recovery observability (#1148) — 2026-08-20T22:12Z
