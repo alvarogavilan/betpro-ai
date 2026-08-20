@@ -24,3 +24,4 @@ deploy exact main after PREMATCH fresh-peer budgeting + governed Bet365 remap fi
 deploy exact main with bounded persisted pick-status snapshot after provider reset observability fixes (#1130 #1131) — 2026-08-20T07:40+02:00
 deploy exact main after LIVE no-fixtures blocker precedence fix (#1133) — 2026-08-20T12:05+02:00
 deploy exact main after rejecting pre-deploy pick snapshots as current-runtime evidence (#1136) — 2026-08-20T14:40Z
+deploy exact main after lane-specific PREMATCH/LIVE snapshot validation (#1139) — 2026-08-20T16:45Z
