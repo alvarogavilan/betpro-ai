@@ -16,6 +16,20 @@ test('exact-main deployment validation reads bounded persisted pick status witho
   assert.match(source,/candidateCacheWritten: `false`/);
 });
 
+test('deployment validation refuses to attribute a pre-deploy persisted snapshot to the new main',()=>{
+  const source=workflow();
+
+  assert.match(source,/Record post-deploy boundary/);
+  assert.match(source,/id: deploy_boundary/);
+  assert.match(source,/deploymentBoundaryAt/);
+  assert.match(source,/persistedLastRunMs/);
+  assert.match(source,/persistedLastRunMs>=deploymentBoundaryMs/);
+  assert.match(source,/pickStatusFromDeployedMain/);
+  assert.match(source,/SNAPSHOT_PREDATES_DEPLOYMENT/);
+  assert.match(source,/prematchNearestBlockerObserved/);
+  assert.match(source,/liveNearestBlockerObserved/);
+});
+
 test('deployment validation persists only bounded aggregate pick diagnostics',()=>{
   const source=workflow();
 
