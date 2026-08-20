@@ -92,9 +92,17 @@ jobs:
             const deploymentBoundaryAt='${{ steps.deploy_boundary.outputs.at }}';
             const deploymentBoundaryMs=Date.parse(deploymentBoundaryAt);
             const persistedLastRunMs=Date.parse(scheduler.lastRunAt||'');
-            const pickStatusFromDeployedMain=Number.isFinite(deploymentBoundaryMs)&&Number.isFinite(persistedLastRunMs)&&persistedLastRunMs>=deploymentBoundaryMs;
+            const prematchLastRealRunAt=prematch.lastRealRunAt||pick?.lastRealPrematchRunAt||null;
+            const liveLastRealRunAt=live.lastRealRunAt||pick?.lastRealLiveRunAt||null;
+            const prematchLastRealRunMs=Date.parse(prematchLastRealRunAt||'');
+            const liveLastRealRunMs=Date.parse(liveLastRealRunAt||'');
+            const prematchStatusFromDeployedMain=Number.isFinite(deploymentBoundaryMs)&&Number.isFinite(prematchLastRealRunMs)&&prematchLastRealRunMs>=deploymentBoundaryMs;
+            const liveStatusFromDeployedMain=Number.isFinite(deploymentBoundaryMs)&&Number.isFinite(liveLastRealRunMs)&&liveLastRealRunMs>=deploymentBoundaryMs;
+            const pickStatusFromDeployedMain=prematchStatusFromDeployedMain&&liveStatusFromDeployedMain;
             const staleMarker='SNAPSHOT_PREDATES_DEPLOYMENT';
-            const effective=(value)=>pickStatusFromDeployedMain?clean(value):staleMarker;
+            const effectiveOverall=(value)=>pickStatusFromDeployedMain?clean(value):staleMarker;
+            const effectivePrematch=(value)=>prematchStatusFromDeployedMain?clean(value):staleMarker;
+            const effectiveLive=(value)=>liveStatusFromDeployedMain?clean(value):staleMarker;
             const status=[
               '<!-- current-main-deploy-status:start -->',
               '## Latest exact-current-main production validation',
@@ -107,30 +115,34 @@ jobs:
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
               '- pickStatusHttp: `${{ steps.pick_status.outputs.http }}`',
               '- persistedLastRunAt: `'+clean(scheduler.lastRunAt)+'`',
+              '- persistedPrematchLastRealRunAt: `'+clean(prematchLastRealRunAt)+'`',
+              '- persistedLiveLastRealRunAt: `'+clean(liveLastRealRunAt)+'`',
               '- persistedStatusFresh: `'+clean(scheduler.fresh)+'`',
+              '- prematchStatusFromDeployedMain: `'+String(prematchStatusFromDeployedMain)+'`',
+              '- liveStatusFromDeployedMain: `'+String(liveStatusFromDeployedMain)+'`',
               '- pickStatusFromDeployedMain: `'+String(pickStatusFromDeployedMain)+'`',
               '- picksReadyForReviewObserved: `'+clean(metrics.picksReadyForReview)+'`',
-              '- picksReadyForReview: `'+effective(metrics.picksReadyForReview)+'`',
+              '- picksReadyForReview: `'+effectiveOverall(metrics.picksReadyForReview)+'`',
               '- prematchEventsReceivedObserved: `'+clean(prematch.eventsReceived)+'`',
-              '- prematchEventsReceived: `'+effective(prematch.eventsReceived)+'`',
+              '- prematchEventsReceived: `'+effectivePrematch(prematch.eventsReceived)+'`',
               '- prematchOpportunitiesAcceptedObserved: `'+clean(prematch.opportunitiesAccepted)+'`',
-              '- prematchOpportunitiesAccepted: `'+effective(prematch.opportunitiesAccepted)+'`',
+              '- prematchOpportunitiesAccepted: `'+effectivePrematch(prematch.opportunitiesAccepted)+'`',
               '- prematchNearestBlockerObserved: `'+clean(prematch.nearestBlocker)+'`',
-              '- prematchNearestBlocker: `'+effective(prematch.nearestBlocker)+'`',
+              '- prematchNearestBlocker: `'+effectivePrematch(prematch.nearestBlocker)+'`',
               '- liveFixturesReceivedObserved: `'+clean(live.fixturesReceived)+'`',
-              '- liveFixturesReceived: `'+effective(live.fixturesReceived)+'`',
+              '- liveFixturesReceived: `'+effectiveLive(live.fixturesReceived)+'`',
               '- liveBet365CatalogEventsObserved: `'+clean(live.bet365CatalogEvents)+'`',
-              '- liveBet365CatalogEvents: `'+effective(live.bet365CatalogEvents)+'`',
+              '- liveBet365CatalogEvents: `'+effectiveLive(live.bet365CatalogEvents)+'`',
               '- liveBet365MatchedFixturesObserved: `'+clean(live.bet365MatchedFixtures)+'`',
-              '- liveBet365MatchedFixtures: `'+effective(live.bet365MatchedFixtures)+'`',
+              '- liveBet365MatchedFixtures: `'+effectiveLive(live.bet365MatchedFixtures)+'`',
               '- liveBet365PayloadFixturesObserved: `'+clean(live.bet365PayloadFixtures)+'`',
-              '- liveBet365PayloadFixtures: `'+effective(live.bet365PayloadFixtures)+'`',
+              '- liveBet365PayloadFixtures: `'+effectiveLive(live.bet365PayloadFixtures)+'`',
               '- liveStatisticsRecoveredObserved: `'+clean(live.statisticsRecovered)+'`',
-              '- liveStatisticsRecovered: `'+effective(live.statisticsRecovered)+'`',
+              '- liveStatisticsRecovered: `'+effectiveLive(live.statisticsRecovered)+'`',
               '- liveMarketSignalsObserved: `'+clean(live.marketSignals)+'`',
-              '- liveMarketSignals: `'+effective(live.marketSignals)+'`',
+              '- liveMarketSignals: `'+effectiveLive(live.marketSignals)+'`',
               '- liveNearestBlockerObserved: `'+clean(live.nearestBlocker)+'`',
-              '- liveNearestBlocker: `'+effective(live.nearestBlocker)+'`',
+              '- liveNearestBlocker: `'+effectiveLive(live.nearestBlocker)+'`',
               '- providerPipelineExecuted: `false`',
               '- candidateCacheWritten: `false`',
               '<!-- current-main-deploy-status:end -->'
