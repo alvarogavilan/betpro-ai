@@ -59,14 +59,31 @@ jobs:
           echo "http=$http" >> "$GITHUB_OUTPUT"
           cat readiness.json || true
           exit 0
-      - name: Persist exact deployed SHA and readiness on issue 837
+      - name: Read persisted pick status without provider execution
+        id: pick_status
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output pick-status.json --write-out '%{http_code}' \
+            --request GET "$base/api/operations/pick-status" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Persist exact deployed SHA, readiness and bounded pick state on issue 837
         uses: actions/github-script@v7
         with:
           github-token: ${{ github.token }}
           script: |
             const fs=require('node:fs');
-            let readiness=null;
-            try{readiness=JSON.parse(fs.readFileSync('readiness.json','utf8'));}catch{}
+            const readJson=(path)=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch{return null;}};
+            const clean=(value)=>String(value??'null').replace(/[\r\n`]/g,' ').slice(0,160);
+            const readiness=readJson('readiness.json');
+            const pick=readJson('pick-status.json');
+            const scheduler=pick?.scheduler||{};
+            const metrics=pick?.metrics||{};
+            const prematch=pick?.pickLanes?.prematch||{};
+            const live=pick?.pickLanes?.live||{};
             const sha=require('child_process').execSync('git rev-parse HEAD').toString().trim();
             const status=[
               '<!-- current-main-deploy-status:start -->',
@@ -77,6 +94,20 @@ jobs:
               '- readinessHttp: `${{ steps.readiness.outputs.http }}`',
               '- ready: `'+String(readiness?.ready===true)+'`',
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
+              '- pickStatusHttp: `${{ steps.pick_status.outputs.http }}`',
+              '- persistedLastRunAt: `'+clean(scheduler.lastRunAt)+'`',
+              '- persistedStatusFresh: `'+clean(scheduler.fresh)+'`',
+              '- picksReadyForReview: `'+clean(metrics.picksReadyForReview)+'`',
+              '- prematchEventsReceived: `'+clean(prematch.eventsReceived)+'`',
+              '- prematchOpportunitiesAccepted: `'+clean(prematch.opportunitiesAccepted)+'`',
+              '- prematchNearestBlocker: `'+clean(prematch.nearestBlocker)+'`',
+              '- liveFixturesReceived: `'+clean(live.fixturesReceived)+'`',
+              '- liveBet365CatalogEvents: `'+clean(live.bet365CatalogEvents)+'`',
+              '- liveBet365MatchedFixtures: `'+clean(live.bet365MatchedFixtures)+'`',
+              '- liveBet365PayloadFixtures: `'+clean(live.bet365PayloadFixtures)+'`',
+              '- liveStatisticsRecovered: `'+clean(live.statisticsRecovered)+'`',
+              '- liveMarketSignals: `'+clean(live.marketSignals)+'`',
+              '- liveNearestBlocker: `'+clean(live.nearestBlocker)+'`',
               '- providerPipelineExecuted: `false`',
               '- candidateCacheWritten: `false`',
               '<!-- current-main-deploy-status:end -->'
