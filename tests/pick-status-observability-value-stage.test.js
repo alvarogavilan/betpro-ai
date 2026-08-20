@@ -113,3 +113,45 @@ test('PREMATCH provider remains NOT_ATTEMPTED when the lane was not attempted', 
   assert.equal(theOddsApi.response,'NOT_ATTEMPTED');
   assert.equal(theOddsApi.freshDataObtained,false);
 });
+
+test('successful odds-api.io attempt is reported OK after provider access resumes', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{
+      live:{
+        attempted:true,
+        fixturesReceived:4,
+        bet365QueryTargets:2,
+        bet365PayloadFixtures:1,
+        nearestBlocker:'LIVE_STATS_MISSING',
+        providerErrors:[]
+      }
+    }
+  });
+
+  const oddsApiIo=result.providers.find(row=>row.provider==='ODDS_API_IO');
+  assert.equal(oddsApiIo.attempted,true);
+  assert.equal(oddsApiIo.response,'OK');
+  assert.equal(oddsApiIo.rateLimit.limited,false);
+  assert.equal(oddsApiIo.freshDataObtained,true);
+});
+
+test('odds-api.io remains NOT_ATTEMPTED when no recovery query was attempted', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{
+      live:{
+        attempted:true,
+        fixturesReceived:4,
+        bet365QueryTargets:0,
+        bet365PayloadFixtures:0,
+        nearestBlocker:'BET365_LIVE_EVENT_NOT_FOUND',
+        providerErrors:[]
+      },
+      prematch:{quotedMarkets:0}
+    }
+  });
+
+  const oddsApiIo=result.providers.find(row=>row.provider==='ODDS_API_IO');
+  assert.equal(oddsApiIo.attempted,false);
+  assert.equal(oddsApiIo.response,'NOT_ATTEMPTED');
+  assert.equal(oddsApiIo.rateLimit.limited,false);
+});
