@@ -49,6 +49,24 @@ test('LIVE Bet365 identity count keeps using matched fixtures rather than analyz
   assert.equal(result.funnel.live.fixturesIdentityMatched,4);
 });
 
+test('LIVE with zero fixtures reports NO_LIVE_FIXTURES before downstream quote blockers', () => {
+  const result=buildPickStatusObservability({
+    pickLanes:{
+      live:{
+        attempted:true,
+        fixturesReceived:0,
+        nearestBlocker:'LIVE_MARKET_QUOTES_REQUIRED',
+        providerErrors:[]
+      }
+    }
+  });
+
+  assert.equal(result.furthestCandidate.live,null);
+  assert.equal(result.cycleBlockers.live[0].code,'NO_LIVE_FIXTURES');
+  assert.equal(result.nearestBlocker.live.stage,'fixturesReceived');
+  assert.equal(result.nearestBlocker.live.blockerCode,'NO_LIVE_FIXTURES');
+});
+
 test('ODDS_API_IO rate limit never marks API_FOOTBALL as rate limited', () => {
   const result=buildPickStatusObservability({
     pickLanes:{
