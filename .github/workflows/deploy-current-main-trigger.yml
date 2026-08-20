@@ -63,16 +63,50 @@ jobs:
           echo "http=$http" >> "$GITHUB_OUTPUT"
           cat readiness.json || true
           exit 0
-      - name: Read persisted pick status without provider execution
+      - name: Poll persisted pick status until a post-deploy lane is observed
         id: pick_status
         shell: bash
         run: |
           set +e
           base="${BETPRO_WORKER_BASE_URL%/}"
-          http=$(curl --silent --show-error --location --output pick-status.json --write-out '%{http_code}' \
-            --request GET "$base/api/operations/pick-status" \
-            --header 'accept: application/json')
+          boundary='${{ steps.deploy_boundary.outputs.at }}'
+          max_attempts=12
+          sleep_seconds=90
+          http=000
+          post_deploy_lane_observed=false
+
+          for attempt in $(seq 1 "$max_attempts"); do
+            http=$(curl --silent --show-error --location --output pick-status.json --write-out '%{http_code}' \
+              --request GET "$base/api/operations/pick-status" \
+              --header 'accept: application/json')
+
+            if [[ "$http" == "200" ]] && node - "$boundary" pick-status.json <<'NODE'
+          const fs=require('node:fs');
+          const [boundary,path]=process.argv.slice(2);
+          const pick=JSON.parse(fs.readFileSync(path,'utf8'));
+          const prematch=pick?.pickLanes?.prematch||{};
+          const live=pick?.pickLanes?.live||{};
+          const boundaryMs=Date.parse(boundary||'');
+          const prematchMs=Date.parse(prematch.lastRealRunAt||pick?.lastRealPrematchRunAt||'');
+          const liveMs=Date.parse(live.lastRealRunAt||pick?.lastRealLiveRunAt||'');
+          const observed=Number.isFinite(boundaryMs)&&(
+            (Number.isFinite(prematchMs)&&prematchMs>=boundaryMs)||
+            (Number.isFinite(liveMs)&&liveMs>=boundaryMs)
+          );
+          process.exit(observed?0:1);
+          NODE
+            then
+              post_deploy_lane_observed=true
+              break
+            fi
+
+            if [[ "$attempt" -lt "$max_attempts" ]]; then
+              sleep "$sleep_seconds"
+            fi
+          done
+
           echo "http=$http" >> "$GITHUB_OUTPUT"
+          echo "post_deploy_lane_observed=$post_deploy_lane_observed" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Persist exact deployed SHA, readiness and bounded pick state on issue 837
         uses: actions/github-script@v7
@@ -114,6 +148,7 @@ jobs:
               '- ready: `'+String(readiness?.ready===true)+'`',
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
               '- pickStatusHttp: `${{ steps.pick_status.outputs.http }}`',
+              '- postDeployLaneObserved: `${{ steps.pick_status.outputs.post_deploy_lane_observed }}`',
               '- persistedLastRunAt: `'+clean(scheduler.lastRunAt)+'`',
               '- persistedPrematchLastRealRunAt: `'+clean(prematchLastRealRunAt)+'`',
               '- persistedLiveLastRealRunAt: `'+clean(liveLastRealRunAt)+'`',
