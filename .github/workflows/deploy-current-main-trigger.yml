@@ -63,7 +63,7 @@ jobs:
           echo "http=$http" >> "$GITHUB_OUTPUT"
           cat readiness.json || true
           exit 0
-      - name: Poll persisted pick status until a post-deploy lane is observed
+      - name: Poll persisted pick status until both post-deploy lanes are observed
         id: pick_status
         shell: bash
         run: |
@@ -73,14 +73,17 @@ jobs:
           max_attempts=12
           sleep_seconds=90
           http=000
-          post_deploy_lane_observed=false
+          post_deploy_prematch_observed=false
+          post_deploy_live_observed=false
+          post_deploy_both_lanes_observed=false
 
           for attempt in $(seq 1 "$max_attempts"); do
             http=$(curl --silent --show-error --location --output pick-status.json --write-out '%{http_code}' \
               --request GET "$base/api/operations/pick-status" \
               --header 'accept: application/json')
 
-            if [[ "$http" == "200" ]] && node - "$boundary" pick-status.json <<'NODE'
+            if [[ "$http" == "200" ]]; then
+              lane_state=$(node - "$boundary" pick-status.json <<'NODE'
           const fs=require('node:fs');
           const [boundary,path]=process.argv.slice(2);
           const pick=JSON.parse(fs.readFileSync(path,'utf8'));
@@ -89,15 +92,16 @@ jobs:
           const boundaryMs=Date.parse(boundary||'');
           const prematchMs=Date.parse(prematch.lastRealRunAt||pick?.lastRealPrematchRunAt||'');
           const liveMs=Date.parse(live.lastRealRunAt||pick?.lastRealLiveRunAt||'');
-          const observed=Number.isFinite(boundaryMs)&&(
-            (Number.isFinite(prematchMs)&&prematchMs>=boundaryMs)||
-            (Number.isFinite(liveMs)&&liveMs>=boundaryMs)
-          );
-          process.exit(observed?0:1);
+          const prematchObserved=Number.isFinite(boundaryMs)&&Number.isFinite(prematchMs)&&prematchMs>=boundaryMs;
+          const liveObserved=Number.isFinite(boundaryMs)&&Number.isFinite(liveMs)&&liveMs>=boundaryMs;
+          process.stdout.write(`${prematchObserved?'true':'false'} ${liveObserved?'true':'false'}`);
           NODE
-            then
-              post_deploy_lane_observed=true
-              break
+              )
+              read -r post_deploy_prematch_observed post_deploy_live_observed <<< "$lane_state"
+              if [[ "$post_deploy_prematch_observed" == "true" && "$post_deploy_live_observed" == "true" ]]; then
+                post_deploy_both_lanes_observed=true
+                break
+              fi
             fi
 
             if [[ "$attempt" -lt "$max_attempts" ]]; then
@@ -106,7 +110,9 @@ jobs:
           done
 
           echo "http=$http" >> "$GITHUB_OUTPUT"
-          echo "post_deploy_lane_observed=$post_deploy_lane_observed" >> "$GITHUB_OUTPUT"
+          echo "post_deploy_prematch_observed=$post_deploy_prematch_observed" >> "$GITHUB_OUTPUT"
+          echo "post_deploy_live_observed=$post_deploy_live_observed" >> "$GITHUB_OUTPUT"
+          echo "post_deploy_both_lanes_observed=$post_deploy_both_lanes_observed" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Persist exact deployed SHA, readiness and bounded pick state on issue 837
         uses: actions/github-script@v7
@@ -148,7 +154,9 @@ jobs:
               '- ready: `'+String(readiness?.ready===true)+'`',
               '- blockers: `'+JSON.stringify(readiness?.blockers||[])+'`',
               '- pickStatusHttp: `${{ steps.pick_status.outputs.http }}`',
-              '- postDeployLaneObserved: `${{ steps.pick_status.outputs.post_deploy_lane_observed }}`',
+              '- postDeployPrematchObserved: `${{ steps.pick_status.outputs.post_deploy_prematch_observed }}`',
+              '- postDeployLiveObserved: `${{ steps.pick_status.outputs.post_deploy_live_observed }}`',
+              '- postDeployBothLanesObserved: `${{ steps.pick_status.outputs.post_deploy_both_lanes_observed }}`',
               '- persistedLastRunAt: `'+clean(scheduler.lastRunAt)+'`',
               '- persistedPrematchLastRealRunAt: `'+clean(prematchLastRealRunAt)+'`',
               '- persistedLiveLastRealRunAt: `'+clean(liveLastRealRunAt)+'`',
