@@ -5,10 +5,10 @@ const fs=require('node:fs');
 const path='.github/workflows/deploy-current-main-trigger.yml';
 const workflow=()=>fs.readFileSync(path,'utf8');
 
-test('exact-main deployment polls pick status read-only until a post-deploy lane is observed',()=>{
+test('exact-main deployment polls pick status read-only until both post-deploy lanes are observed',()=>{
   const source=workflow();
 
-  assert.match(source,/Poll persisted pick status until a post-deploy lane is observed/);
+  assert.match(source,/Poll persisted pick status until both post-deploy lanes are observed/);
   assert.match(source,/max_attempts=12/);
   assert.match(source,/sleep_seconds=90/);
   assert.match(source,/for attempt in \$\(seq 1 "\$max_attempts"\)/);
@@ -17,8 +17,14 @@ test('exact-main deployment polls pick status read-only until a post-deploy lane
   assert.match(source,/live\.lastRealRunAt/);
   assert.match(source,/prematchMs>=boundaryMs/);
   assert.match(source,/liveMs>=boundaryMs/);
-  assert.match(source,/post_deploy_lane_observed=true/);
-  assert.match(source,/postDeployLaneObserved/);
+  assert.match(source,/post_deploy_prematch_observed=false/);
+  assert.match(source,/post_deploy_live_observed=false/);
+  assert.match(source,/post_deploy_both_lanes_observed=false/);
+  assert.match(source,/"\$post_deploy_prematch_observed" == "true" && "\$post_deploy_live_observed" == "true"/);
+  assert.match(source,/post_deploy_both_lanes_observed=true/);
+  assert.match(source,/postDeployPrematchObserved/);
+  assert.match(source,/postDeployLiveObserved/);
+  assert.match(source,/postDeployBothLanesObserved/);
 });
 
 test('post-deploy polling cannot execute providers or write/publish candidates',()=>{
