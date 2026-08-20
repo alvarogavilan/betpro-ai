@@ -41,8 +41,10 @@ function cycleBlockers(raw={},lane='PREMATCH'){
   const blockers=list(raw.providerErrors).map(item=>text(item?.error||item?.code||item)).filter(Boolean);
   const fixtures=number(raw.fixturesReceived,number(raw.eventsReceived));
   const nearest=text(raw.nearestBlocker);
-  if(!blockers.length&&lane==='LIVE'&&fixtures===0)blockers.push('NO_LIVE_FIXTURES');
-  else if(!blockers.length&&nearest&&fixtures===0)blockers.push(nearest);
+  if(!blockers.length&&lane==='LIVE'&&fixtures===0){
+    if(nearest&&inferStatusFromBlocker(nearest)==='PROVIDER_UNAVAILABLE')blockers.push(nearest);
+    else blockers.push('NO_LIVE_FIXTURES');
+  }else if(!blockers.length&&nearest&&fixtures===0)blockers.push(nearest);
   return [...new Set(blockers)].slice(0,12).map(code=>({stage:'fixturesReceived',code,detail:null,status:inferStatusFromBlocker(code)||'EVALUATED_AND_FAILED'}));
 }
 function mappedBlockerStage(blocker,stages=[]){
