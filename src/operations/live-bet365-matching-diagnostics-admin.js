@@ -40,6 +40,22 @@ function operationalLiveSummary(status={}){
     nearestBlocker:text(live.nearestBlocker)||null
   };
 }
+function statisticsRecoverySummary(result={}){
+  const recovery=object(result?.matchedStatisticsRecovery);
+  const reasons=object(recovery.eligibilityReasons);
+  return {
+    eventsReceived:number(recovery.eventsReceived),
+    payloadEntries:number(recovery.payloadEntries),
+    payloadEntriesMatchingEventFixtureIds:number(recovery.payloadEntriesMatchingEventFixtureIds),
+    needsStatisticsRecovery:number(recovery.needsStatisticsRecovery),
+    eligibleFixtures:number(recovery.eligibleFixtures),
+    eligibilityReasons:{
+      NO_PAYLOAD_ENTRY:number(reasons.NO_PAYLOAD_ENTRY),
+      STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING:number(reasons.STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING),
+      ELIGIBLE:number(reasons.ELIGIBLE)
+    }
+  };
+}
 // Redacted read-only trace: counts and canonical market/selection/line/period identifiers only,
 // derived entirely from data this same scan already computed in memory (no new provider call, no
 // raw odds values, no API keys, no chat IDs). Explains LIVE_MARKET_QUOTES_REQUIRED vs
@@ -96,6 +112,7 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
     snapshotAgeSeconds:snapshot?Math.round(Math.max(0,Date.now()-snapshot.savedAt)/1000):null,
     snapshotMissingReason:snapshot?null:'VERIFIED_SCAN_SNAPSHOT_UNAVAILABLE',
     operationalLive,
+    statisticsRecovery:statisticsRecoverySummary(result||{}),
     matches:list(diagnostics.matches),
     queryTargets:list(diagnostics.queryTargetDetails),
     catalogEvents:list(diagnostics.catalogEventDetails),
@@ -107,5 +124,5 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
   });
 }
 
-export { verificationTraceEntries, operationalLiveSummary };
-export default { handleLiveBet365MatchingDiagnosticsAdmin, verificationTraceEntries, operationalLiveSummary };
+export { verificationTraceEntries, operationalLiveSummary, statisticsRecoverySummary };
+export default { handleLiveBet365MatchingDiagnosticsAdmin, verificationTraceEntries, operationalLiveSummary, statisticsRecoverySummary };
