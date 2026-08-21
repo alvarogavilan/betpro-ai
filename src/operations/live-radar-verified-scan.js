@@ -121,6 +121,29 @@ async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootball
   return requestRows({ url:`${apiBase}${path}`,headers:{ 'x-apisports-key':key },fetchImpl,store });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
+function statisticsRecoveryEligibilityDiagnostics(events = [], payloads = {}, restrictToBet365Matches = false) {
+  const normalizedEvents = Array.isArray(events) ? events : [];
+  const normalizedPayloads = payloads && typeof payloads === 'object' ? payloads : {};
+  const payloadKeys = Object.keys(normalizedPayloads);
+  const eventFixtureIds = new Set(normalizedEvents.map(event => String(event?.fixtureId)));
+  const eligibilityReasons = { NO_PAYLOAD_ENTRY:0,STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING:0,ELIGIBLE:0 };
+  let needsStatisticsRecovery = 0;
+  for (const event of normalizedEvents) {
+    const needsStatistics = needsLiveStatisticsRecovery(event);
+    const payloadPresent = hasPayloadEntry(normalizedPayloads,event?.fixtureId);
+    if (needsStatistics) needsStatisticsRecovery += 1;
+    if (!needsStatistics) eligibilityReasons.STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING += 1;
+    else if (restrictToBet365Matches && !payloadPresent) eligibilityReasons.NO_PAYLOAD_ENTRY += 1;
+    else eligibilityReasons.ELIGIBLE += 1;
+  }
+  return {
+    eventsReceived:normalizedEvents.length,
+    payloadEntries:payloadKeys.length,
+    payloadEntriesMatchingEventFixtureIds:payloadKeys.filter(key=>eventFixtureIds.has(String(key))).length,
+    needsStatisticsRecovery,
+    eligibilityReasons
+  };
+}
 async function requestStatisticsOnce(fetchImpl,key,fixtureId,diagnostics,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
   try {
     return await apiFootballJson(fetchImpl,key,`/fixtures/statistics?fixture=${encodeURIComponent(fixtureId)}`,requestRows,store,apiBase);
@@ -145,9 +168,10 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const events = Array.isArray(base?.events) ? base.events : [];
   const limit = statisticsRecoveryLimit(options);
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
+  const eligibilityDiagnostics = statisticsRecoveryEligibilityDiagnostics(events,payloads,restrictToBet365Matches);
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || hasPayloadEntry(payloads,event.fixtureId)));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
-  const diagnostics = { attempted:eligible.length > 0,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:1,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,sharedBackpressure:true,failed:[] };
+  const diagnostics = { attempted:eligible.length > 0,...eligibilityDiagnostics,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:1,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,sharedBackpressure:true,failed:[] };
   if (!eligible.length) return { events,diagnostics };
   const key = apiFootballKey(env);
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
