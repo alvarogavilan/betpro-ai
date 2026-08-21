@@ -100,3 +100,33 @@ test('The Odds API provider error is only attributed when The Odds API was selec
   }));
   assert.equal(provider(theOddsResult,'THE_ODDS_API').response,'ERROR');
 });
+
+test('PREMATCH odds-api.io recovery reports fresh data only after a successful join',()=>{
+  const recovered=buildPickStatusObservability(status({
+    selectedProvider:'api-football',
+    prematch:{
+      attempted:true,
+      eventsReceived:12,
+      bet365ReferenceRecovery:{requested:true,joined:2,rateLimited:false}
+    },
+    live:{attempted:false,fixturesReceived:0}
+  }));
+  const recoveredOddsApiIo=provider(recovered,'ODDS_API_IO');
+  assert.equal(recoveredOddsApiIo.attempted,true);
+  assert.equal(recoveredOddsApiIo.response,'OK');
+  assert.equal(recoveredOddsApiIo.freshDataObtained,true);
+
+  const emptyRecovery=buildPickStatusObservability(status({
+    selectedProvider:'api-football',
+    prematch:{
+      attempted:true,
+      eventsReceived:12,
+      bet365ReferenceRecovery:{requested:true,joined:0,rateLimited:false}
+    },
+    live:{attempted:false,fixturesReceived:0}
+  }));
+  const emptyOddsApiIo=provider(emptyRecovery,'ODDS_API_IO');
+  assert.equal(emptyOddsApiIo.attempted,true);
+  assert.equal(emptyOddsApiIo.response,'OK');
+  assert.equal(emptyOddsApiIo.freshDataObtained,false);
+});
