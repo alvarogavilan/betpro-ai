@@ -100,15 +100,20 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   let sentinelResult={ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
   try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
   const promoteToPrematch=sentinelResult?.shouldTriggerPrematch===true;
-  const targetController=promoteToPrematch?controllerWithCron(controller,PREMATCH_CRON):controllerWithCron(controller,INTERNAL_LIVE_CRON);
   const hydratedEnv=await withPrivateReviewTelegramEnv(env);
-  const targetEnv=promoteToPrematch?prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime):liveRuntimeEnv(hydratedEnv);
+  const liveController=controllerWithCron(controller,INTERNAL_LIVE_CRON);
+  const liveEnv=liveRuntimeEnv(hydratedEnv);
   const initial=await Promise.allSettled([
-    workerRunner(targetController,targetEnv,ctx),
+    workerRunner(liveController,liveEnv,ctx),
     settlementRunner(env)
   ]);
-  if(promoteToPrematch&&initial[0]?.status==='fulfilled'&&sentinelResult?.signature){
-    await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
+  if(promoteToPrematch){
+    const prematchController=controllerWithCron(controller,PREMATCH_CRON);
+    const prematchEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);
+    const prematchResult=await Promise.allSettled([workerRunner(prematchController,prematchEnv,ctx)]);
+    if(prematchResult[0]?.status==='fulfilled'&&sentinelResult?.signature){
+      await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
+    }
   }
   const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
