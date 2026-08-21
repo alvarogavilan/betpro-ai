@@ -70,3 +70,37 @@ test('rate-limited LIVE with surviving catalog does not invent a cache hit',asyn
   assert.equal(cache.cacheUsed,false);
   assert.equal(cache.freshDataObtained,false);
 });
+
+test('generic PREMATCH quoted markets do not imply an odds-api.io request',async()=>{
+  const result=await build({
+    pickLanes:{
+      prematch:{
+        attempted:true,
+        eventsReceived:30,
+        quotedMarkets:120,
+        nearestBlocker:'stale_quote'
+      },
+      live:{attempted:false}
+    }
+  });
+  const oddsApiIo=provider(result,'ODDS_API_IO');
+  assert.equal(oddsApiIo.attempted,false);
+  assert.equal(oddsApiIo.response,'NOT_ATTEMPTED');
+});
+
+test('explicit PREMATCH Bet365 recovery marks odds-api.io attempted',async()=>{
+  const result=await build({
+    pickLanes:{
+      prematch:{
+        attempted:true,
+        eventsReceived:30,
+        quotedMarkets:0,
+        bet365ReferenceRecovery:{requested:true,joined:0,rateLimited:false}
+      },
+      live:{attempted:false}
+    }
+  });
+  const oddsApiIo=provider(result,'ODDS_API_IO');
+  assert.equal(oddsApiIo.attempted,true);
+  assert.equal(oddsApiIo.response,'OK');
+});
