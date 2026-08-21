@@ -30,3 +30,4 @@ deploy exact main with both-lane post-deploy validation (#1145) — 2026-08-20T2
 deploy exact main after LIVE cache recovery observability (#1148) — 2026-08-20T22:12Z
 deploy exact main after provider-specific odds-api.io observability (#1151) — 2026-08-20
 deploy exact main after preserving LIVE scheduler lane under Bet365 freshness sentinel (#1154) — 2026-08-21T02:40Z
+deploy exact main after LIVE statistics-recovery eligibility diagnostics (#1157) — 2026-08-21T06:45Z
