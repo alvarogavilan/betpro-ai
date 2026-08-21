@@ -62,7 +62,7 @@ test('odds-api.io failures never contaminate API-Football status',()=>{
   const result=buildPickStatusObservability(status({
     selectedProvider:'api-football',
     prematch:{attempted:true,eventsReceived:12},
-    live:{attempted:true,fixturesReceived:3,nearestBlocker:'ODDS_API_IO_RATE_LIMITED'}
+    live:{attempted:true,fixturesReceived:3,bet365QueryTargets:1,nearestBlocker:'ODDS_API_IO_RATE_LIMITED'}
   }));
   const apiFootball=provider(result,'API_FOOTBALL');
   const oddsApiIo=provider(result,'ODDS_API_IO');
