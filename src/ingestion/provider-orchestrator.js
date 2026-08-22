@@ -246,8 +246,21 @@ async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
     return legacy;
   }
 }
+function selectableProvider(row,tried=new Set()){
+  return row && !tried.has(row.providerId) && row.enabled && row.configured && row.quota.remaining >= row.estimatedRequestCost && row.healthStatus !== HEALTH.RATE_LIMITED;
+}
 async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allowRemote=false, fetchImpl=fetch }={}){ const startedAt=nowIso(); const attempts=[]; if(!allowRemote) return { ok:false, blocked:true, errorType:'REMOTE_NOT_CONFIRMED', selectedProvider:null, attempts, raw:null, startedAt, completedAt:nowIso(), fallbackUsed:false };
   let selected=await selectProvider(env,requestedProvider); const tried=new Set(); let fallbackUsed=false;
+  if(!selected && requestedProvider && requestedProvider !== 'auto'){
+    const rows=await registry(env);
+    const requested=rows.find(row=>row.providerId===requestedProvider);
+    if(requested?.healthStatus===HEALTH.RATE_LIMITED){
+      tried.add(requested.providerId);
+      const ids=requested.fallbackProviderIds||[];
+      selected=rows.find(row=>ids.includes(row.providerId)&&selectableProvider(row,tried)) || null;
+      fallbackUsed=!!selected;
+    }
+  }
   while(selected && !tried.has(selected.providerId)){ tried.add(selected.providerId); const attempt={ providerId:selected.providerId, startedAt:nowIso() }; await audit(env,'provider_attempt_started',{providerId:selected.providerId}); try{ const runtimeEnv=providerEnv(env,selected.providerId); const raw=selected.providerId===PROVIDERS.theOddsApi ? await theOddsApiRuntimeFeed(runtimeEnv,fetchImpl) : await fetchProviderFeed(runtimeEnv,fetchImpl); if(!Array.isArray(raw?.events)||raw.events.length===0) throw new Error('provider_empty_response');
     // 2026-08-07 (issue #837): a provider-level all-or-nothing freshness gate used to throw
     // 'provider_stale_data' -- discarding this ENTIRE valid HTTP response, real fixtures included
@@ -262,7 +275,7 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
     // before. This orchestrator-level gate only decided whether the PROVIDER was worth selecting at
     // all; it must never re-decide per-quote freshness a second time, at the wrong granularity, by
     // throwing away real fixtures that a later, correct, per-quote gate is fully equipped to filter.
-    const fresh=freshness(raw, selected.freshnessWindowSeconds); attempt.freshness=fresh; attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); if(e?.runtimeDiagnostics) attempt.runtimeDiagnostics=e.runtimeDiagnostics; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(r=>ids.includes(r.providerId)&&!tried.has(r.providerId)&&r.enabled&&r.configured&&r.quota.remaining>=r.estimatedRequestCost) || null; fallbackUsed=!!selected; } }
+    const fresh=freshness(raw, selected.freshnessWindowSeconds); attempt.freshness=fresh; attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); if(e?.runtimeDiagnostics) attempt.runtimeDiagnostics=e.runtimeDiagnostics; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(row=>ids.includes(row.providerId)&&selectableProvider(row,tried)) || null; fallbackUsed=!!selected; } }
   const lastDiagnostics=[...attempts].reverse().find(attempt=>attempt.runtimeDiagnostics)?.runtimeDiagnostics||null;
   return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[],runtimeDiagnostics:lastDiagnostics}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
