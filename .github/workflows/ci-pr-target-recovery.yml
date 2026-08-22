@@ -1,0 +1,76 @@
+name: CI PR Target Recovery
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-ci-pr-target-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Pull Request Safely
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout pull request head with read-only credentials
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Enforce zero accidental automatic GitHub Actions
+        env:
+          BETPRO_ACTIONS_BUDGET_ENFORCE: '1'
+        run: node ops/actions-budget-audit.mjs
+
+      - name: Check for committed secrets
+        run: node scripts/check-secrets.mjs
+
+      - name: Check whitespace errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check HEAD^1 HEAD
+
+      - name: Install dependencies reproducibly
+        shell: bash
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check worker syntax
+        run: node --check worker.js
+
+      - name: Check versioned JavaScript syntax
+        shell: bash
+        run: |
+          git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check
+
+      - name: Build validation bundle
+        run: npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js
+
+      - name: Validate Cloudflare Worker packaging only
+        env:
+          CLOUDFLARE_API_TOKEN: ""
+          CF_API_TOKEN: ""
+        run: npx wrangler deploy --dry-run
