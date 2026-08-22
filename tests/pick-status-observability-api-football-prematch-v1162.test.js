@@ -14,7 +14,7 @@ process.on('exit',()=>rmSync(dir,{recursive:true,force:true}));
 function provider(result,name){return result.providers.find(entry=>entry.provider===name);}
 function status({selectedProvider=null,prematch={},live={}}={}){
   return{
-    version:'v1167',
+    version:'v1168',
     scheduler:{selectedProvider},
     metrics:{picksReadyForReview:0},
     pickLanes:{prematch,live},
