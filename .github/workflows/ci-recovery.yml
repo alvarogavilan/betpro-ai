@@ -1,0 +1,127 @@
+name: CI Recovery
+
+on:
+  pull_request:
+    branches:
+      - main
+    # Recovery registration for the known-good PR validation workflow.
+    # Operational marker PRs remain buttons for existing production workflows.
+    paths-ignore:
+      - '.github/*-request'
+      - '.github/deploy-current-main-trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-ci-recovery-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Pull Request
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Classify validation scope
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" != "pull_request" ]]; then
+            echo 'heavy=true' >> "$GITHUB_OUTPUT"
+            echo 'Manual CI request: full validation required.'
+            exit 0
+          fi
+          if ! git rev-parse HEAD^1 >/dev/null 2>&1; then
+            echo 'heavy=true' >> "$GITHUB_OUTPUT"
+            echo 'Base parent unavailable: failing safe to full validation.'
+            exit 0
+          fi
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          printf '%s\n' "$changed"
+          runtime_changed="$(printf '%s\n' "$changed" | grep -Ev '^(\.github/|docs/|.*\.md$|ops/actions-budget-audit\.mjs$)' || true)"
+          if [[ -n "$runtime_changed" ]]; then
+            echo 'heavy=true' >> "$GITHUB_OUTPUT"
+            echo 'Runtime-impacting path detected: full validation required.'
+          else
+            echo 'heavy=false' >> "$GITHUB_OUTPUT"
+            echo 'Documentation/infrastructure-only PR: lightweight validation is sufficient.'
+          fi
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Enforce zero accidental automatic GitHub Actions
+        env:
+          BETPRO_ACTIONS_BUDGET_ENFORCE: '1'
+        run: node ops/actions-budget-audit.mjs
+
+      - name: Check for committed secrets
+        run: node scripts/check-secrets.mjs
+
+      - name: Check whitespace errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "pull_request" ]] && git rev-parse HEAD^1 >/dev/null 2>&1; then
+            git diff --check HEAD^1 HEAD
+          else
+            git diff --check
+          fi
+
+      - name: Install dependencies reproducibly
+        if: steps.scope.outputs.heavy == 'true'
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then
+            npm ci
+          else
+            echo "package-lock.json not found; falling back to npm install. Commit a lockfile to keep CI reproducible."
+            npm install
+          fi
+
+      - name: Run tests
+        if: steps.scope.outputs.heavy == 'true'
+        run: npm test
+
+      - name: Upload isolated test failure
+        if: failure() && steps.scope.outputs.heavy == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-test-failure
+          path: /tmp/betpro-test-failure.txt
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Check worker syntax
+        if: steps.scope.outputs.heavy == 'true'
+        run: node --check worker.js
+
+      - name: Check versioned JavaScript syntax
+        if: steps.scope.outputs.heavy == 'true'
+        shell: bash
+        run: |
+          git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check
+
+      - name: Build validation bundle
+        if: steps.scope.outputs.heavy == 'true'
+        run: npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js
+
+      - name: Validate Cloudflare Worker packaging only
+        if: steps.scope.outputs.heavy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ""
+          CF_API_TOKEN: ""
+        run: npx wrangler deploy --dry-run
