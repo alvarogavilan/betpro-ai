@@ -14,7 +14,7 @@ process.on('exit',()=>rmSync(dir,{recursive:true,force:true}));
 function provider(result,name){return result.providers.find(entry=>entry.provider===name);}
 function status({selectedProvider=null,prematch={},live={}}={}){
   return{
-    version:'v1165',
+    version:'v1167',
     scheduler:{selectedProvider},
     metrics:{picksReadyForReview:0},
     pickLanes:{prematch,live},
@@ -53,10 +53,29 @@ test('PREMATCH The Odds API selection is attributed explicitly',()=>{
   assert.equal(theOddsApi.freshDataObtained,true);
 });
 
+test('PREMATCH API-Football provider error is attributed only when API-Football was selected',()=>{
+  const apiFootballResult=buildPickStatusObservability(status({
+    selectedProvider:'api-football',
+    prematch:{attempted:true,eventsReceived:0,providerError:'API_FOOTBALL_HTTP_500'},
+    live:{attempted:false,fixturesReceived:0}
+  }));
+  assert.equal(provider(apiFootballResult,'API_FOOTBALL').attempted,true);
+  assert.equal(provider(apiFootballResult,'API_FOOTBALL').response,'ERROR');
+  assert.equal(provider(apiFootballResult,'THE_ODDS_API').response,'NOT_ATTEMPTED');
+
+  const theOddsResult=buildPickStatusObservability(status({
+    selectedProvider:'the-odds-api',
+    prematch:{attempted:true,eventsReceived:0,providerError:'THE_ODDS_API_HTTP_500'},
+    live:{attempted:false,fixturesReceived:0}
+  }));
+  assert.equal(provider(theOddsResult,'API_FOOTBALL').attempted,false);
+  assert.equal(provider(theOddsResult,'API_FOOTBALL').response,'NOT_ATTEMPTED');
+});
+
 test('LIVE API-Football rate limit retains priority over PREMATCH provider attribution',()=>{
   const result=buildPickStatusObservability(status({
     selectedProvider:'api-football',
-    prematch:{attempted:true,eventsReceived:12},
+    prematch:{attempted:true,eventsReceived:12,providerError:'API_FOOTBALL_HTTP_500'},
     live:{attempted:true,fixturesReceived:0,nearestBlocker:'API_FOOTBALL_RATE_LIMITED'}
   }));
   const apiFootball=provider(result,'API_FOOTBALL');
