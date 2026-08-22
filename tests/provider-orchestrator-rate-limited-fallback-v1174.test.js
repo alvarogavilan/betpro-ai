@@ -60,6 +60,7 @@ test('fallback routing skips a provider already marked RATE_LIMITED', async () =
 
   assert.equal(result.ok, true);
   assert.equal(result.selectedProvider, 'generic');
+  assert.equal(result.fallbackUsed, true);
   assert.deepEqual(result.attempts.map(attempt => attempt.providerId), ['the-odds-api', 'generic']);
   assert.equal(calls.some(url => url.includes('api-sports.io')), false);
   const apiFootball = result.providerHealth.find(row => row.providerId === 'api-football');
