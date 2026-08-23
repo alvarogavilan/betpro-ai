@@ -13,6 +13,17 @@ function asNumber(value, fallback = NaN) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
+function optionalNumber(value) {
+  if (value == null || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function positiveWeek(value) {
+  const parsed = optionalNumber(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
 function arrayOf(value, keys = []) {
   if (Array.isArray(value)) return value;
   if (!value || typeof value !== 'object') return [];
@@ -22,11 +33,11 @@ function arrayOf(value, keys = []) {
 
 function parseCurrentWeek(value) {
   if (!value || typeof value !== 'object') return null;
-  const weekNumber = asNumber(value.weekNumber);
-  if (!Number.isFinite(weekNumber)) return null;
+  const weekNumber = positiveWeek(value.weekNumber);
+  if (!weekNumber) return null;
   return {
     weekNumber,
-    nextWeek: Number.isFinite(asNumber(value.nextWeek)) ? asNumber(value.nextWeek) : null,
+    nextWeek: positiveWeek(value.nextWeek),
     openingWeekDate: typeof value.openingWeekDate === 'string' ? value.openingWeekDate : null,
     closingWeekDate: typeof value.closingWeekDate === 'string' ? value.closingWeekDate : null,
     isLive: value.isLive === true
@@ -53,7 +64,7 @@ function parseCalendar(value, teams = new Map()) {
     const visitorId = asId(entry.visitorId || entry?.visitor?.id);
     const id = asId(entry.id);
     const date = typeof (entry.matchDate || entry.date) === 'string' ? (entry.matchDate || entry.date) : null;
-    if (!id || !localId || !visitorId || !date) continue;
+    if (!id || !localId || !visitorId || !date || !Number.isFinite(Date.parse(date))) continue;
     const localMaster = teams.get(localId);
     const visitorMaster = teams.get(visitorId);
     matches.push({
@@ -69,7 +80,7 @@ function parseCalendar(value, teams = new Map()) {
         name: String(entry?.visitor?.name || visitorMaster?.name || `Equipo ${visitorId}`),
         shortName: visitorMaster?.shortName || null
       },
-      matchState: Number.isFinite(asNumber(entry.matchState)) ? asNumber(entry.matchState) : null
+      matchState: optionalNumber(entry.matchState)
     });
   }
   return matches.sort((left, right) => Date.parse(left.date) - Date.parse(right.date));
@@ -83,12 +94,13 @@ function parseRecentForm(value, currentWeek = null) {
       ? value.player
       : value;
   const stats = arrayOf(master.playerStats || master.lastStats);
-  const weekLimit = Number.isFinite(Number(currentWeek)) ? Number(currentWeek) : Infinity;
+  const validCurrentWeek = positiveWeek(currentWeek);
+  const weekLimit = validCurrentWeek || Infinity;
   const normalized = stats.flatMap(entry => {
     if (!entry || typeof entry !== 'object') return [];
-    const weekNumber = asNumber(entry.weekNumber);
-    const points = asNumber(entry.totalPoints ?? entry.points ?? entry.weekPoints);
-    if (!Number.isFinite(weekNumber) || !Number.isFinite(points) || weekNumber >= weekLimit) return [];
+    const weekNumber = positiveWeek(entry.weekNumber);
+    const points = optionalNumber(entry.totalPoints ?? entry.points ?? entry.weekPoints);
+    if (!weekNumber || points == null || weekNumber >= weekLimit) return [];
     return [{ weekNumber, points }];
   }).sort((a, b) => a.weekNumber - b.weekNumber);
   const lastFive = normalized.slice(-5);
@@ -143,8 +155,8 @@ async function kvPut(env, key, value) {
 }
 
 async function loadJornadaCalendar(token, currentWeek, env = {}) {
-  if (!Number.isFinite(Number(currentWeek))) return { teams: new Map(), calendar: [] };
-  const week = Number(currentWeek);
+  const week = positiveWeek(currentWeek);
+  if (!week) return { teams: new Map(), calendar: [] };
   const cacheKey = `fantasy:jornada-context:${week}`;
   const cached = await kvGet(env, cacheKey);
   if (cached?.teams && Array.isArray(cached.teams) && Array.isArray(cached.calendar)) {
@@ -167,7 +179,7 @@ async function loadRecentForms(token, leagueId, players = [], currentWeek = null
   async function worker() {
     while (nextIndex < ids.length) {
       const playerId = ids[nextIndex++];
-      const cacheKey = `fantasy:recent-form:${leagueId}:${playerId}:${currentWeek ?? 'na'}`;
+      const cacheKey = `fantasy:recent-form:${leagueId}:${playerId}:${positiveWeek(currentWeek) || 'na'}`;
       let form = await kvGet(env, cacheKey);
       if (!form) {
         const raw = await upstreamJson(token, `/v1/competition/1/player/${encodeURIComponent(playerId)}/league/${encodeURIComponent(leagueId)}`);
@@ -194,11 +206,12 @@ async function enrichWithJornadaContext(token, leagueId, players = [], weekRaw =
     const teamId = String(player.teamId || form?.teamId || '');
     const team = teams.get(teamId);
     const fixture = fixtureForTeam(teamId, calendar);
+    const hasRecentForm = form?.last5Avg != null && Number.isFinite(Number(form.last5Avg));
     return {
       ...player,
       teamId,
       teamName: String(player.teamName || form?.teamName || team?.name || ''),
-      ...(Number.isFinite(Number(form?.last5Avg)) ? { last5Avg: Number(form.last5Avg), recentWeeks: form.recentWeeks, recentGamesObserved: form.gamesObserved } : {}),
+      ...(hasRecentForm ? { last5Avg: Number(form.last5Avg), recentWeeks: form.recentWeeks, recentGamesObserved: form.gamesObserved } : {}),
       ...(fixture ? { fixture } : {})
     };
   });
