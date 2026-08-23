@@ -87,6 +87,21 @@ test('adds explicit SALE DEL XI and ENTRA AL XI immediately before SET_LINEUP', 
   assert.equal(result.priorities[2].player, 'Fichaje Ideal');
 });
 
+test('warns explicitly when LALIGA returns an incomplete current XI without inventing missing players', () => {
+  const raw = rawLineup();
+  raw.formation.striker = raw.formation.striker.slice(0, 1);
+  const current = parseCurrentLineupCookie(serializeCurrentLineup(raw));
+  const recommended = Array.from({ length: 11 }, (_, index) => ({ id: String(index + 1), name: `Jugador ${index + 1}` }));
+  const plan = { lineup: { ok: true, lineup: recommended }, priorities: [{ priority: 1, action: 'SET_LINEUP' }] };
+  const result = addLineupDiffToPlan(plan, current, recommended);
+  assert.equal(result.lineupDiff.currentComplete, false);
+  assert.equal(result.lineupDiff.currentCount, 9);
+  const warning = result.priorities.find(item => item.action === 'XI ACTUAL INCOMPLETO');
+  assert.ok(warning);
+  assert.match(warning.reason, /9\/11/);
+  assert.match(warning.reason, /No se inventan/);
+});
+
 test('fails closed when current lineup is missing instead of inventing changes', () => {
   const result = buildLineupDiff(parseCurrentLineupCookie(''), [{ id: '1', name: 'A' }], []);
   assert.equal(result.available, false);
