@@ -27,7 +27,22 @@ test('fantasy UI exposes only a private login screen without a session', async (
   assert.doesNotMatch(html, /Tu director deportivo diario/);
 });
 
-test('private fantasy status is standard-only and keeps writes disabled', async () => {
+test('authorized private dashboard exposes evidence behind decisions', async () => {
+  const cookie = await privateCookie();
+  const response = await handleFantasyRequest(new Request('https://betpro.test/fantasy', { headers: { cookie } }), env);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Tu director deportivo diario/);
+  assert.match(html, /Tendencia oficial 1\/3\/7 días/);
+  assert.match(html, /Últimas jornadas cerradas/);
+  assert.match(html, /Titularidad conservadora/);
+  assert.match(html, /Rival \+ puesto en tu liga/);
+  assert.match(html, /Distancia líder/);
+  assert.match(html, /XI recomendado · evidencia jugador a jugador/);
+  assert.doesNotMatch(html, /CAPTAIN|PREMIUM/i);
+});
+
+test('private fantasy status is standard-only, advertises read capabilities and keeps writes disabled', async () => {
   const cookie = await privateCookie();
   const response = await handleFantasyRequest(new Request('https://betpro.test/api/fantasy/status', { headers: { cookie } }), env);
   assert.equal(response.status, 200);
@@ -35,5 +50,10 @@ test('private fantasy status is standard-only and keeps writes disabled', async 
   assert.equal(body.mode, 'STANDARD');
   assert.equal(body.private, true);
   assert.equal(body.writesEnabled, false);
+  assert.ok(body.capabilities.includes('OFFICIAL_MARKET_TRENDS'));
+  assert.ok(body.capabilities.includes('RECENT_FORM'));
+  assert.ok(body.capabilities.includes('JORNADA_CONTEXT'));
+  assert.ok(body.capabilities.includes('STARTING_PROBABILITY'));
+  assert.ok(body.capabilities.includes('PRIVATE_LEAGUE_RACE_CONTEXT'));
   assert.ok(!body.capabilities.some(item => item.includes('CAPTAIN') || item.includes('PREMIUM')));
 });
