@@ -41,12 +41,12 @@ function parseStanding(value) {
 
 function buildLeagueContext(value, ownTeamId) {
   const ranking = Array.isArray(value) && value.every(item => item && typeof item === 'object' && 'teamId' in item)
-    ? [...value].sort((a, b) => a.position - b.position)
+    ? [...value].sort((a, b) => a.position - b.position || b.points - a.points)
     : parseStanding(value);
   const ownId = asId(ownTeamId);
   const own = ranking.find(item => item.teamId === ownId) || null;
-  const leader = ranking[0] || null;
-  const second = ranking[1] || null;
+  const leader = ranking.find(item => item.position === 1) || ranking[0] || null;
+  const second = ranking.find(item => item.position === 2) || null;
   if (!own) {
     return {
       available: false,
@@ -54,8 +54,8 @@ function buildLeagueContext(value, ownTeamId) {
       reason: 'OWN_TEAM_NOT_IN_STANDING'
     };
   }
-  const ahead = own.position > 1 ? ranking[own.position - 2] || null : null;
-  const behind = ranking[own.position] || null;
+  const ahead = own.position > 1 ? ranking.find(item => item.position === own.position - 1) || null : null;
+  const behind = ranking.find(item => item.position === own.position + 1) || null;
   return {
     available: true,
     managers: ranking.length,
