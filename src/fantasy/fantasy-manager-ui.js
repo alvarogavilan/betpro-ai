@@ -12,7 +12,7 @@ function fantasyHtml(engineVersion = 'fantasy') {
 <script>
 const $=id=>document.getElementById(id);let lastSync=null;
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function finite(v){const n=Number(v);return Number.isFinite(n)?n:null}
+function finite(v){if(v==null||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null}
 function money(v){const n=finite(v);return n==null?'—':n.toFixed(2)+' M€'}
 function points(v){const n=finite(v);return n==null?'—':n.toFixed(2)}
 function percent(v){const n=finite(v);return n==null?'—':n.toFixed(0)+'%'}
