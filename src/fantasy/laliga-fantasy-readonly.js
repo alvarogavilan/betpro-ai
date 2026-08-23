@@ -210,10 +210,9 @@ async function snapshotPriceHistory(env, players = []) {
 async function applyBestAvailableMarketTrends(token, env, squad, market) {
   const combined = [...squad, ...market];
   const official = await enrichWithOfficialMarketTrends(token, combined, env);
-  const byId = new Map(official.map(player => [String(player.id), player]));
   return {
-    squad: squad.map(player => byId.get(String(player.id)) || player),
-    market: market.map(player => byId.get(String(player.id)) || player)
+    squad: official.slice(0, squad.length),
+    market: official.slice(squad.length)
   };
 }
 
