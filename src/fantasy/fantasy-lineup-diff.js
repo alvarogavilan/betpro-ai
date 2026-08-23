@@ -136,6 +136,9 @@ function addLineupDiffToPlan(plan, current, squad = []) {
   const setLineup = existing.filter(item => item?.action === 'SET_LINEUP');
   const beforeLineup = existing.filter(item => item?.action !== 'SET_LINEUP');
   const changes = [];
+  if (!diff.currentComplete) {
+    changes.push({ action: 'XI ACTUAL INCOMPLETO', reason: `LALIGA Fantasy devuelve ${diff.currentCount}/11 jugadores en tu once actual. No se inventan los que faltan.` });
+  }
   if (diff.exactSame) {
     changes.push({ action: 'MANTENER XI', reason: 'Tu once actual ya coincide exactamente con el once recomendado.' });
   } else {
