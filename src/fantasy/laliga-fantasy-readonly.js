@@ -1,6 +1,7 @@
 import { enrichWithOfficialMarketTrends } from './laliga-fantasy-market-history.js';
 import { enrichWithJornadaContext } from './laliga-fantasy-jornada-context.js';
 import { enrichWithStartingProbabilities } from './fantasy-starting-probability.js';
+import { buildLeagueContext } from './laliga-fantasy-league-context.js';
 
 const API_BASE = 'https://fantasy-api.llt-services.com/api';
 const TOKEN_URL = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
@@ -254,12 +255,13 @@ async function syncFantasyAccount(request, env = {}) {
   const league = leagues.find(item => item.id === requestedLeagueId);
   if (!league) return json({ ok: false, error: 'league_not_found' }, 404);
 
-  const [teamResult, moneyResult, marketResult, lineupResult, weekResult] = await Promise.all([
+  const [teamResult, moneyResult, marketResult, lineupResult, weekResult, standingResult] = await Promise.all([
     upstreamJson(token, `/v1/competition/1/leagues/${encodeURIComponent(league.id)}/teams/${encodeURIComponent(league.teamId)}`),
     upstreamJson(token, `/v1/competition/1/teams/${encodeURIComponent(league.teamId)}/money`),
     upstreamJson(token, `/v1/competition/1/league/${encodeURIComponent(league.id)}/market`),
     upstreamJson(token, `/v1/competition/1/teams/${encodeURIComponent(league.teamId)}/lineup`),
-    upstreamJson(token, '/v1/competition/1/week/current')
+    upstreamJson(token, '/v1/competition/1/week/current'),
+    upstreamJson(token, `/v1/competition/1/leagues/${encodeURIComponent(league.id)}/standing`)
   ]);
   if (!teamResult.ok || !moneyResult.ok || !marketResult.ok) return json({ ok: false, error: 'fantasy_sync_failed', details: { team: teamResult.status, money: moneyResult.status, market: marketResult.status } }, 502);
 
@@ -272,6 +274,7 @@ async function syncFantasyAccount(request, env = {}) {
     ok: true,
     authenticated: true,
     league,
+    leagueContext: standingResult.ok ? buildLeagueContext(standingResult.data, league.teamId) : { available: false, reason: 'STANDING_UNAVAILABLE' },
     money: normalizeMoney(moneyResult.data),
     squad: starters.squad,
     market: starters.market,
@@ -281,6 +284,7 @@ async function syncFantasyAccount(request, env = {}) {
     trendPolicy: 'OFFICIAL_1D_3D_7D_WITH_LOCAL_FALLBACK',
     formPolicy: 'LAST_5_COMPLETED_WEEKS_WITH_SAFE_FALLBACK',
     startingProbabilityPolicy: 'FUTBOLFANTASY_CONSERVATIVE_UNIQUE_MATCH_WITH_SAFE_FALLBACK',
+    leagueContextPolicy: 'READ_ONLY_NOT_PERSISTED',
     readOnly: true,
     writesEnabled: false
   });
