@@ -1,5 +1,6 @@
 import { enrichWithOfficialMarketTrends } from './laliga-fantasy-market-history.js';
 import { enrichWithJornadaContext } from './laliga-fantasy-jornada-context.js';
+import { enrichWithStartingProbabilities } from './fantasy-starting-probability.js';
 
 const API_BASE = 'https://fantasy-api.llt-services.com/api';
 const TOKEN_URL = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
@@ -140,9 +141,13 @@ function normalizeLeagues(data) {
 function normalizePlayerMaster(master = {}, extra = {}) {
   const id = asId(master.id);
   if (!id) return null;
+  const nickname = String(master.nickname || '').trim();
+  const officialName = String(master.name || '').trim();
   return {
     id,
-    name: String(master.nickname || master.name || `Jugador ${id}`),
+    name: nickname || officialName || `Jugador ${id}`,
+    ...(nickname ? { nickname } : {}),
+    ...(officialName ? { officialName } : {}),
     positionId: asNumber(master.positionId, 0),
     position: String(master.positionId || ''),
     status: String(master.playerStatus || 'available'),
@@ -228,6 +233,15 @@ async function applyJornadaContext(token, env, leagueId, squad, market, weekRaw)
   };
 }
 
+async function applyStartingProbabilities(env, squad, market) {
+  const combined = [...squad, ...market];
+  const enriched = await enrichWithStartingProbabilities(combined, env);
+  return {
+    squad: enriched.slice(0, squad.length),
+    market: enriched.slice(squad.length)
+  };
+}
+
 async function syncFantasyAccount(request, env = {}) {
   if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
   const token = sessionToken(request);
@@ -253,18 +267,20 @@ async function syncFantasyAccount(request, env = {}) {
   const localMarket = await snapshotPriceHistory(env, normalizeMarket(marketResult.data));
   const trended = await applyBestAvailableMarketTrends(token, env, localSquad, localMarket);
   const jornada = await applyJornadaContext(token, env, league.id, trended.squad, trended.market, weekResult.ok ? weekResult.data : null);
+  const starters = await applyStartingProbabilities(env, jornada.squad, jornada.market);
   return json({
     ok: true,
     authenticated: true,
     league,
     money: normalizeMoney(moneyResult.data),
-    squad: jornada.squad,
-    market: jornada.market,
+    squad: starters.squad,
+    market: starters.market,
     currentLineup: lineupResult.ok ? lineupResult.data : null,
     week: jornada.week || (weekResult.ok ? weekResult.data : null),
     calendar: jornada.calendar,
     trendPolicy: 'OFFICIAL_1D_3D_7D_WITH_LOCAL_FALLBACK',
     formPolicy: 'LAST_5_COMPLETED_WEEKS_WITH_SAFE_FALLBACK',
+    startingProbabilityPolicy: 'FUTBOLFANTASY_CONSERVATIVE_UNIQUE_MATCH_WITH_SAFE_FALLBACK',
     readOnly: true,
     writesEnabled: false
   });
