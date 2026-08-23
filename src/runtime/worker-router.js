@@ -5,6 +5,7 @@ import * as base from './worker-router-base.js';
 import { ensureThirdConsensusBookmaker } from '../operations/odds-api-io-bookmaker-selection-admin.js';
 import { runManualPrematchAuditStep, readState as readManualPrematchAuditState } from '../operations/manual-prematch-market-audit.js';
 import { handleLiveBet365MatchingDiagnosticsAdmin } from '../operations/live-bet365-matching-diagnostics-admin.js';
+import { handleFantasyRequest } from '../fantasy/fantasy-manager-http.js';
 
 export * from './worker-router-base.js';
 
@@ -228,6 +229,8 @@ export function createBetProWorker(dependencies) {
   return{
     async fetch(request,env,ctx){
       const url=new URL(request.url);
+      const fantasyResponse=await handleFantasyRequest(request);
+      if(fantasyResponse)return fantasyResponse;
       if(url.pathname===MANUAL_AUDIT_PATH)return handleManualPrematchAudit(request,env,normalizeRuntimeEnv);
       if(url.pathname==='/api/admin/live/radar/matching-diagnostics')return handleLiveBet365MatchingDiagnosticsAdmin(request,env);
       if(url.pathname==='/api/admin/picks/scan-now'){
