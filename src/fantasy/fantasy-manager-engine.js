@@ -1,4 +1,4 @@
-const ENGINE_VERSION = 'betpro-fantasy-v1';
+const ENGINE_VERSION = 'betpro-fantasy-standard-v2';
 
 const STANDARD_FORMATIONS = [
   { name: '4-4-2', GK: 1, DEF: 4, MID: 4, FWD: 2 },
@@ -10,19 +10,11 @@ const STANDARD_FORMATIONS = [
   { name: '5-4-1', GK: 1, DEF: 5, MID: 4, FWD: 1 }
 ];
 
-const PREMIUM_FORMATIONS = [
-  { name: '3-6-1', GK: 1, DEF: 3, MID: 6, FWD: 1 },
-  { name: '3-3-4', GK: 1, DEF: 3, MID: 3, FWD: 4 },
-  { name: '4-2-4', GK: 1, DEF: 4, MID: 2, FWD: 4 },
-  { name: '4-6-0', GK: 1, DEF: 4, MID: 6, FWD: 0 },
-  { name: '5-2-3', GK: 1, DEF: 5, MID: 2, FWD: 3 }
-];
-
 const POSITION_ALIASES = new Map([
-  ['gk', 'GK'], ['por', 'GK'], ['portero', 'GK'], ['goalkeeper', 'GK'],
-  ['def', 'DEF'], ['defensa', 'DEF'], ['defender', 'DEF'],
-  ['mid', 'MID'], ['mc', 'MID'], ['centrocampista', 'MID'], ['medio', 'MID'], ['midfielder', 'MID'],
-  ['fwd', 'FWD'], ['fw', 'FWD'], ['del', 'FWD'], ['delantero', 'FWD'], ['forward', 'FWD'], ['striker', 'FWD']
+  ['1', 'GK'], ['gk', 'GK'], ['por', 'GK'], ['portero', 'GK'], ['goalkeeper', 'GK'],
+  ['2', 'DEF'], ['def', 'DEF'], ['defensa', 'DEF'], ['defender', 'DEF'],
+  ['3', 'MID'], ['mid', 'MID'], ['mc', 'MID'], ['centrocampista', 'MID'], ['medio', 'MID'], ['midfielder', 'MID'],
+  ['4', 'FWD'], ['fwd', 'FWD'], ['fw', 'FWD'], ['del', 'FWD'], ['delantero', 'FWD'], ['forward', 'FWD'], ['striker', 'FWD']
 ]);
 
 function number(value, fallback = 0) {
@@ -44,7 +36,7 @@ function normalizeStatus(value) {
 }
 
 function availabilityFactor(player = {}) {
-  const status = normalizeStatus(player.status);
+  const status = normalizeStatus(player.status || player.playerStatus);
   if (['out', 'injured', 'lesionado', 'suspended', 'sancionado'].includes(status)) return 0;
   if (['doubt', 'doubtful', 'duda'].includes(status)) return 0.55;
   if (['recovering', 'recuperacion', 'recuperación'].includes(status)) return 0.72;
@@ -61,16 +53,14 @@ function deriveExpectedPoints(player = {}) {
   const minutesProbability = clamp(number(player.minutesProbability, number(player.playProbability, startProbability)), 0, 1);
   const fixture = clamp(number(player.fixtureRating, 0), -1, 1);
   const formDelta = recent - average;
-
   const blended = average * 0.55 + recent * 0.45;
   const contextAdjustment = fixture * 0.65 + formDelta * 0.12;
-  const availability = availabilityFactor(player);
   const participation = clamp(startProbability * 0.72 + minutesProbability * 0.28, 0, 1);
-  return Math.max(0, (blended + contextAdjustment) * availability * participation);
+  return Math.max(0, (blended + contextAdjustment) * availabilityFactor(player) * participation);
 }
 
 function uncertaintyPenalty(player = {}) {
-  const status = normalizeStatus(player.status);
+  const status = normalizeStatus(player.status || player.playerStatus);
   const startProbability = clamp(number(player.startProbability, number(player.startProb, 1)), 0, 1);
   const volatility = clamp(number(player.volatility, 0), 0, 10);
   let penalty = (1 - startProbability) * 0.9 + volatility * 0.06;
@@ -82,17 +72,22 @@ function uncertaintyPenalty(player = {}) {
 function scorePlayer(player = {}) {
   const expected = deriveExpectedPoints(player);
   const safeExpected = Math.max(0, expected - uncertaintyPenalty(player));
-  const marketValue = Math.max(0.1, number(player.marketValue, number(player.value, 1)));
+  const marketValue = Math.max(0.1, number(player.marketValue, number(player.value, number(player.salePrice, 1))));
   const priceTrendPct = clamp(number(player.priceTrendPct, number(player.trendPct, 0)), -30, 30);
+  const priceTrend1dPct = clamp(number(player.priceTrend1dPct, priceTrendPct), -30, 30);
+  const priceTrend3dPct = clamp(number(player.priceTrend3dPct, priceTrendPct), -50, 50);
+  const priceTrend7dPct = clamp(number(player.priceTrend7dPct, priceTrendPct), -80, 80);
+  const trendMomentum = priceTrend1dPct * 0.4 + priceTrend3dPct * 0.4 + priceTrend7dPct * 0.2;
   return {
     ...player,
-    id: String(player.id ?? player.name ?? ''),
-    name: String(player.name || player.id || 'Jugador'),
-    position: normalizePosition(player.position),
+    id: String(player.id ?? player.playerId ?? player.name ?? ''),
+    name: String(player.name || player.nickname || player.id || 'Jugador'),
+    position: normalizePosition(player.position ?? player.positionId),
     expectedPoints: Number(expected.toFixed(2)),
     safeExpectedPoints: Number(safeExpected.toFixed(2)),
     marketValue,
     priceTrendPct,
+    trendMomentum: Number(trendMomentum.toFixed(2)),
     valueEfficiency: Number((safeExpected / marketValue).toFixed(3)),
     available: availabilityFactor(player) > 0
   };
@@ -100,10 +95,6 @@ function scorePlayer(player = {}) {
 
 function scoredPlayers(players = []) {
   return players.map(scorePlayer).filter(player => ['GK', 'DEF', 'MID', 'FWD'].includes(player.position));
-}
-
-function availableFormations(premium = false) {
-  return premium ? [...STANDARD_FORMATIONS, ...PREMIUM_FORMATIONS] : [...STANDARD_FORMATIONS];
 }
 
 function pickFormation(players, formation) {
@@ -122,56 +113,32 @@ function pickFormation(players, formation) {
   return { formation: formation.name, lineup, expectedPoints, safeExpectedPoints };
 }
 
-function selectBench(players, lineup, premium) {
-  if (!premium) return [];
-  const used = new Set(lineup.map(player => player.id));
-  const bench = [];
-  for (const position of ['GK', 'DEF', 'MID', 'FWD']) {
-    const candidate = players
-      .filter(player => player.position === position && !used.has(player.id))
-      .sort((a, b) => b.safeExpectedPoints - a.safeExpectedPoints)[0];
-    if (candidate) bench.push(candidate);
-  }
-  return bench;
-}
-
 function optimizeLineup(input = {}) {
-  const premium = input.premium === true;
   const balance = number(input.balance, 0);
   const players = scoredPlayers(input.players || input.squad || []);
-  const formations = availableFormations(premium);
-  const candidates = formations.map(formation => pickFormation(players, formation)).filter(Boolean);
+  const candidates = STANDARD_FORMATIONS.map(formation => pickFormation(players, formation)).filter(Boolean);
 
   if (balance < 0) {
-    return { ok: false, engineVersion: ENGINE_VERSION, blocker: 'NEGATIVE_BALANCE', message: 'Necesitas saldo positivo antes del inicio de la jornada para puntuar.' };
+    return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NEGATIVE_BALANCE', message: 'Necesitas saldo positivo antes del inicio de la jornada para puntuar.' };
   }
   if (candidates.length === 0) {
-    return { ok: false, engineVersion: ENGINE_VERSION, blocker: 'NO_VALID_FORMATION', message: 'La plantilla no permite formar un once válido con las posiciones disponibles.' };
+    return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NO_VALID_FORMATION', message: 'La plantilla no permite formar un once válido con las siete formaciones estándar.' };
   }
 
   candidates.sort((a, b) => b.safeExpectedPoints - a.safeExpectedPoints || b.expectedPoints - a.expectedPoints);
   const best = candidates[0];
-  const captain = premium ? [...best.lineup].sort((a, b) => b.safeExpectedPoints - a.safeExpectedPoints)[0] : null;
-  const bench = selectBench(players, best.lineup, premium);
-  const captainBonus = captain ? captain.expectedPoints : 0;
-  const projectedTotal = best.expectedPoints + captainBonus;
-
-  const warnings = [];
-  for (const player of best.lineup) {
-    if (player.safeExpectedPoints + 0.75 < player.expectedPoints) warnings.push(`${player.name}: riesgo elevado de minutos/estado físico.`);
-  }
+  const warnings = best.lineup
+    .filter(player => player.safeExpectedPoints + 0.75 < player.expectedPoints)
+    .map(player => `${player.name}: riesgo elevado de minutos/estado físico.`);
 
   return {
     ok: true,
     engineVersion: ENGINE_VERSION,
-    premium,
+    mode: 'STANDARD',
     formation: best.formation,
     lineup: best.lineup,
-    bench,
-    captain,
     expectedPoints: Number(best.expectedPoints.toFixed(2)),
     safeExpectedPoints: Number(best.safeExpectedPoints.toFixed(2)),
-    projectedTotalWithCaptain: Number(projectedTotal.toFixed(2)),
     warnings,
     alternatives: candidates.slice(1, 4).map(candidate => ({
       formation: candidate.formation,
@@ -183,13 +150,13 @@ function optimizeLineup(input = {}) {
 
 function marketBuyScore(player, weakestPositionScore = 0) {
   const upgrade = Math.max(0, player.safeExpectedPoints - weakestPositionScore);
-  const trend = clamp(player.priceTrendPct, -20, 20) / 20;
+  const trend = clamp(player.trendMomentum, -20, 20) / 20;
   const efficiency = Math.min(3, player.valueEfficiency);
-  return upgrade * 1.4 + efficiency * 1.1 + trend * 0.6;
+  return upgrade * 1.35 + efficiency * 1.05 + trend * 1.15;
 }
 
 function analyzeMarket(input = {}) {
-  const balance = Math.max(0, number(input.balance, 0));
+  const balance = number(input.balance, 0);
   const reserve = Math.max(0, number(input.reserve, 0.1));
   const squad = scoredPlayers(input.squad || input.players || []);
   const market = scoredPlayers(input.market || []);
@@ -204,9 +171,9 @@ function analyzeMarket(input = {}) {
   const sell = squad
     .map(player => {
       const lowMinutes = clamp(number(player.startProbability, number(player.startProb, 1)), 0, 1) < 0.55;
-      const negativeTrend = player.priceTrendPct < -2;
+      const negativeTrend = player.trendMomentum < -1.5;
       const poorEfficiency = player.valueEfficiency < 0.38;
-      const sellScore = (lowMinutes ? 2 : 0) + (negativeTrend ? 1 : 0) + (poorEfficiency ? 1 : 0) + uncertaintyPenalty(player);
+      const sellScore = (lowMinutes ? 2 : 0) + (negativeTrend ? 1.2 : 0) + (poorEfficiency ? 1 : 0) + uncertaintyPenalty(player);
       return { ...player, sellScore: Number(sellScore.toFixed(2)) };
     })
     .filter(player => player.sellScore >= 1.2)
@@ -218,8 +185,9 @@ function analyzeMarket(input = {}) {
       position: player.position,
       marketValue: player.marketValue,
       safeExpectedPoints: player.safeExpectedPoints,
+      trendMomentum: player.trendMomentum,
       action: 'SELL',
-      reason: player.safeExpectedPoints < 2.5 ? 'Baja proyección/riesgo de minutos' : 'Valor o tendencia poco eficiente',
+      reason: player.safeExpectedPoints < 2.5 ? 'Baja proyección o riesgo de minutos' : player.trendMomentum < -1.5 ? 'Tendencia de valor bajista' : 'Capital poco eficiente',
       minimumAsk: Number((player.marketValue * 0.98).toFixed(2))
     }));
 
@@ -231,7 +199,10 @@ function analyzeMarket(input = {}) {
     .sort((a, b) => b.buyScore - a.buyScore || b.safeExpectedPoints - a.safeExpectedPoints)
     .slice(0, 10)
     .map(player => {
-      const maxBidMultiplier = 1 + clamp(player.buyScore / 20, 0.01, 0.18);
+      const upgrade = player.safeExpectedPoints - (weakest[player.position] || 0);
+      const investmentOnly = upgrade < 0.75 && player.trendMomentum > 2;
+      const dualPurpose = upgrade >= 0.75 && player.trendMomentum > 1;
+      const maxBidMultiplier = 1 + clamp(player.buyScore / 24, 0.005, dualPurpose ? 0.15 : 0.1);
       const maxBid = Math.min(buyingPower, player.marketValue * maxBidMultiplier);
       return {
         id: player.id,
@@ -239,42 +210,66 @@ function analyzeMarket(input = {}) {
         position: player.position,
         marketValue: player.marketValue,
         safeExpectedPoints: player.safeExpectedPoints,
+        trendMomentum: player.trendMomentum,
         action: 'BUY',
+        purpose: dualPurpose ? 'XI_AND_INVESTMENT' : investmentOnly ? 'INVESTMENT' : 'XI_UPGRADE',
         buyScore: Number(player.buyScore.toFixed(2)),
         maxBid: Number(maxBid.toFixed(2)),
-        reason: player.safeExpectedPoints > (weakest[player.position] || 0) + 1 ? 'Mejora clara sobre tu jugador más débil en la posición' : 'Buena relación puntos/valor y tendencia'
+        reason: dualPurpose ? 'Mejora deportiva y tendencia de valor favorable' : investmentOnly ? 'Oportunidad de revalorización sin comprometer el XI' : 'Mejora la posición respecto a tu activo más débil'
       };
     });
+
+  const reinvestment = buy.slice(0, 3).map((player, index) => ({
+    priority: index + 1,
+    playerId: player.id,
+    name: player.name,
+    purpose: player.purpose,
+    maxBid: player.maxBid
+  }));
 
   return {
     ok: true,
     engineVersion: ENGINE_VERSION,
+    mode: 'STANDARD',
     balance,
     reserve,
     buyingPower: Number(buyingPower.toFixed(2)),
+    sellableValue: Number(sellableValue.toFixed(2)),
     buy,
-    sell
+    sell,
+    reinvestment
   };
 }
 
+function buildDailyPlan(input = {}) {
+  const lineup = optimizeLineup(input);
+  const market = analyzeMarket(input);
+  const priorities = [];
+
+  if (number(input.balance, 0) < 0) {
+    priorities.push({ priority: 1, action: 'RESTORE_POSITIVE_BALANCE', reason: 'Sin saldo positivo no puntúas la jornada.' });
+  }
+  for (const player of market.sell.slice(0, 2)) priorities.push({ priority: priorities.length + 1, action: 'SELL', player: player.name, minimumAsk: player.minimumAsk, reason: player.reason });
+  for (const player of market.buy.slice(0, 3)) priorities.push({ priority: priorities.length + 1, action: 'BUY', player: player.name, maxBid: player.maxBid, purpose: player.purpose, reason: player.reason });
+  if (lineup.ok) priorities.push({ priority: priorities.length + 1, action: 'SET_LINEUP', formation: lineup.formation, players: lineup.lineup.map(player => player.name), expectedPoints: lineup.expectedPoints });
+
+  return { engineVersion: ENGINE_VERSION, mode: 'STANDARD', generatedAt: new Date().toISOString(), priorities, lineup, market };
+}
+
 function analyzeFantasy(input = {}) {
-  return {
-    engineVersion: ENGINE_VERSION,
-    lineup: optimizeLineup(input),
-    market: analyzeMarket(input)
-  };
+  return buildDailyPlan(input);
 }
 
 export {
   ENGINE_VERSION,
   STANDARD_FORMATIONS,
-  PREMIUM_FORMATIONS,
   normalizePosition,
   deriveExpectedPoints,
   scorePlayer,
   optimizeLineup,
   analyzeMarket,
+  buildDailyPlan,
   analyzeFantasy
 };
 
-export default { optimizeLineup, analyzeMarket, analyzeFantasy };
+export default { optimizeLineup, analyzeMarket, buildDailyPlan, analyzeFantasy };
