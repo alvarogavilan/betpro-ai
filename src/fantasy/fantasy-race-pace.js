@@ -26,6 +26,7 @@ function buildRacePace(leagueContext = {}, week = {}) {
   const remaining = actionableWeeksRemaining(week);
   if (!weekNumber || remaining == null) return { available: false, reason: 'WEEK_UNAVAILABLE' };
   const state = String(leagueContext.state || '').toUpperCase();
+  if (!['LEADING', 'CHASING'].includes(state)) return { available: false, reason: 'LEAGUE_STATE_UNAVAILABLE' };
   const base = {
     available: true,
     state,
@@ -36,17 +37,20 @@ function buildRacePace(leagueContext = {}, week = {}) {
     scope: 'NET_POINTS_RELATIVE_TO_DIRECT_RIVAL'
   };
   if (state === 'LEADING') {
-    const lead = Math.max(0, optionalNumber(leagueContext.leadOverSecond) ?? 0);
+    const rawLead = optionalNumber(leagueContext.leadOverSecond);
+    if (rawLead == null) return { available: false, reason: 'SECOND_PLACE_GAP_UNAVAILABLE' };
+    const lead = Math.max(0, rawLead);
     return {
       ...base,
       leadOverSecond: Number(lead.toFixed(2)),
       cushionPerRemainingWeek: remaining > 0 ? Number((lead / remaining).toFixed(3)) : null
     };
   }
-  const gap = Math.max(0, optionalNumber(leagueContext.gapToLeader) ?? 0);
+  const rawGap = optionalNumber(leagueContext.gapToLeader);
+  if (rawGap == null) return { available: false, reason: 'LEADER_GAP_UNAVAILABLE' };
+  const gap = Math.max(0, rawGap);
   return {
     ...base,
-    state: 'CHASING',
     gapToLeader: Number(gap.toFixed(2)),
     requiredNetGainPerRemainingWeek: remaining > 0 ? Number((gap / remaining).toFixed(3)) : null
   };
@@ -95,16 +99,16 @@ function addRacePaceToPlan(plan, pace) {
     contextPriority = {
       action: 'DEFENDER LIDERATO',
       reason: pace.actionableWeeksRemaining > 0
-        ? `Ventaja de ${Number(pace.leadOverSecond || 0).toFixed(2)} pts sobre el 2.º con ${pace.actionableWeeksRemaining} jornadas accionables: colchón equivalente ${weekly == null ? '—' : weekly.toFixed(3)} pts/jornada.`
-        : `Temporada sin jornadas futuras accionables. Ventaja actual sobre el 2.º: ${Number(pace.leadOverSecond || 0).toFixed(2)} pts.`
+        ? `Ventaja de ${Number(pace.leadOverSecond).toFixed(2)} pts sobre el 2.º con ${pace.actionableWeeksRemaining} jornadas accionables: colchón equivalente ${weekly == null ? '—' : weekly.toFixed(3)} pts/jornada.`
+        : `Temporada sin jornadas futuras accionables. Ventaja actual sobre el 2.º: ${Number(pace.leadOverSecond).toFixed(2)} pts.`
     };
   } else {
     const weekly = optionalNumber(pace.requiredNetGainPerRemainingWeek);
     contextPriority = {
       action: 'RITMO DE REMONTADA',
       reason: pace.actionableWeeksRemaining > 0
-        ? `Distancia al líder: ${Number(pace.gapToLeader || 0).toFixed(2)} pts. Con ${pace.actionableWeeksRemaining} jornadas accionables necesitas recortar ${weekly == null ? '—' : weekly.toFixed(3)} pts netos por jornada frente al líder.`
-        : `Temporada sin jornadas futuras accionables. Distancia actual al líder: ${Number(pace.gapToLeader || 0).toFixed(2)} pts.`
+        ? `Distancia al líder: ${Number(pace.gapToLeader).toFixed(2)} pts. Con ${pace.actionableWeeksRemaining} jornadas accionables necesitas recortar ${weekly == null ? '—' : weekly.toFixed(3)} pts netos por jornada frente al líder.`
+        : `Temporada sin jornadas futuras accionables. Distancia actual al líder: ${Number(pace.gapToLeader).toFixed(2)} pts.`
     };
   }
   const priorities = [contextPriority, ...existing].map((item, index) => ({ ...item, priority: index + 1 }));
