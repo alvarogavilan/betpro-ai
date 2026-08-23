@@ -229,7 +229,7 @@ export function createBetProWorker(dependencies) {
   return{
     async fetch(request,env,ctx){
       const url=new URL(request.url);
-      const fantasyResponse=await handleFantasyRequest(request);
+      const fantasyResponse=await handleFantasyRequest(request,env);
       if(fantasyResponse)return fantasyResponse;
       if(url.pathname===MANUAL_AUDIT_PATH)return handleManualPrematchAudit(request,env,normalizeRuntimeEnv);
       if(url.pathname==='/api/admin/live/radar/matching-diagnostics')return handleLiveBet365MatchingDiagnosticsAdmin(request,env);

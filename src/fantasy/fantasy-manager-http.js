@@ -1,140 +1,131 @@
 import { ENGINE_VERSION, analyzeFantasy, optimizeLineup, analyzeMarket } from './fantasy-manager-engine.js';
+import { loginLaligaFantasy, logoutLaligaFantasy, syncFantasyAccount } from './laliga-fantasy-readonly.js';
 
+const PRIVATE_COOKIE = 'betpro_fantasy_private';
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
-const HTML_HEADERS = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
+const HTML_HEADERS = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' };
 
-function json(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+function json(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
 }
 
 async function bodyOf(request) {
   try {
     const body = await request.json();
     return body && typeof body === 'object' && !Array.isArray(body) ? body : {};
-  } catch {
-    return {};
+  } catch { return {}; }
+}
+
+function cookieValue(request, name) {
+  const raw = request.headers.get('cookie') || '';
+  for (const part of raw.split(';')) {
+    const [key, ...value] = part.trim().split('=');
+    if (key === name) return decodeURIComponent(value.join('='));
   }
+  return '';
+}
+
+function sameText(left, right) {
+  const a = String(left || ''), b = String(right || '');
+  if (!a || !b || a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let index = 0; index < a.length; index++) mismatch |= a.charCodeAt(index) ^ b.charCodeAt(index);
+  return mismatch === 0;
+}
+
+async function sha256(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(value)));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function accessSecret(env = {}) {
+  return String(env.BETPRO_FANTASY_ACCESS_KEY || env.BETPRO_ADMIN_TOKEN || '').trim();
+}
+
+async function privateSessionValue(env = {}) {
+  const secret = accessSecret(env);
+  return secret ? sha256(`betpro-fantasy-private-v1:${secret}`) : '';
+}
+
+async function privateAuthorized(request, env = {}) {
+  const expected = await privateSessionValue(env);
+  const actual = cookieValue(request, PRIVATE_COOKIE);
+  return Boolean(expected && actual && sameText(expected, actual));
+}
+
+async function privateLogin(request, env = {}) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const secret = accessSecret(env);
+  if (!secret) return json({ ok: false, error: 'fantasy_private_access_not_configured' }, 503);
+  const body = await bodyOf(request);
+  if (!sameText(String(body.accessKey || ''), secret)) return json({ ok: false, error: 'unauthorized' }, 401);
+  const session = await privateSessionValue(env);
+  return json({ ok: true }, 200, { 'set-cookie': `${PRIVATE_COOKIE}=${session}; Max-Age=2592000; Path=/; HttpOnly; Secure; SameSite=Strict` });
+}
+
+function privateLogout() {
+  return json({ ok: true }, 200, { 'set-cookie': `${PRIVATE_COOKIE}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Strict` });
+}
+
+function privateLoginHtml() {
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BetPro Fantasy · Privado</title><style>body{margin:0;background:#07120d;color:#f4fff8;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;place-items:center}.box{width:min(92vw,430px);padding:24px;border:1px solid #214332;border-radius:20px;background:#0d1d15}h1{margin:0 0 8px}p{color:#9cb7a7;line-height:1.5}input,button{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;font:inherit}input{background:#08150f;border:1px solid #214332;color:white;margin:10px 0}button{border:0;background:#7bff9f;color:#06200f;font-weight:800}.msg{min-height:20px;margin-top:10px;color:#ffcc6a}</style></head><body><div class="box"><small>BETPRO · ÁREA PRIVADA</small><h1>Fantasy AI</h1><p>Acceso reservado. La herramienta está aislada de los motores de picks de BetPro.</p><input id="key" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="go">Entrar</button><div id="msg" class="msg"></div></div><script>document.getElementById('go').onclick=async()=>{const msg=document.getElementById('msg');msg.textContent='Comprobando…';const r=await fetch('/api/fantasy/private-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({accessKey:document.getElementById('key').value})});if(r.ok)location.reload();else msg.textContent='Acceso no válido.'}</script></body></html>`;
 }
 
 function fantasyHtml() {
   return `<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BetPro Fantasy AI</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BetPro Fantasy AI</title>
 <style>
-:root{color-scheme:dark;--bg:#07120d;--panel:#0d1d15;--panel2:#12261b;--text:#f4fff8;--muted:#9cb7a7;--accent:#7bff9f;--accent2:#20d56f;--danger:#ff7b7b;--line:#214332}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173b27 0,#07120d 42%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:20px}.hero{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;padding:28px 0 18px}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero h1{margin:6px 0;font-size:clamp(32px,6vw,62px);line-height:.92;max-width:720px}.hero p{color:var(--muted);max-width:720px;font-size:16px}.badge{border:1px solid var(--line);border-radius:999px;padding:9px 12px;color:var(--muted);white-space:nowrap}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:linear-gradient(180deg,rgba(18,38,27,.96),rgba(10,25,17,.96));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.18)}h2{margin:0 0 12px;font-size:19px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,textarea{width:100%;background:#08150f;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit}.switch{display:flex;align-items:center;gap:8px;height:43px}.switch input{width:auto}textarea{min-height:230px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--accent);color:#06200f}.secondary{background:#173523;color:var(--text);border:1px solid var(--line)}.status{font-size:13px;color:var(--muted);margin-top:10px}
-.metricRow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.metric{background:#08150f;border:1px solid var(--line);border-radius:14px;padding:12px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:23px}.players{display:grid;gap:8px}.player{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#0a1811;border:1px solid #193c2a;padding:9px 11px;border-radius:13px}.pos{width:38px;height:38px;border-radius:11px;background:#173523;color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:11px}.player small{display:block;color:var(--muted);margin-top:3px}.score{text-align:right}.score b{display:block;color:var(--accent)}.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:var(--muted)}.section{margin-top:16px}.section h3{font-size:14px;margin:0 0 8px;color:#d9f8e4}.marketItem{padding:10px 0;border-bottom:1px solid #183626}.marketItem:last-child{border-bottom:0}.marketItem strong{display:flex;justify-content:space-between;gap:12px}.marketItem p{margin:5px 0 0;color:var(--muted);font-size:12px}.buy{color:var(--accent)}.sell{color:#ffb36b}.warning{color:#ffd36d;font-size:12px;margin:6px 0}.empty{color:var(--muted);padding:18px 0}.footer{color:var(--muted);font-size:12px;padding:18px 2px 28px}
-@media(max-width:820px){.hero{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.metricRow{grid-template-columns:1fr 1fr 1fr}.badge{white-space:normal}}
-@media(max-width:520px){.wrap{padding:14px}.card{padding:14px;border-radius:16px}.fields{grid-template-columns:1fr}.metricRow{grid-template-columns:1fr}.hero h1{font-size:42px}.player{grid-template-columns:38px 1fr auto}.pos{width:34px;height:34px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<section class="hero"><div><div class="eyebrow">BETPRO · FANTASY INTELLIGENCE</div><h1>Ganar la liga se gestiona.</h1><p>Optimiza once, capitán, banquillo y mercado con una sola decisión. Introduce tu plantilla y los jugadores disponibles; BetPro prioriza puntos esperados, riesgo de minutos y eficiencia económica.</p></div><div class="badge">Motor ${ENGINE_VERSION}</div></section>
-<div class="grid">
-<section class="card">
-<h2>Datos de tu liga</h2>
-<div class="fields">
-<div class="field"><label>Saldo (M€)</label><input id="balance" type="number" step="0.01" value="8"></div>
-<div class="field"><label>Reserva mínima (M€)</label><input id="reserve" type="number" step="0.01" value="0.1"></div>
-<div class="field"><label>Modo</label><div class="switch"><input id="premium" type="checkbox"><span>Fantasy Premium</span></div></div>
-</div>
-<div class="section"><h3>Plantilla · JSON</h3><textarea id="squad"></textarea></div>
-<div class="section"><h3>Mercado · JSON</h3><textarea id="market"></textarea></div>
-<div class="actions"><button class="btn primary" id="analyze">Optimizar ahora</button><button class="btn secondary" id="example">Cargar ejemplo</button><button class="btn secondary" id="save">Guardar en este iPhone</button></div>
-<div id="status" class="status">Los datos quedan en tu navegador salvo cuando pulsas “Optimizar ahora”.</div>
-</section>
-<section class="card">
-<h2>Decisión BetPro</h2>
-<div id="output" class="empty">Carga tu plantilla y pulsa “Optimizar ahora”.</div>
-</section>
-</div>
-<div class="footer">BetPro Fantasy AI recomienda decisiones; no ejecuta fichajes ni cambios en cuentas de terceros sin una integración autorizada.</div>
-</div>
+:root{color-scheme:dark;--bg:#07120d;--panel:#0d1d15;--text:#f4fff8;--muted:#9cb7a7;--accent:#7bff9f;--line:#214332;--warn:#ffd36d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173b27 0,#07120d 44%);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}.wrap{max-width:1120px;margin:auto;padding:18px}.hero{padding:24px 0 16px}.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--accent);font-weight:900}.hero h1{font-size:clamp(34px,7vw,62px);line-height:.95;margin:7px 0}.hero p{max-width:760px;color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px}.card{background:linear-gradient(180deg,#12261b,#0b1a12);border:1px solid var(--line);border-radius:19px;padding:16px}.card h2{margin:0 0 12px;font-size:18px}.field{margin:9px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input,select,button,textarea{font:inherit}input,select,textarea{width:100%;background:#07140e;color:white;border:1px solid var(--line);border-radius:11px;padding:11px}button{border:0;border-radius:11px;padding:11px 14px;font-weight:850;cursor:pointer}.primary{background:var(--accent);color:#06200f}.secondary{background:#193d29;color:white;border:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{color:var(--muted);font-size:12px;margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.metric{border:1px solid var(--line);background:#07140e;border-radius:13px;padding:10px}.metric span{display:block;font-size:11px;color:var(--muted)}.metric b{font-size:21px}.player{display:grid;grid-template-columns:40px 1fr auto;gap:9px;align-items:center;border:1px solid #193c2a;background:#08160f;border-radius:12px;padding:8px;margin:7px 0}.pos{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#193d29;color:var(--accent);font-size:10px;font-weight:900}.player small,.item p{display:block;color:var(--muted);font-size:12px;margin:3px 0 0}.score{color:var(--accent);font-weight:900}.section{margin-top:15px}.section h3{font-size:14px;margin:0 0 7px}.item{padding:10px 0;border-bottom:1px solid #183626}.item strong{display:flex;justify-content:space-between;gap:10px}.buy{color:var(--accent)}.sell{color:#ffb36b}.warn{color:var(--warn);font-size:12px;margin:6px 0}.hidden{display:none}.notice{border:1px dashed #315b43;padding:11px;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.45}.footer{font-size:11px;color:var(--muted);padding:16px 2px 28px}.priority{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #173523}.n{color:var(--accent);font-weight:900}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr}.wrap{padding:13px}}
+</style></head><body><div class="wrap"><section class="hero"><div class="eyebrow">BETPRO · FANTASY STANDARD · PRIVADO</div><h1>Tu director deportivo diario.</h1><p>Lee tu liga real y decide qué hacer hoy: mejor XI, ventas para proteger capital, compras para mejorar puntos y oportunidades de revalorización. Sin funciones Premium y sin ejecutar operaciones por ti.</p></section><div class="grid"><section class="card"><h2>1. Conectar LALIGA Fantasy</h2><div id="loginBox"><div class="field"><label>Email de LALIGA Fantasy</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password"></div><button class="primary" id="connect">Conectar en modo lectura</button><div class="status">La contraseña se usa solo para iniciar sesión y no se guarda. Si tu acceso es Google/Apple, este método puede no ser compatible.</div></div><div id="leagueBox" class="hidden"><div class="field"><label>Tu liga</label><select id="league"></select></div><div class="actions"><button class="primary" id="sync">Analizar mi equipo ahora</button><button class="secondary" id="disconnect">Desconectar LALIGA</button></div></div><div id="connectStatus" class="status"></div><div class="section"><h3>Seguridad</h3><div class="notice">Solo lectura: plantilla, saldo, mercado, alineación y jornada. Comprar, vender, clausular o cambiar el XI están bloqueados en esta versión.</div></div><div class="actions"><button class="secondary" id="exit">Cerrar área privada</button></div></section><section class="card"><h2>2. Plan de hoy</h2><div id="output" class="notice">Conecta tu cuenta y selecciona tu liga. La primera lectura crea el punto inicial del histórico de precios; cada día el sistema aprenderá mejor las tendencias.</div></section></div><div class="footer">Motor ${ENGINE_VERSION}. Herramienta personal no afiliada a LALIGA. La API utilizada para lectura no está documentada públicamente y puede cambiar.</div></div>
 <script>
-const squadEl=document.getElementById('squad'), marketEl=document.getElementById('market'), statusEl=document.getElementById('status'), outputEl=document.getElementById('output');
-const exampleSquad=[
-{id:'g1',name:'Portero A',position:'GK',avgPoints:5,last5Avg:6,startProbability:.98,marketValue:4.8,priceTrendPct:1},
-{id:'g2',name:'Portero B',position:'GK',avgPoints:3,last5Avg:3,startProbability:.75,marketValue:2.2,priceTrendPct:-1},
-{id:'d1',name:'Defensa 1',position:'DEF',avgPoints:6,last5Avg:7,startProbability:.98,marketValue:7.2,priceTrendPct:3},
-{id:'d2',name:'Defensa 2',position:'DEF',avgPoints:5.4,last5Avg:6,startProbability:.95,marketValue:5.6,priceTrendPct:2},
-{id:'d3',name:'Defensa 3',position:'DEF',avgPoints:5,last5Avg:4.5,startProbability:.92,marketValue:4.1,priceTrendPct:0},
-{id:'d4',name:'Defensa 4',position:'DEF',avgPoints:4,last5Avg:5,startProbability:.9,marketValue:3.5,priceTrendPct:1},
-{id:'d5',name:'Defensa 5',position:'DEF',avgPoints:2,last5Avg:2,startProbability:.45,marketValue:2.8,priceTrendPct:-5,status:'doubt'},
-{id:'m1',name:'Medio 1',position:'MID',avgPoints:7,last5Avg:8,startProbability:.99,marketValue:11,priceTrendPct:4},
-{id:'m2',name:'Medio 2',position:'MID',avgPoints:6.5,last5Avg:7,startProbability:.96,marketValue:8,priceTrendPct:3},
-{id:'m3',name:'Medio 3',position:'MID',avgPoints:5.5,last5Avg:6,startProbability:.9,marketValue:5.5,priceTrendPct:2},
-{id:'m4',name:'Medio 4',position:'MID',avgPoints:4.5,last5Avg:4,startProbability:.86,marketValue:4.2,priceTrendPct:-1},
-{id:'m5',name:'Medio 5',position:'MID',avgPoints:3,last5Avg:2,startProbability:.62,marketValue:4.9,priceTrendPct:-6},
-{id:'f1',name:'Delantero 1',position:'FWD',avgPoints:8,last5Avg:9,startProbability:.99,marketValue:16,priceTrendPct:5},
-{id:'f2',name:'Delantero 2',position:'FWD',avgPoints:6,last5Avg:7,startProbability:.94,marketValue:9.8,priceTrendPct:4},
-{id:'f3',name:'Delantero 3',position:'FWD',avgPoints:4,last5Avg:3,startProbability:.7,marketValue:7.4,priceTrendPct:-4}
-];
-const exampleMarket=[
-{id:'x1',name:'Defensa Mercado',position:'DEF',avgPoints:6.4,last5Avg:7.2,startProbability:.97,marketValue:5.2,priceTrendPct:5},
-{id:'x2',name:'Medio Mercado',position:'MID',avgPoints:7.4,last5Avg:8.1,startProbability:.98,marketValue:8.9,priceTrendPct:6},
-{id:'x3',name:'Delantero Mercado',position:'FWD',avgPoints:6.8,last5Avg:7.5,startProbability:.96,marketValue:10.5,priceTrendPct:4}
-];
-function loadExample(){squadEl.value=JSON.stringify(exampleSquad,null,2);marketEl.value=JSON.stringify(exampleMarket,null,2)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function playerRow(p,captain){return '<div class="player"><div class="pos">'+esc(p.position)+'</div><div><b>'+esc(p.name)+(captain?' · C':'')+'</b><small>Proyección segura '+p.safeExpectedPoints+' · valor '+p.marketValue+' M€</small></div><div class="score"><b>'+p.expectedPoints+'</b><span class="pill">pts</span></div></div>'}
-function render(data){const l=data.lineup,m=data.market;if(!l.ok){outputEl.innerHTML='<div class="warning">'+esc(l.message||l.blocker)+'</div>';return}let html='<div class="metricRow"><div class="metric"><span>Formación</span><strong>'+esc(l.formation)+'</strong></div><div class="metric"><span>Puntos esperados</span><strong>'+l.expectedPoints+'</strong></div><div class="metric"><span>Con capitán</span><strong>'+l.projectedTotalWithCaptain+'</strong></div></div>';
-html+='<div class="section"><h3>XI recomendado</h3><div class="players">'+l.lineup.map(p=>playerRow(p,l.captain&&p.id===l.captain.id)).join('')+'</div></div>';
-if(l.bench&&l.bench.length)html+='<div class="section"><h3>Banquillo</h3><div class="players">'+l.bench.map(p=>playerRow(p,false)).join('')+'</div></div>';
-if(l.warnings&&l.warnings.length)html+='<div class="section"><h3>Alertas</h3>'+l.warnings.map(w=>'<div class="warning">⚠ '+esc(w)+'</div>').join('')+'</div>';
-html+='<div class="section"><h3>Comprar</h3>'+(m.buy.length?m.buy.slice(0,5).map(p=>'<div class="marketItem"><strong><span class="buy">FICHAR · '+esc(p.name)+'</span><span>máx '+p.maxBid+' M€</span></strong><p>'+esc(p.reason)+' · proy. segura '+p.safeExpectedPoints+'</p></div>').join(''):'<div class="empty">Ninguna compra supera el filtro actual.</div>')+'</div>';
-html+='<div class="section"><h3>Vender</h3>'+(m.sell.length?m.sell.slice(0,5).map(p=>'<div class="marketItem"><strong><span class="sell">VENDER · '+esc(p.name)+'</span><span>desde '+p.minimumAsk+' M€</span></strong><p>'+esc(p.reason)+' · proy. segura '+p.safeExpectedPoints+'</p></div>').join(''):'<div class="empty">No hay ventas urgentes.</div>')+'</div>';
-outputEl.innerHTML=html}
-async function analyze(){let squad,market;try{squad=JSON.parse(squadEl.value||'[]');market=JSON.parse(marketEl.value||'[]')}catch(e){statusEl.textContent='JSON no válido: '+e.message;return}statusEl.textContent='Calculando decisión…';try{const r=await fetch('/api/fantasy/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({squad,players:squad,market,balance:Number(document.getElementById('balance').value||0),reserve:Number(document.getElementById('reserve').value||0),premium:document.getElementById('premium').checked})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Error');render(data);statusEl.textContent='Decisión actualizada.'}catch(e){statusEl.textContent='No se pudo analizar: '+e.message}}
-document.getElementById('example').onclick=()=>{loadExample();statusEl.textContent='Ejemplo cargado.'};document.getElementById('analyze').onclick=analyze;document.getElementById('save').onclick=()=>{localStorage.setItem('betpro-fantasy-squad',squadEl.value);localStorage.setItem('betpro-fantasy-market',marketEl.value);statusEl.textContent='Guardado en este navegador.'};
-const savedSquad=localStorage.getItem('betpro-fantasy-squad'),savedMarket=localStorage.getItem('betpro-fantasy-market');if(savedSquad){squadEl.value=savedSquad;marketEl.value=savedMarket||'[]'}else loadExample();
-</script>
-</body></html>`;
+const $=id=>document.getElementById(id);let lastSync=null;function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}function money(v){return Number(v||0).toFixed(2)+' M€'}
+async function loadLeagues(){const r=await fetch('/api/fantasy/sync');if(r.status===401){$('loginBox').classList.remove('hidden');$('leagueBox').classList.add('hidden');return false}const d=await r.json();if(!r.ok){$('connectStatus').textContent='No se pudieron leer tus ligas.';return false}$('league').innerHTML=d.leagues.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join('');$('loginBox').classList.add('hidden');$('leagueBox').classList.remove('hidden');$('connectStatus').textContent='Cuenta conectada en modo lectura.';return true}
+$('connect').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;$('connectStatus').textContent='Conectando…';const r=await fetch('/api/fantasy/laliga-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password})});$('password').value='';const d=await r.json();if(!r.ok){$('connectStatus').textContent=d.socialLoginMayRequireOfficialApp?'No se pudo iniciar sesión. Si usas Google/Apple necesitaremos el flujo alternativo.':'No se pudo iniciar sesión.';return}await loadLeagues()};
+$('disconnect').onclick=async()=>{await fetch('/api/fantasy/laliga-logout',{method:'POST'});location.reload()};$('exit').onclick=async()=>{await fetch('/api/fantasy/private-logout',{method:'POST'});location.reload()};
+function row(p){return '<div class="player"><div class="pos">'+esc(p.position)+'</div><div><b>'+esc(p.name)+'</b><small>'+money(p.marketValue)+' · proy. '+p.safeExpectedPoints+'</small></div><div class="score">'+p.expectedPoints+'</div></div>'}
+function render(plan,sync){const l=plan.lineup,m=plan.market;let h='<div class="metrics"><div class="metric"><span>Saldo</span><b>'+money(sync.money.balance)+'</b></div><div class="metric"><span>Formación</span><b>'+esc(l.ok?l.formation:'—')+'</b></div><div class="metric"><span>Proyección XI</span><b>'+(l.ok?l.expectedPoints:'—')+'</b></div></div>';h+='<div class="section"><h3>Prioridades de hoy</h3>'+plan.priorities.map(p=>'<div class="priority"><span class="n">'+p.priority+'</span><div><b>'+esc(p.action)+(p.player?' · '+esc(p.player):'')+'</b><small>'+(p.maxBid?'Puja máxima '+money(p.maxBid)+' · ':'')+(p.minimumAsk?'Venta desde '+money(p.minimumAsk)+' · ':'')+esc(p.reason||'')+'</small></div></div>').join('')+'</div>';if(l.ok)h+='<div class="section"><h3>XI recomendado</h3>'+l.lineup.map(row).join('')+'</div>';if(l.warnings?.length)h+='<div class="section"><h3>Alertas</h3>'+l.warnings.map(x=>'<div class="warn">⚠ '+esc(x)+'</div>').join('')+'</div>';h+='<div class="section"><h3>Comprar / reinvertir</h3>'+(m.buy.length?m.buy.slice(0,5).map(p=>'<div class="item"><strong><span class="buy">FICHAR · '+esc(p.name)+'</span><span>máx '+money(p.maxBid)+'</span></strong><p>'+esc(p.purpose)+' · '+esc(p.reason)+'</p></div>').join(''):'<div class="notice">Hoy no hay compra clara con los datos disponibles.</div>')+'</div>';h+='<div class="section"><h3>Vender / proteger capital</h3>'+(m.sell.length?m.sell.slice(0,5).map(p=>'<div class="item"><strong><span class="sell">VENDER · '+esc(p.name)+'</span><span>desde '+money(p.minimumAsk)+'</span></strong><p>'+esc(p.reason)+' · tendencia '+p.trendMomentum+'%</p></div>').join(''):'<div class="notice">No hay venta urgente detectada.</div>')+'</div>';$('output').innerHTML=h}
+$('sync').onclick=async()=>{const id=$('league').value;$('connectStatus').textContent='Leyendo plantilla y mercado…';const r=await fetch('/api/fantasy/sync?leagueId='+encodeURIComponent(id));const s=await r.json();if(!r.ok){$('connectStatus').textContent='No se pudo sincronizar la liga.';return}lastSync=s;const a=await fetch('/api/fantasy/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({squad:s.squad,players:s.squad,market:s.market,balance:s.money.balance,reserve:.1})});const p=await a.json();render(p,s);$('connectStatus').textContent='Plan actualizado con datos reales de tu liga.'};loadLeagues();
+</script></body></html>`;
 }
 
-async function handleFantasyRequest(request) {
+async function handleFantasyRequest(request, env = {}) {
   const url = new URL(request.url);
+  const isFantasy = url.pathname === '/fantasy' || url.pathname.startsWith('/api/fantasy/');
+  if (!isFantasy) return null;
+
+  if (url.pathname === '/api/fantasy/private-login') return privateLogin(request, env);
+  if (!await privateAuthorized(request, env)) {
+    if (url.pathname === '/fantasy' && request.method === 'GET') return new Response(privateLoginHtml(), { status: 200, headers: HTML_HEADERS });
+    return json({ ok: false, error: 'private_access_required' }, 401);
+  }
+  if (url.pathname === '/api/fantasy/private-logout') return privateLogout();
+  if (url.pathname === '/api/fantasy/laliga-login') return loginLaligaFantasy(request);
+  if (url.pathname === '/api/fantasy/laliga-logout') return logoutLaligaFantasy();
+  if (url.pathname === '/api/fantasy/sync') return syncFantasyAccount(request, env);
 
   if (url.pathname === '/fantasy') {
     if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
     return new Response(fantasyHtml(), { status: 200, headers: HTML_HEADERS });
   }
-
   if (url.pathname === '/api/fantasy/status') {
     if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
-    return json({
-      ok: true,
-      engineVersion: ENGINE_VERSION,
-      product: 'BetPro Fantasy AI',
-      modes: ['STANDARD', 'PREMIUM'],
-      capabilities: ['LINEUP_OPTIMIZER', 'CAPTAIN_SELECTION', 'PREMIUM_BENCH', 'BUY_RECOMMENDATIONS', 'SELL_RECOMMENDATIONS', 'MAX_BID'],
-      execution: { thirdPartyAccountWrites: false, reason: 'AUTHORIZED_INTEGRATION_REQUIRED' }
-    });
+    return json({ ok: true, engineVersion: ENGINE_VERSION, product: 'BetPro Fantasy AI', mode: 'STANDARD', private: true, capabilities: ['REAL_ACCOUNT_READ_ONLY_SYNC','LINEUP_OPTIMIZER','BUY_RECOMMENDATIONS','SELL_RECOMMENDATIONS','MAX_BID','PRICE_HISTORY','DAILY_REINVESTMENT_PLAN'], writesEnabled: false });
   }
-
   if (url.pathname === '/api/fantasy/lineup') {
     if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
     return json(optimizeLineup(await bodyOf(request)));
   }
-
   if (url.pathname === '/api/fantasy/market') {
     if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
     return json(analyzeMarket(await bodyOf(request)));
   }
-
   if (url.pathname === '/api/fantasy/analyze') {
     if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
     return json(analyzeFantasy(await bodyOf(request)));
   }
-
-  return null;
+  return json({ ok: false, error: 'not_found' }, 404);
 }
 
-export { fantasyHtml, handleFantasyRequest };
+export { fantasyHtml, handleFantasyRequest, privateAuthorized };
 export default handleFantasyRequest;
