@@ -1,4 +1,5 @@
-const ENGINE_VERSION = 'betpro-fantasy-standard-v2';
+const ENGINE_VERSION = 'betpro-fantasy-standard-v3';
+const POINT_CASH_REWARD_MILLIONS = 0.1;
 
 const STANDARD_FORMATIONS = [
   { name: '4-4-2', GK: 1, DEF: 4, MID: 4, FWD: 2 },
@@ -46,7 +47,6 @@ function availabilityFactor(player = {}) {
 function deriveExpectedPoints(player = {}) {
   const explicit = number(player.expectedPoints, NaN);
   if (Number.isFinite(explicit)) return Math.max(0, explicit);
-
   const average = Math.max(0, number(player.avgPoints, number(player.averagePoints, 0)));
   const recent = Math.max(0, number(player.last5Avg, number(player.formPoints, average)));
   const startProbability = clamp(number(player.startProbability, number(player.startProb, 1)), 0, 1);
@@ -78,6 +78,7 @@ function scorePlayer(player = {}) {
   const priceTrend3dPct = clamp(number(player.priceTrend3dPct, priceTrendPct), -50, 50);
   const priceTrend7dPct = clamp(number(player.priceTrend7dPct, priceTrendPct), -80, 80);
   const trendMomentum = priceTrend1dPct * 0.4 + priceTrend3dPct * 0.4 + priceTrend7dPct * 0.2;
+  const expectedCashReward = safeExpected * POINT_CASH_REWARD_MILLIONS;
   return {
     ...player,
     id: String(player.id ?? player.playerId ?? player.name ?? ''),
@@ -85,10 +86,12 @@ function scorePlayer(player = {}) {
     position: normalizePosition(player.position ?? player.positionId),
     expectedPoints: Number(expected.toFixed(2)),
     safeExpectedPoints: Number(safeExpected.toFixed(2)),
+    expectedCashReward: Number(expectedCashReward.toFixed(3)),
     marketValue,
     priceTrendPct,
     trendMomentum: Number(trendMomentum.toFixed(2)),
     valueEfficiency: Number((safeExpected / marketValue).toFixed(3)),
+    cashYield: Number((expectedCashReward / marketValue).toFixed(4)),
     available: availabilityFactor(player) > 0
   };
 }
@@ -101,7 +104,6 @@ function pickFormation(players, formation) {
   const byPosition = { GK: [], DEF: [], MID: [], FWD: [] };
   for (const player of players) byPosition[player.position]?.push(player);
   for (const list of Object.values(byPosition)) list.sort((a, b) => b.safeExpectedPoints - a.safeExpectedPoints);
-
   const lineup = [];
   for (const position of ['GK', 'DEF', 'MID', 'FWD']) {
     const need = formation[position];
@@ -117,20 +119,11 @@ function optimizeLineup(input = {}) {
   const balance = number(input.balance, 0);
   const players = scoredPlayers(input.players || input.squad || []);
   const candidates = STANDARD_FORMATIONS.map(formation => pickFormation(players, formation)).filter(Boolean);
-
-  if (balance < 0) {
-    return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NEGATIVE_BALANCE', message: 'Necesitas saldo positivo antes del inicio de la jornada para puntuar.' };
-  }
-  if (candidates.length === 0) {
-    return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NO_VALID_FORMATION', message: 'La plantilla no permite formar un once válido con las siete formaciones estándar.' };
-  }
-
+  if (balance < 0) return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NEGATIVE_BALANCE', message: 'Necesitas saldo positivo antes del inicio de la jornada para puntuar.' };
+  if (candidates.length === 0) return { ok: false, engineVersion: ENGINE_VERSION, mode: 'STANDARD', blocker: 'NO_VALID_FORMATION', message: 'La plantilla no permite formar un once válido con las siete formaciones estándar.' };
   candidates.sort((a, b) => b.safeExpectedPoints - a.safeExpectedPoints || b.expectedPoints - a.expectedPoints);
   const best = candidates[0];
-  const warnings = best.lineup
-    .filter(player => player.safeExpectedPoints + 0.75 < player.expectedPoints)
-    .map(player => `${player.name}: riesgo elevado de minutos/estado físico.`);
-
+  const warnings = best.lineup.filter(player => player.safeExpectedPoints + 0.75 < player.expectedPoints).map(player => `${player.name}: riesgo elevado de minutos/estado físico.`);
   return {
     ok: true,
     engineVersion: ENGINE_VERSION,
@@ -139,12 +132,9 @@ function optimizeLineup(input = {}) {
     lineup: best.lineup,
     expectedPoints: Number(best.expectedPoints.toFixed(2)),
     safeExpectedPoints: Number(best.safeExpectedPoints.toFixed(2)),
+    expectedCashReward: Number((best.safeExpectedPoints * POINT_CASH_REWARD_MILLIONS).toFixed(2)),
     warnings,
-    alternatives: candidates.slice(1, 4).map(candidate => ({
-      formation: candidate.formation,
-      safeExpectedPoints: Number(candidate.safeExpectedPoints.toFixed(2)),
-      expectedPoints: Number(candidate.expectedPoints.toFixed(2))
-    }))
+    alternatives: candidates.slice(1, 4).map(candidate => ({ formation: candidate.formation, safeExpectedPoints: Number(candidate.safeExpectedPoints.toFixed(2)), expectedPoints: Number(candidate.expectedPoints.toFixed(2)), expectedCashReward: Number((candidate.safeExpectedPoints * POINT_CASH_REWARD_MILLIONS).toFixed(2)) }))
   };
 }
 
@@ -152,7 +142,8 @@ function marketBuyScore(player, weakestPositionScore = 0) {
   const upgrade = Math.max(0, player.safeExpectedPoints - weakestPositionScore);
   const trend = clamp(player.trendMomentum, -20, 20) / 20;
   const efficiency = Math.min(3, player.valueEfficiency);
-  return upgrade * 1.35 + efficiency * 1.05 + trend * 1.15;
+  const cashYield = Math.min(0.5, player.cashYield);
+  return upgrade * 1.35 + efficiency * 1.05 + trend * 1.15 + cashYield * 3;
 }
 
 function analyzeMarket(input = {}) {
@@ -167,93 +158,60 @@ function analyzeMarket(input = {}) {
     const ordered = byPosition[position].sort((a, b) => a.safeExpectedPoints - b.safeExpectedPoints);
     weakest[position] = ordered[0]?.safeExpectedPoints || 0;
   }
-
-  const sell = squad
-    .map(player => {
-      const lowMinutes = clamp(number(player.startProbability, number(player.startProb, 1)), 0, 1) < 0.55;
-      const negativeTrend = player.trendMomentum < -1.5;
-      const poorEfficiency = player.valueEfficiency < 0.38;
-      const sellScore = (lowMinutes ? 2 : 0) + (negativeTrend ? 1.2 : 0) + (poorEfficiency ? 1 : 0) + uncertaintyPenalty(player);
-      return { ...player, sellScore: Number(sellScore.toFixed(2)) };
-    })
-    .filter(player => player.sellScore >= 1.2)
-    .sort((a, b) => b.sellScore - a.sellScore)
-    .slice(0, 8)
-    .map(player => ({
+  const sell = squad.map(player => {
+    const lowMinutes = clamp(number(player.startProbability, number(player.startProb, 1)), 0, 1) < 0.55;
+    const negativeTrend = player.trendMomentum < -1.5;
+    const poorEfficiency = player.valueEfficiency < 0.38;
+    const sellScore = (lowMinutes ? 2 : 0) + (negativeTrend ? 1.2 : 0) + (poorEfficiency ? 1 : 0) + uncertaintyPenalty(player);
+    return { ...player, sellScore: Number(sellScore.toFixed(2)) };
+  }).filter(player => player.sellScore >= 1.2).sort((a, b) => b.sellScore - a.sellScore).slice(0, 8).map(player => ({
+    id: player.id,
+    name: player.name,
+    position: player.position,
+    marketValue: player.marketValue,
+    safeExpectedPoints: player.safeExpectedPoints,
+    expectedCashReward: player.expectedCashReward,
+    trendMomentum: player.trendMomentum,
+    action: 'SELL',
+    reason: player.safeExpectedPoints < 2.5 ? 'Baja proyección y poco saldo esperado por puntos' : player.trendMomentum < -1.5 ? 'Tendencia de valor bajista' : 'Capital poco eficiente',
+    minimumAsk: Number((player.marketValue * 0.98).toFixed(2))
+  }));
+  const sellableValue = sell.reduce((sum, player) => sum + player.marketValue, 0);
+  const buyingPower = Math.max(0, balance + sellableValue - reserve);
+  const buy = market.map(player => ({ ...player, buyScore: marketBuyScore(player, weakest[player.position] || 0) })).filter(player => player.available && player.marketValue <= buyingPower && player.buyScore > 0).sort((a, b) => b.buyScore - a.buyScore || b.safeExpectedPoints - a.safeExpectedPoints).slice(0, 10).map(player => {
+    const upgrade = player.safeExpectedPoints - (weakest[player.position] || 0);
+    const investmentOnly = upgrade < 0.75 && player.trendMomentum > 2;
+    const dualPurpose = upgrade >= 0.75 && player.trendMomentum > 1;
+    const maxBidMultiplier = 1 + clamp(player.buyScore / 24, 0.005, dualPurpose ? 0.15 : 0.1);
+    const maxBid = Math.min(buyingPower, player.marketValue * maxBidMultiplier);
+    return {
       id: player.id,
       name: player.name,
       position: player.position,
       marketValue: player.marketValue,
       safeExpectedPoints: player.safeExpectedPoints,
+      expectedCashReward: player.expectedCashReward,
       trendMomentum: player.trendMomentum,
-      action: 'SELL',
-      reason: player.safeExpectedPoints < 2.5 ? 'Baja proyección o riesgo de minutos' : player.trendMomentum < -1.5 ? 'Tendencia de valor bajista' : 'Capital poco eficiente',
-      minimumAsk: Number((player.marketValue * 0.98).toFixed(2))
-    }));
-
-  const sellableValue = sell.reduce((sum, player) => sum + player.marketValue, 0);
-  const buyingPower = Math.max(0, balance + sellableValue - reserve);
-  const buy = market
-    .map(player => ({ ...player, buyScore: marketBuyScore(player, weakest[player.position] || 0) }))
-    .filter(player => player.available && player.marketValue <= buyingPower && player.buyScore > 0)
-    .sort((a, b) => b.buyScore - a.buyScore || b.safeExpectedPoints - a.safeExpectedPoints)
-    .slice(0, 10)
-    .map(player => {
-      const upgrade = player.safeExpectedPoints - (weakest[player.position] || 0);
-      const investmentOnly = upgrade < 0.75 && player.trendMomentum > 2;
-      const dualPurpose = upgrade >= 0.75 && player.trendMomentum > 1;
-      const maxBidMultiplier = 1 + clamp(player.buyScore / 24, 0.005, dualPurpose ? 0.15 : 0.1);
-      const maxBid = Math.min(buyingPower, player.marketValue * maxBidMultiplier);
-      return {
-        id: player.id,
-        name: player.name,
-        position: player.position,
-        marketValue: player.marketValue,
-        safeExpectedPoints: player.safeExpectedPoints,
-        trendMomentum: player.trendMomentum,
-        action: 'BUY',
-        purpose: dualPurpose ? 'XI_AND_INVESTMENT' : investmentOnly ? 'INVESTMENT' : 'XI_UPGRADE',
-        buyScore: Number(player.buyScore.toFixed(2)),
-        maxBid: Number(maxBid.toFixed(2)),
-        reason: dualPurpose ? 'Mejora deportiva y tendencia de valor favorable' : investmentOnly ? 'Oportunidad de revalorización sin comprometer el XI' : 'Mejora la posición respecto a tu activo más débil'
-      };
-    });
-
-  const reinvestment = buy.slice(0, 3).map((player, index) => ({
-    priority: index + 1,
-    playerId: player.id,
-    name: player.name,
-    purpose: player.purpose,
-    maxBid: player.maxBid
-  }));
-
-  return {
-    ok: true,
-    engineVersion: ENGINE_VERSION,
-    mode: 'STANDARD',
-    balance,
-    reserve,
-    buyingPower: Number(buyingPower.toFixed(2)),
-    sellableValue: Number(sellableValue.toFixed(2)),
-    buy,
-    sell,
-    reinvestment
-  };
+      action: 'BUY',
+      purpose: dualPurpose ? 'XI_AND_INVESTMENT' : investmentOnly ? 'INVESTMENT' : 'XI_UPGRADE',
+      buyScore: Number(player.buyScore.toFixed(2)),
+      maxBid: Number(maxBid.toFixed(2)),
+      reason: dualPurpose ? 'Mejora deportiva, saldo esperado por puntos y tendencia de valor favorable' : investmentOnly ? 'Oportunidad de revalorización sin comprometer el XI' : 'Mejora la posición y aumenta el saldo esperado por puntos'
+    };
+  });
+  const reinvestment = buy.slice(0, 3).map((player, index) => ({ priority: index + 1, playerId: player.id, name: player.name, purpose: player.purpose, maxBid: player.maxBid, expectedCashReward: player.expectedCashReward }));
+  return { ok: true, engineVersion: ENGINE_VERSION, mode: 'STANDARD', balance, reserve, buyingPower: Number(buyingPower.toFixed(2)), sellableValue: Number(sellableValue.toFixed(2)), buy, sell, reinvestment };
 }
 
 function buildDailyPlan(input = {}) {
   const lineup = optimizeLineup(input);
   const market = analyzeMarket(input);
   const priorities = [];
-
-  if (number(input.balance, 0) < 0) {
-    priorities.push({ priority: 1, action: 'RESTORE_POSITIVE_BALANCE', reason: 'Sin saldo positivo no puntúas la jornada.' });
-  }
-  for (const player of market.sell.slice(0, 2)) priorities.push({ priority: priorities.length + 1, action: 'SELL', player: player.name, minimumAsk: player.minimumAsk, reason: player.reason });
-  for (const player of market.buy.slice(0, 3)) priorities.push({ priority: priorities.length + 1, action: 'BUY', player: player.name, maxBid: player.maxBid, purpose: player.purpose, reason: player.reason });
-  if (lineup.ok) priorities.push({ priority: priorities.length + 1, action: 'SET_LINEUP', formation: lineup.formation, players: lineup.lineup.map(player => player.name), expectedPoints: lineup.expectedPoints });
-
-  return { engineVersion: ENGINE_VERSION, mode: 'STANDARD', generatedAt: new Date().toISOString(), priorities, lineup, market };
+  if (number(input.balance, 0) < 0) priorities.push({ priority: 1, action: 'RESTORE_POSITIVE_BALANCE', reason: 'Sin saldo positivo no puntúas la jornada.' });
+  for (const player of market.sell.slice(0, 2)) priorities.push({ priority: priorities.length + 1, action: 'SELL', player: player.name, minimumAsk: player.minimumAsk, expectedCashRewardLost: player.expectedCashReward, reason: player.reason });
+  for (const player of market.buy.slice(0, 3)) priorities.push({ priority: priorities.length + 1, action: 'BUY', player: player.name, maxBid: player.maxBid, purpose: player.purpose, expectedCashReward: player.expectedCashReward, reason: player.reason });
+  if (lineup.ok) priorities.push({ priority: priorities.length + 1, action: 'SET_LINEUP', formation: lineup.formation, players: lineup.lineup.map(player => player.name), expectedPoints: lineup.expectedPoints, expectedCashReward: lineup.expectedCashReward });
+  return { engineVersion: ENGINE_VERSION, mode: 'STANDARD', pointCashRewardMillions: POINT_CASH_REWARD_MILLIONS, generatedAt: new Date().toISOString(), priorities, lineup, market };
 }
 
 function analyzeFantasy(input = {}) {
@@ -262,6 +220,7 @@ function analyzeFantasy(input = {}) {
 
 export {
   ENGINE_VERSION,
+  POINT_CASH_REWARD_MILLIONS,
   STANDARD_FORMATIONS,
   normalizePosition,
   deriveExpectedPoints,

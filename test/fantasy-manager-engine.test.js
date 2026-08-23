@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STANDARD_FORMATIONS, optimizeLineup, analyzeMarket, buildDailyPlan } from '../src/fantasy/fantasy-manager-engine.js';
+import { POINT_CASH_REWARD_MILLIONS, STANDARD_FORMATIONS, optimizeLineup, analyzeMarket, buildDailyPlan } from '../src/fantasy/fantasy-manager-engine.js';
 
 function squad() {
   return [
@@ -24,6 +24,12 @@ function squad() {
 
 test('contains only the seven standard formations', () => {
   assert.deepEqual(STANDARD_FORMATIONS.map(item => item.name).sort(), ['3-4-3','3-5-2','4-3-3','4-4-2','4-5-1','5-3-2','5-4-1'].sort());
+});
+
+test('uses the official 100k euro reward per point in economic projections', () => {
+  assert.equal(POINT_CASH_REWARD_MILLIONS, 0.1);
+  const result = optimizeLineup({ players: squad(), balance: 1 });
+  assert.equal(result.expectedCashReward, Number((result.safeExpectedPoints * 0.1).toFixed(2)));
 });
 
 test('optimizes a valid standard XI without premium concepts', () => {
@@ -57,6 +63,7 @@ test('market analysis respects buying power and identifies weak assets', () => {
   assert.ok(result.buy.some(player => player.id === 'x1'));
   assert.ok(!result.buy.some(player => player.id === 'x2'));
   assert.ok(result.buy.every(player => player.maxBid <= result.buyingPower));
+  assert.ok(result.buy.every(player => player.expectedCashReward >= 0));
 });
 
 test('daily plan combines sales, reinvestment and the recommended XI', () => {
@@ -67,6 +74,7 @@ test('daily plan combines sales, reinvestment and the recommended XI', () => {
     market: [{ id: 'x1', name: 'Target', position: 'DEF', expectedPoints: 7.5, marketValue: 5, priceTrend1dPct: 3, priceTrend3dPct: 4, priceTrend7dPct: 5 }]
   });
   assert.equal(result.mode, 'STANDARD');
+  assert.equal(result.pointCashRewardMillions, 0.1);
   assert.ok(result.priorities.some(item => item.action === 'SET_LINEUP'));
   assert.ok(result.priorities.some(item => item.action === 'BUY'));
 });
