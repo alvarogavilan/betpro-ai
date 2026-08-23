@@ -8,6 +8,13 @@ import {
   currentLineupCookie,
   addLineupDiffToPlan
 } from './fantasy-lineup-diff.js';
+import {
+  RACE_PACE_COOKIE,
+  buildRacePace,
+  parseRacePaceCookie,
+  racePaceCookie,
+  addRacePaceToPlan
+} from './fantasy-race-pace.js';
 
 const PRIVATE_COOKIE = 'betpro_fantasy_private';
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
@@ -89,15 +96,17 @@ function fantasyHtml() {
   return renderFantasyHtml(ENGINE_VERSION);
 }
 
-async function syncWithCurrentLineupCookie(request, env = {}) {
+async function syncWithPrivateAnalysisCookies(request, env = {}) {
   const response = await syncFantasyAccount(request, env);
   const leagueId = new URL(request.url).searchParams.get('leagueId');
   if (!leagueId || !response.ok) return response;
   try {
     const payload = await response.clone().json();
-    const normalized = normalizeCurrentLineup(payload?.currentLineup);
+    const normalizedLineup = normalizeCurrentLineup(payload?.currentLineup);
+    const racePace = buildRacePace(payload?.leagueContext, payload?.week);
     const headers = new Headers(response.headers);
-    headers.append('set-cookie', currentLineupCookie(normalized));
+    headers.append('set-cookie', currentLineupCookie(normalizedLineup));
+    headers.append('set-cookie', racePaceCookie(racePace));
     return new Response(response.body, { status: response.status, headers });
   } catch {
     return response;
@@ -120,7 +129,7 @@ async function handleFantasyRequest(request, env = {}) {
   if (url.pathname === '/api/fantasy/private-logout') return privateLogout();
   if (url.pathname === '/api/fantasy/laliga-login') return loginLaligaFantasy(request);
   if (url.pathname === '/api/fantasy/laliga-logout') return logoutLaligaFantasy();
-  if (url.pathname === '/api/fantasy/sync') return syncWithCurrentLineupCookie(request, env);
+  if (url.pathname === '/api/fantasy/sync') return syncWithPrivateAnalysisCookies(request, env);
 
   if (url.pathname === '/fantasy') {
     if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
@@ -139,6 +148,7 @@ async function handleFantasyRequest(request, env = {}) {
         'REAL_ACCOUNT_READ_ONLY_SYNC',
         'LINEUP_OPTIMIZER',
         'CURRENT_VS_RECOMMENDED_XI',
+        'LEAGUE_RACE_PACE',
         'BUY_RECOMMENDATIONS',
         'SELL_RECOMMENDATIONS',
         'MAX_BID',
@@ -168,8 +178,10 @@ async function handleFantasyRequest(request, env = {}) {
     if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
     const body = await bodyOf(request);
     const current = parseCurrentLineupCookie(cookieValue(request, CURRENT_LINEUP_COOKIE));
+    const racePace = parseRacePaceCookie(cookieValue(request, RACE_PACE_COOKIE));
     const plan = analyzeFantasy(body);
-    return json(addLineupDiffToPlan(plan, current, body.squad || body.players || []));
+    const withLineupDiff = addLineupDiffToPlan(plan, current, body.squad || body.players || []);
+    return json(addRacePaceToPlan(withLineupDiff, racePace));
   }
 
   return json({ ok: false, error: 'not_found' }, 404);
