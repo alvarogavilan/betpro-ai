@@ -1,3 +1,5 @@
+import { enrichWithOfficialMarketTrends } from './laliga-fantasy-market-history.js';
+
 const API_BASE = 'https://fantasy-api.llt-services.com/api';
 const TOKEN_URL = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
 const CLIENT_ID = 'af88bcff-1157-40a0-b579-030728aacf0b';
@@ -146,6 +148,8 @@ function normalizePlayerMaster(master = {}, extra = {}) {
     marketValue: millions(master.marketValue),
     averagePoints: asNumber(master.averagePoints, 0),
     totalPoints: asNumber(master.points, 0),
+    teamId: asId(master?.team?.id || master.teamId),
+    teamName: String(master?.team?.name || ''),
     ...extra
   };
 }
@@ -198,9 +202,19 @@ async function snapshotPriceHistory(env, players = []) {
       const base = asNumber(previous?.value, 0);
       return base > 0 ? Number((((value - base) / base) * 100).toFixed(2)) : 0;
     };
-    enriched.push({ ...player, priceTrend1dPct: pct(1), priceTrend3dPct: pct(3), priceTrend7dPct: pct(7) });
+    enriched.push({ ...player, priceTrend1dPct: pct(1), priceTrend3dPct: pct(3), priceTrend7dPct: pct(7), trendSource: 'local-snapshot' });
   }
   return enriched;
+}
+
+async function applyBestAvailableMarketTrends(token, env, squad, market) {
+  const combined = [...squad, ...market];
+  const official = await enrichWithOfficialMarketTrends(token, combined, env);
+  const byId = new Map(official.map(player => [String(player.id), player]));
+  return {
+    squad: squad.map(player => byId.get(String(player.id)) || player),
+    market: market.map(player => byId.get(String(player.id)) || player)
+  };
 }
 
 async function syncFantasyAccount(request, env = {}) {
@@ -224,17 +238,19 @@ async function syncFantasyAccount(request, env = {}) {
   ]);
   if (!teamResult.ok || !moneyResult.ok || !marketResult.ok) return json({ ok: false, error: 'fantasy_sync_failed', details: { team: teamResult.status, money: moneyResult.status, market: marketResult.status } }, 502);
 
-  const squad = await snapshotPriceHistory(env, normalizeSquad(teamResult.data));
-  const market = await snapshotPriceHistory(env, normalizeMarket(marketResult.data));
+  const localSquad = await snapshotPriceHistory(env, normalizeSquad(teamResult.data));
+  const localMarket = await snapshotPriceHistory(env, normalizeMarket(marketResult.data));
+  const trended = await applyBestAvailableMarketTrends(token, env, localSquad, localMarket);
   return json({
     ok: true,
     authenticated: true,
     league,
     money: normalizeMoney(moneyResult.data),
-    squad,
-    market,
+    squad: trended.squad,
+    market: trended.market,
     currentLineup: lineupResult.ok ? lineupResult.data : null,
     week: weekResult.ok ? weekResult.data : null,
+    trendPolicy: 'OFFICIAL_1D_3D_7D_WITH_LOCAL_FALLBACK',
     readOnly: true,
     writesEnabled: false
   });
