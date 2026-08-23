@@ -38,6 +38,12 @@ test('fails closed when week or standings are unavailable', () => {
   assert.equal(buildRacePace({ available: true, state: 'CHASING', gapToLeader: 5 }, {}).available, false);
 });
 
+test('fails closed on unknown league state or missing direct-rival gap', () => {
+  assert.equal(buildRacePace({ available: true, state: 'UNKNOWN', gapToLeader: 5 }, { weekNumber: 2 }).reason, 'LEAGUE_STATE_UNAVAILABLE');
+  assert.equal(buildRacePace({ available: true, state: 'CHASING', gapToLeader: null }, { weekNumber: 2 }).reason, 'LEADER_GAP_UNAVAILABLE');
+  assert.equal(buildRacePace({ available: true, state: 'LEADING', leadOverSecond: null }, { weekNumber: 2 }).reason, 'SECOND_PLACE_GAP_UNAVAILABLE');
+});
+
 test('short-lived race cookie contains only compact numeric race facts', () => {
   const pace = buildRacePace({ available: true, state: 'CHASING', gapToLeader: 18 }, { weekNumber: 2, isLive: true });
   const serialized = serializeRacePace(pace);
