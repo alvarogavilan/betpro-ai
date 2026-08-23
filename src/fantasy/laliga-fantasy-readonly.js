@@ -1,4 +1,5 @@
 import { enrichWithOfficialMarketTrends } from './laliga-fantasy-market-history.js';
+import { enrichWithJornadaContext } from './laliga-fantasy-jornada-context.js';
 
 const API_BASE = 'https://fantasy-api.llt-services.com/api';
 const TOKEN_URL = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
@@ -216,6 +217,17 @@ async function applyBestAvailableMarketTrends(token, env, squad, market) {
   };
 }
 
+async function applyJornadaContext(token, env, leagueId, squad, market, weekRaw) {
+  const combined = [...squad, ...market];
+  const jornada = await enrichWithJornadaContext(token, leagueId, combined, weekRaw, env);
+  return {
+    squad: jornada.players.slice(0, squad.length),
+    market: jornada.players.slice(squad.length),
+    week: jornada.week,
+    calendar: jornada.calendar
+  };
+}
+
 async function syncFantasyAccount(request, env = {}) {
   if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
   const token = sessionToken(request);
@@ -240,16 +252,19 @@ async function syncFantasyAccount(request, env = {}) {
   const localSquad = await snapshotPriceHistory(env, normalizeSquad(teamResult.data));
   const localMarket = await snapshotPriceHistory(env, normalizeMarket(marketResult.data));
   const trended = await applyBestAvailableMarketTrends(token, env, localSquad, localMarket);
+  const jornada = await applyJornadaContext(token, env, league.id, trended.squad, trended.market, weekResult.ok ? weekResult.data : null);
   return json({
     ok: true,
     authenticated: true,
     league,
     money: normalizeMoney(moneyResult.data),
-    squad: trended.squad,
-    market: trended.market,
+    squad: jornada.squad,
+    market: jornada.market,
     currentLineup: lineupResult.ok ? lineupResult.data : null,
-    week: weekResult.ok ? weekResult.data : null,
+    week: jornada.week || (weekResult.ok ? weekResult.data : null),
+    calendar: jornada.calendar,
     trendPolicy: 'OFFICIAL_1D_3D_7D_WITH_LOCAL_FALLBACK',
+    formPolicy: 'LAST_5_COMPLETED_WEEKS_WITH_SAFE_FALLBACK',
     readOnly: true,
     writesEnabled: false
   });
