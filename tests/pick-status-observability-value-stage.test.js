@@ -110,8 +110,9 @@ test('API_FOOTBALL provider error still marks only API_FOOTBALL as rate limited'
   assert.equal(oddsApiIo.rateLimit.limited,false);
 });
 
-test('attempted PREMATCH provider with returned events is reported OK instead of NOT_ATTEMPTED', () => {
+test('selected PREMATCH The Odds API with returned events is reported OK instead of NOT_ATTEMPTED', () => {
   const result=buildPickStatusObservability({
+    scheduler:{selectedProvider:'the-odds-api'},
     pickLanes:{prematch:{attempted:true,eventsReceived:104,providerError:null}}
   });
 
