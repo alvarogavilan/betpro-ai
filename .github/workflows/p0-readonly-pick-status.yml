@@ -33,7 +33,7 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
-      - name: Read persisted pick status only
+      - name: Read persisted pick status and first-pick audit only
         shell: bash
         run: |
           set -euo pipefail
@@ -46,6 +46,15 @@ jobs:
             --header 'accept: application/json')
           [[ "$http" == "200" ]]
           jq -e . pick-status.json >/dev/null
+
+          audit_http=$(curl --silent --show-error --location \
+            --output first-pick-audit.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/first-pick-audit" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          [[ "$audit_http" == "200" ]]
+          jq -e . first-pick-audit.json >/dev/null
 
       - name: Build strict allow-list P0 summary
         shell: bash
@@ -66,12 +75,12 @@ jobs:
             cacheUsed:x?.cacheUsed===true
           }));
           const summary={
-            schema:'BETPRO_P0_READONLY_STATUS_V1',
+            schema:'BETPRO_P0_READONLY_STATUS_V2',
             observedAt:new Date().toISOString(),
             providerRequestsExecuted:0,
             candidateWritesExecuted:0,
             scheduler:{
-              selectedProvider:p?.scheduler?.selectedProvider||null,
+              selectedProvider:p?.scheduler?.selectedProvider||p?.scheduler?.source||null,
               status:p?.scheduler?.status||null,
               lastRunAt:p?.scheduler?.lastRunAt||null
             },
@@ -129,10 +138,12 @@ jobs:
           body=$(printf '### P0 read-only persisted status\n\nNo provider request or candidate write was executed by this observer.\n\n```json\n%s\n```' "$(cat p0-summary.json)")
           gh issue comment 837 --repo "$GITHUB_REPOSITORY" --body "$body"
 
-      - name: Upload short-lived evidence
+      - name: Upload short-lived private evidence
         uses: actions/upload-artifact@v4
         with:
           name: betpro-p0-readonly-status-${{ github.run_id }}
           retention-days: 2
           if-no-files-found: error
-          path: p0-summary.json
+          path: |
+            p0-summary.json
+            first-pick-audit.json
