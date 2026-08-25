@@ -1,0 +1,138 @@
+name: BetPro P0 Read-Only Pick Status
+
+# Explicit, non-recurring observer. Cloudflare remains the sole provider executor.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/p0-readonly-pick-status-request'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-p0-readonly-pick-status
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+
+      - name: Read persisted pick status only
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location \
+            --output pick-status.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/operations/pick-status" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          [[ "$http" == "200" ]]
+          jq -e . pick-status.json >/dev/null
+
+      - name: Build strict allow-list P0 summary
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('pick-status.json','utf8'));
+          const pm=p?.pickLanes?.prematch||{};
+          const lv=p?.pickLanes?.live||{};
+          const recovery=pm?.bet365ReferenceRecovery||{};
+          const providers=Array.isArray(p?.observability?.providers)?p.observability.providers:[];
+          const safeProviders=providers.map(x=>({
+            provider:String(x?.provider||''),
+            attempted:x?.attempted===true,
+            response:String(x?.response||''),
+            rateLimited:x?.rateLimit?.limited===true,
+            freshDataObtained:x?.freshDataObtained===true,
+            cacheUsed:x?.cacheUsed===true
+          }));
+          const summary={
+            schema:'BETPRO_P0_READONLY_STATUS_V1',
+            observedAt:new Date().toISOString(),
+            providerRequestsExecuted:0,
+            candidateWritesExecuted:0,
+            scheduler:{
+              selectedProvider:p?.scheduler?.selectedProvider||null,
+              status:p?.scheduler?.status||null,
+              lastRunAt:p?.scheduler?.lastRunAt||null
+            },
+            metrics:{
+              picksReadyForReview:Number(p?.metrics?.picksReadyForReview||0),
+              bestPickPresent:p?.metrics?.bestPickPresent===true
+            },
+            prematch:{
+              attempted:pm?.attempted===true,
+              lastRealRunAt:pm?.lastRealRunAt||p?.lastRealPrematchRunAt||null,
+              eventsReceived:Number(pm?.eventsReceived||0),
+              opportunitiesAccepted:Number(pm?.opportunitiesAccepted||0),
+              opportunitiesRejected:Number(pm?.opportunitiesRejected||0),
+              nearestBlocker:pm?.nearestBlocker||null,
+              providerError:pm?.providerError||null,
+              rejectionReasons:pm?.rejectionReasons||null,
+              bet365ReferenceRecovery:{
+                requested:recovery?.requested===true,
+                reused:Number(recovery?.reused||0),
+                joined:Number(recovery?.joined||0),
+                unmatched:Number(recovery?.unmatched||0),
+                rateLimited:recovery?.rateLimited===true,
+                apiFootball:{
+                  attempted:recovery?.apiFootball?.attempted===true,
+                  targetCandidatesAttempted:Number(recovery?.apiFootball?.targetCandidatesAttempted||0),
+                  uniqueEventsAttempted:Number(recovery?.apiFootball?.uniqueEventsAttempted||0),
+                  recoveredEvents:Number(recovery?.apiFootball?.recoveredEvents||0),
+                  rateLimited:recovery?.apiFootball?.rateLimited===true
+                }
+              }
+            },
+            live:{
+              attempted:lv?.attempted===true,
+              lastRealRunAt:lv?.lastRealRunAt||p?.lastRealLiveRunAt||null,
+              fixturesReceived:Number(lv?.fixturesReceived||0),
+              bet365CatalogEvents:Number(lv?.bet365CatalogEvents||0),
+              bet365MatchedFixtures:Number(lv?.bet365MatchedFixtures||0),
+              bet365PayloadFixtures:Number(lv?.bet365PayloadFixtures||0),
+              statisticsRecovered:Number(lv?.statisticsRecovered||0),
+              marketSignals:Number(lv?.marketSignals||0),
+              nearestBlocker:lv?.nearestBlocker||null
+            },
+            providers:safeProviders,
+            safety:{readOnly:true,providerCalls:false,candidateDetails:false,odds:false,telegram:false,x:false,betting:false,payments:false,humanReviewRequired:true}
+          };
+          fs.writeFileSync('p0-summary.json',JSON.stringify(summary,null,2));
+          NODE
+
+      - name: Publish P0 read-only summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(printf '### P0 read-only persisted status\n\nNo provider request or candidate write was executed by this observer.\n\n```json\n%s\n```' "$(cat p0-summary.json)")
+          gh issue comment 837 --repo "$GITHUB_REPOSITORY" --body "$body"
+
+      - name: Upload short-lived evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: betpro-p0-readonly-status-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: error
+          path: p0-summary.json
