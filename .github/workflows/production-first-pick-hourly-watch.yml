@@ -6,6 +6,10 @@ name: Production First Pick Manual Observer v63
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/production-pick-observer-request'
 
 permissions:
   contents: read
