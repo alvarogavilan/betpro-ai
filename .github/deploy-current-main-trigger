@@ -43,3 +43,4 @@ deploy exact main after Fantasy private league race context (#1189) — 2026-08-
 deploy exact main after Fantasy decision-evidence dashboard (#1190) — 2026-08-23T10:22+02:00
 deploy exact main after CI restoration and provider-routing regression alignment (#1193) — 2026-08-25T07:23Z
 deploy exact main after restoring Actions and LIVE stats eligibility diagnostics (#1210) — 2026-08-25T10:12Z
+deploy exact main after bounded LIVE empty-statistics retry (#1212) — 2026-08-25T11:00Z
