@@ -1,0 +1,85 @@
+name: BetPro P0 The Odds API Minimal Diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/p0-the-odds-api-minimal-diagnostic-request'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: betpro-p0-the-odds-api-minimal-diagnostic
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+      - name: Execute exactly one existing minimal diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location \
+            --output diagnostic.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/admin/picks/the-odds-api-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "$http" > diagnostic-http.txt
+          jq -e . diagnostic.json >/dev/null
+      - name: Build strict safe summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('diagnostic.json','utf8'));
+          const err=String(d?.odds?.error||'').toLowerCase();
+          const category=!err?null:
+            (err.includes('out_of_usage')||err.includes('usage quota')||err.includes('usage credit'))?'OUT_OF_USAGE_CREDITS':
+            (err.includes('429')||err.includes('rate'))?'RATE_LIMITED':
+            (err.includes('401')||err.includes('403')||err.includes('auth'))?'AUTH_OR_PERMISSION':
+            'OTHER_PROVIDER_FAILURE';
+          const summary={
+            schema:'BETPRO_THE_ODDS_API_MINIMAL_DIAGNOSTIC_V1',
+            observedAt:new Date().toISOString(),
+            ok:d?.ok===true,
+            conclusion:d?.conclusion||null,
+            sports:{ok:d?.sports?.ok===true,httpStatus:Number(d?.sports?.httpStatus||0)||null,sportsCount:Number(d?.sports?.sportsCount||0)},
+            odds:{httpStatus:Number(d?.odds?.httpStatus||0)||null,errorCategory:category,requestsRemaining:d?.odds?.requestsRemaining??null,requestsUsed:d?.odds?.requestsUsed??null,bookmakerCount:Number(d?.odds?.bookmakerCount||0),lastUpdate:d?.odds?.lastUpdate||null},
+            safety:{minimalDiagnostic:true,sportsListQuotaCost:0,oddsRequestsExecuted:1,providerScan:false,candidateWrites:false,telegram:false,x:false,betting:false,payments:false}
+          };
+          fs.writeFileSync('diagnostic-summary.json',JSON.stringify(summary,null,2));
+          NODE
+      - name: Publish P0 diagnostic summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(printf '### P0 The Odds API minimal diagnostic\n\nExactly one minimal odds request; no governed scan or candidate write.\n\n```json\n%s\n```' "$(cat diagnostic-summary.json)")
+          gh issue comment 837 --repo "$GITHUB_REPOSITORY" --body "$body"
+      - name: Upload sanitized summary only
+        uses: actions/upload-artifact@v4
+        with:
+          name: betpro-the-odds-api-minimal-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: error
+          path: diagnostic-summary.json
