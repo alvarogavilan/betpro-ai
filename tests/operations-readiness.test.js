@@ -88,7 +88,9 @@ test('readiness fails closed when the requested primary provider fails', async (
   assert.ok(primaryCalls > 0);
   assert.equal(report.ready, false);
   assert.equal(report.provider.requested, 'the-odds-api');
-  assert.equal(report.provider.fallbackUsed, false);
+  // #1177/#1178: once a configured fallback is actually attempted, fallbackUsed stays
+  // monotonic even when every provider ultimately fails. Readiness must still fail closed.
+  assert.equal(report.provider.fallbackUsed, true);
   assert.ok(Array.isArray(report.blockers) && report.blockers.length > 0);
   assert.equal(report.bestPick ?? null, null);
   assert.deepEqual(report.externalEffects, readiness.EXTERNAL_EFFECTS);
