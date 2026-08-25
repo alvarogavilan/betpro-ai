@@ -33,7 +33,7 @@ jobs:
             [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
           done
 
-      - name: Read persisted pick status and first-pick audit only
+      - name: Read persisted pick status, first-pick audit and LIVE diagnostics only
         shell: bash
         run: |
           set -euo pipefail
@@ -56,15 +56,27 @@ jobs:
           [[ "$audit_http" == "200" ]]
           jq -e . first-pick-audit.json >/dev/null
 
+          diagnostics_http=$(curl --silent --show-error --location \
+            --output matching-diagnostics.json \
+            --write-out '%{http_code}' \
+            --request GET "$base/api/admin/live/radar/matching-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          [[ "$diagnostics_http" == "200" ]]
+          jq -e . matching-diagnostics.json >/dev/null
+
       - name: Build strict allow-list P0 summary
         shell: bash
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const p=JSON.parse(fs.readFileSync('pick-status.json','utf8'));
+          const d=JSON.parse(fs.readFileSync('matching-diagnostics.json','utf8'));
           const pm=p?.pickLanes?.prematch||{};
           const lv=p?.pickLanes?.live||{};
           const recovery=pm?.bet365ReferenceRecovery||{};
+          const stats=d?.statisticsRecovery||{};
+          const reasons=stats?.eligibilityReasons||{};
           const providers=Array.isArray(p?.observability?.providers)?p.observability.providers:[];
           const safeProviders=providers.map(x=>({
             provider:String(x?.provider||''),
@@ -75,7 +87,7 @@ jobs:
             cacheUsed:x?.cacheUsed===true
           }));
           const summary={
-            schema:'BETPRO_P0_READONLY_STATUS_V2',
+            schema:'BETPRO_P0_READONLY_STATUS_V3',
             observedAt:new Date().toISOString(),
             providerRequestsExecuted:0,
             candidateWritesExecuted:0,
@@ -121,7 +133,19 @@ jobs:
               bet365PayloadFixtures:Number(lv?.bet365PayloadFixtures||0),
               statisticsRecovered:Number(lv?.statisticsRecovered||0),
               marketSignals:Number(lv?.marketSignals||0),
-              nearestBlocker:lv?.nearestBlocker||null
+              nearestBlocker:lv?.nearestBlocker||null,
+              statisticsRecovery:{
+                eventsReceived:Number(stats?.eventsReceived||0),
+                payloadEntries:Number(stats?.payloadEntries||0),
+                payloadEntriesMatchingEventFixtureIds:Number(stats?.payloadEntriesMatchingEventFixtureIds||0),
+                needsStatisticsRecovery:Number(stats?.needsStatisticsRecovery||0),
+                eligibleFixtures:Number(stats?.eligibleFixtures||0),
+                eligibilityReasons:{
+                  NO_PAYLOAD_ENTRY:Number(reasons?.NO_PAYLOAD_ENTRY||0),
+                  STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING:Number(reasons?.STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING||0),
+                  ELIGIBLE:Number(reasons?.ELIGIBLE||0)
+                }
+              }
             },
             providers:safeProviders,
             safety:{readOnly:true,providerCalls:false,candidateDetails:false,odds:false,telegram:false,x:false,betting:false,payments:false,humanReviewRequired:true}
@@ -147,3 +171,4 @@ jobs:
           path: |
             p0-summary.json
             first-pick-audit.json
+            matching-diagnostics.json
