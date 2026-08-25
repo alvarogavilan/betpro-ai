@@ -23,9 +23,10 @@ function event(fixtureId){
 
 const payloads={1:{bookmakers:{}},2:{bookmakers:{}},3:{bookmakers:{}}};
 
-test('governed LIVE statistics recovery is capped at two fixtures and one request per fixture',async()=>{
+test('governed LIVE statistics recovery defaults to two fixtures and one request per fixture',async()=>{
   assert.equal(statisticsRecoveryLimit({statisticsRecoveryLimit:99}),2);
-  assert.equal(emptyStatisticsAttempts({emptyStatisticsAttempts:99}),1);
+  assert.equal(emptyStatisticsAttempts({}),1);
+  assert.equal(emptyStatisticsAttempts({emptyStatisticsAttempts:99}),2);
   let calls=0;
   const result=await recoverMatchedFixtureStatistics(
     {BETPRO_API_FOOTBALL_KEY:'test'},
