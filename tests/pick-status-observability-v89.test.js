@@ -11,7 +11,7 @@ esbuild.buildSync({entryPoints:['src/operations/pick-status-observability.js'],b
 const observability=require(outfile);
 process.on('exit',()=>rmSync(dir,{recursive:true,force:true}));
 
-function status(prematch={},live={}){return{version:'v89',metrics:{picksReadyForReview:0},pickLanes:{prematch,live},privateReview:null,safety:{readOnly:true}};}
+function status(prematch={},live={},selectedProvider=null){return{version:'v89',scheduler:{selectedProvider},metrics:{picksReadyForReview:0},pickLanes:{prematch,live},privateReview:null,safety:{readOnly:true}};}
 
 test('preserves a versioned additive schema without receipt identifiers',()=>{
   const result=observability.buildPickStatusObservability(status(),{BETPRO_RUNTIME_BUILD:'v89'});
@@ -22,15 +22,15 @@ test('preserves a versioned additive schema without receipt identifiers',()=>{
   assert.equal('chatId' in result,false);
 });
 
-test('THE_ODDS_API reports attempted:true only when the PREMATCH lane genuinely ran',()=>{
+test('THE_ODDS_API reports attempted:true only when PREMATCH actually selected it',()=>{
   const skipped=observability.buildPickStatusObservability(status({attempted:false,fixturesReceived:0,nearestBlocker:'PREMATCH_DISABLED_LIVE_ONLY_ISOLATION'},{}));
   const theOddsApiSkipped=skipped.providers.find(entry=>entry.provider==='THE_ODDS_API');
   assert.equal(theOddsApiSkipped.attempted,false);
   assert.equal(theOddsApiSkipped.response,'NOT_ATTEMPTED');
 
-  const attempted=observability.buildPickStatusObservability(status({attempted:true,fixturesReceived:9,nearestBlocker:null},{}));
+  const attempted=observability.buildPickStatusObservability(status({attempted:true,fixturesReceived:9,nearestBlocker:null},{},'the-odds-api'));
   const theOddsApiAttempted=attempted.providers.find(entry=>entry.provider==='THE_ODDS_API');
-  assert.equal(theOddsApiAttempted.attempted,true,'a genuinely executed PREMATCH_CRON cycle must report the primary provider as attempted');
+  assert.equal(theOddsApiAttempted.attempted,true,'a PREMATCH cycle that selected The Odds API must report that provider as attempted');
   assert.equal(theOddsApiAttempted.freshDataObtained,true);
 });
 
