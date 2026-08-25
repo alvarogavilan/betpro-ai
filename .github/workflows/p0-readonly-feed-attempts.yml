@@ -72,14 +72,14 @@ jobs:
             if(http) return `HTTP_${http[1]}`;
             return 'OTHER_PROVIDER_FAILURE';
           }
-          const attempts=(Array.isArray(feed?.attempts)?feed.attempts:[]).slice(0,12).map(a=>({
-            attempt:Number(a?.attempt||0),
+          const attempts=(Array.isArray(feed?.attempts)?feed.attempts:[]).slice(0,12).map((a,index)=>({
+            attempt:index+1,
             providerId:clean(a?.providerId),
-            outcome:clean(a?.outcome),
-            errorCategory:errorCategory(a?.errorType)
+            outcome:a?.ok===true?'SUCCESS':a?.ok===false?'FAILED':'UNKNOWN',
+            errorCategory:errorCategory(a?.errorType||a?.error)
           }));
           const summary={
-            schema:'BETPRO_P0_FEED_ATTEMPTS_V1',
+            schema:'BETPRO_P0_FEED_ATTEMPTS_V2',
             observedAt:new Date().toISOString(),
             source:clean(feed?.source)||null,
             selectedProvider:clean(feed?.selectedProvider||feed?.source)||null,
