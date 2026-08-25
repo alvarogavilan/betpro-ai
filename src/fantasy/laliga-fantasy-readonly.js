@@ -4,7 +4,7 @@ import { enrichWithStartingProbabilities } from './fantasy-starting-probability.
 import { buildLeagueContext } from './laliga-fantasy-league-context.js';
 
 const API_BASE = 'https://fantasy-api.llt-services.com/api';
-const TOKEN_URL = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
+const OAUTH_ENDPOINT = 'https://login.laliga.es/laligadspprob2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_ResourceOwnerv2';
 const CLIENT_ID = 'af88bcff-1157-40a0-b579-030728aacf0b';
 const SESSION_COOKIE = 'betpro_laliga_fantasy_session';
 const MAX_LOGIN_BODY_BYTES = 8192;
@@ -57,7 +57,7 @@ async function loginLaligaFantasy(request) {
   if (!email || email.length > 320 || !password || password.length > 1024) return json({ ok: false, error: 'invalid_credentials' }, 400);
 
   try {
-    const upstream = await fetch(TOKEN_URL, {
+    const upstream = await fetch(OAUTH_ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', 'accept': 'application/json' },
       body: new URLSearchParams({
