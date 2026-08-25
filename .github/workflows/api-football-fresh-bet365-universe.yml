@@ -1,16 +1,16 @@
 name: API-Football fresh Bet365 universe
 
 on:
-  pull_request:
+  push:
     branches: [main]
     paths:
-      - '.github/api-football-fresh-bet365-request'
+      - '.github/api-football-fresh-bet365-main-request'
 
 permissions:
   contents: read
 
 concurrency:
-  group: betpro-api-football-fresh-bet365-${{ github.event.pull_request.number }}
+  group: betpro-api-football-fresh-bet365-main
   cancel-in-progress: true
 
 jobs:
