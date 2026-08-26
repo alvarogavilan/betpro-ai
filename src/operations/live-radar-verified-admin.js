@@ -3,8 +3,9 @@ import { runVerifiedLiveRadarScan } from './live-radar-verified-scan.js';
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS = 95_000;
 const LIVE_BET365_STATS_RECOVERY_LIMIT = 2;
-const LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE = 1;
-const VERIFIED_LIVE_RUNTIME_REVISION = '2026-08-17-live-diagnostics-stats-bottleneck-v6';
+const DEFAULT_LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE = 1;
+const MAX_LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE = 2;
+const VERIFIED_LIVE_RUNTIME_REVISION = '2026-08-26-live-admin-empty-stats-env-v7';
 
 function text(value){ return typeof value === 'string' ? value.trim() : ''; }
 function json(body,status=200){ return new Response(JSON.stringify(body),{ status,headers:JSON_HEADERS }); }
@@ -23,6 +24,16 @@ function safety(){
   return { dryRun:true,publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true };
 }
 function numeric(value){ const parsed=Number(value); return Number.isFinite(parsed) ? parsed : 0; }
+function configuredEmptyStatisticsAttempts(env={}){
+  const configured=Number(env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS);
+  return Math.max(
+    1,
+    Math.min(
+      MAX_LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE,
+      Number.isFinite(configured) ? Math.floor(configured) : DEFAULT_LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE
+    )
+  );
+}
 
 // Provider quote ingestion and verified market signals are intentionally different stages.
 // Production can have fresh Bet365 quote rows but zero signals when LIVE sporting evidence is
@@ -59,14 +70,14 @@ export function verifiedLiveDiagnostics(result={}){
   };
 }
 
-export function verifiedLiveScanOptions(body={}){
+export function verifiedLiveScanOptions(body={},env={}){
   return {
     limit:body?.limit,
     nowMs:Number.isFinite(body?.nowMs)?body.nowMs:undefined,
     rateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
     matchedStatisticsRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
     statisticsRecoveryLimit:LIVE_BET365_STATS_RECOVERY_LIMIT,
-    emptyStatisticsAttempts:LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE
+    emptyStatisticsAttempts:configuredEmptyStatisticsAttempts(env)
   };
 }
 
@@ -82,14 +93,14 @@ export async function handleVerifiedLiveRadarAdmin(request,env={}){
     return json({ ok:false,error:'invalid_bet365_payloads',safety:fixedSafety },400);
   }
   try{
-    const options=verifiedLiveScanOptions(body);
+    const options=verifiedLiveScanOptions(body,env);
     if(hasPayloads) options.bet365Payloads=bet365Payloads;
     const result=await runVerifiedLiveRadarScan(env,options);
     const runtimeConfig={
       revision:VERIFIED_LIVE_RUNTIME_REVISION,
       apiFootballRateLimitRetryDelayMs:API_FOOTBALL_RATE_LIMIT_RETRY_DELAY_MS,
       statisticsRecoveryLimit:LIVE_BET365_STATS_RECOVERY_LIMIT,
-      emptyStatisticsAttemptsPerFixture:LIVE_EMPTY_STATS_ATTEMPTS_PER_FIXTURE
+      emptyStatisticsAttemptsPerFixture:options.emptyStatisticsAttempts
     };
     return json({ ...result,runtimeConfig,liveDiagnostics:verifiedLiveDiagnostics(result) },result?.ok?200:424);
   }catch(error){
