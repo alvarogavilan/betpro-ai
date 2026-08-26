@@ -7,18 +7,16 @@ name: Reserve Quiet Window + Odds-API.io Deep Verify
 # no publication, no betting, no payments.
 
 on:
-  workflow_dispatch:
-    inputs:
-      quietWindowTtlMs:
-        description: 'Reservation duration in milliseconds'
-        required: false
-        default: '360000'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/odds-api-io-probe-request'
 
 permissions:
   contents: read
 
 concurrency:
-  group: betpro-quiet-window-reserve-and-odds-api-io-verify
+  group: betpro-quiet-window-reserve-and-odds-api-io-verify-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -30,7 +28,7 @@ jobs:
     env:
       BETPRO_WORKER_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
-      QUIET_WINDOW_TTL_MS: ${{ github.event.inputs.quietWindowTtlMs || '360000' }}
+      QUIET_WINDOW_TTL_MS: '360000'
     steps:
       - name: Validate protected secrets
         shell: bash
