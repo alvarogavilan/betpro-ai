@@ -1,14 +1,17 @@
 name: Verified LIVE Scan Now v112
 
-# Manual-only: a real LIVE provider scan must never run merely because workflow code changed.
+# One-shot PR-scoped trigger for a bounded verified LIVE provider scan.
 on:
-  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/live-verified-scan-request'
 
 permissions:
   contents: read
 
 concurrency:
-  group: betpro-verified-live-scan-now
+  group: betpro-verified-live-scan-now-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
