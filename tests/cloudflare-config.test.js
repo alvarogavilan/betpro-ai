@@ -45,17 +45,15 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT, '8');
   assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
-  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
-  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
-  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
   assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
   assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
   assert.equal(vars.BETPRO_THE_ODDS_API_MARKETS, 'h2h,totals,btts,spreads');
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
-  // 2026-08-03: BETPRO_LIVE_SKIP_PREMATCH_FEED must stay explicitly "false" in git -- keep_vars=true
-  // otherwise lets a stale out-of-band Cloudflare value (set during an earlier LIVE-only
-  // investigation) silently survive every deploy and force PREMATCH_DISABLED_LIVE_ONLY_ISOLATION.
-  assert.equal(vars.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'false');
+  assert.equal(vars.BETPRO_X_MARKETING_QUEUE_ENABLED, 'true');
+  assert.equal(vars.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED, 'true');
+  // CEO recovery mode: the existing LIVE-only isolation path is deliberately enabled so
+  // PREMATCH acquisition cannot consume the provider capacity reserved for governed LIVE.
+  assert.equal(vars.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'true');
 
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
