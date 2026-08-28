@@ -46,3 +46,4 @@ deploy exact main after restoring Actions and LIVE stats eligibility diagnostics
 deploy exact main after bounded LIVE empty-statistics retry (#1212) — 2026-08-25T11:00Z
 deploy exact main after provider-specific PREMATCH observability (#1195) — 2026-08-25T17:05Z
 deploy exact main after LIVE verified-admin empty-statistics config fix (#1228) — 2026-08-26T17:01Z
+deploy exact main in governed LIVE-only + approved X recovery mode (#1231) — 2026-08-28T16:06+02:00
