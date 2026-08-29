@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "betpro-youtube-intelligence-v1",
+  "createdAt": "2026-08-29",
+  "purpose": "Discovery-only seed corpus for BetPro AI video intelligence. No source is production authority by itself.",
+  "hardSafety": {
+    "youtubeCanChangeProductionDirectly": false,
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "positiveValueRequired": true,
+    "evidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false
+  },
+  "sources": [
+    {
+      "videoId": "TCR4Lke3vGA",
+      "title": "What Is Closing Line Value (CLV) in Sports Betting?",
+      "channel": "Pinnacle",
+      "published": "2023-10-16",
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=TCR4Lke3vGA",
+      "topics": ["closing_line_value", "price_efficiency", "model_evaluation"],
+      "betproUse": ["diagnostic_metric", "market_evidence"],
+      "state": "DISCOVERED"
+    },
+    {
+      "videoId": "W0mFq4G6s2U",
+      "title": "Bankroll Management for Sports Trading and Betting Using the Kelly Criterion for Stake Sizing",
+      "channel": "Trademate Sports",
+      "published": "2016-12-08",
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=W0mFq4G6s2U",
+      "topics": ["kelly_criterion", "risk", "stake_sizing"],
+      "betproUse": ["paper_risk_simulation_only"],
+      "state": "DISCOVERED",
+      "restriction": "Cannot create predictive edge and must not activate automatic real-money betting."
+    },
+    {
+      "videoId": "CMYacWc27pI",
+      "title": "Understanding Closing Line Value (CLV) in Sports Betting",
+      "channel": "8rainbets",
+      "published": "2023-05-11",
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=CMYacWc27pI",
+      "topics": ["closing_line_value", "positive_ev", "brier_score"],
+      "betproUse": ["diagnostic_metric", "calibration_research"],
+      "state": "DISCOVERED"
+    }
+  ],
+  "priorityQueries": [
+    "live football in-play expected goals shot quality betting model",
+    "live soccer probability model red card substitution game state",
+    "sports betting market microstructure bookmaker odds movement sharp price",
+    "closing line value sports betting model evaluation",
+    "probability calibration Brier score sports betting",
+    "football expected goals model Python live betting",
+    "apuestas en vivo fútbol valor cuotas modelo estadístico",
+    "apostas ao vivo futebol valor odds modelo estatístico",
+    "football betting model validation overfitting backtest",
+    "X Twitter sports analytics growth truthful content strategy"
+  ],
+  "promotionStates": [
+    "DISCOVERED",
+    "SUMMARISED",
+    "CORROBORATED",
+    "EXPERIMENT_READY",
+    "VALIDATED_OOS",
+    "PRODUCTION_CANDIDATE",
+    "REJECTED"
+  ]
+}
