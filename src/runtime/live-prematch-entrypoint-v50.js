@@ -10,7 +10,6 @@ import { followUpCachedPrematchReview } from '../operations/cached-prematch-revi
 import { handlePrivateTelegramBootstrap, capturePrivateTelegramBootstrapUpdate, withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { runBet365FreshnessSentinel, markBet365FreshnessTriggered } from '../operations/bet365-freshness-sentinel.js';
 import { scheduleFollowerGrowthPost } from '../marketing/x-growth-engine-v2.js';
-import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
 import { privateFootballDataVaultResponse } from './private-football-data-vault.js';
@@ -93,13 +92,12 @@ async function ceoHqResponse(request,env,ctx){
   return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});
 }
 
-export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null,sentinel=null,markSentinel=null,backfill=null}={}){
+export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null,sentinel=null,markSentinel=null}={}){
   const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));
   const followUpRunner=followUp||followUpCachedPrematchReview;
   const settlementRunner=settle||runAutomaticShadowSettlement;
   const sentinelRunner=sentinel||runBet365FreshnessSentinel;
   const marker=markSentinel||markBet365FreshnessTriggered;
-  const backfillRunner=backfill||runPrivateWarehouseBackfillStep;
   const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
   const liveOnly=liveOnlyIsolationEnabled(env);
   let sentinelResult=liveOnly
@@ -125,10 +123,7 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
     }
   }
   const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
-  // Historical warehouse work is deliberately last: a LIVE pick always gets first claim on
-  // provider/network/CPU capacity. Backfill is bounded and failure-isolated from the pick lane.
-  const backfillResult=await Promise.allSettled([backfillRunner(env,{nowMs:scheduledTime})]);
-  return [initial[0],followUpResult[0],initial[1],backfillResult[0]];
+  return [initial[0],followUpResult[0],initial[1]];
 }
 
 export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
