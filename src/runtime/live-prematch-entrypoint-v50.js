@@ -12,6 +12,7 @@ import { runBet365FreshnessSentinel, markBet365FreshnessTriggered } from '../ope
 import { scheduleFollowerGrowthPost } from '../marketing/x-growth-engine-v2.js';
 import { ceoKnowledgePicksClientResponse } from './ceo-knowledge-picks-client.js';
 import { ceoHouseServerResponse } from './ceo-house-server.js';
+import { privateFootballDataVaultResponse } from './private-football-data-vault.js';
 import { governedScanConsoleResponse } from './governed-scan-console.js';
 import { publicProductionAuditResponse } from './public-production-audit.js';
 import { prematchCatalogRetentionEnv } from './bet365-live-catalog-retention-v83.js';
@@ -165,6 +166,7 @@ export default {
     if(path.startsWith('/api/admin/picks/review/')||path==='/api/admin/picks/scan-now') return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
+    if(path==='/live/data-vault') return privateFootballDataVaultResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
     if(path==='/assets/ceo-house.js') return request.method==='GET'

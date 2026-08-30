@@ -1,0 +1,141 @@
+import { requestApiFootballRows } from './api-football-backpressure.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
+import { memoryStore } from '../services/memory-service.js';
+import { indexFixtureRows, indexPlayerRows } from './private-football-directory.js';
+import {
+  ingestSeasonFixtures,
+  ingestRichFixtureRows,
+  ingestLeaguePlayerPage,
+  ingestRoster,
+  ingestTransfers,
+  PRIVATE_FOOTBALL_WAREHOUSE
+} from './private-football-warehouse.js';
+
+const MODEL='private-football-warehouse-backfill-v2';
+const STATE_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}backfill:state`;
+const CATALOG_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}catalog:competitions`;
+const DEFAULT_MAX_REQUESTS_PER_CYCLE=4;
+const MAX_TARGETS=30000;
+const FIXTURE_IDS_PER_RICH_REQUEST=20;
+const LANES=['season','detail','player','team'];
+
+function text(value){return String(value??'').trim();}
+function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
+function object(value){return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
+function num(value){const n=Number(value);return Number.isFinite(n)?n:null;}
+function bool(value){return text(value).toLowerCase()==='true';}
+function apiKey(env={}){return text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);}
+function maxRequests(env={}){const n=Math.floor(Number(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE||DEFAULT_MAX_REQUESTS_PER_CYCLE));return Math.max(1,Math.min(12,Number.isFinite(n)?n:DEFAULT_MAX_REQUESTS_PER_CYCLE));}
+function enabled(env={}){return bool(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED);}
+async function readJson(store,key,fallback=null){if(!store?.get)return fallback;try{const raw=await store.get(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
+async function writeJson(store,key,value){if(!store?.put)return false;await store.put(key,JSON.stringify(value));return true;}
+function coverageScore(coverage={}){
+  const fixtures=object(coverage.fixtures);
+  return [fixtures.events,fixtures.lineups,fixtures.statistics_fixtures,fixtures.statistics_players,coverage.standings,coverage.players,coverage.injuries,coverage.odds,coverage.predictions].filter(Boolean).length;
+}
+function compactCatalog(rows=[]){
+  return list(rows).map(row=>{
+    const league=object(row.league),country=object(row.country);
+    const seasons=list(row.seasons).map(season=>({year:num(season.year),start:text(season.start)||null,end:text(season.end)||null,current:season.current===true,coverage:object(season.coverage),coverageScore:coverageScore(season.coverage)})).filter(season=>season.year!==null);
+    return{id:num(league.id),name:text(league.name)||null,type:text(league.type)||null,country:text(country.name)||null,countryCode:text(country.code)||null,seasons};
+  }).filter(item=>item.id!==null&&item.seasons.length);
+}
+function buildTargets(catalog=[]){
+  const targets=[];
+  for(const competition of list(catalog))for(const season of list(competition.seasons))targets.push({leagueId:competition.id,leagueName:competition.name,country:competition.country,season:season.year,current:season.current===true,coverage:season.coverage,coverageScore:Number(season.coverageScore||0)});
+  targets.sort((a,b)=>Number(b.current)-Number(a.current)||Number(b.season)-Number(a.season)||Number(b.coverageScore)-Number(a.coverageScore)||Number(a.leagueId)-Number(b.leagueId));
+  return targets.slice(0,MAX_TARGETS);
+}
+function initialState(targets=[],nowMs=Date.now()){
+  return{model:MODEL,private:true,version:2,cursor:0,targets,totalTargets:targets.length,completedTargets:0,failedTargets:0,requestsExecuted:0,lastRunAt:null,createdAt:new Date(nowMs).toISOString(),lastError:null,laneCursor:0,detailQueue:[],playerQueue:[],teamQueue:[],teamSeen:{},completed:{season:0,detail:0,player:0,team:0}};
+}
+function normalizeState(state={},targets=[]){
+  const base=initialState(targets.length?targets:list(state.targets),Date.parse(state.createdAt||'')||Date.now());
+  return{...base,...object(state),model:MODEL,version:2,targets:list(state.targets).length?list(state.targets):targets,detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)}};
+}
+function chunks(values=[],size=FIXTURE_IDS_PER_RICH_REQUEST){const output=[];for(let i=0;i<values.length;i+=size)output.push(values.slice(i,i+size));return output;}
+function completedFixtureIds(rows=[]){const completed=new Set(['FT','AET','PEN']);return list(rows).filter(row=>completed.has(text(row?.fixture?.status?.short).toUpperCase())).map(row=>text(row?.fixture?.id)).filter(Boolean);}
+function discoveredTeamIds(rows=[]){return[...new Set(list(rows).flatMap(row=>[text(row?.teams?.home?.id),text(row?.teams?.away?.id)]).filter(Boolean))];}
+function enqueueSeasonChildren(state,target,rows=[]){
+  const ids=completedFixtureIds(rows);
+  for(const group of chunks(ids))state.detailQueue.push({leagueId:target.leagueId,season:target.season,ids:group});
+  if(target?.coverage?.players===true)state.playerQueue.push({leagueId:target.leagueId,season:target.season,page:1});
+  if(target.current===true){
+    for(const rawTeamId of discoveredTeamIds(rows))for(const kind of ['squad','transfers']){
+      const taskKey=`${kind}:${rawTeamId}`;if(state.teamSeen[taskKey])continue;state.teamSeen[taskKey]=true;state.teamQueue.push({kind,teamId:rawTeamId,season:target.season});
+    }
+  }
+}
+async function apiCall(env,path,params={},options={},returnPayload=false){
+  const key=apiKey(env);if(!key){const error=new Error('API_FOOTBALL_KEY_REQUIRED');error.configuration=true;throw error;}
+  const url=new URL(path,resolveApiFootballBaseUrl(env));for(const [name,value] of Object.entries(params))if(value!==null&&value!==undefined&&text(value)!=='')url.searchParams.set(name,text(value));
+  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:memoryStore(env),returnPayload});
+}
+async function ensureCatalog(env,store,state,options,nowMs){
+  const existing=await readJson(store,CATALOG_KEY,null);
+  if(existing?.competitions?.length&&state?.targets?.length)return{state:normalizeState(state),catalog:existing,requests:0};
+  const rows=await apiCall(env,'/leagues',{},options,false),competitions=compactCatalog(rows),targets=buildTargets(competitions);
+  const catalog={model:MODEL,private:true,source:'api-football',fetchedAt:new Date(nowMs).toISOString(),competitions,count:competitions.length,targetCount:targets.length};await writeJson(store,CATALOG_KEY,catalog);
+  const next=initialState(targets,nowMs);await writeJson(store,STATE_KEY,next);return{state:next,catalog,requests:1};
+}
+async function runSeasonTask(env,state,options){
+  if(state.cursor>=state.targets.length)return{ran:false};
+  const target=state.targets[state.cursor];
+  const rows=await apiCall(env,'/fixtures',{league:target.leagueId,season:target.season,status:'FT-AET-PEN'},options,false);
+  const [ingested,directory]=await Promise.all([
+    ingestSeasonFixtures(env,rows,{leagueId:target.leagueId,season:target.season,source:'api-football-world-backfill-v2'}),
+    indexFixtureRows(env,rows)
+  ]);
+  enqueueSeasonChildren(state,target,rows);state.cursor+=1;state.completedTargets+=1;state.completed.season+=1;
+  return{ran:true,kind:'season',target,summary:{fixtures:Number(ingested.count||0),teams:Number(ingested.teams||0),detailChunksAdded:chunks(completedFixtureIds(rows)).length,directory}};
+}
+async function runDetailTask(env,state,options){
+  const task=state.detailQueue.shift();if(!task)return{ran:false};
+  const rows=await apiCall(env,'/fixtures',{ids:list(task.ids).join('-')},options,false),ingested=await ingestRichFixtureRows(env,rows,{source:'api-football-rich-fixtures-batch-v1'});state.completed.detail+=1;
+  return{ran:true,kind:'detail',target:task,summary:ingested};
+}
+async function runPlayerTask(env,state,options){
+  const task=state.playerQueue.shift();if(!task)return{ran:false};
+  const payload=await apiCall(env,'/players',{league:task.leagueId,season:task.season,page:task.page},options,true),rows=list(payload?.response),paging=object(payload?.paging);
+  const [ingested,directory]=await Promise.all([
+    ingestLeaguePlayerPage(env,rows,{leagueId:task.leagueId,season:task.season,source:'api-football-player-season-backfill-v1'}),
+    indexPlayerRows(env,rows)
+  ]),current=Number(paging.current||task.page||1),total=Math.max(current,Number(paging.total||current));
+  if(current<total)state.playerQueue.unshift({...task,page:current+1});state.completed.player+=1;
+  return{ran:true,kind:'player',target:task,summary:{...ingested,page:current,totalPages:total,directory}};
+}
+async function runTeamTask(env,state,options){
+  const task=state.teamQueue.shift();if(!task)return{ran:false};
+  if(task.kind==='squad'){
+    const rows=await apiCall(env,'/players/squads',{team:task.teamId},options,false),record=object(rows[0]);
+    const [ingested,directory]=await Promise.all([
+      ingestRoster(env,{teamId:task.teamId,season:'current',team:record.team,players:list(record.players),source:'api-football-squad-backfill-v1'}),
+      indexPlayerRows(env,list(record.players))
+    ]);state.completed.team+=1;return{ran:true,kind:'team-squad',target:task,summary:{...ingested,directory}};
+  }
+  const rows=await apiCall(env,'/transfers',{team:task.teamId},options,false),ingested=await ingestTransfers(env,task.teamId,rows,{source:'api-football-transfer-backfill-v1'});state.completed.team+=1;return{ran:true,kind:'team-transfers',target:task,summary:ingested};
+}
+async function runLane(lane,env,state,options){if(lane==='season')return runSeasonTask(env,state,options);if(lane==='detail')return runDetailTask(env,state,options);if(lane==='player')return runPlayerTask(env,state,options);return runTeamTask(env,state,options);}
+async function runNextAvailableLane(env,state,options){
+  for(let offset=0;offset<LANES.length;offset+=1){const index=(Number(state.laneCursor||0)+offset)%LANES.length,lane=LANES[index];try{const result=await runLane(lane,env,state,options);if(result.ran){state.laneCursor=(index+1)%LANES.length;return result;}}catch(error){error.backfillLane=lane;throw error;}}
+  return{ran:false};
+}
+
+export async function runPrivateWarehouseBackfillStep(env={},options={}){
+  if(!enabled(env))return{ok:true,skipped:true,reason:'PRIVATE_WAREHOUSE_BACKFILL_DISABLED',requests:0};
+  const store=memoryStore(env);if(!store?.get||!store?.put)return{ok:false,skipped:true,reason:'WAREHOUSE_KV_MISSING',requests:0};
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),budget=maxRequests(env);let state=await readJson(store,STATE_KEY,null),requests=0;
+  try{
+    const ensured=await ensureCatalog(env,store,state,options,nowMs);state=ensured.state;requests+=ensured.requests;const completed=[];
+    while(requests<budget){
+      try{const result=await runNextAvailableLane(env,state,options);if(!result.ran)break;requests+=1;completed.push(result);state.lastError=null;}
+      catch(error){requests+=1;state.failedTargets+=1;state.lastError={message:text(error?.message||error),lane:text(error?.backfillLane)||null,at:new Date(nowMs).toISOString()};if(error?.rateLimited||/rate.?limit|quota|cooldown/i.test(text(error?.message)))break;}
+    }
+    state.requestsExecuted=Number(state.requestsExecuted||0)+requests;state.lastRunAt=new Date(nowMs).toISOString();state.remainingTargets=Math.max(0,state.targets.length-state.cursor);state.pending={detail:state.detailQueue.length,player:state.playerQueue.length,team:state.teamQueue.length};await writeJson(store,STATE_KEY,state);
+    return{ok:true,model:MODEL,private:true,requests,budget,completed,progress:{completedTargets:state.completedTargets,failedTargets:state.failedTargets,totalTargets:state.totalTargets,remainingTargets:state.remainingTargets,cursor:state.cursor,pending:state.pending,completed:state.completed},lastError:state.lastError};
+  }catch(error){if(state){state.lastRunAt=new Date(nowMs).toISOString();state.lastError={message:text(error?.message||error),at:new Date(nowMs).toISOString()};await writeJson(store,STATE_KEY,state);}return{ok:false,model:MODEL,private:true,requests,error:text(error?.message||error),rateLimited:error?.rateLimited===true};}
+}
+
+export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,cursor:0,totalTargets:0,completedTargets:0,failedTargets:0});}
+export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,LANES,enabled,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
+export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
