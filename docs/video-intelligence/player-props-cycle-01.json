@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "betpro-video-intelligence-player-props-research-v1",
+  "cycle": "2026-08-30-player-props-01",
+  "purpose": "Discover reproducible football analytics methods relevant to player shots and shots-on-target markets without treating video claims as betting proof.",
+  "sourcePolicy": {
+    "youtube": "DISCOVERY_ONLY",
+    "independentCorroborationRequired": true,
+    "frozenOutOfSampleValidationRequired": true,
+    "transcriptCopying": false,
+    "magicWinningSystems": "REJECT"
+  },
+  "discoveries": [
+    {
+      "family": "Friends of Tracking",
+      "source": "https://github.com/soccer-analytics-research/fot-valuing-actions",
+      "status": "CORROBORATING_RESOURCE",
+      "usableIdeas": ["event-data pipelines", "feature generation", "train-test separation", "player-action valuation"],
+      "productionEligible": false
+    },
+    {
+      "family": "Friends of Tracking course ecosystem",
+      "source": "https://github.com/eddwebster/football_analytics",
+      "status": "DISCOVERY_INDEX",
+      "usableIdeas": ["expected-goals lectures", "tracking-data tutorials", "football analytics playlists", "model validation"],
+      "productionEligible": false
+    },
+    {
+      "family": "Opta expected goals methodology",
+      "source": "https://theanalyst.com/articles/what-is-expected-goals-xg",
+      "status": "INDEPENDENT_CORROBORATION",
+      "usableIdeas": ["shot context matters", "large historical sample", "machine-learning probability", "do not infer probability from a tiny recent hit-rate sample"],
+      "productionEligible": false
+    },
+    {
+      "family": "StatsBomb expected-goals methodology",
+      "source": "https://statsbomb.com/news/statsbomb-release-expected-goals-with-shot-impact-height/",
+      "status": "INDEPENDENT_CORROBORATION",
+      "usableIdeas": ["goalkeeper and defender location", "pressure/context", "shot quality features"],
+      "productionEligible": false
+    }
+  ],
+  "implementationPromotedToResearchCode": [
+    "Separate raw recent hit rate from modeled probability.",
+    "Model shot count as an exposure process using per-90 rate and expected minutes.",
+    "Shrink tiny samples instead of using 3/4 as 75% forecast probability.",
+    "Adjust research model for role, opponent and game-state factors only when independently evidenced.",
+    "Require exact market/selection/line identity, Bet365 and at least three fresh bookmakers before any pick can become eligible.",
+    "Positive apparent edge never bypasses evidence, committee or human review."
+  ],
+  "nextResearchQueue": [
+    "player shots count distribution and overdispersion",
+    "shots-on-target conditional model",
+    "expected-minutes/starting-probability calibration",
+    "opponent shot suppression by role and zone",
+    "team shot share and lineup changes",
+    "live game-state and substitution effects",
+    "bookmaker line movement and closing-line validation"
+  ]
+}
