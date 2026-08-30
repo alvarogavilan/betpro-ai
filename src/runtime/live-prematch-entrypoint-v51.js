@@ -1,7 +1,7 @@
 import runtime from './live-prematch-entrypoint-v50.js';
 import { LIVE_CRON } from './live-prematch-schedule-v50.js';
 import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
-import { sendCeoLiveCandidatePreview } from '../operations/ceo-live-candidate-feedback.js';
+import { sendCeoLiveCandidatePreview } from '../operations/ceo-live-candidate-feedback-v2.js';
 
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
