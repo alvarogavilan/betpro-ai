@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v50.js';
 import { LIVE_CRON } from './live-prematch-schedule-v50.js';
 import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
+import { sendCeoLiveCandidatePreview } from '../operations/ceo-live-candidate-feedback.js';
 
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
@@ -9,10 +10,20 @@ function scheduleWarehouseAfterLive({cycle,controller,env,ctx,backfill=runPrivat
   const warehouseWork=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(warehouseWork);return true;
 }
+function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoLiveCandidatePreview}={}){
+  if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
+  const notification=Promise.resolve(cycle).then(()=>notify(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
+  ctx.waitUntil(notification);return true;
+}
 
 export default {
   fetch(request,env,ctx){return runtime.fetch(request,env,ctx);},
-  scheduled(controller,env,ctx){const cycle=runtime.scheduled(controller,env,ctx);scheduleWarehouseAfterLive({cycle,controller,env,ctx});return cycle;}
+  scheduled(controller,env,ctx){
+    const cycle=runtime.scheduled(controller,env,ctx);
+    scheduleCeoCandidateAfterLive({cycle,controller,env,ctx});
+    scheduleWarehouseAfterLive({cycle,controller,env,ctx});
+    return cycle;
+  }
 };
 
-export{enabled,scheduledTime,scheduleWarehouseAfterLive};
+export{enabled,scheduledTime,scheduleWarehouseAfterLive,scheduleCeoCandidateAfterLive};
