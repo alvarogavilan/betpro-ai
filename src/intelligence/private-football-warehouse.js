@@ -6,6 +6,7 @@ const TEAM_HISTORY_LIMIT=2500;
 const TEAM_TRANSFER_LIMIT=5000;
 const TEAM_NEWS_LIMIT=1000;
 const FIXTURE_EVENT_LIMIT=500;
+const FIXTURE_PLAYER_LIMIT=1000;
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
@@ -141,6 +142,38 @@ export function ingestFixtureLineups(env,rawFixtureId,rows=[],meta={}){return me
 export function ingestFixtureInjuries(env,rawFixtureId,rows=[],meta={}){return mergeFixtureDetail(env,rawFixtureId,'injuries',list(rows),meta);}
 export function ingestFixtureOdds(env,rawFixtureId,rows=[],meta={}){return mergeFixtureDetail(env,rawFixtureId,'odds',list(rows),meta);}
 export function ingestFixtureWeather(env,rawFixtureId,weather={},meta={}){return mergeFixtureDetail(env,rawFixtureId,'weather',object(weather),meta);}
+export function ingestFixturePlayers(env,rawFixtureId,rows=[],meta={}){return mergeFixtureDetail(env,rawFixtureId,'players',list(rows).slice(0,FIXTURE_PLAYER_LIMIT),meta);}
+
+export async function ingestRichFixtureRows(env,rows=[],meta={}){
+  const store=memoryStore(env);if(!store)return{ok:false,reason:'WAREHOUSE_KV_MISSING'};
+  let fixtures=0,events=0,lineups=0,statistics=0,players=0;
+  for(const row of list(rows)){
+    const rawFixtureId=row?.fixture?.id;if(rawFixtureId===null||rawFixtureId===undefined)continue;
+    const canonicalFixtureId=fixtureId(rawFixtureId),detailKey=key('fixture-detail',canonicalFixtureId),current=await readJson(store,detailKey,{model:MODEL,fixtureId:canonicalFixtureId,private:true});
+    const nextEvents=list(row.events).slice(0,FIXTURE_EVENT_LIMIT),nextLineups=list(row.lineups),nextStatistics=list(row.statistics),nextPlayers=list(row.players).slice(0,FIXTURE_PLAYER_LIMIT);
+    current.events=nextEvents;current.lineups=nextLineups;current.statistics=nextStatistics;current.players=nextPlayers;
+    current.sources={...object(current.sources),richFixture:{provider:text(meta.source)||'api-football',fetchedAt:text(meta.fetchedAt)||new Date().toISOString()}};current.updatedAt=new Date().toISOString();
+    await writeJson(store,detailKey,current);fixtures+=1;events+=nextEvents.length;lineups+=nextLineups.length;statistics+=nextStatistics.length;players+=nextPlayers.length;
+  }
+  await markCoverage(store,{dataset:'rich-fixture-details',count:fixtures,events,lineups,statistics,players});
+  return{ok:true,fixtures,events,lineups,statistics,players};
+}
+
+export async function ingestLeaguePlayerPage(env,rows=[],meta={}){
+  const store=memoryStore(env);if(!store)return{ok:false,reason:'WAREHOUSE_KV_MISSING'};
+  const season=text(meta.season||'unknown'),league=competitionId(meta.leagueId)||'unknown',groups=new Map();
+  let playerCount=0;
+  for(const entry of list(rows)){
+    const player=object(entry.player),statistics=list(entry.statistics),canonicalPlayerId=playerId(player.id);if(!canonicalPlayerId)continue;
+    const normalized={canonicalId:canonicalPlayerId,externalId:id(player.id),name:text(player.name)||null,firstname:text(player.firstname)||null,lastname:text(player.lastname)||null,age:numeric(player.age),birth:object(player.birth),nationality:text(player.nationality)||null,height:text(player.height)||null,weight:text(player.weight)||null,injured:player.injured===true,photo:text(player.photo)||null,statistics,provider:'api-football'};
+    await writeJson(store,key('player',canonicalPlayerId),{model:MODEL,...normalized,season,competitionId:league,updatedAt:new Date().toISOString()});playerCount+=1;
+    const teamIds=[...new Set(statistics.map(stat=>teamId(stat?.team?.id)).filter(Boolean))];
+    for(const canonicalTeamId of teamIds){if(!groups.has(canonicalTeamId))groups.set(canonicalTeamId,[]);groups.get(canonicalTeamId).push(normalized);}
+  }
+  for(const [canonicalTeamId,playersForTeam] of groups){await mergeCollection(store,key('team-roster',canonicalTeamId,season),playersForTeam,{identity:item=>item.canonicalId,limit:5000,meta:{teamId:canonicalTeamId,season,competitionId:league,source:text(meta.source)||'api-football'}});}
+  await markCoverage(store,{dataset:'players',count:playerCount,competitionId:league,season,teams:groups.size});
+  return{ok:true,count:playerCount,teams:groups.size,competitionId:league,season};
+}
 
 export async function ingestTeamNews(env,rawTeamId,items=[],meta={}){
   const store=memoryStore(env);if(!store)return{ok:false,reason:'WAREHOUSE_KV_MISSING'};
@@ -170,4 +203,4 @@ export async function readInternalMatchContext(env,input={}){
 
 export async function getPrivateWarehouseCoverage(env){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,key('coverage'),{model:MODEL,available:true,private:true,counts:{},datasets:{}});}
 
-export const PRIVATE_FOOTBALL_WAREHOUSE=Object.freeze({MODEL,PREFIX,TEAM_HISTORY_LIMIT,TEAM_TRANSFER_LIMIT,TEAM_NEWS_LIMIT,FIXTURE_EVENT_LIMIT});
+export const PRIVATE_FOOTBALL_WAREHOUSE=Object.freeze({MODEL,PREFIX,TEAM_HISTORY_LIMIT,TEAM_TRANSFER_LIMIT,TEAM_NEWS_LIMIT,FIXTURE_EVENT_LIMIT,FIXTURE_PLAYER_LIMIT});
