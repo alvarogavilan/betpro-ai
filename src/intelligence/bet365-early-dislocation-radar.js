@@ -13,7 +13,7 @@ function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
 function finite(value){if(value===null||value===undefined||value==='')return null;const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function probability(value){const parsed=finite(value);if(parsed===null)return null;const normalized=parsed>1?parsed/100:parsed;return normalized>=0&&normalized<=1?normalized:null;}
-function round(value,digits=5){if(!Number.isFinite(Number(value)))return null;const factor=10**digits;return Math.round(Number(value)*factor)/factor;}
+function round(value,digits=5){if(value===null||value===undefined||value==='')return null;const parsed=Number(value);if(!Number.isFinite(parsed))return null;const factor=10**digits;return Math.round(parsed*factor)/factor;}
 function lineKey(value){const parsed=finite(value);return parsed===null?'none':String(parsed);}
 function exactMarketKey(input={}){return[normalizer.candidateMarket(input)||input.market||'unknown',normalizer.canonicalSelection(input.selection)||'unknown',lineKey(input.line),normalizer.canonicalPeriod(input.period)||'live'].join('|');}
 function tapeKey(fixtureId){return`${TAPE_PREFIX}${encodeURIComponent(text(fixtureId))}`;}
