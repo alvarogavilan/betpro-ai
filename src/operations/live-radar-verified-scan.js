@@ -284,7 +284,7 @@ async function attachLiveHistoricalContext(events = [], env = {}, options = {}) 
   const available = attached.filter(event=>event.liveHistoricalContext?.available===true && (!Array.isArray(event.liveHistoricalContext?.blockers) || event.liveHistoricalContext.blockers.length===0));
   const blockers = [...new Set(attached.flatMap(event=>Array.isArray(event.liveHistoricalContext?.blockers)?event.liveHistoricalContext.blockers:[]))];
   const providerCalls = attached.reduce((sum,event)=>sum+Number(event.liveHistoricalContext?.warehouse?.hotPathProviderCalls||0),0);
-  return { events:enriched,metrics:{ requested:true,candidatesReceived:enriched.length,candidatesJoined:joined.length,candidatesUnmatched:enriched.length-joined.length,matchedEntityCount,matchedTypes,blockers,failClosed:true } };
+  return { events:enriched,metrics:{ requested:true,eligibleCandidates:eligible.length,targetLimit:limit,targetedFixtures:targets.map(event=>event.fixtureId),attached:attached.length,available:available.length,unavailable:attached.length-available.length,cacheHits:attached.filter(event=>event.liveHistoricalContext?.cacheHit===true).length,privateWarehouseHits:attached.filter(event=>event.liveHistoricalContext?.privateWarehouse===true || event.liveHistoricalContext?.warehouse?.source==='betpro-private-football-warehouse').length,hotPathProviderCalls:providerCalls,blockers,errors,failClosed:true } };
 }
 async function attachBet365EarlyDislocations(events = [], env = {}, options = {}) {
   const normalized=Array.isArray(events)?events:[],enriched=[],errors=[];let eventsAnalyzed=0,signals=0,watches=0,confirmed=0,pickGateReady=0,tapesPersisted=0;
