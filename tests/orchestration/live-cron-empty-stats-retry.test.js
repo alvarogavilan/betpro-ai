@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 
+// Regression boundary: this exercises the natural governed LIVE lane, not the admin scan endpoint.
 let sequence=0;
 async function loadModule(){sequence+=1;return import(`../../src/orchestration/governed-pick-review-cycle.js?cron-empty-stats=${sequence}`);}
 
