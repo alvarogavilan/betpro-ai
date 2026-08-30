@@ -278,29 +278,16 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures
   let events=[];
   const attempts=[];
   let cooldown=null;
-  const dedicatedUrl=apiUrl('/events/live',{ apiKey,sport:'football' });
+  const bet365Url=apiUrl('/events',{ apiKey,sport:'football',status:'live',bookmaker:'Bet365',limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) });
   try{
-    const payload=await fetchJson(dedicatedUrl,fetchImpl);
-    attempts.push(liveCatalogAttempt('dedicated_live',dedicatedUrl,payload));
+    const payload=await fetchJson(bet365Url,fetchImpl);
+    attempts.push(liveCatalogAttempt('status_live_bet365_primary',bet365Url,payload));
     if(Array.isArray(payload)) events.push(...payload);
   }catch(error){
     const message=String(error?.message||error);
     const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
-    attempts.push({ mode:'dedicated_live',urlPath:'/v3/events/live',ok:false,error:message,...(quota?{quota}:{}) });
+    attempts.push({ mode:'status_live_bet365_primary',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
     if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
-  }
-  if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown){
-    const fallbackUrl=apiUrl('/events',{ apiKey,sport:'football',status:'live',bookmaker:'Bet365',limit:Math.max(1,Math.min(250,Number(env.BETPRO_ODDS_API_IO_LIVE_EVENT_LIMIT||DEFAULT_LIMIT))) });
-    try{
-      const payload=await fetchJson(fallbackUrl,fetchImpl);
-      attempts.push(liveCatalogAttempt('status_live_bet365_fallback',fallbackUrl,payload));
-      if(Array.isArray(payload)) events.push(...payload);
-    }catch(error){
-      const message=String(error?.message||error);
-      const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
-      attempts.push({ mode:'status_live_bet365_fallback',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
-      if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
-    }
   }
   if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown&&Array.isArray(fixtures)&&fixtures.length){
     const recovery=await recoverLiveCatalogByParticipant(env,fixtures,fetchImpl,nowMs);
