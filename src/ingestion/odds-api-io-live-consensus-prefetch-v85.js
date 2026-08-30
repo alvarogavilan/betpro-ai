@@ -251,7 +251,8 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
         const reason=String(error?.message||error);
         for(const row of chunk)matches[row.slot]={fixtureId:row.fixtureId,matched:true,eventId:row.eventId,bet365Payload:false,quoteMode:null,cacheUsed:false,reason,matchStrategy:row.matched.strategy||'exact_alias',matchScore:Number.isFinite(row.matched.score)?row.matched.score:1};
       }else{
-        for(const row of chunk){
+        for(let index=0;index<chunk.length;index+=1){
+          const row=chunk[index];
           if(oddsQueryCount>=queryLimit){
             matches[row.slot]={fixtureId:row.fixtureId,matched:true,eventId:row.eventId,bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_ODDS_QUERY_BUDGET_EXCLUDED_AFTER_MULTI_FALLBACK',matchStrategy:row.matched.strategy||'exact_alias',matchScore:Number.isFinite(row.matched.score)?row.matched.score:1};
             continue;
@@ -269,6 +270,7 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
             if(rateLimited(singleError)){
               oddsCooldown=await liveAdapter.writeCooldown(env,nowMs,singleError?.rateLimit||{});
               stoppedAfterRateLimit=true;
+              for(const remaining of chunk.slice(index+1))matches[remaining.slot]={fixtureId:remaining.fixtureId,matched:true,eventId:remaining.eventId,bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT',matchStrategy:remaining.matched.strategy||'exact_alias',matchScore:Number.isFinite(remaining.matched.score)?remaining.matched.score:1};
               break;
             }
           }
