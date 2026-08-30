@@ -21,6 +21,7 @@ import {
   SETTLEMENT_CRON,
   INTERNAL_LIVE_CRON,
   controllerWithCron,
+  liveOnlyIsolationEnabled,
   liveRuntimeEnv,
   prematchRuntimeEnv
 } from './live-prematch-schedule-v50.js';
@@ -97,9 +98,14 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   const sentinelRunner=sentinel||runBet365FreshnessSentinel;
   const marker=markSentinel||markBet365FreshnessTriggered;
   const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
-  let sentinelResult={ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
-  try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
-  const promoteToPrematch=sentinelResult?.shouldTriggerPrematch===true;
+  const liveOnly=liveOnlyIsolationEnabled(env);
+  let sentinelResult=liveOnly
+    ? {ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY',shouldTriggerPrematch:false}
+    : {ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
+  if(!liveOnly){
+    try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
+  }
+  const promoteToPrematch=!liveOnly&&sentinelResult?.shouldTriggerPrematch===true;
   const hydratedEnv=await withPrivateReviewTelegramEnv(env);
   const liveController=controllerWithCron(controller,INTERNAL_LIVE_CRON);
   const liveEnv=liveRuntimeEnv(hydratedEnv);
@@ -120,6 +126,10 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
 }
 
 export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
+  if(liveOnlyIsolationEnabled(env)){
+    const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});
+    return [skipped(),skipped(),skipped()];
+  }
   const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));
   const followUpRunner=followUp||followUpCachedPrematchReview;
   const settlementRunner=settle||runAutomaticShadowSettlement;
