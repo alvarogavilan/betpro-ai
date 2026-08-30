@@ -7,6 +7,10 @@ function controllerWithCron(controller, cron) {
   return { ...controller, cron };
 }
 
+function liveOnlyIsolationEnabled(env = {}) {
+  return String(env.BETPRO_LIVE_SKIP_PREMATCH_FEED || '').trim().toLowerCase() === 'true';
+}
+
 function liveRuntimeEnv(env = {}) {
   return {
     ...env,
@@ -21,12 +25,13 @@ function liveRuntimeEnv(env = {}) {
 }
 
 function prematchRuntimeEnv(env = {}) {
+  const liveOnly = liveOnlyIsolationEnabled(env);
   return {
     ...env,
     BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
     BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID: '',
     BETPRO_CRON_DAY_INTERVAL_MINUTES: String(env.BETPRO_CRON_DAY_INTERVAL_MINUTES || '60'),
-    BETPRO_LIVE_SKIP_PREMATCH_FEED: 'false',
+    BETPRO_LIVE_SKIP_PREMATCH_FEED: liveOnly ? 'true' : 'false',
     BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
     BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false',
     BETPRO_PREMATCH_CRON_AUTHORITATIVE: 'true',
@@ -40,6 +45,7 @@ export {
   SETTLEMENT_CRON,
   INTERNAL_LIVE_CRON,
   controllerWithCron,
+  liveOnlyIsolationEnabled,
   liveRuntimeEnv,
   prematchRuntimeEnv
 };
