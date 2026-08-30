@@ -1,7 +1,8 @@
 {
-  "schemaVersion": "betpro-youtube-intelligence-v1",
+  "schemaVersion": "betpro-youtube-intelligence-v2",
   "createdAt": "2026-08-29",
-  "purpose": "Discovery-only seed corpus for BetPro AI video intelligence. No source is production authority by itself.",
+  "updatedAt": "2026-08-30",
+  "purpose": "Discovery and evidence ledger for BetPro AI video intelligence. No source is production authority by itself.",
   "hardSafety": {
     "youtubeCanChangeProductionDirectly": false,
     "bet365Mandatory": true,
@@ -48,8 +49,87 @@
       "topics": ["closing_line_value", "positive_ev", "brier_score"],
       "betproUse": ["diagnostic_metric", "calibration_research"],
       "state": "DISCOVERED"
+    },
+    {
+      "videoId": "zq97PFCftNA",
+      "title": "How to Implement Exponential Backoff & Retry Logic (Rate-Limit Handling, 429, 5xx)",
+      "channel": "SystemDR - Scalable System Design",
+      "published": "2025-10-30",
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=zq97PFCftNA",
+      "topics": ["rate_limiting", "retry_after", "exponential_backoff", "jitter"],
+      "betproUse": ["provider_resilience_review"],
+      "state": "CORROBORATED",
+      "corroboration": ["MDN Retry-After", "HTTP semantics", "BetPro current odds-api.io adapter"],
+      "result": "REJECTED_AS_DUPLICATE_IMPLEMENTATION",
+      "reason": "BetPro already parses Retry-After/x-ratelimit-reset, persists cooldown in KV and avoids repeated provider hits during cooldown."
+    },
+    {
+      "videoId": "s3wIoIN_-u4",
+      "title": "How API Rate Limiting Actually Works and How to Build Your Own",
+      "channel": "LearnThatStack",
+      "published": "2026-06-06",
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=s3wIoIN_-u4",
+      "topics": ["rate_limiting", "http_429", "rate_limit_headers", "client_backoff"],
+      "betproUse": ["provider_resilience_review"],
+      "state": "CORROBORATED",
+      "corroboration": ["MDN Retry-After", "BetPro current odds-api.io adapter"],
+      "result": "REJECTED_AS_DUPLICATE_IMPLEMENTATION",
+      "reason": "No new P0 code gap found; existing adapter already honors provider reset metadata/cooldown semantics."
+    },
+    {
+      "title": "Expected Goals (xG) - Explained",
+      "channel": "Stats Perform",
+      "language": "en",
+      "url": "https://vimeo.com/664414944",
+      "topics": ["expected_goals", "shot_quality", "chance_quality"],
+      "betproUse": ["live_statistics_experiment", "probability_model_experiment"],
+      "state": "CORROBORATED",
+      "corroboration": ["Soccermatics", "Training Ground Guru / David Sumpter", "independent xG methodology sources"],
+      "result": "EXPERIMENT_READY",
+      "hypothesis": "Shot-quality features should add calibrated predictive information beyond raw shot counts when legitimate event data is available.",
+      "productionRestriction": "Downstream only; cannot solve missing Bet365 payload and cannot enter production without frozen OOS/prospective validation."
+    },
+    {
+      "title": "DATA FOOTURE #01 | Expected Goal",
+      "channel": "Footure - Football Company",
+      "published": "2024-04-17",
+      "language": "pt",
+      "url": "https://footure.com.br/data-footure-01-expected-goal/",
+      "topics": ["expected_goals", "post_shot_xg", "football_analytics"],
+      "betproUse": ["live_statistics_experiment"],
+      "state": "SUMMARISED",
+      "result": "CLUSTERED_WITH_XG_EXPERIMENT"
+    },
+    {
+      "title": "Rethinking How We Measure Soccer Performance",
+      "channel": "Wharton Moneyball",
+      "published": "2026-07-08",
+      "language": "en",
+      "url": "https://knowledge.wharton.upenn.edu/podcast/moneyball/rethinking-how-we-measure-soccer-performance/",
+      "topics": ["xg_plus", "pre_shot_opportunity", "tracking_data", "chance_creation"],
+      "betproUse": ["live_statistics_experiment", "market_signal_experiment"],
+      "state": "EXPERIMENT_READY",
+      "hypothesis": "Pre-shot dangerous-opportunity features may improve live probability calibration where standard xG is sparse because no shot has yet occurred.",
+      "testDesign": "Freeze feature definitions before evaluation; compare baseline vs baseline+xG+ proxies on Brier score, log loss and Value/CLV-like short-horizon price movement; require OOS/prospective improvement.",
+      "productionRestriction": "Requires legitimate source data and cannot bypass Bet365/3-book/freshness/evidence gates."
     }
   ],
+  "deduplicatedConcepts": {
+    "rate_limit_backoff": {
+      "state": "REJECTED_AS_DUPLICATE_IMPLEMENTATION",
+      "productionChangeRequired": false
+    },
+    "shot_quality_xg": {
+      "state": "EXPERIMENT_READY",
+      "productionChangeRequired": false
+    },
+    "pre_shot_opportunity_xg_plus": {
+      "state": "EXPERIMENT_READY",
+      "productionChangeRequired": false
+    }
+  },
   "priorityQueries": [
     "live football in-play expected goals shot quality betting model",
     "live soccer probability model red card substitution game state",
@@ -60,6 +140,7 @@
     "apuestas en vivo fútbol valor cuotas modelo estadístico",
     "apostas ao vivo futebol valor odds modelo estatístico",
     "football betting model validation overfitting backtest",
+    "API 429 Retry-After caching backoff jitter",
     "X Twitter sports analytics growth truthful content strategy"
   ],
   "promotionStates": [
