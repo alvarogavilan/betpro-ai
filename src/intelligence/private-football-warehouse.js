@@ -13,11 +13,12 @@ function object(value){return value&&typeof value==='object'&&!Array.isArray(val
 function numeric(value){const n=Number(value);return Number.isFinite(n)?n:null;}
 function iso(value){const ms=Date.parse(text(value));return Number.isFinite(ms)?new Date(ms).toISOString():null;}
 function id(value){return text(value);}
-function teamId(value){const valueId=id(value);return valueId?`api-football:team:${valueId}`:'';}
-function playerId(value){const valueId=id(value);return valueId?`api-football:player:${valueId}`:'';}
-function fixtureId(value){const valueId=id(value);return valueId?`api-football:fixture:${valueId}`:'';}
-function competitionId(value){const valueId=id(value);return valueId?`api-football:league:${valueId}`:'';}
-function venueId(value){const valueId=id(value);return valueId?`api-football:venue:${valueId}`:'';}
+function canonical(prefix,value){const valueId=id(value);if(!valueId)return'';return valueId.startsWith(`api-football:${prefix}:`)?valueId:`api-football:${prefix}:${valueId}`;}
+function teamId(value){return canonical('team',value);}
+function playerId(value){return canonical('player',value);}
+function fixtureId(value){return canonical('fixture',value);}
+function competitionId(value){return canonical('league',value);}
+function venueId(value){return canonical('venue',value);}
 function key(...parts){return`${PREFIX}${parts.map(part=>encodeURIComponent(text(part))).join(':')}`;}
 function unique(items=[],identity=(item)=>text(item?.id||item?.canonicalId||JSON.stringify(item)),limit=5000){
   const seen=new Set(),output=[];
@@ -83,7 +84,7 @@ export async function archiveTargetedTeamHistory(env,rawTeamId,fixtures=[],meta=
 export async function ingestSeasonFixtures(env,rows=[],meta={}){
   const store=memoryStore(env);if(!store)return{ok:false,reason:'WAREHOUSE_KV_MISSING'};
   const normalized=list(rows).map(compactFixtureRow).filter(item=>item.canonicalId);
-  const league=text(meta.leagueId||normalized[0]?.competitionId||'unknown'),season=text(meta.season||normalized[0]?.season||'unknown');
+  const league=competitionId(meta.leagueId)||text(normalized[0]?.competitionId)||'unknown',season=text(meta.season||normalized[0]?.season||'unknown');
   const partition=await mergeCollection(store,key('season-fixtures',league,season),normalized,{identity:item=>item.canonicalId,limit:10000,meta:{competitionId:league,season,source:text(meta.source)||'api-football'}});
   const byTeam=new Map();
   for(const fixture of normalized){
