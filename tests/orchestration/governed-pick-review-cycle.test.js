@@ -25,7 +25,7 @@ function consensus(){const timestamp='2026-07-21T15:00:00.000Z';const quotes=[
   {bookmaker:'Bet365',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:2},
   {bookmaker:'SingBet',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:2.04},
   {bookmaker:'Unibet',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:1.98}
-];return{ok:true,quotes,bookmakerCount:3,peerBookmakerCount:2,peerDepthOptional:true,bet365:quotes[0],blockers:[]};}
+];return{ok:true,quotes,bookmakerCount:3,bet365:quotes[0],blockers:[]};}
 function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
 
 test('hands every cached governed prematch candidate to private review instead of only the best pick',async()=>{
@@ -61,20 +61,21 @@ test('requests one idempotent two-leg combination review from two distinct succe
   assert.equal(result.metrics.combinationReviewRequested,true);
 });
 
-test('requires exact fresh Bet365 for a LIVE line while peer bookmakers remain optional',async()=>{
+test('requires Bet365 plus two distinct fresh peers for an exact live line',async()=>{
   const {fetchLiveConsensus}=await loadModule();
   const now='2026-07-21T15:00:00.000Z';
   const payload={updatedAt:now,bookmakers:{
-    Bet365:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2}]}]
+    Bet365:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2}]}],
+    SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}],
+    Unibet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:1.98}]}]
   }};
-  const one=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
-  assert.equal(one.ok,true);
-  assert.equal(one.bookmakerCount,1);
-  assert.equal(one.peerBookmakerCount,0);
-  const peersOnly={updatedAt:now,bookmakers:{SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}],Unibet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:1.98}]}]}};
-  const withoutBet365=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(peersOnly),{status:200})});
-  assert.equal(withoutBet365.ok,false);
-  assert.equal(withoutBet365.blockers.includes('BET365_VERIFICATION_REQUIRED'),true);
+  const three=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
+  assert.equal(three.ok,true);
+  assert.equal(three.bookmakerCount,3);
+  const twoPayload={...payload,bookmakers:{Bet365:payload.bookmakers.Bet365,SingBet:payload.bookmakers.SingBet}};
+  const two=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(twoPayload),{status:200})});
+  assert.equal(two.ok,false);
+  assert.equal(two.blockers.includes('THREE_BOOKMAKER_CONSENSUS_REQUIRED'),true);
 });
 
 test('fetchLiveConsensus never fires an uncoordinated direct request while the shared odds-api.io cooldown is active',async()=>{
@@ -107,15 +108,14 @@ test('builds a governed LIVE canonical pick only with real profiles, live stats,
   assert.equal(proposal.proposal.candidate.kickoff,'');
 });
 
-test('fails closed when LIVE historical profiles or Bet365 are missing',async()=>{
+test('fails closed when LIVE historical profiles or the third bookmaker are missing',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
   const withoutProfiles=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:[],consensus:consensus()});
   assert.equal(withoutProfiles.ok,false);
   assert.equal(withoutProfiles.blockers.includes('HOME_HISTORICAL_PROFILE_REQUIRED'),true);
-  const peerQuotes=consensus().quotes.slice(1);
-  const withoutBet365=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:{ok:false,quotes:peerQuotes,bookmakerCount:2,bet365:null,blockers:['BET365_VERIFICATION_REQUIRED']}});
-  assert.equal(withoutBet365.ok,false);
-  assert.equal(withoutBet365.blockers.includes('BET365_VERIFICATION_REQUIRED'),true);
+  const withoutDepth=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:{ok:false,quotes:consensus().quotes.slice(0,2),bookmakerCount:2,bet365:consensus().quotes[0],blockers:['THREE_BOOKMAKER_CONSENSUS_REQUIRED']}});
+  assert.equal(withoutDepth.ok,false);
+  assert.equal(withoutDepth.blockers.includes('THREE_BOOKMAKER_CONSENSUS_REQUIRED'),true);
 });
 
 test('keeps prematch kickoff mandatory while permitting a fully governed LIVE observation without a fabricated kickoff',()=>{
