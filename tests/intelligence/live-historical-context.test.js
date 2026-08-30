@@ -38,7 +38,7 @@ test('summarizeHeadToHead keeps both team perspectives over the same meetings',a
   assert.equal(result.awayTeam.losses,1);
 });
 
-test('pair cache key is symmetric so the same two teams reuse one historical snapshot',async()=>{
+test('pair cache key preserves home-away orientation for venue-specific history',async()=>{
   const {cacheKey}=await load();
-  assert.equal(cacheKey('api-football:team:20','api-football:team:10'),cacheKey('api-football:team:10','api-football:team:20'));
+  assert.notEqual(cacheKey('api-football:team:20','api-football:team:10'),cacheKey('api-football:team:10','api-football:team:20'));
 });
