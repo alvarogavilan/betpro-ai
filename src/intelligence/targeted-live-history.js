@@ -1,5 +1,6 @@
 import { requestApiFootballRows } from './api-football-backpressure.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
+import { archiveTargetedTeamHistory } from './private-football-warehouse.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const CACHE_PREFIX='live:targeted-history:v1:';
@@ -95,7 +96,7 @@ async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now(),
   const fixtures=list(rows).filter(completed).map(row=>compactFixture(row,id)).filter(item=>item.externalId&&item.season&&item.observedAt);
   const availableSeasons=seasons(fixtures),ready=fixtures.length>0&&availableSeasons.length>=2;
   const result={ready,teamId:id,fixtures,seasons:availableSeasons,fetchedAt:new Date(nowMs).toISOString(),source:'api-football-targeted-history-v1',blockers:ready?[]:['HISTORICAL_BASELINE_INCOMPLETE'],cacheHit:false,archiveHit:false,budget};
-  await Promise.all([writeCache(env,id,result),writeArchive(env,id,result)]);return result;
+  await Promise.all([writeCache(env,id,result),writeArchive(env,id,result),archiveTargetedTeamHistory(env,id,fixtures,{source:result.source,fetchedAt:result.fetchedAt})]);return result;
 }
 function profile(teamName,teamId,result={}){return{name:text(teamName),teamId:rawTeamId(teamId),matches:list(result.fixtures).length,sampleSize:list(result.fixtures).length,seasons:list(result.seasons),fixtures:list(result.fixtures),source:'api-football-targeted-history-v1',baselineReady:true,minimumSeasons:2,fetchedAt:result.fetchedAt,cacheHit:result.cacheHit===true,archiveHit:result.archiveHit===true};}
 function failureCode(error,side){if(error?.rateLimited)return'API_FOOTBALL_RATE_LIMITED';if(error?.budgetExhausted)return'TARGETED_HISTORY_REQUEST_BUDGET_EXHAUSTED';return`${side}_HISTORICAL_FETCH_FAILED`;}
