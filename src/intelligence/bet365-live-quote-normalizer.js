@@ -1,4 +1,4 @@
-const MAX_LIVE_QUOTE_AGE_MS = 90 * 1000;
+const MAX_LIVE_QUOTE_AGE_MS = 60 * 1000;
 const MAX_PICK_QUOTE_AGE_MS = 900 * 1000;
 
 const MARKET_ALIASES = Object.freeze({
@@ -129,14 +129,13 @@ function bet365MarketRows(payload={}){
   return bet365Key && Array.isArray(bookmakers[bet365Key]) ? bookmakers[bet365Key] : [];
 }
 // Read-only diagnostic counters over an already-fetched payload: reuses the same pure helpers as
-// normalizeLiveQuotes/normalizeBet365LiveQuotes without altering their behavior, so it can explain
-// LIVE_MARKET_QUOTES_REQUIRED (row present but dropped at some stage) vs LIVE_MARKET_SIGNAL_REQUIRED
-// (no radar candidate at all, unrelated to this payload) with counts instead of guesswork. No fetch.
+// normalizeLiveQuotes/normalizeBet365LiveQuotes without altering eligibility. The first bucket is
+// the hard <=60s LIVE window; rows up to 900s are diagnostic-only and can never become a pick.
 function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
   const bookmakersReceived=Object.keys(payload?.bookmakers||{});
   const bet365Markets=bet365MarketRows(payload);
   let rowsRaw=0,rowsWithCanonicalMarket=0,rowsWithValidSelectionAndOdd=0,rowsFresh=0,rowsStaleDropped=0;
-  let timestampParseable=0,timestampUnparseable=0,timestampFuture=0,ageWithin90s=0,age90To900s=0,ageOver900s=0;
+  let timestampParseable=0,timestampUnparseable=0,timestampFuture=0,ageWithin60s=0,age60To900s=0,ageOver900s=0;
   let youngestAgeSeconds=null,oldestAgeSeconds=null;
   const timestampSourceCounts={ row:0,market:0,payload:0,missing:0 };
   const canonicalMarketsPresent=new Set(),selectionsPresent=new Set(),linesPresent=new Set(),periodsPresent=new Set();
@@ -165,8 +164,8 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
             const ageSeconds=ageMs/1000;
             youngestAgeSeconds=youngestAgeSeconds===null?ageSeconds:Math.min(youngestAgeSeconds,ageSeconds);
             oldestAgeSeconds=oldestAgeSeconds===null?ageSeconds:Math.max(oldestAgeSeconds,ageSeconds);
-            if(ageMs<=MAX_LIVE_QUOTE_AGE_MS) ageWithin90s+=1;
-            else if(ageMs<=MAX_PICK_QUOTE_AGE_MS) age90To900s+=1;
+            if(ageMs<=MAX_LIVE_QUOTE_AGE_MS) ageWithin60s+=1;
+            else if(ageMs<=MAX_PICK_QUOTE_AGE_MS) age60To900s+=1;
             else ageOver900s+=1;
           }
         }
@@ -194,8 +193,8 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
     bet365RowsTimestampUnparseable:timestampUnparseable,
     bet365RowsTimestampFuture:timestampFuture,
     bet365TimestampSourceCounts:timestampSourceCounts,
-    bet365RowsAgeWithin90s:ageWithin90s,
-    bet365RowsAge90To900s:age90To900s,
+    bet365RowsAgeWithin60s:ageWithin60s,
+    bet365RowsAge60To900s:age60To900s,
     bet365RowsAgeOver900s:ageOver900s,
     bet365YoungestAgeSeconds:youngestAgeSeconds,
     bet365OldestAgeSeconds:oldestAgeSeconds,
