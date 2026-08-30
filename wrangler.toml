@@ -1,6 +1,6 @@
-# Deployment marker: live-only-prematch-provider-isolation-v2-2026-08-30
+# Deployment marker: private-football-warehouse-v3-live-first-2026-08-30
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v50.js"
+main = "src/runtime/live-prematch-entrypoint-v51.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "live-only-x-recovery-v1-2026-08-28"
+BETPRO_RUNTIME_BUILD = "private-football-warehouse-v3-live-first-2026-08-30"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -51,6 +51,11 @@ BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
+# Private internal BetPro football warehouse. It never exposes a public read route.
+# It starts only after the authoritative LIVE cycle completes and uses the shared
+# API-Football backpressure queue so LIVE work always has priority.
+BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
+BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
 # 2026-08-28: explicit CEO recovery mode. This re-enables the repo's existing governed
 # LIVE-only isolation path so PREMATCH acquisition stops consuming provider capacity while
 # the LIVE lane, private human review, Shadow Ledger and approved-social/X flow remain intact.
