@@ -113,6 +113,25 @@ function catalogMatchesAnyFixture(fixtures=[],events=[]){
   if(!fixtureRows.length||!eventRows.length)return false;
   return fixtureRows.some(fixture=>matchLiveEvent(fixture,eventRows)?.matched===true);
 }
+function catalogCoversEveryFixture(fixtures=[],events=[]){
+  const fixtureRows=Array.isArray(fixtures)?fixtures:[];
+  const eventRows=Array.isArray(events)?events:[];
+  if(!fixtureRows.length||!eventRows.length)return false;
+  return fixtureRows.every(fixture=>matchLiveEvent(fixture,eventRows)?.matched===true);
+}
+async function resolveDedicatedLiveCatalogCacheFirst(env={},fixtures=[],nowMs=Date.now()){
+  const fixtureRows=Array.isArray(fixtures)?fixtures:[];
+  if(!fixtureRows.length)return null;
+  const cached=await readLiveCatalogCache(env,nowMs);
+  if(!cached)return null;
+  const events=(Array.isArray(cached.events)?cached.events:[]).filter(event=>liveAdapter.plausibleLiveCatalogEvent(event,nowMs));
+  if(!catalogCoversEveryFixture(fixtureRows,events))return null;
+  const dedicatedCatalogCache={...cached,events};
+  return{
+    catalog:{events,attempts:[],cooldown:null,suppressed:false,cache:{used:true,source:'dedicated_live_catalog',reason:'FULL_FIXTURE_IDENTITY_CACHE',fetchedAt:cached.fetchedAt,ageMs:cached.ageMs,eventsAccepted:events.length}},
+    dedicatedCatalogCache
+  };
+}
 async function resolveLiveCatalogForMatching(env={},fixtures=[],fetchedCatalog={},nowMs=Date.now()){
   const fixtureRows=Array.isArray(fixtures)?fixtures:[];
   const fetchedEvents=Array.isArray(fetchedCatalog?.events)?fetchedCatalog.events:[];
@@ -177,10 +196,17 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   let oddsQueryCount=0;
   let oddsBatchRequests=0;
   const oddsQueryFixtureIds=[];
-  const fetchedCatalog=await liveAdapter.fetchLiveCatalog(env,fetchImpl,nowMs,fixtures);
-  const resolvedCatalog=await resolveLiveCatalogForMatching(env,fixtures,fetchedCatalog,nowMs);
-  let catalog=resolvedCatalog.catalog;
-  let dedicatedCatalogCache=resolvedCatalog.dedicatedCatalogCache;
+  const cachedCatalog=await resolveDedicatedLiveCatalogCacheFirst(env,fixtures,nowMs);
+  let catalog,dedicatedCatalogCache;
+  if(cachedCatalog){
+    catalog=cachedCatalog.catalog;
+    dedicatedCatalogCache=cachedCatalog.dedicatedCatalogCache;
+  }else{
+    const fetchedCatalog=await liveAdapter.fetchLiveCatalog(env,fetchImpl,nowMs,fixtures);
+    const resolvedCatalog=await resolveLiveCatalogForMatching(env,fixtures,fetchedCatalog,nowMs);
+    catalog=resolvedCatalog.catalog;
+    dedicatedCatalogCache=resolvedCatalog.dedicatedCatalogCache;
+  }
   const payloads={};
   const matches=[];
   const payloadCache={attempted:false,hits:0,misses:0};
@@ -282,4 +308,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v92',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsBatchRequests,oddsQueryFixtureIds,matches}};
 }
 
-module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,MULTI_ODDS_MAX_EVENTS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,normalizedIdentityTokens,canonicalSquadQualifier,squadIdentitySignature,teamSquadIdentityCompatible,fixtureSquadIdentityCompatible,aliasFixture,aliasCatalog,matchLiveEvent,catalogMatchesAnyFixture,resolveLiveCatalogForMatching,decoratePayload,fetchReusableOddsPayload,fetchReusableOddsPayloadBatch,fetchBet365LivePayloads};
+module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,MULTI_ODDS_MAX_EVENTS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,normalizedIdentityTokens,canonicalSquadQualifier,squadIdentitySignature,teamSquadIdentityCompatible,fixtureSquadIdentityCompatible,aliasFixture,aliasCatalog,matchLiveEvent,catalogMatchesAnyFixture,catalogCoversEveryFixture,resolveDedicatedLiveCatalogCacheFirst,resolveLiveCatalogForMatching,decoratePayload,fetchReusableOddsPayload,fetchReusableOddsPayloadBatch,fetchBet365LivePayloads};
