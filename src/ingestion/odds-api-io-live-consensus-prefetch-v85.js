@@ -126,9 +126,10 @@ async function resolveDedicatedLiveCatalogCacheFirst(env={},fixtures=[],nowMs=Da
   if(!cached)return null;
   const events=(Array.isArray(cached.events)?cached.events:[]).filter(event=>liveAdapter.plausibleLiveCatalogEvent(event,nowMs));
   if(!catalogCoversEveryFixture(fixtureRows,events))return null;
+  const activeCooldown=await liveAdapter.readCooldown(env,nowMs);
   const dedicatedCatalogCache={...cached,events};
   return{
-    catalog:{events,attempts:[],cooldown:null,suppressed:false,cache:{used:true,source:'dedicated_live_catalog',reason:'FULL_FIXTURE_IDENTITY_CACHE',fetchedAt:cached.fetchedAt,ageMs:cached.ageMs,eventsAccepted:events.length}},
+    catalog:{events,attempts:[],cooldown:activeCooldown||null,suppressed:Boolean(activeCooldown),cache:{used:true,source:'dedicated_live_catalog',reason:activeCooldown?'RATE_LIMIT_COOLDOWN_IDENTITY_CACHE':'FULL_FIXTURE_IDENTITY_CACHE',fetchedAt:cached.fetchedAt,ageMs:cached.ageMs,eventsAccepted:events.length}},
     dedicatedCatalogCache
   };
 }
