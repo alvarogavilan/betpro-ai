@@ -1,4 +1,4 @@
-# Deployment marker: live-only-x-recovery-v1-2026-08-28
+# Deployment marker: live-only-prematch-provider-isolation-v2-2026-08-30
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v50.js"
 compatibility_date = "2026-07-09"
