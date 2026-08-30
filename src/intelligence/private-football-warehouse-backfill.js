@@ -1,6 +1,7 @@
 import { requestApiFootballRows } from './api-football-backpressure.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 import { memoryStore } from '../services/memory-service.js';
+import { indexFixtureRows, indexPlayerRows } from './private-football-directory.js';
 import {
   ingestSeasonFixtures,
   ingestRichFixtureRows,
@@ -81,9 +82,12 @@ async function runSeasonTask(env,state,options){
   if(state.cursor>=state.targets.length)return{ran:false};
   const target=state.targets[state.cursor];
   const rows=await apiCall(env,'/fixtures',{league:target.leagueId,season:target.season,status:'FT-AET-PEN'},options,false);
-  const ingested=await ingestSeasonFixtures(env,rows,{leagueId:target.leagueId,season:target.season,source:'api-football-world-backfill-v2'});
+  const [ingested,directory]=await Promise.all([
+    ingestSeasonFixtures(env,rows,{leagueId:target.leagueId,season:target.season,source:'api-football-world-backfill-v2'}),
+    indexFixtureRows(env,rows)
+  ]);
   enqueueSeasonChildren(state,target,rows);state.cursor+=1;state.completedTargets+=1;state.completed.season+=1;
-  return{ran:true,kind:'season',target,summary:{fixtures:Number(ingested.count||0),teams:Number(ingested.teams||0),detailChunksAdded:chunks(completedFixtureIds(rows)).length}};
+  return{ran:true,kind:'season',target,summary:{fixtures:Number(ingested.count||0),teams:Number(ingested.teams||0),detailChunksAdded:chunks(completedFixtureIds(rows)).length,directory}};
 }
 async function runDetailTask(env,state,options){
   const task=state.detailQueue.shift();if(!task)return{ran:false};
@@ -93,15 +97,21 @@ async function runDetailTask(env,state,options){
 async function runPlayerTask(env,state,options){
   const task=state.playerQueue.shift();if(!task)return{ran:false};
   const payload=await apiCall(env,'/players',{league:task.leagueId,season:task.season,page:task.page},options,true),rows=list(payload?.response),paging=object(payload?.paging);
-  const ingested=await ingestLeaguePlayerPage(env,rows,{leagueId:task.leagueId,season:task.season,source:'api-football-player-season-backfill-v1'}),current=Number(paging.current||task.page||1),total=Math.max(current,Number(paging.total||current));
+  const [ingested,directory]=await Promise.all([
+    ingestLeaguePlayerPage(env,rows,{leagueId:task.leagueId,season:task.season,source:'api-football-player-season-backfill-v1'}),
+    indexPlayerRows(env,rows)
+  ]),current=Number(paging.current||task.page||1),total=Math.max(current,Number(paging.total||current));
   if(current<total)state.playerQueue.unshift({...task,page:current+1});state.completed.player+=1;
-  return{ran:true,kind:'player',target:task,summary:{...ingested,page:current,totalPages:total}};
+  return{ran:true,kind:'player',target:task,summary:{...ingested,page:current,totalPages:total,directory}};
 }
 async function runTeamTask(env,state,options){
   const task=state.teamQueue.shift();if(!task)return{ran:false};
   if(task.kind==='squad'){
     const rows=await apiCall(env,'/players/squads',{team:task.teamId},options,false),record=object(rows[0]);
-    const ingested=await ingestRoster(env,{teamId:task.teamId,season:'current',team:record.team,players:list(record.players),source:'api-football-squad-backfill-v1'});state.completed.team+=1;return{ran:true,kind:'team-squad',target:task,summary:ingested};
+    const [ingested,directory]=await Promise.all([
+      ingestRoster(env,{teamId:task.teamId,season:'current',team:record.team,players:list(record.players),source:'api-football-squad-backfill-v1'}),
+      indexPlayerRows(env,list(record.players))
+    ]);state.completed.team+=1;return{ran:true,kind:'team-squad',target:task,summary:{...ingested,directory}};
   }
   const rows=await apiCall(env,'/transfers',{team:task.teamId},options,false),ingested=await ingestTransfers(env,task.teamId,rows,{source:'api-football-transfer-backfill-v1'});state.completed.team+=1;return{ran:true,kind:'team-transfers',target:task,summary:ingested};
 }
