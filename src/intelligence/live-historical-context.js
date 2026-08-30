@@ -67,7 +67,7 @@ export async function getLiveHistoricalContext(env={},input={},options={}){
   const profileLoader=typeof options.profileLoader==='function'?options.profileLoader:getMatchHistoricalProfile;
   const internal=await internalReader(env,{homeTeamId,awayTeamId,fixtureId:input.fixtureId,season:input.season});
   let base=internalHistoricalBase(internal,homeTeamId,awayTeamId,limit),source='betpro-private-football-warehouse',hotPathProviderCalls=0;
-  if(!base&&options.allowProviderFallback===false){
+  if(!base&&options.allowProviderFallback!==true){
     base=localMissBase(homeTeamId,awayTeamId);
     source='betpro-private-football-warehouse-local-only';
   }else if(!base){
@@ -75,7 +75,7 @@ export async function getLiveHistoricalContext(env={},input={},options={}){
     source='betpro-local-football-library';hotPathProviderCalls=base?.targetedFallback?.requests||0;
   }
   const homeFixtures=list(base?.homeFixtures),awayFixtures=list(base?.awayFixtures),headToHead=list(base?.headToHead);
-  const result={...base,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source,private:true,hotPathProviderCalls,providerFallbackAllowed:options.allowProviderFallback!==false,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES}};
+  const result={...base,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source,private:true,hotPathProviderCalls,providerFallbackAllowed:options.allowProviderFallback===true,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES}};
   if(result.available===true&&list(result.blockers).length===0)await writeCache(store,key,result);
   return result;
 }
