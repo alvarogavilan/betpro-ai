@@ -1,0 +1,59 @@
+{
+  "version": "video-intelligence-cycle-2026-08-30-05",
+  "recordedAt": "2026-08-30T11:05:00Z",
+  "priority": "LIVE_P0",
+  "productionBoundary": {
+    "mainAtReview": "e61296e165a978453098061d917cc51d9368c3df",
+    "prematchFrozen": true,
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "valuePositiveRequired": true,
+    "evidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false
+  },
+  "materialSafetyFinding": {
+    "status": "CORRECTED_IN_MAIN",
+    "finding": "PR #1244 had made LIVE peer-bookmaker depth optional, contradicting the permanent >=3-bookmaker contract for this research lane.",
+    "resolution": "PR #1247 restored the pre-#1244 Bet365 + >=3 exact-bookmaker consensus implementation and added a regression guard against peerDepthOptional/peerDepthMandatory:false.",
+    "merge": "e61296e165a978453098061d917cc51d9368c3df"
+  },
+  "findings": [
+    {
+      "id": "VI05_GAME_STATE_XG_SOT_NORMALIZATION",
+      "status": "EXPERIMENT_ONLY",
+      "discovery": "Public football analytics teaching around xG and game state motivated a current literature check.",
+      "corroboration": "Skripnikov, Cemek and Gillman (2026) model minute-level xG and shots-on-target across Europe's top five leagues and find systematic nonlinear effects from score differential, red-card differential and home status.",
+      "hypothesis": "For LIVE forecasting, context-normalized xG/SOT features should improve probability calibration versus raw rolling xG/SOT when score state or manpower state is non-neutral.",
+      "validation": {
+        "design": "Frozen historical development -> untouched OOS holdout -> prospective shadow cohort",
+        "primaryMetrics": ["Brier score", "log loss", "calibration error"],
+        "secondaryMetrics": ["market-relative CLV", "decision coverage"],
+        "promotionRule": "No production influence unless calibration improves OOS and prospectively without degrading existing safety gates."
+      }
+    },
+    {
+      "id": "VI05_ACTION_VALUE_XT_EPVA",
+      "status": "RESEARCH_QUEUE",
+      "discovery": "Friends of Tracking / Soccermatics public video tutorials on expected threat, pitch control and valuing actions.",
+      "hypothesis": "Possession/action-value features may add information beyond shot-count momentum for LIVE pressure assessment.",
+      "validation": "Research only until lawful data coverage and prospective calibration tests exist; does not delay current pick pipeline."
+    }
+  ],
+  "rejectedPatterns": [
+    "martingale or staking systems presented as an edge",
+    "guaranteed-profit or safe-bet claims",
+    "loss chasing",
+    "uncorroborated tipster win-rate claims",
+    "video-derived thresholds promoted directly to production"
+  ],
+  "currentLiveTruth": {
+    "post1247ProductionDeploymentVerified": false,
+    "post1247LiveCycleVerified": false,
+    "lastKnownDeepCutBeforeCurrentMain": "Bet365 matched payloads -> statistics eligibility -> LIVE_STATS_EMPTY",
+    "requiredNextEvidence": "Exact e61296e production deployment followed by a natural LIVE cycle and first N>0->0 funnel stage."
+  }
+}
