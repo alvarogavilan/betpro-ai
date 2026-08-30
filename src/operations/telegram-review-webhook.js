@@ -1,5 +1,6 @@
 import {handleTelegramPickReviewWebhook} from './private-telegram-pick-admin.js';
 import {handleCombinationTelegramReviewWebhook} from './combination-review-admin.js';
+import {handleCeoLiveFeedbackCallback} from './ceo-live-candidate-feedback.js';
 import {privateReviewTelegramCredentialPairs} from './private-review-telegram-sender.js';
 
 function text(value){return String(value??'').trim();}
@@ -11,6 +12,7 @@ function privateCallbackEnvironment(env={},body={}){
 export async function handleTelegramReviewWebhook(request,env={},options={}){
   let body=null;try{body=await request.clone().json();}catch{}
   const data=text(body?.callback_query?.data);
+  if(data.startsWith('ceo:'))return handleCeoLiveFeedbackCallback(request,env,options);
   if(data.startsWith('combo:'))return handleCombinationTelegramReviewWebhook(request,env,options);
   return handleTelegramPickReviewWebhook(request,privateCallbackEnvironment(env,body));
 }
