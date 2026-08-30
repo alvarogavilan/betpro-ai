@@ -28,11 +28,12 @@ test('market evidence prioritizes current first-half shots and regular XI',async
   assert.equal(evidence.firstHalf.home.matches,40);
   assert.equal(evidence.h2hMatches,3);
   assert.equal(evidence.current.homeLineup.matched,11);
-  assert.equal(evidence.current.homeLineup.regular,11);
+  assert.equal(evidence.current.homeLineup.regular,9);
+  assert.equal(evidence.current.homeLineup.regularPct,81.8);
   const message=mod.buildMessage(candidate,evidence);
   assert.match(message,/Tiros a puerta: <b>6<\/b>/);
   assert.match(message,/40 partidos/);
   assert.match(message,/H2H: <b>3<\/b>/);
   assert.match(message,/contexto secundario/);
-  assert.match(message,/11\/11 titulares con histórico/);
+  assert.match(message,/9 regulares/);
 });
