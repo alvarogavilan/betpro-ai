@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "betpro-video-intelligence-cycle-v1",
+  "cycle": "2026-08-30-04",
+  "sourceOfTruthMain": "14b9c69615821c0c4e8554fb60aef9e35e844df3",
+  "productionVersionAtCycleStart": "51eb29e4-54ae-44bc-a950-f388f259419d",
+  "purpose": "Expand public video discovery without allowing video claims to bypass BetPro evidence gates. P0 remains the current LIVE funnel.",
+  "logicalWorkforce": {
+    "model": "agent-swarm-work-queue",
+    "literalHumanEmployeesClaimed": false,
+    "maxLogicalTaskShards": 1000000,
+    "sharedEvidenceLedger": true,
+    "deduplicateByConcept": true,
+    "promotionRequiresIndependentCorroboration": true,
+    "productionRequiresFrozenOOSOrProspectiveValidation": true
+  },
+  "hardGatesUnchanged": {
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "positiveValueRequired": true,
+    "historicalEvidenceRequired": true,
+    "sportingEvidenceRequired": true,
+    "marketEvidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false
+  },
+  "sources": [
+    {
+      "videoId": "MFYdwr5tL74",
+      "title": "Football Betting Algorithm in Python Explained",
+      "channel": "Liam Hartley",
+      "published": "2021-10-10",
+      "language": "en",
+      "topics": ["football_model", "xg", "value_betting", "architecture", "betting_log"],
+      "state": "SUMMARISED",
+      "claimCluster": "model_plus_market_value",
+      "betproMapping": ["PROBABILITY", "VALUE", "AUDIT_LOG"],
+      "action": "KEEP_AS_DOWNSTREAM_EXPERIMENT",
+      "reason": "Useful architecture and audit ideas, but it cannot solve the current upstream Bet365 payload/market-depth bottleneck."
+    },
+    {
+      "videoId": "exJrJZMEcH4",
+      "title": "How xG (Expected Goals) Can Give You an Edge in In-Play Football Betting | Live Data Explained",
+      "channel": "Soccer Scanner",
+      "published": "2025-11-10",
+      "language": "en",
+      "topics": ["live_xg", "momentum", "dangerous_attacks", "over_under", "next_goal"],
+      "state": "CORROBORATED",
+      "corroboration": ["existing BetPro xG/shot-quality experiment", "Stats Perform xG material", "independent football analytics literature"],
+      "claimCluster": "contextual_live_pressure",
+      "betproMapping": ["LIVE_STATISTICS", "MARKET_SIGNALS", "PROBABILITY"],
+      "action": "EXPERIMENT_READY",
+      "hypothesis": "Context-adjusted xG/shot-quality plus pressure persistence may improve short-horizon goal probability calibration beyond raw shots alone.",
+      "restriction": "Do not promote until legitimate source data exists and frozen OOS/prospective validation improves Brier/log loss and market-price diagnostics."
+    },
+    {
+      "title": "Bettor Days Ahead Ep#1 | When is a bet ACTUALLY a bet?",
+      "channel": "Odds Now / Bettor Days Ahead",
+      "published": "2025-02-17",
+      "language": "en",
+      "topics": ["value", "probability", "market_information", "model_information", "opportunity_definition"],
+      "state": "CORROBORATED",
+      "claimCluster": "value_before_outcome",
+      "betproMapping": ["VALUE", "MARKET_EVIDENCE", "COMMITTEE"],
+      "action": "REINFORCE_EXISTING_GATE",
+      "reason": "Supports the existing rule that outcome/hit-rate alone is not evidence of edge; price and probability must be evaluated together."
+    },
+    {
+      "title": "Incremental content-creation improvement / analytics workflow",
+      "channel": "Tech Troublemaker",
+      "language": "en",
+      "topics": ["content_iteration", "analytics", "engagement", "small_controlled_changes"],
+      "state": "SUMMARISED",
+      "claimCluster": "controlled_growth_experiments",
+      "betproMapping": ["X_GROWTH", "CONTENT_FACTORY"],
+      "action": "EXPERIMENT_READY_NON_P0",
+      "hypothesis": "Change one content variable at a time and attribute engagement deltas instead of making many simultaneous changes.",
+      "restriction": "Must not delay the first real LIVE pick and must use verified X metrics only."
+    }
+  ],
+  "deduplicatedFindings": [
+    {
+      "concept": "xg_plus_momentum",
+      "status": "EXPERIMENT_READY",
+      "productionChangeNow": false,
+      "why": "Downstream model improvement; current P0 must first obtain fresh Bet365 payload and sufficient exact-market bookmaker depth."
+    },
+    {
+      "concept": "value_before_result",
+      "status": "ALREADY_IMPLEMENTED",
+      "productionChangeNow": false,
+      "why": "BetPro already requires positive Value/EV."
+    },
+    {
+      "concept": "model_audit_log",
+      "status": "ALREADY_IMPLEMENTED_OR_PARTIAL",
+      "productionChangeNow": false,
+      "why": "Shadow Ledger and evidence references already provide the governed audit path."
+    },
+    {
+      "concept": "single_variable_growth_tests",
+      "status": "EXPERIMENT_READY_NON_P0",
+      "productionChangeNow": false,
+      "why": "Useful for X after pick production is functioning."
+    }
+  ],
+  "p0ChangesAlreadyAppliedFromVideoIntelligenceToday": [
+    {
+      "pr": 1236,
+      "change": "Batch Odds-API.io LIVE payload recovery through multi-event odds endpoint to reduce request pressure.",
+      "status": "MERGED_AND_DEPLOYED"
+    },
+    {
+      "pr": 1239,
+      "change": "Query Bet365-filtered LIVE catalog first to avoid an unnecessary unfiltered catalog request on the happy path.",
+      "status": "MERGED_AND_DEPLOYED"
+    }
+  ],
+  "nextPriority": "Read the first real post-PR-1239 LIVE cycle and only patch the earliest N>0->0 stage. Continue video research in parallel, but no downstream model/growth experiment may delay that production read."
+}
