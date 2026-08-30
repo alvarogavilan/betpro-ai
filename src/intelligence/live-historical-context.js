@@ -10,7 +10,7 @@ function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
 function num(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function rawTeamId(value){const input=text(value);return input.includes(':')?input.split(':').pop():input;}
-function pairKey(homeTeamId,awayTeamId){return[rawTeamId(homeTeamId),rawTeamId(awayTeamId)].sort().join(':');}
+function pairKey(homeTeamId,awayTeamId){return`${rawTeamId(homeTeamId)}:${rawTeamId(awayTeamId)}`;}
 function cacheKey(homeTeamId,awayTeamId){return`${CACHE_PREFIX}${encodeURIComponent(pairKey(homeTeamId,awayTeamId))}`;}
 function fixtureTime(row={}){return Date.parse(row?.data?.date||row?.observedAt||row?.source?.observedAt||'')||0;}
 function score(row={}){
