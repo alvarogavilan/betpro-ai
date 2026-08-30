@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 
+// LIVE reads this index only from local storage; provider access belongs to bounded backfill, never the hot path.
 class MemoryKV{constructor(){this.map=new Map();}async get(key){return this.map.get(key)??null;}async put(key,value){this.map.set(key,value);}}
 let seq=0;async function load(){seq+=1;return import(`../../src/intelligence/football-individual-warehouse.js?test=${seq}`);}
 
