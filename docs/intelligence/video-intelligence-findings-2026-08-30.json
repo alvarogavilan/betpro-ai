@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "betpro-video-intelligence-findings-v1",
+  "observedAt": "2026-08-30T00:51:00Z",
+  "scope": "P0 LIVE-first research; discovery videos plus independent corroboration",
+  "currentMain": "8b551a9b0f2e199d35c2c63fd6b2e91f93b6c4f9",
+  "hardSafety": {
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "positiveValueRequired": true,
+    "evidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false
+  },
+  "findings": [
+    {
+      "id": "VID-2026-08-30-001",
+      "topic": "provider_rate_limit_retry_after_cooldown",
+      "discoveryClass": "video_and_engineering_material",
+      "state": "CORROBORATED",
+      "productionImpact": "NO_CHANGE_REQUIRED",
+      "claim": "429 handling should honor provider reset/Retry-After information, fail closed during cooldown, reuse only bounded fresh cache, and avoid retry storms.",
+      "independentEvidence": [
+        "https://developers.cloudflare.com/fundamentals/api/reference/limits/",
+        "https://developers.cloudflare.com/durable-objects/best-practices/error-handling/",
+        "https://developers.cloudflare.com/changelog/post/2026-03-12-retry-after-header-for-1xxx-errors/"
+      ],
+      "betproVerification": {
+        "files": [
+          "src/ingestion/odds-api-io-bet365-live-adapter.js",
+          "src/ingestion/odds-api-io-live-consensus-prefetch-v85.js"
+        ],
+        "result": "Existing LIVE adapter already parses x-ratelimit-reset and Retry-After, persists a governed cooldown, distinguishes daily-quota exhaustion, and reuses only bounded cache during cooldown. The consensus prefetch stops further provider queries after 429 and preserves the 15-minute payload hard age. No P0 code patch is justified from this finding."
+      }
+    },
+    {
+      "id": "VID-2026-08-30-002",
+      "topic": "continuous_probability_calibration",
+      "state": "EXPERIMENT_READY",
+      "productionImpact": "DOWNSTREAM_EXPERIMENT_ONLY",
+      "claim": "LIVE probability models should be judged with proper scoring rules and time/game-state calibration rather than hit rate alone.",
+      "independentEvidence": [
+        "https://www.tandfonline.com/doi/full/10.1080/00031305.2021.1967781",
+        "https://arxiv.org/abs/2106.14345",
+        "https://arxiv.org/abs/2607.00164"
+      ],
+      "hypothesis": "A frozen state-conditioned calibration layer using score difference, match minute and existing LIVE signal state will improve Brier/log-loss and reliability versus the current raw probability output without reducing OOS Value quality.",
+      "testProtocol": "Historical/holdout or prospective only. Compare raw versus calibrated probabilities by Brier score, log loss, reliability bins and market-relative skill. No production promotion unless pre-registered OOS improvement survives and all existing gates remain unchanged."
+    },
+    {
+      "id": "VID-2026-08-30-003",
+      "topic": "red_card_and_substitution_state",
+      "state": "EXPERIMENT_READY",
+      "productionImpact": "DOWNSTREAM_EXPERIMENT_ONLY",
+      "claim": "Red cards and the immediate tactical/substitution response are material state changes and should be represented explicitly rather than hidden inside generic momentum.",
+      "independentEvidence": [
+        "https://runrepeat.com/red-card-study"
+      ],
+      "hypothesis": "Explicit red-card timing, team affected, score state and substitution-within-window features improve LIVE probability calibration and market-signal precision beyond generic momentum features.",
+      "testProtocol": "Freeze feature definitions before evaluation; stratify by minute and score state; compare against matched no-red-card controls and existing model; require OOS improvement and stable effects across leagues before promotion."
+    },
+    {
+      "id": "VID-2026-08-30-004",
+      "topic": "clv_short_horizon_price_diagnostic",
+      "state": "EXPERIMENT_READY",
+      "productionImpact": "DOWNSTREAM_EXPERIMENT_ONLY",
+      "claim": "For LIVE picks, short-horizon post-entry price movement can serve as a market-health diagnostic analogous to CLV, but it is not itself proof of profit.",
+      "discoveryVideos": [
+        "https://www.youtube.com/watch?v=TCR4Lke3vGA",
+        "https://www.youtube.com/watch?v=CMYacWc27pI"
+      ],
+      "hypothesis": "Candidates that pass current gates and subsequently move in BetPro's predicted direction over fixed 30s/60s/120s horizons will show better long-run calibration and realized Value than candidates without favorable movement.",
+      "testProtocol": "Paper/shadow only; use exact same market/selection/line and timestamped prices; no retroactive horizon selection; evaluate alongside realized results, Brier/log loss and bookmaker margin removal."
+    }
+  ],
+  "rejectedPatterns": [
+    "martingale",
+    "loss chasing",
+    "guaranteed profit",
+    "sure bet claims without executable cross-book identity and settlement proof",
+    "fixed match claims",
+    "hit-rate-only systems without price/probability context"
+  ],
+  "p0Conclusion": "No newly researched video-derived idea justifies a production change to the current LIVE provider path. The highest-priority infrastructure lesson is already implemented. Research improvements belong downstream in frozen experiments and must not delay the next real LIVE pick cycle."
+}
