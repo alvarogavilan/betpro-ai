@@ -1,0 +1,57 @@
+{
+  "version": "video-intelligence-cycle-2026-08-30-06",
+  "recordedAt": "2026-08-30T11:43:00Z",
+  "priority": "LIVE_P0",
+  "productionBoundary": {
+    "mainAtReview": "021f15b2f3579c6f2d5b3e306f62b8dd6b6358b5",
+    "prematchFrozen": true,
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "valuePositiveRequired": true,
+    "evidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false,
+    "newSpend": 0
+  },
+  "currentLiveTruth": {
+    "post1247ProductionDeploymentVerified": false,
+    "post1247LiveCycleVerified": false,
+    "lastKnownDeepCut": "Bet365 matched payloads -> statistics eligibility -> LIVE_STATS_EMPTY",
+    "doNotPatchUntil": "A natural LIVE cycle on the restored >=3-bookmaker main confirms LIVE_STATS_EMPTY remains the first N>0->0 cut."
+  },
+  "findings": [
+    {
+      "id": "VI06_API_FOOTBALL_FIXTURE_DETAIL_STATS_FALLBACK",
+      "status": "P0_READY_CONDITIONAL",
+      "discovery": "Public API integration/video research around reducing repeated per-resource polling prompted a direct check of API-Football's current guidance.",
+      "independentCorroboration": [
+        "API-Football official guide (2026): /fixtures?id=FIXTURE_ID returns fixture detail with embedded events, lineups, statistics and players.",
+        "API-Football official World Cup 2026 guide: /fixtures?ids=ID1-ID2-ID3 supports up to 20 fixture IDs and returns embedded events, lineups, statistics and players.",
+        "API-Football official call-saving tutorial: fixture detail can replace separate lineups/statistics/players calls when those resources are needed together."
+      ],
+      "hypothesis": "If /fixtures/statistics remains empty for an otherwise matched, live, statistics-eligible fixture, one bounded fixture-detail request for the exact same API-Football fixture ID may recover the provider's embedded statistics without relaxing data-quality gates. Multiple affected fixture IDs should be batched through ids= when possible.",
+      "implementationRule": "Do not deploy speculatively. Activate only after post-#1247 production evidence reconfirms LIVE_STATS_EMPTY as the first cut. Reuse the exact matched fixture ID; reject missing/mismatched identities; preserve provider rate-limit/backoff and fail closed on absent embedded statistics.",
+      "validation": {
+        "requiredTests": [
+          "first statistics call empty -> exact fixture-detail fallback recovers embedded statistics",
+          "fallback cannot substitute a different fixture identity",
+          "empty embedded statistics still fail LIVE_STATS_EMPTY",
+          "429/provider errors do not trigger retry storms",
+          "batch path never exceeds 20 IDs and preserves mapping"
+        ],
+        "promotion": "Small PR -> focused regression -> Cloudflare compile/preview -> natural LIVE production evidence."
+      }
+    }
+  ],
+  "rejectedPatterns": [
+    "martingale",
+    "guaranteed profit",
+    "safe-bet claims",
+    "loss chasing",
+    "uncorroborated thresholds",
+    "loosening Bet365, >=3-bookmaker, freshness, Value, evidence, committee, Shadow Ledger or human-review gates"
+  ]
+}
