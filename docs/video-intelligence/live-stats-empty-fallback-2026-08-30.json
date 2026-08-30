@@ -1,0 +1,79 @@
+{
+  "schema": "BETPRO_VIDEO_INTELLIGENCE_FINDING_V1",
+  "findingId": "VI-LIVE-STATS-EMPTY-FIXTURE-DETAIL-FALLBACK-2026-08-30",
+  "createdAt": "2026-08-30T09:46:00Z",
+  "priority": "P0",
+  "status": "FROZEN_P0_HYPOTHESIS_AWAITING_POST_1243_PRODUCTION",
+  "productionBaseSha": "45810d9e0dcc7e30dad980ed689882d480f5fe54",
+  "currentDeepestKnownCut": {
+    "stage": "LIVE_STATISTICS_RECOVERY",
+    "code": "LIVE_STATS_EMPTY",
+    "evidence": "PR #1243 records the last deep LIVE funnel reaching Bet365-matched payloads and statistics eligibility before empty statistics stopped progression."
+  },
+  "discoveryPolicy": {
+    "videoIsDiscoveryOnly": true,
+    "transcriptsCopied": false,
+    "martingaleRejected": true,
+    "guaranteedProfitClaimsRejected": true,
+    "chasingRejected": true,
+    "independentCorroborationRequired": true
+  },
+  "sources": [
+    {
+      "kind": "official_documentation",
+      "publisher": "API-Football",
+      "title": "How to save calls to the API",
+      "url": "https://www.api-football.com/news/post/how-to-save-calls-to-the-api",
+      "actionableClaim": "Fixture-level responses can consolidate match data and reduce redundant endpoint calls."
+    },
+    {
+      "kind": "official_documentation",
+      "publisher": "API-Football",
+      "title": "API-Football guide",
+      "url": "https://www.api-football.com/news/post/api-football-new-release",
+      "actionableClaim": "Live fixture statistics are updated during matches; coverage may vary by competition."
+    },
+    {
+      "kind": "official_documentation",
+      "publisher": "API-Football",
+      "title": "API-Sports optimization guidance",
+      "url": "https://www.api-football.com/news/post/how-to-optimize-api-sports-calls-and-quota-usage",
+      "actionableClaim": "Avoid duplicate calls and batch fixture-related data when possible, including fixture ids."
+    }
+  ],
+  "hypothesis": {
+    "statement": "If the first bounded /fixtures/statistics request for a Bet365-matched LIVE fixture returns an empty non-error response, use the second permitted attempt to query fixture detail (/fixtures?id=ID, or ids batching when multiple targets exist) and extract embedded statistics instead of repeating the identical empty statistics endpoint.",
+    "newProvider": false,
+    "newSpend": false,
+    "changesPickGates": false,
+    "maxAdditionalAttempts": 1,
+    "sameProvider": "API-Football"
+  },
+  "promotionGate": {
+    "requiresPost1243NaturalLiveCycle": true,
+    "promoteOnlyIfBlockerStill": "LIVE_STATS_EMPTY",
+    "requiresFocusedTests": true,
+    "requiresCloudflarePreview": true,
+    "requiresOOSOrProspectiveValidation": true,
+    "mustPreserve": [
+      "BET365_MANDATORY",
+      "MIN_VALID_BOOKMAKERS_GTE_3",
+      "QUOTE_FRESHNESS_LTE_900_SECONDS",
+      "POSITIVE_VALUE",
+      "HISTORICAL_EVIDENCE",
+      "SPORTING_EVIDENCE",
+      "MARKET_EVIDENCE",
+      "COMMITTEE_VETOES",
+      "SHADOW_LEDGER",
+      "HUMAN_REVIEW"
+    ]
+  },
+  "measurableAcceptance": [
+    "A post-#1243 natural LIVE cycle still demonstrates LIVE_STATS_EMPTY on a Bet365-matched payload fixture.",
+    "Fixture-detail fallback returns non-empty current statistics for at least one otherwise-empty eligible fixture without exceeding the existing bounded retry count.",
+    "No provider rate-limit retry is introduced.",
+    "No PREMATCH provider execution is re-enabled.",
+    "No pick-quality or publication gate changes."
+  ],
+  "runtimeAction": "NONE_UNTIL_PROMOTION_GATE_PASSES"
+}
