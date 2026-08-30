@@ -5,6 +5,7 @@ import backpressure from '../intelligence/api-football-backpressure.js';
 import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
 import { getLiveHistoricalContext } from '../intelligence/live-historical-context.js';
 import { detectBet365EarlyDislocations } from '../intelligence/bet365-early-dislocation-radar.js';
+import { readBet365DislocationWatchlist, rank as dislocationWatchRank } from '../intelligence/bet365-dislocation-watchlist.js';
 import { loadPickLibraryEvidence } from '../knowledge/pick-library-evidence.js';
 import { bootstrapLiveRegistrySnapshot } from '../knowledge/live-registry-bootstrap.js';
 import { criticalWindowActive } from '../intelligence/api-football-priority-reservation.js';
@@ -52,10 +53,12 @@ function fixtureQueryPriority(event = {}) {
   const recommendedMarkets = Array.isArray(event?.radar?.recommendedMarkets) ? event.radar.recommendedMarkets.length : 0;
   const signalCount = Number(event?.radar?.signalCount || 0);
   const momentum = Math.abs(Number(event?.radar?.momentumScore || 0));
+  const watchPriority = Math.max(0,Number(event?.bet365DislocationWatchPriority || 0));
   const playableMinute = Number.isFinite(minute) && minute >= 8 && minute <= 80;
   const firstHalfWindow = ['1H','FIRST_HALF','1ST_HALF'].includes(status) || (minute >= 8 && minute <= 40);
   const secondHalfWindow = ['2H','SECOND_HALF','2ND_HALF'].includes(status) || (minute >= 46 && minute <= 78);
-  return (playableMinute ? 100_000 : 0)
+  return (watchPriority > 0 ? 1_000_000 + watchPriority : 0)
+    + (playableMinute ? 100_000 : 0)
     + (firstHalfWindow ? 12_000 : 0)
     + (secondHalfWindow ? 10_000 : 0)
     + (recommendedMarkets * 1_000)
@@ -341,11 +344,14 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
 
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
   let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null,deferredForPriority:false };
-  const automaticPlan = bet365AutomaticQueryPlan(workingBase.events || [],queryLimit);
+  const dislocationWatchlist = await readBet365DislocationWatchlist(env,{nowMs,store:options.dislocationStore});
+  const watchPriorityByFixture = new Map((dislocationWatchlist.entries||[]).map(entry=>[String(entry.fixtureId),dislocationWatchRank(entry)]));
+  const priorityEvents = (workingBase.events||[]).map(event=>({...event,bet365DislocationWatchPriority:watchPriorityByFixture.get(String(event?.fixtureId))||0}));
+  const automaticPlan = bet365AutomaticQueryPlan(priorityEvents,queryLimit);
   let bet365Targets = automaticPlan.targets;
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     if (!catalogCache) catalogCache=await readLiveCatalogCache(env,nowMs);
-    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(workingBase.events || [],catalogCache.events);
+    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(priorityEvents,catalogCache.events);
     if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
       automaticFeed.deferredForPriority=true;
     } else {
@@ -353,7 +359,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       try {
         const fetched=await fetchBet365LivePayloads(env,bet365Targets,options.fetchImpl || fetch,nowMs,{ maxOddsQueries:automaticPlan.maxOddsQueries });
         payloads=fetched.payloads;
-        automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null }))};
+        automaticFeed.diagnostics={...fetched.diagnostics,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:bet365Targets.map(event=>event.fixtureId),queryTargetDetails:bet365Targets.map(event=>({ fixtureId:event.fixtureId,homeTeam:event.homeTeam||null,awayTeam:event.awayTeam||null,competition:event.competition||event.league?.name||null,dislocationWatchPriority:Number(event.bet365DislocationWatchPriority||0) }))};
       } catch (error) {
         automaticFeed.error=String(error?.message||error).replace(/[a-f0-9]{24,}/ig,'[REDACTED]');
       }
@@ -372,7 +378,8 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const pipelineTrace = automaticFeed.attempted ? bet365PipelineTrace(workingBase.events || [],bet365Targets,automaticFeed?.diagnostics?.matches || [],events) : [];
   const coverage = aggregateCoverage(events);
   coverage.blocker = resolveCoverageBlocker(coverage,recovered.diagnostics,automaticFeed.diagnostics || {});
-  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v9-dislocation',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(workingBase.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,liveHistoricalCoverage:historical.metrics,bet365EarlyDislocation:dislocation.metrics,registryBootstrap,apiFootballRetry,catalogFirstRecovery,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(workingBase?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,historicalContextLimit:historicalContextLimit(env,options),privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(workingBase.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  const watchedBet365Targets=bet365Targets.filter(event=>Number(event?.bet365DislocationWatchPriority||0)>0).length;
+  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v10-watch-priority',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(workingBase.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,liveHistoricalCoverage:historical.metrics,bet365EarlyDislocation:dislocation.metrics,bet365DislocationWatchlist:{activeCount:dislocationWatchlist.activeCount,fixtureIds:dislocationWatchlist.fixtureIds,providerCallsExecuted:0},registryBootstrap,apiFootballRetry,catalogFirstRecovery,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(workingBase?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,watchedBet365Targets,historicalContextLimit:historicalContextLimit(env,options),privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(workingBase.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }
