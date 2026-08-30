@@ -2,6 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 
+// Production policy boundary: LIVE is speed-sensitive and Bet365-primary; PREMATCH keeps market-depth consensus.
 let sequence=0;
 async function loadModule(){sequence+=1;return import(`../../src/orchestration/governed-pick-review-cycle.js?bet365Policy=${sequence}`);}
 
