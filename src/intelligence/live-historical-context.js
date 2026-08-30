@@ -1,5 +1,6 @@
 import { memoryStore } from '../services/memory-service.js';
 import { getMatchHistoricalProfile } from './football-library.js';
+import { readInternalMatchContext } from './private-football-warehouse.js';
 
 const MODEL='live-historical-context-v2';
 const CACHE_PREFIX='library:v2:live-context:';
@@ -10,17 +11,18 @@ function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
 function num(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function rawTeamId(value){const input=text(value);return input.includes(':')?input.split(':').pop():input;}
+function canonicalTeamId(value){const id=rawTeamId(value);return id?`api-football:team:${id}`:'';}
 function pairKey(homeTeamId,awayTeamId){return`${rawTeamId(homeTeamId)}:${rawTeamId(awayTeamId)}`;}
 function cacheKey(homeTeamId,awayTeamId){return`${CACHE_PREFIX}${encodeURIComponent(pairKey(homeTeamId,awayTeamId))}`;}
-function fixtureTime(row={}){return Date.parse(row?.data?.date||row?.observedAt||row?.source?.observedAt||'')||0;}
+function fixtureTime(row={}){return Date.parse(row?.data?.date||row?.date||row?.observedAt||row?.source?.observedAt||'')||0;}
 function score(row={}){
-  const goals=row?.data?.goals||{};
-  const home=num(goals.home),away=num(goals.away);
+  const goals=row?.data?.goals||row?.goals||{};
+  const home=num(goals.home??row?.data?.goalsHome),away=num(goals.away??row?.data?.goalsAway);
   return home===null||away===null?null:{home,away};
 }
-function fixtureTeamIds(row={}){return{home:text(row?.data?.homeTeamId),away:text(row?.data?.awayTeamId)};}
+function fixtureTeamIds(row={}){return{home:text(row?.data?.homeTeamId||row?.homeTeamId),away:text(row?.data?.awayTeamId||row?.awayTeamId)};}
 function outcomeFor(row={},teamId=''){
-  const ids=fixtureTeamIds(row),result=score(row),target=text(teamId);
+  const ids=fixtureTeamIds(row),result=score(row),target=canonicalTeamId(teamId)||text(teamId);
   if(!result||!target||(ids.home!==target&&ids.away!==target))return null;
   const isHome=ids.home===target,forGoals=isHome?result.home:result.away,againstGoals=isHome?result.away:result.home;
   return{isHome,forGoals,againstGoals,result:forGoals>againstGoals?'W':forGoals<againstGoals?'L':'D',cleanSheet:againstGoals===0,btts:forGoals>0&&againstGoals>0,totalGoals:forGoals+againstGoals};
@@ -44,18 +46,31 @@ async function readCache(store,key,nowMs){
   try{const raw=await store.get(key);if(!raw)return null;const parsed=JSON.parse(raw),ageMs=nowMs-Date.parse(parsed.generatedAt||'');return Number.isFinite(ageMs)&&ageMs>=0&&ageMs<=CACHE_TTL_SECONDS*1000?parsed:null;}catch{return null;}
 }
 async function writeCache(store,key,value){if(store?.put)await store.put(key,JSON.stringify(value),{expirationTtl:CACHE_TTL_SECONDS});}
+function internalHistoricalBase(internal={},homeTeamId='',awayTeamId='',limit=MAX_FIXTURES){
+  const homeFixtures=list(internal?.home?.history?.items).slice(0,limit),awayFixtures=list(internal?.away?.history?.items).slice(0,limit);
+  if(!homeFixtures.length||!awayFixtures.length)return null;
+  const awayIds=new Set(awayFixtures.map(item=>text(item?.canonicalId)).filter(Boolean));
+  const headToHead=homeFixtures.filter(item=>awayIds.has(text(item?.canonicalId)));
+  return{model:MODEL,available:true,homeTeamId,awayTeamId,homeFixtures,awayFixtures,headToHead,coverage:internal.coverage||null,blockers:[],privateWarehouse:true};
+}
 
 export async function getLiveHistoricalContext(env={},input={},options={}){
   const homeTeamId=text(input.homeTeamId),awayTeamId=text(input.awayTeamId),nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now();
   if(!homeTeamId||!awayTeamId)return{model:MODEL,available:false,blockers:['LIVE_TEAM_IDS_REQUIRED'],homeFixtures:[],awayFixtures:[],headToHead:[]};
   const store=memoryStore(env),key=cacheKey(homeTeamId,awayTeamId),cached=await readCache(store,key,nowMs);
   if(cached)return{...cached,cacheHit:true};
-  const base=await getMatchHistoricalProfile(env,{homeTeamId,awayTeamId,limit:Math.min(MAX_FIXTURES,Number(input.limit||MAX_FIXTURES)),fetchImpl:options.fetchImpl,nowMs});
+  const limit=Math.min(MAX_FIXTURES,Number(input.limit||MAX_FIXTURES));
+  const internal=await readInternalMatchContext(env,{homeTeamId,awayTeamId,fixtureId:input.fixtureId,season:input.season});
+  let base=internalHistoricalBase(internal,homeTeamId,awayTeamId,limit),source='betpro-private-football-warehouse',hotPathProviderCalls=0;
+  if(!base){
+    base=await getMatchHistoricalProfile(env,{homeTeamId,awayTeamId,limit,fetchImpl:options.fetchImpl,nowMs});
+    source='betpro-local-football-library';hotPathProviderCalls=base?.targetedFallback?.requests||0;
+  }
   const homeFixtures=list(base?.homeFixtures),awayFixtures=list(base?.awayFixtures),headToHead=list(base?.headToHead);
-  const result={...base,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source:'betpro-local-football-library',hotPathProviderCalls:base?.targetedFallback?.requests||0,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES}};
+  const result={...base,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source,private:true,hotPathProviderCalls,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES}};
   if(result.available===true&&list(result.blockers).length===0)await writeCache(store,key,result);
   return result;
 }
 
-export{MODEL,CACHE_PREFIX,CACHE_TTL_SECONDS,MAX_FIXTURES,cacheKey,score,outcomeFor,summarizeTeam,summarizeHeadToHead};
+export{MODEL,CACHE_PREFIX,CACHE_TTL_SECONDS,MAX_FIXTURES,cacheKey,score,outcomeFor,summarizeTeam,summarizeHeadToHead,internalHistoricalBase};
 export default{getLiveHistoricalContext};
