@@ -11,6 +11,7 @@ const MARKET_FAMILIES = Object.freeze({
 });
 
 const EXACT_LINE_MARKETS=new Set(['total_goals_live','first_half_total_goals_live','corners_live','cards_live','shots_live','asian_handicap_live']);
+const GOAL_LINE_MARKETS=new Set(['total_goals_live','first_half_total_goals_live']);
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 const DEFAULT_MIN_SIGNAL_COUNT=3;
@@ -43,6 +44,15 @@ function modelProbability(candidate={}){
   );
 }
 
+function additionalGoalsRequired(candidate={}){
+  if(!GOAL_LINE_MARKETS.has(candidate?.market))return null;
+  if(String(candidate?.selection||'').trim().toLowerCase()!=='over')return null;
+  const line=finite(candidate?.line),current=finite(candidate?.evidence?.scoreline?.total);
+  if(line===null||current===null)return null;
+  const targetTotal=Math.floor(line)+1;
+  return Math.max(0,targetTotal-Math.floor(current));
+}
+
 function evaluateMarketOpportunity(candidate={},options={}){
   const quote=finite(candidate?.bet365Quote?.decimalOdd??candidate?.bet365Quote?.price??candidate?.odds);
   const probability=modelProbability(candidate);
@@ -53,12 +63,14 @@ function evaluateMarketOpportunity(candidate={},options={}){
   const minSignalCount=finite(options.minSignalCount)??DEFAULT_MIN_SIGNAL_COUNT;
   const minute=finite(candidate.minute??evidence.minute);
   const signalCount=finite(candidate.signalCount??evidence.signalCount);
+  const requiredGoals=additionalGoalsRequired(candidate);
 
   if(candidate?.bet365Verified!==true)rejectionReasons.push('BET365_QUOTE_NOT_VERIFIED');
   if(quote===null||quote<=1)rejectionReasons.push('INVALID_BET365_PRICE');
   if(probability===null)rejectionReasons.push('MODEL_PROBABILITY_REQUIRED');
   if(!MARKET_FAMILIES[candidate.market])rejectionReasons.push('SUPPORTED_LIVE_MARKET_REQUIRED');
   if(EXACT_LINE_MARKETS.has(candidate.market)&&finite(candidate.line)===null)rejectionReasons.push('EXACT_LIVE_LINE_REQUIRED');
+  if(requiredGoals!==null&&requiredGoals>1)rejectionReasons.push('LIVE_OVER_GOAL_LINE_REQUIRES_MULTIPLE_ADDITIONAL_GOALS');
   if(minute===null||minute<1||minute>130)rejectionReasons.push('LIVE_MINUTE_REQUIRED');
   if(signalCount===null||signalCount<minSignalCount)rejectionReasons.push('LIVE_SIGNAL_COUNT_INSUFFICIENT');
 
@@ -87,9 +99,10 @@ function evaluateMarketOpportunity(candidate={},options={}){
     opportunityScore,
     liveMinute:minute,
     liveSignalCount:signalCount,
+    additionalGoalsRequired:requiredGoals,
     selectionEligible:rejectionReasons.length===0,
     rejectionReasons,
-    qualityGates:{minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market)}
+    qualityGates:{minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market),maxAdditionalGoalsForOver:1}
   };
 }
 
@@ -113,12 +126,14 @@ function rankVerifiedMarketOpportunities(candidates=[],options={}){
 module.exports={
   MARKET_FAMILIES,
   EXACT_LINE_MARKETS,
+  GOAL_LINE_MARKETS,
   DEFAULT_MIN_EDGE,
   DEFAULT_MIN_EXPECTED_VALUE,
   DEFAULT_MIN_SIGNAL_COUNT,
   clampProbability,
   evidenceBreadth,
   modelProbability,
+  additionalGoalsRequired,
   evaluateMarketOpportunity,
   opportunityScore,
   rankVerifiedMarketOpportunities
