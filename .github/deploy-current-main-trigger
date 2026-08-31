@@ -1,2 +1,2 @@
-deploy exact main: LIVE singles only, Bet365 only, global minimum odds 1.40, CEO fallback 1.40 — 2026-08-31T22:28+02:00
-source main before marker: 08afd331b3da7cfbe2b00bc07651fd98967d4018
+deploy exact main: LIVE singles only, Bet365 only, global minimum odds 1.40, CEO/manual publication hard floor 1.40 — 2026-08-31T23:29+02:00
+source main before marker: f48a8b33e42c52c4b09ab5b6f7b9ea883e645374
