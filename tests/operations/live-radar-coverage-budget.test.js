@@ -47,8 +47,8 @@ test('prioritizes useful first- and second-half windows before querying Bet365',
 // Quality over volume: only the top 2 radar-prioritized fixtures (highest playable-minute/
 // signal/momentum score, never the first N or a random sample -- see
 // 'prioritizes useful first- and second-half windows before querying Bet365' above) are queried
-// for Bet365 each cycle now. This does not relax Bet365-mandatory or the 3-bookmaker minimum; it
-// only bounds how many real fixtures compete for that budget per tick.
+// for Bet365 each cycle now. This does not relax the exact Bet365 hard gate; peer-bookmaker depth
+// remains optional in LIVE and only bounds how many real fixtures compete for that budget per tick.
 test('production BETPRO_LIVE_BET365_QUERY_LIMIT is budgeted to two radar-prioritized fixtures per cycle',()=>{
   const source=require('node:fs').readFileSync('wrangler.toml','utf8');
   assert.match(source,/^BETPRO_LIVE_BET365_QUERY_LIMIT\s*=\s*"2"$/m);
