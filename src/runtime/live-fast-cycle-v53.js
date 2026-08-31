@@ -1,0 +1,82 @@
+import { runVerifiedLiveRadarScan } from '../operations/live-radar-verified-scan.js';
+import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
+import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
+import { sendPrivateLiveNearMissTelegram } from './live-candidate-private-telegram.js';
+import { scanLatestBet365PlayerProps } from '../intelligence/bet365-live-player-prop-scanner.js';
+
+export const FAST_LIVE_CRON='* * * * *';
+export const FAST_LIVE_STATUS_KEY='betpro:live-fast:status:v1';
+const ROTATION_KEY='betpro:live-fast:rotation:v1';
+const FAST_SCAN_LIMIT=20;
+const FAST_BET365_QUERY_LIMIT=1;
+const FAST_HISTORY_LIMIT=1;
+
+function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
+function text(value){return String(value??'').trim();}
+async function readJson(kv,key,fallback=null){if(!kv?.get)return fallback;try{const raw=await kv.get(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
+async function writeJson(kv,key,value,ttl=3600){if(!kv?.put)return false;try{await kv.put(key,JSON.stringify(value),{expirationTtl:ttl});return true;}catch{return false;}}
+function isLiveUniverseRequest(url=''){try{const parsed=new URL(url);return parsed.pathname.endsWith('/fixtures')&&parsed.searchParams.get('live')==='all';}catch{return false;}}
+function rotateRows(rows=[],start=0){if(!Array.isArray(rows)||rows.length<=1)return Array.isArray(rows)?rows:[];const safe=((Number(start)||0)%rows.length+rows.length)%rows.length;return rows.slice(safe).concat(rows.slice(0,safe));}
+
+export function buildRotatingLiveRequestRows(env={},nowMs=Date.now(),baseRequestRows=requestApiFootballRows,telemetry={}){
+  return async function rotatingRequestRows(args={}){
+    const rows=await baseRequestRows(args);
+    if(!isLiveUniverseRequest(args?.url)||!Array.isArray(rows)||!rows.length)return rows;
+    const kv=store(env),state=await readJson(kv,ROTATION_KEY,{cursor:0});
+    const cursor=Math.max(0,Math.floor(Number(state?.cursor)||0))%rows.length;
+    const rotated=rotateRows(rows,cursor);
+    const nextCursor=(cursor+FAST_SCAN_LIMIT)%rows.length;
+    telemetry.universeCount=rows.length;
+    telemetry.rotationStart=cursor;
+    telemetry.rotationNext=nextCursor;
+    telemetry.fixtureIds=rotated.slice(0,FAST_SCAN_LIMIT).map(row=>row?.fixture?.id??null).filter(Boolean);
+    telemetry.competitions=[...new Set(rotated.slice(0,FAST_SCAN_LIMIT).map(row=>text(row?.league?.name)).filter(Boolean))];
+    await writeJson(kv,ROTATION_KEY,{cursor:nextCursor,updatedAt:new Date(nowMs).toISOString(),universeCount:rows.length},86400);
+    return rotated;
+  };
+}
+
+export async function runFastLiveCycle(env={},options={}){
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now();
+  const kv=store(env),rotation={};
+  const requestRows=buildRotatingLiveRequestRows(env,nowMs,options.requestRows||requestApiFootballRows,rotation);
+  const startedAt=new Date(nowMs).toISOString();
+  let scan=null,error=null;
+  try{
+    scan=await (options.scan||runVerifiedLiveRadarScan)(env,{
+      nowMs,
+      fetchImpl:options.fetchImpl||fetch,
+      requestRows,
+      scanLimit:FAST_SCAN_LIMIT,
+      bet365QueryLimit:FAST_BET365_QUERY_LIMIT,
+      historicalContextLimit:FAST_HISTORY_LIMIT,
+      statisticsRecoveryLimit:1,
+      emptyStatisticsAttempts:1
+    });
+  }catch(err){error=text(err?.message||err);}
+  const privateEnv=await withPrivateReviewTelegramEnv(env);
+  const sidecars=[];
+  if(scan?.ok){
+    sidecars.push(await Promise.resolve((options.playerProps||scanLatestBet365PlayerProps)(privateEnv,{nowMs,fetchImpl:options.fetchImpl||fetch})).catch(err=>({ok:false,error:text(err?.message||err)})));
+    sidecars.push(await Promise.resolve((options.notify||sendPrivateLiveNearMissTelegram)(privateEnv,{nowMs,fetchImpl:options.fetchImpl||fetch})).catch(err=>({ok:false,error:text(err?.message||err)})));
+  }
+  const status={
+    model:'betpro-fast-live-cycle-v53',
+    bookmakerPolicy:'BET365_ONLY',
+    cadenceSeconds:60,
+    startedAt,
+    completedAt:new Date().toISOString(),
+    ok:Boolean(scan?.ok)&&!error,
+    error,
+    universe:{count:Number(rotation.universeCount||0),rotationStart:Number(rotation.rotationStart||0),rotationNext:Number(rotation.rotationNext||0),fixtureIds:rotation.fixtureIds||[],competitions:rotation.competitions||[]},
+    scan:{mode:scan?.mode||null,liveFixturesReceived:Number(scan?.liveFixturesReceived||0),eventsAnalyzed:Number(scan?.eventsAnalyzed||0),actionableEvents:Number(scan?.actionableEvents||0),picksReady:Number(scan?.picksReady||0),blocker:scan?.marketCoverage?.blocker||null,bet365PayloadFixtures:Number(scan?.bet365Verification?.payloadFixturesReceived||0),bet365Matched:Number(scan?.bet365Verification?.automaticFeed?.diagnostics?.matches?.filter?.(row=>row?.matched===true)?.length||0)},
+    sidecars:sidecars.map(item=>({ok:item?.ok===true,skipped:item?.skipped===true,reason:item?.reason||item?.error||null})),
+    safety:{automaticBetting:false,publish:false,humanReviewRequired:true}
+  };
+  await writeJson(kv,FAST_LIVE_STATUS_KEY,status,7200);
+  return status;
+}
+
+export async function readFastLiveStatus(env={}){return readJson(store(env),FAST_LIVE_STATUS_KEY,null);}
+
+export default{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,buildRotatingLiveRequestRows,runFastLiveCycle,readFastLiveStatus};
