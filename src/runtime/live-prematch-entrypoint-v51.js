@@ -4,6 +4,7 @@ import { runPrivateWarehouseBackfillStep } from '../intelligence/private-footbal
 import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-archive.js';
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
+import { verifyPublicTelegramReadiness } from '../operations/public-telegram-readiness.js';
 import { liveCandidatePreviewPageResponse } from './live-candidate-preview-page.js';
 import { sendPrivateLiveNearMissTelegram } from './live-candidate-private-telegram.js';
 
@@ -34,6 +35,11 @@ function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendP
   const notification=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>notify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(notification);return true;
 }
+function schedulePublicTelegramReadinessAfterLive({cycle,controller,env,ctx,verify=verifyPublicTelegramReadiness}={}){
+  if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
+  const work=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>verify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
+  ctx.waitUntil(work);return true;
+}
 
 export default {
   fetch(request,env,ctx){
@@ -46,9 +52,10 @@ export default {
     const cycle=runtime.scheduled(controller,env,ctx);
     scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx});
     schedulePrivateNearMissAfterLive({cycle,controller,env,ctx});
+    schedulePublicTelegramReadinessAfterLive({cycle,controller,env,ctx});
     scheduleWarehouseAfterLive({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,schedulePrivateNearMissAfterLive,scheduleCeoCandidateAfterLive};
+export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,schedulePrivateNearMissAfterLive,schedulePublicTelegramReadinessAfterLive,scheduleCeoCandidateAfterLive};
