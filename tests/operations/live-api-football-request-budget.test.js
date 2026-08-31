@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import radarEngine from '../../src/intelligence/live-radar-engine.js';
 import {
   emptyStatisticsAttempts,
   statisticsRecoveryLimit,
   recoverMatchedFixtureStatistics
 } from '../../src/operations/live-radar-verified-scan.js';
+
+const { buildLiveRadar } = radarEngine;
 
 function event(fixtureId){
   return {
@@ -70,15 +73,26 @@ test('a provider minute limit with no Retry-After gets one short bounded retry, 
 });
 
 test('partial LIVE statistics become refresh-eligible only for fixtures already matched to a Bet365 payload',async()=>{
+  const partialRadar=buildLiveRadar({
+    status:'IN_PROGRESS',
+    minute:60,
+    homeTeam:'Home',
+    awayTeam:'Away',
+    liveStats:{home:{shotsOnTarget:2},away:{shotsOnTarget:1}}
+  });
+  assert.equal(partialRadar.allowed,true);
+  assert.deepEqual(partialRadar.blockers,['LIVE_STATS_MISSING']);
+  assert.ok(partialRadar.advisories.includes('LIVE_STATS_INSUFFICIENT'));
+
   const partialWithPayload={
     ...event(4),
     statisticsError:null,
-    radar:{blockers:[],advisories:['LIVE_STATS_INSUFFICIENT'],recommendedMarkets:[]}
+    radar:partialRadar
   };
   const partialWithoutPayload={
     ...event(5),
     statisticsError:null,
-    radar:{blockers:[],advisories:['LIVE_STATS_INSUFFICIENT'],recommendedMarkets:[]}
+    radar:partialRadar
   };
   const result=await recoverMatchedFixtureStatistics(
     {},
