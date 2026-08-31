@@ -1,6 +1,6 @@
 const SUPPORTED_MARKETS = Object.freeze(['PLAYER_SHOTS', 'PLAYER_SHOTS_ON_TARGET']);
 const MAX_QUOTE_AGE_SECONDS = 900;
-const MIN_VALID_BOOKMAKERS = 3;
+const MIN_VALID_BOOKMAKERS = 1;
 
 function text(value) {
   return String(value ?? '').trim();
@@ -65,7 +65,7 @@ function normalizeBookmakers(input = {}) {
     odds: finite(row.odds),
     ageSeconds: finite(row.ageSeconds),
     observedAt: text(row.observedAt) || null
-  })).filter((row) => row.bookmaker && row.odds !== null && row.odds > 1);
+  })).filter((row) => row.bookmaker.toLowerCase() === 'bet365' && row.odds !== null && row.odds > 1);
 }
 
 function sameLine(a, b) {
@@ -119,12 +119,10 @@ export function evaluatePlayerShotProp(input = {}) {
 
   const quotes = exactQuoteRows(input, market, line);
   const validFreshQuotes = quotes.filter((row) => row.ageSeconds !== null && row.ageSeconds >= 0 && row.ageSeconds <= MAX_QUOTE_AGE_SECONDS);
-  const bet365 = validFreshQuotes.find((row) => row.bookmaker.toLowerCase() === 'bet365') || null;
-  const uniqueBooks = new Set(validFreshQuotes.map((row) => row.bookmaker.toLowerCase()));
+  const bet365 = validFreshQuotes[0] || null;
 
   if (!bet365) blockers.push('BET365_EXACT_FRESH_QUOTE_REQUIRED');
-  if (uniqueBooks.size < MIN_VALID_BOOKMAKERS) blockers.push('MIN_THREE_EXACT_FRESH_BOOKMAKERS_REQUIRED');
-  if (quotes.some((row) => row.ageSeconds === null || row.ageSeconds < 0 || row.ageSeconds > MAX_QUOTE_AGE_SECONDS)) blockers.push('STALE_OR_UNTIMED_QUOTE_PRESENT');
+  if (quotes.some((row) => row.ageSeconds === null || row.ageSeconds < 0 || row.ageSeconds > MAX_QUOTE_AGE_SECONDS)) blockers.push('STALE_OR_UNTIMED_BET365_QUOTE_PRESENT');
   if (normalizeBookmakers(input).length && quotes.length === 0) blockers.push('EXACT_MARKET_SELECTION_LINE_IDENTITY_REQUIRED');
 
   if (input.historicalEvidenceComplete !== true) blockers.push('HISTORICAL_EVIDENCE_REQUIRED');
@@ -142,7 +140,7 @@ export function evaluatePlayerShotProp(input = {}) {
 
   const uniqueBlockers = [...new Set(blockers)];
   return {
-    schemaVersion: 'betpro-player-prop-intelligence-v1',
+    schemaVersion: 'betpro-player-prop-intelligence-v2',
     market,
     selection: text(input.selection || 'OVER').toUpperCase(),
     line,
@@ -169,8 +167,9 @@ export function evaluatePlayerShotProp(input = {}) {
       fairOdds
     },
     marketState: {
+      bookmakerPolicy: 'BET365_ONLY',
       bet365Odds,
-      validFreshBookmakers: uniqueBooks.size,
+      validFreshBookmakers: bet365 ? 1 : 0,
       exactFreshQuotes: validFreshQuotes,
       maxQuoteAgeSeconds: MAX_QUOTE_AGE_SECONDS,
       expectedValue
@@ -191,12 +190,11 @@ export function buildPlayerPropViewModel(input = {}) {
   const lines = (Array.isArray(input.lineLadder) ? input.lineLadder : []).map((row) => ({
     line: finite(row.line),
     bet365Odds: finite(row.bet365Odds),
-    peerOdds: Array.isArray(row.peerOdds) ? row.peerOdds.map(finite).filter((value) => value !== null) : [],
     observedAt: text(row.observedAt) || null,
     ageSeconds: finite(row.ageSeconds)
   }));
   return {
-    schemaVersion: 'betpro-player-prop-view-v1',
+    schemaVersion: 'betpro-player-prop-view-v2',
     player: {
       playerId: text(input.playerId) || null,
       displayName: text(input.displayName) || null,
