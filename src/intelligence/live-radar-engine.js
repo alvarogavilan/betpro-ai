@@ -202,7 +202,7 @@ function buildLiveRadar(event = {}) {
     return {
       applicable: true,
       allowed: true,
-      blockers: [],
+      blockers: ['LIVE_STATS_MISSING'],
       advisories: ['LIVE_STATS_INSUFFICIENT'],
       coverage,
       marketCoverage: marketCoverage(values, []),
