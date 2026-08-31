@@ -5,8 +5,10 @@ import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
 import { liveCandidatePreviewPageResponse } from './live-candidate-preview-page.js';
 
+const LEGACY_PERFORMANCE_PATHS=new Set(['/live/test-free-teaser','/live/test-weekly-chart','/live/test-pinned-chart']);
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
+function legacyPerformanceBlockedResponse(){return new Response(JSON.stringify({ok:false,blocked:true,reason:'LEGACY_FORECASTLOG_PERFORMANCE_DISABLED',message:'Las estadísticas públicas solo pueden proceder de picks realmente aprobados, publicados y liquidados.'}),{status:410,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});}
 function scheduleWarehouseAfterLive({cycle,controller,env,ctx,backfill=runPrivateWarehouseBackfillStep}={}){
   if(controller?.cron!==LIVE_CRON||!enabled(env)||!ctx?.waitUntil)return false;
   const warehouseWork=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
@@ -25,7 +27,9 @@ function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoL
 
 export default {
   fetch(request,env,ctx){
-    if(new URL(request.url).pathname==='/live/candidate-preview')return liveCandidatePreviewPageResponse(request,env);
+    const path=new URL(request.url).pathname;
+    if(path==='/live/candidate-preview')return liveCandidatePreviewPageResponse(request,env);
+    if(LEGACY_PERFORMANCE_PATHS.has(path))return legacyPerformanceBlockedResponse();
     return runtime.fetch(request,env,ctx);
   },
   scheduled(controller,env,ctx){
@@ -37,4 +41,4 @@ export default {
   }
 };
 
-export{enabled,scheduledTime,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,scheduleCeoCandidateAfterLive};
+export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,scheduleCeoCandidateAfterLive};
