@@ -41,6 +41,17 @@ Status: experiment only; previously discovered, retained as deduplicated hypothe
 
 Hypothesis: scoreline, red-card state and substitutions can change the interpretation of raw xG/SOT/pressure. Compare contextualized features vs raw signals on frozen OOS/prospective samples using Brier/log loss/calibration. No gate change.
 
+### VI-2026-08-31-09A — Probability evaluation must freeze scoring conventions
+Status: experiment governance / corroborated / no production change.
+
+Discovery theme: probability-calibration videos and forecasting explainers using Brier score, log loss and reliability plots.
+
+Independent corroboration: current football calibration references emphasize that Brier values are not comparable unless the multiclass normalization convention is fixed, and log-loss comparisons must use the same epsilon/clipping and renormalization rules. Reliability should also be inspected by predeclared segments rather than only aggregate accuracy.
+
+Frozen hypothesis/protocol: every future LIVE probability experiment must pre-register (a) Brier convention, (b) log-loss base and epsilon, (c) calibration bins or slope/intercept method, (d) OOS/prospective split, and (e) bookmaker/no-vig baseline. Promotion requires improvement versus the frozen baseline on Brier/log loss without materially worsening calibration and without changing any current LIVE gate.
+
+Reason for dedup: this is an evaluation-discipline improvement, not a new predictor and not a P0 blocker fix. It must not delay the first real LIVE candidate.
+
 ## Current P0 policy correction
 
 PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 reintroduced peer-optional behavior. Issue #837 was updated so the authoritative policy cannot silently regress again.
