@@ -7,6 +7,7 @@ const NO_LINE_FAMILIES = new Set(['match_winner', 'h2h', 'double_chance', 'draw_
 
 function text(value){ return String(value ?? '').trim(); }
 function finite(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
+function optionalLine(value){ if(value===null||value===undefined||text(value)==='')return null; const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function probability(value){ const parsed=finite(value); return parsed===null?null:Math.abs(parsed)>1?parsed/100:parsed; }
 function object(value){ return value&&typeof value==='object'&&!Array.isArray(value)?value:null; }
 function array(...values){ for(const value of values)if(Array.isArray(value))return value; return []; }
@@ -69,7 +70,7 @@ function proposalFromCanonicalPick(pick={},options={}){
   const market=text(pick?.market?.name||source.market||dossier.market);
   const family=canonicalMarketFamily(pick?.market?.family||source.family||market);
   const selection=text(source.selection||dossier.selection||pick?.market?.selection);
-  const line=(value=>Number.isFinite(Number(value))?Number(value):null)(pick?.market?.line??source.line??dossier.line);
+  const line=optionalLine(pick?.market?.line??source.line??dossier.line);
   const observedAt=text(odds.referenceBookmakerOddTimestamp||source.quoteTimestamp||pick.generatedAt||nowIso(options));
   const referenceOdd=finite(odds.referenceBookmakerOdd??odds.price);
   const sportsThesis=text(committee.thesis||source.sportingThesis||grounded.summary||grounded.thesis);
