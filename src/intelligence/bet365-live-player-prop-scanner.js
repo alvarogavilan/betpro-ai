@@ -4,13 +4,13 @@ import liveOddsAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 const SNAPSHOT_KEY='betpro:live-api:verified-scan-snapshot-v1';
 const LATEST_KEY='betpro:player-props:latest:v1';
 const THROTTLE_PREFIX='betpro:player-props:scan:v1:';
-const DEFAULT_THROTTLE_SECONDS=600;
+const DEFAULT_THROTTLE_SECONDS=60;
 const MAX_EVENTS_PER_CYCLE=1;
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
-function boundedThrottle(env={}){const parsed=Math.floor(Number(env.BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS));return Number.isFinite(parsed)?Math.max(300,Math.min(3600,parsed)):DEFAULT_THROTTLE_SECONDS;}
+function boundedThrottle(env={}){const parsed=Math.floor(Number(env.BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS));return Number.isFinite(parsed)?Math.max(60,Math.min(3600,parsed)):DEFAULT_THROTTLE_SECONDS;}
 async function readJson(kv,key){if(!kv?.get)return null;try{const raw=await kv.get(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function writeJson(kv,key,value,options){if(!kv?.put)return false;try{await kv.put(key,JSON.stringify(value),options);return true;}catch{return false;}}
 function matchedEventIds(snapshot={}){
@@ -37,12 +37,12 @@ export async function scanLatestBet365PlayerProps(env={},options={}){
     await writeJson(kv,`${THROTTLE_PREFIX}${eventId}`,{at:new Date(nowMs).toISOString(),ttlSeconds:throttleSeconds},{expirationTtl:throttleSeconds+60});
     try{
       const payload=await fetchPayload(env,eventId,fetchImpl),quotes=playerPropNormalizer.normalizeBet365PlayerPropQuotes(payload,nowMs),diagnostics=playerPropNormalizer.playerPropDiagnostics(payload,nowMs);
-      const record={schemaVersion:'betpro-live-player-prop-scan-v1',observedAt:new Date(nowMs).toISOString(),eventId,bookmaker:'Bet365',quotes,diagnostics,eligibleForPick:false,humanReviewRequired:true,reason:quotes.length?'MODEL_AND_EVIDENCE_JOIN_REQUIRED':'NO_EXACT_FRESH_PLAYER_PROP_QUOTES'};
+      const record={schemaVersion:'betpro-live-player-prop-scan-v2',observedAt:new Date(nowMs).toISOString(),eventId,bookmaker:'Bet365',refreshTargetSeconds:throttleSeconds,quotes,diagnostics,eligibleForPick:false,humanReviewRequired:true,reason:quotes.length?'MODEL_AND_EVIDENCE_JOIN_REQUIRED':'NO_EXACT_FRESH_PLAYER_PROP_QUOTES'};
       await writeJson(kv,LATEST_KEY,record,{expirationTtl:3600});
       scanned.push({eventId,ok:true,quotes:quotes.length,players:diagnostics.players,metrics:diagnostics.metrics,reason:record.reason});
     }catch(error){scanned.push({eventId,ok:false,error:text(error?.message||error)});}
   }
-  return{ok:scanned.some(row=>row.ok)||scanned.every(row=>row.skipped),skipped:false,bookmakerPolicy:'BET365_ONLY',scanned};
+  return{ok:scanned.some(row=>row.ok)||scanned.every(row=>row.skipped),skipped:false,bookmakerPolicy:'BET365_ONLY',refreshTargetSeconds:throttleSeconds,scanned};
 }
 
 export{SNAPSHOT_KEY,LATEST_KEY,THROTTLE_PREFIX,matchedEventIds,boundedThrottle};
