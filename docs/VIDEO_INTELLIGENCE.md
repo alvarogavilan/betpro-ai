@@ -52,6 +52,20 @@ Frozen hypothesis/protocol: every future LIVE probability experiment must pre-re
 
 Reason for dedup: this is an evaluation-discipline improvement, not a new predictor and not a P0 blocker fix. It must not delay the first real LIVE candidate.
 
+### VI-2026-08-31-10A — Effective playing time / stoppage time is a LIVE state variable
+Status: experiment only / independently corroborated / no production change.
+
+Discovery theme: in-play forecasting material that treats time remaining as dynamic rather than assuming a constant 90-minute scoring clock.
+
+Independent corroboration:
+- Maia et al., International Journal of Forecasting (2026), model goal events with dynamic regressors and model stoppage-time length explicitly; in their Brazilian Serie A sample, close second-half score states were associated with materially longer stoppage time.
+- Klemp, Wunderlich & Memmert, Scientific Reports (2021), show that in-play event/positional information adds forecasting information beyond static match state.
+- JRSS Series A real-time soccer forecasting work notes systematic event-intensity structure around stoppage-time and the need to distinguish effective match state from a naive minute index.
+
+Frozen hypothesis: for candidates that already satisfy every governed LIVE gate, adding an explicitly defined effective-time / expected-stoppage-time state should improve calibrated next-goal and terminal-outcome probabilities versus the same model using nominal minute only. Pre-register competition/season, score-state strata and stoppage-time convention; evaluate chronologically OOS and prospectively with frozen Brier/log-loss/calibration metrics. Do not infer or fabricate announced added time when the provider has not supplied it, and do not use this feature to bypass fresh statistics, Bet365, >=3 bookmakers, Value, evidence, committee, Shadow Ledger or human review.
+
+Reason for dedup: this is distinct from VI-08C. VI-08C contextualizes attacking signals by score/cards/substitutions; VI-10A tests whether the remaining effective opportunity window itself carries incremental calibrated information.
+
 ## Current P0 policy correction
 
 PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 reintroduced peer-optional behavior. Issue #837 was updated so the authoritative policy cannot silently regress again.
