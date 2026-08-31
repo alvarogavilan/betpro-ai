@@ -11,7 +11,7 @@ function privateContext({homeSeasons=['2025','2026'],awaySeasons=['2025','2026']
     blockers:[],
     privateWarehouse:true,
     warehouse:{private:true,source:'betpro-private-football-warehouse'},
-    coverage:{baseline:{minimumSeasons:2,ready:true}},
+    coverage:{private:true,counts:{'team-history':4},datasets:{'team-history':{count:4}}},
     homeFixtures:homeSeasons.map((season,index)=>historicalFixture(season,100+index)),
     awayFixtures:awaySeasons.map((season,index)=>historicalFixture(season,200+index)),
     headToHead:[historicalFixture('2026',300)]
