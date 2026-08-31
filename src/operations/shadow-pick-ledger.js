@@ -80,10 +80,6 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
     return {...built,record:existing||built.record,ok:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],persisted:false,key};
   }
   await env.LIVE_KV.put(key,JSON.stringify(built.record));
-  // The record above is the durable evidence and is already safely persisted at this point.
-  // The ":latest" pointer is a secondary index only -- if writing it fails, the record must not
-  // be lost and this must not throw uncaught into the governed review cycle that called us; the
-  // failure is surfaced instead so it can be observed/reconciled without losing the pick itself.
   let latestPointerPersisted=true,latestPointerError=null;
   try{
     await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state}));
@@ -94,5 +90,55 @@ export async function persistShadowPickRecord(env = {}, input = {}) {
   return {...built,record:built.record,persisted:true,key,externalEffectsExecuted:false,latestPointerPersisted,latestPointerError};
 }
 
+function manualOverrideEvidence(input={}){
+  return {
+    historical:object(input.historicalEvidence),
+    sporting:object(input.sportsEvidence),
+    market:object(input.marketEvidence),
+    liveStats:object(input.stats),
+    incidents:list(input.liveIncidents),
+    automaticChecks:list(input.checks),
+    fixtureDetails:object(input.fixtureDetails)
+  };
+}
+export function buildCeoManualOverrideShadowRecord(input={}){
+  const fixtureId=text(input.fixtureId),market=text(input.market),selection=text(input.selection),odds=number(input?.bet365?.price??input.odds),observedAt=text(input?.bet365?.timestamp||input.snapshotAt||input.observedAt),destinations=list(input.destinations).map(text).filter(Boolean),blockers=[];
+  if(!fixtureId)blockers.push('FIXTURE_ID_REQUIRED');
+  if(!market)blockers.push('MARKET_REQUIRED');
+  if(!selection)blockers.push('SELECTION_REQUIRED');
+  if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
+  if(!observedAt||Number.isNaN(Date.parse(observedAt)))blockers.push('OBSERVED_AT_REQUIRED');
+  if(!destinations.length)blockers.push('PUBLICATION_DESTINATION_REQUIRED');
+  const approvedAt=text(input.approvedAt||new Date().toISOString());
+  if(!approvedAt||Number.isNaN(Date.parse(approvedAt)))blockers.push('CEO_OVERRIDE_TIMESTAMP_REQUIRED');
+  const recordId=safeId(input.recordId||`ceo-manual:${fixtureId}:${market}:${selection}:${observedAt}`);if(!recordId)blockers.push('RECORD_ID_REQUIRED');
+  if(blockers.length)return{ok:false,blockers,record:null};
+  const automaticGate=object(input.automaticGate),publication={
+    homeTeam:text(input.homeTeam),awayTeam:text(input.awayTeam),competition:text(input.competition),division:text(input.division),country:text(input?.fixtureDetails?.country),
+    kickoff:text(input?.fixtureDetails?.kickoffAt||input.kickoff),minute:number(input.minute),score:text(input.scoreline||input.score),live:true,status:'LIVE',
+    market,selection,line:input.line??'',period:text(input.period||'live'),odds,bookmaker:'Bet365',bet365Verified:true,bet365Timestamp:text(input?.bet365?.timestamp),bet365AgeSeconds:number(input?.bet365?.ageSeconds),
+    modelProbability:number(input.modelProbability),impliedProbability:number(input.impliedProbability),edge:number(input.edge),expectedValue:number(input.expectedValue),
+    sportsThesis:text(input?.sportsEvidence?.thesis),marketSelectionReason:text(input?.sportsEvidence?.rationale),
+    verdict:'CEO_MANUAL_OVERRIDE',committeeApproved:automaticGate.passed===true,
+    committee:{approved:automaticGate.passed===true,verdict:text(automaticGate.blocker||input.blocker),votes:[],vetoes:list(input.failedFilters),summary:'Automatic committee result preserved; CEO manual override is recorded separately.'},
+    evidence:manualOverrideEvidence(input),evidenceReference:text(input.evidenceReference||input.snapshotAt)
+  };
+  const decision={schemaVersion:2,decisionId:safeId(`${recordId}:approve:${approvedAt}`),recordId,decision:'APPROVE',reviewer:'CEO',approvalMode:'CEO_MANUAL_OVERRIDE',reason:text(input.reason||`CEO manual override; automatic blocker preserved: ${automaticGate.blocker||input.blocker||'NO_INFORMADO'}`),decidedAt:new Date(approvedAt).toISOString(),destinations,automaticGate:{passed:automaticGate.passed===true,blocker:text(automaticGate.blocker||input.blocker)||null},automaticChecks:list(input.checks),externalEffectsExecuted:false};
+  return{ok:true,blockers:[],record:{
+    schemaVersion:6,recordId,state:'SHADOW_APPROVED',fixtureId,market,selection,odds,observedAt:new Date(observedAt).toISOString(),proposalStatus:'CEO_MANUAL_OVERRIDE',evidenceHash:text(input.evidenceHash),publication,createdAt:new Date(input.now||Date.now()).toISOString(),outcome:null,closingOdds:null,clv:null,externalEffectsExecuted:false,humanReviewRequired:false,humanReviewApproved:true,humanReviewDecision:decision,
+    automaticCommittee:{passed:automaticGate.passed===true,blocker:text(automaticGate.blocker||input.blocker)||null,checks:list(input.checks),passedFilters:list(input.passedFilters),failedFilters:list(input.failedFilters),pendingFilters:list(input.pendingFilters)},
+    telegram:{sent:false,reviewRequested:false,notificationStatus:'CEO_MANUAL_OVERRIDE_APPROVED',deliveries:[]},x:{sent:false},auditTrail:[{event:'CEO_MANUAL_OVERRIDE_APPROVED',at:decision.decidedAt,reviewer:'CEO',automaticGatePassed:automaticGate.passed===true,automaticBlocker:decision.automaticGate.blocker,destinations,externalEffectsExecuted:false}]
+  }};
+}
+export async function persistCeoManualOverrideShadowRecord(env={},input={}){
+  const built=buildCeoManualOverrideShadowRecord(input);if(!built.ok)return{...built,persisted:false};
+  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{...built,ok:false,blockers:['LIVE_KV_REQUIRED'],persisted:false};
+  const key=`betpro:shadow:picks:${built.record.recordId}`,existingRaw=await env.LIVE_KV.get(key);
+  if(existingRaw){let existing=null;try{existing=JSON.parse(existingRaw);}catch{}return{...built,ok:true,blockers:[],record:existing||built.record,persisted:false,idempotent:true,key};}
+  await env.LIVE_KV.put(key,JSON.stringify(built.record));
+  await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key,recordId:built.record.recordId,createdAt:built.record.createdAt,state:built.record.state,humanReviewDecision:'APPROVE',approvalMode:'CEO_MANUAL_OVERRIDE',decidedAt:built.record.humanReviewDecision.decidedAt}));
+  return{...built,ok:true,persisted:true,key,externalEffectsExecuted:false};
+}
+
 export {publicationSnapshot};
-export default {buildShadowPickRecord,persistShadowPickRecord};
+export default {buildShadowPickRecord,persistShadowPickRecord,buildCeoManualOverrideShadowRecord,persistCeoManualOverrideShadowRecord};
