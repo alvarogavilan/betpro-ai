@@ -46,6 +46,27 @@ function recoveryPriority(event = {}, payloads = {}) {
   const minute = Number(event?.minute || event?.fixture?.status?.elapsed || 0);
   return (hasPayloadEntry(payloads,event.fixtureId) ? 10_000 : 0) + (recommendedMarkets * 1_000) + (signalCount * 100) + (momentum * 10) + minute;
 }
+function currentRecoverySignalReady(event = {}) {
+  const recommendedMarkets = Array.isArray(event?.radar?.recommendedMarkets) ? event.radar.recommendedMarkets.length : 0;
+  const signalCount = Number(event?.radar?.signalCount || 0);
+  return recommendedMarkets > 0 || signalCount > 0 || event?.radar?.marketCoverage?.completeForPick === true;
+}
+function recentNoSignalRecoveryFixtureIds(snapshot = {}) {
+  const result = snapshot?.result && typeof snapshot.result === 'object' ? snapshot.result : snapshot;
+  const targeted = new Set((Array.isArray(result?.matchedStatisticsRecovery?.targetedFixtureIds) ? result.matchedStatisticsRecovery.targetedFixtureIds : []).map(value=>String(value)));
+  const events = Array.isArray(result?.events) ? result.events : [];
+  const byFixtureId = new Map(events.map(event=>[String(event?.fixtureId),event]));
+  const recent = new Set();
+  for (const fixtureId of targeted) {
+    const event = byFixtureId.get(fixtureId);
+    if (event && !currentRecoverySignalReady(event)) recent.add(fixtureId);
+  }
+  return recent;
+}
+function recoveryRotationPenalty(event = {}, recentNoSignalFixtureIds = new Set()) {
+  const recent = recentNoSignalFixtureIds instanceof Set ? recentNoSignalFixtureIds : new Set((recentNoSignalFixtureIds || []).map(value=>String(value)));
+  return recent.has(String(event?.fixtureId)) && !currentRecoverySignalReady(event) ? -100_000 : 0;
+}
 function fixtureQueryPriority(event = {}) {
   const minute = Number(event?.minute || event?.fixture?.status?.elapsed || 0);
   const status = String(event?.status || event?.fixture?.status?.short || '').toUpperCase();
@@ -93,7 +114,14 @@ function bet365AutomaticQueryPlan(events = [], queryLimit = DEFAULT_BET365_QUERY
     maxOddsQueries:Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(queryLimit)||DEFAULT_BET365_QUERY_LIMIT))
   };
 }
-function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT) { return [...events].sort((left,right) => recoveryPriority(right,payloads) - recoveryPriority(left,payloads) || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0)).slice(0,limit); }
+function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT, recentNoSignalFixtureIds = new Set()) {
+  return [...events]
+    .sort((left,right) =>
+      (recoveryPriority(right,payloads)+recoveryRotationPenalty(right,recentNoSignalFixtureIds))
+      - (recoveryPriority(left,payloads)+recoveryRotationPenalty(left,recentNoSignalFixtureIds))
+      || Number(left?.fixtureId || 0) - Number(right?.fixtureId || 0))
+    .slice(0,limit);
+}
 function rateLimitFailureSince(diagnostics = {}, startIndex = 0) { return (diagnostics.failed || []).slice(startIndex).some(item => /too many requests|rate.?limit|requests per minute/i.test(String(item?.error || ''))); }
 function bet365PipelineTrace(baseEvents = [],queryTargets = [],matchesDiagnostics = [],finalEvents = []) {
   const queryTargetIds = new Set(queryTargets.map(target => String(target.fixtureId)));
@@ -176,8 +204,11 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligibilityDiagnostics = statisticsRecoveryEligibilityDiagnostics(events,payloads,restrictToBet365Matches);
   const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || hasPayloadEntry(payloads,event.fixtureId)));
-  const targets = prioritizedRecoveryTargets(eligible,payloads,limit);
-  const diagnostics = { attempted:eligible.length > 0,...eligibilityDiagnostics,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:attemptsPerFixture,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,sharedBackpressure:true,failed:[] };
+  const recentNoSignalFixtureIds = options.recentNoSignalFixtureIds instanceof Set ? options.recentNoSignalFixtureIds : new Set((options.recentNoSignalFixtureIds || []).map(value=>String(value)));
+  const targets = prioritizedRecoveryTargets(eligible,payloads,limit,recentNoSignalFixtureIds);
+  const targetedIds = new Set(targets.map(event=>String(event?.fixtureId)));
+  const rotatedOutFixtureIds = eligible.filter(event=>recentNoSignalFixtureIds.has(String(event?.fixtureId)) && !targetedIds.has(String(event?.fixtureId)) && !currentRecoverySignalReady(event)).map(event=>event.fixtureId);
+  const diagnostics = { attempted:eligible.length > 0,...eligibilityDiagnostics,eligibleFixtures:eligible.length,targetLimit:limit,emptyStatisticsAttemptsPerFixture:attemptsPerFixture,targetedFixtureIds:[],recoveredFixtureIds:[],rateLimitRetries:[],emptyStatisticsRetries:[],stoppedAfterRateLimit:false,sharedBackpressure:true,rotation:{recentNoSignalFixtureIds:[...recentNoSignalFixtureIds],rotatedOutFixtureIds,requestLimitUnchanged:true},failed:[] };
   if (!eligible.length) return { events,diagnostics };
   const key = apiFootballKey(env);
   if (!key) return { events,diagnostics:{ ...diagnostics,targetedFixtureIds:targets.map(event=>event.fixtureId),failed:targets.map(event=>({ fixtureId:event.fixtureId,error:'API_FOOTBALL_KEY_MISSING' })) } };
@@ -364,7 +395,9 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       }
     }
   }
-  const recovered = await recoverMatchedFixtureStatistics(env,workingBase,payloads,{ ...options,emptyStatisticsAttempts:options.emptyStatisticsAttempts ?? env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS,requireBet365Match:automaticFeed.attempted });
+  const previousVerifiedScan = await readVerifiedScanSnapshot(env);
+  const recentNoSignalFixtureIds = recentNoSignalRecoveryFixtureIds(previousVerifiedScan || {});
+  const recovered = await recoverMatchedFixtureStatistics(env,workingBase,payloads,{ ...options,emptyStatisticsAttempts:options.emptyStatisticsAttempts ?? env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS,requireBet365Match:automaticFeed.attempted,recentNoSignalFixtureIds });
   const recoveredBase = { ...workingBase,events:recovered.events };
   const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
   const registryBootstrap = await bootstrapLiveRegistrySnapshot(verifiedEvents.filter(event => Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0),env,{ nowMs });
@@ -381,5 +414,5 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }
-export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, historicalContextLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Candidates, catalogMatchedBet365Targets, bet365AutomaticQueryPlan, recoverMatchedFixtureStatistics, attachLibraryEvidence, attachLiveHistoricalContext, attachBet365EarlyDislocations, historicalContextEligible, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, providerQuoteCount, resolveCoverageBlocker, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
+export { statisticsRecoveryLimit, emptyStatisticsAttempts, liveScanLimit, bet365QueryLimit, historicalContextLimit, fixtureQueryPriority, prioritizedBet365Candidates, prioritizedBet365Targets, catalogMatchedBet365Candidates, catalogMatchedBet365Targets, bet365AutomaticQueryPlan, prioritizedRecoveryTargets, recentNoSignalRecoveryFixtureIds, recoverMatchedFixtureStatistics, attachLibraryEvidence, attachLiveHistoricalContext, attachBet365EarlyDislocations, historicalContextEligible, libraryCandidate, fixtureFromEvent, hasPayloadEntry, bet365PipelineTrace, bet365PipelineTraceSummary, providerQuoteCount, resolveCoverageBlocker, readVerifiedScanSnapshot, writeVerifiedScanSnapshot, VERIFIED_SCAN_SNAPSHOT_KEY };
 export default { runVerifiedLiveRadarScan };
