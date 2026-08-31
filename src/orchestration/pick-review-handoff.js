@@ -54,8 +54,14 @@ function impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}){
 }
 
 const LATEST_SHADOW_POINTER_KEY='betpro:shadow:picks:latest';
-const DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS=900;
+const DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS=60;
+const MIN_LIVE_REVIEW_ODDS=1.40;
 const MAX_PREMATCH_WINDOW_MS=24*60*60*1000;
+
+function liveReviewMaxAgeSeconds(env={}){
+  const configured=Math.floor(finite(env.BETPRO_LIVE_REVIEW_MAX_AGE_SECONDS)??DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS);
+  return Math.max(1,Math.min(DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,configured));
+}
 
 function proposalFromCanonicalPick(pick={},options={}){
   const source=object(pick?.source?.opportunity)||{};
@@ -106,6 +112,7 @@ function proposalFromCanonicalPick(pick={},options={}){
   if(!live&&(!text(fixture.kickoff)||Number.isNaN(Date.parse(fixture.kickoff))))blockers.push('KICKOFF_REQUIRED');
   if(!market||!selection)blockers.push('MARKET_SELECTION_REQUIRED');
   if(referenceOdd===null||referenceOdd<=1)blockers.push('VALID_BET365_ODD_REQUIRED');
+  if(live&&referenceOdd!==null&&referenceOdd<MIN_LIVE_REVIEW_ODDS)blockers.push('MINIMUM_ODDS_1_40_REQUIRED');
   if(text(odds.referenceBookmaker).toLowerCase()!=='bet365'||odds.referenceBookmakerVerified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
   if(committee.approved!==true||Array.isArray(committee.vetoes)&&committee.vetoes.length)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
   if(!hasEvidence(historical))blockers.push('HISTORICAL_EVIDENCE_REQUIRED');
@@ -113,7 +120,12 @@ function proposalFromCanonicalPick(pick={},options={}){
   if(!hasEvidence(marketEvidence))blockers.push('MARKET_EVIDENCE_REQUIRED');
   if(sportsThesis.length<80)blockers.push('SUBSTANTIVE_SPORTS_THESIS_REQUIRED');
   if(!risks.length)blockers.push('MATERIAL_RISKS_REQUIRED');
-  if(!observedAt||Number.isNaN(Date.parse(observedAt)))blockers.push('OBSERVED_AT_REQUIRED');
+  const observedMs=Date.parse(observedAt),currentMs=Date.parse(nowIso(options));
+  if(!observedAt||!Number.isFinite(observedMs))blockers.push('OBSERVED_AT_REQUIRED');
+  if(live&&Number.isFinite(observedMs)&&Number.isFinite(currentMs)){
+    const ageMs=currentMs-observedMs;
+    if(ageMs<0||ageMs>DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS*1000)blockers.push('LIVE_PENDING_REVIEW_EXPIRED');
+  }
   const quantitative={modelProbability,impliedProbability,edge,expectedValue,fairOdds,minimumAcceptableOdd,confidence,risk,riskLevel,dataQuality};
   const upstreamBlocked=upstreamBlockedSignal(pick,source,dossier);
   blockers.push(...impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}));
@@ -151,7 +163,7 @@ function pendingReviewFreshness(record={},env={},options={}){
   const live=publication.live===true||text(publication.status).toLowerCase().includes('live');
   if(live){
     const observedMs=Date.parse(text(record.observedAt));
-    const maxAgeSeconds=Math.max(60,Math.min(900,Math.floor(finite(env.BETPRO_LIVE_REVIEW_MAX_AGE_SECONDS)??DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS)));
+    const maxAgeSeconds=liveReviewMaxAgeSeconds(env);
     const ageMs=nowMs-observedMs;
     if(!Number.isFinite(observedMs))return{ok:false,blockers:['LIVE_OBSERVED_AT_REQUIRED']};
     if(ageMs<0||ageMs>maxAgeSeconds*1000)return{ok:false,blockers:['LIVE_PENDING_REVIEW_EXPIRED'],ageSeconds:Math.floor(ageMs/1000),maxAgeSeconds};
@@ -198,6 +210,8 @@ async function markNotificationFailed({env={},record,key,options={},error,diagno
 
 async function deliverPendingRecord({env={},record,key,options={},loaded,safety,persisted=false,recovery=false}={}){
   if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,notificationStatus:record?.telegram?.notificationStatus||null,recoveredPendingReview:recovery,safety};
+  const freshness=pendingReviewFreshness(record,env,options);
+  if(!freshness.ok)return{ok:true,attempted:false,persisted,skipped:'pending_review_not_fresh',recordId:record?.recordId||null,blockers:freshness.blockers,reviewRequested:false,recoveredPendingReview:recovery,safety};
   const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
   if(record?.telegram?.reviewRequested===true&&hasTelegramReceipt(storedReceipt))return{ok:true,attempted:true,persisted,idempotent:true,recordId:record.recordId,reviewRequested:true,...storedReceipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
   const sent=await loaded.sendPendingReviewTelegram(env,record,key);
@@ -210,9 +224,8 @@ async function deliverPendingRecord({env={},record,key,options={},loaded,safety,
   if(!hasTelegramReceipt(receipt)){
     // A duplicate-suppressed send with no receipt is genuinely ambiguous -- the original
     // attempt this is deduped against may have succeeded, so the ledger is left exactly as
-    // it was rather than speculatively recorded as failed (see
-    // pick-review-receipt-recovery.test.js: "never reports a receiptless duplicate as a
-    // delivered review"). Only a real, non-duplicate failure to obtain a receipt is marked.
+    // it was rather than speculatively recorded as failed. Only a real, non-duplicate
+    // failure to obtain a receipt is marked.
     if(sent.duplicate!==true)await markNotificationFailed({env,record,key,options,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED'});
     return{ok:false,attempted:true,stage:'private_telegram_review',persisted,recordId:record.recordId,reviewRequested:false,error:'PRIVATE_REVIEW_RECEIPT_REQUIRED',duplicate:sent.duplicate===true,blockers:['TELEGRAM_MESSAGE_ID_REQUIRED','TELEGRAM_CHAT_ID_REQUIRED'],notificationStatus:sent.duplicate===true?(record?.telegram?.notificationStatus||null):'NOTIFICATION_FAILED',recoveredPendingReview:recovery,safety};
   }
@@ -225,7 +238,7 @@ async function deliverPendingRecord({env={},record,key,options={},loaded,safety,
   return{ok:true,attempted:true,persisted,idempotent:sent.duplicate===true,duplicate:sent.duplicate===true,recordId:updated.recordId,reviewRequested:true,...receipt,notificationStatus:'NOTIFICATION_RECEIPT_VERIFIED',recoveredPendingReview:recovery,safety};
 }
 
-async function reconcileLatestPendingReview({env={},options={},dependencies=null,safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false}}={}){
+async function reconcileLatestPendingReview({env={},options={},dependencies=null,safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false}}={} ){
   const latest=await readLatestShadowRecord(env);
   if(!latest)return{ok:true,attempted:false,skipped:'no_best_pick',reviewRequested:false,recoveredPendingReview:false,safety};
   if(latest.record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:false,skipped:'latest_shadow_record_not_pending',recordId:latest.record?.recordId||null,reviewRequested:false,recoveredPendingReview:false,safety};
@@ -248,4 +261,4 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   return deliverPendingRecord({env,record:persisted.record,key:persisted.key,options,loaded,safety,persisted:!duplicate,recovery:false});
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY,DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,MIN_LIVE_REVIEW_ODDS,liveReviewMaxAgeSeconds};
