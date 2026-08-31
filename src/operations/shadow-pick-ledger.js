@@ -4,6 +4,8 @@ function object(value){ return value&&typeof value==='object'&&!Array.isArray(va
 function safeId(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
 function list(value){ return Array.isArray(value)?value.filter(Boolean):[]; }
 
+const MIN_LIVE_ODDS=1.40;
+const MAX_LIVE_REVIEW_AGE_MS=60*1000;
 const CRITICAL_NEWS_PATTERN=/alineaci[oó]n|lesi[oó]n|baja|sanci[oó]n|rotaci[oó]n|entrenador|t[aá]ctic|convocatoria|descanso|carga de minutos/i;
 function currentNewsEvidence(proposal,candidate){
   const evidence=proposal?.currentTeamNewsEvidence||proposal?.teamNewsEvidence||proposal?.sportingAnalysis?.currentTeamNews||candidate?.currentTeamNewsEvidence||null;
@@ -50,10 +52,17 @@ export function buildShadowPickRecord(input = {}) {
   const candidate=proposal.candidate && typeof proposal.candidate==='object' ? proposal.candidate : {};
   const status=text(proposal.status),fixtureId=text(candidate.fixtureId),market=text(candidate.market),selection=text(candidate.selection);
   const observedAt=text(candidate.observedAt || input.observedAt),odds=number(candidate.odds),blockers=[];
+  const live=candidate.live===true||text(candidate.status).toLowerCase().includes('live');
   if(status!=='PENDING_HUMAN_REVIEW') blockers.push('PROPOSAL_NOT_PENDING_HUMAN_REVIEW');
   if(!fixtureId) blockers.push('FIXTURE_ID_REQUIRED'); if(!market) blockers.push('MARKET_REQUIRED'); if(!selection) blockers.push('SELECTION_REQUIRED');
-  if(!observedAt || Number.isNaN(Date.parse(observedAt))) blockers.push('OBSERVED_AT_REQUIRED');
+  const observedMs=Date.parse(observedAt),nowMs=new Date(input.now||Date.now()).getTime();
+  if(!observedAt || !Number.isFinite(observedMs)) blockers.push('OBSERVED_AT_REQUIRED');
   if(odds===null || odds<=1) blockers.push('VALID_ODDS_REQUIRED');
+  if(live&&odds!==null&&odds<MIN_LIVE_ODDS)blockers.push('MINIMUM_ODDS_1_40_REQUIRED');
+  if(live&&Number.isFinite(observedMs)&&Number.isFinite(nowMs)){
+    const ageMs=nowMs-observedMs;
+    if(ageMs<0||ageMs>MAX_LIVE_REVIEW_AGE_MS)blockers.push('LIVE_PENDING_REVIEW_EXPIRED');
+  }
   blockers.push(...newsEvidenceBlockers(proposal,candidate));
   if(proposal?.safety?.humanReviewRequired===false || input.humanReviewApproved===true) blockers.push('HUMAN_REVIEW_MUST_REMAIN_PENDING');
   const recordId=safeId(input.recordId || `${fixtureId}:${market}:${selection}:${observedAt}`); if(!recordId) blockers.push('RECORD_ID_REQUIRED');
@@ -103,14 +112,19 @@ function manualOverrideEvidence(input={}){
 }
 export function buildCeoManualOverrideShadowRecord(input={}){
   const fixtureId=text(input.fixtureId),market=text(input.market),selection=text(input.selection),odds=number(input?.bet365?.price??input.odds),observedAt=text(input?.bet365?.timestamp||input.snapshotAt||input.observedAt),destinations=list(input.destinations).map(text).filter(Boolean),blockers=[];
+  const approvedAt=text(input.approvedAt||new Date().toISOString()),observedMs=Date.parse(observedAt),approvedMs=Date.parse(approvedAt);
   if(!fixtureId)blockers.push('FIXTURE_ID_REQUIRED');
   if(!market)blockers.push('MARKET_REQUIRED');
   if(!selection)blockers.push('SELECTION_REQUIRED');
   if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
-  if(!observedAt||Number.isNaN(Date.parse(observedAt)))blockers.push('OBSERVED_AT_REQUIRED');
+  if(odds!==null&&odds<MIN_LIVE_ODDS)blockers.push('MINIMUM_ODDS_1_40_REQUIRED');
+  if(!observedAt||!Number.isFinite(observedMs))blockers.push('OBSERVED_AT_REQUIRED');
   if(!destinations.length)blockers.push('PUBLICATION_DESTINATION_REQUIRED');
-  const approvedAt=text(input.approvedAt||new Date().toISOString());
-  if(!approvedAt||Number.isNaN(Date.parse(approvedAt)))blockers.push('CEO_OVERRIDE_TIMESTAMP_REQUIRED');
+  if(!approvedAt||!Number.isFinite(approvedMs))blockers.push('CEO_OVERRIDE_TIMESTAMP_REQUIRED');
+  if(Number.isFinite(observedMs)&&Number.isFinite(approvedMs)){
+    const ageMs=approvedMs-observedMs;
+    if(ageMs<0||ageMs>MAX_LIVE_REVIEW_AGE_MS)blockers.push('LIVE_PENDING_REVIEW_EXPIRED');
+  }
   const recordId=safeId(input.recordId||`ceo-manual:${fixtureId}:${market}:${selection}:${observedAt}`);if(!recordId)blockers.push('RECORD_ID_REQUIRED');
   if(blockers.length)return{ok:false,blockers,record:null};
   const automaticGate=object(input.automaticGate),publication={
@@ -140,5 +154,5 @@ export async function persistCeoManualOverrideShadowRecord(env={},input={}){
   return{...built,ok:true,persisted:true,key,externalEffectsExecuted:false};
 }
 
-export {publicationSnapshot};
+export {publicationSnapshot,MIN_LIVE_ODDS,MAX_LIVE_REVIEW_AGE_MS};
 export default {buildShadowPickRecord,persistShadowPickRecord,buildCeoManualOverrideShadowRecord,persistCeoManualOverrideShadowRecord};
