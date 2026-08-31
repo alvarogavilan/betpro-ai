@@ -14,6 +14,11 @@ function liveOnlyIsolationEnabled(env = {}) {
 function liveRuntimeEnv(env = {}) {
   return {
     ...env,
+    // Legacy worker.js used TELEGRAM_FREE_CHANNEL_ID to publish monthly performance from
+    // forecastlog, which includes internally graded forecasts that were never public picks.
+    // The governed publication path uses BETPRO_TELEGRAM_FREE_CHAT_ID and immutable human
+    // approval instead, so blank only the legacy destination here.
+    TELEGRAM_FREE_CHANNEL_ID: '',
     BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
     BETPRO_CRON_DAY_INTERVAL_MINUTES: '240',
     BETPRO_LIVE_SKIP_PREMATCH_FEED: 'true',
@@ -28,6 +33,7 @@ function prematchRuntimeEnv(env = {}) {
   const liveOnly = liveOnlyIsolationEnabled(env);
   return {
     ...env,
+    TELEGRAM_FREE_CHANNEL_ID: '',
     BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
     BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID: '',
     BETPRO_CRON_DAY_INTERVAL_MINUTES: String(env.BETPRO_CRON_DAY_INTERVAL_MINUTES || '60'),
