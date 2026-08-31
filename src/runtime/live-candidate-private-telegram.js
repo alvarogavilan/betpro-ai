@@ -5,7 +5,7 @@ import { buildManualPublishKeyboard, manualCandidateId, manualCandidateKey, manu
 import { buildCeoLiveConsoleContext } from './live-candidate-ceo-console.js';
 import { revalidateLiveFixtureBeforeTelegram } from './live-candidate-pre-send-revalidation.js';
 
-const NOTIFIED_KEY_PREFIX='betpro:ceo:live-nearmiss:notified:v6:';
+const NOTIFIED_KEY_PREFIX='betpro:ceo:live-nearmiss:notified:v7:';
 const NOTIFIED_TTL_SECONDS=60*60*4;
 const DEFAULT_PUBLIC_BASE='https://betpro-ai-os-dev.k8mwkbp68y.workers.dev';
 const TELEGRAM_CHUNK_LIMIT=3900;
@@ -16,13 +16,13 @@ function text(value){return String(value??'').trim();}
 function finite(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?n:null;}
 function list(value){return Array.isArray(value)?value:[];}
 function esc(value){return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function normalize(value){return text(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
 function safeKey(value){return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,220);}
 function pct(value){const n=finite(value);return n===null?'—':`${(n*100).toFixed(1)}%`;}
-function pctRaw(value){const n=finite(value);return n===null?'—':`${n.toFixed(0)}%`;}
+function rawPercent(value){const n=finite(value);if(n===null)return null;return Math.abs(n)<=1?n*100:n;}
 function signedPct(value){const n=finite(value);return n===null?'—':`${n>=0?'+':''}${(n*100).toFixed(1)}%`;}
 function price(value){const n=finite(value);return n===null?'—':n.toFixed(2);}
 function minuteBucket(value){const n=finite(value);return n===null?'na':String(Math.floor(Math.max(0,n)/3));}
-function displayValue(value){const n=finite(value);return n===null?'—':String(n);}
 function marketLabel(value){return({next_goal:'Próximo gol',team_to_score:'Equipo marcará',total_goals_live:'Total goles',first_half_total_goals_live:'Goles 1ª parte',btts_live:'Ambos marcan',corners_live:'Córners',cards_live:'Tarjetas',shots_live:'Tiros',asian_handicap_live:'Hándicap asiático'})[text(value)]||text(value).replaceAll('_',' ')||'Mercado';}
 function selectionLabel(value,data={}){const raw=text(value);if(raw==='home')return text(data.homeTeam)||'Local';if(raw==='away')return text(data.awayTeam)||'Visitante';return({over:'Más de',under:'Menos de',yes:'Sí',no:'No',draw:'Empate',none:'Sin gol'})[raw]||raw.replaceAll('_',' ')||'—';}
 function exactSelection(data={}){const base=selectionLabel(data.selection,data),line=data.line!==null&&data.line!==undefined&&text(data.line)?` ${text(data.line)}`:'';return `${base}${line}`.trim();}
@@ -30,49 +30,73 @@ function scoreGoals(scoreline=''){const match=text(scoreline).match(/^(\d+)\s*-\
 function additionalGoalsNeeded(data={}){if(!['total_goals_live','first_half_total_goals_live'].includes(text(data.market))||text(data.selection)!=='over')return null;const current=scoreGoals(data.scoreline),line=finite(data.line);if(current===null||line===null)return null;return Math.max(0,Math.floor(line)+1-current);}
 function valueLabel(data={}){const edge=finite(data.edge),ev=finite(data.expectedValue);if((ev!==null&&ev>=0.20)||(edge!==null&&edge>=0.10))return'🔥 <b>VALUE MUY ALTO</b>';if((ev!==null&&ev>=0.12)||(edge!==null&&edge>=0.07))return'💎 <b>VALUE ALTO</b>';return'✅ <b>VALUE POSITIVO</b>';}
 function recentSource(summary={}){const recent=summary?.recent10||{};return finite(recent.matches)!==null&&recent.matches>0?recent:summary;}
-function firstHalfHistoryVisual(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches);if(matches===null||matches<=0)return null;return`${icon} <b>${esc(name)}</b> · 1ªP (${matches}p)\n   1+ gol ${esc(pctRaw(source.over05Pct))} · 2+ goles ${esc(pctRaw(source.over15Pct))} · marcó ${esc(pctRaw(source.scoredPct))}`;}
-function goalsHistoryVisual(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches??summary.matches);if(matches===null||matches<=0)return null;const over15=finite(source.over15Pct??summary.over15Pct),over25=finite(source.over25Pct??summary.over25Pct),btts=finite(source.bttsPct??summary.bttsPct);return`${icon} <b>${esc(name)}</b> (${matches}p)\n   2+ goles ${esc(pctRaw(over15))} · 3+ goles ${esc(pctRaw(over25))} · ambos marcan ${esc(pctRaw(btts))}`;}
-function genericHistoryVisual(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches??summary.matches);if(matches===null||matches<=0)return null;return`${icon} <b>${esc(name)}</b> (${matches}p) · ${source.wins??0}V ${source.draws??0}E ${source.losses??0}D`;}
-function historicalLines(data={},history={}){const firstHalf=text(data.market)==='first_half_total_goals_live',goals=['first_half_total_goals_live','total_goals_live','btts_live','team_to_score','next_goal'].includes(text(data.market)),lines=[];if(firstHalf){const home=firstHalfHistoryVisual(data.homeTeam,history.firstHalf?.home||{},'🏠'),away=firstHalfHistoryVisual(data.awayTeam,history.firstHalf?.away||{},'✈️');if(home)lines.push(home);if(away)lines.push(away);}else if(goals){const home=goalsHistoryVisual(data.homeTeam,history.home||{},'🏠'),away=goalsHistoryVisual(data.awayTeam,history.away||{},'✈️');if(home)lines.push(home);if(away)lines.push(away);}else{const home=genericHistoryVisual(data.homeTeam,history.home||{},'🏠'),away=genericHistoryVisual(data.awayTeam,history.away||{},'✈️');if(home)lines.push(home);if(away)lines.push(away);}const h2h=finite(history.headToHead?.matches);if(h2h!==null&&h2h>0)lines.push(`🤝 H2H · ${h2h} partidos archivados`);return lines.slice(0,3);}
-function sumFinite(values=[]){const rows=values.map(finite).filter(v=>v!==null);return rows.length?rows.reduce((a,b)=>a+b,0):null;}
-function whyLines(data={},stats={}){const home=stats.home||{},away=stats.away||{},market=text(data.market),needed=additionalGoalsNeeded(data),shots=sumFinite([home.totalShots,away.totalShots]),sot=sumFinite([home.shotsOnTarget,away.shotsOnTarget]),xg=sumFinite([home.xg,away.xg]),corners=sumFinite([home.corners,away.corners]),fouls=sumFinite([home.fouls,away.fouls]),cards=sumFinite([home.yellowCards,away.yellowCards,home.redCards,away.redCards]),rows=[];
-  if(needed!==null)rows.push(`Objetivo simple: ${needed===1?'solo 1 gol más':`${needed} goles más`} para cobrar el mercado.`);
-  if(['first_half_total_goals_live','total_goals_live','btts_live','team_to_score','next_goal'].includes(market))rows.push(`Ritmo LIVE: ${displayValue(shots)} tiros · ${displayValue(sot)} a puerta${xg!==null?` · xG ${xg.toFixed(2)}`:''}.`);
-  else if(market==='corners_live')rows.push(`Ritmo LIVE: ${displayValue(corners)} córners · ${displayValue(shots)} tiros · ${displayValue(sot)} a puerta.`);
-  else if(market==='cards_live')rows.push(`Intensidad LIVE: ${displayValue(fouls)} faltas · ${displayValue(cards)} tarjetas.`);
-  else if(market==='shots_live')rows.push(`Producción LIVE: ${displayValue(shots)} tiros · ${displayValue(sot)} a puerta.`);
-  else rows.push(`Datos LIVE: ${data.homeTeam} — xG ${displayValue(home.xg)}, tiros ${displayValue(home.totalShots)}, a puerta ${displayValue(home.shotsOnTarget)} · ${data.awayTeam} — xG ${displayValue(away.xg)}, tiros ${displayValue(away.totalShots)}, a puerta ${displayValue(away.shotsOnTarget)}.`);
-  const prob=finite(data.modelProbability),implied=finite(data.impliedProbability)??(finite(data.bet365?.price)>1?1/finite(data.bet365.price):null);if(prob!==null&&implied!==null)rows.push(`Modelo BetPro ${pct(prob)} vs precio Bet365 ${pct(implied)} → edge ${signedPct(data.edge)}.`);
+function rateText(value,matches){const p=rawPercent(value),m=finite(matches);if(p===null)return null;if(m!==null&&m>0){const hits=Math.max(0,Math.min(m,Math.round((p/100)*m)));return`${hits}/${m} (${p.toFixed(0)}%)`;}return`${p.toFixed(0)}%`;}
+function sampleFormLine(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches);if(matches===null||matches<=0)return null;const wins=finite(source.wins),draws=finite(source.draws),losses=finite(source.losses);if(wins===null&&draws===null&&losses===null)return null;return`${icon} <b>${esc(name)}</b> · últimos ${matches}: ${wins??0}V · ${draws??0}E · ${losses??0}D`;}
+function thresholdHistoryLine(name,summary={},metric,label,icon='🏠'){const source=recentSource(summary),matches=finite(source.matches),value=source?.[metric]??summary?.[metric],rate=rateText(value,matches);if(!rate)return null;return`${icon} <b>${esc(name)}</b> · ${esc(label)}: <b>${esc(rate)}</b>`;}
+function historicalLines(data={},history={}){
+  const market=text(data.market),line=finite(data.line),rows=[];
+  if(market==='first_half_total_goals_live'){
+    const metric=line!==null&&line<=0.5?'over05Pct':line!==null&&line<=1.5?'over15Pct':null,label=line!==null&&line<=0.5?'≥1 gol en 1ª parte':line!==null&&line<=1.5?'≥2 goles en 1ª parte':null;
+    if(metric){const home=thresholdHistoryLine(data.homeTeam,history.firstHalf?.home||{},metric,label,'🏠'),away=thresholdHistoryLine(data.awayTeam,history.firstHalf?.away||{},metric,label,'✈️');if(home)rows.push(home);if(away)rows.push(away);}
+  }else if(market==='total_goals_live'){
+    const metric=line!==null&&line<=1.5?'over15Pct':line!==null&&line<=2.5?'over25Pct':null,label=line!==null&&line<=1.5?'≥2 goles totales':line!==null&&line<=2.5?'≥3 goles totales':null;
+    if(metric){const home=thresholdHistoryLine(data.homeTeam,history.home||{},metric,label,'🏠'),away=thresholdHistoryLine(data.awayTeam,history.away||{},metric,label,'✈️');if(home)rows.push(home);if(away)rows.push(away);}
+  }else if(market==='btts_live'){
+    const home=thresholdHistoryLine(data.homeTeam,history.home||{},'bttsPct','ambos marcaron','🏠'),away=thresholdHistoryLine(data.awayTeam,history.away||{},'bttsPct','ambos marcaron','✈️');if(home)rows.push(home);if(away)rows.push(away);
+  }else if(['team_to_score','next_goal'].includes(market)){
+    const home=thresholdHistoryLine(data.homeTeam,history.home||{},'scoredPct','marcó','🏠'),away=thresholdHistoryLine(data.awayTeam,history.away||{},'scoredPct','marcó','✈️');if(home)rows.push(home);if(away)rows.push(away);
+  }else{
+    const home=sampleFormLine(data.homeTeam,history.home||{},'🏠'),away=sampleFormLine(data.awayTeam,history.away||{},'✈️');if(home)rows.push(home);if(away)rows.push(away);
+  }
+  const sampleSize=finite(history.sampleSize??history.totalObservations);if(!rows.length&&sampleSize!==null&&sampleSize>0)rows.push(`🗃 Base usada por el modelo · ${sampleSize} observaciones verificadas`);
   return rows.slice(0,3);
 }
-function compactNews(rows=[]){const item=list(rows)[0];if(!item)return null;return[text(item.title),text(item.summary)].filter(Boolean).join(' · ').slice(0,190)||null;}
+function pairMetric(label,left,right,formatter=value=>String(value)){const a=finite(left),b=finite(right);if(a===null||b===null)return null;return`${label} ${formatter(a)}–${formatter(b)}`;}
+function totalMetric(label,left,right,formatter=value=>String(value)){const a=finite(left),b=finite(right);if(a===null||b===null)return null;return`${label} ${formatter(a+b)}`;}
+function selectedSide(data={},home={},away={}){const selection=normalize(data.selection),homeName=normalize(data.homeTeam),awayName=normalize(data.awayTeam);if(selection==='away'||selection===awayName||selection.includes(awayName))return{side:away,other:home,name:data.awayTeam};return{side:home,other:away,name:data.homeTeam};}
+function cleanThesis(data={}){const raw=text(data.sportsEvidence?.rationale||data.sportsEvidence?.thesis).replace(/\s+/g,' ');if(!raw||raw.length<24||/[—]{1,}|undefined|null/i.test(raw))return null;return raw.slice(0,180);}
+function whyLines(data={},stats={}){
+  const home=stats.home||{},away=stats.away||{},market=text(data.market),needed=additionalGoalsNeeded(data),rows=[];
+  if(needed!==null)rows.push(needed===1?'La entrada necesita <b>1 solo gol más</b>.':`La entrada necesita <b>${needed} goles más</b>.`);
+  if(['first_half_total_goals_live','total_goals_live','btts_live','team_to_score','next_goal'].includes(market)){
+    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget),totalMetric('xG',home.xg,away.xg,n=>n.toFixed(2))].filter(Boolean);if(parts.length>=2)rows.push(`Ritmo ofensivo: <b>${parts.join(' · ')}</b>.`);
+  }else if(market==='asian_handicap_live'){
+    const selected=selectedSide(data,home,away),parts=[pairMetric('xG',selected.side.xg,selected.other.xg,n=>n.toFixed(2)),pairMetric('tiros',selected.side.totalShots,selected.other.totalShots),pairMetric('a puerta',selected.side.shotsOnTarget,selected.other.shotsOnTarget),pairMetric('córners',selected.side.corners,selected.other.corners)].filter(Boolean);if(parts.length>=2)rows.push(`<b>${esc(selected.name)}</b> domina la comparación LIVE: <b>${parts.slice(0,3).join(' · ')}</b>.`);
+  }else if(market==='corners_live'){
+    const parts=[totalMetric('córners',home.corners,away.corners),totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=2)rows.push(`Presión del partido: <b>${parts.join(' · ')}</b>.`);
+  }else if(market==='cards_live'){
+    const parts=[totalMetric('faltas',home.fouls,away.fouls),totalMetric('amarillas',home.yellowCards,away.yellowCards),totalMetric('rojas',home.redCards,away.redCards)].filter(Boolean);if(parts.length>=2)rows.push(`Intensidad disciplinaria: <b>${parts.join(' · ')}</b>.`);
+  }else if(market==='shots_live'){
+    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=1)rows.push(`Producción ofensiva: <b>${parts.join(' · ')}</b>.`);
+  }
+  const prob=finite(data.modelProbability),implied=finite(data.impliedProbability)??(finite(data.bet365?.price)>1?1/finite(data.bet365.price):null);if(prob!==null&&implied!==null)rows.push(`Precio vs modelo: BetPro <b>${pct(prob)}</b> frente a Bet365 <b>${pct(implied)}</b> → edge <b>${signedPct(data.edge)}</b>.`);
+  const thesis=cleanThesis(data);if(rows.length<3&&thesis)rows.push(thesis);
+  return rows.slice(0,3);
+}
+function compactNews(rows=[]){const item=list(rows)[0];if(!item)return null;return[text(item.title),text(item.summary)].filter(Boolean).join(' · ').slice(0,180)||null;}
 function compactIncidents(rows=[]){const items=list(rows).slice(-2);if(!items.length)return null;return items.map(item=>[item.minute!==null&&item.minute!==undefined?`${item.minute}'`:null,item.type,item.detail,item.team,item.player].filter(Boolean).join(' ')).join(' | ');}
-function rootSnapshot(snapshot={}){return snapshot?.result&&typeof snapshot.result==='object'?snapshot.result:snapshot;}
-function bet365EventIdForFixture(snapshot={},fixtureId=''){const root=rootSnapshot(snapshot),matches=list(root?.bet365Verification?.automaticFeed?.diagnostics?.matches),matched=matches.find(row=>text(row?.fixtureId)===text(fixtureId)&&row?.matched===true),pool=[...list(root.verifiedCandidates),...list(root.candidates),...list(root.events)],event=pool.find(row=>text(row?.fixtureId)===text(fixtureId));return text(matched?.eventId||event?.oddsEventId||event?.bet365EventId||event?.eventId)||null;}
+function rootSnapshotForOdds(snapshot={}){return snapshot?.result&&typeof snapshot.result==='object'?snapshot.result:snapshot;}
+function bet365EventIdForFixture(snapshot={},fixtureId=''){const root=rootSnapshotForOdds(snapshot),matches=list(root?.bet365Verification?.automaticFeed?.diagnostics?.matches),matched=matches.find(row=>text(row?.fixtureId)===text(fixtureId)&&row?.matched===true),pool=[...list(root.verifiedCandidates),...list(root.candidates),...list(root.events)],event=pool.find(row=>text(row?.fixtureId)===text(fixtureId));return text(matched?.eventId||event?.oddsEventId||event?.bet365EventId||event?.eventId)||null;}
 
 export function exactPrivatePickReadiness(data={},env={}){const blockers=[];if(!data.visible||!text(data.fixtureId)||!text(data.homeTeam)||!text(data.awayTeam))blockers.push('EXACT_LIVE_FIXTURE_REQUIRED');if(Object.prototype.hasOwnProperty.call(data,'revalidation')&&data.revalidation?.aligned!==true)blockers.push(data.revalidation?.reason||'LIVE_STATE_REVALIDATION_REQUIRED');if(!text(data.market)||!text(data.selection))blockers.push('EXACT_MARKET_SELECTION_REQUIRED');if(!manualPublicationBaseEligible(data))blockers.push('EXACT_FRESH_BET365_REQUIRED');if(data.stats?.coverageSufficient!==true)blockers.push('LIVE_STATS_REQUIRED');if(data.historicalEvidence?.available!==true)blockers.push('HISTORICAL_EVIDENCE_REQUIRED');const probability=finite(data.modelProbability),edge=finite(data.edge),ev=finite(data.expectedValue);if(probability===null||probability<=0||probability>=1)blockers.push('MODEL_PROBABILITY_REQUIRED');if(edge===null||edge<MIN_LIVE_EDGE)blockers.push('LIVE_EDGE_REQUIRED');if(ev===null||ev<MIN_LIVE_EXPECTED_VALUE)blockers.push('LIVE_EXPECTED_VALUE_REQUIRED');if(!text(data.sportsEvidence?.thesis)&&!text(data.sportsEvidence?.rationale))blockers.push('SPORTING_THESIS_REQUIRED');if(!text(env.BETPRO_ADMIN_TOKEN))blockers.push('INTERACTIVE_REVIEW_TOKEN_REQUIRED');return{ready:blockers.length===0,blockers};}
 export function nearMissNotificationFingerprint(data={}){return safeKey([data.fixtureId||`${data.homeTeam||''}:${data.awayTeam||''}`,data.scoreline||'',data.market||'',data.selection||'',data.line??'',data.bet365?.verified?'bet365':'no-bet365',data.bet365?.verified?price(data.bet365?.price):'no-price',`m${minuteBucket(data.minute)}`].join(':'));}
 
 export function buildPrivateLiveNearMissMessage(data={},manualEligible=true){
   const details=data.fixtureDetails||{},stats=data.stats||{},history=data.historicalEvidence||{},minute=finite(data.minute),score=text(data.scoreline),needed=additionalGoalsNeeded(data),historyRows=historicalLines(data,history),why=whyLines(data,stats),homeNews=compactNews(history.homeNews),awayNews=compactNews(history.awayNews),incidents=compactIncidents(data.liveIncidents),rows=[
-    '🔔 <b>BETPRO AI — LIVE</b>',
+    '🔔 <b>BETPRO AI · LIVE</b>',
     `⚽ <b>${esc(data.homeTeam)} vs ${esc(data.awayTeam)}</b>`,
-    `🏆 ${esc([details.country,data.competition||details.competition].filter(Boolean).join(' · '))}`,
+    [details.country,data.competition||details.competition].filter(Boolean).length?`🏆 ${esc([details.country,data.competition||details.competition].filter(Boolean).join(' · '))}`:null,
     `⏱ <b>${minute!==null?`${minute}'`:'LIVE'} · ${esc(score||'marcador n/d')}</b>`,
     '',
     '🎯 <b>APUESTA</b>',
-    `<b>${esc(marketLabel(data.market))} — ${esc(exactSelection(data))}</b>${needed!==null?` · necesita ${needed} gol${needed===1?'':'es'} más`:''}`,
-    `💰 <b>BET365 ${price(data.bet365?.price)}</b> · ${esc(data.bet365?.ageSeconds??'—')}s`,
-    `${valueLabel(data)} · P <b>${pct(data.modelProbability)}</b> · justa ${price(data.fairOdds)} · edge ${signedPct(data.edge)} · EV ${signedPct(data.expectedValue)}`,
-    '',
-    '🧠 <b>POR QUÉ</b>',
-    ...why.map(item=>`• ${esc(item)}`),
-    '',
-    '📚 <b>HISTÓRICO CLAVE</b>',
-    ...(historyRows.length?historyRows:['• Histórico disponible en expediente; sin métrica breve específica para este mercado.'])
-  ];
+    `<b>${esc(marketLabel(data.market))} — ${esc(exactSelection(data))}</b>${needed!==null?` · ${needed===1?'1 gol más':`${needed} goles más`}`:''}`,
+    `💰 <b>Bet365 @${price(data.bet365?.price)}</b> · ${esc(data.bet365?.ageSeconds??'—')}s`,
+    `${valueLabel(data)} · P <b>${pct(data.modelProbability)}</b> · justa ${price(data.fairOdds)} · edge ${signedPct(data.edge)} · EV ${signedPct(data.expectedValue)}`
+  ].filter(value=>value!==null);
+  if(why.length)rows.push('','🧠 <b>POR QUÉ ENTRARÍA</b>',...why.map(item=>`• ${item}`));
+  if(historyRows.length)rows.push('','📚 <b>HISTÓRICO QUE APOYA EL ANÁLISIS</b>',...historyRows);
   const context=[];if(incidents)context.push(`LIVE: ${incidents}`);if(homeNews)context.push(`${data.homeTeam}: ${homeNews}`);if(awayNews)context.push(`${data.awayTeam}: ${awayNews}`);if(context.length)rows.push('','📰 <b>CONTEXTO ÚTIL</b>',...context.slice(0,2).map(item=>`• ${esc(item)}`));
-  rows.push('','⚠️ LIVE: al pulsar, BetPro vuelve a comprobar marcador y Bet365; si cambia la jugada, bloquea.','','👤 <b>TU DECISIÓN</b>');if(manualEligible)rows.push('APROBAR · DESCARTAR · REVALIDAR ↓');return rows.join('\n');
+  rows.push('','↻ <i>Marcador y Bet365 se revalidan al aprobar.</i>','','👤 <b>TU DECISIÓN</b>');if(manualEligible)rows.push('APROBAR · DESCARTAR · REVALIDAR ↓');return rows.join('\n');
 }
 
 async function readSnapshot(store){try{const raw=await store.get(SNAPSHOT_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
