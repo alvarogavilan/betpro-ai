@@ -2,12 +2,16 @@ import { summarizeLiveCandidateSnapshot, SNAPSHOT_KEY } from './live-candidate-p
 import { privateReviewTelegramCredentialPairs } from '../operations/private-review-telegram-sender.js';
 import { telegramTokenCandidates } from '../operations/live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
+import { revalidateLiveFixtureBeforeTelegram } from './live-candidate-pre-send-revalidation.js';
+import liveQuoteNormalizer from '../intelligence/bet365-live-quote-normalizer.js';
 
 const CANDIDATE_KEY_PREFIX='betpro:ceo:manual-live:candidate:v1:';
 const AUDIT_KEY_PREFIX='betpro:ceo:manual-live:publish:v1:';
 const CANDIDATE_TTL_SECONDS=30*60;
 const AUDIT_TTL_SECONDS=60*60*24*365;
 const MAX_MANUAL_QUOTE_AGE_SECONDS=60;
+const MIN_LIVE_EDGE=0.03;
+const MIN_LIVE_EXPECTED_VALUE=0.05;
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const LIVE_STATUSES=new Set(['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE','IN_PROGRESS','IN-PLAY','IN_PLAY']);
 
@@ -26,6 +30,7 @@ async function readSnapshot(store){return readJson(store,SNAPSHOT_KEY);}
 function rootSnapshot(snapshot={}){return snapshot?.result&&typeof snapshot.result==='object'?snapshot.result:snapshot;}
 function eventForFixture(snapshot={},fixtureId=''){const root=rootSnapshot(snapshot),pool=[...(Array.isArray(root.verifiedCandidates)?root.verifiedCandidates:[]),...(Array.isArray(root.candidates)?root.candidates:[]),...(Array.isArray(root.events)?root.events:[])];return pool.find(event=>text(event?.fixtureId)===text(fixtureId))||null;}
 function eventStillLive(event={}){return LIVE_STATUSES.has(normalizeStatus(event?.status||event?.fixture?.status?.short));}
+function list(value){return Array.isArray(value)?value:[];}
 
 export function manualCandidateId(fingerprint){return stableId(fingerprint);}
 export function manualCandidateKey(id){return `${CANDIDATE_KEY_PREFIX}${id}`;}
@@ -46,117 +51,113 @@ function sameMarketIdentity(current={},stored={}){
     && normalize(current.market)===normalize(stored.market)
     && normalize(current.selection)===normalize(stored.selection)
     && (finite(current.line)===finite(stored.line))
-    && normalize(current.period||'live')===normalize(stored.period||'live')
-    && finite(current?.bet365?.price)!==null
-    && finite(current?.bet365?.price)===finite(stored?.bet365?.price);
+    && normalize(current.period||'live')===normalize(stored.period||'live');
 }
 function destinations(action){return action==='g'?['free']:action==='p'?['premium']:action==='x'?['x']:action==='a'?['free','premium','x']:[];}
 function publicTelegramText(data={},stored={}){
   const line=data.line!==null&&data.line!==undefined?` ${data.line}`:'';
-  const rows=['🎯 <b>BETPRO AI — PICK LIVE · APROBACIÓN MANUAL CEO</b>','',`⚽ <b>${esc(data.homeTeam)} vs ${esc(data.awayTeam)}</b>`];
+  const rows=['🎯 <b>BETPRO AI — PICK LIVE</b>','',`⚽ <b>${esc(data.homeTeam)} vs ${esc(data.awayTeam)}</b>`];
   if(data.competition)rows.push(`🏆 ${esc(data.competition)}`);
-  rows.push(`⏱ LIVE${data.minute!==null&&data.minute!==undefined?` ${data.minute}'`:''}${data.scoreline?` · ${esc(data.scoreline)}`:''}`,'',`🎯 <b>${esc(data.market)}</b>`,`Selección: <b>${esc(data.selection)}${esc(line)}</b>`,`Cuota Bet365 verificada: <b>${Number(data.bet365.price).toFixed(2)}</b>`,'',`👤 <b>CEO_MANUAL_OVERRIDE</b> · el comité automático conserva su resultado: <code>${esc(stored.blocker||'NO_INFORMADO')}</code>.`,'⚠️ Decisión humana explícita. Ningún pronóstico garantiza beneficio. Juega con responsabilidad.');
+  rows.push(`⏱ LIVE${data.minute!==null&&data.minute!==undefined?` ${data.minute}'`:''}${data.scoreline?` · ${esc(data.scoreline)}`:''}`,'',`🎯 <b>${esc(data.market)}</b>`,`Selección: <b>${esc(data.selection)}${esc(line)}</b>`,`Cuota Bet365: <b>${Number(data.bet365.price).toFixed(2)}</b>`,'',`📊 P BetPro ${finite(data.modelProbability)!==null?`${(data.modelProbability*100).toFixed(1)}%`:'—'} · EV ${finite(data.expectedValue)!==null?`${data.expectedValue>=0?'+':''}${(data.expectedValue*100).toFixed(1)}%`:'—'}`,'⚠️ LIVE: cuota y contexto pueden cambiar. Juego responsable.');
   return rows.join('\n');
 }
-function xText(data={},stored={}){
-  const line=data.line!==null&&data.line!==undefined?` ${data.line}`:'';
-  const score=data.scoreline?` · ${data.scoreline}`:'';
-  const minute=data.minute!==null&&data.minute!==undefined?` ${data.minute}'`:'';
-  const blocker=text(stored.blocker||'filtro automático pendiente').replace(/_/g,' ').toLowerCase();
-  return `🎯 BetPro AI LIVE · CEO_MANUAL_OVERRIDE\n${data.homeTeam} vs ${data.awayTeam}${minute}${score}\n${data.market}: ${data.selection}${line} · Bet365 ${Number(data.bet365.price).toFixed(2)}\nDecisión CEO; filtro automático pendiente: ${blocker}. ⚠️ Juego responsable.`.slice(0,280);
+function marketLabel(value){return({next_goal:'Próximo gol',team_to_score:'Equipo marcará',total_goals_live:'Total goles LIVE',first_half_total_goals_live:'Goles 1ª parte',btts_live:'Ambos marcan',corners_live:'Córners',cards_live:'Tarjetas',shots_live:'Tiros',asian_handicap_live:'Hándicap asiático'})[text(value)]||text(value).replaceAll('_',' ')||'Mercado';}
+function selectionLabel(data={}){const raw=text(data.selection),line=data.line!==null&&data.line!==undefined?` ${data.line}`:'';const selection=raw==='over'?'Más de':raw==='under'?'Menos de':raw==='yes'?'Sí':raw==='no'?'No':raw==='home'?(data.homeTeam||'Local'):raw==='away'?(data.awayTeam||'Visitante'):raw.replaceAll('_',' ');return`${selection}${line}`.trim();}
+function compact(value,max=74){const raw=text(value).replace(/\s+/g,' ');return raw.length<=max?raw:`${raw.slice(0,max-1).trim()}…`;}
+function xText(data={}){
+  const minute=data.minute!==null&&data.minute!==undefined?`${data.minute}'`:'LIVE',score=data.scoreline||'—',prob=finite(data.modelProbability),ev=finite(data.expectedValue),edge=finite(data.edge),fair=finite(data.fairOdds);
+  const header=`🚨 BETPRO AI · LIVE\n${data.homeTeam} vs ${data.awayTeam} · ${minute} · ${score}`;
+  const pick=`🎯 ${marketLabel(data.market)} — ${selectionLabel(data)}\n💰 Bet365 ${Number(data.bet365.price).toFixed(2)}`;
+  const value=[prob!==null?`P ${Math.round(prob*100)}%`:null,fair!==null?`justa ${fair.toFixed(2)}`:null,edge!==null?`edge ${edge>=0?'+':''}${(edge*100).toFixed(1)}%`:null,ev!==null?`EV ${ev>=0?'+':''}${(ev*100).toFixed(1)}%`:null].filter(Boolean).join(' · ');
+  const thesis=compact(data.sportsEvidence?.rationale||data.sportsEvidence?.thesis,74);
+  const optional=thesis?`\n🧠 ${thesis}`:'';
+  return `${header}\n${pick}\n📊 ${value}${optional}\n⚠️ Cuota LIVE variable. Juego responsable.`.slice(0,280);
+}
+function oddsEventIdForFixture(snapshot={},fixtureId=''){
+  const root=rootSnapshot(snapshot),matches=list(root?.bet365Verification?.automaticFeed?.diagnostics?.matches),matched=matches.find(row=>text(row?.fixtureId)===text(fixtureId)&&row?.matched===true);
+  const event=eventForFixture(snapshot,fixtureId);
+  return text(matched?.eventId||event?.oddsEventId||event?.bet365EventId||event?.eventId)||null;
+}
+function quoteAgeSeconds(quote={},nowMs=Date.now()){const parsed=Date.parse(text(quote?.timestamp||quote?.quoteTimestamp));return Number.isFinite(parsed)?Math.max(0,Math.floor((nowMs-parsed)/1000)):null;}
+function exactFreshBet365Quote(payload={},stored={},nowMs=Date.now()){
+  const market=liveQuoteNormalizer.candidateMarket(stored),selection=liveQuoteNormalizer.canonicalSelection(stored.selection),line=finite(stored.line),period=liveQuoteNormalizer.canonicalPeriod(stored.period)||'live';
+  return liveQuoteNormalizer.normalizeBet365LiveQuotes(payload,nowMs)
+    .filter(quote=>quote.market===market&&quote.selection===selection&&(line===null||finite(quote.line)===line)&&(liveQuoteNormalizer.canonicalPeriod(quote.period)||'live')===period)
+    .sort((a,b)=>Date.parse(b.timestamp||0)-Date.parse(a.timestamp||0))[0]||null;
+}
+async function revalidateFreshBet365(env={},snapshot={},stored={},options={}){
+  const eventId=oddsEventIdForFixture(snapshot,stored.fixtureId),key=text(env.BETPRO_ODDS_API_IO_KEY),nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),fetchImpl=options.fetchImpl||fetch;
+  if(!eventId)return{ok:false,reason:'BET365_EVENT_ID_REQUIRED'};
+  if(!key)return{ok:false,reason:'BET365_PROVIDER_NOT_CONFIGURED'};
+  const url=new URL('https://api.odds-api.io/v3/odds');url.searchParams.set('apiKey',key);url.searchParams.set('eventId',eventId);url.searchParams.set('bookmakers','Bet365');
+  try{
+    const response=await fetchImpl(url.toString(),{headers:{accept:'application/json'}});let payload=null;try{payload=await response.json();}catch{}
+    if(!response.ok)return{ok:false,reason:`BET365_REVALIDATION_HTTP_${response.status}`};
+    const quote=exactFreshBet365Quote(payload,stored,nowMs);if(!quote)return{ok:false,reason:'EXACT_FRESH_BET365_QUOTE_REQUIRED'};
+    const ageSeconds=quoteAgeSeconds(quote,nowMs),price=finite(quote.decimalOdd??quote.price);if(price===null||price<=1||ageSeconds===null||ageSeconds>MAX_MANUAL_QUOTE_AGE_SECONDS)return{ok:false,reason:'EXACT_FRESH_BET365_QUOTE_REQUIRED'};
+    const probability=finite(stored.modelProbability);if(probability===null||probability<=0||probability>=1)return{ok:false,reason:'MODEL_PROBABILITY_REQUIRED'};
+    const impliedProbability=1/price,edge=probability-impliedProbability,expectedValue=(probability*price)-1;
+    if(edge<MIN_LIVE_EDGE)return{ok:false,reason:'MINIMUM_LIVE_EDGE_REQUIRED',price,edge,expectedValue};
+    if(expectedValue<MIN_LIVE_EXPECTED_VALUE)return{ok:false,reason:'MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED',price,edge,expectedValue};
+    return{ok:true,eventId,quote,price,timestamp:text(quote.timestamp||quote.quoteTimestamp)||new Date(nowMs).toISOString(),ageSeconds,impliedProbability,edge,expectedValue,fairOdds:1/probability,checkedAt:new Date(nowMs).toISOString()};
+  }catch(error){return{ok:false,reason:'BET365_REVALIDATION_FAILED',detail:text(error?.message||error).slice(0,180)};}
+}
+async function buildInstantCurrent(env={},snapshot={},stored={},options={}){
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),snapshotCurrent=snapshot?summarizeLiveCandidateSnapshot(snapshot,env,nowMs):null;
+  if(!snapshotCurrent||!sameMarketIdentity(snapshotCurrent,stored))return{ok:false,reason:'SAME_EXACT_MARKET_VIEW_REQUIRED'};
+  const [fixture,bet365]=await Promise.all([
+    revalidateLiveFixtureBeforeTelegram(env,stored,{...options,nowMs}),
+    revalidateFreshBet365(env,snapshot,stored,{...options,nowMs})
+  ]);
+  if(fixture?.aligned!==true)return{ok:false,reason:fixture?.reason||'LIVE_STATE_REVALIDATION_REQUIRED',fixture,bet365};
+  if(bet365?.ok!==true)return{ok:false,reason:bet365?.reason||'EXACT_FRESH_BET365_QUOTE_REQUIRED',fixture,bet365};
+  const current={...stored,...snapshotCurrent,minute:fixture.minute??snapshotCurrent.minute,scoreline:fixture.scoreline||snapshotCurrent.scoreline,bet365:{verified:true,price:bet365.price,timestamp:bet365.timestamp,ageSeconds:bet365.ageSeconds},impliedProbability:bet365.impliedProbability,edge:bet365.edge,expectedValue:bet365.expectedValue,fairOdds:bet365.fairOdds,revalidatedAt:new Date(nowMs).toISOString(),freshLiveState:{checkedAt:fixture.checkedAt,status:fixture.status,source:'api-football-click-revalidation'},freshBet365State:{checkedAt:bet365.checkedAt,eventId:bet365.eventId,source:'odds-api-io-click-revalidation'}};
+  return manualPublicationBaseEligible(current)?{ok:true,current,fixture,bet365}:{ok:false,reason:'INSTANT_REVALIDATED_CANDIDATE_NOT_ELIGIBLE',fixture,bet365};
 }
 async function telegramSend(fetchImpl,token,chatId,message){
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={};try{body=await response.json();}catch{}
   return response.ok&&body?.ok===true?{ok:true,messageId:body?.result?.message_id??null}:{ok:false,httpStatus:response.status,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
 }
-async function answerCallback(fetchImpl,credentials,query,message,alert=false){
-  if(!credentials?.token||!query?.id)return;
-  await fetchImpl(`https://api.telegram.org/bot${credentials.token}/answerCallbackQuery`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({callback_query_id:query.id,text:message.slice(0,190),show_alert:alert})}).catch(()=>null);
-}
+async function answerCallback(fetchImpl,credentials,query,message,alert=false){if(!credentials?.token||!query?.id)return;await fetchImpl(`https://api.telegram.org/bot${credentials.token}/answerCallbackQuery`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({callback_query_id:query.id,text:message.slice(0,190),show_alert:alert})}).catch(()=>null);}
 async function sendPublicTelegram(env,channel,message,fetchImpl){
-  const chatId=channel==='free'?text(env.BETPRO_TELEGRAM_FREE_CHAT_ID):text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID);
-  if(!chatId)return{ok:false,channel,blockers:[channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'],externalEffectsExecuted:false};
-  const tokens=telegramTokenCandidates(env);
-  if(!tokens.length)return{ok:false,channel,blockers:['TELEGRAM_BOT_TOKEN_REQUIRED'],externalEffectsExecuted:false};
-  const attempts=[];
+  const chatId=channel==='free'?text(env.BETPRO_TELEGRAM_FREE_CHAT_ID):text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID);if(!chatId)return{ok:false,channel,blockers:[channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'],externalEffectsExecuted:false};
+  const tokens=telegramTokenCandidates(env);if(!tokens.length)return{ok:false,channel,blockers:['TELEGRAM_BOT_TOKEN_REQUIRED'],externalEffectsExecuted:false};const attempts=[];
   for(const credential of tokens){const result=await telegramSend(fetchImpl,credential.token,chatId,message);attempts.push({source:credential.source,ok:result.ok===true,httpStatus:result.httpStatus??null});if(result.ok)return{ok:true,channel,messageId:result.messageId,tokenSource:credential.source,externalEffectsExecuted:true,attempts};}
   return{ok:false,channel,blockers:['TELEGRAM_SEND_FAILED'],externalEffectsExecuted:false,attempts};
 }
-function auditContext(stored={},current={},query={},action='',destinationsList=[]){return{
-  approvalMode:'CEO_MANUAL_OVERRIDE',approvedBy:'CEO',action,destinations:destinationsList,
-  callback:{chatId:text(query?.message?.chat?.id),userId:text(query?.from?.id),messageId:query?.message?.message_id??null},
-  automatedGate:{passed:stored.previewGatePassed===true,blocker:stored.blocker||null},
-  automaticChecks:Array.isArray(stored.checks)?stored.checks:[],
-  automaticPassedFilters:Array.isArray(stored.passedFilters)?stored.passedFilters:[],
-  automaticFailedFilters:Array.isArray(stored.failedFilters)?stored.failedFilters:[],
-  automaticPendingFilters:Array.isArray(stored.pendingFilters)?stored.pendingFilters:[],
-  snapshotAt:current.snapshotAt||stored.snapshotAt||null,
-  fixtureId:current.fixtureId||stored.fixtureId,market:current.market||stored.market,selection:current.selection||stored.selection,line:current.line??stored.line,period:current.period||stored.period,
-  bet365:{price:current?.bet365?.price??stored?.bet365?.price,timestamp:current?.bet365?.timestamp??stored?.bet365?.timestamp,ageSeconds:current?.bet365?.ageSeconds??stored?.bet365?.ageSeconds}
-};}
+async function publishXInstant(data={},query={},id='',env={},fetchImpl=fetch){
+  const startedAtMs=Date.now(),content=xText(data),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`telegram:${query?.id||id}`,evidenceReference:`${SNAPSHOT_KEY}:${data.fixtureId}:${data.freshBet365State?.checkedAt||data.bet365?.timestamp}`,content,externalEffectsExecuted:false},env,{fetchImpl});
+  return{...result,content,publishLatencyMs:Date.now()-startedAtMs,publishedAt:result?.ok===true?new Date().toISOString():null};
+}
+function auditContext(stored={},current={},query={},action='',destinationsList=[]){return{approvalMode:'CEO_MANUAL_OVERRIDE',approvedBy:'CEO',action,destinations:destinationsList,callback:{chatId:text(query?.message?.chat?.id),userId:text(query?.from?.id),messageId:query?.message?.message_id??null},automatedGate:{passed:stored.previewGatePassed===true,blocker:stored.blocker||null},automaticChecks:Array.isArray(stored.checks)?stored.checks:[],automaticPassedFilters:Array.isArray(stored.passedFilters)?stored.passedFilters:[],automaticFailedFilters:Array.isArray(stored.failedFilters)?stored.failedFilters:[],automaticPendingFilters:Array.isArray(stored.pendingFilters)?stored.pendingFilters:[],snapshotAt:current.snapshotAt||stored.snapshotAt||null,fixtureId:current.fixtureId||stored.fixtureId,market:current.market||stored.market,selection:current.selection||stored.selection,line:current.line??stored.line,period:current.period||stored.period,bet365:{price:current?.bet365?.price??stored?.bet365?.price,timestamp:current?.bet365?.timestamp??stored?.bet365?.timestamp,ageSeconds:current?.bet365?.ageSeconds??stored?.bet365?.ageSeconds}};}
 
 export async function handleManualLivePublishCallback(request,env={},options={}){
   let payload=null;try{payload=await request.clone().json();}catch{return json({ok:false,error:'INVALID_TELEGRAM_CALLBACK'},400);}
-  const query=payload?.callback_query,data=text(query?.data),parts=data.split(':');
-  if(parts.length!==4||parts[0]!=='ceopub')return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_CALLBACK'},400);
-  const[,action,id,signature]=parts,allowedActions=new Set(['g','p','x','a','d','r']);
-  if(!allowedActions.has(action))return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_ACTION'},400);
-  const credentials=privateReviewTelegramCredentialPairs(env).find(pair=>text(pair.chatId)===text(query?.message?.chat?.id));
-  if(!credentials)return json({ok:false,error:'PRIVATE_CEO_CHAT_REQUIRED'},403);
-  const expected=await hmac(env.BETPRO_ADMIN_TOKEN,`${action}:${id}`);
-  if(!sameText(signature,expected))return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_SIGNATURE'},403);
-  const store=env.LIVE_KV;if(!store?.get||!store?.put)return json({ok:false,error:'LIVE_KV_REQUIRED'},503);
-  const stored=await readJson(store,manualCandidateKey(id));
-  if(!stored){await answerCallback(options.fetchImpl||fetch,credentials,query,'Candidato caducado; espera al siguiente LIVE.',true);return json({ok:false,error:'CEO_MANUAL_CANDIDATE_EXPIRED'},410);}
-  const fetchImpl=options.fetchImpl||fetch;
+  const query=payload?.callback_query,data=text(query?.data),parts=data.split(':');if(parts.length!==4||parts[0]!=='ceopub')return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_CALLBACK'},400);
+  const[,action,id,signature]=parts,allowedActions=new Set(['g','p','x','a','d','r']);if(!allowedActions.has(action))return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_ACTION'},400);
+  const credentials=privateReviewTelegramCredentialPairs(env).find(pair=>text(pair.chatId)===text(query?.message?.chat?.id));if(!credentials)return json({ok:false,error:'PRIVATE_CEO_CHAT_REQUIRED'},403);
+  const expected=await hmac(env.BETPRO_ADMIN_TOKEN,`${action}:${id}`);if(!sameText(signature,expected))return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_SIGNATURE'},403);
+  const store=env.LIVE_KV;if(!store?.get||!store?.put)return json({ok:false,error:'LIVE_KV_REQUIRED'},503);const stored=await readJson(store,manualCandidateKey(id));
+  if(!stored){await answerCallback(options.fetchImpl||fetch,credentials,query,'Candidato caducado; espera al siguiente LIVE.',true);return json({ok:false,error:'CEO_MANUAL_CANDIDATE_EXPIRED'},410);}const fetchImpl=options.fetchImpl||fetch;
+  if(action==='d'){const discardedAt=new Date().toISOString(),auditKey=`${AUDIT_KEY_PREFIX}${id}:discard`,audit={status:'discarded',discardedAt,...auditContext(stored,stored,query,'discard',[]),externalEffectsExecuted:false};await writeJson(store,auditKey,audit,AUDIT_TTL_SECONDS);await answerCallback(fetchImpl,credentials,query,'Descartado. No se publicó nada.',false);return json({ok:true,discarded:true,auditKey,externalEffectsExecuted:false});}
 
-  if(action==='d'){
-    const discardedAt=new Date().toISOString(),auditKey=`${AUDIT_KEY_PREFIX}${id}:discard`,audit={status:'discarded',discardedAt,...auditContext(stored,stored,query,'discard',[]),externalEffectsExecuted:false};
-    await writeJson(store,auditKey,audit,AUDIT_TTL_SECONDS);
-    await answerCallback(fetchImpl,credentials,query,'Descartado por CEO. No se publicó nada.',false);
-    return json({ok:true,discarded:true,approvalMode:'CEO_MANUAL_OVERRIDE',auditKey,externalEffectsExecuted:false});
-  }
+  const snapshot=await readSnapshot(store),instant=await buildInstantCurrent(env,snapshot,stored,{fetchImpl,nowMs:Date.now()});
+  if(instant?.ok!==true){await answerCallback(fetchImpl,credentials,query,`Bloqueado: ${text(instant?.reason||'revalidación LIVE fallida').replaceAll('_',' ').toLowerCase()}. No se publicó.`,true);return json({ok:false,blocked:true,error:instant?.reason||'INSTANT_LIVE_REVALIDATION_REQUIRED',revalidation:instant,externalEffectsExecuted:false},409);}
+  const current=instant.current;
+  if(action==='r'){const refreshed={...stored,...current,fixtureDetails:stored.fixtureDetails,stats:stored.stats,sportsEvidence:stored.sportsEvidence,marketEvidence:stored.marketEvidence,historicalEvidence:stored.historicalEvidence,liveIncidents:stored.liveIncidents,checks:stored.checks,passedFilters:stored.passedFilters,failedFilters:stored.failedFilters,pendingFilters:stored.pendingFilters};await writeJson(store,manualCandidateKey(id),refreshed,CANDIDATE_TTL_SECONDS);await answerCallback(fetchImpl,credentials,query,`Revalidado AHORA · ${current.minute}' · ${current.scoreline} · Bet365 ${Number(current.bet365.price).toFixed(2)} · EV ${(current.expectedValue*100).toFixed(1)}%.`,false);return json({ok:true,revalidated:true,freshFixture:true,freshExactBet365:true,priceUpdated:finite(stored?.bet365?.price)!==finite(current?.bet365?.price),externalEffectsExecuted:false});}
 
-  const snapshot=await readSnapshot(store),current=snapshot?summarizeLiveCandidateSnapshot(snapshot,env,Date.now()):null,currentEvent=snapshot&&stored?.fixtureId?eventForFixture(snapshot,stored.fixtureId):null;
-  const exactFreshCurrent=Boolean(current&&sameMarketIdentity(current,stored)&&manualPublicationBaseEligible(current));
-  const liveNow=Boolean(currentEvent&&eventStillLive(currentEvent));
-
-  if(action==='r'){
-    if(!exactFreshCurrent||!liveNow){
-      await answerCallback(fetchImpl,credentials,query,'Revalidación FALLIDA: fixture/mercado/Bet365 ya no coincide, no está fresca o el partido dejó de estar LIVE.',true);
-      return json({ok:false,revalidated:false,blocked:true,error:!liveNow?'LIVE_EVENT_NO_LONGER_ACTIVE':'SAME_FRESH_EXACT_BET365_VIEW_REQUIRED',externalEffectsExecuted:false},409);
-    }
-    const refreshed={...stored,...current,fixtureDetails:stored.fixtureDetails,stats:stored.stats,sportsEvidence:stored.sportsEvidence,marketEvidence:stored.marketEvidence,historicalEvidence:stored.historicalEvidence,liveIncidents:stored.liveIncidents,checks:stored.checks,passedFilters:stored.passedFilters,failedFilters:stored.failedFilters,pendingFilters:stored.pendingFilters,revalidatedAt:new Date().toISOString()};
-    await writeJson(store,manualCandidateKey(id),refreshed,CANDIDATE_TTL_SECONDS);
-    await answerCallback(fetchImpl,credentials,query,`Revalidado: LIVE activo · Bet365 ${Number(current.bet365.price).toFixed(2)} · edad ${current.bet365.ageSeconds}s.`,false);
-    return json({ok:true,revalidated:true,approvalMode:'CEO_MANUAL_OVERRIDE',fixtureLive:true,freshExactBet365Revalidated:true,sameDisplayedBet365PriceRevalidated:true,externalEffectsExecuted:false});
-  }
-
-  const targetDestinations=destinations(action);
-  if(!targetDestinations.length)return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_ACTION'},400);
-  if(!exactFreshCurrent||!liveNow){
-    await answerCallback(fetchImpl,credentials,query,!liveNow?'Bloqueado: el partido ya no consta LIVE. No se publicó.':'Bloqueado: mercado o cuota Bet365 cambió/caducó. Espera el siguiente aviso; no se publicó.',true);
-    return json({ok:false,blocked:true,error:!liveNow?'LIVE_EVENT_NO_LONGER_ACTIVE':'SAME_FRESH_EXACT_BET365_VIEW_REQUIRED',externalEffectsExecuted:false},409);
-  }
-  const auditKey=`${AUDIT_KEY_PREFIX}${id}:${action}`,existing=await readJson(store,auditKey);
-  if(existing?.status==='completed'){
-    await answerCallback(fetchImpl,credentials,query,'Ya ejecutado; no se duplicará.',false);
-    return json({ok:true,duplicate:true,audit:existing});
-  }
-  const clickedAt=new Date().toISOString(),auditBase={status:'in_progress',clickedAt,id,...auditContext(stored,current,query,action,targetDestinations),revalidation:{fixtureLive:true,fixtureExact:true,marketExact:true,selectionExact:true,bet365Exact:true,bet365Fresh:true,sameDisplayedPrice:true,checkedAt:clickedAt}};
-  await writeJson(store,auditKey,auditBase,AUDIT_TTL_SECONDS);
-  const results=[],telegramMessage=publicTelegramText(current,stored);
-  if(targetDestinations.includes('free'))results.push(await sendPublicTelegram(env,'free',telegramMessage,fetchImpl));
-  if(targetDestinations.includes('premium'))results.push(await sendPublicTelegram(env,'premium',telegramMessage,fetchImpl));
-  if(targetDestinations.includes('x')){
-    results.push(await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`telegram:${query?.id||id}`,evidenceReference:`${SNAPSHOT_KEY}:${current.fixtureId}`,content:xText(current,stored),externalEffectsExecuted:false},env,{fetchImpl}));
-  }
-  const ok=results.length===targetDestinations.length&&results.every(result=>result?.ok===true),audit={...auditBase,status:ok?'completed':'partial_failure',completedAt:new Date().toISOString(),results};
-  await writeJson(store,auditKey,audit,AUDIT_TTL_SECONDS);
-  await answerCallback(fetchImpl,credentials,query,ok?'Publicado por CEO_MANUAL_OVERRIDE. Comité automático conservado en auditoría.':'Publicación incompleta; revisa canales.',!ok);
-  return json({ok,approvalMode:'CEO_MANUAL_OVERRIDE',automaticGateOverridden:true,automaticGatePreserved:true,fixtureLiveRevalidated:true,freshExactBet365Revalidated:true,sameDisplayedBet365PriceRevalidated:true,results,auditKey,externalEffectsExecuted:results.some(result=>result?.externalEffectsExecuted===true)} ,ok?200:502);
+  const targetDestinations=destinations(action);if(!targetDestinations.length)return json({ok:false,error:'INVALID_CEO_MANUAL_PUBLISH_ACTION'},400);
+  const auditKey=`${AUDIT_KEY_PREFIX}${id}:${action}`,existing=await readJson(store,auditKey);if(existing?.status==='completed'){await answerCallback(fetchImpl,credentials,query,'Ya ejecutado; no se duplicará.',false);return json({ok:true,duplicate:true,audit:existing});}
+  const clickedAt=new Date().toISOString(),clickedAtMs=Date.now(),auditBase={status:'in_progress',clickedAt,id,...auditContext(stored,current,query,action,targetDestinations),revalidation:{fixtureLive:true,fixtureExact:true,marketExact:true,selectionExact:true,bet365Exact:true,bet365Fresh:true,displayedPriceChanged:finite(stored?.bet365?.price)!==finite(current?.bet365?.price),checkedAt:current.freshBet365State?.checkedAt||clickedAt}};await writeJson(store,auditKey,auditBase,AUDIT_TTL_SECONDS);
+  const telegramMessage=publicTelegramText(current,stored),tasks=[];
+  if(targetDestinations.includes('free'))tasks.push(sendPublicTelegram(env,'free',telegramMessage,fetchImpl));
+  if(targetDestinations.includes('premium'))tasks.push(sendPublicTelegram(env,'premium',telegramMessage,fetchImpl));
+  if(targetDestinations.includes('x'))tasks.push(publishXInstant(current,query,id,env,fetchImpl));
+  const results=await Promise.all(tasks),ok=results.length===targetDestinations.length&&results.every(result=>result?.ok===true),completedAt=new Date().toISOString(),xResult=results.find(result=>result?.channel==='X')||null,audit={...auditBase,status:ok?'completed':'partial_failure',completedAt,totalCallbackLatencyMs:Date.now()-clickedAtMs,xPublishLatencyMs:xResult?.publishLatencyMs??null,xPostId:xResult?.postId??null,results};await writeJson(store,auditKey,audit,AUDIT_TTL_SECONDS);
+  await answerCallback(fetchImpl,credentials,query,ok?(xResult?.ok?`Publicado · X ${xResult.postId} · ${xResult.publishLatencyMs}ms desde revalidación X.`:'Publicado correctamente.'):'Publicación incompleta; ningún canal fallido se oculta.',!ok);
+  return json({ok,approvalMode:'CEO_MANUAL_OVERRIDE',fixtureLiveRevalidated:true,freshExactBet365Revalidated:true,displayedPriceChanged:auditBase.revalidation.displayedPriceChanged,totalCallbackLatencyMs:audit.totalCallbackLatencyMs,xPublishLatencyMs:audit.xPublishLatencyMs,xPostId:audit.xPostId,results,auditKey,externalEffectsExecuted:results.some(result=>result?.externalEffectsExecuted===true)},ok?200:502);
 }
 
-export{CANDIDATE_KEY_PREFIX,AUDIT_KEY_PREFIX,CANDIDATE_TTL_SECONDS,AUDIT_TTL_SECONDS,MAX_MANUAL_QUOTE_AGE_SECONDS};
+export{CANDIDATE_KEY_PREFIX,AUDIT_KEY_PREFIX,CANDIDATE_TTL_SECONDS,AUDIT_TTL_SECONDS,MAX_MANUAL_QUOTE_AGE_SECONDS,MIN_LIVE_EDGE,MIN_LIVE_EXPECTED_VALUE,xText,oddsEventIdForFixture,exactFreshBet365Quote,revalidateFreshBet365,buildInstantCurrent};
 export default{buildManualPublishKeyboard,handleManualLivePublishCallback,isManualLivePublishCallback,manualPublicationBaseEligible,manualCandidateId,manualCandidateKey};
