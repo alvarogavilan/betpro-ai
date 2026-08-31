@@ -140,11 +140,12 @@ function reuseSnapshot(snapshot,limit,{ stale=false,providerErrors=[],staleTtlMs
   };
 }
 
-async function apiGet(fetchImpl,key,base,path,diagnostics,requestRows=requestApiFootballRows){
+async function apiGet(fetchImpl,key,base,path,diagnostics,requestRows=requestApiFootballRows,store=null){
   return requestRows({
     url:`${base}${path}`,
     headers:{ 'x-apisports-key':key },
     fetchImpl,
+    store,
     onResponse(response){
       const quota=responseQuota(response,path);
       diagnostics.responses.push(quota);
@@ -163,7 +164,7 @@ async function cachedApiGet(env,fetchImpl,key,base,path,diagnostics,scope=creden
   diagnostics.misses+=1;
   diagnostics.upstreamAttempts+=1;
   try{
-    const data=await apiGet(fetchImpl,key,base,path,diagnostics,requestRows);
+    const data=await apiGet(fetchImpl,key,base,path,diagnostics,requestRows,env?.LIVE_KV);
     diagnostics.upstreamRequests+=1;
     await writeCache(env,path,data,now,scope);
     return data;
