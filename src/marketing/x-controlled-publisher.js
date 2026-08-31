@@ -78,19 +78,22 @@ function nonce() {
 function approvalMode(input = {}, env = {}, blockers = []) {
   const state = text(input.state).toUpperCase();
   const human = state === 'PENDING_HUMAN_REVIEW' && input.humanReviewApproved === true && text(input.approvedBy) && text(input.approvalReference);
+  const ceoOverride = state === 'CEO_MANUAL_OVERRIDE' && input.humanReviewApproved === true && text(input.approvedBy).toUpperCase() === 'CEO_MANUAL_OVERRIDE' && text(input.approvalReference);
   const automaticRequested = state === 'PENDING_AUTOMATIC_POLICY' || input.automaticPolicyApproved === true;
   const automatic = enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED) && state === 'PENDING_AUTOMATIC_POLICY' && input.automaticPolicyApproved === true && text(input.automaticPolicyReference);
+  if (ceoOverride) return 'CEO_MANUAL_OVERRIDE';
   if (human) return 'HUMAN';
   if (automatic) return 'AUTOMATIC_POLICY';
   if (automaticRequested && !enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)) blockers.push('X_AUTOMATIC_POLICY_DISABLED');
   if (automaticRequested && !text(input.automaticPolicyReference)) blockers.push('X_AUTOMATIC_POLICY_REFERENCE_REQUIRED');
   if (!automaticRequested) {
-    if (state !== 'PENDING_HUMAN_REVIEW') blockers.push('PENDING_HUMAN_REVIEW_REQUIRED');
+    if (state !== 'PENDING_HUMAN_REVIEW' && state !== 'CEO_MANUAL_OVERRIDE') blockers.push('PENDING_HUMAN_REVIEW_OR_CEO_MANUAL_OVERRIDE_REQUIRED');
     if (input.humanReviewApproved !== true) blockers.push('HUMAN_APPROVAL_REQUIRED');
     if (!text(input.approvedBy)) blockers.push('APPROVER_REQUIRED');
     if (!text(input.approvalReference)) blockers.push('APPROVAL_REFERENCE_REQUIRED');
+    if (state === 'CEO_MANUAL_OVERRIDE' && text(input.approvedBy).toUpperCase() !== 'CEO_MANUAL_OVERRIDE') blockers.push('CEO_MANUAL_OVERRIDE_APPROVER_REQUIRED');
   }
-  if (!human && !automatic) blockers.push('X_APPROVAL_MODE_REQUIRED');
+  if (!human && !ceoOverride && !automatic) blockers.push('X_APPROVAL_MODE_REQUIRED');
   return null;
 }
 export function validateXPublication(input = {}, env = {}) {
