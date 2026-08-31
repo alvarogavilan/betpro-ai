@@ -62,10 +62,10 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   const hydratedEnv=await withPrivateReviewTelegramEnv(env);
   const liveController=controllerWithCron(controller,INTERNAL_LIVE_CRON);
   const liveEnv=liveRuntimeEnv(hydratedEnv);
-  const initial=await Promise.allSettled([workerRunner(liveController,liveEnv,ctx),settlementRunner(env)]);
+  const liveResult=await Promise.allSettled([workerRunner(liveController,liveEnv,ctx)]);
   if(promoteToPrematch){const prematchController=controllerWithCron(controller,PREMATCH_CRON);const prematchEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);const prematchResult=await Promise.allSettled([workerRunner(prematchController,prematchEnv,ctx)]);if(prematchResult[0]?.status==='fulfilled'&&sentinelResult?.signature)await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);}
-  const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
-  return [initial[0],followUpResult[0],initial[1]];
+  const postLive=await Promise.allSettled([followUpRunner(hydratedEnv),settlementRunner(env)]);
+  return [liveResult[0],postLive[0],postLive[1]];
 }
 export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
   if(liveOnlyIsolationEnabled(env)){const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});return[skipped(),skipped(),skipped()];}
