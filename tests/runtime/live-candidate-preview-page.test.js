@@ -47,3 +47,22 @@ test('shows a real Bet365 LIVE near-miss instead of hiding it when the full appr
   assert.equal(preview.edge,0.041);
   assert.equal(preview.expectedValue,0.072);
 });
+
+test('shows the nearest real LIVE fixture even before a Value-eligible market exists',()=>{
+  const raw={result:{generatedAt:'2026-08-31T12:00:20.000Z',events:[{
+    fixtureId:'67890',competition:'Premier League',homeTeam:'Brighton',awayTeam:'Manchester City',minute:31,scoreline:'0-1',statisticsError:'LIVE_STATS_DEFERRED',
+    radar:{signalCount:0,recommendedMarkets:[],blockers:['LIVE_STATS_MISSING'],marketCoverage:{blocker:'LIVE_STATS_MISSING',quoted:[]}}
+  }]}};
+  const preview=summarizeLiveCandidateSnapshot(raw,{},NOW);
+  assert.equal(preview.visible,true);
+  assert.equal(preview.approved,false);
+  assert.equal(preview.previewGatePassed,false);
+  assert.equal(preview.fixtureId,'67890');
+  assert.equal(preview.homeTeam,'Brighton');
+  assert.equal(preview.awayTeam,'Manchester City');
+  assert.equal(preview.minute,31);
+  assert.equal(preview.scoreline,'0-1');
+  assert.equal(preview.blocker,'LIVE_STATS_MISSING');
+  assert.equal(preview.market,null);
+  assert.equal(preview.bet365.verified,false);
+});
