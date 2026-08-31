@@ -3,6 +3,7 @@ import { LIVE_CRON } from './live-prematch-schedule-v50.js';
 import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
 import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-archive.js';
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
+import { liveCandidatePreviewPageResponse } from './live-candidate-preview-page.js';
 
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
@@ -23,7 +24,10 @@ function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoL
 }
 
 export default {
-  fetch(request,env,ctx){return runtime.fetch(request,env,ctx);},
+  fetch(request,env,ctx){
+    if(new URL(request.url).pathname==='/live/candidate-preview')return liveCandidatePreviewPageResponse(request,env);
+    return runtime.fetch(request,env,ctx);
+  },
   scheduled(controller,env,ctx){
     const cycle=runtime.scheduled(controller,env,ctx);
     scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx});
