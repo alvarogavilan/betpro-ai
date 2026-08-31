@@ -5,7 +5,7 @@ import { buildManualPublishKeyboard, manualCandidateId, manualCandidateKey, manu
 import { buildCeoLiveConsoleContext } from './live-candidate-ceo-console.js';
 import { revalidateLiveFixtureBeforeTelegram } from './live-candidate-pre-send-revalidation.js';
 
-const NOTIFIED_KEY_PREFIX='betpro:ceo:live-nearmiss:notified:v7:';
+const NOTIFIED_KEY_PREFIX='betpro:ceo:live-nearmiss:notified:v8:';
 const NOTIFIED_TTL_SECONDS=60*60*4;
 const DEFAULT_PUBLIC_BASE='https://betpro-ai-os-dev.k8mwkbp68y.workers.dev';
 const TELEGRAM_CHUNK_LIMIT=3900;
@@ -21,6 +21,7 @@ function safeKey(value){return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/
 function pct(value){const n=finite(value);return n===null?'—':`${(n*100).toFixed(1)}%`;}
 function rawPercent(value){const n=finite(value);if(n===null)return null;return Math.abs(n)<=1?n*100:n;}
 function signedPct(value){const n=finite(value);return n===null?'—':`${n>=0?'+':''}${(n*100).toFixed(1)}%`;}
+function pointAdvantage(value){const n=finite(value);return n===null?'—':`${n>=0?'+':''}${(n*100).toFixed(1)} pts`;}
 function price(value){const n=finite(value);return n===null?'—':n.toFixed(2);}
 function minuteBucket(value){const n=finite(value);return n===null?'na':String(Math.floor(Math.max(0,n)/3));}
 function marketLabel(value){return({next_goal:'Próximo gol',team_to_score:'Equipo marcará',total_goals_live:'Total goles',first_half_total_goals_live:'Goles 1ª parte',btts_live:'Ambos marcan',corners_live:'Córners',cards_live:'Tarjetas',shots_live:'Tiros',asian_handicap_live:'Hándicap asiático'})[text(value)]||text(value).replaceAll('_',' ')||'Mercado';}
@@ -29,9 +30,10 @@ function exactSelection(data={}){const base=selectionLabel(data.selection,data),
 function scoreGoals(scoreline=''){const match=text(scoreline).match(/^(\d+)\s*-\s*(\d+)$/);return match?Number(match[1])+Number(match[2]):null;}
 function additionalGoalsNeeded(data={}){if(!['total_goals_live','first_half_total_goals_live'].includes(text(data.market))||text(data.selection)!=='over')return null;const current=scoreGoals(data.scoreline),line=finite(data.line);if(current===null||line===null)return null;return Math.max(0,Math.floor(line)+1-current);}
 function valueLabel(data={}){const edge=finite(data.edge),ev=finite(data.expectedValue);if((ev!==null&&ev>=0.20)||(edge!==null&&edge>=0.10))return'🔥 <b>VALUE MUY ALTO</b>';if((ev!==null&&ev>=0.12)||(edge!==null&&edge>=0.07))return'💎 <b>VALUE ALTO</b>';return'✅ <b>VALUE POSITIVO</b>';}
+function valueSummaryLines(data={}){const probability=finite(data.modelProbability),marketProbability=finite(data.impliedProbability)??(finite(data.bet365?.price)>1?1/finite(data.bet365.price):null),fair=finite(data.fairOdds),edge=finite(data.edge),ev=finite(data.expectedValue),rows=[valueLabel(data)];if(probability!==null&&marketProbability!==null)rows.push(`📊 Modelo BetPro <b>${pct(probability)}</b> · Bet365 implica <b>${pct(marketProbability)}</b>`);const valueParts=[fair!==null?`cuota justa <b>${price(fair)}</b>`:null,edge!==null?`ventaja <b>${pointAdvantage(edge)}</b>`:null,ev!==null?`EV <b>${signedPct(ev)}</b>`:null].filter(Boolean);if(valueParts.length)rows.push(`💎 ${valueParts.join(' · ')}`);return rows;}
 function recentSource(summary={}){const recent=summary?.recent10||{};return finite(recent.matches)!==null&&recent.matches>0?recent:summary;}
 function rateText(value,matches){const p=rawPercent(value),m=finite(matches);if(p===null)return null;if(m!==null&&m>0){const hits=Math.max(0,Math.min(m,Math.round((p/100)*m)));return`${hits}/${m} (${p.toFixed(0)}%)`;}return`${p.toFixed(0)}%`;}
-function sampleFormLine(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches);if(matches===null||matches<=0)return null;const wins=finite(source.wins),draws=finite(source.draws),losses=finite(source.losses);if(wins===null&&draws===null&&losses===null)return null;return`${icon} <b>${esc(name)}</b> · últimos ${matches}: ${wins??0}V · ${draws??0}E · ${losses??0}D`;}
+function sampleFormLine(name,summary={},icon='🏠'){const source=recentSource(summary),matches=finite(source.matches);if(matches===null||matches<=0)return null;const wins=finite(source.wins),draws=finite(source.draws),losses=finite(source.losses);if(wins===null&&draws===null&&losses===null)return null;return`${icon} <b>${esc(name)}</b> · ${matches}p: <b>${wins??0}V · ${draws??0}E · ${losses??0}D</b>`;}
 function thresholdHistoryLine(name,summary={},metric,label,icon='🏠'){const source=recentSource(summary),matches=finite(source.matches),value=source?.[metric]??summary?.[metric],rate=rateText(value,matches);if(!rate)return null;return`${icon} <b>${esc(name)}</b> · ${esc(label)}: <b>${esc(rate)}</b>`;}
 function historicalLines(data={},history={}){
   const market=text(data.market),line=finite(data.line),rows=[];
@@ -46,7 +48,8 @@ function historicalLines(data={},history={}){
   }else if(['team_to_score','next_goal'].includes(market)){
     const home=thresholdHistoryLine(data.homeTeam,history.home||{},'scoredPct','marcó','🏠'),away=thresholdHistoryLine(data.awayTeam,history.away||{},'scoredPct','marcó','✈️');if(home)rows.push(home);if(away)rows.push(away);
   }else{
-    const home=sampleFormLine(data.homeTeam,history.home||{},'🏠'),away=sampleFormLine(data.awayTeam,history.away||{},'✈️');if(home)rows.push(home);if(away)rows.push(away);
+    const selection=normalize(data.selection),awayName=normalize(data.awayTeam),selectedAway=selection==='away'||selection===awayName||(awayName&&selection.includes(awayName)),selectedName=selectedAway?data.awayTeam:data.homeTeam,opponentName=selectedAway?data.homeTeam:data.awayTeam,selectedSummary=selectedAway?history.away||{}:history.home||{},opponentSummary=selectedAway?history.home||{}:history.away||{},venueSummary=selectedAway?selectedSummary.away||{}:selectedSummary.home||{};
+    const selectedRecent=sampleFormLine(selectedName,selectedSummary,'⭐'),venue=sampleFormLine(`${selectedName} · ${selectedAway?'visitante':'local'}`,venueSummary,'📍'),opponentRecent=sampleFormLine(opponentName,opponentSummary,selectedAway?'🏠':'✈️');if(selectedRecent)rows.push(selectedRecent);if(venue)rows.push(venue);if(opponentRecent)rows.push(opponentRecent);
   }
   const sampleSize=finite(history.sampleSize??history.totalObservations);if(!rows.length&&sampleSize!==null&&sampleSize>0)rows.push(`🗃 Base usada por el modelo · ${sampleSize} observaciones verificadas`);
   return rows.slice(0,3);
@@ -57,21 +60,20 @@ function selectedSide(data={},home={},away={}){const selection=normalize(data.se
 function cleanThesis(data={}){const raw=text(data.sportsEvidence?.rationale||data.sportsEvidence?.thesis).replace(/\s+/g,' ');if(!raw||raw.length<24||/[—]{1,}|undefined|null/i.test(raw))return null;return raw.slice(0,180);}
 function whyLines(data={},stats={}){
   const home=stats.home||{},away=stats.away||{},market=text(data.market),needed=additionalGoalsNeeded(data),rows=[];
-  if(needed!==null)rows.push(needed===1?'La entrada necesita <b>1 solo gol más</b>.':`La entrada necesita <b>${needed} goles más</b>.`);
+  if(needed!==null)rows.push(needed===1?'La apuesta necesita <b>1 solo gol más</b>.':`La apuesta necesita <b>${needed} goles más</b>.`);
   if(['first_half_total_goals_live','total_goals_live','btts_live','team_to_score','next_goal'].includes(market)){
-    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget),totalMetric('xG',home.xg,away.xg,n=>n.toFixed(2))].filter(Boolean);if(parts.length>=2)rows.push(`Ritmo ofensivo: <b>${parts.join(' · ')}</b>.`);
+    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget),totalMetric('xG',home.xg,away.xg,n=>n.toFixed(2))].filter(Boolean);if(parts.length>=2)rows.push(`El ritmo ofensivo respalda la entrada: <b>${parts.join(' · ')}</b>.`);
   }else if(market==='asian_handicap_live'){
-    const selected=selectedSide(data,home,away),parts=[pairMetric('xG',selected.side.xg,selected.other.xg,n=>n.toFixed(2)),pairMetric('tiros',selected.side.totalShots,selected.other.totalShots),pairMetric('a puerta',selected.side.shotsOnTarget,selected.other.shotsOnTarget),pairMetric('córners',selected.side.corners,selected.other.corners)].filter(Boolean);if(parts.length>=2)rows.push(`<b>${esc(selected.name)}</b> domina la comparación LIVE: <b>${parts.slice(0,3).join(' · ')}</b>.`);
+    const selected=selectedSide(data,home,away),parts=[pairMetric('xG',selected.side.xg,selected.other.xg,n=>n.toFixed(2)),pairMetric('tiros',selected.side.totalShots,selected.other.totalShots),pairMetric('a puerta',selected.side.shotsOnTarget,selected.other.shotsOnTarget),pairMetric('córners',selected.side.corners,selected.other.corners)].filter(Boolean);if(parts.length>=2)rows.push(`<b>${esc(selected.name)}</b> está imponiéndose en la lectura LIVE: <b>${parts.slice(0,3).join(' · ')}</b>.`);
   }else if(market==='corners_live'){
-    const parts=[totalMetric('córners',home.corners,away.corners),totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=2)rows.push(`Presión del partido: <b>${parts.join(' · ')}</b>.`);
+    const parts=[totalMetric('córners',home.corners,away.corners),totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=2)rows.push(`La presión del partido sostiene el mercado: <b>${parts.join(' · ')}</b>.`);
   }else if(market==='cards_live'){
-    const parts=[totalMetric('faltas',home.fouls,away.fouls),totalMetric('amarillas',home.yellowCards,away.yellowCards),totalMetric('rojas',home.redCards,away.redCards)].filter(Boolean);if(parts.length>=2)rows.push(`Intensidad disciplinaria: <b>${parts.join(' · ')}</b>.`);
+    const parts=[totalMetric('faltas',home.fouls,away.fouls),totalMetric('amarillas',home.yellowCards,away.yellowCards),totalMetric('rojas',home.redCards,away.redCards)].filter(Boolean);if(parts.length>=2)rows.push(`La intensidad disciplinaria sostiene el mercado: <b>${parts.join(' · ')}</b>.`);
   }else if(market==='shots_live'){
-    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=1)rows.push(`Producción ofensiva: <b>${parts.join(' · ')}</b>.`);
+    const parts=[totalMetric('tiros',home.totalShots,away.totalShots),totalMetric('a puerta',home.shotsOnTarget,away.shotsOnTarget)].filter(Boolean);if(parts.length>=1)rows.push(`La producción ofensiva observada es <b>${parts.join(' · ')}</b>.`);
   }
-  const prob=finite(data.modelProbability),implied=finite(data.impliedProbability)??(finite(data.bet365?.price)>1?1/finite(data.bet365.price):null);if(prob!==null&&implied!==null)rows.push(`Precio vs modelo: BetPro <b>${pct(prob)}</b> frente a Bet365 <b>${pct(implied)}</b> → edge <b>${signedPct(data.edge)}</b>.`);
-  const thesis=cleanThesis(data);if(rows.length<3&&thesis)rows.push(thesis);
-  return rows.slice(0,3);
+  const thesis=cleanThesis(data);if(rows.length<2&&thesis)rows.push(thesis);
+  return rows.slice(0,2);
 }
 function compactNews(rows=[]){const item=list(rows)[0];if(!item)return null;return[text(item.title),text(item.summary)].filter(Boolean).join(' · ').slice(0,180)||null;}
 function compactIncidents(rows=[]){const items=list(rows).slice(-2);if(!items.length)return null;return items.map(item=>[item.minute!==null&&item.minute!==undefined?`${item.minute}'`:null,item.type,item.detail,item.team,item.player].filter(Boolean).join(' ')).join(' | ');}
@@ -90,13 +92,13 @@ export function buildPrivateLiveNearMissMessage(data={},manualEligible=true){
     '',
     '🎯 <b>APUESTA</b>',
     `<b>${esc(marketLabel(data.market))} — ${esc(exactSelection(data))}</b>${needed!==null?` · ${needed===1?'1 gol más':`${needed} goles más`}`:''}`,
-    `💰 <b>Bet365 @${price(data.bet365?.price)}</b> · ${esc(data.bet365?.ageSeconds??'—')}s`,
-    `${valueLabel(data)} · P <b>${pct(data.modelProbability)}</b> · justa ${price(data.fairOdds)} · edge ${signedPct(data.edge)} · EV ${signedPct(data.expectedValue)}`
+    `💰 <b>Bet365 @${price(data.bet365?.price)}</b> · cuota comprobada hace ${esc(data.bet365?.ageSeconds??'—')}s`,
+    ...valueSummaryLines(data)
   ].filter(value=>value!==null);
-  if(why.length)rows.push('','🧠 <b>POR QUÉ ENTRARÍA</b>',...why.map(item=>`• ${item}`));
-  if(historyRows.length)rows.push('','📚 <b>HISTÓRICO QUE APOYA EL ANÁLISIS</b>',...historyRows);
+  if(why.length)rows.push('','🧠 <b>POR QUÉ TIENE SENTIDO</b>',...why.map(item=>`• ${item}`));
+  if(historyRows.length)rows.push('','📚 <b>HISTÓRICO CLAVE</b>',...historyRows);
   const context=[];if(incidents)context.push(`LIVE: ${incidents}`);if(homeNews)context.push(`${data.homeTeam}: ${homeNews}`);if(awayNews)context.push(`${data.awayTeam}: ${awayNews}`);if(context.length)rows.push('','📰 <b>CONTEXTO ÚTIL</b>',...context.slice(0,2).map(item=>`• ${esc(item)}`));
-  rows.push('','↻ <i>Marcador y Bet365 se revalidan al aprobar.</i>','','👤 <b>TU DECISIÓN</b>');if(manualEligible)rows.push('APROBAR · DESCARTAR · REVALIDAR ↓');return rows.join('\n');
+  rows.push('','↻ <i>Al aprobar, BetPro vuelve a comprobar marcador y cuota. Si la jugada cambió, no publica.</i>','','👤 <b>TU DECISIÓN</b>');if(manualEligible)rows.push('APROBAR · DESCARTAR · REVALIDAR ↓');return rows.join('\n');
 }
 
 async function readSnapshot(store){try{const raw=await store.get(SNAPSHOT_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
@@ -116,5 +118,5 @@ export async function sendPrivateLiveNearMissTelegram(env={},options={}){
   return{ok:false,skipped:false,reason:'ALL_PRIVATE_TELEGRAM_DESTINATIONS_FAILED',fingerprint,candidateId,manualPublishEnabled:true,attempts,data};
 }
 
-export{NOTIFIED_KEY_PREFIX,NOTIFIED_TTL_SECONDS,TELEGRAM_CHUNK_LIMIT,MIN_LIVE_EDGE,MIN_LIVE_EXPECTED_VALUE,additionalGoalsNeeded,valueLabel,historicalLines,whyLines,bet365EventIdForFixture};
+export{NOTIFIED_KEY_PREFIX,NOTIFIED_TTL_SECONDS,TELEGRAM_CHUNK_LIMIT,MIN_LIVE_EDGE,MIN_LIVE_EXPECTED_VALUE,additionalGoalsNeeded,valueLabel,valueSummaryLines,historicalLines,whyLines,bet365EventIdForFixture};
 export default{sendPrivateLiveNearMissTelegram,buildPrivateLiveNearMissMessage,nearMissNotificationFingerprint,exactPrivatePickReadiness};
