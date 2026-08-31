@@ -37,6 +37,7 @@ function canonicalMarket(value){
   if(/\bSPREADS?\b/.test(normalized)) return 'asian_handicap';
   if(/\bTOTALS?\b/.test(normalized) && /\bGOALS?\b/.test(normalized)) return 'total_goals';
   if(normalized==='TOTALS') return 'total_goals';
+  if(/^TOTALS?\s+(?:HT|1H|1ST\s+HALF|FIRST\s+HALF|2H|2ND\s+HALF|SECOND\s+HALF)$/.test(normalized)) return 'total_goals';
   if(/\bTOTAL\b/.test(normalized) && /\bGOALS?\b/.test(normalized)) return 'total_goals';
   if(/\bTOTAL\b/.test(normalized) && /\bCORNERS?\b/.test(normalized)) return 'total_corners';
   if(/\bTOTAL\b/.test(normalized) && /\bCARDS?\b/.test(normalized)) return 'total_cards';
@@ -50,7 +51,7 @@ function canonicalSelection(value){
 function canonicalPeriod(value){
   const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
   if(!normalized) return null;
-  if(['1H','1ST HALF','FIRST HALF','FIRST'].includes(normalized)) return '1h';
+  if(['1H','1ST HALF','FIRST HALF','FIRST','HT','HALF TIME'].includes(normalized)) return '1h';
   if(['2H','2ND HALF','SECOND HALF','SECOND'].includes(normalized)) return '2h';
   if(['LIVE','MATCH','FULL TIME','FT','IN PLAY','IN-PLAY'].includes(normalized)) return 'live';
   return normalized.toLowerCase();
@@ -58,7 +59,7 @@ function canonicalPeriod(value){
 function inferredPeriodFromMarketLabel(value){
   const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
   if(!normalized) return null;
-  if(/\b1H\b/.test(normalized)||/\b1ST\s+HALF\b/.test(normalized)||/\bFIRST\s+HALF\b/.test(normalized)) return '1h';
+  if(/\b1H\b/.test(normalized)||/\b1ST\s+HALF\b/.test(normalized)||/\bFIRST\s+HALF\b/.test(normalized)||/\bHT\b/.test(normalized)||/\bHALF\s+TIME\b/.test(normalized)) return '1h';
   if(/\b2H\b/.test(normalized)||/\b2ND\s+HALF\b/.test(normalized)||/\bSECOND\s+HALF\b/.test(normalized)) return '2h';
   return null;
 }
@@ -222,11 +223,19 @@ function candidateMarket(candidate={}){
   const aliases={ total_goals_live:'total_goals',first_half_total_goals_live:'total_goals',btts_live:'btts',corners_live:'total_corners',cards_live:'total_cards',shots_live:'total_shots',asian_handicap_live:'asian_handicap' };
   return aliases[candidate.market] || candidate.market || null;
 }
+function candidatePeriod(candidate={}){
+  const explicit=canonicalPeriod(candidate?.period);
+  if(explicit) return explicit;
+  const market=text(candidate?.market).toLowerCase();
+  if(market==='first_half_total_goals_live') return '1h';
+  if(market.endsWith('_live')||market==='next_goal'||market==='team_to_score') return 'live';
+  return null;
+}
 function verifyBet365LiveCandidate(candidate={},quotes=[]){
   const market=candidateMarket(candidate);
   const selection=canonicalSelection(candidate.selection);
   const requestedLine=number(candidate.line);
-  const requestedPeriod=canonicalPeriod(candidate.period);
+  const requestedPeriod=candidatePeriod(candidate);
   const matches=quotes.filter(quote=>
     text(quote.bookmaker).toLowerCase()==='bet365' &&
     quote.market===market &&
@@ -239,4 +248,4 @@ function verifyBet365LiveCandidate(candidate={},quotes=[]){
   return { verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true };
 }
 
-module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,inferredPeriodFromMarketLabel,marketPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,verifyBet365LiveCandidate };
+module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,inferredPeriodFromMarketLabel,marketPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,candidatePeriod,verifyBet365LiveCandidate };
