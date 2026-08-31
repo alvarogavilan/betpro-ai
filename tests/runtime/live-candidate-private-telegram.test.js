@@ -16,9 +16,11 @@ test('private near-miss stays non-approved and enables CEO manual decision only 
   assert.doesNotMatch(diagnostic,/APROBACIÓN MANUAL CEO/);
 
   const eligible={...base,market:'total_goals',selection:'over',line:2.5,blocker:'MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED',blockerText:'EV automático pendiente.',bookmakerCount:1,bet365:{verified:true,price:1.91,ageSeconds:20}};
+  assert.notEqual(nearMissNotificationFingerprint(eligible),nearMissNotificationFingerprint({...eligible,bet365:{...eligible.bet365,price:1.83}}),'a changed Bet365 price must create a new CEO observation and new approval buttons');
   const manual=buildPrivateLiveNearMissMessage(eligible,true);
   assert.match(manual,/NO APROBADO · NO APOSTAR/);
   assert.match(manual,/TÚ TIENES LA ÚLTIMA PALABRA/);
+  assert.match(manual,/misma cuota Bet365 que viste/);
   assert.match(manual,/APROBACIÓN MANUAL CEO/);
   assert.match(manual,/Bet365: <b>1\.91<\/b>/);
   assert.match(manual,/Bet365 obligatoria: <b>1\/1<\/b>/);
