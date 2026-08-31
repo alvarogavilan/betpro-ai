@@ -16,6 +16,7 @@ import { privateFootballDataVaultResponse } from './private-football-data-vault.
 import { governedScanConsoleResponse } from './governed-scan-console.js';
 import { publicProductionAuditResponse } from './public-production-audit.js';
 import { prematchCatalogRetentionEnv } from './bet365-live-catalog-retention-v83.js';
+import { handleManualLivePublishCallback, isManualLivePublishCallback } from './live-candidate-manual-publish.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -32,64 +33,19 @@ const CEO_HQ_PATHS=new Set(['/ceo','/ceo-hq']);
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 
 async function runManualGovernedScan(token,request,env,ctx){
-  const target=new URL(request.url);
-  target.pathname='/api/admin/picks/scan-now';
-  target.search='';
-  const response=await worker.fetch(new Request(target.toString(),{
-    method:'POST',
-    headers:{'content-type':'application/json','x-admin-token':token},
-    body:JSON.stringify({confirmRemote:true,dryRun:true,publish:false,telegramSend:false,xPublish:false})
-  }),env,ctx);
-  let body={};
-  try{body=await response.json();}catch{body={ok:false,error:'invalid_scan_response',status:response.status};}
-  return body;
+  const target=new URL(request.url);target.pathname='/api/admin/picks/scan-now';target.search='';
+  const response=await worker.fetch(new Request(target.toString(),{method:'POST',headers:{'content-type':'application/json','x-admin-token':token},body:JSON.stringify({confirmRemote:true,dryRun:true,publish:false,telegramSend:false,xPublish:false})}),env,ctx);
+  let body={};try{body=await response.json();}catch{body={ok:false,error:'invalid_scan_response',status:response.status};}return body;
 }
-
-async function pickStatusWithObservability(request,env,ctx){
-  const response=await worker.fetch(request,env,ctx);
-  let body=null;
-  try{body=await response.clone().json();}catch{return response;}
-  if(!body||typeof body!=='object'||Array.isArray(body))return response;
-  return new Response(JSON.stringify({...body,observability:buildPickStatusObservability(body,env)}),{status:response.status,headers:JSON_HEADERS});
-}
-
-async function readJsonResponse(response,{source='unknown',critical=false}={}){
-  let body=null;
-  try{body=await response.json();}catch{
-    return critical
-      ? {error:`${source}_invalid_json`,sourceStatus:response.status,source}
-      : {sourceError:`${source}_invalid_json`,sourceStatus:response.status,source};
-  }
-  if(!body||typeof body!=='object'||Array.isArray(body)){
-    return critical
-      ? {error:`${source}_invalid_payload`,sourceStatus:response.status,source}
-      : {sourceError:`${source}_invalid_payload`,sourceStatus:response.status,source};
-  }
-  if(!response.ok){
-    const detail=String(body.error||body.message||`${source}_http_${response.status}`);
-    return critical
-      ? {...body,error:detail,sourceStatus:response.status,source}
-      : {...body,sourceError:detail,sourceStatus:response.status,source};
-  }
-  return body;
-}
-
-async function ceoHqResponse(request,env,ctx){
-  const readPickStatus=async()=>{
-    const target=new URL(request.url);
-    target.pathname='/api/operations/pick-status';
-    target.search='';
-    const response=await pickStatusWithObservability(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
-    return readJsonResponse(response,{source:'pick_status',critical:true});
-  };
-  const readXStatus=async()=>{
-    const target=new URL(request.url);
-    target.pathname='/api/marketing/x/status';
-    target.search='';
-    const response=await worker.fetch(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);
-    return readJsonResponse(response,{source:'x_status'});
-  };
-  return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});
+async function pickStatusWithObservability(request,env,ctx){const response=await worker.fetch(request,env,ctx);let body=null;try{body=await response.clone().json();}catch{return response;}if(!body||typeof body!=='object'||Array.isArray(body))return response;return new Response(JSON.stringify({...body,observability:buildPickStatusObservability(body,env)}),{status:response.status,headers:JSON_HEADERS});}
+async function readJsonResponse(response,{source='unknown',critical=false}={}){let body=null;try{body=await response.json();}catch{return critical?{error:`${source}_invalid_json`,sourceStatus:response.status,source}:{sourceError:`${source}_invalid_json`,sourceStatus:response.status,source};}if(!body||typeof body!=='object'||Array.isArray(body))return critical?{error:`${source}_invalid_payload`,sourceStatus:response.status,source}:{sourceError:`${source}_invalid_payload`,sourceStatus:response.status,source};if(!response.ok){const detail=String(body.error||body.message||`${source}_http_${response.status}`);return critical?{...body,error:detail,sourceStatus:response.status,source}:{...body,sourceError:detail,sourceStatus:response.status,source};}return body;}
+async function ceoHqResponse(request,env,ctx){const readPickStatus=async()=>{const target=new URL(request.url);target.pathname='/api/operations/pick-status';target.search='';const response=await pickStatusWithObservability(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);return readJsonResponse(response,{source:'pick_status',critical:true});};const readXStatus=async()=>{const target=new URL(request.url);target.pathname='/api/marketing/x/status';target.search='';const response=await worker.fetch(new Request(target.toString(),{method:'GET',headers:request.headers}),env,ctx);return readJsonResponse(response,{source:'x_status'});};return handleCeoHq(request,env,{readPickStatus,readXStatus,readCosts:async()=>({proposedMonthlyEur:0})});}
+async function telegramReviewWebhookResponse(request,env,ctx){
+  let payload=null;try{payload=await request.clone().json();}catch{}
+  const hydrated=await withPrivateReviewTelegramEnv(env);
+  if(isManualLivePublishCallback(payload))return handleManualLivePublishCallback(request,hydrated);
+  const captured=await capturePrivateTelegramBootstrapUpdate(request,env);
+  return captured||worker.fetch(request,hydrated,ctx);
 }
 
 export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null,sentinel=null,markSentinel=null}={}){
@@ -100,78 +56,35 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   const marker=markSentinel||markBet365FreshnessTriggered;
   const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
   const liveOnly=liveOnlyIsolationEnabled(env);
-  let sentinelResult=liveOnly
-    ? {ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY',shouldTriggerPrematch:false}
-    : {ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
-  if(!liveOnly){
-    try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}
-  }
+  let sentinelResult=liveOnly?{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY',shouldTriggerPrematch:false}:{ok:true,skipped:true,reason:'SENTINEL_NOT_RUN',shouldTriggerPrematch:false};
+  if(!liveOnly){try{sentinelResult=await sentinelRunner(env,fetch,scheduledTime);}catch(error){sentinelResult={ok:false,error:String(error?.message||error),shouldTriggerPrematch:false};}}
   const promoteToPrematch=!liveOnly&&sentinelResult?.shouldTriggerPrematch===true;
   const hydratedEnv=await withPrivateReviewTelegramEnv(env);
   const liveController=controllerWithCron(controller,INTERNAL_LIVE_CRON);
   const liveEnv=liveRuntimeEnv(hydratedEnv);
-  const initial=await Promise.allSettled([
-    workerRunner(liveController,liveEnv,ctx),
-    settlementRunner(env)
-  ]);
-  if(promoteToPrematch){
-    const prematchController=controllerWithCron(controller,PREMATCH_CRON);
-    const prematchEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);
-    const prematchResult=await Promise.allSettled([workerRunner(prematchController,prematchEnv,ctx)]);
-    if(prematchResult[0]?.status==='fulfilled'&&sentinelResult?.signature){
-      await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);
-    }
-  }
+  const initial=await Promise.allSettled([workerRunner(liveController,liveEnv,ctx),settlementRunner(env)]);
+  if(promoteToPrematch){const prematchController=controllerWithCron(controller,PREMATCH_CRON);const prematchEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);const prematchResult=await Promise.allSettled([workerRunner(prematchController,prematchEnv,ctx)]);if(prematchResult[0]?.status==='fulfilled'&&sentinelResult?.signature)await Promise.resolve(marker(env,sentinelResult.signature,scheduledTime)).catch(()=>false);}
   const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
   return [initial[0],followUpResult[0],initial[1]];
 }
-
 export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
-  if(liveOnlyIsolationEnabled(env)){
-    const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});
-    return [skipped(),skipped(),skipped()];
-  }
-  const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));
-  const followUpRunner=followUp||followUpCachedPrematchReview;
-  const settlementRunner=settle||runAutomaticShadowSettlement;
-  const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
-  const hydratedEnv=await withPrivateReviewTelegramEnv(env);
-  const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);
-  const initial=await Promise.allSettled([
-    workerRunner(controller,runtimeEnv,ctx),
-    settlementRunner(env)
-  ]);
-  const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
-  return [initial[0],followUpResult[0],initial[1]];
+  if(liveOnlyIsolationEnabled(env)){const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});return[skipped(),skipped(),skipped()];}
+  const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));const followUpRunner=followUp||followUpCachedPrematchReview;const settlementRunner=settle||runAutomaticShadowSettlement;const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();const hydratedEnv=await withPrivateReviewTelegramEnv(env);const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);const initial=await Promise.allSettled([workerRunner(controller,runtimeEnv,ctx),settlementRunner(env)]);const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);return[initial[0],followUpResult[0],initial[1]];
 }
-
-async function runDefaultScheduledCycle(controller,env,ctx){
-  const now=new Date(Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now()).toISOString();
-  const growth=await Promise.resolve(scheduleFollowerGrowthPost(env,{now})).catch(error=>({ok:false,error:String(error?.message||error)}));
-  const remaining=await Promise.allSettled([
-    worker.scheduled(controller,env,ctx),
-    runAutomaticShadowSettlement(env)
-  ]);
-  return [
-    {status:growth?.ok===false?'rejected':'fulfilled',value:growth},
-    ...remaining
-  ];
-}
+async function runDefaultScheduledCycle(controller,env,ctx){const now=new Date(Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now()).toISOString();const growth=await Promise.resolve(scheduleFollowerGrowthPost(env,{now})).catch(error=>({ok:false,error:String(error?.message||error)}));const remaining=await Promise.allSettled([worker.scheduled(controller,env,ctx),runAutomaticShadowSettlement(env)]);return[{status:growth?.ok===false?'rejected':'fulfilled',value:growth},...remaining];}
 
 export default {
   fetch(request, env, ctx) {
     const path=new URL(request.url).pathname;
     if(path==='/api/admin/telegram/private/bootstrap') return handlePrivateTelegramBootstrap(request,env);
-    if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return capturePrivateTelegramBootstrapUpdate(request,env).then(async captured=>captured||worker.fetch(request,await withPrivateReviewTelegramEnv(env),ctx));
+    if(path==='/api/telegram/pick-review-webhook'&&request.method==='POST') return telegramReviewWebhookResponse(request,env,ctx);
     if(path.startsWith('/api/admin/picks/review/')||path==='/api/admin/picks/scan-now') return withPrivateReviewTelegramEnv(env).then(nextEnv=>worker.fetch(request,nextEnv,ctx));
     if(CEO_HQ_PATHS.has(path)) return ceoHqResponse(request,env,ctx);
     if(path==='/live/ceo-centre') return ceoHouseServerResponse(request,env);
     if(path==='/live/data-vault') return privateFootballDataVaultResponse(request,env);
     if(path==='/live/production-audit') return publicProductionAuditResponse(env);
     if(path==='/live/picks-scan-now') return governedScanConsoleResponse(request,env,(token)=>runManualGovernedScan(token,request,env,ctx));
-    if(path==='/assets/ceo-house.js') return request.method==='GET'
-      ? ceoKnowledgePicksClientResponse()
-      : new Response('',{status:405});
+    if(path==='/assets/ceo-house.js') return request.method==='GET'?ceoKnowledgePicksClientResponse():new Response('',{status:405});
     if(path==='/api/operations/first-pick-audit-summary') return handleFirstPickAuditPublic(request,env);
     if(path==='/api/operations/pick-status') return pickStatusWithObservability(request,env,ctx);
     if(path==='/api/marketing/x/failure-status') return handleXPublicFailureStatus(request,env);
@@ -180,20 +93,12 @@ export default {
     if(CEO_DATA_PATHS.has(path)) return handleCeoReadingDataAdmin(request,env);
     return worker.fetch(request, env, ctx);
   },
-
   scheduled(controller, env, ctx) {
-    if (controller?.cron === PREMATCH_CRON) {
-      return runPrematchScheduledCycle({controller,env,ctx});
-    }
-
-    if (controller?.cron === LIVE_CRON) {
-      return runLiveScheduledCycle({controller,env,ctx});
-    }
-
-    if (controller?.cron === SETTLEMENT_CRON) {
-      return runAutomaticShadowSettlement(env);
-    }
-
+    if(controller?.cron===PREMATCH_CRON)return runPrematchScheduledCycle({controller,env,ctx});
+    if(controller?.cron===LIVE_CRON)return runLiveScheduledCycle({controller,env,ctx});
+    if(controller?.cron===SETTLEMENT_CRON)return runAutomaticShadowSettlement(env);
     return runDefaultScheduledCycle(controller,env,ctx);
   }
 };
+
+export{telegramReviewWebhookResponse};
