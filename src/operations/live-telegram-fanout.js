@@ -11,6 +11,52 @@ function immutableApproval(record={}){
     && record?.humanReviewDecision?.decision==='APPROVE';
 }
 
+const PUBLIC_CHAT_SOURCES=Object.freeze({
+  free:[
+    'BETPRO_TELEGRAM_FREE_CHAT_ID',
+    'BETPRO_FREE_TELEGRAM_CHAT_ID',
+    'TELEGRAM_FREE_CHAT_ID',
+    'BETPRO_TELEGRAM_GRATIS_CHAT_ID',
+    'BETPRO_GRATIS_CHAT_ID',
+    'BETPRO_TELEGRAM_FREE_CHANNEL_ID',
+    'BETPRO_FREE_CHANNEL_ID'
+  ],
+  premium:[
+    'BETPRO_TELEGRAM_PREMIUM_CHAT_ID',
+    'BETPRO_PREMIUM_TELEGRAM_CHAT_ID',
+    'TELEGRAM_PREMIUM_CHAT_ID',
+    'BETPRO_PREMIUM_CHAT_ID',
+    'BETPRO_TELEGRAM_VIP_CHAT_ID',
+    'BETPRO_VIP_CHAT_ID',
+    'BETPRO_TELEGRAM_PREMIUM_CHANNEL_ID',
+    'BETPRO_PREMIUM_CHANNEL_ID'
+  ]
+});
+
+const CHANNEL_TOKEN_SOURCES=Object.freeze({
+  free:[
+    'BETPRO_TELEGRAM_FREE_BOT_TOKEN',
+    'BETPRO_FREE_TELEGRAM_BOT_TOKEN',
+    'TELEGRAM_FREE_BOT_TOKEN',
+    'BETPRO_TELEGRAM_GRATIS_BOT_TOKEN'
+  ],
+  premium:[
+    'BETPRO_TELEGRAM_PREMIUM_BOT_TOKEN',
+    'BETPRO_PREMIUM_TELEGRAM_BOT_TOKEN',
+    'TELEGRAM_PREMIUM_BOT_TOKEN',
+    'BETPRO_TELEGRAM_VIP_BOT_TOKEN'
+  ]
+});
+
+const SHARED_TOKEN_SOURCES=Object.freeze([
+  'BETPRO_TELEGRAM_BOT_TOKEN',
+  'TELEGRAM_BOT_TOKEN',
+  'BETPRO_ALERT_BOT_TOKEN',
+  'BETPRO_PRIVATE_REVIEW_BOT_TOKEN',
+  'BETPRO_PRIVATE_TELEGRAM_BOT_TOKEN',
+  'PRIVATE_BOT_TOKEN'
+]);
+
 export function normalizeTelegramDestinations(value){
   const raw=Array.isArray(value)?value:[value];
   const destinations=[];
@@ -22,6 +68,35 @@ export function normalizeTelegramDestinations(value){
     }
   }
   return [...new Set(destinations.length?destinations:['free','premium'])];
+}
+
+export function publicTelegramChat(env={},channel=''){
+  const sources=PUBLIC_CHAT_SOURCES[channel]||[];
+  for(const source of sources){
+    const chatId=text(env?.[source]);
+    if(chatId)return{ok:true,channel,chatId,chatIdSource:source};
+  }
+  return{ok:false,channel,chatId:'',chatIdSource:null,reason:channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED',searchedChatSources:[...sources]};
+}
+
+export function telegramTokenCandidates(env={},channel=''){
+  const specs=[...(CHANNEL_TOKEN_SOURCES[channel]||[]),...SHARED_TOKEN_SOURCES];
+  const seen=new Set(),candidates=[];
+  for(const source of specs){
+    const token=text(env?.[source]);
+    if(!token||seen.has(token))continue;
+    seen.add(token);
+    candidates.push({token,source});
+  }
+  return candidates;
+}
+
+export function resolvePublicTelegramDestination(env={},channel=''){
+  const chat=publicTelegramChat(env,channel);
+  const credentials=telegramTokenCandidates(env,channel);
+  if(!chat.ok)return{...chat,credentials:[],tokenSources:credentials.map(item=>item.source)};
+  if(!credentials.length)return{...chat,ok:false,reason:'TELEGRAM_BOT_TOKEN_REQUIRED',credentials:[],tokenSources:[]};
+  return{...chat,ok:true,credentials,tokenSources:credentials.map(item=>item.source)};
 }
 
 function madridDay(value=Date.now()){
@@ -66,17 +141,6 @@ export function buildApprovedTelegramMessage(record={},publication={}){
   ].filter(value=>value!==null&&value!==undefined).join('\n');
 }
 
-export function telegramTokenCandidates(env={}){
-  const specs=[
-    ['TELEGRAM_BOT_TOKEN',env.TELEGRAM_BOT_TOKEN],
-    ['BETPRO_ALERT_BOT_TOKEN',env.BETPRO_ALERT_BOT_TOKEN],
-    ['BETPRO_TELEGRAM_BOT_TOKEN',env.BETPRO_TELEGRAM_BOT_TOKEN]
-  ];
-  const seen=new Set(),candidates=[];
-  for(const [source,value] of specs){const token=text(value);if(!token||seen.has(token))continue;seen.add(token);candidates.push({token,source});}
-  return candidates;
-}
-
 function validate(record={},publication={},env={},destinations=[]){
   const blockers=[];
   if(!immutableApproval(record))blockers.push('IMMUTABLE_HUMAN_APPROVAL_REQUIRED');
@@ -86,20 +150,23 @@ function validate(record={},publication={},env={},destinations=[]){
   if(!text(publication.market)||!text(publication.selection))blockers.push('MARKET_SELECTION_REQUIRED');
   const odds=number(publication.odds??record.odds);
   if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
-  if(!telegramTokenCandidates(env).length)blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
-  if(destinations.includes('free')&&!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');
-  if(destinations.includes('premium')&&!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');
+  for(const channel of destinations){
+    const resolved=resolvePublicTelegramDestination(env,channel);
+    if(!resolved.ok)blockers.push(resolved.reason||'PUBLIC_TELEGRAM_DESTINATION_REQUIRED');
+  }
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)blockers.push('LIVE_KV_REQUIRED');
-  return blockers;
+  return [...new Set(blockers)];
 }
 
 async function telegramSendOne(fetchImpl,token,chatId,chunk){
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:chunk,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={}; try{body=await response.json();}catch{}
+  const errorCode=Number(body?.error_code);
   return response?.ok&&body?.ok===true&&body?.result?.message_id!==undefined
     ?{ok:true,messageId:body.result.message_id,chatId:text(body?.result?.chat?.id||chatId)}
-    :{ok:false,status:response?.status??0,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
+    :{ok:false,status:response?.status??0,errorCode:Number.isFinite(errorCode)?errorCode:null,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};
 }
+
 async function telegramSend(fetchImpl,credentials,chatId,message){
   const chunks=splitTelegramMessage(message),attempts=[];
   for(const credential of credentials){
@@ -109,15 +176,12 @@ async function telegramSend(fetchImpl,credentials,chatId,message){
       if(!sent.ok){failed=sent;break;}
       sentChunks+=1;last=sent;
     }
-    attempts.push({tokenSource:credential.source,ok:!failed,sentChunks,status:failed?.status??null,error:failed?.error??null});
+    attempts.push({tokenSource:credential.source,ok:!failed,sentChunks,status:failed?.status??null,errorCode:failed?.errorCode??null,error:failed?.error??null});
     if(!failed&&last)return{...last,tokenSource:credential.source,sentChunks,credentialAttempts:attempts};
-    // Once any chunk was accepted by Telegram, never retry the complete dossier with a
-    // different bot: doing so would duplicate the already-delivered chunks. The callback
-    // remains incomplete and can be retried through the normal channel idempotency flow.
-    if(sentChunks>0)return{ok:false,status:failed?.status??0,error:failed?.error||'TELEGRAM_PARTIAL_CHUNK_DELIVERY',sentChunks,partial:true,tokenSource:credential.source,credentialAttempts:attempts};
+    if(sentChunks>0)return{ok:false,status:failed?.status??0,errorCode:failed?.errorCode??null,error:failed?.error||'TELEGRAM_PARTIAL_CHUNK_DELIVERY',sentChunks,partial:true,tokenSource:credential.source,credentialAttempts:attempts};
   }
   const lastAttempt=attempts[attempts.length-1]||{};
-  return{ok:false,status:lastAttempt.status??0,error:lastAttempt.error||'TELEGRAM_SEND_FAILED',sentChunks:0,credentialAttempts:attempts};
+  return{ok:false,status:lastAttempt.status??0,errorCode:lastAttempt.errorCode??null,error:lastAttempt.error||'TELEGRAM_SEND_FAILED',sentChunks:0,credentialAttempts:attempts};
 }
 
 async function readLiveFreeCounter(env,at){
@@ -145,27 +209,31 @@ export async function publishApprovedPickToPublicTelegram(env={},record={},publi
   const blockers=validate(record,publication,env,destinations);
   const pickType=live(publication)?'live':'prematch';
   if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,pickType,destinations,blockers,externalEffectsExecuted:false,results:[]};
-  const credentials=telegramTokenCandidates(env),fetchImpl=options.fetchImpl||fetch;
+  const fetchImpl=options.fetchImpl||fetch;
   const rendered=text(message)||buildApprovedTelegramMessage(record,publication);
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.line??''}:${publication.odds}`);
-  const chatIds={free:text(env.BETPRO_TELEGRAM_FREE_CHAT_ID),premium:text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)};
   const results=[];
   for(const channel of destinations){
-    const chatId=chatIds[channel],key=`betpro:telegram:approved-published:${channel}:${fingerprint}`;
+    const destination=resolvePublicTelegramDestination(env,channel);
+    if(!destination.ok){
+      results.push({channel,ok:false,reason:destination.reason||'PUBLIC_TELEGRAM_DESTINATION_REQUIRED',chatIdSource:destination.chatIdSource||null,tokenSources:destination.tokenSources||[]});
+      continue;
+    }
+    const {chatId,chatIdSource,credentials}=destination,key=`betpro:telegram:approved-published:${channel}:${fingerprint}`;
     const existing=await env.LIVE_KV.get(key);
-    if(existing){results.push({channel,chatId,ok:true,duplicate:true,idempotent:true});continue;}
+    if(existing){results.push({channel,ok:true,duplicate:true,idempotent:true,chatIdSource});continue;}
     let liveFreeReservation=null;
     if(pickType==='live'&&channel==='free'){
       liveFreeReservation=await reserveLiveFreePublication(env,fingerprint,options.at);
       if(!liveFreeReservation.allowed){
-        results.push({channel,chatId,ok:true,skipped:true,duplicate:false,reason:'DAILY_FREE_LIVE_LIMIT_REACHED',limit:liveFreeReservation.limit,count:liveFreeReservation.count,day:liveFreeReservation.day});
+        results.push({channel,ok:true,skipped:true,duplicate:false,reason:'DAILY_FREE_LIVE_LIMIT_REACHED',limit:liveFreeReservation.limit,count:liveFreeReservation.count,day:liveFreeReservation.day,chatIdSource});
         continue;
       }
     }
     const sent=await telegramSend(fetchImpl,credentials,chatId,rendered);
-    results.push({channel,chatId,...sent,duplicate:false});
+    results.push({channel,...sent,chatIdSource,duplicate:false});
     if(sent.ok){
-      await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatId,messageId:sent.messageId,tokenSource:sent.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:604800});
+      await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId||null,pickType,channel,chatIdSource,messageId:sent.messageId,tokenSource:sent.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:604800});
       if(liveFreeReservation)await commitLiveFreePublication(env,liveFreeReservation,fingerprint,options.at);
     }
   }
@@ -177,4 +245,13 @@ export async function publishApprovedLiveToPublicTelegram(env={},record={},publi
   return publishApprovedPickToPublicTelegram(env,record,publication,message,options);
 }
 
-export default {publishApprovedPickToPublicTelegram,publishApprovedLiveToPublicTelegram,buildApprovedTelegramMessage,buildAutomaticLiveTelegramMessage,normalizeTelegramDestinations,telegramTokenCandidates};
+export default {
+  publishApprovedPickToPublicTelegram,
+  publishApprovedLiveToPublicTelegram,
+  buildApprovedTelegramMessage,
+  buildAutomaticLiveTelegramMessage,
+  normalizeTelegramDestinations,
+  telegramTokenCandidates,
+  publicTelegramChat,
+  resolvePublicTelegramDestination
+};
