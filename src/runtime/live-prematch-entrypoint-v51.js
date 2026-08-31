@@ -21,6 +21,9 @@ function scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx,archive=arc
   const work=Promise.resolve(cycle).then(()=>archive(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(work);return true;
 }
+// Retained as an importable helper for regression compatibility only. The old gated CEO preview
+// is deliberately NOT scheduled anymore: the canonical private LIVE dossier below owns CEO review
+// so Telegram can never receive two competing formats for the same opportunity.
 function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoLiveCandidateGatedPreview}={}){
   if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
   const notification=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>notify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
@@ -43,7 +46,6 @@ export default {
     const cycle=runtime.scheduled(controller,env,ctx);
     scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx});
     schedulePrivateNearMissAfterLive({cycle,controller,env,ctx});
-    scheduleCeoCandidateAfterLive({cycle,controller,env,ctx});
     scheduleWarehouseAfterLive({cycle,controller,env,ctx});
     return cycle;
   }
