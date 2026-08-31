@@ -17,7 +17,7 @@ export function nearMissNotificationFingerprint(data={}){
   return safeKey([
     data.fixtureId||`${data.homeTeam||''}:${data.awayTeam||''}`,
     data.scoreline||'',data.blocker||'',data.market||'',data.selection||'',data.line??'',
-    data.bet365?.verified?'bet365':'no-bet365',data.bookmakerCount??0
+    data.bet365?.verified?'bet365':'no-bet365',data.bet365?.verified?price(data.bet365?.price):'no-price',data.bookmakerCount??0
   ].join(':'));
 }
 
@@ -32,7 +32,7 @@ export function buildPrivateLiveNearMissMessage(data={},manualEligible=false){
   rows.push(`Cuotas exactas · Bet365 obligatoria: <b>${escapeHtml(data.bookmakerCount??0)}/${escapeHtml(data.minimumBookmakersRequired??1)}</b>`);
   if(finite(data.edge)!==null||finite(data.expectedValue)!==null)rows.push(`Edge: <b>${pct(data.edge)}</b> · EV: <b>${pct(data.expectedValue)}</b>`);
   rows.push('',`🧱 Bloqueo automático: <code>${escapeHtml(data.blocker||'NO_INFORMADO')}</code>`,escapeHtml(data.blockerText||'Bloqueo no informado.'),'');
-  if(manualEligible)rows.push('👤 <b>TÚ TIENES LA ÚLTIMA PALABRA.</b> Si lo ves válido, usa un botón. Antes de publicar, BetPro vuelve a exigir la misma identidad y una Bet365 exacta y fresca. Tu decisión quedará auditada como <b>APROBACIÓN MANUAL CEO</b>.');
+  if(manualEligible)rows.push('👤 <b>TÚ TIENES LA ÚLTIMA PALABRA.</b> Si lo ves válido, usa un botón. Antes de publicar, BetPro vuelve a exigir la misma identidad, la misma cuota Bet365 que viste y que siga fresca. Si cambia la cuota, este botón caduca y llegará una nueva observación. Tu decisión quedará auditada como <b>APROBACIÓN MANUAL CEO</b>.');
   else rows.push('🔒 Todavía no hay identidad de mercado + Bet365 fresca suficiente para habilitar publicación manual.');
   return rows.join('\n');
 }
