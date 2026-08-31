@@ -1,17 +1,28 @@
 const PLAYER_PROP_TOPICS = Object.freeze([
   'shots',
   'shots_on_target',
+  'fouls_committed',
+  'fouls_drawn',
+  'tackles',
+  'cards_bookings',
+  'anytime_goalscorer',
+  'assists',
+  'score_or_assist',
+  'goalkeeper_saves',
+  'other_exact_bet365_player_props',
   'expected_minutes',
   'starting_probability',
   'position_role',
   'per90_exposure',
   'xg_per_shot',
-  'opponent_shot_suppression',
-  'team_shot_share',
+  'xa_chance_creation',
+  'opponent_player_suppression',
+  'team_event_share',
   'lineup_substitution_context',
   'game_state',
   'market_line_identity',
-  'bookmaker_consensus',
+  'market_rules_metadata',
+  'bet365_price_history',
   'calibration'
 ]);
 
@@ -55,9 +66,11 @@ export function buildPlayerPropVideoResearchQueue(input = {}) {
         youtubeIsDiscoveryNotProof: true,
         magicWinningClaimsRejected: true,
         rawHitRateIsNotModelProbability: true,
-        exactBet365MarketLineRequiredForPick: true,
-        minimumThreeFreshBookmakersRequiredForPick: true,
-        maxQuoteAgeSeconds: 900,
+        exactBet365MarketLineRulesRequiredForPick: true,
+        bookmakerPolicy: 'BET365_ONLY',
+        peerBookmakerGateRequired: false,
+        maxPrematchQuoteAgeSeconds: 900,
+        maxLiveQuoteAgeSeconds: 60,
         hardPickGatesUnchanged: true,
         humanReviewRequired: true,
         automaticBetting: false
@@ -66,7 +79,7 @@ export function buildPlayerPropVideoResearchQueue(input = {}) {
   }
 
   return {
-    schemaVersion: 'betpro-video-intelligence-player-props-v1',
+    schemaVersion: 'betpro-video-intelligence-player-props-v2',
     workforce: {
       model: 'virtual-task-sharding',
       literalEmployeesClaimed: false,
