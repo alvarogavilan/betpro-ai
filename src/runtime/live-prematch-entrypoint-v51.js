@@ -2,6 +2,7 @@ import runtime from './live-prematch-entrypoint-v50.js';
 import { LIVE_CRON } from './live-prematch-schedule-v50.js';
 import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
 import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-archive.js';
+import { calibrateVerifiedLiveSnapshotWithHistory } from '../intelligence/live-history-snapshot-calibration.js';
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { verifyPublicTelegramReadiness } from '../operations/public-telegram-readiness.js';
@@ -30,9 +31,14 @@ function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoL
   const notification=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>notify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(notification);return true;
 }
-function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendPrivateLiveNearMissTelegram}={}){
+function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendPrivateLiveNearMissTelegram,calibrate=calibrateVerifiedLiveSnapshotWithHistory}={}){
   if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
-  const notification=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>notify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
+  const nowMs=scheduledTime(controller);
+  const notification=Promise.resolve(cycle)
+    .then(()=>calibrate(env,{nowMs}))
+    .then(()=>withPrivateReviewTelegramEnv(env))
+    .then(privateEnv=>notify(privateEnv,{nowMs}))
+    .catch(()=>undefined);
   ctx.waitUntil(notification);return true;
 }
 function schedulePublicTelegramReadinessAfterLive({cycle,controller,env,ctx,verify=verifyPublicTelegramReadiness}={}){
