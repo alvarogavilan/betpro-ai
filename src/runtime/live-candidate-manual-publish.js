@@ -41,7 +41,9 @@ function sameMarketIdentity(current={},stored={}){
     && normalize(current.market)===normalize(stored.market)
     && normalize(current.selection)===normalize(stored.selection)
     && (finite(current.line)===finite(stored.line))
-    && normalize(current.period||'live')===normalize(stored.period||'live');
+    && normalize(current.period||'live')===normalize(stored.period||'live')
+    && finite(current?.bet365?.price)!==null
+    && finite(current?.bet365?.price)===finite(stored?.bet365?.price);
 }
 function destinations(action){return action==='g'?['free']:action==='p'?['premium']:action==='x'?['x']:action==='a'?['free','premium','x']:[];}
 function publicTelegramText(data={},stored={}){
@@ -92,8 +94,8 @@ export async function handleManualLivePublishCallback(request,env={},options={})
   if(!stored){await answerCallback(options.fetchImpl||fetch,credentials,query,'Candidato caducado; espera al siguiente LIVE.',true);return json({ok:false,error:'CEO_MANUAL_CANDIDATE_EXPIRED'},410);}
   const snapshot=await readSnapshot(store),current=snapshot?summarizeLiveCandidateSnapshot(snapshot,env,Date.now()):null;
   if(!current||!sameMarketIdentity(current,stored)||!manualPublicationBaseEligible(current)){
-    await answerCallback(options.fetchImpl||fetch,credentials,query,'Bloqueado: Bet365/mercado ya no es exacto y fresco. No se publicó.',true);
-    return json({ok:false,blocked:true,error:'FRESH_EXACT_BET365_REVALIDATION_REQUIRED',externalEffectsExecuted:false},409);
+    await answerCallback(options.fetchImpl||fetch,credentials,query,'Bloqueado: mercado o cuota Bet365 cambió/caducó. Espera el siguiente aviso; no se publicó.',true);
+    return json({ok:false,blocked:true,error:'SAME_FRESH_EXACT_BET365_VIEW_REQUIRED',externalEffectsExecuted:false},409);
   }
   const auditKey=`${AUDIT_KEY_PREFIX}${id}:${action}`,existing=await readJson(store,auditKey);
   if(existing?.status==='completed'){
@@ -111,7 +113,7 @@ export async function handleManualLivePublishCallback(request,env={},options={})
   const ok=results.length===targetDestinations.length&&results.every(result=>result?.ok===true),audit={...auditBase,status:ok?'completed':'partial_failure',completedAt:new Date().toISOString(),results};
   await writeJson(store,auditKey,audit,AUDIT_TTL_SECONDS);
   await answerCallback(fetchImpl,credentials,query,ok?'Publicado por decisión manual CEO.':'Publicación incompleta; revisa canales.',!ok);
-  return json({ok,approvalMode:'CEO_MANUAL_OVERRIDE',automaticGateOverridden:true,freshExactBet365Revalidated:true,results,auditKey,externalEffectsExecuted:results.some(result=>result?.externalEffectsExecuted===true)} ,ok?200:502);
+  return json({ok,approvalMode:'CEO_MANUAL_OVERRIDE',automaticGateOverridden:true,freshExactBet365Revalidated:true,sameDisplayedBet365PriceRevalidated:true,results,auditKey,externalEffectsExecuted:results.some(result=>result?.externalEffectsExecuted===true)} ,ok?200:502);
 }
 
 export{CANDIDATE_KEY_PREFIX,AUDIT_KEY_PREFIX,CANDIDATE_TTL_SECONDS,AUDIT_TTL_SECONDS,MAX_MANUAL_QUOTE_AGE_SECONDS};
