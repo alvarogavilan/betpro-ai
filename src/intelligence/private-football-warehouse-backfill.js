@@ -11,11 +11,11 @@ import {
   PRIVATE_FOOTBALL_WAREHOUSE
 } from './private-football-warehouse.js';
 
-const MODEL='private-football-warehouse-backfill-v3';
+const MODEL='private-football-warehouse-backfill-v4';
 const STATE_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}backfill:state`;
 const CATALOG_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}catalog:competitions`;
 const DEFAULT_MAX_REQUESTS_PER_CYCLE=4;
-const TARGET_RECENT_SEASONS=5;
+const TARGET_RECENT_SEASONS=10;
 const MAX_TARGETS=30000;
 const FIXTURE_IDS_PER_RICH_REQUEST=20;
 const LANES=['season','detail','player','team'];
@@ -71,15 +71,15 @@ function buildTargets(catalog=[]){
   for(const competition of list(catalog))for(const season of list(competition.seasons))targets.push({leagueId:competition.id,leagueName:competition.name,country:competition.country,season:season.year,current:season.current===true,coverage:season.coverage,coverageScore:Number(season.coverageScore||0),elite:competition.elite===true});
   return prioritizeTargets(targets).slice(0,MAX_TARGETS);
 }
-function statePolicy(){return{historyTargetSeasons:TARGET_RECENT_SEASONS,allAvailableSeasonsAfterTarget:true,nonElitePriority:true,currentSeasonFirst:true,dailyContinuity:true,liveLaneAlwaysHigherPriority:true};}
+function statePolicy(){return{historyTargetSeasons:TARGET_RECENT_SEASONS,allAvailableSeasonsAfterTarget:true,globalCompetitionBreadth:true,nonElitePriority:true,currentSeasonFirst:true,dailyContinuity:true,liveLaneAlwaysHigherPriority:true};}
 function initialState(targets=[],nowMs=Date.now()){
-  return{model:MODEL,private:true,version:3,policy:statePolicy(),cursor:0,targets,totalTargets:targets.length,completedTargets:0,failedTargets:0,requestsExecuted:0,lastRunAt:null,createdAt:new Date(nowMs).toISOString(),lastError:null,laneCursor:0,detailQueue:[],playerQueue:[],teamQueue:[],teamSeen:{},completed:{season:0,detail:0,player:0,team:0}};
+  return{model:MODEL,private:true,version:4,policy:statePolicy(),cursor:0,targets,totalTargets:targets.length,completedTargets:0,failedTargets:0,requestsExecuted:0,lastRunAt:null,createdAt:new Date(nowMs).toISOString(),lastError:null,laneCursor:0,detailQueue:[],playerQueue:[],teamQueue:[],teamSeen:{},completed:{season:0,detail:0,player:0,team:0}};
 }
 function normalizeState(state={},targets=[]){
   const sourceTargets=list(state.targets).length?list(state.targets):targets,base=initialState(sourceTargets,Date.parse(state.createdAt||'')||Date.now()),cursor=Math.max(0,Math.min(sourceTargets.length,Number(state.cursor||0)));
   let normalizedTargets=sourceTargets;
-  if(Number(state.version||0)<3){const done=sourceTargets.slice(0,cursor),pending=prioritizeTargets(sourceTargets.slice(cursor));normalizedTargets=[...done,...pending];}
-  return{...base,...object(state),model:MODEL,version:3,policy:statePolicy(),cursor,targets:normalizedTargets,totalTargets:normalizedTargets.length,detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)}};
+  if(Number(state.version||0)<4){const done=sourceTargets.slice(0,cursor),pending=prioritizeTargets(sourceTargets.slice(cursor));normalizedTargets=[...done,...pending];}
+  return{...base,...object(state),model:MODEL,version:4,policy:statePolicy(),cursor,targets:normalizedTargets,totalTargets:normalizedTargets.length,detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)}};
 }
 function chunks(values=[],size=FIXTURE_IDS_PER_RICH_REQUEST){const output=[];for(let i=0;i<values.length;i+=size)output.push(values.slice(i,i+size));return output;}
 function completedFixtureIds(rows=[]){const completed=new Set(['FT','AET','PEN']);return list(rows).filter(row=>completed.has(text(row?.fixture?.status?.short).toUpperCase())).map(row=>text(row?.fixture?.id)).filter(Boolean);}
@@ -101,7 +101,7 @@ async function apiCall(env,path,params={},options={},returnPayload=false){
 }
 async function ensureCatalog(env,store,state,options,nowMs){
   const existing=await readJson(store,CATALOG_KEY,null);
-  if(existing?.competitions?.length&&state?.targets?.length){const next=normalizeState(state);if(Number(state.version||0)<3)await writeJson(store,STATE_KEY,next);return{state:next,catalog:existing,requests:0};}
+  if(existing?.competitions?.length&&state?.targets?.length){const next=normalizeState(state);if(Number(state.version||0)<4)await writeJson(store,STATE_KEY,next);return{state:next,catalog:existing,requests:0};}
   const rows=await apiCall(env,'/leagues',{},options,false),competitions=compactCatalog(rows),targets=buildTargets(competitions);
   const catalog={model:MODEL,private:true,source:'api-football',fetchedAt:new Date(nowMs).toISOString(),policy:statePolicy(),competitions,count:competitions.length,targetCount:targets.length};await writeJson(store,CATALOG_KEY,catalog);
   const next=initialState(targets,nowMs);await writeJson(store,STATE_KEY,next);return{state:next,catalog,requests:1};
@@ -111,7 +111,7 @@ async function runSeasonTask(env,state,options){
   const target=state.targets[state.cursor];
   const rows=await apiCall(env,'/fixtures',{league:target.leagueId,season:target.season,status:'FT-AET-PEN'},options,false);
   const [ingested,directory]=await Promise.all([
-    ingestSeasonFixtures(env,rows,{leagueId:target.leagueId,season:target.season,source:'api-football-world-backfill-v3'}),
+    ingestSeasonFixtures(env,rows,{leagueId:target.leagueId,season:target.season,source:'api-football-world-backfill-v4'}),
     indexFixtureRows(env,rows)
   ]);
   enqueueSeasonChildren(state,target,rows);state.cursor+=1;state.completedTargets+=1;state.completed.season+=1;
@@ -164,6 +164,6 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
   }catch(error){if(state){state.lastRunAt=new Date(nowMs).toISOString();state.lastError={message:text(error?.message||error),at:new Date(nowMs).toISOString()};await writeJson(store,STATE_KEY,state);}return{ok:false,model:MODEL,private:true,policy:statePolicy(),requests,error:text(error?.message||error),rateLimited:error?.rateLimited===true};}
 }
 
-export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:3,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0});}
+export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:4,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0});}
 export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,LANES,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
 export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
