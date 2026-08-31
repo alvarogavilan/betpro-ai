@@ -47,12 +47,12 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 # The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
-# CEO directive: Bet365 is the only execution/reference bookmaker in PREMATCH and LIVE.
-# No peer-bookmaker count may gate, veto, rank or appear in a pick dossier.
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
+# Governed LIVE contract: Bet365 is mandatory, with >=3 exact bookmakers total for consensus.
+# Peers must match the same fixture/market/selection/line/period and cannot be bypassed.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
 # LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle normally
-# forces a fresh Bet365 provider read; 45s allows same-minute reuse by player-prop parsing.
+# forces a fresh provider read; 45s allows same-minute reuse by player-prop parsing.
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
 # Bet365 player props refresh every minute after a matched event and reuse a <=60s Bet365 payload
 # whenever possible, so player-market coverage does not need a duplicate provider request.
