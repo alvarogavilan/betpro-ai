@@ -66,6 +66,21 @@ Frozen hypothesis: for candidates that already satisfy every governed LIVE gate,
 
 Reason for dedup: this is distinct from VI-08C. VI-08C contextualizes attacking signals by score/cards/substitutions; VI-10A tests whether the remaining effective opportunity window itself carries incremental calibrated information.
 
+### VI-2026-08-31-11A — Substitution impact should be player- and action-quality aware, not a binary momentum flag
+Status: experiment only / independently corroborated / no production change.
+
+Video discovery:
+- StatsBomb public conference material on estimating the xG impact of actions and checking whether action-value models learn the intended football mechanism.
+- Friends of Tracking public football-analytics lectures on action valuation / expected threat provide the broader pre-shot framework; treated as discovery only, not copied as a model specification.
+
+Independent corroboration:
+- Mahmudlu, Karakuş & Arkadaş (2025/2026 preprint), a hierarchical Bayesian counterfactual xG framework, finds material player-specific differences when reallocating otherwise similar shooting opportunities and explicitly studies substitution-style counterfactuals.
+- Empirical work on football reference points/game state finds coaches change substitution type when trailing, so the occurrence of a substitution is endogenous to score state rather than an independent generic momentum signal.
+
+Frozen hypothesis: among LIVE candidates already passing all governed data/market gates, a substitution feature that encodes verified incoming/outgoing player historical role/finishing/action-value context plus score state should outperform a binary `substitution happened` feature. Compare three frozen variants: (A) no substitution feature, (B) binary substitution event, (C) player/context-aware substitution feature. Evaluate chronologically OOS then prospectively on Brier score, log loss, calibration slope/intercept and market-relative probability residuals. Require adequate sample size by competition and red-card/score-state strata. Missing player identity or history stays missing; never infer ability from a name or reputation.
+
+Promotion rule: downstream only. It cannot modify the current LIVE production path, odds gates, freshness, bookmaker count, evidence requirements, committee, Shadow Ledger or human review unless the frozen experiment produces a material replicated OOS/prospective improvement.
+
 ## Current P0 policy correction
 
 PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 reintroduced peer-optional behavior. Issue #837 was updated so the authoritative policy cannot silently regress again.
@@ -73,3 +88,5 @@ PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 re
 ## Current evidence discipline
 
 The old persisted production snapshot (12 LIVE fixtures -> 125 Bet365 catalog events -> 2 exact matches -> 0 payload fixtures, nearest blocker ODDS_API_IO_RATE_LIMITED) predates current main. It is historical context only. The next engineering change must be driven by a fresh exact-current-main production cycle and its first N>0 -> 0 cut.
+
+Production-source verification on 2026-08-31: code commit `8e7c2bb23dacb395955d1a490496e563a0b8f84d` has a successful Cloudflare Workers production check (Build `6dc0cf68-9765-48d6-ab3e-0ebb6ad77140`, Version `dd549a71-0b00-4d9b-ad8a-610d4cda6b4d`). Subsequent `main` commits `fb62cc1...` and `89d12a7...` are documentation-only `[skip ci]`. No fresh persisted post-deploy LIVE funnel was available during this intelligence cycle, so no additional P0 code change is authorized by evidence.
