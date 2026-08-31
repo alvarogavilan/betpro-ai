@@ -12,6 +12,7 @@ const MARKET_FAMILIES = Object.freeze({
 
 const EXACT_LINE_MARKETS=new Set(['total_goals_live','first_half_total_goals_live','corners_live','cards_live','shots_live','asian_handicap_live']);
 const GOAL_LINE_MARKETS=new Set(['total_goals_live','first_half_total_goals_live']);
+const DEFAULT_MIN_ODDS=1.40;
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 const DEFAULT_MIN_SIGNAL_COUNT=3;
@@ -58,6 +59,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
   const probability=modelProbability(candidate);
   const evidence=candidate?.evidence&&typeof candidate.evidence==='object'?candidate.evidence:{};
   const rejectionReasons=[];
+  const minOdds=DEFAULT_MIN_ODDS;
   const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
   const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
   const minSignalCount=finite(options.minSignalCount)??DEFAULT_MIN_SIGNAL_COUNT;
@@ -67,6 +69,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
 
   if(candidate?.bet365Verified!==true)rejectionReasons.push('BET365_QUOTE_NOT_VERIFIED');
   if(quote===null||quote<=1)rejectionReasons.push('INVALID_BET365_PRICE');
+  if(quote!==null&&quote<minOdds)rejectionReasons.push('MINIMUM_ODDS_1_40_REQUIRED');
   if(probability===null)rejectionReasons.push('MODEL_PROBABILITY_REQUIRED');
   if(!MARKET_FAMILIES[candidate.market])rejectionReasons.push('SUPPORTED_LIVE_MARKET_REQUIRED');
   if(EXACT_LINE_MARKETS.has(candidate.market)&&finite(candidate.line)===null)rejectionReasons.push('EXACT_LIVE_LINE_REQUIRED');
@@ -102,7 +105,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
     additionalGoalsRequired:requiredGoals,
     selectionEligible:rejectionReasons.length===0,
     rejectionReasons,
-    qualityGates:{minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market),maxAdditionalGoalsForOver:1}
+    qualityGates:{minOdds,minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market),maxAdditionalGoalsForOver:1}
   };
 }
 
@@ -127,6 +130,7 @@ module.exports={
   MARKET_FAMILIES,
   EXACT_LINE_MARKETS,
   GOAL_LINE_MARKETS,
+  DEFAULT_MIN_ODDS,
   DEFAULT_MIN_EDGE,
   DEFAULT_MIN_EXPECTED_VALUE,
   DEFAULT_MIN_SIGNAL_COUNT,
