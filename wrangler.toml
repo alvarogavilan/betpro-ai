@@ -1,6 +1,6 @@
-# Deployment marker: bet365-only-global-policy-2026-08-31
+# Deployment marker: bet365-only-player-props-warehouse-2026-08-31
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v51.js"
+main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "bet365-only-global-policy-2026-08-31"
+BETPRO_RUNTIME_BUILD = "bet365-only-player-props-warehouse-2026-08-31"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -48,19 +48,21 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "900000"
+# Bet365 player props are scanned only after an authoritative LIVE cycle has a matched event.
+# The sidecar is deliberately throttled and cannot approve/publish/bet by itself.
+BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
+BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "600"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-28-live-only-x-recovery-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
-# Private internal BetPro football warehouse. It never exposes a public read route.
+# Private internal BetPro football warehouse. It never exposes raw private rows publicly.
 # It starts only after the authoritative LIVE cycle completes and uses the shared
 # API-Football backpressure queue so LIVE work always has priority.
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
-# 2026-08-28: explicit CEO recovery mode. This re-enables the repo's existing governed
-# LIVE-only isolation path so PREMATCH acquisition stops consuming provider capacity while
-# the LIVE lane, private human review, Shadow Ledger and approved-social/X flow remain intact.
+# 2026-08-28 recovery mode: PREMATCH acquisition remains isolated while LIVE recovery is proven.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"
 
 [[kv_namespaces]]
