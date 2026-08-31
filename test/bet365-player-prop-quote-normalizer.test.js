@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const normalizer=require('../src/intelligence/bet365-player-prop-quote-normalizer');
+const now=Date.parse('2026-08-31T12:00:30Z');
+const payload={bookmakers:{Bet365:[{name:'Player Shots',updatedAt:'2026-08-31T12:00:20Z',odds:[{label:'Isco',hdp:2.5,over:'1.90',under:'1.90'}]},{name:'Other Player Props',updatedAt:'2026-08-31T12:00:25Z',odds:[{label:'Antony - Shots On Target',hdp:0.5,over:'1.72',under:'2.05'}]}],'William Hill':[{name:'Player Shots',updatedAt:'2026-08-31T12:00:25Z',odds:[{label:'Isco',hdp:2.5,over:'9.99',under:'9.99'}]}]}};
+const quotes=normalizer.normalizeBet365PlayerPropQuotes(payload,now);
+assert.equal(quotes.length,4);
+assert.ok(quotes.every(row=>row.bookmaker==='Bet365'));
+assert.ok(quotes.some(row=>row.player==='Isco'&&row.metric==='PLAYER_SHOTS'&&row.line===2.5&&row.selection==='over'&&row.decimalOdd===1.9));
+assert.ok(quotes.some(row=>row.player==='Antony'&&row.metric==='PLAYER_SHOTS_ON_TARGET'&&row.line===0.5&&row.selection==='over'&&row.decimalOdd===1.72));
+assert.equal(normalizer.normalizeBet365PlayerPropQuotes({bookmakers:{Bet365:[{name:'Other Player Props',updatedAt:'2026-08-31T12:00:25Z',odds:[{label:'Ambiguous player metric',hdp:0.5,over:'1.8'}]}]}},now).length,0);
+assert.equal(normalizer.normalizeBet365PlayerPropQuotes({bookmakers:{Bet365:[{name:'Player Shots',updatedAt:'2026-08-31T11:58:00Z',odds:[{label:'Isco',hdp:2.5,over:'1.9'}]}]}},now).length,0);
+console.log('ok');
