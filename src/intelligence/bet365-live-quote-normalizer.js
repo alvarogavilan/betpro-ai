@@ -55,6 +55,18 @@ function canonicalPeriod(value){
   if(['LIVE','MATCH','FULL TIME','FT','IN PLAY','IN-PLAY'].includes(normalized)) return 'live';
   return normalized.toLowerCase();
 }
+function inferredPeriodFromMarketLabel(value){
+  const normalized=text(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!normalized) return null;
+  if(/\b1H\b/.test(normalized)||/\b1ST\s+HALF\b/.test(normalized)||/\bFIRST\s+HALF\b/.test(normalized)) return '1h';
+  if(/\b2H\b/.test(normalized)||/\b2ND\s+HALF\b/.test(normalized)||/\bSECOND\s+HALF\b/.test(normalized)) return '2h';
+  return null;
+}
+function marketPeriod(market={}){
+  const explicit=market?.period ?? market?.scope ?? market?.segment ?? market?.timeframe;
+  if(explicit!==undefined&&explicit!==null&&text(String(explicit))) return explicit;
+  return inferredPeriodFromMarketLabel(market?.name||market?.market) || 'live';
+}
 function parseTimestamp(value){
   if(value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))){
     const numeric=Number(value);
@@ -109,10 +121,11 @@ function normalizeLiveQuotes(payload={},nowMs=Date.now()){
     for(const market of markets){
       const marketName=canonicalMarket(market?.name || market?.market);
       if(!marketName) continue;
+      const period=marketPeriod(market);
       for(const row of quoteRows(market)){
         for(const expanded of expandedRows(row)){
           const timestamp=freshTimestamp(market,payload,nowMs,expanded);
-          const quote=normalizeRow(expanded,marketName,market?.period,timestamp,bookmaker);
+          const quote=normalizeRow(expanded,marketName,period,timestamp,bookmaker);
           if(quote) quotes.push(quote);
         }
       }
@@ -141,6 +154,7 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
   const canonicalMarketsPresent=new Set(),selectionsPresent=new Set(),linesPresent=new Set(),periodsPresent=new Set();
   for(const market of bet365Markets){
     const marketName=canonicalMarket(market?.name||market?.market);
+    const period=marketPeriod(market);
     for(const row of quoteRows(market)){
       for(const expanded of expandedRows(row)){
         rowsRaw+=1;
@@ -176,7 +190,7 @@ function bet365PayloadDiagnostics(payload={},nowMs=Date.now()){
         selectionsPresent.add(selection);
         const line=number(expanded.line??expanded.handicap??expanded.total??expanded.hdp??expanded.max);
         if(line!==null)linesPresent.add(line);
-        periodsPresent.add(canonicalPeriod(expanded.period||market?.period||'live'));
+        periodsPresent.add(canonicalPeriod(expanded.period||period));
       }
     }
   }
@@ -225,4 +239,4 @@ function verifyBet365LiveCandidate(candidate={},quotes=[]){
   return { verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true };
 }
 
-module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,verifyBet365LiveCandidate };
+module.exports={ MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,canonicalMarket,canonicalSelection,canonicalPeriod,inferredPeriodFromMarketLabel,marketPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,verifyBet365LiveCandidate };
