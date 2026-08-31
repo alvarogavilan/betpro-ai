@@ -16,11 +16,16 @@ function chatFromUpdate(update={}){const message=update?.message||update?.edited
 function commandFromUpdate(update={}){const message=update?.message||update?.edited_message||null;return startCommand(message?.text);}
 async function readStoredChat(env={}){if(!env?.LIVE_KV?.get)return null;const raw=await env.LIVE_KV.get(CHAT_KEY);if(!raw)return null;try{const parsed=JSON.parse(raw);return text(parsed?.chatId);}catch{return text(raw);}}
 function hasExplicitPrivateChat(env={}){return Boolean(text(env.BETPRO_PRIVATE_REVIEW_CHAT_ID||env.BETPRO_PRIVATE_TELEGRAM_CHAT_ID||env.BETPRO_TELEGRAM_PRIVATE_CHAT_ID||env.PRIVATE_CHAT_ID||env.TELEGRAM_CHAT_ID));}
+function withBootstrapTokenAlias(env={}){
+  const fallback=text(env.BETPRO_ALERT_BOT_TOKEN);
+  return !text(env.TELEGRAM_BOT_TOKEN)&&fallback?{...env,TELEGRAM_BOT_TOKEN:fallback}:env;
+}
 
 export async function withPrivateReviewTelegramEnv(env={}){
-  if(hasExplicitPrivateChat(env))return env;
-  const chatId=await readStoredChat(env);
-  return chatId?{...env,TELEGRAM_CHAT_ID:chatId}:env;
+  const adapted=withBootstrapTokenAlias(env);
+  if(hasExplicitPrivateChat(adapted))return adapted;
+  const chatId=await readStoredChat(adapted);
+  return chatId?{...adapted,TELEGRAM_CHAT_ID:chatId}:adapted;
 }
 
 export async function capturePrivateTelegramBootstrapUpdate(request,env={}){
@@ -58,4 +63,5 @@ export async function handlePrivateTelegramBootstrap(request,env={}){
 }
 
 export const PRIVATE_TELEGRAM_CHAT_KEY=CHAT_KEY;
+export{withBootstrapTokenAlias};
 export default {withPrivateReviewTelegramEnv,capturePrivateTelegramBootstrapUpdate,handlePrivateTelegramBootstrap};
