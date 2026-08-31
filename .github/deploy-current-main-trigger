@@ -49,3 +49,4 @@ deploy exact main after LIVE verified-admin empty-statistics config fix (#1228) 
 deploy exact main in governed LIVE-only + approved X recovery mode (#1231) — 2026-08-28T16:06+02:00
 deploy exact main via Cloudflare Git after successful LIVE-only preview (#1232) — 2026-08-28T16:20+02:00
 deploy exact main after LIVE Bet365-primary history-first merge (#1244) — 2026-08-30T11:58+02:00
+deploy exact main with Bet365-only LIVE CEO dossier — 2026-08-31T17:07+02:00
