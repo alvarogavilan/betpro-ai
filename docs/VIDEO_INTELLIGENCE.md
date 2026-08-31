@@ -81,6 +81,20 @@ Frozen hypothesis: among LIVE candidates already passing all governed data/marke
 
 Promotion rule: downstream only. It cannot modify the current LIVE production path, odds gates, freshness, bookmaker count, evidence requirements, committee, Shadow Ledger or human review unless the frozen experiment produces a material replicated OOS/prospective improvement.
 
+### VI-2026-08-31-13B — Falsify generic post-goal “momentum” before using it
+Status: experiment only / independently corroborated / no production change.
+
+Video discovery context:
+- Public Soccermatics / Friends of Tracking material is useful for decomposing game flow into measurable event, spatial and action-value variables rather than relying on narrative momentum. StatsBomb public conference videos likewise motivate testing whether a model learns the football mechanism intended, rather than accepting an intuitive label as a feature.
+
+Independent corroboration:
+- Ötting (Economic Inquiry, 2025), studying 431 football matches with a 1-1 equalizer and controlling for pre-match strength, match minute and red-card state, reports no statistically significant evidence that scoring the equalizer itself generates a higher subsequent win probability than conceding it.
+- The same study finds minute, pre-match market expectation and being a player down materially explain the subsequent win probability, reinforcing their role as explicit confounders when any momentum-like feature is evaluated.
+
+Frozen falsification hypothesis: generic `team just scored / equalized` momentum should add no material calibrated predictive value once minute, score state, red-card state, pre-match/no-vig market prior and verified recent event-pressure features are controlled. Compare (A) frozen game-state baseline, (B) baseline + binary recent-goal/equalizer flag, and (C) baseline + predeclared measurable pressure/action-quality window. Evaluate chronologically OOS and then prospectively using Brier score, log loss, calibration slope/intercept and bookmaker-relative residuals, with league/time splits and minimum sample sizes predeclared.
+
+Promotion rule: a narrative or binary momentum feature cannot reach production merely because it looks directionally plausible. Only replicated incremental OOS/prospective improvement can promote a measurable pressure/action-quality feature, and all existing Bet365, >=3 bookmaker, <=900s freshness, Value, evidence, committee, Shadow Ledger and human-review gates remain unchanged.
+
 ## Current P0 policy correction
 
 PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 reintroduced peer-optional behavior. Issue #837 was updated so the authoritative policy cannot silently regress again.
