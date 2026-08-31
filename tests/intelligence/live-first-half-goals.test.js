@@ -76,6 +76,24 @@ test('Bet365 verification requires the exact first-half period and line',()=>{
   assert.equal(rejected.verified,false);
 });
 
+test('Bet365 LIVE infers first-half period from the market label only when explicit period is absent',()=>{
+  const inferredPayload={timestamp:NOW,bookmakers:{Bet365:[
+    {name:'First Half Total Goals',odds:[{selection:'over',line:0.5,decimalOdd:2.05,timestamp:NOW}]}
+  ]}};
+  const inferredQuotes=quoteNormalizer.normalizeBet365LiveQuotes(inferredPayload,NOW);
+  const inferred=quoteNormalizer.verifyBet365LiveCandidate({market:'first_half_total_goals_live',selection:'over',line:0.5,period:'1h'},inferredQuotes);
+  assert.equal(inferred.verified,true);
+  assert.equal(inferred.quote.period,'1h');
+
+  const explicitLivePayload={timestamp:NOW,bookmakers:{Bet365:[
+    {name:'First Half Total Goals',period:'LIVE',odds:[{selection:'over',line:0.5,decimalOdd:2.05,timestamp:NOW}]}
+  ]}};
+  const explicitLiveQuotes=quoteNormalizer.normalizeBet365LiveQuotes(explicitLivePayload,NOW);
+  assert.equal(explicitLiveQuotes[0].period,'live');
+  const rejected=quoteNormalizer.verifyBet365LiveCandidate({market:'first_half_total_goals_live',selection:'over',line:0.5,period:'1h'},explicitLiveQuotes);
+  assert.equal(rejected.verified,false,'an explicit provider period must override label inference');
+});
+
 test('ranker treats first-half totals as exact-line markets and preserves current quality gates',()=>{
   const eligible=ranker.evaluateMarketOpportunity({
     market:'first_half_total_goals_live',selection:'over',period:'1h',line:0.5,
