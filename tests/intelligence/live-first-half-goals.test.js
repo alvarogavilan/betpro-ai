@@ -94,6 +94,27 @@ test('Bet365 LIVE infers first-half period from the market label only when expli
   assert.equal(rejected.verified,false,'an explicit provider period must override label inference');
 });
 
+test('documented Odds-API.io Totals HT stays first-half and cannot contaminate a full-live total',()=>{
+  const payload={timestamp:NOW,bookmakers:{Bet365:[
+    {name:'Totals HT',updatedAt:NOW,odds:[{hdp:0.5,over:'2.05',under:'1.75'}]}
+  ]}};
+  const quotes=quoteNormalizer.normalizeBet365LiveQuotes(payload,NOW);
+  assert.equal(quotes.length,2);
+  assert.ok(quotes.every(quote=>quote.market==='total_goals'));
+  assert.ok(quotes.every(quote=>quote.period==='1h'));
+  assert.ok(quotes.every(quote=>quote.line===0.5));
+
+  const firstHalf=quoteNormalizer.verifyBet365LiveCandidate({market:'first_half_total_goals_live',selection:'over',line:0.5,period:'1h'},quotes);
+  assert.equal(firstHalf.verified,true);
+
+  const fullLive=quoteNormalizer.verifyBet365LiveCandidate({market:'total_goals_live',selection:'over',line:0.5},quotes);
+  assert.equal(fullLive.verified,false,'period-less LIVE candidates must default to the full live market, never HT');
+
+  const expanded=lineExpander.expandLiveMarketCandidates([{market:'total_goals_live',selection:'over',evidence:{scoreline:{total:0},minute:32,signalCount:5,totalXg:1.2,totalShotsOnTarget:5}}]);
+  assert.ok(expanded.length>0);
+  assert.ok(expanded.every(candidate=>candidate.period==='live'));
+});
+
 test('ranker treats first-half totals as exact-line markets and preserves current quality gates',()=>{
   const eligible=ranker.evaluateMarketOpportunity({
     market:'first_half_total_goals_live',selection:'over',period:'1h',line:0.5,
