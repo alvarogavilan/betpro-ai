@@ -1,4 +1,4 @@
-# Deployment marker: private-football-warehouse-v3-live-first-2026-08-30
+# Deployment marker: bet365-only-global-policy-2026-08-31
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v51.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "private-football-warehouse-v3-live-first-2026-08-30"
+BETPRO_RUNTIME_BUILD = "bet365-only-global-policy-2026-08-31"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -43,8 +43,10 @@ BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
+# CEO directive 2026-08-31: Bet365 is the only execution/reference bookmaker in PREMATCH and LIVE.
+# Value is measured against BetPro's independent sporting models; no peer-bookmaker count may gate a pick.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "900000"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-28-live-only-x-recovery-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
