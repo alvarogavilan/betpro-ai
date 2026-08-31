@@ -35,11 +35,11 @@ function preflight(root={},env={},nowMs=Date.now()){
   const price=finite(bet365?.decimalOdd??bet365?.price),ageMs=quoteAgeMs(bet365,nowMs),bookmakers=new Set(quotes.map(quote=>normalize(quote.bookmaker)).filter(Boolean)),edge=finite(selected?.edge),expectedValue=finite(selected?.expectedValue),minimumOdds=minUsefulOdds(env);
   if(!bet365||price===null)return{ok:false,reason:'BET365_EXACT_QUOTE_REQUIRED',event,selected};
   if(ageMs===null||ageMs<0||ageMs>normalizer.MAX_LIVE_QUOTE_AGE_MS)return{ok:false,reason:'BET365_QUOTE_OLDER_THAN_60S',event,selected,price,ageMs};
-  if(bookmakers.size<3)return{ok:false,reason:'THREE_BOOKMAKER_CONSENSUS_REQUIRED',event,selected,price,ageMs,bookmakerCount:bookmakers.size,minimumBookmakersRequired:3};
-  if(edge===null||edge<MIN_EDGE)return{ok:false,reason:'MINIMUM_LIVE_EDGE_REQUIRED',event,selected,price,edge};
-  if(expectedValue===null||expectedValue<MIN_EXPECTED_VALUE)return{ok:false,reason:'MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED',event,selected,price,expectedValue};
-  if(price<minimumOdds)return{ok:false,reason:'CEO_LIVE_PRICE_BELOW_USEFUL_FLOOR',event,selected,price,minimumOdds,edge,expectedValue};
-  return{ok:true,event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:3,peerBookmakers:[...bookmakers].filter(bookmaker=>bookmaker!=='bet365'),peerDepthOptional:false,quotes};
+  bookmakers.add('bet365');
+  if(edge===null||edge<MIN_EDGE)return{ok:false,reason:'MINIMUM_LIVE_EDGE_REQUIRED',event,selected,price,ageMs,edge,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
+  if(expectedValue===null||expectedValue<MIN_EXPECTED_VALUE)return{ok:false,reason:'MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED',event,selected,price,ageMs,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
+  if(price<minimumOdds)return{ok:false,reason:'CEO_LIVE_PRICE_BELOW_USEFUL_FLOOR',event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
+  return{ok:true,event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1,peerBookmakers:[...bookmakers].filter(bookmaker=>bookmaker!=='bet365'),peerDepthOptional:true,quotes};
 }
 function apiKey(env={}){return text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);}
 function incidentMinute(row={}){return finite(row?.time?.elapsed??row?.minute);}

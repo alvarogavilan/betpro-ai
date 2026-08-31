@@ -4,7 +4,7 @@ import { summarizeLiveCandidateSnapshot } from '../../src/runtime/live-candidate
 
 const NOW=Date.parse('2026-08-31T12:00:30.000Z');
 
-function snapshot(){
+function snapshot(timestamp='2026-08-31T12:00:10.000Z'){
   return {
     result:{
       generatedAt:'2026-08-31T12:00:20.000Z',
@@ -19,10 +19,10 @@ function snapshot(){
           bestVerifiedMarket:{
             market:'totals',selection:'over',line:2.5,period:'live',
             bet365Verified:true,selectionEligible:true,edge:0.041,expectedValue:0.072,
-            bet365Quote:{bookmaker:'Bet365',market:'totals',selection:'over',line:2.5,period:'live',decimalOdd:1.82,timestamp:'2026-08-31T12:00:10.000Z'}
+            bet365Quote:{bookmaker:'Bet365',market:'totals',selection:'over',line:2.5,period:'live',decimalOdd:1.82,timestamp}
           },
           prefetchedConsensusQuotes:[
-            {bookmaker:'Bet365',market:'totals',selection:'over',line:2.5,period:'live',decimalOdd:1.82,timestamp:'2026-08-31T12:00:10.000Z'}
+            {bookmaker:'Bet365',market:'totals',selection:'over',line:2.5,period:'live',decimalOdd:1.82,timestamp}
           ]
         }
       }]
@@ -30,12 +30,12 @@ function snapshot(){
   };
 }
 
-test('shows a real Bet365 LIVE near-miss instead of hiding it when the full approval gate fails',()=>{
+test('accepts one exact fresh Bet365 quote as the LIVE bookmaker-count gate while peers remain optional',()=>{
   const preview=summarizeLiveCandidateSnapshot(snapshot(),{},NOW);
   assert.equal(preview.visible,true);
   assert.equal(preview.approved,false);
-  assert.equal(preview.previewGatePassed,false);
-  assert.equal(preview.blocker,'THREE_BOOKMAKER_CONSENSUS_REQUIRED');
+  assert.equal(preview.previewGatePassed,true);
+  assert.equal(preview.blocker,'FULL_REVIEW_PENDING');
   assert.equal(preview.fixtureId,'12345');
   assert.equal(preview.homeTeam,'Real Betis');
   assert.equal(preview.awayTeam,'Athletic Club');
@@ -43,9 +43,16 @@ test('shows a real Bet365 LIVE near-miss instead of hiding it when the full appr
   assert.equal(preview.scoreline,'1-0');
   assert.equal(preview.bet365.price,1.82);
   assert.equal(preview.bookmakerCount,1);
-  assert.equal(preview.minimumBookmakersRequired,3);
+  assert.equal(preview.minimumBookmakersRequired,1);
   assert.equal(preview.edge,0.041);
   assert.equal(preview.expectedValue,0.072);
+});
+
+test('still fails closed when the exact Bet365 quote is stale',()=>{
+  const preview=summarizeLiveCandidateSnapshot(snapshot('2026-08-31T11:58:00.000Z'),{},NOW);
+  assert.equal(preview.visible,true);
+  assert.equal(preview.previewGatePassed,false);
+  assert.equal(preview.blocker,'BET365_QUOTE_OLDER_THAN_60S');
 });
 
 test('shows the nearest real LIVE fixture even before a Value-eligible market exists',()=>{
