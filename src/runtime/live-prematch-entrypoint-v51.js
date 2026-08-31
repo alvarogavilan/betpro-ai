@@ -4,6 +4,7 @@ import { runPrivateWarehouseBackfillStep } from '../intelligence/private-footbal
 import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-archive.js';
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
 import { liveCandidatePreviewPageResponse } from './live-candidate-preview-page.js';
+import { sendPrivateLiveNearMissTelegram } from './live-candidate-private-telegram.js';
 
 const LEGACY_PERFORMANCE_PATHS=new Set(['/live/test-free-teaser','/live/test-weekly-chart','/live/test-pinned-chart']);
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
@@ -24,6 +25,11 @@ function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoL
   const notification=Promise.resolve(cycle).then(()=>notify(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(notification);return true;
 }
+function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendPrivateLiveNearMissTelegram}={}){
+  if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
+  const notification=Promise.resolve(cycle).then(()=>notify(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
+  ctx.waitUntil(notification);return true;
+}
 
 export default {
   fetch(request,env,ctx){
@@ -35,10 +41,11 @@ export default {
   scheduled(controller,env,ctx){
     const cycle=runtime.scheduled(controller,env,ctx);
     scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx});
+    schedulePrivateNearMissAfterLive({cycle,controller,env,ctx});
     scheduleCeoCandidateAfterLive({cycle,controller,env,ctx});
     scheduleWarehouseAfterLive({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,scheduleCeoCandidateAfterLive};
+export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,schedulePrivateNearMissAfterLive,scheduleCeoCandidateAfterLive};
