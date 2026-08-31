@@ -68,3 +68,29 @@ test('a provider minute limit with no Retry-After gets one short bounded retry, 
   assert.deepEqual(result.diagnostics.targetedFixtureIds,[1]);
   assert.equal(result.diagnostics.rateLimitRetries.length,0);
 });
+
+test('partial LIVE statistics become refresh-eligible only for fixtures already matched to a Bet365 payload',async()=>{
+  const partialWithPayload={
+    ...event(4),
+    statisticsError:null,
+    radar:{blockers:[],advisories:['LIVE_STATS_INSUFFICIENT'],recommendedMarkets:[]}
+  };
+  const partialWithoutPayload={
+    ...event(5),
+    statisticsError:null,
+    radar:{blockers:[],advisories:['LIVE_STATS_INSUFFICIENT'],recommendedMarkets:[]}
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    {},
+    {events:[partialWithPayload,partialWithoutPayload]},
+    {4:{bookmakers:{Bet365:{}}}},
+    {requireBet365Match:true}
+  );
+  assert.equal(result.diagnostics.needsStatisticsRecovery,2);
+  assert.equal(result.diagnostics.eligibleFixtures,1);
+  assert.deepEqual(result.diagnostics.targetedFixtureIds,[4]);
+  assert.equal(result.diagnostics.eligibilityReasons.ELIGIBLE,1);
+  assert.equal(result.diagnostics.eligibilityReasons.NO_PAYLOAD_ENTRY,1);
+  assert.equal(result.diagnostics.failed.length,1);
+  assert.equal(result.diagnostics.failed[0].error,'API_FOOTBALL_KEY_MISSING');
+});
