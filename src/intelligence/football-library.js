@@ -3,6 +3,7 @@ import { loadTargetedLiveHistoricalProfiles } from './targeted-live-history.js';
 
 const MODEL = 'football-library-v1';
 const MIN_BASELINE_SEASONS = 2;
+const MAX_PROFILE_FIXTURES = 2500;
 const ENTITY_TYPES = new Set([
   'competition', 'season', 'team', 'fixture', 'player', 'coach', 'referee',
   'lineup', 'injury', 'suspension', 'standing', 'statistic', 'odds',
@@ -144,10 +145,14 @@ export async function getLibraryEntity(env, type, canonicalId) {
 
 async function getMany(env, ids = []) {
   const output = [];
-  for (const id of ids) {
-    const type = text(id).split(':')[0];
-    const entity = await getLibraryEntity(env, type, id);
-    if (entity) output.push(entity);
+  // Large historical profiles are read in bounded parallel batches so the 2,500-match LIVE
+  // ceiling does not turn into thousands of serial KV round trips.
+  for (let offset = 0; offset < ids.length; offset += 50) {
+    const batch = await Promise.all(ids.slice(offset, offset + 50).map(async id => {
+      const type = text(id).split(':')[0];
+      return getLibraryEntity(env, type, id);
+    }));
+    output.push(...batch.filter(Boolean));
   }
   return output;
 }
@@ -157,10 +162,12 @@ export async function getMatchHistoricalProfile(env, input = {}) {
   if (!store) return { model: MODEL, available: false, blockers: ['FOOTBALL_LIBRARY_KV_MISSING'] };
   const homeTeamId = text(input.homeTeamId);
   const awayTeamId = text(input.awayTeamId);
-  const limit = Math.max(1, Math.min(100, Number(input.limit || 20)));
+  const requested = Number(input.limit || 20);
+  const limit = Math.max(1, Math.min(MAX_PROFILE_FIXTURES, Number.isFinite(requested) ? requested : 20));
   const homeIds = homeTeamId ? (await readJson(store, indexKey('team-fixtures', homeTeamId), [])).slice(0, limit) : [];
   const awayIds = awayTeamId ? (await readJson(store, indexKey('team-fixtures', awayTeamId), [])).slice(0, limit) : [];
-  const shared = homeIds.filter(id => awayIds.includes(id));
+  const awayIdSet = new Set(awayIds);
+  const shared = homeIds.filter(id => awayIdSet.has(id));
   const coverage = await readJson(store, 'library:v1:coverage', null);
   const legacy={
     model:MODEL,available:true,homeTeamId:homeTeamId||null,awayTeamId:awayTeamId||null,
@@ -172,7 +179,8 @@ export async function getMatchHistoricalProfile(env, input = {}) {
   const targeted=await loadTargetedLiveHistoricalProfiles(env,{homeTeamId,awayTeamId},{fetchImpl:input.fetchImpl||fetch,nowMs:Number.isFinite(Number(input.nowMs))?Number(input.nowMs):Date.now()});
   if(targeted?.ready!==true)return{...legacy,blockers:[...new Set([...legacy.blockers,...list(targeted?.blockers)])],targetedFallback:{attempted:true,ready:false,requests:Number(targeted?.requests||0),error:text(targeted?.error)||null}};
   const homeFixtures=list(targeted?.home?.fixtures).slice(0,limit),awayFixtures=list(targeted?.away?.fixtures).slice(0,limit);
-  const headToHead=homeFixtures.filter(item=>awayFixtures.some(peer=>peer?.canonicalId===item?.canonicalId));
+  const awayCanonicalIds=new Set(awayFixtures.map(item=>item?.canonicalId).filter(Boolean));
+  const headToHead=homeFixtures.filter(item=>awayCanonicalIds.has(item?.canonicalId));
   return{model:MODEL,available:true,homeTeamId,awayTeamId,homeFixtures,awayFixtures,headToHead,coverage:{model:MODEL,available:true,baseline:{minimumSeasons:MIN_BASELINE_SEASONS,observedSeasons:[...new Set([...list(targeted?.home?.seasons),...list(targeted?.away?.seasons)])].length,ready:true},targetedSource:'api-football-targeted-history-v1'},blockers:[],targetedFallback:{attempted:true,ready:true,requests:Number(targeted.requests||0),cacheHits:[targeted?.home?.cacheHit===true,targeted?.away?.cacheHit===true].filter(Boolean).length}};
 }
 
@@ -189,4 +197,4 @@ export async function getLibraryCoverage(env) {
   });
 }
 
-export const FOOTBALL_LIBRARY = Object.freeze({ MODEL, MIN_BASELINE_SEASONS, ENTITY_TYPES: [...ENTITY_TYPES] });
+export const FOOTBALL_LIBRARY = Object.freeze({ MODEL, MIN_BASELINE_SEASONS, MAX_PROFILE_FIXTURES, ENTITY_TYPES: [...ENTITY_TYPES] });
