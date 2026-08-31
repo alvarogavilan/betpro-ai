@@ -7,7 +7,7 @@ const NOW='2026-08-31T10:50:00.000Z';
 function pick(){
   return {
     eventId:'990001',
-    fixture:{home:'Home',away:'Away',kickoff:'2026-08-31T12:00:00.000Z',status:'PRE_MATCH'},
+    fixture:{home:'Home',away:'Away',kickoff:'2026-08-31T14:00:00.000Z',status:'PRE_MATCH'},
     dossier:{evidenceJoin:{fixtureId:'990001'},evidence:{}},
     source:{opportunity:{}}
   };
