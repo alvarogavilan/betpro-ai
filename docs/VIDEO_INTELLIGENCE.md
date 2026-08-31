@@ -95,6 +95,20 @@ Frozen falsification hypothesis: generic `team just scored / equalized` momentum
 
 Promotion rule: a narrative or binary momentum feature cannot reach production merely because it looks directionally plausible. Only replicated incremental OOS/prospective improvement can promote a measurable pressure/action-quality feature, and all existing Bet365, >=3 bookmaker, <=900s freshness, Value, evidence, committee, Shadow Ledger and human-review gates remain unchanged.
 
+### VI-2026-08-31-14A — Red-card impact must be interaction-aware, not a universal binary penalty
+Status: experiment only / independently corroborated / no production change.
+
+Video discovery context:
+- Public football-analytics lectures from Friends of Tracking / Soccermatics repeatedly motivate dynamic match-state modelling rather than interpreting isolated events as context-free signals. This cycle treats those videos only as discovery and does not copy any model specification.
+
+Independent corroboration:
+- Maia, Pennanen, da Silva & Targino, International Journal of Forecasting (2026), find dynamic regressors materially improve in-game prediction and report a large reduction in the penalised team's goal intensity after a red card, alongside separate score-state effects.
+- Badiella Busquets et al., Annals of Operations Research (2022), model 1,826 top-five-European-league matches and find the sending-off effect varies with home/away status, team strength, goal difference and time evolution; the effect is therefore not well represented by one fixed red-card coefficient.
+
+Frozen hypothesis: for LIVE candidates already satisfying every governed input and market gate, an interaction-aware red-card state `{side penalised, minute/time remaining, score difference, home/away, frozen pre-match team-strength prior}` should outperform a single binary `redCard=true` feature. Compare (A) no card feature, (B) binary red-card flag, and (C) predeclared interaction-aware card state. Evaluate chronologically OOS then prospectively by competition using frozen Brier score, log loss, calibration slope/intercept and bookmaker/no-vig-relative residuals. Require minimum samples per interaction stratum and shrink/abstain rather than extrapolate when sparse.
+
+Promotion rule: downstream only. No production weight, threshold or pick-gate change unless replicated OOS/prospective improvement is material. Bet365 exact/fresh, >=3 exact bookmakers, <=900s freshness, positive Value, evidence, committee, Shadow Ledger and human review remain mandatory.
+
 ## Current P0 policy correction
 
 PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 reintroduced peer-optional behavior. Issue #837 was updated so the authoritative policy cannot silently regress again.
@@ -104,3 +118,5 @@ PR #1258 restored mandatory LIVE Bet365 + >=3 bookmaker consensus after #1257 re
 The old persisted production snapshot (12 LIVE fixtures -> 125 Bet365 catalog events -> 2 exact matches -> 0 payload fixtures, nearest blocker ODDS_API_IO_RATE_LIMITED) predates current main. It is historical context only. The next engineering change must be driven by a fresh exact-current-main production cycle and its first N>0 -> 0 cut.
 
 Production-source verification on 2026-08-31: code commit `8e7c2bb23dacb395955d1a490496e563a0b8f84d` has a successful Cloudflare Workers production check (Build `6dc0cf68-9765-48d6-ab3e-0ebb6ad77140`, Version `dd549a71-0b00-4d9b-ad8a-610d4cda6b4d`). Subsequent `main` commits `fb62cc1...` and `89d12a7...` are documentation-only `[skip ci]`. No fresh persisted post-deploy LIVE funnel was available during this intelligence cycle, so no additional P0 code change is authorized by evidence.
+
+Automation verification 2026-08-31 14:45 Europe/Madrid: exact current `main` is `efeacb17cf727e0e3b986b28018486104dc2aa2f`; Cloudflare Workers check for that exact SHA completed successfully (Build `abb19963-6803-4434-8a8a-db042f2d8efe`, Version `02e0f852-f4b2-4984-a419-5b874c35747a`). The latest commit only adds private CEO LIVE near-miss diagnostics. No fresh persisted LIVE funnel after this deployment is available in issue #837, so this cycle does not claim a new N>0->0, PRODUCTION_CANDIDATE or PENDING_HUMAN_REVIEW and does not authorize another P0 production patch.
