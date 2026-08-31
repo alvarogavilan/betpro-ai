@@ -208,25 +208,30 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   return { events:events.map(event=>replacements.get(String(event?.fixtureId)) || event), diagnostics };
 }
 function aggregateCoverage(events = []) {
-  const quoted = new Set(); const verified = new Set(); let signalsGenerated = 0; let picksReady = 0;
+  const quoted = new Set(); const verified = new Set(); let signalsGenerated = 0; let picksReady = 0; let normalizedQuotes = 0; let bet365NormalizedQuotes = 0;
   for (const event of events) {
     const radar = event?.radar || {}; const candidates = Array.isArray(radar.recommendedMarkets) ? radar.recommendedMarkets : [];
     signalsGenerated += candidates.length;
+    normalizedQuotes += Number(radar?.bet365SignalDiagnostics?.totalNormalizedQuotes || 0);
+    bet365NormalizedQuotes += Number(radar?.bet365SignalDiagnostics?.totalBet365Quotes || 0);
     for (const market of radar?.marketCoverage?.quoted || []) quoted.add(market);
     for (const market of radar?.marketCoverage?.bet365Verified || []) verified.add(market);
     if (radar?.marketCoverage?.completeForPick && candidates.length > 0) picksReady += 1;
   }
-  return { quotedMarkets:quoted.size,bet365VerifiedMarkets:verified.size,signalsGenerated,picksReady,blocker:picksReady>0?null:'LIVE_MARKET_QUOTES_REQUIRED' };
+  return { quotedMarkets:quoted.size,bet365VerifiedMarkets:verified.size,normalizedQuotes,bet365NormalizedQuotes,signalsGenerated,picksReady,blocker:picksReady>0?null:'LIVE_MARKET_QUOTES_REQUIRED' };
 }
 function providerQuoteCount(diagnostics = {}) {
-  return Math.max(Number(diagnostics?.bookmakerQuoteCount || 0),Number(diagnostics?.bet365QuoteCount || 0),Number(diagnostics?.quoteCount || 0),Number(diagnostics?.lineCount || 0));
+  const matches = Array.isArray(diagnostics?.matches) ? diagnostics.matches : [];
+  const returnedBookmakers = matches.reduce((maximum,item) => Math.max(maximum,Array.isArray(item?.returnedBookmakers) ? item.returnedBookmakers.length : 0),0);
+  return Math.max(Number(diagnostics?.bookmakerQuoteCount || 0),Number(diagnostics?.bet365QuoteCount || 0),Number(diagnostics?.quoteCount || 0),Number(diagnostics?.lineCount || 0),returnedBookmakers);
 }
 function resolveCoverageBlocker(coverage = {}, recovery = {}, automatic = {}) {
   if (Number(coverage?.picksReady || 0) > 0) return null;
   const signalsGenerated = Number(coverage?.signalsGenerated || 0);
-  const quoteCount = providerQuoteCount(automatic);
+  const quoteCount = Math.max(providerQuoteCount(automatic),Number(coverage?.normalizedQuotes || 0),Number(coverage?.bet365NormalizedQuotes || 0),Number(coverage?.quotedMarkets || 0),Number(coverage?.bet365VerifiedMarkets || 0));
   const failed = Array.isArray(recovery?.failed) ? recovery.failed : [];
-  const statisticsMissing = failed.some(item => String(item?.error || '') === 'LIVE_STATS_EMPTY');
+  const recoveredFixtureIds = Array.isArray(recovery?.recoveredFixtureIds) ? recovery.recoveredFixtureIds : [];
+  const statisticsMissing = failed.some(item => String(item?.error || '') === 'LIVE_STATS_EMPTY') || recovery?.stoppedAfterRateLimit === true || (Number(recovery?.needsStatisticsRecovery || 0) > 0 && recoveredFixtureIds.length === 0);
   if (quoteCount > 0 && signalsGenerated === 0 && statisticsMissing) return 'LIVE_STATS_MISSING';
   if (quoteCount > 0 && signalsGenerated === 0) return 'LIVE_MARKET_SIGNAL_REQUIRED';
   return 'LIVE_MARKET_QUOTES_REQUIRED';
