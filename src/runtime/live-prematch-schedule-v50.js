@@ -1,3 +1,4 @@
+const FAST_LIVE_CRON = '* * * * *';
 const LIVE_CRON = '10,25,40,55 * * * *';
 const PREMATCH_CRON = '7 * * * *';
 const SETTLEMENT_CRON = '3,8,13,18,23,28,33,38,43,48,53,58 * * * *';
@@ -46,6 +47,7 @@ function prematchRuntimeEnv(env = {}) {
 }
 
 export {
+  FAST_LIVE_CRON,
   LIVE_CRON,
   PREMATCH_CRON,
   SETTLEMENT_CRON,
