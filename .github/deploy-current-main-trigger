@@ -1,2 +1,2 @@
-deploy exact main: hard-block LIVE manual review below 1.40 and preserve Bet365-only LIVE policy — 2026-08-31T22:22+02:00
-source tree before marker: f48a8b33e42c52c4b09ab5b6f7b9ea883e645374
+deploy exact main: LIVE singles only, Bet365 only, global minimum odds 1.40 — 2026-08-31T22:24+02:00
+source main before marker: 0bb577b9f31503a3f82a9bafe121e18080d1791c
