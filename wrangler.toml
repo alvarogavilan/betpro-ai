@@ -1,4 +1,4 @@
-# Deployment marker: governed-live-three-bookmakers-2026-08-31
+# Deployment marker: bet365-only-player-props-warehouse-2026-08-31
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "governed-live-three-bookmakers-2026-08-31"
+BETPRO_RUNTIME_BUILD = "bet365-only-player-props-warehouse-2026-08-31"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -43,10 +43,10 @@ BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-# Governed LIVE contract: Bet365 is mandatory and at least three exact bookmakers
-# must corroborate the same fixture/market/selection/line/period before review.
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
+# CEO directive 2026-08-31: Bet365 is the only execution/reference bookmaker in PREMATCH and LIVE.
+# Value is measured against BetPro's independent sporting models; no peer-bookmaker count may gate a pick.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "900000"
 # Bet365 player props are scanned only after an authoritative LIVE cycle has a matched event.
 # The sidecar is deliberately throttled and cannot approve/publish/bet by itself.
