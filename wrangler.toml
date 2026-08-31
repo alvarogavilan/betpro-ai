@@ -1,4 +1,4 @@
-# Deployment marker: bet365-only-fresh-score-compact-live-2026-08-31
+# Deployment marker: bet365-only-fresh-score-compact-live-x-instant-2026-08-31
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "bet365-only-fresh-score-compact-live-2026-08-31"
+BETPRO_RUNTIME_BUILD = "bet365-only-fresh-score-compact-live-x-instant-2026-08-31"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
