@@ -1,4 +1,4 @@
-# Deployment marker: bet365-fast-live-60s-history-depth-2026-08-31
+# Deployment marker: bet365-global-fast-live-60s-history-depth-2026-08-31
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "bet365-fast-live-60s-history-depth-2026-08-31"
+BETPRO_RUNTIME_BUILD = "bet365-global-fast-live-60s-history-depth-2026-08-31"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -43,17 +43,19 @@ BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "true"
-# Fast LIVE lane: every minute, bounded to a small candidate-focused scan. The heavy LIVE cycle
-# remains at 10/25/40/55 and owns those minutes, so the two paths never duplicate the same work.
-BETPRO_LIVE_FAST_SCAN_LIMIT = "12"
+# Fast LIVE lane: every minute it rotates a 20-fixture slice across the entire current LIVE universe.
+# The heavy governed LIVE cycle remains at 10/25/40/55 for deeper evidence work.
+BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
 # CEO directive 2026-08-31: Bet365 is the only execution/reference bookmaker in PREMATCH and LIVE.
 # Value is measured against BetPro's independent sporting models; no peer-bookmaker count may gate a pick.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
-BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "900000"
-# Bet365 player props refresh every minute only after an authoritative LIVE snapshot has a matched event.
-# The sidecar remains bounded to one matched event and cannot approve/publish/bet by itself.
+# LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle must
+# normally force a fresh Bet365 provider read; 45s preserves same-minute reuse for player props.
+BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
+# Bet365 player props refresh every minute after a matched event. They first reuse the <=60s
+# payload already fetched by the governed Bet365 scan, avoiding a duplicate paid/provider call.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-28-live-only-x-recovery-v1"
@@ -61,9 +63,9 @@ BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
-# Private internal BetPro football warehouse. Active backfill enumerates every provider season;
-# recent seasons are naturally traversed first. Budget is raised from 4 to 12 only on deep LIVE
-# cycles; the 60s fast lane never executes backfill and LIVE shares the provider backpressure guard.
+# Private internal BetPro football warehouse. The catalog enumerates every provider season and is
+# sorted newest-first globally, so the recent 4-5 seasons of major AND minor competitions are
+# traversed before older history. Backfill runs only after deep LIVE cycles, never in the 60s lane.
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
 # 2026-08-28 recovery mode: PREMATCH acquisition remains isolated while LIVE recovery is proven.
