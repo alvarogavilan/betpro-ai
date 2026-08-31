@@ -9,6 +9,11 @@ function finite(value){
 function halfLine(value){ return Math.floor(Math.max(0,value))+0.5; }
 function unique(values=[]){ return [...new Set(values.filter(value=>Number.isFinite(value)))]; }
 function lineKey(line){ return String(Number(line)); }
+function liveCandidatePeriod(candidate={}){
+  const explicit=String(candidate?.period??'').trim();
+  if(explicit) return explicit;
+  return candidate?.market==='first_half_total_goals_live'?'1h':'live';
+}
 
 function projectedLines(candidate={}){
   const evidence=candidate?.evidence||{};
@@ -50,14 +55,15 @@ function probabilityForLine(candidate={},line){
 }
 
 function expandCandidate(candidate={}){
-  if(Number.isFinite(Number(candidate.line))) return [{...candidate}];
-  const lines=projectedLines(candidate);
-  if(!lines.length) return [{...candidate}];
+  const normalizedCandidate={...candidate,period:liveCandidatePeriod(candidate)};
+  if(Number.isFinite(Number(normalizedCandidate.line))) return [normalizedCandidate];
+  const lines=projectedLines(normalizedCandidate);
+  if(!lines.length) return [normalizedCandidate];
   return lines.map(line=>{
-    const upstream=upstreamProbabilityForLine(candidate,line);
-    const probability=upstream!==null?upstream:probabilityModel.probabilityForExactLine(candidate,line);
+    const upstream=upstreamProbabilityForLine(normalizedCandidate,line);
+    const probability=upstream!==null?upstream:probabilityModel.probabilityForExactLine(normalizedCandidate,line);
     const expanded={
-      ...candidate,
+      ...normalizedCandidate,
       line,
       lineGeneration:'OBSERVED_LIVE_TOTAL_PLUS_BOUNDED_STEPS'
     };
@@ -65,7 +71,7 @@ function expandCandidate(candidate={}){
     if(probability!==null){
       expanded.modelProbability=probability;
       expanded.probabilitySource=upstream!==null
-        ? candidate.lineProbabilitySource||candidate.probabilitySource||'UPSTREAM_LINE_SPECIFIC_MODEL'
+        ? normalizedCandidate.lineProbabilitySource||normalizedCandidate.probabilitySource||'UPSTREAM_LINE_SPECIFIC_MODEL'
         : 'CONSERVATIVE_OBSERVED_PACE_MODEL_V1';
       delete expanded.probabilityBlocker;
     }else{
@@ -81,4 +87,4 @@ function expandLiveMarketCandidates(candidates=[]){
   return (Array.isArray(candidates)?candidates:[]).flatMap(expandCandidate);
 }
 
-module.exports={finite,halfLine,projectedLines,upstreamProbabilityForLine,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
+module.exports={finite,halfLine,unique,lineKey,liveCandidatePeriod,projectedLines,upstreamProbabilityForLine,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
