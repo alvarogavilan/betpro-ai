@@ -4,7 +4,7 @@ import backpressure from '../intelligence/api-football-backpressure.js';
 import {resolveApiFootballBaseUrl} from '../ingestion/api-football-proxy-base-url.js';
 
 const SNAPSHOT_KEY='betpro:live-api:verified-scan-snapshot-v1';
-const DEFAULT_MIN_CEO_LIVE_ODDS=1.50;
+const DEFAULT_MIN_CEO_LIVE_ODDS=1.40;
 const MIN_EDGE=0.03;
 const MIN_EXPECTED_VALUE=0.05;
 const SNAPSHOT_TTL_SECONDS=1500;
