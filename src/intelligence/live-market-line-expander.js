@@ -19,7 +19,12 @@ function projectedLines(candidate={}){
   const evidence=candidate?.evidence||{};
   if(candidate.market==='total_goals_live'||candidate.market==='first_half_total_goals_live'){
     const current=finite(evidence.scoreline?.total);
-    return current===null?[]:unique([halfLine(current),halfLine(current+1),halfLine(current+2)]);
+    if(current===null)return[];
+    // CEO LIVE policy: for OVER goals, default to the next half-line only. Example: at 1-0,
+    // Over 1.5 needs exactly one additional goal; Over 2.5 would need two and is not a
+    // default "safer" candidate. UNDER keeps bounded alternatives because its risk geometry differs.
+    if(String(candidate?.selection||'').trim().toLowerCase()==='over')return[halfLine(current)];
+    return unique([halfLine(current),halfLine(current+1),halfLine(current+2)]);
   }
   if(candidate.market==='corners_live'){
     const current=finite(evidence.totalCorners);
@@ -65,7 +70,9 @@ function expandCandidate(candidate={}){
     const expanded={
       ...normalizedCandidate,
       line,
-      lineGeneration:'OBSERVED_LIVE_TOTAL_PLUS_BOUNDED_STEPS'
+      lineGeneration:String(normalizedCandidate?.selection||'').trim().toLowerCase()==='over'&&(normalizedCandidate.market==='total_goals_live'||normalizedCandidate.market==='first_half_total_goals_live')
+        ?'ONE_MORE_GOAL_HALF_LINE'
+        :'OBSERVED_LIVE_TOTAL_PLUS_BOUNDED_STEPS'
     };
     delete expanded.lineProbabilities;
     if(probability!==null){
