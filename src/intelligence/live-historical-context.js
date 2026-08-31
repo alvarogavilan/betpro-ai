@@ -5,8 +5,8 @@ import { readInternalMatchContext } from './private-football-warehouse.js';
 const MODEL='live-historical-context-v4';
 const CACHE_PREFIX='library:v4:live-context:';
 const CACHE_TTL_SECONDS=6*60*60;
-// The private warehouse keeps up to 2,500 fixtures per team. LIVE analysis now consumes that
-// whole verified archive instead of silently truncating the evidence to 100 matches.
+// The private warehouse keeps up to 2,500 fixtures per team. LIVE analysis always consumes that
+// whole verified archive; legacy callers asking for 20/100 fixtures cannot downsample the cache.
 const MAX_FIXTURES=2500;
 const WINDOW_SIZES=Object.freeze([10,25,50,100,250,500,1000]);
 
@@ -42,13 +42,13 @@ export async function getLiveHistoricalContext(env={},input={},options={}){
   const homeTeamId=text(input.homeTeamId),awayTeamId=text(input.awayTeamId),fixtureId=text(input.fixtureId),nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now();
   if(!homeTeamId||!awayTeamId)return{model:MODEL,available:false,blockers:['LIVE_TEAM_IDS_REQUIRED'],homeFixtures:[],awayFixtures:[],headToHead:[]};
   const store=memoryStore(env),key=cacheKey(homeTeamId,awayTeamId,fixtureId),cached=await readCache(store,key,nowMs);if(cached)return{...cached,cacheHit:true};
-  const requested=Number(input.limit||MAX_FIXTURES),limit=Math.max(1,Math.min(MAX_FIXTURES,Number.isFinite(requested)?requested:MAX_FIXTURES)),internalReader=typeof options.internalContextReader==='function'?options.internalContextReader:readInternalMatchContext,profileLoader=typeof options.profileLoader==='function'?options.profileLoader:getMatchHistoricalProfile;
+  const requestedLimit=Number(input.limit),limit=MAX_FIXTURES,internalReader=typeof options.internalContextReader==='function'?options.internalContextReader:readInternalMatchContext,profileLoader=typeof options.profileLoader==='function'?options.profileLoader:getMatchHistoricalProfile;
   const internal=await internalReader(env,{homeTeamId,awayTeamId,fixtureId,season:input.season});
   let base=internalHistoricalBase(internal,homeTeamId,awayTeamId,limit),source='betpro-private-football-warehouse',hotPathProviderCalls=0;
   if(!base&&options.allowProviderFallback!==true){base=localMissBase(homeTeamId,awayTeamId);source='betpro-private-football-warehouse-local-only';}
   else if(!base){base=await profileLoader(env,{homeTeamId,awayTeamId,limit,fetchImpl:options.fetchImpl,nowMs});source='betpro-local-football-library';hotPathProviderCalls=base?.targetedFallback?.requests||0;}
   const homeFixtures=newest(base?.homeFixtures,limit),awayFixtures=newest(base?.awayFixtures,limit),headToHead=newest(base?.headToHead,limit);
-  const result={...base,homeFixtures,awayFixtures,headToHead,currentFixture:base?.currentFixture||internal?.fixture||null,homeRoster:base?.homeRoster||internal?.home?.roster||null,awayRoster:base?.awayRoster||internal?.away?.roster||null,homeNews:base?.homeNews||internal?.home?.news||null,awayNews:base?.awayNews||internal?.away?.news||null,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),firstHalf:{home:summarizeFirstHalf(homeFixtures,homeTeamId),away:summarizeFirstHalf(awayFixtures,awayTeamId)},headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source,private:true,hotPathProviderCalls,providerFallbackAllowed:options.allowProviderFallback===true,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES,windowSizes:[...WINDOW_SIZES],analysisPolicy:'FULL_VERIFIED_ARCHIVE_PLUS_MULTI_WINDOW'}};
+  const result={...base,homeFixtures,awayFixtures,headToHead,currentFixture:base?.currentFixture||internal?.fixture||null,homeRoster:base?.homeRoster||internal?.home?.roster||null,awayRoster:base?.awayRoster||internal?.away?.roster||null,homeNews:base?.homeNews||internal?.home?.news||null,awayNews:base?.awayNews||internal?.away?.news||null,model:MODEL,generatedAt:new Date(nowMs).toISOString(),cacheHit:false,summaries:{home:summarizeTeam(homeFixtures,homeTeamId),away:summarizeTeam(awayFixtures,awayTeamId),firstHalf:{home:summarizeFirstHalf(homeFixtures,homeTeamId),away:summarizeFirstHalf(awayFixtures,awayTeamId)},headToHead:summarizeHeadToHead(headToHead,homeTeamId,awayTeamId)},warehouse:{source,private:true,hotPathProviderCalls,providerFallbackAllowed:options.allowProviderFallback===true,cacheTtlSeconds:CACHE_TTL_SECONDS,maxFixturesPerTeam:MAX_FIXTURES,legacyRequestedLimit:Number.isFinite(requestedLimit)?requestedLimit:null,legacyLimitIgnored:Number.isFinite(requestedLimit)&&requestedLimit<MAX_FIXTURES,windowSizes:[...WINDOW_SIZES],analysisPolicy:'FULL_VERIFIED_ARCHIVE_PLUS_MULTI_WINDOW'}};
   if(result.available===true&&list(result.blockers).length===0)await writeCache(store,key,result);return result;
 }
 
