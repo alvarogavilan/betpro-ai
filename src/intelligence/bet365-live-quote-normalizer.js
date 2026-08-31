@@ -10,6 +10,7 @@ const MARKET_ALIASES = Object.freeze({
   'TOTAL GOALS':'total_goals',
   'TOTALS':'total_goals',
   'OVER/UNDER':'total_goals',
+  'GOALS OVER/UNDER':'total_goals',
   'BOTH TEAMS TO SCORE':'btts',
   'BTTS':'btts',
   'ASIAN HANDICAP':'asian_handicap',
