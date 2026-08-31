@@ -3,6 +3,7 @@ import { privateReviewTelegramCredentialPairs } from './private-review-telegram-
 
 const STATE_KEY='betpro:telegram:public-readiness:v1';
 const STATE_TTL_SECONDS=60*60*24*30;
+const PROBE_INTERVAL_MS=5*60*1000;
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
@@ -57,13 +58,15 @@ async function notifyPrivate(env,state,options={}){
 }
 export async function verifyPublicTelegramReadiness(env={},options={}){
   const store=env.LIVE_KV;if(!store?.get||!store?.put)return{ok:false,reason:'LIVE_KV_REQUIRED'};
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),previous=await readJson(store,STATE_KEY),previousAt=Date.parse(text(previous?.checkedAt));
+  if(options.forceNotify!==true&&Number.isFinite(previousAt)&&nowMs-previousAt>=0&&nowMs-previousAt<PROBE_INTERVAL_MS)return{...previous,ok:previous?.ok===true,changed:false,cached:true,skipped:true,reason:'READINESS_PROBE_INTERVAL_ACTIVE'};
   const [free,premium]=await Promise.all([probePublicTelegramChannel(env,'free',options),probePublicTelegramChannel(env,'premium',options)]);
-  const previous=await readJson(store,STATE_KEY),checkedAt=new Date(options.nowMs||Date.now()).toISOString(),state={ok:free.ready===true&&premium.ready===true,free,premium,checkedAt};
+  const checkedAt=new Date(nowMs).toISOString(),state={ok:free.ready===true&&premium.ready===true,free,premium,checkedAt};
   const signature=statusSignature(state),previousSignature=text(previous?.signature),changed=signature!==previousSignature;
   await writeJson(store,STATE_KEY,{...state,signature});
   const notification=changed||options.forceNotify===true?await notifyPrivate(env,state,options):{ok:true,skipped:true,reason:'READINESS_UNCHANGED'};
-  return{...state,signature,changed,notification};
+  return{...state,signature,changed,cached:false,notification};
 }
 
-export{STATE_KEY,STATE_TTL_SECONDS,permissionFrom,statusSignature,statusLine};
+export{STATE_KEY,STATE_TTL_SECONDS,PROBE_INTERVAL_MS,permissionFrom,statusSignature,statusLine};
 export default{probePublicTelegramChannel,verifyPublicTelegramReadiness};
