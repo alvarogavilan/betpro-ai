@@ -7,7 +7,7 @@ import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candida
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { verifyPublicTelegramReadiness } from '../operations/public-telegram-readiness.js';
 import { liveCandidatePreviewPageResponse } from './live-candidate-preview-page.js';
-import { sendPrivateLiveNearMissTelegram } from './live-candidate-private-telegram.js';
+import { sendPrivateLiveNearMissTelegramOnce } from './live-candidate-private-telegram-once.js';
 
 const LEGACY_PERFORMANCE_PATHS=new Set(['/live/test-free-teaser','/live/test-weekly-chart','/live/test-pinned-chart']);
 function enabled(env={}){return String(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED||'').trim().toLowerCase()==='true';}
@@ -31,7 +31,7 @@ function scheduleCeoCandidateAfterLive({cycle,controller,env,ctx,notify=sendCeoL
   const notification=Promise.resolve(cycle).then(()=>withPrivateReviewTelegramEnv(env)).then(privateEnv=>notify(privateEnv,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(notification);return true;
 }
-function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendPrivateLiveNearMissTelegram,calibrate=calibrateVerifiedLiveSnapshotWithHistory}={}){
+function schedulePrivateNearMissAfterLive({cycle,controller,env,ctx,notify=sendPrivateLiveNearMissTelegramOnce,calibrate=calibrateVerifiedLiveSnapshotWithHistory}={}){
   if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
   const nowMs=scheduledTime(controller);
   const notification=Promise.resolve(cycle)
