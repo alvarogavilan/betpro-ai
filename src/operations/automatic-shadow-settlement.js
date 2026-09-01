@@ -1,9 +1,12 @@
 import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 import { normalizeTelegramDestinations, telegramTokenCandidates } from './live-telegram-fanout.js';
+import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 
 const API_BASE='https://v3.football.api-sports.io';
-const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT']);
+const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
+const SETTLED_STATE='SETTLED';
+const DELIVERY_TTL_SECONDS=60*60*24*365;
 function clean(v){return String(v??'').trim();}
 function enabled(v){return v===true||clean(v).toLowerCase()==='true';}
 function number(v){const n=Number(v);return Number.isFinite(n)?n:null;}
@@ -19,73 +22,134 @@ function settle(record,home,away){const text=marketText(record),total=home+away,
  if(/both teams|btts|ambos marcan/.test(text)){const yes=home>0&&away>0,wantsNo=/\bno\b/.test(text);outcome=(wantsNo?!yes:yes)?'WON':'LOST';reason=`Ambos equipos ${yes?'marcaron':'no marcaron'} (${home}-${away}).`;}
  else if(/double chance|doble oportunidad/.test(text)){const wantsHome=/1x|home.*draw|local.*empate/.test(text),wantsAway=/x2|away.*draw|visitante.*empate/.test(text),wantsNoDraw=/12|home.*away|local.*visitante/.test(text);const hit=(wantsHome&&result!=='AWAY')||(wantsAway&&result!=='HOME')||(wantsNoDraw&&result!=='DRAW');outcome=hit?'WON':'LOST';reason=`La doble oportunidad se resolvió con resultado ${home}-${away}.`;}
  else if(/draw no bet|dnb|empate no acción/.test(text)){if(result==='DRAW'){outcome='VOID';reason=`El empate ${home}-${away} anuló la apuesta DNB.`;}else if(side){outcome=result===side?'WON':'LOST';reason=`El ganador oficial fue ${result==='HOME'?'el local':'el visitante'} (${home}-${away}).`;}}
- else if(/over|under|más de|menos de|total goals|goles/.test(text)&&line!==null){if(total===line){outcome='VOID';reason=`El total terminó exactamente en la línea ${line} con ${total} goles.`;}else{const wantsUnder=/under|menos de/.test(text),hit=wantsUnder?total<line:total>line;outcome=hit?'WON':'LOST';reason=`El partido terminó con ${total} goles frente a una línea ${line}.`;}}
+ else if(/over|under|más de|menos de|total goals|goles/.test(text)&&line!==null){if(total===line){outcome='PUSH';reason=`El total terminó exactamente en la línea ${line} con ${total} goles; la apuesta se reembolsa.`;}else{const wantsUnder=/under|menos de/.test(text),hit=wantsUnder?total<line:total>line;outcome=hit?'WON':'LOST';reason=`El partido terminó con ${total} goles frente a una línea ${line}.`;}}
  else if((/match winner|moneyline|ganador|resultado/.test(text))&&side){outcome=result===side?'WON':'LOST';if(result==='DRAW'&&side!=='DRAW')outcome='LOST';reason=`Resultado final oficial: ${home}-${away}; la selección exigía ${sideLabel(side)}.`;}
  if(!outcome)return{ok:false,blocker:'UNSUPPORTED_AUTOMATIC_SETTLEMENT_MARKET'};
- const explanation=`${outcome==='WON'?'La lectura terminó acertada.':outcome==='LOST'?'La lectura no se cumplió.':'La apuesta quedó anulada.'} ${reason} La evaluación conserva la cuota y evidencia originales y no modifica retroactivamente la tesis.`;
- return{ok:true,outcome,explanation,score:{home,away,total},resolver:'deterministic_official_score_v2'};}
+ const opening=outcome==='WON'?'El pick quedó ganado.':outcome==='LOST'?'El pick quedó perdido.':outcome==='PUSH'?'El pick quedó en push/reembolso.':'El pick quedó anulado.';
+ const explanation=`${opening} ${reason} La cuota y la evidencia originales quedan preservadas; el veredicto se calcula únicamente con el resultado oficial.`;
+ return{ok:true,outcome,reason,explanation,score:{home,away,total},resolver:'deterministic_official_score_v3'};}
 
+function successfulTelegramDeliveries(record={}){
+  const pools=[record?.delivery?.publicFanout,record?.telegram?.publicFanout,record?.telegram?.deliveries,record?.publicationDelivery?.telegram];
+  return pools.flatMap(value=>Array.isArray(value)?value:[]).filter(item=>item?.ok===true&&!item?.skipped&&clean(item?.channel));
+}
 function settlementDestinations(record={}){
-  const publicFanout=Array.isArray(record?.telegram?.publicFanout)?record.telegram.publicFanout:[];
-  const liveDeliveries=Array.isArray(record?.telegram?.deliveries)?record.telegram.deliveries:[];
-  const delivered=[...publicFanout,...liveDeliveries].filter(item=>item?.ok===true&&!item?.skipped).map(item=>clean(item.channel)).filter(Boolean);
+  const delivered=successfulTelegramDeliveries(record).map(item=>clean(item.channel)).filter(Boolean);
   if(delivered.length)return normalizeTelegramDestinations(delivered);
-  const decided=Array.isArray(record?.humanReviewDecision?.destinations)?record.humanReviewDecision.destinations.filter(Boolean):[];
+  const decided=Array.isArray(record?.humanReviewDecision?.destinations)?record.humanReviewDecision.destinations.filter(value=>['free','premium'].includes(clean(value).toLowerCase())):[];
   return decided.length?normalizeTelegramDestinations(decided):[];
 }
-function friendlyMarket(value){const raw=clean(value),key=raw.toLowerCase().replaceAll('_',' ');if(/match winner|moneyline|h2h|resultado/.test(key))return'Resultado final (1X2)';if(/btts|both teams|ambos/.test(key))return'Ambos equipos marcan';if(/double chance|doble oportunidad/.test(key))return'Doble oportunidad';if(/draw no bet|dnb/.test(key))return'Empate no válido';if(/total|over under/.test(key))return'Total de goles';return raw.replaceAll('_',' ');}
-function friendlySelection(record){const pub=record.publication||{},selection=clean(pub.selection||record.selection),key=selection.toLowerCase();if(['home','local','1'].includes(key))return clean(pub.homeTeam)||'Victoria local';if(['away','visitante','2'].includes(key))return clean(pub.awayTeam)||'Victoria visitante';if(['draw','empate','x'].includes(key))return'Empate';if(key==='yes')return'Sí';if(key==='no')return'No';return selection;}
+function originalTelegramDelivery(record={},channel=''){
+  return successfulTelegramDeliveries(record).find(item=>clean(item.channel).toLowerCase()===clean(channel).toLowerCase()&&item?.messageId!==null&&item?.messageId!==undefined)||null;
+}
+function originalXPublication(record={}){
+  const candidates=[record?.publicationDelivery?.x,record?.x,record?.delivery?.x,record?.humanReviewDecision?.x,record?.manualPublication?.x];
+  for(const item of candidates){if(item&&typeof item==='object'&&clean(item.postId)&&item.sent!==false&&item.ok!==false)return{postId:clean(item.postId),url:clean(item.url)||null};}
+  const postId=clean(record?.xPostId||record?.publication?.xPostId);
+  return postId?{postId,url:null}:null;
+}
+function friendlyMarket(value){const raw=clean(value),key=raw.toLowerCase().replaceAll('_',' ');if(/match winner|moneyline|h2h|resultado/.test(key))return'Resultado final (1X2)';if(/btts|both teams|ambos/.test(key))return'Ambos equipos marcan';if(/double chance|doble oportunidad/.test(key))return'Doble oportunidad';if(/draw no bet|dnb/.test(key))return'Empate no válido';if(/total|over under|goles/.test(key))return'Total de goles';return raw.replaceAll('_',' ');}
+function friendlySelection(record){const pub=record.publication||{},selection=clean(pub.selection||record.selection),key=selection.toLowerCase();if(['home','local','1'].includes(key))return clean(pub.homeTeam)||'Victoria local';if(['away','visitante','2'].includes(key))return clean(pub.awayTeam)||'Victoria visitante';if(['draw','empate','x'].includes(key))return'Empate';if(key==='yes')return'Sí';if(key==='no')return'No';const line=clean(pub.line??record.line);return line&&![line].includes(selection)?`${selection} ${line}`.trim():selection;}
+function outcomePresentation(outcome=''){const key=clean(outcome).toUpperCase();if(key==='WON')return{icon:'🟢',label:'GANADA',xLabel:'GANADA'};if(key==='LOST')return{icon:'🔴',label:'PERDIDA',xLabel:'PERDIDA'};if(key==='PUSH')return{icon:'🟡',label:'PUSH / REEMBOLSADA',xLabel:'PUSH'};return{icon:'🟡',label:'ANULADA',xLabel:'ANULADA'};}
 function settlementMessage(record={},resolved={}){
-  const pub=record.publication||{},outcome=clean(resolved.outcome).toUpperCase();
-  const icon=outcome==='WON'?'✅':outcome==='LOST'?'❌':'➖';
-  const label=outcome==='WON'?'ACERTADO':outcome==='LOST'?'FALLADO':'ANULADO';
-  const odds=number(record.odds??pub.odds),selection=friendlySelection(record),market=friendlyMarket(pub.market||record.market);
+  const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),market=friendlyMarket(pub.market||record.market);
   return [
-    `${icon} <b>BETPRO AI — RESULTADO ${label}</b>`,'',
+    `${presentation.icon} <b>BETPRO AI — ${presentation.label}</b>`,'',
     `⚽ <b>${escapeHtml(pub.homeTeam||'Local')} ${escapeHtml(resolved?.score?.home)} - ${escapeHtml(resolved?.score?.away)} ${escapeHtml(pub.awayTeam||'Visitante')}</b>`,'',
-    `🎯 <b>Pick:</b> ${escapeHtml(selection)}${market?` · ${escapeHtml(market)}`:''}`,
+    `🎯 <b>Pick original:</b> ${escapeHtml(selection)}${market?` · ${escapeHtml(market)}`:''}`,
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
-    `🧾 <b>Explicación:</b> ${escapeHtml(resolved.explanation)}`,'',
-    '📊 Resultado cerrado con marcador oficial. La tesis y la cuota originales quedan preservadas para el historial de rendimiento.'
+    `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
+    '📊 Cada pick se registra, se liquida y se explica con el mismo criterio, gane o pierda. Seguimos buscando valor real con disciplina.','',
+    `🔗 <b>ID:</b> ${escapeHtml(record.recordId)}`
   ].filter(value=>value!==null).join('\n');
 }
-async function sendSettlementOne(fetchImpl,token,chatId,message){
-  const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
+function settlementXText(record={},resolved={}){
+  const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
+  const closing='Cada pick se registra y se explica, gane o pierda. Seguimos con disciplina.';
+  const tags='#BetProAI #Futbol #ApuestasDeportivas';
+  let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI`,`⚽ ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,closing,tags].join('\n');
+  if(content.length<=280)return content;
+  const compactReason=reason.length>88?`${reason.slice(0,87).trim()}…`:reason;
+  content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI`,`⚽ ${score}`,`🎯 ${pick}`,`🧾 ${compactReason}`,tags].join('\n');
+  if(content.length<=280)return content;
+  return `${content.slice(0,280-tags.length-1).trimEnd()}\n${tags}`;
+}
+async function sendSettlementOne(fetchImpl,token,chatId,message,replyToMessageId=null){
+  const payload={chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true};
+  if(replyToMessageId!==null&&replyToMessageId!==undefined)payload.reply_parameters={message_id:replyToMessageId,allow_sending_without_reply:true};
+  const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
   let body={};try{body=await response.json();}catch{}
   return response?.ok&&body?.ok===true&&body?.result?.message_id!==undefined
-    ?{ok:true,messageId:body.result.message_id,chatId:clean(body?.result?.chat?.id||chatId)}
-    :{ok:false,status:response?.status??0,error:clean(body?.description)||'SETTLEMENT_TELEGRAM_SEND_FAILED'};
+    ?{ok:true,messageId:body.result.message_id,chatId:clean(body?.result?.chat?.id||chatId),replyToMessageId:replyToMessageId??null}
+    :{ok:false,status:response?.status??0,error:clean(body?.description)||'SETTLEMENT_TELEGRAM_SEND_FAILED',replyToMessageId:replyToMessageId??null};
 }
 export async function publishSettlementToTelegram(env={},record={},resolved={},options={}){
   const destinations=settlementDestinations(record);
-  if(!destinations.length)return{ok:true,skipped:true,reason:'NO_ORIGINAL_PUBLIC_DESTINATION',results:[]};
-  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,blockers:['LIVE_KV_REQUIRED'],results:[]};
-  const credentials=telegramTokenCandidates(env);
-  if(!credentials.length)return{ok:false,blockers:['TELEGRAM_BOT_TOKEN_REQUIRED'],results:[]};
+  if(!destinations.length)return{ok:true,skipped:true,reason:'NO_ORIGINAL_PUBLIC_DESTINATION',results:[],completed:true};
+  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,blockers:['LIVE_KV_REQUIRED'],results:[],completed:false};
   const chatIds={free:clean(env.BETPRO_TELEGRAM_FREE_CHAT_ID),premium:clean(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID)};
-  const missing=destinations.filter(channel=>!chatIds[channel]);
-  if(missing.length)return{ok:false,blockers:missing.map(channel=>channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'),results:[]};
   const fetchImpl=options.fetchImpl||fetch,message=settlementMessage(record,resolved),results=[];
   for(const channel of destinations){
-    const chatId=chatIds[channel],key=`betpro:telegram:settlement-published:${channel}:${clean(record.recordId)}`;
-    if(await env.LIVE_KV.get(key)){results.push({channel,chatId,ok:true,duplicate:true,idempotent:true});continue;}
+    const original=originalTelegramDelivery(record,channel),chatId=clean(original?.chatId||chatIds[channel]),key=`betpro:telegram:settlement-published:${channel}:${clean(record.recordId)}`;
+    if(!chatId){results.push({channel,ok:false,error:channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'});continue;}
+    const credentials=telegramTokenCandidates(env,channel);
+    if(!credentials.length){results.push({channel,chatId,ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'});continue;}
+    const existing=await env.LIVE_KV.get(key);
+    if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}results.push({channel,chatId,ok:true,duplicate:true,idempotent:true,messageId:saved.messageId??null,replyToMessageId:saved.replyToMessageId??original?.messageId??null});continue;}
     let sent=null,attempts=[];
     for(const credential of credentials){
-      sent=await sendSettlementOne(fetchImpl,credential.token,chatId,message);
+      sent=await sendSettlementOne(fetchImpl,credential.token,chatId,message,original?.messageId??null);
       attempts.push({tokenSource:credential.source,ok:sent.ok,status:sent.status??null,error:sent.error??null});
       if(sent.ok){sent={...sent,tokenSource:credential.source,credentialAttempts:attempts};break;}
     }
-    const result=sent?.ok?{channel,...sent,duplicate:false}:{channel,chatId,ok:false,error:sent?.error||'SETTLEMENT_TELEGRAM_SEND_FAILED',status:sent?.status??0,credentialAttempts:attempts,duplicate:false};
+    const result=sent?.ok?{channel,...sent,duplicate:false}:{channel,chatId,ok:false,error:sent?.error||'SETTLEMENT_TELEGRAM_SEND_FAILED',status:sent?.status??0,credentialAttempts:attempts,duplicate:false,replyToMessageId:original?.messageId??null};
     results.push(result);
-    if(result.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,channel,chatId,messageId:result.messageId,tokenSource:result.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:2592000});
+    if(result.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,channel,chatId,messageId:result.messageId,replyToMessageId:result.replyToMessageId,tokenSource:result.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL_SECONDS});
   }
   const ok=results.length===destinations.length&&results.every(item=>item.ok===true);
-  return{ok,skipped:false,destinations,results,blockers:ok?[]:['SETTLEMENT_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate)};
+  return{ok,skipped:false,destinations,results,completed:ok,blockers:ok?[]:['SETTLEMENT_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate)};
+}
+export async function publishSettlementToX(env={},record={},resolved={},options={}){
+  const original=originalXPublication(record);
+  if(!original)return{ok:true,skipped:true,reason:'NO_ORIGINAL_X_PUBLICATION',completed:true,externalEffectsExecuted:false};
+  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,completed:false,blockers:['LIVE_KV_REQUIRED'],externalEffectsExecuted:false};
+  const key=`betpro:x:settlement-published:${clean(record.recordId)}`,existing=await env.LIVE_KV.get(key);
+  if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,duplicate:true,idempotent:true,completed:true,postId:saved.postId??null,replyToPostId:saved.replyToPostId??original.postId,url:saved.url??null,externalEffectsExecuted:false};}
+  const content=settlementXText(record,resolved),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`settlement:${record.recordId}:${original.postId}`,evidenceReference:`shadow:${record.recordId}:official-settlement`,content,replyToPostId:original.postId,externalEffectsExecuted:false},env,{fetchImpl:options.fetchImpl||fetch});
+  if(!result.ok)return{...result,completed:false,content,replyToPostId:original.postId};
+  const publishedAt=new Date(options.at??Date.now()).toISOString(),url=`https://x.com/i/web/status/${result.postId}`;
+  await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,postId:result.postId,replyToPostId:original.postId,url,publishedAt}),{expirationTtl:DELIVERY_TTL_SECONDS});
+  return{...result,ok:true,completed:true,content,url,publishedAt,replyToPostId:original.postId};
 }
 
 async function fixtureResult(env,fixtureId,options={}){const key=clean(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);if(!key)return{ok:false,error:'API_FOOTBALL_KEY_REQUIRED'};const requestRows=options.requestRows||requestApiFootballRows;const base=resolveApiFootballBaseUrl(env,clean(env.BETPRO_API_FOOTBALL_BASE_URL)||API_BASE);let rows;try{rows=await requestRows({url:`${base}/fixtures?id=${encodeURIComponent(fixtureId)}`,headers:{'x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:env?.LIVE_KV});}catch(error){return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE',detail:clean(error?.message||error)};}const fixture=rows?.[0];if(!fixture)return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE'};const status=clean(fixture?.fixture?.status?.short).toUpperCase();if(!['FT','AET','PEN'].includes(status))return{ok:false,error:'EVENT_NOT_FINISHED',status};const home=number(fixture?.goals?.home),away=number(fixture?.goals?.away);if(home===null||away===null)return{ok:false,error:'FINAL_SCORE_REQUIRED'};return{ok:true,home,away,status,source:'api-football',observedAt:new Date().toISOString()};}
-async function recordsToSettle(env,limit=5){if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000});const records=[];for(const item of listed?.keys||[]){if(item.name.endsWith(':latest'))continue;try{const raw=await env.LIVE_KV.get(item.name);if(!raw)continue;const record=JSON.parse(raw);if(!APPROVED_STATES.has(clean(record.state))||record?.settlement?.settled===true)continue;const kickoff=Date.parse(record.publication?.kickoff||'');if(Number.isFinite(kickoff)&&Date.now()<kickoff+90*60*1000)continue;records.push(record);}catch{}}return records.slice(0,limit);}
-export async function runAutomaticShadowSettlement(env={},options={}){if(!enabled(env.BETPRO_AUTO_SETTLEMENT_ENABLED))return{ok:true,skipped:true,reason:'AUTO_SETTLEMENT_DISABLED'};if(!env?.LIVE_KV?.put)return{ok:false,skipped:true,reason:'LIVE_KV_REQUIRED'};const records=await recordsToSettle(env,Math.max(1,Math.min(10,Number(env.BETPRO_AUTO_SETTLEMENT_LIMIT||5))));const results=[];for(const record of records){const official=await fixtureResult(env,record.fixtureId,options);if(!official.ok){results.push({recordId:record.recordId,settled:false,blocker:official.error});continue;}const resolved=settle(record,official.home,official.away);if(!resolved.ok){results.push({recordId:record.recordId,settled:false,blocker:resolved.blocker});continue;}const notification=await publishSettlementToTelegram(env,record,resolved,options);if(!notification.ok){results.push({recordId:record.recordId,settled:false,blocker:'SETTLEMENT_TELEGRAM_DELIVERY_INCOMPLETE',notification});continue;}const settledAt=new Date().toISOString(),settlement={settled:true,outcome:resolved.outcome,closingOdds:null,capturedOdds:number(record.odds??record.publication?.odds),clv:null,settledAt,source:'automatic_official_result',officialResult:{...official},explanation:resolved.explanation,resolver:resolved.resolver,telegramNotification:notification};const auditTrail=[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PICK_AUTOMATICALLY_SETTLED',at:settledAt,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,source:settlement.source,externalEffectsExecuted:notification.externalEffectsExecuted===true}];const updated={...record,state:'SETTLED',outcome:resolved.outcome,closingOdds:null,clv:null,resultExplanation:resolved.explanation,settlement,auditTrail};await env.LIVE_KV.put(keyFor(record),JSON.stringify(updated));results.push({recordId:record.recordId,settled:true,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,notification});}
- return{ok:true,attempted:records.length,settled:results.filter(r=>r.settled).length,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,settlementRequiresTelegramDelivery:true}};}
-export{settle as resolveOfficialScoreOutcome,fixtureResult,settlementMessage};
-export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram};
+function deliveryComplete(record={}){const publication=record?.settlement?.publication;if(!publication)return false;return publication.telegram?.completed===true&&publication.x?.completed===true;}
+async function recordsToSettle(env,limit=5){if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000});const records=[];for(const item of listed?.keys||[]){if(item.name.endsWith(':latest'))continue;try{const raw=await env.LIVE_KV.get(item.name);if(!raw)continue;const record=JSON.parse(raw),alreadySettled=record?.settlement?.settled===true||clean(record.state)===SETTLED_STATE;if(alreadySettled){if(!deliveryComplete(record))records.push(record);continue;}if(!APPROVED_STATES.has(clean(record.state)))continue;const kickoff=Date.parse(record.publication?.kickoff||'');if(Number.isFinite(kickoff)&&Date.now()<kickoff+90*60*1000)continue;records.push(record);}catch{}}return records.slice(0,limit);}
+function resolvedFromSettlement(record={}){const settlement=record?.settlement||{};const score=settlement?.score||settlement?.resolvedScore||settlement?.officialResult&&{home:settlement.officialResult.home,away:settlement.officialResult.away,total:number(settlement.officialResult.home)+number(settlement.officialResult.away)};if(!settlement.settled||!clean(settlement.outcome)||score?.home===null||score?.home===undefined||score?.away===null||score?.away===undefined)return null;return{ok:true,outcome:settlement.outcome,reason:clean(settlement.reason||record.resultReason||settlement.explanation),explanation:clean(settlement.explanation||record.resultExplanation),score:{home:number(score.home),away:number(score.away),total:number(score.total)??(number(score.home)+number(score.away))},resolver:settlement.resolver||'persisted_official_settlement'};}
+async function persistRecord(env,record){await env.LIVE_KV.put(keyFor(record),JSON.stringify(record));await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key:keyFor(record),recordId:record.recordId,createdAt:record.createdAt,state:record.state,settledAt:record?.settlement?.settledAt||null,outcome:record?.settlement?.outcome||record.outcome||null}));}
+export async function runAutomaticShadowSettlement(env={},options={}){
+ if(!enabled(env.BETPRO_AUTO_SETTLEMENT_ENABLED))return{ok:true,skipped:true,reason:'AUTO_SETTLEMENT_DISABLED'};
+ if(!env?.LIVE_KV?.put)return{ok:false,skipped:true,reason:'LIVE_KV_REQUIRED'};
+ const records=await recordsToSettle(env,Math.max(1,Math.min(10,Number(env.BETPRO_AUTO_SETTLEMENT_LIMIT||5)))),results=[];
+ for(const initialRecord of records){
+  let record=initialRecord,resolved=resolvedFromSettlement(record),newlySettled=false;
+  if(!resolved){
+    const official=await fixtureResult(env,record.fixtureId,options);if(!official.ok){results.push({recordId:record.recordId,settled:false,blocker:official.error});continue;}
+    resolved=settle(record,official.home,official.away);if(!resolved.ok){results.push({recordId:record.recordId,settled:false,blocker:resolved.blocker});continue;}
+    const settledAt=new Date(options.at??Date.now()).toISOString(),settlement={settled:true,outcome:resolved.outcome,reason:resolved.reason,score:resolved.score,closingOdds:null,capturedOdds:number(record.odds??record.publication?.odds),clv:null,settledAt,source:'automatic_official_result',officialResult:{...official},explanation:resolved.explanation,resolver:resolved.resolver,publication:{telegram:{completed:false},x:{completed:false}}};
+    const auditTrail=[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PICK_AUTOMATICALLY_SETTLED',at:settledAt,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,source:settlement.source,externalEffectsExecuted:false}];
+    record={...record,state:SETTLED_STATE,outcome:resolved.outcome,closingOdds:null,clv:null,resultReason:resolved.reason,resultExplanation:resolved.explanation,settlement,auditTrail};
+    await persistRecord(env,record);newlySettled=true;
+  }
+  const telegram=await publishSettlementToTelegram(env,record,resolved,options).catch(error=>({ok:false,completed:false,error:clean(error?.message||error),externalEffectsExecuted:false}));
+  const x=await publishSettlementToX(env,record,resolved,options).catch(error=>({ok:false,completed:false,error:clean(error?.message||error),externalEffectsExecuted:false}));
+  const publishedAt=new Date(options.at??Date.now()).toISOString(),publication={telegram,x,completed:telegram.completed===true&&x.completed===true,updatedAt:publishedAt};
+  const deliveryEvent={event:'SETTLEMENT_PUBLICATION_ATTEMPTED',at:publishedAt,telegramCompleted:telegram.completed===true,xCompleted:x.completed===true,xReplyToPostId:x.replyToPostId||null,externalEffectsExecuted:telegram.externalEffectsExecuted===true||x.externalEffectsExecuted===true};
+  record={...record,settlement:{...record.settlement,publication},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),deliveryEvent]};
+  await persistRecord(env,record);
+  results.push({recordId:record.recordId,settled:true,newlySettled,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,publication});
+ }
+ return{ok:true,attempted:records.length,settled:results.filter(r=>r.settled).length,newlySettled:results.filter(r=>r.newlySettled).length,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true}};
+}
+export{settle as resolveOfficialScoreOutcome,fixtureResult,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation};
+export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};
