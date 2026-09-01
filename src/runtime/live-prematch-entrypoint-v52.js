@@ -1,9 +1,10 @@
 import runtime from './live-prematch-entrypoint-v51.js';
-import { FAST_LIVE_CRON, LIVE_CRON } from './live-prematch-schedule-v50.js';
+import { FAST_LIVE_CRON, LIVE_CRON, SETTLEMENT_CRON } from './live-prematch-schedule-v50.js';
 import { getPrivateWarehouseCoverage } from '../intelligence/private-football-warehouse.js';
 import { scanLatestBet365PlayerProps, LATEST_KEY as PLAYER_PROP_LATEST_KEY } from '../intelligence/bet365-live-player-prop-scanner.js';
 import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './live-fast-cycle-v53.js';
 import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } from '../intelligence/private-football-daily-refresh-v3.js';
+import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -20,6 +21,7 @@ export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
     if(controller?.cron===FAST_LIVE_CRON)return runFastLiveCycle(env,{nowMs:scheduledTime(controller)});
+    if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)})]);
     const cycle=runtime.scheduled(controller,env,ctx);
     schedulePlayerPropsAfterLive({cycle,controller,env,ctx});
     scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx});
