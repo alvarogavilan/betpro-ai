@@ -5,10 +5,11 @@ Authoritative CEO directive: 2026-09-01.
 This file is a machine- and human-readable guardrail for LIVE policy. It supersedes older video-intelligence cycles, issue comments and legacy tests when they conflict with it. Issue #837 must mirror this contract.
 
 ## Bookmakers
-- Bet365 is the **only mandatory bookmaker** for LIVE singles.
-- Peer bookmakers are optional context only and must never veto a LIVE candidate.
-- Required governed contract: `minimumBookmakersRequired: 1`, `bet365Mandatory: true`, `peerDepthOptional: true`.
-- `THREE_BOOKMAKER_CONSENSUS_REQUIRED`, `minimumBookmakersRequired: 3`, `INSUFFICIENT_BOOKMAKERS`, or equivalent multi-bookmaker hard gates are forbidden for LIVE.
+- Bet365 is **mandatory** for every governed LIVE single.
+- Governed LIVE promotion also requires at least **3 distinct exact bookmakers total**, including Bet365.
+- All counted quotes must refer to the same fixture, market, selection, exact line when applicable, and period.
+- Required governed contract: `minimumBookmakersRequired: 3`, `bet365Mandatory: true`, `peerDepthOptional: false`.
+- Fewer than 3 exact bookmakers must fail closed with `THREE_BOOKMAKER_CONSENSUS_REQUIRED` or equivalent.
 
 ## Mandatory LIVE execution quality
 - Real Bet365 fixture.
