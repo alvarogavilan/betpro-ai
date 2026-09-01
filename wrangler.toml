@@ -1,4 +1,4 @@
-# Deployment marker: bet365-only-global-min-odds-2026-08-31
+# Deployment marker: live-three-bookmaker-consensus-2026-09-01
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "bet365-only-global-min-odds-2026-08-31"
+BETPRO_RUNTIME_BUILD = "live-three-bookmaker-consensus-2026-09-01"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -42,7 +42,7 @@ BETPRO_LIVE_BET365_QUERY_LIMIT = "2"
 BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
-# CEO policy: Bet365 is the only execution bookmaker, PREMATCH and LIVE. No reviewed or published pick may be below 1.40.
+# CEO policy: Bet365 remains the execution bookmaker, but governed LIVE promotion requires >=3 exact bookmakers total.
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
 # Combinations are PREMATCH-only. PREMATCH is currently isolated, so the automatic combination lane stays off.
@@ -51,9 +51,9 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 # The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
-# Bet365 is the sole bookmaker for both general and LIVE Odds-API.io lanes. No peer bookmaker can block or appear in a pick.
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
+# Bet365 is mandatory; peer bookmakers are required to reach >=3 exact books on the same fixture/market/selection/line/period.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
 # LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle normally
 # forces a fresh provider read; 45s allows same-minute reuse by player-prop parsing.
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
@@ -61,7 +61,7 @@ BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
 # whenever possible, so player-market coverage does not need a duplicate provider request.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-08-31-bet365-only-global-v2"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-01-three-bookmaker-consensus-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
