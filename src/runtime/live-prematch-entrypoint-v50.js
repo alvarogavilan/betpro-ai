@@ -16,7 +16,8 @@ import { privateFootballDataVaultResponse } from './private-football-data-vault.
 import { governedScanConsoleResponse } from './governed-scan-console.js';
 import { publicProductionAuditResponse } from './public-production-audit.js';
 import { prematchCatalogRetentionEnv } from './bet365-live-catalog-retention-v83.js';
-import { handleManualLivePublishCallback, isManualLivePublishCallback } from './live-candidate-manual-publish.js';
+import { isManualLivePublishCallback } from './live-candidate-manual-publish.js';
+import { handleManualLivePublishCallbackWithShadowBridge } from './live-candidate-manual-publish-shadow-bridge.js';
 import {
   LIVE_CRON,
   PREMATCH_CRON,
@@ -43,7 +44,7 @@ async function ceoHqResponse(request,env,ctx){const readPickStatus=async()=>{con
 async function telegramReviewWebhookResponse(request,env,ctx){
   let payload=null;try{payload=await request.clone().json();}catch{}
   const hydrated=await withPrivateReviewTelegramEnv(env);
-  if(isManualLivePublishCallback(payload))return handleManualLivePublishCallback(request,hydrated);
+  if(isManualLivePublishCallback(payload))return handleManualLivePublishCallbackWithShadowBridge(request,hydrated);
   const captured=await capturePrivateTelegramBootstrapUpdate(request,env);
   return captured||worker.fetch(request,hydrated,ctx);
 }
