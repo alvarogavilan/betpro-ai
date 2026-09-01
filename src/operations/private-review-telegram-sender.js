@@ -1,8 +1,10 @@
 import {sendPendingReviewTelegram as sendCanonicalPendingReview} from './private-telegram-pick-admin.js';
 import {confirmPrivateReviewNotification,privateReviewNotificationKeyFromFingerprint,readPrivateReviewNotificationReceipt} from './private-review-delivery-policy.js';
+import {sendShadowLivePendingReview} from './shadow-live-review-telegram.js';
 
 function text(value){return String(value??'').trim();}
 function hasReceipt(value={}){return value.messageId!==null&&value.messageId!==undefined&&Boolean(text(value.chatId));}
+function isLiveShadowRecord(record={}){const publication=record?.publication&&typeof record.publication==='object'?record.publication:{};return publication.live===true||text(publication.status).toLowerCase()==='live';}
 
 const CREDENTIAL_PAIRS=Object.freeze([
   {token:'BETPRO_PRIVATE_REVIEW_BOT_TOKEN',chat:'BETPRO_PRIVATE_REVIEW_CHAT_ID',privateDestination:true},
@@ -36,9 +38,6 @@ function retryableCredentialFailure(result={}){return result?.ok!==true&&!result
 function attemptSummary(credentials,result={}){return{tokenSource:credentials.tokenSource,chatIdSource:credentials.chatIdSource,privateDestination:credentials.privateDestination,ok:result?.ok===true,error:result?.error||null,httpStatus:result?.httpStatus??null,errorCode:Number.isFinite(result?.errorCode)?result.errorCode:null,description:text(result?.detail).slice(0,200)||null};}
 function chatIdMatches(expected,returned){return text(expected)===text(returned);}
 
-// A safe, non-destructive proof of real Telegram delivery: sends a clearly-labeled TEST
-// message through the exact same credential-resolution path as a real pending-review
-// notification, but never touches Shadow Ledger, LIVE_KV, or any pick/review state.
 async function telegramSend(token,chatId,message,fetchImpl=fetch){
   const response=await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});
   let body={};try{body=await response.json();}catch{}
@@ -58,18 +57,26 @@ export async function sendPrivateReviewTestMessage(env={},fetchImpl=fetch){
   return{ok:false,error:'ALL_CREDENTIAL_PAIRS_FAILED',attempts};
 }
 
-// The previous implementation sent a second short "PICK VALIDADO EN REVISIÓN" copy to
-// BETPRO_ALERT_* immediately after the canonical private dossier. Production diagnostics on
-// 2026-08-13 proved this was the duplicate user-facing notification. The canonical dossier is
-// now the single source of truth before human approval. Keep this exported function as a
-// compatibility no-op so old callers/tests cannot accidentally reintroduce the duplicate.
 export async function sendValidatedPickAlertCopy(){
   return{ok:true,skipped:true,reason:'DUPLICATE_PREAPPROVAL_ALERT_DISABLED'};
+}
+
+async function sendLiveShadowReview(env,record,key,pairs,options={}){
+  const attempts=[];let last={ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED'};
+  for(const credentials of pairs){
+    const result=await sendShadowLivePendingReview(env,record,key,credentials,options);
+    attempts.push(attemptSummary(credentials,result));
+    last={...result,credentialSources:{token:credentials.tokenSource,chatId:credentials.chatIdSource},privateDestination:true,credentialAttempts:attempts,canonicalLiveDossier:true};
+    if(result?.ok===true)return last;
+    if(text(result?.error)!=='TELEGRAM_SEND_FAILED')return last;
+  }
+  return last;
 }
 
 export async function sendPendingReviewTelegram(env={},record,key,options={}){
   const pairs=privateReviewTelegramCredentialPairs(env);
   if(!pairs.length)return{ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED',blockers:['PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED']};
+  if(isLiveShadowRecord(record))return sendLiveShadowReview(env,record,key,pairs,options);
   const canonicalSender=options.sendCanonicalPendingReview||sendCanonicalPendingReview,reconcile=options.reconcilePrivateReviewReceipt||reconcilePrivateReviewReceipt,attempts=[];
   let last={ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED'};
   for(const credentials of pairs){
@@ -81,5 +88,5 @@ export async function sendPendingReviewTelegram(env={},record,key,options={}){
   return last;
 }
 
-export{CREDENTIAL_PAIRS,RETRYABLE_CREDENTIAL_ERRORS,retryableCredentialFailure};
+export{CREDENTIAL_PAIRS,RETRYABLE_CREDENTIAL_ERRORS,retryableCredentialFailure,isLiveShadowRecord,sendLiveShadowReview};
 export default{privateReviewTelegramCredentialPairs,privateReviewTelegramCredentials,reconcilePrivateReviewReceipt,sendValidatedPickAlertCopy,sendPendingReviewTelegram,sendPrivateReviewTestMessage};
