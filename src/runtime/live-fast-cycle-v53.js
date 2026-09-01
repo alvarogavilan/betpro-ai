@@ -1,7 +1,7 @@
 import { runVerifiedLiveRadarScan } from '../operations/live-radar-verified-scan.js';
 import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
-import { sendPrivateLiveNearMissTelegram } from './live-candidate-private-telegram.js';
+import { sendPrivateLiveNearMissTelegramOnce } from './live-candidate-private-telegram-once.js';
 import { scanLatestBet365PlayerProps } from '../intelligence/bet365-live-player-prop-scanner.js';
 
 export const FAST_LIVE_CRON='* * * * *';
@@ -65,7 +65,7 @@ export async function runFastLiveCycle(env={},options={}){
   const sidecars=[];
   if(scan?.ok){
     sidecars.push(await Promise.resolve((options.playerProps||scanLatestBet365PlayerProps)(privateEnv,{nowMs,fetchImpl:options.fetchImpl||fetch})).catch(err=>({ok:false,error:text(err?.message||err)})));
-    sidecars.push(await Promise.resolve((options.notify||sendPrivateLiveNearMissTelegram)(privateEnv,{nowMs,fetchImpl:options.fetchImpl||fetch})).catch(err=>({ok:false,error:text(err?.message||err)})));
+    sidecars.push(await Promise.resolve((options.notify||sendPrivateLiveNearMissTelegramOnce)(privateEnv,{nowMs,fetchImpl:options.fetchImpl||fetch})).catch(err=>({ok:false,error:text(err?.message||err)})));
   }
   const status={
     model:'betpro-fast-live-cycle-v53',
