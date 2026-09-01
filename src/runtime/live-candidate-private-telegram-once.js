@@ -4,6 +4,8 @@ import { sendPrivateLiveNearMissTelegram, NOTIFIED_KEY_PREFIX } from './live-can
 const FIXTURE_NOTIFIED_KEY_PREFIX='betpro:ceo:live-fixture-notified:v1:';
 const FIXTURE_NOTIFY_TTL_SECONDS=60*60*48;
 const FIXTURE_IN_FLIGHT_TTL_SECONDS=60*5;
+const FIXTURE_IN_FLIGHT_MESSAGE_ID='__FAST_LIVE_IN_FLIGHT__';
+const FIXTURE_IN_FLIGHT_CHAT_ID='__FAST_LIVE_IN_FLIGHT__';
 
 function text(value){return String(value??'').trim();}
 function safeKey(value){return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,220);}
@@ -51,7 +53,9 @@ export async function sendPrivateLiveNearMissTelegramOnce(env={},options={}){
   }
 
   // Short pre-lock prevents overlapping cron executions from sending the same fixture twice.
-  await store.put(fixtureKey,JSON.stringify({state:'sending',fixtureFingerprint,lockedAt:new Date(nowMs).toISOString()}),{expirationTtl:FIXTURE_IN_FLIGHT_TTL_SECONDS});
+  // messageId/chatId sentinels deliberately make the shared Shadow sender treat this fixture
+  // as already reserved while FAST is in-flight; the reservation is deleted on failure/skip.
+  await store.put(fixtureKey,JSON.stringify({state:'sending',reserved:true,fixtureFingerprint,lockedAt:new Date(nowMs).toISOString(),messageId:FIXTURE_IN_FLIGHT_MESSAGE_ID,chatId:FIXTURE_IN_FLIGHT_CHAT_ID}),{expirationTtl:FIXTURE_IN_FLIGHT_TTL_SECONDS});
   let result;
   try{result=await sendPrivateLiveNearMissTelegram(env,options);}catch(error){await clearInflight(store,fixtureKey);throw error;}
 
@@ -67,5 +71,5 @@ export async function sendPrivateLiveNearMissTelegramOnce(env={},options={}){
   return{...result,fixtureFingerprint};
 }
 
-export{FIXTURE_NOTIFIED_KEY_PREFIX,FIXTURE_NOTIFY_TTL_SECONDS,FIXTURE_IN_FLIGHT_TTL_SECONDS,previousFineGrainedNotificationExists};
+export{FIXTURE_NOTIFIED_KEY_PREFIX,FIXTURE_NOTIFY_TTL_SECONDS,FIXTURE_IN_FLIGHT_TTL_SECONDS,FIXTURE_IN_FLIGHT_MESSAGE_ID,FIXTURE_IN_FLIGHT_CHAT_ID,previousFineGrainedNotificationExists};
 export default{sendPrivateLiveNearMissTelegramOnce,stableLiveFixtureFingerprint};
