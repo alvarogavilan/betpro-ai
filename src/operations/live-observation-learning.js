@@ -1,0 +1,29 @@
+import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
+import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
+import { resolveOfficialScoreOutcome } from './automatic-shadow-settlement.js';
+import { readLiveAuditRecords, madridDate } from './live-daily-audit-ledger.js';
+
+const PREFIX='betpro:live-observation:outcome:v1:';
+const TTL_SECONDS=365*24*60*60;
+const API_BASE='https://v3.football.api-sports.io';
+const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+function text(v){return String(v??'').trim();}
+function list(v){return Array.isArray(v)?v:[];}
+function safe(v){return text(v).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,'');}
+function fingerprint(observation={}){return safe([observation.fixtureId,observation.market,observation.selection,observation.line??'none',observation.period||'live'].join(':'));}
+function observations(records=[]){const seen=new Set(),out=[];for(const record of records){for(const candidate of list(record.candidates)){for(const prediction of list(candidate.frozenPredictions)){const row={fixtureId:text(candidate.fixtureId),observedAt:record.at,blocker:candidate.blocker||record.blocker||null,...prediction},key=fingerprint(row);if(!key||seen.has(key))continue;seen.add(key);out.push({...row,fingerprint:key});}}}return out;}
+async function fixtureResult(env,fixtureId,options={}){const key=text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);if(!key)return{ok:false,error:'API_FOOTBALL_KEY_REQUIRED'};const base=resolveApiFootballBaseUrl(env,text(env.BETPRO_API_FOOTBALL_BASE_URL)||API_BASE);let rows;try{rows=await (options.requestRows||requestApiFootballRows)({url:`${base}/fixtures?id=${encodeURIComponent(fixtureId)}`,headers:{'x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:env?.LIVE_KV});}catch(error){return{ok:false,error:text(error?.message||error)||'OFFICIAL_RESULT_UNAVAILABLE'};}const fixture=rows?.[0],status=text(fixture?.fixture?.status?.short).toUpperCase();if(!fixture||!['FT','AET','PEN'].includes(status))return{ok:false,error:fixture?'EVENT_NOT_FINISHED':'OFFICIAL_RESULT_UNAVAILABLE',status};const home=Number(fixture?.goals?.home),away=Number(fixture?.goals?.away);return Number.isFinite(home)&&Number.isFinite(away)?{ok:true,home,away,status}:{ok:false,error:'FINAL_SCORE_REQUIRED'};}
+function pseudoRecord(row={}){return{recordId:`observation-${row.fingerprint}`,fixtureId:row.fixtureId,market:row.market,selection:row.selection,line:row.line,publication:{market:row.market,selection:row.selection,line:row.line,period:row.period,odds:row.odds}};}
+async function outcomeRecords(env={}){const kv=env?.LIVE_KV;if(!kv?.list||!kv?.get)return[];const page=await kv.list({prefix:PREFIX,limit:1000});const rows=await Promise.all(list(page?.keys).map(async key=>{try{const raw=await kv.get(key.name);return raw?JSON.parse(raw):null;}catch{return null;}}));return rows.filter(Boolean);}
+export async function settleLiveObservations(env={},options={}){
+ const kv=env?.LIVE_KV;if(!kv?.put||!kv?.get)return{ok:false,skipped:true,reason:'LIVE_KV_REQUIRED'};
+ const nowMs=Number(options.nowMs||Date.now()),dates=[madridDate(nowMs-24*60*60*1000),madridDate(nowMs)],records=(await Promise.all(dates.map(date=>readLiveAuditRecords(env,date)))).flat(),rows=observations(records),byFixture=new Map();
+ for(const row of rows){const existing=await kv.get(`${PREFIX}${row.fingerprint}`);if(existing)continue;const group=byFixture.get(row.fixtureId)||[];group.push(row);byFixture.set(row.fixtureId,group);}
+ const results=[],limit=Math.max(1,Math.min(5,Number(options.limit||5)));
+ for(const [fixtureId,group] of [...byFixture.entries()].slice(0,limit)){const official=await fixtureResult(env,fixtureId,options);if(!official.ok){results.push({fixtureId,settled:false,blocker:official.error});continue;}for(const row of group){const resolved=resolveOfficialScoreOutcome(pseudoRecord(row),official.home,official.away);if(!resolved.ok){results.push({fixtureId,fingerprint:row.fingerprint,settled:false,blocker:resolved.blocker});continue;}const probability=Number(row.modelProbability),actual=resolved.outcome==='WON'?1:resolved.outcome==='LOST'?0:null,brier=actual===null||!Number.isFinite(probability)?null:Number(((probability-actual)**2).toFixed(6)),outcome={...row,settled:true,outcome:resolved.outcome,score:resolved.score,reason:resolved.reason,settledAt:new Date(nowMs).toISOString(),source:'official_result_observational_learning',brierScore:brier,published:false};await kv.put(`${PREFIX}${row.fingerprint}`,JSON.stringify(outcome),{expirationTtl:TTL_SECONDS});results.push({fixtureId,fingerprint:row.fingerprint,settled:true,outcome:resolved.outcome,brierScore:brier});}}
+ return{ok:true,observations:rows.length,fixturesAttempted:Math.min(byFixture.size,limit),settled:results.filter(r=>r.settled).length,results,safety:{published:false,automaticBetting:false,prospectiveFreezeRequired:true}};
+}
+export async function liveLearningStatus(env={}){const rows=await outcomeRecords(env),graded=rows.filter(r=>r.brierScore!==null&&r.brierScore!==undefined),meanBrier=graded.length?Number((graded.reduce((sum,r)=>sum+Number(r.brierScore),0)/graded.length).toFixed(6)):null;return{ok:true,model:'betpro-live-observation-learning-v1',settledObservations:rows.length,gradedProbabilities:graded.length,outcomes:rows.reduce((acc,r)=>(acc[r.outcome]=(acc[r.outcome]||0)+1,acc),{}),meanBrierScore:meanBrier,lastSettledAt:rows.map(r=>r.settledAt).filter(Boolean).sort().at(-1)||null,safety:{readOnly:true,published:false,automaticBetting:false}};}
+export async function liveLearningStatusResponse(env={}){return new Response(JSON.stringify(await liveLearningStatus(env)),{status:200,headers:JSON_HEADERS});}
+export{PREFIX,fingerprint,observations};
+export default{settleLiveObservations,liveLearningStatus,liveLearningStatusResponse};
