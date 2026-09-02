@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { observations, fingerprint, settleLiveObservations, shadowObservations } from '../../src/operations/live-observation-learning.js';
+import { observations, fingerprint, settleLiveObservations, shadowObservations, liveLearningStatus } from '../../src/operations/live-observation-learning.js';
 import { writeLiveAuditRecord } from '../../src/operations/live-daily-audit-ledger.js';
 
 function memoryKv(){
@@ -70,4 +70,20 @@ test('Shadow observation backfill obtains official result and explanation withou
  assert.equal(value.published,false);
  assert.equal(value.observationSource,'shadow_ledger_unpublished');
  assert.match(value.reason,/3 goles/);
+});
+
+test('learning status reports flat-stake return without presenting observations as published picks',async()=>{
+ const LIVE_KV=memoryKv();
+ LIVE_KV.rows.set('betpro:live-observation:outcome:v1:won',JSON.stringify({settled:true,outcome:'WON',odds:1.75,settledAt:'2026-09-02T12:00:00Z'}));
+ LIVE_KV.rows.set('betpro:live-observation:outcome:v1:lost',JSON.stringify({settled:true,outcome:'LOST',odds:1.90,settledAt:'2026-09-02T13:00:00Z'}));
+ LIVE_KV.rows.set('betpro:live-observation:outcome:v1:void',JSON.stringify({settled:true,outcome:'VOID',odds:1.80,settledAt:'2026-09-02T14:00:00Z'}));
+ const status=await liveLearningStatus({LIVE_KV});
+ assert.deepEqual(status.outcomes,{WON:1,LOST:1,VOID:1});
+ assert.equal(status.unitStakePerformance.stakeEuros,3);
+ assert.equal(status.unitStakePerformance.grossReturnEuros,2.75);
+ assert.equal(status.unitStakePerformance.netProfitEuros,-0.25);
+ assert.equal(status.unitStakePerformance.finalReturnPerEuroStaked,0.916667);
+ assert.equal(status.unitStakePerformance.netProfitPerEuroStaked,-0.083333);
+ assert.equal(status.safety.published,false);
+ assert.equal(status.safety.scope,'UNPUBLISHED_OBSERVATIONAL_EVIDENCE_ONLY');
 });
