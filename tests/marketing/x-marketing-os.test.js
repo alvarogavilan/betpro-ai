@@ -17,15 +17,26 @@ const credentials = {
   BETPRO_X_ACCESS_TOKEN_SECRET: 'test'
 };
 
+// 8a6b22dd (forbid orphan pick posts and persist Shadow receipt): a PICK marketing post must
+// reference a real, existing Shadow Ledger record via shadowRecordId -- enqueueMarketingPost
+// looks it up in LIVE_KV and refuses CANONICAL_SHADOW_RECORD_NOT_FOUND otherwise.
+const SHADOW_RECORD_ID = 'shadow-record-1';
 const approved = (overrides = {}) => ({
   kind: 'PICK',
   content: 'Pick revisado: ejemplo trazable.',
   evidenceReference: 'shadow-record-1',
+  shadowRecordId: SHADOW_RECORD_ID,
   approvalReference: 'approval-1',
   approvedBy: 'CEO',
   humanReviewApproved: true,
   ...overrides
 });
+
+async function envWithShadowRecord(overrides = {}) {
+  const LIVE_KV = memoryKv();
+  await LIVE_KV.put(`betpro:shadow:picks:${SHADOW_RECORD_ID}`, JSON.stringify({ recordId: SHADOW_RECORD_ID, state: 'SHADOW_PENDING_HUMAN_REVIEW' }));
+  return { LIVE_KV, ...credentials, ...overrides };
+}
 
 test('builds supported match, goal, odds, pick, thread and image queue records', () => {
   for (const kind of ['MATCH','GOAL','ODDS','PICK','IMAGE']) {
@@ -40,7 +51,7 @@ test('builds supported match, goal, odds, pick, thread and image queue records',
 });
 
 test('keeps unapproved content pending human review instead of publishing automatically', async () => {
-  const env = { LIVE_KV: memoryKv(), ...credentials };
+  const env = await envWithShadowRecord();
   const queued = await enqueueMarketingPost(env, approved({ humanReviewApproved: false, approvalReference: '', approvedBy: '' }), { now: '2026-07-18T12:00:00.000Z' });
   assert.equal(queued.ok, true);
   assert.equal(queued.queued.state, 'PENDING_HUMAN_REVIEW');
@@ -49,7 +60,7 @@ test('keeps unapproved content pending human review instead of publishing automa
 });
 
 test('publishes one approved queued post and persists the audit result', async () => {
-  const env = { LIVE_KV: memoryKv(), ...credentials };
+  const env = await envWithShadowRecord();
   await enqueueMarketingPost(env, approved(), { now: '2026-07-18T12:00:00.000Z' });
   const result = await processMarketingQueue(env, {
     now: '2026-07-18T12:01:00.000Z',
@@ -90,7 +101,7 @@ test('publishes automatic threads as ordered replies', async () => {
 });
 
 test('requeues transient failures, stops at max attempts and records errors', async () => {
-  const env = { LIVE_KV: memoryKv(), ...credentials };
+  const env = await envWithShadowRecord();
   await enqueueMarketingPost(env, approved({ maxAttempts: 2 }), { now: '2026-07-18T12:00:00.000Z' });
   const failingFetch = async () => ({ ok: false, status: 429, json: async () => ({ title: 'rate limited' }) });
   const first = await processMarketingQueue(env, { now: '2026-07-18T12:01:00.000Z', fetchImpl: failingFetch });

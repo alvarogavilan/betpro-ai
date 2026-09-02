@@ -87,7 +87,7 @@ test('a real oversized SHADOW_PENDING_HUMAN_REVIEW dossier is delivered as multi
     assert.ok(sendMessageCalls.length>1,'the oversized dossier must be split into more than one real sendMessage call');
     for(const call of sendMessageCalls)assert.ok(call.text.length<=TELEGRAM_TEXT_LIMIT);
     const reconstructed=sendMessageCalls.map(c=>c.text).join('\n');
-    assert.match(reconstructed,/REVISIÓN PROFESIONAL NECESARIA/);
+    assert.match(reconstructed,/BETPRO AI · REVISIÓN FINAL/);
     assert.match(reconstructed,/ALTERNATIVAS Y DESCARTES/);
     assert.match(reconstructed,/CONCLUSIÓN BETPRO AI/);
     const withKeyboard=sendMessageCalls.filter(c=>c.reply_markup);

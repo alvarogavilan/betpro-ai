@@ -7,6 +7,11 @@ function record(live=false){return {recordId:live?'live-review':'prematch-review
 function env(LIVE_KV){return {BETPRO_ADMIN_TOKEN:'admin',BETPRO_ALERT_BOT_TOKEN:'bot',BETPRO_ALERT_CHAT_ID:'private',BETPRO_PUBLIC_BASE_URL:'https://example.test',LIVE_KV};}
 function successfulFetch(calls){return async(_url,options={})=>{const payload=JSON.parse(options.body);calls.push(payload);return new Response(JSON.stringify({ok:true,result:{message_id:calls.length,chat:{id:payload.chat_id}}}),{status:200,headers:{'content-type':'application/json'}});};}
 
+// 5fb4c834 replaced the previous LIVE-only (2-button) / prematch-only (text-labeled 4-button)
+// keyboards with one unified reviewKeyboard() -- Free/Premium/Both/Reject -- offered identically
+// for both LIVE and PREMATCH candidates, so the CEO always has the same destination controls.
+const UNIFIED_KEYBOARD_LABELS=['🆓 APROBAR → GRATIS','⭐ APROBAR → PREMIUM','🚀 APROBAR → AMBOS','❌ DESCARTAR'];
+
 test('prematch private review offers Gratis, Premium, both and reject',async()=>{
   const LIVE_KV=kv(),calls=[],originalFetch=globalThis.fetch;
   globalThis.fetch=successfulFetch(calls);
@@ -14,7 +19,7 @@ test('prematch private review offers Gratis, Premium, both and reject',async()=>
     const result=await sendPendingReviewTelegram(env(LIVE_KV),record(false),'betpro:shadow:picks:prematch-review');
     assert.equal(result.ok,true);
     const sent=calls.find(call=>call.reply_markup);
-    assert.deepEqual(sent.reply_markup.inline_keyboard.flat().map(button=>button.text),['📣 Enviar a Gratis','⭐ Enviar a Premium','✅ Enviar a ambos','❌ Rechazar']);
+    assert.deepEqual(sent.reply_markup.inline_keyboard.flat().map(button=>button.text),UNIFIED_KEYBOARD_LABELS);
     assert.equal(sent.chat_id,'private');
   } finally { globalThis.fetch=originalFetch; }
 });
@@ -26,7 +31,7 @@ test('LIVE candidate reaches private automatically with approve and reject contr
     const result=await sendPendingReviewTelegram(env(LIVE_KV),record(true),'betpro:shadow:picks:live-review');
     assert.equal(result.ok,true);
     const sent=calls.find(call=>call.reply_markup);
-    assert.deepEqual(sent.reply_markup.inline_keyboard.flat().map(button=>button.text),['✅ Aprobar LIVE','❌ Rechazar']);
+    assert.deepEqual(sent.reply_markup.inline_keyboard.flat().map(button=>button.text),UNIFIED_KEYBOARD_LABELS);
     assert.equal(sent.chat_id,'private');
   } finally { globalThis.fetch=originalFetch; }
 });

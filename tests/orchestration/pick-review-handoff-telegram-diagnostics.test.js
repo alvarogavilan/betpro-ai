@@ -21,7 +21,7 @@ function kv() {
 test('a real Telegram send failure keeps its httpStatus/errorCode/description in both the returned status and the persisted record', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r1';
-  const record = { recordId: 'r1', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r1', state: 'SHADOW_PENDING_HUMAN_REVIEW', publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() }, telegram: {} };
   const loaded = {
     sendPendingReviewTelegram: async () => ({
       ok: false,
@@ -48,7 +48,7 @@ test('a real Telegram send failure keeps its httpStatus/errorCode/description in
 test('a failure with no Telegram-side detail still persists a well-formed diagnostics object instead of throwing', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r2';
-  const record = { recordId: 'r2', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r2', state: 'SHADOW_PENDING_HUMAN_REVIEW', publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() }, telegram: {} };
   const loaded = { sendPendingReviewTelegram: async () => ({ ok: false, error: 'PRIVATE_REVIEW_DESTINATION_REQUIRED' }) };
   const result = await deliverPendingRecord({ env: { LIVE_KV }, record, key, loaded, safety: {} });
 
@@ -59,7 +59,7 @@ test('a failure with no Telegram-side detail still persists a well-formed diagno
 test('a successful send still reports ok with no leftover error diagnostics', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r3';
-  const record = { recordId: 'r3', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r3', state: 'SHADOW_PENDING_HUMAN_REVIEW', publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() }, telegram: {} };
   const loaded = { sendPendingReviewTelegram: async () => ({ ok: true, messageId: 55, chatId: 'chat-1' }) };
   const result = await deliverPendingRecord({ env: { LIVE_KV }, record, key, loaded, safety: {} });
 

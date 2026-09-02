@@ -58,7 +58,7 @@ test('preserves quantitative pricing, confidence and market comparison without r
 });
 
 test('preserves the live status and entry conditions for post-approval delivery',()=>{
-  const result=buildShadowPickRecord({proposal:proposal({candidate:{fixtureId:'fx-live',market:'corners_live',selection:'over',line:8.5,odds:1.9,observedAt:'2026-07-16T12:00:00Z',live:true,status:'LIVE',minute:63,score:'1-1',entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo'}})});
+  const result=buildShadowPickRecord({now:'2026-07-16T12:00:30Z',proposal:proposal({candidate:{fixtureId:'fx-live',market:'corners_live',selection:'over',line:8.5,odds:1.9,observedAt:'2026-07-16T12:00:00Z',live:true,status:'LIVE',minute:63,score:'1-1',entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo'}})});
   assert.equal(result.record.publication.live,true);
   assert.equal(result.record.publication.minute,63);
   assert.equal(result.record.publication.score,'1-1');
