@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "betpro-video-intelligence-cycle-v1",
+  "observedAt": "2026-08-30T01:48:34+02:00",
+  "productionContext": {
+    "mainSha": "8b551a9b0f2e199d35c2c63fd6b2e91f93b6c4f9",
+    "lastVerifiedLiveBlocker": "ODDS_API_IO_RATE_LIMITED",
+    "picksReadyForReview": 0,
+    "note": "No current evidence in GitHub proves a newer PENDING_HUMAN_REVIEW candidate. LIVE-only mode remains the priority lane."
+  },
+  "hardSafety": {
+    "bet365Mandatory": true,
+    "minimumValidBookmakers": 3,
+    "maxQuoteAgeSeconds": 900,
+    "positiveValueRequired": true,
+    "evidenceRequired": true,
+    "committeeRequired": true,
+    "shadowLedgerRequired": true,
+    "humanReviewRequired": true,
+    "automaticBetting": false,
+    "newSpendAuthorized": false
+  },
+  "findings": [
+    {
+      "id": "vi-20260830-rate-limit-control",
+      "state": "CORROBORATED",
+      "priority": "P0",
+      "topic": "provider_rate_limiting",
+      "discoverySources": [
+        {
+          "type": "video",
+          "title": "API Retries and Exponential Backoff - AWS Solutions Architect Associate SAA-C03",
+          "url": "https://www.youtube.com/watch?v=1-Y5jN-WIFo",
+          "language": "en"
+        },
+        {
+          "type": "video",
+          "title": "Exponential Backoff Explained — The Retry Strategy Every Developer Must Know",
+          "url": "https://www.youtube.com/watch?v=VKQkq03vWbM",
+          "language": "en"
+        }
+      ],
+      "independentCorroboration": [
+        "https://docs.odds-api.io/authentication",
+        "https://docs.odds-api.io/guides/best-practices",
+        "https://docs.cloud.google.com/iam/docs/retry-strategy",
+        "https://developers.cloudflare.com/fundamentals/api/reference/limits/"
+      ],
+      "claim": "Treat HTTP 429 as a control signal, honor provider reset/retry headers, use bounded exponential backoff with jitter when a precise reset is unavailable, and reuse caches instead of synchronized retry storms.",
+      "betproAuditResult": "ALREADY_IMPLEMENTED",
+      "evidence": "odds-api-io-bet365-live-adapter.js already parses x-ratelimit-reset and retry-after, persists a KV cooldown, and uses a configured fallback only when provider timing is absent. odds-api-io-live-consensus-prefetch-v85.js already reuses bounded LIVE catalog/payload caches during cooldown.",
+      "productionChange": "NONE",
+      "reason": "Adding another retry layer would duplicate existing logic and could worsen quota pressure. Current P0 remains external provider availability, not missing backoff code."
+    },
+    {
+      "id": "vi-20260830-xg-context",
+      "state": "EXPERIMENT_READY",
+      "priority": "P2",
+      "topic": "live_shot_quality",
+      "discoverySources": [
+        {
+          "type": "video-backed-article",
+          "title": "What is xG? StatsBomb's expected goals model explained",
+          "url": "https://www.linkedin.com/posts/statsbomb_what-is-xg-statsbombs-expected-goals-model-activity-7046090986367643648-6PKC",
+          "language": "en"
+        },
+        {
+          "type": "video-program",
+          "title": "DATA FOOTURE #01 | Expected Goal",
+          "url": "https://footure.com.br/data-footure-01-expected-goal/",
+          "language": "pt"
+        },
+        {
+          "type": "channel",
+          "title": "Friends of Tracking",
+          "url": "https://www.youtube.com/@friendsoftracking755",
+          "language": "en"
+        }
+      ],
+      "independentCorroboration": [
+        "https://github.com/soccer-analytics-research/fot-valuing-actions"
+      ],
+      "claim": "Shot quality should be contextual rather than reduced to raw shot counts; positioning and event context can add predictive information.",
+      "hypothesis": "On historical LIVE snapshots with legitimate event features, a contextual shot-quality proxy improves Brier score and log loss versus the current shots/SOT-only baseline after controlling for score, minute and pre-match strength.",
+      "validation": "Freeze feature definition before holdout; compare calibration, log loss, Brier, Value hit-rate and short-horizon price movement. No production promotion without OOS/prospective gain.",
+      "productionChange": "NONE"
+    },
+    {
+      "id": "vi-20260830-action-value",
+      "state": "EXPERIMENT_READY",
+      "priority": "P2",
+      "topic": "possession_action_value",
+      "discoverySources": [
+        {
+          "type": "video-course",
+          "title": "Friends of Tracking: Valuing actions in football",
+          "url": "https://github.com/soccer-analytics-research/fot-valuing-actions",
+          "language": "en"
+        }
+      ],
+      "claim": "On-ball actions can be valued by their contribution to future scoring/conceding probability rather than counted equally.",
+      "hypothesis": "A lightweight action-value/territorial-pressure proxy derived only from legally available LIVE events adds calibrated information beyond naive momentum counts.",
+      "validation": "Retrospective discovery then frozen prospective test; compare against a matched null and the existing market-signals model.",
+      "productionChange": "NONE"
+    },
+    {
+      "id": "vi-20260830-calibration",
+      "state": "CORROBORATED",
+      "priority": "P2",
+      "topic": "probability_calibration",
+      "discoverySources": [
+        {
+          "type": "video",
+          "title": "8 Statistical Principles to help you in Sports Betting",
+          "url": "https://www.wunderdog.com/video/tyC3J-q2BgU",
+          "language": "en"
+        }
+      ],
+      "independentCorroboration": [
+        "Brier (1950), Verification of Forecasts Expressed in Terms of Probability"
+      ],
+      "claim": "Evaluate probabilistic forecasts with proper scoring/calibration rather than hit rate alone.",
+      "betproMapping": "Retain Brier/log-loss/calibration as promotion metrics for any video-derived LIVE feature.",
+      "productionChange": "NONE"
+    },
+    {
+      "id": "vi-20260830-market-price",
+      "state": "EXPERIMENT_READY",
+      "priority": "P2",
+      "topic": "market_microstructure",
+      "discoverySources": [
+        {
+          "type": "video",
+          "title": "Learn The Basics Of Bottom-Up Betting, Or Originating",
+          "url": "https://www.unabated.com/content/videos/learn-the-basics-of-bottom-up-betting-or-originating",
+          "language": "en"
+        },
+        {
+          "type": "video",
+          "title": "You're Using Closing Line Value Wrong",
+          "url": "https://unabated.com/content/videos/you-re-using-closing-line-value-wrong",
+          "language": "en"
+        }
+      ],
+      "claim": "Market price is information, but CLV/price movement should be a diagnostic rather than treated as proof of an edge in every market.",
+      "hypothesis": "For LIVE picks, measure 30s/60s/120s post-signal no-vig consensus movement as a process-health diagnostic alongside outcome metrics.",
+      "validation": "Shadow-only; no effect on pick acceptance until prospective calibration and economic value are demonstrated.",
+      "productionChange": "NONE"
+    }
+  ],
+  "rejectedPatterns": [
+    "martingale",
+    "chasing losses",
+    "guaranteed profit",
+    "sure bet without executable cross-market evidence",
+    "fixed match claims",
+    "stake progression presented as predictive edge"
+  ],
+  "cycleConclusion": {
+    "materialProductionImprovement": false,
+    "productionCandidate": false,
+    "pendingHumanReview": false,
+    "externalBlockerRequiringUserAction": false,
+    "nearestP0": "ODDS_API_IO_RATE_LIMITED",
+    "nextSafeAction": "Wait for provider cooldown/reset and read the next real LIVE funnel. Do not add duplicate retry logic or relax gates."
+  }
+}
