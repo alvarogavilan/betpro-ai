@@ -24,7 +24,11 @@ function validPick(){
   };
 }
 
-function existingRecord(){return{recordId:'record-receipt',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-22T08:00:10.000Z',telegram:{sent:false,reviewRequested:true,reviewMessageId:null,reviewChatId:null},auditTrail:[]};}
+// publication.kickoff must clear pendingReviewFreshness()'s PREMATCH window gate (#565) before
+// deliverPendingRecord will call sendPendingReviewTelegram at all. Tests 1 and 3 below pin
+// options.now near the fixture's own 2026-07-22 timestamps, so a matching fixed kickoff works
+// for them; test 2 uses real wall-clock "now" and passes its own kickoff explicitly.
+function existingRecord(kickoff='2026-07-22T18:00:00.000Z'){return{recordId:'record-receipt',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-22T08:00:10.000Z',telegram:{sent:false,reviewRequested:true,reviewMessageId:null,reviewChatId:null},auditTrail:[],publication:{kickoff}};}
 
 function persistence(record){return async()=>({ok:false,persisted:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],key:'betpro:shadow:picks:record-receipt',record});}
 
@@ -46,7 +50,7 @@ test('retries a pending shadow record whose previous review flag has no receipt'
 });
 
 test('never reports a receiptless duplicate as a delivered review',async()=>{
-  const LIVE_KV=new MemoryKV(),record=existingRecord();
+  const LIVE_KV=new MemoryKV(),record=existingRecord(new Date(Date.now()+2*60*60*1000).toISOString());
   const result=await handoffBestPickToPrivateReview({
     env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),
     dependencies:{persistShadowPickRecord:persistence(record),sendPendingReviewTelegram:async()=>({ok:true,duplicate:true,reason:'REVIEW_OPPORTUNITY_ALREADY_NOTIFIED'})}

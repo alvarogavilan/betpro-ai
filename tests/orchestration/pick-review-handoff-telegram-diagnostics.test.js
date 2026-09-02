@@ -11,6 +11,11 @@ function kv() {
   };
 }
 
+// Each record fixture below carries a real publication.kickoff so it clears
+// pendingReviewFreshness()'s PREMATCH window gate (#565) before reaching the Telegram delivery
+// path this test exists to exercise -- without it deliverPendingRecord short-circuits with
+// skipped:'pending_review_not_fresh' before ever calling loaded.sendPendingReviewTelegram.
+//
 // Real production evidence (issue #254, autonomous controller): privateReview.error kept
 // reporting the bare code "TELEGRAM_SEND_FAILED" on every cycle with no way to tell a bad
 // bot token apart from a wrong chat id or a bot blocked by the user. sendPendingReviewTelegram
@@ -21,7 +26,7 @@ function kv() {
 test('a real Telegram send failure keeps its httpStatus/errorCode/description in both the returned status and the persisted record', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r1';
-  const record = { recordId: 'r1', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r1', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {}, publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() } };
   const loaded = {
     sendPendingReviewTelegram: async () => ({
       ok: false,
@@ -48,7 +53,7 @@ test('a real Telegram send failure keeps its httpStatus/errorCode/description in
 test('a failure with no Telegram-side detail still persists a well-formed diagnostics object instead of throwing', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r2';
-  const record = { recordId: 'r2', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r2', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {}, publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() } };
   const loaded = { sendPendingReviewTelegram: async () => ({ ok: false, error: 'PRIVATE_REVIEW_DESTINATION_REQUIRED' }) };
   const result = await deliverPendingRecord({ env: { LIVE_KV }, record, key, loaded, safety: {} });
 
@@ -59,7 +64,7 @@ test('a failure with no Telegram-side detail still persists a well-formed diagno
 test('a successful send still reports ok with no leftover error diagnostics', async () => {
   const LIVE_KV = kv();
   const key = 'shadow:record:r3';
-  const record = { recordId: 'r3', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {} };
+  const record = { recordId: 'r3', state: 'SHADOW_PENDING_HUMAN_REVIEW', telegram: {}, publication: { kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() } };
   const loaded = { sendPendingReviewTelegram: async () => ({ ok: true, messageId: 55, chatId: 'chat-1' }) };
   const result = await deliverPendingRecord({ env: { LIVE_KV }, record, key, loaded, safety: {} });
 

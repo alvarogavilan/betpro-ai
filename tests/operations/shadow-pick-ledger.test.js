@@ -57,8 +57,12 @@ test('preserves quantitative pricing, confidence and market comparison without r
   assert.equal(pub.discardedMarkets.length,1);
 });
 
+// 2026-09-01 (commit 77983864, "protect shadow review and CEO override at 1.40/60s"):
+// MAX_LIVE_REVIEW_AGE_MS requires a LIVE candidate's observedAt to be within 60s of `now` --
+// without an explicit `now` this defaulted to the real wall clock (always LIVE_PENDING_REVIEW_EXPIRED
+// against a fixed 2026-07-16 observedAt), so buildShadowPickRecord correctly returned record:null.
 test('preserves the live status and entry conditions for post-approval delivery',()=>{
-  const result=buildShadowPickRecord({proposal:proposal({candidate:{fixtureId:'fx-live',market:'corners_live',selection:'over',line:8.5,odds:1.9,observedAt:'2026-07-16T12:00:00Z',live:true,status:'LIVE',minute:63,score:'1-1',entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo'}})});
+  const result=buildShadowPickRecord({proposal:proposal({candidate:{fixtureId:'fx-live',market:'corners_live',selection:'over',line:8.5,odds:1.9,observedAt:'2026-07-16T12:00:00Z',live:true,status:'LIVE',minute:63,score:'1-1',entryCondition:'La presión continúa',invalidationCondition:'Expulsión o cambio de ritmo'}}),now:'2026-07-16T12:00:30Z'});
   assert.equal(result.record.publication.live,true);
   assert.equal(result.record.publication.minute,63);
   assert.equal(result.record.publication.score,'1-1');
