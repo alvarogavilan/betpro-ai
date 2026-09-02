@@ -161,6 +161,15 @@ async function runTeamTask(env,state,options){
   const rows=await apiCall(env,'/transfers',{team:task.teamId},options,false),ingested=await ingestTransfers(env,task.teamId,rows,{source:'api-football-transfer-backfill-v1'});state.teamQueue.shift();state.completed.team+=1;return{ran:true,kind:'team-transfers',target:task,summary:ingested};
 }
 async function runLane(lane,env,state,options){if(lane==='season')return runSeasonTask(env,state,options);if(lane==='detail')return runDetailTask(env,state,options);if(lane==='player')return runPlayerTask(env,state,options);return runTeamTask(env,state,options);}
+function deferFailedLane(state,lane,error,nowMs=Date.now()){
+  const at=new Date(nowMs).toISOString(),message=text(error?.message||error),retryTask=task=>({...object(task),retry:{attempts:Math.max(0,Number(task?.retry?.attempts)||0)+1,lastError:message,at}});
+  if(lane==='season'&&state.cursor<state.targets.length)state.targets[state.cursor]=retryTask(state.targets[state.cursor]);
+  if(lane==='detail'&&state.detailQueue.length)state.detailQueue.push(retryTask(state.detailQueue.shift()));
+  if(lane==='player'&&state.playerQueue.length)state.playerQueue.push(retryTask(state.playerQueue.shift()));
+  if(lane==='team'&&state.teamQueue.length)state.teamQueue.push(retryTask(state.teamQueue.shift()));
+  const laneIndex=LANES.indexOf(lane);if(laneIndex>=0)state.laneCursor=(laneIndex+1)%LANES.length;
+  state.lastFailure={lane:lane||null,message,at};
+}
 async function runNextAvailableLane(env,state,options){
   for(let offset=0;offset<LANES.length;offset+=1){const index=(Number(state.laneCursor||0)+offset)%LANES.length,lane=LANES[index];try{const result=await runLane(lane,env,state,options);if(result.ran){state.laneCursor=(index+1)%LANES.length;return result;}}catch(error){error.backfillLane=lane;throw error;}}
   return{ran:false};
@@ -174,7 +183,7 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
     const ensured=await ensureCatalog(env,store,state,options,nowMs);state=ensured.state;requests+=ensured.requests;const completed=[];
     while(requests<budget){
       try{const result=await runNextAvailableLane(env,state,options);if(!result.ran)break;requests+=1;completed.push(result);state.lastError=null;}
-      catch(error){requests+=1;state.failedAttempts=Math.max(0,Number(state.failedAttempts)||0)+1;state.lastError={message:text(error?.message||error),lane:text(error?.backfillLane)||null,at:new Date(nowMs).toISOString()};if(error?.rateLimited||/rate.?limit|quota|cooldown/i.test(text(error?.message)))break;}
+      catch(error){requests+=1;state.failedAttempts=Math.max(0,Number(state.failedAttempts)||0)+1;deferFailedLane(state,text(error?.backfillLane),error,nowMs);state.lastError={message:text(error?.message||error),lane:text(error?.backfillLane)||null,at:new Date(nowMs).toISOString()};if(error?.rateLimited||/rate.?limit|quota|cooldown/i.test(text(error?.message)))break;}
     }
     state.coverageAudit=await auditStoredSeasonCoverage(env,state,nowMs,options.coverageAuditBatch||COVERAGE_AUDIT_BATCH);state.requestsExecuted=Number(state.requestsExecuted||0)+requests;state.lastRunAt=new Date(nowMs).toISOString();state.remainingTargets=Math.max(0,state.targets.length-state.cursor);state.pending={detail:state.detailQueue.length,player:state.playerQueue.length,team:state.teamQueue.length};state.pendingWork=state.remainingTargets+state.pending.detail+state.pending.player+state.pending.team;state.ingestionComplete=state.totalTargets>0&&state.remainingTargets===0&&state.pendingWork===0;state.complete=state.ingestionComplete&&state.coverageAudit.measurementComplete===true;if(state.complete&&!state.completedAt)state.completedAt=new Date(nowMs).toISOString();if(!state.complete)state.completedAt=null;await writeJson(store,STATE_KEY,state);
     return{ok:true,model:MODEL,private:true,policy:state.policy||statePolicy(),requests,budget,completed,progress:{complete:state.complete,completedAt:state.completedAt,completedTargets:state.completedTargets,failedAttempts:state.failedAttempts,totalTargets:state.totalTargets,remainingTargets:state.remainingTargets,pendingWork:state.pendingWork,cursor:state.cursor,pending:state.pending,completed:state.completed,coverageAudit:coverageAuditSummary(state.coverageAudit)},lastError:state.lastError};
@@ -182,5 +191,5 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
 }
 
 export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:5,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0,failedAttempts:0,complete:false});}
-export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,boundedRequestBudget,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
+export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,deferFailedLane,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,boundedRequestBudget,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
 export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
