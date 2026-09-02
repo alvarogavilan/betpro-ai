@@ -34,15 +34,18 @@ test('attaches only an upstream line-specific probability to the matching exact 
   assert.equal(expanded[2].probabilityBlocker,'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE');
 });
 
-test('keeps an already exact candidate unchanged and does not invent a missing probability',()=>{
+test('keeps an already exact candidate unchanged (besides the isolated LIVE period) and does not invent a missing probability',()=>{
   const candidate={market:'total_goals_live',selection:'over',line:2.5,evidence:{score:80}};
   const [expanded]=expandLiveMarketCandidates([candidate]);
-  assert.deepEqual(expanded,candidate);
+  // 2026-08-31 (commit e4139e34, "Isolate Bet365 LIVE market periods"): every expanded candidate
+  // now carries an explicit period (defaulting to 'live' unless first_half_total_goals_live) so a
+  // first-half quote can never verify against a full-live candidate or vice versa.
+  assert.deepEqual(expanded,{...candidate,period:'live'});
   assert.equal(expanded.modelProbability,undefined);
 });
 
-test('keeps non-line markets unchanged instead of deriving probability from evidence score',()=>{
+test('keeps non-line markets unchanged (besides the isolated LIVE period) instead of deriving probability from evidence score',()=>{
   const candidate={market:'next_goal',selection:'home',evidence:{score:68,signalCount:3}};
   const [expanded]=expandLiveMarketCandidates([candidate]);
-  assert.deepEqual(expanded,candidate);
+  assert.deepEqual(expanded,{...candidate,period:'live'});
 });

@@ -71,10 +71,17 @@ test('fails closed when live statistics are missing', () => {
   assert.deepEqual(radar.blockers, ['LIVE_STATS_MISSING']);
 });
 
+// 2026-08-31 (commit 760d7510, "Recover Bet365-matched LIVE fixtures with partial stats"):
+// 'LIVE_STATS_MISSING' is now also set in blockers (alongside the LIVE_STATS_INSUFFICIENT
+// advisory) for insufficient-but-present stats, not just fully-missing ones -- this is the
+// exact signal live-radar-verified-scan.js's needsLiveStatisticsRecovery() checks for to retry
+// fetching statistics, and ceo-live-candidate-feedback.js's candidateBlockers() surfaces it as
+// an accurate diagnostic. `allowed` staying true (not a hard pipeline abort) is the actual
+// "no new publishability veto" this test protects.
 test('reports insufficient coverage without adding a new publishability veto', () => {
   const radar = buildLiveRadar(liveEvent({ liveStats: { home: { shotsOnTarget: 3 }, away: { shotsOnTarget: 1 } } }));
   assert.equal(radar.allowed, true);
-  assert.deepEqual(radar.blockers, []);
+  assert.deepEqual(radar.blockers, ['LIVE_STATS_MISSING']);
   assert.deepEqual(radar.advisories, ['LIVE_STATS_INSUFFICIENT']);
   assert.equal(radar.suggestedThesis, null);
   assert.equal(radar.marketCoverage.completeForPick, false);

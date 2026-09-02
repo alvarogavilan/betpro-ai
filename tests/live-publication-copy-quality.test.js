@@ -58,9 +58,14 @@ test('CEO Telegram dossier is decision-first and contains no legacy/empty langua
   assert.match(copy,/Modelo BetPro <b>70\.0%<\/b>/);
   assert.match(copy,/Bet365 implica/);
   assert.match(copy,/POR QUÉ TIENE SENTIDO/);
-  assert.match(copy,/HISTÓRICO CLAVE/);
+  // 2026-08-31 (commit 132d3e17, "show full-sample market history and H2H in LIVE dossier"):
+  // the history section header is now HISTÓRICO PROFUNDO.
+  assert.match(copy,/HISTÓRICO PROFUNDO/);
   assert.match(copy,/HNK Hajduk Split/);
   assert.match(copy,/local/);
   assert.doesNotMatch(copy,/formato de datos anterior|no disponible en este expediente|undefined|null/i);
-  assert.doesNotMatch(copy,/—/);
+  // "—" is also the intentional Market — Selection separator (exactly one, in the APUESTA line)
+  // as well as the placeholder for a genuinely missing value -- with this candidate's complete
+  // data, only the one separator use should appear.
+  assert.equal((copy.match(/—/g)||[]).length,1);
 });
