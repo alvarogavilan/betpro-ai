@@ -33,8 +33,15 @@ test('assigns the verified real allowances to each real paid provider', () => {
   assert.equal(value('BETPRO_PROVIDER_DAILY_BUDGET'), '50');
 });
 
-test('preserves four LIVE cycles per hour, PREMATCH at minute 7, and isolated settlement checks every five minutes', () => {
-  assert.match(wrangler, /crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
+// 2026-09-02: PREMATCH's dedicated minute-7 cron was removed while
+// BETPRO_LIVE_SKIP_PREMATCH_FEED keeps PREMATCH acquisition isolated during
+// the LIVE acceleration ("modo Live a tope"). A per-minute fast LIVE lane
+// (BETPRO_LIVE_FAST_SCAN_LIMIT) was added alongside the existing deep 4x/hour
+// LIVE cycle -- it rotates a bounded fixture slice every minute and never
+// owns minutes 10/25/40/55, which stay reserved for the deep governed cycle.
+test('preserves the per-minute fast LIVE lane, four deep LIVE cycles per hour, and isolated settlement checks every five minutes', () => {
+  assert.match(wrangler, /crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
+  assert.equal(value('BETPRO_LIVE_SKIP_PREMATCH_FEED'), 'true');
   assert.equal(value('BETPRO_CRON_DRY_RUN'), 'true');
   assert.equal(value('BETPRO_AUTO_SETTLEMENT_ENABLED'), 'true');
 });
