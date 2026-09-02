@@ -109,9 +109,14 @@ function catalogMatchedBet365Targets(events = [], catalogEvents = [], limit = DE
     .slice(0,Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(limit)||DEFAULT_BET365_QUERY_LIMIT)));
 }
 function bet365AutomaticQueryPlan(events = [], queryLimit = DEFAULT_BET365_QUERY_LIMIT) {
+  // A Bet365 request is useful only after independent LIVE statistics have produced a
+  // candidate market. Querying quote-less/no-signal fixtures every minute exhausts the
+  // provider plan without any path to PENDING_HUMAN_REVIEW.
+  const targets=prioritizedBet365Candidates(events).filter(currentRecoverySignalReady);
   return {
-    targets:prioritizedBet365Candidates(events),
-    maxOddsQueries:Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(queryLimit)||DEFAULT_BET365_QUERY_LIMIT))
+    targets,
+    maxOddsQueries:targets.length?Math.max(1,Math.min(MAX_BET365_QUERY_LIMIT,Number(queryLimit)||DEFAULT_BET365_QUERY_LIMIT)):0,
+    skippedReason:targets.length?null:'NO_CURRENT_LIVE_SIGNAL_CANDIDATES'
   };
 }
 function prioritizedRecoveryTargets(events = [], payloads = {}, limit = DEFAULT_STATS_RECOVERY_LIMIT, recentNoSignalFixtureIds = new Set()) {
@@ -383,8 +388,10 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   let bet365Targets = automaticPlan.targets;
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     if (!catalogCache) catalogCache=await readLiveCatalogCache(env,nowMs);
-    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(workingBase.events || [],catalogCache.events);
-    if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
+    if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(automaticPlan.targets,catalogCache.events);
+    if (!bet365Targets.length) {
+      automaticFeed.diagnostics={provider:'odds-api-io-live-consensus-prefetch-v92',skipped:true,reason:automaticPlan.skippedReason,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:[],queryTargetDetails:[],oddsQueryCount:0,requestedBookmakers:['Bet365']};
+    } else if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
       automaticFeed.deferredForPriority=true;
     } else {
       automaticFeed.attempted=true;
