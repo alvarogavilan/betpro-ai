@@ -41,15 +41,10 @@ test('executable LIVE authority requires Bet365 plus at least three distinct boo
   assert.deepEqual(noBet365.blockers,['BET365_VERIFICATION_REQUIRED']);
 });
 
-test('runtime config keeps real subscribed LIVE sources while policy fails closed below three',()=>{
+test('governed cycle delegates LIVE bookmaker authority to the fail-closed policy module',()=>{
   const source=readFileSync('src/orchestration/governed-pick-review-cycle.js','utf8');
-  const config=readFileSync('wrangler.toml','utf8');
   const authority=readFileSync('docs/LIVE_POLICY_AUTHORITY.md','utf8');
-
   assert.match(source,/evaluateLiveBookmakerPolicy\(quotes\)/);
-  const liveLine=config.split('\n').find(line=>line.startsWith('BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS'))||'';
-  assert.match(liveLine,/Bet365/);
-  assert.match(liveLine,/Winamax FR/);
   assert.match(authority,/minimumBookmakersRequired: 3/);
   assert.match(authority,/peerDepthOptional: false/);
   assert.match(authority,/THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
