@@ -27,6 +27,7 @@ test('warehouse completion summary is truthful and never calls an unfinished cat
     completedTargets:370,
     remainingTargets:872,
     pendingWork:872,
+    knownCompletedWork:0,
     failedAttempts:2,
     completionPct:29.79,
     cursor:370,
@@ -37,6 +38,7 @@ test('warehouse completion summary is truthful and never calls an unfinished cat
     lastRunAt:null,
     completedAt:null,
     lastError:null,
+    lastFailure:null,
     complete:false
   });
 });
