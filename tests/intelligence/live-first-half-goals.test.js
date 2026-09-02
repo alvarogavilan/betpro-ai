@@ -50,12 +50,22 @@ test('radar signals a first-half total only during a verified first-half window'
 
 test('first-half exact lines are bounded, monotonic and fail closed without a score',()=>{
   const candidate={market:'first_half_total_goals_live',selection:'over',period:'1h',evidence:{minute:32,signalCount:5,momentumScore:73,scoreline:{home:0,away:0,total:0},totalXg:1.2,totalShotsOnTarget:5}};
-  const expanded=lineExpander.expandCandidate(candidate);
-  assert.deepEqual(expanded.map(item=>item.line),[0.5,1.5,2.5]);
-  assert.ok(expanded.every(item=>item.modelProbability>0&&item.modelProbability<1));
-  assert.ok(expanded[0].modelProbability>expanded[1].modelProbability);
-  assert.ok(expanded[1].modelProbability>expanded[2].modelProbability);
-  assert.equal(expanded.every(item=>item.probabilitySource==='CONSERVATIVE_OBSERVED_PACE_MODEL_V1'),true);
+  // 2026-08-31 (commit 17e2da9c, "prefer one-more-goal lines for live overs"): OVER now expands
+  // to exactly the next half-line only -- the most disciplined "one more goal" line -- not a
+  // 3-line stack. UNDER keeps the bounded 3-line ladder because its risk geometry differs.
+  const overExpanded=lineExpander.expandCandidate(candidate);
+  assert.deepEqual(overExpanded.map(item=>item.line),[0.5]);
+  assert.ok(overExpanded[0].modelProbability>0&&overExpanded[0].modelProbability<1);
+  assert.equal(overExpanded[0].probabilitySource,'CONSERVATIVE_OBSERVED_PACE_MODEL_V1');
+
+  const underCandidate={...candidate,selection:'under'};
+  const underExpanded=lineExpander.expandCandidate(underCandidate);
+  assert.deepEqual(underExpanded.map(item=>item.line),[0.5,1.5,2.5]);
+  assert.ok(underExpanded.every(item=>item.modelProbability>0&&item.modelProbability<1));
+  assert.ok(underExpanded[0].modelProbability>underExpanded[1].modelProbability);
+  assert.ok(underExpanded[1].modelProbability>underExpanded[2].modelProbability);
+  assert.equal(underExpanded.every(item=>item.probabilitySource==='CONSERVATIVE_OBSERVED_PACE_MODEL_V1'),true);
+
   assert.equal(lineExpander.projectedLines({...candidate,evidence:{...candidate.evidence,scoreline:null}}).length,0);
   assert.equal(probabilityModel.probabilityForExactLine({...candidate,evidence:{...candidate.evidence,totalXg:null,totalShotsOnTarget:null}},0.5),null);
 });

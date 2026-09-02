@@ -32,7 +32,8 @@ test('verified live scan remains blocked with explicit empty Bet365 payloads',as
   };
   const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,requestRows:directRequestRows,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
-  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v8');
+  // Bet365 early-dislocation detection (bet365EarlyDislocation) bumped the mode to v9.
+  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v9-dislocation');
   assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false,deferredToNextCron:false,reason:null });
   assert.equal(result.bet365Verification.source,'request_payloads');
   assert.equal(result.bet365Verification.automaticFeed.attempted,false);
