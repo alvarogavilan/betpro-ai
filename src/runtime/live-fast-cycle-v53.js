@@ -3,6 +3,7 @@ import { requestApiFootballRows } from '../intelligence/api-football-backpressur
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { sendPrivateLiveNearMissTelegramOnce } from './live-candidate-private-telegram-once.js';
 import { scanLatestBet365PlayerProps } from '../intelligence/bet365-live-player-prop-scanner.js';
+import { summarizeFastLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 
 export const FAST_LIVE_CRON='* * * * *';
 export const FAST_LIVE_STATUS_KEY='betpro:live-fast:status:v1';
@@ -82,6 +83,7 @@ export async function runFastLiveCycle(env={},options={}){
     safety:{automaticBetting:false,publish:false,humanReviewRequired:true}
   };
   await writeJson(kv,FAST_LIVE_STATUS_KEY,status,7200);
+  await writeLiveAuditRecord(env,summarizeFastLiveAudit(status),nowMs).catch(()=>undefined);
   return status;
 }
 
