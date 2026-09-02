@@ -4,7 +4,11 @@ import { memoryStore } from '../services/memory-service.js';
 import { indexFixtureRows, indexPlayerRows } from './private-football-directory.js';
 import {
   ingestSeasonFixtures,
-  ingestRichFixtureRows,
+  ingestFixtureStatistics,
+  ingestFixtureEvents,
+  ingestFixtureLineups,
+  ingestFixturePlayers,
+  ingestFixtureInjuries,
   ingestLeaguePlayerPage,
   ingestRoster,
   ingestTransfers,
@@ -12,15 +16,29 @@ import {
   PRIVATE_FOOTBALL_WAREHOUSE
 } from './private-football-warehouse.js';
 
-const MODEL='private-football-warehouse-backfill-v5';
+const MODEL='private-football-warehouse-backfill-v6';
 const STATE_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}backfill:state`;
 const CATALOG_KEY=`${PRIVATE_FOOTBALL_WAREHOUSE.PREFIX}catalog:competitions`;
 const DEFAULT_MAX_REQUESTS_PER_CYCLE=4;
 const TARGET_RECENT_SEASONS=10;
 const MAX_TARGETS=30000;
-const FIXTURE_IDS_PER_RICH_REQUEST=20;
 const COVERAGE_AUDIT_BATCH=50;
 const LANES=['season','detail','player','team'];
+// Real API-Football v3 endpoint shapes (confirmed against this repo's own other correct call
+// sites -- see PR description): /fixtures/statistics, /fixtures/lineups and /injuries are all
+// used with a singular `fixture=<id>` query param elsewhere in this codebase
+// (src/operations/live-radar-verified-scan.js, src/intelligence/api-football-current-team-news.js,
+// src/intelligence/intelligence-evidence-join.js's fetchConfirmedAbsences). /fixtures/events and
+// /fixtures/players are the two remaining per-fixture detail endpoints API-Football v3 documents
+// with the same `fixture=<id>` shape; this repo had no prior call site for them (the bug this PR
+// fixes called the wrong bulk `/fixtures?ids=` endpoint instead), so their shape is taken from
+// API-Football's own published v3 documentation rather than a second in-repo confirmation --
+// each ingest function below already tolerates an unexpected/empty shape via the existing
+// `list()`/`object()` normalizers in private-football-warehouse.js, so a shape surprise degrades
+// to an empty stored array rather than throwing.
+const DETAIL_FIELDS=['statistics','events','lineups','players','injuries'];
+const DETAIL_FIELD_PATH={statistics:'/fixtures/statistics',events:'/fixtures/events',lineups:'/fixtures/lineups',players:'/fixtures/players',injuries:'/injuries'};
+const DETAIL_FIELD_INGEST={statistics:ingestFixtureStatistics,events:ingestFixtureEvents,lineups:ingestFixtureLineups,players:ingestFixturePlayers,injuries:ingestFixtureInjuries};
 const ELITE_COMPETITIONS=new Set([
   'england|premier league','spain|la liga','italy|serie a','germany|bundesliga','france|ligue 1',
   'netherlands|eredivisie','portugal|primeira liga','belgium|jupiler pro league','scotland|premiership',
@@ -98,12 +116,18 @@ function normalizeState(state={},targets=[]){
   if(Number(state.version||0)<4){const done=sourceTargets.slice(0,cursor),pending=prioritizeTargets(sourceTargets.slice(cursor));normalizedTargets=[...done,...pending];}
   return{...base,...object(state),model:MODEL,version:5,policy:statePolicy(),cursor,targets:normalizedTargets,totalTargets:normalizedTargets.length,failedAttempts:Math.max(0,Number(state.failedAttempts??state.failedTargets)||0),detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)},coverageAudit:{...initialCoverageAudit(normalizedTargets.length),...object(state.coverageAudit),totalTargets:normalizedTargets.length,partitionCounts:object(state?.coverageAudit?.partitionCounts)}};
 }
-function chunks(values=[],size=FIXTURE_IDS_PER_RICH_REQUEST){const output=[];for(let i=0;i<values.length;i+=size)output.push(values.slice(i,i+size));return output;}
 function completedFixtureIds(rows=[]){const completed=new Set(['FT','AET','PEN']);return list(rows).filter(row=>completed.has(text(row?.fixture?.status?.short).toUpperCase())).map(row=>text(row?.fixture?.id)).filter(Boolean);}
 function discoveredTeamIds(rows=[]){return[...new Set(list(rows).flatMap(row=>[text(row?.teams?.home?.id),text(row?.teams?.away?.id)]).filter(Boolean))];}
+// One queue entry per real completed fixture (not a batch): each real fixture now legitimately
+// costs up to DETAIL_FIELDS.length real HTTP requests (statistics/events/lineups/players/
+// injuries each require their OWN per-fixture call -- see the DETAIL_FIELDS comment above), so
+// `remaining` tracks exactly which of those real calls are still outstanding for this fixture.
+// runDetailTask() below pops exactly one field off `remaining` per invocation, keeping the
+// existing "one real HTTP call == one budget unit" discipline runSeasonTask/runPlayerTask/
+// runTeamTask already follow, and letting partial per-fixture progress persist across cycles.
 function enqueueSeasonChildren(state,target,rows=[]){
   const ids=completedFixtureIds(rows);
-  for(const group of chunks(ids))state.detailQueue.push({leagueId:target.leagueId,season:target.season,ids:group});
+  for(const fixtureId of ids)state.detailQueue.push({fixtureId,remaining:[...DETAIL_FIELDS]});
   if(target?.coverage?.players===true)state.playerQueue.push({leagueId:target.leagueId,season:target.season,page:1});
   if(target.current===true){
     for(const rawTeamId of discoveredTeamIds(rows))for(const kind of ['squad','transfers']){
@@ -132,12 +156,27 @@ async function runSeasonTask(env,state,options){
     indexFixtureRows(env,rows)
   ]);
   enqueueSeasonChildren(state,target,rows);state.cursor+=1;state.completedTargets+=1;state.completed.season+=1;
-  return{ran:true,kind:'season',target,summary:{fixtures:Number(ingested.count||0),teams:Number(ingested.teams||0),detailChunksAdded:chunks(completedFixtureIds(rows)).length,directory}};
+  return{ran:true,kind:'season',target,summary:{fixtures:Number(ingested.count||0),teams:Number(ingested.teams||0),detailFixturesAdded:completedFixtureIds(rows).length,directory}};
 }
+// Real per-fixture detail lane (fixes the historical bug documented at the top of this file):
+// each invocation makes exactly ONE real HTTP call -- for the next outstanding field of the
+// fixture at the head of the queue -- and routes its real response into that field's own
+// existing ingestFixtureXxx() function from private-football-warehouse.js. A fixture is only
+// dequeued once every field in DETAIL_FIELDS has been fetched; a field that throws (rate limit,
+// transient provider error) is left at the front of `remaining` so the outer loop's existing
+// deferFailedLane()/retry machinery requeues the WHOLE fixture behind other queued work without
+// losing the fields already successfully ingested for it.
 async function runDetailTask(env,state,options){
   const task=state.detailQueue[0];if(!task)return{ran:false};
-  const rows=await apiCall(env,'/fixtures',{ids:list(task.ids).join('-')},options,false),ingested=await ingestRichFixtureRows(env,rows,{source:'api-football-rich-fixtures-batch-v1'});state.detailQueue.shift();state.completed.detail+=1;
-  return{ran:true,kind:'detail',target:task,summary:ingested};
+  const remaining=list(task.remaining).length?list(task.remaining):[...DETAIL_FIELDS];
+  const field=remaining[0];
+  const rows=await apiCall(env,DETAIL_FIELD_PATH[field],{fixture:task.fixtureId},options,false);
+  const ingested=await DETAIL_FIELD_INGEST[field](env,task.fixtureId,rows,{source:'api-football-fixture-detail-v1'});
+  const nextRemaining=remaining.slice(1);
+  if(nextRemaining.length)state.detailQueue[0]={...task,remaining:nextRemaining};
+  else state.detailQueue.shift();
+  if(!nextRemaining.length)state.completed.detail+=1;
+  return{ran:true,kind:'detail',target:{fixtureId:task.fixtureId,field},summary:{field,rows:Array.isArray(rows)?rows.length:0,ingested,fixtureComplete:!nextRemaining.length}};
 }
 async function runPlayerTask(env,state,options){
   const task=state.playerQueue[0];if(!task)return{ran:false};
@@ -191,5 +230,5 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
 }
 
 export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:5,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0,failedAttempts:0,complete:false});}
-export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,deferFailedLane,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,boundedRequestBudget,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
+export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,DETAIL_FIELDS,DETAIL_FIELD_PATH,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,deferFailedLane,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,boundedRequestBudget,maxRequests,compactCatalog,buildTargets,completedFixtureIds,discoveredTeamIds};
 export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
