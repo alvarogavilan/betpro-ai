@@ -32,6 +32,7 @@ test('warehouse completion summary is truthful and never calls an unfinished cat
     cursor:370,
     pending:null,
     completed:null,
+    coverageAudit:null,
     requestsExecuted:512,
     lastRunAt:null,
     completedAt:null,
@@ -52,5 +53,24 @@ test('warehouse coverage endpoint exposes historical backfill independently from
   assert.equal(body.historicalBackfill.complete,true);
   assert.equal(body.historicalBackfill.completionPct,100);
   assert.equal(body.currentSeasonRefresh.cursor,370);
+  assert.equal(body.countSemantics,'LEGACY_MAX_PARTITION_USE_MEASURED_GLOBAL_FIXTURE_ROWS');
+  assert.equal(body.measuredGlobal,null);
   assert.equal(body.counts['season-fixtures'],606);
+});
+
+
+test('version 5 cannot be complete before the stored-season measurement finishes',()=>{
+  const summary=completionSummary({
+    model:'private-football-warehouse-backfill-v5',
+    version:5,
+    totalTargets:2,
+    completedTargets:2,
+    remainingTargets:0,
+    pending:{detail:0,player:0,team:0},
+    pendingWork:0,
+    coverageAudit:{totalTargets:2,auditedTargets:1,partitionsPresent:1,fixtureRows:30,completionPct:50,measurementComplete:false}
+  });
+  assert.equal(summary.complete,false);
+  assert.equal(summary.coverageAudit.fixtureRows,30);
+  assert.equal(summary.coverageAudit.measurementComplete,false);
 });
