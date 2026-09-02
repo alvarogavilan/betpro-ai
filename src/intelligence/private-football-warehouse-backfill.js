@@ -39,7 +39,8 @@ function normalized(value){return text(value).normalize('NFD').replace(/[\u0300-
 function competitionKey(competition={}){return`${normalized(competition.country)}|${normalized(competition.name)}`;}
 function eliteCompetition(competition={}){return ELITE_COMPETITIONS.has(competitionKey(competition));}
 function apiKey(env={}){return text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);}
-function maxRequests(env={}){const n=Math.floor(Number(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE||DEFAULT_MAX_REQUESTS_PER_CYCLE));return Math.max(1,Math.min(12,Number.isFinite(n)?n:DEFAULT_MAX_REQUESTS_PER_CYCLE));}
+function boundedRequestBudget(value,fallback=DEFAULT_MAX_REQUESTS_PER_CYCLE){const n=Math.floor(Number(value));return Math.max(1,Math.min(12,Number.isFinite(n)?n:fallback));}
+function maxRequests(env={}){return boundedRequestBudget(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE,DEFAULT_MAX_REQUESTS_PER_CYCLE);}
 function enabled(env={}){return bool(env.BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED);}
 async function readJson(store,key,fallback=null){if(!store?.get)return fallback;try{const raw=await store.get(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
 async function writeJson(store,key,value){if(!store?.put)return false;await store.put(key,JSON.stringify(value));return true;}
@@ -168,7 +169,7 @@ async function runNextAvailableLane(env,state,options){
 export async function runPrivateWarehouseBackfillStep(env={},options={}){
   if(!enabled(env))return{ok:true,skipped:true,reason:'PRIVATE_WAREHOUSE_BACKFILL_DISABLED',requests:0};
   const store=memoryStore(env);if(!store?.get||!store?.put)return{ok:false,skipped:true,reason:'WAREHOUSE_KV_MISSING',requests:0};
-  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),budget=maxRequests(env);let state=await readJson(store,STATE_KEY,null),requests=0;
+  const nowMs=Number.isFinite(Number(options.nowMs))?Number(options.nowMs):Date.now(),budget=options.maxRequests===undefined?maxRequests(env):boundedRequestBudget(options.maxRequests,DEFAULT_MAX_REQUESTS_PER_CYCLE);let state=await readJson(store,STATE_KEY,null),requests=0;
   try{
     const ensured=await ensureCatalog(env,store,state,options,nowMs);state=ensured.state;requests+=ensured.requests;const completed=[];
     while(requests<budget){
@@ -181,5 +182,5 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
 }
 
 export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:5,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0,failedAttempts:0,complete:false});}
-export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
+export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,boundedRequestBudget,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
 export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
