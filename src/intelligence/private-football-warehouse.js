@@ -183,6 +183,16 @@ export async function ingestTeamNews(env,rawTeamId,items=[],meta={}){
   return{ok:true,teamId:canonicalTeamId,count:stored.count};
 }
 
+export async function ingestVenue(env,rawVenueId,venue={},meta={}){
+  const store=memoryStore(env);if(!store)return{ok:false,reason:'WAREHOUSE_KV_MISSING'};
+  const canonicalVenueId=venueId(rawVenueId||venue.id);if(!canonicalVenueId)return{ok:false,reason:'VENUE_ID_REQUIRED'};
+  const record={model:MODEL,canonicalId:canonicalVenueId,externalId:id(venue.id)||id(rawVenueId),name:text(venue.name)||null,address:text(venue.address)||null,city:text(venue.city)||null,country:text(venue.country)||null,capacity:numeric(venue.capacity),surface:text(venue.surface)||null,image:text(venue.image)||null,provider:'api-football',source:text(meta.source)||'api-football',fetchedAt:text(meta.fetchedAt)||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  await writeJson(store,key('venue',canonicalVenueId),record);
+  await markCoverage(store,{dataset:'venues',count:1});
+  return{ok:true,venueId:canonicalVenueId,record};
+}
+export async function readVenue(env,rawVenueId){const store=memoryStore(env);if(!store)return null;return readJson(store,key('venue',venueId(rawVenueId)),null);}
+
 export async function readSeasonFixturePartition(env,rawLeagueId,season){
   const store=memoryStore(env);if(!store)return null;
   const league=competitionId(rawLeagueId)||text(rawLeagueId)||'unknown';
