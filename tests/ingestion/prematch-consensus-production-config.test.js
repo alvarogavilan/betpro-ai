@@ -10,16 +10,18 @@ function quotedVar(source,name){
 // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
 // odds-api.io's real plan only has Bet365 and Winamax FR selected -- requesting names the plan
 // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
-// odds-api.io is now an opportunistic, non-blocking Bet365 supplement only; The Odds API's own
-// raw feed supplies real peers #2/#3 directly, and the unchanged MIN_VALID_BOOKMAKERS=3 /
-// Bet365-mandatory gate is enforced downstream in feed-pipeline.js, not by this basket size.
-test('prematch and LIVE request only the bookmakers this odds-api.io account actually has selected',()=>{
+// PREMATCH stays capped at that real plan and keeps its own separate >=3-bookmaker gate
+// (MIN_VALID_BOOKMAKERS=3 / Bet365-mandatory, enforced downstream in feed-pipeline.js, not by
+// this basket size). LIVE no longer needs peer bookmakers at all: the account owner explicitly
+// authorized a Bet365-only LIVE gate in an interactive session (2026-09-02, see
+// docs/LIVE_POLICY_AUTHORITY.md and issue #837's latest comment), so PREMATCH and LIVE now have
+// intentionally different baskets rather than needing to match.
+test('prematch requests the odds-api.io account\'s real bookmaker plan; LIVE requests Bet365 only',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   const prematch=quotedVar(wrangler,'BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS');
   const live=quotedVar(wrangler,'BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS');
-  assert.equal(prematch,live);
-  const bookmakers=prematch.split(',').map(value=>value.trim()).filter(Boolean);
-  assert.deepEqual(bookmakers,['Bet365','Winamax FR']);
+  assert.deepEqual(prematch.split(',').map(value=>value.trim()).filter(Boolean),['Bet365','Winamax FR']);
+  assert.deepEqual(live.split(',').map(value=>value.trim()).filter(Boolean),['Bet365']);
 });
 
 test('production preserves peer coverage and forces a bounded governed multimarket scan',()=>{
