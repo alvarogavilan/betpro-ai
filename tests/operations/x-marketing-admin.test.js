@@ -38,6 +38,9 @@ test('rejects unauthenticated Marketing OS admin access', async () => {
 
 test('enqueues approved content through protected route and exposes queue audit', async () => {
   const runtime = env();
+  // 8a6b22dd (forbid orphan pick posts): a PICK marketing post must reference a real, existing
+  // Shadow Ledger record via shadowRecordId, verified in LIVE_KV.
+  await runtime.LIVE_KV.put('betpro:shadow:picks:shadow-1', JSON.stringify({ recordId: 'shadow-1', state: 'SHADOW_PENDING_HUMAN_REVIEW' }));
   const headers = { 'x-admin-token': 'admin', 'content-type': 'application/json' };
   const enqueue = await handleXMarketingAdmin(request('/api/admin/marketing/x/enqueue', {
     method: 'POST',
@@ -46,6 +49,7 @@ test('enqueues approved content through protected route and exposes queue audit'
       kind: 'PICK',
       content: 'Pick revisado y trazable.',
       evidenceReference: 'shadow-1',
+      shadowRecordId: 'shadow-1',
       approvalReference: 'approval-1',
       approvedBy: 'CEO',
       humanReviewApproved: true

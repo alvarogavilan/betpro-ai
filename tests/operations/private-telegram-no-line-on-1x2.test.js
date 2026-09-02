@@ -20,11 +20,12 @@ function pub(overrides={}){
 
 test('a match_winner (1X2) selection never renders its line, even when line is exactly 0',()=>{
   const message=buildPendingReviewMessage({recordId:'record-1x2'},pub());
-  assert.match(message,/Selección:<\/b> Empate(?!\s*0)/);
-  assert.doesNotMatch(message,/Empate 0/);
+  assert.match(message,/— Empate<\/b>/);
+  assert.doesNotMatch(message,/Empate 0/i);
 });
 
 test('a genuinely line-bearing market (totals) still renders its line',()=>{
   const message=buildPendingReviewMessage({recordId:'record-totals'},pub({market:'totals',family:'total_goals',selection:'over',line:2.5}));
-  assert.match(message,/Más de la línea 2\.5/);
+  assert.match(message,/Más de 2\.5/);
+  assert.match(message,/más de la línea 2\.5/i);
 });

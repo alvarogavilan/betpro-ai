@@ -106,7 +106,7 @@ test('fails closed before persistence or Telegram when evidence is incomplete',a
 test('persists first, requests private review and stores the real Telegram receipt',async()=>{
   const LIVE_KV=new MemoryKV();
   let persistedInput=null,sentRecord=null;
-  const record={recordId:'record-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',telegram:{sent:false,reviewRequested:false},auditTrail:[]};
+  const record={recordId:'record-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{kickoff:'2026-07-21T18:00:00.000Z'},telegram:{sent:false,reviewRequested:false},auditTrail:[]};
   const dependencies={
     persistShadowPickRecord:async(_env,input)=>{persistedInput=input;return{ok:true,persisted:true,key:'betpro:shadow:picks:record-1',record};},
     sendPendingReviewTelegram:async(_env,value,key)=>{sentRecord={value,key};return{ok:true,messageId:321,chatId:'654',reviewId:'review-1'};}
@@ -131,7 +131,7 @@ test('persists first, requests private review and stores the real Telegram recei
 test('a Telegram delivery failure marks NOTIFICATION_FAILED but never deletes, downgrades or hides the persisted PENDING_HUMAN_REVIEW record',async()=>{
   const LIVE_KV=new MemoryKV();
   const key='betpro:shadow:picks:record-telegram-down';
-  const record={recordId:'record-telegram-down',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',telegram:{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},auditTrail:[]};
+  const record={recordId:'record-telegram-down',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{kickoff:'2026-07-21T18:00:00.000Z'},telegram:{sent:false,reviewRequested:false,notificationStatus:'NOTIFICATION_PENDING'},auditTrail:[]};
   const dependencies={
     persistShadowPickRecord:async()=>({ok:true,persisted:true,key,record}),
     sendPendingReviewTelegram:async()=>({ok:false,error:'PRIVATE_REVIEW_DESTINATION_REQUIRED',blockers:['PRIVATE_TELEGRAM_BOT_AND_CHAT_REQUIRED']})
@@ -174,7 +174,7 @@ test('does not create external effects when automation is disabled',async()=>{
 
 test('reuses an existing pending shadow record without sending a second review',async()=>{
   let sent=false;
-  const record={recordId:'record-existing',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',telegram:{reviewRequested:true,reviewMessageId:111,reviewChatId:'222'},auditTrail:[]};
+  const record={recordId:'record-existing',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{kickoff:new Date(Date.now()+2*60*60*1000).toISOString()},telegram:{reviewRequested:true,reviewMessageId:111,reviewChatId:'222'},auditTrail:[]};
   const result=await handoffBestPickToPrivateReview({
     env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),
     dependencies:{persistShadowPickRecord:async()=>({ok:false,persisted:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],key:'key-existing',record}),sendPendingReviewTelegram:async()=>{sent=true;}}

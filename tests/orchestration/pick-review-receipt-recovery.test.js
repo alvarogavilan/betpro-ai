@@ -24,12 +24,12 @@ function validPick(){
   };
 }
 
-function existingRecord(){return{recordId:'record-receipt',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-22T08:00:10.000Z',telegram:{sent:false,reviewRequested:true,reviewMessageId:null,reviewChatId:null},auditTrail:[]};}
+function existingRecord(now){const kickoffMs=(now?Date.parse(now):Date.now())+4*60*60*1000;return{recordId:'record-receipt',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-22T08:00:10.000Z',publication:{kickoff:new Date(kickoffMs).toISOString()},telegram:{sent:false,reviewRequested:true,reviewMessageId:null,reviewChatId:null},auditTrail:[]};}
 
 function persistence(record){return async()=>({ok:false,persisted:false,blockers:['SHADOW_RECORD_ALREADY_EXISTS'],key:'betpro:shadow:picks:record-receipt',record});}
 
 test('retries a pending shadow record whose previous review flag has no receipt',async()=>{
-  const LIVE_KV=new MemoryKV(),record=existingRecord();let sends=0;
+  const LIVE_KV=new MemoryKV(),record=existingRecord('2026-07-22T08:01:00.000Z');let sends=0;
   const result=await handoffBestPickToPrivateReview({
     env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-22T08:01:00.000Z'},
     dependencies:{persistShadowPickRecord:persistence(record),sendPendingReviewTelegram:async()=>{sends+=1;return{ok:true,messageId:901,chatId:'902',reviewId:'review-recovered'};}}
@@ -59,7 +59,7 @@ test('never reports a receiptless duplicate as a delivered review',async()=>{
 });
 
 test('reconciles a confirmed duplicate receipt into the Shadow Ledger',async()=>{
-  const LIVE_KV=new MemoryKV(),record=existingRecord();
+  const LIVE_KV=new MemoryKV(),record=existingRecord('2026-07-22T08:02:00.000Z');
   const result=await handoffBestPickToPrivateReview({
     env:{LIVE_KV,BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:validPick(),options:{now:'2026-07-22T08:02:00.000Z'},
     dependencies:{persistShadowPickRecord:persistence(record),sendPendingReviewTelegram:async()=>({ok:true,duplicate:true,messageId:777,chatId:'888',reviewId:'review-existing'})}
