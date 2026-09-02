@@ -2,9 +2,10 @@
 
 ## Production truth checked first
 
-- `main` at research start: `29cd79e37507247151af5bc0aaddb29b22e7e913`.
-- Cloudflare production build for that SHA: successful; Version ID `22c877c2-2887-43ff-b89e-53a6c087e3a8`.
-- The latest authoritative persisted LIVE funnel available before this cycle still identifies the first unresolved stage as fresh Bet365 LIVE payload recovery after fixture/catalog matching; no new `PENDING_HUMAN_REVIEW` is claimed by this research cycle.
+- Current `main`: `4692a47d348bfc3735bd44ddfb9178fc42fc3b39`.
+- Cloudflare production Version ID already recorded for this main: `1be9d4eb-7115-451d-beab-f10c953d6585`.
+- The Odds-API.io `/odds/multi` batching change is deployed, but this research cycle found no newer persisted production proof yet showing `oddsBatchRequests > 0` on a real LIVE cycle.
+- Therefore the earliest unresolved P0 stage remains matched LIVE fixture -> usable fresh Bet365 payload. No new `PENDING_HUMAN_REVIEW` is claimed.
 
 ## Discovery cluster — request coalescing / cache stampede
 
@@ -20,46 +21,52 @@ Authoritative provider documentation independently corroborated a stronger and d
 - The provider states that this counts as one request.
 - Its best-practices documentation explicitly recommends the multi-odds endpoint instead of one `/odds` request per event when multiple events are required.
 
-Repository verification found a concrete gap: the current LIVE consensus prefetch queried `/v3/odds` one matched event at a time on cache misses.
+Repository verification found a concrete gap: the previous LIVE consensus prefetch queried `/v3/odds` one matched event at a time on cache misses.
 
 ### Hypothesis
 
-For N matched uncached LIVE events where `1 < N <= 10`, replacing N individual `/odds` calls with one `/odds/multi` call will reduce provider request consumption by up to N:1 while preserving the same event identities, bookmaker set, Bet365 requirement, payload cache hard-age, rate-limit cooldown and downstream pick gates.
+For N matched uncached LIVE events where `1 < N <= 10`, replacing N individual `/odds` calls with one `/odds/multi` call reduces provider request consumption while preserving the same event identities, bookmaker set, Bet365 requirement, payload cache hard-age, rate-limit cooldown and downstream pick gates.
 
 ### Implementation state
 
-**PRODUCTION_CANDIDATE — PR #1236, pending production verification.**
+**DEPLOYED — production verification pending.**
 
-The focused change:
+PR #1236 is merged into current main `4692a47d348bfc3735bd44ddfb9178fc42fc3b39`; Cloudflare production Version ID `1be9d4eb-7115-451d-beab-f10c953d6585`.
 
-- batches up to 10 matched uncached LIVE event IDs;
-- preserves Bet365 in every governed consensus request;
-- preserves Bet365-only capability fallback;
-- preserves the existing <=15 minute payload-cache hard age;
-- preserves 429/cooldown fail-closed behavior;
-- preserves the provider request budget, now counting a batch as one provider odds request;
-- retains the existing single-event path only as a bounded compatibility fallback for non-rate-limit multi failures;
-- adds `oddsBatchRequests` observability.
+The focused change batches up to 10 matched uncached LIVE event IDs, preserves Bet365 and Bet365-only capability fallback, preserves <=15 minute payload-cache hard age, preserves 429/cooldown fail-closed behavior, preserves provider-request budgeting and adds `oddsBatchRequests` observability.
 
-Focused tests were added for one-request/three-event batching, capability fallback and the LIVE integration contract. GitHub Actions again failed before startup, so it is not counted as a test pass. Cloudflare independently compiled and deployed the PR preview successfully (Version ID `c89f6cfe-e1e8-4ac4-91a2-df2be787bf61`).
+Production success is not claimed until a real LIVE cycle proves `oddsBatchRequests > 0` and shows the resulting downstream funnel.
 
-## Safety and promotion gate
+## New deduplicated finding — context-adjusted xG / shot activity
 
-No changes to:
+Discovery source:
+- ciao.football — `Expected Goals (xG) in Football / Soccer: xG Explained` (YouTube, 2023-10-18). Discovery use only: xG estimates shot-quality probability and should not be reduced to raw shot count.
 
-- Bet365 mandatory;
-- minimum 3 valid bookmakers;
-- quote freshness <=900 seconds;
-- exact fixture/market/selection/line identity;
-- positive Value requirement;
-- historical/sporting/market evidence;
-- committee vetoes;
-- Shadow Ledger;
-- human review;
-- automatic betting/payments (remain disabled).
+Independent corroboration:
+- Skripnikov, Cemek & Gillman (2026), `Adjusting expected goals (xG) and shots on target for game context in soccer`, minute-by-minute 2017–2023 top-five-European-league data.
+- Maia et al. (2023), `Stochastic modelling of football matches`, where dynamic in-game regressors improve predictive power and red cards / score state materially alter goal intensity.
+- Badiella et al. (2022), 1,826 elite matches, finding dismissals significantly change scoring rates with interactions involving score difference, time and team strength.
 
-Promotion requires a real post-deploy LIVE cycle showing that the new batch path executes and materially reduces provider requests and/or advances the funnel beyond the previous missing-payload/429 stage. A compile-successful preview alone is not proof of production improvement.
+### Hypothesis
 
-## Downstream research
+Raw LIVE xG, shots and shots-on-target should not be interpreted as context-free momentum. Losing, leading, red-card state and match minute change attacking behaviour. BetPro should test a frozen context-adjustment layer using only legitimately available fields: minute/stoppage phase, score difference, red-card differential and timing, home/away, pre-match team-strength prior and current xG/shot-quality/SOT features.
 
-xG/shot quality, pre-shot opportunity, red-card/substitution game state, Brier/log-loss calibration and short-horizon price movement remain frozen downstream experiments only. They must not delay P0 payload recovery.
+Primary question: does context-adjusted attacking intensity improve probability calibration and exact-market Value prediction versus the current raw LIVE features?
+
+### Frozen experiment contract
+
+1. Baseline: existing LIVE probability/signal model.
+2. Treatment: baseline plus pre-registered context-adjusted xG/SOT intensity features.
+3. Freeze definitions before holdout results.
+4. Primary metrics: Brier score, log loss and reliability by minute/score/red-card buckets.
+5. Market metrics: exact same market/selection/line no-vig Value and fixed 30s/60s/120s price-movement diagnostics.
+6. Require OOS/prospective improvement across multiple leagues; reject unstable or single-league effects unless replicated.
+7. Never bypass Bet365, >=3 bookmakers, <=900s freshness, evidence, committee, Shadow Ledger or human review.
+
+State: **EXPERIMENT_READY — downstream only**.
+
+## Safety and P0 decision
+
+No changes to Bet365 mandatory, minimum 3 valid bookmakers, quote freshness <=900 seconds, exact identity, positive Value, evidence, committee vetoes, Shadow Ledger, human review, publication controls, betting or payments.
+
+No new video-derived infrastructure patch is justified in this cycle. The P0 production change remains the already-deployed multi-event batching. The next required evidence is a real LIVE production cycle from Version ID `1be9d4eb-7115-451d-beab-f10c953d6585` proving whether `oddsBatchRequests > 0` advances the funnel beyond matched fixture -> missing Bet365 payload / rate limit.
