@@ -7,7 +7,6 @@ import {
   collectPickLaneOperationalStatus,
   reportPickLaneOperationalCycle,
   PICK_LANE_STATUS_KEY,
-  PICK_LANE_TELEGRAM_STATUS_KEY,
 } from '../../src/operations/pick-lane-operational-status.js';
 
 class MemoryKV{
@@ -165,6 +164,11 @@ test('message exposes the exact stage counts without private identifiers',()=>{
   assert.doesNotMatch(message,/private|messageId|chatId|private-one|private-two/);
 });
 
+// 2026-08-30 (#1254, CEO-only LIVE candidate feedback without status spam): operational status
+// Telegram notifications are now permanently suppressed regardless of input -- confirmed current
+// by the still-passing tests/ceo-live-feedback-1254.test.js ("operational status Telegram is
+// permanently suppressed while status persistence remains callable"). These two subtests
+// previously locked in the pre-#1254 send/idempotency behavior.
 test('telegram notification is idempotent by exact operational signature',async()=>{
   const kv=new MemoryKV(),calls=[];
   const env=privateTelegramEnv(kv);
@@ -172,11 +176,11 @@ test('telegram notification is idempotent by exact operational signature',async(
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:99,chat:{id:'chat'}}})};};
   const first=await notifyPickLaneOperationalStatus(env,status,{fetchImpl});
   const second=await notifyPickLaneOperationalStatus(env,status,{fetchImpl});
-  assert.equal(first.notified,true);
+  assert.equal(first.notified,false);
+  assert.equal(first.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
   assert.equal(first.privateDestination,true);
   assert.equal(second.idempotent,true);
-  assert.equal(calls.length,1);
-  assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
+  assert.equal(calls.length,0);
 });
 
 test('authoritative reporter persists and notifies the exact sports cycle',async()=>{
@@ -185,12 +189,12 @@ test('authoritative reporter persists and notifies the exact sports cycle',async
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:100,chat:{id:'chat'}}})};};
   const result=await reportPickLaneOperationalCycle(env,{schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}},{fetchImpl});
   assert.equal(result.persistence.persisted,true);
-  assert.equal(result.notification.notified,true);
+  assert.equal(result.notification.notified,false);
+  assert.equal(result.notification.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
   assert.equal(result.notification.privateDestination,true);
-  assert.equal(result.notification.messageReceiptPresent,true);
+  assert.equal(result.notification.messageReceiptPresent,false);
   assert.ok(await kv.get(PICK_LANE_STATUS_KEY));
-  assert.equal(calls.length,1);
-  assert.match(calls[0].text,/ESTADO EXACTO DE PICKS|PICK ENTREGADO/);
+  assert.equal(calls.length,0);
 });
 
 test('fallback collection remains redacted and recognizes persisted combination receipt',async()=>{
