@@ -44,9 +44,11 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   assert.equal(vars.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE, '25');
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'true');
   assert.equal(vars.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT, '8');
-  assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'true');
-  assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
-  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
+  // Combinations are PREMATCH-only, and PREMATCH acquisition is currently isolated (see
+  // BETPRO_LIVE_SKIP_PREMATCH_FEED below), so the automatic combination review cron stays off.
+  assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'false');
+  assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR,SingBet,William Hill,Betway');
+  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR,SingBet,William Hill,Betway');
   assert.equal(vars.BETPRO_THE_ODDS_API_MARKETS, 'h2h,totals,btts,spreads');
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
   assert.equal(vars.BETPRO_X_MARKETING_QUEUE_ENABLED, 'true');
