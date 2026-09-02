@@ -183,6 +183,12 @@ export async function ingestTeamNews(env,rawTeamId,items=[],meta={}){
   return{ok:true,teamId:canonicalTeamId,count:stored.count};
 }
 
+export async function readSeasonFixturePartition(env,rawLeagueId,season){
+  const store=memoryStore(env);if(!store)return null;
+  const league=competitionId(rawLeagueId)||text(rawLeagueId)||'unknown';
+  return readJson(store,key('season-fixtures',league,text(season||'unknown')),null);
+}
+
 export async function readInternalTeamContext(env,rawTeamId,{season='current'}={}){
   const store=memoryStore(env);if(!store)return{model:MODEL,available:false,reason:'WAREHOUSE_KV_MISSING'};
   const canonicalTeamId=text(rawTeamId).startsWith('api-football:team:')?text(rawTeamId):teamId(rawTeamId);
@@ -203,4 +209,4 @@ export async function readInternalMatchContext(env,input={}){
 
 export async function getPrivateWarehouseCoverage(env){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,key('coverage'),{model:MODEL,available:true,private:true,counts:{},datasets:{}});}
 
-export const PRIVATE_FOOTBALL_WAREHOUSE=Object.freeze({MODEL,PREFIX,TEAM_HISTORY_LIMIT,TEAM_TRANSFER_LIMIT,TEAM_NEWS_LIMIT,FIXTURE_EVENT_LIMIT,FIXTURE_PLAYER_LIMIT});
+export const PRIVATE_FOOTBALL_WAREHOUSE=Object.freeze({MODEL,PREFIX,TEAM_HISTORY_LIMIT,TEAM_TRANSFER_LIMIT,TEAM_NEWS_LIMIT,FIXTURE_EVENT_LIMIT,FIXTURE_PLAYER_LIMIT,coverageCountSemantics:'LEGACY_MAX_PARTITION_UNTIL_GLOBAL_AUDIT'});
