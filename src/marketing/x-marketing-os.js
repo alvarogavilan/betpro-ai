@@ -18,7 +18,7 @@ const GROWTH_CALENDAR = Object.freeze({
   }),
   1: Object.freeze({
     9:{content:'Una cuota baja no garantiza un acierto. BetPro AI compara probabilidad implícita, precio justo, dispersión y riesgo antes de hablar de Value.',evidenceReference:'betpro-bible:market-value-discipline:v1'},
-    13:{content:'Comenzamos la semana con un filtro claro: Bet365 verificable, dos casas adicionales, evidencia completa y comité sin vetos.',evidenceReference:'betpro-bible:governed-pick-pipeline:v1'},
+    13:{content:'Comenzamos la semana con un filtro claro: Bet365 verificable y fresca, evidencia completa, Value positivo y comité sin vetos.',evidenceReference:'betpro-bible:governed-pick-pipeline:v1'},
     18:{content:'Un movimiento de cuota puede informar, pero nunca sustituye la lectura deportiva. Precio y partido deben contar la misma historia.',evidenceReference:'betpro-bible:market-sporting-alignment:v1'},
     21:{content:'¿Mayor probabilidad o mayor margen de Value? No existe una respuesta aislada: importa cuánto pagas por cada escenario.',evidenceReference:'betpro-bible:probability-price-tradeoff:v1'},
   }),
