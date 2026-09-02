@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { liveLane, buildLiveCanonicalPick, evaluateLiveConsensusCandidate } from '../../src/orchestration/governed-pick-review-cycle.js';
 
-// Companion to tests/intelligence/referee-context-evidence-wiring.test.js and
-// tests/intelligence/venue-context-evidence-wiring.test.js, for the LIVE lane: proves the real
-// referee-card-tendency and venue-altitude context already curated for PREMATCH also reach a real
-// LIVE canonical pick's dossier -- seeded through the real ingestion functions (never a
-// reimplemented mock) and read back through the real, unmodified liveLane()/buildLiveCanonicalPick.
+// Companion to tests/intelligence/referee-context-evidence-wiring.test.js,
+// tests/intelligence/venue-context-evidence-wiring.test.js, and
+// tests/intelligence/weather-context-evidence-wiring.test.js, for the LIVE lane: proves the real
+// referee-card-tendency, venue-altitude, and per-fixture weather context already curated for
+// PREMATCH also reach a real LIVE canonical pick's dossier -- seeded through the real ingestion
+// functions (never a reimplemented mock) and read back through the real, unmodified
+// liveLane()/buildLiveCanonicalPick.
 
 function kv() {
   const values = new Map();
@@ -57,7 +59,7 @@ const profiles = [
   { name: 'Villarreal', teamId: '552', matches: 20, source: 'teamProfiles' }
 ];
 
-test('a real LIVE candidate dossier carries real referee and venue context through liveLane end to end', async () => {
+test('a real LIVE candidate dossier carries real referee, venue, and weather context through liveLane end to end', async () => {
   const directory = await import('../../src/intelligence/private-football-directory.js');
   const warehouse = await import('../../src/intelligence/private-football-warehouse.js');
   const stadiumContext = await import('../../src/intelligence/private-stadium-context.js');
@@ -79,6 +81,10 @@ test('a real LIVE candidate dossier carries real referee and venue context throu
 
   // Real venue altitude context seed: exactly what private-venue-altitude-backfill.js persists.
   await stadiumContext.upsertPrivateStadiumContext(env, { venueId: 556, name: 'Estadio Hernando Siles', city: 'La Paz', country: 'Bolivia', elevationM: 3637 });
+
+  // Real per-fixture weather seed: exactly what private-fixture-weather-backfill.js persists via
+  // ingestFixtureWeather() -- the same fixture-detail record referee events are stored under.
+  await warehouse.ingestFixtureWeather(env, 700123, { temperatureC: 11.4, windKph: 9, windDirectionDeg: 140, precipitationMm: 0, mode: 'forecast', observedAt: NOW_ISO }, { source: 'open-meteo' });
 
   await env.LIVE_KV.put('teamProfiles', JSON.stringify(profiles));
 
@@ -103,6 +109,11 @@ test('a real LIVE candidate dossier carries real referee and venue context throu
   assert.equal(scheduledFixture.venueContext.city, 'La Paz');
   assert.equal(scheduledFixture.venueContext.physical.altitudeBand, 'VERY_HIGH');
   assert.equal(scheduledFixture.venueContext.physical.elevationM, 3637);
+
+  assert.equal(scheduledFixture.weatherContext.available, true);
+  assert.equal(scheduledFixture.weatherContext.temperatureC, 11.4);
+  assert.equal(scheduledFixture.weatherContext.windKph, 9);
+  assert.equal(scheduledFixture.weatherContext.mode, 'forecast');
 
   // The committee gate itself is untouched by this enrichment -- still approved on real
   // homeForm/awayForm/market/live evidence exactly as before this wiring existed.
@@ -131,14 +142,19 @@ test('a LIVE dossier still builds fine, with honest available:false context, whe
   assert.equal(scheduledFixture.refereeContext.reason, 'REFEREE_NAME_REQUIRED');
   assert.equal(scheduledFixture.venue.id, null);
   assert.equal(scheduledFixture.venueContext, null);
+  // Weather was never backfilled for this fixture in this test's KV -- getPrivateFixtureWeatherContext
+  // must report an honest available:false, never a fabricated "clear skies" default.
+  assert.equal(scheduledFixture.weatherContext.available, false);
+  assert.equal(scheduledFixture.weatherContext.reason, 'FIXTURE_NOT_YET_INGESTED');
   assert.equal(pick.dossier.committee.approved, true);
 });
 
-test('buildLiveCanonicalPick still works exactly as before when called directly without referee/venue context (existing call sites unaffected)', () => {
+test('buildLiveCanonicalPick still works exactly as before when called directly without referee/venue/weather context (existing call sites unaffected)', () => {
   const consensus = evaluateLiveConsensusCandidate(selectedCandidate, liveQuotes);
   const built = buildLiveCanonicalPick({ event: liveEventWithRefereeAndVenue(), scan: { generatedAt: NOW_ISO }, profiles, consensus });
   assert.equal(built.ok, true, `buildLiveCanonicalPick blockers: ${JSON.stringify(built.blockers)}`);
   const scheduledFixture = built.pick.dossier.evidence.sporting.scheduledFixture;
   assert.equal(scheduledFixture.refereeContext, null);
   assert.equal(scheduledFixture.venueContext, null);
+  assert.equal(scheduledFixture.weatherContext, null);
 });
