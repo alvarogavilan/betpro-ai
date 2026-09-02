@@ -57,3 +57,18 @@ test('legacy recovery reports missing canonical date and teams separately',async
   assert.equal(result.ok,false);
   assert.equal(result.error,'OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED');
 });
+
+test('exact legacy recovery still runs when the primary fixture lookup throws',async()=>{
+  let calls=0;
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test'},'obsolete-id',{
+    record:{publication:{kickoff:'2026-09-01T19:00:00Z',homeTeam:'Home',awayTeam:'Away'}},
+    requestRows:async({url})=>{
+      calls+=1;
+      if(url.includes('?id='))throw new Error('primary unavailable');
+      return[{fixture:{id:88,status:{short:'FT'}},teams:{home:{name:'Home'},away:{name:'Away'}},goals:{home:2,away:0}}];
+    }
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.source,'api-football-exact-team-date-recovery');
+  assert.equal(calls,2);
+});
