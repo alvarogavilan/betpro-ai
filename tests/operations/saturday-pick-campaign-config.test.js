@@ -21,7 +21,11 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   assert.match(wrangler,/crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
   assert.match(wrangler,/BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"/);
-  assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"/);
+  // 2026-08-28 (f1dbfd3d, "Restore governed LIVE-only mode and keep approved X publishing"):
+  // an explicit CEO recovery decision re-enabled the repo's existing LIVE-only isolation so
+  // PREMATCH acquisition stops consuming provider capacity while LIVE, private human review,
+  // Shadow Ledger and approved X publishing stay intact -- deliberately "true".
+  assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"/);
   // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
   // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
   // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).

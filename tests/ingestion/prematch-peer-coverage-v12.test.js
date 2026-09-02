@@ -42,5 +42,9 @@ test('production requests two bookmaker regions and the governed prematch market
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   assert.match(wrangler,/BETPRO_THE_ODDS_API_REGIONS = "eu,uk"/);
   assert.match(wrangler,/BETPRO_THE_ODDS_API_MARKETS = "h2h,totals,btts,spreads"/);
-  assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"/);
+  // 2026-08-28 (f1dbfd3d, "Restore governed LIVE-only mode and keep approved X publishing"):
+  // an explicit CEO recovery decision re-enabled the repo's existing LIVE-only isolation so
+  // PREMATCH acquisition stops consuming provider capacity while LIVE, private human review,
+  // Shadow Ledger and approved X publishing stay intact -- deliberately "true".
+  assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"/);
 });
