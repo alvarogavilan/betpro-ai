@@ -19,6 +19,7 @@ async function writeJson(kv,key,value,ttl=3600){if(!kv?.put)return false;try{awa
 function isLiveUniverseRequest(url=''){try{const parsed=new URL(url);return parsed.pathname.endsWith('/fixtures')&&parsed.searchParams.get('live')==='all';}catch{return false;}}
 function rotateRows(rows=[],start=0){if(!Array.isArray(rows)||rows.length<=1)return Array.isArray(rows)?rows:[];const safe=((Number(start)||0)%rows.length+rows.length)%rows.length;return rows.slice(safe).concat(rows.slice(0,safe));}
 function deepLiveMinute(nowMs=Date.now()){return DEEP_LIVE_MINUTES.has(new Date(nowMs).getUTCMinutes());}
+function nearestLiveBlocker(scan={}){const events=Array.isArray(scan?.events)?scan.events:[];const eventBlockers=events.map(event=>text(event?.radar?.bet365SignalDiagnostics?.finalBlocker)).filter(Boolean);const meaningful=eventBlockers.find(code=>code!=='LIVE_MARKET_QUOTES_REQUIRED');return meaningful||eventBlockers[0]||scan?.marketCoverage?.blocker||null;}
 
 export function buildRotatingLiveRequestRows(env={},nowMs=Date.now(),baseRequestRows=requestApiFootballRows,telemetry={}){
   return async function rotatingRequestRows(args={}){
@@ -76,7 +77,7 @@ export async function runFastLiveCycle(env={},options={}){
     ok:Boolean(scan?.ok)&&!error,
     error,
     universe:{count:Number(rotation.universeCount||0),rotationStart:Number(rotation.rotationStart||0),rotationNext:Number(rotation.rotationNext||0),fixtureIds:rotation.fixtureIds||[],competitions:rotation.competitions||[]},
-    scan:{mode:scan?.mode||null,liveFixturesReceived:Number(scan?.liveFixturesReceived||0),eventsAnalyzed:Number(scan?.eventsAnalyzed||0),actionableEvents:Number(scan?.actionableEvents||0),picksReady:Number(scan?.picksReady||0),blocker:scan?.marketCoverage?.blocker||null,bet365PayloadFixtures:Number(scan?.bet365Verification?.payloadFixturesReceived||0),bet365Matched:Number(scan?.bet365Verification?.automaticFeed?.diagnostics?.matches?.filter?.(row=>row?.matched===true)?.length||0),candidateFilterDiagnostics:(Array.isArray(scan?.events)?scan.events:[]).slice(0,3).map(event=>({fixtureId:event?.fixtureId??null,blocker:event?.radar?.bet365SignalDiagnostics?.finalBlocker||null,totalNormalizedQuotes:Number(event?.radar?.bet365SignalDiagnostics?.totalNormalizedQuotes||0),totalBet365Quotes:Number(event?.radar?.bet365SignalDiagnostics?.totalBet365Quotes||0),candidateFilters:(Array.isArray(event?.radar?.bet365SignalDiagnostics?.candidateFilters)?event.radar.bet365SignalDiagnostics.candidateFilters:[]).slice(0,12)}))},
+    scan:{mode:scan?.mode||null,liveFixturesReceived:Number(scan?.liveFixturesReceived||0),eventsAnalyzed:Number(scan?.eventsAnalyzed||0),actionableEvents:Number(scan?.actionableEvents||0),picksReady:Number(scan?.picksReady||0),blocker:nearestLiveBlocker(scan),bet365PayloadFixtures:Number(scan?.bet365Verification?.payloadFixturesReceived||0),bet365Matched:Number(scan?.bet365Verification?.automaticFeed?.diagnostics?.matches?.filter?.(row=>row?.matched===true)?.length||0),candidateFilterDiagnostics:(Array.isArray(scan?.events)?scan.events:[]).slice(0,3).map(event=>({fixtureId:event?.fixtureId??null,blocker:event?.radar?.bet365SignalDiagnostics?.finalBlocker||null,totalNormalizedQuotes:Number(event?.radar?.bet365SignalDiagnostics?.totalNormalizedQuotes||0),totalBet365Quotes:Number(event?.radar?.bet365SignalDiagnostics?.totalBet365Quotes||0),candidateFilters:(Array.isArray(event?.radar?.bet365SignalDiagnostics?.candidateFilters)?event.radar.bet365SignalDiagnostics.candidateFilters:[]).slice(0,12)}))},
     sidecars:sidecars.map(item=>({ok:item?.ok===true,skipped:item?.skipped===true,reason:item?.reason||item?.error||null})),
     safety:{automaticBetting:false,publish:false,humanReviewRequired:true}
   };
@@ -86,5 +87,5 @@ export async function runFastLiveCycle(env={},options={}){
 
 export async function readFastLiveStatus(env={}){return readJson(store(env),FAST_LIVE_STATUS_KEY,null);}
 
-export{DEEP_LIVE_MINUTES,deepLiveMinute};
+export{DEEP_LIVE_MINUTES,deepLiveMinute,nearestLiveBlocker};
 export default{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,buildRotatingLiveRequestRows,runFastLiveCycle,readFastLiveStatus};
