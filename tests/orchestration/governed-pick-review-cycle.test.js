@@ -66,35 +66,26 @@ test('requests one idempotent two-leg combination review from two distinct succe
   assert.equal(result.metrics.combinationReviewRequested,true);
 });
 
-// 2026-09-02 (commit bd047a92, "restore mandatory 3-bookmaker LIVE consensus"): Bet365 is
-// mandatory but no longer sufficient on its own -- src/policy/live-policy.js now requires
-// LIVE_MINIMUM_BOOKMAKERS_REQUIRED=3 distinct bookmakers with LIVE_PEER_DEPTH_OPTIONAL=false.
-// This locks in the restored gate: Bet365-only and Bet365-plus-one-peer both stay blocked with
-// THREE_BOOKMAKER_CONSENSUS_REQUIRED; only a genuine 3rd distinct bookmaker clears it.
-test('LIVE requires Bet365 plus at least two peer bookmakers as the mandatory 3-bookmaker consensus gate',async()=>{
+// 2026-09-02: the account owner explicitly authorized a Bet365-only LIVE gate (see
+// docs/LIVE_POLICY_AUTHORITY.md) -- src/policy/live-policy.js has LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1,
+// LIVE_PEER_DEPTH_OPTIONAL=true. A lone exact Bet365 quote is sufficient; peers are optional context.
+test('LIVE accepts exact fresh Bet365 as the sole bookmaker-count hard gate while peers remain auxiliary',async()=>{
   const {fetchLiveConsensus}=await loadModule();
   const now='2026-07-21T15:00:00.000Z';
   const payload={updatedAt:now,bookmakers:{
     Bet365:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2}]}]
   }};
-  const bet365Only=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
-  assert.equal(bet365Only.ok,false);
-  assert.equal(bet365Only.bookmakerCount,1);
-  assert.equal(bet365Only.bet365.bookmaker,'Bet365');
-  assert.equal(bet365Only.peerDepthOptional,false);
-  assert.deepEqual(bet365Only.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  const one=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
+  assert.equal(one.ok,true);
+  assert.equal(one.bookmakerCount,1);
+  assert.equal(one.bet365.bookmaker,'Bet365');
+  assert.equal(one.peerDepthOptional,true);
+  assert.deepEqual(one.blockers,[]);
 
-  const withOnePeerPayload={...payload,bookmakers:{...payload.bookmakers,SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}]}};
-  const withOnePeer=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withOnePeerPayload),{status:200})});
-  assert.equal(withOnePeer.ok,false);
-  assert.equal(withOnePeer.bookmakerCount,2);
-  assert.deepEqual(withOnePeer.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
-
-  const withTwoPeersPayload={...withOnePeerPayload,bookmakers:{...withOnePeerPayload.bookmakers,Unibet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:1.98}]}]}};
-  const withTwoPeers=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withTwoPeersPayload),{status:200})});
-  assert.equal(withTwoPeers.ok,true);
-  assert.equal(withTwoPeers.bookmakerCount,3);
-  assert.deepEqual(withTwoPeers.blockers,[]);
+  const withPeerPayload={...payload,bookmakers:{...payload.bookmakers,SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}]}};
+  const withPeer=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withPeerPayload),{status:200})});
+  assert.equal(withPeer.ok,true);
+  assert.equal(withPeer.bookmakerCount,2);
 });
 
 test('fetchLiveConsensus never fires an uncoordinated direct request while the shared odds-api.io cooldown is active',async()=>{
@@ -112,9 +103,6 @@ test('fetchLiveConsensus never fires an uncoordinated direct request while the s
   assert.equal(result.blockers.includes('ODDS_API_IO_RATE_LIMITED'),true);
 });
 
-// 2026-09-02 (commit bd047a92): a real governed LIVE pick now requires the restored 3-bookmaker
-// consensus (consensus() below), not the superseded Bet365-only assumption -- see the mandatory
-// consensus gate test above.
 test('LIVE builds a governed canonical pick and reaches PENDING_HUMAN_REVIEW when all evidence gates are valid',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
   const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});

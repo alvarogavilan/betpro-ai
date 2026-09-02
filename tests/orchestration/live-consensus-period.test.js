@@ -29,12 +29,12 @@ test('exact LIVE quotes require market, selection, line and period',async()=>{
   assert.equal(matched.every(item=>item.period==='1h'),true);
 });
 
-test('full-time peers cannot complete a first-half three-bookmaker consensus',async()=>{
+test('full-time peers do not count toward a first-half candidate, but exact Bet365 alone still clears the gate',async()=>{
   const {evaluateLiveConsensusCandidate}=await loadModule();
   const result=evaluateLiveConsensusCandidate(candidate('1h'),[quote('Bet365','1h'),quote('Winamax FR','live'),quote('SingBet','live')]);
-  assert.equal(result.ok,false);
+  assert.equal(result.ok,true);
   assert.equal(result.bookmakerCount,1);
-  assert.ok(result.blockers.includes('THREE_BOOKMAKER_CONSENSUS_REQUIRED'));
+  assert.deepEqual(result.blockers,[]);
 });
 
 test('three distinct matching first-half quotes satisfy period-aware consensus',async()=>{
