@@ -35,6 +35,11 @@ const event = {
   competition: 'La Liga',
   homeTeam: 'Real Sociedad',
   awayTeam: 'Villarreal',
+  // 2026-09-02 (commit b4cf778e, "bind warehouse evidence to canonical team IDs"): a governed
+  // LIVE pick now requires homeTeamId/awayTeamId that resolve to the exact profile's own
+  // canonical team identity.
+  homeTeamId: '551',
+  awayTeamId: '552',
   minute: 62,
   scoreline: { home: 1, away: 1, total: 2 },
   radar: {
@@ -52,8 +57,8 @@ const event = {
 const scan = { generatedAt: NOW_ISO };
 
 const profiles = [
-  { name: 'Real Sociedad', matches: 20, source: 'teamProfiles' },
-  { name: 'Villarreal', matches: 20, source: 'teamProfiles' }
+  { name: 'Real Sociedad', teamId: '551', matches: 20, source: 'teamProfiles' },
+  { name: 'Villarreal', teamId: '552', matches: 20, source: 'teamProfiles' }
 ];
 
 test('one realistic three-bookmaker Bet365-verified live candidate reaches PENDING_HUMAN_REVIEW end-to-end', async () => {

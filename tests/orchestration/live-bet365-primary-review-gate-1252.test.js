@@ -4,6 +4,9 @@ const assert=require('node:assert/strict');
 let sequence=0;
 async function loadModule(){sequence+=1;return import(`../../src/orchestration/governed-pick-review-cycle.js?bet365Gate=${sequence}`);}
 
+// 2026-09-02: the account owner explicitly authorized a Bet365-only LIVE gate (see
+// docs/LIVE_POLICY_AUTHORITY.md) -- src/policy/live-policy.js has LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1,
+// LIVE_PEER_DEPTH_OPTIONAL=true. A lone exact Bet365 quote clears the gate; peers are optional context.
 test('LIVE bookmaker gate accepts one exact Bet365 quote and treats peers as optional',async()=>{
   const {evaluateLiveConsensusCandidate}=await loadModule();
   const selected={market:'next_goal',selection:'home',line:null,period:'live'};
