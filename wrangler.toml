@@ -1,4 +1,4 @@
-# Deployment marker: live-three-bookmaker-recovery-2026-09-02-v4
+# Deployment marker: live-bet365-only-user-authorized-2026-09-02-v1
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "live-three-bookmaker-recovery-2026-09-02-v4"
+BETPRO_RUNTIME_BUILD = "live-bet365-only-user-authorized-2026-09-02-v1"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -42,7 +42,10 @@ BETPRO_LIVE_BET365_QUERY_LIMIT = "2"
 BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
-# CEO LIVE policy: Bet365 remains mandatory and governed LIVE promotion requires >=3 exact bookmakers total.
+# LIVE policy authorized directly by the account owner in this session (2026-09-02): Bet365 is
+# the only bookmaker required for LIVE; a real multi-bookmaker cross-check is not achievable
+# today because the odds-api.io account plan only covers Bet365 + Winamax FR (issue #837). This
+# supersedes the earlier >=3-bookmaker requirement for LIVE only. All other gates are unchanged.
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
 # Combinations are PREMATCH-only. PREMATCH is currently isolated, so the automatic combination lane stays off.
@@ -51,15 +54,14 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 # The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
-# Bet365 is mandatory; the governed policy still requires >=3 exact books on the same
-# fixture/market/selection/line/period (src/policy/live-policy.js), enforced against whatever
-# quotes actually come back. This basket is capped at the odds-api.io account's real subscribed
-# plan (issue #837: requesting names outside the plan 403s the entire response, opportunistic
-# Bet365 supplement included) -- it is not itself a coverage ceiling for the >=3 gate. If the
-# account plan has since been upgraded to cover more bookmakers, or a second LIVE peer provider
-# is wired in, this basket should grow to match, but never past what the account can actually serve.
+# PREMATCH still uses its own separate >=3-bookmaker gate (feed-pipeline.js MIN_VALID_BOOKMAKERS)
+# and is currently isolated (BETPRO_LIVE_SKIP_PREMATCH_FEED below), so its basket stays capped at
+# the odds-api.io account's real plan (Bet365 + Winamax FR, issue #837) rather than reduced further.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
+# LIVE is Bet365-only per the owner-authorized policy above; the legacy CONSENSUS_BOOKMAKERS
+# variable name is retained for runtime compatibility only. Do not add peer bookmakers or
+# reintroduce a bookmaker-count promotion gate for LIVE without a new, explicit owner decision.
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
 # LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle normally
 # forces a fresh provider read; 45s allows same-minute reuse by player-prop parsing.
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
@@ -67,7 +69,7 @@ BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
 # whenever possible, so player-market coverage does not need a duplicate provider request.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-02-three-bookmaker-recovery-v4"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-02-bet365-only-user-authorized-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
