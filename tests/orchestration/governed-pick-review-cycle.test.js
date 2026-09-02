@@ -11,9 +11,13 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-function simplePick(id,fixtureId){return{id,eventId:fixtureId};}
+// 2026-08-31 (commit 8ab440a8, "remove peer-bookmaker veto and enforce 1.40 floor"): handoffLane
+// now filters out any pick without a real reference-bookmaker price >= the 1.40 global floor
+// (src/policy/live-policy.js LIVE_MINIMUM_DECIMAL_ODDS, unchanged) -- a bare {id,eventId} pick
+// is correctly excluded, not a bug.
+function simplePick(id,fixtureId){return{id,eventId:fixtureId,odds:{referenceBookmakerOdd:2,price:2}};}
 function liveEvent(){return{
-  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:64,scoreline:'0-0',
+  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',homeTeamId:'501',awayTeamId:'502',minute:64,scoreline:'0-0',
   radar:{
     bestVerifiedMarket:{market:'next_goal',selection:'home',line:null,modelProbability:0.64,edge:0.14,expectedValue:0.28,opportunityScore:84,confidence:0.76},
     signalCount:4,dominantSide:'home',momentumScore:72,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home'],
@@ -27,7 +31,7 @@ function consensus(){const timestamp='2026-07-21T15:00:00.000Z';const quotes=[
   {bookmaker:'Unibet',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:1.98}
 ];return{ok:true,quotes,bookmakerCount:3,bet365:quotes[0],peerDepthOptional:true,peerBookmakers:['SingBet','Unibet'],blockers:[]};}
 function bet365OnlyConsensus(){const timestamp='2026-07-21T15:00:00.000Z';const quote={bookmaker:'Bet365',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:2};return{ok:true,quotes:[quote],bookmakerCount:1,bet365:quote,peerDepthOptional:true,peerBookmakers:[],blockers:[]};}
-function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
+function profiles(){return[{name:'Alpha',teamId:'501',matches:20,form:{wins:12}},{name:'Beta',teamId:'502',matches:18,form:{wins:7}}];}
 
 test('hands every cached governed prematch candidate to private review instead of only the best pick',async()=>{
   const {runGovernedPickReviewCycle,FEED_CACHE_KEY}=await loadModule();
@@ -62,23 +66,35 @@ test('requests one idempotent two-leg combination review from two distinct succe
   assert.equal(result.metrics.combinationReviewRequested,true);
 });
 
-test('LIVE accepts exact fresh Bet365 as the sole bookmaker-count hard gate while peers remain auxiliary',async()=>{
+// 2026-09-02 (commit bd047a92, "restore mandatory 3-bookmaker LIVE consensus"): Bet365 is
+// mandatory but no longer sufficient on its own -- src/policy/live-policy.js now requires
+// LIVE_MINIMUM_BOOKMAKERS_REQUIRED=3 distinct bookmakers with LIVE_PEER_DEPTH_OPTIONAL=false.
+// This locks in the restored gate: Bet365-only and Bet365-plus-one-peer both stay blocked with
+// THREE_BOOKMAKER_CONSENSUS_REQUIRED; only a genuine 3rd distinct bookmaker clears it.
+test('LIVE requires Bet365 plus at least two peer bookmakers as the mandatory 3-bookmaker consensus gate',async()=>{
   const {fetchLiveConsensus}=await loadModule();
   const now='2026-07-21T15:00:00.000Z';
   const payload={updatedAt:now,bookmakers:{
     Bet365:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2}]}]
   }};
-  const one=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
-  assert.equal(one.ok,true);
-  assert.equal(one.bookmakerCount,1);
-  assert.equal(one.bet365.bookmaker,'Bet365');
-  assert.equal(one.peerDepthOptional,true);
-  assert.deepEqual(one.blockers,[]);
+  const bet365Only=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
+  assert.equal(bet365Only.ok,false);
+  assert.equal(bet365Only.bookmakerCount,1);
+  assert.equal(bet365Only.bet365.bookmaker,'Bet365');
+  assert.equal(bet365Only.peerDepthOptional,false);
+  assert.deepEqual(bet365Only.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
 
-  const withPeerPayload={...payload,bookmakers:{...payload.bookmakers,SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}]}};
-  const withPeer=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withPeerPayload),{status:200})});
-  assert.equal(withPeer.ok,true);
-  assert.equal(withPeer.bookmakerCount,2);
+  const withOnePeerPayload={...payload,bookmakers:{...payload.bookmakers,SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}]}};
+  const withOnePeer=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withOnePeerPayload),{status:200})});
+  assert.equal(withOnePeer.ok,false);
+  assert.equal(withOnePeer.bookmakerCount,2);
+  assert.deepEqual(withOnePeer.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+
+  const withTwoPeersPayload={...withOnePeerPayload,bookmakers:{...withOnePeerPayload.bookmakers,Unibet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:1.98}]}]}};
+  const withTwoPeers=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withTwoPeersPayload),{status:200})});
+  assert.equal(withTwoPeers.ok,true);
+  assert.equal(withTwoPeers.bookmakerCount,3);
+  assert.deepEqual(withTwoPeers.blockers,[]);
 });
 
 test('fetchLiveConsensus never fires an uncoordinated direct request while the shared odds-api.io cooldown is active',async()=>{
@@ -96,13 +112,16 @@ test('fetchLiveConsensus never fires an uncoordinated direct request while the s
   assert.equal(result.blockers.includes('ODDS_API_IO_RATE_LIMITED'),true);
 });
 
-test('Bet365-only LIVE builds a governed canonical pick and reaches PENDING_HUMAN_REVIEW when all evidence gates are valid',async()=>{
+// 2026-09-02 (commit bd047a92): a real governed LIVE pick now requires the restored 3-bookmaker
+// consensus (consensus() below), not the superseded Bet365-only assumption -- see the mandatory
+// consensus gate test above.
+test('LIVE builds a governed canonical pick and reaches PENDING_HUMAN_REVIEW when all evidence gates are valid',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
-  const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:bet365OnlyConsensus()});
+  const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});
   assert.equal(built.ok,true);
   assert.equal(built.pick.fixture.live,true);
   assert.equal(built.pick.odds.referenceBookmaker,'Bet365');
-  assert.equal(built.pick.availableOdds.length,1);
+  assert.equal(built.pick.availableOdds.length,3);
   assert.equal(built.pick.committee.approved,true);
   assert.equal(built.pick.dossier.evidence.historical.sampleSize,18);
   const proposal=proposalFromCanonicalPick(built.pick,{now:'2026-07-21T15:00:01.000Z'});
