@@ -72,10 +72,11 @@ BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
 BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
-# When the completed 60s radar proves the LIVE universe is empty, use a bounded eight-request idle lane.
-# The lane never runs before or during LIVE acquisition and remains below the configured provider budget.
+# After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
+# Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "8"
+BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
 # PREMATCH acquisition remains isolated while LIVE recovery is proven.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"
 
