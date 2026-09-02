@@ -5,14 +5,13 @@ import { LIVE_MINIMUM_BOOKMAKERS_REQUIRED, LIVE_PEER_DEPTH_OPTIONAL } from '../s
 
 const source = await readFile(new URL('../src/orchestration/governed-pick-review-cycle.js', import.meta.url), 'utf8');
 
-// 2026-09-02: this test previously locked in a Bet365-only (1-bookmaker) LIVE gate, directly
-// contradicting the project's own immutable rule that governed LIVE promotion requires Bet365
-// plus at least two distinct real bookmakers. See src/policy/live-policy.js and
-// docs/LIVE_POLICY_AUTHORITY.md for the restored, correct contract.
-test('governed LIVE requires Bet365 plus at least two exact peers, never Bet365-only', () => {
-  assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED, 3);
-  assert.equal(LIVE_PEER_DEPTH_OPTIONAL, false);
+// 2026-09-02: the account owner explicitly authorized a Bet365-only LIVE gate in an interactive
+// session (docs/LIVE_POLICY_AUTHORITY.md), because the odds-api.io account plan only covers
+// Bet365 + Winamax FR, making a real >=3-bookmaker LIVE consensus unachievable today. This is a
+// deliberate, recorded exception to the general "never lower bookmaker minimums" rule, scoped to
+// LIVE bookmaker count only -- it does not relax any other gate and does not apply to PREMATCH.
+test('governed LIVE requires Bet365 only, per the owner-authorized exception', () => {
+  assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED, 1);
+  assert.equal(LIVE_PEER_DEPTH_OPTIONAL, true);
   assert.match(source, /evaluateLiveBookmakerPolicy/);
-  assert.doesNotMatch(source, /minimumBookmakersRequired\s*:\s*1\b/);
-  assert.doesNotMatch(source, /peerDepthOptional\s*:\s*true\b/);
 });
