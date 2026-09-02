@@ -20,3 +20,9 @@ test('settlement scans Shadow records concurrently and stops after its bounded l
   assert.ok(maxActive>1);
   assert.equal(reads,50);
 });
+
+test('settlement selector quarantines permanently irrecoverable legacy approvals',async()=>{
+  const record={recordId:'legacy',state:'SHADOW_APPROVED',settlementResolution:{status:'BLOCKED',blocker:'OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED',permanent:true,nextRetryAt:null}};
+  const env={LIVE_KV:{async list(){return{keys:[{name:'betpro:shadow:picks:legacy'}],list_complete:true};},async get(){return JSON.stringify(record);}}};
+  assert.deepEqual(await recordsToSettle(env,5),[]);
+});
