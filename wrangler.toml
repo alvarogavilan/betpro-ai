@@ -51,9 +51,15 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 # The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
-# Bet365 is mandatory; peers are required to reach >=3 exact books on the same fixture/market/selection/line/period.
-BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
-BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR,SingBet,William Hill,Betway"
+# Bet365 is mandatory; the governed policy still requires >=3 exact books on the same
+# fixture/market/selection/line/period (src/policy/live-policy.js), enforced against whatever
+# quotes actually come back. This basket is capped at the odds-api.io account's real subscribed
+# plan (issue #837: requesting names outside the plan 403s the entire response, opportunistic
+# Bet365 supplement included) -- it is not itself a coverage ceiling for the >=3 gate. If the
+# account plan has since been upgraded to cover more bookmakers, or a second LIVE peer provider
+# is wired in, this basket should grow to match, but never past what the account can actually serve.
+BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
+BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"
 # LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle normally
 # forces a fresh provider read; 45s allows same-minute reuse by player-prop parsing.
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"

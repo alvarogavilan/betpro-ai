@@ -36,7 +36,12 @@ test('executable LIVE authority requires Bet365 plus at least two exact peers',(
   assert.deepEqual(peersWithoutBet365.blockers,['BET365_VERIFICATION_REQUIRED']);
 });
 
-test('runtime config requests enough bookmakers to satisfy the governed gate',()=>{
+// The governed >=3-bookmaker gate lives in evaluateLiveBookmakerPolicy and is checked against
+// whatever quotes odds-api.io actually returns for a fixture/market -- the request basket below
+// is a separate concern, capped at the odds-api.io account's real subscribed plan (issue #837:
+// requesting names outside the plan 403s the entire response). It must include Bet365 but must
+// not be widened past what the account can actually serve.
+test('runtime config requests Bet365 within the subscribed odds-api.io plan and delegates the gate to the policy module',()=>{
   const source=readFileSync('src/orchestration/governed-pick-review-cycle.js','utf8');
   const config=readFileSync('wrangler.toml','utf8');
   const authority=readFileSync('docs/LIVE_POLICY_AUTHORITY.md','utf8');
@@ -45,7 +50,7 @@ test('runtime config requests enough bookmakers to satisfy the governed gate',()
   const liveLine=config.split('\n').find(line=>line.startsWith('BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS'))||'';
   assert.match(liveLine,/Bet365/);
   const configured=liveLine.split('=')[1]?.replaceAll('"','').split(',').map(value=>value.trim()).filter(Boolean)||[];
-  assert.ok(new Set(configured.map(value=>value.toLowerCase())).size>=3,'LIVE config must request at least three distinct bookmakers');
+  assert.deepEqual(configured.map(value=>value.toLowerCase()),['bet365','winamax fr']);
   assert.match(authority,/minimumBookmakersRequired: 3/);
   assert.match(authority,/peerDepthOptional: false/);
   assert.match(authority,/THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
