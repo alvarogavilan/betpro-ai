@@ -192,6 +192,10 @@ export async function ingestVenue(env,rawVenueId,venue={},meta={}){
   return{ok:true,venueId:canonicalVenueId,record};
 }
 export async function readVenue(env,rawVenueId){const store=memoryStore(env);if(!store)return null;return readJson(store,key('venue',venueId(rawVenueId)),null);}
+export async function readFixtureDetail(env,rawFixtureId){
+  const store=memoryStore(env);if(!store)return null;
+  return readJson(store,key('fixture-detail',fixtureId(rawFixtureId)),null);
+}
 
 export async function readSeasonFixturePartition(env,rawLeagueId,season){
   const store=memoryStore(env);if(!store)return null;
