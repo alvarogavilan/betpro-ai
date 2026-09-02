@@ -6,6 +6,7 @@ import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './li
 import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } from '../intelligence/private-football-daily-refresh-v3.js';
 import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
+import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -20,7 +21,7 @@ function scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx,refres
 function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 
 export default{
-  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);return runtime.fetch(request,env,ctx);},
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);if(path==='/live/settlement-status')return settlementOperationalStatusResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
     if(controller?.cron===FAST_LIVE_CRON)return runFastLiveCycle(env,{nowMs:scheduledTime(controller)});
     if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)})]);
