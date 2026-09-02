@@ -1,6 +1,9 @@
 name: CI
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -24,7 +27,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate Pull Request
+    name: Validate Repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -43,7 +46,7 @@ jobs:
           set -euo pipefail
           if [[ "${{ github.event_name }}" != "pull_request" ]]; then
             echo 'heavy=true' >> "$GITHUB_OUTPUT"
-            echo 'Manual CI request: full validation required.'
+            echo 'Non-PR CI request: full validation required.'
             exit 0
           fi
           if ! git rev-parse HEAD^1 >/dev/null 2>&1; then
