@@ -183,6 +183,11 @@ export async function ingestTeamNews(env,rawTeamId,items=[],meta={}){
   return{ok:true,teamId:canonicalTeamId,count:stored.count};
 }
 
+export async function readFixtureDetail(env,rawFixtureId){
+  const store=memoryStore(env);if(!store)return null;
+  return readJson(store,key('fixture-detail',fixtureId(rawFixtureId)),null);
+}
+
 export async function readSeasonFixturePartition(env,rawLeagueId,season){
   const store=memoryStore(env);if(!store)return null;
   const league=competitionId(rawLeagueId)||text(rawLeagueId)||'unknown';
