@@ -7,8 +7,11 @@ async function loadModule(){sequence+=1;return import(`../../src/orchestration/g
 const TIMESTAMP='2026-07-22T17:20:00.000Z';
 function quote(bookmaker,period='1h',decimalOdd=2.05){return{bookmaker,market:'total_goals',period,selection:'over',line:0.5,timestamp:TIMESTAMP,decimalOdd};}
 function candidate(period='1h'){return{market:'first_half_total_goals_live',selection:'over',period,line:0.5,modelProbability:0.62,edge:0.1322,expectedValue:0.271,opportunityScore:82,confidence:0.73,bet365Verified:true,selectionEligible:true};}
-function event(){return{fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:32,scoreline:'0-0',radar:{signalCount:5,dominantSide:'home',momentumScore:73,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home','possession:home'],suggestedThesis:'Alpha presenta presión observable de primera parte.',values:{home:{xg:0.85,shotsOnTarget:4,totalShots:9,corners:4,possession:59},away:{xg:0.35,shotsOnTarget:1,totalShots:4,corners:1,possession:41}}}};}
-function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
+// 2026-09-02 (commit b4cf778e, "bind warehouse evidence to canonical team IDs"): a governed LIVE
+// pick now requires homeTeamId/awayTeamId that resolve to the exact profile's own canonical
+// team identity.
+function event(){return{fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',homeTeamId:'501',awayTeamId:'502',minute:32,scoreline:'0-0',radar:{signalCount:5,dominantSide:'home',momentumScore:73,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home','possession:home'],suggestedThesis:'Alpha presenta presión observable de primera parte.',values:{home:{xg:0.85,shotsOnTarget:4,totalShots:9,corners:4,possession:59},away:{xg:0.35,shotsOnTarget:1,totalShots:4,corners:1,possession:41}}}};}
+function profiles(){return[{name:'Alpha',teamId:'501',matches:20,form:{wins:12}},{name:'Beta',teamId:'502',matches:18,form:{wins:7}}];}
 
 test('LIVE market identity excludes full-time quotes from a first-half line',async()=>{
   const {exactLiveQuotes}=await loadModule();
