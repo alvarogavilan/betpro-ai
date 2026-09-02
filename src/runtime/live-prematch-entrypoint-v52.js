@@ -4,7 +4,7 @@ import { getPrivateWarehouseCoverage } from '../intelligence/private-football-wa
 import { scanLatestBet365PlayerProps, LATEST_KEY as PLAYER_PROP_LATEST_KEY } from '../intelligence/bet365-live-player-prop-scanner.js';
 import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './live-fast-cycle-v53.js';
 import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } from '../intelligence/private-football-daily-refresh-v3.js';
-import { getPrivateWarehouseBackfillState } from '../intelligence/private-football-warehouse-backfill.js';
+import { runPrivateWarehouseBackfillStep, getPrivateWarehouseBackfillState } from '../intelligence/private-football-warehouse-backfill.js';
 import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
@@ -19,6 +19,10 @@ async function warehouseCoverageResponse(env){const [coverage,dailyRefresh,backf
 async function playerPropStatusResponse(env){const latest=await readJson(store(env),PLAYER_PROP_LATEST_KEY);return new Response(JSON.stringify({ok:true,bookmakerPolicy:'BET365_ONLY',automaticBetting:false,humanReviewRequired:true,liveRefreshTargetSeconds:60,latest:latest||null}),{status:200,headers:JSON_HEADERS});}
 async function fastLiveStatusResponse(env){const latest=await readFastLiveStatus(env);return new Response(JSON.stringify({ok:true,mode:'FAST_LIVE_60S_GLOBAL_ROTATION',bookmakerPolicy:'BET365_ONLY',latest:latest||null}),{status:200,headers:JSON_HEADERS});}
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
+function flag(value){return value===true||String(value??'').trim().toLowerCase()==='true';}
+function idleWarehouseBudget(env={}){const value=Math.floor(Number(env.BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS||4));return Number.isFinite(value)?Math.max(1,Math.min(4,value)):4;}
+function fastCycleHasNoLive(result={}){const universe=Number(result?.universe?.count),received=Number(result?.scan?.liveFixturesReceived);return result?.ok===true&&result?.skipped!==true&&Number.isFinite(universe)&&Number.isFinite(received)&&universe===0&&received===0;}
+function scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx,backfill=runPrivateWarehouseBackfillStep}={}){if(controller?.cron!==FAST_LIVE_CRON||!ctx?.waitUntil||!flag(env?.BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED))return false;const work=Promise.resolve(cycle).then(result=>fastCycleHasNoLive(result)?backfill(env,{nowMs:scheduledTime(controller),maxRequests:idleWarehouseBudget(env),coverageAuditBatch:10}):{ok:true,skipped:true,reason:'LIVE_UNIVERSE_NOT_IDLE'}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function schedulePlayerPropsAfterLive({cycle,controller,env,ctx,scan=scanLatestBet365PlayerProps}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>scan(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx,refresh=runPrivateFootballDailyRefresh}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>refresh(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
@@ -26,7 +30,7 @@ function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?
 export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);if(path==='/live/settlement-status')return settlementOperationalStatusResponse(env);if(path==='/live/learning-status')return liveLearningStatusResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
-    if(controller?.cron===FAST_LIVE_CRON)return runFastLiveCycle(env,{nowMs:scheduledTime(controller)});
+    if(controller?.cron===FAST_LIVE_CRON){const cycle=runFastLiveCycle(env,{nowMs:scheduledTime(controller)});scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx});return cycle;}
     if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)}),settleLiveObservations(env,{nowMs:scheduledTime(controller)})]);
     const cycle=runtime.scheduled(controller,env,ctx);
     schedulePlayerPropsAfterLive({cycle,controller,env,ctx});
@@ -36,4 +40,4 @@ export default{
   }
 };
 
-export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleGovernedLiveAudit};
+export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,fastCycleHasNoLive,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleGovernedLiveAudit};
