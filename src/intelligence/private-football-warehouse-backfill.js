@@ -8,6 +8,7 @@ import {
   ingestLeaguePlayerPage,
   ingestRoster,
   ingestTransfers,
+  readSeasonFixturePartition,
   PRIVATE_FOOTBALL_WAREHOUSE
 } from './private-football-warehouse.js';
 
@@ -18,6 +19,7 @@ const DEFAULT_MAX_REQUESTS_PER_CYCLE=4;
 const TARGET_RECENT_SEASONS=10;
 const MAX_TARGETS=30000;
 const FIXTURE_IDS_PER_RICH_REQUEST=20;
+const COVERAGE_AUDIT_BATCH=50;
 const LANES=['season','detail','player','team'];
 const ELITE_COMPETITIONS=new Set([
   'england|premier league','spain|la liga','italy|serie a','germany|bundesliga','france|ligue 1',
@@ -72,14 +74,28 @@ function buildTargets(catalog=[]){
   return prioritizeTargets(targets).slice(0,MAX_TARGETS);
 }
 function statePolicy(){return{historyTargetSeasons:TARGET_RECENT_SEASONS,allAvailableSeasonsAfterTarget:true,globalCompetitionBreadth:true,nonElitePriority:true,currentSeasonFirst:true,dailyContinuity:true,liveLaneAlwaysHigherPriority:true,childTasksRetriedUntilPersisted:true,completionIncludesAllQueues:true};}
+function targetMetricKey(target={}){return`${text(target.leagueId)}|${text(target.season)}`;}
+function initialCoverageAudit(totalTargets=0){return{model:'private-football-warehouse-global-coverage-audit-v1',cursor:0,passes:0,totalTargets:Math.max(0,Number(totalTargets)||0),partitionCounts:{},auditedTargets:0,partitionsPresent:0,missingPartitions:0,fixtureRows:0,measurementComplete:false,completionPct:0,lastRunAt:null,lastCompleteAt:null};}
+function coverageAuditSummary(audit={}){return{model:audit.model||'private-football-warehouse-global-coverage-audit-v1',totalTargets:Math.max(0,Number(audit.totalTargets)||0),auditedTargets:Math.max(0,Number(audit.auditedTargets)||0),partitionsPresent:Math.max(0,Number(audit.partitionsPresent)||0),missingPartitions:Math.max(0,Number(audit.missingPartitions)||0),fixtureRows:Math.max(0,Number(audit.fixtureRows)||0),completionPct:Math.max(0,Number(audit.completionPct)||0),measurementComplete:audit.measurementComplete===true,passes:Math.max(0,Number(audit.passes)||0),lastRunAt:audit.lastRunAt||null,lastCompleteAt:audit.lastCompleteAt||null};}
+async function auditStoredSeasonCoverage(env,state={},nowMs=Date.now(),batchSize=COVERAGE_AUDIT_BATCH){
+  const targets=list(state.targets),total=targets.length,existing=object(state.coverageAudit),validKeys=new Set(targets.map(targetMetricKey)),partitionCounts={};
+  for(const [metricKey,value] of Object.entries(object(existing.partitionCounts)))if(validKeys.has(metricKey))partitionCounts[metricKey]=value===null?null:Math.max(0,Number(value)||0);
+  if(!total)return initialCoverageAudit(0);
+  const start=Math.max(0,Math.min(total-1,Number(existing.cursor)||0)),limit=Math.max(1,Math.min(200,Number(batchSize)||COVERAGE_AUDIT_BATCH)),slice=targets.slice(start,start+limit);
+  const partitions=await Promise.all(slice.map(target=>readSeasonFixturePartition(env,target.leagueId,target.season)));
+  for(let index=0;index<slice.length;index+=1){const partition=partitions[index],metricKey=targetMetricKey(slice[index]);partitionCounts[metricKey]=partition?Math.max(0,Number(partition.count??list(partition.items).length)||0):null;}
+  const reachedEnd=start+slice.length>=total,passes=Math.max(0,Number(existing.passes)||0)+(reachedEnd?1:0),cursor=reachedEnd?0:start+slice.length,currentValues=targets.map(target=>partitionCounts[targetMetricKey(target)]).filter(value=>value!==undefined),present=currentValues.filter(value=>value!==null);
+  return{model:'private-football-warehouse-global-coverage-audit-v1',cursor,passes,totalTargets:total,partitionCounts,auditedTargets:currentValues.length,partitionsPresent:present.length,missingPartitions:currentValues.filter(value=>value===null).length,fixtureRows:present.reduce((sum,value)=>sum+Math.max(0,Number(value)||0),0),measurementComplete:passes>0,completionPct:total>0?Math.round((currentValues.length/total)*10000)/100:0,lastRunAt:new Date(nowMs).toISOString(),lastCompleteAt:reachedEnd?new Date(nowMs).toISOString():(existing.lastCompleteAt||null)};
+}
+
 function initialState(targets=[],nowMs=Date.now()){
-  return{model:MODEL,private:true,version:5,policy:statePolicy(),cursor:0,targets,totalTargets:targets.length,completedTargets:0,failedTargets:0,failedAttempts:0,requestsExecuted:0,lastRunAt:null,createdAt:new Date(nowMs).toISOString(),completedAt:null,complete:false,lastError:null,laneCursor:0,detailQueue:[],playerQueue:[],teamQueue:[],teamSeen:{},completed:{season:0,detail:0,player:0,team:0}};
+  return{model:MODEL,private:true,version:5,policy:statePolicy(),cursor:0,targets,totalTargets:targets.length,completedTargets:0,failedTargets:0,failedAttempts:0,requestsExecuted:0,lastRunAt:null,createdAt:new Date(nowMs).toISOString(),completedAt:null,complete:false,lastError:null,laneCursor:0,detailQueue:[],playerQueue:[],teamQueue:[],teamSeen:{},completed:{season:0,detail:0,player:0,team:0},coverageAudit:initialCoverageAudit(targets.length)};
 }
 function normalizeState(state={},targets=[]){
   const sourceTargets=list(state.targets).length?list(state.targets):targets,base=initialState(sourceTargets,Date.parse(state.createdAt||'')||Date.now()),cursor=Math.max(0,Math.min(sourceTargets.length,Number(state.cursor||0)));
   let normalizedTargets=sourceTargets;
   if(Number(state.version||0)<4){const done=sourceTargets.slice(0,cursor),pending=prioritizeTargets(sourceTargets.slice(cursor));normalizedTargets=[...done,...pending];}
-  return{...base,...object(state),model:MODEL,version:5,policy:statePolicy(),cursor,targets:normalizedTargets,totalTargets:normalizedTargets.length,failedAttempts:Math.max(0,Number(state.failedAttempts??state.failedTargets)||0),detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)}};
+  return{...base,...object(state),model:MODEL,version:5,policy:statePolicy(),cursor,targets:normalizedTargets,totalTargets:normalizedTargets.length,failedAttempts:Math.max(0,Number(state.failedAttempts??state.failedTargets)||0),detailQueue:list(state.detailQueue),playerQueue:list(state.playerQueue),teamQueue:list(state.teamQueue),teamSeen:object(state.teamSeen),completed:{...base.completed,...object(state.completed)},coverageAudit:{...initialCoverageAudit(normalizedTargets.length),...object(state.coverageAudit),totalTargets:normalizedTargets.length,partitionCounts:object(state?.coverageAudit?.partitionCounts)}};
 }
 function chunks(values=[],size=FIXTURE_IDS_PER_RICH_REQUEST){const output=[];for(let i=0;i<values.length;i+=size)output.push(values.slice(i,i+size));return output;}
 function completedFixtureIds(rows=[]){const completed=new Set(['FT','AET','PEN']);return list(rows).filter(row=>completed.has(text(row?.fixture?.status?.short).toUpperCase())).map(row=>text(row?.fixture?.id)).filter(Boolean);}
@@ -159,11 +175,11 @@ export async function runPrivateWarehouseBackfillStep(env={},options={}){
       try{const result=await runNextAvailableLane(env,state,options);if(!result.ran)break;requests+=1;completed.push(result);state.lastError=null;}
       catch(error){requests+=1;state.failedAttempts=Math.max(0,Number(state.failedAttempts)||0)+1;state.lastError={message:text(error?.message||error),lane:text(error?.backfillLane)||null,at:new Date(nowMs).toISOString()};if(error?.rateLimited||/rate.?limit|quota|cooldown/i.test(text(error?.message)))break;}
     }
-    state.requestsExecuted=Number(state.requestsExecuted||0)+requests;state.lastRunAt=new Date(nowMs).toISOString();state.remainingTargets=Math.max(0,state.targets.length-state.cursor);state.pending={detail:state.detailQueue.length,player:state.playerQueue.length,team:state.teamQueue.length};state.pendingWork=state.remainingTargets+state.pending.detail+state.pending.player+state.pending.team;state.complete=state.totalTargets>0&&state.remainingTargets===0&&state.pendingWork===0;if(state.complete&&!state.completedAt)state.completedAt=new Date(nowMs).toISOString();if(!state.complete)state.completedAt=null;await writeJson(store,STATE_KEY,state);
-    return{ok:true,model:MODEL,private:true,policy:state.policy||statePolicy(),requests,budget,completed,progress:{complete:state.complete,completedAt:state.completedAt,completedTargets:state.completedTargets,failedAttempts:state.failedAttempts,totalTargets:state.totalTargets,remainingTargets:state.remainingTargets,pendingWork:state.pendingWork,cursor:state.cursor,pending:state.pending,completed:state.completed},lastError:state.lastError};
+    state.coverageAudit=await auditStoredSeasonCoverage(env,state,nowMs,options.coverageAuditBatch||COVERAGE_AUDIT_BATCH);state.requestsExecuted=Number(state.requestsExecuted||0)+requests;state.lastRunAt=new Date(nowMs).toISOString();state.remainingTargets=Math.max(0,state.targets.length-state.cursor);state.pending={detail:state.detailQueue.length,player:state.playerQueue.length,team:state.teamQueue.length};state.pendingWork=state.remainingTargets+state.pending.detail+state.pending.player+state.pending.team;state.ingestionComplete=state.totalTargets>0&&state.remainingTargets===0&&state.pendingWork===0;state.complete=state.ingestionComplete&&state.coverageAudit.measurementComplete===true;if(state.complete&&!state.completedAt)state.completedAt=new Date(nowMs).toISOString();if(!state.complete)state.completedAt=null;await writeJson(store,STATE_KEY,state);
+    return{ok:true,model:MODEL,private:true,policy:state.policy||statePolicy(),requests,budget,completed,progress:{complete:state.complete,completedAt:state.completedAt,completedTargets:state.completedTargets,failedAttempts:state.failedAttempts,totalTargets:state.totalTargets,remainingTargets:state.remainingTargets,pendingWork:state.pendingWork,cursor:state.cursor,pending:state.pending,completed:state.completed,coverageAudit:coverageAuditSummary(state.coverageAudit)},lastError:state.lastError};
   }catch(error){if(state){state.lastRunAt=new Date(nowMs).toISOString();state.lastError={message:text(error?.message||error),at:new Date(nowMs).toISOString()};await writeJson(store,STATE_KEY,state);}return{ok:false,model:MODEL,private:true,policy:statePolicy(),requests,error:text(error?.message||error),rateLimited:error?.rateLimited===true};}
 }
 
 export async function getPrivateWarehouseBackfillState(env={}){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,STATE_KEY,{model:MODEL,available:true,private:true,version:5,policy:statePolicy(),cursor:0,totalTargets:0,completedTargets:0,failedTargets:0,failedAttempts:0,complete:false});}
-export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,LANES,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
+export{MODEL,STATE_KEY,CATALOG_KEY,DEFAULT_MAX_REQUESTS_PER_CYCLE,TARGET_RECENT_SEASONS,MAX_TARGETS,FIXTURE_IDS_PER_RICH_REQUEST,COVERAGE_AUDIT_BATCH,LANES,targetMetricKey,initialCoverageAudit,coverageAuditSummary,auditStoredSeasonCoverage,ELITE_COMPETITIONS,eliteCompetition,prioritizeTargets,statePolicy,enabled,maxRequests,compactCatalog,buildTargets,chunks,completedFixtureIds,discoveredTeamIds};
 export default{runPrivateWarehouseBackfillStep,getPrivateWarehouseBackfillState};
