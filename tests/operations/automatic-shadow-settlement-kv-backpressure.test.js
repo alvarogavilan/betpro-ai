@@ -51,3 +51,9 @@ test('legacy fixture recovery requires one exact home-away match on the original
   assert.deepEqual([result.home,result.away],[1,1]);
   assert.match(calls[1],/\/fixtures\?date=2026-09-01$/);
 });
+
+test('legacy recovery reports missing canonical date and teams separately',async()=>{
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test'},'legacy-id',{requestRows:async()=>[]});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED');
+});
