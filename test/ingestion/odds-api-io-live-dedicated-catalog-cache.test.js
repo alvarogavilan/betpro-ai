@@ -36,6 +36,10 @@ test('fresh dedicated LIVE catalog cache restores identity matching during provi
   const catalog={events:[],attempts:[],suppressed:true,cooldown:{reason:'ODDS_API_IO_RATE_LIMITED'}};
   let providerCalls=0;
   const fetchImpl=async()=>{providerCalls+=1;throw new Error('provider must not be called during cooldown cache reuse');};
+  // The dedicated-cache-first path never calls fetchLiveCatalog when the identity
+  // cache is fresh, so it detects cooldown via a real persisted cooldown record
+  // (liveAdapter.readCooldown), not via the fetchLiveCatalog mock below.
+  await liveAdapter.writeCooldown(env,NOW,{});
 
   const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:1}));
 
