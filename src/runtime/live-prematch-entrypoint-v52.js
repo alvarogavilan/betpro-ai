@@ -5,6 +5,7 @@ import { scanLatestBet365PlayerProps, LATEST_KEY as PLAYER_PROP_LATEST_KEY } fro
 import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './live-fast-cycle-v53.js';
 import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } from '../intelligence/private-football-daily-refresh-v3.js';
 import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
+import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -16,17 +17,19 @@ async function fastLiveStatusResponse(env){const latest=await readFastLiveStatus
 function scheduledTime(controller={}){const value=Number(controller?.scheduledTime);return Number.isFinite(value)?value:Date.now();}
 function schedulePlayerPropsAfterLive({cycle,controller,env,ctx,scan=scanLatestBet365PlayerProps}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>scan(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx,refresh=runPrivateFootballDailyRefresh}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>refresh(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
+function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 
 export default{
-  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);return runtime.fetch(request,env,ctx);},
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
     if(controller?.cron===FAST_LIVE_CRON)return runFastLiveCycle(env,{nowMs:scheduledTime(controller)});
     if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)})]);
     const cycle=runtime.scheduled(controller,env,ctx);
     schedulePlayerPropsAfterLive({cycle,controller,env,ctx});
     scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx});
+    scheduleGovernedLiveAudit({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive};
+export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleGovernedLiveAudit};
