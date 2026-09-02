@@ -1,4 +1,4 @@
-# Deployment marker: live-bet365-delivery-learning-2026-09-02-v2
+# Deployment marker: live-bet365-delivery-learning-2026-09-02-v3
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -8,7 +8,7 @@ keep_vars = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "live-bet365-delivery-learning-2026-09-02-v2"
+BETPRO_RUNTIME_BUILD = "live-bet365-delivery-learning-2026-09-02-v3"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
 BETPRO_CRON_ENABLED = "true"
@@ -63,7 +63,7 @@ BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
 # whenever possible, so player-market coverage does not need a duplicate provider request.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-02-bet365-delivery-learning-v2"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-02-bet365-delivery-learning-v3"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
