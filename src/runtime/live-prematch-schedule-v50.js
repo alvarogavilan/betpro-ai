@@ -38,6 +38,10 @@ function prematchRuntimeEnv(env = {}) {
     BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED: 'false',
     BETPRO_MANUAL_PREMATCH_AUDIT_DATE_MADRID: '',
     BETPRO_CRON_DAY_INTERVAL_MINUTES: String(env.BETPRO_CRON_DAY_INTERVAL_MINUTES || '60'),
+    // Defense in depth: both real call sites already gate on liveOnlyIsolationEnabled(env) before
+    // ever reaching here, but this must still carry the true isolation signal through rather than
+    // clearing it, so a future caller that skips that gate cannot accidentally let PREMATCH run
+    // while LIVE-only isolation is active. See test/live-only-prematch-provider-isolation.test.js.
     BETPRO_LIVE_SKIP_PREMATCH_FEED: liveOnly ? 'true' : 'false',
     BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
     BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false',

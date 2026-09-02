@@ -42,7 +42,10 @@ test('PREMATCH runtime retains the complete configured provider path', () => {
   });
   assert.equal(env.sentinel, 'ok');
   assert.equal(env.BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED, 'false');
-  assert.equal(env.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'false');
+  // Defense in depth (see test/live-only-prematch-provider-isolation.test.js): prematchRuntimeEnv
+  // must carry an explicit LIVE-only isolation flag through unchanged, never clear it, so a future
+  // caller that skips the liveOnlyIsolationEnabled() gate elsewhere still cannot run PREMATCH.
+  assert.equal(env.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'true');
   assert.equal(env.BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'false');
   assert.equal(env.BETPRO_CRON_DAY_INTERVAL_MINUTES, '60');
