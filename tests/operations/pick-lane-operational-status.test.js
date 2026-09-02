@@ -24,9 +24,9 @@ function governed(){return{
   live:{
     enabled:true,
     attempted:true,
-    scan:{liveFixturesReceived:12,eventsAnalyzed:4,verifiedCandidates:1,picksReady:1,providerErrors:[]},
+    scan:{liveFixturesReceived:12,eventsAnalyzed:4,verifiedCandidates:1,picksReady:1,providerErrors:[],liveHistoricalCoverage:{eligibleCandidates:1,attached:1,available:1,canonicalPickEvidenceReady:1,exactIdentityHits:1,identityRejectedRows:0,identityStrategy:'API_FOOTBALL_CANONICAL_TEAM_IDS',hotPathProviderCalls:0,blockers:[]}},
     results:[{result:{ok:true,reviewRequested:true,messageId:12,chatId:'private'}}],
-    blocked:[{blockers:['THREE_BOOKMAKER_CONSENSUS_REQUIRED']}]
+    blocked:[{blockers:['POSITIVE_EXPECTED_VALUE_REQUIRED']}]
   },
   combination:{
     enabled:true,
@@ -70,6 +70,10 @@ test('builds exact redacted telemetry from the same governed cycle',()=>{
   assert.equal(status.prematch.attempted,true,'THE_ODDS_API/pick-status-observability.js reads this to report attempted:true');
   assert.equal(status.live.attempted,true);
   assert.equal(status.live.verifiedReceipts,1);
+  assert.equal(status.live.historicalEvidenceComplete,1);
+  assert.equal(status.live.warehouseIdentityExact,1);
+  assert.equal(status.live.warehouseIdentityRejectedRows,0);
+  assert.equal(status.live.warehouseHotPathProviderCalls,0);
   assert.equal(status.combination.reviewRequested,true);
   assert.equal(status.combination.verifiedReceipt,true);
   assert.equal(status.overall.verifiedReceipts,3);
@@ -193,7 +197,7 @@ test('fallback collection remains redacted and recognizes persisted combination 
   const combinationKey='betpro:shadow:combinations:combo-1';
   const kv=new MemoryKV([
     ['scheduler:state:v1',JSON.stringify({source:'remote',status:'completed',metrics:{picksReadyForReview:2,eventsReceived:9,opportunitiesAccepted:27,opportunitiesRejected:3,providerError:null}})],
-    ['scheduler:private-review:last:v1',JSON.stringify({attempted:true,ok:false,stage:'live_review_cycle',reviewRequested:false,messageReceiptPresent:false,chatReceiptPresent:false,blockers:['THREE_BOOKMAKER_CONSENSUS_REQUIRED']})],
+    ['scheduler:private-review:last:v1',JSON.stringify({attempted:true,ok:false,stage:'live_review_cycle',reviewRequested:false,messageReceiptPresent:false,chatReceiptPresent:false,blockers:['POSITIVE_EXPECTED_VALUE_REQUIRED']})],
     ['scheduler:private-review:first-verified:v1',JSON.stringify({reviewRequested:true,messageReceiptPresent:true,chatReceiptPresent:true})],
     ['feed:ingestion:last-preview:v1',JSON.stringify(feed())],
     ['betpro:shadow:combinations:latest',JSON.stringify({key:combinationKey})],
@@ -202,7 +206,7 @@ test('fallback collection remains redacted and recognizes persisted combination 
   const status=await collectPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED:'true',BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED:'true'},{nowMs:Date.parse('2026-07-21T12:05:00Z')});
   assert.equal(status.prematch.candidates,2);
   assert.equal(status.live.attempted,true);
-  assert.deepEqual(status.live.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  assert.deepEqual(status.live.blockers,['POSITIVE_EXPECTED_VALUE_REQUIRED']);
   assert.equal(status.combination.reviewRequested,true);
   assert.equal(status.combination.verifiedReceipt,true);
   assert.equal(status.proof.verifiedPrivateReceiptEver,true);
