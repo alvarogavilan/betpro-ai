@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   runPrivateWarehouseBackfillStep,
-  getPrivateWarehouseBackfillState
+  getPrivateWarehouseBackfillState,
+  deferFailedLane
 } from '../src/intelligence/private-football-warehouse-backfill.js';
 
 function kv(){
@@ -65,4 +66,22 @@ test('failed rich-detail task remains queued until the data is persisted',async(
   assert.equal(afterRetry.completed.detail,1);
   assert.equal(afterRetry.complete,false);
   assert.ok(afterRetry.pendingWork>0);
+});
+
+
+test('a retained failed child rotates behind healthy work instead of starving the lane',()=>{
+  const state={
+    cursor:0,
+    targets:[{leagueId:1,season:2026}],
+    laneCursor:1,
+    detailQueue:[{ids:['bad']},{ids:['good']}],
+    playerQueue:[],
+    teamQueue:[]
+  };
+  deferFailedLane(state,'detail',new Error('temporary failure'),1_788_000_000_000);
+  assert.deepEqual(state.detailQueue[0].ids,['good']);
+  assert.deepEqual(state.detailQueue[1].ids,['bad']);
+  assert.equal(state.detailQueue[1].retry.attempts,1);
+  assert.equal(state.laneCursor,2);
+  assert.equal(state.lastFailure.lane,'detail');
 });
