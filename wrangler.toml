@@ -80,6 +80,12 @@ BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
 BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
+# Real venue metadata + altitude/pressure context (private-venue-altitude-backfill.js): its own
+# small, independent budget, separate from the historical backfill above -- discovery itself
+# (finding which venues need a lookup) costs zero API-Football requests, only the real /venues
+# call plus the free keyless geocoding/elevation calls count against this budget.
+BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_ENABLED = "true"
+BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "3"
 # After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
 # Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"

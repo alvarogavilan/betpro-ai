@@ -17,3 +17,14 @@ test('stadium physical context derives pressure without claiming sporting causal
   assert.equal(loaded.name,'High Ground');
   assert.equal(loaded.physical.altitudeBand,'HIGH');
 });
+
+test('an explicit null elevation (a real lookup that genuinely failed) never gets silently coerced into a fabricated 0m/LOW reading',async()=>{
+  const env={LIVE_KV:kv()};
+  const saved=await upsertPrivateStadiumContext(env,{venueId:101,name:'Unresolved Venue',city:'Nowhere',elevationM:null,sources:[]});
+  assert.equal(saved.ok,true);
+  assert.equal(saved.value.elevationM,null);
+  assert.equal(saved.value.physical.elevationM,null);
+  assert.equal(saved.value.physical.altitudeBand,'UNKNOWN');
+  assert.equal(saved.value.physical.standardPressureHpa,null);
+  assert.equal(saved.value.physical.interpretation,'NO_ELEVATION_DATA');
+});

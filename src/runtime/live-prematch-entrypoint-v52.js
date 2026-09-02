@@ -5,6 +5,7 @@ import { scanLatestBet365PlayerProps, LATEST_KEY as PLAYER_PROP_LATEST_KEY } fro
 import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './live-fast-cycle-v53.js';
 import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } from '../intelligence/private-football-daily-refresh-v3.js';
 import { runPrivateWarehouseBackfillStep, getPrivateWarehouseBackfillState } from '../intelligence/private-football-warehouse-backfill.js';
+import { runPrivateVenueAltitudeBackfillStep } from '../intelligence/private-venue-altitude-backfill.js';
 import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
@@ -27,6 +28,14 @@ function fastCycleWarehouseBudget(result={},env={}){if(result?.ok!==true||result
 function scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx,backfill=runPrivateWarehouseBackfillStep}={}){if(controller?.cron!==FAST_LIVE_CRON||!ctx?.waitUntil||!flag(env?.BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED))return false;const work=Promise.resolve(cycle).then(result=>{const maxRequests=fastCycleWarehouseBudget(result,env);return maxRequests>0?backfill(env,{nowMs:scheduledTime(controller),maxRequests,coverageAuditBatch:50}):{ok:true,skipped:true,reason:'LIVE_CAPACITY_RESERVED'};}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function schedulePlayerPropsAfterLive({cycle,controller,env,ctx,scan=scanLatestBet365PlayerProps}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>scan(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx,refresh=runPrivateFootballDailyRefresh}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>refresh(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
+// Real venue metadata + altitude/pressure context: a small, independently-budgeted lane (never
+// competes with the main historical backfill's own request budget) that looks up venues already
+// discovered from ingested fixtures, fetches their real API-Football venue record, and -- since
+// that endpoint is not confirmed to carry coordinates -- geocodes the venue's real city via a
+// free keyless API and looks up real elevation, feeding it into the existing
+// private-stadium-context.js altitude/pressure model. Same post-LIVE-cycle scheduling pattern as
+// the daily warehouse refresh just above.
+function scheduleVenueAltitudeBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateVenueAltitudeBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 
 export default{
@@ -37,9 +46,10 @@ export default{
     const cycle=runtime.scheduled(controller,env,ctx);
     schedulePlayerPropsAfterLive({cycle,controller,env,ctx});
     scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx});
+    scheduleVenueAltitudeBackfillAfterLive({cycle,controller,env,ctx});
     scheduleGovernedLiveAudit({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleGovernedLiveAudit};
+export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleVenueAltitudeBackfillAfterLive,scheduleGovernedLiveAudit};
