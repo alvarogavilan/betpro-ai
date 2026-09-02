@@ -65,6 +65,16 @@ jobs:
           [[ "$diagnostics_http" == "200" ]]
           jq -e . matching-diagnostics.json >/dev/null
 
+          curl --fail-with-body --silent --show-error --location \
+            --output live-learning-status.json \
+            "$base/live/learning-status"
+          jq -e . live-learning-status.json >/dev/null
+
+          curl --fail-with-body --silent --show-error --location \
+            --output live-settlement-status.json \
+            "$base/live/settlement-status"
+          jq -e . live-settlement-status.json >/dev/null
+
       - name: Build strict allow-list P0 summary
         shell: bash
         run: |
@@ -72,6 +82,8 @@ jobs:
           import fs from 'node:fs';
           const p=JSON.parse(fs.readFileSync('pick-status.json','utf8'));
           const d=JSON.parse(fs.readFileSync('matching-diagnostics.json','utf8'));
+          const learning=JSON.parse(fs.readFileSync('live-learning-status.json','utf8'));
+          const settlement=JSON.parse(fs.readFileSync('live-settlement-status.json','utf8'));
           const pm=p?.pickLanes?.prematch||{};
           const lv=p?.pickLanes?.live||{};
           const recovery=pm?.bet365ReferenceRecovery||{};
@@ -148,6 +160,18 @@ jobs:
               }
             },
             providers:safeProviders,
+            historicalPerformance:{
+              approvedOrPublishedPicks:{
+                settled:Number(settlement?.shadow?.settled||0),
+                performance:settlement?.shadow?.unitStakePerformance||null
+              },
+              unpublishedObservations:{
+                settled:Number(learning?.settledObservations||0),
+                outcomes:learning?.outcomes||{},
+                performance:learning?.unitStakePerformance||null,
+                published:false
+              }
+            },
             safety:{readOnly:true,providerCalls:false,candidateDetails:false,odds:false,telegram:false,x:false,betting:false,payments:false,humanReviewRequired:true}
           };
           fs.writeFileSync('p0-summary.json',JSON.stringify(summary,null,2));
@@ -172,3 +196,5 @@ jobs:
             p0-summary.json
             first-pick-audit.json
             matching-diagnostics.json
+            live-learning-status.json
+            live-settlement-status.json

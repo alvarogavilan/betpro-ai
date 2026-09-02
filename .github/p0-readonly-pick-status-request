@@ -1,1 +1,1 @@
-observe current-main LIVE-only persisted BetPro P0 status after deployed 8c33108ec9c137c7a558919c4954df9a65f9c7fc; read-only, zero provider calls
+observe exact-main pick status plus approved-pick and unpublished-observation flat-stake performance after deployment; read-only, zero provider calls

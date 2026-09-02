@@ -3,7 +3,13 @@ import { memoryStore } from '../services/memory-service.js';
 const MODEL='private-stadium-context-v1';
 const PREFIX='private-stadium-context:v1:';
 function text(value){return String(value??'').trim();}
-function finite(value){const n=Number(value);return Number.isFinite(n)?n:null;}
+// A bare `Number(value)` coerces null/undefined/'' to 0/0/0 (all Number.isFinite-true), which
+// silently turned "no real elevation data" (elevationM: null, meaning the real lookup genuinely
+// failed or was never attempted) into a fabricated "elevationM: 0, altitudeBand: LOW" -- exactly
+// the invented-value-instead-of-honest-degradation failure this warehouse's whole safety culture
+// exists to prevent. Explicitly reject null/undefined/'' before coercing, same pattern already
+// used by finite() in src/intelligence/intelligence-evidence-join.js.
+function finite(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?n:null;}
 function object(value){return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
 function venueId(value){const raw=text(value);if(!raw)return'';return raw.startsWith('api-football:venue:')?raw:`api-football:venue:${raw}`;}
 function key(value){return`${PREFIX}${encodeURIComponent(venueId(value))}`;}
