@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       channels:
-        description: Comma-separated channels: X,TELEGRAM,TELEGRAM_PRIVATE
+        description: "Comma-separated channels: X,TELEGRAM,TELEGRAM_PRIVATE"
         required: true
         default: TELEGRAM_PRIVATE
         type: string
