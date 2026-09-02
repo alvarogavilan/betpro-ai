@@ -5,53 +5,43 @@ import {
   LIVE_REQUIRED_BOOKMAKER,
   LIVE_MINIMUM_BOOKMAKERS_REQUIRED,
   LIVE_PEER_DEPTH_OPTIONAL,
+  LIVE_CEO_MAX_QUOTE_AGE_SECONDS,
   evaluateLiveBookmakerPolicy
 } from '../src/policy/live-policy.js';
 
-test('executable LIVE authority requires Bet365 plus at least two exact peers',()=>{
-  assert.equal(LIVE_REQUIRED_BOOKMAKER,'Bet365');
-  assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED,3);
-  assert.equal(LIVE_PEER_DEPTH_OPTIONAL,false);
+test('executable LIVE authority requires Bet365 as the only bookmaker gate', () => {
+  assert.equal(LIVE_REQUIRED_BOOKMAKER, 'Bet365');
+  assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED, 1);
+  assert.equal(LIVE_PEER_DEPTH_OPTIONAL, true);
+  assert.equal(LIVE_CEO_MAX_QUOTE_AGE_SECONDS, 60);
 
-  const onlyBet365=evaluateLiveBookmakerPolicy([{bookmaker:'Bet365',decimalOdd:1.75}]);
-  assert.equal(onlyBet365.ok,false);
-  assert.equal(onlyBet365.minimumBookmakersRequired,3);
-  assert.equal(onlyBet365.peerDepthOptional,false);
-  assert.deepEqual(onlyBet365.blockers,['THREE_BOOKMAKER_CONSENSUS_REQUIRED']);
+  const onlyBet365 = evaluateLiveBookmakerPolicy([{bookmaker:'Bet365', decimalOdd:1.75}]);
+  assert.equal(onlyBet365.ok, true);
+  assert.equal(onlyBet365.pricingPolicy, 'BET365_ONLY');
+  assert.equal(onlyBet365.minimumBookmakersRequired, 1);
+  assert.equal(onlyBet365.peerDepthOptional, true);
+  assert.deepEqual(onlyBet365.blockers, []);
 
-  const threeBooks=evaluateLiveBookmakerPolicy([
-    {bookmaker:'Bet365',decimalOdd:1.75},
-    {bookmaker:'William Hill',decimalOdd:1.73},
-    {bookmaker:'Betway',decimalOdd:1.72}
-  ]);
-  assert.equal(threeBooks.ok,true);
-  assert.equal(threeBooks.bookmakerCount,3);
+  const withoutBet365 = evaluateLiveBookmakerPolicy([{bookmaker:'Winamax FR', decimalOdd:1.76}]);
+  assert.equal(withoutBet365.ok, false);
+  assert.deepEqual(withoutBet365.blockers, ['BET365_VERIFICATION_REQUIRED']);
 
-  const peersWithoutBet365=evaluateLiveBookmakerPolicy([
-    {bookmaker:'William Hill'},
-    {bookmaker:'Betway'},
-    {bookmaker:'SingBet'}
-  ]);
-  assert.equal(peersWithoutBet365.ok,false);
-  assert.deepEqual(peersWithoutBet365.blockers,['BET365_VERIFICATION_REQUIRED']);
+  const empty = evaluateLiveBookmakerPolicy([]);
+  assert.equal(empty.ok, false);
+  assert.deepEqual(empty.blockers, ['BET365_VERIFICATION_REQUIRED']);
 });
 
-// The governed >=3-bookmaker gate lives in evaluateLiveBookmakerPolicy and is checked against
-// whatever quotes odds-api.io actually returns for a fixture/market -- the request basket below
-// is a separate concern, capped at the odds-api.io account's real subscribed plan (issue #837:
-// requesting names outside the plan 403s the entire response). It must include Bet365 but must
-// not be widened past what the account can actually serve.
-test('runtime config requests Bet365 within the subscribed odds-api.io plan and delegates the gate to the policy module',()=>{
-  const source=readFileSync('src/orchestration/governed-pick-review-cycle.js','utf8');
-  const config=readFileSync('wrangler.toml','utf8');
-  const authority=readFileSync('docs/LIVE_POLICY_AUTHORITY.md','utf8');
+test('runtime and authority forbid a three-bookmaker blocker while preserving safety gates', () => {
+  const source = readFileSync('src/orchestration/governed-pick-review-cycle.js', 'utf8');
+  const policy = readFileSync('src/policy/live-policy.js', 'utf8');
+  const config = readFileSync('wrangler.toml', 'utf8');
+  const authority = readFileSync('docs/LIVE_POLICY_AUTHORITY.md', 'utf8');
 
-  assert.match(source,/evaluateLiveBookmakerPolicy\(quotes\)/);
-  const liveLine=config.split('\n').find(line=>line.startsWith('BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS'))||'';
-  assert.match(liveLine,/Bet365/);
-  const configured=liveLine.split('=')[1]?.replaceAll('"','').split(',').map(value=>value.trim()).filter(Boolean)||[];
-  assert.deepEqual(configured.map(value=>value.toLowerCase()),['bet365','winamax fr']);
-  assert.match(authority,/minimumBookmakersRequired: 3/);
-  assert.match(authority,/peerDepthOptional: false/);
-  assert.match(authority,/THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
+  assert.match(source, /evaluateLiveBookmakerPolicy\(quotes\)/);
+  assert.doesNotMatch(policy, /THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
+  assert.match(config, /BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365"/);
+  assert.match(config, /BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
+  assert.match(authority, /minimumBookmakersRequired: 1/);
+  assert.match(authority, /PENDING_HUMAN_REVIEW/);
+  assert.match(authority, /No automatic betting or payments/);
 });
