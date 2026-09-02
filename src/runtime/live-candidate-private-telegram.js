@@ -96,22 +96,53 @@ function historicalCalibrationOverrides(snapshot={},baseData={},deepHistory=null
 export function exactPrivatePickReadiness(data={},env={}){const blockers=[];if(!data.visible||!text(data.fixtureId)||!text(data.homeTeam)||!text(data.awayTeam))blockers.push('EXACT_LIVE_FIXTURE_REQUIRED');if(Object.prototype.hasOwnProperty.call(data,'revalidation')&&data.revalidation?.aligned!==true)blockers.push(data.revalidation?.reason||'LIVE_STATE_REVALIDATION_REQUIRED');if(!text(data.market)||!text(data.selection))blockers.push('EXACT_MARKET_SELECTION_REQUIRED');if(!manualPublicationBaseEligible(data))blockers.push('EXACT_FRESH_BET365_REQUIRED');if(data.stats?.coverageSufficient!==true)blockers.push('LIVE_STATS_REQUIRED');if(data.historicalEvidence?.available!==true)blockers.push('HISTORICAL_EVIDENCE_REQUIRED');const probability=finite(data.modelProbability),edge=finite(data.edge),ev=finite(data.expectedValue);if(probability===null||probability<=0||probability>=1)blockers.push('MODEL_PROBABILITY_REQUIRED');if(edge===null||edge<MIN_LIVE_EDGE)blockers.push('LIVE_EDGE_REQUIRED');if(ev===null||ev<MIN_LIVE_EXPECTED_VALUE)blockers.push('LIVE_EXPECTED_VALUE_REQUIRED');if(!text(data.sportsEvidence?.thesis)&&!text(data.sportsEvidence?.rationale))blockers.push('SPORTING_THESIS_REQUIRED');if(!text(env.BETPRO_ADMIN_TOKEN))blockers.push('INTERACTIVE_REVIEW_TOKEN_REQUIRED');return{ready:blockers.length===0,blockers};}
 export function nearMissNotificationFingerprint(data={}){return safeKey([data.fixtureId||`${data.homeTeam||''}:${data.awayTeam||''}`,data.scoreline||'',data.market||'',data.selection||'',data.line??'',data.bet365?.verified?'bet365':'no-bet365',data.bet365?.verified?price(data.bet365?.price):'no-price',`m${minuteBucket(data.minute)}`,text(data.blocker)||'no-blocker'].join(':'));}
 
-export function buildPrivateLiveNearMissMessage(data={},manualEligible=true){
-  const details=data.fixtureDetails||{},stats=data.stats||{},history=data.historicalEvidence||{},minute=finite(data.minute),score=text(data.scoreline),needed=additionalGoalsNeeded(data),historyRows=historicalLines(data,history),why=whyLines(data,stats),homeNews=compactNews(history.homeNews),awayNews=compactNews(history.awayNews),incidents=compactIncidents(data.liveIncidents),rows=[
+function fixtureHeaderLines(data={}){
+  const details=data.fixtureDetails||{},minute=finite(data.minute),score=text(data.scoreline);
+  return[
     '🔔 <b>BETPRO AI · LIVE</b>',
     `⚽ <b>${esc(data.homeTeam)} vs ${esc(data.awayTeam)}</b>`,
     [details.country,data.competition||details.competition].filter(Boolean).length?`🏆 ${esc([details.country,data.competition||details.competition].filter(Boolean).join(' · '))}`:null,
-    `⏱ <b>${minute!==null?`${minute}'`:'LIVE'} · ${esc(score||'marcador n/d')}</b>`,
+    `⏱ <b>${minute!==null?`${minute}'`:'LIVE'} · ${esc(score||'marcador n/d')}</b>`
+  ].filter(value=>value!==null);
+}
+
+// Diagnostic mode: no real market identity + fresh Bet365 quote exists yet. No APUESTA block,
+// no manual-approval section -- there is nothing exact for a human to approve or reject.
+function buildDiagnosticNearMissMessage(data={}){
+  const rows=[...fixtureHeaderLines(data),
+    '',
+    '🚫 <b>NO APROBADO · NO APOSTAR</b>',
+    `Todavía no hay identidad de mercado + Bet365 fresca suficiente (bloqueo: <b>${esc(data.blocker||'SIN_BLOQUEO')}</b>).`,
+    data.blockerText?esc(data.blockerText):null
+  ].filter(value=>value!==null);
+  return rows.join('\n');
+}
+
+// Manual-eligible mode: an exact market + verified fresh Bet365 quote exist, but BetPro has not
+// auto-approved the candidate (e.g. EV/edge still pending). The CEO sees the same exact price and
+// decides manually; approving re-checks scoreline and price before ever publishing.
+function buildManualEligibleNearMissMessage(data={}){
+  const stats=data.stats||{},history=data.historicalEvidence||{},needed=additionalGoalsNeeded(data),historyRows=historicalLines(data,history),why=whyLines(data,stats),homeNews=compactNews(history.homeNews),awayNews=compactNews(history.awayNews),incidents=compactIncidents(data.liveIncidents),bookmakerCount=finite(data.bookmakerCount),minimumBookmakersRequired=finite(data.minimumBookmakersRequired),rows=[...fixtureHeaderLines(data),
+    '',
+    '🚫 <b>NO APROBADO · NO APOSTAR</b>',
+    '👤 <b>TÚ TIENES LA ÚLTIMA PALABRA</b>',
     '',
     '🎯 <b>APUESTA</b>',
     `<b>${esc(marketLabel(data.market))} — ${esc(exactSelection(data))}</b>${needed!==null?` · ${needed===1?'1 gol más':`${needed} goles más`}`:''}`,
     `💰 <b>Bet365 @${price(data.bet365?.price)}</b> · cuota comprobada hace ${esc(data.bet365?.ageSeconds??'—')}s`,
-    ...valueSummaryLines(data)
+    bookmakerCount!==null&&minimumBookmakersRequired!==null?`📋 Bet365: <b>${price(data.bet365?.price)}</b> · Bet365 obligatoria: <b>${bookmakerCount}/${minimumBookmakersRequired}</b>`:null,
+    ...valueSummaryLines(data),
+    data.blockerText?`⛔ ${esc(data.blockerText)}`:null
   ].filter(value=>value!==null);
   if(why.length)rows.push('','🧠 <b>POR QUÉ TIENE SENTIDO</b>',...why.map(item=>`• ${item}`));
   if(historyRows.length)rows.push('','📚 <b>HISTÓRICO PROFUNDO</b>',...historyRows);
   const context=[];if(incidents)context.push(`LIVE: ${incidents}`);if(homeNews)context.push(`${data.homeTeam}: ${homeNews}`);if(awayNews)context.push(`${data.awayTeam}: ${awayNews}`);if(context.length)rows.push('','📰 <b>CONTEXTO ÚTIL</b>',...context.slice(0,2).map(item=>`• ${esc(item)}`));
-  rows.push('','↻ <i>Al aprobar, BetPro vuelve a comprobar marcador y cuota. Si la jugada cambió, no publica.</i>','','👤 <b>TU DECISIÓN</b>');if(manualEligible)rows.push('APROBAR · DESCARTAR · REVALIDAR ↓');return rows.join('\n');
+  rows.push('','↻ <i>Al aprobar, BetPro vuelve a comprobar marcador y misma cuota Bet365 que viste. Si la jugada cambió, no publica.</i>','','👤 <b>TU DECISIÓN</b>','🔐 <b>APROBACIÓN MANUAL CEO</b>','APROBAR · DESCARTAR · REVALIDAR ↓');
+  return rows.join('\n');
+}
+
+export function buildPrivateLiveNearMissMessage(data={},manualEligible=true){
+  return manualEligible?buildManualEligibleNearMissMessage(data):buildDiagnosticNearMissMessage(data);
 }
 
 async function readSnapshot(store){try{const raw=await store.get(SNAPSHOT_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
