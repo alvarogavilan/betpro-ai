@@ -11,7 +11,9 @@ test('production disables only the competing legacy cron and keeps all governed 
   assert.equal(value(config,'BETPRO_LEGACY_CRON_ENABLED'),'false');
   assert.equal(value(config,'BETPRO_CRON_ENABLED'),'true');
   assert.equal(value(config,'BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED'),'true');
-  assert.equal(value(config,'BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED'),'true');
+  // Combinations are PREMATCH-only, and PREMATCH acquisition is currently isolated
+  // (BETPRO_LIVE_SKIP_PREMATCH_FEED), so the automatic combination review cron stays off.
+  assert.equal(value(config,'BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED'),'false');
   assert.match(base,/enabledFlag\(env\.BETPRO_LEGACY_CRON_ENABLED\)/);
   assert.match(wrapper,/runBoundedGovernedFeed/);
   assert.match(base,/governedPickReviewCycle\.liveLane/);
