@@ -7,28 +7,46 @@ async function loadModule(){
   return import(`../src/operations/live-radar-verified-scan.js?query-plan=${sequence}`);
 }
 
-function fixture(fixtureId, homeTeam, awayTeam, minute = 30){
+function fixture(fixtureId, homeTeam, awayTeam, minute = 30, signal = false){
   return {
     fixtureId,
     homeTeam,
     awayTeam,
     minute,
     status:'1H',
-    radar:{ recommendedMarkets:[], signalCount:0, momentumScore:0 }
+    radar:{
+      recommendedMarkets:signal?[{market:'total_goals',selection:'over',line:2.5}]:[],
+      signalCount:signal?3:0,
+      momentumScore:signal?64:0
+    }
   };
 }
 
-test('automatic Bet365 plan keeps the full prioritized LIVE universe while bounding paid odds calls', async()=>{
+test('automatic Bet365 plan spends no paid request when no LIVE signal can become a pick', async()=>{
   const { bet365AutomaticQueryPlan } = await loadModule();
   const events = Array.from({ length:12 },(_,index)=>fixture(index + 1,`Home ${index + 1}`,`Away ${index + 1}`,20 + index));
   const plan = bet365AutomaticQueryPlan(events,2);
 
-  assert.equal(plan.targets.length,12);
-  assert.equal(new Set(plan.targets.map(event=>event.fixtureId)).size,12);
-  assert.equal(plan.maxOddsQueries,2);
+  assert.equal(plan.targets.length,0);
+  assert.equal(plan.maxOddsQueries,0);
+  assert.equal(plan.skippedReason,'NO_CURRENT_LIVE_SIGNAL_CANDIDATES');
 });
 
-test('cached catalog ordering never shrinks the LIVE universe before fresh catalog matching', async()=>{
+test('automatic Bet365 plan keeps every signalled candidate while bounding paid odds calls', async()=>{
+  const { bet365AutomaticQueryPlan } = await loadModule();
+  const events = [
+    fixture(1,'No Signal Home','No Signal Away',25,false),
+    fixture(2,'Signal Home A','Signal Away A',30,true),
+    fixture(3,'Signal Home B','Signal Away B',55,true)
+  ];
+  const plan = bet365AutomaticQueryPlan(events,1);
+
+  assert.deepEqual(new Set(plan.targets.map(event=>event.fixtureId)),new Set([2,3]));
+  assert.equal(plan.maxOddsQueries,1);
+  assert.equal(plan.skippedReason,null);
+});
+
+test('cached catalog ordering never shrinks the supplied candidate set before fresh catalog matching', async()=>{
   const { catalogMatchedBet365Candidates } = await loadModule();
   const events = [
     fixture(1,'Missing One','Missing Two'),

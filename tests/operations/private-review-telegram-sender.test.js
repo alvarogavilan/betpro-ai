@@ -117,3 +117,34 @@ test('sendPrivateReviewTestMessage requires at least one configured private dest
   assert.equal(result.error,'PRIVATE_REVIEW_DESTINATION_REQUIRED');
   assert.deepEqual(result.attempts,[]);
 });
+
+
+function liveShadowRecord(observedAt=new Date().toISOString()){
+  return{recordId:'shadow-live-1',fixtureId:'fixture-1',market:'MATCH_WINNER',selection:'HOME',odds:1.8,observedAt,state:'SHADOW_PENDING_HUMAN_REVIEW',publication:{live:true,status:'live',bet365Verified:true,fixtureId:'fixture-1',market:'MATCH_WINNER',selection:'HOME',odds:1.8,homeTeam:'Home',awayTeam:'Away',modelProbability:0.65,impliedProbability:1/1.8,edge:0.09,expectedValue:0.17}};
+}
+function memoryLiveKv(){
+  const values=new Map();
+  return{values,async get(key){return values.get(key)||null;},async put(key,value){values.set(key,value);}};
+}
+
+test('LIVE Telegram retries one explicit 5xx response while the Bet365 quote remains fresh',async()=>{
+  const {sendShadowLivePendingReview}=await import('../../src/operations/shadow-live-review-telegram.js?retry=1');
+  const kv=memoryLiveKv(),calls=[];
+  const fetchImpl=async()=>{calls.push(calls.length+1);return calls.length===1?telegramResponse(503,{ok:false,error_code:503,description:'temporary unavailable'}):telegramResponse(200,{ok:true,result:{message_id:778,chat:{id:'private-chat'}}});};
+  const result=await sendShadowLivePendingReview({LIVE_KV:kv,BETPRO_ADMIN_TOKEN:'admin'},liveShadowRecord(),'shadow-key',{token:'bot-token',chatId:'private-chat'},{fetchImpl,nowMs:Date.now()});
+  assert.equal(result.ok,true);
+  assert.equal(result.messageId,778);
+  assert.equal(result.attempts,2);
+  assert.equal(calls.length,2);
+});
+
+test('LIVE Telegram never retries a permanent 4xx response',async()=>{
+  const {sendShadowLivePendingReview}=await import('../../src/operations/shadow-live-review-telegram.js?retry=2');
+  const kv=memoryLiveKv(),calls=[];
+  const fetchImpl=async()=>{calls.push(calls.length+1);return telegramResponse(401,{ok:false,error_code:401,description:'Unauthorized'});};
+  const result=await sendShadowLivePendingReview({LIVE_KV:kv,BETPRO_ADMIN_TOKEN:'admin'},liveShadowRecord(),'shadow-key',{token:'bad-token',chatId:'private-chat'},{fetchImpl,nowMs:Date.now()});
+  assert.equal(result.ok,false);
+  assert.equal(result.httpStatus,401);
+  assert.equal(result.attempts,1);
+  assert.equal(calls.length,1);
+});
