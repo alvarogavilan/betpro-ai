@@ -208,7 +208,18 @@ async function recoverMatchedFixtureStatistics(env = {}, base = {}, payloads = {
   const attemptsPerFixture = emptyStatisticsAttempts(options);
   const restrictToBet365Matches = options.requireBet365Match === true || Object.keys(payloads || {}).length > 0;
   const eligibilityDiagnostics = statisticsRecoveryEligibilityDiagnostics(events,payloads,restrictToBet365Matches);
-  const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && (!restrictToBet365Matches || hasPayloadEntry(payloads,event.fixtureId)));
+  // Hard, same-cycle exclusion -- distinct from recentNoSignalFixtureIds below, which only applies
+  // a soft cross-cycle rotation penalty (by design: a fixture with no signal last cycle should
+  // still be retried this cycle once other candidates are exhausted). Within a single cycle, a
+  // fixture already targeted by an earlier recoverMatchedFixtureStatistics call this same tick
+  // (the pre-automatic-feed pass in runVerifiedLiveRadarScan) must never be targeted again by a
+  // later call: the provider's live statistics response cannot meaningfully change in the
+  // milliseconds between the two calls, so a fixture whose fetched statistics happened to be real
+  // but still short of buildApiFootballLiveRadar's metric-coverage threshold (still flagged
+  // LIVE_STATS_MISSING, so still "needsLiveStatisticsRecovery") would otherwise have its
+  // /fixtures/statistics endpoint hit twice for the exact same fixture in one cycle for nothing.
+  const excludeFixtureIds = options.excludeFixtureIds instanceof Set ? options.excludeFixtureIds : new Set((options.excludeFixtureIds || []).map(value=>String(value)));
+  const eligible = events.filter(event => needsLiveStatisticsRecovery(event) && !excludeFixtureIds.has(String(event?.fixtureId)) && (!restrictToBet365Matches || hasPayloadEntry(payloads,event.fixtureId)));
   const recentNoSignalFixtureIds = options.recentNoSignalFixtureIds instanceof Set ? options.recentNoSignalFixtureIds : new Set((options.recentNoSignalFixtureIds || []).map(value=>String(value)));
   const targets = prioritizedRecoveryTargets(eligible,payloads,limit,recentNoSignalFixtureIds);
   const targetedIds = new Set(targets.map(event=>String(event?.fixtureId)));
@@ -383,16 +394,59 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   }
 
   let payloads = explicitPayloads && options.bet365Payloads && typeof options.bet365Payloads === 'object' ? options.bet365Payloads : {};
+  const previousVerifiedScan = await readVerifiedScanSnapshot(env);
+  const recentNoSignalFixtureIds = recentNoSignalRecoveryFixtureIds(previousVerifiedScan || {});
+  // f97e3fe7 real bug: runLiveRadarScan's base scan always runs with deferStatistics:true here
+  // (statistics:[] per fixture, so every event.radar.signalCount/recommendedMarkets comes back
+  // empty) whenever bet365Payloads isn't explicitly supplied -- i.e. every real automatic cron
+  // cycle. bet365AutomaticQueryPlan below filters targets by currentRecoverySignalReady(event),
+  // which reads exactly those always-empty fields, so bet365Targets was always [] and the
+  // automatic odds-api.io Bet365 fetch could structurally never fire. Recover real statistics for
+  // a small, budgeted sample of fixtures FIRST (unrestricted -- requireBet365Match stays false
+  // and payloads stays {} here, exactly like the existing post-fetch call below when
+  // automaticFeed.attempted is still false) so bet365AutomaticQueryPlan sees genuine signals
+  // instead of the deferred/empty ones.
+  let preAutomaticFeedRecovery = null;
+  // Fixtures this pre-pass targeted but could not recover real statistics for -- carried into the
+  // post-fetch call's rotation penalty below so a second, still-unrestricted pass (e.g. the
+  // automatic feed ends up skipped/deferred this same cycle) prefers different candidates instead
+  // of retrying the exact fixtures that just failed a few lines up, bounding the real extra
+  // statistics-call cost this two-pass fix can add per cycle.
+  let sameCycleNoSignalFixtureIds = new Set();
+  // Every fixture this pre-pass actually queried (real provider call made), regardless of outcome
+  // -- passed to the post-fetch call below as a hard excludeFixtureIds set so that call can never
+  // re-target the exact same fixture in this same cycle. This is a stricter, distinct guard from
+  // sameCycleNoSignalFixtureIds above: a fixture can be in recoveredFixtureIds (a real, non-empty
+  // statistics response was returned) yet still fail buildApiFootballLiveRadar's metric-coverage
+  // threshold and keep the LIVE_STATS_MISSING blocker -- so it would remain needsLiveStatisticsRecovery-eligible
+  // and get double-fetched in the same cycle without this hard exclusion (confirmed empirically:
+  // a fixture with only 2 of the 6 tracked live metrics populated was queried twice, back to back,
+  // for an identical response).
+  let sameCycleTargetedFixtureIds = new Set();
+  if (!explicitPayloads) {
+    preAutomaticFeedRecovery = await recoverMatchedFixtureStatistics(env,workingBase,{},{ ...options,emptyStatisticsAttempts:options.emptyStatisticsAttempts ?? env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS,recentNoSignalFixtureIds });
+    workingBase = { ...workingBase,events:preAutomaticFeedRecovery.events };
+    const recoveredThisPass = new Set((preAutomaticFeedRecovery.diagnostics.recoveredFixtureIds || []).map(value=>String(value)));
+    sameCycleNoSignalFixtureIds = new Set((preAutomaticFeedRecovery.diagnostics.targetedFixtureIds || []).map(value=>String(value)).filter(id=>!recoveredThisPass.has(id)));
+    sameCycleTargetedFixtureIds = new Set((preAutomaticFeedRecovery.diagnostics.targetedFixtureIds || []).map(value=>String(value)));
+  }
   let automaticFeed = { attempted:false,provider:'odds-api-io-live-consensus-prefetch-v85',diagnostics:null,error:null,deferredForPriority:false };
   const automaticPlan = bet365AutomaticQueryPlan(workingBase.events || [],queryLimit);
   let bet365Targets = automaticPlan.targets;
   if (!explicitPayloads && env?.BETPRO_ODDS_API_IO_KEY) {
     if (!catalogCache) catalogCache=await readLiveCatalogCache(env,nowMs);
     if(catalogCache?.events?.length) bet365Targets=catalogMatchedBet365Candidates(automaticPlan.targets,catalogCache.events);
-    if (!bet365Targets.length) {
-      automaticFeed.diagnostics={provider:'odds-api-io-live-consensus-prefetch-v92',skipped:true,reason:automaticPlan.skippedReason,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:[],queryTargetDetails:[],oddsQueryCount:0,requestedBookmakers:['Bet365']};
-    } else if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
+    // f97e3fe7 also introduced a real ordering regression here: it inserted the "no targets"
+    // skip branch ahead of the pre-existing priority-window check, so a reservation active
+    // during a cold cache (base scan itself returns zero events while deferring to the
+    // reservation, see runLiveRadarScan) reported the generic NO_CURRENT_LIVE_SIGNAL_CANDIDATES
+    // skip instead of the more specific, budget-protection-relevant deferredForPriority signal.
+    // Check the reservation first, exactly as before f97e3fe7, so it always wins regardless of
+    // why bet365Targets is currently empty.
+    if (priorityWindowActive || await criticalWindowActive(env,nowMs)) {
       automaticFeed.deferredForPriority=true;
+    } else if (!bet365Targets.length) {
+      automaticFeed.diagnostics={provider:'odds-api-io-live-consensus-prefetch-v92',skipped:true,reason:automaticPlan.skippedReason,scanFixtures:Number(workingBase?.events?.length||0),queryTargetLimit:queryLimit,queryTargets:[],queryTargetDetails:[],oddsQueryCount:0,requestedBookmakers:['Bet365']};
     } else {
       automaticFeed.attempted=true;
       try {
@@ -404,9 +458,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
       }
     }
   }
-  const previousVerifiedScan = await readVerifiedScanSnapshot(env);
-  const recentNoSignalFixtureIds = recentNoSignalRecoveryFixtureIds(previousVerifiedScan || {});
-  const recovered = await recoverMatchedFixtureStatistics(env,workingBase,payloads,{ ...options,emptyStatisticsAttempts:options.emptyStatisticsAttempts ?? env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS,requireBet365Match:automaticFeed.attempted,recentNoSignalFixtureIds });
+  const recovered = await recoverMatchedFixtureStatistics(env,workingBase,payloads,{ ...options,emptyStatisticsAttempts:options.emptyStatisticsAttempts ?? env.BETPRO_LIVE_EMPTY_STATS_ATTEMPTS,requireBet365Match:automaticFeed.attempted,recentNoSignalFixtureIds:new Set([...recentNoSignalFixtureIds,...sameCycleNoSignalFixtureIds]),excludeFixtureIds:sameCycleTargetedFixtureIds });
   const recoveredBase = { ...workingBase,events:recovered.events };
   const verifiedEvents = recovered.events.map(event => ({ ...event,radar: verifyRadarCandidates(event.radar || {}, payloadForFixture(payloads, event.fixtureId), nowMs) }));
   const registryBootstrap = await bootstrapLiveRegistrySnapshot(verifiedEvents.filter(event => Object.keys(payloadForFixture(payloads,event.fixtureId)).length > 0),env,{ nowMs });
@@ -419,7 +471,7 @@ export async function runVerifiedLiveRadarScan(env = {}, options = {}) {
   const pipelineTrace = automaticFeed.attempted ? bet365PipelineTrace(workingBase.events || [],bet365Targets,automaticFeed?.diagnostics?.matches || [],events) : [];
   const coverage = aggregateCoverage(events);
   coverage.blocker = resolveCoverageBlocker(coverage,recovered.diagnostics,automaticFeed.diagnostics || {});
-  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v9-dislocation',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(workingBase.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,liveHistoricalCoverage:historical.metrics,bet365EarlyDislocation:dislocation.metrics,registryBootstrap,apiFootballRetry,catalogFirstRecovery,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(workingBase?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,historicalContextLimit:historicalContextLimit(env,options),privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(workingBase.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
+  const result = { ...recoveredBase,mode:'api-football-live-radar-bet365-verified-v9-dislocation',events,candidates,verifiedCandidates,actionableEvents:candidates.length,picksReady:verifiedCandidates.length,marketCoverage:{ ...(workingBase.marketCoverage || {}), ...coverage },libraryCoverage:library.metrics,liveHistoricalCoverage:historical.metrics,bet365EarlyDislocation:dislocation.metrics,registryBootstrap,apiFootballRetry,catalogFirstRecovery,preAutomaticFeedStatisticsRecovery:preAutomaticFeedRecovery?.diagnostics||null,matchedStatisticsRecovery:recovered.diagnostics,bet365Verification:{ source:explicitPayloads?'request_payloads':'automatic_odds_api_io',automaticFeed,payloadFixturesReceived:Object.keys(payloads).length,candidateFixtures:candidates.length,verifiedFixtures:verifiedCandidates.length,allCandidateFixturesVerified:candidates.length>0&&verifiedCandidates.length===candidates.length,humanReviewRequired:true },coverageBudget:{scanLimit,fixturesAcquired:Number(workingBase?.events?.length||0),bet365QueryLimit:queryLimit,bet365QueryTargets:bet365Targets.length,historicalContextLimit:historicalContextLimit(env,options),privateReviewLimit:Number(env.BETPRO_LIVE_PRIVATE_REVIEW_LIMIT||8)},bet365PipelineTrace:pipelineTrace,bet365PipelineTraceSummary:bet365PipelineTraceSummary(pipelineTrace),safety:{ ...(workingBase.safety || {}), publish:false,telegram:false,x:false,betting:false,payments:false,externalEffectsExecuted:false,humanReviewRequired:true } };
   await writeVerifiedScanSnapshot(env,result,nowMs);
   return result;
 }

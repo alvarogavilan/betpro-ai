@@ -2,8 +2,11 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 
+// 2026-08-30 (#1254, "CEO-only LIVE candidate feedback without status spam"): this logic moved to
+// pick-lane-operational-status-telemetry.js; pick-lane-operational-status.js is now a thin
+// re-export plus the (permanently suppressed) Telegram notifier.
 test('v16 reads PREMATCH recovery diagnostics from the production cached feed shape',()=>{
-  const source=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
+  const source=fs.readFileSync('src/operations/pick-lane-operational-status-telemetry.js','utf8');
   assert.match(source,/betpro-pick-lanes-status-v16/);
   assert.match(source,/consensus\.preNormalizationRecovery/);
   assert.match(source,/preNormalization\.diagnostics/);

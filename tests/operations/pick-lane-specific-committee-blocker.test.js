@@ -49,8 +49,11 @@ test('status v14 exposes the specific governed cause without candidate details',
   assert.doesNotMatch(message,/fixtureId|selection|decimalOdd|messageId|chatId/i);
 });
 
+// 2026-08-30 (#1254, "CEO-only LIVE candidate feedback without status spam"): this logic moved to
+// pick-lane-operational-status-telemetry.js; pick-lane-operational-status.js is now a thin
+// re-export plus the (permanently suppressed) Telegram notifier.
 test('production wrapper rotates the Telegram idempotency key for one fresh diagnosis',()=>{
-  const source=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
+  const source=fs.readFileSync('src/operations/pick-lane-operational-status-telemetry.js','utf8');
   assert.match(source,/scheduler:pick-lanes:telegram-status:v14/);
   assert.match(source,/betpro-pick-lanes-status-v16/);
   assert.match(source,/unknown_market/);

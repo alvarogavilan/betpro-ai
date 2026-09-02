@@ -47,12 +47,12 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   // Combinations are PREMATCH-only, and PREMATCH acquisition is currently isolated (see
   // BETPRO_LIVE_SKIP_PREMATCH_FEED below), so the automatic combination review cron stays off.
   assert.equal(vars.BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED, 'false');
-  // Capped at the odds-api.io account's real subscribed plan (issue #837: requesting
-  // bookmaker names outside the plan 403s the entire response). The governed >=3-bookmaker
-  // gate (src/policy/live-policy.js) is enforced against actual returned quotes, not this
-  // request basket, so this is not itself a coverage regression.
+  // PREMATCH keeps its own separate >=3-bookmaker gate and stays capped at the odds-api.io
+  // account's real subscribed plan (issue #837: requesting names outside the plan 403s the
+  // entire response). LIVE is Bet365-only per the owner-authorized exception recorded in
+  // docs/LIVE_POLICY_AUTHORITY.md (src/policy/live-policy.js).
   assert.equal(vars.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
-  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365,Winamax FR');
+  assert.equal(vars.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS, 'Bet365');
   assert.equal(vars.BETPRO_THE_ODDS_API_MARKETS, 'h2h,totals,btts,spreads');
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
   assert.equal(vars.BETPRO_X_MARKETING_QUEUE_ENABLED, 'true');

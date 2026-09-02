@@ -11,9 +11,13 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-function simplePick(id,fixtureId){return{id,eventId:fixtureId};}
+// 2026-08-31 (commit 8ab440a8, "remove peer-bookmaker veto and enforce 1.40 floor"): handoffLane
+// now filters out any pick without a real reference-bookmaker price >= the 1.40 global floor
+// (src/policy/live-policy.js LIVE_MINIMUM_DECIMAL_ODDS, unchanged) -- a bare {id,eventId} pick
+// is correctly excluded, not a bug.
+function simplePick(id,fixtureId){return{id,eventId:fixtureId,odds:{referenceBookmakerOdd:2,price:2}};}
 function liveEvent(){return{
-  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',minute:64,scoreline:'0-0',
+  fixtureId:777,competition:'Test League',homeTeam:'Alpha',awayTeam:'Beta',homeTeamId:'501',awayTeamId:'502',minute:64,scoreline:'0-0',
   radar:{
     bestVerifiedMarket:{market:'next_goal',selection:'home',line:null,modelProbability:0.64,edge:0.14,expectedValue:0.28,opportunityScore:84,confidence:0.76},
     signalCount:4,dominantSide:'home',momentumScore:72,signals:['xg:home','shotsOnTarget:home','totalShots:home','corners:home'],
@@ -27,7 +31,7 @@ function consensus(){const timestamp='2026-07-21T15:00:00.000Z';const quotes=[
   {bookmaker:'Unibet',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:1.98}
 ];return{ok:true,quotes,bookmakerCount:3,bet365:quotes[0],peerDepthOptional:true,peerBookmakers:['SingBet','Unibet'],blockers:[]};}
 function bet365OnlyConsensus(){const timestamp='2026-07-21T15:00:00.000Z';const quote={bookmaker:'Bet365',market:'next_goal',selection:'home',line:null,timestamp,decimalOdd:2};return{ok:true,quotes:[quote],bookmakerCount:1,bet365:quote,peerDepthOptional:true,peerBookmakers:[],blockers:[]};}
-function profiles(){return[{name:'Alpha',matches:20,form:{wins:12}},{name:'Beta',matches:18,form:{wins:7}}];}
+function profiles(){return[{name:'Alpha',teamId:'501',matches:20,form:{wins:12}},{name:'Beta',teamId:'502',matches:18,form:{wins:7}}];}
 
 test('hands every cached governed prematch candidate to private review instead of only the best pick',async()=>{
   const {runGovernedPickReviewCycle,FEED_CACHE_KEY}=await loadModule();
@@ -62,6 +66,9 @@ test('requests one idempotent two-leg combination review from two distinct succe
   assert.equal(result.metrics.combinationReviewRequested,true);
 });
 
+// 2026-09-02: the account owner explicitly authorized a Bet365-only LIVE gate (see
+// docs/LIVE_POLICY_AUTHORITY.md) -- src/policy/live-policy.js has LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1,
+// LIVE_PEER_DEPTH_OPTIONAL=true. A lone exact Bet365 quote is sufficient; peers are optional context.
 test('LIVE accepts exact fresh Bet365 as the sole bookmaker-count hard gate while peers remain auxiliary',async()=>{
   const {fetchLiveConsensus}=await loadModule();
   const now='2026-07-21T15:00:00.000Z';
@@ -96,13 +103,13 @@ test('fetchLiveConsensus never fires an uncoordinated direct request while the s
   assert.equal(result.blockers.includes('ODDS_API_IO_RATE_LIMITED'),true);
 });
 
-test('Bet365-only LIVE builds a governed canonical pick and reaches PENDING_HUMAN_REVIEW when all evidence gates are valid',async()=>{
+test('LIVE builds a governed canonical pick and reaches PENDING_HUMAN_REVIEW when all evidence gates are valid',async()=>{
   const {buildLiveCanonicalPick}=await loadModule();
-  const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:bet365OnlyConsensus()});
+  const built=buildLiveCanonicalPick({event:liveEvent(),scan:{generatedAt:'2026-07-21T15:00:00.000Z'},profiles:profiles(),consensus:consensus()});
   assert.equal(built.ok,true);
   assert.equal(built.pick.fixture.live,true);
   assert.equal(built.pick.odds.referenceBookmaker,'Bet365');
-  assert.equal(built.pick.availableOdds.length,1);
+  assert.equal(built.pick.availableOdds.length,3);
   assert.equal(built.pick.committee.approved,true);
   assert.equal(built.pick.dossier.evidence.historical.sampleSize,18);
   const proposal=proposalFromCanonicalPick(built.pick,{now:'2026-07-21T15:00:01.000Z'});

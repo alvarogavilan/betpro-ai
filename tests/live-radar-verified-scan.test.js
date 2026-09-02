@@ -32,7 +32,8 @@ test('verified live scan remains blocked with explicit empty Bet365 payloads',as
   };
   const result=await runVerifiedLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'verified-scan-test-key-777' },{ fetchImpl,requestRows:directRequestRows,limit:1,bet365Payloads:{} });
   assert.equal(result.ok,true);
-  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v8');
+  // Bet365 early-dislocation detection (bet365EarlyDislocation) bumped the mode to v9.
+  assert.equal(result.mode,'api-football-live-radar-bet365-verified-v9-dislocation');
   assert.deepEqual(result.apiFootballRetry,{ attempted:false,delayMs:0,recovered:false,deferredToNextCron:false,reason:null });
   assert.equal(result.bet365Verification.source,'request_payloads');
   assert.equal(result.bet365Verification.automaticFeed.attempted,false);
@@ -88,6 +89,11 @@ test('defers the automatic odds-api.io Bet365 fetch while a PREMATCH critical wi
   await reserveCriticalWindow({ LIVE_KV:kv },now,60_000);
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    // f97e3fe7 fix: bet365AutomaticQueryPlan now only targets fixtures with a real LIVE radar
+    // signal (currentRecoverySignalReady), recovered by a pre-pass before this reservation check
+    // -- a signal-less fixture never becomes a query target at all, regardless of the reservation
+    // this test protects, so real statistics must be supplied to reach that check.
+    if(url.includes('/fixtures/statistics?fixture=555')) return response(stats());
     throw new Error(`unexpected_odds_api_io_call_during_reserved_window_${url}`);
   };
   const result=await runVerifiedLiveRadarScan(
@@ -106,15 +112,23 @@ test('makes the automatic odds-api.io Bet365 fetch once the reserved critical wi
   class MemoryKV { constructor(){ this.map=new Map(); } async get(key,options){ const raw=this.map.get(key); return options?.type==='json'&&raw?JSON.parse(raw):(raw??null); } async put(key,value,options){ this.map.set(key,value); } }
   const kv=new MemoryKV();
   const now=Date.now();
+  // reserveCriticalWindow clamps its ttl to a 1000ms floor (see DEFAULT_RESERVATION_TTL_MS /
+  // Math.max(1000, ttlMs) in api-football-priority-reservation.js), and runLiveRadarScan's own
+  // internal criticalWindowActive check (live-radar-admin.js) reads real Date.now() directly --
+  // it does not accept options.nowMs. A simulated nowMs offset therefore only fools the outer
+  // runVerifiedLiveRadarScan checks, not the base scan's own reservation check, so this test must
+  // wait out the real 1000ms floor for the reservation to actually expire everywhere.
   await reserveCriticalWindow({ LIVE_KV:kv },now,1_000);
+  await new Promise(resolve=>setTimeout(resolve,1_050));
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.includes('/fixtures/statistics?fixture=555')) return response(stats());
     if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
     throw new Error(`unexpected_${url}`);
   };
   const result=await runVerifiedLiveRadarScan(
     { BETPRO_API_FOOTBALL_KEY:'verified-scan-expired-key-555',BETPRO_ODDS_API_IO_KEY:'odds-api-io-expired-key',LIVE_KV:kv },
-    { fetchImpl,requestRows:directRequestRows,limit:1,nowMs:now+5_000 }
+    { fetchImpl,requestRows:directRequestRows,limit:1 }
   );
   assert.equal(result.ok,true);
   assert.equal(result.bet365Verification.automaticFeed.attempted,true);
@@ -125,6 +139,7 @@ test('reports the team identity of every automatic Bet365 query target, not just
   const { runVerifiedLiveRadarScan }=await loadModule();
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.includes('/fixtures/statistics?fixture=555')) return response(stats());
     if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
     throw new Error(`unexpected_${url}`);
   };
@@ -142,35 +157,49 @@ test('reports the team identity of every automatic Bet365 query target, not just
   assert.equal(diagnostics.matches[0].reason,'BET365_LIVE_EVENT_NOT_FOUND');
 });
 
-// The paid odds limit must not truncate catalog matching. With eight live fixtures and a paid
-// budget of four, all eight fixtures still reach fresh Bet365 identity matching. Because this
-// synthetic catalog is empty, zero /odds calls are spent and every fixture is classified as a
-// genuine matching miss rather than a query-budget exclusion.
-test('traces every live fixture through matching before applying the paid odds budget',async()=>{
+// The paid odds limit must not truncate catalog matching. f97e3fe7 ("spend Bet365 quota only on
+// signal candidates") added a real, separate, harder ceiling ahead of the paid odds budget: only
+// MAX_STATS_RECOVERY_LIMIT (2) fixtures can have their real LIVE statistics recovered per cycle
+// (a real API-Football cost control, not something this fix touches), so only fixtures that
+// actually got recovered signal ever become Bet365 query targets at all -- of these 8 raw live
+// fixtures, only 2 reach that stage. What this test still protects: among however many fixtures
+// really are signal-ready query targets, a smaller PAID odds-api.io budget must not itself
+// truncate catalog matching -- both signal-ready targets still reach "matching" even with a paid
+// budget of only 1, and only a genuine matching miss (not a query-budget exclusion) explains
+// every unmatched fixture.
+test('traces every signal-ready live fixture through matching before applying the paid odds budget',async()=>{
   const { runVerifiedLiveRadarScan }=await loadModule();
   const liveFixtures=Array.from({ length:8 },(_,index)=>fixture(700+index,`Home ${index}`,`Away ${index}`));
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response(liveFixtures);
+    if(url.includes('/fixtures/statistics?fixture=')) return response(stats());
     if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
     throw new Error(`unexpected_${url}`);
   };
   const result=await runVerifiedLiveRadarScan(
     { BETPRO_API_FOOTBALL_KEY:'verified-scan-trace-key-700',BETPRO_ODDS_API_IO_KEY:'odds-api-io-trace-key' },
-    { fetchImpl,requestRows:directRequestRows,bet365QueryLimit:4 }
+    { fetchImpl,requestRows:directRequestRows,bet365QueryLimit:1 }
   );
   assert.equal(result.ok,true);
   assert.equal(result.coverageBudget.fixturesAcquired,8);
-  assert.equal(result.coverageBudget.bet365QueryLimit,4);
-  assert.equal(result.coverageBudget.bet365QueryTargets,8);
-  assert.equal(result.bet365Verification.automaticFeed.diagnostics.oddsQueryLimit,4);
+  assert.equal(result.coverageBudget.bet365QueryLimit,1);
+  assert.equal(result.coverageBudget.bet365QueryTargets,2);
+  assert.equal(result.bet365Verification.automaticFeed.diagnostics.oddsQueryLimit,1);
   assert.equal(result.bet365Verification.automaticFeed.diagnostics.oddsQueryCount,0);
   assert.deepEqual(result.bet365Verification.automaticFeed.diagnostics.oddsQueryFixtureIds,[]);
+  // bet365PipelineTrace still covers all 8 raw fixtures (it traces every fixture's fate, not just
+  // query targets) -- the 6 that never got recovered signal (and so never became a query target)
+  // are correctly distinguished as lostAt:'query_target_selection', never as a matching miss.
   assert.equal(result.bet365PipelineTrace.length,8);
   const byStage=result.bet365PipelineTrace.reduce((acc,entry)=>{ acc[entry.lostAt]=(acc[entry.lostAt]||0)+1; return acc; },{});
-  assert.deepEqual(byStage,{ matching:8 });
-  assert.deepEqual(result.bet365PipelineTraceSummary,{ total:8,fullyMatched:0,lostAt:{ matching:8 } });
+  assert.deepEqual(byStage,{ query_target_selection:6,matching:2 });
+  assert.deepEqual(result.bet365PipelineTraceSummary,{ total:8,fullyMatched:0,lostAt:{ query_target_selection:6,matching:2 } });
   const unmatched=result.bet365PipelineTrace.filter(entry=>entry.lostAt==='matching');
+  assert.equal(unmatched.length,2);
   assert.ok(unmatched.every(entry=>entry.reason==='BET365_LIVE_EVENT_NOT_FOUND'));
+  const excludedAtSelection=result.bet365PipelineTrace.filter(entry=>entry.lostAt==='query_target_selection');
+  assert.equal(excludedAtSelection.length,6);
+  assert.ok(excludedAtSelection.every(entry=>entry.reason==='BET365_QUERY_TARGET_LIMIT_EXCLUDED'));
 });
 
 // 2026-08-04 (issue #837 follow-through): the diagnostics-admin endpoint used to trigger its own
@@ -184,6 +213,7 @@ test('persists a real successful scan to the verified-scan snapshot for the read
   const kv=new MemoryKV();
   const fetchImpl=async url=>{
     if(url.endsWith('/fixtures?live=all')) return response([fixture(555,'River Plate','Boca Juniors')]);
+    if(url.includes('/fixtures/statistics?fixture=555')) return response(stats());
     if(url.startsWith('https://api.odds-api.io/')) return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } });
     throw new Error(`unexpected_${url}`);
   };
@@ -375,4 +405,77 @@ test('stops the recovery batch after the first final provider rate limit',async(
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.equal(calls.length,1);
   assert.equal(calls.some(url=>url.includes('id=222') || url.includes('fixture=222')),false);
+});
+
+// f97e3fe7 regression: bet365AutomaticQueryPlan filters its targets by currentRecoverySignalReady,
+// which reads event.radar/statisticsError -- fields that runLiveRadarScan's base scan always
+// leaves empty (deferStatistics:true, statisticsError:'LIVE_STATS_DEFERRED') on every real
+// automatic cron cycle (bet365Payloads is never explicitly supplied then). Before the pre-pass fix
+// in runVerifiedLiveRadarScan, this meant bet365AutomaticQueryPlan could structurally never see a
+// signal-ready fixture and the automatic odds-api.io Bet365 feed could never fire, no matter how
+// strong the fixture's real statistics were. This test feeds a fixture with clearly signal-worthy
+// statistics (the shared stats() helper: 5 of 6 tracked live metrics populated for both sides, well
+// past the 3-metric sufficiency threshold) through the full deferred-statistics path -- no explicit
+// bet365Payloads -- and asserts the automatic Bet365 feed is actually attempted for it in the same
+// cycle, not merely that recovered statistics exist afterward.
+test('attempts the automatic Bet365 feed in the same cycle for a fixture whose deferred statistics turn out signal-ready',async()=>{
+  const { runVerifiedLiveRadarScan }=await loadModule();
+  let oddsApiIoCalls=0;
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(900,'Newell\'s Old Boys','Rosario Central')]);
+    if(url.includes('/fixtures/statistics?fixture=900')) return response(stats());
+    if(url.startsWith('https://api.odds-api.io/')) { oddsApiIoCalls+=1; return new Response(JSON.stringify([]),{ status:200,headers:{ 'content-type':'application/json' } }); }
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await runVerifiedLiveRadarScan(
+    { BETPRO_API_FOOTBALL_KEY:'verified-scan-signal-ready-key-900',BETPRO_ODDS_API_IO_KEY:'odds-api-io-signal-ready-key' },
+    { fetchImpl,requestRows:directRequestRows,limit:1 }
+  );
+  assert.equal(result.ok,true);
+  // Confirms the base scan really did defer statistics (the pre-fix structural dead end) and the
+  // pre-pass recovered real, signal-ready statistics for the fixture before the automatic-feed
+  // targeting decision below was made.
+  assert.equal(result.preAutomaticFeedStatisticsRecovery.targetedFixtureIds.length,1);
+  assert.deepEqual(result.preAutomaticFeedStatisticsRecovery.recoveredFixtureIds,[900]);
+  assert.equal(result.bet365Verification.automaticFeed.attempted,true);
+  assert.equal(result.bet365Verification.automaticFeed.deferredForPriority,false);
+  assert.ok(oddsApiIoCalls>0,'expected the automatic Bet365 feed to actually call odds-api.io');
+  assert.deepEqual(result.bet365Verification.automaticFeed.diagnostics.queryTargets,[900]);
+});
+
+// Same-cycle double-fetch regression: a fixture can receive a real, non-empty statistics response
+// in the pre-automatic-feed pass yet still fail buildApiFootballLiveRadar's metric-coverage
+// threshold (fewer than 3 of the 6 tracked live metrics populated) and keep the LIVE_STATS_MISSING
+// blocker, leaving it needsLiveStatisticsRecovery-eligible again. Before excludeFixtureIds was
+// added, the post-fetch recoverMatchedFixtureStatistics call (which runs unrestricted whenever the
+// automatic feed does not end up attempted) would re-target that exact same fixture and hit
+// /fixtures/statistics for it a second time in the same cycle, for a guaranteed-identical response.
+test('never queries the same fixture\'s live statistics twice in one cycle even when its recovered statistics stay below signal threshold',async()=>{
+  const { runVerifiedLiveRadarScan }=await loadModule();
+  function thinStats(){ return [
+    { team:{ id:1,name:'Alpha' },statistics:[{ type:'Shots on Goal',value:3 },{ type:'Corner Kicks',value:2 }] },
+    { team:{ id:2,name:'Beta' },statistics:[{ type:'Shots on Goal',value:1 },{ type:'Corner Kicks',value:1 }] }
+  ]; }
+  const statisticsCalls=[];
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return response([fixture(901,'Alpha','Beta')]);
+    if(url.includes('/fixtures/statistics?fixture=901')) { statisticsCalls.push(url); return response(thinStats()); }
+    throw new Error(`unexpected_${url}`);
+  };
+  // No BETPRO_ODDS_API_IO_KEY -- the automatic feed can never attempt, so both the pre-pass and the
+  // post-fetch recoverMatchedFixtureStatistics calls run with the same unrestricted eligibility.
+  const result=await runVerifiedLiveRadarScan(
+    { BETPRO_API_FOOTBALL_KEY:'verified-scan-thin-stats-key-901' },
+    { fetchImpl,requestRows:directRequestRows,limit:1 }
+  );
+  assert.equal(result.ok,true);
+  assert.equal(result.bet365Verification.automaticFeed.attempted,false);
+  assert.deepEqual(result.preAutomaticFeedStatisticsRecovery.targetedFixtureIds,[901]);
+  // Real, non-empty statistics were returned, so the pre-pass genuinely "recovered" this fixture...
+  assert.deepEqual(result.preAutomaticFeedStatisticsRecovery.recoveredFixtureIds,[901]);
+  // ...yet it still needs recovery per buildApiFootballLiveRadar's own metric-coverage threshold --
+  // this is exactly the case that must be hard-excluded, not merely rotation-penalized.
+  assert.equal(result.matchedStatisticsRecovery.eligibleFixtures,0);
+  assert.deepEqual(result.matchedStatisticsRecovery.targetedFixtureIds,[]);
+  assert.equal(statisticsCalls.length,1);
 });

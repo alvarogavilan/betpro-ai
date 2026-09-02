@@ -31,22 +31,193 @@ function validate(record,pub,body){ const blockers=[]; if(body?.approved!==true)
 const MARKET_LABELS={match_winner:'Resultado final (1X2)',h2h:'Resultado final (1X2)',draw_no_bet:'Empate no válido',double_chance:'Doble oportunidad',asian_handicap:'Hándicap asiático',spreads:'Hándicap',totals:'Total de goles',over_under:'Total de goles',total_goals_live:'Total de goles LIVE',first_half_total_goals_live:'Goles 1ª parte',btts:'Ambos equipos marcan',both_teams_to_score:'Ambos equipos marcan',btts_live:'Ambos marcan',team_totals:'Goles del equipo',corners:'Córners',corners_live:'Córners LIVE',cards:'Tarjetas',cards_live:'Tarjetas LIVE',shots:'Tiros',shots_live:'Tiros LIVE',next_goal:'Próximo gol',asian_handicap_live:'Hándicap asiático LIVE',player_props:'Rendimiento de jugador'};
 const SELECTION_LABELS={home:'Victoria local',away:'Victoria visitante',draw:'Empate',yes:'Sí',no:'No',over:'Más de',under:'Menos de'};
 const DEPARTMENT_LABELS={historical:'Histórico',history:'Histórico',sporting:'Lectura deportiva',sports:'Lectura deportiva',market:'Mercado',news:'Noticias y contexto',devils_advocate:'Revisión crítica',risk:'Control de riesgos'};
-function sanitize(value){ return text(value).replace(/API[- ]?Football|Odds[- ]?API(?:\.io)?|The Odds API|Bet API/gi,'la fuente de datos verificada').replace(/\bdevils_advocate\b/gi,'revisión crítica').replace(/\s+([.,;:])/g,'$1').replace(/\s{2,}/g,' ').trim(); }
+// Restores the English-boilerplate-to-Spanish translations dropped by 5fb4c834: some
+// upstream committee-vote reasons are template strings emitted in English (e.g. "Historical
+// sample available.", "Selection-specific ... evidence.") and must never reach the CEO-facing
+// dossier untranslated.
+const TRANSLATIONS=[[/Selection-specific/gi,'Específico para la selección'],[/Historical sample available/gi,'La muestra histórica está disponible'],[/\bsupported\b/gi,'disponible'],[/\bavailable\b/gi,'disponible']];
+function sanitize(value){ let output=text(value).replace(/API[- ]?Football|Odds[- ]?API(?:\.io)?|The Odds API|Bet API/gi,'la fuente de datos verificada').replace(/\bdevils_advocate\b/gi,'revisión crítica'); for(const [pattern,replacement] of TRANSLATIONS)output=output.replace(pattern,replacement); return output.replace(/\s+([.,;:])/g,'$1').replace(/\s{2,}/g,' ').trim(); }
 function friendlyMarket(value){ const raw=text(value),key=raw.toLowerCase(); return MARKET_LABELS[key]||raw.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()); }
 function isLineBearingMarket(pub){ const family=marketTaxonomy.canonicalMarketFamily(pub.family||pub.market); return marketTaxonomy.LINE_REQUIRED_FAMILIES.has(family)||marketTaxonomy.TWO_WAY_HANDICAP_FAMILIES.has(family); }
 function friendlySelection(value,pub){ const raw=text(value),key=raw.toLowerCase(); let base=SELECTION_LABELS[key]||(key==='home_team'?pub.homeTeam:key==='away_team'?pub.awayTeam:key==='home'?pub.homeTeam:key==='away'?pub.awayTeam:raw.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())); if(key==='home'&&pub.live)base=pub.homeTeam||base;if(key==='away'&&pub.live)base=pub.awayTeam||base; return isLineBearingMarket(pub)&&pub.line!==null&&pub.line!==undefined&&text(pub.line)?`${base} ${pub.line}`:base; }
 function kickoffLines(pub){ if(!pub.kickoff)return ['🕒 <b>Prepartido</b>']; const localized=localizeKickoff(pub.kickoff,pub.venueTimeZone); if(!localized.ok)return ['🕒 <b>Prepartido</b>']; return [localized.venue?`🕒 <b>Prepartido</b> · ${html(localized.venue)}`:'🕒 <b>Prepartido</b>',`🇪🇸 <b>Hora España:</b> ${html(localized.madrid)}`]; }
 function narrativeInput(pub){ return {...pub,modelProbability:pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability,edge:pub.edge??pub.marketIntelligence?.selectedEdge,evidence:{historical:pub.evidence?.historical,sporting:pub.evidence?.statistical||pub.evidence?.sporting,market:pub.evidence?.market,liveStatistics:pub.evidence?.liveStatistics}}; }
 function meaningful(value){ const raw=sanitize(value); return raw&&raw!=='—'&&!/^(undefined|null|n\/a)$/i.test(raw)?raw:''; }
-function bandLine(label,band,nominal){ if(!band||!Number.isFinite(Number(band.matches))||Number(band.matches)<=0)return null; const matches=Number(band.matches),wdl=[Number.isFinite(Number(band.wins))?`${Number(band.wins)}V`:null,Number.isFinite(Number(band.draws))?`${Number(band.draws)}E`:null,Number.isFinite(Number(band.losses))?`${Number(band.losses)}D`:null].filter(Boolean).join(' · '),goals=Number.isFinite(Number(band.goalsFor))&&Number.isFinite(Number(band.goalsAgainst))?`${Number(band.goalsFor)}-${Number(band.goalsAgainst)} goles`:null,note=nominal&&matches<nominal?` · muestra ${matches}/${nominal}`:''; return `• <b>${html(label)}:</b> ${html([`${matches} partidos`,wdl,goals].filter(Boolean).join(' · '))}${html(note)}`; }
-function formBandsSection(pub){ const sporting=pub.evidence?.sporting||pub.evidence?.statistical||{},homeForm=sporting.homeForm,awayForm=sporting.awayForm; const team=(name,form,venueLabel,venueKey)=>{ if(!form)return[]; const rows=[bandLine('Últimos 5',form.bands?.last5,5),bandLine('Últimos 10',form.bands?.last10,10),bandLine('Últimos 20',form.bands?.last20,20),bandLine('Temporada',form.bands?.season),bandLine(`Como ${venueLabel}`,form.venueSplit?.[venueKey])].filter(Boolean); return rows.length?[`<b>${html(name)}</b>`,...rows]:[]; }; const home=team(pub.homeTeam||'Local',homeForm,'local','home'),away=team(pub.awayTeam||'Visitante',awayForm,'visitante','away'); return [...home,...(home.length&&away.length?['']:[]),...away]; }
-function historicalSummary(pub){ const value=pub.evidence?.historical;if(!value)return'';if(typeof value!=='object')return meaningful(value);const parts=[],recent=value.recentSample||{},h2h=value.headToHead||{};if(Number(recent.homeMatches)>0||Number(recent.awayMatches)>0)parts.push(`Muestra reciente: ${Number(recent.homeMatches)||0} partidos de ${pub.homeTeam||'local'} y ${Number(recent.awayMatches)||0} de ${pub.awayTeam||'visitante'}.`);if(Number(h2h.matches)>0)parts.push(`H2H: ${Number(h2h.matches)} enfrentamientos finalizados; se usa como contexto secundario.`);if(Number(value.sampleSize)>0)parts.push(`Base histórica total: ${Number(value.sampleSize)} observaciones verificadas.`);return parts.join(' '); }
-function sportingSummary(pub){ const value=pub.evidence?.liveStatistics||pub.evidence?.statistical||pub.evidence?.sporting;if(!value)return'';if(typeof value!=='object')return meaningful(value);const parts=[];for(const [label,key] of [['Tiros','shots'],['A puerta','shotsOnTarget'],['Córners','corners']]){const n=number(value[key]);if(n!==null)parts.push(`${label}: ${n}`);}if(value.recentForm)parts.push(`Forma: ${sanitize(value.recentForm)}`);return parts.join(' · '); }
+// Restores the real, hierarchical 5/10/20 + venue-relevant band breakdown summarizeForm()
+// already computes (intelligence-evidence-join.js) -- PR #808 review, 2026-07-30 incident.
+// Every count here is the REAL number of matches found, never the nominal target: if only 13
+// games exist, "últimos 20" shows 13, with an explicit note, rather than silently presenting a
+// smaller real sample as if it were the full requested depth.
+function formatBandLine(label,band,nominal){
+  if(!band)return `• ${label}: no disponible en este expediente (formato de datos anterior).`;
+  if(!band.matches)return `• ${label}: sin partidos verificados en la muestra.`;
+  const note=nominal&&band.matches<nominal?` <i>(muestra real: ${html(band.matches)} de ${html(nominal)} solicitados)</i>`:'';
+  return `• ${label}${note}: ${html(band.matches)} partidos · ${html(band.wins)}V-${html(band.draws)}E-${html(band.losses)}D · ${html(band.goalsFor)}-${html(band.goalsAgainst)} goles (media ${html(band.averageGoalsFor)}-${html(band.averageGoalsAgainst)})`;
+}
+function formBandsSection(pub){
+  const sporting=pub.evidence?.sporting||pub.evidence?.statistical||{},homeForm=sporting.homeForm,awayForm=sporting.awayForm;
+  if(!homeForm&&!awayForm)return [];
+  const teamBlock=(teamName,form,venueLabel,venueKey)=>{
+    if(!form)return [`<b>${html(teamName)}:</b>`,'• Sin datos de forma reciente disponibles.'];
+    return [
+      `<b>${html(teamName)}:</b>`,
+      formatBandLine('Forma inmediata (últimos 5)',form.bands?.last5,5),
+      formatBandLine('Tendencia (últimos 10)',form.bands?.last10,10),
+      formatBandLine('Base ampliada (últimos 20)',form.bands?.last20,20),
+      formatBandLine('Temporada actual completa',form.bands?.season),
+      formatBandLine(`Rendimiento como ${venueLabel}`,form.venueSplit?.[venueKey])
+    ];
+  };
+  return [...teamBlock(pub.homeTeam||'Local',homeForm,'local','home'),'',...teamBlock(pub.awayTeam||'Visitante',awayForm,'visitante','away')];
+}
+// Restores the evidenceParagraph() computation dropped by the "decision-first" rewrite --
+// PR #808 review, 2026-07-30/08-03 incidents. 'historical' additionally surfaces the verified
+// competition round/leg (knockoutStage) and, for a two-legged tie's second leg, either the real
+// verified first-leg score+aggregate (firstLegContext.verified) or an explicit disclosure that it
+// could not be verified -- never a fabricated or silently-omitted eliminatoria narrative.
+function evidenceParagraph(kind,value){
+  if(!value)return '';
+  if(typeof value!=='object')return sanitize(value);
+  const parts=[],recent=value.recentSample||{},h2h=value.headToHead||{};
+  if(kind==='historical'){
+    if(recent.homeMatches||recent.awayMatches)parts.push(`La muestra reúne ${recent.homeMatches||0} partidos recientes del local y ${recent.awayMatches||0} del visitante.`);
+    if(recent.homeMatchesAvailable>recent.homeMatches||recent.awayMatchesAvailable>recent.awayMatches)parts.push(`La profundidad histórica real disponible es de ${recent.homeMatchesAvailable||0} partidos del local y ${recent.awayMatchesAvailable||0} del visitante.`);
+    if(h2h.matches)parts.push(`El historial directo aporta ${h2h.matches} enfrentamientos finalizados.`);
+    if(value.sampleSize)parts.push(`La base histórica total comprende ${value.sampleSize} observaciones.`);
+    if(value.knockoutStage?.isTwoLeggedTie)parts.push(`Ronda de competición verificada por el proveedor: ${sanitize(value.knockoutStage.round)}${value.knockoutStage.isSecondLeg?' (partido de vuelta)':value.knockoutStage.isFirstLeg?' (partido de ida)':''}.`);
+    if(value.knockoutStage?.isSecondLeg){
+      if(value.firstLegContext?.verified)parts.push(`Ida verificada: ${sanitize(value.firstLegContext.firstLegHomeTeam)} ${value.firstLegContext.firstLegScore} ${sanitize(value.firstLegContext.firstLegAwayTeam)}. Global antes de la vuelta: ${value.firstLegContext.aggregateHomeGoals}-${value.firstLegContext.aggregateAwayGoals}.`);
+      else parts.push('El resultado de la ida no pudo verificarse con los datos disponibles; no se presenta ninguna tesis de eliminatoria basada en él.');
+    }
+  }
+  if(kind==='sporting'){
+    if(value.shots!==undefined)parts.push(`Se registran ${value.shots} tiros.`);
+    if(value.shotsOnTarget!==undefined)parts.push(`${value.shotsOnTarget} fueron a puerta.`);
+    if(value.corners!==undefined)parts.push(`El partido acumula ${value.corners} córners.`);
+    if(value.recentForm)parts.push(`La forma reciente se valora como ${sanitize(value.recentForm)}.`);
+    if(value.homeAdvantage===true)parts.push('La condición de local aporta contexto favorable, sin garantizar el resultado.');
+  }
+  if(kind==='market'){
+    if(value.bookmakers)parts.push(`La señal fue contrastada entre ${value.bookmakers} operadores.`);
+    if(value.impliedProbability!==undefined)parts.push(`La cuota implica aproximadamente un ${(Number(value.impliedProbability)*100).toFixed(1)}%.`);
+    if(value.modelProbability!==undefined)parts.push(`La estimación propia alcanza el ${(Number(value.modelProbability)*100).toFixed(1)}%.`);
+    if(value.edge!==undefined)parts.push(`La ventaja estimada es de ${(Number(value.edge)*100).toFixed(1)} puntos porcentuales.`);
+  }
+  return parts.join(' ');
+}
 function contextLines(pub){ const context=pub.context||pub.news||pub.environment||{},news=Array.isArray(pub.newsItems)?pub.newsItems:Array.isArray(context.news)?context.news:[],rows=[];for(const item of news.slice(0,4)){if(item?.verified===true||item?.sourceVerified===true||typeof item==='string'){const rendered=meaningful(item?.summary||item);if(rendered)rows.push(`• ${html(rendered)}`);}}return rows; }
 function committeeRows(pub){ const votes=Array.isArray(pub?.committee?.votes)?pub.committee.votes:[]; const rows=votes.slice(0,6).map(v=>{if(typeof v!=='object'){const reason=meaningful(v);return reason?`✅ ${html(reason)}`:null;}const reason=meaningful(v.reason||v.summary);if(!reason)return null;const key=text(v.department||v.name).toLowerCase(),label=DEPARTMENT_LABELS[key]||'Revisión especializada',approved=v.veto===true||v.approved===false?'❌':'✅';return`${approved} <b>${html(label)}:</b> ${html(reason)}`;}).filter(Boolean);return rows.length?rows:['✅ Evidencia, Value y riesgos revisados sin vetos activos.']; }
-function discardedRows(pub){ const values=pub.discardedMarkets||pub.marketIntelligence?.discardedMarkets||pub.marketIntelligence?.discardedCandidates;if(!Array.isArray(values)||!values.length)return[];return values.slice(0,4).map(item=>{if(typeof item==='string'){const v=meaningful(item);return v?`• ${html(v)}`:null;}const market=friendlyMarket(item.market||item.name||'Alternativa'),reason=meaningful(item.reason||item.rejectionReason||(Array.isArray(item.rejectionReasons)?item.rejectionReasons.join(', '):''));const odd=number(item.odd),ev=number(item.expectedValuePct),selection=meaningful(item.selection);const parts=[selection?friendlySelection(selection,{...pub,market:item.market,line:item.line}):null,odd!==null?`@${odd.toFixed(2)}`:null,ev!==null?`EV ${ev>=0?'+':''}${ev.toFixed(1)}%`:null,reason].filter(Boolean);return parts.length?`• <b>${html(market)}:</b> ${html(parts.join(' · '))}`:null;}).filter(Boolean); }
+// OBJETIVO 4 (2026-08-03): renders the real, per-selection average odd + de-vigged implied
+// probability computed upstream (odds-api-io-bet365-adapter.js's discardedMarketConsensus) for
+// an alternative market that ALSO reached genuine consensus on this same fixture -- never a
+// fabricated number, only what was actually observed across the real consensus bookmakers.
+// "Motor de decisión y selección" fix (2026-08-03): a discarded-market entry can also be a
+// FULLY MODELED real alternative (pick-pipeline-orchestrator.js's evaluatedAlternative()) --
+// its own real modelProbabilityPct/expectedValuePct are rendered directly, checked first since
+// this is strictly better evidence than the market-implied-only `selections[]` shape.
+function discardedMarketDetailLine(item,pub){
+  if(item.modelProbabilityPct!==null&&item.modelProbabilityPct!==undefined){
+    const itemPub={...pub,market:item.market,family:item.market,line:item.line};
+    const label=friendlySelection(item.selection,itemPub);
+    const oddText=item.odd!==null&&item.odd!==undefined?` @${html(item.odd)}`:'';
+    const evText=item.expectedValuePct!==null&&item.expectedValuePct!==undefined?`${item.expectedValuePct>=0?'+':''}${html(item.expectedValuePct)}%`:'—';
+    return `${html(label)}${oddText} — modelo: ${html(item.modelProbabilityPct)}% prob. · EV ${evText}`;
+  }
+  if(!Array.isArray(item.selections)||!item.selections.length)return null;
+  const itemPub={...pub,market:item.market,family:item.market,line:item.line};
+  const parts=item.selections.filter(entry=>entry.averageOdd!==null&&entry.averageOdd!==undefined).map(entry=>{
+    const label=friendlySelection(entry.selection,itemPub);
+    const prob=entry.impliedProbabilityPct!==null&&entry.impliedProbabilityPct!==undefined?` (${html(entry.impliedProbabilityPct)}%)`:'';
+    return `${html(label)} ${html(entry.averageOdd)}${prob}`;
+  });
+  return parts.length?parts.join(' · '):null;
+}
+function discardedRows(pub){
+  const values=pub.discardedMarkets||pub.marketIntelligence?.discardedMarkets||pub.marketIntelligence?.discardedCandidates;
+  if(!Array.isArray(values)||!values.length)return ['• No se afirma que otros mercados fueran comparados: el candidato recibido contiene únicamente la alternativa seleccionada.'];
+  return values.slice(0,8).map(item=>{
+    if(typeof item==='string'){const v=meaningful(item);return v?`• ${html(v)}`:null;}
+    const reason=meaningful(item.reason||item.rejectionReason||(Array.isArray(item.rejectionReasons)?item.rejectionReasons.join(', '):''));
+    const detail=discardedMarketDetailLine(item,pub);
+    if(!reason&&!detail)return null;
+    const depthNote=Number.isFinite(item.bookmakerCount)?` <i>(${html(item.bookmakerCount)} casas en consenso real)</i>`:'';
+    const detailLine=detail?` — ${detail}`:'';
+    return `• <b>${html(friendlyMarket(item.market||item.name||'Alternativa'))}${depthNote}:</b>${detailLine}${reason?` ${html(reason)}`:''}`;
+  }).filter(Boolean);
+}
+function stripInternalTerms(message,pub){
+  const homeTeam=text(pub.homeTeam)||'el equipo local',awayTeam=text(pub.awayTeam)||'el equipo visitante';
+  return text(message).replace(/\bhome\b/gi,homeTeam).replace(/\baway\b/gi,awayTeam);
+}
 function valueRows(pub){ const rows=[],prob=pctText(pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability),fair=number(pub.fairOdds),ev=approvalExpectedValuePct(pub),minOdd=number(pub.minimumAcceptableOdd);if(prob!==null)rows.push(`<b>Probabilidad BetPro:</b> ${html(prob)}%`);if(fair!==null)rows.push(`<b>Cuota justa:</b> ${html(fair.toFixed(2))}`);if(ev!==null)rows.push(`<b>EV:</b> ${html(`${ev>=0?'+':''}${ev.toFixed(1)}%`)}`);if(minOdd!==null)rows.push(`<b>Precio mínimo válido:</b> ${html(minOdd.toFixed(2))}`);return rows; }
-function baseLines(record,pub,title){ const n=buildProfessionalTipsterNarrative(narrativeInput(pub)),live=pub.live===true||text(pub.status).toLowerCase().includes('live'),thesis=meaningful(pub.sportsThesis||n.thesis||n.opening),valueNarrative=meaningful(n.value),risk=meaningful((Array.isArray(pub.risks)&&pub.risks[0])||n.risk),history=formBandsSection(pub),historySummary=historicalSummary(pub),sporting=sportingSummary(pub),context=contextLines(pub),discarded=discardedRows(pub),lines=[title,'',`⚽ <b>${html(pub.homeTeam)} vs ${html(pub.awayTeam)}</b>`,pub.competition?`🏆 ${html(pub.competition)}`:null,...(live?[`⏱ <b>LIVE${pub.minute!==null&&pub.minute!==undefined?` ${html(pub.minute)}'`:''}</b>${pub.score?` · ${html(pub.score)}`:''}`]:kickoffLines(pub)),'','🎯 <b>APUESTA</b>',`<b>${html(friendlyMarket(pub.market))} — ${html(friendlySelection(pub.selection,pub))}</b>`,`💰 <b>Bet365 @${html(pub.odds)}</b>`,'',...(valueRows(pub).length?['🔥 <b>VALUE</b>',...valueRows(pub),'']:[]),...(thesis?['🧠 <b>POR QUÉ ESTE PICK</b>',html(thesis),'']:[]),...(valueNarrative&&valueNarrative!==thesis?['💎 <b>LECTURA DE PRECIO</b>',html(valueNarrative),'']:[]),...(sporting?['📊 <b>DATOS QUE LO SOSTIENEN</b>',html(sporting),'']:[]),...(history.length||historySummary?['📚 <b>HISTÓRICO CLAVE</b>',...history,...(historySummary?[html(historySummary)]:[]),'']:[]),...(context.length?['📰 <b>CONTEXTO VERIFICADO</b>',...context,'']:[])];if(live&&(pub.entryCondition||pub.invalidationCondition)){lines.push('📡 <b>CONDICIONES LIVE</b>');if(pub.entryCondition)lines.push(`✅ Entrar solo si: ${html(sanitize(pub.entryCondition))}`);if(pub.invalidationCondition)lines.push(`⛔ Invalidar si: ${html(sanitize(pub.invalidationCondition))}`);lines.push('');}if(discarded.length)lines.push('🔎 <b>ALTERNATIVAS DESCARTADAS</b>',...discarded,'');if(risk)lines.push('⚠️ <b>RIESGO CLAVE</b>',html(risk),'');lines.push('🏛 <b>CONTROL BETPRO</b>',...committeeRows(pub),pub.committee?.vetoes?.length?`❌ <b>Vetos:</b> ${html(pub.committee.vetoes.map(sanitize).filter(Boolean).join(' · '))}`:'✅ <b>Vetos activos:</b> Ninguno','','🏁 <b>VEREDICTO</b>',html(meaningful(n.conclusion)||'La entrada solo es válida mientras se mantengan el precio, la identidad del mercado y las condiciones verificadas.'),'','✅ Bet365 verificada','👤 Revisión humana obligatoria antes de publicar');return lines.filter(v=>v!==null&&v!==undefined).join('\n').replace(/\n{3,}/g,'\n\n'); }
+// baseLines() keeps the "decision-first" title/APUESTA/VALUE framing introduced by
+// 5fb4c834, but restores the evidence-quality sections that rewrite silently dropped
+// (each pinned by tests/private-telegram-pick-admin.test.js against the pre-5fb4c834
+// reference implementation): the two distinct probability/quality lines (2026-07-30
+// incident), the full 5/10/20 form-band breakdown, the historical/sporting/market
+// evidenceParagraph() sections (including knockoutStage/firstLegContext handling), and
+// the real per-selection/modeled discarded-market detail lines (OBJETIVO 3/4, PR #808).
+function baseLines(record,pub,title){
+  const n=buildProfessionalTipsterNarrative(narrativeInput(pub)),
+        live=pub.live===true||text(pub.status).toLowerCase().includes('live'),
+        openingText=meaningful(n.opening),
+        thesisText=meaningful(pub.sportsThesis||n.thesis),
+        valueNarrative=meaningful(n.value),
+        risk=meaningful((Array.isArray(pub.risks)&&pub.risks[0])||n.risk),
+        bandsSection=formBandsSection(pub),
+        sportingText=evidenceParagraph('sporting',pub.evidence?.statistical||pub.evidence?.sporting),
+        historicalText=evidenceParagraph('historical',pub.evidence?.historical),
+        marketText=evidenceParagraph('market',pub.evidence?.market),
+        context=contextLines(pub),
+        discarded=discardedRows(pub),
+        probPct=pctText(pub.modelProbability??pub.probability??pub.evidence?.market?.modelProbability),
+        qualityPct=pctText(pub.confidence);
+  const lines=[
+    title,'',
+    `⚽ <b>${html(pub.homeTeam)} vs ${html(pub.awayTeam)}</b>`,
+    pub.competition?`🏆 ${html(pub.competition)}`:null,
+    ...(live?[`⏱ <b>LIVE${pub.minute!==null&&pub.minute!==undefined?` ${html(pub.minute)}'`:''}</b>${pub.score?` · ${html(pub.score)}`:''}`]:kickoffLines(pub)),
+    '',
+    '🎯 <b>APUESTA</b>',
+    `<b>${html(friendlyMarket(pub.market))} — ${html(friendlySelection(pub.selection,pub))}</b>`,
+    `💰 <b>Bet365 @${html(pub.odds)}</b>`,
+    // 2026-07-30 incident: probability of the selection and the expediente's data-completeness
+    // quality must always be two separate, separately labeled lines -- never a single
+    // "confidence" figure that reads as the odds of winning.
+    probPct!==null?`<b>Probabilidad estimada de acierto:</b> ${html(probPct)}%`:null,
+    qualityPct!==null?`<b>Calidad técnica del expediente:</b> ${html(qualityPct)}% <i>(no es la probabilidad de acierto)</i>`:null,
+    '',
+    ...(valueRows(pub).length?['🔥 <b>VALUE</b>',...valueRows(pub),'']:[]),
+    ...(openingText?['🧭 <b>LECTURA DIFERENCIAL</b>',html(openingText),'']:[]),
+    ...(thesisText?['🧠 <b>TESIS PROFESIONAL</b>',html(thesisText),'']:[]),
+    ...(valueNarrative?['💎 <b>DÓNDE ESTÁ EL VALOR</b>',html(valueNarrative),'']:[]),
+    ...(sportingText?['📊 <b>EVIDENCIA DEPORTIVA Y ESTADÍSTICA</b>',html(sportingText),'']:[]),
+    ...(bandsSection.length?['📈 <b>PROFUNDIDAD HISTÓRICA POR BLOQUES (5/10/20)</b>',...bandsSection,'']:[]),
+    ...(historicalText?['📚 <b>EVIDENCIA HISTÓRICA</b>',html(historicalText),'']:[]),
+    ...(marketText?['💹 <b>EVIDENCIA DE MERCADO</b>',html(marketText),'']:[]),
+    ...(context.length?['📰 <b>CONTEXTO VERIFICADO</b>',...context,'']:[])
+  ];
+  if(live&&(pub.entryCondition||pub.invalidationCondition)){
+    lines.push('📡 <b>CONDICIONES LIVE</b>');
+    if(pub.entryCondition)lines.push(`✅ Entrar solo si: ${html(sanitize(pub.entryCondition))}`);
+    if(pub.invalidationCondition)lines.push(`⛔ Invalidar si: ${html(sanitize(pub.invalidationCondition))}`);
+    lines.push('');
+  }
+  if(risk)lines.push('⚠️ <b>RIESGO SIN MAQUILLAJE</b>',html(risk),'');
+  if(discarded.length)lines.push('🚫 <b>ALTERNATIVAS Y DESCARTES</b>',...discarded,'');
+  lines.push(
+    '🏛 <b>COMITÉ</b>',
+    ...committeeRows(pub),
+    pub.committee?.vetoes?.length?`❌ <b>Vetos:</b> ${html(pub.committee.vetoes.map(sanitize).filter(Boolean).join(' · '))}`:'✅ <b>Vetos activos:</b> Ninguno',
+    '',
+    '🏁 <b>CONCLUSIÓN BETPRO AI</b>',
+    html(meaningful(n.conclusion)||'La entrada solo es válida mientras se mantengan el precio, la identidad del mercado y las condiciones verificadas.'),
+    '',
+    '✅ Cuota verificada en Bet365',
+    '👤 Revisión humana obligatoria antes de publicar'
+  );
+  return stripInternalTerms(lines.filter(v=>v!==null&&v!==undefined).join('\n').replace(/\n{3,}/g,'\n\n'),pub);
+}
 export function buildDetailedPrivatePickMessage(record,pub){ return `${baseLines(record,pub,'✅ <b>BETPRO AI · PICK APROBADO</b>')}\n\n👤 Aprobado por Álvaro\n18+ · Juego responsable.`; }
 export function buildPendingReviewMessage(record,pub){ return `${baseLines(record,pub,'🔔 <b>BETPRO AI · REVISIÓN FINAL</b>')}\n\nDecide solo sobre la apuesta exacta y la cuota Bet365 mostradas arriba.`; }
 

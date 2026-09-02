@@ -19,6 +19,12 @@ function prematchCycle(){return{
   governedCycle:{live:{enabled:false,attempted:false,scan:{},results:[],blocked:[]},prematch:[],combination:{enabled:false,attempted:false,blockers:[]},metrics:{} }
 };}
 
+// 2026-08-30 (#1254, "CEO-only LIVE candidate feedback without status spam"): operational status
+// Telegram notifications are now permanently suppressed (notifyPickLaneOperationalStatus always
+// returns notified:false/skipped:CEO_STATUS_TELEGRAM_DISABLED) -- confirmed current by the still-
+// passing tests/ceo-live-feedback-1254.test.js. fetchImpl is therefore never called; the real
+// behavior this test protects (the merged status computation preserving the last real LIVE lane
+// instead of reporting LIVE_LANE_DISABLED) is unaffected and still asserted below via `status`.
 test('PREMATCH notification preserves the last real LIVE lane instead of reporting LIVE_LANE_DISABLED',async()=>{
   const mod=await loadModule(),kv=memoryStore();
   const env={LIVE_KV:kv,TELEGRAM_BOT_TOKEN:'token',TELEGRAM_CHAT_ID:'-100123'};
@@ -31,7 +37,7 @@ test('PREMATCH notification preserves the last real LIVE lane instead of reporti
   assert.equal(result.status.live.attempted,true);
   assert.equal(result.status.live.fixturesReceived,8);
   assert.notEqual(result.status.live.nearestBlocker,'LIVE_LANE_DISABLED');
-  assert.match(sent.at(-1).text,/LIVE: ejecutado sí/);
-  assert.doesNotMatch(sent.at(-1).text,/LIVE_LANE_DISABLED/);
-  assert.match(sent.at(-1).text,/insufficient_bookmakers/);
+  assert.equal(result.notification.notified,false);
+  assert.equal(result.notification.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
+  assert.equal(sent.length,0);
 });

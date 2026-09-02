@@ -1,4 +1,4 @@
-export const LIVE_POLICY_VERSION='2026-09-02-bet365-only-v1';
+export const LIVE_POLICY_VERSION='2026-09-02-bet365-only-authorized-v1';
 export const LIVE_REQUIRED_BOOKMAKER='Bet365';
 export const LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1;
 export const LIVE_PEER_DEPTH_OPTIONAL=true;

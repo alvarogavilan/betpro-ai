@@ -52,16 +52,29 @@ test('missing Bet365 blocks recommendation', () => {
   assert.ok(result.blockers.includes('BET365_EXACT_FRESH_QUOTE_REQUIRED'));
 });
 
-test('fewer than three exact fresh bookmakers blocks recommendation', () => {
-  const result = evaluatePlayerShotProp(base({ bookmakers: freshBooks.slice(0, 2) }));
-  assert.ok(result.blockers.includes('MIN_THREE_EXACT_FRESH_BOOKMAKERS_REQUIRED'));
+// 2026-08-31 (commit 63db580d, "enforce Bet365-only market evidence"): player props are a
+// separate, explicitly single-bookmaker research lane (marketState.bookmakerPolicy ===
+// 'BET365_ONLY', consistent with bet365-live-player-prop-scanner.js and
+// video-intelligence-player-props.js) -- not the governed LIVE pick pipeline's >=3-bookmaker
+// consensus gate (src/policy/live-policy.js, unchanged). Non-Bet365 rows are no longer counted
+// at all, so this locks in that the policy is exactly Bet365-only, not merely "fewer books".
+test('non-Bet365 bookmakers do not satisfy the required Bet365-only quote', () => {
+  const result = evaluatePlayerShotProp(base({ bookmakers: freshBooks.filter((row) => row.bookmaker !== 'Bet365') }));
+  assert.equal(result.marketState.bookmakerPolicy, 'BET365_ONLY');
+  assert.ok(result.blockers.includes('BET365_EXACT_FRESH_QUOTE_REQUIRED'));
+});
+
+test('a single fresh Bet365 quote alone satisfies the Bet365-only policy', () => {
+  const result = evaluatePlayerShotProp(base({ bookmakers: freshBooks.filter((row) => row.bookmaker === 'Bet365') }));
+  assert.equal(result.marketState.validFreshBookmakers, 1);
+  assert.ok(!result.blockers.includes('BET365_EXACT_FRESH_QUOTE_REQUIRED'));
 });
 
 test('stale quote is rejected', () => {
   const bookmakers = freshBooks.map((row, index) => index === 0 ? { ...row, ageSeconds: 901 } : row);
   const result = evaluatePlayerShotProp(base({ bookmakers }));
   assert.ok(result.blockers.includes('BET365_EXACT_FRESH_QUOTE_REQUIRED'));
-  assert.ok(result.blockers.includes('STALE_OR_UNTIMED_QUOTE_PRESENT'));
+  assert.ok(result.blockers.includes('STALE_OR_UNTIMED_BET365_QUOTE_PRESENT'));
 });
 
 test('market/selection/line mismatch is blocked', () => {
