@@ -8,6 +8,7 @@ const API_BASE='https://v3.football.api-sports.io';
 const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
 const SETTLED_STATE='SETTLED';
 const DELIVERY_TTL_SECONDS=60*60*24*365;
+const SETTLEMENT_RUN_STATUS_KEY='betpro:settlement:last-run:v1';
 function clean(v){return String(v??'').trim();}
 function enabled(v){return v===true||clean(v).toLowerCase()==='true';}
 function number(v){const n=Number(v);return Number.isFinite(n)?n:null;}
@@ -153,7 +154,8 @@ export async function runAutomaticShadowSettlement(env={},options={}){
   await persistRecord(env,record);
   results.push({recordId:record.recordId,settled:true,newlySettled,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,publication});
  }
- return{ok:true,attempted:records.length,settled:results.filter(r=>r.settled).length,newlySettled:results.filter(r=>r.newlySettled).length,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true}};
+ const settledCount=results.filter(r=>r.settled).length,newlySettledCount=results.filter(r=>r.newlySettled).length,blockers={};for(const result of results){const code=clean(result?.blocker||result?.error);if(code)blockers[code]=(blockers[code]||0)+1;}const runStatus={model:'betpro-automatic-settlement-run-v1',at:new Date(options.at??Date.now()).toISOString(),attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers};await env.LIVE_KV.put(SETTLEMENT_RUN_STATUS_KEY,JSON.stringify(runStatus));
+ return{ok:true,attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true,operationalRunStatusPersisted:true}};
 }
-export{settle as resolveOfficialScoreOutcome,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation};
+export{settle as resolveOfficialScoreOutcome,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,SETTLEMENT_RUN_STATUS_KEY};
 export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};
