@@ -1,7 +1,7 @@
-export const LIVE_POLICY_VERSION='2026-09-02-bet365-only-v1';
+export const LIVE_POLICY_VERSION='2026-09-02-three-bookmaker-v2';
 export const LIVE_REQUIRED_BOOKMAKER='Bet365';
-export const LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1;
-export const LIVE_PEER_DEPTH_OPTIONAL=true;
+export const LIVE_MINIMUM_BOOKMAKERS_REQUIRED=3;
+export const LIVE_PEER_DEPTH_OPTIONAL=false;
 export const LIVE_MINIMUM_DECIMAL_ODDS=1.40;
 export const LIVE_CEO_MAX_QUOTE_AGE_SECONDS=60;
 
@@ -13,6 +13,7 @@ export function evaluateLiveBookmakerPolicy(quotes=[]){
   const bet365=rows.find(row=>normalize(row?.bookmaker)==='bet365')||null;
   const blockers=[];
   if(!bet365)blockers.push('BET365_VERIFICATION_REQUIRED');
+  if(bookmakers.length<LIVE_MINIMUM_BOOKMAKERS_REQUIRED)blockers.push('THREE_BOOKMAKER_CONSENSUS_REQUIRED');
   return Object.freeze({
     ok:blockers.length===0,
     bet365,
