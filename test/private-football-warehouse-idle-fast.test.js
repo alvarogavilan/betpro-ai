@@ -18,7 +18,7 @@ test('idle warehouse lane starts only after a successful empty FAST LIVE cycle',
     controller:{cron:FAST_LIVE_CRON,scheduledTime:1234},
     env:{
       BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED:'true',
-      BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS:'4'
+      BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS:'8'
     },
     ctx:{waitUntil(promise){waited=promise;}},
     backfill:async(_env,options)=>{calls+=1;receivedOptions=options;return{ok:true};}
@@ -28,8 +28,8 @@ test('idle warehouse lane starts only after a successful empty FAST LIVE cycle',
   await waited;
   assert.equal(calls,1);
   assert.equal(receivedOptions.nowMs,1234);
-  assert.equal(receivedOptions.maxRequests,4);
-  assert.equal(receivedOptions.coverageAuditBatch,10);
+  assert.equal(receivedOptions.maxRequests,8);
+  assert.equal(receivedOptions.coverageAuditBatch,50);
 });
 
 test('idle warehouse lane never runs when any LIVE fixture exists or FAST was skipped',async()=>{
