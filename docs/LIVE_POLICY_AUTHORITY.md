@@ -4,17 +4,18 @@ Authoritative CEO directive: 2026-09-02.
 
 This file mirrors the executable authority in `src/policy/live-policy.js` and is a machine- and human-readable guardrail for LIVE policy. It supersedes older video-intelligence cycles, issue comments and legacy tests when they conflict with it. Issue #837 must mirror this contract.
 
-## Bookmakers
-- Bet365 is **mandatory** for every governed LIVE single.
-- Governed LIVE promotion requires **at least 3 distinct exact bookmakers total**, including Bet365.
-- Peer bookmakers are mandatory to reach the >=3 gate; they are not optional for promotion.
-- Required governed contract: `minimumBookmakersRequired: 3`, `bet365Mandatory: true`, `peerDepthOptional: false`.
-- Fewer than 3 exact bookmakers on the same fixture, market, selection, line and period must fail closed with `THREE_BOOKMAKER_CONSENSUS_REQUIRED`.
+## Bookmaker
+- Bet365 is the **only bookmaker used by BetPro** and is mandatory for every governed LIVE single.
+- Governed LIVE promotion requires exactly the Bet365 verification gate; no peer-bookmaker count or cross-bookmaker consensus may block a candidate.
+- Required governed contract: `pricingPolicy: BET365_ONLY`, `minimumBookmakersRequired: 1`, `bet365Mandatory: true`, `peerDepthOptional: true`.
+- Missing Bet365 on the exact fixture, market, selection, line and period must fail closed with `BET365_VERIFICATION_REQUIRED`.
+- `THREE_BOOKMAKER_CONSENSUS_REQUIRED` is forbidden as a LIVE promotion blocker.
+- This policy change does not relax any non-bookmaker control.
 
 ## Mandatory LIVE execution quality
 - Real Bet365 fixture.
 - Exact market, selection, line when applicable, and period.
-- Real Bet365 quote plus at least two additional exact peer-bookmaker quotes on the identical market identity.
+- Real Bet365 quote for the identical market identity.
 - Bet365 decimal odds >= `1.40` at generation, candidate eligibility, CEO Telegram review, `PENDING_HUMAN_REVIEW`, approval, revalidation and publication. No legacy candidate bypass.
 - CEO/manual-review Bet365 quote age <= `60s`.
 - General LIVE provider freshness <= `900s`; the <=60s CEO/manual gate remains stricter.
@@ -29,6 +30,7 @@ This file mirrors the executable authority in `src/policy/live-policy.js` and is
 - The same logical pick must not be sent repeatedly because of retries, refreshed odds, regenerated explanations or template/version changes.
 
 ## Publication and settlement
+- A pick must reach `PENDING_HUMAN_REVIEW` and receive explicit human approval before any publication.
 - Persist channel provenance for every genuinely published pick.
 - Persist the official deterministic result before attempting result publication.
 - Telegram and X settlement delivery are independent and idempotent per channel.
@@ -41,4 +43,4 @@ This file mirrors the executable authority in `src/policy/live-policy.js` and is
 - PREMATCH remains independent.
 
 ## Safety
-Never fabricate bookmaker attribution, odds, timestamps, statistics, identities, probability, news, settlement evidence or publication evidence. No automatic betting or payments. No API purchase without explicit authorization.
+Never fabricate bookmaker attribution, odds, timestamps, statistics, identities, probability, news, settlement evidence or publication evidence. Keep production in dry-run. No automatic betting or payments. No API purchase without explicit authorization.
