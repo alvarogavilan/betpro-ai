@@ -65,10 +65,14 @@ jobs:
           [[ "$diagnostics_http" == "200" ]]
           jq -e . matching-diagnostics.json >/dev/null
 
-          curl --fail-with-body --silent --show-error --location             --output live-learning-status.json             "$base/live/learning-status"
+          curl --fail-with-body --silent --show-error --location \
+            --output live-learning-status.json \
+            "$base/live/learning-status"
           jq -e . live-learning-status.json >/dev/null
 
-          curl --fail-with-body --silent --show-error --location             --output live-settlement-status.json             "$base/live/settlement-status"
+          curl --fail-with-body --silent --show-error --location \
+            --output live-settlement-status.json \
+            "$base/live/settlement-status"
           jq -e . live-settlement-status.json >/dev/null
 
       - name: Build strict allow-list P0 summary
