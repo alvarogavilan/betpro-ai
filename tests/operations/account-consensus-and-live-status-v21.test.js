@@ -4,8 +4,7 @@ import selectedConsensus from '../../src/ingestion/odds-api-io-selected-consensu
 import {
   buildPickLaneOperationalStatus,
   notifyPickLaneOperationalStatus,
-  STATUS_VERSION,
-  PICK_LANE_TELEGRAM_STATUS_KEY
+  STATUS_VERSION
 } from '../../src/operations/pick-lane-operational-status.js';
 
 const {ACCOUNT_SELECTED_PEER_ALLOWLIST,selectedConsensusNames}=selectedConsensus;
@@ -72,19 +71,23 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
   assert.equal(status.version,STATUS_VERSION);
   assert.equal(status.live.nearestBlocker,'odds_api_io_http_404');
 
+  // 2026-08-30 (#1254, CEO-only LIVE candidate feedback without status spam): operational status
+  // Telegram notifications are now permanently suppressed -- notifyPickLaneOperationalStatus()
+  // always returns notified:false/skipped:CEO_STATUS_TELEGRAM_DISABLED regardless of input,
+  // confirmed current by the still-passing tests/ceo-live-feedback-1254.test.js. The exact LIVE
+  // verification diagnostics this subtest exists to lock in are the nearestBlocker computation
+  // asserted above; the message-formatting/KV-persistence assertions below tested the pre-#1254
+  // notification path, which no longer runs.
   const kv=new MemoryKV(),calls=[];
   const fetchImpl=async(_url,options)=>{
     calls.push(JSON.parse(options.body));
     return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:101,chat:{id:'private'}}})};
   };
   const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'private'},status,{fetchImpl});
-  assert.equal(result.notified,true);
-  assert.equal(calls.length,1);
-  assert.match(calls[0].text,/catálogo Bet365 3/);
-  assert.match(calls[0].text,/emparejados 1\/2/);
-  assert.match(calls[0].text,/bloqueo odds_api_io_http_404/);
-  assert.doesNotMatch(calls[0].text,/bloqueo NO_VERIFIED_LIVE_CANDIDATES/);
-  assert.ok(await kv.get(PICK_LANE_TELEGRAM_STATUS_KEY));
+  assert.equal(result.ok,true);
+  assert.equal(result.notified,false);
+  assert.equal(result.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
+  assert.equal(calls.length,0);
 });
 
 test('current production campaign lets Cloudflare own governed consensus and bounded retry',async()=>{
