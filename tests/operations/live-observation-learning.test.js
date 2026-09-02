@@ -14,3 +14,10 @@ test('learning observations are prospectively frozen and deduplicated by exact m
  assert.equal(rows[0].observedAt,'2026-09-02T02:33:00Z');
  assert.equal(rows[0].fingerprint,fingerprint(rows[0]));
 });
+
+test('legacy exact-market audit is settled without inventing a missing probability',()=>{
+ const rows=observations([{at:'2026-09-02T02:33:00Z',candidates:[{fixtureId:'1549758',verifiedExactMarkets:[{market:'total_goals',selection:'over',line:2.5,period:'live'}]}]}]);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].modelProbability,null);
+ assert.deepEqual(rows[0].rejectionReasons,['LEGACY_OBSERVATION_PROBABILITY_NOT_PERSISTED']);
+});
