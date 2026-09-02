@@ -20,3 +20,11 @@ test('automatic settlement official-result lookup shares LIVE_KV API-Football ba
   assert.match(calls[0].url,/\/fixtures\?id=990001$/);
   assert.equal(calls[0].store,LIVE_KV,'settlement running in parallel with LIVE must share persistent rate state');
 });
+
+test('automatic settlement fails closed before provider access when fixture ID is absent',async()=>{
+  let called=false;
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test'},'',{requestRows:async()=>{called=true;return[];}});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'FIXTURE_ID_REQUIRED');
+  assert.equal(called,false);
+});
