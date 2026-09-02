@@ -35,11 +35,11 @@ test('attaches deep historical context only to a Bet365-market-ready LIVE candid
       blockers:[],
       cacheHit:true,
       privateWarehouse:true,
-      homeFixtures:[{ canonicalId:'h1' }],
-      awayFixtures:[{ canonicalId:'a1' }],
+      homeFixtures:[{ canonicalId:'h1',season:'2025' },{ canonicalId:'h2',season:'2026' }],
+      awayFixtures:[{ canonicalId:'a1',season:'2025' },{ canonicalId:'a2',season:'2026' }],
       headToHead:[],
       summaries:{ home:{ matches:18 },away:{ matches:17 },headToHead:{ matches:0 } },
-      warehouse:{ source:'betpro-private-football-warehouse',hotPathProviderCalls:0 }
+      warehouse:{ source:'betpro-private-football-warehouse',hotPathProviderCalls:0,identityJoin:{ exact:true,rejectedRows:0 } }
     };
   };
   const source=event({ competition:'5. deild' });
@@ -55,6 +55,9 @@ test('attaches deep historical context only to a Bet365-market-ready LIVE candid
   assert.equal(result.metrics.available,1);
   assert.equal(result.metrics.cacheHits,1);
   assert.equal(result.metrics.privateWarehouseHits,1);
+  assert.equal(result.metrics.exactIdentityHits,1);
+  assert.equal(result.metrics.canonicalPickEvidenceReady,1);
+  assert.equal(result.metrics.identityRejectedRows,0);
   assert.equal(result.metrics.hotPathProviderCalls,0);
 });
 
