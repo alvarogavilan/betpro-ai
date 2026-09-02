@@ -86,6 +86,14 @@ BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
 # call plus the free keyless geocoding/elevation calls count against this budget.
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "3"
+# Real per-fixture weather context (private-fixture-weather-backfill.js): its own small,
+# independent, keyless-API budget, separate from every other lane above -- discovery (finding
+# which near-term fixtures need a weather lookup) costs zero API-Football requests, only the
+# real, free Open-Meteo forecast/archive call counts against this budget. Runs in the background
+# after the LIVE cron cycle (never a blocking per-candidate call), reusing the real venue
+# coordinates the venue/altitude lane above already resolves.
+BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_ENABLED = "true"
+BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "5"
 # After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
 # Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
