@@ -3,14 +3,21 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const governedPath = new URL('../src/orchestration/governed-pick-review-cycle.js', import.meta.url);
+const policyPath = new URL('../src/policy/live-policy.js', import.meta.url);
 const wranglerPath = new URL('../wrangler.toml', import.meta.url);
 
+// 2026-09-02: the >=3-bookmaker gate now lives in src/policy/live-policy.js
+// (evaluateLiveBookmakerPolicy) and governed-pick-review-cycle.js delegates to it, rather than
+// inlining the "bookmakerCount<3" check directly. Check the policy module for the real contract
+// and the caller for delegation, instead of grepping the caller for source text that moved.
 test('governed LIVE review requires Bet365 plus at least three exact bookmakers', async () => {
-  const source = await readFile(governedPath, 'utf8');
-  assert.match(source, /bookmakerCount<3\)blockers\.push\('THREE_BOOKMAKER_CONSENSUS_REQUIRED'\)/);
-  assert.match(source, /minimumBookmakersRequired:3/);
-  assert.match(source, /peerDepthOptional:false/);
-  assert.doesNotMatch(source, /pricingPolicy:'BET365_ONLY'/);
+  const governedSource = await readFile(governedPath, 'utf8');
+  const policySource = await readFile(policyPath, 'utf8');
+  assert.match(governedSource, /evaluateLiveBookmakerPolicy/);
+  assert.match(policySource, /bookmakers\.length<LIVE_MINIMUM_BOOKMAKERS_REQUIRED\)blockers\.push\('THREE_BOOKMAKER_CONSENSUS_REQUIRED'\)/);
+  assert.match(policySource, /LIVE_MINIMUM_BOOKMAKERS_REQUIRED\s*=\s*3/);
+  assert.match(policySource, /LIVE_PEER_DEPTH_OPTIONAL\s*=\s*false/);
+  assert.doesNotMatch(governedSource, /pricingPolicy:'BET365_ONLY'/);
 });
 
 test('LIVE provider configuration requests enough bookmakers to satisfy the governed gate', async () => {
