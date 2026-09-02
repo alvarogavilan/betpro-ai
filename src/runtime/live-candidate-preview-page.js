@@ -59,7 +59,6 @@ function blockerLabel(code){return({
   BET365_VERIFICATION_REQUIRED:'Falta verificar Bet365 para el mercado exacto.',
   BET365_EXACT_QUOTE_REQUIRED:'Falta una cuota Bet365 exacta para el mismo mercado, selección, línea y periodo.',
   BET365_QUOTE_OLDER_THAN_60S:'La cuota Bet365 existe pero ya no cumple la frescura LIVE.',
-  THREE_BOOKMAKER_CONSENSUS_REQUIRED:'Bloqueo legado: en LIVE Bet365 exacta y fresca es el único requisito duro de número de bookmakers; las casas pares son auxiliares.',
   MINIMUM_LIVE_EDGE_REQUIRED:'El candidato existe, pero su edge no alcanza el mínimo interno.',
   MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED:'El candidato existe, pero su EV no alcanza el mínimo interno.',
   CEO_LIVE_PRICE_BELOW_USEFUL_FLOOR:'La cuota está por debajo del suelo operativo configurado.',
