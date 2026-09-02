@@ -73,7 +73,8 @@ export function buildPickLaneOperationalStatus({schedulerResult={},feedResult={}
   };
   prematchLane.nearestBlocker=prematchNearestBlocker({schedulerResult,feedResult:currentFeed,candidates:prematchCandidates,blockers:prematchBlockers});
 
-  const liveBlockers=unique(list(live.blocked).flatMap(item=>list(item?.blockers)));
+  const historicalCoverage=object(live?.scan?.liveHistoricalCoverage);
+  const liveBlockers=unique([...list(live.blocked).flatMap(item=>list(item?.blockers)),...list(historicalCoverage.blockers)]);
   const liveProviderErrors=providerErrors(live);
   const liveLane={
     enabled:live?.enabled===true,
@@ -82,6 +83,14 @@ export function buildPickLaneOperationalStatus({schedulerResult={},feedResult={}
     eventsAnalyzed:number(live?.scan?.eventsAnalyzed),
     verifiedCandidates:number(live?.scan?.verifiedCandidates),
     picksReady:number(live?.scan?.picksReady),
+    historicalContextEligible:number(historicalCoverage.eligibleCandidates),
+    historicalContextAttached:number(historicalCoverage.attached),
+    historicalContextAvailable:number(historicalCoverage.available),
+    historicalEvidenceComplete:number(historicalCoverage.canonicalPickEvidenceReady),
+    warehouseIdentityExact:number(historicalCoverage.exactIdentityHits),
+    warehouseIdentityRejectedRows:number(historicalCoverage.identityRejectedRows),
+    warehouseIdentityStrategy:text(historicalCoverage.identityStrategy)||null,
+    warehouseHotPathProviderCalls:number(historicalCoverage.hotPathProviderCalls),
     reviewsRequested:number(governedCycle?.metrics?.liveReviewsRequested,liveResults.filter(entry=>entry?.result?.reviewRequested===true).length),
     verifiedReceipts:liveReceipts,
     blocked:number(governedCycle?.metrics?.liveBlocked,list(live.blocked).length),
