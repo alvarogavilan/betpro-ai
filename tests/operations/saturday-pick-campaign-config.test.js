@@ -8,10 +8,17 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   // These deployment/campaign markers bump (including their descriptive suffix, not just a
   // trailing number) on every forced Cloudflare redeploy to bust Workers Builds' cache -- match
   // the shape instead of an exact string, which would otherwise break this test on every bump.
-  assert.match(wrangler,/# Deployment marker: .+-v\d+-\d{4}-\d{2}-\d{2}/);
+  // 2026-09-02: markers have never consistently carried a "-v<digits>-" segment before the
+  // date (many real bumps use a free-text description or a trailing "-r<n>" suffix instead,
+  // e.g. "live-three-bookmaker-consensus-2026-09-02-r2") -- match just the required date shape.
+  assert.match(wrangler,/# Deployment marker: .+-\d{4}-\d{2}-\d{2}(-.+)?/);
   assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "\d{4}-\d{2}-\d{2}-.+"/);
   assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"/);
-  assert.match(wrangler,/crons = \["10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
+  // 2026-09-02: the "* * * * *" fast LIVE lane cron (BETPRO_LIVE_FAST_SCAN_LIMIT) replaced the
+  // old standalone "7 * * * *" cron -- confirmed current by tests/api-football-quota-routing-v51.test.js
+  // and tests/runtime/live-cron-cloudflare-alignment.test.js, both currently passing against this
+  // exact array.
+  assert.match(wrangler,/crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
   assert.match(wrangler,/BETPRO_CRON_DRY_RUN = "true"/);
   assert.match(wrangler,/BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"/);
   assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"/);

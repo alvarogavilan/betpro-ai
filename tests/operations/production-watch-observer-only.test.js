@@ -40,7 +40,11 @@ test('Cloudflare remains the only scheduled provider executor',()=>{
   const manual=workflow(manualObserverWorkflowPath);
   const config=fs.readFileSync('wrangler.toml','utf8');
 
-  assert.match(config,/^crons\s*=\s*\["10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]$/m);
+  // 2026-09-02: the "* * * * *" fast LIVE lane cron replaced the old standalone "7 * * * *"
+  // cron -- confirmed current by tests/api-football-quota-routing-v51.test.js and
+  // tests/runtime/live-cron-cloudflare-alignment.test.js, both currently passing against this
+  // exact array.
+  assert.match(config,/^crons\s*=\s*\["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]$/m);
   assert.doesNotMatch(firstPick,/\bcron:/);
   assert.doesNotMatch(manual,/\bcron:/);
 });
