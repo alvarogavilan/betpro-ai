@@ -31,6 +31,7 @@ test('settlement status exposes pending Shadow records and failed Telegram deliv
  assert.equal(status.shadow.notificationFailed,1);
  assert.equal(status.shadow.states.SHADOW_PENDING_HUMAN_REVIEW,1);
  assert.equal(status.shadow.notificationStates.NOTIFICATION_FAILED,1);
+ assert.equal(status.shadow.notificationFailureCodes.TELEGRAM_SEND_FAILED,1);
 });
 
 test('settlement status makes missing historical learning visible',async()=>{
@@ -40,4 +41,17 @@ test('settlement status makes missing historical learning visible',async()=>{
  assert.equal(status.shadow.historicalLearningArchived,0);
  assert.equal(status.shadow.historicalLearningPending,1);
  assert.equal(status.shadow.pendingResultPublication,0);
+});
+
+
+test('settlement status distinguishes expired undelivered LIVE reviews without publishing them',async()=>{
+ const pending={recordId:'p4',state:'SHADOW_PENDING_HUMAN_REVIEW',observedAt:'2026-09-01T00:00:00.000Z',publication:{live:true,status:'live'},telegram:{notificationStatus:'NOT_ATTEMPTED'}};
+ const env={LIVE_KV:kv({'betpro:shadow:picks:p4':JSON.stringify(pending)})};
+ const status=await settlementOperationalStatus(env);
+ assert.equal(status.shadow.pendingHumanReview,1);
+ assert.equal(status.shadow.freshPendingHumanReview,0);
+ assert.equal(status.shadow.expiredPendingHumanReview,1);
+ assert.equal(status.shadow.expiredUndelivered,1);
+ assert.equal(status.shadow.expiredDeliveredUnreviewed,0);
+ assert.equal(status.safety.externalEffectsExecuted,false);
 });
