@@ -28,3 +28,26 @@ test('automatic settlement fails closed before provider access when fixture ID i
   assert.equal(result.error,'FIXTURE_ID_REQUIRED');
   assert.equal(called,false);
 });
+
+test('legacy fixture recovery requires one exact home-away match on the original date',async()=>{
+  const calls=[];
+  const result=await fixtureResult(
+    {BETPRO_API_FOOTBALL_KEY:'test'},
+    'legacy-id',
+    {
+      record:{publication:{kickoff:'2026-09-01T19:00:00Z',homeTeam:'Córdoba',awayTeam:'San Lorenzo'}},
+      requestRows:async request=>{
+        calls.push(request.url);
+        if(request.url.includes('?id='))return[];
+        return[
+          {fixture:{id:50,status:{short:'FT'}},teams:{home:{name:'Cordoba'},away:{name:'San Lorenzo'}},goals:{home:1,away:1}},
+          {fixture:{id:51,status:{short:'FT'}},teams:{home:{name:'Other'},away:{name:'Club'}},goals:{home:3,away:0}}
+        ];
+      }
+    }
+  );
+  assert.equal(result.ok,true);
+  assert.equal(result.source,'api-football-exact-team-date-recovery');
+  assert.deepEqual([result.home,result.away],[1,1]);
+  assert.match(calls[1],/\/fixtures\?date=2026-09-01$/);
+});
