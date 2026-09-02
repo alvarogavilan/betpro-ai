@@ -85,6 +85,44 @@ test('live radar scan caches provider responses and exposes the full period/line
   assert.equal(first.safety.humanReviewRequired,true);
 });
 
+test('live radar carries the real referee name and venue identity forward on every event, when the provider reports them',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const fixtureWithRefereeAndVenue={
+    fixture:{ id:456,status:{ short:'1H',elapsed:20 },referee:'Anthony Taylor',venue:{ id:987,name:'Old Trafford',city:'Manchester' } },
+    league:{ name:'Minor League' },
+    teams:{ home:{ id:11,name:'Gamma FC' },away:{ id:21,name:'Delta United' } },
+    goals:{ home:1,away:0 }
+  };
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return jsonResponse([fixtureWithRefereeAndVenue]);
+    if(url.includes('/fixtures/statistics?fixture=456')) return jsonResponse([]);
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl,limit:1,deferStatistics:false });
+  assert.equal(result.ok,true);
+  assert.equal(result.events.length,1);
+  const [event]=result.events;
+  assert.equal(event.referee,'Anthony Taylor');
+  assert.equal(event.venueId,987);
+  assert.equal(event.venueName,'Old Trafford');
+  assert.equal(event.venueCity,'Manchester');
+});
+
+test('live radar reports referee/venue fields as null instead of throwing when the provider omits them',async()=>{
+  const { runLiveRadarScan }=await loadModule();
+  const fetchImpl=async url=>{
+    if(url.endsWith('/fixtures?live=all')) return jsonResponse([liveFixture()]);
+    if(url.includes('/fixtures/statistics?fixture=123')) return jsonResponse(liveStatistics());
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result=await runLiveRadarScan({ BETPRO_API_FOOTBALL_KEY:'test-key',LIVE_KV:kvMock() },{ fetchImpl,limit:1 });
+  const [event]=result.events;
+  assert.equal(event.referee,null);
+  assert.equal(event.venueId,null);
+  assert.equal(event.venueName,null);
+  assert.equal(event.venueCity,null);
+});
+
 test('live radar routes both fixture and statistics acquisition through the shared request contract',async()=>{
   const { runLiveRadarScan }=await loadModule();
   const routed=[];

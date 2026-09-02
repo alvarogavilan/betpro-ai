@@ -179,6 +179,15 @@ async function cachedApiGet(env,fetchImpl,key,base,path,diagnostics,scope=creden
   }
 }
 
+// referee/venueId/venueName/venueCity: the real API-Football /fixtures?live=all row already
+// carries these (same fixture.referee / fixture.venue.{id,name,city} shape this warehouse's own
+// compactFixtureRow() and private-football-directory.js's indexFixtureRows() already read off the
+// prematch /fixtures endpoint -- it's the same provider endpoint family, just filtered live=all),
+// but this flattening function previously dropped them, so no LIVE event ever carried real
+// referee/venue identity forward into the radar/consensus/dossier pipeline even when the raw
+// provider payload had it. Kept as raw external ids/names here (never canonicalized) to match how
+// homeTeamId/awayTeamId are already left raw on this same object -- canonicalization happens at
+// the point of use, same as canonicalTeamIdentity() does for the team ids downstream.
 function fixtureSummary(fixture={}){
   return {
     fixtureId:fixture?.fixture?.id ?? null,
@@ -190,7 +199,11 @@ function fixtureSummary(fixture={}){
     competition:fixture?.league?.name ?? null,
     homeTeam:fixture?.teams?.home?.name ?? null,
     awayTeam:fixture?.teams?.away?.name ?? null,
-    scoreline:`${fixture?.goals?.home ?? 0}-${fixture?.goals?.away ?? 0}`
+    scoreline:`${fixture?.goals?.home ?? 0}-${fixture?.goals?.away ?? 0}`,
+    referee:text(fixture?.fixture?.referee)||null,
+    venueId:fixture?.fixture?.venue?.id ?? null,
+    venueName:text(fixture?.fixture?.venue?.name)||null,
+    venueCity:text(fixture?.fixture?.venue?.city)||null
   };
 }
 
