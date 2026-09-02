@@ -20,11 +20,16 @@ test('governed LIVE review requires Bet365 plus at least three exact bookmakers'
   assert.doesNotMatch(governedSource, /pricingPolicy:'BET365_ONLY'/);
 });
 
-test('LIVE provider configuration requests enough bookmakers to satisfy the governed gate', async () => {
+// The >=3-bookmaker gate is enforced against whatever quotes odds-api.io actually returns
+// (see the test above), not against this request basket. The basket itself is capped at the
+// odds-api.io account's real subscribed plan (issue #837: requesting names outside the plan
+// 403s the entire response, opportunistic Bet365 supplement included), so it must include
+// Bet365 but must NOT be widened past what the account can actually serve.
+test('LIVE provider configuration requests Bet365 and stays within the subscribed odds-api.io plan', async () => {
   const source = await readFile(wranglerPath, 'utf8');
   const match = source.match(/BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS\s*=\s*"([^"]+)"/);
   assert.ok(match);
   const books = [...new Set(match[1].split(',').map(value => value.trim().toLowerCase()).filter(Boolean))];
   assert.ok(books.includes('bet365'));
-  assert.ok(books.length >= 3);
+  assert.deepEqual(books, ['bet365', 'winamax fr']);
 });
