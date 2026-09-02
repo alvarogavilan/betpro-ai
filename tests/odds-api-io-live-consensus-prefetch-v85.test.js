@@ -97,22 +97,23 @@ test('exposes the normalized catalog event identities used for matching, not jus
   assert.equal(result.diagnostics.matches[0].matched,false);
 });
 
+// 2026-08-30 (commit 4692a47d, "P0 LIVE: batch Odds-API.io payload recovery with multi-odds"):
+// odds recovery now issues one /odds/multi request per up to MULTI_ODDS_MAX_EVENTS(10) matched
+// fixtures instead of one /odds request per fixture, so oddsQueryLimit bounds provider REQUESTS,
+// not events. 11 matched fixtures forces a 2nd batch; a budget of 1 request proves the budget is
+// still enforced across batches, not just individual events (confirmed current by the still-
+// passing tests/ingestion/odds-api-io-live-multi-odds.test.js).
 test('spends the LIVE odds budget only after fresh catalog matching',async()=>{
   const nowMs=Date.parse('2026-08-17T06:30:00.000Z');
   const kv=new MemoryKV();
   const calls=[];
-  const fixtures=[
+  const missingFixtures=[
     {fixtureId:1,homeTeam:'Missing One',awayTeam:'Missing Two'},
-    {fixtureId:2,homeTeam:'Also Missing',awayTeam:'Still Missing'},
-    {fixtureId:3,homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
-    {fixtureId:4,homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
-    {fixtureId:5,homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
+    {fixtureId:2,homeTeam:'Also Missing',awayTeam:'Still Missing'}
   ];
-  const catalog=[
-    {id:'event-3',homeTeam:'Deportes Iquique',awayTeam:'Antofagasta'},
-    {id:'event-4',homeTeam:'Union Omaha',awayTeam:'Richmond Kickers'},
-    {id:'event-5',homeTeam:'Huntsville City',awayTeam:'Inter Miami II'}
-  ];
+  const matchedFixtures=Array.from({length:11},(_,index)=>({fixtureId:100+index,homeTeam:`Home Team ${index}`,awayTeam:`Away Team ${index}`}));
+  const fixtures=[...missingFixtures,...matchedFixtures];
+  const catalog=matchedFixtures.map((fixture,index)=>({id:`event-${index}`,homeTeam:fixture.homeTeam,awayTeam:fixture.awayTeam}));
   const result=await prefetch.fetchBet365LivePayloads(
     {BETPRO_ODDS_API_IO_KEY:'test',LIVE_KV:kv},
     fixtures,
@@ -120,20 +121,22 @@ test('spends the LIVE odds budget only after fresh catalog matching',async()=>{
       calls.push(url);
       const parsed=new URL(url);
       if(parsed.pathname==='/v3/events')return response(catalog);
-      if(parsed.pathname==='/v3/odds')return response(payload());
+      if(parsed.pathname==='/v3/odds/multi')return response(parsed.searchParams.get('eventIds').split(',').map(id=>({...payload(),id})));
       throw new Error(`unexpected_${parsed.pathname}`);
     },
     nowMs,
-    {maxOddsQueries:2}
+    {maxOddsQueries:1}
   );
-  const oddsCalls=calls.filter(url=>new URL(url).pathname==='/v3/odds');
-  assert.equal(oddsCalls.length,2);
-  assert.deepEqual(oddsCalls.map(url=>new URL(url).searchParams.get('eventId')),['event-3','event-4']);
-  assert.equal(result.diagnostics.oddsQueryLimit,2);
-  assert.equal(result.diagnostics.oddsQueryCount,2);
-  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,[3,4]);
-  assert.deepEqual(Object.keys(result.payloads),['3','4']);
-  assert.equal(result.diagnostics.matches.find(item=>item.fixtureId===5).reason,'BET365_ODDS_QUERY_BUDGET_EXCLUDED');
+  const oddsCalls=calls.filter(url=>new URL(url).pathname==='/v3/odds/multi');
+  const firstBatch=matchedFixtures.slice(0,10),excluded=matchedFixtures[10];
+  assert.equal(oddsCalls.length,1);
+  assert.equal(new URL(oddsCalls[0]).searchParams.get('eventIds'),firstBatch.map((_,index)=>`event-${index}`).join(','));
+  assert.equal(result.diagnostics.oddsQueryLimit,1);
+  assert.equal(result.diagnostics.oddsQueryCount,1);
+  assert.equal(result.diagnostics.oddsBatchRequests,1);
+  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,firstBatch.map(fixture=>fixture.fixtureId));
+  assert.deepEqual(Object.keys(result.payloads).map(Number).sort((a,b)=>a-b),firstBatch.map(fixture=>fixture.fixtureId).sort((a,b)=>a-b));
+  assert.equal(result.diagnostics.matches.find(item=>item.fixtureId===excluded.fixtureId).reason,'BET365_ODDS_QUERY_BUDGET_EXCLUDED');
 });
 
 test('reuses every fresh cached matched payload during cooldown without spending the paid odds budget',async()=>{
