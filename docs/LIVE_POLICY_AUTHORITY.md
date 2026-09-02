@@ -6,15 +6,15 @@ This file mirrors the executable authority in `src/policy/live-policy.js` and is
 
 ## Bookmakers
 - Bet365 is **mandatory** for every governed LIVE single.
-- Bet365 is the **only mandatory bookmaker-count gate** for governed LIVE singles.
-- Peer bookmakers are optional context. They may enrich analysis but can never block LIVE review or publication.
-- Required governed contract: `minimumBookmakersRequired: 1`, `bet365Mandatory: true`, `peerDepthOptional: true`.
-- `THREE_BOOKMAKER_CONSENSUS_REQUIRED` and equivalent peer-count blockers are forbidden in every reachable LIVE path.
+- Governed LIVE promotion requires **at least 3 distinct exact bookmakers total**, including Bet365.
+- Peer bookmakers are mandatory to reach the >=3 gate; they are not optional for promotion.
+- Required governed contract: `minimumBookmakersRequired: 3`, `bet365Mandatory: true`, `peerDepthOptional: false`.
+- Fewer than 3 exact bookmakers on the same fixture, market, selection, line and period must fail closed with `THREE_BOOKMAKER_CONSENSUS_REQUIRED`.
 
 ## Mandatory LIVE execution quality
 - Real Bet365 fixture.
 - Exact market, selection, line when applicable, and period.
-- Real Bet365 quote.
+- Real Bet365 quote plus at least two additional exact peer-bookmaker quotes on the identical market identity.
 - Bet365 decimal odds >= `1.40` at generation, candidate eligibility, CEO Telegram review, `PENDING_HUMAN_REVIEW`, approval, revalidation and publication. No legacy candidate bypass.
 - CEO/manual-review Bet365 quote age <= `60s`.
 - General LIVE provider freshness <= `900s`; the <=60s CEO/manual gate remains stricter.
