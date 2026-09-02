@@ -51,7 +51,11 @@ test('keeps a LIVE record pending even when Telegram is fully configured',async(
     BETPRO_ALERT_CHAT_ID:'private',
     BETPRO_TELEGRAM_FREE_CHAT_ID:'free',
     BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'
-  },{proposal:liveProposal(),recordId:'live-no-effects-record',now:'2026-07-20T06:31:01Z'});
+  // observedAt is 06:30:00Z; buildShadowPickRecord enforces a strict 60s MAX_LIVE_REVIEW_AGE_MS
+  // window, so `now` here must stay under that ceiling -- 06:31:01Z (61s later) was an off-by-one
+  // that tripped the real LIVE_PENDING_REVIEW_EXPIRED blocker and made this pending-record test
+  // fail with persisted:false, unrelated to what it actually verifies (Telegram stays untouched).
+  },{proposal:liveProposal(),recordId:'live-no-effects-record',now:'2026-07-20T06:30:30Z'});
   assert.equal(result.persisted,true);
   assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
   assert.equal(result.record.humanReviewRequired,true);
