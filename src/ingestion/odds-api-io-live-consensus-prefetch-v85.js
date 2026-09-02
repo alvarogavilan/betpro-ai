@@ -237,7 +237,12 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
     if(cached){
       payloadCache.hits+=1;
       payloads[String(fixtureId)]=cached.payload;
-      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:'fresh_cache',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
+      // A cache hit reached while stoppedAfterRateLimit is already true (a known cooldown that
+      // did not itself qualify for the fully-suppressed early return above, e.g. suppressed
+      // is false but a cooldown is still present) is not an ordinary opportunistic cache
+      // preference -- label it distinctly so diagnostics don't read it as a normal fresh_cache
+      // hit when a fresh odds query was actually being avoided due to the active cooldown.
+      matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:stoppedAfterRateLimit?'fresh_cache_after_rate_limit':'fresh_cache',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
       continue;
     }
     payloadCache.misses+=1;

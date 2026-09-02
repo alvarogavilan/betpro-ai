@@ -2,6 +2,10 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const adapter=require('../src/ingestion/odds-api-io-live-consensus-prefetch-v85.js');
 
+// 2026-08-30 (commit 4692a47d, "P0 LIVE: batch Odds-API.io payload recovery with multi-odds"):
+// odds recovery now issues a single /odds/multi request (array response, one entry per
+// requested event id) instead of one /odds request per fixture -- confirmed current by the
+// still-passing tests/ingestion/odds-api-io-live-multi-odds.test.js.
 test('matches demonstrated Nizhniy/Nizhny and Dinamo/Dynamo provider spellings without relaxing fuzzy gates',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
@@ -9,10 +13,9 @@ test('matches demonstrated Nizhniy/Nizhny and Dinamo/Dynamo provider spellings w
     if(url.includes('/events')) return new Response(JSON.stringify([
       { id:'evt-nn',home:'Nizhny Novgorod',away:'Dynamo Moscow' }
     ]),{status:200});
-    if(url.includes('/odds')) return new Response(JSON.stringify({
-      updatedAt:'2026-08-16T14:30:00.000Z',
-      bookmakers:{Bet365:[]}
-    }),{status:200});
+    if(url.includes('/odds/multi')) return new Response(JSON.stringify([
+      { id:'evt-nn',updatedAt:'2026-08-16T14:30:00.000Z',bookmakers:{Bet365:[]} }
+    ]),{status:200});
     throw new Error(`unexpected_${url}`);
   };
 
