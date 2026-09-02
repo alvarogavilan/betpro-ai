@@ -36,8 +36,14 @@ test('rejects unauthenticated Marketing OS admin access', async () => {
   assert.equal((await body(response)).error, 'unauthorized');
 });
 
+// 2026-09-02 (commit 8a6b22dd, "forbid orphan pick posts and persist Shadow receipt"): a PICK
+// post must now reference a real, existing Shadow Ledger record via shadowRecordId (not just an
+// evidenceReference string) -- enqueueMarketingPost verifies betpro:shadow:picks:<id> actually
+// exists in LIVE_KV before queuing, so a marketing post can never claim evidence backing that
+// doesn't really exist.
 test('enqueues approved content through protected route and exposes queue audit', async () => {
   const runtime = env();
+  await runtime.LIVE_KV.put('betpro:shadow:picks:shadow-1', JSON.stringify({ recordId: 'shadow-1', state: 'HUMAN_APPROVED_TELEGRAM_SENT' }));
   const headers = { 'x-admin-token': 'admin', 'content-type': 'application/json' };
   const enqueue = await handleXMarketingAdmin(request('/api/admin/marketing/x/enqueue', {
     method: 'POST',
@@ -45,6 +51,7 @@ test('enqueues approved content through protected route and exposes queue audit'
     body: JSON.stringify({
       kind: 'PICK',
       content: 'Pick revisado y trazable.',
+      shadowRecordId: 'shadow-1',
       evidenceReference: 'shadow-1',
       approvalReference: 'approval-1',
       approvedBy: 'CEO',

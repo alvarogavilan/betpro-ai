@@ -87,9 +87,12 @@ test('a real oversized SHADOW_PENDING_HUMAN_REVIEW dossier is delivered as multi
     assert.ok(sendMessageCalls.length>1,'the oversized dossier must be split into more than one real sendMessage call');
     for(const call of sendMessageCalls)assert.ok(call.text.length<=TELEGRAM_TEXT_LIMIT);
     const reconstructed=sendMessageCalls.map(c=>c.text).join('\n');
-    assert.match(reconstructed,/REVISIÓN PROFESIONAL NECESARIA/);
-    assert.match(reconstructed,/ALTERNATIVAS Y DESCARTES/);
-    assert.match(reconstructed,/CONCLUSIÓN BETPRO AI/);
+    // 2026-08-31 (commit 5fb4c834, "replace legacy empty review dossier with decision-first
+    // format"): section headers/titles were renamed by that redesign; the splitting behavior
+    // this test protects is unaffected.
+    assert.match(reconstructed,/REVISIÓN FINAL/);
+    assert.match(reconstructed,/ALTERNATIVAS DESCARTADAS/);
+    assert.match(reconstructed,/VEREDICTO/);
     const withKeyboard=sendMessageCalls.filter(c=>c.reply_markup);
     assert.equal(withKeyboard.length,1,'the interactive keyboard must be attached to exactly one chunk (the last)');
     assert.equal(sendMessageCalls.indexOf(withKeyboard[0]),sendMessageCalls.length-1,'the keyboard must be on the last chunk');
