@@ -1,15 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { LIVE_MINIMUM_BOOKMAKERS_REQUIRED, LIVE_PEER_DEPTH_OPTIONAL } from '../src/policy/live-policy.js';
 
 const source = await readFile(new URL('../src/orchestration/governed-pick-review-cycle.js', import.meta.url), 'utf8');
 
-test('governed LIVE requires Bet365 only and treats every peer as optional context', () => {
-  assert.match(source, /minimumBookmakersRequired:1/);
-  assert.match(source, /peerDepthOptional:true/);
-  assert.match(source, /DEFAULT_LIVE_CONSENSUS_BOOKMAKERS=\['Bet365'\]/);
-  assert.doesNotMatch(source, /THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
-  assert.doesNotMatch(source, /minimumBookmakersRequired:3/);
-  assert.doesNotMatch(source, /peerDepthOptional:false/);
-  assert.doesNotMatch(source, /bookmakerCount<3/);
+// 2026-09-02: this test previously locked in a Bet365-only (1-bookmaker) LIVE gate, directly
+// contradicting the project's own immutable rule that governed LIVE promotion requires Bet365
+// plus at least two distinct real bookmakers. See src/policy/live-policy.js and
+// docs/LIVE_POLICY_AUTHORITY.md for the restored, correct contract.
+test('governed LIVE requires Bet365 plus at least two exact peers, never Bet365-only', () => {
+  assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED, 3);
+  assert.equal(LIVE_PEER_DEPTH_OPTIONAL, false);
+  assert.match(source, /evaluateLiveBookmakerPolicy/);
+  assert.doesNotMatch(source, /minimumBookmakersRequired\s*:\s*1\b/);
+  assert.doesNotMatch(source, /peerDepthOptional\s*:\s*true\b/);
 });

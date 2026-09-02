@@ -86,7 +86,7 @@ export function summarizeLiveCandidateSnapshot(snapshot={},env={},nowMs=Date.now
   return{
     visible:true,
     approved:false,
-    previewGatePassed:gatedEvent&&gate?.ok===true,
+    previewGatePassed:Boolean(gatedEvent)&&gate?.ok===true,
     rawObservation,
     blocker,
     blockerText:blockerLabel(blocker),
