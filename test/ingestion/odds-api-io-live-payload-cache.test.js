@@ -9,6 +9,12 @@ function response(body, status=200){
   return {ok:status>=200&&status<300,status,headers:{get:()=>null},json:async()=>body};
 }
 
+// /odds/multi returns an array of payloads keyed by `id`; this mirrors that
+// contract for a chunk of eventIds mapped 1:1 to a payload fixture.
+function multiResponse(entries, status=200){
+  return response(entries.map(([id,body])=>({id,...body})),status);
+}
+
 function memoryKv(seed={}){
   const values=new Map(Object.entries(seed));
   return {
@@ -44,14 +50,14 @@ test('normal LIVE operation reuses fresh matched payload before spending the bou
     {id:'event-2',home:'Gamma',away:'Delta',date:'2026-08-17T14:30:00.000Z',status:'live'}
   ],attempts:[],suppressed:false,cooldown:null};
   const urls=[];
-  const fetchImpl=async url=>{urls.push(url);return response(fetchedPayload);};
+  const fetchImpl=async url=>{urls.push(url);return multiResponse([['event-2',fetchedPayload]]);};
 
   const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:1}));
 
   assert.equal(result.payloads['fixture-1'].marker,'cached');
   assert.equal(result.payloads['fixture-2'].marker,'fetched');
-  assert.equal(urls.filter(url=>url.includes('/odds?')).length,1);
-  assert.match(urls[0],/eventId=event-2/);
+  assert.equal(urls.filter(url=>url.includes('/odds/multi?')).length,1);
+  assert.match(urls[0],/eventIds=event-2/);
   assert.equal(result.diagnostics.oddsQueryCount,1);
   assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,['fixture-2']);
   assert.deepEqual(result.diagnostics.payloadCache,{attempted:true,hits:1,misses:1});
@@ -71,7 +77,7 @@ test('stale payload cache is rejected and consumes the existing bounded odds que
   const fixtures=[{fixtureId:'fixture-3',homeTeam:'Epsilon',awayTeam:'Zeta'}];
   const catalog={events:[{id:'event-3',home:'Epsilon',away:'Zeta',date:'2026-08-17T14:30:00.000Z',status:'live'}],attempts:[],suppressed:false,cooldown:null};
   let oddsCalls=0;
-  const fetchImpl=async()=>{oddsCalls+=1;return response(freshPayload);};
+  const fetchImpl=async()=>{oddsCalls+=1;return multiResponse([['event-3',freshPayload]]);};
 
   const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:1}));
 
@@ -104,36 +110,45 @@ test('cooldown path still reuses only fresh cached payloads without provider odd
   assert.equal(result.diagnostics.matches[0].quoteMode,'fresh_cache_during_cooldown');
 });
 
-test('after the first 429 LIVE continues cache-only and harvests fresh later payloads without more provider calls', async()=>{
+test('after the first batch 429 LIVE stops further provider calls and still serves an already-cached fixture', async()=>{
+  // Uncached fixtures fill the first MULTI_ODDS_MAX_EVENTS(=10)-sized batch chunk
+  // (fixture-p0..fixture-p9); that single /odds/multi call is the one that gets
+  // rate-limited, so every fixture inside it shares the same immediate rejection
+  // reason. One more uncached fixture (fixture-p10) forms a second chunk that is
+  // never attempted (stoppedAfterRateLimit short-circuits it), and a separately
+  // cached fixture is resolved upfront regardless of the later rate limit.
   const laterCachedPayload=payload('later-cache');
   const kv=memoryKv({
-    [prefetch.payloadCacheKey('event-6')]:JSON.stringify({eventId:'event-6',fetchedAt:new Date(NOW-3*60*1000).toISOString(),payload:laterCachedPayload})
+    [prefetch.payloadCacheKey('event-cached')]:JSON.stringify({eventId:'event-cached',fetchedAt:new Date(NOW-3*60*1000).toISOString(),payload:laterCachedPayload})
   });
   const env={BETPRO_ODDS_API_IO_KEY:'secret',LIVE_KV:kv};
+  const chunkOneIds=Array.from({length:10},(_,index)=>`p${index}`);
   const fixtures=[
-    {fixtureId:'fixture-5',homeTeam:'Iota',awayTeam:'Kappa'},
-    {fixtureId:'fixture-6',homeTeam:'Lambda',awayTeam:'Mu'},
-    {fixtureId:'fixture-7',homeTeam:'Nu',awayTeam:'Xi'}
+    {fixtureId:'fixture-cached',homeTeam:'Lambda',awayTeam:'Mu'},
+    ...chunkOneIds.map(id=>({fixtureId:`fixture-${id}`,homeTeam:`Home-${id}`,awayTeam:`Away-${id}`})),
+    {fixtureId:'fixture-p10',homeTeam:'Nu',awayTeam:'Xi'}
   ];
   const catalog={events:[
-    {id:'event-5',home:'Iota',away:'Kappa',date:'2026-08-17T14:30:00.000Z',status:'live'},
-    {id:'event-6',home:'Lambda',away:'Mu',date:'2026-08-17T14:30:00.000Z',status:'live'},
-    {id:'event-7',home:'Nu',away:'Xi',date:'2026-08-17T14:30:00.000Z',status:'live'}
+    {id:'event-cached',home:'Lambda',away:'Mu',date:'2026-08-17T14:30:00.000Z',status:'live'},
+    ...chunkOneIds.map(id=>({id:`event-${id}`,home:`Home-${id}`,away:`Away-${id}`,date:'2026-08-17T14:30:00.000Z',status:'live'})),
+    {id:'event-p10',home:'Nu',away:'Xi',date:'2026-08-17T14:30:00.000Z',status:'live'}
   ],attempts:[],suppressed:false,cooldown:null};
   let providerCalls=0;
   const fetchImpl=async()=>{providerCalls+=1;return response({message:'rate limited'},429);};
 
-  const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:3}));
+  const result=await withCatalog(catalog,()=>prefetch.fetchBet365LivePayloads(env,fixtures,fetchImpl,NOW,{maxOddsQueries:5}));
 
   assert.equal(providerCalls,1);
   assert.equal(result.diagnostics.stoppedAfterRateLimit,true);
   assert.equal(result.diagnostics.oddsQueryCount,1);
-  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,['fixture-5']);
-  assert.deepEqual(result.diagnostics.payloadCache,{attempted:true,hits:1,misses:2});
-  assert.equal(result.payloads['fixture-6'].marker,'later-cache');
-  const laterCachedMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-6');
-  assert.equal(laterCachedMatch.quoteMode,'fresh_cache_after_rate_limit');
-  assert.equal(laterCachedMatch.cacheUsed,true);
-  const laterMissingMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-7');
+  assert.deepEqual(result.diagnostics.oddsQueryFixtureIds,chunkOneIds.map(id=>`fixture-${id}`));
+  assert.deepEqual(result.diagnostics.payloadCache,{attempted:true,hits:1,misses:11});
+  assert.equal(result.payloads['fixture-cached'].marker,'later-cache');
+  const cachedMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-cached');
+  assert.equal(cachedMatch.quoteMode,'fresh_cache');
+  assert.equal(cachedMatch.cacheUsed,true);
+  const rateLimitedMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-p0');
+  assert.equal(rateLimitedMatch.reason,'odds_api_io_http_429');
+  const laterMissingMatch=result.diagnostics.matches.find(item=>item.fixtureId==='fixture-p10');
   assert.equal(laterMissingMatch.reason,'BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT');
 });

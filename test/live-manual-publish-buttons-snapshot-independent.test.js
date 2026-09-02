@@ -12,7 +12,7 @@ try{
   writeFileSync(join(root,'src/runtime/live-candidate-manual-publish.js'),readFileSync('src/runtime/live-candidate-manual-publish.js','utf8'));
   writeFileSync(join(root,'src/runtime/live-candidate-preview-page.js'),"export const SNAPSHOT_KEY='snapshot';\nexport function summarizeLiveCandidateSnapshot(snapshot){return snapshot?.current||{visible:false};}\n");
   writeFileSync(join(root,'src/operations/private-review-telegram-sender.js'),"export function privateReviewTelegramCredentialPairs(env={}){return env.PRIVATE_TOKEN&&env.PRIVATE_CHAT?[{token:env.PRIVATE_TOKEN,chatId:env.PRIVATE_CHAT}]:[];}\n");
-  writeFileSync(join(root,'src/operations/live-telegram-fanout.js'),"export function telegramTokenCandidates(env={}){return env.PUBLIC_TOKEN?[{token:env.PUBLIC_TOKEN,source:'test'}]:[];}\n");
+  writeFileSync(join(root,'src/operations/live-telegram-fanout.js'),"export function telegramTokenCandidates(env={}){return env.PUBLIC_TOKEN?[{token:env.PUBLIC_TOKEN,source:'test'}]:[];}\nexport function resolvePublicTelegramDestination(env={},channel=''){const chatId=channel==='premium'?env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID:channel==='free'?env.BETPRO_TELEGRAM_FREE_CHAT_ID:null;const credentials=telegramTokenCandidates(env);const tokenSources=credentials.map(c=>c.source);if(!chatId)return{ok:false,reason:'TELEGRAM_CHAT_ID_REQUIRED',chatIdSource:null,tokenSources};if(!credentials.length)return{ok:false,reason:'TELEGRAM_BOT_TOKEN_REQUIRED',chatId,chatIdSource:channel,tokenSources};return{ok:true,chatId,chatIdSource:channel,credentials,tokenSources};}\n");
   writeFileSync(join(root,'src/marketing/x-controlled-publisher.js'),"export async function publishApprovedXPost(){return{ok:true,channel:'X',postId:'x123',externalEffectsExecuted:true};}\n");
   writeFileSync(join(root,'src/runtime/live-candidate-pre-send-revalidation.js'),"export async function revalidateLiveFixtureBeforeTelegram(){return{ok:false,aligned:false,reason:'UNSTUBBED'};}\n");
   writeFileSync(join(root,'src/intelligence/bet365-live-quote-normalizer.js'),"export default {candidateMarket:v=>v.market,canonicalSelection:v=>v,canonicalPeriod:v=>v||'live',normalizeBet365LiveQuotes:()=>[]};\n");
@@ -39,7 +39,13 @@ for(const action of ['p','g','x','a','r','d']){
 console.log('ok - all six CEO buttons survive rotated LIVE snapshot');
 `;
   writeFileSync(join(root,'runner.mjs'),runner);
-  const result=spawnSync(process.execPath,['--test',join(root,'runner.mjs')],{encoding:'utf8',maxBuffer:5*1024*1024});
+  // Plain node, not `node --test`: this file already runs under `--test` (both
+  // directly and via scripts/run-tests-isolated.mjs), and Node >=22.x detects the
+  // nested --test invocation as recursive and silently skips it (exit 0, empty
+  // stdout) instead of running runner.mjs. runner.mjs has no node:test test()
+  // blocks of its own -- it's a plain assert-driven script -- so running it
+  // without --test is equivalent and avoids the recursion guard entirely.
+  const result=spawnSync(process.execPath,[join(root,'runner.mjs')],{encoding:'utf8',maxBuffer:5*1024*1024});
   assert.equal(result.status,0,`${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout,/all six CEO buttons survive rotated LIVE snapshot/);
   console.log('ok');
