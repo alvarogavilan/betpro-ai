@@ -45,13 +45,17 @@ test('persists a verified LIVE pick pending human review with zero Telegram effe
 
 test('keeps a LIVE record pending even when Telegram is fully configured',async()=>{
   const LIVE_KV=new MemoryKV();
+  // 2026-09-01 (commit 77983864, "protect shadow review and CEO override at 1.40/60s"):
+  // MAX_LIVE_REVIEW_AGE_MS tightened the LIVE quote-freshness ceiling to 60s -- this fixture's
+  // observedAt-to-now gap must stay within that window (30s here), not the previously
+  // acceptable 61s.
   const result=await persistShadowPickRecord({
     LIVE_KV,
     TELEGRAM_BOT_TOKEN:'token',
     BETPRO_ALERT_CHAT_ID:'private',
     BETPRO_TELEGRAM_FREE_CHAT_ID:'free',
     BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium'
-  },{proposal:liveProposal(),recordId:'live-no-effects-record',now:'2026-07-20T06:31:01Z'});
+  },{proposal:liveProposal(),recordId:'live-no-effects-record',now:'2026-07-20T06:30:30Z'});
   assert.equal(result.persisted,true);
   assert.equal(result.record.state,'SHADOW_PENDING_HUMAN_REVIEW');
   assert.equal(result.record.humanReviewRequired,true);
