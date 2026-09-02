@@ -31,8 +31,11 @@ test('expired daily odds-api.io cooldown releases LIVE provider access after UTC
     [{fixtureId:781,homeTeam:'Alpha',awayTeam:'Beta'}]
   );
 
+  // 2026-08-30 (commit 14b9c696, "P0 LIVE: query Bet365-filtered catalog first"): the dedicated
+  // /events/live endpoint attempt was replaced by a single Bet365-filtered /v3/events query.
   assert.equal(calls.length,1);
-  assert.equal(calls[0].includes('/events/live'),true);
+  assert.equal(new URL(calls[0]).pathname,'/v3/events');
+  assert.equal(new URL(calls[0]).searchParams.get('bookmaker'),'Bet365');
   assert.equal(result.suppressed,false);
   assert.equal(result.cooldown,null);
   assert.equal(result.events.length,1);
