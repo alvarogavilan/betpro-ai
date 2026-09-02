@@ -18,13 +18,17 @@ function pub(overrides={}){
   };
 }
 
+// 2026-08-31 (commit 5fb4c834, "replace legacy empty review dossier with decision-first
+// format"): the APUESTA section now reads "<Market> — <Selection>" instead of a standalone
+// "Selección:" line, but the underlying no-meaningless-line behavior this test protects is
+// unchanged -- confirmed current by the still-passing tests/operations/telegram-pick-review-webhook-buttons.test.js.
 test('a match_winner (1X2) selection never renders its line, even when line is exactly 0',()=>{
   const message=buildPendingReviewMessage({recordId:'record-1x2'},pub());
-  assert.match(message,/Selección:<\/b> Empate(?!\s*0)/);
+  assert.match(message,/— Empate<\/b>/);
   assert.doesNotMatch(message,/Empate 0/);
 });
 
 test('a genuinely line-bearing market (totals) still renders its line',()=>{
   const message=buildPendingReviewMessage({recordId:'record-totals'},pub({market:'totals',family:'total_goals',selection:'over',line:2.5}));
-  assert.match(message,/Más de la línea 2\.5/);
+  assert.match(message,/Más de 2\.5/);
 });
