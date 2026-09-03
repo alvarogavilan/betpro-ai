@@ -108,7 +108,7 @@ test('API-Football selected PREMATCH attempts Bet365 recovery without requiring 
     onSubStage: async (name, detail) => subStages.push({ name, detail })
   });
 
-  assert.equal(fetchCalls > 0, true);
+  assert.equal(fetchCalls, 0, 'missing credentials stop before network, but must not suppress Bet365 recovery admission');
   assert.equal(result.metrics.requested, true);
   assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), true);
   assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 0);
