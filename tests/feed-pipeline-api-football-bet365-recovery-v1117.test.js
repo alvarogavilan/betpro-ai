@@ -96,7 +96,7 @@ test('API-Football selected PREMATCH reuses fresh Bet365 references without remo
   assert.equal(result.accepted.every(row => row.bet365Reference?.bookmaker === 'Bet365'), true);
 });
 
-test('API-Football selected PREMATCH skips provider recovery when Bet365 cannot make bookmaker depth decisive', async () => {
+test('API-Football selected PREMATCH attempts Bet365 recovery without requiring peer-bookmaker depth', async () => {
   let fetchCalls = 0;
   const subStages = [];
   const result = await enrichWithBet365({
@@ -104,14 +104,15 @@ test('API-Football selected PREMATCH skips provider recovery when Bet365 cannot 
     env: {},
     source: 'remote',
     selectedProvider: 'api-football',
-    fetchImpl: async () => { fetchCalls += 1; throw new Error('must not be called'); },
+    fetchImpl: async () => { fetchCalls += 1; throw new Error('no provider credentials in regression'); },
     onSubStage: async (name, detail) => subStages.push({ name, detail })
   });
 
-  assert.equal(fetchCalls, 0);
-  assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), false);
-  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 1);
-  assert.equal(result.metrics.diagnostics.fallback, 'not_needed');
+  assert.equal(fetchCalls > 0, true);
+  assert.equal(result.metrics.requested, true);
+  assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), true);
+  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 0);
+  assert.equal(result.metrics.diagnostics.fallback, 'odds_api_io_not_configured');
   assert.equal(result.accepted.some(row => row.bet365Reference), false);
 });
 
