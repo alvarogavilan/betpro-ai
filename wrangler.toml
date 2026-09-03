@@ -94,6 +94,20 @@ BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "3"
 # coordinates the venue/altitude lane above already resolves.
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "5"
+# Real per-team-season official aggregates (private-team-season-statistics-backfill.js): API-
+# Football's /teams/statistics -- clean-sheet rate, failed-to-score rate, penalties scored/
+# missed, biggest win/loss streaks, cards-by-minute-band, formation usage, home/away splits.
+# Its own small, independent budget, separate from every other lane above -- discovery (finding
+# which real team/league/season triples need a lookup) costs zero API-Football requests, only
+# the real /teams/statistics call counts against this budget. Deliberately the SMALLEST default
+# of any backfill lane in this file (2, not the 3/5/6/10/12 used elsewhere): API-Football hit its
+# real daily request quota on 2026-09-03 (issue #837), which by itself caused zero LIVE picks
+# during peak hours that day -- this lane is a brand-new call site added the same day, with no
+# live API key available to verify its real response shape/cost from this sandbox, so it must
+# not be able to meaningfully contribute to a repeat of that incident. Raise this only after a
+# real production cycle confirms the endpoint's real cost/behavior matches what this lane assumes.
+BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_ENABLED = "true"
+BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_MAX_REQUESTS_PER_CYCLE = "2"
 # After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
 # Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
