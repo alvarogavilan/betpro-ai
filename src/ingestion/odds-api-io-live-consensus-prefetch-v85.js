@@ -1,7 +1,7 @@
 const liveAdapter=require('./odds-api-io-bet365-live-adapter.js');
 
 const BASE_URL='https://api.odds-api.io/v3';
-const DEFAULT_BOOKMAKERS=['Bet365','Winamax FR','Unibet','SingBet','William Hill','Betway'];
+const DEFAULT_BOOKMAKERS=['Bet365'];
 const CAPABILITY_FALLBACK_STATUSES=new Set([400,403]);
 const LIVE_ODDS_PAYLOAD_CACHE_PREFIX='provider:odds-api-io:live-payload:v1:';
 const LIVE_CATALOG_CACHE_KEY='provider:odds-api-io:live-catalog:v1';
@@ -58,12 +58,7 @@ async function writeLiveCatalogCache(env={},events=[],nowMs=Date.now()){
     return true;
   }catch{return false;}
 }
-function liveQuoteBookmakers(env={}){
-  const configured=text(env.BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS);
-  const names=(configured?configured.split(','):DEFAULT_BOOKMAKERS).map(text).filter(Boolean);
-  if(!names.some(name=>name.toLowerCase()==='bet365'))names.unshift('Bet365');
-  return [...new Map(names.map(name=>[name.toLowerCase(),name])).values()];
-}
+function liveQuoteBookmakers(){return ['Bet365'];}
 function apiUrl(path,params={}){const url=new URL(`${BASE_URL}${path}`);for(const[name,value]of Object.entries(params))if(value!==undefined&&value!==null&&value!=='')url.searchParams.set(name,value);return url.toString();}
 async function fetchJson(url,fetchImpl=fetch){
   const response=await fetchImpl(url,{headers:{accept:'application/json'}});
@@ -151,10 +146,16 @@ async function resolveLiveCatalogForMatching(env={},fixtures=[],fetchedCatalog={
   }
   return{catalog,dedicatedCatalogCache,fetchedCatalogRelevant};
 }
+function bet365OnlyPayload(payload={}){
+  const bookmakers=payload?.bookmakers||{};
+  const key=Object.keys(bookmakers).find(name=>text(name).toLowerCase()==='bet365');
+  return{...payload,bookmakers:key?{Bet365:bookmakers[key]}:{}};
+}
 function decoratePayload(payload,mode,requestedBookmakers,fallbackUsed=false,fallbackReason=null){
-  const returnedBookmakers=payloadBookmakers(payload);
-  payload.__betproConsensusPrefetch={complete:mode==='governed_consensus'||mode==='governed_consensus_multi',mode,requestedBookmakers,returnedBookmakers};
-  return{payload,mode,requestedBookmakers,returnedBookmakers,fallbackUsed,fallbackReason};
+  const sanitized=bet365OnlyPayload(payload);
+  const returnedBookmakers=payloadBookmakers(sanitized);
+  sanitized.__betproConsensusPrefetch={complete:mode==='governed_consensus'||mode==='governed_consensus_multi',mode,requestedBookmakers:['Bet365'],returnedBookmakers};
+  return{payload:sanitized,mode,requestedBookmakers:['Bet365'],returnedBookmakers,fallbackUsed,fallbackReason};
 }
 async function fetchReusableOddsPayload(env,eventId,fetchImpl=fetch){
   const key=apiKey(env);
