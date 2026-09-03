@@ -2,6 +2,7 @@ import { requestApiFootballRows } from './api-football-backpressure.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
 import { ingestFixtureLineups, ingestFixtureInjuries, ingestTeamNews } from './private-football-warehouse.js';
 import { getPlayerStreakContext } from './private-player-streak-context.js';
+import { getPlayerCardAccumulationContext } from './private-player-card-accumulation-context.js';
 
 const API_FOOTBALL_BASE_URL='https://v3.football.api-sports.io';
 const DEFAULT_TIMEOUT_MS=5000;
@@ -69,13 +70,21 @@ function suspensionLike(row={}){return /suspend|suspensi[oó]n|red card|yellow c
 // any lineup exists and has no real player IDs to look up yet). Every streak lookup here is a
 // pure KV read (getPlayerStreakContext never calls a provider) over data the (fixed) detail lane
 // already ingested for free.
+//
+// cardAccumulation is a separate, deliberately softer signal attached alongside streak: a real
+// informational count of this starter's own real accumulated yellow/red cards (see
+// private-player-card-accumulation-context.js), explicitly NEVER a suspension prediction -- this
+// codebase has no verified source for any competition's real suspension threshold/carryover
+// rules. A real, provider-confirmed suspension (from this same module's own suspensionLike()
+// /injuries detection above) is a distinct, stronger signal this does not duplicate or override.
 async function attachPlayerStreaks(env,completeLineups,{matches=5}={}){
   return Promise.all(list(completeLineups).map(async row=>({
     team:row.team,
     starters:await Promise.all(list(row.starters).map(async player=>({
       playerId:player.id??null,
       name:player.name||null,
-      streak:player.id?await getPlayerStreakContext(env,player.id,{matches}):{model:'private-player-streak-context-v1',available:false,reason:'PLAYER_ID_MISSING'}
+      streak:player.id?await getPlayerStreakContext(env,player.id,{matches}):{model:'private-player-streak-context-v1',available:false,reason:'PLAYER_ID_MISSING'},
+      cardAccumulation:player.id?await getPlayerCardAccumulationContext(env,player.id):{model:'private-player-card-accumulation-context-v1',available:false,reason:'PLAYER_ID_MISSING'}
     })))
   })));
 }
