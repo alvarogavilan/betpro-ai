@@ -17,7 +17,7 @@ const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0;
 const MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0;
 const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze([]);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
-const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));
+const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['bet365_missing','BET365_MISSING','bet365_verification_required','BET365_VERIFICATION_REQUIRED']));
 function clean(value){return String(value??'').trim();}
 function uniqueNames(values=[]){return [...new Map(values.map(clean).filter(Boolean).map(name=>[name.toLowerCase(),name])).values()];}
 function apiFootballThirdSourceAttemptLimit(){return 0;}
