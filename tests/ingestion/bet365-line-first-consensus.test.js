@@ -45,7 +45,9 @@ test('preserves every exact Bet365 line when Bet365 legitimately quotes multiple
   const output = buildMarketConsensus(multiLine, rejected, NOW);
   const genuineSecondLine = output.filter(item => item.line === 3.5);
   assert.equal(genuineSecondLine.length > 0, true, 'the second exact Bet365 line remains eligible');
-  assert.ok(genuineSecondLine.every(item => item.consensusTrace.validBookmakers === 3));
+  assert.ok(genuineSecondLine.every(item => item.consensusTrace.validBookmakers === 1));
+  assert.ok(genuineSecondLine.every(item => item.availableOdds.every(quote => quote.bookmaker === 'Bet365')));
+  assert.ok(genuineSecondLine.every(item => !Object.hasOwn(item.consensusTrace, 'peerBookmakersObserved')));
   assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 3.5), false);
   assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 4.5), true, 'an unquoted line remains fail-closed');
 });
@@ -57,10 +59,11 @@ test('when Bet365 does not quote the market at all, every line is still consider
   assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped'), false);
 });
 
-test('honest limit: this does not manufacture bookmaker depth on the Bet365 line', () => {
+test('strict Bet365-only output discards peer bookmaker rows on the Bet365 line', () => {
   const rejected = [];
   const output = buildMarketConsensus(accepted, rejected, NOW);
   const line25 = output.find(item => item.line === 2.5 && item.selection === 'over');
-  assert.equal(line25.consensusTrace.validBookmakers, 3);
-  assert.equal(line25.consensusTrace.minValidBookmakers, 3);
+  assert.equal(line25.consensusTrace.validBookmakers, 1);
+  assert.equal(line25.consensusTrace.minValidBookmakers, 1);
+  assert.deepEqual(line25.availableOdds.map(quote => quote.bookmaker), ['Bet365']);
 });
