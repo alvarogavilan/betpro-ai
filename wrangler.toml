@@ -77,9 +77,17 @@ BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 # Private warehouse: all provider seasons remain eligible, newest seasons are traversed first across
 # the whole global catalog (including minor leagues). Historical backfill and current-season refresh
 # only run after deep LIVE cycles, never in the 60s radar lane.
+# 2026-09-03: real production evidence (issue #837) showed API-Football's real daily quota
+# exhausted by 18:26 UTC today (`api_football_error_You have reached the request limit for the
+# day`), with LIVE fixturesReceived dropping to 0 during peak European evening hours as a direct
+# result -- zero real picks could even be attempted. Several new real-data enrichment lanes
+# (venue/altitude, LIVE lineups+injuries, team-statistics) shipped today on top of this same daily
+# budget. Reduced these two request-per-cycle caps so the 96 deep-cycle ticks/day (10,25,40,55)
+# leave real headroom for core LIVE/PREMATCH fixture+odds polling, which must never compete with
+# background enrichment for the same finite provider quota. Real values only; no data is faked.
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
-BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
-BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
+BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
+BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "3"
 # Real venue metadata + altitude/pressure context (private-venue-altitude-backfill.js): its own
 # small, independent budget, separate from the historical backfill above -- discovery itself
 # (finding which venues need a lookup) costs zero API-Football requests, only the real /venues
@@ -96,8 +104,11 @@ BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "5"
 # After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
 # Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
+# 2026-09-03: reduced from 8 -- this fires on the every-minute lane (up to 1440 ticks/day when
+# idle), which is real recurring draw on the same daily API-Football budget that ran out today
+# (issue #837). See the backfill comment above for the full incident.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
-BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "8"
+BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "3"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
 # PREMATCH acquisition remains isolated while LIVE recovery is proven.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"
