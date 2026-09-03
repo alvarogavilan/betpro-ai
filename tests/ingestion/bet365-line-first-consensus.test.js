@@ -20,15 +20,20 @@ const accepted = [
   ...quote({ bookmaker: 'Betway', line: 2.75, over: 2.1, under: 1.72 })
 ];
 
+// 2026-09-03 (issue #837 follow-up, global Bet365-only policy): every non-Bet365 row is now
+// discarded at the very top of buildMarketConsensus's grouping loop, before the line-matching
+// check that produced 'non_bet365_line_skipped' ever runs -- so William Hill's 2.25 and Betway's
+// 2.75 lines are silently excluded for being non-Bet365 rows, not explicitly rejected under that
+// reason (which is now unreachable: only Bet365's own rows ever reach it, and a Bet365 row's own
+// line is always a member of the line set built from Bet365's own rows).
 test('restricts candidate generation to exact lines genuinely quoted by Bet365, never merging distinct lines', () => {
   const rejected = [];
   const output = buildMarketConsensus(accepted, rejected, NOW);
   assert.equal(output.some(item => item.line === 2.5 && item.family === 'total_goals'), true, 'the Bet365-matching line still produces a candidate');
   assert.equal(output.some(item => item.line === 2.25), false, 'a line Bet365 never quotes for this fixture is never turned into a candidate');
   assert.equal(output.some(item => item.line === 2.75), false);
-  const skipped = rejected.filter(entry => entry.reason === 'non_bet365_line_skipped');
-  assert.equal(skipped.length, 4, 'the 2.25 and 2.75 quotes (over+under each) are rejected under their own clear reason');
-  assert.ok(skipped.every(entry => [2.25, 2.75].includes(entry.item.line)));
+  assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped'), false, 'peer rows on other lines are silently discarded before this check runs, not explicitly rejected under it');
+  assert.equal(rejected.length, 0, 'discarding non-Bet365 rows at ingestion produces no rejection diagnostics for them at all');
 });
 
 test('preserves every exact Bet365 line when Bet365 legitimately quotes multiple lines for one market family', () => {
@@ -49,7 +54,11 @@ test('preserves every exact Bet365 line when Bet365 legitimately quotes multiple
   assert.ok(genuineSecondLine.every(item => item.availableOdds.every(quote => quote.bookmaker === 'Bet365')));
   assert.ok(genuineSecondLine.every(item => !Object.hasOwn(item.consensusTrace, 'peerBookmakersObserved')));
   assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 3.5), false);
-  assert.equal(rejected.some(entry => entry.reason === 'non_bet365_line_skipped' && entry.item.line === 4.5), true, 'an unquoted line remains fail-closed');
+  // William Hill's 4.5 line is a non-Bet365 row, so it is silently discarded at ingestion
+  // (never reaches the non_bet365_line_skipped check) rather than being explicitly rejected --
+  // it simply never becomes a candidate, which is what "remains fail-closed" means here now.
+  assert.equal(output.some(item => item.line === 4.5), false, 'an unquoted (non-Bet365) line never becomes a candidate');
+  assert.equal(rejected.some(entry => entry.item.line === 4.5), false);
 });
 
 test('when Bet365 does not quote the market at all, every line is still considered exactly as before', () => {

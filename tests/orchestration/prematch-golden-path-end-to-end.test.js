@@ -39,15 +39,28 @@ function matchRow() {
 function completedRow(id, homeId, homeName, awayId, awayName, homeGoals, awayGoals, daysAgo) {
   return { fixture: { id, date: new Date(NOW - daysAgo * 86400000).toISOString(), status: { short: 'FT' } }, league: { name: 'La Liga', season: 2026 }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } };
 }
+// 2026-09-03 (issue #837 follow-up): under Bet365-only pricing (feed-pipeline.js
+// MIN_VALID_BOOKMAKERS=1), a market's price and its "fair" probability both come from the SAME
+// single book (Bet365) -- de-vigging Bet365's own quote and comparing it back against Bet365's
+// own price is circular and can never show edge (Real Sociedad and Villarreal previously shared
+// identical, perfectly symmetric recent form here, which is exactly the "no real signal" case
+// applyIndependentModel is supposed to reject). This fixture now gives Real Sociedad a genuinely
+// stronger, but not implausibly dominant, real recent record than Villarreal, so the independent
+// sporting-probability model (the real, unmodified model -- never fabricated here) finds a
+// conservative edge on "home" that clears its own MIN_INDEPENDENT_EV/EDGE thresholds without
+// tripping its SPORTING_MARKET_DISAGREEMENT safety check.
 function recentFormRows(teamId, teamName) {
   const opponents = ['Getafe', 'Alaves', 'Osasuna', 'Girona', 'Celta Vigo'];
-  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1)));
+  const homeGoalsFor = [2, 2, 2, 2, 1], homeGoalsAgainst = [1, 1, 1, 1, 1];
+  const awayGoalsFor = [1, 1, 1, 1, 1], awayGoalsAgainst = [1, 1, 1, 2, 2];
+  if (teamId === HOME_ID) return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, homeGoalsFor[i], homeGoalsAgainst[i], 7 * (i + 1)));
+  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, awayGoalsFor[i], awayGoalsAgainst[i], 7 * (i + 1)));
 }
 function h2hRows() {
   return [
-    completedRow(600001, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 1, 1, 200),
-    completedRow(600002, AWAY_ID, 'Villarreal', HOME_ID, 'Real Sociedad', 2, 0, 400),
-    completedRow(600003, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 3, 1, 600)
+    completedRow(600001, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 2, 1, 200),
+    completedRow(600002, AWAY_ID, 'Villarreal', HOME_ID, 'Real Sociedad', 1, 1, 400),
+    completedRow(600003, HOME_ID, 'Real Sociedad', AWAY_ID, 'Villarreal', 2, 0, 600)
   ];
 }
 async function fetchImpl(url) {
