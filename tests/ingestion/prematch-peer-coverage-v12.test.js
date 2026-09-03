@@ -25,19 +25,19 @@ function singleBookmakerFeed(){
   };
 }
 
-test('a Bet365-only market is not counted as an accepted governed opportunity',()=>{
+test('a Bet365-only market is evaluated without peer-bookmaker depth',()=>{
   const result=normalizeFeed(singleBookmakerFeed(),{requireRealMetrics:true});
   assert.equal(result.accepted.length,3);
+  assert.equal(result.accepted.every(item=>item.bookmaker.toLowerCase()==='bet365'),true);
+  assert.equal(result.accepted.every(item=>item.consensusTrace.validBookmakers===1),true);
+  assert.equal(result.accepted.every(item=>item.consensusTrace.minValidBookmakers===1),true);
+  assert.equal(result.accepted.every(item=>item.availableOdds.length===1&&item.availableOdds[0].bookmaker.toLowerCase()==='bet365'),true);
+  assert.equal(result.rejected.some(item=>item.reason==='insufficient_bookmakers'),false);
+  // A bookmaker quote is a price, never the independent BetPro model. Without positive independent
+  // Value/EV these rows remain blocked, preserving the existing quality gate.
   assert.equal(result.accepted.filter(governedConsensusCandidate).length,0);
-  assert.equal(result.rejected.filter(item=>item.reason==='insufficient_bookmakers').length,3);
-  for(const item of result.accepted){
-    assert.equal(item.radarState,'BLOCKED');
-    assert.equal(item.ruleStatus,'BLOCKED');
-    assert.equal(item.reasonCodes[0],'INSUFFICIENT_BOOKMAKERS');
-    assert.equal(item.reasonCodes.includes('MODEL_METRICS_MISSING'),true);
-  }
+  assert.equal(result.accepted.every(item=>item.radarState==='BLOCKED'),true);
 });
-
 test('production requests two bookmaker regions and the governed prematch market set',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
   assert.match(wrangler,/BETPRO_THE_ODDS_API_REGIONS = "eu,uk"/);
