@@ -13,29 +13,32 @@ function payload(bookmakers=['Bet365','Winamax FR','SingBet']){return{updatedAt:
 function response(body,{ok=true,status=200,headers={}}={}){return{ok,status,headers:{get:name=>headers[String(name).toLowerCase()]??null},json:async()=>body};}
 
 test('requests the governed bookmaker basket with Bet365 mandatory',()=>{
-  assert.deepEqual(prefetch.liveQuoteBookmakers({BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Winamax FR,SingBet'}),['Bet365','Winamax FR','SingBet']);
+  assert.deepEqual(prefetch.liveQuoteBookmakers({BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Winamax FR,SingBet'}),['Bet365']);
 });
 
-test('fetches one reusable multi-bookmaker payload',async()=>{
+test('fetches one reusable Bet365-only payload and strips unexpected peers',async()=>{
   const calls=[];
   const result=await prefetch.fetchReusableOddsPayload({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},'event-1',async url=>{calls.push(url);return response(payload());});
   assert.equal(calls.length,1);
   const url=new URL(calls[0]);
   assert.equal(url.pathname,'/v3/odds');
   assert.equal(url.searchParams.get('eventId'),'event-1');
-  assert.equal(url.searchParams.get('bookmakers'),'Bet365,Winamax FR,SingBet');
+  assert.equal(url.searchParams.get('bookmakers'),'Bet365');
   assert.equal(result.mode,'governed_consensus');
   assert.equal(result.payload.__betproConsensusPrefetch.complete,true);
-  assert.deepEqual(result.returnedBookmakers,['Bet365','Winamax FR','SingBet']);
+  assert.deepEqual(result.returnedBookmakers,['Bet365']);
+  assert.deepEqual(Object.keys(result.payload.bookmakers),['Bet365']);
 });
 
-test('falls back to Bet365-only only for capability errors',async()=>{
+test('never retries a capability error with another bookmaker basket',async()=>{
   const calls=[];
-  const result=await prefetch.fetchReusableOddsPayload({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},'event-2',async url=>{calls.push(url);if(calls.length===1)return response({error:'bookmaker capability'},{ok:false,status:403});return response(payload(['Bet365']));});
-  assert.equal(calls.length,2);
-  assert.equal(new URL(calls[1]).searchParams.get('bookmakers'),'Bet365');
-  assert.equal(result.mode,'bet365_capability_fallback');
-  assert.equal(result.payload.__betproConsensusPrefetch.complete,false);
+  await assert.rejects(()=>prefetch.fetchReusableOddsPayload(
+    {BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,SingBet'},
+    'event-2',
+    async url=>{calls.push(url);return response({error:'bookmaker capability'},{ok:false,status:403});}
+  ),/odds_api_io_http_403/);
+  assert.equal(calls.length,1);
+  assert.equal(new URL(calls[0]).searchParams.get('bookmakers'),'Bet365');
 });
 
 test('does not spend a Bet365 fallback request after rate limiting',async()=>{
