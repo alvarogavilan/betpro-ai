@@ -42,3 +42,45 @@ test('pair cache key preserves home-away orientation for venue-specific history'
   const {cacheKey}=await load();
   assert.notEqual(cacheKey('api-football:team:20','api-football:team:10'),cacheKey('api-football:team:10','api-football:team:20'));
 });
+
+test('getLiveHistoricalContext attaches a real league base rate to summaries.league when leagueId+season are given',async()=>{
+  const {getLiveHistoricalContext}=await load();
+  let loaderCalls=[];
+  const result=await getLiveHistoricalContext({},{fixtureId:1,homeTeamId:'api-football:team:1',awayTeamId:'api-football:team:2',leagueId:39,season:2026},{
+    nowMs:Date.parse('2026-08-31T12:00:00Z'),
+    internalContextReader:async()=>null,
+    leagueAggregateLoader:async(env,leagueId,season)=>{
+      loaderCalls.push({leagueId,season});
+      return{model:'league-first-half-aggregate-context-v1',available:true,leagueId:String(leagueId),season:String(season),minimumSample:30,fullMatch:{matches:200,over05Pct:78},firstHalf:{matches:200,over05Pct:62}};
+    }
+  });
+  assert.equal(loaderCalls.length,1);
+  assert.equal(loaderCalls[0].leagueId,'39');
+  assert.equal(loaderCalls[0].season,'2026');
+  assert.equal(result.summaries.league.available,true);
+  assert.equal(result.summaries.league.firstHalf.over05Pct,62);
+  assert.equal(result.summaries.league.fullMatch.over05Pct,78);
+});
+
+test('getLiveHistoricalContext degrades honestly (never breaks the team/H2H context) when leagueId or season is missing',async()=>{
+  const {getLiveHistoricalContext}=await load();
+  const result=await getLiveHistoricalContext({},{fixtureId:1,homeTeamId:'api-football:team:1',awayTeamId:'api-football:team:2'},{
+    nowMs:Date.parse('2026-08-31T12:00:00Z'),
+    internalContextReader:async()=>null,
+    leagueAggregateLoader:async()=>{throw new Error('must not be called without a leagueId+season');}
+  });
+  assert.equal(result.summaries.league.available,false);
+  assert.equal(result.summaries.league.reason,'LEAGUE_ID_OR_SEASON_MISSING');
+});
+
+test('getLiveHistoricalContext never lets a league-lookup failure break the primary team/H2H result',async()=>{
+  const {getLiveHistoricalContext}=await load();
+  const result=await getLiveHistoricalContext({},{fixtureId:1,homeTeamId:'api-football:team:1',awayTeamId:'api-football:team:2',leagueId:39,season:2026},{
+    nowMs:Date.parse('2026-08-31T12:00:00Z'),
+    internalContextReader:async()=>null,
+    leagueAggregateLoader:async()=>{throw new Error('warehouse read failed');}
+  });
+  assert.equal(result.summaries.league.available,false);
+  assert.equal(result.summaries.league.reason,'LEAGUE_AGGREGATE_CONTEXT_FAILED');
+  assert.equal(result.blockers[0],'LIVE_HISTORICAL_CONTEXT_LOCAL_MISS');
+});

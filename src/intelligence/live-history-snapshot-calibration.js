@@ -17,7 +17,12 @@ function hasVerifiedBet365Markets(event={}){return list(event?.radar?.verifiedMa
 function historyEligible(event={}){return Boolean(text(event?.fixtureId)&&teamId(event,'home')&&teamId(event,'away')&&hasVerifiedBet365Markets(event));}
 function eventPriority(event={}){const radar=object(event.radar),verified=list(radar.verifiedMarkets).filter(candidate=>candidate?.bet365Verified===true).length,signals=finite(radar.signalCount)||0,momentum=finite(radar.momentumScore)||0,minute=finite(event.minute)||0,playable=minute>=8&&minute<=80;return(verified*10000)+(signals*100)+(momentum*10)+(playable?5000:0)+minute;}
 function prioritized(events=[]){return list(events).filter(historyEligible).slice().sort((a,b)=>eventPriority(b)-eventPriority(a)||String(a.fixtureId).localeCompare(String(b.fixtureId)));}
-function candidateEvent(event={}){return{fixtureId:event.fixtureId,homeTeamId:teamId(event,'home'),awayTeamId:teamId(event,'away'),season:event.season||event?.league?.season||event?.fixture?.league?.season};}
+// Same leagueId fallback order already established for this exact live-event shape by
+// live-radar-verified-scan.js's libraryCandidate() (event.competitionId||event.league?.id||
+// event.fixture?.league?.id) -- reused here rather than reinvented, so a fixture's competition
+// resolves identically everywhere in the LIVE pipeline.
+function eventLeagueId(event={}){return text(event.leagueId||event.competitionId||event?.league?.id||event?.fixture?.league?.id)||null;}
+function candidateEvent(event={}){return{fixtureId:event.fixtureId,homeTeamId:teamId(event,'home'),awayTeamId:teamId(event,'away'),season:event.season||event?.league?.season||event?.fixture?.league?.season,leagueId:eventLeagueId(event)};}
 function candidateRows(events=[]){return list(events).filter(event=>event?.radar?.allowed===true&&list(event?.radar?.recommendedMarkets).length>0);}
 function verifiedCandidateRows(events=[]){return candidateRows(events).filter(event=>event?.radar?.marketCoverage?.completeForPick===true);}
 function calibrationMetrics(events=[]){let appliedEvents=0,appliedCandidates=0,promotedEvents=0,vetoedEvents=0;for(const event of list(events)){const calibration=event?.radar?.historicalCalibration;if(!calibration)continue;if(Number(calibration.appliedCandidates||0)>0)appliedEvents+=1;appliedCandidates+=Number(calibration.appliedCandidates||0);if(event?.deepHistoryCalibration?.promoted===true)promotedEvents+=1;if(event?.deepHistoryCalibration?.vetoed===true)vetoedEvents+=1;}return{appliedEvents,appliedCandidates,promotedEvents,vetoedEvents};}
@@ -44,5 +49,5 @@ export async function calibrateVerifiedLiveSnapshotWithHistory(env={},options={}
   return{ok:true,skipped:false,model:MODEL,targeted:targets.length,picksReady:verifiedCandidates.length,...metrics,errors,providerCallsExecuted:0};
 }
 
-export{MODEL,SNAPSHOT_KEY,DEFAULT_LIMIT,MAX_LIMIT,limitFor,teamId,historyEligible,eventPriority,prioritized,candidateRows,verifiedCandidateRows};
+export{MODEL,SNAPSHOT_KEY,DEFAULT_LIMIT,MAX_LIMIT,limitFor,teamId,eventLeagueId,candidateEvent,historyEligible,eventPriority,prioritized,candidateRows,verifiedCandidateRows};
 export default{calibrateVerifiedLiveSnapshotWithHistory};
