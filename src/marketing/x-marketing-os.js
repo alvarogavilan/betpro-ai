@@ -3,7 +3,7 @@ import { publishApprovedXPost, PROHIBITED_CLAIMS } from './x-controlled-publishe
 const QUEUE_KEY = 'betpro:marketing:x:queue:v1';
 const ERROR_KEY = 'betpro:marketing:x:errors:v1';
 const SUPPORTED_KINDS = new Set(['MATCH','GOAL','ODDS','PICK','THREAD','IMAGE','INSIGHT','REPLY']);
-const MULTIBOOK_LANGUAGE = /(?:comparar\s+(?:operadores|bookmakers|casas)|consenso\s+(?:de\s+)?(?:bookmakers|casas|multibook)|varias\s+casas|otros?\s+bookmakers?)/i;
+const MULTIBOOK_LANGUAGE = /(?:comparar\s+(?:operadores|bookmakers|casas)|consenso\s+(?:de\s+)?(?:mercado|bookmakers|casas|multibook)|varias\s+casas|otros?\s+bookmakers?)/i;
 const AUTOMATIC_KINDS = new Set(['MATCH','ODDS','THREAD','INSIGHT']);
 const AUTO_SLOTS = Object.freeze([9,13,18,21]);
 const RECENT_DUPLICATE_WINDOW_MS = 21 * 24 * 60 * 60 * 1000;
