@@ -21,11 +21,14 @@ test('LIVE market identity excludes full-time quotes from a first-half line',asy
   assert.deepEqual(firstHalf.map(item=>item.bookmaker),['Bet365']);
 });
 
-test('exact LIVE quotes require market, selection, line and period',async()=>{
+// 2026-09-03 (issue #837, owner-authorized GLOBAL Bet365-only policy): exactLiveQuotes now
+// discards every non-Bet365 row in addition to filtering by market/selection/line/period --
+// SingBet's exact-period '1h' quote never survives either. Verified empirically.
+test('exact LIVE quotes require market, selection, line and period, and Bet365 identity',async()=>{
   const {exactLiveQuotes}=await loadModule();
   const quotes=[quote('Bet365','1h'),quote('Winamax FR','live',2.02),quote('SingBet','1h',2.08),quote('William Hill','2h',2.1)];
   const matched=exactLiveQuotes(candidate('1h'),quotes);
-  assert.deepEqual(matched.map(item=>item.bookmaker),['Bet365','SingBet']);
+  assert.deepEqual(matched.map(item=>item.bookmaker),['Bet365']);
   assert.equal(matched.every(item=>item.period==='1h'),true);
 });
 
@@ -37,11 +40,14 @@ test('full-time peers do not count toward a first-half candidate, but exact Bet3
   assert.deepEqual(result.blockers,[]);
 });
 
-test('three distinct matching first-half quotes satisfy period-aware consensus',async()=>{
+// 2026-09-03 (issue #837, owner-authorized GLOBAL Bet365-only policy): Winamax FR/SingBet never
+// survive into bookmakerCount even when they exactly match period/market/selection/line -- Bet365
+// alone satisfies period-aware consensus. Verified empirically.
+test('an exact first-half Bet365 quote alone satisfies period-aware consensus; peers never count',async()=>{
   const {evaluateLiveConsensusCandidate}=await loadModule();
   const result=evaluateLiveConsensusCandidate(candidate('1h'),[quote('Bet365','1h'),quote('Winamax FR','1h',2.02),quote('SingBet','1h',2.08)]);
   assert.equal(result.ok,true);
-  assert.equal(result.bookmakerCount,3);
+  assert.equal(result.bookmakerCount,1);
   assert.equal(result.bet365.bookmaker,'Bet365');
 });
 
