@@ -7,6 +7,7 @@ import { runPrivateFootballDailyRefresh, getPrivateFootballDailyRefreshState } f
 import { runPrivateWarehouseBackfillStep, getPrivateWarehouseBackfillState } from '../intelligence/private-football-warehouse-backfill.js';
 import { runPrivateVenueAltitudeBackfillStep } from '../intelligence/private-venue-altitude-backfill.js';
 import { runPrivateFixtureWeatherBackfillStep } from '../intelligence/private-fixture-weather-backfill.js';
+import { runPrivateTeamSeasonStatisticsBackfillStep } from '../intelligence/private-team-season-statistics-backfill.js';
 import { runLegacyManualLiveSettlementReconciliation } from '../operations/legacy-manual-live-settlement-reconciler.js';
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
@@ -43,6 +44,14 @@ function scheduleVenueAltitudeBackfillAfterLive({cycle,controller,env,ctx,backfi
 // that lane already resolves; a fixture whose venue has no coordinates yet is simply skipped
 // (no request spent) until a later cycle, never fabricated.
 function scheduleFixtureWeatherBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateFixtureWeatherBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
+// Real per-team-season official aggregates (API-Football's /teams/statistics): same
+// independently-budgeted, post-LIVE-cycle background scheduling pattern as the venue/altitude
+// and fixture-weather lanes just above -- never a blocking per-candidate call inside the LIVE
+// scan/consensus/dossier loop itself. Deliberately the smallest budget of the three (see
+// DEFAULT_MAX_REQUESTS_PER_CYCLE's own comment in private-team-season-statistics-backfill.js):
+// this is a brand-new call site added the same day API-Football's real daily quota was exhausted
+// (issue #837), with no live-key verification of its real response shape from this sandbox.
+function scheduleTeamSeasonStatisticsBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateTeamSeasonStatisticsBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 
 export default{
@@ -55,9 +64,10 @@ export default{
     scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx});
     scheduleVenueAltitudeBackfillAfterLive({cycle,controller,env,ctx});
     scheduleFixtureWeatherBackfillAfterLive({cycle,controller,env,ctx});
+    scheduleTeamSeasonStatisticsBackfillAfterLive({cycle,controller,env,ctx});
     scheduleGovernedLiveAudit({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleVenueAltitudeBackfillAfterLive,scheduleFixtureWeatherBackfillAfterLive,scheduleGovernedLiveAudit};
+export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleVenueAltitudeBackfillAfterLive,scheduleFixtureWeatherBackfillAfterLive,scheduleTeamSeasonStatisticsBackfillAfterLive,scheduleGovernedLiveAudit};

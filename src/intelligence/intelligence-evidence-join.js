@@ -647,6 +647,41 @@ async function fetchTravelFatigueContext(env, rawAwayTeamId, rawCurrentVenueId) 
     return null;
   }
 }
+// Read-only, best-effort lookup of real official per-team-season aggregates (clean-sheet rate,
+// failed-to-score rate, penalties scored/missed, biggest win/loss streaks, cards-by-minute-band,
+// formation usage, home/away splits) already persisted by
+// src/intelligence/private-team-season-statistics-backfill.js's real API-Football
+// /teams/statistics calls, via private-team-season-statistics-context.js's own
+// upsertTeamSeasonStatisticsContext(). Never calls a provider itself and never fabricates a
+// value: a team/league/season triple not yet backfilled simply returns null, same contract as
+// fetchVenueContext/fetchWeatherContext just above. This file is CommonJS while
+// private-team-season-statistics-context.js is ESM, so the read-only key logic is duplicated
+// here rather than imported -- that module's own getTeamSeasonStatisticsContext is the
+// canonical, independently-tested implementation of this exact same read for direct
+// (non-evidence-join) callers, and the two are kept in sync deliberately (same PREFIX, same
+// canonical id conventions). Reuses this exact fixture's own already-resolved
+// league.id/league.season (the SAME real values fetchStandingsContext just above already reads
+// off `fixture.league`) rather than re-deriving a new leagueId/season resolution.
+const TEAM_SEASON_STATISTICS_KEY_PREFIX = 'private-team-season-statistics:v1:';
+function teamSeasonStatisticsTeamId(value) { const raw = text(value); if (!raw) return ''; return raw.startsWith('api-football:team:') ? raw : `api-football:team:${raw}`; }
+function teamSeasonStatisticsLeagueId(value) { const raw = text(value); if (!raw) return ''; return raw.startsWith('api-football:league:') ? raw : `api-football:league:${raw}`; }
+function teamSeasonStatisticsKey(rawTeamId, rawLeagueId, season) {
+  const canonicalTeamId = teamSeasonStatisticsTeamId(rawTeamId), canonicalLeagueId = teamSeasonStatisticsLeagueId(rawLeagueId), seasonText = text(season);
+  if (!canonicalTeamId || !canonicalLeagueId || !seasonText) return null;
+  return `${TEAM_SEASON_STATISTICS_KEY_PREFIX}${encodeURIComponent(canonicalTeamId)}:${encodeURIComponent(canonicalLeagueId)}:${encodeURIComponent(seasonText)}`;
+}
+async function fetchTeamSeasonStatisticsContext(env, rawTeamId, rawLeagueId, season) {
+  const key = teamSeasonStatisticsKey(rawTeamId, rawLeagueId, season);
+  const store = env?.LIVE_KV;
+  if (!key || !store?.get) return null;
+  try {
+    const raw = await store.get(key);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 // Real, per-team set-piece/shot/card tendency profile -- pure aggregation over fixture-detail
 // statistics + events this warehouse has already ingested for real (never a new provider call
 // from this function, never a fabricated average). Mirrors fetchRefereeContext's/
@@ -762,14 +797,13 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
     cards: { yellow: statisticalTendencyFinalize(yellowCards), red: statisticalTendencyFinalize(redCards), total: statisticalTendencyFinalize(totalCards) },
     penaltiesWon: statisticalTendencyFinalize(penaltiesWon),
     source: 'real ingested api-football fixture statistics and events; zero new API calls'
-  };
-}
+  };}
 async function fetchSharedFixtureEvidence(opportunity, env, fetchImpl = fetch, teamCache = null, coalesceStats = null) {
   const resolved = await resolveFixture(opportunity, env, fetchImpl, teamCache, coalesceStats);
   const fixture = resolved.fixture;
   const fixtureId = fixture.fixture?.id, homeId = fixture.teams?.home?.id, awayId = fixture.teams?.away?.id;
   if (!fixtureId || !homeId || !awayId) throw new Error('api_football_fixture_identity_incomplete');
-  const [homeRecent, awayRecent, headToHead, homeSeason, awaySeason, confirmedAbsences, standingsContext, venueContext, refereeContext, weatherContext, travelFatigueContext, homeStatisticalTendency, awayStatisticalTendency] = await Promise.all([
+const [homeRecent, awayRecent, headToHead, homeSeason, awaySeason, confirmedAbsences, standingsContext, venueContext, refereeContext, weatherContext, travelFatigueContext, homeSeasonStatistics, awaySeasonStatistics, homeStatisticalTendency, awayStatisticalTendency] = await Promise.all([
     recentRowsForTeam(homeId, fixture, env, fetchImpl),
     recentRowsForTeam(awayId, fixture, env, fetchImpl),
     fetchApiFootball(env, '/fixtures/headtohead', { h2h: `${homeId}-${awayId}`, last: H2H_LIMIT }, fetchImpl),
@@ -781,6 +815,8 @@ async function fetchSharedFixtureEvidence(opportunity, env, fetchImpl = fetch, t
     fetchRefereeContext(env, fixture.fixture?.referee),
     fetchWeatherContext(env, fixtureId),
     fetchTravelFatigueContext(env, awayId, fixture.fixture?.venue?.id),
+    fetchTeamSeasonStatisticsContext(env, homeId, fixture.league?.id, fixture.league?.season),
+    fetchTeamSeasonStatisticsContext(env, awayId, fixture.league?.id, fixture.league?.season),
     fetchTeamStatisticalTendencyContext(env, homeId),
     fetchTeamStatisticalTendencyContext(env, awayId)
   ]);
@@ -788,8 +824,7 @@ async function fetchSharedFixtureEvidence(opportunity, env, fetchImpl = fetch, t
   const homeForm = summarizeForm(homeRecent.rows, homeId, 'home', { seasonRows: homeSeason.rows, ...targetCompetition });
   const awayForm = summarizeForm(awayRecent.rows, awayId, 'away', { seasonRows: awaySeason.rows, ...targetCompetition });
   const h2h = summarizeH2h(headToHead, homeId, awayId), knockoutStage = knockoutStageContext(fixture.league), firstLegContext = deriveFirstLegContext(headToHead, fixture, knockoutStage, homeId, awayId), restContext = restDaysContext(fixture, homeRecent.rows, awayRecent.rows, homeId, awayId), congestionContext = calendarCongestionContext(fixture, homeRecent.rows, awayRecent.rows, homeId, awayId), fetchedAt = new Date().toISOString();
-  return { historicalContext: { source: 'api-football', fixtureId, league: fixture.league || null, knockoutStage, firstLegContext, restContext, congestionContext, confirmedAbsences, standingsContext, homeTeamId: homeId, awayTeamId: awayId, headToHead: h2h, sampleSize: homeForm.matches + awayForm.matches + h2h.matches, sampleSizeAvailable: homeForm.sampleSizeAvailable + awayForm.sampleSizeAvailable + h2h.matches, recentSample: { homeMatches: homeForm.matches, awayMatches: awayForm.matches, homeMatchesAvailable: homeForm.sampleSizeAvailable, awayMatchesAvailable: awayForm.sampleSizeAvailable, homeSeasonMatchesAvailable: homeForm.seasonSampleSizeAvailable, awaySeasonMatchesAvailable: awayForm.seasonSampleSizeAvailable }, fetchedAt }, sportingAnalysis: { source: 'api-football', fixtureId, homeForm, awayForm, homeStatisticalTendency, awayStatisticalTendency, scheduledFixture: { kickoff: fixture.fixture?.date || null, venue: fixture.fixture?.venue || null, venueContext, referee: fixture.fixture?.referee || null, refereeContext, weatherContext, travelFatigueContext }, recentFetchAttempts: { home: homeRecent.attempts, away: awayRecent.attempts, homeSeason: homeSeason.attempts, awaySeason: awaySeason.attempts }, fetchedAt }, intelligenceEvidence: { model: 'intelligence-evidence-join-v9', source: 'api-football', fixtureId, joined: true, resolution: resolved.resolution, fetchedAt } };
-}
+  return { historicalContext: { source: 'api-football', fixtureId, league: fixture.league || null, knockoutStage, firstLegContext, restContext, congestionContext, confirmedAbsences, standingsContext, homeTeamId: homeId, awayTeamId: awayId, headToHead: h2h, sampleSize: homeForm.matches + awayForm.matches + h2h.matches, sampleSizeAvailable: homeForm.sampleSizeAvailable + awayForm.sampleSizeAvailable + h2h.matches, recentSample: { homeMatches: homeForm.matches, awayMatches: awayForm.matches, homeMatchesAvailable: homeForm.sampleSizeAvailable, awayMatchesAvailable: awayForm.sampleSizeAvailable, homeSeasonMatchesAvailable: homeForm.seasonSampleSizeAvailable, awaySeasonMatchesAvailable: awayForm.seasonSampleSizeAvailable }, fetchedAt }, sportingAnalysis: { source: 'api-football', fixtureId, homeForm, awayForm, homeSeasonStatistics, awaySeasonStatistics, homeStatisticalTendency, awayStatisticalTendency, scheduledFixture: { kickoff: fixture.fixture?.date || null, venue: fixture.fixture?.venue || null, venueContext, referee: fixture.fixture?.referee || null, refereeContext, weatherContext, travelFatigueContext }, recentFetchAttempts: { home: homeRecent.attempts, away: awayRecent.attempts, homeSeason: homeSeason.attempts, awaySeason: awaySeason.attempts }, fetchedAt }, intelligenceEvidence: { model: 'intelligence-evidence-join-v10', source: 'api-football', fixtureId, joined: true, resolution: resolved.resolution, fetchedAt } };}
 function selectionEvidence(opportunity, shared) { const market = marketAnalysis(opportunity); const homeForm = shared.sportingAnalysis.homeForm, awayForm = shared.sportingAnalysis.awayForm, h2h = shared.historicalContext.headToHead, restContext = shared.historicalContext.restContext || null, congestionContext = shared.historicalContext.congestionContext || null, confirmedAbsences = shared.historicalContext.confirmedAbsences || null, standingsContext = shared.historicalContext.standingsContext || null, statisticalTendencyContext = { home: shared.sportingAnalysis.homeStatisticalTendency || null, away: shared.sportingAnalysis.awayStatisticalTendency || null }; return { ...shared, marketAnalysis: market, sportingThesis: buildThesis(opportunity, homeForm, awayForm, h2h, restContext, confirmedAbsences, standingsContext, statisticalTendencyContext), risks: buildRisks(homeForm, awayForm, h2h, market, restContext, congestionContext, statisticalTendencyContext) }; }
 async function fetchEvidenceForFixture(opportunity, env, fetchImpl = fetch) { return selectionEvidence(opportunity, await fetchSharedFixtureEvidence(opportunity, env, fetchImpl)); }
 const KV_EVIDENCE_KEY_PREFIX = 'betpro:evidence:shared:v1:';
@@ -842,4 +877,4 @@ async function cachedSharedFixtureEvidence(key, opportunity, env, fetchImpl, cac
 // resolutions were avoided because an earlier fixture in the same cycle already resolved the
 // same team; callsPerFixture exposes the real per-fixture cost for production diagnosis.
 async function joinIntelligenceEvidence(opportunities = [], env = {}, fetchImpl = fetch, onSubStage) { if (!text(env.BETPRO_API_FOOTBALL_KEY)) return { opportunities, metrics: { requested: false, joined: 0, failed: opportunities.length, errors: ['API_FOOTBALL_NOT_CONFIGURED'] } }; const emit = async (name, detail) => { if (typeof onSubStage === 'function') await onSubStage(name, detail); }; const cache = new Map(), errors = [], output = []; const cacheStats = { hits: 0, misses: 0 }; const teamCache = new Map(), coalesceStats = { coalesced: 0 }, callTracker = new Map(); let joined = 0, deduplicated = 0; await emit('intelligenceEvidenceStarting', { opportunities: opportunities.length }); let index = 0; for (const opportunity of opportunities) { index += 1; const key = [canonicalTeam(opportunity.homeTeam), canonicalTeam(opportunity.awayTeam), text(opportunity.kickoff || opportunity.startTime)].join('|'); const cacheHit = cache.has(key); if (!cacheHit) cache.set(key, cachedSharedFixtureEvidence(key, opportunity, env, fetchImpl, cacheStats, teamCache, callTracker, coalesceStats)); else deduplicated++; try { const shared = await cache.get(key); output.push({ ...opportunity, ...selectionEvidence(opportunity, shared) }); joined++; await emit('intelligenceEvidenceProgress', { index, total: opportunities.length, eventId: opportunity.eventId || null, cacheHit, ok: true }); } catch (error) { const message = text(error?.message || error), diagnostics = error?.diagnostics || null; errors.push({ eventId: opportunity.eventId || null, error: message, diagnostics }); output.push({ ...opportunity, intelligenceEvidence: { model: 'intelligence-evidence-join-v4', source: 'api-football', joined: false, error: message, diagnostics, fetchedAt: new Date().toISOString() } }); await emit('intelligenceEvidenceProgress', { index, total: opportunities.length, eventId: opportunity.eventId || null, cacheHit, ok: false, error: message }); } } const callsPerFixture = [...callTracker.entries()].map(([fixtureKey, calls]) => ({ key: fixtureKey, calls })), uniqueEvidenceCalls = callsPerFixture.reduce((sum, row) => sum + row.calls, 0); await emit('intelligenceEvidenceCompleted', { joined, failed: output.length - joined, uniqueFixtures: cache.size, uniqueEvidenceCalls, coalescedCalls: coalesceStats.coalesced }); return { opportunities: output, metrics: { requested: true, joined, failed: output.length - joined, uniqueFixtures: cache.size, deduplicated, cacheHits: cacheStats.hits, cacheMisses: cacheStats.misses, requestedEvidenceCalls: opportunities.length, uniqueEvidenceCalls, coalescedCalls: coalesceStats.coalesced, callsPerFixture, errors } }; }
-module.exports = { DEFAULT_API_BASE, MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, HISTORICAL_DEPTH_LIMIT, H2H_LIMIT, RECENCY_DECAY, OFF_VENUE_WEIGHT_MULTIPLIER, VERIFIED_TEAM_ALIASES, VERIFIED_TEAM_SEARCH_TERMS, repairMojibake, normalizedTeamText, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, teamSearchTerms, resolveTeamCandidates, fixtureRowsForTeamCandidates, fixtureDiagnostics, resolveFixture, recentRowsForTeam, seasonRowsForTeam, summarizeForm, weightedFormProfile, summarizeH2h, knockoutStageContext, deriveFirstLegContext, restDaysContext, calendarCongestionContext, fetchConfirmedAbsences, fetchStandingsContext, stadiumContextKey, fetchVenueContext, refereeFixturesDirectoryKey, fixtureDetailWarehouseKey, refereeCardTally, refereeCardTallyBySide, fixtureDirectoryEntityKey, fetchRefereeContext, fetchWeatherContext, canonicalWarehouseTeamId, haversineDistanceKm, fetchTravelFatigueContext, fetchTeamStatisticalTendencyContext, statisticalTendencyClause, marketAnalysis, fetchSharedFixtureEvidence, cachedSharedFixtureEvidence, selectionEvidence, fetchEvidenceForFixture, joinIntelligenceEvidence, buildThesis, buildRisks };
+module.exports = { DEFAULT_API_BASE, MAX_KICKOFF_SKEW_MS, RECENT_MATCH_LIMIT, HISTORICAL_DEPTH_LIMIT, H2H_LIMIT, RECENCY_DECAY, OFF_VENUE_WEIGHT_MULTIPLIER, VERIFIED_TEAM_ALIASES, VERIFIED_TEAM_SEARCH_TERMS, repairMojibake, normalizedTeamText, canonicalTeam, compatibleTeam, matchingFixture, utcDateWithOffset, fixtureRowsAroundKickoff, teamSearchTerms, resolveTeamCandidates, fixtureRowsForTeamCandidates, fixtureDiagnostics, resolveFixture, recentRowsForTeam, seasonRowsForTeam, summarizeForm, weightedFormProfile, summarizeH2h, knockoutStageContext, deriveFirstLegContext, restDaysContext, calendarCongestionContext, fetchConfirmedAbsences, fetchStandingsContext, stadiumContextKey, fetchVenueContext, refereeFixturesDirectoryKey, fixtureDetailWarehouseKey, refereeCardTally, refereeCardTallyBySide, fixtureDirectoryEntityKey, fetchRefereeContext, fetchWeatherContext, canonicalWarehouseTeamId, haversineDistanceKm, fetchTravelFatigueContext, teamSeasonStatisticsKey, fetchTeamSeasonStatisticsContext, fetchTeamStatisticalTendencyContext, statisticalTendencyClause, marketAnalysis, fetchSharedFixtureEvidence, cachedSharedFixtureEvidence, selectionEvidence, fetchEvidenceForFixture, joinIntelligenceEvidence, buildThesis, buildRisks };
