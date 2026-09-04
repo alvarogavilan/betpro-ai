@@ -15,6 +15,19 @@ test('recalibrates every verified Bet365 line from the local 2500-fixture archiv
   const persisted=JSON.parse(await store.get(SNAPSHOT_KEY));assert.equal(persisted.result.picksReady,1);assert.equal(persisted.result.verifiedCandidates.length,1);assert.equal(persisted.result.events[0].deepHistoryCalibration.promoted,true);assert.equal(persisted.result.events[0].radar.bestVerifiedMarket.edge,0.0837);assert.equal(persisted.result.deepHistoryCalibration.localWarehouseOnly,true);assert.equal(persisted.result.deepHistoryCalibration.thresholdsUnchanged,true);
 });
 
+test('candidateEvent resolves leagueId using the same fallback order already established for this event shape by live-radar-verified-scan.js, and forwards it to the history loader',async()=>{
+  const {calibrateVerifiedLiveSnapshotWithHistory,SNAPSHOT_KEY,candidateEvent}=await loadModule();
+  assert.equal(candidateEvent({league:{id:39,season:2026}}).leagueId,'39');
+  assert.equal(candidateEvent({competitionId:61}).leagueId,'61');
+  assert.equal(candidateEvent({fixture:{league:{id:78}}}).leagueId,'78');
+  assert.equal(candidateEvent({}).leagueId,null);
+
+  const source={...event({ready:false})};source.league={id:39,season:2026};
+  const store=kv({[SNAPSHOT_KEY]:JSON.stringify(snapshot(source))}),calls=[];
+  await calibrateVerifiedLiveSnapshotWithHistory({LIVE_KV:store},{historyLoader:async(_env,input)=>{calls.push(input);return context();},calibrator:{calibrateRadarWithHistoricalContext:radar=>radar}});
+  assert.equal(calls[0].leagueId,'39');
+});
+
 test('deep history can veto an initially ready candidate instead of forcing more picks',async()=>{
   const {calibrateVerifiedLiveSnapshotWithHistory,SNAPSHOT_KEY}=await loadModule(),source=event({ready:true}),store=kv({[SNAPSHOT_KEY]:JSON.stringify(snapshot(source))});
   const result=await calibrateVerifiedLiveSnapshotWithHistory({LIVE_KV:store},{historyLoader:async()=>context(),calibrator:{calibrateRadarWithHistoricalContext(radar){const rejected={...radar.verifiedMarkets[0],modelProbability:0.48,edge:-0.0463,expectedValue:-0.088,selectionEligible:false,rejectionReasons:['MINIMUM_LIVE_EDGE_REQUIRED','MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED'],historicalCalibration:{applied:true}};return{...radar,verifiedMarkets:[rejected],rankedVerifiedMarkets:[],discardedVerifiedMarkets:[rejected],bestVerifiedMarket:null,recommendedMarkets:[rejected],marketCoverage:{...radar.marketCoverage,completeForPick:false,selectedLineReady:false,blocker:'POSITIVE_EXPECTED_VALUE_REQUIRED'},historicalCalibration:{appliedCandidates:1}};}}});

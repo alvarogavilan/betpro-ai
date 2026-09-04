@@ -75,9 +75,12 @@ test('a real LIVE candidate dossier carries real referee, venue, and weather con
     goals: { home: 1, away: 0 }, score: { fulltime: { home: 1, away: 0 } }
   });
   await directory.indexFixtureRows(env, [refereeFixtureRow(9001), refereeFixtureRow(9002), refereeFixtureRow(9003)]);
-  await warehouse.ingestFixtureEvents(env, 9001, [{ type: 'Card', detail: 'Yellow Card' }], { source: 'test' });
-  await warehouse.ingestFixtureEvents(env, 9002, [{ type: 'Card', detail: 'Red Card' }], { source: 'test' });
-  await warehouse.ingestFixtureEvents(env, 9003, [{ type: 'Goal', detail: 'Penalty' }], { source: 'test' });
+  // Real event `team.id` values matching the seeded fixtures' own homeTeamId (1) / awayTeamId (2)
+  // above, so the LIVE dossier's refereeContext.homeAwaySplit (additive; see
+  // private-referee-context.js's refereeCardTallyBySide) also gets a real, non-degraded sample.
+  await warehouse.ingestFixtureEvents(env, 9001, [{ type: 'Card', detail: 'Yellow Card', team: { id: 1 } }], { source: 'test' });
+  await warehouse.ingestFixtureEvents(env, 9002, [{ type: 'Card', detail: 'Red Card', team: { id: 2 } }], { source: 'test' });
+  await warehouse.ingestFixtureEvents(env, 9003, [{ type: 'Goal', detail: 'Penalty', team: { id: 1 } }], { source: 'test' });
 
   // Real venue altitude context seed: exactly what private-venue-altitude-backfill.js persists.
   await stadiumContext.upsertPrivateStadiumContext(env, { venueId: 556, name: 'Estadio Hernando Siles', city: 'La Paz', country: 'Bolivia', elevationM: 3637 });
@@ -104,6 +107,14 @@ test('a real LIVE candidate dossier carries real referee, venue, and weather con
   assert.equal(scheduledFixture.refereeContext.available, true);
   assert.equal(scheduledFixture.refereeContext.matchesWithRealEvents, 3);
   assert.deepEqual(scheduledFixture.refereeContext.totals, { yellowCards: 1, redCards: 1, penaltiesAwarded: 1 });
+
+  // Additive real home/away card-bias split (private-referee-context.js's homeAwaySplit) reaches
+  // the same LIVE dossier field automatically -- no LIVE-lane wiring change was needed since
+  // getPrivateRefereeContext's own return object already carries it.
+  assert.equal(scheduledFixture.refereeContext.homeAwaySplit.available, true);
+  assert.equal(scheduledFixture.refereeContext.homeAwaySplit.matchesWithResolvedHomeAway, 3);
+  assert.deepEqual(scheduledFixture.refereeContext.homeAwaySplit.totals.home, { yellowCards: 1, redCards: 0, penaltiesAwarded: 1 });
+  assert.deepEqual(scheduledFixture.refereeContext.homeAwaySplit.totals.away, { yellowCards: 0, redCards: 1, penaltiesAwarded: 0 });
 
   assert.equal(scheduledFixture.venue.id, 556);
   assert.equal(scheduledFixture.venueContext.city, 'La Paz');

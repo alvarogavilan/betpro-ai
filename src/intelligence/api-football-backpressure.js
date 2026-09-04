@@ -312,8 +312,46 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return { account: payload?.response ?? null, httpStatus: response?.status ?? null };
   }
 
+  // 2026-09-03 (issue #837 follow-up, team-season-statistics backfill): API-Football's
+  // /teams/statistics endpoint is a real, documented exception to the "response is always an
+  // array" shape requestRows() enforces -- its `response` field is a single OBJECT
+  // ({league, team, form, fixtures, goals, biggest, clean_sheet, failed_to_score, penalty,
+  // lineups, cards}), not an array of rows. requestRows()'s own `if
+  // (!Array.isArray(payload?.response)) throw` would reject every real successful call to this
+  // endpoint, not just malformed ones -- so a caller needing a single-object endpoint cannot use
+  // requestRows() at all. This mirrors requestStatus()'s own object-shaped exception immediately
+  // above (same reasoning, same real precedent) rather than inventing a new pattern: same
+  // serialized queue, same pacing, same rate-limit classification and cross-isolate KV state, no
+  // retry on a rate-limited response (kept deliberately conservative -- callers of this endpoint
+  // are expected to be low-frequency, budget-bounded backfill lanes, not something that should
+  // ever auto-retry into a second real request on its own).
+  async function requestObject({ url, headers = {}, fetchImpl = fetch, store = null } = {}) {
+    if (!url) throw new Error('api_football_url_required');
+    metrics.planned += 1;
+    metrics.executed += 1;
+    const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
+    let payload = null;
+    try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
+    const detail = flattenErrors(payload?.errors);
+    if (!response?.ok || detail) {
+      if (isRateLimited(response?.status, detail)) {
+        forceConservativeWindow(now());
+        await persistToStore(store);
+        metrics.rateLimited += 1;
+      }
+      const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+      const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
+      error.classification = observation.classification;
+      error.observation = observation;
+      error.rateLimited = observation.classification === 'MINUTE_RATE_LIMITED' || observation.classification === 'DAILY_QUOTA_EXHAUSTED';
+      throw error;
+    }
+    metrics.successful += 1;
+    return { response: payload?.response ?? null, httpStatus: response?.status ?? null };
+  }
+
   function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved, metrics: { ...metrics } }; }
-  return { requestRows, requestStatus, snapshot };
+  return { requestRows, requestStatus, requestObject, snapshot };
 }
 
 const singleton = createApiFootballBackpressure();
@@ -330,6 +368,7 @@ module.exports = {
   createApiFootballBackpressure,
   requestApiFootballRows: singleton.requestRows,
   requestApiFootballStatus: singleton.requestStatus,
+  requestApiFootballObject: singleton.requestObject,
   apiFootballRateSnapshot: singleton.snapshot,
   isRateLimited,
   flattenErrors,
