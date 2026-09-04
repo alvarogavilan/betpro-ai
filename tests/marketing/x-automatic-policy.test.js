@@ -51,7 +51,7 @@ test('readiness reports automatic blockers separately from the existing human qu
 test('automatic content uses two relevant hashtags and contains no multibook language',()=>{
   assert.deepEqual(hashtagsForContent('Análisis LIVE minuto 32'),['#FutbolEnDirecto','#BetProAI']);
   assert.deepEqual(hashtagsForContent('Cuota Bet365 y Value'),['#ApuestasDeportivas','#BetProAI']);
-  const template=automaticTemplateFor('2026-07-20T16:05:00.000Z',18,{});
+  const template=automaticTemplateFor('2026-07-19T16:05:00.000Z',18,{});
   assert.match(template.content,/#FutbolEnDirecto/);
   assert.match(template.content,/#BetProAI/);
   assert.equal((template.content.match(/#[A-Za-z0-9_]+/g)||[]).length,2);
