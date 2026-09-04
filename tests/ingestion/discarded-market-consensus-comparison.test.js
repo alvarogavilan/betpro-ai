@@ -48,12 +48,16 @@ test('impliedProbabilitiesForMarket computes a real, de-vigged (overround-normal
   assert.ok(Math.abs(result.reduce((sum, item) => sum + item.impliedProbabilityPct, 0) - 100) < 0.1);
 });
 
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): mergeConsensusOdds now discards
+// every non-Bet365 bookmaker row (see odds-api-io-bet365-adapter.js), so twoRealMarketsOdds()'s
+// Winamax FR/Pinnacle rows never survive -- only Bet365's own rows remain, giving a real
+// bookmakerCount of 1, not 3. Verified empirically against the current adapter.
 test('discardedMarketConsensus excludes the selected market and reports the real alternative with real numbers', () => {
   const odds = twoRealMarketsOdds();
   const discarded = discardedMarketConsensus(odds, 'match_winner', null);
   assert.equal(discarded.length, 1);
   assert.equal(discarded[0].market, 'double_chance');
-  assert.equal(discarded[0].bookmakerCount, 3);
+  assert.equal(discarded[0].bookmakerCount, 1);
   assert.ok(discarded[0].reason.includes('consenso real'));
   assert.ok(Array.isArray(discarded[0].selections) && discarded[0].selections.length === 3);
 });
@@ -82,7 +86,11 @@ test('discardedMarketConsensus never merges a different real line into the exclu
 // real production wiring, not just the isolated adapter function.
 function rawFeedWithDiscardedMarkets(discardedMarketConsensusEntries) {
   const timestamp = new Date().toISOString();
-  const matchWinnerOdds = ['book-a', 'book-b', 'book-c'].flatMap(bookmaker => [['home', 2.1], ['draw', 3.4], ['away', 3.5]].map(([selection, decimalOdd]) => ({ bookmaker, market: 'match_winner', selection, decimalOdd, timestamp })));
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): feed-pipeline.js's
+  // buildMarketConsensus now requires Bet365 specifically (not just any 3 bookmakers) to accept a
+  // market -- 'Bet365' must be one of the real bookmaker names here or every row fails closed
+  // with bet365_verification_required and accepted stays empty.
+  const matchWinnerOdds = ['Bet365', 'book-b', 'book-c'].flatMap(bookmaker => [['home', 2.1], ['draw', 3.4], ['away', 3.5]].map(([selection, decimalOdd]) => ({ bookmaker, market: 'match_winner', selection, decimalOdd, timestamp })));
   return { source: 'test', fetchedAt: timestamp, events: [{ id: 'EV1', sport: 'football', competition: 'Test League', startsAt: '2099-01-01T12:00:00.000Z', homeTeam: 'Home', awayTeam: 'Away', status: 'scheduled', odds: matchWinnerOdds, discardedMarketConsensus: discardedMarketConsensusEntries }] };
 }
 test('normalizeFeed carries a real event-level discardedMarketConsensus through to the per-quote opportunity, never silently dropping it', () => {

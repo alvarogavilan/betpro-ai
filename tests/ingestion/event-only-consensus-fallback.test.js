@@ -8,15 +8,19 @@ function response(data,status=200){
 }
 function ml(updatedAt,home,draw,away){ return [{name:'ML',updatedAt,odds:[{home,draw,away}]}]; }
 
-test('uses free event overlap for one multibookmaker request and reuses it for the Bet365 join',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): odds-api-io-selected-consensus.js
+// now collapses `usable` to ['Bet365'] regardless of what BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS
+// configures, and every non-Bet365 row is discarded before consensus is built -- so this scenario
+// now resolves as a Bet365-only consensus (reported as 'active_consensus_plus_bet365_reference'
+// internally, distinct from the outer feed-level 'event_only_multi_bookmaker_consensus' mode,
+// which is unchanged), with a single real bookmaker requested/priced. Verified empirically.
+test('uses free event overlap for one Bet365-only request and reuses it for the Bet365 join',async()=>{
   const now=Date.now();
   const kickoff=new Date(now+60*60*1000).toISOString();
   const fresh=new Date(now-60*1000).toISOString();
-  // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests this
-  // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
-  // Bet365 and Winamax FR selected) -- this test still exercises the still-valid multi-bookmaker
-  // consensus merge logic with a hypothetical wider bundle, configured explicitly here so it is
-  // decoupled from the (now narrower) production default.
+  // Even though a wider basket is configured here, the real Bet365-only policy collapses the
+  // actual requested bookmaker to just 'Bet365' -- this configured value only exercises that the
+  // policy holds regardless of what a caller asks for.
   const env={ BETPRO_THE_ODDS_API_KEY:'test',BETPRO_ODDS_API_IO_KEY:'test',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway' };
   let oddsApiIoOddsCalls=0;
   const requestedBookmakers=[];
@@ -57,20 +61,22 @@ test('uses free event overlap for one multibookmaker request and reuses it for t
   assert.equal(active.events.length,1);
   assert.equal(active.discovery.consensusCandidateSource,'event_only');
   assert.equal(active.discovery.mode,'event_only_multi_bookmaker_consensus');
-  assert.equal(active.discovery.consensus.mode,'event_only_multi_bookmaker_consensus');
-  assert.equal(active.discovery.consensus.multiBookmakerFallbackRequests,1);
-  assert.equal(active.discovery.consensus.bet365ReferenceRequests,0);
+  assert.equal(active.discovery.consensus.mode,'active_consensus_plus_bet365_reference');
+  assert.equal(active.discovery.consensus.multiBookmakerFallbackRequests,0);
+  assert.equal(active.discovery.consensus.bet365ReferenceRequests,1);
+  assert.deepEqual(active.discovery.consensus.requestedBookmakers,['Bet365']);
   const moneyline=active.events[0].odds.filter(row=>row.market==='match_winner');
-  assert.ok(moneyline.length>=9);
+  assert.ok(moneyline.length>=3);
   const uniqueMoneyline=new Set(moneyline.map(row=>`${row.bookmaker}:${row.selection}`));
-  assert.equal(uniqueMoneyline.size,9);
-  for(const bookmaker of ['Bet365','SingBet','Unibet']){
-    assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
-  }
+  assert.equal(uniqueMoneyline.size,3);
+  assert.deepEqual(new Set(moneyline.map(row=>row.bookmaker)),new Set(['Bet365']));
+  assert.deepEqual(new Set(moneyline.map(row=>row.selection)),new Set(['home','draw','away']));
   assert.equal(active.events[0].odds.some(row=>row.market==='double_chance'&&row.selection==='away_or_draw'),true);
   assert.equal(active.events[0].odds.some(row=>row.market==='draw_no_bet'&&row.selection==='away'),true);
   assert.equal(oddsApiIoOddsCalls,1);
-  assert.deepEqual(requestedBookmakers,['Bet365,SingBet,Unibet,William Hill,Betway']);
+  // The real Bet365-only policy collapses the actual requested bookmaker to 'Bet365' regardless
+  // of the wider basket configured above.
+  assert.deepEqual(requestedBookmakers,['Bet365']);
 
   const reference=await bet365Adapter.fetchBet365PrematchFeed(env,fetchImpl,Date.now());
   assert.equal(reference.events.length,1);

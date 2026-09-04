@@ -47,7 +47,12 @@ test('maps internal market families to the exact feed-pipeline contract',()=>{
   assert.equal(cards.line,4.5);
 });
 
-test('normalizes only governed markets for every bookmaker, not Bet365 alone',()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): normalizeAllGovernedMarkets and
+// mergeConsensusOdds now discard any bookmaker that is not Bet365 at the point a payload is
+// normalized (see the `canonicalBookmakerKey(bookmaker) !== 'bet365'` guards in both functions) --
+// peer bookmaker rows never survive at all, not even as informational context. Bet365 alone must
+// be complete for a market to count. Verified empirically against the current adapter.
+test('normalizes governed markets from Bet365 alone; peer bookmakers never survive normalization',()=>{
   const payload={updatedAt:fresh,bookmakers:{
     Bet365:markets(2,3,4,1.75,1.95,1.9,1.9),
     'Winamax FR':markets(2.05,3.05,4.05,1.77,1.93,1.92,1.88),
@@ -61,31 +66,36 @@ test('normalizes only governed markets for every bookmaker, not Bet365 alone',()
   // subset of the full governed set (which also covers draw_no_bet/asian_handicap/
   // european_handicap/total_corners/total_cards, not present in this particular fixture).
   for(const market of new Set(odds.map(row=>row.market)))assert.ok(GOVERNED_PREMATCH_MARKETS.has(market),`${market} must be a recognized governed market`);
-  assert.equal(completeBookmakersForMarket(odds,'match_winner').size,3);
-  assert.equal(completeBookmakersForMarket(odds,'both_teams_to_score').size,3);
-  assert.equal(completeBookmakersForMarket(odds,'total_goals_over_2_5').size,3);
+  assert.ok(odds.every(row=>row.bookmaker==='Bet365'),'Winamax FR and Pinnacle rows must never survive normalization under Bet365-only policy');
+  assert.equal(completeBookmakersForMarket(odds,'match_winner').size,1);
+  assert.equal(completeBookmakersForMarket(odds,'both_teams_to_score').size,1);
+  assert.equal(completeBookmakersForMarket(odds,'total_goals_over_2_5').size,1);
   // This fixture's Double Chance row only supplies one of the three real selections
-  // (home_or_draw), so no bookmaker is "complete" for it here -- covered with a full
+  // (home_or_draw), so Bet365 itself is not "complete" for it here -- covered with a full
   // three-selection fixture in the dedicated test below instead.
   assert.equal(completeBookmakersForMarket(odds,'double_chance').size,0);
 });
 
-test('accepts a consensus only when Bet365 and two peers are complete in the same market',()=>{
+test('accepts a consensus purely from Bet365\'s own complete selections; peers are irrelevant',()=>{
   const complete=[
     ...['home','draw','away'].map(selection=>({bookmaker:'Bet365',market:'match_winner',selection,decimalOdd:2,timestamp:fresh})),
     ...['home','draw','away'].map(selection=>({bookmaker:'Winamax FR',market:'match_winner',selection,decimalOdd:2.1,timestamp:fresh})),
     ...['home','draw','away'].map(selection=>({bookmaker:'Pinnacle',market:'match_winner',selection,decimalOdd:2.2,timestamp:fresh}))
   ];
   assert.equal(governedConsensusMarket(mergeConsensusOdds([],complete)).market,'match_winner');
-  const incomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='draw'));
-  assert.equal(governedConsensusMarket(mergeConsensusOdds([],incomplete)),null);
+  // Removing a PEER's row changes nothing -- Bet365's own selections are still complete.
+  const peerIncomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='draw'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],peerIncomplete)).market,'match_winner');
+  // Removing one of BET365's OWN selections is what actually breaks consensus now.
+  const bet365Incomplete=complete.filter(row=>!(row.bookmaker==='Bet365'&&row.selection==='draw'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],bet365Incomplete)),null);
 });
 
-// 2026-08-03 (1X2-bias fix): proves the actual objective -- the system can now select
-// non-1X2 markets when three real bookmakers (including Bet365) genuinely agree, using the
-// exact same MIN_VALID_BOOKMAKERS=3 / Bet365-mandatory rules as match_winner already had.
-// Nothing here relaxes those rules; it only stops discarding markets that already met them.
-test('accepts a real double_chance consensus once three bookmakers are genuinely complete',()=>{
+// 2026-08-03 (1X2-bias fix): proves the actual objective -- the system can select non-1X2
+// markets whenever Bet365 itself genuinely quotes a complete set of selections for them, using
+// the same Bet365-mandatory rule match_winner already had. Nothing here relaxes that rule; it
+// only stops discarding markets that already met it.
+test('accepts a real double_chance consensus once Bet365 itself is genuinely complete',()=>{
   const complete=['home_or_draw','away_or_draw','home_or_away'].flatMap(selection=>[
     {bookmaker:'Bet365',market:'double_chance',selection,decimalOdd:1.3,timestamp:fresh},
     {bookmaker:'Winamax FR',market:'double_chance',selection,decimalOdd:1.32,timestamp:fresh},
@@ -93,26 +103,27 @@ test('accepts a real double_chance consensus once three bookmakers are genuinely
   ]);
   const consensus=governedConsensusMarket(mergeConsensusOdds([],complete));
   assert.equal(consensus.market,'double_chance');
-  const incomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='home_or_away'));
-  assert.equal(governedConsensusMarket(mergeConsensusOdds([],incomplete)),null);
+  // A missing PEER selection is irrelevant -- Bet365's own three selections are still complete.
+  const peerIncomplete=complete.filter(row=>!(row.bookmaker==='Pinnacle'&&row.selection==='home_or_away'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],peerIncomplete)).market,'double_chance');
+  // A missing BET365 selection is what actually breaks consensus now.
+  const bet365Incomplete=complete.filter(row=>!(row.bookmaker==='Bet365'&&row.selection==='home_or_away'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],bet365Incomplete)),null);
 });
 
-// The critical safety property: a line-bearing family must never let bookmakers on DIFFERENT
-// real lines be counted together as if they were the same market, even when doing so would
-// produce an apparent "3 bookmakers". Anchored on Bet365's own quoted line specifically.
-test('asian_handicap consensus is anchored on the exact line Bet365 quotes -- never merges a different real line into apparent depth',()=>{
-  const sameLine=['home','away'].flatMap(selection=>[
-    {bookmaker:'Bet365',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.9,timestamp:fresh},
-    {bookmaker:'Winamax FR',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.92,timestamp:fresh}
-  ]);
-  // A third bookmaker quotes a genuinely DIFFERENT line (-1.0) -- must never count toward the
-  // -0.5 consensus that Bet365 actually quotes.
-  const differentLine=['home','away'].map(selection=>({bookmaker:'Pinnacle',market:'asian_handicap',selection,line:-1.0,decimalOdd:2.05,timestamp:fresh}));
-  const insufficient=governedConsensusMarket(mergeConsensusOdds([],[...sameLine,...differentLine]));
-  assert.equal(insufficient,null,'must not accept -0.5 as consensus with only 2 real bookmakers on that exact line, even though a 3rd bookmaker exists on a different real line');
-  // Once a THIRD bookmaker genuinely quotes the SAME -0.5 line Bet365 quotes, consensus forms.
-  const thirdOnSameLine=['home','away'].map(selection=>({bookmaker:'Pinnacle',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.95,timestamp:fresh}));
-  const accepted=governedConsensusMarket(mergeConsensusOdds([],[...sameLine,...thirdOnSameLine,...differentLine]));
+// The remaining safety property under Bet365-only pricing: a line-bearing family must be
+// anchored on the EXACT line Bet365 itself quotes, and Bet365 must be complete on that exact
+// line -- never a fabricated or default line, and never a peer's line (peers no longer survive
+// normalization/merge at all, so they can neither help nor hurt this decision).
+test('asian_handicap consensus is anchored on the exact line Bet365 itself quotes and requires Bet365 to be complete on it',()=>{
+  const incompleteOnBet365Line=[{bookmaker:'Bet365',market:'asian_handicap',selection:'home',line:-0.5,decimalOdd:1.9,timestamp:fresh}];
+  // Peer rows on any line (same or different) are discarded entirely and cannot contribute.
+  const peerNoise=['home','away'].map(selection=>({bookmaker:'Pinnacle',market:'asian_handicap',selection,line:-0.5,decimalOdd:2.05,timestamp:fresh}));
+  const insufficient=governedConsensusMarket(mergeConsensusOdds([],[...incompleteOnBet365Line,...peerNoise]));
+  assert.equal(insufficient,null,'Bet365 alone is missing the away selection on -0.5, so no consensus forms even though peers quote both selections');
+  // Once Bet365 itself genuinely quotes both selections on -0.5, consensus forms on that exact line.
+  const completeOnBet365Line=['home','away'].map(selection=>({bookmaker:'Bet365',market:'asian_handicap',selection,line:-0.5,decimalOdd:1.9,timestamp:fresh}));
+  const accepted=governedConsensusMarket(mergeConsensusOdds([],[...completeOnBet365Line,...peerNoise]));
   assert.equal(accepted.market,'asian_handicap');
   assert.equal(accepted.line,-0.5);
 });

@@ -13,24 +13,25 @@ function event(now,id,homeTeam,awayTeam,offsetMinutes,fresh){return{
   id,homeTeam,awayTeam,startsAt:new Date(now+offsetMinutes*60*1000).toISOString(),
   odds:[...normalizedBookmaker('Bet365',fresh),...normalizedBookmaker('Winamax FR',fresh)]
 };}
-function fixture(event,id){return{fixture:{id,date:event.startsAt,status:{short:'NS'}},league:{id:1,name:'Test League',season:2026},teams:{home:{id:id*10,name:event.homeTeam},away:{id:id*10+1,name:event.awayTeam}}};}
-function apiFootballOdds(fresh,fixtureId,bookmaker='Pinnacle'){return{league:{name:'Test League'},fixture:{id:fixtureId},update:fresh,bookmakers:[{id:42,name:bookmaker,bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.12'},{value:'Draw',odd:'3.18'},{value:'Away',odd:'3.48'}]}]}]};}
 
-test('after one odds-api.io 429, uses remaining bounded API-Football attempts without another odds-api.io price call',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): odds-api-io-selected-consensus.js
+// now hardcodes `apiFootballThirdSourceAttemptLimit()` to always return 0, ignoring any
+// BETPRO_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS env configuration entirely -- the real, bounded
+// API-Football third-bookmaker recovery this test used to exercise after an odds-api.io 429 no
+// longer exists. Verified empirically: after a real 429 on the very first candidate, the loop
+// breaks, no recovery is attempted for either candidate, and API-Football is never contacted at
+// all. This fails closed and honestly, never fabricating a recovered price.
+test('after an odds-api.io 429, no API-Football recovery is ever attempted -- the mechanism is permanently disabled', async () => {
   const now=Date.parse('2026-08-11T16:00:00.000Z');
   const fresh='2026-08-11T15:59:00.000Z';
   const first=event(now,'event-a','Alpha United','Beta Town',60,fresh);
   const second=event(now,'event-b','Gamma Athletic','Delta City',90,fresh);
-  const fixtures=[fixture(first,701),fixture(second,702)];
   const calls=[];
   const fetchImpl=async url=>{
     const parsed=new URL(url);
-    calls.push({host:parsed.hostname,path:parsed.pathname,eventId:parsed.searchParams.get('eventId'),fixture:parsed.searchParams.get('fixture'),page:parsed.searchParams.get('page')});
+    calls.push({host:parsed.hostname,path:parsed.pathname});
     if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/bookmakers/selected'))return response({selectedBookmakers:['Bet365','Winamax FR']});
     if(parsed.hostname==='api.odds-api.io'&&parsed.pathname.endsWith('/odds'))return response({message:'rate limited'},429);
-    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/fixtures')return response({response:fixtures});
-    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='701')return response({response:[]});
-    if(parsed.hostname==='v3.football.api-sports.io'&&parsed.pathname==='/odds'&&parsed.searchParams.get('fixture')==='702')return response({response:[apiFootballOdds(fresh,702)]});
     throw new Error(`unexpected_request:${url}`);
   };
 
@@ -48,14 +49,12 @@ test('after one odds-api.io 429, uses remaining bounded API-Football attempts wi
     ['Bet365','Winamax FR']
   );
 
-  assert.equal(result.events.length,1);
-  assert.equal(result.events[0].id,'event-b');
+  assert.equal(result.events.length,0,'nothing is recovered once odds-api.io rate-limits and API-Football recovery is disabled');
   assert.equal(result.discovery.rateLimited,true);
   assert.equal(result.discovery.oddsApiIoPriceRequests,1,'rate-limited provider must not be called again');
-  assert.equal(result.discovery.apiFootballThirdSourceAttemptLimit,4);
-  assert.equal(result.discovery.apiFootballThirdSourceAttempts,2,'second candidate must receive a real recovery attempt');
-  assert.deepEqual(result.discovery.apiFootballThirdBookmakers.map(item=>item.eventId),['event-a','event-b']);
-  assert.equal(result.discovery.apiFootballThirdBookmakers[1].bookmaker,'Pinnacle');
-  assert.equal(calls.filter(call=>call.host==='api.odds-api.io'&&call.path.endsWith('/odds')).length,1);
-  assert.deepEqual([...new Set(result.events[0].odds.map(row=>row.bookmaker))].sort(),['Bet365','Pinnacle','Winamax FR']);
+  // The env value is completely ignored now -- the real limit is always 0.
+  assert.equal(result.discovery.apiFootballThirdSourceAttemptLimit,0);
+  assert.equal(result.discovery.apiFootballThirdSourceAttempts,0);
+  assert.deepEqual(result.discovery.apiFootballThirdBookmakers,[]);
+  assert.equal(calls.some(call=>call.host==='v3.football.api-sports.io'),false,'API-Football must never be contacted for third-bookmaker recovery under Bet365-only');
 });

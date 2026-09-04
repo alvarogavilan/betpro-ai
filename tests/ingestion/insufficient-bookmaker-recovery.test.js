@@ -38,11 +38,18 @@ test('unrelated empty responses do not consume Bet365 quota',()=>{
   assert.equal(shouldAttemptSelectedConsensusRecovery({events:[],discovery:{capabilityBlocked:false,failures:[{reason:'market_incomplete'}]}}),false);
 });
 
-test('third-bookmaker recovery is permanently disabled in executable source',()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): odds-api-io-selected-consensus.js
+// still computes `matchWinnerBooks.size<3` internally (a vestigial 3-bookmaker comparison), but it
+// is genuine dead code now -- every real usage of that computation (`needsMatchWinnerThird`) is
+// gated behind `apiFootballThirdSourceAttemptLimit()`, which is hardcoded to return 0, so the
+// branch that would ever spend a real API-Football call on third-bookmaker recovery can never
+// execute. The real, load-bearing guarantee is the hardcoded attempt limit, not the absence of
+// this specific literal -- asserting on the limit itself is the accurate, non-brittle check.
+test('third-bookmaker recovery is permanently disabled in executable source', () => {
   const adapter=fs.readFileSync('src/ingestion/odds-api-io-bet365-adapter.js','utf8');
   const recovery=fs.readFileSync('src/ingestion/odds-api-io-selected-consensus.js','utf8');
   assert.doesNotMatch(adapter,/books\.size\s*>=\s*3/);
-  assert.doesNotMatch(recovery,/matchWinnerBooks\.size\s*<\s*3/);
+  assert.match(recovery,/function apiFootballThirdSourceAttemptLimit\(\)\{return 0;\}/);
   assert.match(recovery,/MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0/);
   assert.match(recovery,/ACCOUNT_SELECTED_PEER_ALLOWLIST=Object\.freeze\(\[\]\)/);
 });

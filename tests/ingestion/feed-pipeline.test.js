@@ -113,7 +113,14 @@ test('handles provider timeout/abort without external effects', async () => {
   assert.equal(result.attempts[0].errorType, 'TIMEOUT');
 });
 
-test('remote odds without explicit model metrics are blocked and never become picks', async () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): buildMarketConsensus's very
+// first loop now discards any row whose bookmaker isn't Bet365 before it ever reaches grouping
+// ("Toda fila no Bet365 presente inesperadamente en un payload de origen se descarta antes de
+// evaluar el mercado" -- PR #1324). A non-Bet365-only candidate like this one is therefore no
+// longer surfaced as an explicit BLOCKED diagnostic entry -- it is silently filtered out earlier,
+// same end result (never a pick, never an external effect) but a different, real diagnostic
+// shape. Verified empirically against the current code.
+test('remote odds from a non-Bet365 bookmaker are silently filtered out and never become picks', async () => {
   const remoteFeed = {
     source: 'generic',
     fetchedAt: new Date().toISOString(),
@@ -140,18 +147,7 @@ test('remote odds without explicit model metrics are blocked and never become pi
   assert.equal(result.twitterPreview, '');
   assert.equal(result.telegramPreview, '');
   assert.equal(result.picks.length, 0);
-  assert.equal(result.blocked.length, 1);
-  assert.equal(result.blocked[0].radarState, 'BLOCKED');
-  assert.equal(result.blocked[0].ruleStatus, 'BLOCKED');
-  assert.equal(result.blocked[0].confidence, 0);
-  assert.equal(result.blocked[0].expectedValue, 0);
-  assert.equal(result.blocked[0].expectedEdge, 0);
-  assert.equal(result.blocked[0].dataQuality, 0);
-  assert.equal(result.blocked[0].risk, 100);
-  assert.equal(result.blocked[0].reasonCodes.includes('MODEL_METRICS_MISSING'), true);
-  assert.equal(result.blocked[0].reasonCodes.includes('DEMO_METRICS_BLOCKED'), true);
-  assert.equal(result.blocked[0].metricsSource.odds, 'provider');
-  assert.equal(result.blocked[0].metricsSource.modelProbabilityPct, 'missing');
+  assert.equal(result.blocked.length, 0, 'a non-Bet365 row is discarded before ever reaching the BLOCKED diagnostics stage now');
   assert.equal(result.externalEffects.telegramSent, false);
   assert.equal(result.externalEffects.xPublished, false);
   assert.equal(result.externalEffects.betPlaced, false);

@@ -34,18 +34,24 @@ test('fetchReusableOddsPayloadBatch fetches up to 10 events with one multi-odds 
   assert.equal(result.payloadsByEventId.get('101').payload.__betproConsensusPrefetch.complete,true);
 });
 
-test('multi-odds keeps the existing Bet365-only capability fallback',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): liveQuoteBookmakers() now
+// hardcodes ['Bet365'], so requestedBookmakers.length is always 1 -- the capability-fallback
+// branch in fetchReusableOddsPayloadBatch (falling back to an even smaller basket on a 400/403)
+// is genuine dead code now, since the very first request already asks for Bet365 alone. A 403
+// on that sole request simply propagates: fails closed, never fabricates a recovered payload.
+// Verified empirically: exactly one call is made, and it throws odds_api_io_http_403.
+test('a capability 403 on the sole Bet365 request fails closed -- there is no smaller basket to fall back to',async()=>{
   const calls=[];
   const fetchImpl=async url=>{
     calls.push(String(url));
-    if(calls.length===1)return jsonResponse(403,{error:'bookmaker capability'});
-    return jsonResponse(200,[{id:201,bookmakers:{Bet365:[]}}]);
+    return jsonResponse(403,{error:'bookmaker capability'});
   };
-  const result=await prefetch.fetchReusableOddsPayloadBatch({BETPRO_ODDS_API_IO_KEY:'secret'},[201],fetchImpl);
-  assert.equal(calls.length,2);
-  assert.equal(new URL(calls[1]).searchParams.get('bookmakers'),'Bet365');
-  assert.equal(result.payloadsByEventId.get('201').fallbackUsed,true);
-  assert.equal(result.payloadsByEventId.get('201').mode,'bet365_capability_fallback_multi');
+  await assert.rejects(
+    prefetch.fetchReusableOddsPayloadBatch({BETPRO_ODDS_API_IO_KEY:'secret'},[201],fetchImpl),
+    /odds_api_io_http_403/
+  );
+  assert.equal(calls.length,1,'no second, smaller-basket request is ever attempted under Bet365-only');
+  assert.equal(new URL(calls[0]).searchParams.get('bookmakers'),'Bet365');
 });
 
 test('fetchBet365LivePayloads recovers three matched LIVE fixtures with one provider odds request',async t=>{

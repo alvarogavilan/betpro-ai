@@ -98,9 +98,19 @@ test('stillPlausiblePick rejects a candidate with no valid fresh Bet365 referenc
   assert.equal(stillPlausiblePick(noBet365), false);
 });
 
-test('stillPlausiblePick rejects a candidate with fewer than 3 real valid bookmakers in its own consensus trace', () => {
-  const thin = candidate({ consensusTrace: { model: 'market-consensus-v2-exact-identity', validBookmakers: 2 } });
-  assert.equal(stillPlausiblePick(thin), false);
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): MIN_VALID_BOOKMAKERS is now 1
+// (Bet365 alone is sufficient), not 3 -- a candidate with validBookmakers:2 (or 1) is no longer
+// rejected on this basis. Only a candidate with genuinely zero valid bookmakers fails this check.
+test('stillPlausiblePick accepts a candidate with only 1-2 real valid bookmakers under Bet365-only policy', () => {
+  const withTwo = candidate({ consensusTrace: { model: 'market-consensus-v3-bet365-only-exact-identity', validBookmakers: 2 } });
+  assert.equal(stillPlausiblePick(withTwo), true);
+  const withOne = candidate({ consensusTrace: { model: 'market-consensus-v3-bet365-only-exact-identity', validBookmakers: 1 } });
+  assert.equal(stillPlausiblePick(withOne), true);
+});
+
+test('stillPlausiblePick rejects a candidate with zero valid bookmakers in its own consensus trace', () => {
+  const empty = candidate({ consensusTrace: { model: 'market-consensus-v3-bet365-only-exact-identity', validBookmakers: 0 } });
+  assert.equal(stillPlausiblePick(empty), false);
 });
 
 test('stillPlausiblePick rejects a candidate with non-positive expected value or edge', () => {
@@ -113,7 +123,7 @@ test('stillPlausiblePick rejects a candidate missing a computable fair probabili
   assert.equal(stillPlausiblePick(candidate({ fairOdd: undefined })), false);
 });
 
-test('stillPlausiblePick accepts a real, complete, still-future, EV-positive, Bet365-verified, 3-bookmaker candidate', () => {
+test('stillPlausiblePick accepts a real, complete, still-future, EV-positive, Bet365-verified candidate', () => {
   assert.equal(stillPlausiblePick(candidate()), true);
 });
 
