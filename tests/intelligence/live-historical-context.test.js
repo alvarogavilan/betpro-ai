@@ -73,6 +73,22 @@ test('getLiveHistoricalContext degrades honestly (never breaks the team/H2H cont
   assert.equal(result.summaries.league.reason,'LEAGUE_ID_OR_SEASON_MISSING');
 });
 
+test('WINDOW_SIZES carries a real 49-match window alongside the pre-existing sizes, populated only once >=49 real outcomes exist',async()=>{
+  const {WINDOW_SIZES,windowSummaries,teamMetrics}=await load();
+  assert.ok(WINDOW_SIZES.includes(49));
+  // Still every pre-existing size -- 49 is additive, never a replacement.
+  assert.deepEqual([...WINDOW_SIZES].sort((a,b)=>a-b),[10,25,49,50,100,250,500,1000]);
+  const outcome=(win)=>({isHome:true,forGoals:win?2:0,againstGoals:win?0:1,result:win?'W':'L',scored:true,conceded:!win,cleanSheet:win,btts:false,totalGoals:win?2:1});
+  const fewOutcomes=Array.from({length:30},()=>outcome(true));
+  const windowsFew=windowSummaries(fewOutcomes,teamMetrics);
+  assert.equal(windowsFew.last25.matches,25);
+  assert.equal(windowsFew.last49,undefined,'below 49 real outcomes must never populate a last49 window');
+  const fullOutcomes=Array.from({length:60},(_,i)=>outcome(i%2===0));
+  const windowsFull=windowSummaries(fullOutcomes,teamMetrics);
+  assert.equal(windowsFull.last49.matches,49);
+  assert.equal(windowsFull.last50.matches,50);
+});
+
 test('getLiveHistoricalContext never lets a league-lookup failure break the primary team/H2H result',async()=>{
   const {getLiveHistoricalContext}=await load();
   const result=await getLiveHistoricalContext({},{fixtureId:1,homeTeamId:'api-football:team:1',awayTeamId:'api-football:team:2',leagueId:39,season:2026},{

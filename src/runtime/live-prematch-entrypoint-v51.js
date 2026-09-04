@@ -2,6 +2,7 @@ import runtime from './live-prematch-entrypoint-v50.js';
 import { LIVE_CRON } from './live-prematch-schedule-v50.js';
 import { runPrivateWarehouseBackfillStep } from '../intelligence/private-football-warehouse-backfill.js';
 import { archiveFirstHalfLiveStats } from '../intelligence/live-first-half-stat-archive.js';
+import { labelPendingFirstHalfOutcomes } from '../intelligence/live-first-half-outcome-labeling.js';
 import { calibrateVerifiedLiveSnapshotWithHistory } from '../intelligence/live-history-snapshot-calibration.js';
 import { sendCeoLiveCandidateGatedPreview } from '../operations/ceo-live-candidate-gated-preview-v3.js';
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
@@ -18,9 +19,14 @@ function scheduleWarehouseAfterLive({cycle,controller,env,ctx,backfill=runPrivat
   const warehouseWork=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
   ctx.waitUntil(warehouseWork);return true;
 }
-function scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx,archive=archiveFirstHalfLiveStats}={}){
+// Labels any first-half fixtures whose real outcome (a genuine half-time score, or a genuine
+// postponement/abandonment) has since become resolvable from already-ingested warehouse data --
+// chained after archiving on the SAME cron tick (never a second, duplicate archive call). Zero new
+// API calls -- see live-first-half-outcome-labeling.js.
+function scheduleFirstHalfArchiveAfterLive({cycle,controller,env,ctx,archive=archiveFirstHalfLiveStats,label=labelPendingFirstHalfOutcomes}={}){
   if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;
-  const work=Promise.resolve(cycle).then(()=>archive(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);
+  const nowMs=scheduledTime(controller);
+  const work=Promise.resolve(cycle).then(()=>archive(env,{nowMs})).then(()=>label(env,{nowMs})).catch(()=>undefined);
   ctx.waitUntil(work);return true;
 }
 // Retained as an importable helper for regression compatibility only. The old gated CEO preview
@@ -64,4 +70,4 @@ export default {
   }
 };
 
-export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,schedulePrivateNearMissAfterLive,schedulePublicTelegramReadinessAfterLive,scheduleCeoCandidateAfterLive};
+export{LEGACY_PERFORMANCE_PATHS,enabled,scheduledTime,legacyPerformanceBlockedResponse,scheduleWarehouseAfterLive,scheduleFirstHalfArchiveAfterLive,schedulePrivateNearMissAfterLive,schedulePublicTelegramReadinessAfterLive,scheduleCeoCandidateAfterLive,labelPendingFirstHalfOutcomes};
