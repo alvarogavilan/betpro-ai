@@ -1,6 +1,7 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
 const cronScheduler = require('../orchestration/cron-scheduler');
 const { registry } = require('../ingestion/provider-orchestrator');
+const { apiFootballRateSnapshotAsync } = require('../intelligence/api-football-backpressure');
 
 const EXTERNAL_EFFECTS = Object.freeze({ xPublished: false, telegramSent: false, betPlaced: false, paymentExecuted: false });
 const SECRET_KEYS = ['BETPRO_THE_ODDS_API_KEY','BETPRO_API_FOOTBALL_KEY','BETPRO_FEED_PROVIDER_TOKEN'];
@@ -88,6 +89,33 @@ function boundedBlockedCandidates(blocked=[], limit=MAX_BLOCKED_CANDIDATE_DIAGNO
     bet365Reference: item?.bet365Reference || null
   }));
 }
+// 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+// exhausted mid-day via a live read-only observer, while wrangler.toml's static
+// BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET="75000" was nowhere near reached -- that config is
+// not this account's real effective daily capacity and must never be reported as such). Reads
+// api-football-backpressure.js's real, KV-persisted daily-quota state via its zero-provider-cost
+// snapshotAsync() (a pure KV read, never a real API-Football HTTP call, so this status check is
+// itself exempt from the very budget it reports on) -- exposing exactly the real numbers a human
+// or a read-only GitHub Actions observer needs: requests actually made today, per-lane breakdown,
+// whether a daily exhaustion is currently known-active, when it was last observed, and the
+// current effective 95%/5% reservation split. Never derives anything from a configured ceiling.
+async function apiFootballQuotaStatus(env={}){
+  try {
+    const snap = await apiFootballRateSnapshotAsync(env.LIVE_KV || env.BETPRO_MEMORY || null);
+    return {
+      day: snap.dailyQuota.day,
+      totalRequestsToday: snap.dailyQuota.totalRequestsToday,
+      byLane: snap.dailyQuota.byLane,
+      exhaustion: snap.dailyQuota.exhaustion,
+      reservation: snap.dailyQuota.reservation,
+      perMinute: { limit: snap.limit, remaining: snap.remaining, windowStartedAt: snap.windowStartedAt },
+      lastObserved: snap.lastObserved,
+      available: true
+    };
+  } catch (e) {
+    return { available: false, error: String(e?.message || e || '').trim() };
+  }
+}
 async function operationalReadinessStatus(env={}, base={}){
   const providerHealth = base.providerHealth || await registry(env);
   const scheduler = base.schedulerStatus || await cronScheduler.schedulerStatus(env);
@@ -97,11 +125,14 @@ async function operationalReadinessStatus(env={}, base={}){
   if (!cfg.adminToken.present) blockers.push('ADMIN_TOKEN_MISSING');
   if (!cfg.kvAvailable) blockers.push('KV_BINDING_MISSING');
   if (!cfg.dryRunForced) blockers.push('DRY_RUN_NOT_FORCED');
+  const apiFootballQuota = base.apiFootballQuota || await apiFootballQuotaStatus(env);
+  if (apiFootballQuota.available && apiFootballQuota.exhaustion?.active) warnings.push('API_FOOTBALL_DAILY_QUOTA_KNOWN_EXHAUSTED');
   return {
     ready: blockers.length === 0,
     blockers:[...new Set(blockers)],
     warnings,
     providerStatus: { enabled:cfg.feedProviderEnabled, selectedProvider:cfg.selectedProvider, providers:safeProviderStatus(providerHealth), credentials:cfg.credentials, genericProviderUrl:cfg.genericProviderUrl },
+    apiFootballQuotaStatus: apiFootballQuota,
     schedulerStatus: { enabled:!!scheduler.enabled, dryRunDefault:scheduler.dryRunDefault !== false, kvConfigured:!!scheduler.kvConfigured, statePresent:!!scheduler.state, metricsPresent:!!scheduler.metrics, auditPresent:!!scheduler.auditLast },
     kvStatus: { configured:cfg.kvAvailable, auditWritable:!!env?.LIVE_KV?.put },
     xStatus: { enabled:cfg.xPublishingEnabled, token:presence(env.X_BEARER_TOKEN || env.TWITTER_BEARER_TOKEN || env.X_ACCESS_TOKEN), publishSuppressed:true },
@@ -167,4 +198,4 @@ async function buildReadinessReport({ env={}, body={}, fetchImpl }={}){
   return report;
 }
 async function readinessStatus(env={}){ return { ok:true, dryRun:true, timestamp:nowIso(), ...(await operationalReadinessStatus(env)), note:'Use POST /api/operations/readiness/run for the protected staging dry-run.' }; }
-module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, combineBlockedSources, blockedCandidateDiagnosticsLimit, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP };
+module.exports={ buildReadinessReport, readinessStatus, configuration, operationalReadinessStatus, apiFootballQuotaStatus, runtimeEnvironment, EXTERNAL_EFFECTS, explicitConfirmation, summarizeBlocked, boundedBlockedCandidates, combineBlockedSources, blockedCandidateDiagnosticsLimit, providerRecoveryEnvironment, recoveryProbeUnits, MAX_PROVIDER_RECOVERY_UNITS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS, MAX_BLOCKED_CANDIDATE_DIAGNOSTICS_CAP };

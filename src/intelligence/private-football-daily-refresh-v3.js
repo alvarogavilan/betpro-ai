@@ -45,7 +45,11 @@ function currentTargets(catalog={}){
 async function apiCall(env,path,params={},options={}){
   const key=apiKey(env);if(!key){const error=new Error('API_FOOTBALL_KEY_REQUIRED');error.configuration=true;throw error;}
   const url=new URL(path,resolveApiFootballBaseUrl(env));for(const[name,value]of Object.entries(params))if(value!==null&&value!==undefined&&text(value)!=='')url.searchParams.set(name,text(value));
-  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:store(env)});
+  // 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+  // exhausted mid-day): a daily historical-warehouse refresh of already-completed fixtures -- no
+  // live/prematch pick ever depends on this lane -- tagged 'backfill' and routed through
+  // api-football-backpressure.js's new lane-aware daily reservation.
+  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:store(env),lane:'backfill'});
 }
 function completedIds(rows=[]){const done=new Set(['FT','AET','PEN']);return list(rows).filter(row=>done.has(text(row?.fixture?.status?.short).toUpperCase())).map(row=>text(row?.fixture?.id)).filter(Boolean).slice(-RICH_IDS_PER_REQUEST);}
 
