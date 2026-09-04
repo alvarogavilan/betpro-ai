@@ -69,11 +69,13 @@ const market = { bookmakerCount: 3, bet365Reference: { quoteTimestamp: new Date(
 
 test('buildThesis appends a real corners/shots/cards tendency clause only when real data is available', () => {
   const available = { home: { available: true, fixturesScanned: 10, corners: { perMatch: 5.5 }, shots: { total: { perMatch: 12 } }, cards: { total: { perMatch: 2.5 } } }, away: { available: false, reason: 'NOT_ENOUGH_DATA' } };
-  const thesisWithData = buildThesis(opportunity, homeForm, awayForm, h2h, null, null, null, available);
+  // 8th positional arg is venueHeadToHeadContext (a sibling feature merged alongside this one) --
+  // null here since this test is exercising the statisticalTendencyContext clause only.
+  const thesisWithData = buildThesis(opportunity, homeForm, awayForm, h2h, null, null, null, null, available);
   assert.match(thesisWithData, /Tendencia estadística real de córners\/tiros\/tarjetas/);
   assert.match(thesisWithData, /5\.5 córners\/partido/);
 
-  const thesisWithoutData = buildThesis(opportunity, homeForm, awayForm, h2h, null, null, null, { home: { available: false }, away: { available: false } });
+  const thesisWithoutData = buildThesis(opportunity, homeForm, awayForm, h2h, null, null, null, null, { home: { available: false }, away: { available: false } });
   assert.doesNotMatch(thesisWithoutData, /Tendencia estadística real/);
 
   const thesisNoContextAtAll = buildThesis(opportunity, homeForm, awayForm, h2h);
@@ -82,13 +84,15 @@ test('buildThesis appends a real corners/shots/cards tendency clause only when r
 
 test('buildRisks flags a thin real corners/shots/cards sample without fabricating a claim when the context is simply unavailable', () => {
   const thinSample = { home: { available: true, matchesWithRealStatisticsData: 2 }, away: { available: true, matchesWithRealStatisticsData: 8 } };
-  const risksThin = buildRisks(homeForm, awayForm, h2h, market, null, null, thinSample);
+  // 7th positional arg is venueHeadToHeadContext (a sibling feature merged alongside this one) --
+  // null here since this test is exercising the statisticalTendencyContext clause only.
+  const risksThin = buildRisks(homeForm, awayForm, h2h, market, null, null, null, thinSample);
   assert.ok(risksThin.some(risk => risk.includes('córners/tiros/tarjetas')), `expected a thin-sample risk, got: ${JSON.stringify(risksThin)}`);
 
-  const noContext = buildRisks(homeForm, awayForm, h2h, market, null, null, null);
+  const noContext = buildRisks(homeForm, awayForm, h2h, market, null, null, null, null);
   assert.ok(!noContext.some(risk => risk.includes('córners/tiros/tarjetas')), 'must never flag a risk about data that was never fetched at all');
 
   const healthySample = { home: { available: true, matchesWithRealStatisticsData: 10 }, away: { available: true, matchesWithRealStatisticsData: 12 } };
-  const risksHealthy = buildRisks(homeForm, awayForm, h2h, market, null, null, healthySample);
+  const risksHealthy = buildRisks(homeForm, awayForm, h2h, market, null, null, null, healthySample);
   assert.ok(!risksHealthy.some(risk => risk.includes('córners/tiros/tarjetas')));
 });
