@@ -4,7 +4,13 @@ const readiness = require('../src/operations/readiness-service');
 
 class MemoryKV { constructor(){ this.map = new Map(); } async get(k){ return this.map.get(k) || null; } async put(k,v){ this.map.set(k,v); } async list({prefix}={}){ return { keys: [...this.map.keys()].filter(k => !prefix || k.startsWith(prefix)).map(name => ({ name })) }; } }
 const env = (extra={}) => ({ BETPRO_ADMIN_TOKEN:'test', LIVE_KV:new MemoryKV(), ...extra });
-function futureFeed(extra={}){ const t=new Date(Date.now()+86400000).toISOString(); return { source:'generic', fetchedAt:new Date().toISOString(), events:[{ id:'e1', sport:'football', competition:'Liga', startsAt:t, homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString(), modelProbabilityPct:58, expectedValue:8, expectedEdge:6, confidence:80, dataQuality:85, risk:25 }, ...(extra.odds||[]) ] }] }; }
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the bookmaker here must be a real
+// Bet365 identity -- buildMarketConsensus's first loop silently discards any non-Bet365 row before
+// it ever reaches the downstream checks (incomplete market, duplicates, exploratory-only market,
+// explicit block) these fixtures exist to exercise. A placeholder name like 'Book' would vanish
+// before reaching any of that, always resolving to NO_VALID_OPPORTUNITIES regardless of what the
+// test is actually trying to isolate. Verified empirically.
+function futureFeed(extra={}){ const t=new Date(Date.now()+86400000).toISOString(); return { source:'generic', fetchedAt:new Date().toISOString(), events:[{ id:'e1', sport:'football', competition:'Liga', startsAt:t, homeTeam:'A', awayTeam:'B', status:'scheduled', odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Bet365', timestamp:new Date().toISOString(), modelProbabilityPct:58, expectedValue:8, expectedEdge:6, confidence:80, dataQuality:85, risk:25 }, ...(extra.odds||[]) ] }] }; }
 function fetchJson(data){ return async () => ({ ok:true, json: async () => data }); }
 
 async function loadWorker(){ return (await import('../worker.js')).default; }
@@ -109,7 +115,7 @@ test('all providers fail, empty, stale, duplicate, no valid and blocked cases pr
   assert.equal(stale.blockers.includes('ALL_PROVIDERS_FAILED'), false, 'a valid HTTP response with a real fixture must not be reported as a provider failure');
   assert.ok(stale.blockers.includes('NO_VALID_OPPORTUNITIES'));
   assert.equal(stale.bestPick ?? null, null);
-  const dup = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed({ odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Book', timestamp:new Date().toISOString() }] })) });
+  const dup = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(futureFeed({ odds:[{ market:'match_winner', selection:'A', decimalOdd:2.1, bookmaker:'Bet365', timestamp:new Date().toISOString() }] })) });
   assert.equal(dup.deduplication.duplicates, 1);
   const invalid = futureFeed(); invalid.events[0].odds[0].market='unknown';
   const noValid = await readiness.buildReadinessReport({ env: env(base), body:{ provider:'generic', confirmRemote:true }, fetchImpl: fetchJson(invalid) });
