@@ -63,6 +63,9 @@ test('blocks multibook marketing language globally',async()=>{
   const result=await enqueueMarketingPost(environment,{kind:'INSIGHT',content:'Vamos a comparar operadores antes de publicar.',evidenceReference:'test:forbidden',automaticPolicyRequested:true},{now:'2026-07-20T07:00:00.000Z'});
   assert.equal(result.ok,false);
   assert.ok(result.blockers.includes('X_MULTIBOOK_LANGUAGE_PROHIBITED'));
+  const consensus=await enqueueMarketingPost(environment,{kind:'INSIGHT',content:'La señal depende del consenso de mercado.',evidenceReference:'test:forbidden',automaticPolicyRequested:true},{now:'2026-07-20T07:01:00.000Z'});
+  assert.equal(consensus.ok,false);
+  assert.ok(consensus.blockers.includes('X_MULTIBOOK_LANGUAGE_PROHIBITED'));
 });
 
 test('publishes a human-approved reply to an external post and never auto-approves replies',async()=>{
