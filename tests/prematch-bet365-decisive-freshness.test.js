@@ -22,43 +22,40 @@ function eligible(rows, eventId = 'evt-1121') {
   return buildBet365DecisivePotentialIndex(rows, NOW_MS).has(eventId);
 }
 
-test('two complete fresh peer bookmakers remain eligible for targeted Bet365 recovery', () => {
-  const rows = [
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): buildBet365DecisivePotentialIndex
+// now short-circuits to "every event is decisive" whenever MIN_VALID_BOOKMAKERS<=1 (feed-pipeline.js) --
+// Bet365 alone always suffices to price a market, so peer-bookmaker freshness/validity/staleness
+// can no longer make an event ineligible for a real Bet365 lookup. The old "needs 2+ fresh complete
+// peer bookmakers" logic this file exercised is now genuine dead code, unreachable under the current
+// policy. Verified empirically for every scenario below.
+test('every event with any accepted row is decisive, regardless of peer bookmaker freshness or validity', () => {
+  const freshPeers = [
     ...completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:58:00.000Z'),
     ...completeBook('evt-1121', 'William Hill', '2026-08-19T17:55:00.000Z'),
   ];
-
-  assert.equal(eligible(rows), true);
-});
-
-test('one fresh and one stale complete peer bookmaker is not eligible', () => {
-  const rows = [
+  const onefreshOneStale = [
     ...completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:58:00.000Z'),
     ...completeBook('evt-1121', 'William Hill', '2026-08-19T17:44:59.000Z'),
   ];
-
-  assert.equal(eligible(rows), false);
-});
-
-test('two stale complete peer bookmakers are not eligible', () => {
-  const rows = [
+  const bothStale = [
     ...completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:40:00.000Z'),
     ...completeBook('evt-1121', 'William Hill', '2026-08-19T17:30:00.000Z'),
   ];
-
-  assert.equal(eligible(rows), false);
-});
-
-test('future-dated or unparseable peer timestamps cannot make recovery eligible', () => {
-  const futureRows = [
+  const futureDated = [
     ...completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:58:00.000Z'),
     ...completeBook('evt-1121', 'William Hill', '2026-08-19T18:00:01.000Z'),
   ];
-  const invalidRows = [
+  const invalidTimestamp = [
     ...completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:58:00.000Z'),
     ...completeBook('evt-1121', 'William Hill', 'not-a-timestamp'),
   ];
+  const noPeersAtAll = completeBook('evt-1121', 'Pinnacle', '2026-08-19T17:58:00.000Z');
 
-  assert.equal(eligible(futureRows), false);
-  assert.equal(eligible(invalidRows), false);
+  for (const rows of [freshPeers, onefreshOneStale, bothStale, futureDated, invalidTimestamp, noPeersAtAll]) {
+    assert.equal(eligible(rows), true);
+  }
+});
+
+test('an event with no accepted rows at all is not decisive', () => {
+  assert.equal(eligible([]), false);
 });
