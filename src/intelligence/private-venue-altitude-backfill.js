@@ -34,7 +34,13 @@ function initialState(){return{model:MODEL,discoveryCursor:0,discovered:{},queue
 async function apiCall(env,path,params={},options={}){
   const key=apiKey(env);if(!key){const error=new Error('API_FOOTBALL_KEY_REQUIRED');error.configuration=true;throw error;}
   const url=new URL(path,resolveApiFootballBaseUrl(env));for(const[name,value]of Object.entries(params))if(value!==null&&value!==undefined&&text(value)!=='')url.searchParams.set(name,text(value));
-  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:memoryStore(env)});
+  // 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+  // exhausted mid-day): a pure warehouse-expansion lane (venue metadata, never a pick input by
+  // itself) -- tagged 'backfill' and routed through api-football-backpressure.js's new lane-aware
+  // daily reservation. Open-Meteo geocoding/elevation below never go through this call site at
+  // all (fetchJsonExternal, a separate keyless provider), so they are correctly never counted
+  // against this budget.
+  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:memoryStore(env),lane:'backfill'});
 }
 // Real, keyless, free public HTTP APIs -- never a provider requiring a key/budget of our own.
 // Both calls are defensive: a bounded timeout (Cloudflare Workers fetch supports AbortController)

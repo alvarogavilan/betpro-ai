@@ -61,7 +61,14 @@ async function apiCall(env, params = {}, options = {}) {
   const url = new URL('/teams/statistics', resolveApiFootballBaseUrl(env));
   for (const [name, value] of Object.entries(params)) if (value !== null && value !== undefined && text(value) !== '') url.searchParams.set(name, text(value));
   const requestObject = options.requestObject || requestApiFootballObject;
-  return requestObject({ url: url.toString(), headers: { accept: 'application/json', 'x-apisports-key': key }, fetchImpl: options.fetchImpl || fetch, store: memoryStore(env) });
+  // 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+  // exhausted mid-day): this lane exists purely to grow the historical team-season-statistics
+  // warehouse -- it never produces a pick by itself -- so it is tagged 'backfill' and routed
+  // through api-football-backpressure.js's new lane-aware daily reservation. A refused call
+  // throws BEFORE any real HTTP request (see requestObject/admitOrThrow there); the existing
+  // rate-limit/cooldown catch below already treats any thrown error generically, so a budget
+  // refusal correctly stops this cycle's queue just like a real provider rate limit would.
+  return requestObject({ url: url.toString(), headers: { accept: 'application/json', 'x-apisports-key': key }, fetchImpl: options.fetchImpl || fetch, store: memoryStore(env), lane: 'backfill' });
 }
 
 // Zero-cost discovery: `flatCatalogTargets`-shaped, but keeping the catalog's own real

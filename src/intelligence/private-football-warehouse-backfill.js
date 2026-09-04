@@ -138,7 +138,11 @@ function enqueueSeasonChildren(state,target,rows=[]){
 async function apiCall(env,path,params={},options={},returnPayload=false){
   const key=apiKey(env);if(!key){const error=new Error('API_FOOTBALL_KEY_REQUIRED');error.configuration=true;throw error;}
   const url=new URL(path,resolveApiFootballBaseUrl(env));for(const [name,value] of Object.entries(params))if(value!==null&&value!==undefined&&text(value)!=='')url.searchParams.set(name,text(value));
-  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:memoryStore(env),returnPayload});
+  // 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+  // exhausted mid-day): the primary warehouse/historical-coverage backfill lane -- fixtures,
+  // statistics, lineups, players, transfers, none of it needed for today's pick -- tagged
+  // 'backfill' and routed through api-football-backpressure.js's new lane-aware daily reservation.
+  return (options.requestRows||requestApiFootballRows)({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:memoryStore(env),returnPayload,lane:'backfill'});
 }
 async function ensureCatalog(env,store,state,options,nowMs){
   const existing=await readJson(store,CATALOG_KEY,null);
