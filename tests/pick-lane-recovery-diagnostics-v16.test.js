@@ -19,7 +19,9 @@ test('v16 keeps the recovery diagnostics redacted and does not alter pick qualit
   const status=fs.readFileSync('src/operations/pick-lane-operational-status.js','utf8');
   const pipeline=fs.readFileSync('src/ingestion/feed-pipeline.js','utf8');
   const config=fs.readFileSync('wrangler.toml','utf8');
-  assert.match(pipeline,/const MIN_VALID_BOOKMAKERS = 3/);
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the real minimum is now 1 --
+  // Bet365 alone satisfies it.
+  assert.match(pipeline,/const MIN_VALID_BOOKMAKERS = 1/);
   assert.match(pipeline,/const MAX_QUOTE_AGE_MS = 15 \* 60 \* 1000/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
   assert.doesNotMatch(status,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED/);
