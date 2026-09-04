@@ -2,7 +2,8 @@ import { publishApprovedXPost, PROHIBITED_CLAIMS } from './x-controlled-publishe
 
 const QUEUE_KEY = 'betpro:marketing:x:queue:v1';
 const ERROR_KEY = 'betpro:marketing:x:errors:v1';
-const SUPPORTED_KINDS = new Set(['MATCH','GOAL','ODDS','PICK','THREAD','IMAGE','INSIGHT']);
+const SUPPORTED_KINDS = new Set(['MATCH','GOAL','ODDS','PICK','THREAD','IMAGE','INSIGHT','REPLY']);
+const MULTIBOOK_LANGUAGE = /(?:comparar\s+(?:operadores|bookmakers|casas)|consenso\s+(?:de\s+)?(?:bookmakers|casas|multibook)|varias\s+casas|otros?\s+bookmakers?)/i;
 const AUTOMATIC_KINDS = new Set(['MATCH','ODDS','THREAD','INSIGHT']);
 const AUTO_SLOTS = Object.freeze([9,13,18,21]);
 const RECENT_DUPLICATE_WINDOW_MS = 21 * 24 * 60 * 60 * 1000;
@@ -24,7 +25,7 @@ const GROWTH_CALENDAR = Object.freeze({
   }),
   2: Object.freeze({
     9:{content:'La probabilidad implícita sale de la cuota; la probabilidad propia sale del modelo y la evidencia. El Value aparece solo cuando la diferencia es real.',evidenceReference:'betpro-bible:implied-vs-model-probability:v1'},
-    13:{content:'Comparar operadores no es buscar la cifra más alta sin contexto. Es medir profundidad, dispersión, frescura y coherencia del mercado.',evidenceReference:'betpro-bible:bookmaker-depth:v1'},
+    13:{content:'Bet365 aporta el precio; la probabilidad nace del modelo deportivo independiente. Solo hablamos de Value cuando la diferencia es real, fresca y defendible.',evidenceReference:'betpro-bible:bet365-price-model-independence:v1'},
     18:{content:'En directo, una estadística aislada puede engañar. Importan la secuencia, la calidad de las ocasiones y si la tesis sigue vigente.',evidenceReference:'betpro-bible:live-sequence-quality:v1'},
     21:{content:'Un tipster profesional explica también por qué no entra: precio insuficiente, noticia contradictoria, mercado débil o riesgo desproporcionado.',evidenceReference:'betpro-bible:no-bet-discipline:v1'},
   }),
@@ -48,7 +49,7 @@ const GROWTH_CALENDAR = Object.freeze({
   }),
   6: Object.freeze({
     9:{content:'Sábado no significa más picks por obligación. Significa más partidos que filtrar con el mismo estándar de evidencia y precio.',evidenceReference:'betpro-bible:weekend-selectivity:v1'},
-    13:{content:'Antes del inicio contrastamos once, estructura táctica, ausencias, motivación, descanso, árbitro y consenso de mercado.',evidenceReference:'betpro-bible:final-prematch-review:v1'},
+    13:{content:'Antes del inicio contrastamos once, estructura táctica, ausencias, motivación, descanso, árbitro y cuota Bet365 vigente.',evidenceReference:'betpro-bible:final-prematch-review:v1'},
     18:{content:'En LIVE, velocidad no es precipitación: estadísticas actuales, mercado fresco y tesis todavía válida. Si falta una pieza, no hay pick.',evidenceReference:'betpro-bible:live-integrity:v1'},
     21:{content:'Transparencia de tipster: precio de entrada, mínimo aceptable, riesgos, invalidaciones, cierre y resultado. Todo queda registrado.',evidenceReference:'betpro-bible:tipster-transparency:v1'},
   }),
@@ -69,9 +70,19 @@ function oauthReady(env={}) { return ['BETPRO_X_CONSUMER_KEY','BETPRO_X_CONSUMER
 function madridParts(value) { const date=new Date(value); const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(date); const get=type=>parts.find(part=>part.type===type)?.value||''; return { date:`${get('year')}-${get('month')}-${get('day')}`,hour:Number(get('hour')) }; }
 function madridDayIndex(date){ return new Date(`${date}T12:00:00.000Z`).getUTCDay(); }
 function growthCycleIndex(date){ return Math.abs(Math.floor(Date.parse(`${date}T00:00:00.000Z`)/(7*24*60*60*1000)))%ENGAGEMENT_ENDINGS.length; }
+function hashtagsForContent(value='') {
+  const content=text(value).toLowerCase();
+  let topical='#AnalisisDeportivo';
+  if (/\b(?:live|directo|minuto|marcador)\b/.test(content)) topical='#FutbolEnDirecto';
+  else if (/\b(?:primera parte|descanso|gol|tiros?|xg)\b/.test(content)) topical='#EstadisticasFutbol';
+  else if (/\b(?:bet365|cuota|value|precio|mercado)\b/.test(content)) topical='#ApuestasDeportivas';
+  return [topical,'#BetProAI'];
+}
 function automaticTemplateFor(value,slot,env={}){
-  const local=madridParts(value),day=madridDayIndex(local.date),base=GROWTH_CALENDAR[day]?.[slot],ending=ENGAGEMENT_ENDINGS[growthCycleIndex(local.date)]||'',hashtag=slot===18?' #FutbolEnDirecto':' #BetProAI',cta=text(env.BETPRO_FREE_TELEGRAM_URL),suffix=cta?` Canal gratis: ${cta}`:'';
-  return base?{...base,content:`${base.content}${ending}${hashtag}${suffix}`,date:local.date,day,slot,cycle:growthCycleIndex(local.date)}:null;
+  const local=madridParts(value),day=madridDayIndex(local.date),base=GROWTH_CALENDAR[day]?.[slot],ending=ENGAGEMENT_ENDINGS[growthCycleIndex(local.date)]||'',cta=text(env.BETPRO_FREE_TELEGRAM_URL),suffix=cta?` Canal gratis: ${cta}`:'';
+  if(!base)return null;
+  const hashtags=hashtagsForContent(base.content);
+  return{...base,content:`${base.content}${ending} ${hashtags.join(' ')}${suffix}`,hashtags,date:local.date,day,slot,cycle:growthCycleIndex(local.date)};
 }
 function postText(post={}) { return post.kind==='THREAD'?(post.parts||[]).join('\n'):text(post.content); }
 function sameMadridDay(value,date) { try{return madridParts(value).date===date;}catch{return false;} }
@@ -86,7 +97,9 @@ function automaticPolicy(env={},input={},queue=[],options={}) {
   if(!oauthReady(env)) blockers.push('X_OAUTH_CREDENTIALS_INCOMPLETE');
   if(!AUTOMATIC_KINDS.has(text(input.kind).toUpperCase())) blockers.push('X_AUTOMATIC_KIND_NOT_ALLOWED');
   if(!text(input.evidenceReference)) blockers.push('EVIDENCE_REFERENCE_REQUIRED');
-  if(PROHIBITED_CLAIMS.test(text(input.content)||(input.parts||[]).join(' '))) blockers.push('X_PROHIBITED_MARKETING_CLAIM');
+  const policyContent=text(input.content)||(input.parts||[]).join(' ');
+  if(PROHIBITED_CLAIMS.test(policyContent)) blockers.push('X_PROHIBITED_MARKETING_CLAIM');
+  if(MULTIBOOK_LANGUAGE.test(policyContent)) blockers.push('X_MULTIBOOK_LANGUAGE_PROHIBITED');
   if(contentDuplicate(queue,input,Number.isFinite(now)?now:Date.now())) blockers.push('X_DUPLICATE_CONTENT');
   if(automaticPostsForDay(queue,local.date).length>=automaticDailyLimit(env)) blockers.push('X_AUTOMATIC_DAILY_LIMIT_REACHED');
   const latest=latestAutomaticTime(queue); if(latest&&Number.isFinite(now)&&now-latest<automaticSpacingMs(env)) blockers.push('X_AUTOMATIC_MIN_SPACING_ACTIVE');
@@ -99,10 +112,15 @@ export function buildMarketingPost(input = {}, options = {}) {
   if(kind==='THREAD'&&parts.length<2)blockers.push('X_THREAD_REQUIRES_MULTIPLE_PARTS');
   if(kind!=='THREAD'&&content.length>280)blockers.push('X_CHARACTER_LIMIT_EXCEEDED');
   if(parts.some(part=>part.length>280))blockers.push('X_CHARACTER_LIMIT_EXCEEDED');
+  const publicationText=content||parts.join(' ');
+  if(MULTIBOOK_LANGUAGE.test(publicationText))blockers.push('X_MULTIBOOK_LANGUAGE_PROHIBITED');
+  const replyToPostId=text(input.replyToPostId);
+  if(kind==='REPLY'&&!replyToPostId)blockers.push('X_REPLY_TARGET_REQUIRED');
+  if(kind==='REPLY'&&input.automaticPolicyRequested===true)blockers.push('X_REPLY_HUMAN_REVIEW_REQUIRED');
   if(!text(input.evidenceReference))blockers.push('EVIDENCE_REFERENCE_REQUIRED');
   if(kind==='PICK'&&!shadowRecordId)blockers.push('CANONICAL_SHADOW_RECORD_REQUIRED');
   const automatic=options.automaticPolicyApproved===true,human=input.humanReviewApproved===true;
-  return {ok:blockers.length===0,blockers,post:{id:text(input.id)||identifier('xq'),kind,content,parts,imageUrl:text(input.imageUrl)||null,shadowRecordId:shadowRecordId||null,evidenceReference:text(input.evidenceReference),approvalReference:human?text(input.approvalReference)||null:null,approvedBy:human?text(input.approvedBy)||null:null,humanReviewApproved:human,automaticPolicyApproved:automatic,automaticPolicyReference:automatic?text(options.automaticPolicyReference):null,approvalMode:automatic?'AUTOMATIC_POLICY':human?'HUMAN':null,state:automatic||human?'APPROVED_QUEUED':'PENDING_HUMAN_REVIEW',attempts:Number(input.attempts||0),maxAttempts:Math.max(1,Number(input.maxAttempts||3)),scheduledFor:text(input.scheduledFor)||nowIso(options),createdAt:nowIso(options),updatedAt:nowIso(options),externalEffectsExecuted:false}};
+  return {ok:blockers.length===0,blockers,post:{id:text(input.id)||identifier('xq'),kind,content,parts,imageUrl:text(input.imageUrl)||null,shadowRecordId:shadowRecordId||null,replyToPostId:replyToPostId||null,sourcePostUrl:text(input.sourcePostUrl)||null,sourceAuthor:text(input.sourceAuthor)||null,interactionReason:text(input.interactionReason)||null,evidenceReference:text(input.evidenceReference),approvalReference:human?text(input.approvalReference)||null:null,approvedBy:human?text(input.approvedBy)||null:null,humanReviewApproved:human,automaticPolicyApproved:automatic,automaticPolicyReference:automatic?text(options.automaticPolicyReference):null,approvalMode:automatic?'AUTOMATIC_POLICY':human?'HUMAN':null,state:automatic||human?'APPROVED_QUEUED':'PENDING_HUMAN_REVIEW',attempts:Number(input.attempts||0),maxAttempts:Math.max(1,Number(input.maxAttempts||3)),scheduledFor:text(input.scheduledFor)||nowIso(options),createdAt:nowIso(options),updatedAt:nowIso(options),externalEffectsExecuted:false}};
 }
 export async function enqueueMarketingPost(env = {}, input = {}, options = {}) { const kv=env.MARKETING_KV||env.LIVE_KV,queue=await readJson(kv,QUEUE_KEY,[]); let policy=null; if(input.automaticPolicyRequested===true){policy=automaticPolicy(env,input,queue,options);if(!policy.ok)return{ok:false,blockers:policy.blockers,automaticPolicy:true};} const built=buildMarketingPost(input,{...options,automaticPolicyApproved:Boolean(policy?.ok),automaticPolicyReference:policy?.reference}); if(!built.ok)return built;if(built.post.kind==='PICK'){const raw=await env?.LIVE_KV?.get?.(`betpro:shadow:picks:${built.post.shadowRecordId}`);if(!raw)return{ok:false,blockers:['CANONICAL_SHADOW_RECORD_NOT_FOUND']};} queue.push(built.post); await writeJson(kv,QUEUE_KEY,queue); return{ok:true,queued:built.post,queueDepth:queue.length,automaticPolicy:Boolean(policy?.ok)}; }
 export async function listMarketingQueue(env = {}) { const queue=await readJson(env.MARKETING_KV||env.LIVE_KV,QUEUE_KEY,[]); return{ok:true,queue,queueDepth:queue.length}; }
@@ -110,8 +128,8 @@ async function appendError(env,record){const kv=env.MARKETING_KV||env.LIVE_KV,er
 function publicationRequest(post,content,replyToPostId=null){return{channel:'X',state:post.approvalMode==='AUTOMATIC_POLICY'?'PENDING_AUTOMATIC_POLICY':'PENDING_HUMAN_REVIEW',content,humanReviewApproved:post.humanReviewApproved===true,approvedBy:post.approvedBy,approvalReference:post.approvalReference,automaticPolicyApproved:post.automaticPolicyApproved===true,automaticPolicyReference:post.automaticPolicyReference,evidenceReference:post.evidenceReference,externalEffectsExecuted:false,replyToPostId};}
 async function persistPickXReceipt(post={},result={},env={}){if(post.kind!=='PICK')return{ok:true,skipped:true};const id=text(post.shadowRecordId),kv=env?.LIVE_KV;if(!id||!kv?.get||!kv?.put)return{ok:false,error:'CANONICAL_SHADOW_STORE_REQUIRED'};const key=`betpro:shadow:picks:${id}`,raw=await kv.get(key);if(!raw)return{ok:false,error:'CANONICAL_SHADOW_RECORD_NOT_FOUND'};let record;try{record=JSON.parse(raw);}catch{return{ok:false,error:'CANONICAL_SHADOW_RECORD_INVALID'};}const receipt={ok:true,sent:true,channel:'X',postId:text(result.postId),publishedAt:nowIso(),approvalReference:post.approvalReference||null,evidenceReference:post.evidenceReference||null};record={...record,xPostId:receipt.postId,publicationDelivery:{...(record.publicationDelivery||{}),x:receipt},auditTrail:[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'X_PICK_PUBLICATION_LINKED',at:receipt.publishedAt,postId:receipt.postId,externalEffectsExecuted:true}]};await kv.put(key,JSON.stringify(record));return{ok:true,receipt};}
 async function publishThread(post,env,options={}){const results=[];let replyTo=null;for(const part of post.parts){const result=await publishApprovedXPost(publicationRequest(post,part,replyTo),env,options);results.push(result);if(!result.ok)return{ok:false,results};replyTo=result.postId;}return{ok:true,results,rootPostId:results[0]?.postId||null,approvalMode:post.approvalMode};}
-export async function processMarketingQueue(env = {}, options = {}) { const kv=env.MARKETING_KV||env.LIVE_KV,queue=await readJson(kv,QUEUE_KEY,[]),now=new Date(nowIso(options)).getTime(); const index=queue.findIndex(post=>post.state==='APPROVED_QUEUED'&&new Date(post.scheduledFor).getTime()<=now); if(index<0)return{ok:true,processed:false,queueDepth:queue.length}; const post=queue[index];post.state='PUBLISHING';post.attempts+=1;post.updatedAt=nowIso(options);await writeJson(kv,QUEUE_KEY,queue); let result; try{result=post.kind==='THREAD'?await publishThread(post,env,options):await publishApprovedXPost(publicationRequest(post,post.content),env,options);}catch(error){result={ok:false,blockers:['X_MARKETING_UNHANDLED_ERROR'],error:text(error?.message||error),externalEffectsExecuted:false};} post.updatedAt=nowIso(options); if(result.ok){const linked=await persistPickXReceipt(post,result,env);post.state=linked.ok?'PUBLISHED':'PUBLISHED_UNLINKED';post.externalEffectsExecuted=true;post.publishedAt=nowIso(options);post.result=result;post.canonicalLink=linked;}else{post.state=post.attempts>=post.maxAttempts?'FAILED':'APPROVED_QUEUED';post.lastError=result;await appendError(env,{postId:post.id,attempt:post.attempts,result,occurredAt:nowIso(options)});} queue[index]=post;await writeJson(kv,QUEUE_KEY,queue);return{ok:result.ok,processed:true,post,result,queueDepth:queue.length}; }
+export async function processMarketingQueue(env = {}, options = {}) { const kv=env.MARKETING_KV||env.LIVE_KV,queue=await readJson(kv,QUEUE_KEY,[]),now=new Date(nowIso(options)).getTime(); const index=queue.findIndex(post=>post.state==='APPROVED_QUEUED'&&new Date(post.scheduledFor).getTime()<=now); if(index<0)return{ok:true,processed:false,queueDepth:queue.length}; const post=queue[index];post.state='PUBLISHING';post.attempts+=1;post.updatedAt=nowIso(options);await writeJson(kv,QUEUE_KEY,queue); let result; try{result=post.kind==='THREAD'?await publishThread(post,env,options):await publishApprovedXPost(publicationRequest(post,post.content,post.replyToPostId),env,options);}catch(error){result={ok:false,blockers:['X_MARKETING_UNHANDLED_ERROR'],error:text(error?.message||error),externalEffectsExecuted:false};} post.updatedAt=nowIso(options); if(result.ok){const linked=await persistPickXReceipt(post,result,env);post.state=linked.ok?'PUBLISHED':'PUBLISHED_UNLINKED';post.externalEffectsExecuted=true;post.publishedAt=nowIso(options);post.result=result;post.canonicalLink=linked;}else{post.state=post.attempts>=post.maxAttempts?'FAILED':'APPROVED_QUEUED';post.lastError=result;await appendError(env,{postId:post.id,attempt:post.attempts,result,occurredAt:nowIso(options)});} queue[index]=post;await writeJson(kv,QUEUE_KEY,queue);return{ok:result.ok,processed:true,post,result,queueDepth:queue.length}; }
 export async function scheduleAutomaticGrowthPost(env={},options={}) { if(!enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED))return{ok:true,scheduled:false,skipped:'x_automatic_policy_disabled'}; const now=nowIso(options),local=madridParts(now),slot=[...AUTO_SLOTS].reverse().find(hour=>hour<=local.hour); if(slot===undefined)return{ok:true,scheduled:false,skipped:'no_due_growth_slot'}; const id=`x-auto-${local.date}-${String(slot).padStart(2,'0')}`,queue=(await listMarketingQueue(env)).queue; if(queue.some(post=>post.id===id))return{ok:true,scheduled:false,idempotent:true,id}; const template=automaticTemplateFor(now,slot,env); if(!template)return{ok:false,scheduled:false,blockers:['X_GROWTH_TEMPLATE_REQUIRED']}; if(template.content.length>280)return{ok:false,scheduled:false,blockers:['X_CHARACTER_LIMIT_EXCEEDED']}; const result=await enqueueMarketingPost(env,{id,kind:'INSIGHT',content:template.content,evidenceReference:template.evidenceReference,automaticPolicyRequested:true,scheduledFor:now},{...options,now}); return{...result,scheduled:result.ok===true,slot,date:local.date,cycle:template.cycle}; }
 export async function listMarketingErrors(env = {}) { const errors=await readJson(env.MARKETING_KV||env.LIVE_KV,ERROR_KEY,[]); return{ok:true,errors}; }
-export { GROWTH_CALENDAR, ENGAGEMENT_ENDINGS, RECENT_DUPLICATE_WINDOW_MS, automaticPolicy, automaticDailyLimit, automaticSpacingMs, madridParts, madridDayIndex, growthCycleIndex, automaticTemplateFor, contentDuplicate };
+export { GROWTH_CALENDAR, ENGAGEMENT_ENDINGS, RECENT_DUPLICATE_WINDOW_MS, MULTIBOOK_LANGUAGE, automaticPolicy, automaticDailyLimit, automaticSpacingMs, madridParts, madridDayIndex, growthCycleIndex, hashtagsForContent, automaticTemplateFor, contentDuplicate };
 export default { buildMarketingPost, enqueueMarketingPost, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost, listMarketingErrors };

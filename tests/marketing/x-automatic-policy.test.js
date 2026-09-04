@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateXPublication } from '../../src/marketing/x-controlled-publisher.js';
-import { enqueueMarketingPost, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost } from '../../src/marketing/x-marketing-os.js';
+import { automaticTemplateFor, enqueueMarketingPost, hashtagsForContent, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost } from '../../src/marketing/x-marketing-os.js';
 import { xMarketingReadiness } from '../../src/operations/x-marketing-admin.js';
 
 function memoryKv(){const values=new Map();return{async get(key){return values.get(key)??null;},async put(key,value){values.set(key,value);}};}
@@ -46,4 +46,37 @@ test('readiness reports automatic blockers separately from the existing human qu
   assert.equal(readiness.automaticReadiness.ready,false);
   assert.deepEqual(readiness.automaticReadiness.blockers,['X_AUTOMATIC_POLICY_DISABLED']);
   assert.equal(readiness.policy.pickAutomaticPublishing,false);
+});
+
+test('automatic content uses two relevant hashtags and contains no multibook language',()=>{
+  assert.deepEqual(hashtagsForContent('Análisis LIVE minuto 32'),['#FutbolEnDirecto','#BetProAI']);
+  assert.deepEqual(hashtagsForContent('Cuota Bet365 y Value'),['#ApuestasDeportivas','#BetProAI']);
+  const template=automaticTemplateFor('2026-07-20T16:05:00.000Z',18,{});
+  assert.match(template.content,/#FutbolEnDirecto/);
+  assert.match(template.content,/#BetProAI/);
+  assert.equal((template.content.match(/#[A-Za-z0-9_]+/g)||[]).length,2);
+  assert.doesNotMatch(template.content,/comparar operadores|consenso de (?:bookmakers|casas)/i);
+});
+
+test('blocks multibook marketing language globally',async()=>{
+  const environment=env();
+  const result=await enqueueMarketingPost(environment,{kind:'INSIGHT',content:'Vamos a comparar operadores antes de publicar.',evidenceReference:'test:forbidden',automaticPolicyRequested:true},{now:'2026-07-20T07:00:00.000Z'});
+  assert.equal(result.ok,false);
+  assert.ok(result.blockers.includes('X_MULTIBOOK_LANGUAGE_PROHIBITED'));
+});
+
+test('publishes a human-approved reply to an external post and never auto-approves replies',async()=>{
+  const environment=env();
+  const pending=await enqueueMarketingPost(environment,{kind:'REPLY',content:'El dato clave es el ritmo de tiros a puerta, siempre con muestra y contexto.',replyToPostId:'tweet-123',sourcePostUrl:'https://x.com/example/status/tweet-123',sourceAuthor:'example',interactionReason:'APORTA_DATO_REAL',evidenceReference:'betpro:warehouse:team-context'});
+  assert.equal(pending.ok,true);
+  assert.equal(pending.queued.state,'PENDING_HUMAN_REVIEW');
+  assert.equal((await processMarketingQueue(environment,{fetchImpl:async()=>{throw new Error('must not publish');}})).processed,false);
+
+  const approved=await enqueueMarketingPost(environment,{kind:'REPLY',content:'Bet365 aporta el precio; la estimación nace del análisis deportivo.',replyToPostId:'tweet-456',sourcePostUrl:'https://x.com/example/status/tweet-456',sourceAuthor:'example',interactionReason:'ACLARA_METODO',evidenceReference:'betpro:bible:bet365-only',humanReviewApproved:true,approvedBy:'CEO',approvalReference:'approval-reply-1'},{now:'2026-07-20T12:00:00.000Z'});
+  assert.equal(approved.ok,true);
+  let body=null;
+  const published=await processMarketingQueue(environment,{now:'2026-07-20T12:01:00.000Z',nonce:'nonce',timestamp:'1784548860',fetchImpl:async(_url,options)=>{body=JSON.parse(options.body);return{ok:true,status:201,json:async()=>({data:{id:'reply-1'}})};}});
+  assert.equal(published.ok,true);
+  assert.deepEqual(body,{text:'Bet365 aporta el precio; la estimación nace del análisis deportivo.',reply:{in_reply_to_tweet_id:'tweet-456'}});
+  assert.equal(published.result.replyToPostId,'tweet-456');
 });
