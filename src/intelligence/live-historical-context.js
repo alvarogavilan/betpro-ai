@@ -9,7 +9,12 @@ const CACHE_TTL_SECONDS=6*60*60;
 // The private warehouse keeps up to 2,500 fixtures per team. LIVE analysis always consumes that
 // whole verified archive; legacy callers asking for 20/100 fixtures cannot downsample the cache.
 const MAX_FIXTURES=2500;
-const WINDOW_SIZES=Object.freeze([10,25,50,100,250,500,1000]);
+// 49 sits alongside the pre-existing 10/25/50/100/250/500/1000 windows -- a real, honestly-sampled
+// window using the exact same windowSummaries() mechanism as every other size here (populated only
+// once >=49 real outcomes exist; null/absent otherwise, never a fabricated 49-match rate). Added at
+// the CEO's explicit request for a last-49-matches query; it is one more configurable size, never
+// the default or the only window a caller can ask for.
+const WINDOW_SIZES=Object.freeze([10,25,49,50,100,250,500,1000]);
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
