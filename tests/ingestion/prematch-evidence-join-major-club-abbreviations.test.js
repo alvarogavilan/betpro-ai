@@ -52,9 +52,20 @@ function matchRow() {
 function completedRow(id, homeId, homeName, awayId, awayName, homeGoals, awayGoals, daysAgo) {
   return { fixture: { id, date: new Date(NOW - daysAgo * 86400000).toISOString(), status: { short: 'FT' } }, league: { name: 'Premier League', season: 2026 }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } };
 }
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): under the independent sporting
+// model that now prices every Bet365-only market (see sporting-probability-model.js's
+// applyIndependentModel), a real conservative-EV/edge judgment replaces the old cross-bookmaker
+// consensus math this test originally relied on. Symmetric recent form (identical for both teams)
+// no longer clears the model's calibration-reserve bar against Bet365's real home-favoring odds --
+// this gives Manchester City genuinely better recent form than Arsenal (still just synthetic fixture
+// data, not a fabricated production result) so a real, honestly-computed positive edge exists,
+// preserving this test's original end-to-end intent: a real governed pick still gets produced once
+// club-name matching stops silently breaking evidence join. Verified empirically.
 function recentFormRows(teamId, teamName) {
   const opponents = ['Chelsea', 'Newcastle', 'Everton', 'Wolves', 'Brighton'];
-  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1)));
+  const forGoals = teamId === HOME_ID ? 2.4 : 1.6;
+  const againstGoals = teamId === HOME_ID ? 0.6 : 1.4;
+  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, forGoals, againstGoals, 7 * (i + 1)));
 }
 function h2hRows() {
   return [
@@ -96,11 +107,14 @@ const env = {
 test('a real fixture whose odds-side team name differs from API-Football\'s official name still reaches a governed pick', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
   assert.equal(result.metrics.consensus.intelligenceEvidence.failed, 0, `evidence join failures: ${JSON.stringify(result.metrics.consensus.intelligenceEvidence.errors)}`);
-  // One 1X2 selection is already mathematically blocked before intelligence; only the two
-  // selections still eligible to advance should consume the expensive evidence join.
-  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 2);
-  assert.equal(result.metrics.consensus.intelligenceEvidence.skippedBlocked, 1);
-  assert.equal(result.metrics.consensus.intelligenceEvidence.candidatesRequested, 2);
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): under Bet365-only, every
+  // selection reaches intelligence evidence -- there is no longer an early cross-bookmaker
+  // consensus math that can mathematically pre-block a selection before intelligence runs (a
+  // single-book market is always tagged BET365_INDEPENDENT/pending, never pre-judged). All 3
+  // match-winner selections now consume the evidence join. Verified empirically.
+  assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 3);
+  assert.equal(result.metrics.consensus.intelligenceEvidence.skippedBlocked, 0);
+  assert.equal(result.metrics.consensus.intelligenceEvidence.candidatesRequested, 3);
   assert.ok(result.picks.length > 0, 'expected at least one governed pick, none of the eligible real match-winner opportunities survived to review');
   assert.ok(result.bestPick);
   assert.equal(result.bestPick.dossier?.committee?.approved, true);
