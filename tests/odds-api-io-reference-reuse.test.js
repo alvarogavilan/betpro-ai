@@ -47,8 +47,11 @@ test('reuses the accepted consensus Bet365 feed instead of issuing a second remo
   assert.equal(calls, 1);
   assert.equal(reference.events.length, 1);
   assert.equal(reference.events[0].id, 'bet365-event');
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the candidate's own peers
+  // (Peer One/Peer Two) never survive into the reused reference feed under Bet365-only. Verified
+  // empirically.
   assert.deepEqual(
     [...new Set(reference.events[0].odds.map(item => item.bookmaker))].sort(),
-    ['Bet365','Peer One','Peer Two']
+    ['Bet365']
   );
 });
