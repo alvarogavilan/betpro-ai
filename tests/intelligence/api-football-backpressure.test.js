@@ -40,7 +40,18 @@ test('serializes concurrent evidence requests and spaces them from the observed 
   assert.deepEqual(calls,['https://api.test/first','https://api.test/second']);
   assert.equal(clock.waits.length,1);
   assert.ok(clock.waits[0] >= 6000);
-  assert.deepEqual(limiter.snapshot(),{ lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null,metrics:{ planned:2,executed:2,retried:0,rateLimited:0,successful:2 } });
+  const day = new Date(clock.now()).toISOString().slice(0,10);
+  assert.deepEqual(limiter.snapshot(),{
+    lastRequestAt:clock.now(),windowStartedAt:1000,limit:10,remaining:9,lastObserved:null,
+    metrics:{ planned:2,executed:2,retried:0,rateLimited:0,successful:2,blockedByBudget:0 },
+    dailyQuota:{
+      day,
+      totalRequestsToday:2,
+      byLane:{ live:0,prematch:0,settlement:0,backfill:0,unspecified:2 },
+      exhaustion:{ active:false,day:null,observedAt:null,requestsAtExhaustion:null },
+      reservation:{ criticalLanes:['live','prematch','settlement'],backfillReserveRatio:5/95,criticalRequestsToday:2,backfillRequestsToday:0,backfillAllowedToday:0,backfillRemainingToday:0 }
+    }
+  });
 });
 
 // PRIORITY 2 (2026-08-03, "exponer métricas"): a real, live audit trail of what this module
@@ -60,7 +71,7 @@ test('snapshot().metrics counts planned/executed/retried/rateLimited/successful 
         : response({ remaining:9,payload:{ response:[{ fixture:{ id:1 } }] } });
     }
   });
-  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:2,retried:1,rateLimited:1,successful:1 });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:2,retried:1,rateLimited:1,successful:1,blockedByBudget:0 });
 });
 test('snapshot().metrics counts a requestStatus call identically to requestRows, without ever incrementing retried', async () => {
   const clock = fakeClock();
@@ -69,7 +80,7 @@ test('snapshot().metrics counts a requestStatus call identically to requestRows,
     url:'https://v3.football.api-sports.io/status',
     fetchImpl:async () => response({ status:200,remaining:9,payload:{ response:{ subscription:{ active:true }, requests:{ current:1,limit_day:7500 } } } })
   });
-  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:1,retried:0,rateLimited:0,successful:1 });
+  assert.deepEqual(limiter.snapshot().metrics,{ planned:1,executed:1,retried:0,rateLimited:0,successful:1,blockedByBudget:0 });
 });
 
 test('waits for the next provider window and retries a real HTTP 429 only once', async () => {

@@ -23,6 +23,39 @@ const SHORT_RETRY_JITTER_MS = 1000;
 const RATE_STATE_KV_KEY = 'provider:api-football:rate-state:v1';
 const RATE_STATE_KV_TTL_SECONDS = 90;
 
+// 2026-09-04 (P0, real production evidence: the account's real daily quota was observed fully
+// exhausted mid-day via a live read-only observer, while wrangler.toml's own
+// BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET="75000" static config was nowhere near reached --
+// that number is provider-plan marketing, not this account's real effective daily capacity, and
+// must never be treated as ground truth). This module previously only ever REACTED to a daily
+// exhaustion error after the fact (via classifyApiFootballError), with no running counter of real
+// requests made today, no idea which lane spent them, and nothing stopping a backfill/warehouse-
+// expansion lane from freely burning quota that a real, in-progress LIVE/PREMATCH pick scan
+// needed a minute later. The additions below are a proactive, lane-aware daily budget layer built
+// entirely on REAL observed numbers (a running per-day request counter, incremented only on a
+// real fetchImpl call; a persisted "exhaustion observed today" fact the instant the provider says
+// so) -- never a guessed or configured ceiling. Only the 'backfill' lane is ever gated: 'live',
+// 'prematch', 'settlement' and the default 'unspecified' lane keep their exact pre-existing
+// behavior (zero regression risk to real pick production), matching the owner's mandate that a
+// known daily exhaustion should "stop non-critical calls" -- not critical ones, which still get a
+// real, honest attempt (and a real, honest DAILY_QUOTA_EXHAUSTED error if the account really is
+// out) exactly as before this change.
+const API_FOOTBALL_LANES = Object.freeze(['live', 'prematch', 'settlement', 'backfill', 'unspecified']);
+const API_FOOTBALL_CRITICAL_LANES = Object.freeze(['live', 'prematch', 'settlement']);
+const DEFAULT_API_FOOTBALL_LANE = 'unspecified';
+// The owner's exact mandate: at least 95% of effective remaining daily capacity reserved for
+// live+prematch+settlement, at most 5% for backfill. Expressed as a ratio of backfill-to-critical
+// requests (5/95) rather than a fraction of some assumed total ceiling -- solving `backfill /
+// (backfill + critical) <= 0.05` for `backfill <= critical * (5/95)` gives an EXACT 5% cap on
+// backfill's share of all real governed requests made today, with no daily ceiling assumed at
+// all: it self-scales with however much real critical traffic actually happened today, and is
+// naturally zero when critical traffic is zero (start of day, or a quiet cycle) -- backfill simply
+// waits for real critical activity to earn it a slice, never the other way around.
+const BACKFILL_RESERVE_RATIO = 5 / 95;
+const DAILY_QUOTA_KV_KEY_PREFIX = 'provider:api-football:daily-quota:v1:';
+const DAILY_QUOTA_KV_TTL_SECONDS = 60 * 60 * 48;
+const DAILY_EXHAUSTION_KV_KEY = 'provider:api-football:daily-exhaustion:v1';
+
 function text(value) { return String(value ?? '').trim(); }
 function finite(value) { if (value === null || value === undefined || value === '') return null; const parsed = Number(value); return Number.isFinite(parsed) ? parsed : null; }
 function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
@@ -75,8 +108,118 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // executed = real fetchImpl calls actually made (planned + retries); retried = bounded retries
   // actually taken; rateLimited = responses this module classified as a real rate limit;
   // successful = calls that returned usable rows/account data.
-  const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0 };
-  const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null };
+  const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0, blockedByBudget: 0 };
+  const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null, dailyQuota: null, dailyExhaustion: null };
+
+  function utcDay(atMs) { return new Date(atMs).toISOString().slice(0, 10); }
+  function dailyQuotaKvKey(day) { return `${DAILY_QUOTA_KV_KEY_PREFIX}${day}`; }
+  function freshDailyQuota(day) { return { day, total: 0, byLane: { live: 0, prematch: 0, settlement: 0, backfill: 0, unspecified: 0 } }; }
+  function normalizeApiFootballLane(lane) { const l = text(lane).toLowerCase(); return API_FOOTBALL_LANES.includes(l) ? l : DEFAULT_API_FOOTBALL_LANE; }
+  // A fresh real UTC day always wins over whatever this isolate happened to be tracking --
+  // this is the "new day/period has plausibly started" reset the daily-quota mandate calls for:
+  // no human restart needed, no assumption the provider's real reset moment is exactly UTC
+  // midnight, just the simplest safe boundary a Worker can observe on its own.
+  function ensureDailyQuotaFresh(atMs) {
+    const day = utcDay(atMs);
+    if (!state.dailyQuota || state.dailyQuota.day !== day) state.dailyQuota = freshDailyQuota(day);
+  }
+  // A known daily exhaustion is only ever treated as still active for the SAME calendar day it
+  // was observed on -- the instant the real UTC day rolls over, this returns false again on its
+  // own (no human restart, no separate "clear" call needed) while staying conservative the rest
+  // of the day: if genuinely uncertain whether the provider's own reset has already happened,
+  // this keeps blocking rather than guessing it has.
+  function dailyExhaustionActive(atMs) {
+    return !!state.dailyExhaustion && state.dailyExhaustion.day === utcDay(atMs);
+  }
+  // Mirrors queuedRequest()'s own lowRemainingWait heuristic (remaining<=1 within a real,
+  // still-active window) -- reused here so a proactively-gated lane (today, only 'backfill') can
+  // refuse OUTRIGHT instead of joining the shared queue and waiting out a real per-minute
+  // cooldown a critical lane may need that queue slot for right now.
+  function minuteCooldownActive() { return state.remaining !== null && state.remaining <= 1 && untilResetMs() > 0; }
+  function criticalRequestsToday() {
+    const byLane = state.dailyQuota?.byLane || {};
+    // 'unspecified' (the default for every not-yet-audited call site) counts toward the
+    // CRITICAL side of the ledger, never the backfill side -- the conservative direction, since
+    // treating it as backfill-eligible traffic would let real, un-tagged pipeline calls quietly
+    // inflate backfill's earned reservation instead of shrinking it.
+    return API_FOOTBALL_CRITICAL_LANES.reduce((sum, lane) => sum + (byLane[lane] || 0), 0) + (byLane.unspecified || 0);
+  }
+  // The core reservation gate. Only 'backfill' is ever evaluated here -- see the module-level
+  // comment above for why 'live'/'prematch'/'settlement'/'unspecified' are deliberately exempt.
+  function evaluateLaneBudget(lane, atMs) {
+    if (lane !== 'backfill') return { allowed: true, reason: null };
+    if (dailyExhaustionActive(atMs)) return { allowed: false, reason: 'DAILY_QUOTA_KNOWN_EXHAUSTED' };
+    if (minuteCooldownActive()) return { allowed: false, reason: 'BACKFILL_PAUSED_MINUTE_COOLDOWN_ACTIVE' };
+    const critical = criticalRequestsToday();
+    const backfillUsed = state.dailyQuota?.byLane?.backfill || 0;
+    // Deliberately floor()'d, never rounded up -- when critical traffic is small (or zero), the
+    // real allowance must be able to be genuinely zero, per the mandate's explicit "backfill must
+    // be able to fully halt (down to zero) rather than guess a number".
+    const allowedBackfill = Math.floor(critical * BACKFILL_RESERVE_RATIO);
+    if (backfillUsed + 1 > allowedBackfill) return { allowed: false, reason: 'BACKFILL_QUOTA_RESERVE_EXHAUSTED' };
+    return { allowed: true, reason: null };
+  }
+  async function hydrateDailyQuota(store, atMs) {
+    ensureDailyQuotaFresh(atMs);
+    if (!store?.get) return;
+    try {
+      const raw = await store.get(dailyQuotaKvKey(state.dailyQuota.day));
+      if (raw) {
+        const remote = JSON.parse(raw);
+        if (remote && remote.day === state.dailyQuota.day) {
+          // Best-effort, not atomic -- same real tradeoff already documented for the per-minute
+          // rate state above (two isolates can race a real increment). Adopting the HIGHER count
+          // per lane on hydrate means an isolate never UNDER-counts what another isolate already
+          // spent, which is the conservative direction for a budget gate (better to under-allow
+          // backfill than to over-allow it on stale local data).
+          for (const laneName of API_FOOTBALL_LANES) {
+            const remoteCount = finite(remote.byLane?.[laneName]) || 0;
+            state.dailyQuota.byLane[laneName] = Math.max(state.dailyQuota.byLane[laneName] || 0, remoteCount);
+          }
+          state.dailyQuota.total = Math.max(state.dailyQuota.total, finite(remote.total) || 0);
+        }
+      }
+    } catch (_) {}
+    try {
+      const rawExhaustion = await store.get(DAILY_EXHAUSTION_KV_KEY);
+      if (rawExhaustion) {
+        const remote = JSON.parse(rawExhaustion);
+        if (remote && text(remote.day)) {
+          const remoteAt = Date.parse(remote.observedAt || '') || 0;
+          const localAt = Date.parse(state.dailyExhaustion?.observedAt || '') || 0;
+          if (!state.dailyExhaustion || remoteAt >= localAt) state.dailyExhaustion = remote;
+        }
+      }
+    } catch (_) {}
+  }
+  async function persistDailyQuota(store) {
+    if (!store?.put || !state.dailyQuota) return;
+    try { await store.put(dailyQuotaKvKey(state.dailyQuota.day), JSON.stringify(state.dailyQuota), { expirationTtl: DAILY_QUOTA_KV_TTL_SECONDS }); } catch (_) {}
+  }
+  // Called once per REAL fetchImpl call this module issues (including a bounded retry -- a retry
+  // is a second real HTTP request against the provider) -- never for a call refused before the
+  // network attempt by evaluateLaneBudget() above. This is the "real counters, not static config"
+  // requirement: nothing here is derived from BETPRO_PROVIDER_API_FOOTBALL_DAILY_BUDGET or any
+  // other configured ceiling.
+  async function bumpDailyQuota(store, lane, atMs) {
+    await hydrateDailyQuota(store, atMs);
+    const laneKey = normalizeApiFootballLane(lane);
+    state.dailyQuota.byLane[laneKey] = (state.dailyQuota.byLane[laneKey] || 0) + 1;
+    state.dailyQuota.total += 1;
+    await persistDailyQuota(store);
+  }
+  // Persists the single most consequential fact this module can observe: the real moment (and
+  // real running request count, i.e. the de-facto observed ceiling for TODAY only -- never
+  // assumed to repeat tomorrow) the provider itself confirmed the account is out of daily quota.
+  // Only recorded once per real day so the earliest, most trustworthy observation isn't
+  // overwritten by a later one still inside the same still-exhausted day.
+  async function persistDailyExhaustionIfNeeded(observation, store, atMs) {
+    if (!observation || observation.classification !== 'DAILY_QUOTA_EXHAUSTED') return;
+    const day = utcDay(atMs);
+    if (state.dailyExhaustion?.day === day) return;
+    state.dailyExhaustion = { day, observedAt: new Date(atMs).toISOString(), requestsAtExhaustion: state.dailyQuota?.total ?? null };
+    if (store?.put) { try { await store.put(DAILY_EXHAUSTION_KV_KEY, JSON.stringify(state.dailyExhaustion), { expirationTtl: DAILY_QUOTA_KV_TTL_SECONDS }); } catch (_) {} }
+  }
 
   // 2026-08-09 real evidence (issue #837, PR #919 validation run 31324821631 against main
   // 42507cba, fetchTargetedCandidateBet365's paginated Bet365 recovery): API-Football sometimes
@@ -174,7 +317,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return state.remaining !== null && state.remaining <= 0 ? untilResetMs() : FALLBACK_RETRY_MS;
   }
 
-  async function queuedRequest(task, store, { skipLowRemainingWait = false } = {}) {
+  async function queuedRequest(task, store, { skipLowRemainingWait = false, lane = DEFAULT_API_FOOTBALL_LANE } = {}) {
     const run = state.queue.then(async () => {
       await hydrateFromStore(store);
       const observedAt = now();
@@ -191,6 +334,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       const response = await task();
       state.lastRequestAt = now();
       updateRateState(response);
+      await bumpDailyQuota(store, lane, now());
       await persistToStore(store);
       return response;
     });
@@ -198,13 +342,31 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return run;
   }
 
-  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false, store = null } = {}) {
+  // Runs BEFORE any real network attempt for a lane-gated call -- the "fail-closed, not
+  // fail-loud-and-wasteful" requirement. A refusal here never touches metrics.executed/planned's
+  // real-request semantics beyond the dedicated blockedByBudget counter, and never calls
+  // fetchImpl at all.
+  async function admitOrThrow(lane, store) {
+    await hydrateDailyQuota(store, now());
+    const gate = evaluateLaneBudget(lane, now());
+    if (gate.allowed) return;
+    metrics.blockedByBudget += 1;
+    const error = new Error(`api_football_budget_blocked_${gate.reason}`);
+    error.blocked = true;
+    error.classification = gate.reason;
+    error.lane = lane;
+    throw error;
+  }
+
+  async function requestRows({ url, headers = {}, fetchImpl = fetch, onResponse, returnPayload = false, store = null, lane = DEFAULT_API_FOOTBALL_LANE } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    const normalizedLane = normalizeApiFootballLane(lane);
     metrics.planned += 1;
+    await admitOrThrow(normalizedLane, store);
     let skipLowRemainingWaitNextAttempt = false;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
       metrics.executed += 1;
-      const response = await queuedRequest(() => fetchImpl(url, { headers }), store, { skipLowRemainingWait: skipLowRemainingWaitNextAttempt });
+      const response = await queuedRequest(() => fetchImpl(url, { headers }), store, { skipLowRemainingWait: skipLowRemainingWaitNextAttempt, lane: normalizedLane });
       skipLowRemainingWaitNextAttempt = false;
       const responseMetadata = typeof onResponse === 'function' ? onResponse(response) : null;
       let payload = null;
@@ -220,6 +382,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         await persistToStore(store);
         metrics.rateLimited += 1;
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+        await persistDailyExhaustionIfNeeded(observation, store, now());
         // 2026-08-06 real evidence (audit-only scan run 31130500220): a bare per-minute 429 with
         // no Retry-After header still triggered the one bounded retry, which waited ~60s
         // (untilResetMs()) for a window that real, concurrent traffic kept saturated the whole
@@ -262,6 +425,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       if (Number(response?.status) >= 500 && attempt < MAX_RETRIES) { metrics.retried += 1; await sleepImpl(FALLBACK_RETRY_MS); continue; }
       if (!response?.ok) {
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+        await persistDailyExhaustionIfNeeded(observation, store, now());
         const error = new Error(`api_football_http_${response?.status || 'unknown'}`);
         error.providerQuota = responseMetadata;
         error.classification = observation.classification;
@@ -269,6 +433,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
       }
       if (detail) {
         const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+        await persistDailyExhaustionIfNeeded(observation, store, now());
         const error = new Error(`api_football_error_${detail}`);
         error.providerQuota = responseMetadata;
         error.classification = observation.classification;
@@ -288,11 +453,13 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // and it never retries on a 429/daily-limit response -- a single real, minimal call, not a
   // scan. Shares the same serialized queue and the same recordObservation()/classifier as
   // requestRows(), so a failure here is diagnosed identically.
-  async function requestStatus({ url, headers = {}, fetchImpl = fetch, store = null } = {}) {
+  async function requestStatus({ url, headers = {}, fetchImpl = fetch, store = null, lane = DEFAULT_API_FOOTBALL_LANE } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    const normalizedLane = normalizeApiFootballLane(lane);
     metrics.planned += 1;
+    await admitOrThrow(normalizedLane, store);
     metrics.executed += 1;
-    const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
+    const response = await queuedRequest(() => fetchImpl(url, { headers }), store, { lane: normalizedLane });
     let payload = null;
     try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
     const detail = flattenErrors(payload?.errors);
@@ -303,6 +470,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         metrics.rateLimited += 1;
       }
       const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+      await persistDailyExhaustionIfNeeded(observation, store, now());
       const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
       error.classification = observation.classification;
       error.observation = observation;
@@ -325,11 +493,13 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // retry on a rate-limited response (kept deliberately conservative -- callers of this endpoint
   // are expected to be low-frequency, budget-bounded backfill lanes, not something that should
   // ever auto-retry into a second real request on its own).
-  async function requestObject({ url, headers = {}, fetchImpl = fetch, store = null } = {}) {
+  async function requestObject({ url, headers = {}, fetchImpl = fetch, store = null, lane = DEFAULT_API_FOOTBALL_LANE } = {}) {
     if (!url) throw new Error('api_football_url_required');
+    const normalizedLane = normalizeApiFootballLane(lane);
     metrics.planned += 1;
+    await admitOrThrow(normalizedLane, store);
     metrics.executed += 1;
-    const response = await queuedRequest(() => fetchImpl(url, { headers }), store);
+    const response = await queuedRequest(() => fetchImpl(url, { headers }), store, { lane: normalizedLane });
     let payload = null;
     try { payload = await response.json(); } catch (_) { if (response?.ok) throw new Error('api_football_invalid_json'); }
     const detail = flattenErrors(payload?.errors);
@@ -340,6 +510,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
         metrics.rateLimited += 1;
       }
       const observation = recordObservation({ url, response, status: response?.status, bodyErrorText: detail, cooldownActive: false });
+      await persistDailyExhaustionIfNeeded(observation, store, now());
       const error = new Error(detail ? `api_football_error_${detail}` : `api_football_http_${response?.status || 'unknown'}`);
       error.classification = observation.classification;
       error.observation = observation;
@@ -350,8 +521,46 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
     return { response: payload?.response ?? null, httpStatus: response?.status ?? null };
   }
 
-  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved, metrics: { ...metrics } }; }
-  return { requestRows, requestStatus, requestObject, snapshot };
+  // Real, honest numbers only -- see the module-level comment at the top of this file. `dailyQuota`
+  // reflects exactly what THIS isolate currently knows (in-memory state, possibly hydrated from KV
+  // the last time a real request ran) -- snapshotAsync() below does a fresh, zero-cost KV read
+  // first for a caller (e.g. an operations status endpoint) that needs the most current
+  // cross-isolate picture without spending any real provider quota to get it.
+  function dailyQuotaSnapshot(atMs) {
+    ensureDailyQuotaFresh(atMs);
+    const critical = criticalRequestsToday();
+    const backfillUsed = state.dailyQuota.byLane.backfill || 0;
+    const backfillAllowed = Math.floor(critical * BACKFILL_RESERVE_RATIO);
+    return {
+      day: state.dailyQuota.day,
+      totalRequestsToday: state.dailyQuota.total,
+      byLane: { ...state.dailyQuota.byLane },
+      exhaustion: {
+        active: dailyExhaustionActive(atMs),
+        day: state.dailyExhaustion?.day ?? null,
+        observedAt: state.dailyExhaustion?.observedAt ?? null,
+        requestsAtExhaustion: state.dailyExhaustion?.requestsAtExhaustion ?? null
+      },
+      reservation: {
+        criticalLanes: [...API_FOOTBALL_CRITICAL_LANES],
+        backfillReserveRatio: BACKFILL_RESERVE_RATIO,
+        criticalRequestsToday: critical,
+        backfillRequestsToday: backfillUsed,
+        backfillAllowedToday: backfillAllowed,
+        backfillRemainingToday: Math.max(0, backfillAllowed - backfillUsed)
+      }
+    };
+  }
+  function snapshot() { return { lastRequestAt: state.lastRequestAt, windowStartedAt: state.windowStartedAt, limit: state.limit, remaining: state.remaining, lastObserved: state.lastObserved, metrics: { ...metrics }, dailyQuota: dailyQuotaSnapshot(now()) }; }
+  // Zero-provider-cost: only ever reads KV (never calls fetchImpl), so it is exempt from the
+  // budget it reports on, matching the "aggregating already-persisted data is not subject to the
+  // budget" requirement. Intended for operations/readiness status surfaces.
+  async function snapshotAsync(store) {
+    await hydrateFromStore(store);
+    await hydrateDailyQuota(store, now());
+    return snapshot();
+  }
+  return { requestRows, requestStatus, requestObject, snapshot, snapshotAsync };
 }
 
 const singleton = createApiFootballBackpressure();
@@ -365,11 +574,19 @@ module.exports = {
   SHORT_RETRY_JITTER_MS,
   RATE_STATE_KV_KEY,
   RATE_STATE_KV_TTL_SECONDS,
+  API_FOOTBALL_LANES,
+  API_FOOTBALL_CRITICAL_LANES,
+  DEFAULT_API_FOOTBALL_LANE,
+  BACKFILL_RESERVE_RATIO,
+  DAILY_QUOTA_KV_KEY_PREFIX,
+  DAILY_QUOTA_KV_TTL_SECONDS,
+  DAILY_EXHAUSTION_KV_KEY,
   createApiFootballBackpressure,
   requestApiFootballRows: singleton.requestRows,
   requestApiFootballStatus: singleton.requestStatus,
   requestApiFootballObject: singleton.requestObject,
   apiFootballRateSnapshot: singleton.snapshot,
+  apiFootballRateSnapshotAsync: singleton.snapshotAsync,
   isRateLimited,
   flattenErrors,
   classifyApiFootballError
