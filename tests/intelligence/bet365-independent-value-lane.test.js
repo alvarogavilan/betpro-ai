@@ -43,8 +43,11 @@ test('draw-no-bet expected value is settlement-aware and includes the push',()=>
   assert.ok(Math.abs(sporting.expectedReturn(profile,1.6)-0.08)<1e-12);
 });
 
-test('corners and cards remain consensus-only until dedicated independent models exist',()=>{
-  assert.equal(analysis.independentValueSupported({market:'total_corners',period:'full_match',line:9.5}),false);
+test('total corners is admitted to the independent lane only for exact full-match half-lines; cards remain unsupported',()=>{
+  assert.equal(analysis.independentValueSupported({market:'total_corners',period:'full_match',line:9.5}),true);
+  assert.equal(analysis.independentValueSupported({market:'total_corners',period:'full_match',line:9}),false);
+  assert.equal(analysis.independentValueSupported({market:'total_corners',period:'first_half',line:4.5}),false);
+  assert.equal(analysis.independentValueSupported({market:'total_corners',period:'full_match'}),false);
   assert.equal(analysis.independentValueSupported({market:'total_cards',period:'full_match',line:4.5}),false);
   assert.equal(analysis.independentValueSupported({market:'total_goals',period:'full_match',line:2.5}),true);
 });

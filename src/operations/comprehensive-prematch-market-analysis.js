@@ -10,7 +10,11 @@ const INDEPENDENT_PENDING_BLOCKER='SINGLE_BOOKMAKER_SPORTING_EVIDENCE_REQUIRED';
 // resolved to home/away/draw, so they are no longer permanently unsupported here. Unlike
 // total_goals/team_total_goals, Asian handicaps legitimately use whole, half AND quarter lines
 // (e.g. -0.25), so they are gated on any real finite line, not halfLine()'s half-line-only check.
-const INDEPENDENT_VALUE_FAMILIES=Object.freeze(new Set(['match_winner','double_chance','draw_no_bet','total_goals','btts','team_total_goals','first_team_to_score','last_team_to_score','odd_even_goals','clean_sheet','win_to_nil','asian_handicap','european_handicap']));
+// 2026-09-05 (#1353 follow-through): total_corners now has a dedicated independent model fed only
+// by real API-Football Corner Kicks history already joined into sportingAnalysis. This admission
+// gate merely allows those exact full-match half-line markets to reach that model; it does not
+// derive probability from Bet365 or relax any EV/edge/human-review safeguard.
+const INDEPENDENT_VALUE_FAMILIES=Object.freeze(new Set(['match_winner','double_chance','draw_no_bet','total_goals','btts','team_total_goals','first_team_to_score','last_team_to_score','odd_even_goals','clean_sheet','win_to_nil','asian_handicap','european_handicap','total_corners']));
 const HANDICAP_FAMILIES=Object.freeze(new Set(['asian_handicap','european_handicap']));
 
 function clean(value){return String(value??'').trim();}
@@ -19,7 +23,7 @@ function mean(values){return values.reduce((sum,value)=>sum+value,0)/(values.len
 function stddev(values){const average=mean(values);return Math.sqrt(mean(values.map(value=>(value-average)**2)));}
 function probabilityMass(value={}){return taxonomy.canonicalMarketFamily(value.family||value.market)==='double_chance'?2:1;}
 function halfLine(value){const line=Number(value);return Number.isFinite(line)&&Math.abs(line*2-Math.round(line*2))<1e-9&&Math.abs(Math.round(line*2)%2)===1;}
-function independentValueSupported(value={}){const dimensions=taxonomy.marketDimensions(value);if(dimensions.period!=='full_match'||!INDEPENDENT_VALUE_FAMILIES.has(dimensions.family))return false;if(['total_goals','team_total_goals'].includes(dimensions.family)&&!halfLine(dimensions.line))return false;if(HANDICAP_FAMILIES.has(dimensions.family)&&!Number.isFinite(dimensions.line))return false;return true;}
+function independentValueSupported(value={}){const dimensions=taxonomy.marketDimensions(value);if(dimensions.period!=='full_match'||!INDEPENDENT_VALUE_FAMILIES.has(dimensions.family))return false;if(['total_goals','team_total_goals','total_corners'].includes(dimensions.family)&&!halfLine(dimensions.line))return false;if(HANDICAP_FAMILIES.has(dimensions.family)&&!Number.isFinite(dimensions.line))return false;return true;}
 function freshTimestamp(market={},payload={},nowMs=Date.now()){
   const timestamp=market.updatedAt||market.timestamp||payload.updatedAt||null,ageMs=nowMs-Date.parse(timestamp||'');
   return Number.isFinite(ageMs)&&ageMs>=0&&ageMs<=MAX_QUOTE_AGE_MS?timestamp:null;
@@ -86,7 +90,7 @@ function pipelineOpportunities(analysis={}){
 }
 function summarizeMarketAnalysis(events=[]){
   const rows=Array.isArray(events)?events:[],coverage=coverageRows(rows),exactCoverage=exactConsensusCoverage(rows),consensus=consensusOpportunities(rows),independent=independentBet365Opportunities(rows),opportunities=[...consensus,...independent].slice(0,MAX_OPPORTUNITIES),families={};for(const row of coverage){if(!families[row.family])families[row.family]={events:0,quotes:0,identities:0};families[row.family].events+=row.events;families[row.family].quotes+=row.quotes;families[row.family].identities++;}
-  return{version:'betpro-comprehensive-prematch-market-analysis-v4',eventsAnalyzed:rows.length,quotesAnalyzed:rows.reduce((sum,event)=>sum+(Array.isArray(event?.odds)?event.odds.length:0),0),families,coverage,exactConsensusCoverage:exactCoverage,opportunities,consensusOpportunities:consensus.length,independentBet365Candidates:independent.length,positiveValueOpportunities:consensus.filter(item=>item.expectedValue>0&&item.edge>0).length,analyzedFamilies:[...taxonomy.ANALYZED_PREMATCH_MARKET_FAMILIES],autoEligibleFamilies:[...taxonomy.AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES],independentValueFamilies:[...INDEPENDENT_VALUE_FAMILIES],safety:{exactPeriod:true,exactLine:true,exactTeam:true,exactPlayer:true,bet365RequiredForPick:true,consensusLaneRequiresThreeCompleteBookmakers:true,independentLaneRequiresConservativeSportingLowerBound:true,independentLanePrivateHumanReviewOnly:true,independentCornersAndCardsDisabled:true,exploratoryMarketsNotAutoPublished:true,doubleChanceProbabilityMass:2}};
+  return{version:'betpro-comprehensive-prematch-market-analysis-v4',eventsAnalyzed:rows.length,quotesAnalyzed:rows.reduce((sum,event)=>sum+(Array.isArray(event?.odds)?event.odds.length:0),0),families,coverage,exactConsensusCoverage:exactCoverage,opportunities,consensusOpportunities:consensus.length,independentBet365Candidates:independent.length,positiveValueOpportunities:consensus.filter(item=>item.expectedValue>0&&item.edge>0).length,analyzedFamilies:[...taxonomy.ANALYZED_PREMATCH_MARKET_FAMILIES],autoEligibleFamilies:[...taxonomy.AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES],independentValueFamilies:[...INDEPENDENT_VALUE_FAMILIES],safety:{exactPeriod:true,exactLine:true,exactTeam:true,exactPlayer:true,bet365RequiredForPick:true,consensusLaneRequiresThreeCompleteBookmakers:true,independentLaneRequiresConservativeSportingLowerBound:true,independentLanePrivateHumanReviewOnly:true,independentTotalCornersEnabledFromRealHistoricalStatistics:true,independentCardsDisabled:true,exploratoryMarketsNotAutoPublished:true,doubleChanceProbabilityMass:2}};
 }
 function mergeMarketAnalysisEvents(existing=[],incoming=[]){
   const map=new Map();
