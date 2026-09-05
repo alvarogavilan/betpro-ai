@@ -6,7 +6,11 @@ const STATUS_NOTIFICATION_DISABLED_REASON='CEO_STATUS_TELEGRAM_DISABLED';
 const STATUS_NOTIFICATION_KEY_PREFIX='scheduler:pick-lanes:prematch-status-notified:v1:';
 const FORENSIC_NOTIFICATION_KEY_PREFIX='scheduler:pick-lanes:prematch-forensic-notified:v1:';
 
-function safeNumber(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+function safeNumber(value){
+  if(value===null||value===undefined||value==='')return null;
+  const parsed=Number(value);
+  return Number.isFinite(parsed)?parsed:null;
+}
 function safeText(value,max=120){const text=String(value??'').trim();return text?text.slice(0,max):null;}
 function safeAggregate(row={},identityFields=[]){
   const out={};
@@ -29,11 +33,13 @@ function safeExpectedValueDecomposition(input={}){
   return{byFamily,byLeague,byMarketSelection,selectionLevelAggregateNoCandidateIdentity:true,rawOddsExcluded:true};
 }
 function html(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function signed(value){const n=safeNumber(value);return n===null?'—':`${n>0?'+':''}${n}%`;}
-function pct(value){const n=safeNumber(value);return n===null?'—':`${n}%`;}
+function signed(value){const n=safeNumber(value);return n===null?'N/D':`${n>0?'+':''}${n}%`;}
+function pct(value){const n=safeNumber(value);return n===null?'N/D':`${n}%`;}
 function prematchRunIdentity(status={}){return safeText(status?.prematch?.lastRealRunAt)||safeText(status?.lastRealPrematchRunAt)||null;}
 function notificationKey(runIdentity){return runIdentity?`${STATUS_NOTIFICATION_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
 function forensicNotificationKey(runIdentity){return runIdentity?`${FORENSIC_NOTIFICATION_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
+function reviewsReady(status={}){return safeNumber(status?.prematch?.reviewsRequested)??safeNumber(status?.prematch?.candidates)??0;}
+function shouldPushRoutinePrematchNotification(status={}){return reviewsReady(status)>0;}
 function positiveSelectionRows(status={}){
   const rows=Array.isArray(status?.prematch?.expectedValueDecomposition?.byMarketSelection)?status.prematch.expectedValueDecomposition.byMarketSelection:[];
   return rows.filter(row=>(safeNumber(row.positiveEvCount)??0)>0||(safeNumber(row.avgExpectedValuePct)??0)>0)
@@ -49,11 +55,11 @@ function closestSelectionRows(status={},limit=12){
 }
 function statusMessage(status={}){
   const prematch=status?.prematch||{},rows=positiveSelectionRows(status),run=prematchRunIdentity(status),parts=[
-    '⚙️ <b>BETPRO AI · PREMATCH REAL</b>',
+    '🎯 <b>BETPRO AI · REVISIÓN HUMANA PREMATCH</b>',
     '',
     `Run: <code>${html(run||'sin timestamp')}</code>`,
     `Eventos: <b>${safeNumber(prematch.eventsReceived)??0}</b> · oportunidades: <b>${safeNumber(prematch.opportunitiesAccepted)??0}</b>`,
-    `Revisión humana lista: <b>${safeNumber(prematch.reviewsRequested)??safeNumber(prematch.candidates)??0}</b>`,
+    `Revisión humana lista: <b>${reviewsReady(status)}</b>`,
     `Bloqueo más cercano: <code>${html(safeText(prematch.nearestBlocker)||'NINGUNO')}</code>`
   ];
   if(rows.length){parts.push('','<b>Value positivo por selección/línea</b>');for(const row of rows){const line=row.line===null||row.line===undefined?'—':row.line;parts.push(`• ${html(row.family||'mercado')} · ${html(row.selection||'selección')} · línea ${html(line)} · ${html(row.period||'full_match')} · BetPro ${pct(row.avgBetProProbabilityPct)} · BE365 ${pct(row.avgBet365BreakEvenProbabilityPct)} · edge ${signed(row.avgEdgePct)} · EV ${signed(row.avgExpectedValuePct)} · n+ ${safeNumber(row.positiveEvCount)??0}`);}}
@@ -128,10 +134,12 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
   }catch(error){
     persistence={ok:false,persisted:false,error:'PICK_LANE_STATUS_PERSIST_FAILED',detail:String(error?.message||error).slice(0,160)};
   }
-  const notification=await notifyPickLaneOperationalStatus(env,notificationStatus,options);
-  const forensic=await notifyLatestPrematchForensicOnce(env,notificationStatus,options);
-  return{status:notificationStatus,persistence,notification:{ok:notification.ok===true,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,privateDestination:true,messageReceiptPresent:notification.messageReceiptPresent===true,chatReceiptPresent:notification.chatReceiptPresent===true,error:notification.error||null},forensic:{ok:forensic.ok===true,notified:forensic.notified===true,idempotent:forensic.idempotent===true,skipped:forensic.skipped||null,privateDestination:true,messageReceiptPresent:forensic.messageReceiptPresent===true,chatReceiptPresent:forensic.chatReceiptPresent===true,error:forensic.error||null}};
+  const notification=shouldPushRoutinePrematchNotification(notificationStatus)
+    ?await notifyPickLaneOperationalStatus(env,notificationStatus,options)
+    :{ok:true,notified:false,idempotent:true,skipped:'PREMATCH_NO_HUMAN_REVIEW_ACTION',privateDestination:true};
+  const forensic={ok:true,notified:false,idempotent:true,skipped:'PREMATCH_FORENSIC_PUSH_DISABLED',privateDestination:true};
+  return{status:notificationStatus,persistence,notification:{ok:notification.ok===true,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,privateDestination:true,messageReceiptPresent:notification.messageReceiptPresent===true,chatReceiptPresent:notification.chatReceiptPresent===true,error:notification.error||null},forensic:{ok:forensic.ok===true,notified:forensic.notified===true,idempotent:forensic.idempotent===true,skipped:forensic.skipped||null,privateDestination:true,messageReceiptPresent:false,chatReceiptPresent:false,error:null}};
 }
 
-export{STATUS_NOTIFICATION_DISABLED_REASON,STATUS_NOTIFICATION_KEY_PREFIX,FORENSIC_NOTIFICATION_KEY_PREFIX,safeExpectedValueDecomposition,positiveSelectionRows,closestSelectionRows,statusMessage,forensicStatusMessage,prematchRunIdentity,notificationKey,forensicNotificationKey};
+export{STATUS_NOTIFICATION_DISABLED_REASON,STATUS_NOTIFICATION_KEY_PREFIX,FORENSIC_NOTIFICATION_KEY_PREFIX,safeExpectedValueDecomposition,positiveSelectionRows,closestSelectionRows,statusMessage,forensicStatusMessage,prematchRunIdentity,notificationKey,forensicNotificationKey,shouldPushRoutinePrematchNotification};
 export default{...telemetry.default,notifyPickLaneOperationalStatus,notifyLatestPrematchForensicOnce,reportPickLaneOperationalCycle};
