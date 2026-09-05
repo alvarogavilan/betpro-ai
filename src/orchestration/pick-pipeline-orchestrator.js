@@ -199,8 +199,10 @@ function decompositionAggregate(rows){
 function buildExpectedValueDecomposition(processed=[]){
   const rows=processed.map(item=>{
     const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue),blockedReasons=opportunity.blockedReasons||[],fetchErrors=[...new Set(historicalFetchAttempts(event).map(attempt=>attempt?.error).filter(Boolean))];
+    const selection=String(event.selection||opportunity.selection||'').trim().toLowerCase()||null,line=finite(event.line??opportunity.line),period=String(event.period||'full_match').trim()||'full_match';
     return{
       family:event.family||opportunity.market||'sin_identidad_de_mercado_determinable',
+      selection,line,period,
       league:event.competition||event.league||null,
       sport:event.sport||null,
       modelProbabilityPct,
@@ -214,15 +216,20 @@ function buildExpectedValueDecomposition(processed=[]){
       evEvaluationStatus:evEvaluationStatus(blockedReasons)
     };
   });
-  const byFamily=new Map(),byLeague=new Map();
+  const byFamily=new Map(),byLeague=new Map(),byMarketSelection=new Map();
   for(const row of rows){
     if(!byFamily.has(row.family))byFamily.set(row.family,[]);
     byFamily.get(row.family).push(row);
     if(row.league){if(!byLeague.has(row.league))byLeague.set(row.league,[]);byLeague.get(row.league).push(row);}
+    const selectionKey=[row.family,row.selection||'unknown',row.line===null?'no_line':String(row.line),row.period].join('|');
+    if(!byMarketSelection.has(selectionKey))byMarketSelection.set(selectionKey,[]);
+    byMarketSelection.get(selectionKey).push(row);
   }
   return{
     byFamily:[...byFamily.entries()].map(([family,familyRows])=>({family,...decompositionAggregate(familyRows)})).sort((a,b)=>b.sampleSize-a.sampleSize),
-    byLeague:[...byLeague.entries()].map(([league,leagueRows])=>({league,...decompositionAggregate(leagueRows)})).sort((a,b)=>b.sampleSize-a.sampleSize)
+    byLeague:[...byLeague.entries()].map(([league,leagueRows])=>({league,...decompositionAggregate(leagueRows)})).sort((a,b)=>b.sampleSize-a.sampleSize),
+    byMarketSelection:[...byMarketSelection.values()].map(selectionRows=>({family:selectionRows[0].family,selection:selectionRows[0].selection,line:selectionRows[0].line,period:selectionRows[0].period,...decompositionAggregate(selectionRows)})).sort((a,b)=>b.positiveEvCount-a.positiveEvCount||b.sampleSize-a.sampleSize),
+    selectionLevelAggregateNoCandidateIdentity:true
   };
 }
 async function orchestratePickPipeline(input={}){
