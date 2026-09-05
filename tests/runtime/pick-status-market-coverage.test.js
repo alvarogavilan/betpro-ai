@@ -24,7 +24,16 @@ function cachedFeedResult(){
       {family:'match_winner',requested:20,normalized:20,exactIdentity:18,threeOrMoreBookmakers:0,bet365Verified:18,positiveValue:3,committeeApproved:1,eligibleForReview:1,rejectionReasons:{}},
       {family:'both_teams_to_score',requested:15,normalized:6,exactIdentity:2,threeOrMoreBookmakers:0,bet365Verified:1,positiveValue:0,committeeApproved:0,eligibleForReview:0,rejectionReasons:{stale_quote:9}},
       {family:'total_goals_over_2_5',requested:12,normalized:3,exactIdentity:1,threeOrMoreBookmakers:0,bet365Verified:0,positiveValue:0,committeeApproved:0,eligibleForReview:0,rejectionReasons:{market_incomplete:9}}
-    ]
+    ],
+    expectedValueDecomposition:{
+      byFamily:[
+        {family:'match_winner',sampleSize:18,avgBetProProbabilityPct:41.2,avgBet365BreakEvenProbabilityPct:47.8,avgEdgePct:-6.6,avgExpectedValuePct:-3.1,positiveEvCount:1,nonPositiveEvCount:17,valueLanes:['BET365_INDEPENDENT']},
+        {family:'total_corners',sampleSize:4,avgBetProProbabilityPct:38.5,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-13.6,avgExpectedValuePct:-9.4,positiveEvCount:0,nonPositiveEvCount:4,valueLanes:['BET365_INDEPENDENT']}
+      ],
+      byLeague:[
+        {league:'Premier League',sampleSize:9,avgBetProProbabilityPct:40.0,avgBet365BreakEvenProbabilityPct:46.0,avgEdgePct:-6.0,avgExpectedValuePct:-2.8,positiveEvCount:1,nonPositiveEvCount:8,valueLanes:['BET365_INDEPENDENT']}
+      ]
+    }
   };
 }
 
@@ -61,4 +70,35 @@ test('market coverage never carries per-candidate detail -- only the aggregate f
   const status=await publicPickStatus(environment());
   const allowedFamilyKeys=new Set(['family','requested','normalized','exactIdentity','threeOrMoreBookmakers','bet365Verified','positiveValue','committeeApproved','eligibleForReview','rejectionReasons']);
   for(const row of status.marketCoverage.families)for(const key of Object.keys(row))assert.ok(allowedFamilyKeys.has(key),`unexpected field leaked onto a public market-coverage row: ${key}`);
+});
+
+// 2026-09-05 (owner directive): "necesitamos ver la descomposicion concreta de
+// NON_POSITIVE_EXPECTED_VALUE -- probabilidades BetPro, break-even Bet365 y que familias de
+// mercado lo sufren ... asegurate que abarca todo el mercado de opciones, no solo resultados."
+test('public pick status surfaces the real, already-computed EV decomposition by family and by league',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment());
+  assert.ok(status.expectedValueDecomposition);
+  assert.equal(status.expectedValueDecomposition.byFamily.length,2);
+  const cornersRow=status.expectedValueDecomposition.byFamily.find(row=>row.family==='total_corners');
+  assert.ok(cornersRow,'expected a non-match_winner family to be present in the decomposition');
+  assert.equal(cornersRow.avgBetProProbabilityPct,38.5);
+  assert.equal(cornersRow.avgBet365BreakEvenProbabilityPct,52.1);
+  assert.equal(cornersRow.nonPositiveEvCount,4);
+  assert.equal(status.expectedValueDecomposition.byLeague[0].league,'Premier League');
+  assert.equal(status.safety.expectedValueDecompositionAggregateOnly,true);
+});
+
+test('expected value decomposition is null (never throws) when no cycle has run yet',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment(null));
+  assert.equal(status.ok,true);
+  assert.equal(status.expectedValueDecomposition,null);
+});
+
+test('expected value decomposition never carries per-candidate detail -- only aggregate fields',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment());
+  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','valueLanes']);
+  for(const row of[...status.expectedValueDecomposition.byFamily,...status.expectedValueDecomposition.byLeague])for(const key of Object.keys(row))assert.ok(allowedRowKeys.has(key),`unexpected field leaked onto a public EV-decomposition row: ${key}`);
 });

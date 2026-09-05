@@ -116,6 +116,56 @@ function buildCanonicalPick(event,opportunity,clv,kelly,gate=publishabilityGate(
 function composeTweetPreview(pick){if(!pick)return'';const odds=pick.odds.referenceBookmakerVerified?` · ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}`:'',rationale=pick.explanation?.grounded?.marketFactors?.[0]||pick.explanation?.grounded?.summary||'';return trimText(`🧠 BetPro AI Radar\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}\n\n${rationale}\nEV: ${pick.intelligence.expectedValuePct>=0?'+':''}${pick.intelligence.expectedValuePct}%\n\nDraft para revisión humana.`);}
 function composeTelegramPreview(pick){if(!pick)return'';const odds=pick.odds.referenceBookmakerVerified?`\nCuota verificada: ${pick.odds.referenceBookmaker} @${pick.odds.referenceBookmakerOdd}`:'',depth=pick.intelligence.valueLane==='BET365_INDEPENDENT'?'\nValidación: Bet365 + modelo deportivo independiente conservador; sin consenso completo de tres casas.':'\nValidación: Bet365 + consenso exacto de mercado.',grounded=pick.explanation?.grounded,factors=[...(grounded?.sportingFactors||[]),...(grounded?.marketFactors||[])].slice(0,4).map(item=>`• ${item}`).join('\n'),risks=(grounded?.risks||[]).slice(0,3).map(item=>`• ${item}`).join('\n');return`💎 BETPRO AI · PICK DRAFT\n\n${pick.fixture.label}\n${pick.market.name} · ${pick.market.selection}${odds}${depth}\n\nFundamentos:\n${factors||'• Evidencia validada por el comité.'}\n\nRiesgos:\n${risks||'• Sin riesgos materiales adicionales detectados.'}\n\nScore: ${pick.intelligence.betProScore}/100 · EV: ${pick.intelligence.expectedValuePct>=0?'+':''}${pick.intelligence.expectedValuePct}%\n\nEstado: revisión humana obligatoria. No enviado a Telegram.`;}
 function metricsFrom(processed,picks,consolidatedAlternatives=0){const blocked=processed.filter(item=>item.opportunity.blocked);return{receivedEvents:processed.length,normalizedEvents:processed.length,blockedOpportunities:blocked.length,discardedOpportunities:blocked.length,picksReadyForReview:picks.length,committeeApproved:processed.filter(item=>item.gate.dossier?.committee?.approved).length,committeeRejected:processed.filter(item=>item.gate.dossier&&!item.gate.dossier.committee.approved).length,consensusPicks:picks.filter(item=>item.intelligence.valueLane==='CONSENSUS').length,independentBet365Picks:picks.filter(item=>item.intelligence.valueLane==='BET365_INDEPENDENT').length,averageScore:round2(picks.reduce((sum,pick)=>sum+pick.intelligence.betProScore,0)/(picks.length||1)),averageExpectedValuePct:round2(picks.reduce((sum,pick)=>sum+pick.intelligence.expectedValuePct,0)/(picks.length||1)),bestPickId:picks[0]?.id||null,consolidatedAlternativeOpportunities:consolidatedAlternatives};}
+// 2026-09-05 (P0 owner ask, issue #837): NON_POSITIVE_EXPECTED_VALUE was only ever visible as an
+// aggregate count -- no visibility into WHICH market families/leagues it hits, or whether BetPro's
+// own modeled probability is running close to Bet365's break-even (real market friction) or
+// systematically below it (a genuine model-calibration problem). Every input used here already
+// exists in-memory on `event`/`opportunity` at this exact point (modelProbabilityPct is BetPro's
+// own independent/hybrid sporting-model probability -- see sporting-probability-model.js's
+// applyIndependentModel/applySportingProbabilityModel -- and 100/odd is Bet365's own break-even
+// probability, the same math each of those functions already uses internally); this only
+// aggregates it by family/league instead of discarding it once the gate decision is made. Every
+// row here is an AVERAGE across candidates (no individual odds, team names, or bookmaker identity
+// exposed) -- same safety posture as marketFamilySurvivalTable's existing counts-only aggregation.
+function averageOf(values){const finiteValues=values.filter(value=>Number.isFinite(value));return finiteValues.length?round2(finiteValues.reduce((sum,value)=>sum+value,0)/finiteValues.length):null;}
+function decompositionAggregate(rows){
+  return{
+    sampleSize:rows.length,
+    avgBetProProbabilityPct:averageOf(rows.map(row=>row.modelProbabilityPct)),
+    avgBet365BreakEvenProbabilityPct:averageOf(rows.map(row=>row.breakEvenProbabilityPct)),
+    avgEdgePct:averageOf(rows.map(row=>row.edgePct)),
+    avgExpectedValuePct:averageOf(rows.map(row=>row.expectedValuePct)),
+    positiveEvCount:rows.filter(row=>Number(row.expectedValuePct)>0).length,
+    nonPositiveEvCount:rows.filter(row=>row.rejectedNonPositiveEv).length,
+    valueLanes:[...new Set(rows.map(row=>row.valueLane).filter(Boolean))]
+  };
+}
+function buildExpectedValueDecomposition(processed=[]){
+  const rows=processed.map(item=>{
+    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue);
+    return{
+      family:event.family||opportunity.market||'sin_identidad_de_mercado_determinable',
+      league:event.competition||event.league||null,
+      sport:event.sport||null,
+      modelProbabilityPct,
+      breakEvenProbabilityPct,
+      edgePct:modelProbabilityPct!==null&&breakEvenProbabilityPct!==null?round2(modelProbabilityPct-breakEvenProbabilityPct):finite(opportunity.expectedEdge),
+      expectedValuePct,
+      valueLane:event.valueLane||event.consensusTrace?.valueLane||null,
+      rejectedNonPositiveEv:(opportunity.blockedReasons||[]).includes('NON_POSITIVE_EXPECTED_VALUE')
+    };
+  });
+  const byFamily=new Map(),byLeague=new Map();
+  for(const row of rows){
+    if(!byFamily.has(row.family))byFamily.set(row.family,[]);
+    byFamily.get(row.family).push(row);
+    if(row.league){if(!byLeague.has(row.league))byLeague.set(row.league,[]);byLeague.get(row.league).push(row);}
+  }
+  return{
+    byFamily:[...byFamily.entries()].map(([family,familyRows])=>({family,...decompositionAggregate(familyRows)})).sort((a,b)=>b.sampleSize-a.sampleSize),
+    byLeague:[...byLeague.entries()].map(([league,leagueRows])=>({league,...decompositionAggregate(leagueRows)})).sort((a,b)=>b.sampleSize-a.sampleSize)
+  };
+}
 async function orchestratePickPipeline(input={}){
   const events=asEvents(input),
     processed=events.map((rawEvent,index)=>{const event=applySportingProbabilityModel(rawEvent),gate=publishabilityGate(event,Date.now(),{enforceCommittee:realMetrics(event)}),normalized=normalizeOpportunity(event,index),opportunity=applyGate(normalized,gate),remoteReal=realMetrics(event),clv=remoteReal?null:calculateClv(event),kelly=remoteReal?null:calculateKelly(event);return{event,opportunity,clv,kelly,gate};}),
@@ -125,7 +175,7 @@ async function orchestratePickPipeline(input={}){
     picks=[...winners].sort(compareOpportunities).map(opportunity=>{const item=byId.get(opportunity.opportunityId);return buildCanonicalPick(item.event,opportunity,item.clv,item.kelly,item.gate,alternativesByWinnerId.get(opportunity.opportunityId)||[]);}),
     bestPick=picks[0]||null,
     consolidatedAlternatives=[...alternativesByWinnerId.values()].reduce((sum,list)=>sum+list.length,0);
-  return{ok:true,mode:MODE,bestPick,picks,tweetPreview:composeTweetPreview(bestPick),telegramPreview:composeTelegramPreview(bestPick),metrics:metricsFrom(processed,picks,consolidatedAlternatives),discarded:processed.filter(item=>item.opportunity.blocked).map(item=>item.opportunity),dossiers:processed.map(item=>item.gate.dossier).filter(Boolean),safety:{...DEFAULT_SAFETY,autopublish:false,telegramPublish:false,independentBet365LanePrivateHumanReviewOnly:true},generatedAt:new Date().toISOString()};
+  return{ok:true,mode:MODE,bestPick,picks,tweetPreview:composeTweetPreview(bestPick),telegramPreview:composeTelegramPreview(bestPick),metrics:metricsFrom(processed,picks,consolidatedAlternatives),discarded:processed.filter(item=>item.opportunity.blocked).map(item=>item.opportunity),dossiers:processed.map(item=>item.gate.dossier).filter(Boolean),expectedValueDecomposition:buildExpectedValueDecomposition(processed),safety:{...DEFAULT_SAFETY,autopublish:false,telegramPublish:false,independentBet365LanePrivateHumanReviewOnly:true},generatedAt:new Date().toISOString()};
 }
 
-module.exports={MODE,orchestratePickPipeline,buildCanonicalPick,composeTweetPreview,composeTelegramPreview,publishabilityGate,referenceQuote,isBet365,selectionLabel,periodLabel,dynamicLine,realMetrics,selectBestPerFixture,evaluatedAlternative};
+module.exports={MODE,orchestratePickPipeline,buildCanonicalPick,composeTweetPreview,composeTelegramPreview,publishabilityGate,referenceQuote,isBet365,selectionLabel,periodLabel,dynamicLine,realMetrics,selectBestPerFixture,evaluatedAlternative,buildExpectedValueDecomposition};

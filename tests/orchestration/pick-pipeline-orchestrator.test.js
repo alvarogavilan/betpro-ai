@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import orchestrator from '../../src/orchestration/pick-pipeline-orchestrator.js';
 
-const { orchestratePickPipeline } = orchestrator;
+const { orchestratePickPipeline, buildExpectedValueDecomposition } = orchestrator;
 
 const events = [
   {
@@ -111,4 +111,60 @@ test('consolidates multiple real opportunities for the same fixture into one win
   const comparisonFactor = result.bestPick.explanation.grounded.marketFactors.find(factor => factor.includes('Comparación explícita de mercados'));
   assert.ok(comparisonFactor, 'expected an explicit market-comparison sentence in marketFactors');
   assert.match(comparisonFactor, /double_chance.*\+9%.*match_winner.*\+4%/);
+});
+
+// 2026-09-05 (P0 owner ask, issue #837): "necesitamos ver la descomposicion concreta de
+// NON_POSITIVE_EXPECTED_VALUE -- probabilidades BetPro, break-even Bet365 y que familias de
+// mercado lo sufren ... asegurate que abarca todo el mercado de opciones, no solo resultados."
+const evDecompositionEvents = [
+  { id: 'd1', eventId: 'evt-d1', home: 'A', away: 'B', competition: 'Premier League', family: 'match_winner', market: 'match_winner', selection: 'home', odd: 2.0, modelProbabilityPct: 40, expectedValue: -4, expectedEdge: -10, confidence: 60, dataQuality: 70, risk: 40 },
+  { id: 'd2', eventId: 'evt-d2', home: 'C', away: 'D', competition: 'Premier League', family: 'total_corners', market: 'total_corners', selection: 'over', odd: 1.9, modelProbabilityPct: 38, expectedValue: -9.4, expectedEdge: -14.6, confidence: 55, dataQuality: 65, risk: 45 },
+  { id: 'd3', eventId: 'evt-d3', home: 'E', away: 'F', competition: 'La Liga', family: 'both_teams_to_score', market: 'both_teams_to_score', selection: 'yes', odd: 1.8, modelProbabilityPct: 60, expectedValue: 8, expectedEdge: 4.4, confidence: 70, dataQuality: 80, risk: 25 }
+];
+
+test('exposes an aggregate-only expected-value decomposition covering the full market menu, not just match_winner', async () => {
+  const result = await orchestratePickPipeline(evDecompositionEvents);
+  const { byFamily, byLeague } = result.expectedValueDecomposition;
+  const families = byFamily.map(row => row.family);
+  assert.ok(families.includes('total_corners'), 'total_corners must appear -- the decomposition must not be limited to match_winner');
+  assert.ok(families.includes('both_teams_to_score'));
+  assert.ok(families.includes('match_winner'));
+
+  const matchWinnerRow = byFamily.find(row => row.family === 'match_winner');
+  assert.equal(matchWinnerRow.sampleSize, 1);
+  assert.equal(matchWinnerRow.avgBetProProbabilityPct, 40);
+  assert.equal(matchWinnerRow.avgBet365BreakEvenProbabilityPct, 50); // break-even = 100 / odd(2.0)
+  assert.equal(matchWinnerRow.avgEdgePct, -10); // BetPro 40% vs Bet365 break-even 50%
+  assert.equal(matchWinnerRow.nonPositiveEvCount, 1);
+  assert.equal(matchWinnerRow.positiveEvCount, 0);
+
+  const bttsRow = byFamily.find(row => row.family === 'both_teams_to_score');
+  assert.equal(bttsRow.nonPositiveEvCount, 0);
+  assert.equal(bttsRow.positiveEvCount, 1);
+
+  const premierLeagueRow = byLeague.find(row => row.league === 'Premier League');
+  assert.equal(premierLeagueRow.sampleSize, 2);
+  assert.equal(premierLeagueRow.nonPositiveEvCount, 2);
+  const laLigaRow = byLeague.find(row => row.league === 'La Liga');
+  assert.equal(laLigaRow.sampleSize, 1);
+});
+
+test('buildExpectedValueDecomposition never exposes odds, team names, or candidate identity -- aggregate fields only', () => {
+  const decomposition = buildExpectedValueDecomposition([
+    { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { opportunityId: 'SECRET-ID', odd: 2.0, modelProbabilityPct: 40, expectedValue: -4, blockedReasons: ['NON_POSITIVE_EXPECTED_VALUE'] } }
+  ]);
+  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'valueLanes']);
+  for (const row of [...decomposition.byFamily, ...decomposition.byLeague]) {
+    for (const key of Object.keys(row)) assert.ok(allowedKeys.has(key), `unexpected field leaked: ${key}`);
+    assert.ok(JSON.stringify(row).indexOf('SECRET-ID') === -1);
+  }
+});
+
+test('buildExpectedValueDecomposition handles a missing odd or league without throwing', () => {
+  const decomposition = buildExpectedValueDecomposition([
+    { event: { family: 'correct_score' }, opportunity: { modelProbabilityPct: 12, expectedValue: -1 } }
+  ]);
+  assert.equal(decomposition.byFamily[0].family, 'correct_score');
+  assert.equal(decomposition.byFamily[0].avgBet365BreakEvenProbabilityPct, null);
+  assert.deepEqual(decomposition.byLeague, []);
 });
