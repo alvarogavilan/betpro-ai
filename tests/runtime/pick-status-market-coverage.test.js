@@ -126,7 +126,7 @@ test('expected value decomposition is null (never throws) when no cycle has run 
 test('expected value decomposition never carries per-candidate detail -- only aggregate fields',async()=>{
   const {publicPickStatus}=await loadModule();
   const status=await publicPickStatus(environment());
-  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','modelNotEvaluatedInsufficientDataCount','modelNotEvaluatedUnsupportedMarketCount','modelEvaluatedMarketDisagreementCount','modelEvaluatedNonPositiveCount','valueLanes']);
+  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','modelNotEvaluatedInsufficientDataCount','modelNotEvaluatedInsufficientDataWithFetchErrorsCount','modelNotEvaluatedUnsupportedMarketCount','modelEvaluatedMarketDisagreementCount','modelEvaluatedNonPositiveCount','valueLanes','distinctHistoricalFetchErrors']);
   for(const row of[...status.expectedValueDecomposition.byFamily,...status.expectedValueDecomposition.byLeague])for(const key of Object.keys(row))assert.ok(allowedRowKeys.has(key),`unexpected field leaked onto a public EV-decomposition row: ${key}`);
 });
 

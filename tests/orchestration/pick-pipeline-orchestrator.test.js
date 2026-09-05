@@ -159,7 +159,7 @@ test('buildExpectedValueDecomposition never exposes odds, team names, or candida
   const decomposition = buildExpectedValueDecomposition([
     { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { opportunityId: 'SECRET-ID', odd: 2.0, modelProbabilityPct: 40, expectedValue: -4, blockedReasons: ['NON_POSITIVE_EXPECTED_VALUE'] } }
   ]);
-  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedInsufficientDataCount', 'modelNotEvaluatedUnsupportedMarketCount', 'modelEvaluatedMarketDisagreementCount', 'modelEvaluatedNonPositiveCount', 'valueLanes']);
+  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedInsufficientDataCount', 'modelNotEvaluatedInsufficientDataWithFetchErrorsCount', 'modelNotEvaluatedUnsupportedMarketCount', 'modelEvaluatedMarketDisagreementCount', 'modelEvaluatedNonPositiveCount', 'valueLanes', 'distinctHistoricalFetchErrors']);
   for (const row of [...decomposition.byFamily, ...decomposition.byLeague]) {
     for (const key of Object.keys(row)) assert.ok(allowedKeys.has(key), `unexpected field leaked: ${key}`);
     assert.ok(JSON.stringify(row).indexOf('SECRET-ID') === -1);
@@ -206,4 +206,38 @@ test('buildExpectedValueDecomposition handles a missing odd or league without th
   assert.equal(decomposition.byFamily[0].family, 'correct_score');
   assert.equal(decomposition.byFamily[0].avgBet365BreakEvenProbabilityPct, null);
   assert.deepEqual(decomposition.byLeague, []);
+});
+
+// 2026-09-05 (P0 owner ask): "dar al modelo los datos historicos reales que le faltan" --
+// intelligence-evidence-join.js's recentRowsForTeam records every real fetch attempt (params,
+// rows, completedRows, error) on event.sportingAnalysis.recentFetchAttempts, but every attempt
+// silently swallows a real provider error and returns an empty array -- indistinguishable from a
+// team that genuinely has fewer than 5 completed matches. This proves the two are told apart.
+test('distinguishes a real provider fetch error from genuinely insufficient historical data', () => {
+  const decomposition = buildExpectedValueDecomposition([
+    // Real pattern: every fallback attempt hit a real provider error (rate limit / quota) --
+    // the "insufficient data" verdict is an artifact of the provider failing, not real scarcity.
+    { event: { family: 'total_corners', competition: 'Dutch Eredivisie', sportingAnalysis: { recentFetchAttempts: {
+      home: [{ params: {}, rows: 0, completedRows: 0, error: 'the_odds_api_http_429' }],
+      away: [{ params: {}, rows: 0, completedRows: 0, error: 'DAILY_QUOTA_EXHAUSTED' }]
+    } } }, opportunity: { odd: 1.9, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['INDEPENDENT_SAMPLE_TOO_SMALL', 'NON_POSITIVE_EXPECTED_VALUE'] } },
+    // Real pattern: every fallback attempt succeeded cleanly and just found few/no completed matches --
+    // a genuine data-availability limitation, not a provider bug.
+    { event: { family: 'total_corners', competition: 'Dutch Eredivisie', sportingAnalysis: { recentFetchAttempts: {
+      home: [{ params: {}, rows: 2, completedRows: 2, error: null }],
+      away: [{ params: {}, rows: 1, completedRows: 1, error: null }]
+    } } }, opportunity: { odd: 1.9, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['INDEPENDENT_SAMPLE_TOO_SMALL', 'NON_POSITIVE_EXPECTED_VALUE'] } }
+  ]);
+  const row = decomposition.byFamily[0];
+  assert.equal(row.modelNotEvaluatedInsufficientDataCount, 2);
+  assert.equal(row.modelNotEvaluatedInsufficientDataWithFetchErrorsCount, 1, 'only the candidate whose fetch attempts actually errored');
+  assert.deepEqual(row.distinctHistoricalFetchErrors.sort(), ['DAILY_QUOTA_EXHAUSTED', 'the_odds_api_http_429']);
+});
+
+test('historical fetch error diagnostics never carry per-candidate detail -- only aggregate fields', () => {
+  const decomposition = buildExpectedValueDecomposition([
+    { event: { family: 'match_winner', sportingAnalysis: { recentFetchAttempts: { home: [{ params: {}, rows: 0, completedRows: 0, error: 'SECRET_INTERNAL_TRACE_ID_123' }] } } }, opportunity: { odd: 2.0, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['INDEPENDENT_SAMPLE_TOO_SMALL', 'NON_POSITIVE_EXPECTED_VALUE'] } }
+  ]);
+  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedInsufficientDataCount', 'modelNotEvaluatedInsufficientDataWithFetchErrorsCount', 'modelNotEvaluatedUnsupportedMarketCount', 'modelEvaluatedMarketDisagreementCount', 'modelEvaluatedNonPositiveCount', 'valueLanes', 'distinctHistoricalFetchErrors']);
+  for (const row of [...decomposition.byFamily, ...decomposition.byLeague]) for (const key of Object.keys(row)) assert.ok(allowedKeys.has(key), `unexpected field leaked: ${key}`);
 });

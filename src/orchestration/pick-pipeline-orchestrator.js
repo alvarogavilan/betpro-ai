@@ -158,6 +158,20 @@ function evEvaluationStatus(blockedReasons=[]){
   if(blockedReasons.some(reason=>MODEL_EVALUATED_NON_POSITIVE_REASONS.has(reason)))return'MODEL_EVALUATED_NON_POSITIVE_VALUE';
   return'MODEL_EVALUATED_POSITIVE_OR_NOT_EV_BLOCKED';
 }
+// 2026-09-05 (P0 owner ask, issue #837): "dar al modelo los datos historicos reales que le faltan"
+// -- MODEL_NOT_EVALUATED_INSUFFICIENT_DATA (deriveLambdas requiring >=5 completed matches for both
+// teams) is ambiguous on its own: intelligence-evidence-join.js's recentRowsForTeam already tries
+// up to 8 real fallback API-Football queries per team and records every attempt (params, rows,
+// completedRows, error) in event.sportingAnalysis.recentFetchAttempts -- but every one of those
+// attempts silently swallows a real provider error (rate limit, daily quota exhaustion, HTTP
+// failure) and returns an empty array, indistinguishable downstream from "this team genuinely has
+// fewer than 5 completed matches available". Surfacing whether any real attempt actually errored
+// (vs. every attempt succeeding with a clean, small result) tells apart a fixable provider/pacing
+// bug from a genuine data-availability limit -- never fabricates or lowers the >=5 threshold.
+function historicalFetchAttempts(event={}){
+  const recent=event.sportingAnalysis?.recentFetchAttempts||{};
+  return[...(Array.isArray(recent.home)?recent.home:[]),...(Array.isArray(recent.away)?recent.away:[]),...(Array.isArray(recent.homeSeason)?recent.homeSeason:[]),...(Array.isArray(recent.awaySeason)?recent.awaySeason:[])];
+}
 function decompositionAggregate(rows){
   return{
     sampleSize:rows.length,
@@ -168,15 +182,17 @@ function decompositionAggregate(rows){
     positiveEvCount:rows.filter(row=>Number(row.expectedValuePct)>0).length,
     nonPositiveEvCount:rows.filter(row=>row.rejectedNonPositiveEv).length,
     modelNotEvaluatedInsufficientDataCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_INSUFFICIENT_DATA').length,
+    modelNotEvaluatedInsufficientDataWithFetchErrorsCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_INSUFFICIENT_DATA'&&row.historicalFetchHadError).length,
     modelNotEvaluatedUnsupportedMarketCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_UNSUPPORTED_MARKET').length,
     modelEvaluatedMarketDisagreementCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_EVALUATED_MARKET_DISAGREEMENT').length,
     modelEvaluatedNonPositiveCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_EVALUATED_NON_POSITIVE_VALUE').length,
-    valueLanes:[...new Set(rows.map(row=>row.valueLane).filter(Boolean))]
+    valueLanes:[...new Set(rows.map(row=>row.valueLane).filter(Boolean))],
+    distinctHistoricalFetchErrors:[...new Set(rows.flatMap(row=>row.historicalFetchErrors||[]))].slice(0,10)
   };
 }
 function buildExpectedValueDecomposition(processed=[]){
   const rows=processed.map(item=>{
-    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue),blockedReasons=opportunity.blockedReasons||[];
+    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue),blockedReasons=opportunity.blockedReasons||[],fetchErrors=[...new Set(historicalFetchAttempts(event).map(attempt=>attempt?.error).filter(Boolean))];
     return{
       family:event.family||opportunity.market||'sin_identidad_de_mercado_determinable',
       league:event.competition||event.league||null,
@@ -187,6 +203,8 @@ function buildExpectedValueDecomposition(processed=[]){
       expectedValuePct,
       valueLane:event.valueLane||event.consensusTrace?.valueLane||null,
       rejectedNonPositiveEv:blockedReasons.includes('NON_POSITIVE_EXPECTED_VALUE'),
+      historicalFetchHadError:fetchErrors.length>0,
+      historicalFetchErrors:fetchErrors,
       evEvaluationStatus:evEvaluationStatus(blockedReasons)
     };
   });
