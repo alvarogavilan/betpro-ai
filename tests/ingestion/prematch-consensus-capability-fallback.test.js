@@ -17,11 +17,10 @@ function env(){
     BETPRO_FEED_PROVIDER_ENABLED:'true',
     BETPRO_THE_ODDS_API_KEY:'test',
     BETPRO_ODDS_API_IO_KEY:'test',
-    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests this
-    // wide bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
-    // Bet365 and Winamax FR selected) -- this test still exercises the still-valid, still-real
-    // capability-blocked-then-Bet365-only-fallback path by configuring the wide bundle
-    // explicitly, decoupled from the (now narrower) production default.
+    // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): this wide bundle is configured
+    // deliberately to prove it is ignored -- the real Bet365-only policy collapses every request to
+    // 'Bet365' alone regardless of what a caller configures here, so no capability-blocked 403 (and
+    // no fallback) is ever triggered anymore. See the tests below.
     BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway',
     BETPRO_API_FOOTBALL_KEY:'',
     BETPRO_FEED_PROVIDER_URL:'',
@@ -56,31 +55,41 @@ function productionShapeFetch(now,calls){
   };
 }
 
-test('reuses the matched fixture and makes only one Bet365 fallback after the consensus bundle 403',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): odds-api-io-selected-consensus.js
+// now collapses the requested bookmaker basket to ['Bet365'] regardless of what
+// BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS configures (PR #1324), so the wide-bundle request this
+// test used to exercise -- and the 403-then-narrow-to-Bet365 fallback it triggered -- can no longer
+// happen at all: the very first (and only) /odds request already asks for 'Bet365' alone and
+// succeeds directly. There is no capability-blocked step, no bet365Seed reference-fallback object,
+// and no evidenceRole tag anymore; the event is accepted straight through the ordinary Bet365-only
+// consensus path. Verified empirically (single call, capabilityBlocked:false,
+// consensus.mode:'active_consensus_plus_bet365_reference', matching the same class of change
+// already verified in tests/ingestion/event-only-consensus-fallback.test.js).
+test('a wide bookmaker basket configured in env is ignored -- only one Bet365 request is ever made, no capability-blocked fallback needed',async()=>{
   const now=Date.now(),calls=[];
   const raw=await activeDiscoveryFeed(env(),productionShapeFetch(now,calls));
   assert.equal(raw.events.length,1);
   assert.equal(raw.events[0].id,'event-1');
-  assert.equal(raw.events[0].evidenceRole,'BET365_REFERENCE_SEED');
-  assert.equal(raw.discovery.mode,'event_only_bet365_reference_after_consensus_capability_blocked');
-  assert.equal(raw.discovery.consensus.capabilityBlocked,true);
-  assert.equal(raw.discovery.bet365Seed.consensusSkippedBecauseAlreadyAttempted,true);
-  assert.equal(raw.discovery.bet365Seed.referenceFallbackAllowed,true);
-  assert.equal(raw.discovery.bet365SeedEventsAdded,1);
-  assert.deepEqual(calls,['Bet365,SingBet,Unibet,William Hill,Betway','Bet365']);
+  assert.equal(raw.discovery.consensus.capabilityBlocked,false);
+  assert.equal(raw.discovery.consensus.mode,'active_consensus_plus_bet365_reference');
+  assert.deepEqual(raw.discovery.consensus.requestedBookmakers,['Bet365']);
+  assert.equal(raw.discovery.consensus.multiBookmakerFallbackRequests,0);
+  assert.equal(raw.discovery.consensus.bet365ReferenceRequests,1);
+  const moneyline=raw.events[0].odds.filter(row=>row.market==='match_winner');
+  assert.deepEqual(new Set(moneyline.map(row=>row.bookmaker)),new Set(['Bet365']));
+  assert.deepEqual(calls,['Bet365'],'the wide bundle configured in env is never requested under Bet365-only');
 });
 
-test('the provider orchestrator advances beyond ALL_PROVIDERS_FAILED with the governed reference event',async()=>{
+test('the provider orchestrator advances beyond ALL_PROVIDERS_FAILED with a Bet365-only consensus event',async()=>{
   const now=Date.now(),calls=[];
   const result=await orchestrateProviderFetch({env:env(),requestedProvider:'the-odds-api',allowRemote:true,fetchImpl:productionShapeFetch(now,calls)});
   assert.equal(result.ok,true);
   assert.equal(result.blocked,false);
   assert.equal(result.selectedProvider,'the-odds-api');
   assert.equal(result.raw.events.length,1);
-  assert.equal(result.raw.events[0].evidenceRole,'BET365_REFERENCE_SEED');
-  assert.equal(result.raw.runtimeDiagnostics.discovery.consensus.capabilityBlocked,true);
-  assert.equal(result.raw.runtimeDiagnostics.discovery.bet365Seed.minimumBookmakersRequired,3);
-  assert.deepEqual(calls,['Bet365,SingBet,Unibet,William Hill,Betway','Bet365']);
+  assert.equal(result.raw.runtimeDiagnostics.discovery.consensus.capabilityBlocked,false);
+  assert.equal(result.raw.runtimeDiagnostics.discovery.consensus.mode,'active_consensus_plus_bet365_reference');
+  assert.deepEqual(calls,['Bet365'],'the wide bundle configured in env is never requested under Bet365-only');
 });
 
 test('never falls back after a rate limit',async()=>{

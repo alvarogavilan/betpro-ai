@@ -41,7 +41,7 @@ test('uses one provider response and selects the first ranked line with an exact
   assert.equal(result.ok,true);
   assert.equal(result.selectedCandidate,first);
   assert.equal(result.candidatesExamined,1);
-  assert.equal(result.bookmakerCount,2);
+  assert.equal(result.bookmakerCount,1,'Winamax FR never survives under Bet365-only');
   assert.equal(result.bet365.bookmaker,'Bet365');
   assert.equal(result.source,'provider');
   assert.equal(result.providerRequests,1);
@@ -59,7 +59,7 @@ test('reuses a complete prefetched scan payload without a second provider reques
   assert.equal(calls,0);
   assert.equal(result.ok,true);
   assert.equal(result.selectedCandidate,first);
-  assert.equal(result.bookmakerCount,2);
+  assert.equal(result.bookmakerCount,1,'Winamax FR never survives under Bet365-only');
   assert.equal(result.source,'prefetched_scan_payload');
   assert.equal(result.providerRequests,0);
 });
@@ -78,7 +78,7 @@ test('complete prefetched consensus without any exact Bet365 quote remains fail-
   assert.equal(calls,0);
   assert.equal(result.ok,false);
   assert.deepEqual(result.blockers,['BET365_VERIFICATION_REQUIRED']);
-  assert.equal(result.bookmakerCount,2);
+  assert.equal(result.bookmakerCount,0,'Winamax FR/SingBet never survive under Bet365-only, even without Bet365 present');
   assert.equal(result.source,'prefetched_scan_payload');
 });
 
@@ -108,5 +108,5 @@ test('remains fail-closed when no ranked line has an exact Bet365 quote',async()
   });
   assert.equal(result.ok,false);
   assert.deepEqual(result.blockers,['BET365_VERIFICATION_REQUIRED']);
-  assert.equal(result.bookmakerCount,2);
+  assert.equal(result.bookmakerCount,0,'Winamax FR/SingBet never survive under Bet365-only, even without Bet365 present');
 });

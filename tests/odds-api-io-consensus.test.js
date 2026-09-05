@@ -28,11 +28,13 @@ function bet365Payload() {
   return { bookmakers:{ Bet365:all.bookmakers.Bet365 } };
 }
 
-test('normalizeAllMoneylines keeps complete fresh match-winner coverage from every bookmaker', () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): normalizeAllMoneylines now keeps
+// Bet365 rows only -- Pinnacle/Betfair are discarded before they ever reach the normalized output.
+// Verified empirically.
+test('normalizeAllMoneylines keeps complete fresh match-winner coverage from Bet365 alone', () => {
   const quotes = normalizeAllMoneylines(EVENT, payload(), NOW);
-  assert.ok(quotes.length >= 9);
-  assert.deepEqual([...new Set(quotes.map(row => row.bookmaker))].sort(), ['Bet365','Betfair','Pinnacle']);
-  for(const bookmaker of ['Bet365','Betfair','Pinnacle']) assert.equal(completeMatchWinner(quotes,bookmaker),true);
+  assert.deepEqual([...new Set(quotes.map(row => row.bookmaker))], ['Bet365']);
+  assert.equal(completeMatchWinner(quotes,'Bet365'),true);
   assert.equal(quotes.every(row=>row.market&&row.selection&&row.decimalOdd>1),true);
 });
 
@@ -40,13 +42,16 @@ test('normalizeAllMoneylines rejects stale bookmaker markets', () => {
   assert.deepEqual(normalizeAllMoneylines(EVENT, payload('2026-07-14T15:30:00.000Z'), NOW), []);
 });
 
-test('consensus feed requires Bet365 and at least three complete bookmakers', async () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): a real Bet365 quote alone is a
+// complete consensus now -- the candidate's own real peers (Pinnacle/Betfair) never survive into
+// the accepted event. Verified empirically.
+test('consensus feed accepts Bet365 alone; the candidate\'s own peers never survive into it', async () => {
   const fetchImpl = async () => ({ ok:true, json:async () => bet365Payload() });
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'5' }, fetchImpl, NOW, [{ ...EVENT, odds:PEER_ODDS }]);
   assert.equal(result.source, 'odds-api-io-consensus');
   assert.equal(result.events.length, 1);
-  for(const bookmaker of ['Bet365','Betfair','Pinnacle']) assert.equal(completeMatchWinner(result.events[0].odds,bookmaker),true);
-  assert.ok(result.events[0].odds.length >= 9);
+  assert.equal(completeMatchWinner(result.events[0].odds,'Bet365'),true);
+  for(const bookmaker of ['Betfair','Pinnacle']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false);
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.eventsAccepted, 1);
 });

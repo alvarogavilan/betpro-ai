@@ -39,7 +39,7 @@ function preflight(root={},env={},nowMs=Date.now()){
   if(edge===null||edge<MIN_EDGE)return{ok:false,reason:'MINIMUM_LIVE_EDGE_REQUIRED',event,selected,price,ageMs,edge,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
   if(expectedValue===null||expectedValue<MIN_EXPECTED_VALUE)return{ok:false,reason:'MINIMUM_LIVE_EXPECTED_VALUE_REQUIRED',event,selected,price,ageMs,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
   if(price<minimumOdds)return{ok:false,reason:'CEO_LIVE_PRICE_BELOW_USEFUL_FLOOR',event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1};
-  return{ok:true,event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1,peerBookmakers:[...bookmakers].filter(bookmaker=>bookmaker!=='bet365'),peerDepthOptional:true,quotes};
+  return{ok:true,event,selected,price,ageMs,minimumOdds,edge,expectedValue,bookmakerCount:bookmakers.size,minimumBookmakersRequired:1,peerBookmakers:[...bookmakers].filter(bookmaker=>bookmaker!=='bet365'),peerDepthOptional:false,quotes};
 }
 function apiKey(env={}){return text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);}
 function incidentMinute(row={}){return finite(row?.time?.elapsed??row?.minute);}

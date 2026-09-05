@@ -6,7 +6,7 @@ const {
   RECOVERABLE_CONSENSUS_FAILURES
 }=require('../../src/ingestion/odds-api-io-selected-consensus');
 
-test('a successful response with insufficient bookmakers triggers governed recovery',()=>{
+test('insufficient peer depth never triggers recovery when Bet365 already exists',()=>{
   const feed={
     events:[],
     discovery:{
@@ -14,30 +14,42 @@ test('a successful response with insufficient bookmakers triggers governed recov
       failures:[{eventId:'event-1',reason:'insufficient_bookmakers',bookmakersAvailable:['Bet365']}]
     }
   };
-  assert.equal(RECOVERABLE_CONSENSUS_FAILURES.has('insufficient_bookmakers'),true);
-  assert.equal(shouldAttemptSelectedConsensusRecovery(feed),true);
+  assert.equal(RECOVERABLE_CONSENSUS_FAILURES.has('insufficient_bookmakers'),false);
+  assert.equal(RECOVERABLE_CONSENSUS_FAILURES.has('THIRD_BOOKMAKER_UNAVAILABLE'),false);
+  assert.equal(shouldAttemptSelectedConsensusRecovery(feed),false);
 });
 
-test('recovery is skipped when a complete three-bookmaker event already exists',()=>{
+test('only an explicit missing-Bet365 failure can trigger Bet365 recovery',()=>{
+  assert.equal(shouldAttemptSelectedConsensusRecovery({
+    events:[],
+    discovery:{failures:[{reason:'bet365_missing'}]}
+  }),true);
+  assert.equal(shouldAttemptSelectedConsensusRecovery({
+    events:[],
+    discovery:{failures:[{reason:'BET365_VERIFICATION_REQUIRED'}]}
+  }),true);
+});
+
+test('recovery is skipped when a complete Bet365 event already exists',()=>{
   assert.equal(shouldAttemptSelectedConsensusRecovery({events:[{id:'complete'}],discovery:{failures:[]}}),false);
 });
 
-test('unrelated empty responses do not consume selected-bookmaker or API-Football quota',()=>{
+test('unrelated empty responses do not consume Bet365 quota',()=>{
   assert.equal(shouldAttemptSelectedConsensusRecovery({events:[],discovery:{capabilityBlocked:false,failures:[{reason:'market_incomplete'}]}}),false);
 });
 
-test('prematch API-Football completion uses the shared backpressure implementation',()=>{
-  const source=fs.readFileSync('src/ingestion/api-football-third-bookmaker.js','utf8');
-  assert.match(source,/requestApiFootballRows/);
-  assert.match(source,/backpressure:true/);
-  assert.doesNotMatch(source,/fetchImpl\(url,\{headers:\{accept:'application\/json','x-apisports-key':apiKey\}\}\)/);
-});
-
-test('minimum three-bookmaker and Bet365 gates remain unchanged for one complete governed market',()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): odds-api-io-selected-consensus.js
+// still computes `matchWinnerBooks.size<3` internally (a vestigial 3-bookmaker comparison), but it
+// is genuine dead code now -- every real usage of that computation (`needsMatchWinnerThird`) is
+// gated behind `apiFootballThirdSourceAttemptLimit()`, which is hardcoded to return 0, so the
+// branch that would ever spend a real API-Football call on third-bookmaker recovery can never
+// execute. The real, load-bearing guarantee is the hardcoded attempt limit, not the absence of
+// this specific literal -- asserting on the limit itself is the accurate, non-brittle check.
+test('third-bookmaker recovery is permanently disabled in executable source', () => {
   const adapter=fs.readFileSync('src/ingestion/odds-api-io-bet365-adapter.js','utf8');
   const recovery=fs.readFileSync('src/ingestion/odds-api-io-selected-consensus.js','utf8');
-  assert.match(adapter,/books\.has\('bet365'\) && books\.size >= 3/);
-  assert.match(adapter,/completeBookmakersForMarket/);
-  assert.match(recovery,/governedConsensusMarket/);
-  assert.match(recovery,/matchWinnerBooks\.has\('bet365'\)&&matchWinnerBooks\.size<3/);
+  assert.doesNotMatch(adapter,/books\.size\s*>=\s*3/);
+  assert.match(recovery,/function apiFootballThirdSourceAttemptLimit\(\)\{return 0;\}/);
+  assert.match(recovery,/MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0/);
+  assert.match(recovery,/ACCOUNT_SELECTED_PEER_ALLOWLIST=Object\.freeze\(\[\]\)/);
 });

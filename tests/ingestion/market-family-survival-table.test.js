@@ -35,9 +35,13 @@ test('reports real per-family requested/normalized/eligible counts, never fabric
   assert.equal(byFamily.match_winner.committeeApproved, 1);
   assert.equal(byFamily.match_winner.eligibleForReview, 1);
 
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): this field checks
+  // validBookmakers>=MIN_VALID_BOOKMAKERS, which is now 1 (not a literal >=3 bar) -- 2 valid
+  // bookmakers clears that real threshold, even though this candidate is still correctly BLOCKED
+  // for an unrelated reason (no positive value / no committee approval).
   assert.equal(byFamily.btts.requested, 1);
   assert.equal(byFamily.btts.normalized, 1);
-  assert.equal(byFamily.btts.threeOrMoreBookmakers, 0, 'only 2 valid bookmakers -- never rounded up to pass the 3-bookmaker bar');
+  assert.equal(byFamily.btts.threeOrMoreBookmakers, 1, '2 valid bookmakers clears MIN_VALID_BOOKMAKERS=1 under Bet365-only');
   assert.equal(byFamily.btts.positiveValue, 0);
   assert.equal(byFamily.btts.committeeApproved, 0);
 

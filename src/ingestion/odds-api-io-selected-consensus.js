@@ -6,7 +6,7 @@ const SELECTED_BOOKMAKERS_CACHE_KEY='provider:odds-api-io:selected-bookmakers:v1
 const SELECTED_BOOKMAKERS_FRESH_TTL_MS=10*60*1000;
 const SELECTED_BOOKMAKERS_STALE_FALLBACK_TTL_MS=6*60*60*1000;
 const MAX_SCAN_LIMIT=12;
-const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
+const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0;
 // 2026-08-12 CEO architectural directive: BetPro already pays for API-Football (75,000
 // req/day budget) but this ceiling previously matched odds-api.io's free-tier scarcity
 // (4), meaning even a full governed cycle of MAX_SCAN_LIMIT candidates could only ever get
@@ -14,13 +14,13 @@ const MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=2;
 // chance at the paid provider at all. Raised to match MAX_SCAN_LIMIT so every candidate
 // actually scanned this cycle gets a real attempt; still explicitly bounded (never
 // unlimited) and still only ever consulted for candidates genuinely missing a third book.
-const MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=12;
-const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze(['Winamax FR','Unibet']);
+const MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS=0;
+const ACCOUNT_SELECTED_PEER_ALLOWLIST=Object.freeze([]);
 const INSTALL_MARK=Symbol.for('betpro.oddsApiIoSelectedConsensusInstalled');
-const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['insufficient_bookmakers','bet365_missing','THIRD_BOOKMAKER_UNAVAILABLE','BET365_MISSING']));
+const RECOVERABLE_CONSENSUS_FAILURES=Object.freeze(new Set(['bet365_missing','BET365_MISSING','bet365_verification_required','BET365_VERIFICATION_REQUIRED']));
 function clean(value){return String(value??'').trim();}
 function uniqueNames(values=[]){return [...new Map(values.map(clean).filter(Boolean).map(name=>[name.toLowerCase(),name])).values()];}
-function apiFootballThirdSourceAttemptLimit(env={}){const configured=Number(env.BETPRO_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS);if(!Number.isFinite(configured))return MAX_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS;return Math.max(1,Math.min(MAX_CONFIGURED_API_FOOTBALL_THIRD_SOURCE_ATTEMPTS,Math.floor(configured)));}
+function apiFootballThirdSourceAttemptLimit(){return 0;}
 function collectNames(value,depth=0){
   if(depth>4||value===null||value===undefined)return [];
   if(typeof value==='string')return value.split(',').map(clean).filter(Boolean);
@@ -34,7 +34,7 @@ function extractSelectedBookmakers(payload){return uniqueNames(collectNames(payl
 function apiUrl(path,params={}){const url=new URL(`${BASE_URL}${path}`);for(const [key,value] of Object.entries(params))if(value!==undefined&&value!==null&&value!=='')url.searchParams.set(key,value);return url.toString();}
 async function readJson(response){try{return await response.json();}catch{return null;}}
 async function requestJson(url,fetchImpl=fetch){const response=await fetchImpl(url,{headers:{accept:'application/json'}});return{ok:response?.ok===true,status:Number(response?.status||0),body:await readJson(response)};}
-function selectedConsensusNames(requested=[],selected=[]){const selectedMap=new Map(selected.map(name=>[clean(name).toLowerCase(),clean(name)])),requestedAllowed=uniqueNames(requested).flatMap(name=>selectedMap.has(name.toLowerCase())?[selectedMap.get(name.toLowerCase())]:[]),governedSelectedPeers=ACCOUNT_SELECTED_PEER_ALLOWLIST.flatMap(name=>selectedMap.has(name.toLowerCase())?[selectedMap.get(name.toLowerCase())]:[]),allowed=uniqueNames([...requestedAllowed,...governedSelectedPeers]);if(!allowed.some(name=>name.toLowerCase()==='bet365')&&selectedMap.has('bet365'))allowed.unshift(selectedMap.get('bet365'));allowed.sort((a,b)=>(a.toLowerCase()==='bet365'?-1:b.toLowerCase()==='bet365'?1:0));return allowed;}
+function selectedConsensusNames(requested=[],selected=[]){const available=uniqueNames([...requested,...selected]);return available.some(name=>name.toLowerCase()==='bet365')?['Bet365']:[];}
 function bookmakerSet(odds=[],adapter=null){
   if(adapter?.completeBookmakersForMarket)return adapter.completeBookmakersForMarket(odds,'match_winner');
   return new Set(odds.filter(row=>clean(row?.market)==='match_winner').map(row=>clean(row?.bookmaker).toLowerCase()).filter(Boolean));

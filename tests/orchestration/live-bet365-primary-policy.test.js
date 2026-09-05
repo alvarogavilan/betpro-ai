@@ -7,7 +7,7 @@ function source(file){return fs.readFileSync(path.join(process.cwd(),file),'utf8
 function assertBet365OnlyPolicy(value){
   assert.match(value,/BET365/);
   assert.match(value,/minimumBookmakersRequired:1/);
-  assert.match(value,/peerDepthOptional:true/);
+  assert.match(value,/peerDepthOptional:false/);
   assert.doesNotMatch(value,/THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
 }
 
@@ -21,7 +21,7 @@ test('LIVE governed review requires Bet365 only, per the owner-authorized policy
   assert.match(value,/evaluateLiveBookmakerPolicy/);
   assert.match(value,/BET365_VERIFICATION_REQUIRED/);
   assert.match(policy,/LIVE_MINIMUM_BOOKMAKERS_REQUIRED\s*=\s*1/);
-  assert.match(policy,/LIVE_PEER_DEPTH_OPTIONAL\s*=\s*true/);
+  assert.match(policy,/LIVE_PEER_DEPTH_OPTIONAL\s*=\s*false/);
   assert.doesNotMatch(policy,/THREE_BOOKMAKER_CONSENSUS_REQUIRED/);
   assert.match(policy,/BET365/);
 });

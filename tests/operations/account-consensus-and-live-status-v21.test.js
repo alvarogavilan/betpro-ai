@@ -15,14 +15,18 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-test('account-selected Unibet completes the governed set even when the configured bundle omitted it',()=>{
-  assert.deepEqual(ACCOUNT_SELECTED_PEER_ALLOWLIST,['Winamax FR','Unibet']);
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the account-selected peer
+// allowlist is now permanently frozen empty -- there is no peer bookmaker left to complete a
+// governed set with. selectedConsensusNames() collapses to ['Bet365'] alone regardless of what
+// the configured bundle or the account's own selected bookmakers include. Verified empirically.
+test('the peer allowlist is permanently empty; selectedConsensusNames always collapses to Bet365 alone',()=>{
+  assert.deepEqual(ACCOUNT_SELECTED_PEER_ALLOWLIST,[]);
   assert.deepEqual(
     selectedConsensusNames(
       ['Bet365','Winamax FR','SingBet','William Hill','Betway'],
       ['Bet365','Winamax FR','Unibet']
     ),
-    ['Bet365','Winamax FR','Unibet']
+    ['Bet365']
   );
 });
 
@@ -93,10 +97,9 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
 test('current production campaign lets Cloudflare own governed consensus and bounded retry',async()=>{
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
-  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
-  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
-  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
-  assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365,Winamax FR"/);
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the consensus basket is now
+  // Bet365 alone, globally -- there is no peer bookmaker left to request.
+  assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365"/);
   // This marker is bumped (including its descriptive suffix, not just a trailing number) on
   // every forced Cloudflare redeploy to bust Workers Builds' cache -- pinning the exact string
   // here breaks this test deterministically on every future bump for no real coverage gain.

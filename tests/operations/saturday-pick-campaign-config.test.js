@@ -26,8 +26,7 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   // PREMATCH acquisition stops consuming provider capacity while LIVE, private human review,
   // Shadow Ledger and approved X publishing stay intact -- deliberately "true".
   assert.match(wrangler,/BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"/);
-  // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed
-  // this odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan
-  // doesn't cover made the whole multi-bookmaker request capability-blocked (real HTTP 403).
-  assert.match(wrangler,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365,Winamax FR"/);
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the consensus basket is now
+  // Bet365 alone, globally -- there is no peer bookmaker left to request.
+  assert.match(wrangler,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"/);
 });

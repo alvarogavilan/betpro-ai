@@ -59,9 +59,13 @@ test('recovers a valid Bet365-backed consensus beyond the first three catalogue 
   assert.equal(result.raw.events.length,1);
   assert.equal(result.raw.events[0].id,'e19');
   assert.equal(result.raw.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
-  assert.ok(result.raw.events[0].odds.length>=9);
+  // 2026-09-03 (issue #837 follow-up, global Bet365-only policy): odds-api-io-bet365-adapter.js's
+  // normalizeAllGovernedMarkets/mergeConsensusOdds now discard any non-Bet365 bookmaker row at
+  // ingestion -- SingBet and Unibet's quotes for e19 are real API responses in this fixture but
+  // are never retained; only Bet365's own match_winner quotes survive.
+  assert.ok(result.raw.events[0].odds.length>=3);
   assert.equal(result.raw.events[0].odds.every(quote=>Number.isFinite(Number(quote.decimalOdd))&&Number(quote.decimalOdd)>1),true);
-  assert.deepEqual([...new Set(result.raw.events[0].odds.map(quote=>quote.bookmaker))].sort(),['Bet365','SingBet','Unibet']);
+  assert.deepEqual([...new Set(result.raw.events[0].odds.map(quote=>quote.bookmaker))].sort(),['Bet365']);
   assert.equal(result.raw.discovery.mode,'bet365_reference_seed_after_empty_contextual_discovery');
   assert.equal(result.raw.discovery.bet365Seed.distributedCatalogueProbe,true);
   assert.equal(result.raw.discovery.bet365Seed.stopsAfterFirstVerifiedConsensus,true);

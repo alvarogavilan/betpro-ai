@@ -66,10 +66,14 @@ test('requests one idempotent two-leg combination review from two distinct succe
   assert.equal(result.metrics.combinationReviewRequested,true);
 });
 
-// 2026-09-02: the account owner explicitly authorized a Bet365-only LIVE gate (see
-// docs/LIVE_POLICY_AUTHORITY.md) -- src/policy/live-policy.js has LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1,
-// LIVE_PEER_DEPTH_OPTIONAL=true. A lone exact Bet365 quote is sufficient; peers are optional context.
-test('LIVE accepts exact fresh Bet365 as the sole bookmaker-count hard gate while peers remain auxiliary',async()=>{
+// 2026-09-03 (issue #837, owner-authorized GLOBAL Bet365-only policy, superseding the 2026-09-02
+// LIVE-only note below): fetchLiveConsensus now tags every result pricingPolicy:'BET365_ONLY' and
+// discards any peer bookmaker row before it ever reaches `quotes`/`bookmakerCount` -- a peer is no
+// longer "optional auxiliary context" alongside Bet365, it simply never appears at all.
+// peerDepthOptional is now permanently false (there is no peer depth left to be optional about).
+// src/policy/live-policy.js still has LIVE_MINIMUM_BOOKMAKERS_REQUIRED=1: a lone exact Bet365
+// quote is sufficient on its own. Verified empirically.
+test('LIVE accepts exact fresh Bet365 alone; a peer bookmaker in the payload never survives into the result',async()=>{
   const {fetchLiveConsensus}=await loadModule();
   const now='2026-07-21T15:00:00.000Z';
   const payload={updatedAt:now,bookmakers:{
@@ -77,15 +81,17 @@ test('LIVE accepts exact fresh Bet365 as the sole bookmaker-count hard gate whil
   }};
   const one=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(payload),{status:200})});
   assert.equal(one.ok,true);
+  assert.equal(one.pricingPolicy,'BET365_ONLY');
   assert.equal(one.bookmakerCount,1);
   assert.equal(one.bet365.bookmaker,'Bet365');
-  assert.equal(one.peerDepthOptional,true);
+  assert.equal(one.peerDepthOptional,false);
   assert.deepEqual(one.blockers,[]);
 
   const withPeerPayload={...payload,bookmakers:{...payload.bookmakers,SingBet:[{name:'NEXT GOAL',updatedAt:now,odds:[{selection:'home',decimalOdd:2.04}]}]}};
   const withPeer=await fetchLiveConsensus({env:{BETPRO_ODDS_API_IO_KEY:'test-key'},eventId:'event-1',selected:{market:'next_goal',selection:'home'},nowMs:Date.parse(now),fetchImpl:async()=>new Response(JSON.stringify(withPeerPayload),{status:200})});
   assert.equal(withPeer.ok,true);
-  assert.equal(withPeer.bookmakerCount,2);
+  assert.equal(withPeer.bookmakerCount,1,'SingBet never survives into the result under Bet365-only');
+  assert.equal(withPeer.quotes.some(quote=>quote.bookmaker==='SingBet'),false);
 });
 
 test('fetchLiveConsensus never fires an uncoordinated direct request while the shared odds-api.io cooldown is active',async()=>{

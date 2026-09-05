@@ -14,7 +14,12 @@ function moneyline(updatedAt,home,draw,away){return[{name:'ML',updatedAt,odds:[{
 const nowMs=Date.parse('2026-07-23T21:30:00.000Z');
 const startsAt='2026-07-24T18:00:00.000Z';
 
-test('next-24h audit keeps tomorrow fixtures and falls back when The Odds API is unavailable',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): this manual tool's entire purpose
+// was auditing Bet365 against peer bookmakers -- with peers retired globally, initializeState no
+// longer fetches a catalog or discovers peers at all; it immediately reports itself retired via
+// preflightBlocker:'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED' and peerDiscovery.disabled:true. Verified
+// empirically: zero fetch calls are made.
+test('next-24h audit is retired under Bet365-only and makes no provider calls',async()=>{
   const {VERSION,STATE_KEY,initializeState,publicManualPrematchAuditStatus}=await loadAudit();
   assert.equal(VERSION,'betpro-manual-prematch-market-audit-v43');
   assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v43');
@@ -22,31 +27,28 @@ test('next-24h audit keeps tomorrow fixtures and falls back when The Odds API is
   const calls=[];
   const fetchImpl=async input=>{
     const url=new URL(input);calls.push(url);
-    if(url.hostname==='api.odds-api.io'&&url.pathname==='/v3/events')return response(200,[{id:'tomorrow-1',date:startsAt,league:{name:'UEFA Europa League'},home:'Tomorrow Home',away:'Tomorrow Away'}]);
-    if(url.hostname==='api.the-odds-api.com'&&url.pathname==='/v4/sports/')return response(401,{});
     throw new Error(`unexpected_${url.hostname}${url.pathname}`);
   };
   const state=await initializeState({LIVE_KV:store,BETPRO_ODDS_API_IO_KEY:'fixture-io',BETPRO_THE_ODDS_API_KEY:'fixture-peer'},fetchImpl,nowMs);
   assert.equal(state.dateMadrid,'2026-07-23');
-  assert.equal(state.catalog.length,1);
-  assert.equal(state.catalog[0].id,'tomorrow-1');
-  assert.equal(state.status,'pending');
-  assert.equal(state.preflightBlocker,null);
-  assert.equal(state.peerDiscovery.upstreamBlocker,'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED');
-  assert.equal(state.peerDiscovery.apiFootballError,'API_FOOTBALL_PREMATCH_KEY_MISSING');
-  assert.equal(state.peerDiscovery.fallbackMode,'odds-api-io-multi-bookmaker');
-  assert.equal(state.windowStartsAt,'2026-07-23T21:30:00.000Z');
-  assert.equal(state.windowEndsAt,'2026-07-24T21:30:00.000Z');
+  assert.equal(state.catalog.length,0);
+  assert.equal(state.status,'completed');
+  assert.equal(state.preflightBlocker,'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED');
+  assert.equal(state.peerDiscovery.disabled,true);
+  assert.equal(state.peerDiscovery.reason,'BET365_ONLY_NO_PEER_BOOKMAKERS');
+  assert.equal(state.result.ready,false);
   const publicStatus=publicManualPrematchAuditStatus(state);
-  assert.equal(publicStatus.provider.preflightBlocker,'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED');
-  assert.equal(publicStatus.provider.peerSource,'odds-api-io-multi-bookmaker');
   assert.equal(publicStatus.safety.humanReviewRequired,true);
-  assert.equal(JSON.stringify(publicStatus).includes('Tomorrow Home'),false);
-  assert.ok(calls.some(url=>url.pathname==='/v3/events'));
-  assert.ok(calls.some(url=>url.pathname==='/v4/sports/'));
+  assert.equal(calls.length,0,'the retired audit must never contact any provider');
 });
 
-test('fallback batch requires Bet365 plus two complete fresh bookmakers in one governed request',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): processBatch is still a real,
+// callable lower-level primitive (unlike initializeState/runManualPrematchAuditStep, which are
+// fully retired) but now requests and accepts Bet365 alone -- the requested `bookmakers` param
+// collapses to 'Bet365' regardless of what's configured, and every non-Bet365 row in the response
+// payload is filtered out before it reaches the accepted event, so completePeerBookmakerCount is
+// always 0 now. Bet365 alone is still sufficient to advance the batch. Verified empirically.
+test('fallback batch requests and accepts Bet365 alone; peer bookmakers are never counted',async()=>{
   const {processBatch,completePeerBookmakerCount}=await loadAudit();
   const updatedAt=new Date(nowMs).toISOString();
   const store=memoryStore();
@@ -67,12 +69,13 @@ test('fallback batch requires Bet365 plus two complete fresh bookmakers in one g
   const next=await processBatch({LIVE_KV:store,BETPRO_ODDS_API_IO_KEY:'fixture-io',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Winamax FR,Unibet'},state,fetchImpl,nowMs);
   assert.equal(requestUrl.pathname,'/v3/odds/multi');
   assert.equal(requestUrl.searchParams.get('eventIds'),'tomorrow-1');
-  assert.equal(requestUrl.searchParams.get('bookmakers'),'Bet365,Winamax FR,Unibet');
+  assert.equal(requestUrl.searchParams.get('bookmakers'),'Bet365');
   assert.equal(next.status,'finalizing');
   assert.equal(next.cursor,1);
   assert.equal(next.acceptedEvents.length,1);
   assert.equal(next.acceptedEvents[0].consensusMarket,'match_winner');
-  assert.equal(completePeerBookmakerCount(next.acceptedEvents[0]),2);
+  assert.equal(next.acceptedEvents[0].odds.every(row=>row.bookmaker==='Bet365'),true,'Winamax FR/Unibet rows never survive under Bet365-only');
+  assert.equal(completePeerBookmakerCount(next.acceptedEvents[0]),0);
   assert.equal(next.batches.at(-1).fallbackNeeded,1);
   assert.equal(next.batches.at(-1).providerRequests,1);
 });

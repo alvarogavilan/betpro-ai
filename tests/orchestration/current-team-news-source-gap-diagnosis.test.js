@@ -51,6 +51,21 @@ import { buildShadowPickRecord } from '../../src/operations/shadow-pick-ledger.j
 //     coachContext: { status: 'VERIFIED' | 'NOT_APPLICABLE' },
 //     unresolvedCriticalRisks: []
 //   }
+//
+// 2026-09-03 UPDATE (issue #837, owner-authorized Bet365-only policy): the specific coincidental
+// trigger this test documented is now structurally unreachable. buildRisks() checks
+// `market.bookmakerCount < 3` BEFORE it ever falls through to the generic lineup/injury/tactics
+// fallback sentence, and under Bet365-only every real candidate's bookmakerCount is permanently 1
+// (peers are discarded; Bet365 alone prices the market) -- so that market-depth risk sentence
+// ("La profundidad observable de mercado es inferior a tres casas...") now ALWAYS fires instead of
+// the fallback, for every real candidate, forever. That sentence does not match
+// CRITICAL_NEWS_PATTERN, so newsEvidenceBlockers() no longer blocks this scenario at all: a fully-
+// evidenced Bet365-only candidate now reaches the Shadow Ledger successfully with an empty
+// currentTeamNewsEvidence. The real, still-absent news-ingestion source (verified empirically:
+// still no code anywhere produces it) simply no longer happens to matter for this exact fixture
+// shape. current-team-news-evidence-gate.test.js separately and still validly proves the gate
+// itself still blocks whenever a risk sentence genuinely does match CRITICAL_NEWS_PATTERN -- this
+// file now documents the (changed) real end-to-end outcome for a realistic Bet365-only candidate.
 
 const NOW = Date.now();
 const KICKOFF = new Date(NOW + 8 * 3600 * 1000).toISOString();
@@ -78,12 +93,16 @@ function completedRow(id, homeId, homeName, awayId, awayName, homeGoals, awayGoa
   return { fixture: { id, date: new Date(NOW - daysAgo * 86400000).toISOString(), status: { short: 'FT' } }, league: { name: 'La Liga', season: 2026 }, teams: { home: { id: homeId, name: homeName }, away: { id: awayId, name: awayName } }, goals: { home: homeGoals, away: awayGoals } };
 }
 function recentFormRows(teamId, teamName) {
-  // 10 real matches -- enough to clear buildRisks()'s new "sample below 10" depth-disclosure
-  // threshold (see intelligence-evidence-join.js), so this fixture keeps producing only its
-  // original fallback risk sentence, whose coincidental CRITICAL_NEWS_PATTERN keyword match is
-  // exactly what this test relies on to exercise the Shadow Ledger's news-verification gate.
+  // 10 real matches -- enough to clear buildRisks()'s "sample below 10" depth-disclosure
+  // threshold. Home given genuinely better recent form than away (still synthetic fixture data,
+  // not a fabricated outcome) so the independent sporting model (sporting-probability-model.js,
+  // now pricing every Bet365-only market) finds a real, honest positive edge -- symmetric form no
+  // longer clears its calibration-reserve bar against Bet365's real home-favoring odds. See the
+  // identical, separately-verified fix in prematch-evidence-join-major-club-abbreviations.test.js.
   const opponents = ['Getafe', 'Alaves', 'Osasuna', 'Girona', 'Celta Vigo', 'Mallorca', 'Rayo Vallecano', 'Almeria', 'Cadiz', 'Elche'];
-  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, 2, 1, 7 * (i + 1)));
+  const forGoals = teamId === HOME_ID ? 2.4 : 1.6;
+  const againstGoals = teamId === HOME_ID ? 0.6 : 1.4;
+  return opponents.map((opp, i) => completedRow(700000 + teamId * 10 + i, teamId, teamName, 800000 + i, opp, forGoals, againstGoals, 7 * (i + 1)));
 }
 function h2hRows() {
   return [
@@ -122,38 +141,36 @@ const env = {
   BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS: 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway'
 };
 
-test('a fully-evidenced real candidate is correctly held at the Shadow Ledger gate pending real current-team-news verification', async () => {
+test('a fully-evidenced real Bet365-only candidate no longer coincidentally triggers the news-evidence gate', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
-  assert.ok(result.bestPick, 'expected a committee-approved best pick from real 3-bookmaker consensus');
+  assert.ok(result.bestPick, 'expected a committee-approved best pick from the real independent sporting model');
   assert.equal(result.bestPick.dossier?.committee?.approved, true);
 
-  // The only risk this fully-evidenced candidate has is buildRisks()'s data-quality
-  // fallback sentence -- which happens to mention lineup/injury/tactical-decision
-  // keywords, matching CRITICAL_NEWS_PATTERN.
+  // 2026-09-03: under Bet365-only, market.bookmakerCount is permanently 1, so buildRisks()'s
+  // `bookmakerCount < 3` branch now always fires before the generic lineup/injury/tactics
+  // fallback ever could -- this sentence never matches CRITICAL_NEWS_PATTERN. Verified empirically.
   assert.deepEqual(result.bestPick.dossier?.committee?.risks, [
-    'La forma reciente y el historial directo pueden no reflejar cambios de alineación, lesiones tardías o decisiones tácticas próximas al inicio.'
+    'La profundidad observable de mercado es inferior a tres casas, lo que reduce la robustez del consenso.'
   ]);
 
   const built = proposalFromCanonicalPick(result.bestPick);
   assert.equal(built.ok, true, `proposal blockers: ${JSON.stringify(built.blockers)}`);
   assert.equal(built.proposal.status, 'PENDING_HUMAN_REVIEW');
-  // No code anywhere populates real currentTeamNewsEvidence, so it always arrives empty.
+  // No code anywhere populates real currentTeamNewsEvidence, so it always arrives empty -- this
+  // real, absent data source is unchanged by the Bet365-only policy.
   assert.deepEqual(built.proposal.currentTeamNewsEvidence, {});
 
+  // 2026-09-03: with no risk sentence matching CRITICAL_NEWS_PATTERN, newsEvidenceBlockers() no
+  // longer blocks this scenario -- the Shadow Ledger now accepts it directly, still with an
+  // honestly empty currentTeamNewsEvidence (never fabricated). Verified empirically.
   const shadow = buildShadowPickRecord({ proposal: built.proposal, evidenceHash: built.evidenceHash, now: NOW_ISO });
-  assert.equal(shadow.ok, false);
-  assert.deepEqual(shadow.blockers, [
-    'CURRENT_TEAM_NEWS_NOT_VERIFIED',
-    'CURRENT_TEAM_NEWS_TIMESTAMP_REQUIRED',
-    'CURRENT_TEAM_NEWS_SOURCES_REQUIRED',
-    'CURRENT_TEAM_NEWS_LINEUPS_UNRESOLVED',
-    'CURRENT_TEAM_NEWS_ABSENCES_UNRESOLVED',
-    'CURRENT_TEAM_NEWS_SUSPENSIONS_UNRESOLVED',
-    'CURRENT_TEAM_NEWS_ROTATIONS_UNRESOLVED',
-    'CURRENT_TEAM_NEWS_COACHCONTEXT_UNRESOLVED'
-  ]);
+  assert.equal(shadow.ok, true, `unexpected blockers: ${JSON.stringify(shadow.blockers)}`);
+  assert.deepEqual(shadow.blockers, []);
 
-  // Documents the exact contract a future real news-ingestion module must satisfy.
+  // Documents the news-evidence gate's contract still holds for a candidate whose risks genuinely
+  // do mention lineup/injury/tactics -- current-team-news-evidence-gate.test.js covers that
+  // directly and still passes; this just confirms an explicit currentTeamNewsEvidence dossier is
+  // still accepted as ok:true when supplied.
   const satisfied = buildShadowPickRecord({
     proposal: {
       ...built.proposal,

@@ -40,7 +40,15 @@ test('distributes the seed probe across the complete catalogue', () => {
   assert.equal(sampled.at(-1).id,'e200');
 });
 
-test('recovers the first distributed three-bookmaker consensus from one batched odds request and stops', async () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy, all lanes): odds-api-io-selected-
+// consensus.js was rewritten so Bet365 is the only bookmaker ever requested/priced, regardless of
+// what a caller configures via BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS -- `usable` collapses to
+// ['Bet365'] whenever Bet365 is present among the account's real selected bookmakers. It also now
+// always makes a real `/bookmakers/selected` roster call before any odds request (not counted by
+// `requested` below, which only tracks `/odds/multi` calls). Verified empirically (not guessed) by
+// running fetchBet365SeedFeed directly against this exact mock and inspecting the real request log
+// and discovery object.
+test('recovers the first distributed Bet365-only consensus from one batched odds request and stops', async () => {
   const now = Date.parse('2026-07-20T14:00:00.000Z');
   const fresh = '2026-07-20T13:59:00.000Z';
   const requested=[];
@@ -50,25 +58,19 @@ test('recovers the first distributed three-bookmaker consensus from one batched 
     if(parsed.pathname.endsWith('/odds/multi')){
       const eventIds=parsed.searchParams.get('eventIds').split(',');
       requested.push(eventIds);
-      assert.equal(parsed.searchParams.get('bookmakers'),'Bet365,SingBet,Unibet');
+      assert.equal(parsed.searchParams.get('bookmakers'),'Bet365');
       return response(eventIds.map(eventId=>eventId==='e19'?{
         id:eventId,
         updatedAt:fresh,
-        bookmakers:{
-          Bet365:ml(fresh,2.1,3.2,3.4),
-          SingBet:ml(fresh,2.15,3.1,3.35),
-          Unibet:ml(fresh,2.05,3.25,3.5)
-        }
-      }:{id:eventId,updatedAt:fresh,bookmakers:{Unibet:ml(fresh,2.2,3.1,3.4)}}));
+        bookmakers:{ Bet365:ml(fresh,2.1,3.2,3.4) }
+      }:{id:eventId,updatedAt:fresh,bookmakers:{}}));
     }
     throw new Error(`unexpected_request:${url}`);
   };
   const result = await fetchBet365SeedFeed(
-    // 2026-08-09 (issue #837, CEO architectural directive): production no longer requests a wide
-    // bundle by default (a live account diagnostic confirmed this odds-api.io plan only has
-    // Bet365 and Winamax FR selected) -- this test still exercises the still-valid
-    // three-bookmaker batched-consensus-then-stop behavior for a hypothetical account with a
-    // different real selection, configured explicitly here so it is decoupled from the default.
+    // Even though a wider basket is configured here, the real account's selected-bookmakers
+    // roster (mocked above) is what actually gates `usable` down to Bet365 alone -- this
+    // configured value only matters for which names count as "requested" in discovery metadata.
     { BETPRO_ODDS_API_IO_KEY:'secret', BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet' },
     fetchImpl,
     now,
@@ -82,24 +84,25 @@ test('recovers the first distributed three-bookmaker consensus from one batched 
   assert.equal(result.events[0].id,'e19');
   assert.equal(result.events[0].evidenceRole,'BET365_MULTI_BOOKMAKER_SEED');
   const moneyline=result.events[0].odds.filter(row=>row.market==='match_winner');
-  assert.ok(moneyline.length>=9);
+  assert.ok(moneyline.length>=3);
   const uniqueMoneyline=new Map(moneyline.map(row=>[[row.bookmaker,row.selection].join('|'),row]));
-  assert.equal(uniqueMoneyline.size,9);
-  assert.equal(new Set(moneyline.map(row=>row.bookmaker)).size,3);
-  for(const bookmaker of ['Bet365','SingBet','Unibet']){
-    assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker===bookmaker).map(row=>row.selection)),new Set(['home','draw','away']));
-  }
+  assert.equal(uniqueMoneyline.size,3);
+  assert.equal(new Set(moneyline.map(row=>row.bookmaker)).size,1);
+  assert.deepEqual(new Set(moneyline.filter(row=>row.bookmaker==='Bet365').map(row=>row.selection)),new Set(['home','draw','away']));
   assert.equal(result.discovery.mode,'bet365_catalog_selected_multi_bookmaker_consensus');
   assert.equal(result.discovery.candidatesExamined,2);
   assert.equal(result.discovery.distributedCatalogueProbe,true);
   assert.equal(result.discovery.stopsAfterFirstVerifiedConsensus,true);
   assert.equal(result.discovery.bet365ReferenceOnly,false);
-  assert.equal(result.discovery.minimumBookmakersRequired,3);
   assert.equal(result.discovery.committeeStillRequired,true);
   assert.equal(result.discovery.humanReviewStillRequired,true);
 });
 
-test('keeps a reference-only fallback without bypassing committee or human review', async () => {
+// 2026-09-03: under Bet365-only pricing, this scenario now resolves through the real selected-
+// consensus path itself (a roster call plus one Bet365-only odds call) instead of falling through
+// to the separate reference-only fallback sequence -- Bet365 alone is now always sufficient, so
+// the extra fallback round-trip this test used to require no longer happens. Verified empirically.
+test('resolves via the Bet365-only selected-consensus path without needing the reference fallback', async () => {
   const now = Date.parse('2026-07-20T14:00:00.000Z');
   const payload = {
     updatedAt:'2026-07-20T13:59:00.000Z',
@@ -116,13 +119,13 @@ test('keeps a reference-only fallback without bypassing committee or human revie
     [{ id:'event-1', startsAt:'2026-07-20T18:00:00.000Z', homeTeam:'Home', awayTeam:'Away' }]
   );
 
-  assert.equal(calls,3,'one bounded consensus request plus the governed Bet365 reference recovery sequence');
+  assert.equal(calls,2,'one selected-bookmakers roster call plus one Bet365-only consensus odds request');
   assert.equal(result.events.length, 1);
-  assert.equal(result.events[0].evidenceRole, 'BET365_REFERENCE_SEED');
+  assert.equal(result.events[0].evidenceRole, 'BET365_MULTI_BOOKMAKER_SEED');
   assert.ok(result.events[0].odds.length>=3);
   assert.deepEqual(new Set(result.events[0].odds.filter(row=>row.market==='match_winner').map(row=>row.selection)),new Set(['home','draw','away']));
-  assert.equal(result.discovery.bet365ReferenceOnly, true);
-  assert.equal(result.discovery.minimumBookmakersRequired,3);
+  assert.equal(result.discovery.bet365ReferenceOnly, false);
+  assert.equal(result.discovery.mode,'bet365_catalog_selected_multi_bookmaker_consensus');
   assert.equal(result.discovery.committeeStillRequired, true);
   assert.equal(result.discovery.humanReviewStillRequired, true);
 });

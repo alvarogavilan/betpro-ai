@@ -16,14 +16,23 @@ import {
 test('executable LIVE authority requires Bet365 as the only bookmaker gate',()=>{
   assert.equal(LIVE_REQUIRED_BOOKMAKER,'Bet365');
   assert.equal(LIVE_MINIMUM_BOOKMAKERS_REQUIRED,1);
-  assert.equal(LIVE_PEER_DEPTH_OPTIONAL,true);
+  assert.equal(LIVE_PEER_DEPTH_OPTIONAL,false);
 
   const onlyBet365=evaluateLiveBookmakerPolicy([{bookmaker:'Bet365',decimalOdd:1.75}]);
   assert.equal(onlyBet365.ok,true);
   assert.equal(onlyBet365.pricingPolicy,'BET365_ONLY');
   assert.equal(onlyBet365.minimumBookmakersRequired,1);
-  assert.equal(onlyBet365.peerDepthOptional,true);
+  assert.equal(onlyBet365.peerDepthOptional,false);
   assert.deepEqual(onlyBet365.blockers,[]);
+
+  const mixed=evaluateLiveBookmakerPolicy([
+    {bookmaker:'Bet365',decimalOdd:1.75},
+    {bookmaker:'Winamax FR',decimalOdd:1.80}
+  ]);
+  assert.equal(mixed.ok,true);
+  assert.equal(mixed.bookmakerCount,1);
+  assert.equal(mixed.bet365.bookmaker,'Bet365');
+  assert.equal(Object.hasOwn(mixed,'peerBookmakers'),false);
 
   const withoutBet365=evaluateLiveBookmakerPolicy([{bookmaker:'Winamax FR',decimalOdd:1.76}]);
   assert.equal(withoutBet365.ok,false);
@@ -45,6 +54,6 @@ test('runtime config requests Bet365 only for LIVE and delegates the gate to the
   const configured=liveLine.split('=')[1]?.replaceAll('"','').split(',').map(value=>value.trim()).filter(Boolean)||[];
   assert.deepEqual(configured.map(value=>value.toLowerCase()),['bet365']);
   assert.match(authority,/minimumBookmakersRequired: 1/);
-  assert.match(authority,/peerDepthOptional: true/);
+  assert.match(authority,/peerDepthOptional: false/);
   assert.match(authority,/BET365_ONLY/);
 });

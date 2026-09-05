@@ -8,7 +8,7 @@ const DEFAULT_ODDS_SPORT_LIMIT=5;
 const MAX_GUIDED_ODDS_SPORT_LIMIT=20;
 const DEFAULT_DISCOVERY_DELAY_MS=200;
 const DEFAULT_DISCOVERY_CONCURRENCY=4;
-const MAX_EXPLICIT_BOOKMAKERS=10;
+const MAX_EXPLICIT_BOOKMAKERS=1;
 const CLUB_NOISE=/\b(fc|cf|sc|afc|club|football|futbol|deportivo|sporting|fk|ofk|sk|nk|pfc|ac|as|cd|ud|sv|vfb|tsv|mtk|bk)\b/g;
 const COMPETITION_NOISE=new Set(['soccer','football','futbol','league','liga','division','división','primera','premier','championship','cup','copa','women','womens','men','mens']);
 const CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS=new Set([
@@ -30,7 +30,7 @@ function bounded(value,fallback,max){const parsed=Number(value);return Number.is
 function guidedBounded(value,defaultValue,max){const parsed=Number(value);const resolved=Number.isFinite(parsed)&&parsed>0?Math.floor(parsed):defaultValue;return Math.max(defaultValue,Math.min(resolved,max));}
 function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 function withQuery(path,params={}){const url=new URL(`${BASE_URL}${path}`);for(const [key,value] of Object.entries(params))if(value!==undefined&&value!==null&&value!=='')url.searchParams.set(key,value);return url.toString();}
-function oddsSourceParams(env={}){const explicit=[...new Set(csv(env.BETPRO_THE_ODDS_API_BOOKMAKERS).map(value=>value.toLowerCase()))].slice(0,MAX_EXPLICIT_BOOKMAKERS);return explicit.length?{bookmakers:explicit.join(',')}:{regions:env.BETPRO_THE_ODDS_API_REGIONS||'eu'};}
+function oddsSourceParams(){return{bookmakers:'bet365'};}
 async function providerHttpError(response){const error=new Error(`provider_http_${response?.status||'unknown'}`);try{const body=await response.json();error.providerErrorCode=clean(body?.error_code)||null;error.providerMessage=clean(body?.message)||null;}catch{}return error;}
 async function fetchJson(url,fetchImpl=fetch){for(let attempt=0;attempt<2;attempt++){const response=await fetchImpl(url,{headers:{accept:'application/json'}});if(response?.ok)return response.json().catch(()=>{throw new Error('provider_invalid_json');});if(response?.status===429&&attempt===0){const retryAfterSeconds=Number(response?.headers?.get?.('retry-after')),delay=Number.isFinite(retryAfterSeconds)&&retryAfterSeconds>0?Math.min(retryAfterSeconds*1000,2000):500;await sleep(delay);continue;}throw await providerHttpError(response);}throw new Error('provider_http_429');}
 function commenceTimeParam(ms){return new Date(ms).toISOString().replace(/\.\d{3}Z$/,'Z');}

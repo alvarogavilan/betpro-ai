@@ -12,7 +12,7 @@ const MAX_MULTI_EVENT_IDS = 10;
 // 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed this
 // odds-api.io plan only has Bet365 and Winamax FR selected -- requesting names the plan doesn't
 // cover makes the whole multi-bookmaker request capability-blocked (real HTTP 403).
-const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365,Winamax FR';
+const DEFAULT_CONSENSUS_BOOKMAKERS = 'Bet365';
 const REFERENCE_CACHE_TTL_MS = 60 * 1000;
 const CATALOG_CACHE_KEY = 'provider:odds-api-io:bet365-catalog:v1';
 const CATALOG_FRESH_TTL_MS = 10 * 60 * 1000;
@@ -44,7 +44,7 @@ const MARKET_ALIASES = Object.freeze({
 // structural cause of 1X2 dominating survivors: those three families were the ONLY ones this
 // module could ever produce a verified consensus for, no matter what real data was available.
 // Expanded to every family the normalizer already handles. MIN_VALID_BOOKMAKERS (3, via
-// books.size>=3 in governedConsensusMarket) is unchanged, Bet365 stays mandatory, and every
+// Bet365 completeness in governedConsensusMarket is mandatory, and every
 // line-bearing family added here is grouped by its EXACT line (never merging e.g. a 2.5
 // handicap with a 3.0 handicap as the same market) -- see LINE_GROUPED_MARKETS below.
 const GOVERNED_PREMATCH_MARKETS = Object.freeze(new Set([
@@ -67,13 +67,8 @@ function requireKey(env = {}) {
 function eventLimit(env = {}) {
   return Math.max(1, Math.min(MAX_EVENT_LIMIT, Number(env.BETPRO_ODDS_API_IO_EVENT_LIMIT || DEFAULT_EVENT_LIMIT)));
 }
-function consensusBookmakers(env = {}) {
-  const configured = clean(env.BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS);
-  const bookmakers = (configured || DEFAULT_CONSENSUS_BOOKMAKERS).split(',').map(clean).filter(Boolean);
-  if (!bookmakers.some(name => name.toLowerCase() === 'bet365')) bookmakers.unshift('Bet365');
-  const unique = [...new Map(bookmakers.map(name => [name.toLowerCase(), name])).values()];
-  unique.sort((a, b) => (a.toLowerCase() === 'bet365' ? -1 : b.toLowerCase() === 'bet365' ? 1 : 0));
-  return unique;
+function consensusBookmakers() {
+  return ['Bet365'];
 }
 function apiUrl(path, params = {}) {
   const url = new URL(`${BASE_URL}${path}`);
@@ -281,7 +276,7 @@ function normalizeBet365Markets(event, payload, nowMs = Date.now()) {
 function normalizeAllGovernedMarkets(event, payload, nowMs = Date.now()) {
   const quotes = [];
   for (const [bookmaker, markets] of Object.entries(payload?.bookmakers || {})) {
-    if (!Array.isArray(markets)) continue;
+    if (canonicalBookmakerKey(bookmaker) !== 'bet365' || !Array.isArray(markets)) continue;
     const moneyline = markets.find(item => clean(item?.name).toUpperCase() === 'ML');
     const row = Array.isArray(moneyline?.odds) ? moneyline.odds[0] : null;
     const updatedAt = freshMarketTimestamp(moneyline, payload, nowMs);
@@ -310,7 +305,7 @@ function mergeConsensusOdds(existingOdds = [], bet365Odds = []) {
     const market = clean(quote?.market);
     const selection = clean(quote?.selection);
     const decimalOdd = Number(quote?.decimalOdd);
-    if (!bookmaker || !GOVERNED_PREMATCH_MARKETS.has(market) || !selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
+    if (canonicalBookmakerKey(bookmaker) !== 'bet365' || !GOVERNED_PREMATCH_MARKETS.has(market) || !selection || !Number.isFinite(decimalOdd) || decimalOdd <= 1) continue;
     merged.set(quoteIdentity({ ...quote, bookmaker, market, selection }), { ...quote, bookmaker, market, selection, decimalOdd });
   }
   return [...merged.values()];
@@ -366,12 +361,12 @@ function governedConsensusMarket(odds = []) {
     if (LINE_GROUPED_MARKETS.has(market)) {
       for (const line of bet365LinesForMarket(odds, market)) {
         const books = completeBookmakersForMarket(odds, market, line);
-        if (books.has('bet365') && books.size >= 3) return { market, line, bookmakers:books };
+        if (books.has('bet365')) return { market, line, bookmakers:books };
       }
       continue;
     }
     const books = completeBookmakersForMarket(odds, market);
-    if (books.has('bet365') && books.size >= 3) return { market, bookmakers:books };
+    if (books.has('bet365')) return { market, bookmakers:books };
   }
   return null;
 }
@@ -389,12 +384,12 @@ function allGovernedConsensusMarkets(odds = []) {
     if (LINE_GROUPED_MARKETS.has(market)) {
       for (const line of bet365LinesForMarket(odds, market)) {
         const books = completeBookmakersForMarket(odds, market, line);
-        if (books.has('bet365') && books.size >= 3) results.push({ market, line, bookmakers:books });
+        if (books.has('bet365')) results.push({ market, line, bookmakers:books });
       }
       continue;
     }
     const books = completeBookmakersForMarket(odds, market);
-    if (books.has('bet365') && books.size >= 3) results.push({ market, bookmakers:books });
+    if (books.has('bet365')) results.push({ market, bookmakers:books });
   }
   return results;
 }
@@ -435,18 +430,8 @@ function discardedMarketConsensus(odds = [], selectedMarket, selectedLine = null
       reason: `Alcanzó consenso real de ${candidate.bookmakers.size} casas (incl. Bet365) pero no fue seleccionado: el mercado elegido completó la validación total del modelo deportivo y el comité con valor positivo verificado, mientras que esta alternativa solo alcanzó consenso de mercado sin esa evaluación completa.`
     }));
 }
-function peerBookmakerCount(odds = []) {
-  // Line-grouped families are excluded from this cost-optimization heuristic (it only ever
-  // picks a cheaper request mode, never accepts/rejects a market) -- a meaningful peer count
-  // for them requires knowing which exact line, which this heuristic has no reason to fix in
-  // advance.
-  return Math.max(...[...GOVERNED_PREMATCH_MARKETS].filter(market => !LINE_GROUPED_MARKETS.has(market)).map(market => {
-    const books = completeBookmakersForMarket(odds,market);
-    books.delete('bet365');
-    return books.size;
-  }),0);
-}
-function consensusRequestMode(event = {}) { return peerBookmakerCount(event?.odds) >= 2 ? 'bet365_reference_only' : 'multi_bookmaker_fallback'; }
+function peerBookmakerCount() { return 0; }
+function consensusRequestMode() { return 'bet365_reference_only'; }
 function takeConsensusReferenceFeed(apiKey, nowMs = Date.now()) {
   const cached = pendingConsensusReferenceFeed;
   pendingConsensusReferenceFeed = null;

@@ -80,11 +80,11 @@ test('consensusLimits separates accepted target from bounded catalog scan', () =
   assert.deepEqual(consensusLimits({ BETPRO_ODDS_API_IO_CONSENSUS_EVENT_LIMIT:'2', BETPRO_ODDS_API_IO_CONSENSUS_SCAN_LIMIT:'9' }, 20), { acceptedLimit:2, scanLimit:9 });
 });
 
-// 2026-08-09 (issue #837, CEO architectural directive): a live account diagnostic confirmed this
-// odds-api.io plan only has Bet365 and Winamax FR selected -- the default basket must request
-// only what the account actually has, not names that make the whole request capability-blocked.
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the default basket is now Bet365
+// alone, globally, regardless of what the account's plan happens to have selected -- there is no
+// peer bookmaker left to request. Verified empirically.
 test('preserves documented consensus bookmaker contract', () => {
-  assert.deepEqual(consensusBookmakers({}), ['Bet365','Winamax FR']);
+  assert.deepEqual(consensusBookmakers({}), ['Bet365']);
 });
 
 test('preserves multi-bookmaker helper and Bet365-only helper', async () => {
@@ -136,14 +136,12 @@ test('batched audit consensus examines eight events with one request',async()=>{
   assert.ok(result.events.every(event=>event.consensusMarket==='match_winner'));
 });
 
-// 2026-08-08 (issue #837, CEO directive): real evidence -- with the new BETPRO_THE_ODDS_API_KEY
-// active, The Odds API's own per-event feed already carries real, fresh peer bookmakers (e.g.
-// eventsAccepted:2, freshness 8-139s) before this batch call ever runs. odds-api.io's own account
-// view is narrower (often just Bet365 alone for a given event) and used to NOT reach a real
-// 3-bookmaker consensus on its own -- but the merge (event.odds, already containing the caller's
-// real peers, unioned with whatever odds-api.io just returned) does. The candidate's real peers
-// must never be discarded just because odds-api.io's own narrow view alone falls short.
-test('a real Bet365 quote is preserved and merged with the candidate\'s own real peer bookmaker even when the combined total is still short of 3',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): mergeConsensusOdds now discards
+// every non-Bet365 row before merging (PR #1324) -- the candidate's own real peer bookmaker(s)
+// never survive into the merged event, and Bet365 alone is always sufficient to claim a selected
+// consensus market. There is no more "still short of 3" case: a real Bet365 quote alone is a
+// complete, accepted consensus. Verified empirically.
+test('a real Bet365 quote is preserved and the candidate\'s own peer bookmaker is discarded; Bet365 alone is a complete consensus',async()=>{
   const onePeer=[quote('Peer One','home',2.1),quote('Peer One','draw',3.1),quote('Peer One','away',4.1)];
   const candidates=[{
     id:'1',
@@ -156,20 +154,20 @@ test('a real Bet365 quote is preserved and merged with the candidate\'s own real
   const fetchImpl=async()=>{calls++;return{ok:true,status:200,json:async()=>[payload({Bet365:ml(2,3,4)},'1')]};};
   const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
   assert.equal(calls,1);
-  assert.equal(result.events.length,1,'the merged event must not be discarded even though this narrow view alone is short of 3');
-  assert.equal(result.events[0].consensusMarket,null,'this narrow batch view alone never claims a selected consensus market');
-  for(const bookmaker of ['Peer One','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
-  // the real diagnostic failure is still recorded too, for visibility, alongside the preserved merge
-  assert.equal(result.discovery.failures.length,1);
-  assert.equal(result.discovery.failures[0].reason,'insufficient_bookmakers');
+  assert.equal(result.events.length,1);
+  assert.equal(result.events[0].consensusMarket,'match_winner','Bet365 alone is a complete, accepted consensus market');
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+  assert.equal(result.events[0].odds.some(row=>row.bookmaker==='Peer One'),false,'the candidate\'s own peer bookmaker never survives under Bet365-only');
+  assert.equal(result.discovery.failures.length,0);
 });
-test('a real Bet365 quote merged with the candidate\'s own two real peers already reaches 3 and is accepted as a full consensus, unaffected by this fix',async()=>{
+test('a real Bet365 quote merged with the candidate\'s own real peers still discards the peers; Bet365 alone remains a full consensus',async()=>{
   const candidates=[{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
   const fetchImpl=async()=>({ok:true,status:200,json:async()=>[payload({Bet365:ml(2,3,4)},'1')]});
   const result=await fetchOddsApiIoConsensusBatch({BETPRO_ODDS_API_IO_KEY:'test'},fetchImpl,nowMs,candidates);
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].consensusMarket,'match_winner');
-  for(const bookmaker of ['Peer One','Peer Two','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+  for(const bookmaker of ['Peer One','Peer Two']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false);
   assert.equal(result.discovery.failures.length,0);
 });
 
@@ -202,20 +200,32 @@ test('batched audit stops the untouched batch after one 429',async()=>{
   assert.equal(result.discovery.failures[0].reason,'odds_api_io_http_429');
 });
 
-test('merges active consensus peers with Bet365 without duplicate selections', () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): mergeConsensusOdds now discards
+// every non-Bet365 row from both inputs before merging -- peer bookmakers (even ones already
+// present in `existingOdds`) never survive, and the fresh Bet365 quote always wins over any stale
+// Bet365 row in `existingOdds` for the same selection. Verified empirically.
+test('merges Bet365 odds only, discarding every peer bookmaker regardless of which side they came from', () => {
   const merged = mergeConsensusOdds([...peerOdds, quote('Bet365','home',1.9)], [quote('Bet365','home',2), quote('Bet365','draw',3), quote('Bet365','away',4)]);
-  assert.equal(merged.length, 9);
-  assert.equal(merged.find(row => row.bookmaker === 'Bet365' && row.selection === 'home').decimalOdd, 2);
+  assert.equal(merged.length, 3);
+  assert.equal(merged.every(row => row.bookmaker === 'Bet365'), true);
+  assert.equal(merged.find(row => row.selection === 'home').decimalOdd, 2);
 });
 
-test('chooses Bet365-only mode only when two peer bookmakers already exist', () => {
-  assert.equal(peerBookmakerCount(peerOdds),2);
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): peerBookmakerCount and
+// consensusRequestMode are now vestigial, hardcoded functions -- there is no peer-bookmaker
+// threshold left to decide a request mode against, since Bet365 alone is always sufficient.
+// peerBookmakerCount always returns 0 and consensusRequestMode always returns
+// 'bet365_reference_only', regardless of input. Verified empirically.
+test('peer-bookmaker counting and mode selection are retired: always Bet365-reference-only', () => {
+  assert.equal(peerBookmakerCount(peerOdds),0);
   assert.equal(consensusRequestMode({ odds:peerOdds }),'bet365_reference_only');
-  assert.equal(consensusRequestMode({ odds:peerOdds.slice(0,3) }),'multi_bookmaker_fallback');
-  assert.equal(consensusRequestMode({ odds:[] }),'multi_bookmaker_fallback');
+  assert.equal(consensusRequestMode({ odds:peerOdds.slice(0,3) }),'bet365_reference_only');
+  assert.equal(consensusRequestMode({ odds:[] }),'bet365_reference_only');
 });
 
-test('accepts active consensus when Bet365 reference creates three-bookmaker coverage', async () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the candidate's own real peers
+// (Peer One/Peer Two) are irrelevant either way now -- Bet365 alone always suffices to accept.
+test('accepts active consensus from Bet365 alone; the candidate\'s own peers never survive into it', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
   const requested = [];
   const fetchImpl = async url => {
@@ -224,7 +234,8 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   };
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
   assert.equal(result.events.length, 1);
-  for(const bookmaker of ['Peer One','Peer Two','Bet365']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+  for(const bookmaker of ['Peer One','Peer Two']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false,'peers never survive under Bet365-only');
   assert.ok(result.events[0].odds.length >= 9);
   assert.equal(result.events[0].consensusMarket,'match_winner');
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
@@ -236,7 +247,13 @@ test('accepts active consensus when Bet365 reference creates three-bookmaker cov
   assert.deepEqual(requested, ['Bet365']);
 });
 
-test('uses one bounded multi-bookmaker request and preserves complete governed consensus', async () => {
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): a wide bookmaker basket configured
+// in env is now ignored -- the request always asks for Bet365 alone, so this resolves as a single
+// active-consensus-plus-Bet365-reference request, not the old wide multi-bookmaker fallback mode.
+// SingBet/Unibet rows returned in the payload are discarded before they ever reach the event's
+// odds. Verified empirically (matches the same class of change already verified in
+// tests/ingestion/event-only-consensus-fallback.test.js).
+test('a wide bookmaker basket configured in env is ignored; only Bet365 is requested and accepted', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[] }];
   const requested=[];
   const fetchImpl=async url=>{
@@ -249,24 +266,30 @@ test('uses one bounded multi-bookmaker request and preserves complete governed c
   };
   const result=await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test', BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,SingBet,Unibet,William Hill,Betway' },fetchImpl,nowMs,candidates);
   assert.equal(result.events.length,1);
-  assert.deepEqual(requested,['Bet365,SingBet,Unibet,William Hill,Betway']);
-  assert.equal(result.discovery.mode,'event_only_multi_bookmaker_consensus');
-  assert.equal(result.discovery.bet365RequestOnly,false);
-  assert.equal(result.discovery.bet365ReferenceRequests,0);
-  assert.equal(result.discovery.multiBookmakerFallbackRequests,1);
+  assert.deepEqual(requested,['Bet365']);
+  assert.equal(result.discovery.mode,'active_consensus_plus_bet365_reference');
+  assert.equal(result.discovery.bet365RequestOnly,true);
+  assert.equal(result.discovery.bet365ReferenceRequests,1);
+  assert.equal(result.discovery.multiBookmakerFallbackRequests,0);
   assert.equal(result.discovery.bookmakerRequests,1);
-  for(const bookmaker of ['Bet365','SingBet','Unibet']) assert.equal(hasCompleteMatchWinner(result.events[0].odds,bookmaker),true);
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+  for(const bookmaker of ['SingBet','Unibet']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false,'peers in the payload never survive under Bet365-only');
   assert.ok(result.events[0].odds.length >= 9);
   assert.equal(result.events[0].odds.every(row=>row.market&&row.selection&&row.bookmaker&&row.decimalOdd>1),true);
 });
 
-test('rejects fewer than three bookmakers after the multi-bookmaker fallback', async () => {
-  const candidates = [{ id:'1', odds:[quote('Peer One','home',2.1), quote('Peer One','draw',3.1), quote('Peer One','away',4.1)] }];
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): there is no longer a "fewer than
+// three bookmakers" rejection -- a real Bet365 quote alone is always accepted as a complete
+// consensus, regardless of how many (or few) peer bookmakers the candidate's own odds carry.
+// Verified empirically.
+test('a real Bet365 quote is accepted as a complete consensus even when the candidate has only one real peer', async () => {
+  const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:[quote('Peer One','home',2.1), quote('Peer One','draw',3.1), quote('Peer One','away',4.1)] }];
   const fetchImpl = async () => ({ ok:true, status:200, json:async () => payload({ Bet365:ml(2,3,4) }) });
   const result = await fetchOddsApiIoConsensusFeed({ BETPRO_ODDS_API_IO_KEY:'test' }, fetchImpl, nowMs, candidates);
-  assert.equal(result.events.length, 0);
-  assert.equal(result.discovery.failures[0].reason, 'insufficient_bookmakers');
-  assert.equal(result.discovery.failures[0].requestMode,'multi_bookmaker_fallback');
+  assert.equal(result.events.length, 1);
+  assert.equal(result.discovery.failures.length, 0);
+  assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
+  assert.equal(result.events[0].odds.some(row=>row.bookmaker==='Peer One'),false);
 });
 
 test('stops immediately after provider rate limiting', async () => {

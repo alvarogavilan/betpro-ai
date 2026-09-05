@@ -10,15 +10,11 @@ const {
   prioritizeBet365RecoveryCandidates
 } = require('../../src/ingestion/odds-api-io-bet365-resilient-adapter');
 
-// Issue #837 (CEO 2026-08-04 directive): prioritize real high-liquidity, near-kickoff fixtures
-// so the bounded candidate scan (MAX_SCAN_LIMIT / scanLimit downstream) spends its few real
-// API-Football calls on fixtures most likely to still have a fresh third quote.
-
 test('competitionLiquidityScore recognizes well-known top-flight competitions and nothing else', () => {
   assert.equal(competitionLiquidityScore('Premier League'), 1);
   assert.equal(competitionLiquidityScore('LaLiga'), 1);
   assert.equal(competitionLiquidityScore('UEFA Champions League'), 1);
-  assert.equal(competitionLiquidityScore('Bundesliga 2'), 1); // matches on "Bundesliga" substring
+  assert.equal(competitionLiquidityScore('Bundesliga 2'), 1);
   assert.equal(competitionLiquidityScore('Regional Amateur Cup'), 0);
   assert.equal(competitionLiquidityScore(''), 0);
   assert.equal(competitionLiquidityScore(undefined), 0);
@@ -60,7 +56,7 @@ test('fetchBet365PrematchEvents returns the live catalog already prioritized', a
   assert.deepEqual(events.map(event => event.id), ['major', 'minor']);
 });
 
-test('Bet365 recovery spends the bounded fallback on fresh complete peers before deeper stale peers', () => {
+test('Bet365 recovery ignores every peer quote and orders candidates by kickoff only', () => {
   const nowMs = Date.parse('2026-08-13T17:00:00.000Z');
   const rows = (bookmaker, timestamp) => ['home','draw','away'].map((selection,index) => ({
     bookmaker,
@@ -70,18 +66,21 @@ test('Bet365 recovery spends the bounded fallback on fresh complete peers before
     decimalOdd:1.8 + index * 0.3,
     timestamp
   }));
-  const stale = {
-    id:'stale-deep',
+  const earlierWithPeers = {
+    id:'earlier-with-peers',
     startsAt:'2026-08-13T18:00:00.000Z',
-    odds:['A','B','C','D'].flatMap(bookmaker => rows(bookmaker,'2026-08-13T16:40:00.000Z'))
+    odds:['Unibet','Winamax FR','Pinnacle'].flatMap(bookmaker => rows(bookmaker,'2026-08-13T16:58:00.000Z'))
   };
-  const fresh = {
-    id:'fresh-two',
+  const laterWithoutPeers = {
+    id:'later-without-peers',
     startsAt:'2026-08-13T18:30:00.000Z',
-    odds:['E','F'].flatMap(bookmaker => rows(bookmaker,'2026-08-13T16:58:00.000Z'))
+    odds:[]
   };
 
-  assert.equal(bet365RecoveryFreshPeerDepth(stale,nowMs),0);
-  assert.equal(bet365RecoveryFreshPeerDepth(fresh,nowMs),2);
-  assert.deepEqual(prioritizeBet365RecoveryCandidates([stale,fresh],nowMs).map(event => event.id),['fresh-two','stale-deep']);
+  assert.equal(bet365RecoveryFreshPeerDepth(earlierWithPeers,nowMs),0);
+  assert.equal(bet365RecoveryFreshPeerDepth(laterWithoutPeers,nowMs),0);
+  assert.deepEqual(
+    prioritizeBet365RecoveryCandidates([laterWithoutPeers,earlierWithPeers],nowMs).map(event => event.id),
+    ['earlier-with-peers','later-without-peers']
+  );
 });

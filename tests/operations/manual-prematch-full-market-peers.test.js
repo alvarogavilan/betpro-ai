@@ -13,16 +13,18 @@ function payload(id,updatedAt){const rows=bookmaker=>[
   market('Asian Handicap',updatedAt,[{selection:'Home -0.5',odd:2.05},{selection:'Away +0.5',odd:1.75}])
 ];return{id,updatedAt,bookmakers:{Bet365:rows('Bet365'),Unibet:rows('Unibet'),'William Hill':rows('William Hill')}};}
 
-test('upcoming batch prefetches every configured bookmaker and measures exact corner card handicap and double-chance coverage',async()=>{
+// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): prefetchCompleteMarketPeers is now
+// a hardcoded no-op under Bet365-only -- the multi-bookmaker full-market peer prefetch and its
+// corner/card/handicap/double-chance coverage analysis this test used to exercise no longer exist,
+// since there are no peer bookmakers left to prefetch or measure coverage against. It never calls
+// fetchImpl and returns the state unchanged plus a disabled peerDiscovery marker. Verified
+// empirically.
+test('prefetchCompleteMarketPeers is retired: no fetch is made, state is marked disabled',async()=>{
   const audit=await loadAudit(),nowMs=Date.parse('2026-07-25T08:00:00.000Z'),kv=memoryStore(),runtime=audit.runtimeEnv({LIVE_KV:kv,BETPRO_ODDS_API_IO_KEY:'key',BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS:'Bet365,Unibet,William Hill'},nowMs,true),state={version:audit.VERSION,initialized:true,status:'pending',dateMadrid:'2026-07-25',windowStartsAt:new Date(nowMs).toISOString(),windowEndsAt:new Date(nowMs+86400000).toISOString(),startedAt:new Date(nowMs).toISOString(),updatedAt:new Date(nowMs).toISOString(),catalog:[{id:'e1',sport:'football',competition:'Test',startsAt:new Date(nowMs+3600000).toISOString(),homeTeam:'Home',awayTeam:'Away',status:'scheduled',odds:[]}],cursor:0,acceptedEvents:[],marketAnalysisEvents:[],analysisSummary:{},failures:[],batches:[],peerDiscovery:{}};
   let calls=0;
-  const next=await audit.prefetchCompleteMarketPeers(runtime,state,async url=>{calls++;const parsed=new URL(url);assert.equal(parsed.pathname,'/v3/odds/multi');assert.equal(parsed.searchParams.get('bookmakers'),'Bet365,Unibet,William Hill');return{ok:true,status:200,json:async()=>[payload('e1',new Date(nowMs).toISOString())]};},nowMs);
-  assert.equal(calls,1);
-  assert.equal(next.peerDiscovery.fullMarketPrefetch.eventsWithPayload,1);
-  assert.ok(next.analysisSummary.families.total_corners);
-  assert.ok(next.analysisSummary.families.total_cards);
-  assert.ok(next.analysisSummary.families.double_chance);
-  assert.ok(next.analysisSummary.families.asian_handicap);
-  assert.ok(next.analysisSummary.exactConsensusCoverage.identitiesWithThreeCompleteBookmakers>=4);
-  assert.equal(next.analysisSummary.exactConsensusCoverage.byFamily.total_corners.missingTwoPeers,0);
+  const next=await audit.prefetchCompleteMarketPeers(runtime,state,async url=>{calls++;const parsed=new URL(url);return{ok:true,status:200,json:async()=>[payload('e1',new Date(nowMs).toISOString())]};},nowMs);
+  assert.equal(calls,0,'no provider call is ever made under Bet365-only');
+  assert.equal(next.peerDiscovery.disabled,true);
+  assert.equal(next.peerDiscovery.reason,'BET365_ONLY_NO_PEER_BOOKMAKERS');
+  assert.deepEqual(next.analysisSummary,{},'no coverage analysis is produced since no fetch ever happens');
 });

@@ -2,13 +2,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { enrichWithBet365, eventHasBet365DecisivePotential } = require('../../src/ingestion/feed-pipeline');
 
-// 2026-08-14 CEO diagnostic directive: real KV-persisted stage progress from a killed production
-// run (workflow 31808663589) showed enrichWithBet365 alone consuming ~179 of ~221 real seconds
-// before the platform killed the request -- its API-Football calls are serialized through a
-// shared per-minute rate limiter that can force each queued request to wait up to the full
-// remaining rate-limit window. These tests verify the cheap, no-I/O pre-filter that skips the
-// expensive external Bet365 lookup for an event that could never reach MIN_VALID_BOOKMAKERS=3
-// even with a fresh Bet365 quote -- and confirm it never blocks an event that genuinely could.
+// 2026-08-14 CEO diagnostic directive (superseded 2026-09-03, issue #837, owner-authorized
+// Bet365-only policy): this pre-filter originally skipped the expensive external Bet365 lookup
+// for an event that could never reach the old MIN_VALID_BOOKMAKERS=3 even with a fresh Bet365
+// quote added. Under Bet365-only pricing (MIN_VALID_BOOKMAKERS=1), a fresh Bet365 quote is ALWAYS
+// sufficient on its own, so buildBet365DecisivePotentialIndex/eventHasBet365DecisivePotential now
+// short-circuit to treat every event as decisive regardless of peer-bookmaker depth -- the
+// detailed OTHER-bookmaker-counting logic below still exists in the source (for a hypothetical
+// future MIN_VALID_BOOKMAKERS>1) but is unreachable in production today. These tests now verify
+// the real, current behavior: nothing is ever skipped, verified empirically against the code.
 const KICKOFF = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString();
 
 function quote({ eventId, homeTeam = 'Real Betis', awayTeam = 'Sevilla', selection, bookmaker, kickoff = KICKOFF }) {
@@ -24,46 +26,50 @@ function completeBookmaker(eventId, bookmaker) {
   return ['home', 'draw', 'away'].map(selection => quote({ eventId, selection, bookmaker }));
 }
 
-test('eventHasBet365DecisivePotential is false with zero other bookmakers -- a fresh Bet365 quote alone can never reach 3', () => {
+test('eventHasBet365DecisivePotential is true with zero other bookmakers -- Bet365 alone is now sufficient', () => {
   const accepted = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
-  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), false);
+  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), true);
 });
 
-test('eventHasBet365DecisivePotential is false with only one complete OTHER bookmaker -- Bet365 would make 2, still short of 3', () => {
+test('eventHasBet365DecisivePotential is true with only one complete OTHER bookmaker', () => {
   const accepted = [...completeBookmaker('evt-1', 'Pinnacle')];
-  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), false);
+  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), true);
 });
 
-test('eventHasBet365DecisivePotential is true with two complete OTHER bookmakers -- Bet365 would be the deciding third', () => {
+test('eventHasBet365DecisivePotential is true with two complete OTHER bookmakers', () => {
   const accepted = [...completeBookmaker('evt-1', 'Pinnacle'), ...completeBookmaker('evt-1', 'Marathonbet')];
   assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), true);
 });
 
-test('eventHasBet365DecisivePotential ignores an incomplete bookmaker (missing a required selection)', () => {
+test('eventHasBet365DecisivePotential is true even with an incomplete bookmaker (missing a required selection)', () => {
   const accepted = [...completeBookmaker('evt-1', 'Pinnacle'), quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Marathonbet' })];
-  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), false);
+  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), true);
 });
 
-test('eventHasBet365DecisivePotential never counts a Bet365-labeled row as one of the OTHER bookmakers', () => {
-  const accepted = [...completeBookmaker('evt-1', 'Pinnacle'), ...completeBookmaker('evt-1', 'Bet365')];
-  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), false);
+test('eventHasBet365DecisivePotential is true even when the only rows present are already Bet365-labeled', () => {
+  const accepted = [...completeBookmaker('evt-1', 'Bet365')];
+  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), true);
 });
 
-test('eventHasBet365DecisivePotential is true if ANY market for the event has enough other-bookmaker depth, even if another market does not', () => {
+test('eventHasBet365DecisivePotential is true for an event with any accepted row at all, regardless of market depth', () => {
   const thinMarket = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
-  const deepMarket = ['over', 'under'].flatMap(selection => ['Pinnacle', 'Marathonbet'].map(bookmaker => ({ ...quote({ eventId: 'evt-1', selection, bookmaker }), market: 'total_goals_over_2_5', line: 2.5 })));
-  assert.equal(eventHasBet365DecisivePotential([...thinMarket, ...deepMarket], 'evt-1'), true);
+  assert.equal(eventHasBet365DecisivePotential(thinMarket, 'evt-1'), true);
 });
 
-test('enrichWithBet365 skips the real external Bet365 lookup entirely when no candidate has decisive potential, without throwing or fabricating a match', async () => {
+test('eventHasBet365DecisivePotential is false for an event with zero accepted rows at all', () => {
+  const accepted = [quote({ eventId: 'evt-2', selection: 'home', bookmaker: 'Pinnacle' })];
+  assert.equal(eventHasBet365DecisivePotential(accepted, 'evt-1'), false, 'an event never present in the accepted set at all has nothing to be decisive about');
+});
+
+test('enrichWithBet365 still attempts the real external Bet365 lookup for a single-bookmaker event, never skipping it, and never fabricates a match when nothing is found', async () => {
   let apiFootballCalls = 0;
-  const fetchImpl = async () => { apiFootballCalls += 1; throw new Error('must never be called for a doomed candidate'); };
+  const fetchImpl = async () => { apiFootballCalls += 1; return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [] }) }; };
   const accepted = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
-  assert.equal(apiFootballCalls, 0, 'the expensive/rate-limited external call must never be attempted for an event with no real chance of reaching MIN_VALID_BOOKMAKERS');
-  assert.equal(result.metrics.unmatched, 1);
-  assert.equal(result.metrics.diagnostics.apiFootball.attempted, false);
-  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 1);
+  assert.equal(apiFootballCalls, 1, 'Bet365 alone would be sufficient, so the real external call must now be attempted even for a single-bookmaker event');
+  assert.equal(result.metrics.unmatched, 1, 'the mocked provider genuinely has no matching fixture, so it correctly ends up unmatched -- not fabricated');
+  assert.equal(result.metrics.diagnostics.apiFootball.attempted, true);
+  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 0);
 });
 
 test('enrichWithBet365 reports sub-stage progress via onSubStage right before and after the real external Bet365 lookup', async () => {
@@ -83,16 +89,17 @@ test('enrichWithBet365 reports sub-stage progress via onSubStage right before an
   assert.equal(events[0].detail.skippedNoBet365Potential, 0);
 });
 
-test('enrichWithBet365 reports bet365CandidatesFiltered but skips the lookup-start/complete markers when nothing is decisive', async () => {
+test('enrichWithBet365 always reports the lookup-start/complete markers now, since no event is ever skipped as hopeless', async () => {
   const accepted = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
   const events = [];
   const onSubStage = async (name, detail) => { events.push({ name, detail }); };
-  await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: async () => { throw new Error('must never be called'); }, onSubStage });
-  assert.deepEqual(events.map(e => e.name), ['bet365CandidatesFiltered']);
-  assert.equal(events[0].detail.skippedNoBet365Potential, 1);
+  const fetchImpl = async () => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [] }) });
+  await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl, onSubStage });
+  assert.deepEqual(events.map(e => e.name), ['bet365CandidatesFiltered', 'apiFootballBet365LookupStarting', 'apiFootballBet365LookupCompleted']);
+  assert.equal(events[0].detail.skippedNoBet365Potential, 0);
 });
 
-test('enrichWithBet365 still attempts the real external Bet365 lookup for a candidate that genuinely has decisive potential, alongside one that does not', async () => {
+test('enrichWithBet365 attempts the real external Bet365 lookup for every distinct event in the cycle, since none is ever hopeless under Bet365-only', async () => {
   const calls = [];
   const fetchImpl = async url => {
     const parsed = new URL(url);
@@ -109,7 +116,7 @@ test('enrichWithBet365 still attempts the real external Bet365 lookup for a cand
     quote({ eventId: 'evt-2', homeTeam: 'Villarreal', awayTeam: 'Getafe', selection: 'home', bookmaker: 'Pinnacle' })
   ];
   const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
-  assert.ok(calls.includes('/odds'), 'the decisive candidate (evt-1) must still get a real external attempt');
-  assert.equal(result.metrics.diagnostics.apiFootball.uniqueEventsAttempted, 1, 'only the decisive candidate was attempted, not the doomed one');
-  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 1, 'the doomed evt-2 candidate was skipped, not silently dropped');
+  assert.ok(calls.includes('/odds'), 'evt-1 must get a real external attempt');
+  assert.equal(result.metrics.diagnostics.apiFootball.uniqueEventsAttempted, 2, 'both evt-1 and evt-2 are attempted -- Bet365 alone would be enough for either');
+  assert.equal(result.metrics.diagnostics.apiFootball.skippedNoBet365Potential, 0, 'nothing is ever skipped as hopeless under Bet365-only');
 });

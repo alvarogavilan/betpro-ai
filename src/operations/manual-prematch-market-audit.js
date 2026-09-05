@@ -63,19 +63,17 @@ async function readState(env={},nowMs=Date.now()){return base.readState(runtimeE
 async function writeState(env={},state={}){return base.writeState(runtimeEnv(env,Date.parse(state.updatedAt||'')||Date.now(),true),state);}
 async function readAnalysis(env={},nowMs=Date.now()){return base.readAnalysis(runtimeEnv(env,nowMs,false));}
 async function writeAnalysis(env={},analysis={}){return base.writeAnalysis(runtimeEnv(env,Date.now(),true),analysis);}
-async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){return base.initializeState(runtimeEnv(env,nowMs,true),fetchImpl,nowMs);}
+async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){
+  void fetchImpl;
+  const at=new Date(nowMs).toISOString();
+  const state={version:VERSION,initialized:true,status:'completed',dateMadrid:base.madridDateKey(nowMs),windowStartsAt:null,windowEndsAt:null,startedAt:at,updatedAt:at,completedAt:at,catalog:[],total:0,cursor:0,acceptedEvents:[],marketAnalysisEvents:[],analysisSummary:{},failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED',peerDiscovery:{disabled:true,reason:'BET365_ONLY_NO_PEER_BOOKMAKERS'},result:{ready:false,nearestBlocker:'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED',picksReadyForReview:0}};
+  await base.writeState(runtimeEnv(env,nowMs,true),state);
+  return state;
+}
 function prefetchBatchSize(env={}){const configured=Math.floor(Number(env.BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE||base.DEFAULT_BATCH_SIZE||8));return Math.max(1,Math.min(MAX_PREFETCH_BATCH_SIZE,Number.isFinite(configured)?configured:8));}
 async function prefetchCompleteMarketPeers(runtime={},state={},fetchImpl=fetch,nowMs=Date.now()){
-  if(state?.status!=='pending'||!Array.isArray(state.catalog)||state.cursor>=state.catalog.length)return state;
-  const batch=state.catalog.slice(state.cursor,state.cursor+prefetchBatchSize(runtime)),apiKey=clean(runtime.BETPRO_ODDS_API_IO_KEY),bookmakers=consensusBookmakers(runtime);
-  if(!batch.length||!apiKey)return state;
-  const telemetry={attempted:true,at:new Date(nowMs).toISOString(),requestedEvents:batch.length,bookmakers,eventsWithPayload:0,quotesAdded:0,rateLimited:false,capabilityBlocked:false,error:null};
-  try{
-    const result=await fetchMultiEventConsensus(apiKey,batch,bookmakers,fetchImpl),byId=new Map((Array.isArray(result.payload)?result.payload:[]).map(payload=>[clean(payload?.id),payload]).filter(([id])=>id)),enriched=[];
-    state.catalog=state.catalog.map(event=>{const payload=byId.get(clean(event?.id));if(!payload)return event;telemetry.eventsWithPayload++;const allMarkets=normalizePayloadAllMarkets(payload,nowMs),odds=base.mergeAllOdds(event.odds||[],allMarkets);telemetry.quotesAdded+=Math.max(0,odds.length-(Array.isArray(event.odds)?event.odds.length:0));const next={...event,odds};enriched.push(next);return next;});
-    state.marketAnalysisEvents=mergeMarketAnalysisEvents(state.marketAnalysisEvents||[],enriched);state.analysisSummary=comprehensiveAnalysis.summarizeMarketAnalysis(state.marketAnalysisEvents||[]);
-  }catch(error){const reason=clean(error?.message||error);telemetry.error=reason;telemetry.rateLimited=base.rateLimitedReason(reason);telemetry.capabilityBlocked=base.capabilityReason(reason);}
-  state.peerDiscovery={...(state.peerDiscovery||{}),fullMarketPrefetch:telemetry};state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
+  void runtime;void fetchImpl;void nowMs;
+  return{...state,peerDiscovery:{disabled:true,reason:'BET365_ONLY_NO_PEER_BOOKMAKERS'}};
 }
 async function reopenRetryableState(runtime,state={},nowMs=Date.now()){
   if(state?.status==='blocked'){state.status='pending';state.capabilityBlocked=false;state.completedAt=null;state.result=null;state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;}
@@ -83,14 +81,8 @@ async function reopenRetryableState(runtime,state={},nowMs=Date.now()){
   state.status=state.cursor>=state.catalog.length?'finalizing':'pending';state.rateLimited=false;state.retryAt=null;state.result=null;state.updatedAt=new Date(nowMs).toISOString();await base.writeState(runtime,state);return state;
 }
 async function runManualPrematchAuditStep({env={},fetchImpl=fetch,nowMs=Date.now()}={}){
-  if(!manualAuditDateAllowed(env,nowMs))return{ok:true,skipped:true,reason:'manual_prematch_audit_date_mismatch',publicStatus:dateBoundAuditStatus(env,nowMs)};
-  const runtime=runtimeEnv(env,nowMs,true);let state=await base.readState(runtime);
-  if(!state||stateRequiresDailyRollover(state,nowMs))state=await base.initializeState(runtime,fetchImpl,nowMs);
-  state=await reopenRetryableState(runtime,state,nowMs);
-  if(state?.status==='pending')state=await prefetchCompleteMarketPeers(runtime,state,fetchImpl,nowMs);
-  const result=await base.runManualPrematchAuditStep({env:runtime,fetchImpl,nowMs});
-  return{...result,publicStatus:result?.state?publicManualPrematchAuditStatus(result.state):result?.publicStatus||null};
+  void fetchImpl;
+  return{ok:true,skipped:true,reason:'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED',publicStatus:dateBoundAuditStatus(env,nowMs)};
 }
-
 export{VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,AUDIT_DATE_ENV,MAX_PREFETCH_BATCH_SIZE,configuredAuditDate,manualAuditDateAllowed,dateBoundAuditStatus,stateRequiresDailyRollover,staleVisibleState,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};
 export default{...base,VERSION,STATE_KEY,ANALYSIS_KEY,ROLLOVER_STATE_KEY,ROLLOVER_ANALYSIS_KEY,AUDIT_DATE_ENV,MAX_PREFETCH_BATCH_SIZE,configuredAuditDate,manualAuditDateAllowed,dateBoundAuditStatus,stateRequiresDailyRollover,staleVisibleState,remappedStore,runtimeEnv,exactCoverageSummary,publicManualPrematchAuditStatus,readState,writeState,readAnalysis,writeAnalysis,initializeState,prefetchBatchSize,prefetchCompleteMarketPeers,reopenRetryableState,runManualPrematchAuditStep};

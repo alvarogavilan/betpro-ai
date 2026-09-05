@@ -12,19 +12,25 @@ function quotedVar(source,name){
   return match?.[1]??null;
 }
 
-test('explicit bookmaker selection overrides regions, deduplicates and stays capped at ten',()=>{
-  const params=oddsSourceParams({
-    BETPRO_THE_ODDS_API_REGIONS:'eu,uk',
-    BETPRO_THE_ODDS_API_BOOKMAKERS:'WilliamHill,williamhill,winamax_fr,pinnacle,unibet_uk,betway,betvictor,paddypower,ladbrokes_uk,betfred_uk,betclic_fr,matchbook'
-  });
-  assert.equal(params.regions,undefined);
-  const bookmakers=params.bookmakers.split(',');
-  assert.equal(bookmakers.length,MAX_EXPLICIT_BOOKMAKERS);
-  assert.equal(bookmakers[0],'williamhill');
-  assert.equal(new Set(bookmakers).size,bookmakers.length);
+test('bookmaker configuration is permanently reduced to Bet365 only',()=>{
+  for(const configured of [
+    '',
+    'WilliamHill,winamax_fr,pinnacle,unibet_uk,betway',
+    'bet365,Winamax FR',
+    'unlimited'
+  ]){
+    assert.deepEqual(
+      oddsSourceParams({
+        BETPRO_THE_ODDS_API_BOOKMAKERS:configured,
+        BETPRO_THE_ODDS_API_REGIONS:'eu,uk'
+      }),
+      {bookmakers:'bet365'}
+    );
+  }
+  assert.equal(MAX_EXPLICIT_BOOKMAKERS,1);
 });
 
-test('odds request sends explicit bookmakers and never the fallback regions',async()=>{
+test('odds request sends Bet365 and never regions or configured peers',async()=>{
   let requestedUrl=null;
   const fetchImpl=async url=>{
     requestedUrl=new URL(url);
@@ -42,7 +48,7 @@ test('odds request sends explicit bookmakers and never the fallback regions',asy
     to:'2026-07-24T00:00:00.000Z',
     fetchImpl
   });
-  assert.equal(requestedUrl.searchParams.get('bookmakers'),'williamhill,winamax_fr,pinnacle');
+  assert.equal(requestedUrl.searchParams.get('bookmakers'),'bet365');
   assert.equal(requestedUrl.searchParams.has('regions'),false);
   assert.equal(requestedUrl.searchParams.get('markets'),'h2h');
   assert.equal(requestedUrl.searchParams.get('oddsFormat'),'decimal');
@@ -50,9 +56,9 @@ test('odds request sends explicit bookmakers and never the fallback regions',asy
   assert.equal(requestedUrl.searchParams.get('commenceTimeTo'),'2026-07-24T00:00:00.000Z');
 });
 
-test('production uses governed regions and full prematch market coverage',()=>{
+test('production uses Bet365-only with full prematch market coverage and dry-run',()=>{
   const wrangler=fs.readFileSync('wrangler.toml','utf8');
-  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_BOOKMAKERS'),'');
+  assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_BOOKMAKERS'),'bet365');
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_REGIONS'),'eu,uk');
   assert.equal(quotedVar(wrangler,'BETPRO_THE_ODDS_API_MARKETS'),'h2h,totals,btts,spreads');
   assert.equal(quotedVar(wrangler,'BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS'),'3');

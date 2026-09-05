@@ -54,7 +54,10 @@ test('production config preserves the current bounded governed scan and both lan
   assert.match(config,/^BETPRO_CRON_DRY_RUN\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE\s*=\s*"25"$/m);
-  assert.match(config,/^BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED\s*=\s*"true"$/m);
+  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the manual API-Football
+  // third-source fallback this flag controlled is now permanently disabled everywhere (see
+  // apiFootballThirdSourceAttemptLimit() in odds-api-io-selected-consensus.js), so it's off here too.
+  assert.match(config,/^BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED\s*=\s*"true"$/m);
   // 2026-08-28 (f1dbfd3d, "Restore governed LIVE-only mode and keep approved X publishing"):

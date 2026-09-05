@@ -8,8 +8,13 @@ import { proposalFromCanonicalPick, handoffBestPickToPrivateReview } from '../..
 // itself calls the real committee via buildMatchDossier) and the private-review handoff.
 // Proves the LIVE governed path -- separately from PREMATCH -- has no demonstrable code
 // blocker preventing a real, well-evidenced in-play candidate from reaching
-// PENDING_HUMAN_REVIEW when given a genuine three-bookmaker Bet365-verified live quote,
-// sufficient team-profile history, and live statistical signals.
+// PENDING_HUMAN_REVIEW when given a genuine Bet365-verified live quote, sufficient
+// team-profile history, and live statistical signals.
+//
+// 2026-09-03 (issue #837, owner-authorized GLOBAL Bet365-only policy): Marathonbet/Unibet in
+// `liveQuotes` below are now discarded entirely by evaluateLiveConsensusCandidate -- Bet365 alone
+// satisfies the consensus. Kept in the fixture to prove they're genuinely irrelevant (not merely
+// unused) rather than rewriting this into a single-quote fixture. Verified empirically.
 
 const NOW_ISO = new Date().toISOString();
 
@@ -61,10 +66,10 @@ const profiles = [
   { name: 'Villarreal', teamId: '552', matches: 20, source: 'teamProfiles' }
 ];
 
-test('one realistic three-bookmaker Bet365-verified live candidate reaches PENDING_HUMAN_REVIEW end-to-end', async () => {
+test('one realistic Bet365-verified live candidate reaches PENDING_HUMAN_REVIEW end-to-end', async () => {
   const consensus = evaluateLiveConsensusCandidate(selectedCandidate, liveQuotes);
   assert.equal(consensus.ok, true, `consensus blockers: ${JSON.stringify(consensus.blockers)}`);
-  assert.equal(consensus.bookmakerCount, 3);
+  assert.equal(consensus.bookmakerCount, 1, 'Marathonbet/Unibet never survive under Bet365-only');
   assert.ok(consensus.bet365);
 
   const built = buildLiveCanonicalPick({ event, scan, profiles, consensus });
