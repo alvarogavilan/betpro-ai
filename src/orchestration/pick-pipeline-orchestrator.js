@@ -13,7 +13,13 @@ const REFERENCE_BOOKMAKER='Bet365';
 
 function asEvents(input){if(Array.isArray(input))return input;if(Array.isArray(input?.events))return input.events;if(Array.isArray(input?.opportunities))return input.opportunities;if(input&&typeof input==='object')return[input];return[];}
 function round2(value){return Math.round(Number(value||0)*100)/100;}
-function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+// 2026-09-05 (CTO P0): Number(null)===0 is finite, so finite(null) previously returned a
+// fabricated 0 instead of correctly reporting "genuinely missing" -- a candidate with no real
+// modelProbabilityPct (e.g. blocked before the sporting model ever ran) silently pulled
+// avgBetProProbabilityPct/etc. toward 0 in decompositionAggregate instead of being excluded from
+// the average entirely. null/undefined/'' must stay null; every other finite() caller in this
+// file already treats its result as "a real number or null" and is unaffected.
+function finite(value){if(value===null||value===undefined||value==='')return null;const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function trimText(text,max=X_MAX_CHARS){const chars=Array.from(String(text||'').normalize('NFC'));return chars.length<=max?chars.join(''):`${chars.slice(0,Math.max(0,max-1)).join('').trimEnd()}…`;}
 function fixtureFrom(event){const home=event.home||event.homeTeam||event.fixture?.home||event.match?.home||event.teams?.home||'Equipo local',away=event.away||event.awayTeam||event.fixture?.away||event.match?.away||event.teams?.away||'Equipo visitante';return{home:String(home),away:String(away),label:event.match||event.fixture?.label||`${home} vs ${away}`,kickoff:event.kickoff||event.startTime||event.fixture?.kickoff||null,status:event.type||event.status||event.fixture?.status||'PRE_MATCH',minute:event.minute||event.fixture?.minute||null,scoreline:event.scoreline||event.fixture?.scoreline||null};}
 function normalizedBookmaker(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
