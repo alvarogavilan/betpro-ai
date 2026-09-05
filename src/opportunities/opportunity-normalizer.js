@@ -61,7 +61,13 @@ function normalizeOpportunity(input, index = 0) {
     reasonCodes.push('INVALID_ODD');
     blockedReasons.push('INVALID_ODD');
   }
-  if (scores.expectedValue <= 0) {
+
+  // Missing EV is fail-closed, but it must not masquerade as a genuine 0% / negative EV verdict.
+  // This keeps the quality gate unchanged while making the PREMATCH blocker diagnostically true.
+  if (!Number.isFinite(scores.expectedValue)) {
+    reasonCodes.push('EXPECTED_VALUE_MISSING');
+    blockedReasons.push('EXPECTED_VALUE_MISSING');
+  } else if (scores.expectedValue <= 0) {
     reasonCodes.push('NON_POSITIVE_EXPECTED_VALUE');
     blockedReasons.push('NON_POSITIVE_EXPECTED_VALUE');
   }
