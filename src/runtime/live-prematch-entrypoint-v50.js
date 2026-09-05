@@ -32,6 +32,21 @@ import {
 const CEO_DATA_PATHS=new Set(['/api/admin/bible/sections','/api/admin/library/shelves','/api/admin/stats/performance']);
 const CEO_HQ_PATHS=new Set(['/ceo','/ceo-hq']);
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+// 2026-09-05 (owner directive): the dedicated hourly PREMATCH cron ('7 * * * *') had been
+// unreachable in production for days (see wrangler.toml's [triggers] comment) with no persisted
+// signal anywhere to reveal that. This is a plain heartbeat/debug record -- same pattern as
+// worker.js's own 'cronHeartbeat'/'lastSeedDebug' keys -- written unconditionally the moment this
+// dedicated tick actually fires, so a human can confirm from KV alone (no candidate details, no
+// new pick-generation logic) that Cloudflare is really invoking it again, independent of whatever
+// the shared LIVE-cron-driven scheduler state (cron-scheduler.js STATE_KEY) says.
+const PREMATCH_CRON_TELEMETRY_KEY='betpro:prematch:cron-execution:v1';
+const PREMATCH_CRON_TELEMETRY_TTL_SECONDS=60*60*24*7;
+function prematchTelemetryStore(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
+async function writePrematchCronTelemetry(env,record){
+  const store=prematchTelemetryStore(env);
+  if(!store?.put)return false;
+  try{await store.put(PREMATCH_CRON_TELEMETRY_KEY,JSON.stringify(record),{expirationTtl:PREMATCH_CRON_TELEMETRY_TTL_SECONDS});return true;}catch{return false;}
+}
 
 async function runManualGovernedScan(token,request,env,ctx){
   const target=new URL(request.url);target.pathname='/api/admin/picks/scan-now';target.search='';
@@ -69,8 +84,16 @@ export async function runLiveScheduledCycle({controller,env,ctx,scheduledWorker=
   return [liveResult[0],postLive[0],postLive[1]];
 }
 export async function runPrematchScheduledCycle({controller,env,ctx,scheduledWorker=null,followUp=null,settle=null}={}){
-  if(liveOnlyIsolationEnabled(env)){const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});return[skipped(),skipped(),skipped()];}
-  const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));const followUpRunner=followUp||followUpCachedPrematchReview;const settlementRunner=settle||runAutomaticShadowSettlement;const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();const hydratedEnv=await withPrivateReviewTelegramEnv(env);const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);const initial=await Promise.allSettled([workerRunner(controller,runtimeEnv,ctx),settlementRunner(env)]);const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);return[initial[0],followUpResult[0],initial[1]];
+  const scheduledTime=Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now();
+  const firedAt=new Date(scheduledTime).toISOString();
+  if(liveOnlyIsolationEnabled(env)){
+    await writePrematchCronTelemetry(env,{cron:controller?.cron||PREMATCH_CRON,firedAt,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'});
+    const skipped=()=>({status:'fulfilled',value:{ok:true,skipped:true,reason:'PREMATCH_DISABLED_LIVE_ONLY'}});return[skipped(),skipped(),skipped()];
+  }
+  await writePrematchCronTelemetry(env,{cron:controller?.cron||PREMATCH_CRON,firedAt,skipped:false,stage:'started'});
+  const workerRunner=scheduledWorker||((nextController,nextEnv,nextCtx)=>worker.scheduled(nextController,nextEnv,nextCtx));const followUpRunner=followUp||followUpCachedPrematchReview;const settlementRunner=settle||runAutomaticShadowSettlement;const hydratedEnv=await withPrivateReviewTelegramEnv(env);const runtimeEnv=prematchCatalogRetentionEnv(prematchRuntimeEnv(hydratedEnv),scheduledTime);const initial=await Promise.allSettled([workerRunner(controller,runtimeEnv,ctx),settlementRunner(env)]);const followUpResult=await Promise.allSettled([followUpRunner(hydratedEnv)]);
+  await writePrematchCronTelemetry(env,{cron:controller?.cron||PREMATCH_CRON,firedAt,completedAt:new Date().toISOString(),skipped:false,stage:'completed',scanOk:initial[0]?.status==='fulfilled',settlementOk:initial[1]?.status==='fulfilled',followUpOk:followUpResult[0]?.status==='fulfilled'});
+  return[initial[0],followUpResult[0],initial[1]];
 }
 async function runDefaultScheduledCycle(controller,env,ctx){const now=new Date(Number.isFinite(Number(controller?.scheduledTime))?Number(controller.scheduledTime):Date.now()).toISOString();const growth=await Promise.resolve(scheduleFollowerGrowthPost(env,{now})).catch(error=>({ok:false,error:String(error?.message||error)}));const remaining=await Promise.allSettled([worker.scheduled(controller,env,ctx),runAutomaticShadowSettlement(env)]);return[{status:growth?.ok===false?'rejected':'fulfilled',value:growth},...remaining];}
 
@@ -102,4 +125,4 @@ export default {
   }
 };
 
-export{telegramReviewWebhookResponse};
+export{telegramReviewWebhookResponse,PREMATCH_CRON_TELEMETRY_KEY};

@@ -65,10 +65,9 @@ test('production config preserves the current bounded governed scan and both lan
   // LIVE/PREMATCH's combined 95% share from backfill consumption.
   assert.match(config,/^BETPRO_LIVE_SKIP_PREMATCH_FEED\s*=\s*"false"$/m);
   assert.match(config,/^BETPRO_THE_ODDS_API_MARKETS\s*=\s*"h2h,totals,btts,spreads"$/m);
-  // 2026-09-02: the "* * * * *" fast LIVE lane cron replaced the old standalone "7 * * * *"
-  // cron -- confirmed current by tests/api-football-quota-routing-v51.test.js and
-  // tests/runtime/live-cron-cloudflare-alignment.test.js, both currently passing against this
-  // exact array.
-  assert.match(config,/^crons\s*=\s*\["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]$/m);
+  // 2026-09-05 (owner directive): the dedicated "7 * * * *" PREMATCH cron is restored -- confirmed
+  // current by tests/api-football-quota-routing-v51.test.js and
+  // tests/runtime/live-cron-cloudflare-alignment.test.js.
+  assert.match(config,/^crons\s*=\s*\["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]$/m);
   assert.doesNotMatch(config,/BETPRO_(AUTOMATIC_BETTING|PAYMENTS)_ENABLED\s*=\s*"true"/);
 });

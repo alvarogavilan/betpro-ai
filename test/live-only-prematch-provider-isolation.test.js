@@ -8,10 +8,19 @@ const wrangler = readFileSync(join(root, 'wrangler.toml'), 'utf8');
 const schedule = readFileSync(join(root, 'src/runtime/live-prematch-schedule-v50.js'), 'utf8');
 const entrypoint = readFileSync(join(root, 'src/runtime/live-prematch-entrypoint-v50.js'), 'utf8');
 
-test('production triggers do not schedule the PREMATCH acquisition cron in LIVE-only mode', () => {
-  const triggers = wrangler.match(/\[triggers\]\s*crons\s*=\s*\[([^\]]*)\]/s);
+// 2026-09-05 (owner directive): this test originally required the "7 * * * *" PREMATCH cron to be
+// ABSENT from production, back when BETPRO_LIVE_SKIP_PREMATCH_FEED was forced true by a LIVE-only
+// hard-stop (#1242). That isolation was reversed in #1334, and the dedicated PREMATCH cron -- left
+// unreachable this whole time by an oversight in that same reactivation -- is now restored. The
+// static wrangler.toml trigger registration is independent of the runtime isolation flag (the flag
+// is only read inside JS code, never rendered into this file), so its presence here says nothing
+// about whether LIVE-only isolation is active; the real safety net for that case is tests 2-4 below,
+// which verify the runtime code path refuses to do PREMATCH work whenever the flag is true,
+// regardless of which crons are registered.
+test('production triggers include the dedicated hourly PREMATCH acquisition cron alongside the LIVE cron', () => {
+  const triggers = wrangler.match(/\[triggers\][\s\S]*?crons\s*=\s*\[([^\]]*)\]/);
   assert.ok(triggers, 'wrangler.toml must define production cron triggers');
-  assert.doesNotMatch(triggers[1], /7 \* \* \* \*/, 'PREMATCH cron must not be deployed while LIVE-only is active');
+  assert.match(triggers[1], /7 \* \* \* \*/, 'PREMATCH cron must be deployed now that PREMATCH acquisition is reactivated');
   assert.match(triggers[1], /10,25,40,55 \* \* \* \*/, 'LIVE cron must remain deployed');
 });
 

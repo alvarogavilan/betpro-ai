@@ -1,4 +1,4 @@
-# Deployment marker: live-bet365-only-user-authorized-2026-09-02-v1
+# Deployment marker: restore-prematch-dedicated-cron-2026-09-05
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v52.js"
 compatibility_date = "2026-07-09"
@@ -165,4 +165,20 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-crons = ["* * * * *", "10,25,40,55 * * * *", "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"]
+# 2026-09-05 (owner directive): "7 * * * *" -- PREMATCH's own dedicated hourly acquisition tick
+# (PREMATCH_CRON in src/runtime/live-prematch-schedule-v50.js, dispatched to
+# runPrematchScheduledCycle by src/runtime/live-prematch-entrypoint-v50.js) -- was removed here on
+# 2026-08-30 as part of a since-reversed LIVE-only hard-stop (#1242), while
+# BETPRO_LIVE_SKIP_PREMATCH_FEED was simultaneously forced true. #1334 (2026-09-05) later flipped
+# that flag back to "false" to reactivate PREMATCH, but never restored this trigger -- so
+# Cloudflare has never once actually invoked the scheduled handler with controller.cron==='7 * * *
+# *' since the hard-stop, regardless of the flag. Real PREMATCH acquisition has instead depended
+# entirely on the opportunistic sentinel-triggered promotion inside the 4x/hour LIVE_CRON tick
+# (runLiveScheduledCycle's runBet365FreshnessSentinel/promoteToPrematch), which only fires when a
+# Bet365 reference-signature change is detected -- far rarer and less deterministic than a
+# guaranteed hourly full-catalog scan. This is very likely the direct cause of PREMATCH's stale-
+# evidence symptom: reported by the owner, since the dedicated tick simply never ran to refresh it.
+# Restoring it gives PREMATCH a real, guaranteed hourly acquisition cadence again, on top of (not
+# instead of) the existing sentinel-triggered fast path. No freshness threshold, bookmaker minimum,
+# or any other quality gate was loosened -- this only restores a missing schedule entry.
+crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *", "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"]
