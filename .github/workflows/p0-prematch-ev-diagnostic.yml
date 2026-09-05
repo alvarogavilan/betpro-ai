@@ -37,7 +37,7 @@ jobs:
           curl --silent --show-error --location "$RUNTIME_URL/api/operations/pick-status" > status.json
           jq -e . status.json >/dev/null
 
-      - name: Extract privacy-safe EV decomposition
+      - name: Extract privacy-safe PREMATCH diagnostics
         run: |
           set -euo pipefail
           jq -n \
@@ -51,8 +51,26 @@ jobs:
               },
               scanDecompositions: [ $scan[0] | .. | objects | select(has("expectedValueDecomposition")) | .expectedValueDecomposition ],
               statusDecompositions: [ $status[0] | .. | objects | select(has("expectedValueDecomposition")) | .expectedValueDecomposition ],
-              decompositionPathsInScan: [ $scan[0] | paths(objects) as $p | select(getpath($p) | has("expectedValueDecomposition")) | $p ],
-              decompositionPathsInStatus: [ $status[0] | paths(objects) as $p | select(getpath($p) | has("expectedValueDecomposition")) | $p ],
+              intelligenceEvidenceMetrics: [
+                $scan[0] | .. | objects |
+                select(has("intelligenceEvidence")) |
+                .intelligenceEvidence |
+                select(type == "object") |
+                {
+                  requested: (.requested // null),
+                  joined: (.joined // null),
+                  failed: (.failed // null),
+                  uniqueFixtures: (.uniqueFixtures // null),
+                  deduplicated: (.deduplicated // null),
+                  cacheHits: (.cacheHits // null),
+                  cacheMisses: (.cacheMisses // null),
+                  requestedEvidenceCalls: (.requestedEvidenceCalls // null),
+                  uniqueEvidenceCalls: (.uniqueEvidenceCalls // null),
+                  coalescedCalls: (.coalescedCalls // null),
+                  errorCounts: ((.errors // []) | map((.error // .) | tostring) | group_by(.) | map({error: .[0], count:length}))
+                }
+              ],
+              stageDurations: [ $scan[0] | .. | objects | select(has("stageDurationsMs")) | .stageDurationsMs ],
               safety: {
                 candidateIdentityExcluded: true,
                 rawOddsExcluded: true,
@@ -66,7 +84,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo '## P0 PREMATCH EV decomposition diagnostic'
+            echo '## P0 PREMATCH independent-model diagnostic'
             echo
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo
