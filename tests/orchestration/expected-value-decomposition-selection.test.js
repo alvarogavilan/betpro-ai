@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {buildExpectedValueDecomposition}=require('../../src/orchestration/pick-pipeline-orchestrator');
+const {buildExpectedValueDecomposition,orchestratePickPipeline}=require('../../src/orchestration/pick-pipeline-orchestrator');
 
 function row({family,selection,line=null,period='full_match',probability,odd,ev=-1,blockedReasons=['NON_POSITIVE_EXPECTED_VALUE']}){
   return {
@@ -57,4 +57,25 @@ test('selection-level aggregate preserves null line and exposes no candidate ide
   assert.equal(serialized.includes('homeTeam'),false);
   assert.equal(serialized.includes('awayTeam'),false);
   assert.equal(serialized.includes('"odd"'),false);
+});
+
+test('orchestrator excludes upstream-blocked rows from EV decomposition but keeps them discarded',async()=>{
+  const blocked={
+    opportunityId:'blocked-upstream',eventId:'evt-blocked',sport:'football',competition:'Synthetic League',
+    market:'btts',family:'btts',selection:'yes',period:'full_match',odd:1.8,modelProbabilityPct:80,
+    expectedValue:44,expectedEdge:24.44,confidence:90,dataQuality:90,risk:10,
+    radarState:'BLOCKED',ruleStatus:'BLOCKED',blocked:true,reasonCodes:['MARKET_INCOMPLETE'],blockedReasons:['MARKET_INCOMPLETE']
+  };
+  const candidate={
+    opportunityId:'candidate-live',eventId:'evt-live',sport:'football',competition:'Synthetic League',
+    market:'btts',family:'btts',selection:'no',period:'full_match',odd:2.0,modelProbabilityPct:45,
+    expectedValue:-10,expectedEdge:-5,confidence:60,dataQuality:70,risk:40,
+    radarState:'ANALYZE',ruleStatus:'PASSED',reasonCodes:[],blockedReasons:[]
+  };
+  const result=await orchestratePickPipeline([blocked,candidate]);
+  const btts=result.expectedValueDecomposition.byFamily.find(item=>item.family==='btts');
+  assert.equal(btts.sampleSize,1);
+  assert.equal(btts.avgBetProProbabilityPct,45);
+  assert.equal(result.metrics.upstreamBlockedExcludedFromCandidateEvaluation,1);
+  assert.ok(result.discarded.some(item=>item.eventId==='evt-blocked'));
 });
