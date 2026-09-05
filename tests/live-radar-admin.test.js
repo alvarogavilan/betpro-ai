@@ -231,13 +231,13 @@ test('live radar scan defers to a stale snapshot instead of making fresh calls w
   const callsAfterFirstScan=fetchCalls;
   assert.ok(callsAfterFirstScan>0);
 
-  // Age the KV-persisted scan snapshot past the 60s fresh-cache window (but still within the
+  // Age the KV-persisted scan snapshot past the 90s fresh-cache window (but still within the
   // stale fallback window) so the next, independent invocation would otherwise make fresh calls.
   const snapshotEntry=[...store.entries()].find(([key])=>key.includes('scan-snapshot'));
   assert.ok(snapshotEntry,'expected a scan snapshot to have been persisted');
   const [snapshotKey,snapshotRaw]=snapshotEntry;
   const snapshot=JSON.parse(snapshotRaw);
-  snapshot.savedAt=Date.now()-70_000;
+  snapshot.savedAt=Date.now()-100_000;
   store.set(snapshotKey,JSON.stringify(snapshot));
 
   await reserveCriticalWindow(env,Date.now(),60_000);
