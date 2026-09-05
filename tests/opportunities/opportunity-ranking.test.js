@@ -88,11 +88,13 @@ test('supports reasonable legacy field names', () => {
   assert.equal(result.radarState, 'OPPORTUNITY');
 });
 
-test('main fields do not contain NaN Infinity or undefined', () => {
+test('main fields never contain NaN Infinity or undefined; missing EV metrics are explicit null', () => {
   const result = normalizeOpportunity({ id: 'finite', score: Infinity, confidence: NaN, risk: undefined, dataQuality: 'bad' });
-  for (const key of ['overallScore', 'confidence', 'risk', 'expectedEdge', 'dataQuality']) {
+  for (const key of ['overallScore', 'confidence', 'risk', 'dataQuality']) {
     assert.equal(Number.isFinite(result[key]), true, key);
   }
+  assert.equal(result.expectedEdge, null);
+  assert.equal(result.expectedValue, null);
   for (const key of Object.keys(result)) assert.notEqual(result[key], undefined, key);
 });
 
