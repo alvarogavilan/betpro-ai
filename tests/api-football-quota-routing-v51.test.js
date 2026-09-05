@@ -41,7 +41,10 @@ test('assigns the verified real allowances to each real paid provider', () => {
 // owns minutes 10/25/40/55, which stay reserved for the deep governed cycle.
 test('preserves the per-minute fast LIVE lane, four deep LIVE cycles per hour, and isolated settlement checks every five minutes', () => {
   assert.match(wrangler, /crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
-  assert.equal(value('BETPRO_LIVE_SKIP_PREMATCH_FEED'), 'true');
+  // 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live
+  // (#1333) and the centralized API-Football daily-quota reservation (#1330) protects
+  // LIVE/PREMATCH's combined 95% share from backfill consumption.
+  assert.equal(value('BETPRO_LIVE_SKIP_PREMATCH_FEED'), 'false');
   assert.equal(value('BETPRO_CRON_DRY_RUN'), 'true');
   assert.equal(value('BETPRO_AUTO_SETTLEMENT_ENABLED'), 'true');
 });
