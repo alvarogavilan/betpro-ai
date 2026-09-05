@@ -49,9 +49,54 @@ function probabilityFromGrid(event={},grid=[]){
   if(family==='odd_even_goals'){const even=sum(row=>(row.home+row.away)%2===0);return selection==='even'?even:selection==='odd'?1-even:null;}
   return null;
 }
+// 2026-09-05 (CTO P0): "implementa ya modelos especificos por mercado ... handicaps". Both
+// families below are priced from the SAME real Poisson grid every other family already uses
+// (deriveLambdas -> scoreGrid, real historical goal data, zero Bet365 input) -- no new evidence
+// fetch, no fabrication, just the missing settlement math applied to data already computed.
+function finiteHandicapLine(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+// Asian handicap convention (matches prematch-market-taxonomy.js's canonicalMarketLine
+// TWO_WAY_HANDICAP_FAMILIES normalization used for market identity): `line` is quoted from the
+// HOME side's perspective; an 'away' selection's real line is that same market mirrored (home's
+// line negated). A quarter line (e.g. -0.25, +0.75) splits the stake evenly across its two
+// neighboring half/whole-line components -- standard Asian handicap settlement, pure arithmetic
+// decomposition of one real quoted line, never fabricated.
+function asianHandicapComponents(line){
+  const quarterUnits=Math.round(line*4);
+  if(quarterUnits%2===0)return[{line,weight:1}];
+  const lower=Math.floor(quarterUnits/2)/2;
+  return[{line:lower,weight:0.5},{line:lower+0.5,weight:0.5}];
+}
+function asianHandicapProfile(grid,rawLine,selection){
+  const homeLine=selection==='away'?-rawLine:rawLine;
+  let win=0,push=0,loss=0;
+  for(const{line,weight}of asianHandicapComponents(homeLine)){
+    for(const row of grid){
+      const adjusted=row.home-row.away+line;
+      if(adjusted>0)win+=row.p*weight;
+      else if(adjusted<0)loss+=row.p*weight;
+      else push+=row.p*weight;
+    }
+  }
+  return selection==='away'?{win:loss,push,loss:win}:{win,push,loss};
+}
+// European handicap is a genuine 3-way market (home/draw/away on the adjusted scoreline) -- an
+// exact tie after applying the line settles as its own "draw" outcome rather than a push, which
+// is exactly why it is 3-way rather than Asian's 2-way-with-pushes. `line` is NOT away-negated
+// (european_handicap is not in TWO_WAY_HANDICAP_FAMILIES): the same real line value applies
+// identically regardless of which of the three selections is being priced.
+function europeanHandicapProfile(grid,line,selection){
+  const sum=predicate=>grid.reduce((total,row)=>total+(predicate(row)?row.p:0),0);
+  const homeWin=sum(row=>row.home+line>row.away),draw=sum(row=>row.home+line===row.away),awayWin=sum(row=>row.home+line<row.away);
+  if(selection==='home')return{win:homeWin,push:0,loss:draw+awayWin};
+  if(selection==='draw')return{win:draw,push:0,loss:homeWin+awayWin};
+  if(selection==='away')return{win:awayWin,push:0,loss:homeWin+draw};
+  return null;
+}
 function settlementProfileFromGrid(event={},grid=[]){
   const family=canonicalFamily(event.family||event.market),selection=clean(event.selection).toLowerCase(),sum=predicate=>grid.reduce((total,row)=>total+(predicate(row)?row.p:0),0);
   if(family==='draw_no_bet'){const homeWin=sum(row=>row.home>row.away),draw=sum(row=>row.home===row.away),awayWin=sum(row=>row.home<row.away);return selection==='home'?{win:homeWin,push:draw,loss:awayWin}:selection==='away'?{win:awayWin,push:draw,loss:homeWin}:null;}
+  if(family==='asian_handicap'){const line=finiteHandicapLine(event.line);if(line===null||(selection!=='home'&&selection!=='away'))return null;return asianHandicapProfile(grid,line,selection);}
+  if(family==='european_handicap'){const line=finiteHandicapLine(event.line);if(line===null)return null;return europeanHandicapProfile(grid,line,selection);}
   const win=probabilityFromGrid(event,grid);return win===null?null:{win,push:0,loss:1-win};
 }
 function conditionalWinProbability(profile={}){const decisive=Number(profile.win||0)+Number(profile.loss||0);return decisive>0?Number(profile.win||0)/decisive:null;}
@@ -115,4 +160,4 @@ function applySportingProbabilityModel(event={}){
   return{...event,modelProbabilityPct:model.hybridProbabilityPct,fairOdd:modelProbability>0?round(1/modelProbability,3):null,expectedValue:round(expectedValue*100,2),expectedEdge:round(expectedEdge*100,2),confidence:round(confidence,2),dataQuality:round(dataQuality,2),risk:round(risk,2),radarState:blocked?'BLOCKED':'ANALYZE',ruleStatus:blocked?'BLOCKED':'PASSED',reasonCodes:blocked?[...structural,...(!positive?[expectedValue<=0?'NON_POSITIVE_EXPECTED_VALUE':null,expectedEdge<=0?'NON_POSITIVE_EDGE':null].filter(Boolean):[])]:[],blockedReasons:blocked?[...structural,...(!positive?[expectedValue<=0?'NON_POSITIVE_EXPECTED_VALUE':null,expectedEdge<=0?'NON_POSITIVE_EDGE':null].filter(Boolean):[])]:[],sportingThesis:thesis,marketAnalysis:{...(event.marketAnalysis||{}),consensusProbabilityPct:model.marketProbabilityPct,sportingProbabilityPct:model.sportingProbabilityPct,hybridProbabilityPct:model.hybridProbabilityPct,fairOdd:modelProbability>0?round(1/modelProbability,3):null,expectedValuePct:round(expectedValue*100,2),expectedEdgePct:round(expectedEdge*100,2),sportingModel:model},consensusTrace:{...(event.consensusTrace||{}),sportingModel:model},metricsSource:{...(event.metricsSource||{}),modelProbabilityPct:'hybrid_market_and_sporting_poisson',fairOdd:'hybrid_market_and_sporting_poisson',expectedValue:'settlement_aware_hybrid_probability',expectedEdge:'hybrid_probability_vs_bet365_break_even',confidence:'hybrid_market_depth_sporting_sample',dataQuality:'hybrid_market_depth_sporting_sample',risk:'hybrid_market_sporting_disagreement',mode:HYBRID_MODE}};
 }
 
-module.exports={HYBRID_MODE,INDEPENDENT_MODE,INDEPENDENT_PENDING_MODE,MAX_GOALS,MIN_INDEPENDENT_EV,MIN_INDEPENDENT_EDGE,MAX_INDEPENDENT_DISAGREEMENT,VALUE_ONLY_BLOCKERS,canonicalFamily,halfLine,scoreGrid,deriveLambdas,probabilityFromGrid,settlementProfileFromGrid,conditionalWinProbability,expectedReturn,evidenceWeight,independentCalibrationReserve,bet365Odd,independentLane,filterValueBlockers,blockedIndependent,applyIndependentModel,applySportingProbabilityModel};
+module.exports={HYBRID_MODE,INDEPENDENT_MODE,INDEPENDENT_PENDING_MODE,MAX_GOALS,MIN_INDEPENDENT_EV,MIN_INDEPENDENT_EDGE,MAX_INDEPENDENT_DISAGREEMENT,VALUE_ONLY_BLOCKERS,canonicalFamily,halfLine,scoreGrid,deriveLambdas,probabilityFromGrid,settlementProfileFromGrid,asianHandicapComponents,asianHandicapProfile,europeanHandicapProfile,conditionalWinProbability,expectedReturn,evidenceWeight,independentCalibrationReserve,bet365Odd,independentLane,filterValueBlockers,blockedIndependent,applyIndependentModel,applySportingProbabilityModel};

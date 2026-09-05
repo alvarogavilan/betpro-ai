@@ -76,6 +76,22 @@ test('api-football preserves provider selections while retaining canonical marke
   assert.equal(raw.events[0].odds.every(odd => odd.bookmaker === 'Book Two'), true);
 });
 
+// 2026-09-05 (CTO P0, real production evidence): real API-Football Asian/European Handicap
+// payloads label each outcome with the actual team name plus its signed line (e.g.
+// "Real Madrid -0.5"), never literal "Home"/"Away" words -- every such quote was silently
+// rejected as market_incomplete before ever reaching consensus or the independent probability
+// model, because no fixture context reached the selection normalizer. This proves the real fix
+// end-to-end via the exact same fromApiFootball() entrypoint the live cron uses.
+test('api-football Asian Handicap selections labeled by real team name resolve to home/away using the fixture\'s own real team names', () => {
+  const raw = fromApiFootball({ response: [{ fixture: { id: 30, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Barcelona' } }, bookmakers: [{ name: 'Bet365', bets: [
+    { name: 'Asian Handicap', values: [{ value: 'Real Madrid -0.5', odd: '1.95' }, { value: 'Barcelona +0.5', odd: '1.90' }] }
+  ] }] }] });
+  const handicapOdds = raw.events[0].odds.filter(odd => odd.market === 'asian_handicap');
+  assert.equal(handicapOdds.length, 2);
+  assert.ok(handicapOdds.find(odd => odd.selection === 'home'), 'the home team\'s real name must resolve to "home"');
+  assert.ok(handicapOdds.find(odd => odd.selection === 'away'), 'the away team\'s real name must resolve to "away"');
+});
+
 test('empty or malformed outcomes are omitted instead of invented', () => {
   assert.equal(normalizeSelection('match_winner', { name: '' }, { homeTeam: 'Home', awayTeam: 'Away' }), null);
   assert.equal(normalizeSelection('total_goals', { name: '' }), null);

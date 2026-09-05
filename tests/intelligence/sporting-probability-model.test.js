@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const model=require('../../src/intelligence/sporting-probability-model.js');
+const normalizer=require('../../src/ingestion/bet365-market-normalizer.js');
 
 function baseEvent(extra={}){return{eventId:'e1',market:'match_winner',family:'match_winner',period:'full_match',selection:'home',modelProbabilityPct:45,expectedValue:-1,expectedEdge:-0.45,confidence:66,dataQuality:78,risk:42,radarState:'BLOCKED',ruleStatus:'BLOCKED',reasonCodes:['NON_POSITIVE_EXPECTED_VALUE','NON_POSITIVE_EDGE'],blockedReasons:['NON_POSITIVE_EXPECTED_VALUE','NON_POSITIVE_EDGE'],availableOdds:[{bookmaker:'Bet365',decimalOdd:2.2,quoteTimestamp:'2026-07-25T10:00:00.000Z'}],bet365Reference:{bookmaker:'Bet365',decimalOdd:2.2,quoteTimestamp:'2026-07-25T10:00:00.000Z'},intelligenceEvidence:{joined:true},sportingAnalysis:{homeForm:{matches:5,averageGoalsFor:1.3,averageGoalsAgainst:1.6},awayForm:{matches:5,averageGoalsFor:1,averageGoalsAgainst:2.88}},historicalContext:{headToHead:{matches:3,averageTotalGoals:3.4}},sportingThesis:'La selección home cuenta con una base deportiva y de mercado verificable.',metricsSource:{mode:'market_consensus_v1'},...extra};}
 
@@ -106,6 +107,124 @@ test('a candidate with genuinely richer real recent-form evidence gets a smaller
   // Neither the >=5-match gate nor MIN_INDEPENDENT_EV/MIN_INDEPENDENT_EDGE are touched by this fix.
   assert.equal(model.MIN_INDEPENDENT_EV, 0.02);
   assert.equal(model.MIN_INDEPENDENT_EDGE, 0.015);
+});
+
+// 2026-09-05 (CTO P0): Asian/European Handicap had no settlement math at all --
+// settlementProfileFromGrid returned null for both families, so applyIndependentModel always hit
+// INDEPENDENT_MARKET_MODEL_UNSUPPORTED regardless of how much real historical evidence existed.
+// These tests use a small synthetic three-outcome grid (not scoreGrid's full Poisson surface) so
+// every expected win/push/loss share can be verified by hand.
+const SYNTHETIC_GRID = [
+  { home: 1, away: 0, p: 0.3 }, // home wins by 1
+  { home: 1, away: 1, p: 0.3 }, // draw
+  { home: 0, away: 1, p: 0.4 }  // away wins by 1
+];
+
+test('asianHandicapComponents keeps whole and half lines as a single component', () => {
+  assert.deepEqual(model.asianHandicapComponents(-1), [{ line: -1, weight: 1 }]);
+  assert.deepEqual(model.asianHandicapComponents(-0.5), [{ line: -0.5, weight: 1 }]);
+  assert.deepEqual(model.asianHandicapComponents(0), [{ line: 0, weight: 1 }]);
+});
+
+test('asianHandicapComponents splits quarter lines into two equal-weight whole/half sub-bets', () => {
+  assert.deepEqual(model.asianHandicapComponents(-0.25), [{ line: -0.5, weight: 0.5 }, { line: 0, weight: 0.5 }]);
+  assert.deepEqual(model.asianHandicapComponents(-0.75), [{ line: -1, weight: 0.5 }, { line: -0.5, weight: 0.5 }]);
+  assert.deepEqual(model.asianHandicapComponents(0.25), [{ line: 0, weight: 0.5 }, { line: 0.5, weight: 0.5 }]);
+});
+
+test('asianHandicapProfile pushes exactly on a whole-line tie', () => {
+  const profile = model.asianHandicapProfile(SYNTHETIC_GRID, -1, 'home');
+  assert.ok(Math.abs(profile.push - 0.3) < 1e-9, 'winning by exactly the handicap must push, not win or lose');
+  assert.ok(Math.abs(profile.loss - 0.7) < 1e-9);
+  assert.ok(Math.abs(profile.win - 0) < 1e-9);
+});
+
+test('asianHandicapProfile never pushes on a half line', () => {
+  const profile = model.asianHandicapProfile(SYNTHETIC_GRID, -0.5, 'home');
+  assert.equal(profile.push, 0);
+  assert.ok(Math.abs(profile.win - 0.3) < 1e-9);
+  assert.ok(Math.abs(profile.loss - 0.7) < 1e-9);
+});
+
+test('asianHandicapProfile splits a quarter line 50/50 across its two whole/half sub-bets', () => {
+  const profile = model.asianHandicapProfile(SYNTHETIC_GRID, -0.25, 'home');
+  assert.ok(Math.abs(profile.win - 0.3) < 1e-9, `expected win 0.3, got ${profile.win}`);
+  assert.ok(Math.abs(profile.push - 0.15) < 1e-9, `expected push 0.15, got ${profile.push}`);
+  assert.ok(Math.abs(profile.loss - 0.55) < 1e-9, `expected loss 0.55, got ${profile.loss}`);
+});
+
+test('asianHandicapProfile mirrors home/away correctly using the same sign convention as prematch-market-taxonomy.js', () => {
+  const home = model.asianHandicapProfile(SYNTHETIC_GRID, -1, 'home');
+  const away = model.asianHandicapProfile(SYNTHETIC_GRID, 1, 'away');
+  assert.ok(Math.abs(away.win - home.loss) < 1e-9);
+  assert.ok(Math.abs(away.loss - home.win) < 1e-9);
+  assert.ok(Math.abs(away.push - home.push) < 1e-9);
+});
+
+test('europeanHandicapProfile is a real 3-way market that never pushes', () => {
+  const home = model.europeanHandicapProfile(SYNTHETIC_GRID, -1, 'home');
+  const draw = model.europeanHandicapProfile(SYNTHETIC_GRID, -1, 'draw');
+  const away = model.europeanHandicapProfile(SYNTHETIC_GRID, -1, 'away');
+  assert.equal(home.push, 0);
+  assert.equal(draw.push, 0);
+  assert.equal(away.push, 0);
+  assert.ok(Math.abs(home.win - 0) < 1e-9);
+  assert.ok(Math.abs(draw.win - 0.3) < 1e-9, 'row1 (home wins by exactly 1) becomes a draw once the -1 line is applied');
+  assert.ok(Math.abs(away.win - 0.7) < 1e-9);
+});
+
+test('settlementProfileFromGrid returns null for handicaps without a real numeric line or a resolved home/away selection -- never fabricates one', () => {
+  assert.equal(model.settlementProfileFromGrid({ family: 'asian_handicap', selection: 'home' }, SYNTHETIC_GRID), null);
+  assert.equal(model.settlementProfileFromGrid({ family: 'asian_handicap', line: -1, selection: 'draw' }, SYNTHETIC_GRID), null);
+  assert.equal(model.settlementProfileFromGrid({ family: 'european_handicap', selection: 'home' }, SYNTHETIC_GRID), null);
+});
+
+test('asian_handicap and european_handicap reach real independent settlement math (no longer INDEPENDENT_MARKET_MODEL_UNSUPPORTED) once a real signed line and resolved selection are present', () => {
+  const lambdas = { homeLambda: 1.6, awayLambda: 1.1, homeMatches: 5, awayMatches: 5, h2hMatches: 1, homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 };
+  const grid = model.scoreGrid(lambdas.homeLambda, lambdas.awayLambda);
+  for (const family of ['asian_handicap', 'european_handicap']) {
+    const event = { valueLane: 'BET365_INDEPENDENT', family, market: family, selection: 'home', line: -0.5, reasonCodes: [], blockedReasons: [] };
+    const result = model.applyIndependentModel(event, lambdas, grid, 1.9, 50);
+    assert.ok(!result.blockedReasons.includes('INDEPENDENT_MARKET_MODEL_UNSUPPORTED'), `${family} must reach real settlement math, not the unsupported-market gate`);
+    assert.equal(result.consensusTrace.independentModel.mode, model.INDEPENDENT_MODE);
+  }
+});
+
+test('asian_handicap and european_handicap without a real numeric line stay INDEPENDENT_MARKET_MODEL_UNSUPPORTED -- no fabricated line is invented', () => {
+  const lambdas = { homeLambda: 1.6, awayLambda: 1.1, homeMatches: 5, awayMatches: 5, h2hMatches: 1 };
+  const grid = model.scoreGrid(lambdas.homeLambda, lambdas.awayLambda);
+  for (const family of ['asian_handicap', 'european_handicap']) {
+    const event = { valueLane: 'BET365_INDEPENDENT', family, market: family, selection: 'home', reasonCodes: [], blockedReasons: [] };
+    const result = model.applyIndependentModel(event, lambdas, grid, 1.9, 50);
+    assert.equal(result.consensusTrace.independentModel.reason, 'INDEPENDENT_MARKET_MODEL_UNSUPPORTED');
+  }
+});
+
+// 2026-09-05 (CTO P0): end-to-end proof that the two paired fixes actually compose. Before this
+// round, a real API-Football Asian Handicap quote labeled "Real Madrid -0.5" (a) never resolved
+// to home/away at all (bet365-market-normalizer.js had no fixture-context-aware selection logic)
+// and (b) even if it had, settlementProfileFromGrid had no branch for asian_handicap and would
+// have returned null anyway. This test drives the real raw label through both fixes together:
+// normalizeBet365MarketRows resolves the selection using the fixture's own real team names, and
+// the resulting quote reaches real independent settlement math instead of
+// INDEPENDENT_MARKET_MODEL_UNSUPPORTED.
+test('a real team-name-labeled Asian Handicap quote resolves through selection normalization AND reaches real independent settlement math end-to-end', () => {
+  const markets = [{ name: 'Asian Handicap', updatedAt: '2026-09-05T15:00:00.000Z', odds: [
+    { selection: 'Real Madrid -0.5', odds: '1.95' },
+    { selection: 'Barcelona +0.5', odds: '1.90' }
+  ] }];
+  const quotes = normalizer.normalizeBet365MarketRows(markets, { context: { homeTeam: 'Real Madrid', awayTeam: 'Barcelona' } });
+  const homeQuote = quotes.find(q => q.selection === 'home');
+  assert.ok(homeQuote, 'the real team-name label must resolve to home');
+  assert.equal(homeQuote.line, -0.5);
+
+  const lambdas = { homeLambda: 1.6, awayLambda: 1.1, homeMatches: 5, awayMatches: 5, h2hMatches: 1, homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 };
+  const grid = model.scoreGrid(lambdas.homeLambda, lambdas.awayLambda);
+  const event = { valueLane: 'BET365_INDEPENDENT', family: 'asian_handicap', market: 'asian_handicap', selection: homeQuote.selection, line: homeQuote.line, reasonCodes: [], blockedReasons: [] };
+  const result = model.applyIndependentModel(event, lambdas, grid, homeQuote.decimalOdd, 50);
+  assert.ok(!result.blockedReasons.includes('INDEPENDENT_MARKET_MODEL_UNSUPPORTED'));
+  assert.equal(result.consensusTrace.independentModel.mode, model.INDEPENDENT_MODE);
+  assert.ok(Number.isFinite(result.modelProbabilityPct));
 });
 
 function strongIndependentEvent(sampleOverrides) {

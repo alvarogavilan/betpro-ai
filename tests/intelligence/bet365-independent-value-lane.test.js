@@ -43,9 +43,20 @@ test('draw-no-bet expected value is settlement-aware and includes the push',()=>
   assert.ok(Math.abs(sporting.expectedReturn(profile,1.6)-0.08)<1e-12);
 });
 
-test('corners, cards and Asian handicap remain consensus-only until dedicated independent models exist',()=>{
+test('corners and cards remain consensus-only until dedicated independent models exist',()=>{
   assert.equal(analysis.independentValueSupported({market:'total_corners',period:'full_match',line:9.5}),false);
   assert.equal(analysis.independentValueSupported({market:'total_cards',period:'full_match',line:4.5}),false);
-  assert.equal(analysis.independentValueSupported({market:'asian_handicap',period:'full_match',line:-0.5}),false);
   assert.equal(analysis.independentValueSupported({market:'total_goals',period:'full_match',line:2.5}),true);
+});
+
+// 2026-09-05 (CTO P0): asian_handicap/european_handicap now have real settlement math
+// (settlementProfileFromGrid) once the raw Bet365 selection resolves to home/away/draw, so they
+// are supported here whenever a real finite line is present -- whole, half AND quarter lines are
+// all legitimate Asian handicap lines, unlike total_goals/team_total_goals which are half-line-only.
+test('asian_handicap and european_handicap are supported once a real finite line is present, at any real line granularity',()=>{
+  assert.equal(analysis.independentValueSupported({market:'asian_handicap',period:'full_match',line:-0.5}),true);
+  assert.equal(analysis.independentValueSupported({market:'asian_handicap',period:'full_match',line:-0.25}),true);
+  assert.equal(analysis.independentValueSupported({market:'asian_handicap',period:'full_match',line:-1}),true);
+  assert.equal(analysis.independentValueSupported({market:'european_handicap',period:'full_match',line:-1}),true);
+  assert.equal(analysis.independentValueSupported({market:'asian_handicap',period:'full_match'}),false,'no real line -- never fabricate one');
 });
