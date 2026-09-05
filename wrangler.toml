@@ -34,14 +34,21 @@ BETPRO_X_AUTOMATIC_DAILY_LIMIT = "4"
 BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES = "90"
 # Follower-growth discovery layer (src/marketing/x-discovery.js): real X recent-search for
 # relevant posts, scored/safety-filtered candidates queued as REPLY drafts for human review
-# (never auto-published -- kind:'REPLY' always requires human approval), plus a bounded,
-# automatic-policy-gated daily follow cap. Runs at most once per
+# (never auto-published -- kind:'REPLY' always requires human approval). Runs at most once per
 # BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES regardless of cron tick frequency.
+# 2026-09-05 (owner directive, PR #1335 review): X's platform automation rules prohibit automated
+# proactive/bulk following, even a low bounded daily cap. Following is therefore never executed
+# automatically -- BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT only bounds a PENDING_HUMAN_REVIEW
+# recommendation list (zero external effect); a human decides whether to follow any of them
+# manually from the real X account. src/marketing/x-discovery.js's followAccount() still exists as
+# a real, signed primitive, but it is never called by the automatic cycle.
 BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES = "60"
-BETPRO_X_AUTOMATIC_DAILY_FOLLOW_LIMIT = "3"
-# The account's own numeric X user id, required to call POST /2/users/:id/following. Left blank on
-# purpose: until set, follow-discovery fails closed with X_ACCOUNT_USER_ID_REQUIRED rather than
-# guessing an id. Set this in Cloudflare (not committed here) once the real id is known.
+BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT = "5"
+# The account's own numeric X user id. Not required for search, reply discovery, or follow
+# recommendations (owner directive, 2026-09-05 follow-up) -- it is only needed if a human ever
+# manually invokes followAccount() directly, since that still calls the real
+# POST /2/users/:id/following endpoint. Left blank on purpose; set this in Cloudflare (not
+# committed here) only if that manual primitive is ever used.
 BETPRO_X_ACCOUNT_USER_ID = ""
 BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
 BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "25"

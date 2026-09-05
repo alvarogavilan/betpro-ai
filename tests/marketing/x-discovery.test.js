@@ -4,6 +4,7 @@ import {
   buildDiscoveryQuery,
   draftReplyForCandidate,
   followAccount,
+  listFollowRecommendations,
   pickSearchTerm,
   queueDiscoveredReplyCandidates,
   runXGrowthCycle,
@@ -128,7 +129,7 @@ test('queueDiscoveredReplyCandidates lands every candidate as PENDING_HUMAN_REVI
   assert.equal(queue.queue[0].replyToPostId, '2222222222222222222');
 });
 
-// ---- 4. Follow discovery, bounded automatic-policy follow cap ----
+// ---- 4. followAccount: a real, signed primitive -- never invoked automatically (see below) ----
 
 test('followAccount fails closed without the account user id', async () => {
   const result = await followAccount(env(), 'target-1', { fetchImpl: async () => { throw new Error('must not call network'); } });
@@ -136,7 +137,7 @@ test('followAccount fails closed without the account user id', async () => {
   assert.ok(result.blockers.includes('X_ACCOUNT_USER_ID_REQUIRED'));
 });
 
-test('followAccount performs a real, signed follow call when configured', async () => {
+test('followAccount performs a real, signed follow call when explicitly invoked directly', async () => {
   let capturedUrl = null;
   let capturedBody = null;
   const result = await followAccount(env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' }), 'target-1', {
@@ -219,9 +220,16 @@ test('runXGrowthCycle is rate-limited: a second call within the interval is skip
   assert.equal(calls, 1);
 });
 
-test('runXGrowthCycle caps automatic follows at the configured daily limit', async () => {
-  const environment = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1', BETPRO_X_AUTOMATIC_DAILY_FOLLOW_LIMIT: '1' });
-  let followCalls = 0;
+// ---- 7. Follow RECOMMENDATIONS are human-review-only with zero external effect ----
+//
+// 2026-09-05 (owner directive, PR #1335 review): X's platform automation rules prohibit automated
+// proactive/bulk following, even under a low bounded daily cap. These tests prove
+// `runXGrowthCycle` can never execute a follow -- it only ever builds a PENDING_HUMAN_REVIEW
+// recommendation list -- regardless of how relevant the candidates are, how the automatic policy
+// and account id are configured, or how many cycles run.
+
+test('runXGrowthCycle never issues a network call to the follow endpoint, even with a fully configured account and highly relevant candidates', async () => {
+  const environment = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
   const result = await runXGrowthCycle(environment, {
     now: '2026-08-01T10:00:00.000Z',
     minRelevanceScore: 5,
@@ -233,27 +241,88 @@ test('runXGrowthCycle caps automatic follows at the configured daily limit', asy
           { id: '5000000000000000002', text: 'Otro análisis de Value con evidencia', author_id: 'author-b', created_at: '2026-08-01T09:50:00.000Z', public_metrics: { like_count: 5, reply_count: 1, retweet_count: 0 } }
         ], [{ id: 'author-a', username: 'a' }, { id: 'author-b', username: 'b' }]);
       }
-      if (target.includes('/following')) { followCalls += 1; return { ok: true, status: 200, json: async () => ({ data: { following: true } }) }; }
+      // Proves runXGrowthCycle cannot execute a follow without explicit human approval: any
+      // request to the follow endpoint from inside the automatic cycle is a bug, not a policy call.
+      if (target.includes('/following')) throw new Error('runXGrowthCycle must never call the follow endpoint automatically');
       throw new Error(`unexpected fetch: ${url}`);
     }
   });
-  assert.equal(result.followsExecuted, 1);
-  assert.equal(followCalls, 1);
-  assert.equal(result.followsSkipped, 1);
+  assert.equal(result.ok, true);
+  assert.equal(result.followRecommendations.length, 2);
+  assert.ok(result.followRecommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
+  assert.ok(result.followRecommendations.every((entry) => entry.externalEffectsExecuted === false));
+  assert.equal(result.followRecommendationsSkipped, 0);
+  const stored = await listFollowRecommendations(environment);
+  assert.equal(stored.recommendations.length, 2);
+  assert.ok(stored.recommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
 });
 
-test('runXGrowthCycle skips follow discovery entirely when the account user id is not configured', async () => {
-  const environment = env();
+test('runXGrowthCycle caps follow recommendations at the configured daily limit without ever calling the network', async () => {
+  const environment = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1', BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT: '1' });
   const result = await runXGrowthCycle(environment, {
     now: '2026-08-01T10:00:00.000Z',
     minRelevanceScore: 5,
     fetchImpl: async (url) => {
-      if (String(url).includes('/following')) throw new Error('must not attempt to follow without an account id');
+      const target = String(url);
+      if (target.includes('/tweets/search/recent')) {
+        return searchPayload([
+          { id: '5000000000000000003', text: 'Análisis real de Value hoy', author_id: 'author-c', created_at: '2026-08-01T09:50:00.000Z', public_metrics: { like_count: 5, reply_count: 1, retweet_count: 0 } },
+          { id: '5000000000000000004', text: 'Otro análisis de Value con evidencia', author_id: 'author-d', created_at: '2026-08-01T09:50:00.000Z', public_metrics: { like_count: 5, reply_count: 1, retweet_count: 0 } }
+        ], [{ id: 'author-c', username: 'c' }, { id: 'author-d', username: 'd' }]);
+      }
+      if (target.includes('/following')) throw new Error('runXGrowthCycle must never call the follow endpoint automatically');
+      throw new Error(`unexpected fetch: ${url}`);
+    }
+  });
+  assert.equal(result.followRecommendations.length, 1);
+  assert.equal(result.followRecommendationsSkipped, 1);
+});
+
+// 2026-09-05 (owner follow-up on PR #1335): BETPRO_X_ACCOUNT_USER_ID must not gate search, reply
+// discovery, or follow recommendations -- it is only ever needed by followAccount() itself (the
+// manual, human-triggered primitive), which the automatic cycle never calls. Search/reply/
+// recommendation output must be identical whether or not that id is configured.
+test('runXGrowthCycle builds follow recommendations and queues replies without BETPRO_X_ACCOUNT_USER_ID configured, without ever calling the network', async () => {
+  const environment = env();
+  assert.equal(environment.BETPRO_X_ACCOUNT_USER_ID, undefined);
+  const result = await runXGrowthCycle(environment, {
+    now: '2026-08-01T10:00:00.000Z',
+    minRelevanceScore: 5,
+    fetchImpl: async (url) => {
+      if (String(url).includes('/following')) throw new Error('must not attempt to follow, with or without an account id');
       return searchPayload([
         { id: '6000000000000000001', text: 'Análisis real de Value hoy', author_id: 'author-z', created_at: '2026-08-01T09:50:00.000Z', public_metrics: { like_count: 5, reply_count: 1, retweet_count: 0 } }
       ], [{ id: 'author-z', username: 'z' }]);
     }
   });
-  assert.equal(result.followsExecuted, 0);
-  assert.ok(result.followBlockers.includes('X_ACCOUNT_USER_ID_REQUIRED'));
+  assert.equal(result.ok, true);
+  assert.equal(result.repliesQueued, 1);
+  assert.equal(result.followRecommendations.length, 1);
+  assert.equal(result.followRecommendations[0].state, 'PENDING_HUMAN_REVIEW');
+  assert.equal(result.followRecommendationBlockers.length, 0);
+});
+
+test('runXGrowthCycle cannot execute a follow without explicit human approval, even across many repeated cycles', async () => {
+  const environment = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1', BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT: '20' });
+  for (let cycle = 0; cycle < 5; cycle += 1) {
+    const result = await runXGrowthCycle(environment, {
+      now: new Date(Date.parse('2026-08-01T10:00:00.000Z') + cycle * 3600000).toISOString(),
+      minRelevanceScore: 5,
+      force: true,
+      fetchImpl: async (url) => {
+        const target = String(url);
+        if (target.includes('/tweets/search/recent')) {
+          return searchPayload([
+            { id: `700000000000000000${cycle}`, text: 'Análisis real de Value hoy', author_id: `author-cycle-${cycle}`, created_at: '2026-08-01T09:50:00.000Z', public_metrics: { like_count: 5, reply_count: 1, retweet_count: 0 } }
+          ], [{ id: `author-cycle-${cycle}`, username: `cycle${cycle}` }]);
+        }
+        if (target.includes('/following')) throw new Error('runXGrowthCycle must never call the follow endpoint automatically');
+        throw new Error(`unexpected fetch: ${url}`);
+      }
+    });
+    assert.equal(result.ok, true);
+  }
+  const stored = await listFollowRecommendations(environment);
+  assert.equal(stored.recommendations.length, 5);
+  assert.ok(stored.recommendations.every((entry) => entry.externalEffectsExecuted === false));
 });

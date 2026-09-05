@@ -89,9 +89,11 @@ export async function runScheduledXMarketing(env={},options={}){
     if(scheduled.ok===false)result={ok:false,processed:false,scheduled};
     else{const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,scheduled,processed};}
     // Active follower-acquisition pass: real search + scored replies (queued for human review,
-    // never auto-published) + a bounded automatic-policy follow cap. Internally rate-limited to
-    // at most once per BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES regardless of how often this cron
-    // handler itself runs (as frequently as every minute), so it never spams the search endpoint.
+    // never auto-published) + a bounded, human-review-only follow recommendation list (zero
+    // external effect -- following is never executed automatically, per owner directive).
+    // Internally rate-limited to at most once per BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES
+    // regardless of how often this cron handler itself runs (as frequently as every minute), so it
+    // never spams the search endpoint.
     growthCycle=await runXGrowthCycle(env,options).catch(error=>({ok:false,ran:false,error:String(error?.message||error)}));
   }
   const status=await xMarketingPublicStatus(env,options),operationalNotification=await notifyXOperationalStatus(env,status,options);

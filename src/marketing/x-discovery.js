@@ -1,9 +1,19 @@
 // Real X follower-growth "acquire" layer: search for real, relevant public posts, score and
 // safety-filter them, draft short generic-but-relevant replies into the EXISTING human-reviewed
 // REPLY queue (kind:'REPLY' already forces PENDING_HUMAN_REVIEW in x-marketing-os.js -- this file
-// never touches that gate), and follow a bounded number of relevant accounts per day under the
-// same AUTOMATIC_POLICY envelope shape used elsewhere. No network call in this file is ever made
+// never touches that gate), and surface a bounded list of relevant accounts as follow
+// RECOMMENDATIONS for a human to act on manually. No network call in this file is ever made
 // outside a caller-supplied `fetchImpl` in tests; production callers pass none and get real fetch.
+//
+// 2026-09-05 (owner directive, PR #1335 review): X's platform automation rules prohibit automated
+// proactive/bulk/indiscriminate following, even a low bounded daily cap -- that risk applies
+// regardless of how relevant or safety-filtered the candidate is. Automatic execution of a follow
+// was therefore removed from every code path in this file. `followAccount` below still performs a
+// real, signed follow call, but it is intentionally never invoked by `runXGrowthCycle` or any
+// cron-triggered orchestration -- it exists only as a primitive a human could trigger explicitly
+// and manually, outside the automatic pipeline. The orchestrator instead builds a
+// PENDING_HUMAN_REVIEW recommendation list with zero external effect (see
+// `buildFollowRecommendations` / `listFollowRecommendations`).
 import { buildOAuth1Authorization, PROHIBITED_CLAIMS, percentEncode, requiredOAuthSecrets, safeXApiError } from './x-controlled-publisher.js';
 import { MULTIBOOK_LANGUAGE, enqueueMarketingPost, madridParts } from './x-marketing-os.js';
 
@@ -12,9 +22,9 @@ const FOLLOWING_URL = (userId) => `https://api.x.com/2/users/${encodeURIComponen
 
 const CYCLE_STATE_KEY = 'betpro:marketing:x:discovery:cycle-state:v1';
 const ENGAGED_POSTS_KEY = 'betpro:marketing:x:discovery:engaged-posts:v1';
-const FOLLOW_LOG_KEY = 'betpro:marketing:x:discovery:follow-log:v1';
+const FOLLOW_RECOMMENDATIONS_KEY = 'betpro:marketing:x:discovery:follow-recommendations:v1';
 const ENGAGED_POSTS_RETAINED = 500;
-const FOLLOW_LOG_RETAINED = 1000;
+const FOLLOW_RECOMMENDATIONS_RETAINED = 1000;
 
 const text = (value) => String(value ?? '').trim();
 const enabled = (value) => value === true || text(value).toLowerCase() === 'true';
@@ -187,12 +197,11 @@ export async function queueDiscoveredReplyCandidates(env = {}, candidates = [], 
   return results;
 }
 
-// -- 4. Follow discovery: lower public-visibility-risk than replying (no BetPro words posted
-// publicly), so it is gated through the same AUTOMATIC_POLICY envelope shape (bounded daily cap,
-// real OAuth, real automatic-publishing flag) rather than per-follow human review. Never targets
-// an account whose content already tripped the safety filter above (callers pass only safe
-// candidates in here) and never re-follows an account already followed by this system.
-export function automaticDailyFollowLimit(env = {}) { return boundedNumber(env.BETPRO_X_AUTOMATIC_DAILY_FOLLOW_LIMIT, 3, 1, 10); }
+// -- 4. Follow primitive: a real, signed POST to the X follow endpoint. NEVER called
+// automatically anywhere in this file (see the file-level comment above) -- it is kept only as an
+// explicit, human-triggered manual primitive outside the automatic cron pipeline. If this is ever
+// wired into an automatic path in the future, that would need its own explicit owner
+// authorization, since it is exactly the behavior X's platform rules prohibit.
 export async function followAccount(env = {}, targetUserId, options = {}) {
   const credentials = requiredOAuthSecrets(env);
   const accountUserId = text(env.BETPRO_X_ACCOUNT_USER_ID);
@@ -221,35 +230,48 @@ export async function followAccount(env = {}, targetUserId, options = {}) {
   return { ok: true, targetUserId: text(targetUserId), following: payload?.data?.following === true, pendingFollow: payload?.data?.pending_follow === true, externalEffectsExecuted: true };
 }
 
-async function runBoundedFollowDiscovery(env, candidates, options) {
+// -- 5. Follow RECOMMENDATIONS: a bounded, deduplicated, human-review-only list of relevant
+// accounts. This performs no network call and no external effect whatsoever -- it only reads and
+// writes the local recommendation log so the same account is not recommended again every cycle. A
+// human reviews `listFollowRecommendations` output and decides, manually, whether to follow any of
+// them from the real X app/account -- this code never does it for them.
+export function followRecommendationDailyLimit(env = {}) { return boundedNumber(env.BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT, 5, 1, 20); }
+export async function listFollowRecommendations(env = {}) {
+  const recommendations = await readJson(kvStore(env), FOLLOW_RECOMMENDATIONS_KEY, []);
+  return { ok: true, recommendations };
+}
+async function buildFollowRecommendations(env, candidates, options) {
   const kv = options.kv;
   const now = options.now;
-  const accountUserId = text(env.BETPRO_X_ACCOUNT_USER_ID);
-  if (!accountUserId) return { executed: 0, skipped: candidates.length, blockers: ['X_ACCOUNT_USER_ID_REQUIRED'], entries: [] };
-
-  const log = await readJson(kv, FOLLOW_LOG_KEY, []);
-  const alreadyFollowed = new Set(log.map((entry) => entry.userId));
-  const dailyLimit = automaticDailyFollowLimit(env);
+  // Deliberately does NOT require BETPRO_X_ACCOUNT_USER_ID (owner directive, 2026-09-05
+  // follow-up): that id is only ever needed to call the real follow endpoint as this account, and
+  // this function never does that -- it only ever reads/writes a local recommendation log. Search
+  // and reply discovery must never be gated on it either.
+  const log = await readJson(kv, FOLLOW_RECOMMENDATIONS_KEY, []);
+  const alreadyRecommended = new Set(log.map((entry) => entry.userId));
+  const dailyLimit = followRecommendationDailyLimit(env);
   const todayDate = madridParts(now).date;
-  const followedToday = log.filter((entry) => sameMadridDay(entry.followedAt, todayDate)).length;
-  const remaining = Math.max(0, dailyLimit - followedToday);
-  if (remaining <= 0) return { executed: 0, skipped: candidates.length, blockers: ['X_AUTOMATIC_DAILY_FOLLOW_LIMIT_REACHED'], entries: [] };
+  const recommendedToday = log.filter((entry) => sameMadridDay(entry.recommendedAt, todayDate)).length;
+  const remaining = Math.max(0, dailyLimit - recommendedToday);
+  if (remaining <= 0) return { recommended: 0, skipped: candidates.length, blockers: ['X_FOLLOW_RECOMMENDATION_DAILY_LIMIT_REACHED'], entries: [] };
 
   const uniqueTargets = new Map();
   for (const candidate of candidates) {
-    if (!candidate.authorId || alreadyFollowed.has(candidate.authorId) || uniqueTargets.has(candidate.authorId)) continue;
+    if (!candidate.authorId || alreadyRecommended.has(candidate.authorId) || uniqueTargets.has(candidate.authorId)) continue;
     uniqueTargets.set(candidate.authorId, candidate);
   }
   const targets = [...uniqueTargets.values()].slice(0, remaining);
-  let executed = 0;
-  const followBlockers = [];
-  for (const candidate of targets) {
-    const result = await followAccount(env, candidate.authorId, options);
-    if (result.ok) { executed += 1; log.push({ userId: candidate.authorId, username: candidate.authorUsername || null, followedAt: now }); }
-    else followBlockers.push({ userId: candidate.authorId, blockers: result.blockers || [] });
-  }
-  if (executed > 0) await writeJson(kv, FOLLOW_LOG_KEY, log.slice(-FOLLOW_LOG_RETAINED));
-  return { executed, skipped: candidates.length - targets.length, blockers: followBlockers, entries: targets.map((candidate) => candidate.authorId) };
+  const entries = targets.map((candidate) => ({
+    userId: candidate.authorId,
+    username: candidate.authorUsername || null,
+    matchedPostId: candidate.postId,
+    relevanceScore: candidate.relevance?.score ?? null,
+    state: 'PENDING_HUMAN_REVIEW',
+    externalEffectsExecuted: false,
+    recommendedAt: now
+  }));
+  if (entries.length > 0) await writeJson(kv, FOLLOW_RECOMMENDATIONS_KEY, [...log, ...entries].slice(-FOLLOW_RECOMMENDATIONS_RETAINED));
+  return { recommended: entries.length, skipped: candidates.length - targets.length, blockers: [], entries };
 }
 
 // -- 6. Orchestration entrypoint: one bounded discovery+scoring+reply-drafting+follow pass. Fails
@@ -259,7 +281,7 @@ async function runBoundedFollowDiscovery(env, candidates, options) {
 export async function runXGrowthCycle(env = {}, options = {}) {
   const now = text(options.now) || new Date().toISOString();
   const nowMs = Date.parse(now); const resolvedNowMs = Number.isFinite(nowMs) ? nowMs : Date.now();
-  const empty = { candidatesFound: 0, safetyFiltered: 0, duplicatesSkipped: 0, eligibleForReview: 0, repliesQueued: 0, followsExecuted: 0, followsSkipped: 0 };
+  const empty = { candidatesFound: 0, safetyFiltered: 0, duplicatesSkipped: 0, eligibleForReview: 0, repliesQueued: 0, followRecommendations: [], followRecommendationsSkipped: 0 };
 
   const blockers = [];
   if (!enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)) blockers.push('X_AUTOMATIC_POLICY_DISABLED');
@@ -305,7 +327,9 @@ export async function runXGrowthCycle(env = {}, options = {}) {
     await writeJson(kv, ENGAGED_POSTS_KEY, updatedEngaged.slice(-ENGAGED_POSTS_RETAINED));
   }
 
-  const followOutcome = await runBoundedFollowDiscovery(env, eligible, { ...options, now, kv });
+  // Recommendation-only: builds a PENDING_HUMAN_REVIEW list with zero external effect. This never
+  // calls followAccount and never issues a network request -- see the file-level comment above.
+  const followOutcome = await buildFollowRecommendations(env, eligible, { ...options, now, kv });
 
   await writeJson(kv, CYCLE_STATE_KEY, { lastRunAt: now, lastResult: 'OK', candidatesFound: search.candidates.length });
 
@@ -320,11 +344,11 @@ export async function runXGrowthCycle(env = {}, options = {}) {
     eligibleForReview: eligible.length,
     repliesQueued: successfullyQueued.length,
     replyBlockers: replyResults.filter((result) => !result.ok).map((result) => ({ postId: result.postId, blockers: result.blockers })),
-    followsExecuted: followOutcome.executed,
-    followsSkipped: followOutcome.skipped,
-    followBlockers: followOutcome.blockers
+    followRecommendations: followOutcome.entries,
+    followRecommendationsSkipped: followOutcome.skipped,
+    followRecommendationBlockers: followOutcome.blockers
   };
 }
 
-export { CYCLE_STATE_KEY, ENGAGED_POSTS_KEY, FOLLOW_LOG_KEY };
-export default { searchRecentPosts, scoreDiscoveredPost, safetyFilterCandidate, draftReplyForCandidate, queueDiscoveredReplyCandidates, followAccount, runXGrowthCycle };
+export { CYCLE_STATE_KEY, ENGAGED_POSTS_KEY, FOLLOW_RECOMMENDATIONS_KEY };
+export default { searchRecentPosts, scoreDiscoveredPost, safetyFilterCandidate, draftReplyForCandidate, queueDiscoveredReplyCandidates, followAccount, listFollowRecommendations, runXGrowthCycle };
