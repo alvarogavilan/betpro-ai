@@ -131,14 +131,18 @@ async function enrichApiFootballRows(data,cfg,fetchImpl=fetch,requestRows=reques
   for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl,requestRows,store});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
-function apiFootballMarkets(book={},timestamp=null){
+function apiFootballMarkets(book={},timestamp=null,context={}){
   const converted=(Array.isArray(book.bets)?book.bets:[]).map(bet=>({name:bet.name||bet.label,label:bet.label,period:bet.period,updatedAt:timestamp,odds:(Array.isArray(bet.values)?bet.values:[]).map(value=>({selection:value.value??value.name??value.label,odd:value.odd,line:value.line??value.handicap??value.total,team:value.team,player:value.player}))}));
-  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp}).filter(marketTaxonomy.analyzedMarketQuote);
+  return fullMarketNormalizer.normalizeBet365MarketRows(converted,{bookmaker:clean(book.name||book.title||'API-Football'),timestamp,context}).filter(marketTaxonomy.analyzedMarketQuote);
 }
-function apiFootballPreMatchOdds(row,meta,fetchedAt){return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt));}
+// 2026-09-05 (CTO P0): real fixture team names are already present on `row.teams` (the exact
+// same real names fromApiFootball() below reads for event.homeTeam/awayTeam) -- threading them
+// into apiFootballMarkets() lets team-name-labeled selections (real Asian/European Handicap
+// outcomes) resolve, without any new fetch or fabricated data.
+function apiFootballPreMatchOdds(row,meta,fetchedAt){const context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};return(Array.isArray(row.bookmakers)?row.bookmakers:[]).flatMap(book=>apiFootballMarkets(book,row.update||fetchedAt,context));}
 function apiFootballLiveOdds(row,meta,fetchedAt){
-  const converted={name:clean(meta.bookmaker||'API-Football live odds'),bets:Array.isArray(row.odds)?row.odds:[]};
-  return apiFootballMarkets(converted,row.update||fetchedAt).filter(quote=>quote.period==='live'||quote.period==='full_match');
+  const converted={name:clean(meta.bookmaker||'API-Football live odds'),bets:Array.isArray(row.odds)?row.odds:[]},context={homeTeam:clean(row.teams?.home?.name),awayTeam:clean(row.teams?.away?.name)};
+  return apiFootballMarkets(converted,row.update||fetchedAt,context).filter(quote=>quote.period==='live'||quote.period==='full_match');
 }
 function fromApiFootball(data,meta={},nowMs=Date.now()){
   const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');const fetchedAt=nowIso(nowMs);
