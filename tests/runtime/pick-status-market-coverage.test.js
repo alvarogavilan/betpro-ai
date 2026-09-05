@@ -27,13 +27,29 @@ function cachedFeedResult(){
     ],
     expectedValueDecomposition:{
       byFamily:[
-        {family:'match_winner',sampleSize:18,avgBetProProbabilityPct:41.2,avgBet365BreakEvenProbabilityPct:47.8,avgEdgePct:-6.6,avgExpectedValuePct:-3.1,positiveEvCount:1,nonPositiveEvCount:17,valueLanes:['BET365_INDEPENDENT']},
-        {family:'total_corners',sampleSize:4,avgBetProProbabilityPct:38.5,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-13.6,avgExpectedValuePct:-9.4,positiveEvCount:0,nonPositiveEvCount:4,valueLanes:['BET365_INDEPENDENT']}
+        {family:'match_winner',sampleSize:18,avgBetProProbabilityPct:41.2,avgBet365BreakEvenProbabilityPct:47.8,avgEdgePct:-6.6,avgExpectedValuePct:-3.1,positiveEvCount:1,nonPositiveEvCount:17,modelNotEvaluatedInsufficientDataCount:10,modelNotEvaluatedUnsupportedMarketCount:2,modelEvaluatedMarketDisagreementCount:0,modelEvaluatedNonPositiveCount:5,valueLanes:['BET365_INDEPENDENT']},
+        {family:'total_corners',sampleSize:4,avgBetProProbabilityPct:38.5,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-13.6,avgExpectedValuePct:-9.4,positiveEvCount:0,nonPositiveEvCount:4,modelNotEvaluatedInsufficientDataCount:4,modelNotEvaluatedUnsupportedMarketCount:0,modelEvaluatedMarketDisagreementCount:0,modelEvaluatedNonPositiveCount:0,valueLanes:['BET365_INDEPENDENT']}
       ],
       byLeague:[
-        {league:'Premier League',sampleSize:9,avgBetProProbabilityPct:40.0,avgBet365BreakEvenProbabilityPct:46.0,avgEdgePct:-6.0,avgExpectedValuePct:-2.8,positiveEvCount:1,nonPositiveEvCount:8,valueLanes:['BET365_INDEPENDENT']}
+        {league:'Premier League',sampleSize:9,avgBetProProbabilityPct:40.0,avgBet365BreakEvenProbabilityPct:46.0,avgEdgePct:-6.0,avgExpectedValuePct:-2.8,positiveEvCount:1,nonPositiveEvCount:8,modelNotEvaluatedInsufficientDataCount:5,modelNotEvaluatedUnsupportedMarketCount:1,modelEvaluatedMarketDisagreementCount:0,modelEvaluatedNonPositiveCount:2,valueLanes:['BET365_INDEPENDENT']}
       ]
-    }
+    },
+    attempts:[
+      {providerId:'the-odds-api',ok:true,runtimeDiagnostics:{discovery:{
+        selectionMode:'active_events_fallback',
+        activeFootballSports:38,
+        sportsScanned:38,
+        sportsInside24h:1,
+        oddsSportsRequested:1,
+        prioritizedSportKeys:['soccer_epl','soccer_spain_la_liga','soccer_netherlands_eredivisie'],
+        selectedSportKeys:['soccer_netherlands_eredivisie'],
+        successfulSportKeys:['soccer_netherlands_eredivisie'],
+        overlappingSports:0,
+        competitionTargetedSports:0,
+        eventRequestFailures:[],
+        oddsRequestFailures:[{sportKey:'soccer_epl',error:'the_odds_api_http_422'}]
+      }}}
+    ]
   };
 }
 
@@ -42,6 +58,17 @@ function environment(cached=cachedFeedResult()){
   if(cached)entries.push(['feed:ingestion:last-preview:v1',JSON.stringify(cached)]);
   return{LIVE_KV:new MemoryKV(entries),BETPRO_CRON_ENABLED:'true',BETPRO_CRON_DRY_RUN:'true'};
 }
+
+// 2026-09-05 (CTO P0): owner observed marketCoverage.positiveValue>0 for several families while
+// expectedValueDecomposition.positiveEvCount===0 for every one of them on the same real cycle,
+// and asked whether positiveValue means pre-EV/exploratory eligibility rather than confirmed
+// positive EV. It does (see feed-pipeline.js's marketFamilySurvivalTable comment) -- this asserts
+// the machine-readable safety flag that makes that explicit is always present.
+test('public pick status flags that marketCoverage.positiveValue is a pre-evaluation signal, not confirmed EV',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment());
+  assert.equal(status.safety.marketCoveragePositiveValueIsPreEvaluationSignalNotFinalEv,true);
+});
 
 test('public pick status surfaces the real, already-computed per-market-family survival table',async()=>{
   const {publicPickStatus}=await loadModule();
@@ -99,6 +126,37 @@ test('expected value decomposition is null (never throws) when no cycle has run 
 test('expected value decomposition never carries per-candidate detail -- only aggregate fields',async()=>{
   const {publicPickStatus}=await loadModule();
   const status=await publicPickStatus(environment());
-  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','valueLanes']);
+  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','modelNotEvaluatedInsufficientDataCount','modelNotEvaluatedUnsupportedMarketCount','modelEvaluatedMarketDisagreementCount','modelEvaluatedNonPositiveCount','valueLanes']);
   for(const row of[...status.expectedValueDecomposition.byFamily,...status.expectedValueDecomposition.byLeague])for(const key of Object.keys(row))assert.ok(allowedRowKeys.has(key),`unexpected field leaked onto a public EV-decomposition row: ${key}`);
+});
+
+// 2026-09-05 (CTO P0): "Trace activeFootballSports -> selectedSportKeys/league names -> odds
+// requests -> normalized candidates" -- proves the real, already-computed discovery diagnostics
+// (which sports were scanned/selected/succeeded, and why others were skipped) reach
+// publicPickStatus() so a real "why did this cycle collapse to one league" question can be
+// answered from evidence instead of another guess.
+test('public pick status surfaces the real, already-computed league-discovery diagnostics',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment());
+  assert.ok(status.leagueDiscovery);
+  assert.equal(status.leagueDiscovery.selectionMode,'active_events_fallback');
+  assert.equal(status.leagueDiscovery.sportsScanned,38);
+  assert.deepEqual(status.leagueDiscovery.selectedSportKeys,['soccer_netherlands_eredivisie']);
+  assert.deepEqual(status.leagueDiscovery.prioritizedSportKeys,['soccer_epl','soccer_spain_la_liga','soccer_netherlands_eredivisie']);
+  assert.equal(status.leagueDiscovery.oddsRequestFailures.length,1);
+  assert.equal(status.leagueDiscovery.oddsRequestFailures[0].sportKey,'soccer_epl');
+  assert.equal(status.safety.leagueDiscoveryAggregateOnly,true);
+});
+
+test('league discovery is null (never throws) when no cycle has run yet',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment(null));
+  assert.equal(status.ok,true);
+  assert.equal(status.leagueDiscovery,null);
+});
+
+test('league discovery is null when the cached cycle carries no discovery diagnostics',async()=>{
+  const {publicPickStatus}=await loadModule();
+  const status=await publicPickStatus(environment({fetchedAt:'2026-09-05T09:00:00.000Z',attempts:[{providerId:'the-odds-api',ok:true}]}));
+  assert.equal(status.leagueDiscovery,null);
 });

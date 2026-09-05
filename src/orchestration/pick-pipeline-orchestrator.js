@@ -128,6 +128,36 @@ function metricsFrom(processed,picks,consolidatedAlternatives=0){const blocked=p
 // row here is an AVERAGE across candidates (no individual odds, team names, or bookmaker identity
 // exposed) -- same safety posture as marketFamilySurvivalTable's existing counts-only aggregation.
 function averageOf(values){const finiteValues=values.filter(value=>Number.isFinite(value));return finiteValues.length?round2(finiteValues.reduce((sum,value)=>sum+value,0)/finiteValues.length):null;}
+// 2026-09-05 (P0 owner follow-up, then CTO review correction on this same PR): "saber si
+// simplemente hoy no hay value o si el modelo esta infravalorando sistematicamente". A candidate
+// can be blocked for structurally different reasons that all end up tagged
+// NON_POSITIVE_EXPECTED_VALUE by opportunity-normalizer.js's generic scores.expectedValue<=0
+// check, and are otherwise indistinguishable without this -- but they are NOT all the same kind
+// of "not evaluated". sporting-probability-model.js's applyIndependentModel checks, in this exact
+// order: (1) INDEPENDENT_SAMPLE_TOO_SMALL -- bails before ever building a settlement profile, no
+// real probability computed at all; (2) INDEPENDENT_MARKET_MODEL_UNSUPPORTED -- profile/
+// pointProbability came back null, also never a real probability; (3) SPORTING_MARKET_DISAGREEMENT
+// -- this one fires AFTER pointProbability was successfully computed, so the model DID evaluate
+// this candidate; it was just distrusted for diverging too far from the market's own implied
+// probability. Collapsing (3) into the same bucket as (1)/(2) would misdiagnose a real
+// model-vs-market disagreement as missing historical data. A true genuine "evaluated, found no
+// value" verdict comes from either INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE/
+// INSUFFICIENT_CONSERVATIVE_EDGE (independent lane, real conservative probability computed, EV/
+// edge just below threshold) or the hybrid lane's own NON_POSITIVE_EXPECTED_VALUE/NON_POSITIVE_EDGE
+// verdict from applySportingProbabilityModel. Checked in this priority order because a
+// not-evaluated or disagreement-blocked candidate always also carries the generic
+// NON_POSITIVE_EXPECTED_VALUE tag alongside its real underlying reason.
+const MODEL_NOT_EVALUATED_INSUFFICIENT_DATA_REASONS=new Set(['INDEPENDENT_SAMPLE_TOO_SMALL']);
+const MODEL_NOT_EVALUATED_UNSUPPORTED_MARKET_REASONS=new Set(['INDEPENDENT_MARKET_MODEL_UNSUPPORTED']);
+const MODEL_EVALUATED_MARKET_DISAGREEMENT_REASONS=new Set(['SPORTING_MARKET_DISAGREEMENT']);
+const MODEL_EVALUATED_NON_POSITIVE_REASONS=new Set(['INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE','INSUFFICIENT_CONSERVATIVE_EDGE','NON_POSITIVE_EXPECTED_VALUE','NON_POSITIVE_EDGE']);
+function evEvaluationStatus(blockedReasons=[]){
+  if(blockedReasons.some(reason=>MODEL_NOT_EVALUATED_INSUFFICIENT_DATA_REASONS.has(reason)))return'MODEL_NOT_EVALUATED_INSUFFICIENT_DATA';
+  if(blockedReasons.some(reason=>MODEL_NOT_EVALUATED_UNSUPPORTED_MARKET_REASONS.has(reason)))return'MODEL_NOT_EVALUATED_UNSUPPORTED_MARKET';
+  if(blockedReasons.some(reason=>MODEL_EVALUATED_MARKET_DISAGREEMENT_REASONS.has(reason)))return'MODEL_EVALUATED_MARKET_DISAGREEMENT';
+  if(blockedReasons.some(reason=>MODEL_EVALUATED_NON_POSITIVE_REASONS.has(reason)))return'MODEL_EVALUATED_NON_POSITIVE_VALUE';
+  return'MODEL_EVALUATED_POSITIVE_OR_NOT_EV_BLOCKED';
+}
 function decompositionAggregate(rows){
   return{
     sampleSize:rows.length,
@@ -137,12 +167,16 @@ function decompositionAggregate(rows){
     avgExpectedValuePct:averageOf(rows.map(row=>row.expectedValuePct)),
     positiveEvCount:rows.filter(row=>Number(row.expectedValuePct)>0).length,
     nonPositiveEvCount:rows.filter(row=>row.rejectedNonPositiveEv).length,
+    modelNotEvaluatedInsufficientDataCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_INSUFFICIENT_DATA').length,
+    modelNotEvaluatedUnsupportedMarketCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_UNSUPPORTED_MARKET').length,
+    modelEvaluatedMarketDisagreementCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_EVALUATED_MARKET_DISAGREEMENT').length,
+    modelEvaluatedNonPositiveCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_EVALUATED_NON_POSITIVE_VALUE').length,
     valueLanes:[...new Set(rows.map(row=>row.valueLane).filter(Boolean))]
   };
 }
 function buildExpectedValueDecomposition(processed=[]){
   const rows=processed.map(item=>{
-    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue);
+    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue),blockedReasons=opportunity.blockedReasons||[];
     return{
       family:event.family||opportunity.market||'sin_identidad_de_mercado_determinable',
       league:event.competition||event.league||null,
@@ -152,7 +186,8 @@ function buildExpectedValueDecomposition(processed=[]){
       edgePct:modelProbabilityPct!==null&&breakEvenProbabilityPct!==null?round2(modelProbabilityPct-breakEvenProbabilityPct):finite(opportunity.expectedEdge),
       expectedValuePct,
       valueLane:event.valueLane||event.consensusTrace?.valueLane||null,
-      rejectedNonPositiveEv:(opportunity.blockedReasons||[]).includes('NON_POSITIVE_EXPECTED_VALUE')
+      rejectedNonPositiveEv:blockedReasons.includes('NON_POSITIVE_EXPECTED_VALUE'),
+      evEvaluationStatus:evEvaluationStatus(blockedReasons)
     };
   });
   const byFamily=new Map(),byLeague=new Map();
