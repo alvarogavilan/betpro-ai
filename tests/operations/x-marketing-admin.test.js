@@ -72,4 +72,14 @@ test('scheduled processing remains disabled unless explicit flag is true', async
   assert.equal(result.skipped, 'x_marketing_queue_disabled');
   assert.equal(result.operationalNotification?.notified, false);
   assert.equal(result.operationalNotification?.skipped, 'private_telegram_not_configured');
+  assert.equal(result.growthCycle, null);
+});
+
+test('scheduled cycle runs the follower-growth discovery pass alongside the existing queue, fail-closed without automatic publishing', async () => {
+  const runtime = env({ BETPRO_X_MARKETING_QUEUE_ENABLED: 'true', BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED: 'false' });
+  const result = await runScheduledXMarketing(runtime, { fetchImpl: async () => { throw new Error('must not call the X API'); } });
+  assert.ok(result.growthCycle);
+  assert.equal(result.growthCycle.ok, false);
+  assert.equal(result.growthCycle.ran, false);
+  assert.ok(result.growthCycle.blockers.includes('X_AUTOMATIC_POLICY_DISABLED'));
 });

@@ -70,13 +70,34 @@ function oauthReady(env={}) { return ['BETPRO_X_CONSUMER_KEY','BETPRO_X_CONSUMER
 function madridParts(value) { const date=new Date(value); const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(date); const get=type=>parts.find(part=>part.type===type)?.value||''; return { date:`${get('year')}-${get('month')}-${get('day')}`,hour:Number(get('hour')) }; }
 function madridDayIndex(date){ return new Date(`${date}T12:00:00.000Z`).getUTCDay(); }
 function growthCycleIndex(date){ return Math.abs(Math.floor(Date.parse(`${date}T00:00:00.000Z`)/(7*24*60*60*1000)))%ENGAGEMENT_ENDINGS.length; }
-function hashtagsForContent(value='') {
+// Secondary topical buckets used only when a caller opts into `extraVariety` (see
+// hashtagsForContent below). Kept separate from the primary bucket/precedence so the default,
+// widely depended-upon 2-tag output (primary topical + #BetProAI) never changes shape or value
+// for existing callers -- this only ever ADDS a third, still keyword-driven and deterministic tag
+// when there is real character budget for it, never at random and never claiming a "trend".
+const SECONDARY_HASHTAG_BUCKETS = Object.freeze([
+  { tag: '#PronosticosFutbol', pattern: /\b(?:pron[oó]sticos?|predicci[oó]n|previa)\b/ },
+  { tag: '#ValueBetting', pattern: /\b(?:value|ev|expectativa)\b/ },
+  { tag: '#DisciplinaDeportiva', pattern: /\b(?:proceso|disciplina|comit[eé]|veto)\b/ },
+  { tag: '#EvidenciaVerificada', pattern: /\b(?:evidencia|verificad[oa]?|fuente)\b/ },
+  { tag: '#FutbolAnalitica', pattern: /\b(?:modelo|probabilidad|estad[ií]stica|dato)\b/ }
+]);
+function hashtagsForContent(value='', options={}) {
   const content=text(value).toLowerCase();
   let topical='#AnalisisDeportivo';
   if (/\b(?:live|directo|minuto|marcador)\b/.test(content)) topical='#FutbolEnDirecto';
   else if (/\b(?:primera parte|descanso|gol|tiros?|xg)\b/.test(content)) topical='#EstadisticasFutbol';
   else if (/\b(?:bet365|cuota|value|precio|mercado)\b/.test(content)) topical='#ApuestasDeportivas';
-  return [topical,'#BetProAI'];
+  const tags=[topical,'#BetProAI'];
+  if (options.extraVariety===true) {
+    const extra=SECONDARY_HASHTAG_BUCKETS.find(bucket=>bucket.tag!==topical&&bucket.pattern.test(content));
+    if (extra) {
+      const budget=Number.isFinite(options.remainingChars)?options.remainingChars:280;
+      const candidate=[topical,extra.tag,'#BetProAI'].join(' ');
+      if (candidate.length<=budget) tags.splice(1,0,extra.tag);
+    }
+  }
+  return tags;
 }
 function automaticTemplateFor(value,slot,env={}){
   const local=madridParts(value),day=madridDayIndex(local.date),base=GROWTH_CALENDAR[day]?.[slot],ending=ENGAGEMENT_ENDINGS[growthCycleIndex(local.date)]||'',cta=text(env.BETPRO_FREE_TELEGRAM_URL),suffix=cta?` Canal gratis: ${cta}`:'';

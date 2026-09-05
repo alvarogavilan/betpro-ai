@@ -1,5 +1,6 @@
 import { enqueueMarketingPost, listMarketingErrors, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost } from '../marketing/x-marketing-os.js';
 import { buildXReadinessDiagnostics } from '../marketing/x-readiness-diagnostics.js';
+import { runXGrowthCycle } from '../marketing/x-discovery.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const CREDENTIAL_BLOCKERS=new Set(['X_CONSUMER_KEY_REQUIRED','X_CONSUMER_SECRET_REQUIRED','X_ACCESS_TOKEN_REQUIRED','X_ACCESS_TOKEN_SECRET_REQUIRED']);
@@ -80,16 +81,25 @@ export async function handleXMarketingAdmin(request,env={}){
 
 export async function runScheduledXMarketing(env={},options={}){
   let result;
+  let growthCycle=null;
   if(!enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED))result={ok:true,processed:false,skipped:'x_marketing_queue_disabled'};
   else if(enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)&&!credentialState(env).complete)result={ok:true,processed:false,skipped:'x_oauth_credentials_incomplete'};
   else{
     const scheduled=await scheduleAutomaticGrowthPost(env,options);
     if(scheduled.ok===false)result={ok:false,processed:false,scheduled};
     else{const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,scheduled,processed};}
+    // Active follower-acquisition pass: real search + scored replies (queued for human review,
+    // never auto-published) + a bounded, human-review-only follow recommendation list (zero
+    // external effect -- following is never executed automatically, per owner directive).
+    // Internally rate-limited to at most once per BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES
+    // regardless of how often this cron handler itself runs (as frequently as every minute), so it
+    // never spams the search endpoint.
+    growthCycle=await runXGrowthCycle(env,options).catch(error=>({ok:false,ran:false,error:String(error?.message||error)}));
   }
   const status=await xMarketingPublicStatus(env,options),operationalNotification=await notifyXOperationalStatus(env,status,options);
   return{
     ...result,
+    growthCycle,
     operationalNotification:{ok:operationalNotification.ok,notified:operationalNotification.notified===true,idempotent:operationalNotification.idempotent===true,skipped:operationalNotification.skipped||null,messageReceiptPresent:operationalNotification.messageId!==null&&operationalNotification.messageId!==undefined,chatReceiptPresent:operationalNotification.chatId!==null&&operationalNotification.chatId!==undefined,postId:operationalNotification.postId||null,error:operationalNotification.error||null}
   };
 }
