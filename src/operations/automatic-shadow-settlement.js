@@ -3,6 +3,7 @@ import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-
 import { normalizeTelegramDestinations, telegramTokenCandidates } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
+import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
@@ -56,19 +57,20 @@ function friendlySelection(record){const pub=record.publication||{},selection=cl
 function outcomePresentation(outcome=''){const key=clean(outcome).toUpperCase();if(key==='WON')return{icon:'🟢',label:'GANADA',xLabel:'GANADA'};if(key==='LOST')return{icon:'🔴',label:'PERDIDA',xLabel:'PERDIDA'};if(key==='PUSH')return{icon:'🟡',label:'PUSH / REEMBOLSADA',xLabel:'PUSH'};return{icon:'🟡',label:'ANULADA',xLabel:'ANULADA'};}
 function settlementMessage(record={},resolved={}){
   const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),market=friendlyMarket(pub.market||record.market);
+  const closing=motivationalClosing(resolved.outcome,record.recordId);
   return [
     `${presentation.icon} <b>BETPRO AI — ${presentation.label}</b>`,'',
     `⚽ <b>${escapeHtml(pub.homeTeam||'Local')} ${escapeHtml(resolved?.score?.home)} - ${escapeHtml(resolved?.score?.away)} ${escapeHtml(pub.awayTeam||'Visitante')}</b>`,'',
     `🎯 <b>Pick original:</b> ${escapeHtml(selection)}${market?` · ${escapeHtml(market)}`:''}`,
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
     `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
-    '📊 Cada pick se registra, se liquida y se explica con el mismo criterio, gane o pierda. Seguimos buscando valor real con disciplina.','',
+    `📊 ${escapeHtml(closing)}`,'',
     `🔗 <b>ID:</b> ${escapeHtml(record.recordId)}`
   ].filter(value=>value!==null).join('\n');
 }
 function settlementXText(record={},resolved={}){
   const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
-  const closing='Cada pick se registra y se explica, gane o pierda. Seguimos con disciplina.';
+  const closing=motivationalClosing(resolved.outcome,record.recordId);
   const tags='#BetProAI #Futbol #ApuestasDeportivas';
   let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI`,`⚽ ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,closing,tags].join('\n');
   if(content.length<=280)return content;
