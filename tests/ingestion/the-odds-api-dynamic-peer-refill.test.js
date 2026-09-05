@@ -34,6 +34,6 @@ test('refills an odds sport slot after runtime 401 instead of stopping at the fi
   assert.equal(out.discovery.oddsRequestFailures[0].providerMessage,'not authorized');
   assert.equal(out.events.length,1);
   assert.equal(new Set(out.events[0].odds.map(q=>q.bookmaker)).size,2);
-  assert.equal(out.discovery.requestMode,'bounded_parallel_event_discovery_targeted_direct_odds_with_market_degradation');
+  assert.equal(out.discovery.requestMode,'bounded_parallel_event_discovery_targeted_direct_odds_with_minor_league_priority');
   assert.equal(out.discovery.maxOddsAttempts,3);
 });
