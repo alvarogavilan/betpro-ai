@@ -64,8 +64,9 @@ async function sendPrivateStatus(env,message,fetchImpl=fetch){
 
 export async function notifyPickLaneOperationalStatus(env={},status={},options={}){
   if(options.disableStatusNotification===true)return{ok:true,notified:false,idempotent:true,skipped:STATUS_NOTIFICATION_DISABLED_REASON,privateDestination:true};
-  const runIdentity=prematchRunIdentity(status),key=notificationKey(runIdentity);
+  const runIdentity=prematchRunIdentity(status),statusAt=safeText(status?.at),key=notificationKey(runIdentity);
   if(!runIdentity)return{ok:true,notified:false,idempotent:true,skipped:'NO_REAL_PREMATCH_RUN_YET',privateDestination:true};
+  if(!statusAt||runIdentity!==statusAt)return{ok:true,notified:false,idempotent:true,skipped:'PREMATCH_STATUS_NOT_CURRENT_CYCLE',privateDestination:true};
   if(await alreadyNotified(env,key))return{ok:true,notified:false,idempotent:true,skipped:'PREMATCH_STATUS_ALREADY_NOTIFIED',privateDestination:true};
   const result=await sendPrivateStatus(env,statusMessage(status),options.fetchImpl||fetch);
   if(result.ok===true){await markNotified(env,key);return{...result,notified:true,idempotent:false,skipped:null,privateDestination:true};}
