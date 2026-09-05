@@ -62,7 +62,32 @@ function evidenceWeight(event={},lambdas={},marketProbability=0.5,sportingProbab
   if(disagreement>0.2)weight=Math.min(weight,0.2);
   return round(weight,4);
 }
-function independentCalibrationReserve(lambdas={},marketProbability=0.5,sportingProbability=0.5){const disagreement=Math.abs(sportingProbability-marketProbability);let reserve=0.055;if((lambdas.h2hMatches||0)<3)reserve+=0.02;else reserve-=Math.min(0.01,((lambdas.h2hMatches||0)-3)*0.002);if(disagreement>0.1)reserve+=Math.min(0.05,(disagreement-0.1)*0.25);if(sportingProbability>0.8)reserve+=0.015;return clamp(reserve,0.04,0.14);}
+// 2026-09-05 (CTO P0, real production evidence): a real forced cycle showed BTTS/match_winner/
+// european_handicap/total_goals all landing 2-3 points BELOW Bet365's break-even, with the
+// RAW (pre-reserve) disagreement between the sporting point estimate and the market running
+// 4.5-5.6 points in BetPro's favor in every one of those families (recovered algebraically from
+// the persisted edge + this exact reserve formula) -- i.e. the model's own point estimate agreed
+// with taking the bet, and a flat conservative haircut alone erased it. `lambdas.h2hMatches<3` is
+// true for nearly every real fixture (two specific teams rarely meet 3+ times inside the fetch
+// window), so the +0.02 penalty below applies almost universally regardless of how much real
+// recent-FORM evidence (not head-to-head) actually exists. This was never scaled by that
+// evidence even though it is already computed: `homeEffectiveSampleSize`/`awayEffectiveSampleSize`
+// (Kish's effective-N over the real, weighted, un-capped 5/10/20-match depth -- see
+// weightedFormProfile in intelligence-evidence-join.js) sit unused here, while
+// `lambdas.homeMatches`/`awayMatches` (the only per-team inputs this function COULD have used
+// instead) are always exactly RECENT_MATCH_LIMIT=5 once the >=5 gate is cleared -- a genuinely
+// richer real sample never reduces the reserve at all today.
+// Fix: subtract a small, capped, evidence-conditional term from the reserve, driven by the real
+// effective sample size actually available beyond the minimum this function already assumes
+// (5+5=10). At the reference minimum (10) this term is exactly 0 -- the floor for thin-evidence
+// candidates is completely unchanged, so this never lowers the bar for the cases the reserve was
+// designed to guard. Only candidates with MORE real, recency/venue/competition-weighted match
+// evidence than the bare minimum get a modestly smaller (still >=0.04, per the existing clamp)
+// haircut -- standard shrinkage-with-sample-size behavior, not a change to MIN_INDEPENDENT_EV,
+// MIN_INDEPENDENT_EDGE, the >=5-match gate, or any other acceptance threshold. Never fabricates
+// evidence and never forces a positive verdict: a candidate with a genuinely negative raw
+// disagreement is unaffected by this term and stays negative.
+function independentCalibrationReserve(lambdas={},marketProbability=0.5,sportingProbability=0.5){const disagreement=Math.abs(sportingProbability-marketProbability);let reserve=0.055;if((lambdas.h2hMatches||0)<3)reserve+=0.02;else reserve-=Math.min(0.01,((lambdas.h2hMatches||0)-3)*0.002);if(disagreement>0.1)reserve+=Math.min(0.05,(disagreement-0.1)*0.25);if(sportingProbability>0.8)reserve+=0.015;const totalEffectiveSampleSize=(lambdas.homeEffectiveSampleSize||0)+(lambdas.awayEffectiveSampleSize||0);reserve-=Math.min(0.02,Math.max(0,totalEffectiveSampleSize-10)*0.001);return clamp(reserve,0.04,0.14);}
 function bet365Odd(event={}){const direct=finite(event?.bet365Reference?.decimalOdd);if(direct!==null&&direct>1)return direct;const quote=(Array.isArray(event.availableOdds)?event.availableOdds:[]).find(item=>clean(item.bookmaker).toLowerCase()==='bet365');const value=finite(quote?.decimalOdd);return value!==null&&value>1?value:null;}
 function independentLane(event={}){return event.valueLane==='BET365_INDEPENDENT'||event.metricsSource?.mode===INDEPENDENT_PENDING_MODE;}
 function filterValueBlockers(values=[]){return[...new Set((Array.isArray(values)?values:[]).map(clean).filter(value=>value&&!VALUE_ONLY_BLOCKERS.has(value)))];}
