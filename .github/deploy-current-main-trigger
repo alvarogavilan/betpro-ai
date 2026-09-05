@@ -1,2 +1,2 @@
-deploy exact main: LIVE singles only, Bet365 only, global minimum odds 1.40, CEO/manual publication hard floor 1.40 — 2026-08-31T23:29+02:00
-source main before marker: f48a8b33e42c52c4b09ab5b6f7b9ea883e645374
+deploy exact main: PREMATCH selection-level EV + real Asian/European Handicap model, Bet365 only, global minimum odds 1.40, human review mandatory — 2026-09-05
+source main before marker: 6448354a80613c6183de6b4624bf1a955e02f481
