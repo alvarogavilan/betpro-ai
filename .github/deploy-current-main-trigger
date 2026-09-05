@@ -1,2 +1,2 @@
-deploy exact main: PREMATCH missing-EV diagnostic integrity (#1350), Bet365 only, global minimum odds 1.40, human review mandatory — 2026-09-05
-source main before marker: 97e78e6ba50737ad7d9b6c6c6f5e2032a9e2fdf3
+deploy exact main: PREMATCH upstream-block filtering (#1351) + selection-line-period EV status (#1352), Bet365 only, minimum odds 1.40, human review mandatory — 2026-09-05
+source main before marker: fbb4855e2339700875c50eec4a49807f765db69c
