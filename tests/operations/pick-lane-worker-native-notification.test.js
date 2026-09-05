@@ -65,3 +65,35 @@ test('fails closed when only non-private alert credentials exist on a current PR
   assert.equal(result.error,'PRIVATE_REVIEW_DESTINATION_REQUIRED');
   assert.equal(result.notified,false);
 });
+
+test('forensic summary ranks closest negative EV rows and remains identity-safe',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const run='2026-09-05T22:07:44.733Z';
+  const status={at:'2026-09-05T22:25:00.000Z',prematch:{lastRealRunAt:run,opportunitiesAccepted:7,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',expectedValueDecomposition:{byMarketSelection:[
+    {family:'btts',selection:'yes',line:null,period:'full_match',sampleSize:4,avgBetProProbabilityPct:51.4,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-0.7,avgExpectedValuePct:-1.2,modelEvaluatedNonPositiveCount:4,eventId:'SECRET_1',homeTeam:'SECRET_HOME',awayTeam:'SECRET_AWAY',odd:1.91},
+    {family:'asian_handicap',selection:'away',line:0.25,period:'full_match',sampleSize:3,avgBetProProbabilityPct:52.8,avgBet365BreakEvenProbabilityPct:53.0,avgEdgePct:-0.2,avgExpectedValuePct:-0.4,modelEvaluatedNonPositiveCount:3,eventId:'SECRET_2',odd:1.89}
+  ]}}};
+  const rows=mod.closestSelectionRows(status,12);
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].family,'asian_handicap');
+  const message=mod.forensicStatusMessage(status);
+  assert.match(message,/FORENSE PREMATCH/);
+  assert.match(message,/EV -0.4%/);
+  assert.ok(message.indexOf('asian_handicap')<message.indexOf('btts'));
+  for(const forbidden of ['SECRET_1','SECRET_2','SECRET_HOME','SECRET_AWAY','1.91','1.89'])assert.equal(message.includes(forbidden),false);
+});
+
+test('forensic summary sends latest persisted PREMATCH once even from a later LIVE cycle',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const kv=new Map();
+  const env={TELEGRAM_BOT_TOKEN:'fake-token',TELEGRAM_CHAT_ID:'12345',LIVE_KV:{async get(key){return kv.get(key)||null;},async put(key,value){kv.set(key,value);}}};
+  const status={at:'2026-09-05T22:25:00.000Z',prematch:{lastRealRunAt:'2026-09-05T22:07:44.733Z',opportunitiesAccepted:7,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',expectedValueDecomposition:{byMarketSelection:[{family:'total_goals',selection:'under',line:2.5,period:'full_match',sampleSize:1,avgExpectedValuePct:-0.6,avgEdgePct:-0.3}]}}};
+  let sends=0;
+  const fetchImpl=async()=>{sends+=1;return{ok:true,status:200,async json(){return{ok:true,result:{message_id:88,chat:{id:12345}}};}};};
+  const first=await mod.notifyLatestPrematchForensicOnce(env,status,{fetchImpl});
+  const second=await mod.notifyLatestPrematchForensicOnce(env,status,{fetchImpl});
+  assert.equal(first.notified,true);
+  assert.equal(second.notified,false);
+  assert.equal(second.skipped,'PREMATCH_FORENSIC_ALREADY_NOTIFIED');
+  assert.equal(sends,1);
+});
