@@ -66,3 +66,51 @@ test('a weighted 5/10/20 + venue-relevant form profile produces a genuinely diff
   // the flat average would (which was fed a stronger, unweighted 1.3 goals-for input).
   assert.ok(after.consensusTrace.sportingModel.homeExpectedGoals < before.consensusTrace.sportingModel.homeExpectedGoals);
 });
+
+// 2026-09-05 (CTO P0, real production evidence): BTTS/match_winner/european_handicap/total_goals
+// all landed 2-3 points below Bet365's break-even on a real cycle, while the raw (pre-reserve)
+// disagreement ran 4.5-5.6 points in BetPro's favor -- the flat calibration reserve alone erased
+// a real signal. `independentCalibrationReserve` now scales down (capped, floor-preserving) with
+// real effective sample size beyond the reference minimum (10 = the 5+5 the >=5-match gate
+// already requires), instead of ignoring it as before.
+test('independentCalibrationReserve matches the pre-existing baseline exactly at the reference minimum evidence (10 effective matches)', () => {
+  const baseline = model.independentCalibrationReserve({ h2hMatches: 1, homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 }, 0.5, 0.5);
+  assert.ok(Math.abs(baseline - 0.075) < 1e-9, `expected the unchanged 0.055+0.02 baseline, got ${baseline}`);
+});
+
+test('independentCalibrationReserve shrinks (capped) with real effective sample size beyond the reference minimum', () => {
+  const baseline = model.independentCalibrationReserve({ h2hMatches: 1, homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 }, 0.5, 0.5);
+  const richer = model.independentCalibrationReserve({ h2hMatches: 1, homeEffectiveSampleSize: 15, awayEffectiveSampleSize: 15 }, 0.5, 0.5);
+  assert.ok(richer < baseline, 'more real effective sample size must reduce the reserve');
+  assert.ok(Math.abs((baseline - richer) - 0.02) < 1e-9, 'the reduction is capped at 0.02 (reached at totalEffectiveSampleSize=30 here)');
+});
+
+test('independentCalibrationReserve reduction is capped and never breaches the existing floor', () => {
+  const extreme = model.independentCalibrationReserve({ h2hMatches: 10, homeEffectiveSampleSize: 100, awayEffectiveSampleSize: 100 }, 0.5, 0.5);
+  assert.ok(extreme >= 0.04, 'the existing clamp(0.04, 0.14) floor must never be breached by this term');
+});
+
+test('independentCalibrationReserve never increases when effective sample size is below the reference minimum -- thin evidence keeps the full existing conservatism', () => {
+  const baseline = model.independentCalibrationReserve({ h2hMatches: 1, homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 }, 0.5, 0.5);
+  const thinner = model.independentCalibrationReserve({ h2hMatches: 1, homeEffectiveSampleSize: 2, awayEffectiveSampleSize: 3 }, 0.5, 0.5);
+  assert.equal(thinner, baseline, 'below-reference effective sample size must not change the reserve in either direction');
+});
+
+test('a candidate with genuinely richer real recent-form evidence gets a smaller reserve end-to-end, without touching any acceptance threshold', () => {
+  const thin = strongIndependentEvent({ homeEffectiveSampleSize: 5, awayEffectiveSampleSize: 5 });
+  const richer = strongIndependentEvent({ homeEffectiveSampleSize: 15, awayEffectiveSampleSize: 15 });
+  const thinResult = model.applyIndependentModel(thin.event, thin.lambdas, thin.grid, thin.odd, thin.marketProbabilityRaw);
+  const richerResult = model.applyIndependentModel(richer.event, richer.lambdas, richer.grid, richer.odd, richer.marketProbabilityRaw);
+  assert.ok(richerResult.consensusTrace.independentModel.calibrationReservePct < thinResult.consensusTrace.independentModel.calibrationReservePct);
+  assert.ok(richerResult.modelProbabilityPct >= thinResult.modelProbabilityPct);
+  // Neither the >=5-match gate nor MIN_INDEPENDENT_EV/MIN_INDEPENDENT_EDGE are touched by this fix.
+  assert.equal(model.MIN_INDEPENDENT_EV, 0.02);
+  assert.equal(model.MIN_INDEPENDENT_EDGE, 0.015);
+});
+
+function strongIndependentEvent(sampleOverrides) {
+  const lambdas = { homeLambda: 1.6, awayLambda: 1.1, homeMatches: 5, awayMatches: 5, h2hMatches: 1, ...sampleOverrides };
+  const grid = model.scoreGrid(lambdas.homeLambda, lambdas.awayLambda);
+  const event = { valueLane: 'BET365_INDEPENDENT', family: 'match_winner', market: 'match_winner', selection: 'home', reasonCodes: [], blockedReasons: [] };
+  return { event, lambdas, grid, odd: 2.05, marketProbabilityRaw: 45 };
+}
