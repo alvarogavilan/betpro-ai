@@ -55,9 +55,10 @@ test('wrangler commits current non-secret governed pick-lane defaults without fr
   assert.equal(vars.BETPRO_AUTO_SETTLEMENT_ENABLED, 'true');
   assert.equal(vars.BETPRO_X_MARKETING_QUEUE_ENABLED, 'true');
   assert.equal(vars.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED, 'true');
-  // CEO recovery mode: the existing LIVE-only isolation path is deliberately enabled so
-  // PREMATCH acquisition cannot consume the provider capacity reserved for governed LIVE.
-  assert.equal(vars.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'true');
+  // 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live
+  // (#1333) and the centralized API-Football daily-quota reservation (#1330) protects
+  // LIVE/PREMATCH's combined 95% share from backfill consumption.
+  assert.equal(vars.BETPRO_LIVE_SKIP_PREMATCH_FEED, 'false');
 
   assert.equal(vars.BETPRO_API_FOOTBALL_URL, undefined, 'date-specific provider URLs must not be committed');
   assert.equal(vars.BETPRO_X_CONSUMER_KEY, undefined);
