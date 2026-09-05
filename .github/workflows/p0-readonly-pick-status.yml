@@ -112,6 +112,11 @@ jobs:
               picksReadyForReview:Number(p?.metrics?.picksReadyForReview||0),
               bestPickPresent:p?.metrics?.bestPickPresent===true
             },
+            // 2026-09-05 (P0): real, already-computed per-market-family survival table (#1338) --
+            // aggregate-only (no odds, no bookmaker names, no candidate identity), so it is safe to
+            // print in this same allow-listed summary. Answers "why did family X never convert"
+            // straight from real evidence instead of another guess.
+            marketCoverage:p?.marketCoverage||null,
             prematch:{
               attempted:pm?.attempted===true,
               lastRealRunAt:pm?.lastRealRunAt||p?.lastRealPrematchRunAt||null,
