@@ -117,6 +117,11 @@ jobs:
             // print in this same allow-listed summary. Answers "why did family X never convert"
             // straight from real evidence instead of another guess.
             marketCoverage:p?.marketCoverage||null,
+            // 2026-09-05 (P0 owner ask): decomposition of NON_POSITIVE_EXPECTED_VALUE -- BetPro's own
+            // modeled probability vs. Bet365's break-even probability (100/odd), per market family and
+            // per league, across the FULL market menu (not only match_winner). Aggregate-only (averages
+            // and counts, no odds/team names/candidate identity), same safety posture as marketCoverage.
+            expectedValueDecomposition:p?.expectedValueDecomposition||null,
             prematch:{
               attempted:pm?.attempted===true,
               lastRealRunAt:pm?.lastRealRunAt||p?.lastRealPrematchRunAt||null,

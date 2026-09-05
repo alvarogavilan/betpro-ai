@@ -119,10 +119,28 @@ function marketCoverageFromCachedFeed(cached){
     families:Array.isArray(cached.marketFamilySurvival)?cached.marketFamilySurvival:[]
   };
 }
+// 2026-09-05 (owner directive): "necesitamos ver la descomposicion concreta de
+// NON_POSITIVE_EXPECTED_VALUE -- probabilidades BetPro, break-even Bet365 y que familias de
+// mercado lo sufren". marketCoverage above already exposes counts (how many candidates in each
+// family reached/died at each stage), but never WHY a candidate that reached the final EV gate
+// was rejected -- BetPro's own modeled probability vs. Bet365's break-even probability implied by
+// its odds. orchestratePickPipeline already computes expectedValueDecomposition (aggregate-only,
+// per family and per league, across every market family in the taxonomy -- not just match_winner)
+// from data the sporting-probability-model already produces for every real candidate; this only
+// surfaces that same already-computed aggregate, exactly like marketCoverage does.
+function expectedValueDecompositionFromCachedFeed(cached){
+  if(!cached||typeof cached!=='object'||!cached.expectedValueDecomposition)return null;
+  const decomposition=cached.expectedValueDecomposition;
+  return{
+    fetchedAt:cached.fetchedAt||null,
+    byFamily:Array.isArray(decomposition.byFamily)?decomposition.byFamily:[],
+    byLeague:Array.isArray(decomposition.byLeague)?decomposition.byLeague:[]
+  };
+}
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
   const [privateReview,firstVerifiedPrivateReview,pickLanes,cachedFeed]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env),readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true}};
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),expectedValueDecomposition:expectedValueDecompositionFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true,expectedValueDecompositionAggregateOnly:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
