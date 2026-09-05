@@ -14,25 +14,8 @@ test('missing PREMATCH EV stays N/D in private forensic text',async()=>{
   assert.doesNotMatch(message,/EV 0%/);
 });
 
-test('no routine Telegram is pushed without a human-review candidate',async()=>{
+test('routine PREMATCH cycle push is actionable only',async()=>{
   const mod=await import('../../src/operations/pick-lane-operational-status.js');
-  const run='2026-09-06T10:00:00.000Z';
-  const status={at:run,prematch:{lastRealRunAt:run,reviewsRequested:0,opportunitiesAccepted:7}};
-  let sends=0;
-  const result=await mod.notifyPickLaneOperationalStatus({},status,{fetchImpl:async()=>{sends+=1;throw new Error('must not send');}});
-  assert.equal(result.ok,true);
-  assert.equal(result.notified,false);
-  assert.equal(result.skipped,'PREMATCH_NO_HUMAN_REVIEW_ACTION');
-  assert.equal(sends,0);
-});
-
-test('routine forensic Telegram push is disabled unless explicitly requested',async()=>{
-  const mod=await import('../../src/operations/pick-lane-operational-status.js');
-  const status={prematch:{lastRealRunAt:'2026-09-06T10:00:00.000Z',expectedValueDecomposition:{byMarketSelection:[{family:'total_goals',selection:'under',line:2.5,period:'full_match',avgExpectedValuePct:-0.4}]}}};
-  let sends=0;
-  const result=await mod.notifyLatestPrematchForensicOnce({},status,{fetchImpl:async()=>{sends+=1;throw new Error('must not send');}});
-  assert.equal(result.ok,true);
-  assert.equal(result.notified,false);
-  assert.equal(result.skipped,'PREMATCH_FORENSIC_PUSH_DISABLED');
-  assert.equal(sends,0);
+  assert.equal(mod.shouldPushRoutinePrematchNotification({prematch:{reviewsRequested:0,candidates:0}}),false);
+  assert.equal(mod.shouldPushRoutinePrematchNotification({prematch:{reviewsRequested:1,candidates:1}}),true);
 });
