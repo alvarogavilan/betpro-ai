@@ -90,7 +90,7 @@ test('active discovery isolates event endpoint failures and still returns valid 
   assert.equal(out.discovery.discoveryConcurrency, 3);
   assert.equal(out.discovery.eventRequestFailures.length, 1);
   assert.equal(out.discovery.eventRequestFailures[0].sportKey, 'soccer_alpha');
-  assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_targeted_direct_odds_with_market_degradation');
+  assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_targeted_direct_odds_with_minor_league_priority');
 });
 
 test('preserves free event candidates when the quota-consuming odds endpoint returns 401', async()=>{
@@ -116,12 +116,6 @@ test('preserves free event candidates when the quota-consuming odds endpoint ret
   assert.equal(out.discovery.oddsRequestFailures[0].error,'provider_http_401');
 });
 
-// 2026-08-06 (issue #837, CEO funnel-analysis directive): real evidence -- two real scans 21
-// minutes apart both returned an identical, stable HTTP 401 for exactly these four sport keys
-// from this provider's own /odds endpoint, every single time, while other sport keys in the
-// same scan either succeeded or hit a real (transient) 429. This proves the confirmed-bad sport
-// keys are skipped without ever spending a real, doomed HTTP call on them, while sport keys not
-// on that list are still queried normally in the same scan.
 test('skips the odds request for confirmed-unauthorized sport keys without aborting other sport keys',async()=>{
   const now=Date.parse('2026-07-14T12:00:00.000Z');
   const kickoff='2026-07-14T18:00:00.000Z';
@@ -150,38 +144,21 @@ test('skips the odds request for confirmed-unauthorized sport keys without abort
   assert.equal(out.discovery.successfulSportKeys.includes('soccer_healthy'),true);
   assert.equal(out.events.length,1);
   assert.equal(out.events[0].homeTeam,'HHome');
-  // the skipped competition's real events are still surfaced for other providers to match against
   assert.equal(out.eventCandidates.some(candidate=>candidate.id==='u1'),true);
 });
 
-// 2026-08-08 (issue #837, CEO directive): real evidence -- two real scans ~1 hour apart (07:53Z
-// and 08:15Z) both returned an identical, stable HTTP 401 for exactly these three additional
-// sport keys, the same evidentiary bar already used for the original four. Confirms they are now
-// part of CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.
 test('the three newly-confirmed sport keys (bundesliga2/superettan/liga3) are recognized as unauthorized',()=>{
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_germany_bundesliga2'),true);
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_sweden_superettan'),true);
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_germany_liga3'),true);
 });
 
-// 2026-08-08 (issue #837, CEO directive, second confirmation round): real evidence -- two real
-// scans ~7 minutes apart (08:49Z and 08:56Z), made possible by the slot-freeing fix above landing
-// real odds requests on these three sport keys for the first time this session, both returned an
-// identical, stable HTTP 401 for exactly these three. Confirms they are now part of
-// CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.
 test('the three second-round-confirmed sport keys (korea_kleague1/poland_ekstraklasa/sweden_allsvenskan) are recognized as unauthorized',()=>{
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_korea_kleague1'),true);
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_poland_ekstraklasa'),true);
   assert.equal(CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has('soccer_sweden_allsvenskan'),true);
 });
 
-// 2026-08-08 (issue #837, CEO directive): the real defect -- oddsSportLimit selection used to
-// pick from ALL eligible rows including confirmed-401 ones, so a doomed sport key with a higher
-// event count/overlap than a real, healthy sport key could still consume one of the scarce
-// oddsSportLimit slots, starving a real candidate of ever being tried. This test proves the fix:
-// with oddsSportLimit=3 and two confirmed-unauthorized sport keys deliberately given MORE events
-// than the three healthy sport keys (so the pre-fix selection would have picked them first), all
-// three healthy sport keys are still selected and queried for real odds -- none is crowded out.
 test('excludes confirmed-unauthorized sport keys from oddsSportLimit selection so freed slots go to real overlapping sports',async()=>{
   const now=Date.parse('2026-07-14T12:00:00.000Z');
   const kickoff='2026-07-14T18:00:00.000Z';
@@ -198,9 +175,6 @@ test('excludes confirmed-unauthorized sport keys from oddsSportLimit selection s
     if(parsed.pathname==='/v4/sports/') return response(sports);
     for(const key of unauthorizedKeys){
       if(parsed.pathname===`/v4/sports/${key}/events`){
-        // deliberately MORE events than any healthy sport key -- under the pre-fix selection
-        // (sorted by events.length in the no-target-events "active" fallback tier), these would
-        // rank ahead of every healthy sport key and consume oddsSportLimit slots first.
         return response([0,1,2].map(index=>({ id:`${key}-${index}`,sport_key:key,commence_time:kickoff,home_team:`${key}-home-${index}`,away_team:`${key}-away-${index}` })));
       }
       if(parsed.pathname===`/v4/sports/${key}/odds/`){ oddsCallsForUnauthorized.push(key); return response({},401); }
@@ -221,21 +195,14 @@ test('excludes confirmed-unauthorized sport keys from oddsSportLimit selection s
   };
   const out=await fetchActiveTheOddsApiFootball({ BETPRO_THE_ODDS_API_KEY:'key',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'3',BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1' },fetchImpl,now,[]);
 
-  // 1. and 2.: the confirmed-unauthorized keys never consumed a slot -- zero real /odds/ calls,
-  // and neither appears among the sport keys actually selected for odds requests.
   assert.deepEqual(oddsCallsForUnauthorized,[]);
   assert.equal(out.discovery.selectedSportKeys.some(key=>unauthorizedKeys.includes(key)),false);
   assert.deepEqual([...out.discovery.sportKeysSkippedByPersistent401].sort(),[...unauthorizedKeys].sort());
-
-  // 3.: all three freed slots went to the three real, healthy overlapping sport keys -- none was
-  // crowded out despite the unauthorized rows having a higher event count.
   assert.deepEqual([...oddsCallsForHealthy].sort(),[...healthyKeys].sort());
   assert.deepEqual([...out.discovery.selectedSportKeys].sort(),[...healthyKeys].sort());
   assert.deepEqual([...out.discovery.successfulSportKeys].sort(),[...healthyKeys].sort());
   assert.equal(out.events.length,3);
 
-  // 4.: no valid (non-unauthorized) key was accidentally excluded -- their real events are still
-  // present in eventCandidates, same as the unauthorized ones' events also remain present.
   for(const key of [...unauthorizedKeys,...healthyKeys]){
     assert.equal(out.eventCandidates.some(candidate=>candidate.id===`${key}-0`),true,`missing eventCandidate for ${key}`);
   }
