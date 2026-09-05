@@ -39,8 +39,11 @@ test('assigns the verified real allowances to each real paid provider', () => {
 // (BETPRO_LIVE_FAST_SCAN_LIMIT) was added alongside the existing deep 4x/hour
 // LIVE cycle -- it rotates a bounded fixture slice every minute and never
 // owns minutes 10/25/40/55, which stay reserved for the deep governed cycle.
-test('preserves the per-minute fast LIVE lane, four deep LIVE cycles per hour, and isolated settlement checks every five minutes', () => {
-  assert.match(wrangler, /crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
+// 2026-09-05 (owner directive): the dedicated "7 * * * *" PREMATCH cron is restored now that
+// PREMATCH acquisition itself is reactivated (#1334) -- it had been left unreachable by Cloudflare
+// even after that reactivation, since only the isolation flag was flipped back, not this trigger.
+test('preserves the per-minute fast LIVE lane, four deep LIVE cycles per hour, the dedicated hourly PREMATCH tick, and isolated settlement checks every five minutes', () => {
+  assert.match(wrangler, /crons = \["\* \* \* \* \*", "10,25,40,55 \* \* \* \*", "7 \* \* \* \*", "3,8,13,18,23,28,33,38,43,48,53,58 \* \* \* \*"\]/);
   // 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live
   // (#1333) and the centralized API-Football daily-quota reservation (#1330) protects
   // LIVE/PREMATCH's combined 95% share from backfill consumption.
