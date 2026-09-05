@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 test('Worker-native PREMATCH status exposes safe selection EV and never candidate identity',async()=>{
   const mod=await import('../../src/operations/pick-lane-operational-status.js');
   const status={
-    lastRealPrematchRunAt:'2026-09-05T21:07:12.000Z',
+    at:'2026-09-05T21:07:12.000Z',lastRealPrematchRunAt:'2026-09-05T21:07:12.000Z',
     prematch:{
       attempted:true,lastRealRunAt:'2026-09-05T21:07:12.000Z',eventsReceived:21,opportunitiesAccepted:7,reviewsRequested:0,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',
       expectedValueDecomposition:{byMarketSelection:[{
@@ -29,7 +29,8 @@ test('notifies at most once per real PREMATCH run and uses private Telegram cred
     TELEGRAM_BOT_TOKEN:'fake-token',TELEGRAM_CHAT_ID:'12345',
     LIVE_KV:{async get(key){return kv.get(key)||null;},async put(key,value){kv.set(key,value);}}
   };
-  const status={prematch:{attempted:true,lastRealRunAt:'2026-09-05T21:07:12.000Z',eventsReceived:4,opportunitiesAccepted:2,reviewsRequested:0,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',expectedValueDecomposition:{byMarketSelection:[]}}};
+  const run='2026-09-05T21:07:12.000Z';
+  const status={at:run,prematch:{attempted:true,lastRealRunAt:run,eventsReceived:4,opportunitiesAccepted:2,reviewsRequested:0,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',expectedValueDecomposition:{byMarketSelection:[]}}};
   let sends=0;
   const fetchImpl=async(url,options)=>{sends+=1;assert.match(url,/api\.telegram\.org\/botfake-token\/sendMessage/);const body=JSON.parse(options.body);assert.equal(body.chat_id,'12345');return{ok:true,status:200,async json(){return{ok:true,result:{message_id:77,chat:{id:12345}}};}};};
   const first=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl});
@@ -42,10 +43,23 @@ test('notifies at most once per real PREMATCH run and uses private Telegram cred
   assert.equal(sends,1);
 });
 
-test('fails closed when only non-private alert credentials exist',async()=>{
+test('does not send a stale PREMATCH snapshot from a later LIVE cycle',async()=>{
   const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const env={TELEGRAM_BOT_TOKEN:'fake-token',TELEGRAM_CHAT_ID:'12345',LIVE_KV:{async get(){return null;},async put(){throw new Error('must not persist');}}};
+  const status={at:'2026-09-05T21:32:30.000Z',prematch:{attempted:true,lastRealRunAt:'2026-09-05T21:08:33.031Z',eventsReceived:28,opportunitiesAccepted:23,reviewsRequested:0,nearestBlocker:'MARKET_INCOMPLETE'}};
+  let sends=0;
+  const result=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl:async()=>{sends+=1;throw new Error('must not send');}});
+  assert.equal(result.ok,true);
+  assert.equal(result.notified,false);
+  assert.equal(result.skipped,'PREMATCH_STATUS_NOT_CURRENT_CYCLE');
+  assert.equal(sends,0);
+});
+
+test('fails closed when only non-private alert credentials exist on a current PREMATCH run',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const run='2026-09-05T22:07:00.000Z';
   const env={BETPRO_ALERT_BOT_TOKEN:'alert-token',BETPRO_ALERT_CHAT_ID:'999',LIVE_KV:{async get(){return null;},async put(){throw new Error('must not persist');}}};
-  const status={prematch:{lastRealRunAt:'2026-09-05T22:07:00.000Z'}};
+  const status={at:run,prematch:{lastRealRunAt:run}};
   const result=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl:async()=>{throw new Error('must not send');}});
   assert.equal(result.ok,false);
   assert.equal(result.error,'PRIVATE_REVIEW_DESTINATION_REQUIRED');
