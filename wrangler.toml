@@ -134,8 +134,11 @@ BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_MAX_REQUESTS_PER_CYCLE = "2"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "3"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
-# PREMATCH acquisition remains isolated while LIVE recovery is proven.
-BETPRO_LIVE_SKIP_PREMATCH_FEED = "true"
+# 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live (#1333)
+# and the centralized API-Football daily-quota reservation (#1330) protects LIVE/PREMATCH's
+# combined 95% share from backfill consumption. Re-isolate (set back to "true") if PREMATCH
+# recovery threatens LIVE's own quota share in production telemetry.
+BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
