@@ -114,7 +114,12 @@ export function validateXPublication(input = {}, env = {}) {
 }
 export function buildOAuth1Authorization(method, url, credentials, options = {}) {
   const oauth = { oauth_consumer_key: credentials.consumerKey, oauth_nonce: text(options.nonce) || nonce(), oauth_signature_method: 'HMAC-SHA1', oauth_timestamp: text(options.timestamp) || String(Math.floor(Date.now() / 1000)), oauth_token: credentials.accessToken, oauth_version: '1.0' };
-  const normalized = Object.entries(oauth).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${percentEncode(key)}=${percentEncode(value)}`).join('&');
+  // OAuth 1.0a requires every request parameter (including a GET request's query string, e.g.
+  // the recent-search endpoint's `query`/`max_results`/field-selector params) in the signature
+  // base string -- but NOT in the Authorization header itself. `queryParams` is signature-only.
+  const queryParams = options.queryParams && typeof options.queryParams === 'object' ? options.queryParams : {};
+  const signedParams = { ...oauth, ...queryParams };
+  const normalized = Object.entries(signedParams).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${percentEncode(key)}=${percentEncode(value)}`).join('&');
   const signatureBase = [method.toUpperCase(), percentEncode(url), percentEncode(normalized)].join('&');
   const signingKey = `${percentEncode(credentials.consumerSecret)}&${percentEncode(credentials.accessTokenSecret)}`;
   oauth.oauth_signature = base64(hmacSha1(signingKey, signatureBase));
@@ -135,5 +140,5 @@ export async function publishApprovedXPost(input = {}, env = {}, options = {}) {
   }
   return { ok: true, channel: 'X', postId: text(payload.data.id), approvalMode: validation.approvalMode, replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
 }
-export { PROHIBITED_CLAIMS, safeXApiError };
+export { PROHIBITED_CLAIMS, safeXApiError, percentEncode, requiredOAuthSecrets };
 export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost };
