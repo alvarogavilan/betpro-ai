@@ -116,6 +116,11 @@ jobs:
             // aggregate-only (no odds, no bookmaker names, no candidate identity), so it is safe to
             // print in this same allow-listed summary. Answers "why did family X never convert"
             // straight from real evidence instead of another guess.
+            // CTO P0 clarification (2026-09-05): marketCoverage.families[].positiveValue is a
+            // PRE-EVALUATION structural-eligibility signal for the BET365_INDEPENDENT lane (Bet365-
+            // only pricing reports EV as pending, always ANALYZE), NOT confirmed positive expected
+            // value -- read it together with expectedValueDecomposition below, never alone, to see
+            // how many of these "eligible" candidates ever became genuinely positive-EV.
             marketCoverage:p?.marketCoverage||null,
             // 2026-09-05 (P0 owner ask): decomposition of NON_POSITIVE_EXPECTED_VALUE -- BetPro's own
             // modeled probability vs. Bet365's break-even probability (100/odd), per market family and
@@ -128,6 +133,11 @@ jobs:
             // EV/edge threshold -- both currently surface as the same NON_POSITIVE_EXPECTED_VALUE tag
             // without this split.
             expectedValueDecomposition:p?.expectedValueDecomposition||null,
+            // 2026-09-05 (CTO P0): "exact leagues requested/received, minor-vs-mainstream counts,
+            // reason each under-covered sport/league was skipped" -- real, already-computed discovery
+            // diagnostics from the-odds-api-active-football.js, never surfaced before. Sport keys and
+            // error strings only (no odds/team names/candidate identity).
+            leagueDiscovery:p?.leagueDiscovery||null,
             prematch:{
               attempted:pm?.attempted===true,
               lastRealRunAt:pm?.lastRealRunAt||p?.lastRealPrematchRunAt||null,

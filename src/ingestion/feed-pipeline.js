@@ -319,6 +319,20 @@ function rejectionReasons(rejected){return rejected.reduce((accumulator,row)=>{a
 // ever freezing or fabricating time.
 function eventNotAllowedSample(rejected,limit=8){const seen=new Set(),sample=[];for(const row of rejected){if(row.reason!=='event_not_allowed_or_started')continue;const item=row.item||{};if(seen.has(item.eventId))continue;seen.add(item.eventId);sample.push({eventId:item.eventId||null,status:item.status||null,startsAt:item.startsAt||null,homeTeam:item.homeTeam||null,awayTeam:item.awayTeam||null,kickoffDeltaMs:item.kickoffDeltaMs??null,nowMsAtCheck:item.nowMsAtCheck??null});if(sample.length>=limit)break;}return sample;}
 const FAMILY_UNCLASSIFIED='sin_identidad_de_mercado_determinable';
+// 2026-09-05 (CTO P0, real production evidence): `positiveValue` below is computed from
+// buildMarketConsensus's radarState/ruleStatus, BEFORE orchestratePickPipeline's
+// applySportingProbabilityModel/applyIndependentModel ever runs. For the BET365_INDEPENDENT
+// lane (Bet365-only pricing, MIN_VALID_BOOKMAKERS=1 -- see the "positive=true" comment in
+// buildMarketConsensus above), radarState is ALWAYS set to 'ANALYZE' regardless of real value,
+// with expectedValue/expectedEdge explicitly reported as pending (0) -- comparing Bet365's own
+// price against its own de-vigged probability would be circular. So `positiveValue` here means
+// "structurally eligible, Bet365-verified, awaiting the real independent-model verdict" for that
+// lane, NOT "confirmed positive expected value". The genuine post-evaluation verdict (BetPro's
+// modeled probability vs. Bet365's break-even probability, and whether EV actually cleared the
+// minimum threshold) lives in expectedValueDecomposition (pick-pipeline-orchestrator.js),
+// computed from `processed` AFTER the independent/hybrid sporting model has run. Read the two
+// together -- never `positiveValue` alone -- to see how many of these "eligible" candidates ever
+// became a real positive-EV one, per family.
 function rejectionFamily(entry){const item=entry?.item;if(item?.family)return item.family;if(item?.dimensions?.family)return item.dimensions.family;const quote=item?.quote;if(quote){try{return quoteDimensions(quote).family||FAMILY_UNCLASSIFIED;}catch{return FAMILY_UNCLASSIFIED;}}const market=item?.market;if(market){try{return quoteDimensions({market}).family||FAMILY_UNCLASSIFIED;}catch{return FAMILY_UNCLASSIFIED;}}return FAMILY_UNCLASSIFIED;}
 function survivalRow(byFamily,family){if(!byFamily.has(family))byFamily.set(family,{family,requested:0,normalized:0,threeOrMoreBookmakers:0,bet365Verified:0,exactIdentity:0,positiveValue:0,committeeApproved:0,eligibleForReview:0,rejectionReasons:{}});return byFamily.get(family);}
 function marketFamilySurvivalTable({rejected=[],accepted=[],picks=[]}={}){const byFamily=new Map();for(const entry of rejected){const row=survivalRow(byFamily,rejectionFamily(entry));row.requested+=1;row.rejectionReasons[entry.reason]=(row.rejectionReasons[entry.reason]||0)+1;}for(const item of accepted){const row=survivalRow(byFamily,item.family||FAMILY_UNCLASSIFIED);row.requested+=1;row.normalized+=1;row.exactIdentity+=1;if(Number(item.consensusTrace?.validBookmakers||0)>=MIN_VALID_BOOKMAKERS)row.threeOrMoreBookmakers+=1;if(hasValidBet365Reference(item))row.bet365Verified+=1;if(item.radarState==='ANALYZE'||item.ruleStatus==='PASSED')row.positiveValue+=1;}for(const pick of picks){const row=survivalRow(byFamily,pick.market?.family||FAMILY_UNCLASSIFIED);row.committeeApproved+=1;row.eligibleForReview+=1;}return[...byFamily.values()].sort((left,right)=>right.requested-left.requested);}

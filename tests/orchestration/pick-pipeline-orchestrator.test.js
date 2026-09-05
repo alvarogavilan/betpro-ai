@@ -138,9 +138,11 @@ test('exposes an aggregate-only expected-value decomposition covering the full m
   assert.equal(matchWinnerRow.nonPositiveEvCount, 1);
   assert.equal(matchWinnerRow.positiveEvCount, 0);
   // A directly-fielded synthetic candidate (no independent-model lane invoked) is treated as
-  // genuinely evaluated, not "insufficient data" -- see the dedicated classification test below.
+  // genuinely evaluated, not "insufficient data" -- see the dedicated classification tests below.
   assert.equal(matchWinnerRow.modelEvaluatedNonPositiveCount, 1);
-  assert.equal(matchWinnerRow.modelNotEvaluatedCount, 0);
+  assert.equal(matchWinnerRow.modelNotEvaluatedInsufficientDataCount, 0);
+  assert.equal(matchWinnerRow.modelNotEvaluatedUnsupportedMarketCount, 0);
+  assert.equal(matchWinnerRow.modelEvaluatedMarketDisagreementCount, 0);
 
   const bttsRow = byFamily.find(row => row.family === 'both_teams_to_score');
   assert.equal(bttsRow.nonPositiveEvCount, 0);
@@ -157,36 +159,44 @@ test('buildExpectedValueDecomposition never exposes odds, team names, or candida
   const decomposition = buildExpectedValueDecomposition([
     { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { opportunityId: 'SECRET-ID', odd: 2.0, modelProbabilityPct: 40, expectedValue: -4, blockedReasons: ['NON_POSITIVE_EXPECTED_VALUE'] } }
   ]);
-  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedCount', 'modelEvaluatedNonPositiveCount', 'valueLanes']);
+  const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedInsufficientDataCount', 'modelNotEvaluatedUnsupportedMarketCount', 'modelEvaluatedMarketDisagreementCount', 'modelEvaluatedNonPositiveCount', 'valueLanes']);
   for (const row of [...decomposition.byFamily, ...decomposition.byLeague]) {
     for (const key of Object.keys(row)) assert.ok(allowedKeys.has(key), `unexpected field leaked: ${key}`);
     assert.ok(JSON.stringify(row).indexOf('SECRET-ID') === -1);
   }
 });
 
-// 2026-09-05 (P0 owner follow-up, real production evidence): a real forced production scan showed
-// EVERY family's avgExpectedValuePct pinned at exactly 0 with real, differentiated BetPro-vs-
-// break-even probabilities underneath -- the signature of applyIndependentModel's
-// blockedIndependent() bailing out on INDEPENDENT_SAMPLE_TOO_SMALL before ever computing a real
-// conservative probability, leaving expectedValue at buildMarketConsensus's 0 "pending" placeholder.
-// Both this case AND a genuinely-evaluated-but-below-threshold candidate get tagged
-// NON_POSITIVE_EXPECTED_VALUE by opportunity-normalizer.js's generic check -- this test proves the
-// two are told apart instead of collapsing into one indistinguishable bucket.
-test('distinguishes "model never evaluated (insufficient historical data)" from "model evaluated and found no value"', () => {
+// 2026-09-05 (P0 owner follow-up, real production evidence, then CTO review correction on this
+// same PR): a real forced production scan showed EVERY family's avgExpectedValuePct pinned at
+// exactly 0 with real, differentiated BetPro-vs-break-even probabilities underneath -- the
+// signature of applyIndependentModel's blockedIndependent() bailing out before ever computing a
+// real conservative probability, leaving expectedValue at buildMarketConsensus's 0 "pending"
+// placeholder. All four reasons below get tagged NON_POSITIVE_EXPECTED_VALUE by
+// opportunity-normalizer.js's generic check and are otherwise indistinguishable without this --
+// but they are NOT all the same kind of "not evaluated": SPORTING_MARKET_DISAGREEMENT fires AFTER
+// a real pointProbability was computed (the model DID run), so it must not collapse into the same
+// bucket as INDEPENDENT_SAMPLE_TOO_SMALL/INDEPENDENT_MARKET_MODEL_UNSUPPORTED (never evaluated at
+// all) -- doing so would misdiagnose a real model-vs-market disagreement as missing historical
+// data. Each of the four buckets is proven separately here, per the owner's explicit request.
+test('distinguishes all four EV-evaluation states: insufficient data, unsupported market, market disagreement, and genuinely evaluated non-positive value', () => {
   const decomposition = buildExpectedValueDecomposition([
-    // Real pattern: blockedIndependent() bailed before computing a probability -- modelProbabilityPct
-    // here is really just Bet365's own de-vigged consensus number, expectedValue frozen at 0.
+    // (1) blockedIndependent() bailed before building a settlement profile at all -- never evaluated.
     { event: { family: 'asian_handicap', competition: 'Dutch Eredivisie' }, opportunity: { odd: 1.9, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['INDEPENDENT_SAMPLE_TOO_SMALL', 'NON_POSITIVE_EXPECTED_VALUE'] } },
     { event: { family: 'asian_handicap', competition: 'Dutch Eredivisie' }, opportunity: { odd: 1.9, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['INDEPENDENT_SAMPLE_TOO_SMALL', 'NON_POSITIVE_EXPECTED_VALUE'] } },
-    // Real pattern: applyIndependentModel DID compute a conservative probability, just below the
-    // minimum EV/edge threshold -- a genuine, real "no value today" verdict.
+    // (2) profile/pointProbability came back null (market type the settlement model can't grid) -- never evaluated.
+    { event: { family: 'asian_handicap', competition: 'Dutch Eredivisie' }, opportunity: { odd: 1.9, modelProbabilityPct: 30, expectedValue: 0, blockedReasons: ['INDEPENDENT_MARKET_MODEL_UNSUPPORTED', 'NON_POSITIVE_EXPECTED_VALUE'] } },
+    // (3) a real pointProbability WAS computed, but disagreed too much with the market and was distrusted -- genuinely evaluated.
+    { event: { family: 'asian_handicap', competition: 'Dutch Eredivisie' }, opportunity: { odd: 1.9, modelProbabilityPct: 25, expectedValue: 0, blockedReasons: ['SPORTING_MARKET_DISAGREEMENT', 'NON_POSITIVE_EXPECTED_VALUE'] } },
+    // (4) applyIndependentModel DID compute a conservative probability, just below the minimum EV/edge threshold -- genuinely evaluated.
     { event: { family: 'asian_handicap', competition: 'Dutch Eredivisie' }, opportunity: { odd: 1.9, modelProbabilityPct: 48, expectedValue: -1.2, blockedReasons: ['INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE', 'NON_POSITIVE_EXPECTED_VALUE'] } }
   ]);
   const row = decomposition.byFamily[0];
-  assert.equal(row.sampleSize, 3);
-  assert.equal(row.nonPositiveEvCount, 3, 'all three carry the generic NON_POSITIVE_EXPECTED_VALUE tag');
-  assert.equal(row.modelNotEvaluatedCount, 2, 'the two INDEPENDENT_SAMPLE_TOO_SMALL candidates never got a real evaluation');
-  assert.equal(row.modelEvaluatedNonPositiveCount, 1, 'only the INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE candidate was genuinely evaluated');
+  assert.equal(row.sampleSize, 5);
+  assert.equal(row.nonPositiveEvCount, 5, 'all five carry the generic NON_POSITIVE_EXPECTED_VALUE tag');
+  assert.equal(row.modelNotEvaluatedInsufficientDataCount, 2, 'only the two INDEPENDENT_SAMPLE_TOO_SMALL candidates');
+  assert.equal(row.modelNotEvaluatedUnsupportedMarketCount, 1, 'only the INDEPENDENT_MARKET_MODEL_UNSUPPORTED candidate');
+  assert.equal(row.modelEvaluatedMarketDisagreementCount, 1, 'SPORTING_MARKET_DISAGREEMENT must NOT be counted as not-evaluated -- the model did run');
+  assert.equal(row.modelEvaluatedNonPositiveCount, 1, 'only the INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE candidate');
 });
 
 test('buildExpectedValueDecomposition handles a missing odd or league without throwing', () => {

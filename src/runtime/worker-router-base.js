@@ -137,10 +137,41 @@ function expectedValueDecompositionFromCachedFeed(cached){
     byLeague:Array.isArray(decomposition.byLeague)?decomposition.byLeague:[]
   };
 }
+// 2026-09-05 (CTO P0): "Trace activeFootballSports -> selectedSportKeys/league names -> odds
+// requests -> normalized candidates" -- required evidence for "why did the real cycle collapse to
+// one league despite the merged under-covered-league priority". the-odds-api-active-football.js
+// already computes, on every real remote cycle, exactly which sports were scanned/attempted/
+// succeeded and why any were skipped (selectionMode, prioritizedSportKeys, selectedSportKeys,
+// successfulSportKeys, eventRequestFailures, oddsRequestFailures) -- persisted inside
+// result.attempts[].runtimeDiagnostics.discovery on every cycle, but never surfaced. Sport keys
+// and error strings only (no odds, no team names, no candidate identity) -- same safety posture
+// as marketCoverage/expectedValueDecomposition above.
+function leagueDiscoveryFromCachedFeed(cached){
+  if(!cached||typeof cached!=='object'||!Array.isArray(cached.attempts))return null;
+  const attempt=cached.attempts.find(row=>row?.runtimeDiagnostics?.discovery)||null;
+  const discovery=attempt?.runtimeDiagnostics?.discovery;
+  if(!discovery)return null;
+  return{
+    fetchedAt:cached.fetchedAt||null,
+    providerId:attempt.providerId||null,
+    selectionMode:discovery.selectionMode||null,
+    activeFootballSports:Number(discovery.activeFootballSports||0),
+    sportsScanned:Number(discovery.sportsScanned||0),
+    sportsInside24h:Number(discovery.sportsInside24h||0),
+    oddsSportsRequested:Number(discovery.oddsSportsRequested||0),
+    prioritizedSportKeys:Array.isArray(discovery.prioritizedSportKeys)?discovery.prioritizedSportKeys:[],
+    selectedSportKeys:Array.isArray(discovery.selectedSportKeys)?discovery.selectedSportKeys:[],
+    successfulSportKeys:Array.isArray(discovery.successfulSportKeys)?discovery.successfulSportKeys:[],
+    overlappingSports:Number(discovery.overlappingSports||0),
+    competitionTargetedSports:Number(discovery.competitionTargetedSports||0),
+    eventRequestFailures:Array.isArray(discovery.eventRequestFailures)?discovery.eventRequestFailures.map(row=>({sportKey:row?.sportKey||null,error:row?.error||null})):[],
+    oddsRequestFailures:Array.isArray(discovery.oddsRequestFailures)?discovery.oddsRequestFailures.map(row=>({sportKey:row?.sportKey||null,error:row?.error||null})):[]
+  };
+}
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
   const [privateReview,firstVerifiedPrivateReview,pickLanes,cachedFeed]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env),readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),expectedValueDecomposition:expectedValueDecompositionFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true,expectedValueDecompositionAggregateOnly:true}};
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),expectedValueDecomposition:expectedValueDecompositionFromCachedFeed(cachedFeed),leagueDiscovery:leagueDiscoveryFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true,expectedValueDecompositionAggregateOnly:true,marketCoveragePositiveValueIsPreEvaluationSignalNotFinalEv:true,leagueDiscoveryAggregateOnly:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
