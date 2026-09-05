@@ -1,2 +1,2 @@
-deploy exact main: PREMATCH selection-level EV + real Asian/European Handicap model, Bet365 only, global minimum odds 1.40, human review mandatory — 2026-09-05
-source main before marker: 6448354a80613c6183de6b4624bf1a955e02f481
+deploy exact main: PREMATCH missing-EV diagnostic integrity (#1350), Bet365 only, global minimum odds 1.40, human review mandatory — 2026-09-05
+source main before marker: 97e78e6ba50737ad7d9b6c6c6f5e2032a9e2fdf3
