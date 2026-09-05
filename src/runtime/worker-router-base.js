@@ -101,10 +101,28 @@ async function persistPrivateReviewStatus(env,result){
 }
 async function readPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,PRIVATE_REVIEW_STATUS_KEY);}
 async function readFirstVerifiedPrivateReviewStatus(env){return readJsonKey(env?.LIVE_KV,FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY);}
+// 2026-09-05 (owner directive): "solo veo en prematch resultados 1x2... revisa porque solo veo
+// eso siempre como pronóstico." runFeedPickPipeline() (feed-pipeline.js) already computes, on every
+// real remote cycle, a per-market-family survival table -- how many real opportunities were
+// requested/normalized/reached exact 3-bookmaker-or-Bet365-only identity/passed the committee for
+// EACH market family (match_winner, btts, double_chance, total_goals_over_2_5, etc.), and where the
+// rest died. It was already persisted under FEED_RESULT_CACHE_KEY on every cycle, but never
+// surfaced anywhere -- nobody could see WHY only match_winner ever survived without reading raw KV
+// by hand. This exposes that same, already-computed, aggregate-only table (no odds, no team names,
+// no candidate identity) so the real reason is visible next real cycle instead of guessed at.
+function marketCoverageFromCachedFeed(cached){
+  if(!cached||typeof cached!=='object')return null;
+  return{
+    fetchedAt:cached.fetchedAt||null,
+    selectedProvider:cached.selectedProvider||null,
+    eventsReceived:Number(cached.eventsReceived||0),
+    families:Array.isArray(cached.marketFamilySurvival)?cached.marketFamilySurvival:[]
+  };
+}
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
-  const [privateReview,firstVerifiedPrivateReview,pickLanes]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true}};
+  const [privateReview,firstVerifiedPrivateReview,pickLanes,cachedFeed]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env),readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY)]);
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));
