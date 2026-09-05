@@ -1,0 +1,53 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+
+test('Worker-native PREMATCH status exposes safe selection EV and never candidate identity',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const status={
+    lastRealPrematchRunAt:'2026-09-05T21:07:12.000Z',
+    prematch:{
+      attempted:true,lastRealRunAt:'2026-09-05T21:07:12.000Z',eventsReceived:21,opportunitiesAccepted:7,reviewsRequested:0,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',
+      expectedValueDecomposition:{byMarketSelection:[{
+        family:'asian_handicap',selection:'away',line:0.25,period:'full_match',sampleSize:2,
+        avgBetProProbabilityPct:56.2,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:4.1,avgExpectedValuePct:6.4,positiveEvCount:1,
+        eventId:'SECRET_EVENT',homeTeam:'SECRET_HOME',awayTeam:'SECRET_AWAY',odd:1.92
+      }]}
+    }
+  };
+  const rows=mod.positiveSelectionRows(status);
+  assert.equal(rows.length,1);
+  const message=mod.statusMessage(status);
+  assert.match(message,/asian_handicap/);
+  assert.match(message,/EV \+6.4%/);
+  for(const forbidden of ['SECRET_EVENT','SECRET_HOME','SECRET_AWAY','1.92'])assert.equal(message.includes(forbidden),false);
+});
+
+test('notifies at most once per real PREMATCH run and uses private Telegram credentials',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const kv=new Map();
+  const env={
+    TELEGRAM_BOT_TOKEN:'fake-token',TELEGRAM_CHAT_ID:'12345',
+    LIVE_KV:{async get(key){return kv.get(key)||null;},async put(key,value){kv.set(key,value);}}
+  };
+  const status={prematch:{attempted:true,lastRealRunAt:'2026-09-05T21:07:12.000Z',eventsReceived:4,opportunitiesAccepted:2,reviewsRequested:0,nearestBlocker:'NON_POSITIVE_EXPECTED_VALUE',expectedValueDecomposition:{byMarketSelection:[]}}};
+  let sends=0;
+  const fetchImpl=async(url,options)=>{sends+=1;assert.match(url,/api\.telegram\.org\/botfake-token\/sendMessage/);const body=JSON.parse(options.body);assert.equal(body.chat_id,'12345');return{ok:true,status:200,async json(){return{ok:true,result:{message_id:77,chat:{id:12345}}};}};};
+  const first=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl});
+  const second=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl});
+  assert.equal(first.notified,true);
+  assert.equal(first.privateDestination,true);
+  assert.equal(first.messageReceiptPresent,true);
+  assert.equal(second.notified,false);
+  assert.equal(second.skipped,'PREMATCH_STATUS_ALREADY_NOTIFIED');
+  assert.equal(sends,1);
+});
+
+test('fails closed when only non-private alert credentials exist',async()=>{
+  const mod=await import('../../src/operations/pick-lane-operational-status.js');
+  const env={BETPRO_ALERT_BOT_TOKEN:'alert-token',BETPRO_ALERT_CHAT_ID:'999',LIVE_KV:{async get(){return null;},async put(){throw new Error('must not persist');}}};
+  const status={prematch:{lastRealRunAt:'2026-09-05T22:07:00.000Z'}};
+  const result=await mod.notifyPickLaneOperationalStatus(env,status,{fetchImpl:async()=>{throw new Error('must not send');}});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'PRIVATE_REVIEW_DESTINATION_REQUIRED');
+  assert.equal(result.notified,false);
+});
