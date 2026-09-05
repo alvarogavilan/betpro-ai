@@ -12,9 +12,24 @@ const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-
 const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 20;
-const CACHE_TTL_MS = 45_000;
+// 2026-09-05 (P0, real production evidence): the fast LIVE lane (live-fast-cycle-v53.js,
+// FAST_LIVE_CRON='* * * * *') runs this scan on a real ~60s cadence, but both TTLs below were set
+// AT OR BELOW that exact cadence (45s and 60s) -- guaranteeing a miss on every single tick, since
+// by the time cycle N+1's request lands, real scheduling/processing latency has always pushed
+// elapsed time past a boundary equal to the interval itself. A real read-only production capture
+// confirmed this empirically: {"cache":{"hits":0,"misses":1,...},"scanCache":{"reused":false,...}}
+// on a completely ordinary tick. Every one of these misses is a full, real, avoidable
+// /fixtures?live=all (+ statistics/Bet365 sub-requests) call against the exact API-Football daily
+// quota LIVE and PREMATCH depend on. Raising both TTLs comfortably above the real 60s cadence lets
+// roughly every other tick reuse the immediately-preceding real result instead of re-fetching
+// near-identical data 15-30 seconds later -- cutting real fast-lane request volume without
+// changing what gets scanned, how many fixtures, or any freshness/quality gate: a reused snapshot
+// still carries its real ageSeconds/staleTtlSeconds, and the separate, unrelated Bet365 quote
+// freshness gate (MAX_QUOTE_AGE_MS=900000, 15 minutes) is untouched -- a snapshot at most ~90s old
+// is nowhere near that ceiling.
+const CACHE_TTL_MS = 75_000;
 const STALE_TTL_MS = 180_000;
-const SCAN_CACHE_TTL_MS = 60_000;
+const SCAN_CACHE_TTL_MS = 90_000;
 const FULL_SCAN_STALE_TTL_MS = 300_000;
 const FIXTURES_ONLY_SCAN_STALE_TTL_MS = 1_200_000;
 const SCAN_SNAPSHOT_KV_TTL_SECONDS = 1_500;
