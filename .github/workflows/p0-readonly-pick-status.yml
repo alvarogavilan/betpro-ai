@@ -121,6 +121,12 @@ jobs:
             // modeled probability vs. Bet365's break-even probability (100/odd), per market family and
             // per league, across the FULL market menu (not only match_winner). Aggregate-only (averages
             // and counts, no odds/team names/candidate identity), same safety posture as marketCoverage.
+            // modelNotEvaluatedCount/modelEvaluatedNonPositiveCount answer the owner's exact follow-up
+            // ("hoy no hay value, o el modelo infravalora sistematicamente"): the first counts
+            // candidates the independent sporting model never got to price at all (insufficient
+            // historical sample), the second counts candidates it genuinely priced below the minimum
+            // EV/edge threshold -- both currently surface as the same NON_POSITIVE_EXPECTED_VALUE tag
+            // without this split.
             expectedValueDecomposition:p?.expectedValueDecomposition||null,
             prematch:{
               attempted:pm?.attempted===true,

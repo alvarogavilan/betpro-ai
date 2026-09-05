@@ -128,6 +128,29 @@ function metricsFrom(processed,picks,consolidatedAlternatives=0){const blocked=p
 // row here is an AVERAGE across candidates (no individual odds, team names, or bookmaker identity
 // exposed) -- same safety posture as marketFamilySurvivalTable's existing counts-only aggregation.
 function averageOf(values){const finiteValues=values.filter(value=>Number.isFinite(value));return finiteValues.length?round2(finiteValues.reduce((sum,value)=>sum+value,0)/finiteValues.length):null;}
+// 2026-09-05 (P0 owner follow-up): "saber si simplemente hoy no hay value o si el modelo esta
+// infravalorando sistematicamente". A candidate can be blocked for TWO structurally different
+// reasons that both end up tagged NON_POSITIVE_EXPECTED_VALUE by opportunity-normalizer.js's
+// generic scores.expectedValue<=0 check, and are otherwise indistinguishable without this:
+// (1) sporting-probability-model.js's applyIndependentModel/blockedIndependent never got to
+// compute a real conservative probability at all (INDEPENDENT_SAMPLE_TOO_SMALL/
+// INDEPENDENT_MARKET_MODEL_UNSUPPORTED/SPORTING_MARKET_DISAGREEMENT) -- expectedValue stays frozen
+// at buildMarketConsensus's 0 "pending" placeholder, so modelProbabilityPct above is still Bet365's
+// OWN de-vigged consensus probability, not an independent estimate -- a genuine "no real
+// evaluation happened", not a value judgment; vs (2) the independent model DID run and produced a
+// real conservative probability, but it came out below the minimum EV/edge threshold
+// (INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE/INSUFFICIENT_CONSERVATIVE_EDGE) or the hybrid lane's
+// own computed value was non-positive (NON_POSITIVE_EXPECTED_VALUE/NON_POSITIVE_EDGE from
+// applySportingProbabilityModel) -- a genuine, real "no value today" verdict. Checked in this
+// priority order because a not-evaluated candidate always also carries the generic
+// NON_POSITIVE_EXPECTED_VALUE tag alongside its real underlying reason.
+const MODEL_NOT_EVALUATED_REASONS=new Set(['INDEPENDENT_SAMPLE_TOO_SMALL','INDEPENDENT_MARKET_MODEL_UNSUPPORTED','SPORTING_MARKET_DISAGREEMENT']);
+const MODEL_EVALUATED_NON_POSITIVE_REASONS=new Set(['INSUFFICIENT_CONSERVATIVE_EXPECTED_VALUE','INSUFFICIENT_CONSERVATIVE_EDGE','NON_POSITIVE_EXPECTED_VALUE','NON_POSITIVE_EDGE']);
+function evEvaluationStatus(blockedReasons=[]){
+  if(blockedReasons.some(reason=>MODEL_NOT_EVALUATED_REASONS.has(reason)))return'MODEL_NOT_EVALUATED_INSUFFICIENT_DATA';
+  if(blockedReasons.some(reason=>MODEL_EVALUATED_NON_POSITIVE_REASONS.has(reason)))return'MODEL_EVALUATED_NON_POSITIVE_VALUE';
+  return'MODEL_EVALUATED_POSITIVE_OR_NOT_EV_BLOCKED';
+}
 function decompositionAggregate(rows){
   return{
     sampleSize:rows.length,
@@ -137,12 +160,14 @@ function decompositionAggregate(rows){
     avgExpectedValuePct:averageOf(rows.map(row=>row.expectedValuePct)),
     positiveEvCount:rows.filter(row=>Number(row.expectedValuePct)>0).length,
     nonPositiveEvCount:rows.filter(row=>row.rejectedNonPositiveEv).length,
+    modelNotEvaluatedCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_NOT_EVALUATED_INSUFFICIENT_DATA').length,
+    modelEvaluatedNonPositiveCount:rows.filter(row=>row.evEvaluationStatus==='MODEL_EVALUATED_NON_POSITIVE_VALUE').length,
     valueLanes:[...new Set(rows.map(row=>row.valueLane).filter(Boolean))]
   };
 }
 function buildExpectedValueDecomposition(processed=[]){
   const rows=processed.map(item=>{
-    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue);
+    const event=item.event||{},opportunity=item.opportunity||{},odd=finite(opportunity.odd),modelProbabilityPct=finite(opportunity.modelProbabilityPct),breakEvenProbabilityPct=odd&&odd>1?round2(100/odd):null,expectedValuePct=finite(opportunity.expectedValue),blockedReasons=opportunity.blockedReasons||[];
     return{
       family:event.family||opportunity.market||'sin_identidad_de_mercado_determinable',
       league:event.competition||event.league||null,
@@ -152,7 +177,8 @@ function buildExpectedValueDecomposition(processed=[]){
       edgePct:modelProbabilityPct!==null&&breakEvenProbabilityPct!==null?round2(modelProbabilityPct-breakEvenProbabilityPct):finite(opportunity.expectedEdge),
       expectedValuePct,
       valueLane:event.valueLane||event.consensusTrace?.valueLane||null,
-      rejectedNonPositiveEv:(opportunity.blockedReasons||[]).includes('NON_POSITIVE_EXPECTED_VALUE')
+      rejectedNonPositiveEv:blockedReasons.includes('NON_POSITIVE_EXPECTED_VALUE'),
+      evEvaluationStatus:evEvaluationStatus(blockedReasons)
     };
   });
   const byFamily=new Map(),byLeague=new Map();

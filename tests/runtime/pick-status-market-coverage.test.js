@@ -27,11 +27,11 @@ function cachedFeedResult(){
     ],
     expectedValueDecomposition:{
       byFamily:[
-        {family:'match_winner',sampleSize:18,avgBetProProbabilityPct:41.2,avgBet365BreakEvenProbabilityPct:47.8,avgEdgePct:-6.6,avgExpectedValuePct:-3.1,positiveEvCount:1,nonPositiveEvCount:17,valueLanes:['BET365_INDEPENDENT']},
-        {family:'total_corners',sampleSize:4,avgBetProProbabilityPct:38.5,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-13.6,avgExpectedValuePct:-9.4,positiveEvCount:0,nonPositiveEvCount:4,valueLanes:['BET365_INDEPENDENT']}
+        {family:'match_winner',sampleSize:18,avgBetProProbabilityPct:41.2,avgBet365BreakEvenProbabilityPct:47.8,avgEdgePct:-6.6,avgExpectedValuePct:-3.1,positiveEvCount:1,nonPositiveEvCount:17,modelNotEvaluatedCount:12,modelEvaluatedNonPositiveCount:5,valueLanes:['BET365_INDEPENDENT']},
+        {family:'total_corners',sampleSize:4,avgBetProProbabilityPct:38.5,avgBet365BreakEvenProbabilityPct:52.1,avgEdgePct:-13.6,avgExpectedValuePct:-9.4,positiveEvCount:0,nonPositiveEvCount:4,modelNotEvaluatedCount:4,modelEvaluatedNonPositiveCount:0,valueLanes:['BET365_INDEPENDENT']}
       ],
       byLeague:[
-        {league:'Premier League',sampleSize:9,avgBetProProbabilityPct:40.0,avgBet365BreakEvenProbabilityPct:46.0,avgEdgePct:-6.0,avgExpectedValuePct:-2.8,positiveEvCount:1,nonPositiveEvCount:8,valueLanes:['BET365_INDEPENDENT']}
+        {league:'Premier League',sampleSize:9,avgBetProProbabilityPct:40.0,avgBet365BreakEvenProbabilityPct:46.0,avgEdgePct:-6.0,avgExpectedValuePct:-2.8,positiveEvCount:1,nonPositiveEvCount:8,modelNotEvaluatedCount:6,modelEvaluatedNonPositiveCount:2,valueLanes:['BET365_INDEPENDENT']}
       ]
     }
   };
@@ -99,6 +99,6 @@ test('expected value decomposition is null (never throws) when no cycle has run 
 test('expected value decomposition never carries per-candidate detail -- only aggregate fields',async()=>{
   const {publicPickStatus}=await loadModule();
   const status=await publicPickStatus(environment());
-  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','valueLanes']);
+  const allowedRowKeys=new Set(['family','league','sampleSize','avgBetProProbabilityPct','avgBet365BreakEvenProbabilityPct','avgEdgePct','avgExpectedValuePct','positiveEvCount','nonPositiveEvCount','modelNotEvaluatedCount','modelEvaluatedNonPositiveCount','valueLanes']);
   for(const row of[...status.expectedValueDecomposition.byFamily,...status.expectedValueDecomposition.byLeague])for(const key of Object.keys(row))assert.ok(allowedRowKeys.has(key),`unexpected field leaked onto a public EV-decomposition row: ${key}`);
 });
