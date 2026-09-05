@@ -241,3 +241,20 @@ test('historical fetch error diagnostics never carry per-candidate detail -- onl
   const allowedKeys = new Set(['family', 'league', 'sampleSize', 'avgBetProProbabilityPct', 'avgBet365BreakEvenProbabilityPct', 'avgEdgePct', 'avgExpectedValuePct', 'positiveEvCount', 'nonPositiveEvCount', 'modelNotEvaluatedInsufficientDataCount', 'modelNotEvaluatedInsufficientDataWithFetchErrorsCount', 'modelNotEvaluatedUnsupportedMarketCount', 'modelEvaluatedMarketDisagreementCount', 'modelEvaluatedNonPositiveCount', 'valueLanes', 'distinctHistoricalFetchErrors']);
   for (const row of [...decomposition.byFamily, ...decomposition.byLeague]) for (const key of Object.keys(row)) assert.ok(allowedKeys.has(key), `unexpected field leaked: ${key}`);
 });
+
+// 2026-09-05 (CTO P0): finite()'s Number(value) coercion treats null as 0 (Number(null)===0 is
+// finite), so a candidate with a genuinely missing modelProbabilityPct (blocked before the
+// sporting model ever produced one) silently contributed a fabricated 0 to
+// avgBetProProbabilityPct/avgEdgePct instead of being excluded from the average -- pulling every
+// real, non-missing candidate's average down toward a value nothing actually reported.
+test('a genuinely missing modelProbabilityPct/expectedEdge is excluded from the family average, not fabricated as 0', () => {
+  const decomposition = buildExpectedValueDecomposition([
+    { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { odd: 2.0, modelProbabilityPct: 60, expectedValue: 5, expectedEdge: 10, blockedReasons: ['NON_POSITIVE_EXPECTED_VALUE'] } },
+    // No modelProbabilityPct/expectedEdge at all -- e.g. blocked before the model ran.
+    { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { odd: null, modelProbabilityPct: null, expectedValue: null, expectedEdge: null, blockedReasons: ['MISSING_MARKET_EVIDENCE'] } }
+  ]);
+  const row = decomposition.byFamily[0];
+  assert.equal(row.sampleSize, 2);
+  assert.equal(row.avgBetProProbabilityPct, 60, 'the missing candidate must be excluded, not fabricated as 0 and averaged in (which would read 30)');
+  assert.equal(row.avgEdgePct, 10, 'same for edge -- a missing value must not fabricate a 0 that drags the real candidate down');
+});
