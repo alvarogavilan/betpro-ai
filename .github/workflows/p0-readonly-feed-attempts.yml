@@ -3,6 +3,11 @@ name: BetPro P0 Read-Only Feed Attempts
 # Explicit, non-recurring Cloudflare KV observer. No provider endpoint is called.
 on:
   workflow_dispatch:
+    inputs:
+      kv_key:
+        description: 'LIVE_KV key to read (default: the feed-preview cache). Any other key is published verbatim (no candidate/odds data lives under any key this workflow is meant to read).'
+        required: false
+        default: 'feed:ingestion:last-preview:v1'
   push:
     branches: [main]
     paths:
@@ -40,13 +45,18 @@ jobs:
           done
       - name: Install Wrangler
         run: npm ci --ignore-scripts
-      - name: Read persisted feed preview from LIVE_KV only
+      - name: Read the requested key from LIVE_KV only
+        id: read_kv
         shell: bash
+        env:
+          KV_KEY: ${{ github.event.inputs.kv_key || 'feed:ingestion:last-preview:v1' }}
         run: |
           set -euo pipefail
-          npx wrangler kv key get 'feed:ingestion:last-preview:v1' --binding LIVE_KV --remote > feed-preview.json
+          echo "kv_key=$KV_KEY" >> "$GITHUB_OUTPUT"
+          npx wrangler kv key get "$KV_KEY" --binding LIVE_KV --remote > feed-preview.json
           test -s feed-preview.json
       - name: Build strict provider-attempt allow-list summary
+        if: steps.read_kv.outputs.kv_key == 'feed:ingestion:last-preview:v1'
         shell: bash
         run: |
           set -euo pipefail
@@ -94,6 +104,23 @@ jobs:
           };
           fs.writeFileSync('feed-attempts-summary.json',JSON.stringify(summary,null,2));
           NODE
+      # A non-default key is a deliberate, explicit P0 diagnostic ask (e.g. the PREMATCH cron
+      # heartbeat, betpro:prematch:cron-execution:v1) -- small, timestamp/boolean-only records with
+      # no candidate identity, odds, or secrets. Publish the raw content verbatim rather than
+      # forcing it through the feed-preview-shaped summary above, which does not apply to it.
+      - name: Build generic summary for a non-default key
+        if: steps.read_kv.outputs.kv_key != 'feed:ingestion:last-preview:v1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const raw=fs.readFileSync('feed-preview.json','utf8').trim().slice(0,4000);
+          const summary={schema:'BETPRO_P0_RAW_KV_KEY_V1',observedAt:new Date().toISOString(),kvKey:process.env.KV_KEY,rawValue:raw,safety:{readOnlyKv:true,providerCalls:false,secrets:false}};
+          fs.writeFileSync('feed-attempts-summary.json',JSON.stringify(summary,null,2));
+          NODE
+        env:
+          KV_KEY: ${{ steps.read_kv.outputs.kv_key }}
       - name: Publish sanitized P0 attempt summary
         env:
           GH_TOKEN: ${{ github.token }}
