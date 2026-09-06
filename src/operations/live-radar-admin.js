@@ -11,7 +11,11 @@ const { criticalWindowActive } = priorityReservation;
 const JSON_HEADERS = { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store' };
 const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_LIMIT = 8;
-const MAX_LIMIT = 20;
+// The fixture-universe pass is a single /fixtures?live=all request and, in fixtures-first mode,
+// does not fan out statistics calls per fixture. Keep the default narrow for generic/admin callers,
+// but allow the dedicated fast LIVE lane to inspect the whole practical Bet365-sized universe in
+// one lightweight pass. Expensive statistics/odds/history work is still separately budgeted.
+const MAX_LIMIT = 250;
 // 2026-09-05 (P0, real production evidence): the fast LIVE lane (live-fast-cycle-v53.js,
 // FAST_LIVE_CRON='* * * * *') runs this scan on a real ~60s cadence, but both TTLs below were set
 // AT OR BELOW that exact cadence (45s and 60s) -- guaranteeing a miss on every single tick, since
@@ -258,21 +262,8 @@ export async function runLiveRadarScan(env={},options={}){
   const staleTtlMs=deferStatistics ? FIXTURES_ONLY_SCAN_STALE_TTL_MS : FULL_SCAN_STALE_TTL_MS;
   const scanSnapshot=await readScanSnapshot(env,scope);
   if(scanSnapshot && now-scanSnapshot.savedAt<=SCAN_CACHE_TTL_MS) return reuseSnapshot(scanSnapshot,limit,{ staleTtlMs });
-  // 2026-08-04 (issue #837 follow-through): if the narrow, higher-value PREMATCH/third-bookmaker
-  // recovery path has an active reservation on the shared real per-minute budget, defer to the
-  // existing stale-snapshot fallback instead of competing for it -- but only when a usable stale
-  // snapshot actually exists, so a cold LIVE lane is never left with nothing to serve.
   const priorityHoldsWindow=await criticalWindowActive(env,now);
   if(scanSnapshot && priorityHoldsWindow) return reuseSnapshot(scanSnapshot,limit,{ stale:true,deferredForPriority:true,staleTtlMs });
-  // 2026-08-07 (issue #837 follow-through): real evidence (audit-only scan runs 31170928056 and
-  // 31171800249, both minutes after a PREMATCH reservation was in effect) showed the deferral
-  // above only protects the shared real per-minute budget when a stale snapshot already exists to
-  // fall back on. On a cold cache -- KV snapshot TTL expired, scope fingerprint changed after a
-  // deploy, or the first LIVE tick since a restart -- the reservation was silently ignored and
-  // this function fell straight into the real /fixtures?live=all + per-fixture /fixtures/statistics
-  // loop below, still competing for the exact budget the PREMATCH critical window exists to
-  // protect. Defer unconditionally instead: with nothing to fall back on, report zero events
-  // (honest, not fabricated) rather than make real calls during an active reservation.
   if(!scanSnapshot && priorityHoldsWindow){
     return {
       ok:true,
