@@ -1,3 +1,5 @@
+import { recordBet365MarketOpenings } from './bet365-opening-market-ledger.js';
+
 const INDEX_KEY='operations:bet365-football-raw-mirror:index:v1';
 const EVENT_PREFIX='operations:bet365-football-raw-mirror:event:v1:';
 const STATUS_KEY='operations:bet365-football-raw-mirror:status:v1';
@@ -48,6 +50,7 @@ async function persistBet365FootballRawPayload(env={},payload={},identity={},now
   const key=`${EVENT_PREFIX}${encodeURIComponent(snap.eventId)}`;
   const previous=await readJson(kv,key);
   const changed=!previous||JSON.stringify(previous.markets)!==JSON.stringify(snap.markets);
+  const openingLedger=await recordBet365MarketOpenings(env,snap,nowMs).catch(error=>({ok:false,reason:text(error?.message||error)}));
   await putJson(kv,key,snap);
   const current=await readJson(kv,INDEX_KEY);
   const rows=Array.isArray(current?.events)?current.events:[];
@@ -60,10 +63,12 @@ async function persistBet365FootballRawPayload(env={},payload={},identity={},now
     status:snap.status,
     capturedAt:snap.capturedAt,
     marketCount:snap.marketCount,
-    changed
+    changed,
+    newMarkets:Number(openingLedger?.newMarkets)||0,
+    changedMarkets:Number(openingLedger?.changedMarkets)||0
   },...rows.filter(row=>text(row?.eventId)!==snap.eventId)].slice(0,MAX_INDEX_EVENTS);
   await putJson(kv,INDEX_KEY,{schemaVersion:1,updatedAt:snap.capturedAt,events:next});
-  return {eventId:snap.eventId,marketCount:snap.marketCount,changed,rawMarketNames:snap.rawMarketNames};
+  return {eventId:snap.eventId,marketCount:snap.marketCount,changed,newMarkets:Number(openingLedger?.newMarkets)||0,changedMarkets:Number(openingLedger?.changedMarkets)||0,rawMarketNames:snap.rawMarketNames};
 }
 
 async function readBet365FootballMirrorIndex(env={}){return readJson(store(env),INDEX_KEY);}
