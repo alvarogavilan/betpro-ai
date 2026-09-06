@@ -26,6 +26,103 @@ function normalizeRuleStatus(input) {
   return value || 'UNKNOWN';
 }
 
+function finiteOrNull(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function normalizedBookmaker(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function bet365Quote(source = {}, fallbackOdd = null) {
+  const quotes = Array.isArray(source.availableOdds) ? source.availableOdds : [];
+  const direct = quotes.find((quote) => normalizedBookmaker(quote?.bookmaker) === 'bet365');
+  if (direct) return {
+    bookmaker: 'Bet365',
+    decimalOdd: finiteOrNull(direct.decimalOdd),
+    quoteTimestamp: direct.quoteTimestamp || null
+  };
+  const reference = source.bet365Reference;
+  if (reference && normalizedBookmaker(reference.bookmaker) === 'bet365') return {
+    bookmaker: 'Bet365',
+    decimalOdd: finiteOrNull(reference.decimalOdd),
+    quoteTimestamp: reference.quoteTimestamp || null
+  };
+  if (normalizedBookmaker(source.bookmaker || source.provider) === 'bet365') return {
+    bookmaker: 'Bet365',
+    decimalOdd: finiteOrNull(source.odd ?? fallbackOdd),
+    quoteTimestamp: source.quoteTimestamp || source.createdAt || source.timestamp || null
+  };
+  return { bookmaker: 'Bet365', decimalOdd: finiteOrNull(fallbackOdd), quoteTimestamp: null };
+}
+
+function independentModelSample(source = {}) {
+  const model = source.consensusTrace?.independentModel || source.independentModel || null;
+  if (!model || typeof model !== 'object') return null;
+  const sample = {
+    homeMatches: finiteOrNull(model.homeMatches ?? model.homeSampleSize ?? model.home?.matches),
+    awayMatches: finiteOrNull(model.awayMatches ?? model.awaySampleSize ?? model.away?.matches),
+    h2hMatches: finiteOrNull(model.h2hMatches ?? model.h2hSampleSize ?? model.h2h?.matches),
+    homeCornersMatches: finiteOrNull(model.homeCornersMatches ?? model.homeCornerMatches),
+    awayCornersMatches: finiteOrNull(model.awayCornersMatches ?? model.awayCornerMatches),
+    model: text(model.model || model.mode || model.method, null),
+    status: text(model.status || model.state || model.reason, null)
+  };
+  return Object.values(sample).some((value) => value !== null) ? sample : null;
+}
+
+function buildForensicContext(source = {}, scores = {}, odd = null) {
+  const quote = bet365Quote(source, odd);
+  const modelProbabilityPct = finiteOrNull(source.modelProbabilityPct ?? scores.modelProbabilityPct);
+  const fairOdd = finiteOrNull(source.fairOdd);
+  const expectedEdgePct = finiteOrNull(scores.expectedEdge ?? source.expectedEdge);
+  const expectedValuePct = finiteOrNull(scores.expectedValue ?? source.expectedValue);
+  const breakEvenProbabilityPct = quote.decimalOdd && quote.decimalOdd > 1
+    ? Math.round((100 / quote.decimalOdd) * 100) / 100
+    : null;
+  const line = finiteOrNull(source.line ?? source.market?.line);
+  const period = text(source.period || source.market?.period, 'full_match');
+  const home = text(firstValue(source, ['homeTeam', 'home', 'fixture.home', 'match.home', 'teams.home'], null), null);
+  const away = text(firstValue(source, ['awayTeam', 'away', 'fixture.away', 'match.away', 'teams.away'], null), null);
+  const competition = text(firstValue(source, ['competition', 'league', 'fixture.league', 'match.competition'], null), null);
+  const kickoff = text(firstValue(source, ['kickoff', 'startTime', 'startsAt', 'fixture.kickoff'], null), null);
+  const independentSample = independentModelSample(source);
+  return {
+    private: true,
+    fixture: { home, away, competition, kickoff },
+    market: {
+      family: text(source.family || source.market?.family || source.market, null),
+      selection: text(source.selection || source.market?.selection, null),
+      line,
+      period
+    },
+    pricing: {
+      bookmaker: 'Bet365',
+      decimalOdd: quote.decimalOdd,
+      quoteTimestamp: quote.quoteTimestamp,
+      breakEvenProbabilityPct
+    },
+    model: {
+      state: text(source.metricsSource?.mode || source.modelState || source.modelStatus, null),
+      modelProbabilityPct,
+      fairOdd,
+      expectedEdgePct,
+      expectedValuePct,
+      valueLane: text(source.valueLane || source.consensusTrace?.valueLane, null),
+      independentSample
+    },
+    evidence: {
+      historicalPresent: Boolean(source.historicalContext || source.history || source.consensusTrace?.independentModel || source.consensusTrace?.historicalFetchAttempts),
+      sportingPresent: Boolean(source.sportingAnalysis || source.sportingContext || source.analysis || source.sportingThesis || source.thesis),
+      marketPresent: Boolean(source.marketAnalysis || source.marketContext || source.consensusTrace),
+      newsPresent: Boolean(source.newsIntelligence || source.newsContext),
+      statisticsPresent: Boolean(source.statistics || source.fixture?.statistics || source.liveStats)
+    }
+  };
+}
+
 function normalizeOpportunity(input, index = 0) {
   const source = input && typeof input === 'object' ? input : {};
   const missingData = [];
@@ -92,6 +189,7 @@ function normalizeOpportunity(input, index = 0) {
     bookmaker: source.bookmaker || source.provider || null,
     modelProbabilityPct: source.modelProbabilityPct ?? null,
     fairOdd: source.fairOdd ?? null,
+    forensicContext: buildForensicContext(source, scores, odd),
     createdAt: text(firstValue(source, ['createdAt', 'created_at', 'timestamp'], null), null)
   };
   base.priority = normalizePriority(base);
@@ -99,4 +197,4 @@ function normalizeOpportunity(input, index = 0) {
   return buildOpportunityResult(base);
 }
 
-module.exports = { RADAR_STATES, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus, normalizeDecimalOdd };
+module.exports = { RADAR_STATES, normalizeOpportunity, normalizeRadarState, normalizeRuleStatus, normalizeDecimalOdd, buildForensicContext, independentModelSample, bet365Quote };
