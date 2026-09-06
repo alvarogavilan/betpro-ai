@@ -22,17 +22,30 @@ function comparePrematchDiscoveryRows(a={},b={}){
     || sportKey(a).localeCompare(sportKey(b));
 }
 
-// Preserve one broad-market calibration slot when the first request window would otherwise be
-// entirely non-major. With the default 5-sport budget this yields up to 4 under-covered + 1 major
-// in the no-overlap fallback, while exact-overlap/target relevance still ranks first.
+// Discovery must not become a permanent major-league filter. Keep the strongest overlap/target rows
+// first, but when the candidate pool contains non-major competitions reserve a bounded calibration
+// share for them. This changes discovery coverage only: Bet365 exact identity, freshness, independent
+// probability, positive EV, evidence, committee, Shadow Ledger and human review remain untouched.
 function balancePrematchDiscoveryRows(rows=[],successTarget=5){
   const ranked=(Array.isArray(rows)?[...rows]:[]).sort(comparePrematchDiscoveryRows);
   const target=Math.max(1,Number(successTarget)||5);
+  if(ranked.length<=1||target<2)return ranked;
+
   const first=ranked.slice(0,target);
-  if(first.some(isMajorMarketReference))return ranked;
-  const bestMajor=ranked.slice(target).find(isMajorMarketReference);
-  if(!bestMajor||target<2)return ranked;
-  const promoted=[...first.slice(0,target-1),bestMajor];
+  const nonMajor=ranked.filter(row=>!isMajorMarketReference(row));
+  if(!nonMajor.length)return ranked;
+
+  // Up to one third of the immediate request window is reserved for non-major rows when available.
+  // With a 20-sport price window this gives at least six non-major opportunities instead of letting
+  // a high-volume major-league block monopolize every cycle.
+  const desiredNonMajor=Math.min(nonMajor.length,Math.max(1,Math.floor(target/3)));
+  const currentNonMajor=first.filter(row=>!isMajorMarketReference(row)).length;
+  if(currentNonMajor>=desiredNonMajor)return ranked;
+
+  const keepCount=Math.max(0,target-desiredNonMajor);
+  const kept=ranked.filter(isMajorMarketReference).slice(0,keepCount);
+  const promotedNonMajor=nonMajor.slice(0,desiredNonMajor);
+  const promoted=[...kept,...promotedNonMajor].sort(comparePrematchDiscoveryRows);
   const promotedKeys=new Set(promoted.map(sportKey));
   return [...promoted,...ranked.filter(row=>!promotedKeys.has(sportKey(row)))];
 }
