@@ -1,5 +1,6 @@
 import { handleManualLivePublishCallback, manualCandidateKey } from './live-candidate-manual-publish.js';
 import { persistCeoManualOverrideShadowRecord } from '../operations/shadow-pick-ledger.js';
+import { wrapManualCallbackFetch, reconcileManualCallbackKeyboard } from './live-candidate-manual-publish-button-ux.js';
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value:[];}
@@ -64,8 +65,10 @@ export async function reconcileManualLivePublicationToShadow(env={},payload={},r
 export async function handleManualLivePublishCallbackWithShadowBridge(request,env={},options={}){
   let payload=null;try{payload=await request.clone().json();}catch{}
   if(payload)await persistPrePublicationDecision(env,payload).catch(()=>undefined);
-  const response=await handleManualLivePublishCallback(request,env,options);
+  const baseFetch=options.fetchImpl||fetch,callbackFetch=wrapManualCallbackFetch(baseFetch);
+  const response=await handleManualLivePublishCallback(request,env,{...options,fetchImpl:callbackFetch});
   let body=null;try{body=await response.clone().json();}catch{}
+  if(payload&&body)await reconcileManualCallbackKeyboard(env,payload,body,baseFetch).catch(()=>undefined);
   if(payload&&body?.auditKey)await reconcileManualLivePublicationToShadow(env,payload,body).catch(()=>undefined);
   return response;
 }
