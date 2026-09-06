@@ -25,6 +25,10 @@ function evidence(overrides = {}) {
   };
 }
 
+function bet365Quote(market, selection, line, period = 'live', decimalOdd = 2.05) {
+  return { bookmaker: 'Bet365', market, selection, line, period, decimalOdd, timestamp: '2026-09-06T14:40:00.000Z' };
+}
+
 test('Poisson tails and exact-line probabilities are bounded and monotonic', () => {
   assert.ok(model.poissonAtLeast(1, 1.4) > model.poissonAtLeast(3, 1.4));
   const candidate = { market: 'total_goals_live', selection: 'over', evidence: evidence() };
@@ -55,20 +59,33 @@ test('direct goal markets obtain probabilities only from live pressure evidence'
   }
 });
 
-test('line expansion preserves upstream probabilities and otherwise derives an auditable probability', () => {
-  const derived = lineExpander.expandCandidate({ market: 'corners_live', selection: 'over', evidence: evidence() });
-  assert.ok(derived.length >= 3);
+test('line expansion derives probabilities only for exact Bet365 quoted lines', () => {
+  const cornerQuotes = [
+    bet365Quote('total_corners', 'over', 7.5),
+    bet365Quote('total_corners', 'over', 8.5),
+    bet365Quote('total_corners', 'over', 9.5)
+  ];
+  const derived = lineExpander.expandCandidate({ market: 'corners_live', selection: 'over', evidence: evidence() }, cornerQuotes);
+  assert.deepEqual(derived.map(item => item.line), [7.5, 8.5, 9.5]);
   assert.ok(derived.every(item => item.modelProbability > 0 && item.modelProbability < 1));
   assert.ok(derived.every(item => item.probabilitySource === 'CONSERVATIVE_OBSERVED_PACE_MODEL_V1'));
+  assert.ok(derived.every(item => item.lineGeneration === 'EXACT_FRESH_BET365_QUOTE'));
 
-  const upstream = lineExpander.expandCandidate({ market: 'cards_live', selection: 'over', evidence: evidence(), lineProbabilities: { '4.5': 0.77 } });
+  const upstream = lineExpander.expandCandidate(
+    { market: 'cards_live', selection: 'over', evidence: evidence(), lineProbabilities: { '4.5': 0.77 } },
+    [bet365Quote('total_cards', 'over', 4.5)]
+  );
   const exact = upstream.find(item => item.line === 4.5);
   assert.equal(exact.modelProbability, 0.77);
   assert.equal(exact.probabilitySource, 'UPSTREAM_LINE_SPECIFIC_MODEL');
 });
 
-test('Asian handicap synthesis is restricted to binary-settlement half-goal lines', () => {
-  assert.deepEqual(lineExpander.projectedLines({ market: 'asian_handicap_live', selection: 'home', evidence: evidence() }), [-0.5]);
+test('synthetic LIVE line projection is forbidden, including Asian handicap', () => {
+  assert.deepEqual(lineExpander.projectedLines({ market: 'asian_handicap_live', selection: 'home', evidence: evidence() }), []);
+  const blocked = lineExpander.expandCandidate({ market: 'asian_handicap_live', selection: 'home', evidence: evidence() });
+  assert.equal(blocked.length, 1);
+  assert.equal(blocked[0].line, undefined);
+  assert.equal(blocked[0].probabilityBlocker, 'BET365_LIVE_EXACT_LINE_REQUIRED');
 });
 
 test('quarter-ball and integer Asian handicap lines cannot become Value until settlement-aware EV exists', () => {
@@ -89,7 +106,7 @@ test('quarter-ball and integer Asian handicap lines cannot become Value until se
   assert.equal(halfGoal.rejectionReasons.includes('ASIAN_HANDICAP_SETTLEMENT_MODEL_REQUIRED'), false);
 });
 
-test('radar output carries the complete evidence contract required by Value', () => {
+test('radar output carries the complete evidence contract required by Value once Bet365 supplies the exact line', () => {
   const result = radar.buildLiveRadar({
     status: 'IN_PROGRESS', minute: 54, homeTeam: 'Home', awayTeam: 'Away', homeGoals: 1, awayGoals: 0,
     liveStats: {
@@ -102,6 +119,6 @@ test('radar output carries the complete evidence contract required by Value', ()
   const totals = result.recommendedMarkets.find(item => item.market === 'total_goals_live');
   assert.deepEqual(totals.evidence.scoreline, { home: 1, away: 0, total: 1 });
   assert.equal(totals.evidence.signalCount, result.signalCount);
-  const expanded = lineExpander.expandCandidate(totals).map(item => ({ ...item, bet365Verified: true, bet365Quote: { decimalOdd: 2.2 }, minute: 54, signalCount: result.signalCount }));
+  const expanded = lineExpander.expandCandidate(totals, [bet365Quote('total_goals', 'over', 1.5)]).map(item => ({ ...item, bet365Verified: true, bet365Quote: { decimalOdd: 2.2 }, minute: 54, signalCount: result.signalCount }));
   assert.ok(expanded.some(item => ranker.evaluateMarketOpportunity(item).rejectionReasons.includes('MODEL_PROBABILITY_REQUIRED') === false));
 });
