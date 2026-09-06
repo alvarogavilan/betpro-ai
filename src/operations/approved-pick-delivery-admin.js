@@ -1,5 +1,5 @@
 import { buildDetailedPrivatePickMessage } from './private-telegram-pick-admin.js';
-import { publishApprovedPickToPublicTelegram } from './live-telegram-fanout.js';
+import { publishApprovedPickToPublicTelegram, resolvePublicTelegramDestination } from './live-telegram-fanout.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function text(value){return String(value??'').trim();}
@@ -9,7 +9,24 @@ function sameText(left,right){const a=text(left),b=text(right);if(!a||!b||a.leng
 async function readJson(request){try{const body=await request.json();return body&&typeof body==='object'&&!Array.isArray(body)?body:null;}catch{return null;}}
 async function telegramCall(token,method,payload){const response=await fetch(`https://api.telegram.org/bot${token}/${method}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});let body=null;try{body=await response.json();}catch{}return {ok:response.ok&&body?.ok===true,status:response.status,body};}
 function publicationFrom(record){return record?.publication&&typeof record.publication==='object'?record.publication:{};}
-function blockersFor(record,pub,env){const blockers=[];if(record?.state!=='SHADOW_APPROVED')blockers.push('IMMUTABLE_HUMAN_APPROVAL_REQUIRED');if(record?.humanReviewDecision?.decision!=='APPROVE')blockers.push('APPROVAL_DECISION_REQUIRED');if(record?.humanReviewApproved!==true)blockers.push('HUMAN_APPROVAL_FLAG_REQUIRED');if(pub.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');if(!text(pub.homeTeam)||!text(pub.awayTeam))blockers.push('TEAMS_REQUIRED');if(!text(pub.market)||!text(pub.selection))blockers.push('MARKET_SELECTION_REQUIRED');if(!(Number(pub.odds??record.odds)>1))blockers.push('VALID_ODDS_REQUIRED');if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');if(!text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID))blockers.push('PRIVATE_TELEGRAM_CHAT_REQUIRED');if(!text(env.BETPRO_TELEGRAM_FREE_CHAT_ID))blockers.push('FREE_TELEGRAM_CHAT_REQUIRED');if(!text(env.BETPRO_TELEGRAM_PREMIUM_CHAT_ID))blockers.push('PREMIUM_TELEGRAM_CHAT_REQUIRED');return blockers;}
+function blockersFor(record,pub,env){
+  const blockers=[];
+  if(record?.state!=='SHADOW_APPROVED')blockers.push('IMMUTABLE_HUMAN_APPROVAL_REQUIRED');
+  if(record?.humanReviewDecision?.decision!=='APPROVE')blockers.push('APPROVAL_DECISION_REQUIRED');
+  if(record?.humanReviewApproved!==true)blockers.push('HUMAN_APPROVAL_FLAG_REQUIRED');
+  if(pub.bet365Verified!==true)blockers.push('BET365_VERIFICATION_REQUIRED');
+  if(pub.committeeApproved!==true)blockers.push('COMMITTEE_APPROVAL_REQUIRED');
+  if(!text(pub.homeTeam)||!text(pub.awayTeam))blockers.push('TEAMS_REQUIRED');
+  if(!text(pub.market)||!text(pub.selection))blockers.push('MARKET_SELECTION_REQUIRED');
+  if(!(Number(pub.odds??record.odds)>1))blockers.push('VALID_ODDS_REQUIRED');
+  if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN||env.BETPRO_TELEGRAM_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+  if(!text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID))blockers.push('PRIVATE_TELEGRAM_CHAT_REQUIRED');
+  for(const channel of ['free','premium']){
+    const resolved=resolvePublicTelegramDestination(env,channel);
+    if(!resolved.ok)blockers.push(resolved.reason||`${channel.toUpperCase()}_TELEGRAM_DESTINATION_REQUIRED`);
+  }
+  return [...new Set(blockers)];
+}
 
 export async function handleApprovedPickDeliveryAdmin(request,env={}){
   if(request.method!=='POST')return json({ok:false,error:'method_not_allowed'},405);
@@ -23,7 +40,7 @@ export async function handleApprovedPickDeliveryAdmin(request,env={}){
   if(record?.delivery?.sent===true)return json({ok:true,idempotent:true,recordId,state:record.state,delivery:record.delivery});
   const pub=publicationFrom(record),blockers=blockersFor(record,pub,env);
   if(blockers.length)return json({ok:false,error:'APPROVED_PICK_NOT_DELIVERABLE',blockers},409);
-  const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN),chatId=text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID),privateKey=`betpro:telegram:approved-private:${recordId}`,existingPrivate=await env.LIVE_KV.get(privateKey),message=buildDetailedPrivatePickMessage(record,pub);
+  const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN||env.BETPRO_TELEGRAM_BOT_TOKEN),chatId=text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID),privateKey=`betpro:telegram:approved-private:${recordId}`,existingPrivate=await env.LIVE_KV.get(privateKey),message=buildDetailedPrivatePickMessage(record,pub);
   let privateDelivery;
   if(existingPrivate){try{privateDelivery={...JSON.parse(existingPrivate),ok:true,duplicate:true,idempotent:true};}catch{privateDelivery={ok:true,duplicate:true,idempotent:true,chatId};}}
   else{
