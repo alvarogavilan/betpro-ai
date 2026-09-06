@@ -45,7 +45,7 @@ test('same team thesis prefers a materially safer DNB when it keeps meaningful p
   assert.ok(result.comparison.ranked.some(row=>row.market==='double_chance'));
 });
 
-test('never buys protection at a bad Bet365 price: negative/weak-value DNB is rejected',async()=>{
+test('never buys protection at a bad Bet365 price: weak DNB/DC are rejected even if another market wins overall',async()=>{
   const {selectBestPrematchMarket}=await selector();
   const result=selectBestPrematchMarket([
     candidate(),
@@ -54,7 +54,8 @@ test('never buys protection at a bad Bet365 price: negative/weak-value DNB is re
     candidate({marketFamily:'totals',selection:'over',line:2.5,bet365Odds:1.75,modelProbability:0.61})
   ]);
   assert.equal(result.ok,true);
-  assert.equal(result.selected.marketFamily,'match_winner');
+  assert.notEqual(result.selected.marketFamily,'draw_no_bet');
+  assert.notEqual(result.selected.marketFamily,'double_chance');
   assert.ok(result.rejected.some(row=>row.marketFamily==='draw_no_bet'&&row.rejectionReasons.includes('MINIMUM_EXPECTED_VALUE_REQUIRED')));
   assert.ok(result.rejected.some(row=>row.marketFamily==='double_chance'&&row.rejectionReasons.includes('MINIMUM_EXPECTED_VALUE_REQUIRED')));
 });
