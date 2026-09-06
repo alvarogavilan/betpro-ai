@@ -1,2 +1,2 @@
-deploy exact main: Bet365 football raw mirror production slice (#1386) + Telegram public-destination preflight fix (#1387) + live catalog fallback contract fix (#1388), protected mirror prime + public health + hourly raw persistence — 2026-09-07
-source main before marker: efd2d0edb727bb590c3b2f71e5d3b2fcb28f27c7
+deploy exact main: Bet365 football raw mirror production slice (#1386) + Telegram public-destination preflight fix (#1387) + live catalog fallback contract fix (#1388) + deploy pick-status scope fix (#1391), protected mirror prime + public health + hourly raw persistence — 2026-09-07
+source main before marker: 55c868530e3d03009b9a9fe2a25d74712283468d
