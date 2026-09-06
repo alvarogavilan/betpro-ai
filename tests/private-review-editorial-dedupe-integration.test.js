@@ -29,7 +29,8 @@ test('real private review delivery sends one Telegram review with approval contr
   assert.equal(result.ok,true);
   assert.equal(result.messageId,81);
   assert.equal(calls.filter(call=>call.url.includes('/sendMessage')).length,1);
-  assert.equal(calls.filter(call=>call.url.includes('/setWebhook')).length,1);
+  // Webhook setup is owned by private-telegram-bootstrap, not by every review delivery.
+  assert.equal(calls.filter(call=>call.url.includes('/setWebhook')).length,0);
   assert.ok([...LIVE_KV.store.keys()].some(key=>key.startsWith('betpro:telegram:review-notified:')));
   assert.ok([...LIVE_KV.store.keys()].some(key=>key.startsWith('betpro:telegram:review:')));
  }finally{globalThis.fetch=originalFetch;}
