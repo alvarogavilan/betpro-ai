@@ -15,10 +15,6 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the account-selected peer
-// allowlist is now permanently frozen empty -- there is no peer bookmaker left to complete a
-// governed set with. selectedConsensusNames() collapses to ['Bet365'] alone regardless of what
-// the configured bundle or the account's own selected bookmakers include. Verified empirically.
 test('the peer allowlist is permanently empty; selectedConsensusNames always collapses to Bet365 alone',()=>{
   assert.deepEqual(ACCOUNT_SELECTED_PEER_ALLOWLIST,[]);
   assert.deepEqual(
@@ -30,7 +26,7 @@ test('the peer allowlist is permanently empty; selectedConsensusNames always col
   );
 });
 
-test('Telegram status sends exact LIVE verification diagnostics instead of the generic blocker',async()=>{
+test('Telegram status keeps exact LIVE diagnostics but does not send before a real PREMATCH run identity exists',async()=>{
   const governedCycle={
     prematch:[],
     live:{
@@ -75,13 +71,6 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
   assert.equal(status.version,STATUS_VERSION);
   assert.equal(status.live.nearestBlocker,'odds_api_io_http_404');
 
-  // 2026-08-30 (#1254, CEO-only LIVE candidate feedback without status spam): operational status
-  // Telegram notifications are now permanently suppressed -- notifyPickLaneOperationalStatus()
-  // always returns notified:false/skipped:CEO_STATUS_TELEGRAM_DISABLED regardless of input,
-  // confirmed current by the still-passing tests/ceo-live-feedback-1254.test.js. The exact LIVE
-  // verification diagnostics this subtest exists to lock in are the nearestBlocker computation
-  // asserted above; the message-formatting/KV-persistence assertions below tested the pre-#1254
-  // notification path, which no longer runs.
   const kv=new MemoryKV(),calls=[];
   const fetchImpl=async(_url,options)=>{
     calls.push(JSON.parse(options.body));
@@ -90,20 +79,14 @@ test('Telegram status sends exact LIVE verification diagnostics instead of the g
   const result=await notifyPickLaneOperationalStatus({LIVE_KV:kv,BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'private'},status,{fetchImpl});
   assert.equal(result.ok,true);
   assert.equal(result.notified,false);
-  assert.equal(result.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
+  assert.equal(result.skipped,'NO_REAL_PREMATCH_RUN_YET');
   assert.equal(calls.length,0);
 });
 
 test('current production campaign lets Cloudflare own governed consensus and bounded retry',async()=>{
   const fs=await import('node:fs');
   const config=fs.readFileSync('wrangler.toml','utf8');
-  // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the consensus basket is now
-  // Bet365 alone, globally -- there is no peer bookmaker left to request.
   assert.match(config,/BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS\s*=\s*"Bet365"/);
-  // This marker is bumped (including its descriptive suffix, not just a trailing number) on
-  // every forced Cloudflare redeploy to bust Workers Builds' cache -- pinning the exact string
-  // here breaks this test deterministically on every future bump for no real coverage gain.
-  // Match the shape instead of the exact version.
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION\s*=\s*"\d{4}-\d{2}-\d{2}-.+"/);
   assert.match(config,/BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS\s*=\s*"3"/);
   assert.match(config,/BETPRO_CRON_DRY_RUN\s*=\s*"true"/);
