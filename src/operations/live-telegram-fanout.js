@@ -96,8 +96,11 @@ export function telegramTokenCandidates(env={},channel=''){
   return candidates;
 }
 
-async function recoverPublicTelegramChat(env={},channel=''){
-  if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return null;
+export async function recoverPublicTelegramChat(env={},channel=''){
+  if(!env?.LIVE_KV?.get)return null;
+  const boundKey=`betpro:telegram:public-chat:${channel}:v1`;
+  try{const boundRaw=await env.LIVE_KV.get(boundKey);if(boundRaw){const bound=JSON.parse(boundRaw);if(text(bound?.chatId))return{ok:true,channel,chatId:text(bound.chatId),chatIdSource:'CEO_BOUND_PUBLIC_CHAT'};}}catch{}
+  if(!env?.LIVE_KV?.list)return null;
   try{const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000});for(const item of (listed?.keys||[]).reverse()){if(item.name.endsWith(':latest'))continue;const raw=await env.LIVE_KV.get(item.name);if(!raw)continue;let record;try{record=JSON.parse(raw);}catch{continue;}const pools=[record?.delivery?.publicFanout,record?.telegram?.publicFanout,record?.telegram?.deliveries,record?.publicationDelivery?.telegram];for(const entry of pools.flatMap(v=>Array.isArray(v)?v:[])){if(entry?.ok===true&&!entry?.skipped&&text(entry.channel).toLowerCase()===channel&&text(entry.chatId))return{ok:true,channel,chatId:text(entry.chatId),chatIdSource:'HISTORICAL_SHADOW_DELIVERY_RECEIPT'};}}}catch{}return null;
 }
 

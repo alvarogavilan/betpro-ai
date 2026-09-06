@@ -1,6 +1,6 @@
 import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
 import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-url.js';
-import { normalizeTelegramDestinations, telegramTokenCandidates, publicTelegramChat } from './live-telegram-fanout.js';
+import { normalizeTelegramDestinations, telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
 import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
@@ -98,7 +98,7 @@ export async function publishSettlementToTelegram(env={},record={},resolved={},o
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,blockers:['LIVE_KV_REQUIRED'],results:[],completed:false};
   const fetchImpl=options.fetchImpl||fetch,message=settlementMessage(record,resolved),results=[];
   for(const channel of destinations){
-    const original=originalTelegramDelivery(record,channel),resolvedChat=publicTelegramChat(env,channel),chatId=clean(original?.chatId||resolvedChat?.chatId),key=`betpro:telegram:settlement-published:${channel}:${clean(record.recordId)}`;
+    const original=originalTelegramDelivery(record,channel),resolvedChat=publicTelegramChat(env,channel),recoveredChat=!original?.chatId&&!resolvedChat?.chatId?await recoverPublicTelegramChat(env,channel):null,chatId=clean(original?.chatId||resolvedChat?.chatId||recoveredChat?.chatId),key=`betpro:telegram:settlement-published:${channel}:${clean(record.recordId)}`;
     if(!chatId){results.push({channel,ok:false,error:channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'});continue;}
     const credentials=telegramTokenCandidates(env,channel);
     if(!credentials.length){results.push({channel,chatId,ok:false,error:'TELEGRAM_BOT_TOKEN_REQUIRED'});continue;}
