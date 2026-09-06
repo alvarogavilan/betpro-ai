@@ -55,7 +55,7 @@ test('LIVE uses the full verified archive beyond 100 while preserving recent win
   assert.equal(result.summaries.headToHead.firstHalf.homeTeam.matches,20);
   assert.equal(result.summaries.headToHead.firstHalf.awayTeam.matches,20);
   assert.equal(result.warehouse.maxFixturesPerTeam,2500);
-  assert.equal(result.warehouse.analysisPolicy,'FULL_VERIFIED_ARCHIVE_PLUS_MULTI_WINDOW');
+  assert.equal(result.warehouse.analysisPolicy,'FULL_VERIFIED_ARCHIVE_PLUS_MULTI_WINDOW_WITH_GOAL_MARGIN');
 });
 
 test('private LIVE dossier leads with full sample, keeps recent form secondary and includes first-half H2H',async()=>{
