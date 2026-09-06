@@ -26,8 +26,13 @@ function event(fixtureId){
 
 const payloads={1:{bookmakers:{}},2:{bookmakers:{}},3:{bookmakers:{}}};
 
-test('governed LIVE statistics recovery defaults to two fixtures and one request per fixture',async()=>{
-  assert.equal(statisticsRecoveryLimit({statisticsRecoveryLimit:99}),2);
+// 2026-09-06: MAX_STATS_RECOVERY_LIMIT was raised from 2 to 10 (CTO P0, real production
+// evidence: the API-Football Ultra plan upgrade, 75,000 requests/day, made the old ceiling --
+// sized for the exhausted Pro-tier quota -- leave 19-20 real eligible LIVE fixtures unrecovered
+// every minute). DEFAULT_STATS_RECOVERY_LIMIT (used when no explicit limit is configured, as in
+// the calls below) stays 2 -- unaffected.
+test('governed LIVE statistics recovery defaults to two fixtures and one request per fixture, with a real, higher ceiling now available',async()=>{
+  assert.equal(statisticsRecoveryLimit({statisticsRecoveryLimit:99}),10);
   assert.equal(emptyStatisticsAttempts({}),1);
   assert.equal(emptyStatisticsAttempts({emptyStatisticsAttempts:99}),2);
   let calls=0;
