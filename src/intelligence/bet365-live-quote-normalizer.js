@@ -22,12 +22,13 @@ function canonicalMarket(value){
   if(/\bBOTH TEAMS\b/.test(normalized) && /\bSCORE\b/.test(normalized)) return 'btts';
   if(/\bASIAN\b/.test(normalized) && /\bHANDICAP\b/.test(normalized)) return 'asian_handicap';
   if(/\bSPREADS?\b/.test(normalized)) return 'asian_handicap';
-  // LIVE totals must be a genuine totals market. Do not collapse arbitrary "total goals ..."
-  // variants into the same identity: that previously allowed a different Bet365 market to be
-  // mistaken for the main O/U line.
+  // Exact allow-list for the ordinary O/U totals family. Do not collapse arbitrary
+  // "total goals ..." side markets into the main totals identity.
   if(/^TOTALS?(?:\s+(?:HT|1H|1ST HALF|FIRST HALF|2H|2ND HALF|SECOND HALF))?$/.test(normalized)) return 'total_goals';
   if(/^(?:GOALS\s+)?OVER\/UNDER(?:\s+(?:HT|1H|1ST HALF|FIRST HALF|2H|2ND HALF|SECOND HALF))?$/.test(normalized)) return 'total_goals';
   if(/^TOTAL GOALS(?:\s+(?:HT|1H|1ST HALF|FIRST HALF|2H|2ND HALF|SECOND HALF))?$/.test(normalized)) return 'total_goals';
+  if(/^(?:FIRST|1ST) HALF TOTAL GOALS$/.test(normalized)) return 'total_goals';
+  if(/^(?:SECOND|2ND) HALF TOTAL GOALS$/.test(normalized)) return 'total_goals';
   if(/^TOTAL CORNERS(?:\s+(?:HT|1H|1ST HALF|FIRST HALF|2H|2ND HALF|SECOND HALF))?$/.test(normalized)) return 'total_corners';
   if(/^TOTAL CARDS(?:\s+(?:HT|1H|1ST HALF|FIRST HALF|2H|2ND HALF|SECOND HALF))?$/.test(normalized)) return 'total_cards';
   return null;
@@ -45,7 +46,13 @@ function explicitLine(row={}){ return number(row.line ?? row.handicap ?? row.tot
 function selectionLine(value){ const match=text(value).match(/(?:over|under|home|away)?\s*([+-]?\d+(?:\.\d+)?)/i); return match?number(match[1]):null; }
 function marketLabelLine(value){ const match=text(value).match(/\b([+-]?\d+(?:\.\d+)?)\b/); return match?number(match[1]):null; }
 function normalizedSelection(value){ const raw=text(value),match=raw.match(/^\s*(over|under|home|away)\b/i); return match?canonicalSelection(match[1]):canonicalSelection(raw); }
-function resolvedLine(row={},market={}){ const explicit=explicitLine(row); if(explicit!==null)return explicit; const fromSelection=selectionLine(row.selection??row.name??row.outcome??row.side); if(fromSelection!==null)return fromSelection; return marketLabelLine(market?.name||market?.market); }
+function documentedTotalsMaxLine(row={},market={}){
+  const max=number(row.max);
+  if(max===null||canonicalMarket(market?.name||market?.market)!=='total_goals')return null;
+  const selection=normalizedSelection(row.selection??row.name??row.outcome??row.side);
+  return selection==='over'||selection==='under'?max:null;
+}
+function resolvedLine(row={},market={}){ const explicit=explicitLine(row); if(explicit!==null)return explicit; const documentedMax=documentedTotalsMaxLine(row,market); if(documentedMax!==null)return documentedMax; const fromSelection=selectionLine(row.selection??row.name??row.outcome??row.side); if(fromSelection!==null)return fromSelection; return marketLabelLine(market?.name||market?.market); }
 function normalizeRow(row={},marketName,period,timestamp,bookmaker='Bet365',market={}){
   const decimalOdd=number(row.decimalOdd ?? row.odds ?? row.price ?? row.odd);
   const selection=normalizedSelection(row.selection ?? row.name ?? row.outcome ?? row.side);
@@ -97,4 +104,4 @@ function verifyBet365LiveCandidate(candidate={},quotes=[]){
   return{verified:true,status:'BET365_LIVE_QUOTE_VERIFIED',quote,humanReviewRequired:true};
 }
 
-module.exports={MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,LINE_REQUIRED_MARKETS,canonicalBookmaker,isBet365Bookmaker,bet365FeedPriority,canonicalMarket,canonicalSelection,canonicalPeriod,inferredPeriodFromMarketLabel,marketPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,explicitLine,selectionLine,marketLabelLine,normalizedSelection,resolvedLine,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,candidatePeriod,verifyBet365LiveCandidate};
+module.exports={MAX_LIVE_QUOTE_AGE_MS,MARKET_ALIASES,OUTCOME_KEYS,LINE_REQUIRED_MARKETS,canonicalBookmaker,isBet365Bookmaker,bet365FeedPriority,canonicalMarket,canonicalSelection,canonicalPeriod,inferredPeriodFromMarketLabel,marketPeriod,parseTimestamp,freshTimestamp,quoteRows,expandedRows,explicitLine,selectionLine,marketLabelLine,normalizedSelection,documentedTotalsMaxLine,resolvedLine,normalizeRow,normalizeLiveQuotes,normalizeBet365LiveQuotes,bet365MarketRows,bet365PayloadDiagnostics,candidateMarket,candidatePeriod,verifyBet365LiveCandidate};
