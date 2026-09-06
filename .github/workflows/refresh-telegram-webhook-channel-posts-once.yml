@@ -1,0 +1,48 @@
+name: Refresh Telegram Webhook Channel Posts Once
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/operations/private-telegram-bootstrap.js'
+      - '.github/workflows/refresh-telegram-webhook-channel-posts-once.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Wait for production deploy and refresh Telegram webhook
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" && -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::Worker production credentials missing'; exit 1; }
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          for attempt in 1 2 3 4; do
+            sleep 30
+            code=$(curl --silent --show-error --location --output webhook-refresh.json --write-out '%{http_code}' \
+              --request POST "$base/api/admin/telegram/private/bootstrap" \
+              --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+              --header 'content-type: application/json') || code=000
+            cat webhook-refresh.json 2>/dev/null || true
+            if [[ "$code" -ge 200 && "$code" -lt 300 ]] && jq -e '.ok==true' webhook-refresh.json >/dev/null 2>&1; then
+              exit 0
+            fi
+          done
+          echo '::error::Telegram webhook refresh failed after deploy wait'
+          exit 1
+      - name: Upload webhook refresh receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-webhook-channel-post-refresh-${{ github.run_id }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: webhook-refresh.json
