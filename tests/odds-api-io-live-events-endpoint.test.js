@@ -9,11 +9,10 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
-// 2026-08-30 (commit 14b9c696, "P0 LIVE: query Bet365-filtered catalog first"): the two-step
-// dedicated-then-fallback endpoint pair was replaced by a single Bet365-filtered /v3/events
-// query as the primary (and usually only) attempt, reducing LIVE catalog provider pressure --
-// confirmed current by the still-passing tests/ingestion/odds-api-io-live-bet365-catalog-first.test.js.
-test('uses the Bet365-filtered live events query as the sole primary attempt',async()=>{
+// The Bet365-filtered /v3/events query remains the primary attempt. The dedicated /v3/events/live
+// route is only a bounded fallback after a primary miss; production's verified LIVE scan does not
+// call this helper at all when there are no Bet365 query targets.
+test('uses the Bet365-filtered live events query as the sole primary attempt when it already returns coverage',async()=>{
   const calls=[];
   const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test'},async url=>{
     calls.push(new URL(url));
@@ -28,22 +27,25 @@ test('uses the Bet365-filtered live events query as the sole primary attempt',as
   assert.equal(result.attempts[0].mode,'status_live_bet365_primary');
 });
 
-test('returns no events without a second catalog query when the primary route is empty and no fixtures are given to recover',async()=>{
+test('direct helper may use one dedicated fallback after an empty primary catalog',async()=>{
   const calls=[];
   const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test'},async url=>{
     calls.push(new URL(url));
     return new Response(JSON.stringify([]),{status:200});
   },Date.parse('2026-07-23T14:10:00.000Z'),[]);
-  assert.equal(calls.length,1);
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].pathname,'/v3/events');
+  assert.equal(calls[1].pathname,'/v3/events/live');
   assert.equal(result.events.length,0);
-  assert.deepEqual(result.attempts.map(item=>item.mode),['status_live_bet365_primary']);
+  assert.deepEqual(result.attempts.map(item=>item.mode),['status_live_bet365_primary','dedicated_live_events_fallback']);
 });
 
-test('recovers an exact live fixture through participant lookup when the primary Bet365 catalog misses it',async()=>{
+test('recovers an exact live fixture through participant lookup when both catalog routes miss it',async()=>{
   const calls=[];
   const fixture={fixtureId:77,homeTeam:'Real Betis Balompie',awayTeam:'Sevilla'};
   const result=await adapter.fetchLiveCatalog({BETPRO_ODDS_API_IO_KEY:'test',BETPRO_LIVE_BET365_QUERY_LIMIT:'8'},async url=>{
     const parsed=new URL(url);calls.push(parsed);
+    if(parsed.pathname==='/v3/events/live')return new Response(JSON.stringify([]),{status:200});
     if(parsed.pathname==='/v3/participants')return new Response(JSON.stringify([{id:55,name:'Real Betis Balompie',sport:'football'}]),{status:200});
     if(parsed.pathname==='/v3/events'&&parsed.searchParams.has('participantId'))return new Response(JSON.stringify([
       {id:'pending',home:'Real Betis Balompie',away:'Sevilla',date:'2026-07-23T14:00:00.000Z',status:'pending'},
@@ -52,14 +54,15 @@ test('recovers an exact live fixture through participant lookup when the primary
     if(parsed.pathname==='/v3/events')return new Response(JSON.stringify([]),{status:200});
     throw new Error(`unexpected_${url}`);
   },Date.parse('2026-07-23T14:10:00.000Z'),[fixture]);
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,4);
   assert.equal(calls[0].pathname,'/v3/events');
-  assert.equal(calls[1].pathname,'/v3/participants');
-  assert.equal(calls[1].searchParams.get('search'),'Real Betis Balompie');
-  assert.equal(calls[2].pathname,'/v3/events');
-  assert.equal(calls[2].searchParams.get('participantId'),'55');
-  assert.equal(calls[2].searchParams.get('status'),'live');
-  assert.equal(calls[2].searchParams.get('bookmaker'),'Bet365');
+  assert.equal(calls[1].pathname,'/v3/events/live');
+  assert.equal(calls[2].pathname,'/v3/participants');
+  assert.equal(calls[2].searchParams.get('search'),'Real Betis Balompie');
+  assert.equal(calls[3].pathname,'/v3/events');
+  assert.equal(calls[3].searchParams.get('participantId'),'55');
+  assert.equal(calls[3].searchParams.get('status'),'live');
+  assert.equal(calls[3].searchParams.get('bookmaker'),'Bet365');
   assert.equal(result.events.length,1);
   assert.equal(result.events[0].id,'live-participant');
   assert.equal(result.attempts.at(-2).mode,'participant_search');
