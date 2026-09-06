@@ -15,7 +15,7 @@ function payload(updatedAt='2026-07-15T20:29:30.000Z'){
 test('normalizes fresh Bet365 live quotes with exact market, selection and line',()=>{
   const quotes=normalizeBet365LiveQuotes(payload(),nowMs);
   assert.equal(quotes.length,4);
-  assert.deepEqual(quotes[0],{ bookmaker:'Bet365',sourceBookmaker:'Bet365',market:'next_goal',period:'live',selection:'home',line:null,timestamp:'2026-07-15T20:29:30.000Z',decimalOdd:2.05 });
+  assert.deepEqual(quotes[0],{ bookmaker:'Bet365',sourceBookmaker:'Bet365',market:'next_goal',period:'live',selection:'home',line:null,timestamp:'2026-07-15T20:29:30.000Z',decimalOdd:2.05,sourceMarketLabel:'Next Goal' });
   assert.equal(quotes[1].market,'total_goals');
   assert.equal(quotes[1].line,2.5);
 });
@@ -42,10 +42,6 @@ test('never accepts another bookmaker as the mandatory reference',()=>{
   assert.equal(result.verified,false);
 });
 
-// Diagnostic-only: explains LIVE_MARKET_QUOTES_REQUIRED with real counts (raw rows seen, how many
-// carried a recognized market/valid selection/odd, how many survived the freshness gate) instead of
-// guessing. Reuses the same pure helpers normalizeLiveQuotes already relies on, so it cannot diverge
-// from the real verification behavior; it only counts, never mutates or re-fetches.
 test('bet365PayloadDiagnostics counts raw rows through each stage without changing normalization',()=>{
   const diagnostics=bet365PayloadDiagnostics(payload(),nowMs);
   assert.equal(diagnostics.bookmakersReceivedCount,1);
@@ -73,7 +69,7 @@ test('bet365PayloadDiagnostics distinguishes a row that exists but is dropped by
 
 test('bet365PayloadDiagnostics exposes age bands without relaxing the existing 60 second LIVE gate',()=>{
   const diagnosticPayload={ bookmakers:{ Bet365:[{ name:'Total Goals',period:'live',odds:[
-    { selection:'home',decimalOdd:2.01,updatedAt:new Date(nowMs-30_000).toISOString() },
+    { selection:'over',line:1.5,decimalOdd:2.01,updatedAt:new Date(nowMs-30_000).toISOString() },
     { selection:'over',line:2.5,decimalOdd:1.91,updatedAt:new Date(nowMs-120_000).toISOString() },
     { selection:'under',line:2.5,decimalOdd:1.95,updatedAt:new Date(nowMs-600_000).toISOString() },
     { selection:'away',decimalOdd:2.2,updatedAt:new Date(nowMs-960_000).toISOString() },
