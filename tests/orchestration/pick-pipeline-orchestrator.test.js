@@ -46,7 +46,8 @@ test('accepts object with events and exposes metrics', async () => {
   const result = await orchestratePickPipeline({ events });
   assert.deepEqual(result.metrics, {
     receivedEvents: 3,
-    normalizedEvents: 3,
+    normalizedEvents: 2,
+    upstreamBlockedExcludedFromCandidateEvaluation: 1,
     blockedOpportunities: 1,
     discardedOpportunities: 1,
     picksReadyForReview: 2,

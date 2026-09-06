@@ -1,16 +1,13 @@
 name: Bet365 clone postdeploy verify
 
 on:
-  workflow_run:
-    workflows: ["Deploy current main trigger"]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   verify-bet365-clone:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment: production
     env:
