@@ -32,8 +32,19 @@ const candidate={
   sportsEvidence:{thesis:'Hajduk sostiene la presión territorial y la producción ofensiva con ventaja clara en ocasiones.'},
   historicalEvidence:{
     available:true,
-    home:{matches:20,wins:12,draws:5,losses:3,recent10:{matches:10,wins:7,draws:2,losses:1},home:{matches:10,wins:8,draws:1,losses:1}},
-    away:{matches:20,wins:6,draws:5,losses:9,recent10:{matches:10,wins:3,draws:2,losses:5},away:{matches:10,wins:2,draws:3,losses:5}}
+    analysedHomeFixtures:20,
+    analysedAwayFixtures:20,
+    analysedHeadToHead:0,
+    home:{
+      matches:20,wins:12,draws:5,losses:3,recent10:{matches:10,wins:7,draws:2,losses:1},
+      winByOnePct:30,winByTwoPlusPct:30,goalsForPerMatch:1.75,goalsAgainstPerMatch:0.95,goalDifferencePerMatch:0.80,
+      home:{matches:10,wins:8,draws:1,losses:1,winByOnePct:30,winByTwoPlusPct:50,goalsForPerMatch:2.0,goalsAgainstPerMatch:0.8,goalDifferencePerMatch:1.2}
+    },
+    away:{
+      matches:20,wins:6,draws:5,losses:9,recent10:{matches:10,wins:3,draws:2,losses:5},
+      lossByOnePct:20,lossByTwoPlusPct:25,
+      away:{matches:10,wins:2,draws:3,losses:5,lossByOnePct:20,lossByTwoPlusPct:30}
+    }
   },
   fixtureDetails:{country:'Croacia',competition:'HNL'}
 };
@@ -58,14 +69,12 @@ test('CEO Telegram dossier is decision-first and contains no legacy/empty langua
   assert.match(copy,/Modelo BetPro <b>70\.0%<\/b>/);
   assert.match(copy,/Bet365 implica/);
   assert.match(copy,/POR QUÉ TIENE SENTIDO/);
-  // 2026-08-31 (commit 132d3e17, "show full-sample market history and H2H in LIVE dossier"):
-  // the history section header is now HISTÓRICO PROFUNDO.
   assert.match(copy,/HISTÓRICO PROFUNDO/);
   assert.match(copy,/HNK Hajduk Split/);
   assert.match(copy,/local/);
+  assert.match(copy,/ganó por 2\+/);
+  assert.match(copy,/DG\/partido/);
+  assert.match(copy,/Uso del histórico/);
   assert.doesNotMatch(copy,/formato de datos anterior|no disponible en este expediente|undefined|null/i);
-  // "—" is also the intentional Market — Selection separator (exactly one, in the APUESTA line)
-  // as well as the placeholder for a genuinely missing value -- with this candidate's complete
-  // data, only the one separator use should appear.
   assert.equal((copy.match(/—/g)||[]).length,1);
 });
