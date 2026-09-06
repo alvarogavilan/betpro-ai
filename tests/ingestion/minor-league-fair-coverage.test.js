@@ -29,9 +29,13 @@ test('exact-overlap PREMATCH pool still reserves rotating capacity for active se
   assert.notDeepEqual(secondSecondary,firstSecondary,'secondary league coverage must rotate across cycles');
 });
 
-test('fast LIVE lane keeps full-fixture rotation and allows four signal-ready Bet365 checks per minute',()=>{
+test('fast LIVE lane monitors the full practical universe while keeping expensive deep checks bounded',()=>{
   const source=fs.readFileSync(path.join(__dirname,'../../src/runtime/live-fast-cycle-v53.js'),'utf8');
   assert.match(source,/const FAST_SCAN_LIMIT=20;/);
+  assert.match(source,/const FAST_UNIVERSE_RECORD_LIMIT=250;/);
   assert.match(source,/const FAST_BET365_QUERY_LIMIT=4;/);
+  assert.match(source,/telemetry\.fullUniverse=rows\.slice\(0,FAST_UNIVERSE_RECORD_LIMIT\)/);
+  assert.match(source,/bet365CatalogCount:bet365Count/);
+  assert.match(source,/monitoringMode:'FULL_UNIVERSE_LIGHTWEIGHT_PLUS_ROTATING_DEEP_SCAN'/);
   assert.match(source,/const nextCursor=\(cursor\+FAST_SCAN_LIMIT\)%rows\.length;/);
 });
