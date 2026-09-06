@@ -1,0 +1,48 @@
+name: Deliver Approved Pick Via Production Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/approved-pick-delivery-request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-approved-pick-worker-delivery
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deliver through production Worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" && -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::Worker production credentials missing'; exit 1; }
+          jq -e '.recordId and (.recordId|length>0)' ops/approved-pick-delivery-request.json >/dev/null
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output delivery-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/deliver" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @ops/approved-pick-delivery-request.json)
+          jq . delivery-response.json
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || exit 1
+          jq -e '.ok==true and (.delivery.sent==true or .idempotent==true)' delivery-response.json >/dev/null
+      - name: Upload delivery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: approved-pick-worker-delivery-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: warn
+          path: delivery-response.json
