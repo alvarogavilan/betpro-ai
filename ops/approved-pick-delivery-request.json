@@ -1,6 +1,6 @@
 {
   "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "requestedBy": "CEO_ALVARO",
-  "reason": "Retry canonical Telegram delivery after production destination-alias compatibility fix. Preserve original approval and later threaded settlement replies.",
-  "nonce": "2026-09-06-botafogo-2"
+  "reason": "Retry canonical Telegram delivery using production Shadow-receipt destination recovery. Preserve original approval, daily numbering and threaded settlement replies.",
+  "nonce": "2026-09-06-botafogo-3"
 }
