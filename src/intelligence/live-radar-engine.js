@@ -151,8 +151,15 @@ function recommendedMarkets(event = {}, values, dominantSide, score, signals = [
   if ((totalXg >= 1.2 || totalShotsOnTarget >= 5) && (minute === null || minute <= 78)) {
     addMarket(markets, 'total_goals_live', 'over', 'Volumen ofensivo agregado compatible con más goles.', commonEvidence);
   }
-  if (firstHalf && minute !== null && minute >= 8 && minute <= 40 && (totalXg >= 0.65 || totalShotsOnTarget >= 3)) {
-    addMarket(markets, 'first_half_total_goals_live', 'over', 'Producción ofensiva de primera parte suficiente para valorar una línea 1H exacta.', { ...commonEvidence, period: '1h' });
+  // First-half overs are extremely time-sensitive. The previous rule allowed a candidate as late
+  // as 40' with only xG >= 0.65 OR 3 shots on target, which can surface a weak "one more goal"
+  // thesis with barely any time left. Fail closed unless several independent attacking signals
+  // agree, the chance is still temporally meaningful, and the observed volume is mature enough.
+  const firstHalfGoalEvidenceMature = firstHalf && minute !== null && minute >= 8 && minute <= 34
+    && score >= 64 && signalCount >= 3
+    && totalXg >= 0.8 && totalShotsOnTarget >= 3 && totalShots >= 7;
+  if (firstHalfGoalEvidenceMature) {
+    addMarket(markets, 'first_half_total_goals_live', 'over', 'Producción ofensiva 1H respaldada por xG, remates y señales convergentes con tiempo suficiente.', { ...commonEvidence, period: '1h', firstHalfGoalEvidenceMature: true });
   }
   if (goals.home === 0 && goals.away === 0 && totalXg >= 1.4 && totalShotsOnTarget >= 4 && (minute === null || minute <= 70)) {
     addMarket(markets, 'btts_live', 'yes', 'Ambos equipos siguen sin marcar pese a producción ofensiva conjunta.', commonEvidence);
