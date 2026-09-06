@@ -52,3 +52,17 @@ test('player props and correct score are analyzed but never auto-published',()=>
   assert.equal(taxonomy.analyzedMarketQuote({market:'correct_score'}),true);
   assert.equal(taxonomy.autoEligibleMarketQuote({market:'correct_score',period:'full_match'}),false);
 });
+
+test('full Bet365 payload analysis preserves team cards and clean sheet team identity from event context',()=>{
+  const nowMs=Date.parse('2026-09-06T21:00:00.000Z');
+  const payload={
+    id:'bot-1',home:'Botafogo',away:'Palmeiras',updatedAt:'2026-09-06T20:59:30.000Z',
+    bookmakers:{Bet365:[
+      {name:'Botafogo Cards',updatedAt:'2026-09-06T20:59:30.000Z',odds:[{selection:'Over 2.5',odds:'1.72'},{selection:'Under 2.5',odds:'2.00'}]},
+      {name:'Botafogo Clean Sheet',updatedAt:'2026-09-06T20:59:30.000Z',odds:[{selection:'Yes',odds:'2.80'},{selection:'No',odds:'1.40'}]}
+    ]}
+  };
+  const rows=analysis.normalizePayloadAllMarkets(payload,nowMs);
+  assert.ok(rows.some(q=>q.family==='team_cards'&&q.team==='home'&&q.selection==='under'&&q.line===2.5&&q.decimalOdd===2));
+  assert.ok(rows.some(q=>q.family==='clean_sheet'&&q.team==='home'&&q.selection==='yes'&&q.decimalOdd===2.8));
+});

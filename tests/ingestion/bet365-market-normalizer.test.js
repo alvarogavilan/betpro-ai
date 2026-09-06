@@ -43,12 +43,6 @@ test('normalizes periods, lines, teams and players without losing Bet365 identit
   assert.equal(quotes.every(q => q.bookmaker==='Bet365'), true);
 });
 
-// 2026-09-05 (CTO P0, real production evidence): real API-Football Asian/European Handicap
-// payloads label each outcome with the actual team name plus its signed line (e.g.
-// "Real Madrid -0.5"), never the literal "Home"/"Away" words match_winner/1X2 uses --
-// canonicalSelection() alone (no fixture context) rejected every one of these as unresolvable,
-// so asian_handicap/european_handicap quotes were silently dropped as market_incomplete before
-// ever reaching consensus or the independent probability model. This proves the fix.
 test('teamNameSelection resolves a real team-name-plus-line label to home/away', () => {
   assert.equal(teamNameSelection('Real Madrid -0.5', { homeTeam: 'Real Madrid', awayTeam: 'Barcelona' }), 'home');
   assert.equal(teamNameSelection('Barcelona +0.5', { homeTeam: 'Real Madrid', awayTeam: 'Barcelona' }), 'away');
@@ -86,4 +80,36 @@ test('team-name selection resolution never affects markets whose real labels are
 test('canonicalSelection itself is unchanged by this fix (no context parameter added to its signature)', () => {
   assert.equal(canonicalSelection('Home'), 'home');
   assert.equal(canonicalSelection('Real Madrid -0.5'), 'real_madrid_-0.5', 'without family+context awareness, canonicalSelection still falls back to its existing generic slug behavior');
+});
+
+test('team-specific Bet365 cards market keeps the exact team dimension', () => {
+  const markets=[{
+    name:'Botafogo Cards',
+    updatedAt:'2026-09-06T18:58:00.000Z',
+    odds:[
+      {selection:'Over 2.5',odds:'1.72'},
+      {selection:'Under 2.5',odds:'2.00'}
+    ]
+  }];
+  const quotes=normalizeBet365MarketRows(markets,{context:{homeTeam:'Botafogo',awayTeam:'Palmeiras'}});
+  assert.equal(quotes.length,2);
+  assert.ok(quotes.every(q=>q.family==='team_cards'));
+  assert.ok(quotes.every(q=>q.team==='home'));
+  assert.ok(quotes.find(q=>q.selection==='under'&&q.line===2.5&&q.decimalOdd===2));
+});
+
+test('clean sheet yes/no is never detached from the named team', () => {
+  const markets=[{
+    name:'River Plate Clean Sheet',
+    updatedAt:'2026-09-06T21:50:00.000Z',
+    odds:[
+      {selection:'Yes',odds:'4.33'},
+      {selection:'No',odds:'1.20'}
+    ]
+  }];
+  const quotes=normalizeBet365MarketRows(markets,{context:{homeTeam:'River Plate',awayTeam:'Independ. Rivadavia'}});
+  assert.equal(quotes.length,2);
+  assert.ok(quotes.every(q=>q.family==='clean_sheet'));
+  assert.ok(quotes.every(q=>q.team==='home'));
+  assert.ok(quotes.find(q=>q.selection==='yes'&&q.decimalOdd===4.33));
 });

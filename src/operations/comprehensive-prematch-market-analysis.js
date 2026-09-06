@@ -30,7 +30,8 @@ function freshTimestamp(market={},payload={},nowMs=Date.now()){
 }
 function normalizeBookmakerMarkets(bookmaker,markets=[],payload={},nowMs=Date.now()){
   const fresh=(Array.isArray(markets)?markets:[]).flatMap(market=>{const timestamp=freshTimestamp(market,payload,nowMs);return timestamp?[{...market,updatedAt:timestamp,timestamp}]:[];});
-  return fullMarketNormalizer.normalizeBet365MarketRows(fresh,{bookmaker:clean(bookmaker),timestamp:payload.updatedAt||null}).filter(taxonomy.analyzedMarketQuote);
+  const context={homeTeam:clean(payload.home||payload.homeTeam),awayTeam:clean(payload.away||payload.awayTeam)};
+  return fullMarketNormalizer.normalizeBet365MarketRows(fresh,{bookmaker:clean(bookmaker),timestamp:payload.updatedAt||null,context}).filter(taxonomy.analyzedMarketQuote);
 }
 function normalizePayloadAllMarkets(payload={},nowMs=Date.now()){return Object.entries(payload?.bookmakers||{}).flatMap(([bookmaker,markets])=>normalizeBookmakerMarkets(bookmaker,markets,payload,nowMs));}
 function requiredSelections(quote={}){return taxonomy.requiredSelectionsForMarket(quote);}
