@@ -29,12 +29,12 @@ jobs:
           set -euo pipefail
           [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]] || { echo '::error::BETPRO_WORKER_BASE_URL missing'; exit 1; }
           [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::BETPRO_ADMIN_TOKEN missing'; exit 1; }
-      - name: Queue CEO-approved pick through production X runtime
+      - name: Queue CEO-approved content through production X runtime
         shell: bash
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          jq '{id:"x-pick-espanyol-sevilla-cards-20260906",kind:"PICK",content,evidenceReference,shadowRecordId,humanReviewApproved,approvedBy,approvalReference,maxAttempts:1}' ops/urgent-approved-x.json > x-enqueue.json
+          jq '{id:(.id // ("x-approved-" + .retryNonce)),kind:(.kind // "PICK"),content,evidenceReference,shadowRecordId,humanReviewApproved,approvedBy,approvalReference,maxAttempts:1}' ops/urgent-approved-x.json > x-enqueue.json
           code=$(curl --silent --show-error --location --output x-enqueue-response.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/marketing/x/enqueue" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
