@@ -1,6 +1,6 @@
 {
   "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "requestedBy": "CEO_ALVARO",
-  "reason": "Retry canonical Telegram delivery after the final fanout recovery runtime is confirmed deployed. Preserve original approval, enriched reasoning, daily numbering and threaded settlement replies.",
-  "nonce": "2026-09-06-botafogo-5"
+  "reason": "Retry canonical Telegram delivery after CEO re-sent /betpro_free and /betpro_premium on the refreshed webhook. Preserve numbering, enriched reasoning and threaded settlement replies.",
+  "nonce": "2026-09-06-botafogo-6"
 }
