@@ -5,11 +5,12 @@ const { summarizeForm, knockoutStageContext, deriveFirstLegContext, recentRowsFo
 const TEAM_ID = 501;
 const OPPONENT_ID = 999;
 
-function row({ isHome, scored, conceded, id, leagueId = 39, leagueCountry = 'England' }) {
+function row({ isHome, scored, conceded, id, leagueId = 39, leagueCountry = 'England', halftime }) {
   return {
     fixture: { id, date: `2026-0${1 + (id % 8)}-01T18:00:00Z`, status: { short: 'FT' } },
     teams: { home: { id: isHome ? TEAM_ID : OPPONENT_ID }, away: { id: isHome ? OPPONENT_ID : TEAM_ID } },
     goals: { home: isHome ? scored : conceded, away: isHome ? conceded : scored },
+    ...(halftime ? { score: { halftime: { home: isHome ? halftime.scored : halftime.conceded, away: isHome ? halftime.conceded : halftime.scored } } } : {}),
     league: { id: leagueId, country: leagueCountry }
   };
 }
@@ -36,6 +37,25 @@ test('summarizeForm never pads or estimates a venue split thinner than what was 
   assert.equal(form.venueSplit.home.wins, 10);
   assert.equal(form.venueSplit.away.matches, 5);
   assert.equal(form.venueSplit.away.losses, 5);
+});
+
+// 2026-09-05 (CTO P0): "Over 0.5 goles 1a parte" -- summarizeForm now also attaches firstHalf
+// (team-first-half-goal-form.js, PR #1355) from the same real rows, zero new API calls.
+test('summarizeForm attaches real first-half team form from the same fetched rows -- no fabrication when halftime scores are missing', () => {
+  const withoutHalftime = summarizeForm(rows, TEAM_ID);
+  assert.equal(withoutHalftime.firstHalf.available, false, 'none of these rows carry a real score.halftime -- must fail closed, not fabricate one');
+
+  const withHalftime = [
+    ...Array.from({ length: 10 }, (_, i) => row({ isHome: true, scored: 2, conceded: 0, id: i + 1, halftime: { scored: 1, conceded: 0 } })),
+    ...Array.from({ length: 5 }, (_, i) => row({ isHome: false, scored: 0, conceded: 1, id: i + 20, halftime: { scored: 0, conceded: 1 } }))
+  ];
+  const form = summarizeForm(withHalftime, TEAM_ID);
+  assert.equal(form.firstHalf.available, true);
+  // relevantVenue defaults to 'home' and the 10 real home-venue halftime rows already meet
+  // MIN_FIRST_HALF_TEAM_SAMPLE (5), so the venue-specific split is used, not the blended 15.
+  assert.equal(form.firstHalf.matches, 10);
+  assert.equal(form.firstHalf.sampleSource, 'venue_split');
+  assert.ok(Math.abs(form.firstHalf.averageGoalsFor - 1) < 1e-9);
 });
 
 test('summarizeForm with a thin real sample reports the true, smaller sampleSizeAvailable rather than fabricating depth', () => {

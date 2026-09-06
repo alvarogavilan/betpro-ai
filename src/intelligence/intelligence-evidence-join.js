@@ -1,5 +1,6 @@
 const { requestApiFootballRows } = require('./api-football-backpressure');
 const { resolveApiFootballBaseUrl } = require('../ingestion/api-football-proxy-base-url');
+const { summarizeFirstHalfTeamForm } = require('./team-first-half-goal-form');
 const DEFAULT_API_BASE = 'https://v3.football.api-sports.io';
 const MAX_KICKOFF_SKEW_MS = 10 * 60 * 1000;
 const RECENT_MATCH_LIMIT = 5;
@@ -218,7 +219,12 @@ function summarizeForm(rows = [], teamId, relevantVenue = 'home', options = {}) 
   const bands = { last5: top, last10: aggregateResults(all.slice(0, 10)), last20: aggregateResults(all.slice(0, 20)), season: aggregateResults(seasonAll) };
   const venueSplit = { home: aggregateResults(all.filter(item => item.venue === 'home')), away: aggregateResults(all.filter(item => item.venue === 'away')) };
   const weighted = weightedFormProfile(all, relevantVenue, targetCompetition);
-  return { ...top, bands, venueSplit, weighted, sampleSizeAvailable: all.length, seasonSampleSizeAvailable: seasonAll.length };
+  // 2026-09-05 (CTO P0): "Over 0.5 goles 1a parte" -- summarizeFirstHalfTeamForm (PR #1355) reads
+  // the real score.halftime rows already fetched here for full-match form, zero new API calls.
+  // Attached alongside the existing fields so sporting-probability-model.js's deriveFirstHalfLambdas
+  // can use it; every other reader of summarizeForm's return value is unaffected by this addition.
+  const firstHalf = summarizeFirstHalfTeamForm(rows, teamId, relevantVenue);
+  return { ...top, bands, venueSplit, weighted, firstHalf, sampleSizeAvailable: all.length, seasonSampleSizeAvailable: seasonAll.length };
 }
 // OBJETIVO 3 (2026-08-03): "calendario ... que cambie la probabilidad" -- rest days since each
 // team's last real completed match, computed ONLY from fixture dates already fetched for the
