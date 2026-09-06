@@ -73,7 +73,7 @@ jobs:
             jq -n --arg outcome "$SCAN_OUTCOME" --arg http "$HTTP_CODE" '{ok:false,scanUnavailable:true,outcome:$outcome,httpCode:($http|select(length>0))}' > scan-safe.json
           fi
           if [ -s status.json ] && jq -e . status.json >/dev/null 2>&1; then
-            jq '{ok,scheduler,feed,privateReview,firstVerifiedPrivateReview,forceScan,forceOnce,pickLanes}' status.json > status-safe.json
+            jq '{ok,scheduler,feed,privateReview,firstVerifiedPrivateReview,forceScan,forceOnce,pickLanes,leagueDiscovery,apiFootballQuota}' status.json > status-safe.json
           else
             jq -n --arg outcome "$STATUS_OUTCOME" '{ok:false,statusUnavailable:true,outcome:$outcome}' > status-safe.json
           fi

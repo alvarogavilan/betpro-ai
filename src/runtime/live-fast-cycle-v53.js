@@ -11,6 +11,13 @@ const ROTATION_KEY='betpro:live-fast:rotation:v1';
 const FAST_SCAN_LIMIT=20;
 const FAST_BET365_QUERY_LIMIT=4;
 const FAST_HISTORY_LIMIT=1;
+// 2026-09-06 (CTO P0, real production evidence): the API-Football Ultra plan (75,000 requests/day,
+// confirmed via real response headers) replaces the exhausted Pro-tier quota this value of 1 was
+// sized for. A real forced cycle today showed 19-20 real LIVE fixtures genuinely eligible for
+// statistics recovery every minute while only 1 ever got checked, so real signal already present
+// upstream (Bet365-matched fixtures, real live data) never converted into a market signal at all.
+const FAST_STATISTICS_RECOVERY_LIMIT=10;
+const FAST_EMPTY_STATISTICS_ATTEMPTS=2;
 const DEEP_LIVE_MINUTES=new Set([10,25,40,55]);
 
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -59,8 +66,8 @@ export async function runFastLiveCycle(env={},options={}){
       scanLimit:FAST_SCAN_LIMIT,
       bet365QueryLimit:FAST_BET365_QUERY_LIMIT,
       historicalContextLimit:FAST_HISTORY_LIMIT,
-      statisticsRecoveryLimit:1,
-      emptyStatisticsAttempts:1
+      statisticsRecoveryLimit:FAST_STATISTICS_RECOVERY_LIMIT,
+      emptyStatisticsAttempts:FAST_EMPTY_STATISTICS_ATTEMPTS
     });
   }catch(err){error=text(err?.message||err);}
   const privateEnv=await withPrivateReviewTelegramEnv(env);

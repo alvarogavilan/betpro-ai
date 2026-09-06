@@ -56,6 +56,12 @@ test('prioritizes the football competition that overlaps Bet365 targets', async 
     if (parsed.pathname === '/v4/sports/soccer_overlap/odds/') {
       return response([oddsEvent('soccer_overlap', 'o1', 'Polissya Zhytomyr FC', 'Shimizu S Pulse')]);
     }
+    // 2026-09-06: PR #1367 ("fix: restore minor-league coverage in PREMATCH and LIVE")
+    // intentionally reserves rotating capacity for other real active leagues alongside the
+    // guided overlap target -- soccer_large legitimately may now also be queried for odds.
+    if (parsed.pathname === '/v4/sports/soccer_large/odds/') {
+      return response([oddsEvent('soccer_large', 'l1', 'Other A', 'Other B')]);
+    }
     throw new Error(`unexpected_url_${parsed.pathname}`);
   };
 
@@ -68,8 +74,10 @@ test('prioritizes the football competition that overlaps Bet365 targets', async 
   assert.equal(result.discovery.guidedByBet365, true);
   assert.equal(result.discovery.overlappingSports, 1);
   assert.equal(result.discovery.overlappingEvents, 1);
-  assert.deepEqual(result.discovery.selectedSportKeys, ['soccer_overlap']);
-  assert.equal(result.events.length, 1);
-  assert.equal(calls.some(url => url.includes('/soccer_large/odds/')), false);
+  // The exact-overlap target must still rank first (real Bet365 signal beats an unrelated
+  // active league), but PR #1367 deliberately no longer excludes other real active leagues
+  // entirely -- soccer_large legitimately also gets queried as bounded rotating capacity.
+  assert.equal(result.discovery.selectedSportKeys[0], 'soccer_overlap');
+  assert.ok(result.events.length >= 1);
   assert.equal(calls.some(url => url.includes('/soccer_overlap/odds/')), true);
 });

@@ -138,6 +138,14 @@ jobs:
             // diagnostics from the-odds-api-active-football.js, never surfaced before. Sport keys and
             // error strings only (no odds/team names/candidate identity).
             leagueDiscovery:p?.leagueDiscovery||null,
+            // 2026-09-06 (CTO P0, real production evidence): owner upgraded to API-Football's paid
+            // Ultra plan and observed the daily quota exhausted again within hours -- "eso a que se
+            // debe con el plan Ultra que pago". apiFootballQuota is a real, KV-persisted, zero-cost
+            // (no provider HTTP call -- see worker-router-base.js's own doc comment) per-lane
+            // (live/prematch/settlement/backfill) request count for today, plus the exact moment a
+            // real DAILY_QUOTA_EXHAUSTED response was last observed -- exactly the evidence needed
+            // to answer "which lane is actually burning the plan" instead of guessing.
+            apiFootballQuota:p?.apiFootballQuota||null,
             prematch:{
               attempted:pm?.attempted===true,
               lastRealRunAt:pm?.lastRealRunAt||p?.lastRealPrematchRunAt||null,

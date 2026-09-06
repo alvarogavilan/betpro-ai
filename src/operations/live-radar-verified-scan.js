@@ -20,7 +20,20 @@ const API_FOOTBALL_BASE = 'https://v3.football.api-sports.io';
 const DEFAULT_EMPTY_STATS_ATTEMPTS = 1;
 const MAX_EMPTY_STATS_ATTEMPTS = 2;
 const DEFAULT_STATS_RECOVERY_LIMIT = 2;
-const MAX_STATS_RECOVERY_LIMIT = 2;
+// 2026-09-06 (CTO P0, real production evidence): this ceiling was sized for the exhausted/Pro-tier
+// API-Football quota (daily-limit errors were real and frequent). The owner has since upgraded to
+// the Ultra plan (75,000 requests/day, confirmed via real response headers) -- a real forced cycle
+// today showed 12 LIVE fixtures received and 19-20 genuinely eligible for statistics recovery, but
+// only 1 (the caller-configured value, itself bounded by the old ceiling of 2) ever got real
+// statistics per minute, so LIVE_STATS_MISSING/LIVE_STATS_RECOVERY_NOT_ELIGIBLE persisted even
+// though real signal was available. Raising the CEILING only (DEFAULT_STATS_RECOVERY_LIMIT stays
+// 2 for any caller that doesn't explicitly opt into more) lets live-fast-cycle-v53.js's own
+// explicit per-minute configuration (below) actually use the now-real quota headroom -- worst
+// case ~10 fixtures x up to 2 statistics attempts each = 20 real API-Football calls/minute,
+// nowhere near either the account's real per-minute limit or its new daily one. No evidence,
+// Bet365, EV, committee or human-review gate is touched -- this only changes how many real
+// fixtures get a chance to have their real statistics checked.
+const MAX_STATS_RECOVERY_LIMIT = 10;
 const DEFAULT_LIVE_SCAN_LIMIT = 20;
 const MAX_LIVE_SCAN_LIMIT = 20;
 const DEFAULT_BET365_QUERY_LIMIT = 8;

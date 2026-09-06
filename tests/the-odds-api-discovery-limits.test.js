@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   DEFAULT_SPORT_SCAN_LIMIT,
+  MAX_SPORT_SCAN_LIMIT,
   DEFAULT_ODDS_SPORT_LIMIT,
   MAX_GUIDED_ODDS_SPORT_LIMIT,
   resolveDiscoveryLimits
@@ -16,11 +17,15 @@ test('without a Bet365 catalog, configured limits below the default are honored'
   }, []), { scanLimit: 24, oddsSportLimit: 2, guidedByBet365Catalog: false });
 });
 
+// 2026-09-06: PR #1367 raised the free (zero-credit, discovery-only) scan breadth ceiling from
+// DEFAULT_SPORT_SCAN_LIMIT (40) to MAX_SPORT_SCAN_LIMIT (100) -- scanLimit only bounds how many
+// /events discovery calls are made, which the docs confirm are free, so 90 is now genuinely
+// "honored", not clamped down to the old default.
 test('without a Bet365 catalog, configured limits up to the hard cap are honored', () => {
   assert.deepEqual(resolveDiscoveryLimits({
     BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT: '90',
     BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT: '20'
-  }, []), { scanLimit: DEFAULT_SPORT_SCAN_LIMIT, oddsSportLimit: MAX_GUIDED_ODDS_SPORT_LIMIT, guidedByBet365Catalog: false });
+  }, []), { scanLimit: 90, oddsSportLimit: MAX_GUIDED_ODDS_SPORT_LIMIT, guidedByBet365Catalog: false });
 });
 
 test('with no configuration, both lanes fall back to their defaults', () => {
@@ -53,7 +58,7 @@ test('a Bet365 catalog caps a runaway configured value at the guided maximum, ne
   assert.deepEqual(resolveDiscoveryLimits({
     BETPRO_THE_ODDS_API_SPORT_SCAN_LIMIT: '99999',
     BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT: '99999'
-  }, TARGETS), { scanLimit: DEFAULT_SPORT_SCAN_LIMIT, oddsSportLimit: MAX_GUIDED_ODDS_SPORT_LIMIT, guidedByBet365Catalog: true });
+  }, TARGETS), { scanLimit: MAX_SPORT_SCAN_LIMIT, oddsSportLimit: MAX_GUIDED_ODDS_SPORT_LIMIT, guidedByBet365Catalog: true });
 });
 
 test('invalid configured input fails closed to the safe default in every lane', () => {

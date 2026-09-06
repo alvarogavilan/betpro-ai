@@ -31,6 +31,9 @@ import { oddsApiIoVerifyConsoleResponse } from './odds-api-io-verify-console.js'
 import { liveRadarConsoleResponse } from './live-radar-console.js';
 import { interactiveBibleConsoleResponse } from './interactive-bible-console.js';
 import { pickApprovalConsoleResponse } from './pick-approval-console.js';
+import readinessService from '../operations/readiness-service.js';
+
+const { apiFootballQuotaStatus } = readinessService;
 
 const PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:last:v1';
 const FIRST_VERIFIED_PRIVATE_REVIEW_STATUS_KEY='scheduler:private-review:first-verified:v1';
@@ -168,10 +171,19 @@ function leagueDiscoveryFromCachedFeed(cached){
     oddsRequestFailures:Array.isArray(discovery.oddsRequestFailures)?discovery.oddsRequestFailures.map(row=>({sportKey:row?.sportKey||null,error:row?.error||null})):[]
   };
 }
+// 2026-09-06 (CTO P0, real production evidence: API-Football's Ultra-plan daily quota was
+// observed fully exhausted again within hours -- owner asks "por que" with a paid plan).
+// apiFootballQuotaStatus() (readiness-service.js) already computes the real, KV-persisted,
+// per-lane (live/prematch/settlement/backfill) request count for today plus the exact moment a
+// real DAILY_QUOTA_EXHAUSTED response was last observed -- it was previously wired ONLY into the
+// provider-calling POST /api/operations/readiness/run report, so answering "why" required
+// deliberately spending more quota just to read it. It is a pure KV read (see its own doc
+// comment: never a real API-Football HTTP call), so surfacing it here on the already-zero-cost
+// GET /api/operations/pick-status costs nothing extra and makes every future scan self-explaining.
 async function publicPickStatus(env){
   const scheduler=await cronScheduler.schedulerPublicStatus(env);
-  const [privateReview,firstVerifiedPrivateReview,pickLanes,cachedFeed]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env),readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY)]);
-  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),expectedValueDecomposition:expectedValueDecompositionFromCachedFeed(cachedFeed),leagueDiscovery:leagueDiscoveryFromCachedFeed(cachedFeed),verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true,expectedValueDecompositionAggregateOnly:true,marketCoveragePositiveValueIsPreEvaluationSignalNotFinalEv:true,leagueDiscoveryAggregateOnly:true}};
+  const [privateReview,firstVerifiedPrivateReview,pickLanes,cachedFeed,apiFootballQuota]=await Promise.all([readPrivateReviewStatus(env),readFirstVerifiedPrivateReviewStatus(env),readPickLaneOperationalStatus(env),readJsonKey(env?.LIVE_KV,FEED_RESULT_CACHE_KEY),apiFootballQuotaStatus(env)]);
+  return{...scheduler,privateReview,firstVerifiedPrivateReview,pickLanes,marketCoverage:marketCoverageFromCachedFeed(cachedFeed),expectedValueDecomposition:expectedValueDecompositionFromCachedFeed(cachedFeed),leagueDiscovery:leagueDiscoveryFromCachedFeed(cachedFeed),apiFootballQuota,verifiedPrivateReceiptEver:hasVerifiedPrivateReceipt(firstVerifiedPrivateReview),safety:{...(scheduler.safety||{}),telegramReceiptIdsExposed:false,privateReviewReadOnly:true,verifiedReceiptProofImmutable:true,pickLaneDetailsRedacted:true,marketCoverageAggregateOnly:true,expectedValueDecompositionAggregateOnly:true,marketCoveragePositiveValueIsPreEvaluationSignalNotFinalEv:true,leagueDiscoveryAggregateOnly:true,apiFootballQuotaReadOnlyKvNoProviderCost:true}};
 }
 function privateReviewCycleLimit(env={}){
   return Math.max(1,Math.min(MAX_PRIVATE_REVIEW_MAX_PER_CYCLE,Math.floor(numeric(env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE,DEFAULT_PRIVATE_REVIEW_MAX_PER_CYCLE))));

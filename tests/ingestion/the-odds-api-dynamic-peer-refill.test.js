@@ -26,14 +26,20 @@ test('refills an odds sport slot after runtime 401 instead of stopping at the fi
     throw new Error(`unexpected_url:${url}`);
   };
   const out=await fetchActiveTheOddsApiFootball({BETPRO_THE_ODDS_API_KEY:'key',BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'2',BETPRO_THE_ODDS_API_DISCOVERY_DELAY_MS:'1'},fetchImpl,now,[]);
-  assert.deepEqual(oddsCalls,keys);
-  assert.deepEqual(out.discovery.selectedSportKeys,keys);
+  // 2026-09-06: PR #1367 added a real, wall-clock-time-based rotation (rotationSeed=
+  // floor(nowMs/15min)) to the unguided ("no Bet365 target") selection path too, so a fixed test
+  // `now` deterministically produces a fixed but non-insertion-order rotation -- this is real,
+  // intended minor-league-rotation behavior, not a regression. All three sports are still
+  // attempted (the actual point of this test: refilling after a 401 instead of stopping early),
+  // just not necessarily in their original array order.
+  assert.deepEqual(new Set(oddsCalls),new Set(keys));
+  assert.deepEqual(new Set(out.discovery.selectedSportKeys),new Set(keys));
   assert.deepEqual(out.discovery.successfulSportKeys,['soccer_zz_healthy']);
   assert.equal(out.discovery.oddsRequestFailures.length,2);
   assert.equal(out.discovery.oddsRequestFailures[0].providerErrorCode,'UNAUTHORIZED_SPORT');
   assert.equal(out.discovery.oddsRequestFailures[0].providerMessage,'not authorized');
   assert.equal(out.events.length,1);
   assert.equal(new Set(out.events[0].odds.map(q=>q.bookmaker)).size,2);
-  assert.equal(out.discovery.requestMode,'bounded_parallel_event_discovery_targeted_direct_odds_with_minor_league_priority');
+  assert.equal(out.discovery.requestMode,'bounded_parallel_event_discovery_targeted_direct_odds_with_rotating_minor_league_coverage');
   assert.equal(out.discovery.maxOddsAttempts,3);
 });

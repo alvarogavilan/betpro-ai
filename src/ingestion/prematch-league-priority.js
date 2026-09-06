@@ -31,21 +31,34 @@ function balancePrematchDiscoveryRows(rows=[],successTarget=5){
   const target=Math.max(1,Number(successTarget)||5);
   if(ranked.length<=1||target<2)return ranked;
 
-  const first=ranked.slice(0,target);
   const nonMajor=ranked.filter(row=>!isMajorMarketReference(row));
-  if(!nonMajor.length)return ranked;
+  const major=ranked.filter(isMajorMarketReference);
+  if(!nonMajor.length||!major.length)return ranked;
 
+  const first=ranked.slice(0,target);
   // Up to one third of the immediate request window is reserved for non-major rows when available.
   // With a 20-sport price window this gives at least six non-major opportunities instead of letting
   // a high-volume major-league block monopolize every cycle.
   const desiredNonMajor=Math.min(nonMajor.length,Math.max(1,Math.floor(target/3)));
+  // 2026-09-06 (CTO P0, real production evidence): comparePrematchDiscoveryRows itself already
+  // ranks a non-major row ABOVE a tied major one (see its own doc comment), so on a real request
+  // window with no Bet365 overlap/target signal, non-major rows alone can already fill the whole
+  // top-`target` window -- the desiredNonMajor check above then returns early WITHOUT ever
+  // checking whether a major "calibration" row survived, silently dropping every major league from
+  // the pool. Both reservations are real and distinct (broad minor-league coverage vs. keeping the
+  // model calibrated against at least one liquid, well-understood market) and must both hold.
+  const desiredMajor=Math.min(major.length,1);
   const currentNonMajor=first.filter(row=>!isMajorMarketReference(row)).length;
-  if(currentNonMajor>=desiredNonMajor)return ranked;
+  const currentMajor=first.length-currentNonMajor;
+  if(currentNonMajor>=desiredNonMajor&&currentMajor>=desiredMajor)return ranked;
 
-  const keepCount=Math.max(0,target-desiredNonMajor);
-  const kept=ranked.filter(isMajorMarketReference).slice(0,keepCount);
-  const promotedNonMajor=nonMajor.slice(0,desiredNonMajor);
-  const promoted=[...kept,...promotedNonMajor].sort(comparePrematchDiscoveryRows);
+  const reservedNonMajor=nonMajor.slice(0,desiredNonMajor);
+  const reservedMajor=major.slice(0,desiredMajor);
+  const reserved=[...reservedMajor,...reservedNonMajor].sort(comparePrematchDiscoveryRows);
+  const reservedKeys=new Set(reserved.map(sportKey));
+  const keepCount=Math.max(0,target-reserved.length);
+  const kept=ranked.filter(row=>!reservedKeys.has(sportKey(row))).slice(0,keepCount);
+  const promoted=[...reserved,...kept].sort(comparePrematchDiscoveryRows);
   const promotedKeys=new Set(promoted.map(sportKey));
   return [...promoted,...ranked.filter(row=>!promotedKeys.has(sportKey(row)))];
 }
