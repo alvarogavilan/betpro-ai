@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v52.js';
 import { probeBet365WebSocketAccess, readBet365WebSocketCapability } from '../ingestion/odds-api-io-bet365-websocket-capability.js';
 import { readBet365OpeningIndex, readBet365OpeningEvent } from '../ingestion/bet365-opening-market-ledger.js';
+import { createBet365StreamTicket, openBet365WebSocketProxy, readBet365StreamStatus } from '../operations/bet365-websocket-proxy.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const text=value=>String(value??'').trim();
@@ -18,7 +19,7 @@ function adminAuthorized(request,env={}){
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 
 async function websocketCapabilityStatusResponse(env){
-  const latest=await readBet365WebSocketCapability(env);
+  const [latest,stream]=await Promise.all([readBet365WebSocketCapability(env),readBet365StreamStatus(env)]);
   return json({
     ok:true,
     mode:'BET365_WEBSOCKET_CAPABILITY_STATUS',
@@ -26,6 +27,7 @@ async function websocketCapabilityStatusResponse(env){
     sport:'football',
     streamingConfigured:Boolean(latest?.enabled),
     latest:latest||null,
+    stream:stream||null,
     note:'Capability only. BET365_CLONE_READY requires real stream coverage plus raw REST parity.'
   });
 }
@@ -80,6 +82,8 @@ export default {
     if(path==='/health/bet365-websocket')return websocketCapabilityStatusResponse(env);
     if(path==='/health/bet365-openings')return openingMarketHealthResponse(env);
     if(path==='/api/admin/bet365-websocket/probe')return websocketCapabilityProbeResponse(request,env);
+    if(path==='/api/admin/bet365-websocket/ticket')return createBet365StreamTicket(request,env);
+    if(path==='/api/bet365-websocket/stream')return openBet365WebSocketProxy(request,env,ctx);
     if(path==='/api/admin/bet365-openings/event')return openingMarketEventResponse(request,env);
     return runtime.fetch(request,env,ctx);
   },
