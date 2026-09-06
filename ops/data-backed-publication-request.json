@@ -19,7 +19,7 @@
   "humanReviewApproved": true,
   "approvalReason": "CEO Álvaro autoriza expresamente este DATA_BACKED_PICK y su publicación en X, Telegram gratuito, Telegram premium y Telegram privado tras comprobar Bet365 @1.83.",
   "evidenceReference": "ceo-direct-bet365-ui:espanyol-sevilla:total-cards:over-4.5:2026-09-06",
-  "retryNonce": "approved-state-retry-2",
+  "retryNonce": "configured-social-publisher-3",
   "evidence": {
     "thesis": "El umbral de 4.5 tarjetas queda respaldado por el perfil disciplinario reciente de ambos equipos y su volumen de faltas. Se publica como DATA_BACKED_PICK: evidencia deportiva fuerte y precio Bet365 verificado, sin atribuir un EV o probabilidad de modelo que todavía no estén calibrados específicamente para tarjetas.",
     "strengths": [
