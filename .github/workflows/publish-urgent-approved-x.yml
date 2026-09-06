@@ -19,36 +19,43 @@ jobs:
     environment: production
     timeout-minutes: 5
     env:
-      BETPRO_X_CONSUMER_KEY: ${{ secrets.BETPRO_X_CONSUMER_KEY }}
-      BETPRO_X_CONSUMER_SECRET: ${{ secrets.BETPRO_X_CONSUMER_SECRET }}
-      BETPRO_X_ACCESS_TOKEN: ${{ secrets.BETPRO_X_ACCESS_TOKEN }}
-      BETPRO_X_ACCESS_TOKEN_SECRET: ${{ secrets.BETPRO_X_ACCESS_TOKEN_SECRET }}
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Build approved X payload
+      - name: Validate Worker credentials
+        shell: bash
         run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const req=JSON.parse(fs.readFileSync('ops/urgent-approved-x.json','utf8'));
-          if(req.humanReviewApproved!==true) throw new Error('HUMAN_APPROVAL_REQUIRED');
-          if(!req.content||Array.from(req.content).length>280) throw new Error('X_CONTENT_INVALID');
-          fs.writeFileSync('approved-publication.json',JSON.stringify({
-            channels:['X'],
-            state:'PENDING_HUMAN_REVIEW',
-            content:req.content,
-            humanReviewApproved:true,
-            approvedBy:req.approvedBy||'CEO_ALVARO',
-            approvalReference:req.approvalReference,
-            evidenceReference:req.evidenceReference,
-            shadowRecordId:req.shadowRecordId,
-            externalEffectsExecuted:false
-          },null,2));
-          NODE
-      - name: Publish approved X content
-        run: node scripts/publish-approved-social.mjs approved-publication.json
+          set -euo pipefail
+          [[ -n "${BETPRO_WORKER_BASE_URL:-}" ]] || { echo '::error::BETPRO_WORKER_BASE_URL missing'; exit 1; }
+          [[ -n "${BETPRO_ADMIN_TOKEN:-}" ]] || { echo '::error::BETPRO_ADMIN_TOKEN missing'; exit 1; }
+      - name: Queue CEO-approved pick through production X runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          jq '{id:"x-pick-espanyol-sevilla-cards-20260906",kind:"PICK",content,evidenceReference,shadowRecordId,humanReviewApproved,approvedBy,approvalReference,maxAttempts:1}' ops/urgent-approved-x.json > x-enqueue.json
+          code=$(curl --silent --show-error --location --output x-enqueue-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/marketing/x/enqueue" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @x-enqueue.json)
+          jq -e . x-enqueue-response.json >/dev/null
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat x-enqueue-response.json; exit 1; }
+          jq -e '.ok==true' x-enqueue-response.json >/dev/null || { cat x-enqueue-response.json; exit 1; }
+      - name: Publish next approved X item through production runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output x-publish-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/marketing/x/process-next" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data '{}')
+          jq -e . x-publish-response.json >/dev/null
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat x-publish-response.json; exit 1; }
+          jq -e '.ok==true and .processed==true and (.result.ok==true)' x-publish-response.json >/dev/null || { cat x-publish-response.json; exit 1; }
       - name: Upload publication audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -57,5 +64,6 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
           path: |
-            approved-publication.json
-            social-publication-result.json
+            x-enqueue.json
+            x-enqueue-response.json
+            x-publish-response.json
