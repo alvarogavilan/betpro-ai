@@ -1,2 +1,2 @@
-deploy exact main: Bet365 football raw mirror production slice (#1386) + Telegram public-destination preflight fix (#1387) + live catalog fallback contract fix (#1388) + deploy pick-status scope fix (#1391) + leakage-proof mass replay (#1392), protected mirror prime + public health + hourly raw persistence — 2026-09-07
-source main before marker: 3bdbe19af268f7957e3934047e7d388be9bb506b
+deploy exact main: Bet365 football raw mirror + WebSocket v53 runtime + opening-market ledger + leakage-proof mass replay; validate, deploy, prime mirror and read public health — 2026-09-07
+source main before marker: 9047200751d664302209c62642d9085970c30196
