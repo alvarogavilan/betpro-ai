@@ -19,19 +19,16 @@ test('current operational version forces one fresh Telegram diagnostic',()=>{
   assert.match(buildPickLaneOperationalTelegramMessage(status()),/betpro-pick-lanes-status-v16/);
 });
 
-// 2026-08-30 (#1254, CEO-only LIVE candidate feedback without status spam): operational status
-// Telegram notifications are now permanently suppressed regardless of input -- confirmed current
-// by the still-passing tests/ceo-live-feedback-1254.test.js ("operational status Telegram is
-// permanently suppressed while status persistence remains callable"). This subtest previously
-// locked in the pre-#1254 send/idempotency behavior.
-test('refreshed telemetry notification stays permanently suppressed',async()=>{
+// A status object that has not been persisted by a real PREMATCH cycle has no durable
+// lastRealPrematchRunAt identity. The notifier must stay quiet until that real-run boundary exists.
+test('refreshed telemetry notification stays quiet without a real PREMATCH run identity',async()=>{
   const kv=new MemoryKV([[PICK_LANE_TELEGRAM_STATUS_KEY,JSON.stringify({signature:PREVIOUS_OPERATIONAL_SIGNATURE})]]),calls=[];
   const env={LIVE_KV:kv,BETPRO_PRIVATE_REVIEW_BOT_TOKEN:'token',BETPRO_PRIVATE_REVIEW_CHAT_ID:'chat'};
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:321,chat:{id:'chat'}}})};};
   const first=await notifyPickLaneOperationalStatus(env,status(),{fetchImpl});
   const second=await notifyPickLaneOperationalStatus(env,status(),{fetchImpl});
   assert.equal(first.notified,false);
-  assert.equal(first.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
+  assert.equal(first.skipped,'NO_REAL_PREMATCH_RUN_YET');
   assert.equal(first.privateDestination,true);
   assert.equal(second.idempotent,true);
   assert.equal(calls.length,0);
