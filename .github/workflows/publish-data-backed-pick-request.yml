@@ -60,10 +60,27 @@ jobs:
           elif [[ "$code" -eq 422 ]]; then
             jq -e '.record.recordId and (.blockers|index("SHADOW_RECORD_ALREADY_EXISTS"))' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
           else cat shadow-response.json; exit 1; fi
+      - name: Request private human review when staged only
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! jq -e '.stageOnly==true' data-backed-build-result.json >/dev/null; then
+            jq -n '{ok:true,skipped:"NOT_STAGE_ONLY"}' > private-review-response.json
+            exit 0
+          fi
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output private-review-response.json --write-out '%{http_code}' --request POST "$base/api/admin/picks/review/request" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data '{}')
+          jq -e . private-review-response.json >/dev/null
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat private-review-response.json; exit 1; }
+          jq -e '.ok==true' private-review-response.json >/dev/null || { cat private-review-response.json; exit 1; }
       - name: Apply explicit CEO human approval
         shell: bash
         run: |
           set -euo pipefail
+          if jq -e '.stageOnly==true' data-backed-build-result.json >/dev/null; then
+            jq -n '{ok:true,skipped:"PENDING_HUMAN_REVIEW_STAGE_ONLY"}' > review-response.json
+            exit 0
+          fi
           existing_state=$(jq -r '.record.state // empty' shadow-response.json)
           if [[ "$existing_state" == "SHADOW_APPROVED" || "$existing_state" == "HUMAN_APPROVED_TELEGRAM_SENT" ]]; then
             jq -n --arg state "$existing_state" '{ok:true,idempotent:true,skipped:"ALREADY_APPROVED",state:$state}' > review-response.json
@@ -75,7 +92,14 @@ jobs:
           [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat review-response.json; exit 1; }
           jq -e '.ok==true and (.state=="SHADOW_APPROVED" or .record.state=="SHADOW_APPROVED")' review-response.json >/dev/null || { cat review-response.json; exit 1; }
       - name: Publish approved pick to X and configured Telegram channels
-        run: node scripts/publish-approved-social.mjs approved-publication.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          if jq -e '.stageOnly==true' data-backed-build-result.json >/dev/null; then
+            jq -n '{ok:true,skipped:"PENDING_HUMAN_REVIEW_STAGE_ONLY",externalEffectsExecuted:false}' > social-publication-result.json
+            exit 0
+          fi
+          node scripts/publish-approved-social.mjs approved-publication.json
       - name: Upload immutable publication audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,6 +111,7 @@ jobs:
             data-backed-build-result.json
             shadow-request.json
             shadow-response.json
+            private-review-response.json
             review-request.json
             review-response.json
             approved-publication.json
