@@ -19,7 +19,8 @@ const PUBLIC_CHAT_SOURCES=Object.freeze({
     'BETPRO_TELEGRAM_GRATIS_CHAT_ID',
     'BETPRO_GRATIS_CHAT_ID',
     'BETPRO_TELEGRAM_FREE_CHANNEL_ID',
-    'BETPRO_FREE_CHANNEL_ID'
+    'BETPRO_FREE_CHANNEL_ID',
+    'TELEGRAM_FREE_CHANNEL_ID'
   ],
   premium:[
     'BETPRO_TELEGRAM_PREMIUM_CHAT_ID',
@@ -29,7 +30,11 @@ const PUBLIC_CHAT_SOURCES=Object.freeze({
     'BETPRO_TELEGRAM_VIP_CHAT_ID',
     'BETPRO_VIP_CHAT_ID',
     'BETPRO_TELEGRAM_PREMIUM_CHANNEL_ID',
-    'BETPRO_PREMIUM_CHANNEL_ID'
+    'BETPRO_PREMIUM_CHANNEL_ID',
+    'BETPRO_TELEGRAM_PRIVATE_GROUP_ID',
+    'BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID',
+    'TELEGRAM_PRIVATE_GROUP_ID',
+    'TELEGRAM_PRIVATE_CHANNEL_ID'
   ]
 });
 
@@ -103,6 +108,24 @@ function madridDay(value=Date.now()){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));
   const part=type=>parts.find(item=>item.type===type)?.value||'';
   return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+async function ensureDailyPickNumber(env={},record={},at=Date.now()){
+  const existing=number(record?.pickNumber);
+  if(existing!==null&&existing>0)return existing;
+  if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return null;
+  const recordId=text(record?.recordId||record?.fixtureId);
+  if(!recordId)return null;
+  const day=madridDay(at),mapKey=`betpro:picks:daily-number:${day}:${safeKey(recordId)}`,saved=number(await env.LIVE_KV.get(mapKey));
+  if(saved!==null&&saved>0)return saved;
+  const counterKey=`betpro:picks:daily-counter:${day}`,current=Math.max(0,number(await env.LIVE_KV.get(counterKey))||0),next=current+1;
+  await env.LIVE_KV.put(counterKey,String(next),{expirationTtl:172800});
+  await env.LIVE_KV.put(mapKey,String(next),{expirationTtl:172800});
+  if(record?.recordId){
+    const shadowKey=`betpro:shadow:picks:${record.recordId}`;
+    try{const raw=await env.LIVE_KV.get(shadowKey);if(raw){const canonical=JSON.parse(raw);if(!(number(canonical?.pickNumber)>0))await env.LIVE_KV.put(shadowKey,JSON.stringify({...canonical,pickNumber:next,pickDay:day}));}}catch{}
+  }
+  return next;
 }
 
 export function buildAutomaticLiveTelegramMessage(record={},publication={}){
@@ -210,7 +233,9 @@ export async function publishApprovedPickToPublicTelegram(env={},record={},publi
   const pickType=live(publication)?'live':'prematch';
   if(blockers.length)return {ok:false,blocked:true,attempted:false,automaticLive:false,pickType,destinations,blockers,externalEffectsExecuted:false,results:[]};
   const fetchImpl=options.fetchImpl||fetch;
-  const rendered=text(message)||buildApprovedTelegramMessage(record,publication);
+  const pickNumber=await ensureDailyPickNumber(env,record,options.at??Date.now());
+  const baseRendered=text(message)||buildApprovedTelegramMessage({...record,pickNumber},{...publication,pickNumber});
+  const rendered=pickNumber?`📌 <b>PICK #${pickNumber} DEL DÍA</b>\n\n${baseRendered}`:baseRendered;
   const fingerprint=safeKey(`${record.recordId||record.fixtureId}:${publication.market}:${publication.selection}:${publication.line??''}:${publication.odds}`);
   const results=[];
   for(const channel of destinations){
