@@ -14,6 +14,7 @@ const baseOpportunity = Object.freeze({
   risk: 18,
   dataQuality: 91,
   expectedEdge: 6.5,
+  expectedValue: 6.5,
   odd: 2.1,
   currentMarketOdd: 1.95,
   projectedClosingOdd: 1.88,
