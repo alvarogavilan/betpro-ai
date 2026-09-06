@@ -1,0 +1,32 @@
+name: Apply Telegram Public Bind Command Once
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply-telegram-public-bind-command.mjs'
+      - '.github/workflows/apply-telegram-public-bind-command-once.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node scripts/apply-telegram-public-bind-command.mjs
+      - shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/operations/live-telegram-fanout.test.js tests/operations/automatic-shadow-settlement.test.js
+      - shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/operations/live-telegram-fanout.js src/operations/automatic-shadow-settlement.js src/operations/telegram-review-webhook.js
+          git commit -m 'fix(telegram): bind public chats securely from CEO commands'
+          git push origin HEAD:main
