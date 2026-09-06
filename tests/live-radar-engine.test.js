@@ -65,6 +65,20 @@ test('admits moderate momentum only when multiple independent signals agree', ()
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'total_goals_live'));
 });
 
+test('does not promote an immature early LIVE snapshot into asian handicap review', () => {
+  const radar = buildLiveRadar(liveEvent({
+    minute: 13,
+    liveStats: {
+      home: { xg: 0.22, shotsOnTarget: 1, totalShots: 1, dangerousAttacks: 12, corners: 2, possession: 70, redCards: 0 },
+      away: { xg: 0.01, shotsOnTarget: 0, totalShots: 0, dangerousAttacks: 2, corners: 0, possession: 30, redCards: 0 }
+    }
+  }));
+  assert.equal(radar.dominantSide, 'home');
+  assert.ok(radar.momentumScore >= 68);
+  assert.ok(radar.signalCount >= 4);
+  assert.equal(radar.recommendedMarkets.some(item => item.market === 'asian_handicap_live'), false);
+});
+
 test('fails closed when live statistics are missing', () => {
   const radar = buildLiveRadar(liveEvent({ liveStats: null }));
   assert.equal(radar.allowed, false);
