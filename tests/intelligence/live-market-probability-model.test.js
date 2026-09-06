@@ -35,8 +35,8 @@ test('Poisson tails and exact-line probabilities are bounded and monotonic', () 
   assert.ok(near > far);
 });
 
-test('corners, cards, shots and handicap receive conservative probabilities when evidence is sufficient', () => {
-  for (const [market, line] of [['corners_live', 8.5], ['cards_live', 4.5], ['shots_live', 21.5], ['asian_handicap_live', -0.25]]) {
+test('corners, cards, shots and supported handicap receive conservative probabilities when evidence is sufficient', () => {
+  for (const [market, line] of [['corners_live', 8.5], ['cards_live', 4.5], ['shots_live', 21.5], ['asian_handicap_live', -0.5]]) {
     const probability = model.probabilityForExactLine({ market, selection: market === 'asian_handicap_live' ? 'home' : 'over', evidence: evidence() }, line);
     assert.ok(probability > 0 && probability < 1, `${market} should have a bounded probability`);
   }
@@ -65,6 +65,28 @@ test('line expansion preserves upstream probabilities and otherwise derives an a
   const exact = upstream.find(item => item.line === 4.5);
   assert.equal(exact.modelProbability, 0.77);
   assert.equal(exact.probabilitySource, 'UPSTREAM_LINE_SPECIFIC_MODEL');
+});
+
+test('Asian handicap synthesis is restricted to binary-settlement half-goal lines', () => {
+  assert.deepEqual(lineExpander.projectedLines({ market: 'asian_handicap_live', selection: 'home', evidence: evidence() }), [-0.5]);
+});
+
+test('quarter-ball and integer Asian handicap lines cannot become Value until settlement-aware EV exists', () => {
+  for (const line of [-0.75, -0.25, 0, 0.25, 0.75]) {
+    const result = ranker.evaluateMarketOpportunity({
+      market: 'asian_handicap_live', selection: 'home', line,
+      modelProbability: 0.78, bet365Verified: true, bet365Quote: { decimalOdd: 1.9 },
+      minute: 54, signalCount: 5, evidence: evidence()
+    });
+    assert.equal(result.selectionEligible, false, `AH ${line} must fail closed`);
+    assert.ok(result.rejectionReasons.includes('ASIAN_HANDICAP_SETTLEMENT_MODEL_REQUIRED'));
+  }
+  const halfGoal = ranker.evaluateMarketOpportunity({
+    market: 'asian_handicap_live', selection: 'home', line: -0.5,
+    modelProbability: 0.78, bet365Verified: true, bet365Quote: { decimalOdd: 1.9 },
+    minute: 54, signalCount: 5, evidence: evidence()
+  });
+  assert.equal(halfGoal.rejectionReasons.includes('ASIAN_HANDICAP_SETTLEMENT_MODEL_REQUIRED'), false);
 });
 
 test('radar output carries the complete evidence contract required by Value', () => {

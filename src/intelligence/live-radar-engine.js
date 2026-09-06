@@ -166,8 +166,9 @@ function recommendedMarkets(event = {}, values, dominantSide, score, signals = [
   if (totalShots >= 16 && totalShotsOnTarget >= 5 && (minute === null || minute <= 80)) {
     addMarket(markets, 'shots_live', 'over', 'Volumen de remates suficiente para revisar mercados de tiros.', commonEvidence);
   }
-  if (score >= 68 && signalCount >= 4 && (minute === null || minute <= 72)) {
-    addMarket(markets, 'asian_handicap_live', dominantSide, 'Ventaja estadística amplia y sostenida para revisar hándicap asiático.', commonEvidence);
+  const handicapEvidenceMature = minute !== null && minute >= 15 && totalShots >= 8 && totalShotsOnTarget >= 3 && totalCorners >= 3;
+  if (score >= 68 && signalCount >= 4 && handicapEvidenceMature && minute <= 72) {
+    addMarket(markets, 'asian_handicap_live', dominantSide, 'Convergencia multiseñal con volumen LIVE mínimo suficiente para revisar hándicap asiático.', { ...commonEvidence, handicapEvidenceMature: true });
   }
   return markets;
 }

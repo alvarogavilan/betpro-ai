@@ -38,7 +38,10 @@ function projectedLines(candidate={}){
     const current=finite(evidence.totalShots);
     return current===null?[]:unique([halfLine(current),halfLine(current+2),halfLine(current+4)]);
   }
-  if(candidate.market==='asian_handicap_live') return [-0.25,-0.5,-0.75];
+  // Quarter-ball Asian handicap lines (-0.25/-0.75, etc.) have half-win/half-loss settlement.
+  // The generic binary EV path cannot price those correctly, so never synthesize them here.
+  // Keep only a half-goal line until a settlement-aware margin distribution model is validated.
+  if(candidate.market==='asian_handicap_live') return [-0.5];
   return [];
 }
 
