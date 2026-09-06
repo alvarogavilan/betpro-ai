@@ -1,0 +1,43 @@
+name: Apply Card Settlement Safety Patch Once
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply-card-settlement-patch.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: betpro-card-settlement-patch-once
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply guarded patch
+        run: node scripts/apply-card-settlement-patch.mjs
+      - name: Run focused settlement tests
+        run: node --test test/automatic-shadow-card-settlement.test.mjs
+      - name: Commit patched runtime and regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo 'No patch needed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/operations/automatic-shadow-settlement.js test/automatic-shadow-card-settlement.test.mjs
+          git commit -m 'fix(settlement): resolve card picks from official card evidence'
+          git push origin HEAD:main
