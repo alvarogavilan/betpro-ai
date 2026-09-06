@@ -14,7 +14,10 @@ test('expands aggregate live signals into exact Bet365 lines without inventing p
   assert.deepEqual(byMarket(expanded,'corners_live').map(item=>item.line),[8.5,9.5,10.5,11.5]);
   assert.deepEqual(byMarket(expanded,'cards_live').map(item=>item.line),[3.5,4.5,5.5]);
   assert.deepEqual(byMarket(expanded,'shots_live').map(item=>item.line),[16.5,18.5,20.5]);
-  assert.deepEqual(byMarket(expanded,'asian_handicap_live').map(item=>item.line),[-0.25,-0.5,-0.75]);
+  // Quarter-ball Asian handicaps require settlement-aware half-win/half-loss EV. The generic
+  // binary LIVE pricing path must not synthesize -0.25/-0.75; until that model is validated,
+  // expansion is deliberately restricted to the safe half-goal line.
+  assert.deepEqual(byMarket(expanded,'asian_handicap_live').map(item=>item.line),[-0.5]);
   assert.ok(expanded.every(item=>item.modelProbability===undefined));
   assert.ok(expanded.every(item=>item.probabilityBlocker==='MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE'));
 });
