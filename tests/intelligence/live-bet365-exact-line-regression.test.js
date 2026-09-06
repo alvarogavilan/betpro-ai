@@ -34,7 +34,16 @@ test('line-bearing LIVE markets fail closed when Bet365 does not provide an exac
   assert.equal(result.status,'BET365_LIVE_EXACT_LINE_REQUIRED');
 });
 
-test('provider max metadata can never be mistaken for a betting line',()=>{
+test('documented Totals max is accepted only as the exact main totals line',()=>{
   const quote=normalizer.normalizeRow({selection:'over',decimalOdd:2.05,max:2.5},'total_goals','live','2026-09-06T13:19:50.000Z','Bet365',{name:'Totals'});
-  assert.equal(quote,null);
+  assert.equal(quote.line,2.5);
+  assert.equal(quote.sourceMarketLabel,'Totals');
+});
+
+test('max on a non-main totals variant can never contaminate the governed totals market',()=>{
+  assert.equal(normalizer.canonicalMarket('Total Goals Bands'),null);
+  const payload={updatedAt:'2026-09-06T13:19:50.000Z',bookmakers:{Bet365:[
+    {name:'Total Goals Bands',odds:[{max:2.5,over:'21.00',under:'1.01'}]}
+  ]}};
+  assert.deepEqual(normalizer.normalizeBet365LiveQuotes(payload,NOW),[]);
 });
