@@ -5,6 +5,8 @@ import {privateReviewTelegramCredentials} from './private-review-telegram-sender
 const STATUS_NOTIFICATION_DISABLED_REASON='CEO_STATUS_TELEGRAM_DISABLED';
 const STATUS_NOTIFICATION_KEY_PREFIX='scheduler:pick-lanes:prematch-status-notified:v1:';
 const FORENSIC_NOTIFICATION_KEY_PREFIX='scheduler:pick-lanes:prematch-forensic-notified:v1:';
+const DURABLE_PREMATCH_FORENSIC_LATEST_KEY='feed:ingestion:prematch-forensic:latest:v1';
+const DURABLE_PREMATCH_FORENSIC_KEY_PREFIX='feed:ingestion:prematch-forensic:v1:';
 
 function safeNumber(value){
   if(value===null||value===undefined||value==='')return null;
@@ -38,6 +40,7 @@ function pct(value){const n=safeNumber(value);return n===null?'N/D':`${n}%`;}
 function prematchRunIdentity(status={}){return safeText(status?.prematch?.lastRealRunAt)||safeText(status?.lastRealPrematchRunAt)||null;}
 function notificationKey(runIdentity){return runIdentity?`${STATUS_NOTIFICATION_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
 function forensicNotificationKey(runIdentity){return runIdentity?`${FORENSIC_NOTIFICATION_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
+function durablePrematchForensicKey(runIdentity){return runIdentity?`${DURABLE_PREMATCH_FORENSIC_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
 function reviewsReady(status={}){return safeNumber(status?.prematch?.reviewsRequested)??safeNumber(status?.prematch?.candidates)??0;}
 function shouldPushRoutinePrematchNotification(status={}){return reviewsReady(status)>0;}
 function positiveSelectionRows(status={}){
@@ -89,6 +92,37 @@ function forensicStatusMessage(status={}){
   parts.push('','Lectura agregada y privada del run persistido. No expone equipos, eventId ni cuota individual; no es un pick.');
   return parts.join('\n').slice(0,3900);
 }
+function sensitiveKey(key){return/(?:^|_)(?:token|secret|password|authorization|api[_-]?key|credential)(?:$|_)/i.test(String(key||''));}
+function sanitizeForensicValue(value,depth=0){
+  if(depth>16)return'[MAX_DEPTH]';
+  if(value===null||value===undefined||typeof value==='number'||typeof value==='boolean')return value;
+  if(typeof value==='string')return value.length>4000?`${value.slice(0,4000)}…`:value;
+  if(Array.isArray(value))return value.slice(0,1000).map(item=>sanitizeForensicValue(item,depth+1));
+  if(typeof value==='object'){
+    const out={};
+    for(const[key,item]of Object.entries(value)){out[key]=sensitiveKey(key)?'[REDACTED]':sanitizeForensicValue(item,depth+1);}
+    return out;
+  }
+  return String(value);
+}
+function durablePrematchForensicSnapshot(input={},status={}){
+  const feedResult=input?.feedResult;
+  if(!feedResult||typeof feedResult!=='object')return null;
+  const runIdentity=prematchRunIdentity(status),feedRun=safeText(feedResult.startedAt)||safeText(feedResult.fetchedAt);
+  if(!runIdentity||!feedRun||runIdentity!==feedRun)return null;
+  return{version:'betpro-prematch-forensic-v1',runAt:runIdentity,persistedAt:new Date().toISOString(),private:true,noPublicDistribution:true,feedResult:sanitizeForensicValue(feedResult)};
+}
+async function persistDurablePrematchForensic(env={},input={},status={}){
+  if(!env?.LIVE_KV?.put)return{ok:true,persisted:false,skipped:'LIVE_KV_NOT_CONFIGURED'};
+  const snapshot=durablePrematchForensicSnapshot(input,status);
+  if(!snapshot)return{ok:true,persisted:false,skipped:'NO_CURRENT_PREMATCH_FORENSIC_RESULT'};
+  const key=durablePrematchForensicKey(snapshot.runAt),payload=JSON.stringify(snapshot);
+  try{
+    await env.LIVE_KV.put(key,payload);
+    await env.LIVE_KV.put(DURABLE_PREMATCH_FORENSIC_LATEST_KEY,payload);
+    return{ok:true,persisted:true,key,latestKey:DURABLE_PREMATCH_FORENSIC_LATEST_KEY,bytes:payload.length,runAt:snapshot.runAt};
+  }catch(error){return{ok:false,persisted:false,error:'PREMATCH_DURABLE_FORENSIC_PERSIST_FAILED',detail:String(error?.message||error).slice(0,160)};}
+}
 async function alreadyNotified(env,key){if(!key||!env?.LIVE_KV?.get)return false;try{return Boolean(await env.LIVE_KV.get(key));}catch{return false;}}
 async function markNotified(env,key){if(!key||!env?.LIVE_KV?.put)return;try{await env.LIVE_KV.put(key,'1',{expirationTtl:60*60*24*7});}catch{}}
 async function sendPrivateStatus(env,message,fetchImpl=fetch){
@@ -124,6 +158,7 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
   const status=await telemetry.attachManualPrematchAudit(env,telemetry.buildPickLaneOperationalStatus(input));
   const expectedValueDecomposition=safeExpectedValueDecomposition(input);
   if(expectedValueDecomposition)status.prematch={...status.prematch,expectedValueDecomposition};
+  const durableForensic=await persistDurablePrematchForensic(env,input,status);
   let persistence={ok:false,persisted:false,skipped:'NOT_ATTEMPTED'},notificationStatus=status;
   try{
     persistence=await telemetry.persistPickLaneOperationalStatus(env,status);
@@ -138,8 +173,8 @@ export async function reportPickLaneOperationalCycle(env={},input={},options={})
     ?await notifyPickLaneOperationalStatus(env,notificationStatus,options)
     :{ok:true,notified:false,idempotent:true,skipped:'PREMATCH_NO_HUMAN_REVIEW_ACTION',privateDestination:true};
   const forensic={ok:true,notified:false,idempotent:true,skipped:'PREMATCH_FORENSIC_PUSH_DISABLED',privateDestination:true};
-  return{status:notificationStatus,persistence,notification:{ok:notification.ok===true,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,privateDestination:true,messageReceiptPresent:notification.messageReceiptPresent===true,chatReceiptPresent:notification.chatReceiptPresent===true,error:notification.error||null},forensic:{ok:forensic.ok===true,notified:forensic.notified===true,idempotent:forensic.idempotent===true,skipped:forensic.skipped||null,privateDestination:true,messageReceiptPresent:false,chatReceiptPresent:false,error:null}};
+  return{status:notificationStatus,persistence,durableForensic,notification:{ok:notification.ok===true,notified:notification.notified===true,idempotent:notification.idempotent===true,skipped:notification.skipped||null,privateDestination:true,messageReceiptPresent:notification.messageReceiptPresent===true,chatReceiptPresent:notification.chatReceiptPresent===true,error:notification.error||null},forensic:{ok:forensic.ok===true,notified:forensic.notified===true,idempotent:forensic.idempotent===true,skipped:forensic.skipped||null,privateDestination:true,messageReceiptPresent:false,chatReceiptPresent:false,error:null}};
 }
 
-export{STATUS_NOTIFICATION_DISABLED_REASON,STATUS_NOTIFICATION_KEY_PREFIX,FORENSIC_NOTIFICATION_KEY_PREFIX,safeExpectedValueDecomposition,positiveSelectionRows,closestSelectionRows,statusMessage,forensicStatusMessage,prematchRunIdentity,notificationKey,forensicNotificationKey,shouldPushRoutinePrematchNotification};
+export{STATUS_NOTIFICATION_DISABLED_REASON,STATUS_NOTIFICATION_KEY_PREFIX,FORENSIC_NOTIFICATION_KEY_PREFIX,DURABLE_PREMATCH_FORENSIC_LATEST_KEY,DURABLE_PREMATCH_FORENSIC_KEY_PREFIX,safeExpectedValueDecomposition,positiveSelectionRows,closestSelectionRows,statusMessage,forensicStatusMessage,prematchRunIdentity,notificationKey,forensicNotificationKey,durablePrematchForensicKey,durablePrematchForensicSnapshot,persistDurablePrematchForensic,shouldPushRoutinePrematchNotification};
 export default{...telemetry.default,notifyPickLaneOperationalStatus,notifyLatestPrematchForensicOnce,reportPickLaneOperationalCycle};
