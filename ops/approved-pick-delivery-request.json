@@ -1,11 +1,11 @@
 {
-  "recordId": "data-backed-espanyol-sevilla-cards-20260906",
+  "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "requestedBy": "CEO_ALVARO",
-  "reason": "Publish the approved PICK #1 line-hit milestone to the now-linked public Telegram destinations, replying to the original pick when a canonical messageId exists.",
+  "reason": "Immediate clarification of PICK #2 because the original public Telegram copy rendered the generic team_cards market without naming the exact team. Reply directly to the original public pick in both linked channels and preserve the same message linkage for final settlement.",
   "milestone": {
-    "id": "line-hit-47",
+    "id": "clarify-botafogo-team-cards-team-name-v1",
     "destinations": ["free", "premium"],
-    "content": "🟢 BETPRO AI · PICK #1 DEL DÍA\n✅ ESPANYOL–SEVILLA +4.5 TARJETAS @1.83 BET365\n⏱️ LÍNEA SUPERADA EN EL 47'\n\n📊 El análisis PREMATCH señaló 22 amarillas acumuladas entre ambos equipos en 6 partidos, 104 faltas cometidas, el perfil disciplinario del árbitro Miguel Sesma Espinosa y el contexto del RCDE Stadium.\n\n🎯 La quinta tarjeta llegó muy pronto y dejó la línea superada en juego. El settlement oficial se publicará al finalizar y verificar el acta.\n\n🚀 Análisis previo, cuota publicada y seguimiento transparente.\n#BetProAI #Espanyol #SevillaFC #LaLiga #ApuestasDeportivas"
+    "content": "⚠️ BETPRO AI · RECTIFICACIÓN PICK #2\n\n🎯 APUESTA EXACTA: BOTAFOGO — MENOS DE 2.5 TARJETAS\n💰 Bet365 @2.00\n\n✅ El equipo concreto de la apuesta es BOTAFOGO.\n✅ Gana si Botafogo termina con 0, 1 o 2 tarjetas computables según las reglas de Bet365.\n❌ Pierde si Botafogo termina con 3 o más tarjetas computables.\n\n📌 Esta aclaración no cambia el pick, la cuota ni la hora de publicación original; corrige únicamente el texto para que la selección quede inequívoca.\n\n🧠 Tesis: aislamos el total disciplinario de Botafogo en vez de depender del total de tarjetas de todo el partido. La cuota @2.00 fue verificada directamente en Bet365 y no atribuimos EV artificial porque el modelo específico de tarjetas de equipo sigue sin calibrarse."
   },
-  "nonce": "2026-09-06-espanyol-green-telegram-1"
+  "nonce": "2026-09-06-botafogo-team-name-clarification-1"
 }
