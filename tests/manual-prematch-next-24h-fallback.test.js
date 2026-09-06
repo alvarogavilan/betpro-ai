@@ -6,7 +6,7 @@ async function loadAudit(){sequence+=1;return import(`../src/operations/manual-p
 
 function memoryStore(){
   const values=new Map();
-  return{async get(key){return values.get(key)||null;},async put(key,value){values.set(key,value);},values};
+  return{async get(key){return values.get(key)||null;},async put(key,value){values.set(key,value);},async list({prefix=''}={}){return{keys:[...values.keys()].filter(k=>k.startsWith(prefix)).map(name=>({name}))};},values};
 }
 function response(status,payload){return{ok:status>=200&&status<300,status,headers:{get(){return null;}},async json(){return payload;}};}
 function moneyline(updatedAt,home,draw,away){return[{name:'ML',updatedAt,odds:[{home,draw,away}]}];}
@@ -14,12 +14,7 @@ function moneyline(updatedAt,home,draw,away){return[{name:'ML',updatedAt,odds:[{
 const nowMs=Date.parse('2026-07-23T21:30:00.000Z');
 const startsAt='2026-07-24T18:00:00.000Z';
 
-// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): this manual tool's entire purpose
-// was auditing Bet365 against peer bookmakers -- with peers retired globally, initializeState no
-// longer fetches a catalog or discovers peers at all; it immediately reports itself retired via
-// preflightBlocker:'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED' and peerDiscovery.disabled:true. Verified
-// empirically: zero fetch calls are made.
-test('next-24h audit is retired under Bet365-only and makes no provider calls',async()=>{
+test('next-24h audit discovers Bet365 catalog only and does not require peers',async()=>{
   const {VERSION,STATE_KEY,initializeState,publicManualPrematchAuditStatus}=await loadAudit();
   assert.equal(VERSION,'betpro-manual-prematch-market-audit-v43');
   assert.equal(STATE_KEY,'operations:manual-prematch-market-audit:v43');
@@ -27,40 +22,37 @@ test('next-24h audit is retired under Bet365-only and makes no provider calls',a
   const calls=[];
   const fetchImpl=async input=>{
     const url=new URL(input);calls.push(url);
+    assert.equal(url.hostname,'api.odds-api.io');
+    if(url.pathname==='/v3/events')return response(200,[{id:'tomorrow-1',date:startsAt,home:'Tomorrow Home',away:'Tomorrow Away',league:{name:'UEFA Europa League'}}]);
     throw new Error(`unexpected_${url.hostname}${url.pathname}`);
   };
-  const state=await initializeState({LIVE_KV:store,BETPRO_ODDS_API_IO_KEY:'fixture-io',BETPRO_THE_ODDS_API_KEY:'fixture-peer'},fetchImpl,nowMs);
+  const state=await initializeState({LIVE_KV:store,BETPRO_ODDS_API_IO_KEY:'fixture-io'},fetchImpl,nowMs);
   assert.equal(state.dateMadrid,'2026-07-23');
-  assert.equal(state.catalog.length,0);
-  assert.equal(state.status,'completed');
-  assert.equal(state.preflightBlocker,'BET365_ONLY_MANUAL_PEER_AUDIT_RETIRED');
+  assert.equal(state.catalog.length,1);
+  assert.equal(state.status,'pending');
   assert.equal(state.peerDiscovery.disabled,true);
-  assert.equal(state.peerDiscovery.reason,'BET365_ONLY_NO_PEER_BOOKMAKERS');
-  assert.equal(state.result.ready,false);
+  assert.equal(state.peerDiscovery.reason,'BET365_ONLY_FULL_MARKET_INVENTORY');
   const publicStatus=publicManualPrematchAuditStatus(state);
   assert.equal(publicStatus.safety.humanReviewRequired,true);
-  assert.equal(calls.length,0,'the retired audit must never contact any provider');
+  assert.equal(publicStatus.inventory.bet365Only,true);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].pathname,'/v3/events');
+  assert.equal(calls[0].searchParams.get('bookmaker'),'Bet365');
 });
 
-// 2026-09-03 (issue #837, owner-authorized Bet365-only policy): processBatch is still a real,
-// callable lower-level primitive (unlike initializeState/runManualPrematchAuditStep, which are
-// fully retired) but now requests and accepts Bet365 alone -- the requested `bookmakers` param
-// collapses to 'Bet365' regardless of what's configured, and every non-Bet365 row in the response
-// payload is filtered out before it reaches the accepted event, so completePeerBookmakerCount is
-// always 0 now. Bet365 alone is still sufficient to advance the batch. Verified empirically.
 test('fallback batch requests and accepts Bet365 alone; peer bookmakers are never counted',async()=>{
   const {processBatch,completePeerBookmakerCount}=await loadAudit();
   const updatedAt=new Date(nowMs).toISOString();
   const store=memoryStore();
   const state={
     version:'betpro-manual-prematch-market-audit-v43',initialized:true,status:'pending',dateMadrid:'2026-07-23',windowStartsAt:updatedAt,windowEndsAt:'2026-07-24T21:30:00.000Z',startedAt:updatedAt,updatedAt,completedAt:null,
-    catalog:[{id:'tomorrow-1',sport:'football',competition:'UEFA Europa League',startsAt,homeTeam:'Tomorrow Home',awayTeam:'Tomorrow Away',status:'scheduled',odds:[]}],total:1,cursor:0,acceptedEvents:[],failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,
-    peerDiscovery:{catalogEvents:1,activeEvents:0,matchedEvents:0,eventsWithNoCompletePeer:1,eventsWithOnePeer:0,eventsWithTwoPeers:0,maxCompletePeers:0,blocker:null,upstreamBlocker:'THE_ODDS_API_AUTH_OR_PLAN_BLOCKED',fallbackMode:'odds-api-io-multi-bookmaker'},result:null
+    catalog:[{id:'tomorrow-1',sport:'football',competition:'UEFA Europa League',startsAt,homeTeam:'Tomorrow Home',awayTeam:'Tomorrow Away',status:'scheduled',odds:[]}],total:1,cursor:0,acceptedEvents:[],marketAnalysisEvents:[],analysisSummary:{},failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:null,
+    peerDiscovery:{disabled:true,reason:'BET365_ONLY_FULL_MARKET_INVENTORY',catalogEvents:1,sourceMode:'odds-api-io-bet365-all-markets',fallbackMode:null},result:null
   };
   let requestUrl=null;
   const fetchImpl=async input=>{
     requestUrl=new URL(input);
-    return response(200,[{id:'tomorrow-1',updatedAt,bookmakers:{
+    return response(200,[{id:'tomorrow-1',home:'Tomorrow Home',away:'Tomorrow Away',updatedAt,bookmakers:{
       Bet365:moneyline(updatedAt,2.2,3.2,3.4),
       'Winamax FR':moneyline(updatedAt,2.18,3.25,3.45),
       Unibet:moneyline(updatedAt,2.22,3.15,3.5)
