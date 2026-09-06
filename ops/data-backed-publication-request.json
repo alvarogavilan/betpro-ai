@@ -1,0 +1,59 @@
+{
+  "lane": "DATA_BACKED_PICK",
+  "recordId": "data-backed-espanyol-sevilla-cards-20260906",
+  "fixtureId": "espanyol-sevilla-2026-09-06",
+  "homeTeam": "Espanyol",
+  "awayTeam": "Sevilla",
+  "competition": "Spain · LaLiga",
+  "kickoff": "2026-09-06T19:00:00.000Z",
+  "market": "total_cards",
+  "marketLabel": "Más de 4.5 tarjetas",
+  "selection": "over",
+  "line": 4.5,
+  "bet365": {
+    "odds": 1.83,
+    "observedAt": "2026-09-06T18:14:28.000Z",
+    "verifiedByHuman": true,
+    "verificationSource": "CEO_DIRECT_BET365_UI"
+  },
+  "humanReviewApproved": true,
+  "approvalReason": "CEO Álvaro autoriza expresamente este DATA_BACKED_PICK y su publicación en X, Telegram gratuito, Telegram premium y Telegram privado tras comprobar Bet365 @1.83.",
+  "evidenceReference": "ceo-direct-bet365-ui:espanyol-sevilla:total-cards:over-4.5:2026-09-06",
+  "evidence": {
+    "thesis": "El umbral de 4.5 tarjetas queda respaldado por el perfil disciplinario reciente de ambos equipos y su volumen de faltas. Se publica como DATA_BACKED_PICK: evidencia deportiva fuerte y precio Bet365 verificado, sin atribuir un EV o probabilidad de modelo que todavía no estén calibrados específicamente para tarjetas.",
+    "strengths": [
+      "Espanyol acumula 12 amarillas en sus 3 primeros partidos de liga, un ritmo reciente de 4.0 amarillas por encuentro.",
+      "Sevilla acumula 10 amarillas y 1 roja en sus 3 primeros partidos de liga, con un perfil disciplinario igualmente elevado.",
+      "Espanyol y Sevilla suman aproximadamente 50 y 54 faltas cometidas respectivamente en esas tres jornadas, un contexto compatible con una línea de tarjetas exigente.",
+      "La línea Bet365 comunicada directamente por el CEO es Más de 4.5 tarjetas @1.83, por encima del mínimo operativo de 1.40."
+    ],
+    "risks": [
+      "La muestra de la temporada actual todavía es corta: tres partidos por equipo.",
+      "Las tarjetas dependen del árbitro, del estado del marcador y de la intensidad real del partido.",
+      "Se aplican las reglas de liquidación de tarjetas de Bet365; no debe asumirse que toda sanción fuera del terreno computa."
+    ],
+    "historical": {
+      "basis": "recent_competitive_team_card_and_foul_profile",
+      "seasonSampleMatchesPerTeam": 3
+    },
+    "sporting": {
+      "espanyolYellowCards": 12,
+      "sevillaYellowCards": 10,
+      "sevillaRedCards": 1,
+      "espanyolFoulsApprox": 50,
+      "sevillaFoulsApprox": 54
+    },
+    "market": {
+      "pricingPolicy": "BET365_ONLY",
+      "line": 4.5,
+      "selection": "over",
+      "odds": 1.83,
+      "evModelStatus": "NOT_CALIBRATED_FOR_TOTAL_CARDS",
+      "evClaimed": false
+    },
+    "dataSources": [
+      "Bet365 UI verified directly by CEO",
+      "LaLiga official team/match statistics"
+    ]
+  }
+}
