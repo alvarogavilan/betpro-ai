@@ -21,10 +21,9 @@ function blockersFor(record,pub,env){
   if(!(Number(pub.odds??record.odds)>1))blockers.push('VALID_ODDS_REQUIRED');
   if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN||env.BETPRO_TELEGRAM_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
   if(!text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID))blockers.push('PRIVATE_TELEGRAM_CHAT_REQUIRED');
-  for(const channel of ['free','premium']){
-    const resolved=resolvePublicTelegramDestination(env,channel);
-    if(!resolved.ok)blockers.push(resolved.reason||`${channel.toUpperCase()}_TELEGRAM_DESTINATION_REQUIRED`);
-  }
+  // Public destinations are resolved by the fanout itself. It can recover canonical chat IDs
+  // from prior successful Shadow delivery receipts when Cloudflare keeps legacy variable names.
+  // Do not pre-block here; the fanout remains fail-closed and returns an explicit delivery error.
   return [...new Set(blockers)];
 }
 
