@@ -54,6 +54,16 @@ function additionalGoalsRequired(candidate={}){
   return Math.max(0,targetTotal-Math.floor(current));
 }
 
+function asianHandicapBinarySettlementSupported(line){
+  const value=finite(line);
+  if(value===null)return false;
+  // Until BetPro has a validated multi-outcome settlement model, only x.5 Asian lines are
+  // safe for the generic binary win/loss EV calculation. Integers have pushes and quarter
+  // lines have half-win/half-loss outcomes, so both must fail closed.
+  const fractional=Math.abs(value-Math.trunc(value));
+  return Math.abs(fractional-0.5)<1e-9;
+}
+
 function evaluateMarketOpportunity(candidate={},options={}){
   const quote=finite(candidate?.bet365Quote?.decimalOdd??candidate?.bet365Quote?.price??candidate?.odds);
   const probability=modelProbability(candidate);
@@ -66,6 +76,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
   const minute=finite(candidate.minute??evidence.minute);
   const signalCount=finite(candidate.signalCount??evidence.signalCount);
   const requiredGoals=additionalGoalsRequired(candidate);
+  const asianSettlementSupported=candidate?.market!=='asian_handicap_live'||asianHandicapBinarySettlementSupported(candidate?.line);
 
   if(candidate?.bet365Verified!==true)rejectionReasons.push('BET365_QUOTE_NOT_VERIFIED');
   if(quote===null||quote<=1)rejectionReasons.push('INVALID_BET365_PRICE');
@@ -73,11 +84,14 @@ function evaluateMarketOpportunity(candidate={},options={}){
   if(probability===null)rejectionReasons.push('MODEL_PROBABILITY_REQUIRED');
   if(!MARKET_FAMILIES[candidate.market])rejectionReasons.push('SUPPORTED_LIVE_MARKET_REQUIRED');
   if(EXACT_LINE_MARKETS.has(candidate.market)&&finite(candidate.line)===null)rejectionReasons.push('EXACT_LIVE_LINE_REQUIRED');
+  if(candidate?.market==='asian_handicap_live'&&!asianSettlementSupported)rejectionReasons.push('ASIAN_HANDICAP_SETTLEMENT_MODEL_REQUIRED');
   if(requiredGoals!==null&&requiredGoals>1)rejectionReasons.push('LIVE_OVER_GOAL_LINE_REQUIRES_MULTIPLE_ADDITIONAL_GOALS');
   if(minute===null||minute<1||minute>130)rejectionReasons.push('LIVE_MINUTE_REQUIRED');
   if(signalCount===null||signalCount<minSignalCount)rejectionReasons.push('LIVE_SIGNAL_COUNT_INSUFFICIENT');
 
   const impliedProbability=quote!==null&&quote>1?1/quote:null;
+  // For unsupported AH settlement geometry these figures remain diagnostic only; selectionEligible
+  // is forced false above so they can never reach CEO approval/publication as legitimate Value.
   const edge=probability!==null&&impliedProbability!==null?probability-impliedProbability:null;
   const expectedValue=probability!==null&&quote!==null&&quote>1?(probability*quote)-1:null;
 
@@ -105,7 +119,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
     additionalGoalsRequired:requiredGoals,
     selectionEligible:rejectionReasons.length===0,
     rejectionReasons,
-    qualityGates:{minOdds,minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market),maxAdditionalGoalsForOver:1}
+    qualityGates:{minOdds,minEdge,minExpectedValue,minSignalCount,exactLineRequired:EXACT_LINE_MARKETS.has(candidate.market),maxAdditionalGoalsForOver:1,asianHandicapBinarySettlementRequired:true}
   };
 }
 
@@ -138,6 +152,7 @@ module.exports={
   evidenceBreadth,
   modelProbability,
   additionalGoalsRequired,
+  asianHandicapBinarySettlementSupported,
   evaluateMarketOpportunity,
   opportunityScore,
   rankVerifiedMarketOpportunities
