@@ -1,6 +1,6 @@
 {
   "lane": "DATA_BACKED_PICK",
-  "stageOnly": true,
+  "stageOnly": false,
   "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "fixtureId": "botafogo-palmeiras-2026-09-06",
   "homeTeam": "Botafogo",
@@ -22,30 +22,31 @@
     "verifiedByHuman": true,
     "verificationSource": "CEO_DIRECT_BET365_UI_SCREENSHOT"
   },
-  "humanReviewApproved": false,
+  "humanReviewApproved": true,
+  "approvalReason": "CEO Álvaro aprueba expresamente Botafogo menos de 2.5 tarjetas @2.00 y autoriza su publicación en X y los canales/grupos configurados. El resultado y veredicto deberán publicarse automáticamente como respuesta al pick original una vez exista resultado oficial.",
   "evidenceReference": "ceo-direct-bet365-ui:botafogo-palmeiras:botafogo-team-cards:under-2.5:2026-09-06T20:58+02:00",
   "evidence": {
-    "thesis": "Botafogo menos de 2.5 tarjetas @2.00 se eleva a revisión humana como DATA_BACKED_PICK. El precio Bet365 está verificado directamente en la interfaz del CEO y ofrece una línea de equipo más específica que el total de tarjetas del partido. No se atribuye EV ni probabilidad de modelo porque el modelo específico de tarjetas de equipo todavía no está calibrado.",
+    "thesis": "Botafogo menos de 2.5 tarjetas @2.00 se aprueba como DATA_BACKED_PICK. El precio Bet365 está verificado directamente en la interfaz del CEO y ofrece una línea de equipo más específica que el total de tarjetas del partido. No se atribuye EV ni probabilidad de modelo porque el modelo específico de tarjetas de equipo todavía no está calibrado.",
     "strengths": [
       "Bet365 ofrece Botafogo menos de 2.5 tarjetas @2.00, cuota par y por encima del mínimo operativo de 1.40.",
       "En la misma captura Bet365 ofrece Botafogo más de 2.5 @1.72, por lo que el mercado está suficientemente dividido como para justificar revisión específica del lado Under en vez de seguir automáticamente el lado favorito.",
       "El mercado de tarjetas del partido completo está en Over 4.5 @1.61 / Under 4.5 @2.20, mostrando que el precio del Over global ya está muy comprimido; aislar Botafogo <2.5 evita pagar ese lado sobrecargado.",
-      "El árbitro designado y el estadio quedan incorporados al dossier para que la revisión posterior cruce comportamiento arbitral, localía y disciplina del equipo antes de cualquier aprobación pública."
+      "El árbitro designado y el estadio quedan incorporados al dossier para el seguimiento y veredicto posterior."
     ],
     "risks": [
       "No existe todavía un modelo calibrado de tarjetas de equipo que permita afirmar EV o probabilidad propia con rigor.",
-      "La línea puede cambiar antes del inicio y debe revalidarse en Bet365 antes de una eventual publicación.",
+      "La línea puede cambiar antes del inicio; la publicación debe conservar la cuota y hora exactas de la verificación original.",
       "Una expulsión, un marcador adverso o un partido especialmente físico pueden invalidar rápidamente la tesis.",
-      "Las reglas de liquidación de tarjetas de Bet365 deben aplicarse exactamente."
+      "Las reglas de liquidación de tarjetas de Bet365 deben aplicarse exactamente al settlement."
     ],
     "historical": {
-      "basis": "team_cards_market_specific_review_pending",
+      "basis": "team_cards_market_specific_data_backed_pick",
       "modelCalibrationStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS"
     },
     "sporting": {
       "venue": "Estádio Nilton Santos",
       "referee": "Rodrigo José Pereira de Lima",
-      "reviewRequiredForRefereeVenueTeamInteraction": true
+      "reviewRequiredForRefereeVenueTeamInteraction": false
     },
     "market": {
       "pricingPolicy": "BET365_ONLY",
