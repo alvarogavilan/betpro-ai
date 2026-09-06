@@ -1,6 +1,11 @@
 {
-  "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
+  "recordId": "data-backed-espanyol-sevilla-cards-20260906",
   "requestedBy": "CEO_ALVARO",
-  "reason": "Retry canonical Telegram delivery after CEO confirmed both public channels are now successfully linked by the bot. Preserve PICK #2 numbering, enriched reasoning and threaded settlement replies.",
-  "nonce": "2026-09-06-botafogo-8-linked"
+  "reason": "Publish the approved PICK #1 line-hit milestone to the now-linked public Telegram destinations, replying to the original pick when a canonical messageId exists.",
+  "milestone": {
+    "id": "line-hit-47",
+    "destinations": ["free", "premium"],
+    "content": "🟢 BETPRO AI · PICK #1 DEL DÍA\n✅ ESPANYOL–SEVILLA +4.5 TARJETAS @1.83 BET365\n⏱️ LÍNEA SUPERADA EN EL 47'\n\n📊 El análisis PREMATCH señaló 22 amarillas acumuladas entre ambos equipos en 6 partidos, 104 faltas cometidas, el perfil disciplinario del árbitro Miguel Sesma Espinosa y el contexto del RCDE Stadium.\n\n🎯 La quinta tarjeta llegó muy pronto y dejó la línea superada en juego. El settlement oficial se publicará al finalizar y verificar el acta.\n\n🚀 Análisis previo, cuota publicada y seguimiento transparente.\n#BetProAI #Espanyol #SevillaFC #LaLiga #ApuestasDeportivas"
+  },
+  "nonce": "2026-09-06-espanyol-green-telegram-1"
 }
