@@ -1,0 +1,62 @@
+name: Bet365 clone postdeploy verify
+
+on:
+  workflow_run:
+    workflows: ["Deploy current main trigger"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bet365-clone:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate protected configuration
+        run: |
+          set -euo pipefail
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Probe real Bet365 WebSocket capability
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output ws-probe.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-websocket/probe?status=prematch" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          cat ws-probe.json
+          test "$code" = "200"
+      - name: Read Bet365 mirror and stream health
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --fail --silent --show-error "$base/health/bet365-mirror" -o mirror.json
+          curl --fail --silent --show-error "$base/health/bet365-websocket" -o websocket.json
+          curl --fail --silent --show-error "$base/health/bet365-openings" -o openings.json
+          cat mirror.json
+          cat websocket.json
+          cat openings.json
+      - name: Assert clone evidence
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs');
+          const mirror=JSON.parse(fs.readFileSync('mirror.json','utf8'));
+          const websocket=JSON.parse(fs.readFileSync('websocket.json','utf8'));
+          const openings=JSON.parse(fs.readFileSync('openings.json','utf8'));
+          const events=Number(mirror?.mirror?.events||0);
+          const markets=Number(mirror?.mirror?.totalMarkets||0);
+          const ws=websocket?.streamingConfigured===true || websocket?.latest?.enabled===true;
+          const tracked=Number(openings?.eventsTracked||0);
+          console.log(JSON.stringify({events,markets,websocketEnabled:ws,openingEventsTracked:tracked},null,2));
+          if(events<=0) throw new Error('BET365_CLONE_NO_EVENTS');
+          if(markets<=0) throw new Error('BET365_CLONE_NO_MARKETS');
+          if(!ws) throw new Error('BET365_CLONE_WEBSOCKET_NOT_ENABLED');
+          if(tracked<=0) throw new Error('BET365_CLONE_OPENING_LEDGER_EMPTY');
+          NODE
