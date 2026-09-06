@@ -26,9 +26,12 @@ test('deployment validation refuses to attribute pre-deploy lane snapshots to th
   assert.match(source,/Record post-deploy boundary/);
   assert.match(source,/id: deploy_boundary/);
   assert.match(source,/deploymentBoundaryAt/);
-  assert.match(source,/persistedLastRunMs/);
+  // PREMATCH and LIVE are deliberately validated independently. There is no longer a single
+  // persistedLastRunMs aggregate because one fresh lane must never make the other lane look fresh.
   assert.match(source,/prematchLastRealRunAt/);
   assert.match(source,/liveLastRealRunAt/);
+  assert.match(source,/prematchLastRealRunMs/);
+  assert.match(source,/liveLastRealRunMs/);
   assert.match(source,/prematchLastRealRunMs>=deploymentBoundaryMs/);
   assert.match(source,/liveLastRealRunMs>=deploymentBoundaryMs/);
   assert.match(source,/prematchStatusFromDeployedMain/);
