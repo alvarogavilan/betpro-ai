@@ -50,6 +50,31 @@ jobs:
         run: echo "at=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
       - name: Wait for propagation
         run: sleep 8
+      - name: Prime Bet365 football raw mirror
+        id: bet365_mirror_prime
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output bet365-mirror-prime.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-mirror/run?limit=20" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat bet365-mirror-prime.json || true
+          exit 0
+      - name: Read public Bet365 mirror health
+        id: bet365_mirror_health
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output bet365-mirror-health.json --write-out '%{http_code}' \
+            --request GET "$base/health/bet365-mirror" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat bet365-mirror-health.json || true
+          exit 0
       - name: Run strictly read-only readiness status
         id: readiness
         shell: bash
@@ -124,6 +149,8 @@ jobs:
             const clean=(value)=>String(value??'null').replace(/[\r\n`]/g,' ').slice(0,160);
             const readiness=readJson('readiness.json');
             const pick=readJson('pick-status.json');
+            const mirror=readJson('bet365-mirror-health.json');
+            const mirrorPrime=readJson('bet365-mirror-prime.json');
             const scheduler=pick?.scheduler||{};
             const metrics=pick?.metrics||{};
             const prematch=pick?.pickLanes?.prematch||{};
@@ -131,7 +158,6 @@ jobs:
             const sha=require('child_process').execSync('git rev-parse HEAD').toString().trim();
             const deploymentBoundaryAt='${{ steps.deploy_boundary.outputs.at }}';
             const deploymentBoundaryMs=Date.parse(deploymentBoundaryAt);
-            const persistedLastRunMs=Date.parse(scheduler.lastRunAt||'');
             const prematchLastRealRunAt=prematch.lastRealRunAt||pick?.lastRealPrematchRunAt||null;
             const liveLastRealRunAt=live.lastRealRunAt||pick?.lastRealLiveRunAt||null;
             const prematchLastRealRunMs=Date.parse(prematchLastRealRunAt||'');
@@ -149,6 +175,13 @@ jobs:
               '',
               '- deployedMainSha: `'+sha+'`',
               '- deploymentBoundaryAt: `'+clean(deploymentBoundaryAt)+'`',
+              '- bet365MirrorPrimeHttp: `${{ steps.bet365_mirror_prime.outputs.http }}`',
+              '- bet365MirrorHealthHttp: `${{ steps.bet365_mirror_health.outputs.http }}`',
+              '- bet365MirrorCycleOk: `'+clean(mirrorPrime?.ok)+'`',
+              '- bet365MirrorEventsPersisted: `'+clean(mirrorPrime?.eventsPersisted)+'`',
+              '- bet365MirrorMarketsPersisted: `'+clean(mirrorPrime?.totalMarketsPersisted)+'`',
+              '- bet365MirrorEventsVisible: `'+clean(mirror?.mirror?.events)+'`',
+              '- bet365MirrorMarketCountVisible: `'+clean(mirror?.mirror?.totalMarkets)+'`',
               '- readinessMode: `strict_read_only_status`',
               '- readinessHttp: `${{ steps.readiness.outputs.http }}`',
               '- ready: `'+String(readiness?.ready===true)+'`',
