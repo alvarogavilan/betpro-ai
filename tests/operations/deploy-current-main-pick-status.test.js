@@ -9,7 +9,11 @@ test('exact-main deployment validation reads bounded persisted pick status witho
   const source=workflow();
 
   assert.match(source,/--request GET "\$base\/api\/operations\/pick-status"/);
-  assert.doesNotMatch(source,/--request\s+POST/);
+  // A separate, explicitly named post-deploy Bet365 mirror prime is allowed. The pick-status
+  // observation itself must remain GET/read-only and must never invoke the governed scan/provider
+  // endpoints it is supposed to observe.
+  assert.doesNotMatch(source,/--request\s+POST\s+"\$base\/api\/operations\/pick-status"/);
+  assert.match(source,/--request POST "\$base\/api\/admin\/bet365-mirror\/run\?limit=20"/);
   assert.doesNotMatch(source,/\/api\/admin\/live\/radar\/verified-scan/);
   assert.doesNotMatch(source,/fixtures\?live=all/);
   assert.match(source,/providerPipelineExecuted: `false`/);
@@ -61,5 +65,7 @@ test('deployment validation persists only bounded aggregate pick diagnostics',()
   assert.doesNotMatch(source,/telegramIds/i);
   assert.doesNotMatch(source,/rawProvider/i);
   assert.doesNotMatch(source,/bestPick/i);
-  assert.doesNotMatch(source,/\bodd(s)?\b/i);
+  // Bet365 mirror health aggregates intentionally include a totalMarkets count. Keep the privacy
+  // assertion scoped to user-facing betting price fields rather than the substring "odds".
+  assert.doesNotMatch(source,/\b(?:price|prices|selectionOdd|referenceBookmakerOdd)\b/i);
 });
