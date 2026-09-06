@@ -62,6 +62,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          existing_state=$(jq -r '.record.state // empty' shadow-response.json)
+          if [[ "$existing_state" == "SHADOW_APPROVED" || "$existing_state" == "HUMAN_APPROVED_TELEGRAM_SENT" ]]; then
+            jq -n --arg state "$existing_state" '{ok:true,idempotent:true,skipped:"ALREADY_APPROVED",state:$state}' > review-response.json
+            exit 0
+          fi
           base="${BETPRO_WORKER_BASE_URL%/}"
           code=$(curl --silent --show-error --location --output review-response.json --write-out '%{http_code}' \
             --request POST "$base/api/admin/picks/review/decision" \
