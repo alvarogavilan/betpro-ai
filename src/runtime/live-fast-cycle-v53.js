@@ -1,10 +1,12 @@
 import { runVerifiedLiveRadarScan } from '../operations/live-radar-verified-scan.js';
 import { requestApiFootballRows } from '../intelligence/api-football-backpressure.js';
-import { readLiveCatalogCache } from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
+import liveAdapter from '../ingestion/odds-api-io-live-consensus-prefetch-v85.js';
 import { withPrivateReviewTelegramEnv } from '../operations/private-telegram-bootstrap.js';
 import { sendPrivateLiveNearMissTelegramOnce } from './live-candidate-private-telegram-once.js';
 import { scanLatestBet365PlayerProps } from '../intelligence/bet365-live-player-prop-scanner.js';
 import { summarizeFastLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
+
+const { readLiveCatalogCache } = liveAdapter;
 
 export const FAST_LIVE_CRON='* * * * *';
 export const FAST_LIVE_STATUS_KEY='betpro:live-fast:status:v1';
