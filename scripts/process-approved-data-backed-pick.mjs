@@ -25,53 +25,23 @@ const observedAt=new Date(quoteMs).toISOString();
 const impliedProbability=100/odds;
 const thesis=text(request?.evidence?.thesis);
 const evidenceReference=text(request.evidenceReference)||`ceo-direct-bet365-ui:${recordId}`;
-const currentTeamNews={
-  verified:true,
-  verifiedAt:new Date(nowMs).toISOString(),
-  sources:['CEO_DIRECT_BET365_UI_AND_PUBLIC_PREMATCH_EVIDENCE'],
-  lineups:{status:'NOT_APPLICABLE'},absences:{status:'NOT_APPLICABLE'},suspensions:{status:'NOT_APPLICABLE'},rotations:{status:'NOT_APPLICABLE'},coachContext:{status:'NOT_APPLICABLE'},unresolvedCriticalRisks:[]
-};
-const shadowRequest={
-  recordId,observedAt,now:new Date(nowMs).toISOString(),evidenceHash:`data-backed:${recordId}:${observedAt}`,
-  humanReviewApproved:false,
-  proposal:{
-    status:'PENDING_HUMAN_REVIEW',
-    candidate:{fixtureId:text(request.fixtureId),homeTeam:text(request.homeTeam),awayTeam:text(request.awayTeam),competition:text(request.competition),kickoff:text(request.kickoff),status:'PRE_MATCH',market:text(request.market),selection:text(request.selection),line:num(request.line),odds,bookmaker:'Bet365',bet365Verified:true,observedAt,minimumAcceptableOdd:1.40,confidence:num(request.confidence),risk:num(request.risk),dataQuality:num(request.dataQuality),currentTeamNewsEvidence:currentTeamNews},
-    committee:{approved:true,verdict:'DATA_BACKED_CEO_APPROVED',votes:['SPORTING_EVIDENCE_PASS','MARKET_PRICE_PASS','CEO_HUMAN_APPROVAL_PENDING_RECORD'],vetoes:[],summary:'DATA_BACKED_PICK: evidence-backed market allowed without inventing an EV estimate; Bet365 price and human approval remain mandatory.'},
-    modelProbability:null,impliedProbability:Number(impliedProbability.toFixed(2)),edge:null,expectedValue:null,fairOdds:null,minimumAcceptableOdd:1.40,
-    sportsThesis:thesis,
-    verdict:'DATA_BACKED_CEO_APPROVED',
-    strengths:request.evidence.strengths,
-    risks:Array.isArray(request.evidence.risks)?request.evidence.risks:[],
-    dataSources:Array.isArray(request.evidence.dataSources)?request.evidence.dataSources:[],
-    evidenceReference,
-    historicalEvidence:request.evidence.historical||{},
-    sportingEvidence:request.evidence.sporting||{},
-    marketEvidence:{...(request.evidence.market||{}),bookmaker:'Bet365',odds,observedAt,verificationSource:'CEO_DIRECT_BET365_UI',line:num(request.line),market:text(request.market),selection:text(request.selection)},
-    currentTeamNewsEvidence:currentTeamNews,
-    safety:{humanReviewRequired:true,automaticBetting:false,publicPickPublication:false}
-  }
-};
+const currentTeamNews={verified:true,verifiedAt:new Date(nowMs).toISOString(),sources:['CEO_DIRECT_BET365_UI_AND_PUBLIC_PREMATCH_EVIDENCE'],lineups:{status:'NOT_APPLICABLE'},absences:{status:'NOT_APPLICABLE'},suspensions:{status:'NOT_APPLICABLE'},rotations:{status:'NOT_APPLICABLE'},coachContext:{status:'NOT_APPLICABLE'},unresolvedCriticalRisks:[]};
+const shadowRequest={recordId,observedAt,now:new Date(nowMs).toISOString(),evidenceHash:`data-backed:${recordId}:${observedAt}`,humanReviewApproved:false,proposal:{status:'PENDING_HUMAN_REVIEW',candidate:{fixtureId:text(request.fixtureId),homeTeam:text(request.homeTeam),awayTeam:text(request.awayTeam),competition:text(request.competition),kickoff:text(request.kickoff),status:'PRE_MATCH',market:text(request.market),selection:text(request.selection),line:num(request.line),odds,bookmaker:'Bet365',bet365Verified:true,observedAt,minimumAcceptableOdd:1.40,confidence:num(request.confidence),risk:num(request.risk),dataQuality:num(request.dataQuality),currentTeamNewsEvidence:currentTeamNews},committee:{approved:true,verdict:'DATA_BACKED_CEO_APPROVED',votes:['SPORTING_EVIDENCE_PASS','MARKET_PRICE_PASS','CEO_HUMAN_APPROVAL_PENDING_RECORD'],vetoes:[],summary:'DATA_BACKED_PICK: evidence-backed market allowed without inventing an EV estimate; Bet365 price and human approval remain mandatory.'},modelProbability:null,impliedProbability:Number(impliedProbability.toFixed(2)),edge:null,expectedValue:null,fairOdds:null,minimumAcceptableOdd:1.40,sportsThesis:thesis,verdict:'DATA_BACKED_CEO_APPROVED',strengths:request.evidence.strengths,risks:Array.isArray(request.evidence.risks)?request.evidence.risks:[],dataSources:Array.isArray(request.evidence.dataSources)?request.evidence.dataSources:[],evidenceReference,historicalEvidence:request.evidence.historical||{},sportingEvidence:request.evidence.sporting||{},marketEvidence:{...(request.evidence.market||{}),bookmaker:'Bet365',odds,observedAt,verificationSource:'CEO_DIRECT_BET365_UI',line:num(request.line),market:text(request.market),selection:text(request.selection)},currentTeamNewsEvidence:currentTeamNews,safety:{humanReviewRequired:true,automaticBetting:false,publicPickPublication:false}}};
 const reviewRequest={recordId,decision:'APPROVE',reviewer:'CEO_ALVARO',reason:text(request.approvalReason)||'CEO explicitly approved this DATA_BACKED_PICK after direct Bet365 UI verification.',decidedAt:new Date(nowMs).toISOString()};
 const marketLabel=text(request.marketLabel)||'Más de 4.5 tarjetas';
 const content=[
   '🎯 BETPRO AI · PICK PREPARTIDO',
   `⚽ ${text(request.homeTeam)} vs ${text(request.awayTeam)}`,
-  `🏆 ${text(request.competition)}`,
-  `🎯 ${marketLabel}`,
-  `💰 Bet365 @${odds.toFixed(2)}`,
-  '',
+  `🎯 ${marketLabel} · Bet365 @${odds.toFixed(2)}`,
   '🧠 DATA_BACKED_PICK',
-  thesis,
-  '',
-  ...request.evidence.strengths.slice(0,4).map(item=>`• ${text(item)}`),
-  '',
-  'ℹ️ Este pick se apoya en evidencia deportiva y precio Bet365 verificado; no se publica un EV estimado cuando el modelo específico de este mercado aún no está calibrado.',
+  '📊 Perfil disciplinario reciente alto en ambos equipos; cuota verificada por el CEO.',
+  'ℹ️ Sin EV inventado: mercado respaldado por datos + revisión humana.',
   '⚠️ Ningún pronóstico garantiza beneficio.'
-].filter(Boolean).join('\n');
-const approvedPublication={channels:['X'],state:'PENDING_HUMAN_REVIEW',content,humanReviewApproved:true,approvedBy:'CEO_ALVARO',approvalReference:`ceo-approval:${recordId}:${reviewRequest.decidedAt}`,evidenceReference,shadowRecordId:recordId,externalEffectsExecuted:false};
+].join('\n');
+if(Array.from(content).length>280)throw new Error('DATA_BACKED_PUBLICATION_CONTENT_TOO_LONG');
+const approvedPublication={channels:['X','TELEGRAM','TELEGRAM_PRIVATE'],state:'PENDING_HUMAN_REVIEW',content,humanReviewApproved:true,approvedBy:'CEO_ALVARO',approvalReference:`ceo-approval:${recordId}:${reviewRequest.decidedAt}`,evidenceReference,shadowRecordId:recordId,externalEffectsExecuted:false};
 
 fs.writeFileSync(`${outputDir}/shadow-request.json`,JSON.stringify(shadowRequest,null,2));
 fs.writeFileSync(`${outputDir}/review-request.json`,JSON.stringify(reviewRequest,null,2));
 fs.writeFileSync(`${outputDir}/approved-publication.json`,JSON.stringify(approvedPublication,null,2));
-fs.writeFileSync(`${outputDir}/data-backed-build-result.json`,JSON.stringify({ok:true,recordId,quoteAgeSeconds:Math.round(quoteAgeMs/1000),odds,impliedProbabilityPct:Number(impliedProbability.toFixed(2)),lane:'DATA_BACKED_PICK',evClaimed:false},null,2));
+fs.writeFileSync(`${outputDir}/data-backed-build-result.json`,JSON.stringify({ok:true,recordId,quoteAgeSeconds:Math.round(quoteAgeMs/1000),odds,impliedProbabilityPct:Number(impliedProbability.toFixed(2)),lane:'DATA_BACKED_PICK',evClaimed:false,channels:approvedPublication.channels},null,2));

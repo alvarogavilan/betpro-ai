@@ -22,6 +22,14 @@ jobs:
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      BETPRO_TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_TELEGRAM_BOT_TOKEN }}
+      BETPRO_TELEGRAM_FREE_CHANNEL_ID: ${{ secrets.BETPRO_TELEGRAM_FREE_CHANNEL_ID }}
+      BETPRO_TELEGRAM_PRIVATE_GROUP_ID: ${{ secrets.BETPRO_TELEGRAM_PRIVATE_GROUP_ID }}
+      BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID: ${{ secrets.BETPRO_TELEGRAM_PRIVATE_CHANNEL_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      BETPRO_ALERT_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
+      BETPRO_ALERT_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID }}
       BETPRO_X_CONSUMER_KEY: ${{ secrets.BETPRO_X_CONSUMER_KEY }}
       BETPRO_X_CONSUMER_SECRET: ${{ secrets.BETPRO_X_CONSUMER_SECRET }}
       BETPRO_X_ACCESS_TOKEN: ${{ secrets.BETPRO_X_ACCESS_TOKEN }}
@@ -45,19 +53,13 @@ jobs:
         run: |
           set -euo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
-          code=$(curl --silent --show-error --location --output shadow-response.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/picks/shadow-ledger" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data-binary @shadow-request.json)
+          code=$(curl --silent --show-error --location --output shadow-response.json --write-out '%{http_code}' --request POST "$base/api/admin/picks/shadow-ledger" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data-binary @shadow-request.json)
           jq -e . shadow-response.json >/dev/null
           if [[ "$code" -ge 200 && "$code" -lt 300 ]]; then
             jq -e '.record.recordId and (.persisted==true or .enriched==true)' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
           elif [[ "$code" -eq 422 ]]; then
             jq -e '.record.recordId and (.blockers|index("SHADOW_RECORD_ALREADY_EXISTS"))' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
-          else
-            cat shadow-response.json; exit 1
-          fi
+          else cat shadow-response.json; exit 1; fi
       - name: Apply explicit CEO human approval
         shell: bash
         run: |
@@ -68,30 +70,11 @@ jobs:
             exit 0
           fi
           base="${BETPRO_WORKER_BASE_URL%/}"
-          code=$(curl --silent --show-error --location --output review-response.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/picks/review/decision" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data-binary @review-request.json)
+          code=$(curl --silent --show-error --location --output review-response.json --write-out '%{http_code}' --request POST "$base/api/admin/picks/review/decision" --header "x-admin-token: $BETPRO_ADMIN_TOKEN" --header 'content-type: application/json' --data-binary @review-request.json)
           jq -e . review-response.json >/dev/null
           [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat review-response.json; exit 1; }
-          jq -e '.ok==true and (.state=="SHADOW_APPROVED" or .record.state=="SHADOW_APPROVED" or .record.state=="HUMAN_APPROVED_TELEGRAM_SENT")' review-response.json >/dev/null || { cat review-response.json; exit 1; }
-      - name: Publish approved pick to private, free and premium Telegram
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="${BETPRO_WORKER_BASE_URL%/}"
-          record_id=$(jq -r '.recordId' review-request.json)
-          printf '{"recordId":"%s"}\n' "$record_id" > delivery-request.json
-          code=$(curl --silent --show-error --location --output delivery-response.json --write-out '%{http_code}' \
-            --request POST "$base/api/admin/picks/deliver" \
-            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
-            --header 'content-type: application/json' \
-            --data-binary @delivery-request.json)
-          jq -e . delivery-response.json >/dev/null
-          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat delivery-response.json; exit 1; }
-          jq -e '.ok==true' delivery-response.json >/dev/null || { cat delivery-response.json; exit 1; }
-      - name: Publish approved pick to X
+          jq -e '.ok==true and (.state=="SHADOW_APPROVED" or .record.state=="SHADOW_APPROVED")' review-response.json >/dev/null || { cat review-response.json; exit 1; }
+      - name: Publish approved pick to X and configured Telegram channels
         run: node scripts/publish-approved-social.mjs approved-publication.json
       - name: Upload immutable publication audit
         if: always()
@@ -106,7 +89,5 @@ jobs:
             shadow-response.json
             review-request.json
             review-response.json
-            delivery-request.json
-            delivery-response.json
             approved-publication.json
             social-publication-result.json
