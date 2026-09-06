@@ -1,2 +1,2 @@
-deploy exact main: Bet365 football raw mirror + WebSocket v53 runtime + opening-market ledger + clone-ready gate + post-deploy verification + leakage-proof mass replay; stale deploy test fixed — 2026-09-07
-source main before marker: 431208a54fd842650cecf26e142f9de5c54bdece
+deploy exact main: Bet365 football raw mirror + WebSocket v53 runtime + opening-market ledger + clone-ready gate + post-deploy verification + leakage-proof mass replay; stale post-deploy polling test fixed — 2026-09-07
+source main before marker: 576c81921ff3590300befb504af8dc6156e58d58
