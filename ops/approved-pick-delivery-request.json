@@ -1,6 +1,6 @@
 {
   "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "requestedBy": "CEO_ALVARO",
-  "reason": "CEO approved Botafogo under 2.5 team cards @2.00 and requires canonical Telegram delivery with receipts for later threaded settlement publication.",
-  "nonce": "2026-09-06-botafogo-1"
+  "reason": "Retry canonical Telegram delivery after production destination-alias compatibility fix. Preserve original approval and later threaded settlement replies.",
+  "nonce": "2026-09-06-botafogo-2"
 }
