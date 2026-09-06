@@ -2,6 +2,7 @@ import runtime from './live-prematch-entrypoint-v52.js';
 import { probeBet365WebSocketAccess, readBet365WebSocketCapability } from '../ingestion/odds-api-io-bet365-websocket-capability.js';
 import { readBet365OpeningIndex, readBet365OpeningEvent } from '../ingestion/bet365-opening-market-ledger.js';
 import { createBet365StreamTicket, openBet365WebSocketProxy, readBet365StreamStatus } from '../operations/bet365-websocket-proxy.js';
+import { buildBet365CloneReadiness } from '../operations/bet365-clone-readiness.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const text=value=>String(value??'').trim();
@@ -18,10 +19,11 @@ async function websocketCapabilityProbeResponse(request,env){
 }
 async function openingMarketHealthResponse(env){const index=await readBet365OpeningIndex(env),events=Array.isArray(index?.events)?index.events:[],recentlyNew=events.filter(row=>(Number(row?.newMarkets)||0)>0),recentlyChanged=events.filter(row=>(Number(row?.changedMarkets)||0)>0);return json({ok:true,mode:'BET365_OPENING_MARKET_LEDGER',bookmaker:'Bet365',sport:'football',updatedAt:index?.updatedAt||null,eventsTracked:events.length,eventsWithNewMarkets:recentlyNew.length,eventsWithChangedMarkets:recentlyChanged.length,newest:events.slice(0,25)});}
 async function openingMarketEventResponse(request,env){if(!adminAuthorized(request,env))return json({ok:false,error:'unauthorized'},401);const url=new URL(request.url),eventId=text(url.searchParams.get('eventId'));if(!eventId)return json({ok:false,error:'eventId_required'},400);const event=await readBet365OpeningEvent(env,eventId);return json({ok:Boolean(event),event:event||null},event?200:404);}
+async function cloneReadinessResponse(env){const result=await buildBet365CloneReadiness(env);return json(result,result.cloneReady?200:424);}
 
 export default {
-  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/bet365-websocket')return websocketCapabilityStatusResponse(env);if(path==='/health/bet365-openings')return openingMarketHealthResponse(env);if(path==='/api/admin/bet365-websocket/probe')return websocketCapabilityProbeResponse(request,env);if(path==='/api/admin/bet365-websocket/ticket')return createBet365StreamTicket(request,env);if(path==='/api/bet365-websocket/stream')return openBet365WebSocketProxy(request,env,ctx);if(path==='/api/admin/bet365-openings/event')return openingMarketEventResponse(request,env);return runtime.fetch(request,env,ctx);},
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/bet365-clone')return cloneReadinessResponse(env);if(path==='/health/bet365-websocket')return websocketCapabilityStatusResponse(env);if(path==='/health/bet365-openings')return openingMarketHealthResponse(env);if(path==='/api/admin/bet365-websocket/probe')return websocketCapabilityProbeResponse(request,env);if(path==='/api/admin/bet365-websocket/ticket')return createBet365StreamTicket(request,env);if(path==='/api/bet365-websocket/stream')return openBet365WebSocketProxy(request,env,ctx);if(path==='/api/admin/bet365-openings/event')return openingMarketEventResponse(request,env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){return runtime.scheduled(controller,env,ctx);}
 };
 
-export {tokenFrom,adminAuthorized,websocketCapabilityStatusResponse,websocketCapabilityProbeResponse,openingMarketHealthResponse,openingMarketEventResponse};
+export {tokenFrom,adminAuthorized,websocketCapabilityStatusResponse,websocketCapabilityProbeResponse,openingMarketHealthResponse,openingMarketEventResponse,cloneReadinessResponse};
