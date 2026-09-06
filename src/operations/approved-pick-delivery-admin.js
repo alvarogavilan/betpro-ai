@@ -23,6 +23,22 @@ function blockersFor(record,pub,env){
   if(!text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID))blockers.push('PRIVATE_TELEGRAM_CHAT_REQUIRED');
   return [...new Set(blockers)];
 }
+async function publicDestinationBlockers(env={}){
+  const blockers=[];
+  for(const channel of ['free','premium']){
+    const direct=resolvePublicTelegramDestination(env,channel);
+    if(direct.ok)continue;
+    let recovered=null;
+    if(direct.reason==='FREE_TELEGRAM_CHAT_REQUIRED'||direct.reason==='PREMIUM_TELEGRAM_CHAT_REQUIRED')recovered=await recoverPublicTelegramChat(env,channel);
+    if(recovered?.ok){
+      if(telegramTokenCandidates(env,channel).length)continue;
+      blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
+      continue;
+    }
+    blockers.push(direct.reason||recovered?.reason||(channel==='free'?'FREE_TELEGRAM_CHAT_REQUIRED':'PREMIUM_TELEGRAM_CHAT_REQUIRED'));
+  }
+  return [...new Set(blockers)];
+}
 function publicReceipts(record={}){return Array.isArray(record?.delivery?.publicFanout)?record.delivery.publicFanout.filter(x=>x?.ok===true&&!x?.skipped):[];}
 async function sendMilestone(env,record,body){
   const milestone=body?.milestone&&typeof body.milestone==='object'?body.milestone:null;
@@ -62,7 +78,8 @@ export async function handleApprovedPickDeliveryAdmin(request,env={}){
   let record;try{record=JSON.parse(raw);}catch{return json({ok:false,error:'SHADOW_RECORD_INVALID'},500);}
   const milestone=await sendMilestone(env,record,body);if(milestone)return json(milestone,milestone.ok?200:424);
   if(record?.delivery?.sent===true)return json({ok:true,idempotent:true,recordId,state:record.state,delivery:record.delivery});
-  const pub=publicationFrom(record),blockers=blockersFor(record,pub,env);
+  const pub=publicationFrom(record);
+  const blockers=[...new Set([...blockersFor(record,pub,env),...await publicDestinationBlockers(env)])];
   if(blockers.length)return json({ok:false,error:'APPROVED_PICK_NOT_DELIVERABLE',blockers},409);
   const token=text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN||env.BETPRO_TELEGRAM_BOT_TOKEN),chatId=text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID),privateKey=`betpro:telegram:approved-private:${recordId}`,existingPrivate=await env.LIVE_KV.get(privateKey),message=buildDetailedPrivatePickMessage(record,pub);
   let privateDelivery;
@@ -82,4 +99,5 @@ export async function handleApprovedPickDeliveryAdmin(request,env={}){
   return json({ok:true,recordId,state:updated.state,delivery:updated.delivery,fanout,safety:{approvalReused:true,automaticApproval:false,betting:false,payments:false}});
 }
 
+export { publicDestinationBlockers };
 export default {handleApprovedPickDeliveryAdmin};
