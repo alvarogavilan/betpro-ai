@@ -15,34 +15,43 @@ function liveCandidatePeriod(candidate={}){
   return candidate?.market==='first_half_total_goals_live'?'1h':'live';
 }
 
-function projectedLines(candidate={}){
-  const evidence=candidate?.evidence||{};
-  if(candidate.market==='total_goals_live'||candidate.market==='first_half_total_goals_live'){
-    const current=finite(evidence.scoreline?.total);
-    if(current===null)return[];
-    // CEO LIVE policy: for OVER goals, default to the next half-line only. Example: at 1-0,
-    // Over 1.5 needs exactly one additional goal; Over 2.5 would need two and is not a
-    // default "safer" candidate. UNDER keeps bounded alternatives because its risk geometry differs.
-    if(String(candidate?.selection||'').trim().toLowerCase()==='over')return[halfLine(current)];
-    return unique([halfLine(current),halfLine(current+1),halfLine(current+2)]);
-  }
-  if(candidate.market==='corners_live'){
-    const current=finite(evidence.totalCorners);
-    return current===null?[]:unique([halfLine(current),halfLine(current+1),halfLine(current+2),halfLine(current+3)]);
-  }
-  if(candidate.market==='cards_live'){
-    const current=finite(evidence.totalCards);
-    return current===null?[]:unique([halfLine(current),halfLine(current+1),halfLine(current+2)]);
-  }
-  if(candidate.market==='shots_live'){
-    const current=finite(evidence.totalShots);
-    return current===null?[]:unique([halfLine(current),halfLine(current+2),halfLine(current+4)]);
-  }
-  // Quarter-ball Asian handicap lines (-0.25/-0.75, etc.) have half-win/half-loss settlement.
-  // The generic binary EV path cannot price those correctly, so never synthesize them here.
-  // Keep only a half-goal line until a settlement-aware margin distribution model is validated.
-  if(candidate.market==='asian_handicap_live') return [-0.5];
-  return [];
+const QUOTE_MARKET_BY_CANDIDATE=Object.freeze({
+  total_goals_live:'total_goals',
+  first_half_total_goals_live:'total_goals',
+  corners_live:'total_corners',
+  cards_live:'total_cards',
+  shots_live:'total_shots',
+  asian_handicap_live:'asian_handicap'
+});
+const LINE_BEARING_CANDIDATE_MARKETS=new Set(Object.keys(QUOTE_MARKET_BY_CANDIDATE));
+
+function normalizedSelection(value){ return String(value??'').trim().toLowerCase(); }
+function normalizedPeriod(value){
+  const raw=String(value??'').trim().toLowerCase();
+  if(['1h','first_half','first half','ht'].includes(raw)) return '1h';
+  if(['2h','second_half','second half'].includes(raw)) return '2h';
+  if(['live','full_match','full match','match','ft'].includes(raw)) return raw==='full_match'||raw==='full match'?'full_match':'live';
+  return raw;
+}
+function quoteMarketForCandidate(candidate={}){ return QUOTE_MARKET_BY_CANDIDATE[candidate?.market]||candidate?.market||null; }
+function quoteMatchesCandidate(candidate={},quote={}){
+  if(!quote||String(quote.bookmaker||'').toLowerCase()!=='bet365') return false;
+  if(quote.market!==quoteMarketForCandidate(candidate)) return false;
+  if(normalizedSelection(quote.selection)!==normalizedSelection(candidate.selection)) return false;
+  const requestedPeriod=normalizedPeriod(liveCandidatePeriod(candidate));
+  const quotePeriod=normalizedPeriod(quote.period);
+  return !requestedPeriod||requestedPeriod===quotePeriod;
+}
+
+// Kept as a compatibility helper, but synthetic score/stat-derived LIVE lines are deliberately
+// forbidden. The only legal source for a missing line is a fresh exact Bet365 quote passed to
+// expandLiveMarketCandidates/expandCandidate.
+function projectedLines(){ return []; }
+
+function quotedLinesForCandidate(candidate={},quotes=[]){
+  return unique((Array.isArray(quotes)?quotes:[])
+    .filter(quote=>quoteMatchesCandidate(candidate,quote))
+    .map(quote=>finite(quote.line)));
 }
 
 function upstreamProbabilityForLine(candidate={},line){
@@ -62,20 +71,23 @@ function probabilityForLine(candidate={},line){
   return upstream!==null?upstream:probabilityModel.probabilityForExactLine(candidate,line);
 }
 
-function expandCandidate(candidate={}){
+function expandCandidate(candidate={},quotes=[]){
   const normalizedCandidate={...candidate,period:liveCandidatePeriod(candidate)};
   if(Number.isFinite(Number(normalizedCandidate.line))) return [normalizedCandidate];
-  const lines=projectedLines(normalizedCandidate);
-  if(!lines.length) return [normalizedCandidate];
+  if(!LINE_BEARING_CANDIDATE_MARKETS.has(normalizedCandidate.market)) return [normalizedCandidate];
+
+  const lines=quotedLinesForCandidate(normalizedCandidate,quotes);
+  if(!lines.length){
+    return [{...normalizedCandidate,probabilityBlocker:normalizedCandidate.probabilityBlocker||'BET365_LIVE_EXACT_LINE_REQUIRED'}];
+  }
+
   return lines.map(line=>{
     const upstream=upstreamProbabilityForLine(normalizedCandidate,line);
     const probability=upstream!==null?upstream:probabilityModel.probabilityForExactLine(normalizedCandidate,line);
     const expanded={
       ...normalizedCandidate,
       line,
-      lineGeneration:String(normalizedCandidate?.selection||'').trim().toLowerCase()==='over'&&(normalizedCandidate.market==='total_goals_live'||normalizedCandidate.market==='first_half_total_goals_live')
-        ?'ONE_MORE_GOAL_HALF_LINE'
-        :'OBSERVED_LIVE_TOTAL_PLUS_BOUNDED_STEPS'
+      lineGeneration:'EXACT_FRESH_BET365_QUOTE'
     };
     delete expanded.lineProbabilities;
     if(probability!==null){
@@ -93,8 +105,8 @@ function expandCandidate(candidate={}){
   });
 }
 
-function expandLiveMarketCandidates(candidates=[]){
-  return (Array.isArray(candidates)?candidates:[]).flatMap(expandCandidate);
+function expandLiveMarketCandidates(candidates=[],quotes=[]){
+  return (Array.isArray(candidates)?candidates:[]).flatMap(candidate=>expandCandidate(candidate,quotes));
 }
 
-module.exports={finite,halfLine,unique,lineKey,liveCandidatePeriod,projectedLines,upstreamProbabilityForLine,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
+module.exports={finite,halfLine,unique,lineKey,liveCandidatePeriod,QUOTE_MARKET_BY_CANDIDATE,LINE_BEARING_CANDIDATE_MARKETS,quoteMarketForCandidate,quoteMatchesCandidate,projectedLines,quotedLinesForCandidate,upstreamProbabilityForLine,probabilityForLine,expandCandidate,expandLiveMarketCandidates};
