@@ -266,6 +266,20 @@ function catalogMatchesAnyFixture(fixtures=[],events=[]){
   if(!targets.length)return catalog.length>0;
   return targets.some(fixture=>matchLiveEvent(fixture,catalog).matched===true);
 }
+async function fetchDedicatedLiveFallback(env={},fetchImpl=fetch,nowMs=Date.now()){
+  const apiKey=key(env);
+  const url=apiUrl('/events/live',{apiKey,sport:'football'});
+  try{
+    const payload=await fetchJson(url,fetchImpl);
+    const events=(Array.isArray(payload)?payload:[]).filter(event=>plausibleLiveCatalogEvent(event,nowMs));
+    return{events,attempt:liveCatalogAttempt('dedicated_live_events_fallback',url,payload,{eventsAccepted:events.length}),cooldown:null};
+  }catch(error){
+    const message=String(error?.message||error);
+    const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
+    const cooldown=/429|rate/i.test(message)?await writeCooldown(env,nowMs,quota||{}):null;
+    return{events:[],attempt:{mode:'dedicated_live_events_fallback',urlPath:'/v3/events/live',ok:false,error:message,...(quota?{quota}:{})},cooldown};
+  }
+}
 async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures=[]){
   const apiKey=key(env);
   const activeCooldown=await readCooldown(env,nowMs);
@@ -288,6 +302,12 @@ async function fetchLiveCatalog(env={},fetchImpl=fetch,nowMs=Date.now(),fixtures
     const quota=error?.rateLimit&&typeof error.rateLimit==='object'?error.rateLimit:null;
     attempts.push({ mode:'status_live_bet365_primary',urlPath:'/v3/events',ok:false,error:message,...(quota?{quota}:{}) });
     if(/429|rate/i.test(message)) cooldown=await writeCooldown(env,nowMs,quota||{});
+  }
+  if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown){
+    const dedicated=await fetchDedicatedLiveFallback(env,fetchImpl,nowMs);
+    events.push(...dedicated.events);
+    attempts.push(dedicated.attempt);
+    cooldown=dedicated.cooldown||cooldown;
   }
   if(!catalogMatchesAnyFixture(fixtures,events)&&!cooldown&&Array.isArray(fixtures)&&fixtures.length){
     const recovery=await recoverLiveCatalogByParticipant(env,fixtures,fetchImpl,nowMs);
@@ -326,4 +346,4 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
   return { payloads,diagnostics:{ provider:'odds-api-io-bet365-live',catalogEvents:catalog.events.length,catalogEventDetails:catalog.events.map(event=>({ eventId:String(event?.id||''),...eventTeams(event),startsAt:event.startsAt||event.date||event.kickoff||event.startTime||null })),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,cooldown:oddsCooldown||catalog.cooldown||null,suppressedByCooldown:catalog.suppressed===true||Boolean(oddsCooldown),matches } };
 }
 
-module.exports={ BASE_URL,DEFAULT_RECOVERY_LIMIT,MAX_RECOVERY_LIMIT,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,liveStatus,fixtureParticipantNames,participantId,participantName,uniqueParticipantMatch,dedupeCatalogEvents,liveRecoveryLimit,recoverLiveCatalogByParticipant,catalogMatchesAnyFixture,fetchLiveCatalog,fetchBet365LivePayloads };
+module.exports={ BASE_URL,DEFAULT_RECOVERY_LIMIT,MAX_RECOVERY_LIMIT,RATE_LIMIT_COOLDOWN_KEY,LIVE_CATALOG_FUTURE_TOLERANCE_MS,UNIQUE_SIMILARITY_MIN_TEAM,UNIQUE_SIMILARITY_MIN_AVERAGE,UNIQUE_SIMILARITY_MARGIN,normalizeName,eventTeams,aliasTokens,contiguousMultiTokenAlias,conservativeTeamAlias,sameTeams,tokenSimilarity,tokenShapeSimilarity,orderedTokenSimilarity,teamSimilarity,candidateSimilarity,candidateScore,nearestLiveCandidates,uniqueSimilarityMatch,matchLiveEvent,parseResetMs,parseRetryAfterMs,rateLimitMetadata,cooldownTarget,readCooldown,writeCooldown,plausibleLiveCatalogEvent,readSharedLiveCatalog,liveCatalogAttempt,liveStatus,fixtureParticipantNames,participantId,participantName,uniqueParticipantMatch,dedupeCatalogEvents,liveRecoveryLimit,recoverLiveCatalogByParticipant,catalogMatchesAnyFixture,fetchDedicatedLiveFallback,fetchLiveCatalog,fetchBet365LivePayloads };
