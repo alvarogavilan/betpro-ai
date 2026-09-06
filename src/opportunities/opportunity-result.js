@@ -25,6 +25,7 @@ function buildOpportunityResult(fields) {
     metricsSource: fields.metricsSource,
     availableOdds: fields.availableOdds,
     consensusTrace: fields.consensusTrace,
+    forensicContext: fields.forensicContext || null,
     explanation: fields.explanation,
     ...SAFE_FLAGS,
     createdAt: fields.createdAt
