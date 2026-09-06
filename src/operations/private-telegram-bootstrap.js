@@ -57,7 +57,7 @@ export async function handlePrivateTelegramBootstrap(request,env={}){
   const linkNonce=nonce();
   await env.LIVE_KV.put(BOOTSTRAP_KEY,JSON.stringify({nonce:linkNonce,createdAt:new Date().toISOString()}),{expirationTtl:BOOTSTRAP_TTL_SECONDS});
   const base=publicBase(request,env);
-  const webhook=await telegramCall(token,'setWebhook',{url:`${base}/api/telegram/pick-review-webhook`,allowed_updates:['callback_query','message']});
+  const webhook=await telegramCall(token,'setWebhook',{url:`${base}/api/telegram/pick-review-webhook`,allowed_updates:['callback_query','message','edited_message','channel_post','edited_channel_post']});
   if(!webhook.ok)return json({ok:false,error:'TELEGRAM_SET_WEBHOOK_FAILED',httpStatus:webhook.status},424);
   return json({ok:true,ready:Boolean(storedChat),privateChatConfigured:Boolean(storedChat),botUsername:username,startParameter:linkNonce,startUrl:`https://t.me/${username}?start=${linkNonce}`,expiresInSeconds:BOOTSTRAP_TTL_SECONDS});
 }
