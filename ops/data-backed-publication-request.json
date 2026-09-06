@@ -1,6 +1,8 @@
 {
   "lane": "DATA_BACKED_PICK",
   "stageOnly": false,
+  "approvedPublicationRetry": true,
+  "retryNonce": "ceo-final-approval-20260906-1",
   "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
   "fixtureId": "botafogo-palmeiras-2026-09-06",
   "homeTeam": "Botafogo",
@@ -8,62 +10,22 @@
   "competition": "Brazil · Serie A",
   "kickoff": "2026-09-06T21:30:00.000Z",
   "venue": "Estádio Nilton Santos",
-  "referee": {
-    "name": "Rodrigo José Pereira de Lima",
-    "officiallyAssigned": true
-  },
+  "referee": {"name": "Rodrigo José Pereira de Lima", "officiallyAssigned": true},
   "market": "team_cards",
   "marketLabel": "Botafogo menos de 2.5 tarjetas",
   "selection": "under",
   "line": 2.5,
-  "bet365": {
-    "odds": 2.00,
-    "observedAt": "2026-09-06T18:58:00.000Z",
-    "verifiedByHuman": true,
-    "verificationSource": "CEO_DIRECT_BET365_UI_SCREENSHOT"
-  },
+  "bet365": {"odds": 2.00,"observedAt": "2026-09-06T18:58:00.000Z","verifiedByHuman": true,"verificationSource": "CEO_DIRECT_BET365_UI_SCREENSHOT"},
   "humanReviewApproved": true,
-  "approvalReason": "CEO Álvaro aprueba expresamente Botafogo menos de 2.5 tarjetas @2.00 y autoriza su publicación en X y los canales/grupos configurados. El resultado y veredicto deberán publicarse automáticamente como respuesta al pick original una vez exista resultado oficial.",
+  "approvalReason": "CEO Álvaro aprueba expresamente Botafogo menos de 2.5 tarjetas @2.00 y autoriza su publicación en X y los canales/grupos configurados. Es un reintento de publicación del mismo registro ya congelado y revisado, no una nueva lectura de cuota. El resultado y veredicto deberán publicarse automáticamente como respuesta al pick original una vez exista liquidación oficial exacta.",
   "evidenceReference": "ceo-direct-bet365-ui:botafogo-palmeiras:botafogo-team-cards:under-2.5:2026-09-06T20:58+02:00",
   "evidence": {
-    "thesis": "Botafogo menos de 2.5 tarjetas @2.00 se aprueba como DATA_BACKED_PICK. El precio Bet365 está verificado directamente en la interfaz del CEO y ofrece una línea de equipo más específica que el total de tarjetas del partido. No se atribuye EV ni probabilidad de modelo porque el modelo específico de tarjetas de equipo todavía no está calibrado.",
-    "strengths": [
-      "Bet365 ofrece Botafogo menos de 2.5 tarjetas @2.00, cuota par y por encima del mínimo operativo de 1.40.",
-      "En la misma captura Bet365 ofrece Botafogo más de 2.5 @1.72, por lo que el mercado está suficientemente dividido como para justificar revisión específica del lado Under en vez de seguir automáticamente el lado favorito.",
-      "El mercado de tarjetas del partido completo está en Over 4.5 @1.61 / Under 4.5 @2.20, mostrando que el precio del Over global ya está muy comprimido; aislar Botafogo <2.5 evita pagar ese lado sobrecargado.",
-      "El árbitro designado y el estadio quedan incorporados al dossier para el seguimiento y veredicto posterior."
-    ],
-    "risks": [
-      "No existe todavía un modelo calibrado de tarjetas de equipo que permita afirmar EV o probabilidad propia con rigor.",
-      "La línea puede cambiar antes del inicio; la publicación debe conservar la cuota y hora exactas de la verificación original.",
-      "Una expulsión, un marcador adverso o un partido especialmente físico pueden invalidar rápidamente la tesis.",
-      "Las reglas de liquidación de tarjetas de Bet365 deben aplicarse exactamente al settlement."
-    ],
-    "historical": {
-      "basis": "team_cards_market_specific_data_backed_pick",
-      "modelCalibrationStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS"
-    },
-    "sporting": {
-      "venue": "Estádio Nilton Santos",
-      "referee": "Rodrigo José Pereira de Lima",
-      "reviewRequiredForRefereeVenueTeamInteraction": false
-    },
-    "market": {
-      "pricingPolicy": "BET365_ONLY",
-      "family": "team_cards",
-      "team": "Botafogo",
-      "line": 2.5,
-      "selection": "under",
-      "odds": 2.00,
-      "oppositeSideOdds": 1.72,
-      "fullMatchCardsOver4_5Odds": 1.61,
-      "fullMatchCardsUnder4_5Odds": 2.20,
-      "evModelStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS",
-      "evClaimed": false
-    },
-    "dataSources": [
-      "Bet365 UI screenshot verified directly by CEO at 20:58 Europe/Madrid",
-      "Public fixture/referee/venue evidence reviewed by BetPro"
-    ]
+    "thesis": "Botafogo menos de 2.5 tarjetas @2.00 se aprueba como DATA_BACKED_PICK. El precio Bet365 quedó verificado directamente en la interfaz del CEO. No se atribuye EV ni probabilidad de modelo porque el modelo específico de tarjetas de equipo todavía no está calibrado.",
+    "strengths": ["Bet365 mostró Botafogo menos de 2.5 tarjetas @2.00, cuota par y por encima del mínimo operativo de 1.40.","La contraparte Botafogo más de 2.5 estaba @1.72, de modo que el mercado estaba suficientemente dividido para evaluar específicamente el Under.","El total del partido estaba Over 4.5 @1.61 / Under 4.5 @2.20, por lo que aislar Botafogo <2.5 evita asumir el lado Over global comprimido.","Árbitro y estadio quedan incorporados al dossier para seguimiento y veredicto posterior."],
+    "risks": ["No existe todavía modelo calibrado de tarjetas de equipo para afirmar EV o probabilidad propia.","La publicación conserva la cuota histórica verificada y debe indicarse que se compruebe precio actual.","Una expulsión, marcador adverso o partido físico puede invalidar la tesis.","La liquidación debe aplicar exactamente las reglas de tarjetas de Bet365 y fallar cerrada si la evidencia oficial es ambigua."],
+    "historical": {"basis": "team_cards_market_specific_data_backed_pick","modelCalibrationStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS"},
+    "sporting": {"venue": "Estádio Nilton Santos","referee": "Rodrigo José Pereira de Lima","reviewRequiredForRefereeVenueTeamInteraction": false},
+    "market": {"pricingPolicy": "BET365_ONLY","family": "team_cards","team": "Botafogo","line": 2.5,"selection": "under","odds": 2.00,"oppositeSideOdds": 1.72,"fullMatchCardsOver4_5Odds": 1.61,"fullMatchCardsUnder4_5Odds": 2.20,"evModelStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS","evClaimed": false},
+    "dataSources": ["Bet365 UI screenshot verified directly by CEO at 20:58 Europe/Madrid","Public fixture/referee/venue evidence reviewed by BetPro"]
   }
 }
