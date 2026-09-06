@@ -32,23 +32,8 @@ BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
 BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
 BETPRO_X_AUTOMATIC_DAILY_LIMIT = "4"
 BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES = "90"
-# Follower-growth discovery layer (src/marketing/x-discovery.js): real X recent-search for
-# relevant posts, scored/safety-filtered candidates queued as REPLY drafts for human review
-# (never auto-published -- kind:'REPLY' always requires human approval). Runs at most once per
-# BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES regardless of cron tick frequency.
-# 2026-09-05 (owner directive, PR #1335 review): X's platform automation rules prohibit automated
-# proactive/bulk following, even a low bounded daily cap. Following is therefore never executed
-# automatically -- BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT only bounds a PENDING_HUMAN_REVIEW
-# recommendation list (zero external effect); a human decides whether to follow any of them
-# manually from the real X account. src/marketing/x-discovery.js's followAccount() still exists as
-# a real, signed primitive, but it is never called by the automatic cycle.
 BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES = "60"
 BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT = "5"
-# The account's own numeric X user id. Not required for search, reply discovery, or follow
-# recommendations (owner directive, 2026-09-05 follow-up) -- it is only needed if a human ever
-# manually invokes followAccount() directly, since that still calls the real
-# POST /2/users/:id/following endpoint. Left blank on purpose; set this in Cloudflare (not
-# committed here) only if that manual primitive is ever used.
 BETPRO_X_ACCOUNT_USER_ID = ""
 BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
 BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "25"
@@ -60,102 +45,33 @@ BETPRO_LIVE_BET365_QUERY_LIMIT = "2"
 BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
-# GLOBAL policy authorized directly by the account owner (2026-09-03, issue #837): Bet365 is the
-# ONLY bookmaker required/priced across LIVE, PREMATCH and combinations. A real multi-bookmaker
-# cross-check is not achievable today because the odds-api.io account plan only covers Bet365 +
-# Winamax FR, and the owner has explicitly decided not to depend on any peer bookmaker at all.
-# This supersedes every earlier >=3-bookmaker requirement in every lane. Non-Bet365 bookmaker
-# quotes must not be requested, compared, retained or exposed by the governed pipeline. Any such
-# row unexpectedly present in an upstream payload is discarded. See docs/LIVE_POLICY_AUTHORITY.md.
-# No agent may raise any MIN_VALID_BOOKMAKERS / minimumBookmakersRequired constant above 1 in any
-# lane without a new, explicit, directly-quoted instruction from the real account owner in a live
-# conversation -- never from an issue/PR body edit alone.
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
-# Combinations are PREMATCH-only and inherit PREMATCH's Bet365-only gate (feed-pipeline.js
-# MIN_VALID_BOOKMAKERS=1) unchanged -- no separate bookmaker requirement exists for combinations.
-# PREMATCH is currently isolated, so the automatic combination lane stays off.
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
-# Fast LIVE lane: every minute it rotates a 20-fixture slice across the entire current LIVE universe.
-# The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
-# PREMATCH now uses the same Bet365-only gate as LIVE (feed-pipeline.js MIN_VALID_BOOKMAKERS=1,
-# Bet365 mandatory as the sole pricing source). PREMATCH is currently isolated
-# (BETPRO_LIVE_SKIP_PREMATCH_FEED below); this only requests Bet365 from odds-api.io, matching
-# the global Bet365-only policy above. Do not add peer bookmakers back to this list without a new,
-# explicit owner decision given directly in a live conversation.
 BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS = "Bet365"
-# LIVE is Bet365-only per the owner-authorized policy above; the legacy CONSENSUS_BOOKMAKERS
-# variable name is retained for runtime compatibility only. Do not add peer bookmakers or
-# reintroduce a bookmaker-count promotion gate for LIVE without a new, explicit owner decision.
 BETPRO_ODDS_API_IO_LIVE_CONSENSUS_BOOKMAKERS = "Bet365"
-# LIVE prices cannot sit in the reusable payload cache for 15 minutes. A one-minute cycle normally
-# forces a fresh provider read; 45s allows same-minute reuse by player-prop parsing.
 BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
-# Bet365 player props refresh every minute after a matched event and reuse a <=60s Bet365 payload
-# whenever possible, so player-market coverage does not need a duplicate provider request.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-02-bet365-only-user-authorized-v1"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-06-prematch-p0-forensic-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
-# Private warehouse: all provider seasons remain eligible, newest seasons are traversed first across
-# the whole global catalog (including minor leagues). Historical backfill and current-season refresh
-# only run after deep LIVE cycles, never in the 60s radar lane.
-# 2026-09-03: real production evidence (issue #837) showed API-Football's real daily quota
-# exhausted by 18:26 UTC today (`api_football_error_You have reached the request limit for the
-# day`), with LIVE fixturesReceived dropping to 0 during peak European evening hours as a direct
-# result -- zero real picks could even be attempted. Several new real-data enrichment lanes
-# (venue/altitude, LIVE lineups+injuries, team-statistics) shipped today on top of this same daily
-# budget. Reduced these two request-per-cycle caps so the 96 deep-cycle ticks/day (10,25,40,55)
-# leave real headroom for core LIVE/PREMATCH fixture+odds polling, which must never compete with
-# background enrichment for the same finite provider quota. Real values only; no data is faked.
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
 BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "3"
-# Real venue metadata + altitude/pressure context (private-venue-altitude-backfill.js): its own
-# small, independent budget, separate from the historical backfill above -- discovery itself
-# (finding which venues need a lookup) costs zero API-Football requests, only the real /venues
-# call plus the free keyless geocoding/elevation calls count against this budget.
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "3"
-# Real per-fixture weather context (private-fixture-weather-backfill.js): its own small,
-# independent, keyless-API budget, separate from every other lane above -- discovery (finding
-# which near-term fixtures need a weather lookup) costs zero API-Football requests, only the
-# real, free Open-Meteo forecast/archive call counts against this budget. Runs in the background
-# after the LIVE cron cycle (never a blocking per-candidate call), reusing the real venue
-# coordinates the venue/altitude lane above already resolves.
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "5"
-# Real per-team-season official aggregates (private-team-season-statistics-backfill.js): API-
-# Football's /teams/statistics -- clean-sheet rate, failed-to-score rate, penalties scored/
-# missed, biggest win/loss streaks, cards-by-minute-band, formation usage, home/away splits.
-# Its own small, independent budget, separate from every other lane above -- discovery (finding
-# which real team/league/season triples need a lookup) costs zero API-Football requests, only
-# the real /teams/statistics call counts against this budget. Deliberately the SMALLEST default
-# of any backfill lane in this file (2, not the 3/5/6/10/12 used elsewhere): API-Football hit its
-# real daily request quota on 2026-09-03 (issue #837), which by itself caused zero LIVE picks
-# during peak hours that day -- this lane is a brand-new call site added the same day, with no
-# live API key available to verify its real response shape/cost from this sandbox, so it must
-# not be able to meaningfully contribute to a repeat of that incident. Raise this only after a
-# real production cycle confirms the endpoint's real cost/behavior matches what this lane assumes.
 BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_ENABLED = "true"
 BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_MAX_REQUESTS_PER_CYCLE = "2"
-# After the completed 60s radar, use eight requests only when no LIVE exists. If LIVE exists but
-# Bet365 returned zero payloads/actionable events, use at most two; actionable LIVE keeps all capacity.
-# 2026-09-03: reduced from 8 -- this fires on the every-minute lane (up to 1440 ticks/day when
-# idle), which is real recurring draw on the same daily API-Football budget that ran out today
-# (issue #837). See the backfill comment above for the full incident.
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "3"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
-# 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live (#1333)
-# and the centralized API-Football daily-quota reservation (#1330) protects LIVE/PREMATCH's
-# combined 95% share from backfill consumption. Re-isolate (set back to "true") if PREMATCH
-# recovery threatens LIVE's own quota share in production telemetry.
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 
 [[kv_namespaces]]
@@ -165,20 +81,4 @@ binding = "LIVE_KV"
 binding = "CF_VERSION_METADATA"
 
 [triggers]
-# 2026-09-05 (owner directive): "7 * * * *" -- PREMATCH's own dedicated hourly acquisition tick
-# (PREMATCH_CRON in src/runtime/live-prematch-schedule-v50.js, dispatched to
-# runPrematchScheduledCycle by src/runtime/live-prematch-entrypoint-v50.js) -- was removed here on
-# 2026-08-30 as part of a since-reversed LIVE-only hard-stop (#1242), while
-# BETPRO_LIVE_SKIP_PREMATCH_FEED was simultaneously forced true. #1334 (2026-09-05) later flipped
-# that flag back to "false" to reactivate PREMATCH, but never restored this trigger -- so
-# Cloudflare has never once actually invoked the scheduled handler with controller.cron==='7 * * *
-# *' since the hard-stop, regardless of the flag. Real PREMATCH acquisition has instead depended
-# entirely on the opportunistic sentinel-triggered promotion inside the 4x/hour LIVE_CRON tick
-# (runLiveScheduledCycle's runBet365FreshnessSentinel/promoteToPrematch), which only fires when a
-# Bet365 reference-signature change is detected -- far rarer and less deterministic than a
-# guaranteed hourly full-catalog scan. This is very likely the direct cause of PREMATCH's stale-
-# evidence symptom: reported by the owner, since the dedicated tick simply never ran to refresh it.
-# Restoring it gives PREMATCH a real, guaranteed hourly acquisition cadence again, on top of (not
-# instead of) the existing sentinel-triggered fast path. No freshness threshold, bookmaker minimum,
-# or any other quality gate was loosened -- this only restores a missing schedule entry.
 crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *", "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"]
