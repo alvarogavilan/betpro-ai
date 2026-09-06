@@ -187,10 +187,8 @@ function validate(record={},publication={},env={},destinations=[]){
   if(!text(publication.market)||!text(publication.selection))blockers.push('MARKET_SELECTION_REQUIRED');
   const odds=number(publication.odds??record.odds);
   if(odds===null||odds<=1)blockers.push('VALID_ODDS_REQUIRED');
-  for(const channel of destinations){
-    const resolved=resolvePublicTelegramDestination(env,channel);
-    if(!resolved.ok)blockers.push(resolved.reason||'PUBLIC_TELEGRAM_DESTINATION_REQUIRED');
-  }
+  // Destination lookup happens inside the fanout loop so legacy aliases and historical
+  // Shadow delivery receipts can recover the exact public chat safely. The loop remains fail-closed.
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)blockers.push('LIVE_KV_REQUIRED');
   return [...new Set(blockers)];
 }
