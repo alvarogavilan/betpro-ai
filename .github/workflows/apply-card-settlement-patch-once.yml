@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/apply-card-settlement-patch.mjs'
+      - '.github/workflows/apply-card-settlement-patch-once.yml'
 
 permissions:
   contents: write
