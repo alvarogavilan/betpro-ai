@@ -1,0 +1,102 @@
+name: Publish Explicit DATA_BACKED_PICK Request
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/data-backed-publication-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-data-backed-pick-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 8
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      BETPRO_X_CONSUMER_KEY: ${{ secrets.BETPRO_X_CONSUMER_KEY }}
+      BETPRO_X_CONSUMER_SECRET: ${{ secrets.BETPRO_X_CONSUMER_SECRET }}
+      BETPRO_X_ACCESS_TOKEN: ${{ secrets.BETPRO_X_ACCESS_TOKEN }}
+      BETPRO_X_ACCESS_TOKEN_SECRET: ${{ secrets.BETPRO_X_ACCESS_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate explicit production credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name is not configured"; exit 1; }
+          done
+      - name: Build fail-closed DATA_BACKED_PICK records
+        run: node scripts/process-approved-data-backed-pick.mjs ops/data-backed-publication-request.json .
+      - name: Persist immutable Shadow Ledger record
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output shadow-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/shadow-ledger" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @shadow-request.json)
+          jq -e . shadow-response.json >/dev/null
+          if [[ "$code" -lt 200 || "$code" -ge 300 ]]; then cat shadow-response.json; exit 1; fi
+          jq -e '.record.recordId and (.persisted==true or .enriched==true or (.blockers|index("SHADOW_RECORD_ALREADY_EXISTS")))' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
+      - name: Apply explicit CEO human approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output review-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/review/decision" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @review-request.json)
+          jq -e . review-response.json >/dev/null
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat review-response.json; exit 1; }
+          jq -e '.ok==true and .state=="SHADOW_APPROVED"' review-response.json >/dev/null || { cat review-response.json; exit 1; }
+      - name: Publish approved pick to private, free and premium Telegram
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          record_id=$(jq -r '.recordId' review-request.json)
+          printf '{"recordId":"%s"}\n' "$record_id" > delivery-request.json
+          code=$(curl --silent --show-error --location --output delivery-response.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/picks/deliver" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'content-type: application/json' \
+            --data-binary @delivery-request.json)
+          jq -e . delivery-response.json >/dev/null
+          [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat delivery-response.json; exit 1; }
+          jq -e '.ok==true' delivery-response.json >/dev/null || { cat delivery-response.json; exit 1; }
+      - name: Publish approved pick to X
+        run: node scripts/publish-approved-social.mjs approved-publication.json
+      - name: Upload immutable publication audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-backed-pick-publication-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: warn
+          path: |
+            data-backed-build-result.json
+            shadow-request.json
+            shadow-response.json
+            review-request.json
+            review-response.json
+            delivery-request.json
+            delivery-response.json
+            approved-publication.json
+            social-publication-result.json
