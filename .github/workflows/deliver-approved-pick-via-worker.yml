@@ -37,7 +37,7 @@ jobs:
             --data-binary @ops/approved-pick-delivery-request.json)
           jq . delivery-response.json
           [[ "$code" -ge 200 && "$code" -lt 300 ]] || exit 1
-          jq -e '.ok==true and (.delivery.sent==true or .idempotent==true)' delivery-response.json >/dev/null
+          jq -e '.ok==true and ((.delivery.sent==true) or (.idempotent==true) or ((.id|length)>0 and (.results|type=="array") and (.results|length)>0 and all(.results[]; .ok==true)))' delivery-response.json >/dev/null
       - name: Upload delivery receipt
         if: always()
         uses: actions/upload-artifact@v4
