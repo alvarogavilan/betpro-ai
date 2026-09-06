@@ -10,6 +10,8 @@ const DEFAULT_MIN_TOTAL_HISTORICAL_SAMPLE=20;
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 const DEFAULT_MIN_MARKET_FAMILIES_COMPARED=3;
+const DEFAULT_PROTECTION_MIN_LOSS_REDUCTION=0.08;
+const DEFAULT_PROTECTION_MIN_EV_RETENTION=0.50;
 
 function text(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
@@ -34,6 +36,44 @@ function pushProbability(candidate={},family=''){
 }
 function explicitRiskPenalty(candidate={}){
   return boundedProbability(candidate.riskPenalty??candidate.risk??candidate?.intelligence?.riskPct??candidate?.source?.opportunity?.risk);
+}
+function protectionSide(candidate={}){
+  const family=canonicalFamily(candidate.marketFamily||candidate.market);
+  const selection=canonicalFamily(candidate.selection);
+  if((family==='match_winner'||family==='h2h'||family==='draw_no_bet')&&(selection==='home'||selection==='away'))return selection;
+  if(family==='double_chance'){
+    if(['home_or_draw','1x','home_draw'].includes(selection))return'home';
+    if(['away_or_draw','x2','away_draw'].includes(selection))return'away';
+  }
+  if(family==='asian_handicap'||family==='spreads'){
+    if(selection==='home'||selection==='away')return selection;
+  }
+  return null;
+}
+function protectionTier(candidate={}){
+  const family=canonicalFamily(candidate.marketFamily||candidate.market);
+  if(family==='double_chance')return 3;
+  if(family==='draw_no_bet')return 2;
+  if(family==='asian_handicap'||family==='spreads'){
+    const line=finite(candidate.line);
+    if(line!==null&&line>0)return 2;
+  }
+  if(family==='match_winner'||family==='h2h')return 1;
+  return 0;
+}
+function sameProtectedThesis(left={},right={}){
+  const leftSide=protectionSide(left),rightSide=protectionSide(right);
+  if(!leftSide||leftSide!==rightSide)return false;
+  const leftEvent=text(left.eventId||left.fixtureId||left.matchId||left.event?.id);
+  const rightEvent=text(right.eventId||right.fixtureId||right.matchId||right.event?.id);
+  if(leftEvent&&rightEvent&&leftEvent!==rightEvent)return false;
+  const leftHome=canonicalFamily(left.homeTeam||left.home||left.event?.homeTeam);
+  const rightHome=canonicalFamily(right.homeTeam||right.home||right.event?.homeTeam);
+  const leftAway=canonicalFamily(left.awayTeam||left.away||left.event?.awayTeam);
+  const rightAway=canonicalFamily(right.awayTeam||right.away||right.event?.awayTeam);
+  if(leftHome&&rightHome&&leftHome!==rightHome)return false;
+  if(leftAway&&rightAway&&leftAway!==rightAway)return false;
+  return true;
 }
 
 export function validatePrematchMarketCandidate(candidate={},options={}){
@@ -89,7 +129,10 @@ export function scorePrematchMarketCandidate(candidate={},validated=null){
   const marketStability=Math.max(0,Math.min(1,finite(candidate.marketStability??candidate.marketFreshness)??0.5));
   const structuralRisk=Math.max(0,Math.min(1,result.lossProbability??(1-result.modelProbability)));
   const riskPenalty=Math.max(structuralRisk,explicitRiskPenalty(candidate)??0);
-  const score=(result.expectedValue*0.45)+(result.edge*0.25)+(evidenceQuality*0.2)+(marketStability*0.1)-(riskPenalty*0.15);
+  const nonLossProbability=Math.max(0,Math.min(1,1-structuralRisk));
+  // Risk-adjusted utility: positive EV still matters, but a materially safer protected market
+  // must not lose automatically to a volatile 1X2 merely because the latter has a larger raw EV.
+  const score=(result.expectedValue*0.35)+(result.edge*0.15)+(evidenceQuality*0.2)+(marketStability*0.1)+(nonLossProbability*0.25)-(riskPenalty*0.25);
   return {
     score:Number(score.toFixed(6)),
     edge:Number(result.edge.toFixed(6)),
@@ -99,9 +142,27 @@ export function scorePrematchMarketCandidate(candidate={},validated=null){
     winProbability:Number(result.winProbability.toFixed(6)),
     pushProbability:Number(result.pushProbability.toFixed(6)),
     lossProbability:Number(result.lossProbability.toFixed(6)),
+    nonLossProbability:Number(nonLossProbability.toFixed(6)),
     riskPenalty:Number(riskPenalty.toFixed(6)),
-    fairOdds:Number((1/result.modelProbability).toFixed(3))
+    fairOdds:Number((1/result.modelProbability).toFixed(3)),
+    protectionTier:protectionTier(candidate)
   };
+}
+
+function protectedAlternativeFor(selected,eligible=[],options={}){
+  if(!selected||!selected.candidate)return null;
+  const selectedTier=protectionTier(selected.candidate);
+  if(selectedTier!==1)return null;
+  const minLossReduction=finite(options.protectionMinLossReduction)??DEFAULT_PROTECTION_MIN_LOSS_REDUCTION;
+  const minEvRetention=finite(options.protectionMinEvRetention)??DEFAULT_PROTECTION_MIN_EV_RETENTION;
+  const baseLoss=selected.metrics?.lossProbability;
+  const baseEv=selected.metrics?.expectedValue;
+  if(baseLoss===null||baseLoss===undefined||baseEv===null||baseEv===undefined)return null;
+  const alternatives=eligible.filter(item=>item!==selected&&protectionTier(item.candidate)>selectedTier&&sameProtectedThesis(selected.candidate,item.candidate))
+    .filter(item=>item.metrics&&item.metrics.lossProbability<=baseLoss-minLossReduction)
+    .filter(item=>item.metrics.expectedValue>=Math.max(0,baseEv*minEvRetention))
+    .sort((a,b)=>a.metrics.lossProbability-b.metrics.lossProbability||b.score-a.score||b.metrics.expectedValue-a.metrics.expectedValue);
+  return alternatives[0]||null;
 }
 
 export function selectBestPrematchMarket(candidates=[],options={}){
@@ -125,7 +186,9 @@ export function selectBestPrematchMarket(candidates=[],options={}){
   const comparisonBlockers=familiesEvaluated.length<minFamilies?['PREMATCH_MARKET_COMPARISON_REQUIRED']:[];
   const eligible=evaluated.filter(item=>item.eligible)
     .sort((a,b)=>b.score-a.score||a.metrics.riskPenalty-b.metrics.riskPenalty||b.metrics.expectedValue-a.metrics.expectedValue||b.metrics.edge-a.metrics.edge);
-  const selected=comparisonBlockers.length?null:(eligible[0]||null);
+  const rawSelected=comparisonBlockers.length?null:(eligible[0]||null);
+  const protectionOverride=protectedAlternativeFor(rawSelected,eligible,options);
+  const selected=protectionOverride||rawSelected;
   const discarded=evaluated.filter(item=>!selected||item.candidate!==selected.candidate).map(item=>({
     market:item.candidate?.marketFamily||item.candidate?.market||null,
     selection:item.candidate?.selection||null,
@@ -135,29 +198,32 @@ export function selectBestPrematchMarket(candidates=[],options={}){
     winProbability:item.metrics?.winProbability??null,
     pushProbability:item.metrics?.pushProbability??null,
     lossProbability:item.metrics?.lossProbability??null,
+    nonLossProbability:item.metrics?.nonLossProbability??null,
     riskPenalty:item.metrics?.riskPenalty??null,
     edge:item.metrics?.edge??null,
     expectedValue:item.metrics?.expectedValue??null,
     fairOdds:item.metrics?.fairOdds??null,
-    reason:item.eligible?'LOWER_RISK_ADJUSTED_VALUE':item.blockers.join('|')
+    reason:item.eligible?(protectionOverride&&item===rawSelected?'PROTECTED_MARKET_PREFERRED':'LOWER_RISK_ADJUSTED_VALUE'):item.blockers.join('|')
   }));
   const ranked=eligible.map(item=>({...item.candidate,marketFamily:item.validation.family,bet365Odds:item.validation.odds,...item.metrics,rankingScore:item.score}));
+  const selectedPayload=selected?{...selected.candidate,marketFamily:selected.validation.family,bet365Odds:selected.validation.odds,...selected.metrics,rankingScore:selected.score,selectionReason:protectionOverride?'PROTECTED_VALUE_PREFERRED':'BEST_RISK_ADJUSTED_VALUE'}:null;
   return {
     ok:Boolean(selected),
     blockers:comparisonBlockers,
-    selected:selected?{...selected.candidate,marketFamily:selected.validation.family,bet365Odds:selected.validation.odds,...selected.metrics,rankingScore:selected.score}:null,
+    selected:selectedPayload,
     ranked,
     discarded,
     rejected:evaluated.filter(item=>!item.eligible).map(item=>({...item.candidate,rejectionReasons:item.blockers})),
     marketFamiliesCompared:familiesEvaluated,
-    comparison:{requiredFamilies:minFamilies,actualFamilies:familiesEvaluated.length,complete:familiesEvaluated.length>=minFamilies,ranked:ranked.slice(0,5).map(item=>({market:item.marketFamily,selection:item.selection,line:item.line??null,odds:item.bet365Odds,modelProbability:item.modelProbability,winProbability:item.winProbability,pushProbability:item.pushProbability,lossProbability:item.lossProbability,riskPenalty:item.riskPenalty,fairOdds:item.fairOdds,edge:item.edge,expectedValue:item.expectedValue,rankingScore:item.rankingScore})),discarded},
+    comparison:{requiredFamilies:minFamilies,actualFamilies:familiesEvaluated.length,complete:familiesEvaluated.length>=minFamilies,ranked:ranked.slice(0,5).map(item=>({market:item.marketFamily,selection:item.selection,line:item.line??null,odds:item.bet365Odds,modelProbability:item.modelProbability,winProbability:item.winProbability,pushProbability:item.pushProbability,lossProbability:item.lossProbability,nonLossProbability:item.nonLossProbability,riskPenalty:item.riskPenalty,fairOdds:item.fairOdds,edge:item.edge,expectedValue:item.expectedValue,rankingScore:item.rankingScore,protectionTier:item.protectionTier})),discarded},
+    protection:{applied:Boolean(protectionOverride),aggressiveMarket:rawSelected?.validation?.family??null,selectedMarket:selected?.validation?.family??null,minLossReduction:finite(options.protectionMinLossReduction)??DEFAULT_PROTECTION_MIN_LOSS_REDUCTION,minEvRetention:finite(options.protectionMinEvRetention)??DEFAULT_PROTECTION_MIN_EV_RETENTION},
     evaluatedCount:evaluated.length,
     eligibleCount:eligible.length,
-    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false,riskAdjusted:true,drawNoBetPushRequired:true,minRecentMatchesPerTeam:minRecent,minHistoricalSample:minHistorical,minEdge,minExpectedValue,minMarketFamiliesCompared:minFamilies}
+    safety:{bet365Required:true,prematchMaxHours:24,committeeRequired:true,vetoesActive:true,humanReviewRequired:true,automaticPublication:false,riskAdjusted:true,protectedMarketPreference:true,drawNoBetPushRequired:true,minRecentMatchesPerTeam:minRecent,minHistoricalSample:minHistorical,minEdge,minExpectedValue,minMarketFamiliesCompared:minFamilies}
   };
 }
 
 export function rankPrematchMarketCandidates(candidates=[],options={}){return selectBestPrematchMarket(candidates,options);}
 
-export {SUPPORTED_FAMILIES,DEFAULT_MIN_MARKET_FAMILIES_COMPARED};
+export {SUPPORTED_FAMILIES,DEFAULT_MIN_MARKET_FAMILIES_COMPARED,DEFAULT_PROTECTION_MIN_LOSS_REDUCTION,DEFAULT_PROTECTION_MIN_EV_RETENTION};
 export default {SUPPORTED_FAMILIES,validatePrematchMarketCandidate,scorePrematchMarketCandidate,selectBestPrematchMarket,rankPrematchMarketCandidates};
