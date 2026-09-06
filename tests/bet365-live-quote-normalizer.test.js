@@ -2,6 +2,8 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const { normalizeBet365LiveQuotes,verifyBet365LiveCandidate,bet365PayloadDiagnostics,MAX_LIVE_QUOTE_AGE_MS }=require('../src/intelligence/bet365-live-quote-normalizer');
 
+// Regression policy: a LIVE total can only be verified when the exact Bet365 market label,
+// selection and line are present in a fresh quote; synthetic score-derived lines are forbidden.
 const nowMs=Date.parse('2026-07-15T20:30:00.000Z');
 
 function payload(updatedAt='2026-07-15T20:29:30.000Z'){
