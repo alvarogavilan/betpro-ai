@@ -27,10 +27,13 @@ test('exact-main deployment polls pick status read-only until both post-deploy l
   assert.match(source,/postDeployBothLanesObserved/);
 });
 
-test('post-deploy polling cannot execute providers or write/publish candidates',()=>{
+test('post-deploy pick-status polling cannot execute providers or write/publish candidates',()=>{
   const source=workflow();
 
-  assert.doesNotMatch(source,/--request\s+POST/);
+  // The workflow may separately POST to the explicitly named Bet365 mirror prime endpoint.
+  // The persisted pick-status observation itself must remain GET/read-only.
+  assert.doesNotMatch(source,/--request\s+POST\s+"\$base\/api\/operations\/pick-status"/);
+  assert.match(source,/--request POST "\$base\/api\/admin\/bet365-mirror\/run\?limit=20"/);
   assert.doesNotMatch(source,/\/api\/admin\/live\/radar\/verified-scan/);
   assert.doesNotMatch(source,/\/api\/admin\/prematch\/scan/);
   assert.doesNotMatch(source,/telegramSend\s*:\s*true/i);
