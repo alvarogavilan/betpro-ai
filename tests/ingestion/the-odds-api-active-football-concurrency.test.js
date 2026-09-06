@@ -90,7 +90,7 @@ test('active discovery isolates event endpoint failures and still returns valid 
   assert.equal(out.discovery.discoveryConcurrency, 3);
   assert.equal(out.discovery.eventRequestFailures.length, 1);
   assert.equal(out.discovery.eventRequestFailures[0].sportKey, 'soccer_alpha');
-  assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_targeted_direct_odds_with_minor_league_priority');
+  assert.equal(out.discovery.requestMode, 'bounded_parallel_event_discovery_targeted_direct_odds_with_rotating_minor_league_coverage');
 });
 
 test('preserves free event candidates when the quota-consuming odds endpoint returns 401', async()=>{

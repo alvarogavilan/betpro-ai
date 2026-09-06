@@ -287,6 +287,48 @@ test('recovers missing live statistics through the shared request contract',asyn
   assert.equal(calls.length,1);
 });
 
+// 2026-09-06 (CTO P0, real production evidence): MAX_STATS_RECOVERY_LIMIT was 2, sized for the
+// exhausted Pro-tier API-Football quota -- a real forced cycle showed 19-20 real LIVE fixtures
+// eligible for statistics recovery every minute while only 1-2 ever got checked, even after the
+// owner upgraded to the Ultra plan (75,000 requests/day, confirmed real). Raising the ceiling to
+// 10 lets a real caller (live-fast-cycle-v53.js) actually use the new headroom; this proves more
+// than the old ceiling of 2 fixtures can now be recovered in one real cycle, and that the new
+// ceiling itself still caps a runaway configured value.
+test('MAX_STATS_RECOVERY_LIMIT now allows more than the old Pro-tier-quota-sized ceiling of 2 real fixtures per cycle',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const eligibleFixtureIds=[701,702,703,704,705,706];
+  const base={ events:eligibleFixtureIds.map(id=>({ fixtureId:id,homeTeamId:id,homeTeam:`Home ${id}`,awayTeamId:id+1000,awayTeam:`Away ${id}`,scoreline:'0-0',status:'2H',minute:64,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } })) };
+  const fetchImpl=async url=>{
+    const match=url.match(/fixtures\/statistics\?fixture=(\d+)/);
+    if(match) return response(stats());
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'recovery-key-multi' },base,{},
+    { fetchImpl,requestRows:directRequestRows,statisticsRecoveryLimit:10 }
+  );
+  assert.equal(result.diagnostics.eligibleFixtures,6);
+  assert.equal(result.diagnostics.targetLimit,10);
+  assert.deepEqual(result.diagnostics.recoveredFixtureIds.sort((a,b)=>a-b),eligibleFixtureIds);
+});
+
+test('a runaway statisticsRecoveryLimit still never exceeds the real, bounded ceiling',async()=>{
+  const { recoverMatchedFixtureStatistics }=await loadModule();
+  const eligibleFixtureIds=Array.from({ length:15 },(_,index)=>801+index);
+  const base={ events:eligibleFixtureIds.map(id=>({ fixtureId:id,homeTeamId:id,homeTeam:`Home ${id}`,awayTeamId:id+1000,awayTeam:`Away ${id}`,scoreline:'0-0',status:'2H',minute:64,statisticsError:'API_FOOTBALL_RATE_LIMITED',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } })) };
+  const fetchImpl=async url=>{
+    const match=url.match(/fixtures\/statistics\?fixture=(\d+)/);
+    if(match) return response(stats());
+    throw new Error(`unexpected_${url}`);
+  };
+  const result=await recoverMatchedFixtureStatistics(
+    { BETPRO_API_FOOTBALL_KEY:'recovery-key-runaway' },base,{},
+    { fetchImpl,requestRows:directRequestRows,statisticsRecoveryLimit:99999 }
+  );
+  assert.equal(result.diagnostics.targetLimit,10);
+  assert.equal(result.diagnostics.targetedFixtureIds.length,10);
+});
+
 test('keeps a Bet365-matched fixture blocked when its single live statistics request is empty',async()=>{
   const { recoverMatchedFixtureStatistics }=await loadModule();
   const base={ events:[{ fixtureId:111,homeTeamId:1,homeTeam:'First',awayTeamId:2,awayTeam:'Ready',scoreline:'0-0',status:'2H',minute:64,statisticsError:'LIVE_STATS_EMPTY',radar:{ blockers:['LIVE_STATS_MISSING'],recommendedMarkets:[] } }] };

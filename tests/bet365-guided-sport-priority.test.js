@@ -34,15 +34,22 @@ test('keeps the default at five but permits a configured expansion to twenty wit
   assert.deepEqual(resolveDiscoveryLimits({BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT:'20'},[]),{scanLimit:40,oddsSportLimit:20,guidedByBet365Catalog:false});
 });
 
-test('uses competition-targeted sports even when free event discovery failed',()=>{
+// 2026-09-06: PR #1367 ("fix: restore minor-league coverage in PREMATCH and LIVE") reworked
+// selectOddsSportRows to always reserve rotating capacity for real active secondary leagues
+// alongside the strongest overlap/competition-targeted rows, renaming the selection modes to
+// reflect that (`*_plus_rotating_active`). These two tests were left asserting the old,
+// major-league-only selection shape and mode strings from before that fix; updated to match the
+// real, now-intended behavior (competition-targeted rows still rank first, but active secondary
+// leagues with real events are no longer excluded entirely).
+test('uses competition-targeted sports even when free event discovery failed, while still keeping other real active leagues available',()=>{
   const rows=[
     {sport:{key:'soccer_uefa_europa_league'},events:[],overlap:0,targetScore:225,error:'provider_http_429'},
     {sport:{key:'soccer_norway_eliteserien'},events:[{id:'unrelated'}],overlap:0,targetScore:0,error:null},
     {sport:{key:'soccer_sweden_allsvenskan'},events:[{id:'unrelated-2'}],overlap:0,targetScore:0,error:null}
   ];
   const selection=selectOddsSportRows(rows,[{competition:'UEFA Europa League'}],5);
-  assert.equal(selection.mode,'competition_targeted_direct_odds');
-  assert.deepEqual(selection.selected.map(row=>row.sport.key),['soccer_uefa_europa_league']);
+  assert.equal(selection.mode,'competition_targeted_plus_rotating_active');
+  assert.deepEqual(selection.selected.map(row=>row.sport.key),['soccer_uefa_europa_league','soccer_norway_eliteserien','soccer_sweden_allsvenskan']);
 });
 
 test('exact fixture overlap remains above competition-only recovery',()=>{
@@ -51,6 +58,6 @@ test('exact fixture overlap remains above competition-only recovery',()=>{
     {sport:{key:'soccer_uefa_conference_league'},events:[{id:'match'}],overlap:1,targetScore:100,error:null}
   ];
   const selection=selectOddsSportRows(rows,[{competition:'UEFA Europa League'}],5);
-  assert.equal(selection.mode,'exact_fixture_overlap');
+  assert.equal(selection.mode,'exact_fixture_overlap_plus_rotating_active');
   assert.deepEqual(selection.selected.map(row=>row.sport.key),['soccer_uefa_conference_league']);
 });

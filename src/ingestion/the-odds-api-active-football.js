@@ -75,6 +75,17 @@ function selectOddsSportRows(eventRows=[],targetEvents=[],selectionPoolLimit=DEF
   const rankedPrimary=balancePrematchDiscoveryRows(primary,successTarget);
   const rankedSecondary=rotateRows(balancePrematchDiscoveryRows(secondary,successTarget),rotationSeed);
   const selected=[...rankedPrimary.slice(0,primaryBudget),...rankedSecondary.slice(0,secondaryReserve)];
+  // 2026-09-06 (CTO P0, real production evidence): when there are fewer real major/target rows
+  // than primaryBudget (e.g. 6 major leagues against a 14-row budget), the unused capacity was
+  // previously wasted instead of reaching more real active leagues -- exactly the kind of gap that
+  // still let one league (e.g. Dutch Eredivisie) dominate a real cycle's selection despite this
+  // fix. Any leftover capacity now goes to MORE real active secondary/minor leagues first (the
+  // whole point of this fix), and only falls back to additional primary rows if secondary is
+  // itself exhausted too.
+  if(selected.length<limit){
+    const selectedKeys=new Set(selected.map(rowKey));
+    selected.push(...rankedSecondary.filter(row=>!selectedKeys.has(rowKey(row))).slice(0,limit-selected.length));
+  }
   if(selected.length<limit){
     const selectedKeys=new Set(selected.map(rowKey));
     selected.push(...rankedPrimary.filter(row=>!selectedKeys.has(rowKey(row))).slice(0,limit-selected.length));
