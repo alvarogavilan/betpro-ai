@@ -1,5 +1,5 @@
 import runtime from './live-prematch-entrypoint-v51.js';
-import { FAST_LIVE_CRON, LIVE_CRON, SETTLEMENT_CRON } from './live-prematch-schedule-v50.js';
+import { FAST_LIVE_CRON, LIVE_CRON, PREMATCH_CRON, SETTLEMENT_CRON } from './live-prematch-schedule-v50.js';
 import { getPrivateWarehouseCoverage } from '../intelligence/private-football-warehouse.js';
 import { scanLatestBet365PlayerProps, LATEST_KEY as PLAYER_PROP_LATEST_KEY } from '../intelligence/bet365-live-player-prop-scanner.js';
 import { runFastLiveCycle, readFastLiveStatus, FAST_LIVE_STATUS_KEY } from './live-fast-cycle-v53.js';
@@ -12,6 +12,8 @@ import { runLegacyManualLiveSettlementReconciliation } from '../operations/legac
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
 import { settleLiveObservations, liveLearningStatusResponse } from '../operations/live-observation-learning.js';
+import { runBet365FootballMirrorCycle } from '../operations/bet365-football-mirror-cycle.js';
+import { readBet365FootballMirrorIndex, readBet365FootballMirrorEvent, readBet365FootballMirrorStatus } from '../ingestion/bet365-football-raw-mirror.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
@@ -30,32 +32,43 @@ function fastCycleWarehouseBudget(result={},env={}){if(result?.ok!==true||result
 function scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx,backfill=runPrivateWarehouseBackfillStep}={}){if(controller?.cron!==FAST_LIVE_CRON||!ctx?.waitUntil||!flag(env?.BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED))return false;const work=Promise.resolve(cycle).then(result=>{const maxRequests=fastCycleWarehouseBudget(result,env);return maxRequests>0?backfill(env,{nowMs:scheduledTime(controller),maxRequests,coverageAuditBatch:50}):{ok:true,skipped:true,reason:'LIVE_CAPACITY_RESERVED'};}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function schedulePlayerPropsAfterLive({cycle,controller,env,ctx,scan=scanLatestBet365PlayerProps}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>scan(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx,refresh=runPrivateFootballDailyRefresh}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>refresh(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
-// Real venue metadata + altitude/pressure context: a small, independently-budgeted lane (never
-// competes with the main historical backfill's own request budget) that looks up venues already
-// discovered from ingested fixtures, fetches their real API-Football venue record, and -- since
-// that endpoint is not confirmed to carry coordinates -- geocodes the venue's real city via a
-// free keyless API and looks up real elevation, feeding it into the existing
-// private-stadium-context.js altitude/pressure model. Same post-LIVE-cycle scheduling pattern as
-// the daily warehouse refresh just above.
 function scheduleVenueAltitudeBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateVenueAltitudeBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
-// Real per-fixture weather context: same independently-budgeted, post-LIVE-cycle background
-// scheduling pattern as the venue/altitude lane just above -- never a blocking per-candidate
-// call inside the LIVE scan/consensus/dossier loop itself. Reuses the real venue coordinates
-// that lane already resolves; a fixture whose venue has no coordinates yet is simply skipped
-// (no request spent) until a later cycle, never fabricated.
 function scheduleFixtureWeatherBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateFixtureWeatherBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
-// Real per-team-season official aggregates (API-Football's /teams/statistics): same
-// independently-budgeted, post-LIVE-cycle background scheduling pattern as the venue/altitude
-// and fixture-weather lanes just above -- never a blocking per-candidate call inside the LIVE
-// scan/consensus/dossier loop itself. Deliberately the smallest budget of the three (see
-// DEFAULT_MAX_REQUESTS_PER_CYCLE's own comment in private-team-season-statistics-backfill.js):
-// this is a brand-new call site added the same day API-Football's real daily quota was exhausted
-// (issue #837), with no live-key verification of its real response shape from this sandbox.
 function scheduleTeamSeasonStatisticsBackfillAfterLive({cycle,controller,env,ctx,backfill=runPrivateTeamSeasonStatisticsBackfillStep}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const work=Promise.resolve(cycle).then(()=>backfill(env,{nowMs:scheduledTime(controller)})).catch(()=>undefined);ctx.waitUntil(work);return true;}
 function scheduleGovernedLiveAudit({cycle,controller,env,ctx}={}){if(controller?.cron!==LIVE_CRON||!ctx?.waitUntil)return false;const nowMs=scheduledTime(controller);const work=Promise.resolve(cycle).then(async()=>{const response=await runtime.fetch(new Request('https://internal.betpro/api/operations/pick-status'),env,ctx);if(!response?.ok)return null;const body=await response.json();return writeLiveAuditRecord(env,summarizeGovernedLiveAudit(body),nowMs);}).catch(()=>undefined);ctx.waitUntil(work);return true;}
 
+function adminToken(request){const direct=String(request?.headers?.get?.('x-admin-token')||'').trim();if(direct)return direct;const auth=String(request?.headers?.get?.('authorization')||'').trim();return auth.toLowerCase().startsWith('bearer ')?auth.slice(7).trim():'';}
+function adminAuthorized(request,env={}){const expected=String(env?.BETPRO_ADMIN_TOKEN||'').trim();return Boolean(expected)&&adminToken(request)===expected;}
+async function bet365MirrorHealthResponse(env){
+  const [status,index]=await Promise.all([readBet365FootballMirrorStatus(env),readBet365FootballMirrorIndex(env)]);
+  const events=Array.isArray(index?.events)?index.events:[];
+  const totalMarkets=events.reduce((sum,row)=>sum+(Number(row?.marketCount)||0),0);
+  return new Response(JSON.stringify({ok:true,mode:'BET365_FOOTBALL_RAW_MIRROR',bookmaker:'Bet365',sport:'football',automaticBetting:false,rawLossless:true,latestCycle:status||null,mirror:{updatedAt:index?.updatedAt||null,events:events.length,totalMarkets,liveEvents:events.filter(row=>String(row?.status||'').toLowerCase()==='live').length}}),{status:200,headers:JSON_HEADERS});
+}
+async function bet365MirrorRunResponse(request,env){
+  if(!adminAuthorized(request,env))return new Response(JSON.stringify({ok:false,error:'unauthorized'}),{status:401,headers:JSON_HEADERS});
+  if(String(request.method||'GET').toUpperCase()!=='POST')return new Response(JSON.stringify({ok:false,error:'method_not_allowed'}),{status:405,headers:JSON_HEADERS});
+  const url=new URL(request.url);
+  const maxEvents=Math.max(1,Math.min(40,Math.floor(Number(url.searchParams.get('limit'))||20)));
+  const result=await runBet365FootballMirrorCycle(env,{nowMs:Date.now(),maxEvents,statuses:['live','pending']});
+  return new Response(JSON.stringify(result),{status:result?.ok===true?200:207,headers:JSON_HEADERS});
+}
+async function bet365MirrorEventResponse(request,env){
+  if(!adminAuthorized(request,env))return new Response(JSON.stringify({ok:false,error:'unauthorized'}),{status:401,headers:JSON_HEADERS});
+  const url=new URL(request.url),eventId=String(url.searchParams.get('eventId')||'').trim();
+  if(!eventId)return new Response(JSON.stringify({ok:false,error:'eventId_required'}),{status:400,headers:JSON_HEADERS});
+  const event=await readBet365FootballMirrorEvent(env,eventId);
+  return new Response(JSON.stringify({ok:Boolean(event),event:event||null}),{status:event?200:404,headers:JSON_HEADERS});
+}
+function scheduleBet365FootballMirrorAfterPrematch({cycle,controller,env,ctx,run=runBet365FootballMirrorCycle}={}){
+  if(controller?.cron!==PREMATCH_CRON||!ctx?.waitUntil)return false;
+  const work=Promise.resolve(cycle).then(()=>run(env,{nowMs:scheduledTime(controller),maxEvents:20,statuses:['live','pending']})).catch(()=>undefined);
+  ctx.waitUntil(work);
+  return true;
+}
+
 export default{
-  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);if(path==='/live/settlement-status')return settlementOperationalStatusResponse(env);if(path==='/live/learning-status')return liveLearningStatusResponse(env);return runtime.fetch(request,env,ctx);},
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/health/bet365-mirror')return bet365MirrorHealthResponse(env);if(path==='/api/admin/bet365-mirror/run')return bet365MirrorRunResponse(request,env);if(path==='/api/admin/bet365-mirror/event')return bet365MirrorEventResponse(request,env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);if(path==='/live/settlement-status')return settlementOperationalStatusResponse(env);if(path==='/live/learning-status')return liveLearningStatusResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
     if(controller?.cron===FAST_LIVE_CRON){const cycle=runFastLiveCycle(env,{nowMs:scheduledTime(controller)});scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx});return cycle;}
     if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)}),settleLiveObservations(env,{nowMs:scheduledTime(controller)})]);
@@ -66,8 +79,9 @@ export default{
     scheduleFixtureWeatherBackfillAfterLive({cycle,controller,env,ctx});
     scheduleTeamSeasonStatisticsBackfillAfterLive({cycle,controller,env,ctx});
     scheduleGovernedLiveAudit({cycle,controller,env,ctx});
+    scheduleBet365FootballMirrorAfterPrematch({cycle,controller,env,ctx});
     return cycle;
   }
 };
 
-export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleVenueAltitudeBackfillAfterLive,scheduleFixtureWeatherBackfillAfterLive,scheduleTeamSeasonStatisticsBackfillAfterLive,scheduleGovernedLiveAudit};
+export{FAST_LIVE_CRON,FAST_LIVE_STATUS_KEY,datasetSummary,completionSummary,warehouseCoverageResponse,playerPropStatusResponse,fastLiveStatusResponse,flag,idleWarehouseBudget,quotelessWarehouseBudget,fastCycleHasNoLive,fastCycleWarehouseBudget,scheduleIdleWarehouseAfterFast,schedulePlayerPropsAfterLive,scheduleDailyWarehouseRefreshAfterLive,scheduleVenueAltitudeBackfillAfterLive,scheduleFixtureWeatherBackfillAfterLive,scheduleTeamSeasonStatisticsBackfillAfterLive,scheduleGovernedLiveAudit,adminAuthorized,bet365MirrorHealthResponse,bet365MirrorRunResponse,bet365MirrorEventResponse,scheduleBet365FootballMirrorAfterPrematch};
