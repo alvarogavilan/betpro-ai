@@ -50,10 +50,10 @@ test('CEO trace fallback still names the real fixture when market data is blocke
   assert.match(mod.buildCeoCandidateMessage(candidate),/BET365_LIVE_PAYLOAD_MISSING/);
 });
 
-test('operational status Telegram is permanently suppressed while status persistence remains callable',async()=>{
+test('operational status notification stays quiet until a real PREMATCH run exists',async()=>{
   const mod=await import('../src/operations/pick-lane-operational-status.js');
   const result=await mod.notifyPickLaneOperationalStatus({},{});
   assert.equal(result.ok,true);
   assert.equal(result.notified,false);
-  assert.equal(result.skipped,'CEO_STATUS_TELEGRAM_DISABLED');
+  assert.equal(result.skipped,'NO_REAL_PREMATCH_RUN_YET');
 });
