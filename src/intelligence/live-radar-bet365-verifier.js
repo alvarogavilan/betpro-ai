@@ -86,7 +86,7 @@ function verifyRadarCandidates(radar = {}, bet365Payload = {}, nowMs = Date.now(
     quoted:[...new Set(verifiedMarkets.map(item=>`${item.market}:${item.selection}:${item.line ?? 'none'}`))],
     bet365Verified:[...new Set(verifiedMarkets.map(item=>`${item.market}:${item.selection}:${item.line ?? 'none'}`))],
     probabilityDefensible:evaluatedVerifiedMarkets.filter(item=>item.modelProbability!==null).length,completeForPick:selectedLineReady,selectedLineReady,unquotedAlternatives:pendingMarkets.length,
-    blocker:candidates.length===0?'BET365_LIVE_EXACT_LINE_NOT_QUOTED':selectedLineReady?null:pendingMarkets.length&&verifiedMarkets.length===0?'LIVE_MARKET_QUOTES_REQUIRED':missingProbabilityCount>0&&!bestVerifiedMarket?'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE':!bestVerifiedMarket?'POSITIVE_EXPECTED_VALUE_REQUIRED':null
+    blocker:sourceCandidates.length===0?'LIVE_MARKET_SIGNAL_REQUIRED':candidates.length===0?'BET365_LIVE_EXACT_LINE_NOT_QUOTED':selectedLineReady?null:pendingMarkets.length&&verifiedMarkets.length===0?'LIVE_MARKET_QUOTES_REQUIRED':missingProbabilityCount>0&&!bestVerifiedMarket?'MODEL_PROBABILITY_REQUIRED_FOR_EXACT_LINE':!bestVerifiedMarket?'POSITIVE_EXPECTED_VALUE_REQUIRED':null
   };
   const bet365SignalDiagnostics = {
     recommendedMarketsCount:sourceCandidates.length,expandedCandidatesCount:candidates.length,totalNormalizedQuotes:prefetchedConsensusQuotes.length,totalBet365Quotes:quotes.length,
