@@ -79,7 +79,7 @@ BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 # Fast LIVE lane: every minute it rotates a 20-fixture slice across the entire current LIVE universe.
 # The deep governed LIVE cycle remains at 10/25/40/55 and owns those minutes to avoid duplicate work.
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
-BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "1"
+BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "4"
 # PREMATCH now uses the same Bet365-only gate as LIVE (feed-pipeline.js MIN_VALID_BOOKMAKERS=1,
 # Bet365 mandatory as the sole pricing source). PREMATCH is currently isolated
 # (BETPRO_LIVE_SKIP_PREMATCH_FEED below); this only requests Bet365 from odds-api.io, matching
@@ -97,7 +97,7 @@ BETPRO_ODDS_API_IO_LIVE_PAYLOAD_CACHE_MAX_AGE_MS = "45000"
 # whenever possible, so player-market coverage does not need a duplicate provider request.
 BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
-BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-06-full-market-live-prematch-v2"
+BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-06-minor-league-fair-coverage-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
 BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
