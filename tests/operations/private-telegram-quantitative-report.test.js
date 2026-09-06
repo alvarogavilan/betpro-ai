@@ -27,22 +27,17 @@ function publication(overrides={}){
   };
 }
 
-test('private review displays the complete grounded quantitative profile',()=>{
-  const pub=publication();
+test('private review stays concise, Bet365-only and fails closed on EV inconsistency',()=>{
+  const pub=publication({expectedValue:0.2});
   const message=buildPendingReviewMessage({recordId:'record-q'},pub);
-  assert.match(message,/Bet365 2 implica 50\.0%/);
-  assert.match(message,/probabilidad propia es 58\.0%/i);
-  assert.match(message,/edge documentado es 8\.0%/i);
-  assert.match(message,/valor esperado es 16\.0%/i);
-  assert.match(message,/cuota justa estimada es 1\.72/i);
-  assert.match(message,/precio mínimo operativo registrado es 1\.9/i);
-  assert.match(message,/mejor cuota observable es 2\.06 en Pinnacle/i);
-  assert.match(message,/profundidad contrastada alcanza 3 operadores/i);
-  assert.match(message,/dispersión del consenso es 3\.0%/i);
-  assert.match(message,/Calidad técnica del expediente:<\/b> 72\.0%/i);
-  assert.match(message,/calidad de datos 91\.0%/i);
-  assert.match(message,/riesgo cuantificado 31\.0%/i);
-  assert.ok(message.length<4096,`rich private report length ${message.length} exceeds Telegram limit`);
+  assert.match(message,/Bet365 @2\.00/);
+  assert.match(message,/Probabilidad estimada: <b>58\.0%<\/b>/);
+  assert.match(message,/La apuesta deja de ser válida si Bet365 baja de <b>1\.90<\/b>/);
+  assert.match(message,/INCONSISTENCIA DETECTADA/);
+  assert.match(message,/probabilidad y cuota implican 16\.0%/i);
+  assert.match(message,/NO APROBAR/i);
+  assert.doesNotMatch(message,/Pinnacle|10Bet|mejor cuota observable|profundidad contrastada/i);
+  assert.ok(message.length<4096,`private report length ${message.length} exceeds Telegram limit`);
 });
 
 test('missing optional metrics are omitted rather than rendered as undefined or NaN',()=>{
@@ -50,8 +45,9 @@ test('missing optional metrics are omitted rather than rendered as undefined or 
   const pub=publication({modelProbability:null,edge:null,expectedValue:null,fairOdds:null,minimumAcceptableOdd:null,bestAvailableOdds:null,bestAvailableBookmaker:'',dataQuality:null,consensusTrace:{},availableOdds:[],evidence:{...base.evidence,market:{bookmakers:3,impliedProbability:0.5}}});
   const message=buildPendingReviewMessage({recordId:'record-min'},pub);
   assert.doesNotMatch(message,/undefined|NaN|null/i);
-  assert.match(message,/Bet365 2 implica 50\.0%/);
-  assert.doesNotMatch(message,/probabilidad propia es/i);
-  assert.doesNotMatch(message,/calidad de datos/i);
+  assert.match(message,/Bet365 @2\.00/);
+  assert.doesNotMatch(message,/Probabilidad estimada:/i);
+  assert.doesNotMatch(message,/retorno esperado/i);
+  assert.doesNotMatch(message,/Pinnacle|10Bet/i);
   assert.ok(message.length<4096);
 });
