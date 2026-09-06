@@ -1,9 +1,11 @@
 {
+  "id": "x-milestone-espanyol-sevilla-cards-hit-20260906-47",
+  "kind": "MILESTONE",
   "humanReviewApproved": true,
   "approvedBy": "CEO_ALVARO",
-  "approvalReference": "ceo-approval:data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
-  "evidenceReference": "ceo-direct-bet365-ui:botafogo-palmeiras:botafogo-team-cards:under-2.5:2026-09-06T20:58+02:00",
-  "shadowRecordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
-  "retryNonce": "worker-x-runtime-botafogo-1",
-  "content": "🎯 BETPRO AI · PREMATCH\nBotafogo-Palmeiras\nBotafogo menos de 2.5 tarjetas\nRef. Bet365 @2.00 (verificada 20:58; comprueba precio actual)\nÁrbitro: Rodrigo José Pereira de Lima · Nilton Santos\nDATA_BACKED_PICK · revisión CEO\n⚠️ Sin garantía de beneficio."
+  "approvalReference": "ceo-approval:espanyol-sevilla-line-hit-promo-20260906",
+  "evidenceReference": "data-backed-espanyol-sevilla-over-4-5-cards-20260906:line-hit-47",
+  "shadowRecordId": "data-backed-espanyol-sevilla-over-4-5-cards-20260906",
+  "retryNonce": "espanyol-sevilla-line-hit-47-runtime-1",
+  "content": "🟢 BETPRO AI | PICK #1 DEL DÍA\n✅ +4.5 tarjetas @1.83 Bet365 · Espanyol-Sevilla\n⏱️ Línea superada en el 47'\n📊 PREMATCH: disciplina alta, 104 faltas, árbitro Miguel Sesma y RCDE Stadium.\n#BetProAI #Espanyol #SevillaFC #LaLiga"
 }
