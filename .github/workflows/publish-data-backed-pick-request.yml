@@ -51,8 +51,13 @@ jobs:
             --header 'content-type: application/json' \
             --data-binary @shadow-request.json)
           jq -e . shadow-response.json >/dev/null
-          if [[ "$code" -lt 200 || "$code" -ge 300 ]]; then cat shadow-response.json; exit 1; fi
-          jq -e '.record.recordId and (.persisted==true or .enriched==true or (.blockers|index("SHADOW_RECORD_ALREADY_EXISTS")))' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
+          if [[ "$code" -ge 200 && "$code" -lt 300 ]]; then
+            jq -e '.record.recordId and (.persisted==true or .enriched==true)' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
+          elif [[ "$code" -eq 422 ]]; then
+            jq -e '.record.recordId and (.blockers|index("SHADOW_RECORD_ALREADY_EXISTS"))' shadow-response.json >/dev/null || { cat shadow-response.json; exit 1; }
+          else
+            cat shadow-response.json; exit 1
+          fi
       - name: Apply explicit CEO human approval
         shell: bash
         run: |
@@ -65,7 +70,7 @@ jobs:
             --data-binary @review-request.json)
           jq -e . review-response.json >/dev/null
           [[ "$code" -ge 200 && "$code" -lt 300 ]] || { cat review-response.json; exit 1; }
-          jq -e '.ok==true and .state=="SHADOW_APPROVED"' review-response.json >/dev/null || { cat review-response.json; exit 1; }
+          jq -e '.ok==true and (.state=="SHADOW_APPROVED" or .record.state=="SHADOW_APPROVED" or .record.state=="HUMAN_APPROVED_TELEGRAM_SENT")' review-response.json >/dev/null || { cat review-response.json; exit 1; }
       - name: Publish approved pick to private, free and premium Telegram
         shell: bash
         run: |
