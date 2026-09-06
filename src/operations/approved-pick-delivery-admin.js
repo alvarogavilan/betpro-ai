@@ -1,5 +1,5 @@
 import { buildDetailedPrivatePickMessage } from './private-telegram-pick-admin.js';
-import { publishApprovedPickToPublicTelegram, resolvePublicTelegramDestination } from './live-telegram-fanout.js';
+import { publishApprovedPickToPublicTelegram, resolvePublicTelegramDestination, recoverPublicTelegramChat, telegramTokenCandidates } from './live-telegram-fanout.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function text(value){return String(value??'').trim();}
@@ -21,10 +21,34 @@ function blockersFor(record,pub,env){
   if(!(Number(pub.odds??record.odds)>1))blockers.push('VALID_ODDS_REQUIRED');
   if(!text(env.TELEGRAM_BOT_TOKEN||env.BETPRO_ALERT_BOT_TOKEN||env.BETPRO_TELEGRAM_BOT_TOKEN))blockers.push('TELEGRAM_BOT_TOKEN_REQUIRED');
   if(!text(env.TELEGRAM_CHAT_ID||env.BETPRO_ALERT_CHAT_ID))blockers.push('PRIVATE_TELEGRAM_CHAT_REQUIRED');
-  // Public destinations are resolved by the fanout itself. It can recover canonical chat IDs
-  // from prior successful Shadow delivery receipts when Cloudflare keeps legacy variable names.
-  // Do not pre-block here; the fanout remains fail-closed and returns an explicit delivery error.
   return [...new Set(blockers)];
+}
+function publicReceipts(record={}){return Array.isArray(record?.delivery?.publicFanout)?record.delivery.publicFanout.filter(x=>x?.ok===true&&!x?.skipped):[];}
+async function sendMilestone(env,record,body){
+  const milestone=body?.milestone&&typeof body.milestone==='object'?body.milestone:null;
+  if(!milestone)return null;
+  if(record?.humanReviewApproved!==true||record?.humanReviewDecision?.decision!=='APPROVE')return{ok:false,error:'IMMUTABLE_HUMAN_APPROVAL_REQUIRED'};
+  const id=text(milestone.id),content=text(milestone.content);if(!id||!content)return{ok:false,error:'MILESTONE_ID_AND_CONTENT_REQUIRED'};
+  const receiptByChannel=new Map(publicReceipts(record).map(x=>[text(x.channel).toLowerCase(),x]));
+  const destinations=Array.isArray(milestone.destinations)&&milestone.destinations.length?milestone.destinations:['free','premium'];
+  const results=[];
+  for(const rawChannel of destinations){
+    const channel=text(rawChannel).toLowerCase();if(!['free','premium'].includes(channel))continue;
+    const key=`betpro:telegram:milestone:${id}:${channel}:${text(record.recordId)}`,existing=await env.LIVE_KV.get(key);
+    if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}results.push({channel,ok:true,duplicate:true,messageId:saved.messageId??null,replyToMessageId:saved.replyToMessageId??null});continue;}
+    const original=receiptByChannel.get(channel)||null;
+    let destination=resolvePublicTelegramDestination(env,channel);if(!destination.ok){const recovered=await recoverPublicTelegramChat(env,channel);if(recovered){const credentials=telegramTokenCandidates(env,channel);destination=credentials.length?{...recovered,ok:true,credentials}:{...recovered,ok:false,reason:'TELEGRAM_BOT_TOKEN_REQUIRED'};}}
+    if(!destination.ok){results.push({channel,ok:false,error:destination.reason||'PUBLIC_TELEGRAM_DESTINATION_REQUIRED'});continue;}
+    const replyToMessageId=original?.messageId??null;let sent=null,attempts=[];
+    for(const credential of destination.credentials||telegramTokenCandidates(env,channel)){
+      const payload={chat_id:destination.chatId,text:content,disable_web_page_preview:true};if(replyToMessageId!==null)payload.reply_parameters={message_id:replyToMessageId,allow_sending_without_reply:true};
+      const response=await telegramCall(credential.token,'sendMessage',payload);attempts.push({tokenSource:credential.source,ok:response.ok,status:response.status,description:text(response.body?.description)||null});
+      if(response.ok){sent={ok:true,channel,chatId:String(response.body?.result?.chat?.id??destination.chatId),messageId:response.body?.result?.message_id??null,replyToMessageId,tokenSource:credential.source,credentialAttempts:attempts};break;}
+    }
+    if(!sent)sent={ok:false,channel,chatId:destination.chatId,error:'TELEGRAM_MILESTONE_SEND_FAILED',replyToMessageId,credentialAttempts:attempts};
+    results.push(sent);if(sent.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,id,channel,chatId:sent.chatId,messageId:sent.messageId,replyToMessageId,sentAt:new Date().toISOString()}),{expirationTtl:31536000});
+  }
+  const ok=results.length>0&&results.every(x=>x.ok===true);return{ok,id,results,externalEffectsExecuted:results.some(x=>x.ok&&!x.duplicate)};
 }
 
 export async function handleApprovedPickDeliveryAdmin(request,env={}){
@@ -36,6 +60,7 @@ export async function handleApprovedPickDeliveryAdmin(request,env={}){
   const key=`betpro:shadow:picks:${recordId}`,raw=await env.LIVE_KV.get(key);
   if(!raw)return json({ok:false,error:'SHADOW_RECORD_NOT_FOUND'},404);
   let record;try{record=JSON.parse(raw);}catch{return json({ok:false,error:'SHADOW_RECORD_INVALID'},500);}
+  const milestone=await sendMilestone(env,record,body);if(milestone)return json(milestone,milestone.ok?200:424);
   if(record?.delivery?.sent===true)return json({ok:true,idempotent:true,recordId,state:record.state,delivery:record.delivery});
   const pub=publicationFrom(record),blockers=blockersFor(record,pub,env);
   if(blockers.length)return json({ok:false,error:'APPROVED_PICK_NOT_DELIVERABLE',blockers},409);
