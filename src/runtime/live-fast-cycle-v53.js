@@ -9,7 +9,7 @@ export const FAST_LIVE_CRON='* * * * *';
 export const FAST_LIVE_STATUS_KEY='betpro:live-fast:status:v1';
 const ROTATION_KEY='betpro:live-fast:rotation:v1';
 const FAST_SCAN_LIMIT=20;
-const FAST_BET365_QUERY_LIMIT=1;
+const FAST_BET365_QUERY_LIMIT=4;
 const FAST_HISTORY_LIMIT=1;
 const DEEP_LIVE_MINUTES=new Set([10,25,40,55]);
 
