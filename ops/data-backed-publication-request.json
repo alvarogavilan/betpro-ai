@@ -1,94 +1,68 @@
 {
   "lane": "DATA_BACKED_PICK",
-  "recordId": "data-backed-espanyol-sevilla-cards-20260906",
-  "fixtureId": "espanyol-sevilla-2026-09-06",
-  "homeTeam": "Espanyol",
-  "awayTeam": "Sevilla",
-  "competition": "Spain · LaLiga",
-  "kickoff": "2026-09-06T19:00:00.000Z",
-  "venue": "RCDE Stadium",
+  "stageOnly": true,
+  "recordId": "data-backed-botafogo-palmeiras-botafogo-under-2-5-cards-20260906",
+  "fixtureId": "botafogo-palmeiras-2026-09-06",
+  "homeTeam": "Botafogo",
+  "awayTeam": "Palmeiras",
+  "competition": "Brazil · Serie A",
+  "kickoff": "2026-09-06T21:30:00.000Z",
+  "venue": "Estádio Nilton Santos",
   "referee": {
-    "name": "Miguel Sesma Espinosa",
-    "officiallyAssigned": true,
-    "careerSampleMatches": 69,
-    "careerYellowCardsPerMatch": 4.36,
-    "careerRedCardsPerMatch": 0.16,
-    "careerFoulsPerMatch": 25.9,
-    "currentSeasonLaLigaSampleMatches": 2,
-    "currentSeasonYellowCardsPerMatch": 4.0,
-    "currentSeasonRedCardsPerMatch": 0.5,
-    "currentSeasonFoulsPerMatch": 25.5,
-    "previousEspanyolSevilla": {
-      "date": "2025-11-24",
-      "cards": 5,
-      "note": "Historical contextual datapoint only; not treated as an independent model probability."
-    }
+    "name": "Rodrigo José Pereira de Lima",
+    "officiallyAssigned": true
   },
-  "market": "total_cards",
-  "marketLabel": "Más de 4.5 tarjetas",
-  "selection": "over",
-  "line": 4.5,
+  "market": "team_cards",
+  "marketLabel": "Botafogo menos de 2.5 tarjetas",
+  "selection": "under",
+  "line": 2.5,
   "bet365": {
-    "odds": 1.83,
-    "observedAt": "2026-09-06T18:14:28.000Z",
+    "odds": 2.00,
+    "observedAt": "2026-09-06T18:58:00.000Z",
     "verifiedByHuman": true,
-    "verificationSource": "CEO_DIRECT_BET365_UI"
+    "verificationSource": "CEO_DIRECT_BET365_UI_SCREENSHOT"
   },
-  "humanReviewApproved": true,
-  "approvalReason": "CEO Álvaro autoriza expresamente este DATA_BACKED_PICK y su publicación en X, Telegram gratuito, Telegram premium y Telegram privado tras comprobar Bet365 @1.83.",
-  "evidenceReference": "ceo-direct-bet365-ui:espanyol-sevilla:total-cards:over-4.5:2026-09-06",
-  "retryNonce": "referee-venue-enrichment-4",
-  "approvedPublicationRetry": true,
+  "humanReviewApproved": false,
+  "evidenceReference": "ceo-direct-bet365-ui:botafogo-palmeiras:botafogo-team-cards:under-2.5:2026-09-06T20:58+02:00",
   "evidence": {
-    "thesis": "El umbral de 4.5 tarjetas queda respaldado por el perfil disciplinario reciente de ambos equipos, su volumen de faltas y el contexto arbitral de Miguel Sesma Espinosa. El encuentro se disputa en el RCDE Stadium. Se publica como DATA_BACKED_PICK: evidencia deportiva fuerte y precio Bet365 verificado, sin atribuir un EV o probabilidad de modelo que todavía no estén calibrados específicamente para tarjetas.",
+    "thesis": "Botafogo menos de 2.5 tarjetas @2.00 se eleva a revisión humana como DATA_BACKED_PICK. El precio Bet365 está verificado directamente en la interfaz del CEO y ofrece una línea de equipo más específica que el total de tarjetas del partido. No se atribuye EV ni probabilidad de modelo porque el modelo específico de tarjetas de equipo todavía no está calibrado.",
     "strengths": [
-      "Espanyol acumula 12 amarillas en sus 3 primeros partidos de liga, un ritmo reciente de 4.0 amarillas por encuentro.",
-      "Sevilla acumula 10 amarillas y 1 roja en sus 3 primeros partidos de liga, con un perfil disciplinario igualmente elevado.",
-      "Espanyol y Sevilla suman aproximadamente 50 y 54 faltas cometidas respectivamente en esas tres jornadas.",
-      "Miguel Sesma Espinosa es el árbitro oficialmente designado; una base de 69 partidos profesionales le atribuye 4.36 amarillas, 0.16 rojas y 25.9 faltas por partido.",
-      "En sus 2 partidos de LaLiga 26/27 registra 4.0 amarillas y 0.5 rojas por partido; la muestra es muy corta y se trata solo como contexto.",
-      "Existe un antecedente Espanyol-Sevilla arbitrado por Sesma Espinosa el 24-11-2025 con 5 tarjetas, por encima de la línea 4.5; se usa solo como dato histórico contextual.",
-      "La línea Bet365 comunicada directamente por el CEO es Más de 4.5 tarjetas @1.83, por encima del mínimo operativo de 1.40."
+      "Bet365 ofrece Botafogo menos de 2.5 tarjetas @2.00, cuota par y por encima del mínimo operativo de 1.40.",
+      "En la misma captura Bet365 ofrece Botafogo más de 2.5 @1.72, por lo que el mercado está suficientemente dividido como para justificar revisión específica del lado Under en vez de seguir automáticamente el lado favorito.",
+      "El mercado de tarjetas del partido completo está en Over 4.5 @1.61 / Under 4.5 @2.20, mostrando que el precio del Over global ya está muy comprimido; aislar Botafogo <2.5 evita pagar ese lado sobrecargado.",
+      "El árbitro designado y el estadio quedan incorporados al dossier para que la revisión posterior cruce comportamiento arbitral, localía y disciplina del equipo antes de cualquier aprobación pública."
     ],
     "risks": [
-      "La muestra de la temporada actual todavía es corta: tres partidos por equipo y dos partidos ligueros del árbitro.",
-      "El promedio arbitral está cerca de la propia línea 4.5 y no garantiza que este encuentro la supere.",
-      "Las tarjetas dependen del estado del marcador, la intensidad real, las decisiones arbitrales y las reglas de liquidación de Bet365.",
-      "El RCDE Stadium se registra como contexto de localía y trazabilidad del fixture; no se le atribuye por sí mismo un incremento de tarjetas sin evidencia específica."
+      "No existe todavía un modelo calibrado de tarjetas de equipo que permita afirmar EV o probabilidad propia con rigor.",
+      "La línea puede cambiar antes del inicio y debe revalidarse en Bet365 antes de una eventual publicación.",
+      "Una expulsión, un marcador adverso o un partido especialmente físico pueden invalidar rápidamente la tesis.",
+      "Las reglas de liquidación de tarjetas de Bet365 deben aplicarse exactamente."
     ],
     "historical": {
-      "basis": "recent_competitive_team_card_and_foul_profile_plus_referee_history",
-      "seasonSampleMatchesPerTeam": 3,
-      "refereeCareerSampleMatches": 69,
-      "previousSameFixtureSameRefereeCards": 5,
-      "previousSameFixtureSameRefereeDate": "2025-11-24"
+      "basis": "team_cards_market_specific_review_pending",
+      "modelCalibrationStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS"
     },
     "sporting": {
-      "venue": "RCDE Stadium",
-      "referee": "Miguel Sesma Espinosa",
-      "espanyolYellowCards": 12,
-      "sevillaYellowCards": 10,
-      "sevillaRedCards": 1,
-      "espanyolFoulsApprox": 50,
-      "sevillaFoulsApprox": 54,
-      "refereeCareerYellowCardsPerMatch": 4.36,
-      "refereeCareerRedCardsPerMatch": 0.16,
-      "refereeCareerFoulsPerMatch": 25.9,
-      "refereeCurrentSeasonYellowCardsPerMatch": 4.0,
-      "refereeCurrentSeasonRedCardsPerMatch": 0.5
+      "venue": "Estádio Nilton Santos",
+      "referee": "Rodrigo José Pereira de Lima",
+      "reviewRequiredForRefereeVenueTeamInteraction": true
     },
     "market": {
       "pricingPolicy": "BET365_ONLY",
-      "line": 4.5,
-      "selection": "over",
-      "odds": 1.83,
-      "evModelStatus": "NOT_CALIBRATED_FOR_TOTAL_CARDS",
+      "family": "team_cards",
+      "team": "Botafogo",
+      "line": 2.5,
+      "selection": "under",
+      "odds": 2.00,
+      "oppositeSideOdds": 1.72,
+      "fullMatchCardsOver4_5Odds": 1.61,
+      "fullMatchCardsUnder4_5Odds": 2.20,
+      "evModelStatus": "NOT_CALIBRATED_FOR_TEAM_CARDS",
       "evClaimed": false
     },
     "dataSources": [
-      "Bet365 UI verified directly by CEO",
-      "LaLiga official fixture, referee, venue and team statistics",
-      "Referee statistical database for career/current-season card and foul rates"
+      "Bet365 UI screenshot verified directly by CEO at 20:58 Europe/Madrid",
+      "Public fixture/referee/venue evidence reviewed by BetPro"
     ]
   }
 }
