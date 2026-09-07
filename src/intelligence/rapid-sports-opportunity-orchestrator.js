@@ -1,25 +1,21 @@
 import {buildRapidSportsThresholdOpportunities,loadPrematch,resolveTableTennisSelection} from './rapid-sports-threshold-opportunities.js';
 
 const text=v=>String(v??'').trim();
-const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null;};
+const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
 function isMoneyline(m={}){return /(^ml$|moneyline|match|winner|match winner|to win)/i.test(text(m.marketName));}
-function eloCandidates(report={},events=[],options={}){
-  const elo=report?.tableTennisElo;
-  if(!elo?.modelReady)return[];
-  const holdout=elo?.validation?.holdout||{};
-  if((holdout.samples||0)<30||num(holdout.brier)===null||holdout.brier>=0.25||num(holdout.logLoss)===null||holdout.logLoss>=0.693147||num(holdout.accuracy)===null||holdout.accuracy<0.55)return[];
-  const nowMs=Number(options.nowMs??Date.now()),minOdds=Number(options.minOdds)||1.4,minEdge=Number(options.minEdge)||0.015,minEv=Number(options.minEv)||0.02,maxAgeSeconds=Number(options.maxAgeSeconds)||900;
-  const rated=new Map((elo.rated||[]).map(r=>[text(r.eventId),r])),out=[];
-  for(const event of events){const rating=rated.get(text(event.eventId));if(!rating?.playersReady)continue;for(const market of event.markets||[]){if(!isMoneyline(market))continue;const side=resolveTableTennisSelection(event,market);if(!side)continue;const odds=num(market.odds);if(odds===null||odds<minOdds)continue;const capturedAt=market.capturedAt||event.capturedAt,ts=Date.parse(capturedAt||''),ageSeconds=Number.isFinite(ts)?Math.max(0,(nowMs-ts)/1000):Infinity;if(ageSeconds>maxAgeSeconds)continue;const modelP=side==='HOME'?num(rating.homeProbability):num(rating.awayProbability);if(modelP===null)continue;const fair=0.5+(modelP-0.5)*0.75,implied=1/odds,edge=fair-implied,ev=fair*odds-1;if(edge<minEdge||ev<minEv)continue;out.push({eventId:event.eventId,sport:event.sport,format:event.format,competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,selection:market.selection,line:market.line,odds,capturedAt,ageSeconds,sourceModel:'TABLE_TENNIS_ELO_V1',modelProbability:modelP,fairProbabilityConservative:fair,marketImpliedProbability:implied,edge,ev,evidence:{validation:elo.validation,homeRating:rating.homeRating,awayRating:rating.awayRating,homeMatches:rating.homeMatches,awayMatches:rating.awayMatches,playersReady:rating.playersReady},status:'CANDIDATE_REQUIRES_EXACT_BET365_REVIEW'});}}
-  return out.sort((a,b)=>b.ev-a.ev||b.edge-a.edge);
-}
+function eloModelPasses(elo={}){const h=elo?.validation?.holdout||{};return Boolean(elo?.modelReady&&(h.samples||0)>=30&&num(h.brier)!==null&&h.brier<0.25&&num(h.logLoss)!==null&&h.logLoss<0.693147&&num(h.accuracy)!==null&&h.accuracy>=0.55);}
+function evaluateEloMarket(event,market,rating,options={}){if(!isMoneyline(market))return null;const side=resolveTableTennisSelection(event,market);if(!side)return null;const odds=num(market.odds);const nowMs=Number(options.nowMs??Date.now()),minOdds=Number(options.minOdds)||1.4,minEdge=Number(options.minEdge)||0.015,minEv=Number(options.minEv)||0.02,maxAgeSeconds=Number(options.maxAgeSeconds)||900;if(odds===null)return null;const capturedAt=market.capturedAt||event.capturedAt,ts=Date.parse(capturedAt||''),ageSeconds=Number.isFinite(ts)?Math.max(0,(nowMs-ts)/1000):Infinity;const modelP=side==='HOME'?num(rating.homeProbability):num(rating.awayProbability);if(modelP===null)return null;const fair=0.5+(modelP-0.5)*0.75,implied=1/odds,edge=fair-implied,ev=fair*odds-1;const reasons=[];if(!rating?.playersReady)reasons.push('PLAYERS_INSUFFICIENT_MATCHES');if(odds<minOdds)reasons.push('ODDS_BELOW_MIN');if(ageSeconds>maxAgeSeconds)reasons.push('QUOTE_STALE');if(edge<minEdge)reasons.push('EDGE_BELOW_MIN');if(ev<minEv)reasons.push('EV_BELOW_MIN');return{eventId:event.eventId,sport:event.sport,format:event.format,competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,selection:market.selection,line:market.line,odds,capturedAt,ageSeconds,sourceModel:'TABLE_TENNIS_ELO_V1',modelProbability:modelP,fairProbabilityConservative:fair,marketImpliedProbability:implied,edge,ev,evidence:{homeRating:rating.homeRating,awayRating:rating.awayRating,homeMatches:rating.homeMatches,awayMatches:rating.awayMatches,playersReady:rating.playersReady},gatePass:reasons.length===0,reasons,status:reasons.length?'WATCH_ONLY':'CANDIDATE_REQUIRES_EXACT_BET365_REVIEW'};}
+function eloValueRows(report={},events=[],options={}){const elo=report?.tableTennisElo,rated=new Map((elo?.rated||[]).map(r=>[text(r.eventId),r])),rows=[];for(const event of events){const rating=rated.get(text(event.eventId));if(!rating)continue;for(const market of event.markets||[]){const row=evaluateEloMarket(event,market,rating,options);if(row)rows.push(row);}}return rows.sort((a,b)=>b.edge-a.edge||b.ev-a.ev);}
+function eloCandidates(report={},events=[],options={}){if(!eloModelPasses(report?.tableTennisElo))return[];return eloValueRows(report,events,options).filter(r=>r.gatePass).map(r=>({...r,evidence:{...r.evidence,validation:report.tableTennisElo.validation}}));}
 async function buildRapidSportsOpportunities(env={},options={}){
   const nowMs=Number(options.nowMs??Date.now());
   const base=await buildRapidSportsThresholdOpportunities(env,{...options,nowMs});
   const tableEvents=await loadPrematch(env,'table-tennis',options.maxPrematch,nowMs);
+  const watch=eloValueRows(base,tableEvents,{...options,nowMs});
   const elo=eloCandidates(base,tableEvents,{...options,nowMs});
   const merged=[...(base.candidates||[]),...elo].sort((a,b)=>b.ev-a.ev||b.edge-a.edge).slice(0,25);
-  return {...base,schemaVersion:6,counts:{...(base.counts||{}),eloCandidates:elo.length,candidates:merged.length},eloCandidates:elo.slice(0,25),candidates:merged,modelReady:Boolean(base.modelReady||elo.length),pickGenerationEnabled:false,blockers:merged.length?['EXACT_BET365_REVIEW_REQUIRED']:base.blockers};
+  const eloReady=eloModelPasses(base?.tableTennisElo);
+  return {...base,schemaVersion:7,counts:{...(base.counts||{}),eloModelReady:eloReady,eloWatchRows:watch.length,eloCandidates:elo.length,candidates:merged.length},eloValueWatchlist:watch.slice(0,20),eloCandidates:elo.slice(0,25),candidates:merged,modelReady:Boolean(base.modelReady||eloReady),pickGenerationEnabled:false,blockers:merged.length?['EXACT_BET365_REVIEW_REQUIRED']:(eloReady?['NO_CURRENT_ELO_VALUE_ROW_PASSES_ODDS_FRESHNESS_EDGE_EV_GATES']:base.blockers)};
 }
-export{eloCandidates,buildRapidSportsOpportunities};
+export{eloModelPasses,evaluateEloMarket,eloValueRows,eloCandidates,buildRapidSportsOpportunities};
 export default{buildRapidSportsOpportunities};
