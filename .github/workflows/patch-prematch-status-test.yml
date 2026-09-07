@@ -1,0 +1,33 @@
+name: Patch prematch status test
+on:
+  push:
+    branches: [fix/prematch-status-test-after-disable-20260907]
+    paths: ['.github/workflows/patch-prematch-status-test.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/prematch-status-test-after-disable-20260907
+      - name: Align test with CEO-disabled routine status message
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('tests/operations/pick-lane-operational-status.test.js')
+          s=p.read_text()
+          old="""test('authoritative reporter persists the real PREMATCH boundary and privately notifies review-ready action',async()=>{\n  const kv=new MemoryKV(),calls=[];\n  const env=privateTelegramEnv(kv);\n  const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:100,chat:{id:'chat'}}})};};\n  const result=await reportPickLaneOperationalCycle(env,{schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}},{fetchImpl});\n  assert.equal(result.persistence.persisted,true);\n  assert.equal(result.notification.notified,true);\n  assert.equal(result.notification.skipped,null);\n  assert.equal(result.notification.privateDestination,true);\n  assert.equal(result.notification.messageReceiptPresent,true);\n  assert.ok(await kv.get(PICK_LANE_STATUS_KEY));\n  assert.equal(calls.length,1);\n});"""
+          new="""test('authoritative reporter persists the real PREMATCH boundary without the CEO-disabled routine aggregate Telegram push',async()=>{\n  const kv=new MemoryKV(),calls=[];\n  const env=privateTelegramEnv(kv);\n  const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:100,chat:{id:'chat'}}})};};\n  const result=await reportPickLaneOperationalCycle(env,{schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}},{fetchImpl});\n  assert.equal(result.persistence.persisted,true);\n  assert.equal(result.notification.notified,false);\n  assert.equal(result.notification.skipped,'PREMATCH_NO_HUMAN_REVIEW_ACTION');\n  assert.equal(result.notification.privateDestination,true);\n  assert.equal(result.notification.messageReceiptPresent,false);\n  assert.ok(await kv.get(PICK_LANE_STATUS_KEY));\n  assert.equal(calls.length,0);\n});"""
+          if old not in s:
+              raise SystemExit('target block not found')
+          p.write_text(s.replace(old,new))
+          PY
+          git config user.name 'betpro-ci'
+          git config user.email 'actions@users.noreply.github.com'
+          git add tests/operations/pick-lane-operational-status.test.js
+          git commit -m 'test: align PREMATCH status expectation with CEO disable'
+          git push origin HEAD:fix/prematch-status-test-after-disable-20260907
