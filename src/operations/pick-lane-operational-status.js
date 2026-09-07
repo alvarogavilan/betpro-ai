@@ -42,7 +42,7 @@ function notificationKey(runIdentity){return runIdentity?`${STATUS_NOTIFICATION_
 function forensicNotificationKey(runIdentity){return runIdentity?`${FORENSIC_NOTIFICATION_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
 function durablePrematchForensicKey(runIdentity){return runIdentity?`${DURABLE_PREMATCH_FORENSIC_KEY_PREFIX}${encodeURIComponent(runIdentity)}`:null;}
 function reviewsReady(status={}){return safeNumber(status?.prematch?.reviewsRequested)??safeNumber(status?.prematch?.candidates)??0;}
-function shouldPushRoutinePrematchNotification(status={}){return reviewsReady(status)>0;}
+function shouldPushRoutinePrematchNotification(_status={}){return false;}
 function positiveSelectionRows(status={}){
   const rows=Array.isArray(status?.prematch?.expectedValueDecomposition?.byMarketSelection)?status.prematch.expectedValueDecomposition.byMarketSelection:[];
   return rows.filter(row=>(safeNumber(row.positiveEvCount)??0)>0||(safeNumber(row.avgExpectedValuePct)??0)>0)
