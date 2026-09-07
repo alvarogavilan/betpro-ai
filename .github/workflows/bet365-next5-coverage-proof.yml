@@ -1,0 +1,36 @@
+name: Bet365 next five sport coverage proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bet365-next5-coverage-proof-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate secrets
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Probe next five Bet365 sports
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output body.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-multisport/probe?maxSports=5" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[http=$code]"
+          cat body.json
+          echo
+          [[ "$code" == "200" ]]
