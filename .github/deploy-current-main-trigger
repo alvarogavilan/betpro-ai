@@ -1,2 +1,2 @@
-deploy exact main: football mirror stable + Bet365 multisport catalog discovery + isolated sport mirror core + world archive importer + resumable replay lab — 2026-09-07
-source main before marker: b7f34ae9b8c0c27f478162acae156cc4fc854ee9
+deploy exact main: football mirror stable + archive idempotence fix + Bet365 multisport catalog discovery + isolated sport mirror core + world archive importer + resumable replay lab — 2026-09-07
+source main before marker: a0df6385f59d9f56d2ea91e99d20c00fc1897495
