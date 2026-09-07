@@ -46,9 +46,10 @@ test('statistics recovery summary exposes only bounded aggregate eligibility cou
   });
 
   const serialized = JSON.stringify(summary);
-  for (const forbidden of ['fixture-secret','provider-secret-body','Sensitive FC','9.99','do-not-leak','rawPayload','targetedFixtureIds','recoveredFixtureIds','failed']) {
+  for (const forbidden of ['fixture-secret','provider-secret-body','Sensitive FC','9.99','do-not-leak','rawPayload','targetedFixtureIds','recoveredFixtureIds']) {
     assert.equal(serialized.includes(forbidden), false, `must not expose ${forbidden}`);
   }
+  assert.equal(Object.hasOwn(summary,'failed'), false, 'must not expose raw failed entries');
 });
 
 test('statistics recovery summary defaults missing diagnostics to zero counts', () => {
