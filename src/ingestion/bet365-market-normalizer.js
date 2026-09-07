@@ -1,50 +1,26 @@
-const PERIOD_ALIASES=Object.freeze({'1H':'first_half','1ST HALF':'first_half','FIRST HALF':'first_half','HALF TIME':'first_half','HT':'first_half','2H':'second_half','2ND HALF':'second_half','SECOND HALF':'second_half','FULL TIME':'full_match','MATCH':'full_match','90 MINUTES':'full_match','FT':'full_match','LIVE':'live'});
-const FAMILY_RULES=Object.freeze([
-  ['team_total_goals',/TEAM.*TOTAL.*GOALS|TOTAL.*GOALS.*(HOME|AWAY)/],['player_goals',/PLAYER.*GOALS|ANYTIME GOALSCORER|FIRST GOALSCORER|LAST GOALSCORER/],['player_shots_on_target',/PLAYER.*SHOTS.*ON TARGET/],['player_shots',/PLAYER.*SHOTS(?!.*ON TARGET)/],['player_cards',/PLAYER.*CARDS|PLAYER.*BOOKED/],['player_assists',/PLAYER.*ASSISTS/],['team_shots_on_target',/TEAM.*SHOTS.*ON TARGET|SHOTS.*ON TARGET.*(HOME|AWAY)/],['team_shots',/TEAM.*SHOTS|SHOTS.*(HOME|AWAY)/],['team_corners',/TEAM.*CORNERS|CORNERS.*(HOME|AWAY)/],['team_cards',/TEAM.*CARDS|CARDS.*(HOME|AWAY)/],['total_goals',/TOTAL.*GOALS|GOALS.*OVER|GOALS.*UNDER|OVER\/UNDER.*GOALS|^TOTALS?$|^OU$/],['btts',/BOTH TEAMS.*SCORE|BTTS/],['match_winner',/MATCH WINNER|MONEYLINE|^ML$|^1X2$/],['double_chance',/DOUBLE CHANCE/],['draw_no_bet',/DRAW NO BET|DNB/],['asian_handicap',/ASIAN.*HANDICAP|^AH$|SPREAD/],['european_handicap',/EUROPEAN.*HANDICAP|3 WAY HANDICAP/],['asian_corners',/ASIAN.*CORNERS|CORNERS.*HANDICAP/],['total_corners',/TOTAL.*CORNERS|CORNERS.*OVER|CORNERS.*UNDER/],['corner_winner',/MOST CORNERS|CORNER.*WINNER/],['asian_cards',/ASIAN.*CARDS|CARDS.*HANDICAP/],['total_cards',/TOTAL.*CARDS|CARDS.*OVER|CARDS.*UNDER/],['card_winner',/MOST CARDS|CARD.*WINNER/],['total_shots',/TOTAL.*SHOTS(?!.*ON TARGET)/],['shots_on_target',/SHOTS.*ON TARGET/],['offsides',/OFFSIDES/],['fouls',/FOULS/],['goalkeeper_saves',/GOALKEEPER.*SAVES|KEEPER.*SAVES/],['correct_score',/CORRECT SCORE/],['winning_margin',/WINNING MARGIN/],['clean_sheet',/CLEAN SHEET/],['win_to_nil',/WIN TO NIL/],['odd_even_goals',/ODD.*EVEN.*GOALS/],['first_team_to_score',/FIRST TEAM TO SCORE/],['last_team_to_score',/LAST TEAM TO SCORE/],['race_to_goals',/RACE TO .*GOALS/]
-]);
-function clean(value){return String(value??'').trim();}
-function normalizedLabel(value){return clean(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();}
-// 2026-09-05 (CTO P0, real production evidence): real API-Football Asian/European Handicap
-// payloads label each outcome with the actual team name plus its signed line (e.g.
-// "Real Madrid -0.5", "Barcelona +0.5") -- never the literal "Home"/"Away" words match_winner/
-// 1X2 outcomes use. canonicalSelection() below has no fixture context, so it could never resolve
-// these; every asian_handicap/european_handicap quote from this provider was silently rejected
-// as market_incomplete before ever reaching consensus or the independent probability model.
-// TEAM_NAME_SELECTION_FAMILIES lists exactly the families whose real raw labels are known to be
-// team-name-prefixed (confirmed for asian_handicap/european_handicap); every other family
-// (match_winner, totals, btts, etc., whose real labels are literal home/away/over/under words)
-// is completely unaffected -- teamNameSelection() is only ever consulted for these families, and
-// only as a first attempt before falling through to the exact same canonicalSelection() logic
-// used today.
-const TEAM_NAME_SELECTION_FAMILIES=new Set(['asian_handicap','european_handicap']);
-function comparableTeamText(value){return clean(value).toLowerCase().replace(/[^a-z0-9]+/g,'');}
-function teamNameSelection(rawLabel,context={}){
-  const label=comparableTeamText(rawLabel),homeTeam=comparableTeamText(context.homeTeam),awayTeam=comparableTeamText(context.awayTeam);
-  if(homeTeam&&label.startsWith(homeTeam))return'home';
-  if(awayTeam&&label.startsWith(awayTeam))return'away';
-  return null;
-}
-function canonicalPeriod(...values){const label=normalizedLabel(values.filter(Boolean).join(' '));for(const[alias,period]of Object.entries(PERIOD_ALIASES))if(label.includes(alias))return period;if(/FIRST\s*45|MINUTES?\s*1\s*[-–]\s*45/.test(label))return'first_half';if(/SECOND\s*45|MINUTES?\s*46\s*[-–]\s*90/.test(label))return'second_half';return'full_match';}
-function canonicalFamily(...values){const label=normalizedLabel(values.filter(Boolean).join(' '));for(const[family,pattern]of FAMILY_RULES)if(pattern.test(label))return family;return null;}
-function canonicalSelection(value){
-  const label=normalizedLabel(value),aliases={'1':'home',X:'draw','2':'away',HOME:'home',DRAW:'draw',AWAY:'away',YES:'yes',NO:'no',OVER:'over',UNDER:'under',ODD:'odd',EVEN:'even',NONE:'none',TIE:'draw'};
-  if(aliases[label])return aliases[label];
-  if(/^HOME\s*OR\s*DRAW$|^1X$/.test(label))return'home_or_draw';
-  if(/^AWAY\s*OR\s*DRAW$|^X2$/.test(label))return'away_or_draw';
-  if(/^HOME\s*OR\s*AWAY$|^12$/.test(label))return'home_or_away';
-  if(/^HOME\b|^HOST\b|^LOCAL\b/.test(label))return'home';
-  if(/^AWAY\b|^VISITOR\b|^VISITANTE\b/.test(label))return'away';
-  if(/^OVER\b/.test(label))return'over';
-  if(/^UNDER\b/.test(label))return'under';
-  return clean(value).toLowerCase().replace(/\s+/g,'_')||null;
-}
-function rowsForMarket(market={}){if(Array.isArray(market.odds))return market.odds;if(Array.isArray(market.selections))return market.selections;if(Array.isArray(market.outcomes))return market.outcomes;if(market.odds&&typeof market.odds==='object')return[market.odds];return[];}
-function expandRow(row={}){const explicit=row.selection??row.name??row.outcome??row.side??row.label??row.value;if(explicit!==undefined&&explicit!==null)return[row];const expanded=[];for(const key of['home','draw','away','yes','no','over','under','odd','even']){const odd=Number(row[key]);if(Number.isFinite(odd)&&odd>1)expanded.push({...row,selection:key,decimalOdd:odd});}return expanded;}
-function decimalOddFrom(row={}){return Number(row.decimalOdd??row.odds??row.price??row.odd);}
-function embeddedLine(...values){const label=values.map(clean).filter(Boolean).join(' '),signed=label.match(/(?:^|\s)([+-]?\d+(?:\.\d+)?)(?:\s|$)/);return signed?Number(signed[1]):null;}
-function lineFrom(row={},market={}){const raw=row.line??row.handicap??row.total??row.hdp??row.points??market.line??market.handicap??market.total;if(raw!==undefined&&raw!==null&&raw!==''){const parsed=Number(raw);if(Number.isFinite(parsed))return parsed;}const parsed=embeddedLine(row.selection,row.name,row.outcome,row.side,row.label,row.value,market.name,market.market,market.label);return Number.isFinite(parsed)?parsed:null;}
-function teamFrom(row={},market={}){const label=normalizedLabel([row.team,row.participant,row.side,row.selection,row.name,market.team,market.participant,market.name].filter(Boolean).join(' '));if(/\bHOME\b|\bHOST\b|\bLOCAL\b/.test(label))return'home';if(/\bAWAY\b|\bVISITOR\b|\bVISITANTE\b/.test(label))return'away';return null;}
-function playerFrom(row={},market={}){return clean(row.player??row.playerName??row.participant??market.player??market.playerName)||null;}
-function normalizeBet365MarketRows(markets=[],options={}){const bookmaker=clean(options.bookmaker||'Bet365'),fallbackTimestamp=options.timestamp||null,context=options.context||{},quotes=[];for(const market of Array.isArray(markets)?markets:[]){const marketLabel=market?.name??market?.market??market?.label,family=canonicalFamily(marketLabel,market?.group,market?.category);if(!family)continue;const period=canonicalPeriod(marketLabel,market?.period,market?.segment,market?.timeframe),timestamp=market?.updatedAt??market?.timestamp??fallbackTimestamp;for(const row of rowsForMarket(market))for(const expanded of expandRow(row)){const decimalOdd=decimalOddFrom(expanded),rawSelectionLabel=expanded.selection??expanded.name??expanded.outcome??expanded.side??expanded.label??expanded.value,selection=(TEAM_NAME_SELECTION_FAMILIES.has(family)&&teamNameSelection(rawSelectionLabel,context))||canonicalSelection(rawSelectionLabel);if(!selection||!Number.isFinite(decimalOdd)||decimalOdd<=1)continue;const quote={family,market:family,period,selection,decimalOdd,bookmaker,timestamp},line=lineFrom(expanded,market),team=teamFrom(expanded,market),player=playerFrom(expanded,market);if(line!==null)quote.line=line;if(team)quote.team=team;if(player)quote.player=player;quotes.push(quote);}}return quotes;}
+const base=require('./bet365-market-normalizer-base.js');
 
-module.exports={PERIOD_ALIASES,FAMILY_RULES,TEAM_NAME_SELECTION_FAMILIES,canonicalPeriod,canonicalFamily,canonicalSelection,teamNameSelection,normalizeBet365MarketRows,rowsForMarket,expandRow,lineFrom,embeddedLine,teamFrom,playerFrom};
+function clean(value){return String(value??'').trim();}
+function normalized(value){return clean(value).toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();}
+function rewriteObservedRawMarket(market={}){
+  const label=normalized(market?.name??market?.market??market?.label);
+  if(!label)return market;
+  let name=null,period=null;
+  if(label==='CORNERS TOTALS'){name='Total Corners';}
+  else if(label==='CORNERS TOTALS HT'){name='Total Corners';period='HT';}
+  else if(label==='CORNERS SPREAD'){name='Asian Corners';}
+  else if(label==='CORNER HANDICAP'){name='Asian Corners';}
+  else if(label==='ML HT'){name='ML';period='HT';}
+  else if(label==='ML 2H'){name='ML';period='2H';}
+  if(!name)return market;
+  return{...market,name,market:name,label:name,period:period||market.period};
+}
+function canonicalFamily(...values){
+  const synthetic=rewriteObservedRawMarket({name:values.filter(Boolean).join(' ')});
+  return base.canonicalFamily(synthetic.name,synthetic.group,synthetic.category);
+}
+function normalizeBet365MarketRows(markets=[],options={}){
+  return base.normalizeBet365MarketRows((Array.isArray(markets)?markets:[]).map(rewriteObservedRawMarket),options);
+}
+
+module.exports={...base,rewriteObservedRawMarket,canonicalFamily,normalizeBet365MarketRows};
