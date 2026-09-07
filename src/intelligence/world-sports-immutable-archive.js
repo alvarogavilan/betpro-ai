@@ -31,11 +31,12 @@ function validateRecord(input={}){
   const dataClass=safePart(input.dataClass);if(!dataClass||!source.dataClasses.includes(input.dataClass))throw new Error('WORLD_ARCHIVE_DATA_CLASS_UNSUPPORTED');
   return{schemaVersion:1,sourceId,sport,eventId,competitionId:safePart(input.competitionId)||null,season:safePart(input.season)||null,dataClass:input.dataClass,availableAt,observedAt,ingestedAt,bookmaker:text(input.bookmaker)||null,marketIdentity:input.marketIdentity??null,payload:input.payload??null,provenance:{useClass:source.useClass,commercialStatus:source.commercialStatus,attributionRequired:source.attributionRequired===true,exactBookmakerIdentity:source.exactBookmakerIdentity,costClass:source.costClass}};
 }
+function contentIdentity(record={}){const {ingestedAt,...identity}=record;return identity;}
 function indexKey(record){return`${INDEX_PREFIX}${record.sport}:${record.eventId}`;}
 async function readJson(store,key,fallback=null){try{const raw=await store.get(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
 async function putImmutable(store,input={}){
   if(!store?.get||!store?.put)throw new Error('WORLD_ARCHIVE_STORE_REQUIRED');
-  const record=validateRecord(input),contentHash=await sha256(record),stamp=record.availableAt.replace(/[:.]/g,'-'),key=`${PREFIX}${record.sourceId}:${record.sport}:${record.eventId}:${stamp}:${contentHash}`;
+  const record=validateRecord(input),contentHash=await sha256(contentIdentity(record)),stamp=record.availableAt.replace(/[:.]/g,'-'),key=`${PREFIX}${record.sourceId}:${record.sport}:${record.eventId}:${stamp}:${contentHash}`;
   const existing=await store.get(key);if(existing)return{ok:true,persisted:false,idempotent:true,key,contentHash,record:JSON.parse(existing)};
   const persisted={...record,contentHash};await store.put(key,JSON.stringify(persisted));
   const iKey=indexKey(record),index=object(await readJson(store,iKey,{items:[]})),items=list(index.items).filter(item=>item?.key!==key);
@@ -53,4 +54,4 @@ async function readEventTimeline(store,{sport,eventId,asOf=null}={}){
   }
   return rows.sort((a,b)=>Date.parse(a.availableAt)-Date.parse(b.availableAt)||String(a.contentHash).localeCompare(String(b.contentHash)));
 }
-module.exports={PREFIX,INDEX_PREFIX,MAX_INDEX_ITEMS,canonical,sha256,validateRecord,putImmutable,readEventTimeline};
+module.exports={PREFIX,INDEX_PREFIX,MAX_INDEX_ITEMS,canonical,sha256,validateRecord,contentIdentity,putImmutable,readEventTimeline};
