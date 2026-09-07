@@ -1,0 +1,40 @@
+name: Pending review proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/pending-review-proof-trigger'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pending-review-proof
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate secrets
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Read pending human review records
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output pending.json --write-out '%{http_code}' \
+            "$base/api/admin/picks/history?state=PENDING_HUMAN_REVIEW&limit=5" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[pending-review http=$code]"
+          cat pending.json
+          echo
+          [[ "$code" == "200" ]]
