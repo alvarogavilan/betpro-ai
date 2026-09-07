@@ -22,9 +22,12 @@ class MemoryKV{
 function utcDay(atMs){return new Date(atMs).toISOString().slice(0,10);}
 
 test('public pick status surfaces the real per-lane API-Football daily quota without any provider cost',async()=>{
-  const nowMs=Date.parse('2026-09-06T12:00:00.000Z'),day=utcDay(nowMs);
+  // Use the actual current UTC day because apiFootballQuotaStatus() intentionally reads today's
+  // persisted counter. A fixed calendar date makes this integration test expire at midnight UTC.
+  const day=utcDay(Date.now());
+  const observedAt=`${day}T00:15:00.000Z`;
   const quota={day,total:842,byLane:{live:800,prematch:30,settlement:10,backfill:2,unspecified:0}};
-  const exhaustion={day,observedAt:'2026-09-06T11:15:00.000Z',requestsAtExhaustion:812};
+  const exhaustion={day,observedAt,requestsAtExhaustion:812};
   const kv=new MemoryKV([
     [`provider:api-football:daily-quota:v1:${day}`,JSON.stringify(quota)],
     ['provider:api-football:daily-exhaustion:v1',JSON.stringify(exhaustion)]
@@ -38,7 +41,7 @@ test('public pick status surfaces the real per-lane API-Football daily quota wit
   assert.equal(status.apiFootballQuota.byLane.prematch,30);
   assert.equal(status.apiFootballQuota.byLane.backfill,2, 'backfill must show its real, reserved-and-bounded share, not an inflated one');
   assert.equal(status.apiFootballQuota.exhaustion.active,true);
-  assert.equal(status.apiFootballQuota.exhaustion.observedAt,'2026-09-06T11:15:00.000Z');
+  assert.equal(status.apiFootballQuota.exhaustion.observedAt,observedAt);
   assert.equal(status.safety.apiFootballQuotaReadOnlyKvNoProviderCost,true);
 });
 
