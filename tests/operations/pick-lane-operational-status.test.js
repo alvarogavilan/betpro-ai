@@ -175,18 +175,18 @@ test('direct notification stays quiet until a persisted real PREMATCH run identi
   assert.equal(calls.length,0);
 });
 
-test('authoritative reporter persists the real PREMATCH boundary and privately notifies review-ready action',async()=>{
+test('authoritative reporter persists the real PREMATCH boundary without the CEO-disabled routine aggregate Telegram push',async()=>{
   const kv=new MemoryKV(),calls=[];
   const env=privateTelegramEnv(kv);
   const fetchImpl=async(_url,options)=>{calls.push(JSON.parse(options.body));return{ok:true,status:200,json:async()=>({ok:true,result:{message_id:100,chat:{id:'chat'}}})};};
   const result=await reportPickLaneOperationalCycle(env,{schedulerResult:{ok:true},feedResult:feed(),governedCycle:governed(),privateReviewSummary:{failed:1}},{fetchImpl});
   assert.equal(result.persistence.persisted,true);
-  assert.equal(result.notification.notified,true);
-  assert.equal(result.notification.skipped,null);
+  assert.equal(result.notification.notified,false);
+  assert.equal(result.notification.skipped,'PREMATCH_NO_HUMAN_REVIEW_ACTION');
   assert.equal(result.notification.privateDestination,true);
-  assert.equal(result.notification.messageReceiptPresent,true);
+  assert.equal(result.notification.messageReceiptPresent,false);
   assert.ok(await kv.get(PICK_LANE_STATUS_KEY));
-  assert.equal(calls.length,1);
+  assert.equal(calls.length,0);
 });
 
 test('fallback collection remains redacted and recognizes persisted combination receipt',async()=>{
