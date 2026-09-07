@@ -1,0 +1,106 @@
+name: Bet365 multisport and lab proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bet365-multisport-lab-proof-trigger'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bet365-multisport-lab-proof
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate proof secrets
+        run: |
+          set -euo pipefail
+          for name in BETPRO_WORKER_BASE_URL BETPRO_ADMIN_TOKEN; do
+            [[ -n "${!name:-}" ]] || { echo "::error::$name missing"; exit 1; }
+          done
+      - name: Discover provider sports catalog
+        id: discover
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output discover.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-multisport/discover" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat discover.json
+          [[ "$http" == "200" ]]
+      - name: Probe up to three Bet365 sports
+        id: probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output probe.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-multisport/probe?maxSports=3" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat probe.json
+          [[ "$http" == "200" ]]
+      - name: Read multisport catalog health
+        id: catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output catalog.json --write-out '%{http_code}' \
+            --request GET "$base/health/bet365-multisport-catalog" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat catalog.json
+          [[ "$http" == "200" ]]
+      - name: Import first real free historical season
+        id: import
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output import.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/world-archive/football-data/import?season=2526&division=E0" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "http=$http" >> "$GITHUB_OUTPUT"
+          cat import.json
+          [[ "$http" == "200" ]]
+      - name: Summarize bounded proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs');
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const discover=read('discover.json');
+          const probe=read('probe.json');
+          const catalog=read('catalog.json');
+          const imp=read('import.json');
+          console.log(JSON.stringify({
+            sportsDiscovered:catalog.sportsDiscovered??discover.sportsDiscovered??null,
+            bet365Observed:catalog.bet365Observed??null,
+            probeRequests:probe.requests??null,
+            observedNow:probe.observedNow??null,
+            remainingUnproven:probe.remainingUnproven??null,
+            importedSeason:imp.season??null,
+            importedDivision:imp.division??null,
+            rowsReceived:imp.rowsReceived??null,
+            recordsBuilt:imp.recordsBuilt??null,
+            persisted:imp.persisted??null,
+            idempotent:imp.idempotent??null,
+            productionPricingEligible:imp.productionPricingEligible===true
+          },null,2));
+          NODE
