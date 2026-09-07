@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: bet365-clone-postdeploy-verify
+  cancel-in-progress: true
+
 jobs:
   verify-bet365-clone:
     runs-on: ubuntu-latest
