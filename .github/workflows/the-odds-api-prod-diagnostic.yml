@@ -1,0 +1,36 @@
+name: The Odds API production diagnostic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/the-odds-api-prod-diagnostic-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate secrets
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Read production The Odds API diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output body.json --write-out '%{http_code}' \
+            "$base/api/admin/picks/the-odds-api-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[http=$code]"
+          cat body.json
+          echo
+          [[ "$code" == "200" ]]
