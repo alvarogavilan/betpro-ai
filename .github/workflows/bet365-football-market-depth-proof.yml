@@ -38,15 +38,7 @@ jobs:
               --header 'accept: application/json')
             echo "[event $id http=$code]"
             if [[ "$code" == "200" ]]; then
-              node - "$id" "event-$id.json" <<'NODE'
-              const fs=require('node:fs');
-              const id=process.argv[2], file=process.argv[3];
-              const body=JSON.parse(fs.readFileSync(file,'utf8'));
-              const e=body.event||body.snapshot||body;
-              const names=Array.isArray(e.rawMarketNames)?e.rawMarketNames:[];
-              const markets=Array.isArray(e.markets)?e.markets:[];
-              console.log(JSON.stringify({eventId:id,homeTeam:e.homeTeam||null,awayTeam:e.awayTeam||null,status:e.status||null,capturedAt:e.capturedAt||null,marketCount:e.marketCount??markets.length,rawMarketNames:names},null,2));
-              NODE
+              node -e 'const fs=require("node:fs"); const id=process.argv[1], file=process.argv[2]; const body=JSON.parse(fs.readFileSync(file,"utf8")); const e=body.event||body.snapshot||body; const names=Array.isArray(e.rawMarketNames)?e.rawMarketNames:[]; const markets=Array.isArray(e.markets)?e.markets:[]; console.log(JSON.stringify({eventId:id,homeTeam:e.homeTeam||null,awayTeam:e.awayTeam||null,status:e.status||null,capturedAt:e.capturedAt||null,marketCount:e.marketCount??markets.length,rawMarketNames:names},null,2));' "$id" "event-$id.json"
             else
               cat "event-$id.json" || true
             fi
