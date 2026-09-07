@@ -1,4 +1,5 @@
 import {buildRapidSportsThresholdOpportunities,loadPrematch,resolveTableTennisSelection} from './rapid-sports-threshold-opportunities.js';
+import {verifyRapidSportsCandidates} from '../operations/rapid-sports-exact-quote-gate.js';
 
 const text=v=>String(v??'').trim();
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
@@ -14,8 +15,9 @@ async function buildRapidSportsOpportunities(env={},options={}){
   const watch=eloValueRows(base,tableEvents,{...options,nowMs});
   const elo=eloCandidates(base,tableEvents,{...options,nowMs});
   const merged=[...(base.candidates||[]),...elo].sort((a,b)=>b.ev-a.ev||b.edge-a.edge).slice(0,25);
+  const exact=await verifyRapidSportsCandidates(env,merged,{nowMs,maxAgeMs:(Number(options.maxAgeSeconds)||900)*1000});
   const eloReady=eloModelPasses(base?.tableTennisElo);
-  return {...base,schemaVersion:7,counts:{...(base.counts||{}),eloModelReady:eloReady,eloWatchRows:watch.length,eloCandidates:elo.length,candidates:merged.length},eloValueWatchlist:watch.slice(0,20),eloCandidates:elo.slice(0,25),candidates:merged,modelReady:Boolean(base.modelReady||eloReady),pickGenerationEnabled:false,blockers:merged.length?['EXACT_BET365_REVIEW_REQUIRED']:(eloReady?['NO_CURRENT_ELO_VALUE_ROW_PASSES_ODDS_FRESHNESS_EDGE_EV_GATES']:base.blockers)};
+  return {...base,schemaVersion:8,counts:{...(base.counts||{}),eloModelReady:eloReady,eloWatchRows:watch.length,eloCandidates:elo.length,candidates:merged.length,exactBet365Verified:exact.passed.length,exactBet365Blocked:exact.failed.length},eloValueWatchlist:watch.slice(0,20),eloCandidates:elo.slice(0,25),candidates:merged,exactBet365VerifiedCandidates:exact.passed.slice(0,25),exactBet365BlockedCandidates:exact.failed.slice(0,25),modelReady:Boolean(base.modelReady||eloReady),pickGenerationEnabled:false,blockers:exact.passed.length?['COMMITTEE_AND_HUMAN_REVIEW_GATES_REMAIN']:(merged.length?['NO_CANDIDATE_PASSES_EXACT_BET365_GATE']:(eloReady?['NO_CURRENT_ELO_VALUE_ROW_PASSES_ODDS_FRESHNESS_EDGE_EV_GATES']:base.blockers))};
 }
 export{eloModelPasses,evaluateEloMarket,eloValueRows,eloCandidates,buildRapidSportsOpportunities};
 export default{buildRapidSportsOpportunities};
