@@ -20,10 +20,27 @@ jobs:
     environment: production
     env:
       BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - name: Validate worker base URL
-        run: test -n "${BETPRO_WORKER_BASE_URL:-}"
+      - name: Validate protected configuration
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Probe real Bet365 WebSocket capability
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output ws-probe.json --write-out '%{http_code}' \
+            --request POST "$base/api/admin/bet365-websocket/probe?status=prematch" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "$code" > ws-probe.http
+          echo "[ws-probe http=$code]"
+          cat ws-probe.json || true
+          echo
+          exit 0
       - name: Read public Bet365 clone health surfaces
         shell: bash
         run: |
@@ -51,6 +68,7 @@ jobs:
             const fs=require('node:fs');
             const readJson=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}};
             const readText=(p)=>{try{return fs.readFileSync(p,'utf8').trim();}catch{return'000';}};
+            const probe=readJson('ws-probe.json');
             const mirror=readJson('mirror.json');
             const websocket=readJson('websocket.json');
             const openings=readJson('openings.json');
@@ -60,11 +78,16 @@ jobs:
             const wsEnabled=websocket?.streamingConfigured===true||websocket?.latest?.enabled===true||clone?.websocketEnabled===true;
             const openingEvents=Number(openings?.eventsTracked||clone?.openingEventsTracked||0);
             const cloneReady=clone?.cloneReady===true;
+            const probeOk=probe?.ok===true;
+            const probeReason=probe?.reason||probe?.error||probe?.latest?.reason||null;
             const status=[
               '<!-- bet365-clone-health-proof:start -->',
               '## Bet365 clone health proof',
               '',
               '- observedAt: `'+new Date().toISOString()+'`',
+              '- websocketProbeHttp: `'+readText('ws-probe.http')+'`',
+              '- websocketProbeOk: `'+String(probeOk)+'`',
+              '- websocketProbeReason: `'+String(probeReason??'null').replace(/[\r\n`]/g,' ').slice(0,160)+'`',
               '- mirrorHttp: `'+readText('mirror.http')+'`',
               '- websocketHttp: `'+readText('websocket.http')+'`',
               '- openingsHttp: `'+readText('openings.http')+'`',
