@@ -1,0 +1,53 @@
+name: Bet365 football market depth proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bet365-football-market-depth-proof-trigger'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bet365-football-market-depth-proof
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate secrets
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Read representative raw mirror events
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          ids=(72735738 71680648 73463618 73463616 72735736)
+          for id in "${ids[@]}"; do
+            code=$(curl --silent --show-error --location --output "event-$id.json" --write-out '%{http_code}' \
+              "$base/api/admin/bet365-mirror/event?eventId=$id" \
+              --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+              --header 'accept: application/json')
+            echo "[event $id http=$code]"
+            if [[ "$code" == "200" ]]; then
+              node - "$id" "event-$id.json" <<'NODE'
+              const fs=require('node:fs');
+              const id=process.argv[2], file=process.argv[3];
+              const body=JSON.parse(fs.readFileSync(file,'utf8'));
+              const e=body.event||body.snapshot||body;
+              const names=Array.isArray(e.rawMarketNames)?e.rawMarketNames:[];
+              const markets=Array.isArray(e.markets)?e.markets:[];
+              console.log(JSON.stringify({eventId:id,homeTeam:e.homeTeam||null,awayTeam:e.awayTeam||null,status:e.status||null,capturedAt:e.capturedAt||null,marketCount:e.marketCount??markets.length,rawMarketNames:names},null,2));
+              NODE
+            else
+              cat "event-$id.json" || true
+            fi
+          done
