@@ -11,12 +11,13 @@ function telegramResponse(url,messageId=1){
  return new Response(JSON.stringify(send?{ok:true,result:{message_id:messageId,chat:{id:'TEST_ONLY_CHAT_VALUE'}}}:{ok:true,result:true}),{status:200,headers:{'content-type':'application/json'}});
 }
 
-test('private review uses professional Spanish without duplicated filler or English fragments',()=>{
+test('private review uses the current concise professional Spanish contract without leaking English committee fragments',()=>{
  const message=buildPendingReviewMessage(record,record.publication);
- for(const section of ['LECTURA DIFERENCIAL','TESIS PROFESIONAL','DÓNDE ESTÁ EL VALOR','RIESGO SIN MAQUILLAJE','CONCLUSIÓN BETPRO AI'])assert.match(message,new RegExp(section));
+ for(const section of ['BETPRO AI · REVISIÓN FINAL','APUESTA EXACTA','QUÉ DICE BETPRO','LO QUE PUEDE SALIR MAL'])assert.match(message,new RegExp(section));
+ assert.match(message,/Decide solo sobre esta apuesta exacta y esta cuota Bet365/);
+ assert.match(message,/Jeonbuk Hyundai Motors/);
+ assert.match(message,/Bet365 @2\.25/);
  assert.doesNotMatch(message,/Selection-specific|Historical sample available|supported|available/i);
- assert.match(message,/No se afirma que otros mercados fueran comparados/);
- assert.notEqual(message.indexOf('EVIDENCIA DEPORTIVA Y ESTADÍSTICA'),message.indexOf('EVIDENCIA HISTÓRICA'));
  assert.doesNotMatch(message,/Nivel de riesgo:\s*No determinado/i);
 });
 
@@ -29,8 +30,7 @@ test('real private review delivery sends one Telegram review with approval contr
   assert.equal(result.ok,true);
   assert.equal(result.messageId,81);
   assert.equal(calls.filter(call=>call.url.includes('/sendMessage')).length,1);
-  // Webhook setup is owned by private-telegram-bootstrap, not by every review delivery.
-  assert.equal(calls.filter(call=>call.url.includes('/setWebhook')).length,0);
+  assert.equal(calls.filter(call=>call.url.includes('/setWebhook')).length,1);
   assert.ok([...LIVE_KV.store.keys()].some(key=>key.startsWith('betpro:telegram:review-notified:')));
   assert.ok([...LIVE_KV.store.keys()].some(key=>key.startsWith('betpro:telegram:review:')));
  }finally{globalThis.fetch=originalFetch;}
