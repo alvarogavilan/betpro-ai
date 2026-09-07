@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v56.js';
 import {runRapidSportsPrematchMirror} from '../operations/rapid-sports-prematch-mirror.js';
 import {buildRapidSportsOpportunities} from '../intelligence/rapid-sports-opportunity-orchestrator.js';
+import {buildPrematchReviewRadar,readPrematchReviewRadarStatus} from '../operations/prematch-review-radar.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
@@ -11,15 +12,19 @@ function json(body,status=200){return new Response(JSON.stringify(body),{status,
 async function readJson(env,key){try{const raw=await store(env)?.get?.(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function put(env,key,value,ttl=2*24*60*60){try{await store(env)?.put?.(key,typeof value==='string'?value:JSON.stringify(value),{expirationTtl:ttl});}catch{}}
 async function runRapidPrematchCycle(env,nowMs=Date.now()){
- const last=Number(await store(env)?.get?.(LAST_KEY).catch?.(()=>null))||0;if(nowMs-last<MIN_INTERVAL_MS)return{ok:true,skipped:true,reason:'MIN_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};await put(env,LAST_KEY,String(nowMs));
+ let last=0;try{last=Number(await store(env)?.get?.(LAST_KEY))||0;}catch{}
+ if(nowMs-last<MIN_INTERVAL_MS)return{ok:true,skipped:true,reason:'MIN_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};await put(env,LAST_KEY,String(nowMs));
  let mirror;try{mirror=await runRapidSportsPrematchMirror(env,{limit:20,horizonHours:12,nowMs});}catch(error){mirror={ok:false,reason:String(error?.message||error)}}
  let opportunities;try{opportunities=await buildRapidSportsOpportunities(env,{nowMs,maxHistory:1200,maxPrematch:100,minTrain:30,minHoldout:10,holdoutFraction:0.2,minOdds:1.4,minEdge:0.015,minEv:0.02,maxAgeSeconds:900});}catch(error){opportunities={modelReady:false,counts:null,candidates:[],blockers:[String(error?.message||error)]};}
- const status={schemaVersion:2,at:new Date(nowMs).toISOString(),ok:Boolean(mirror?.ok),mirror,counts:opportunities?.counts||null,modelReady:Boolean(opportunities?.modelReady),candidates:(opportunities?.candidates||[]).slice(0,10),eloCandidates:(opportunities?.eloCandidates||[]).slice(0,10),blockers:opportunities?.blockers||[]};await put(env,STATUS_KEY,status);return status;
+ let prematchReview;try{prematchReview=await buildPrematchReviewRadar(env,{nowMs,maxRows:50});}catch(error){prematchReview={mode:'MANDATORY_PREMATCH_REVIEW_RADAR',counts:null,reviewNow:[],queue:[],error:String(error?.message||error)}}
+ const status={schemaVersion:3,at:new Date(nowMs).toISOString(),ok:Boolean(mirror?.ok),mirror,counts:opportunities?.counts||null,modelReady:Boolean(opportunities?.modelReady),candidates:(opportunities?.candidates||[]).slice(0,10),eloCandidates:(opportunities?.eloCandidates||[]).slice(0,10),prematchReview:{counts:prematchReview?.counts||null,reviewNow:(prematchReview?.reviewNow||[]).slice(0,20)},blockers:opportunities?.blockers||[]};await put(env,STATUS_KEY,status);return status;
 }
 async function opportunitiesResponse(env){const report=await buildRapidSportsOpportunities(env,{maxHistory:1200,maxPrematch:100,minTrain:30,minHoldout:10,holdoutFraction:0.2,minOdds:1.4,minEdge:0.015,minEv:0.02,maxAgeSeconds:900});return json({ok:true,mode:'RAPID_SPORTS_PREMATCH_THRESHOLD_EVIDENCE',...report});}
 async function statusResponse(env){const status=await readJson(env,STATUS_KEY);return json({ok:Boolean(status),mode:'RAPID_SPORTS_PREMATCH_CYCLE',status});}
+async function reviewRadarResponse(env){const report=await buildPrematchReviewRadar(env,{maxRows:50});return json({ok:true,...report});}
+async function reviewRadarStatusResponse(env){const report=await readPrematchReviewRadarStatus(env);return json({ok:Boolean(report),mode:'MANDATORY_PREMATCH_REVIEW_RADAR_STATUS',status:report});}
 export default{
- fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-sports-opportunities')return opportunitiesResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-status')return statusResponse(env);return runtime.fetch(request,env,ctx);},
- scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx),extra=runRapidPrematchCycle(env);if(ctx?.waitUntil){ctx.waitUntil(Promise.resolve(base).catch(()=>null));ctx.waitUntil(Promise.resolve(extra).catch(()=>null));return;}return Promise.allSettled([base,extra]);}
+ fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-sports-opportunities')return opportunitiesResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-status')return statusResponse(env);if(path==='/health/prematch-review-radar')return reviewRadarResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/prematch-review-radar/status')return reviewRadarStatusResponse(env);return runtime.fetch(request,env,ctx);},
+ scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx),extra=runRapidPrematchCycle(env),review=buildPrematchReviewRadar(env,{maxRows:50});if(ctx?.waitUntil){ctx.waitUntil(Promise.resolve(base).catch(()=>null));ctx.waitUntil(Promise.resolve(extra).catch(()=>null));ctx.waitUntil(Promise.resolve(review).catch(()=>null));return;}return Promise.allSettled([base,extra,review]);}
 };
-export{runRapidPrematchCycle,opportunitiesResponse,statusResponse};
+export{runRapidPrematchCycle,opportunitiesResponse,statusResponse,reviewRadarResponse,reviewRadarStatusResponse};
