@@ -25,6 +25,17 @@ jobs:
         run: |
           test -n "${BETPRO_WORKER_BASE_URL:-}"
           test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Read current pick status
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output status.json --write-out '%{http_code}' \
+            "$base/api/operations/pick-status" --header 'accept: application/json')
+          echo "[pick-status http=$code]"
+          cat status.json
+          echo
+          [[ "$code" == "200" ]]
       - name: Read pending human review records
         shell: bash
         run: |
@@ -36,5 +47,18 @@ jobs:
             --header 'accept: application/json')
           echo "[pending-review http=$code]"
           cat pending.json
+          echo
+          [[ "$code" == "200" ]]
+      - name: Read latest shadow records regardless of state
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output latest.json --write-out '%{http_code}' \
+            "$base/api/admin/picks/history?limit=5" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[latest-shadow http=$code]"
+          cat latest.json
           echo
           [[ "$code" == "200" ]]
