@@ -44,11 +44,16 @@ function statisticsRecoverySummary(result={}){
   const recovery=object(result?.matchedStatisticsRecovery);
   const reasons=object(recovery.eligibilityReasons);
   return {
+    attempted:recovery.attempted===true,
     eventsReceived:number(recovery.eventsReceived),
     payloadEntries:number(recovery.payloadEntries),
     payloadEntriesMatchingEventFixtureIds:number(recovery.payloadEntriesMatchingEventFixtureIds),
     needsStatisticsRecovery:number(recovery.needsStatisticsRecovery),
     eligibleFixtures:number(recovery.eligibleFixtures),
+    targetedFixtureIds:list(recovery.targetedFixtureIds),
+    recoveredFixtureIds:list(recovery.recoveredFixtureIds),
+    stoppedAfterRateLimit:recovery.stoppedAfterRateLimit===true,
+    failed:list(recovery.failed).map(item=>({ fixtureId:item?.fixtureId??null,stage:text(item?.stage)||null,attempt:number(item?.attempt),error:text(item?.error)||null })),
     eligibilityReasons:{
       NO_PAYLOAD_ENTRY:number(reasons.NO_PAYLOAD_ENTRY),
       STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING:number(reasons.STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING),
@@ -112,6 +117,7 @@ export async function handleLiveBet365MatchingDiagnosticsAdmin(request,env={}){
     snapshotAgeSeconds:snapshot?Math.round(Math.max(0,Date.now()-snapshot.savedAt)/1000):null,
     snapshotMissingReason:snapshot?null:'VERIFIED_SCAN_SNAPSHOT_UNAVAILABLE',
     operationalLive,
+    preAutomaticFeedStatisticsRecovery:statisticsRecoverySummary({ matchedStatisticsRecovery:result?.preAutomaticFeedStatisticsRecovery }),
     statisticsRecovery:statisticsRecoverySummary(result||{}),
     matches:list(diagnostics.matches),
     queryTargets:list(diagnostics.queryTargetDetails),
