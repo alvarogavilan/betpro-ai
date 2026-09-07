@@ -6,10 +6,11 @@ function kv(){const m=new Map();return{async get(k){return m.get(k)||null;},asyn
 
 test('archive is content addressed and idempotent',async()=>{
   const store=kv(),input={sourceId:'retrosheet',sport:'baseball',eventId:'game-1',dataClass:'games',availableAt:'2025-04-01T12:00:00Z',payload:{home:'A',away:'B',score:[3,2]}};
-  const first=await putImmutable(store,input),second=await putImmutable(store,input);
+  const first=await putImmutable(store,{...input,ingestedAt:'2026-09-07T01:00:00Z'}),second=await putImmutable(store,{...input,ingestedAt:'2026-09-07T02:00:00Z'});
   assert.equal(first.persisted,true);
   assert.equal(second.idempotent,true);
   assert.equal(first.key,second.key);
+  assert.equal(first.contentHash,second.contentHash);
 });
 
 test('as-of timeline never exposes facts available after replay clock',async()=>{
