@@ -14,8 +14,8 @@ test('missing PREMATCH EV stays N/D in private forensic text',async()=>{
   assert.doesNotMatch(message,/EV 0%/);
 });
 
-test('routine PREMATCH cycle push is actionable only',async()=>{
+test('routine PREMATCH aggregate push stays disabled even when review-ready candidates exist',async()=>{
   const mod=await import('../../src/operations/pick-lane-operational-status.js');
   assert.equal(mod.shouldPushRoutinePrematchNotification({prematch:{reviewsRequested:0,candidates:0}}),false);
-  assert.equal(mod.shouldPushRoutinePrematchNotification({prematch:{reviewsRequested:1,candidates:1}}),true);
+  assert.equal(mod.shouldPushRoutinePrematchNotification({prematch:{reviewsRequested:1,candidates:1}}),false);
 });
