@@ -1,0 +1,30 @@
+name: Getafe Celta The Odds API proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/getafe-celta-the-odds-api-proof-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      THE_ODDS_API_KEY: ${{ secrets.BETPRO_THE_ODDS_API_KEY }}
+    steps:
+      - name: Validate secret
+        run: test -n "${THE_ODDS_API_KEY:-}"
+      - name: Read current Bet365 spread only
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?apiKey=${THE_ODDS_API_KEY}&bookmakers=bet365&markets=spreads&oddsFormat=decimal"
+          code=$(curl --silent --show-error --location --dump-header headers.txt --output body.json --write-out '%{http_code}' "$url" --header 'accept: application/json')
+          echo "[http=$code]"
+          grep -iE '^x-requests-(remaining|used|last):' headers.txt || true
+          [[ "$code" == "200" ]]
+          node -e 'const fs=require("node:fs");const rows=JSON.parse(fs.readFileSync("body.json","utf8"));const hits=(Array.isArray(rows)?rows:[]).filter(e=>/getafe/i.test(e.home_team||"")&&/celta/i.test(e.away_team||""));console.log(JSON.stringify(hits.map(e=>({id:e.id,commence_time:e.commence_time,home_team:e.home_team,away_team:e.away_team,bookmakers:(e.bookmakers||[]).map(b=>({key:b.key,title:b.title,last_update:b.last_update,markets:(b.markets||[]).map(m=>({key:m.key,last_update:m.last_update,outcomes:m.outcomes}))}))})),null,2));if(!hits.length)process.exit(4);'
