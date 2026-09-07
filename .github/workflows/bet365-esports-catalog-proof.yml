@@ -1,0 +1,27 @@
+name: Bet365 esports catalog proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bet365-esports-catalog-proof-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+    steps:
+      - name: Validate base URL
+        run: test -n "${BETPRO_WORKER_BASE_URL:-}"
+      - name: Read esports-like sports from production catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location "$base/health/bet365-multisport-catalog" --header 'accept: application/json' > catalog.json
+          node -e 'const fs=require("node:fs");const b=JSON.parse(fs.readFileSync("catalog.json","utf8"));const sports=Array.isArray(b.sports)?b.sports:[];const hits=sports.filter(s=>/esport|e-sport|virtual|fifa|efootball|counter|league of legends|dota|valorant|rocket/i.test(JSON.stringify(s)));console.log(JSON.stringify({ok:b.ok,updatedAt:b.updatedAt,sportsDiscovered:b.sportsDiscovered,bet365Observed:b.bet365Observed,hits,allSports:sports.map(s=>({name:s.name,slug:s.slug,bet365Coverage:s.bet365Coverage}))},null,2));'
