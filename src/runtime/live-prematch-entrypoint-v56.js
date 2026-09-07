@@ -13,7 +13,7 @@ async function markRun(env,ms){try{await store(env)?.put?.(LAST_RUN_KEY,String(m
 async function runRapidCycle(env,nowMs=Date.now()){
  const last=await lastRunMs(env);if(nowMs-last<MIN_INTERVAL_MS)return{ok:true,skipped:true,reason:'MIN_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};
  await markRun(env,nowMs);
- let backfill;try{backfill=await backfillRapidSportsSettled(env,{limit:100,retries:1,baseDelayMs:3000,interSportDelayMs:2500,nowMs});}catch(error){backfill={ok:false,reason:text(error?.message||error)||'rapid_sports_backfill_failed'};}
+ let backfill;try{backfill=await backfillRapidSportsSettled(env,{limit:100,lookbackDays:60,windowDays:1,windowsPerFamily:2,retries:1,baseDelayMs:3000,interSportDelayMs:2500,nowMs});}catch(error){backfill={ok:false,reason:text(error?.message||error)||'rapid_sports_backfill_failed'};}
  let evidence;try{evidence=await buildRapidSportsSettledEvidence(env,{nowMs,maxEvents:1200,minTrain:30,minHoldout:10,holdoutFraction:0.2});}catch(error){evidence={modelReady:false,blockers:[text(error?.message||error)||'rapid_sports_evidence_failed']};}
  return{ok:Boolean(backfill?.ok),skipped:false,at:new Date(nowMs).toISOString(),backfill,evidenceSummary:{modelReady:Boolean(evidence?.modelReady),counts:evidence?.counts||null,blockers:evidence?.blockers||[],leaderboard:evidence?.leaderboard||{}}};
 }
