@@ -60,6 +60,19 @@ jobs:
             echo
           done
           exit 0
+      - name: Read persisted LIVE matching diagnostics
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          code=$(curl --silent --show-error --location --output live-diagnostics.json --write-out '%{http_code}' \
+            --request GET "$base/api/admin/live/radar/matching-diagnostics" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[live-diagnostics http=$code]"
+          cat live-diagnostics.json || true
+          echo
+          exit 0
       - name: Persist clone health proof on issue 837
         uses: actions/github-script@v7
         with:
