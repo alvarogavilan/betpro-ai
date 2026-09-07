@@ -1,0 +1,43 @@
+name: Esports prematch production proof once
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/esports-prematch-production-proof-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Probe upcoming Bet365 esports PREMATCH
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          test -n "$base"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+          code=$(curl --silent --show-error --location -o probe.json -w '%{http_code}' \
+            -X POST "$base/api/admin/bet365-esports/prematch-probe?limit=50&horizonHours=24" \
+            -H "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            -H 'accept: application/json')
+          echo "HTTP=$code"
+          cat probe.json
+          echo
+          test "$code" = "200"
+      - name: Read public PREMATCH health
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location "$base/health/bet365-esports-prematch" -H 'accept: application/json' > health.json
+          cat health.json
+          echo
