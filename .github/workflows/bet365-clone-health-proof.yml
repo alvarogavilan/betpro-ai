@@ -1,0 +1,106 @@
+name: Bet365 clone health proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bet365-clone-health-proof-trigger'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bet365-clone-health-proof
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate worker base URL
+        run: test -n "${BETPRO_WORKER_BASE_URL:-}"
+      - name: Read public Bet365 clone health surfaces
+        shell: bash
+        run: |
+          set +e
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          for name in mirror websocket openings clone; do
+            case "$name" in
+              mirror) path='/health/bet365-mirror' ;;
+              websocket) path='/health/bet365-websocket' ;;
+              openings) path='/health/bet365-openings' ;;
+              clone) path='/health/bet365-clone' ;;
+            esac
+            code=$(curl --silent --show-error --location --output "$name.json" --write-out '%{http_code}' "$base$path")
+            echo "$code" > "$name.http"
+            echo "[$name http=$code]"
+            cat "$name.json" || true
+            echo
+          done
+          exit 0
+      - name: Persist clone health proof on issue 837
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const fs=require('node:fs');
+            const readJson=(p)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'));}catch{return null;}};
+            const readText=(p)=>{try{return fs.readFileSync(p,'utf8').trim();}catch{return'000';}};
+            const mirror=readJson('mirror.json');
+            const websocket=readJson('websocket.json');
+            const openings=readJson('openings.json');
+            const clone=readJson('clone.json');
+            const events=Number(mirror?.mirror?.events||0);
+            const markets=Number(mirror?.mirror?.totalMarkets||0);
+            const wsEnabled=websocket?.streamingConfigured===true||websocket?.latest?.enabled===true||clone?.websocketEnabled===true;
+            const openingEvents=Number(openings?.eventsTracked||clone?.openingEventsTracked||0);
+            const cloneReady=clone?.cloneReady===true;
+            const status=[
+              '<!-- bet365-clone-health-proof:start -->',
+              '## Bet365 clone health proof',
+              '',
+              '- observedAt: `'+new Date().toISOString()+'`',
+              '- mirrorHttp: `'+readText('mirror.http')+'`',
+              '- websocketHttp: `'+readText('websocket.http')+'`',
+              '- openingsHttp: `'+readText('openings.http')+'`',
+              '- cloneHttp: `'+readText('clone.http')+'`',
+              '- mirrorEvents: `'+events+'`',
+              '- mirrorMarkets: `'+markets+'`',
+              '- websocketEnabled: `'+String(wsEnabled)+'`',
+              '- openingEventsTracked: `'+openingEvents+'`',
+              '- cloneReady: `'+String(cloneReady)+'`',
+              '- failClosed: `true`',
+              '<!-- bet365-clone-health-proof:end -->'
+            ].join('\n');
+            const {data:issue}=await github.rest.issues.get({owner:context.repo.owner,repo:context.repo.repo,issue_number:837});
+            const old=issue.body||'';
+            const re=/<!-- bet365-clone-health-proof:start -->[\s\S]*?<!-- bet365-clone-health-proof:end -->/m;
+            const next=re.test(old)?old.replace(re,status):(old+'\n\n'+status).trim();
+            await github.rest.issues.update({owner:context.repo.owner,repo:context.repo.repo,issue_number:837,body:next});
+            await github.rest.issues.createComment({owner:context.repo.owner,repo:context.repo.repo,issue_number:837,body:status});
+      - name: Fail closed unless clone is ready
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const read=(p)=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const mirror=read('mirror.json');
+          const websocket=read('websocket.json');
+          const openings=read('openings.json');
+          const clone=read('clone.json');
+          const events=Number(mirror?.mirror?.events||0);
+          const markets=Number(mirror?.mirror?.totalMarkets||0);
+          const ws=websocket?.streamingConfigured===true||websocket?.latest?.enabled===true||clone?.websocketEnabled===true;
+          const tracked=Number(openings?.eventsTracked||clone?.openingEventsTracked||0);
+          if(events<=0) throw new Error('BET365_CLONE_NO_EVENTS');
+          if(markets<=0) throw new Error('BET365_CLONE_NO_MARKETS');
+          if(!ws) throw new Error('BET365_CLONE_WEBSOCKET_NOT_ENABLED');
+          if(tracked<=0) throw new Error('BET365_CLONE_OPENING_LEDGER_EMPTY');
+          if(clone?.cloneReady!==true) throw new Error('BET365_CLONE_READY_FALSE');
+          console.log(JSON.stringify({events,markets,websocketEnabled:ws,openingEventsTracked:tracked,cloneReady:true},null,2));
+          NODE
