@@ -1,0 +1,43 @@
+name: Getafe Celta raw Bet365 proof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/getafe-celta-raw-proof-trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-slim
+    environment: production
+    env:
+      BETPRO_WORKER_BASE_URL: ${{ secrets.BETPRO_WORKER_BASE_URL }}
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Validate secrets
+        run: |
+          test -n "${BETPRO_WORKER_BASE_URL:-}"
+          test -n "${BETPRO_ADMIN_TOKEN:-}"
+      - name: Locate Getafe Celta in opening ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          curl --silent --show-error --location "$base/health/bet365-openings" --header 'accept: application/json' > openings.json
+          node -e 'const fs=require("node:fs");const b=JSON.parse(fs.readFileSync("openings.json","utf8"));const rows=Array.isArray(b.newest)?b.newest:[];const hits=rows.filter(r=>/getafe|celta/i.test(`${r.homeTeam||""} ${r.awayTeam||""}`));console.log(JSON.stringify({eventsTracked:b.eventsTracked,updatedAt:b.updatedAt,hits},null,2));if(!hits.length)process.exit(3);fs.writeFileSync("event-id.txt",String(hits[0].eventId));'
+      - name: Read exact raw event and handicap rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          id=$(cat event-id.txt)
+          code=$(curl --silent --show-error --location --output event.json --write-out '%{http_code}' \
+            "$base/api/admin/bet365-mirror/event?eventId=$id" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json')
+          echo "[event http=$code id=$id]"
+          [[ "$code" == "200" ]]
+          node -e 'const fs=require("node:fs");const b=JSON.parse(fs.readFileSync("event.json","utf8"));const e=b.event||b.snapshot||b;const ms=(Array.isArray(e.markets)?e.markets:[]).filter(m=>/spread|handicap/i.test(String(m.name||m.market||m.label||"")));console.log(JSON.stringify({eventId:e.eventId,homeTeam:e.homeTeam,awayTeam:e.awayTeam,capturedAt:e.capturedAt,payloadUpdatedAt:e.payloadUpdatedAt,markets:ms},null,2));'
