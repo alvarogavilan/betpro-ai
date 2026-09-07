@@ -1,137 +1,47 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '.cloudflare-deploy-marker'
-  pull_request:
-    branches:
-      - main
-    # Operational marker PRs are buttons for existing production workflows, not
-    # code changes. If a PR contains any other changed path, GitHub still enters CI.
-    # Documentation is intentionally NOT ignored: it receives the lightweight
-    # secret/whitespace/policy checks without paying for runtime validation.
-    paths-ignore:
-      - '.github/*-request'
-      - '.github/deploy-current-main-trigger'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-# Cost guard: one validation per PR/ref. New commits cancel obsolete CI instead
-# of paying to finish validation for code that is no longer current.
-concurrency:
-  group: betpro-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
 
 jobs:
   validate:
     name: Validate Repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          # PR checkout is a merge ref; two commits are enough to diff it against
-          # its base parent without paying for the complete repository history.
           fetch-depth: 2
-
-      - name: Classify validation scope
-        id: scope
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "${{ github.event_name }}" != "pull_request" ]]; then
-            echo 'heavy=true' >> "$GITHUB_OUTPUT"
-            echo 'Non-PR CI request: full validation required.'
-            exit 0
-          fi
-          if ! git rev-parse HEAD^1 >/dev/null 2>&1; then
-            echo 'heavy=true' >> "$GITHUB_OUTPUT"
-            echo 'Base parent unavailable: failing safe to full validation.'
-            exit 0
-          fi
-          changed="$(git diff --name-only HEAD^1 HEAD)"
-          printf '%s\n' "$changed"
-          runtime_changed="$(printf '%s\n' "$changed" | grep -Ev '^(\.github/|docs/|.*\.md$|ops/actions-budget-audit\.mjs$)' || true)"
-          if [[ -n "$runtime_changed" ]]; then
-            echo 'heavy=true' >> "$GITHUB_OUTPUT"
-            echo 'Runtime-impacting path detected: full validation required.'
-          else
-            echo 'heavy=false' >> "$GITHUB_OUTPUT"
-            echo 'Documentation/infrastructure-only PR: lightweight validation is sufficient.'
-          fi
-
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: package-lock.json
-
       - name: Enforce zero accidental automatic GitHub Actions
         env:
           BETPRO_ACTIONS_BUDGET_ENFORCE: '1'
         run: node ops/actions-budget-audit.mjs
-
       - name: Check for committed secrets
         run: node scripts/check-secrets.mjs
-
       - name: Check whitespace errors
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "${{ github.event_name }}" == "pull_request" ]] && git rev-parse HEAD^1 >/dev/null 2>&1; then
-            git diff --check HEAD^1 HEAD
-          else
-            git diff --check
-          fi
-
+        run: git diff --check
       - name: Install dependencies reproducibly
-        if: steps.scope.outputs.heavy == 'true'
-        shell: bash
-        run: |
-          if [[ -f package-lock.json ]]; then
-            npm ci
-          else
-            echo "package-lock.json not found; falling back to npm install. Commit a lockfile to keep CI reproducible."
-            npm install
-          fi
-
+        run: npm ci
       - name: Run tests
-        if: steps.scope.outputs.heavy == 'true'
         run: npm test
-
-      - name: Upload isolated test failure
-        if: failure() && steps.scope.outputs.heavy == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: isolated-test-failure
-          path: /tmp/betpro-test-failure.txt
-          if-no-files-found: ignore
-          retention-days: 1
-
       - name: Check worker syntax
-        if: steps.scope.outputs.heavy == 'true'
         run: node --check worker.js
-
       - name: Check versioned JavaScript syntax
-        if: steps.scope.outputs.heavy == 'true'
         shell: bash
-        run: |
-          git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check
-
+        run: git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check
       - name: Build validation bundle
-        if: steps.scope.outputs.heavy == 'true'
         run: npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js
-
       - name: Validate Cloudflare Worker packaging only
-        if: steps.scope.outputs.heavy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ""
           CF_API_TOKEN: ""
