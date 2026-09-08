@@ -56,7 +56,7 @@ function canonicalPeriod(value){
   if(['live','in_play','inplay'].includes(key))return'live';
   return key;
 }
-function finiteLine(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
+function finiteLine(value){if(value===null||value===undefined||value==='')return null;const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function canonicalMarketLine(family,line,selection){
   if(!LINE_REQUIRED_FAMILIES.has(family)&&!TWO_WAY_HANDICAP_FAMILIES.has(family))return null;
   const parsed=finiteLine(line);if(parsed===null)return null;

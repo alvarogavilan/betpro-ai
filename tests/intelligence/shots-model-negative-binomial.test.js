@@ -42,3 +42,29 @@ test('reEvaluateWithNegativeBinomial re-scores the identical real (fixture,line)
   assert.deepEqual(rescored.map(row => row.outcomeOver), [1, 1]);
   assert.ok(rescored.every(row => row.predictedProb > 0 && row.predictedProb < 1));
 });
+
+test('trainTestNegativeBinomialComparison fits dispersion on train only and scores on a genuinely held-out test slice', () => {
+  const { trainTestNegativeBinomialComparison } = require('../../src/intelligence/shots-model-calibration.js');
+  const rows = [];
+  for (let i = 0; i < 30; i++) {
+    const kickoff = new Date(Date.UTC(2026, 0, 1 + i)).toISOString();
+    const actual = i % 2 === 0 ? 12 : 32; // real overdispersion relative to a constant predicted mean
+    rows.push({ predictedLambda: 22, actual, kickoff, lines: [{ line: 20.5, outcomeOver: actual > 20.5 ? 1 : 0 }, { line: 24.5, outcomeOver: actual > 24.5 ? 1 : 0 }] });
+  }
+  const result = trainTestNegativeBinomialComparison(rows);
+  assert.equal(result.evidenceLevel, 'HELD_OUT_TEST_SPLIT');
+  assert.equal(result.attempted, true);
+  assert.equal(result.trainSample, 21);
+  assert.equal(result.testSample, 9);
+  assert.ok(Number.isFinite(result.dispersionPhiFitOnTrain));
+  assert.ok(Number.isFinite(result.poissonTestBrierScore));
+  assert.ok(Number.isFinite(result.negativeBinomialTestBrierScore));
+  assert.ok(['poisson', 'negative_binomial'].includes(result.recommendedDistribution));
+});
+
+test('trainTestNegativeBinomialComparison refuses to run below the minimum fixture count', () => {
+  const { trainTestNegativeBinomialComparison } = require('../../src/intelligence/shots-model-calibration.js');
+  const result = trainTestNegativeBinomialComparison([{ predictedLambda: 22, actual: 20, kickoff: '2026-01-01T00:00:00Z', lines: [] }]);
+  assert.equal(result.attempted, false);
+  assert.equal(result.reason, 'INSUFFICIENT_SAMPLE_FOR_TRAIN_TEST_SPLIT');
+});

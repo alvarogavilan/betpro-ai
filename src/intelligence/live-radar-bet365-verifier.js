@@ -8,7 +8,7 @@ const { evaluateMarketOpportunity, rankVerifiedMarketOpportunities } = ranker;
 function cloneCandidate(candidate = {}) {
   return { ...candidate, evidence: candidate?.evidence && typeof candidate.evidence === 'object' ? { ...candidate.evidence } : {} };
 }
-function finiteLine(value) { const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
+function finiteLine(value) { if(value===null||value===undefined||value==='')return null; const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function uniqueLines(values=[]){ return [...new Set(values.filter(value=>Number.isFinite(value)))].sort((a,b)=>a-b); }
 
 // A LIVE line-bearing market must be driven by what Bet365 actually quotes now. The old path

@@ -8,7 +8,7 @@ function buildFixtureFeed() {
     events: [
       { id: 'fx-1001', sport: 'football', competition: 'La Liga', startsAt: future, homeTeam: 'Real Madrid', awayTeam: 'Valencia', status: 'scheduled', odds: [
         { market: 'match_winner', selection: 'Real Madrid', decimalOdd: 1.92, bookmaker: 'FixtureBook', timestamp: '2026-07-12T00:00:01.000Z', confidence: 88, expectedValue: 12, expectedEdge: 8, dataQuality: 92, risk: 24, radarState: 'OPPORTUNITY', projectedClosingOdd: 1.74, fairOdd: 1.70, modelProbabilityPct: 61 },
-        { market: 'total_goals_over_2_5', selection: 'Over 2.5', decimalOdd: 2.08, bookmaker: 'FixtureBook', timestamp: '2026-07-12T00:00:02.000Z', confidence: 76, expectedValue: 7, expectedEdge: 5, dataQuality: 86, risk: 36, radarState: 'ANALYZE', projectedClosingOdd: 1.98, fairOdd: 1.92, modelProbabilityPct: 54 },
+        { market: 'total_goals_over_2_5', selection: 'Over 2.5', line: 2.5, decimalOdd: 2.08, bookmaker: 'FixtureBook', timestamp: '2026-07-12T00:00:02.000Z', confidence: 76, expectedValue: 7, expectedEdge: 5, dataQuality: 86, risk: 36, radarState: 'ANALYZE', projectedClosingOdd: 1.98, fairOdd: 1.92, modelProbabilityPct: 54 },
         { market: 'match_winner', selection: 'Real Madrid', decimalOdd: 1.92, bookmaker: 'FixtureBook', timestamp: '2026-07-12T00:00:03.000Z', confidence: 88, expectedValue: 12, expectedEdge: 8, dataQuality: 92, risk: 24, radarState: 'OPPORTUNITY' }
       ]},
       { id: 'fx-1002', sport: 'football', competition: 'Premier League', startsAt: future, homeTeam: 'Arsenal', awayTeam: 'Chelsea', status: 'scheduled', odds: [

@@ -119,3 +119,16 @@ test('handles zero real evidence honestly (never fabricates a fixture)', async (
   assert.equal(record.families.total_shots.fixturesEvaluated, 0);
   assert.equal(record.families.total_shots.brierScore, null);
 });
+
+test('runShotsModelCalibrationDaily self-throttles to roughly once per day via its own KV guard, no external scheduler needed', async () => {
+  const { runShotsModelCalibrationDaily } = require('../../src/intelligence/shots-model-calibration.js');
+  const env = { LIVE_KV: new MemoryKV() };
+  const first = await runShotsModelCalibrationDaily(env, { nowMs: Date.parse('2026-03-01T00:00:00Z') });
+  assert.equal(first.skipped, false);
+  assert.ok(first.record);
+  const second = await runShotsModelCalibrationDaily(env, { nowMs: Date.parse('2026-03-01T01:00:00Z') });
+  assert.equal(second.skipped, true);
+  assert.equal(second.reason, 'MIN_INTERVAL_NOT_ELAPSED');
+  const thirdNextDay = await runShotsModelCalibrationDaily(env, { nowMs: Date.parse('2026-03-02T01:00:00Z') });
+  assert.equal(thirdNextDay.skipped, false);
+});

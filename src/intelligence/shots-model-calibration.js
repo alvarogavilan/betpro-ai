@@ -80,6 +80,37 @@ function reEvaluateWithNegativeBinomial(perFixtureRows, dispersionPhi) {
   }
   return perLineRows;
 }
+const TRAIN_FRACTION = 0.7;
+const MIN_FIXTURES_FOR_TRAIN_TEST_SPLIT = 20;
+// A REAL held-out comparison: dispersion is fitted ONLY on the chronologically earlier train
+// slice, then both Poisson and negative binomial are scored on the later, genuinely unseen test
+// slice. This is the evidence-worthy comparison (fitOverdispersion+reEvaluateWithNegativeBinomial
+// on the full sample elsewhere in this file is a same-sample DIAGNOSTIC only -- fitting the
+// dispersion parameter and then scoring the improvement on the identical data overstates NB's
+// apparent gain, so that result alone must never be treated as promotion evidence).
+function chronologicalTrainTestSplit(perFixtureRows) {
+  const sorted = [...perFixtureRows].filter(row => Number.isFinite(Date.parse(row.kickoff || ''))).sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
+  const splitIndex = Math.floor(sorted.length * TRAIN_FRACTION);
+  return { train: sorted.slice(0, splitIndex), test: sorted.slice(splitIndex) };
+}
+function trainTestNegativeBinomialComparison(perFixtureRows) {
+  if (perFixtureRows.length < MIN_FIXTURES_FOR_TRAIN_TEST_SPLIT) return { attempted: false, evidenceLevel: 'HELD_OUT_TEST_SPLIT', reason: 'INSUFFICIENT_SAMPLE_FOR_TRAIN_TEST_SPLIT', trainSample: 0, testSample: 0 };
+  const { train, test } = chronologicalTrainTestSplit(perFixtureRows);
+  if (!test.length) return { attempted: false, evidenceLevel: 'HELD_OUT_TEST_SPLIT', reason: 'INSUFFICIENT_SAMPLE_FOR_TRAIN_TEST_SPLIT', trainSample: train.length, testSample: test.length };
+  const trainOverdispersion = fitOverdispersion(train);
+  if (!trainOverdispersion.overdispersed) return { attempted: false, evidenceLevel: 'HELD_OUT_TEST_SPLIT', reason: trainOverdispersion.reason || 'NOT_OVERDISPERSED_ON_TRAIN', trainSample: train.length, testSample: test.length };
+  const testLineRowsPoisson = test.flatMap(row => row.lines.map(line => ({ line: line.line, predictedProb: line.predictedProb, outcomeOver: line.outcomeOver })));
+  const testLineRowsNegativeBinomial = reEvaluateWithNegativeBinomial(test, trainOverdispersion.dispersionPhi);
+  const poissonTestScore = brierAndLogLoss(testLineRowsPoisson), nbTestScore = brierAndLogLoss(testLineRowsNegativeBinomial);
+  const nbBetter = nbTestScore.brierScore !== null && poissonTestScore.brierScore !== null && nbTestScore.brierScore < poissonTestScore.brierScore;
+  return {
+    attempted: true, evidenceLevel: 'HELD_OUT_TEST_SPLIT', trainSample: train.length, testSample: test.length, dispersionPhiFitOnTrain: trainOverdispersion.dispersionPhi,
+    poissonTestBrierScore: poissonTestScore.brierScore, poissonTestLogLoss: poissonTestScore.logLoss,
+    negativeBinomialTestBrierScore: nbTestScore.brierScore, negativeBinomialTestLogLoss: nbTestScore.logLoss,
+    recommendedDistribution: nbBetter ? 'negative_binomial' : 'poisson',
+    note: nbBetter ? 'Negative binomial improved Brier on a genuinely held-out test slice (dispersion fit only on the earlier train slice) -- this is real model-selection evidence, but promotion still requires a deliberate follow-up PR, never an automatic switch.' : 'No real held-out improvement from negative binomial -- keeping Poisson.'
+  };
+}
 function poisson(lambda, k) { return Math.exp(-lambda) * (lambda ** k) / factorial(k); }
 function poissonOverProb(lambda, line, maxK = 80) { let under = 0, total = 0; for (let count = 0; count <= maxK; count++) { const p = poisson(lambda, count); total += p; if (count < line) under += p; } if (total <= 0) return null; return 1 - (under / total); }
 
@@ -185,19 +216,24 @@ async function runShotsModelCalibration(env = {}, { teamIds = [], maxFixturesPer
     }
     const { brierScore, logLoss, sample: lineSample } = brierAndLogLoss(perLineRows);
     const overdispersion = fitOverdispersion(perFixtureRows);
-    let negativeBinomialComparison = { attempted: false, reason: overdispersion.reason || 'NOT_OVERDISPERSED', recommendedDistribution: 'poisson' };
+    // DIAGNOSTIC ONLY: dispersion fitted and scored on the SAME sample -- overstates NB's
+    // apparent improvement (no true out-of-sample evaluation). Never sufficient alone as
+    // promotion evidence; see trainTestNegativeBinomialComparison below for the real held-out
+    // comparison, which is what any model-selection decision must actually be based on.
+    let sameSampleDiagnostic = { attempted: false, evidenceLevel: 'DIAGNOSTIC_ONLY_SAME_SAMPLE', reason: overdispersion.reason || 'NOT_OVERDISPERSED', recommendedDistribution: 'poisson' };
     if (overdispersion.overdispersed) {
       const nbLineRows = reEvaluateWithNegativeBinomial(perFixtureRows, overdispersion.dispersionPhi);
       const nbScore = brierAndLogLoss(nbLineRows);
       const nbBetter = nbScore.brierScore !== null && brierScore !== null && nbScore.brierScore < brierScore;
-      negativeBinomialComparison = { attempted: true, dispersionPhi: overdispersion.dispersionPhi, sample: nbScore.sample, brierScore: nbScore.brierScore, logLoss: nbScore.logLoss, poissonBrierScore: brierScore, poissonLogLoss: logLoss, recommendedDistribution: nbBetter ? 'negative_binomial' : 'poisson', note: nbBetter ? 'Negative binomial improved out-of-sample Brier on this exact real holdout -- still requires a deliberate follow-up PR to switch the production model, never an automatic promotion.' : 'Overdispersion detected but negative binomial did not improve real out-of-sample Brier -- keeping Poisson.' };
+      sameSampleDiagnostic = { attempted: true, evidenceLevel: 'DIAGNOSTIC_ONLY_SAME_SAMPLE', dispersionPhi: overdispersion.dispersionPhi, sample: nbScore.sample, brierScore: nbScore.brierScore, logLoss: nbScore.logLoss, poissonBrierScore: brierScore, poissonLogLoss: logLoss, recommendedDistribution: nbBetter ? 'negative_binomial' : 'poisson', note: 'DIAGNOSTIC ONLY (same-sample fit+score) -- not promotion evidence by itself. See trainTestComparison for the real held-out result.' };
     }
+    const trainTestComparison = trainTestNegativeBinomialComparison(perFixtureRows);
     byFamily[family] = {
       family, fixturesScanned: fixtures.length, fixturesEvaluated: perFixtureRows.length, lineEvaluations: lineSample,
       meetsMinimumHoldoutSample: lineSample >= MIN_HOLDOUT_EVALUATIONS,
       brierScore, logLoss, calibrationBins: calibrationBins(perLineRows), hitRateByLine: hitRateByLine(perLineRows),
       expectedShotsError: maeRmse(perFixtureRows), byCompetition: byCompetition(perFixtureRows),
-      overdispersion, negativeBinomialComparison,
+      overdispersion, sameSampleDiagnostic, trainTestComparison,
       roiSimulation: { available: false, reason: 'NO_REAL_HISTORICAL_BET365_SHOTS_ODDS_AVAILABLE' }
     };
   }
@@ -208,4 +244,22 @@ async function runShotsModelCalibration(env = {}, { teamIds = [], maxFixturesPer
 async function writeShotsModelCalibration(env, record) { const kv = env?.LIVE_KV; if (!kv?.put) return false; await kv.put(CALIBRATION_KV_KEY, JSON.stringify(record), { expirationTtl: 90 * 24 * 60 * 60 }); return true; }
 async function readShotsModelCalibration(env) { const kv = env?.LIVE_KV; if (!kv?.get) return null; try { const raw = await kv.get(CALIBRATION_KV_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
 
-module.exports = { CALIBRATION_KV_KEY, REFERENCE_LINES, MIN_HOLDOUT_EVALUATIONS, poissonOverProb, negativeBinomialOverProb, fitOverdispersion, reEvaluateWithNegativeBinomial, evaluateFixture, brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse, runShotsModelCalibration, writeShotsModelCalibration, readShotsModelCalibration };
+const DAILY_LAST_RUN_KEY = 'intelligence:shots-model:calibration:last-run:v1';
+const DAILY_MIN_INTERVAL_MS = 24 * 60 * 60 * 1000;
+// Real Cloudflare-native scheduling for calibration -- no GitHub Actions dependency (Actions is
+// not a reliable execution lane in this repo). Wired into an existing hourly cron hook
+// (see live-prematch-entrypoint-v52.js); this function's own last-run KV guard is what actually
+// limits it to roughly once per day, so it stays cheap regardless of how often the caller ticks.
+// The admin endpoint (POST /api/admin/shots-model/calibrate) remains available for an on-demand,
+// immediate run outside this daily cadence.
+async function runShotsModelCalibrationDaily(env = {}, { nowMs = Date.now(), minIntervalMs = DAILY_MIN_INTERVAL_MS } = {}) {
+  const kv = env?.LIVE_KV; if (!kv?.get || !kv?.put) return { ok: false, skipped: true, reason: 'STORE_UNAVAILABLE' };
+  let lastRunMs = 0; try { lastRunMs = Number(await kv.get(DAILY_LAST_RUN_KEY)) || 0; } catch { lastRunMs = 0; }
+  if (nowMs - lastRunMs < minIntervalMs) return { ok: true, skipped: true, reason: 'MIN_INTERVAL_NOT_ELAPSED', lastRunAt: lastRunMs ? new Date(lastRunMs).toISOString() : null };
+  await kv.put(DAILY_LAST_RUN_KEY, String(nowMs));
+  const record = await runShotsModelCalibration(env, { nowMs });
+  await writeShotsModelCalibration(env, record);
+  return { ok: true, skipped: false, record };
+}
+
+module.exports = { CALIBRATION_KV_KEY, DAILY_LAST_RUN_KEY, DAILY_MIN_INTERVAL_MS, REFERENCE_LINES, MIN_HOLDOUT_EVALUATIONS, poissonOverProb, negativeBinomialOverProb, fitOverdispersion, reEvaluateWithNegativeBinomial, chronologicalTrainTestSplit, trainTestNegativeBinomialComparison, evaluateFixture, brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse, runShotsModelCalibration, runShotsModelCalibrationDaily, writeShotsModelCalibration, readShotsModelCalibration };
