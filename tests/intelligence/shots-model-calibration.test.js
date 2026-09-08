@@ -60,6 +60,32 @@ test('runShotsModelCalibration evaluates real as-of predictions against real ing
   void evaluatedId;
 });
 
+test('runShotsModelCalibration auto-seeds real team ids from the warehouse directory when none are supplied', async () => {
+  const { ingestSeasonFixtures, ingestFixtureStatistics } = await import('../../src/intelligence/private-football-warehouse.js');
+  const { runShotsModelCalibration } = require('../../src/intelligence/shots-model-calibration.js');
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const day = (n) => new Date(Date.UTC(2026, 1, n)).toISOString();
+  let nextFixtureId = 500;
+  async function playMatch({ dateIso, homeId, homeName, awayId, awayName, homeShots, awayShots, homeSot, awaySot }) {
+    const id = nextFixtureId++;
+    await ingestSeasonFixtures(env, [fixtureRow({ id, dateIso, homeId, homeName, awayId, awayName })], { leagueId: 1, season: '2026' });
+    await ingestFixtureStatistics(env, id, statsRows({ homeId, homeName, awayId, awayName, homeShots, awayShots, homeSot, awaySot }));
+    return id;
+  }
+  const TEAM_A = 700, TEAM_B = 800;
+  for (let i = 0; i < 5; i++) {
+    await playMatch({ dateIso: day(1 + i), homeId: TEAM_A, homeName: 'Zeta FC', awayId: 950 + i, awayName: `Rival ${i}`, homeShots: 14, awayShots: 10, homeSot: 5, awaySot: 3 });
+    await playMatch({ dateIso: day(1 + i), homeId: 940 + i, homeName: `Rival Home ${i}`, awayId: TEAM_B, awayName: 'Eta FC', homeShots: 11, awayShots: 12, homeSot: 4, awaySot: 5 });
+  }
+  await playMatch({ dateIso: day(20), homeId: TEAM_A, homeName: 'Zeta FC', awayId: TEAM_B, awayName: 'Eta FC', homeShots: 15, awayShots: 9, homeSot: 6, awaySot: 3 });
+
+  const record = await runShotsModelCalibration(env, { nowMs: Date.parse(day(25)) });
+  assert.equal(record.seedSource, 'team_directory_auto_seed');
+  assert.ok(record.teamIdsEvaluated > 0);
+  assert.equal(record.families.total_shots.fixturesEvaluated, 1);
+});
+
 test('brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse compute sane real statistics', () => {
   const { brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse } = require('../../src/intelligence/shots-model-calibration.js');
   const rows = [

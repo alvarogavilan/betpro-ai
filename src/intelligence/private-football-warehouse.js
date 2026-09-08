@@ -7,6 +7,8 @@ const TEAM_TRANSFER_LIMIT=5000;
 const TEAM_NEWS_LIMIT=1000;
 const FIXTURE_EVENT_LIMIT=500;
 const FIXTURE_PLAYER_LIMIT=1000;
+const TEAM_DIRECTORY_LIMIT=5000;
+const TEAM_DIRECTORY_KEY_SUFFIX='team-directory';
 
 function text(value){return String(value??'').trim();}
 function list(value){return Array.isArray(value)?value.filter(Boolean):[];}
@@ -49,6 +51,25 @@ async function markCoverage(store,patch={}){
   current.private=true;current.updatedAt=new Date().toISOString();
   await writeJson(store,coverageKey,current);return current;
 }
+// Real, incrementally-maintained index of every team this warehouse has ever ingested real
+// history for -- no such directory existed before this (calibration/backtest callers previously
+// had to be handed team ids manually, one at a time). Updated from the two real ingestion paths
+// that establish "this team has real fixtures" (archiveTargetedTeamHistory,
+// ingestSeasonFixtures); never fabricates a team that wasn't actually ingested.
+async function markTeamDirectory(store,teams=[]){
+  if(!teams.length)return null;
+  const directoryKey=key(TEAM_DIRECTORY_KEY_SUFFIX),current=await readJson(store,directoryKey,{model:MODEL,items:[],updatedAt:null});
+  const byId=new Map(list(current.items).map(item=>[item.teamId,item])),nowIso=new Date().toISOString();
+  for(const team of teams){
+    if(!team.teamId)continue;
+    const existing=byId.get(team.teamId),occurrences=Math.max(1,Number(team.occurrences)||1);
+    byId.set(team.teamId,{teamId:team.teamId,teamName:team.teamName||existing?.teamName||null,lastSeenAt:nowIso,firstSeenAt:existing?.firstSeenAt||nowIso,fixturesSeen:(existing?.fixturesSeen||0)+occurrences});
+  }
+  const items=[...byId.values()].sort((a,b)=>(Date.parse(b.lastSeenAt)||0)-(Date.parse(a.lastSeenAt)||0)).slice(0,TEAM_DIRECTORY_LIMIT);
+  const value={model:MODEL,private:true,items,count:items.length,updatedAt:nowIso};
+  await writeJson(store,directoryKey,value);return value;
+}
+export async function readTeamDirectory(env){const store=memoryStore(env);if(!store)return null;return readJson(store,key(TEAM_DIRECTORY_KEY_SUFFIX),null);}
 
 function compactFixtureRow(row={}){
   const fixture=object(row.fixture),league=object(row.league),teams=object(row.teams),home=object(teams.home),away=object(teams.away),goals=object(row.goals),score=object(row.score),venue=object(fixture.venue);
@@ -79,6 +100,16 @@ export async function archiveTargetedTeamHistory(env,rawTeamId,fixtures=[],meta=
   }).filter(item=>item.canonicalId);
   const stored=await mergeCollection(store,key('team-history',canonicalTeamId),normalized,{identity:item=>item.canonicalId,limit:TEAM_HISTORY_LIMIT,meta:{teamId:canonicalTeamId,source:text(meta.source)||'api-football',fetchedAt:text(meta.fetchedAt)||new Date().toISOString()}});
   await markCoverage(store,{dataset:'team-history',count:stored.count});
+  const subjectName=normalized.find(item=>item.homeTeamId===canonicalTeamId)?.homeTeam||normalized.find(item=>item.awayTeamId===canonicalTeamId)?.awayTeam||null;
+  const directoryTeams=new Map([[canonicalTeamId,{teamId:canonicalTeamId,teamName:subjectName,occurrences:0}]]);
+  for(const fixture of normalized){
+    for(const [teamId_,teamName] of [[fixture.homeTeamId,fixture.homeTeam],[fixture.awayTeamId,fixture.awayTeam]]){
+      if(!teamId_)continue;
+      const existing=directoryTeams.get(teamId_)||{teamId:teamId_,teamName,occurrences:0};
+      directoryTeams.set(teamId_,{...existing,teamName:existing.teamName||teamName,occurrences:existing.occurrences+1});
+    }
+  }
+  await markTeamDirectory(store,[...directoryTeams.values()]);
   return{ok:true,teamId:canonicalTeamId,count:stored.count};
 }
 
@@ -96,6 +127,8 @@ export async function ingestSeasonFixtures(env,rows=[],meta={}){
   for(const [canonicalTeamId,teamFixtures] of byTeam){
     await mergeCollection(store,key('team-history',canonicalTeamId),teamFixtures,{identity:item=>item.canonicalId,limit:TEAM_HISTORY_LIMIT,meta:{teamId:canonicalTeamId,source:text(meta.source)||'api-football'}});
   }
+  const directoryTeams=[...byTeam.entries()].map(([teamIdValue,teamFixtures])=>({teamId:teamIdValue,teamName:teamFixtures.find(f=>f.homeTeamId===teamIdValue)?.homeTeam||teamFixtures.find(f=>f.awayTeamId===teamIdValue)?.awayTeam||null,occurrences:teamFixtures.length}));
+  await markTeamDirectory(store,directoryTeams);
   await markCoverage(store,{dataset:'season-fixtures',count:partition.count,competitionId:league,season});
   return{ok:true,count:partition.count,teams:byTeam.size,competitionId:league,season};
 }
