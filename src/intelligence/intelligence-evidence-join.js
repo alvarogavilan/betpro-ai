@@ -819,7 +819,7 @@ function statisticalTendencyFinalize(accumulator) {
     away: { perMatch: accumulator.away.count ? round2(accumulator.away.sum / accumulator.away.count) : null, matches: accumulator.away.count }
   };
 }
-async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures = STATISTICAL_TENDENCY_DEFAULT_MAX_FIXTURES) {
+async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures = STATISTICAL_TENDENCY_DEFAULT_MAX_FIXTURES, asOfMs = Date.now()) {
   const store = env?.LIVE_KV;
   const canonicalId = canonicalWarehouseTeamId(rawTeamId);
   if (!canonicalId || !store?.get) return null;
@@ -829,8 +829,15 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
     history = raw ? JSON.parse(raw) : null;
   } catch { return null; }
   const scanLimit = Math.max(1, Math.min(STATISTICAL_TENDENCY_MAX_FIXTURES_CAP, Number(maxFixtures) || STATISTICAL_TENDENCY_DEFAULT_MAX_FIXTURES));
+  const cutoffMs = Number.isFinite(Number(asOfMs)) ? Number(asOfMs) : Date.now();
+  // asOfMs lets a calibration/backtest caller (shots-model-calibration.js) evaluate a historical
+  // fixture using ONLY real matches that had actually completed before that fixture's own
+  // kickoff -- without this, a live-mode call (the default, asOfMs=now) is correct as-is, but
+  // re-using this same function to backtest a fixture from months ago would silently leak future
+  // matches into the "recent form" sample. Real, never-fabricated data either way -- this only
+  // changes which real completed fixtures are eligible to be counted.
   const fixtures = list(history?.items)
-    .filter(item => STATISTICAL_TENDENCY_COMPLETED_STATUSES.has(text(item?.status).toUpperCase()))
+    .filter(item => STATISTICAL_TENDENCY_COMPLETED_STATUSES.has(text(item?.status).toUpperCase()) && (Date.parse(item?.date || '') || 0) < cutoffMs)
     .slice()
     .sort((a, b) => (Date.parse(b?.date || '') || 0) - (Date.parse(a?.date || '') || 0))
     .slice(0, scanLimit);
