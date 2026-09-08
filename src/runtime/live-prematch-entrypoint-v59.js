@@ -1,5 +1,6 @@
 import runtime from './live-prematch-entrypoint-v58.js';
 import {buildFullJornadaMarketRadar} from '../operations/full-jornada-market-radar.js';
+import {dataCenterHtml,handleBetproDataCenterApi} from '../operations/betpro-data-center.js';
 
 const TEXT_HEADERS={'content-type':'text/plain; charset=utf-8','cache-control':'no-store'};
 function txt(body,status=200){return new Response(String(body??''),{status,headers:TEXT_HEADERS});}
@@ -26,7 +27,13 @@ async function diagnosticText(env){
 }
 
 export default{
- fetch(request,env,ctx){const url=new URL(request.url);if(url.pathname==='/health/full-jornada-diagnostic.txt')return diagnosticText(env).catch(error=>txt(`ERROR: ${String(error?.message||error)}`,500));return runtime.fetch(request,env,ctx);},
+ fetch(request,env,ctx){
+  const url=new URL(request.url);
+  if(url.pathname==='/health/full-jornada-diagnostic.txt')return diagnosticText(env).catch(error=>txt(`ERROR: ${String(error?.message||error)}`,500));
+  if(url.pathname==='/betpro/data-center')return dataCenterHtml();
+  if(url.pathname==='/api/admin/data-center')return handleBetproDataCenterApi(request,env);
+  return runtime.fetch(request,env,ctx);
+ },
  scheduled(controller,env,ctx){return runtime.scheduled(controller,env,ctx);}
 };
 

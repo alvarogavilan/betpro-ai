@@ -3,6 +3,7 @@ import {runRapidCycle,rapidSportsHealth} from './live-prematch-entrypoint-v56.js
 import {runRapidSportsPrematchMirror} from '../operations/rapid-sports-prematch-mirror.js';
 import {buildRapidSportsOpportunities} from '../intelligence/rapid-sports-opportunity-orchestrator.js';
 import {buildPrematchReviewRadar,readPrematchReviewRadarStatus} from '../operations/prematch-review-radar.js';
+import {buildRapidSportsWarehouse} from '../intelligence/rapid-sports-history-warehouse.js';
 import {handoffRapidSportsExactCandidates} from '../orchestration/rapid-sports-private-review.js';
 import {readFastLiveStatus} from './live-fast-cycle-v53.js';
 import {sendCeoOpportunityPulse,liveStatusFresh} from '../operations/ceo-opportunity-pulse.js';
@@ -22,7 +23,8 @@ async function ceoNowResponse(env){const nowMs=Date.now();const [liveStatus,rapi
 async function runRapidPrematchCycle(env,nowMs=Date.now()){
  let last=0;try{last=Number(await store(env)?.get?.(LAST_KEY))||0;}catch{}
  if(nowMs-last<MIN_INTERVAL_MS)return{ok:true,skipped:true,reason:'MIN_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};await put(env,LAST_KEY,String(nowMs));
- let mirror;try{mirror=await runRapidSportsPrematchMirror(env,{limit:20,horizonHours:12,nowMs});}catch(error){mirror={ok:false,reason:String(error?.message||error)}}
+ let mirror;try{mirror=await runRapidSportsPrematchMirror(env,{limit:30,horizonHours:48,nowMs});}catch(error){mirror={ok:false,reason:String(error?.message||error)}}
+ try{await buildRapidSportsWarehouse(env,{nowMs,maxEventsPerSport:200});}catch{}
  let opportunities;try{opportunities=await buildRapidSportsOpportunities(env,{nowMs,maxHistory:1200,maxPrematch:100,minTrain:30,minHoldout:10,holdoutFraction:0.2,minOdds:1.4,minEdge:0.015,minEv:0.02,maxAgeSeconds:900});}catch(error){opportunities={modelReady:false,counts:null,candidates:[],exactBet365VerifiedCandidates:[],blockers:[String(error?.message||error)]};}
  let reviewHandoff={ok:true,attempted:false,results:[]};try{reviewHandoff=await handoffRapidSportsExactCandidates(env,opportunities?.exactBet365VerifiedCandidates||[],{nowMs,limit:3});}catch(error){reviewHandoff={ok:false,attempted:true,results:[],error:String(error?.message||error)}}
  let prematchReview;try{prematchReview=await buildPrematchReviewRadar(env,{nowMs,maxRows:50});}catch(error){prematchReview={mode:'MANDATORY_PREMATCH_REVIEW_RADAR',counts:null,reviewNow:[],queue:[],error:String(error?.message||error)}}

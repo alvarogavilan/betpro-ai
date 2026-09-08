@@ -62,7 +62,7 @@ async function bet365MirrorEventResponse(request,env){
 }
 function scheduleBet365FootballMirrorAfterPrematch({cycle,controller,env,ctx,run=runBet365FootballMirrorCycle}={}){
   if(controller?.cron!==PREMATCH_CRON||!ctx?.waitUntil)return false;
-  const work=Promise.resolve(cycle).then(()=>run(env,{nowMs:scheduledTime(controller),maxEvents:20,statuses:['live','pending']})).catch(()=>undefined);
+  const work=Promise.resolve(cycle).then(()=>run(env,{nowMs:scheduledTime(controller),maxEvents:40,statuses:['live','pending']})).catch(()=>undefined);
   ctx.waitUntil(work);
   return true;
 }
