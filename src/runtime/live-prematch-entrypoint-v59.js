@@ -1,0 +1,33 @@
+import runtime from './live-prematch-entrypoint-v58.js';
+import {buildFullJornadaMarketRadar} from '../operations/full-jornada-market-radar.js';
+
+const TEXT_HEADERS={'content-type':'text/plain; charset=utf-8','cache-control':'no-store'};
+function txt(body,status=200){return new Response(String(body??''),{status,headers:TEXT_HEADERS});}
+function marketLine(m={}){return `${m.rawMarket||'UNKNOWN'} | family=${m.family||'-'} | rawRows=${m.rawRows??0} | normalizedQuotes=${m.normalizedQuotes??0} | auto=${m.autoEligibleQuotes??0} | analysisOnly=${m.analysisOnlyQuotes??0} | state=${m.coverageState||'-'}`;}
+async function diagnosticText(env){
+ const report=await buildFullJornadaMarketRadar(env,{horizonHours:36,maxEvents:100,nowMs:Date.now()});
+ const lines=[
+  'BETPRO JORNADA DIAGNOSTICO',
+  `Generado: ${report.generatedAt}`,
+  `Eventos: ${report.counts?.events||0} | rawMarkets: ${report.counts?.rawMarkets||0} | normalizedQuotes: ${report.counts?.normalizedQuotes||0} | freshQuotes: ${report.counts?.freshQuotes||0} | pipelineRows: ${report.counts?.provisionalPipelineRows||0}`,
+  `AutoEligibleQuotes: ${report.counts?.autoEligibleQuotes||0} | AnalysisOnlyQuotes: ${report.counts?.analysisOnlyQuotes||0} | UnknownRawMarkets: ${report.counts?.unknownRawMarkets||0}`,
+  ''
+ ];
+ const events=(report.events||[]).slice(0,5);
+ if(!events.length)lines.push('NO HAY EVENTOS FUTUROS EN EL HORIZONTE.');
+ for(const event of events){
+  lines.push(`${event.homeTeam||'?'} vs ${event.awayTeam||'?'} | ${event.competition||'-'}`);
+  lines.push(`raw=${event.rawMarketCount||0} normalized=${event.normalizedQuoteCount||0} fresh=${event.freshQuoteCount||0} auto=${event.autoEligibleQuoteCount||0} analysisOnly=${event.analysisOnlyQuoteCount||0}`);
+  for(const m of (event.marketCoverage||[]).slice(0,12))lines.push(` - ${marketLine(m)}`);
+  lines.push('');
+ }
+ lines.push('Interpretacion: si rawMarkets>0 y normalizedQuotes=0, el bloqueo sigue en el formato raw/normalizacion. Si normalizedQuotes>0 pero pipelineRows=0, el bloqueo esta en identidad completa/modelo/evidencia.');
+ return txt(lines.join('\n'));
+}
+
+export default{
+ fetch(request,env,ctx){const url=new URL(request.url);if(url.pathname==='/health/full-jornada-diagnostic.txt')return diagnosticText(env).catch(error=>txt(`ERROR: ${String(error?.message||error)}`,500));return runtime.fetch(request,env,ctx);},
+ scheduled(controller,env,ctx){return runtime.scheduled(controller,env,ctx);}
+};
+
+export{diagnosticText};
