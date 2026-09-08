@@ -13,7 +13,8 @@ const AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES=Object.freeze(new Set([
   'total_goals','total_goals_over_2_5','both_teams_to_score','btts','team_total_goals',
   'first_team_to_score','last_team_to_score','odd_even_goals','clean_sheet','win_to_nil',
   'total_corners','asian_corners','corner_winner','team_corners',
-  'total_cards','asian_cards','card_winner','team_cards'
+  'total_cards','asian_cards','card_winner','team_cards',
+  'total_shots','shots_on_target','team_shots','team_shots_on_target'
 ]));
 const AUTO_ELIGIBLE_PERIODS=Object.freeze(new Set(['full_match','first_half']));
 const LINE_REQUIRED_FAMILIES=Object.freeze(new Set([
