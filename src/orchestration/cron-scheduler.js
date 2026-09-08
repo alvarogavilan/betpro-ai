@@ -1,4 +1,5 @@
 const feedPipeline = require('../ingestion/feed-pipeline');
+const forensicLedger = require('../operations/prematch-forensic-ledger');
 
 const SCHEDULER_VERSION = 'cloudflare-cron-orchestrator-v3';
 const PUBLIC_STATUS_VERSION = 'betpro-public-pick-cron-status-v3';
@@ -224,6 +225,9 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
     const selectedSource = sourceFor(env, { source });
     const allowRemote = remoteExecutionAuthorized(env, selectedSource);
     const pipeline = await pipelineRunner({ env, source: selectedSource, allowRemote, fetchImpl });
+    const forensic = prematchCronAuthoritative(env)
+      ? await forensicLedger.persistPrematchForensicLedger(env,pipeline,{runId,source:selectedSource,finishedAt:pipeline.completedAt||nowIso(nowMs)})
+      : {ok:true,persisted:false,skipped:'NOT_AUTHORITATIVE_PREMATCH_CRON'};
     const snapshot = buildSnapshot(pipeline);
     const changes = detectChanges(previous, snapshot);
     const shouldPersistRun = force || changes.hasChanges;
@@ -235,7 +239,9 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
       opportunitiesRejected: pipeline.opportunitiesRejected,
       picksReadyForReview: pipeline.picks?.length || 0,
       bestPickId: pipeline.bestPick?.id || null,
-      providerError: pipeline.metrics?.providerError || null
+      providerError: pipeline.metrics?.providerError || null,
+      forensicPersisted: forensic.persisted===true,
+      forensicBlockedCount: Number(forensic.blockedCount||0)
     };
     const state = {
       version: SCHEDULER_VERSION,
@@ -250,13 +256,14 @@ async function runCronScheduler({ env = {}, controller = {}, source, force = fal
       deduplication: { fingerprint: snapshot.fingerprint, skippedUnchanged: !shouldPersistRun },
       changes,
       metrics,
-      snapshot
+      snapshot,
+      forensic:{persisted:forensic.persisted===true,runKey:forensic.runKey||null,error:forensic.error||null}
     };
     state.cadence = scanCadence(env, state, finishedAtMs);
     await writeKv(env, STATE_KEY, state, { expirationTtl: 60 * 60 * 24 * 30 });
     await writeKv(env, METRICS_KEY, state.metrics, { expirationTtl: 60 * 60 * 24 * 30 });
-    await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun, cadence: state.cadence }, finishedAtMs);
-    return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, cadence: state.cadence, metrics: state.metrics, bestPick: pipeline.bestPick, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
+    await audit(env, shouldPersistRun ? 'scheduler_completed' : 'scheduler_unchanged', { runId, changes, metrics: state.metrics, dryRun: effectiveDryRun, cadence: state.cadence, forensic:state.forensic }, finishedAtMs);
+    return { ok: pipeline.ok, version: SCHEDULER_VERSION, runId, dryRun: effectiveDryRun, skipped: false, changes, cadence: state.cadence, metrics: state.metrics, bestPick: pipeline.bestPick, forensic:state.forensic, stateKey: STATE_KEY, auditKey: AUDIT_LAST_KEY };
   } finally {
     await releaseLock(env, runId, nowMs);
   }
