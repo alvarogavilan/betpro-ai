@@ -135,6 +135,7 @@ export async function getTeamStatisticalTendencyContext(env, rawTeamId, { maxFix
   }
 
   const corners = createAccumulator(), shotsOnTarget = createAccumulator(), totalShots = createAccumulator();
+  const shotsOnTargetAgainst = createAccumulator(), totalShotsAgainst = createAccumulator();
   const yellowCards = createAccumulator(), redCards = createAccumulator(), totalCards = createAccumulator(), penaltiesWon = createAccumulator();
   let matchesWithRealStatisticsData = 0, matchesWithRealEventsData = 0;
 
@@ -143,10 +144,17 @@ export async function getTeamStatisticalTendencyContext(env, rawTeamId, { maxFix
     const detail = await readFixtureDetail(env, fixture.canonicalId);
     const statisticsBlock = findTeamStatisticsBlock(detail?.statistics, canonicalId);
     if (statisticsBlock) matchesWithRealStatisticsData += 1;
+    // Shots CONCEDED, derived from the opponent's own "shots for" block in this same already-
+    // ingested fixture -- zero new API calls. Kept in sync with intelligence-evidence-join.js's
+    // CommonJS duplicate of this same aggregation.
+    const opponentCanonicalId = venue === 'home' ? fixture.awayTeamId : venue === 'away' ? fixture.homeTeamId : null;
+    const opponentStatisticsBlock = opponentCanonicalId ? findTeamStatisticsBlock(detail?.statistics, opponentCanonicalId) : null;
 
     const cornersValue = statValue(statisticsBlock, STAT_TYPE_LABELS.corners);
     const shotsOnTargetValue = statValue(statisticsBlock, STAT_TYPE_LABELS.shotsOnTarget);
     const totalShotsValue = statValue(statisticsBlock, STAT_TYPE_LABELS.totalShots);
+    const shotsOnTargetAgainstValue = statValue(opponentStatisticsBlock, STAT_TYPE_LABELS.shotsOnTarget);
+    const totalShotsAgainstValue = statValue(opponentStatisticsBlock, STAT_TYPE_LABELS.totalShots);
     let yellowValue = statValue(statisticsBlock, STAT_TYPE_LABELS.yellowCards);
     let redValue = statValue(statisticsBlock, STAT_TYPE_LABELS.redCards);
 
@@ -171,6 +179,8 @@ export async function getTeamStatisticalTendencyContext(env, rawTeamId, { maxFix
     addSample(corners, cornersValue, venue);
     addSample(shotsOnTarget, shotsOnTargetValue, venue);
     addSample(totalShots, totalShotsValue, venue);
+    addSample(shotsOnTargetAgainst, shotsOnTargetAgainstValue, venue);
+    addSample(totalShotsAgainst, totalShotsAgainstValue, venue);
     addSample(yellowCards, yellowValue, venue);
     addSample(redCards, redValue, venue);
     addSample(totalCards, cardsTotalValue, venue);
@@ -186,7 +196,7 @@ export async function getTeamStatisticalTendencyContext(env, rawTeamId, { maxFix
     scope, competitionId: resolvedCompetitionId, season: resolvedSeason,
     fixturesScanned: fixtures.length, matchesWithRealStatisticsData, matchesWithRealEventsData,
     corners: finalizeAccumulator(corners),
-    shots: { onTarget: finalizeAccumulator(shotsOnTarget), total: finalizeAccumulator(totalShots) },
+    shots: { onTarget: finalizeAccumulator(shotsOnTarget), total: finalizeAccumulator(totalShots), onTargetAgainst: finalizeAccumulator(shotsOnTargetAgainst), totalAgainst: finalizeAccumulator(totalShotsAgainst) },
     cards: { yellow: finalizeAccumulator(yellowCards), red: finalizeAccumulator(redCards), total: finalizeAccumulator(totalCards) },
     penaltiesWon: finalizeAccumulator(penaltiesWon),
     source: 'real ingested api-football fixture statistics and events; zero new API calls',

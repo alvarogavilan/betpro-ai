@@ -837,6 +837,7 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
   if (!fixtures.length) return { available: false, teamId: canonicalId, reason: 'NOT_ENOUGH_DATA', fixturesScanned: 0, matchesWithRealStatisticsData: 0, matchesWithRealEventsData: 0 };
 
   const corners = statisticalTendencyAccumulator(), shotsOnTarget = statisticalTendencyAccumulator(), totalShots = statisticalTendencyAccumulator();
+  const shotsOnTargetAgainst = statisticalTendencyAccumulator(), totalShotsAgainst = statisticalTendencyAccumulator();
   const yellowCards = statisticalTendencyAccumulator(), redCards = statisticalTendencyAccumulator(), totalCards = statisticalTendencyAccumulator(), penaltiesWon = statisticalTendencyAccumulator();
   let matchesWithRealStatisticsData = 0, matchesWithRealEventsData = 0;
 
@@ -847,10 +848,17 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
     if (detailKey) { try { const raw = await store.get(detailKey); detail = raw ? JSON.parse(raw) : null; } catch { detail = null; } }
     const statisticsBlock = list(detail?.statistics).find(block => canonicalWarehouseTeamId(block?.team?.id) === canonicalId) || null;
     if (statisticsBlock) matchesWithRealStatisticsData += 1;
+    // Shots CONCEDED are derived from the SAME already-ingested fixture-statistics rows -- the
+    // opponent's own "shots for" in that exact match is, by definition, this team's "shots
+    // against". Zero new API calls: reuses the `detail` fetch already made for the FOR side.
+    const opponentCanonicalId = venue === 'home' ? fixture.awayTeamId : venue === 'away' ? fixture.homeTeamId : null;
+    const opponentStatisticsBlock = opponentCanonicalId ? (list(detail?.statistics).find(block => canonicalWarehouseTeamId(block?.team?.id) === opponentCanonicalId) || null) : null;
 
     const cornersValue = statisticalTendencyStatValue(statisticsBlock, 'Corner Kicks');
     const shotsOnTargetValue = statisticalTendencyStatValue(statisticsBlock, 'Shots on Goal');
     const totalShotsValue = statisticalTendencyStatValue(statisticsBlock, 'Total Shots');
+    const shotsOnTargetAgainstValue = statisticalTendencyStatValue(opponentStatisticsBlock, 'Shots on Goal');
+    const totalShotsAgainstValue = statisticalTendencyStatValue(opponentStatisticsBlock, 'Total Shots');
     let yellowValue = statisticalTendencyStatValue(statisticsBlock, 'Yellow Cards');
     let redValue = statisticalTendencyStatValue(statisticsBlock, 'Red Cards');
 
@@ -866,6 +874,8 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
     statisticalTendencyAdd(corners, cornersValue, venue);
     statisticalTendencyAdd(shotsOnTarget, shotsOnTargetValue, venue);
     statisticalTendencyAdd(totalShots, totalShotsValue, venue);
+    statisticalTendencyAdd(shotsOnTargetAgainst, shotsOnTargetAgainstValue, venue);
+    statisticalTendencyAdd(totalShotsAgainst, totalShotsAgainstValue, venue);
     statisticalTendencyAdd(yellowCards, yellowValue, venue);
     statisticalTendencyAdd(redCards, redValue, venue);
     statisticalTendencyAdd(totalCards, cardsTotalValue, venue);
@@ -878,7 +888,7 @@ async function fetchTeamStatisticalTendencyContext(env, rawTeamId, maxFixtures =
   return {
     available: true, teamId: canonicalId, fixturesScanned: fixtures.length, matchesWithRealStatisticsData, matchesWithRealEventsData,
     corners: statisticalTendencyFinalize(corners),
-    shots: { onTarget: statisticalTendencyFinalize(shotsOnTarget), total: statisticalTendencyFinalize(totalShots) },
+    shots: { onTarget: statisticalTendencyFinalize(shotsOnTarget), total: statisticalTendencyFinalize(totalShots), onTargetAgainst: statisticalTendencyFinalize(shotsOnTargetAgainst), totalAgainst: statisticalTendencyFinalize(totalShotsAgainst) },
     cards: { yellow: statisticalTendencyFinalize(yellowCards), red: statisticalTendencyFinalize(redCards), total: statisticalTendencyFinalize(totalCards) },
     penaltiesWon: statisticalTendencyFinalize(penaltiesWon),
     source: 'real ingested api-football fixture statistics and events; zero new API calls'
