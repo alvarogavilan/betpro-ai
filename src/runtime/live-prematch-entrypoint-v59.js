@@ -3,6 +3,7 @@ import {buildFullJornadaMarketRadar} from '../operations/full-jornada-market-rad
 import {dataCenterHtml,handleBetproDataCenterApi,handleShotsModelCalibrateApi} from '../operations/betpro-data-center.js';
 import funnelDiagnostic from '../operations/prematch-funnel-diagnostic.js';
 
+// Production activation marker for the zero-cost PREMATCH funnel diagnostic.
 const TEXT_HEADERS={'content-type':'text/plain; charset=utf-8','cache-control':'no-store'};
 function txt(body,status=200){return new Response(String(body??''),{status,headers:TEXT_HEADERS});}
 function marketLine(m={}){return `${m.rawMarket||'UNKNOWN'} | family=${m.family||'-'} | rawRows=${m.rawRows??0} | normalizedQuotes=${m.normalizedQuotes??0} | auto=${m.autoEligibleQuotes??0} | analysisOnly=${m.analysisOnlyQuotes??0} | state=${m.coverageState||'-'}`;}
