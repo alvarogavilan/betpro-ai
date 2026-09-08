@@ -33,7 +33,11 @@ async function requestJson(fetchImpl,url,apiKey){
     // returnPayload:true keeps the full API-Football envelope (paging included), not just the
     // extracted response rows -- the odds pagination loop below needs paging.total to know when a
     // real page is the last one instead of always retrying up to the hard cap.
-    const payload=await requestApiFootballRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl,returnPayload:true});
+    // lane:'prematch' -- this module's only real caller (odds-api-io-selected-consensus.js's
+    // fetchApiFootballThirdBookmaker) is itself only reachable from feed-pipeline.js's real
+    // PREMATCH cycle (verified: fetchSelectedBookmakerConsensus is invoked exclusively from
+    // fetchOddsApiIoConsensusBatch, which enrichRawWithConsensus gates on source==='remote').
+    const payload=await requestApiFootballRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl,returnPayload:true,lane:'prematch'});
     return{ok:true,status:200,body:payload,detail:null,rateLimited:false};
   }catch(error){
     const detail=clean(error?.message||error),rateLimited=error?.rateLimited===true||/rate|too many requests/i.test(detail);

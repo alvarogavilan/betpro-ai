@@ -18,7 +18,7 @@ export async function revalidateLiveFixtureBeforeTelegram(env={},candidate={},op
   if(!key)return{ok:false,aligned:false,reason:'API_FOOTBALL_KEY_REQUIRED_FOR_PRE_SEND_REVALIDATION'};
   const requestRows=options.requestRows||requestApiFootballRows,fetchImpl=options.fetchImpl||fetch,base=resolveApiFootballBaseUrl(env),url=new URL('/fixtures',base);url.searchParams.set('id',fixtureId);
   try{
-    const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:env.LIVE_KV});
+    const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:env.LIVE_KV,lane:'live'});
     const row=list(rows)[0];if(!row)return{ok:false,aligned:false,reason:'LIVE_FIXTURE_NOT_FOUND_ON_REVALIDATION'};
     const scoreline=scorelineFromRow(row),minute=finite(row?.fixture?.status?.elapsed),status=text(row?.fixture?.status?.short)||null,previousScoreline=text(candidate?.scoreline)||null;
     const scoreChanged=Boolean(previousScoreline&&scoreline&&previousScoreline!==scoreline);

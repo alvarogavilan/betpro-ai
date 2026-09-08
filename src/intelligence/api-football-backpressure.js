@@ -40,7 +40,18 @@ const RATE_STATE_KV_TTL_SECONDS = 90;
 // known daily exhaustion should "stop non-critical calls" -- not critical ones, which still get a
 // real, honest attempt (and a real, honest DAILY_QUOTA_EXHAUSTED error if the account really is
 // out) exactly as before this change.
-const API_FOOTBALL_LANES = Object.freeze(['live', 'prematch', 'settlement', 'backfill', 'unspecified']);
+// 2026-09-08 (P0, real observability evidence: totalRequestsToday~18400 attributed
+// live:0/prematch:0/settlement:0/backfill:~642/unspecified:~18400 -- almost every real call site
+// was never passing a lane at all). 'calibration' and 'warehouse' were added so the real shots
+// calibration daily cron and warehouse-expansion backfills (both genuinely lower-priority than a
+// live pick decision, but NOT the same as an audit-only admin diagnostic) get their own honest
+// bucket instead of silently inflating either 'unspecified' or 'backfill'. 'other_explicit' is for
+// real, human-triggered, low-frequency admin diagnostics (e.g. prematch-audit-only-admin.js) that
+// consume real quota but are never part of an automated production cycle -- naming them explicitly
+// is strictly better than leaving them 'unspecified', even though neither one is gated here.
+// Deliberately NOT added to API_FOOTBALL_CRITICAL_LANES: neither should inflate backfill's earned
+// reservation the way 'unspecified' conservatively does today.
+const API_FOOTBALL_LANES = Object.freeze(['live', 'prematch', 'settlement', 'backfill', 'calibration', 'warehouse', 'other_explicit', 'unspecified']);
 const API_FOOTBALL_CRITICAL_LANES = Object.freeze(['live', 'prematch', 'settlement']);
 const DEFAULT_API_FOOTBALL_LANE = 'unspecified';
 // The owner's exact mandate: at least 95% of effective remaining daily capacity reserved for
@@ -113,7 +124,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
 
   function utcDay(atMs) { return new Date(atMs).toISOString().slice(0, 10); }
   function dailyQuotaKvKey(day) { return `${DAILY_QUOTA_KV_KEY_PREFIX}${day}`; }
-  function freshDailyQuota(day) { return { day, total: 0, byLane: { live: 0, prematch: 0, settlement: 0, backfill: 0, unspecified: 0 } }; }
+  function freshDailyQuota(day) { return { day, total: 0, byLane: { live: 0, prematch: 0, settlement: 0, backfill: 0, calibration: 0, warehouse: 0, other_explicit: 0, unspecified: 0 } }; }
   function normalizeApiFootballLane(lane) { const l = text(lane).toLowerCase(); return API_FOOTBALL_LANES.includes(l) ? l : DEFAULT_API_FOOTBALL_LANE; }
   // A fresh real UTC day always wins over whatever this isolate happened to be tracking --
   // this is the "new day/period has plausibly started" reset the daily-quota mandate calls for:

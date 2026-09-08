@@ -50,8 +50,8 @@ function timeoutMs(env={}){const value=Number(env.BETPRO_FEED_TIMEOUT_MS||DEFAUL
 // shorter clock racing against it -- the third-bookmaker recovery path, which reliably succeeds
 // under the same contention, has never wrapped its queued fetchImpl in a timeout for this exact
 // reason. The direct (non-queued) branch below is unaffected and keeps its timeout as before.
-async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fetch,requestRows=null,store=null}={}){
-  if(requestRows) return requestRows({url,headers:{accept:'application/json',...headers},fetchImpl,returnPayload:true,store});
+async function fetchJson(url,{headers={},timeout=DEFAULT_TIMEOUT_MS,fetchImpl=fetch,requestRows=null,store=null,lane='prematch'}={}){
+  if(requestRows) return requestRows({url,headers:{accept:'application/json',...headers},fetchImpl,returnPayload:true,store,lane});
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   try{
     const response=await fetchImpl(url,{signal:controller.signal,headers:{accept:'application/json',...headers}});if(!response||!response.ok)throw new Error(`provider_http_${response?.status||'unknown'}`);return await response.json().catch(()=>{throw new Error('provider_invalid_json');});
@@ -124,11 +124,11 @@ function apiFootballPrematchUrls(env={},nowMs=Date.now()){
 }
 function apiFootballPageUrl(url,page=1){const parsed=new URL(url);parsed.searchParams.set('page',String(Math.max(1,Math.floor(Number(page)||1))));return parsed.toString();}
 function chunk(values,size){const groups=[];for(let index=0;index<values.length;index+=size)groups.push(values.slice(index,index+size));return groups;}
-async function enrichApiFootballRows(data,cfg,fetchImpl=fetch,requestRows=requestApiFootballRows,store=null){
+async function enrichApiFootballRows(data,cfg,fetchImpl=fetch,requestRows=requestApiFootballRows,store=null,lane='prematch'){
   const rows=Array.isArray(data?.response)?data.response:null;if(!rows)throw new Error('provider_invalid_response');
   const missingIds=[...new Set(rows.filter(row=>!hasApiFootballTeams(row)).map(apiFootballFixtureId).filter(Boolean))];if(!missingIds.length)return data;
   const lookup=new Map();
-  for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl,requestRows,store});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
+  for(const ids of chunk(missingIds,API_FOOTBALL_FIXTURE_BATCH_SIZE)){const fixtureData=await fetchJson(apiFootballFixturesUrl(cfg.url,ids),{headers:cfg.headers,timeout:cfg.timeout,fetchImpl,requestRows,store,lane});const providerError=apiFootballErrors(fixtureData);if(providerError)throw new Error(`api_football_error_${providerError}`);for(const fixtureRow of Array.isArray(fixtureData?.response)?fixtureData.response:[]){const id=apiFootballFixtureId(fixtureRow);if(id)lookup.set(id,fixtureRow);}}
   return{...data,response:rows.map(row=>{if(hasApiFootballTeams(row))return row;const fixtureRow=lookup.get(apiFootballFixtureId(row));if(!fixtureRow)return row;return{...row,fixture:{...(fixtureRow.fixture||{}),...(row.fixture||{})},league:row.league||fixtureRow.league,teams:fixtureRow.teams||row.teams};})};
 }
 function apiFootballMarkets(book={},timestamp=null,context={}){

@@ -32,14 +32,17 @@ function apiErrors(payload={}){
   return'';
 }
 function timeoutMs(env={}){const value=Number(env.BETPRO_FEED_TIMEOUT_MS||DEFAULT_TIMEOUT_MS);return Number.isFinite(value)&&value>0?value:DEFAULT_TIMEOUT_MS;}
-async function fetchJson(url,{apiKey,fetchImpl=fetch,timeout=DEFAULT_TIMEOUT_MS,requestRows=requestApiFootballRows,store=null}={}){
+// lane:'prematch' -- enrichPickWithApiFootballCurrentTeamNews (this module's only exported entry
+// point) is called exclusively from cached-prematch-review-followup.js. LIVE fixtures use the
+// separate live-fixture-team-context.js module (its own lane:'live'), never this one.
+async function fetchJson(url,{apiKey,fetchImpl=fetch,timeout=DEFAULT_TIMEOUT_MS,requestRows=requestApiFootballRows,store=null,lane='prematch'}={}){
   const timedFetch=async(requestUrl,init={})=>{
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),timeout);
     try{return await fetchImpl(requestUrl,{...init,signal:controller.signal});}
     finally{clearTimeout(timer);}
   };
-  return requestRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl:timedFetch,store});
+  return requestRows({url,headers:{accept:'application/json','x-apisports-key':apiKey},fetchImpl:timedFetch,store,lane});
 }
 function fixtureIdFromPick(pick={}){
   const opportunity=object(pick?.source?.opportunity);

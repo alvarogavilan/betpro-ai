@@ -47,7 +47,7 @@ export async function loadLiveFixtureDetails(env={},event={},options={}){
   const key=apiKey(env);if(!key)return{...embedded,detailBlocker:'API_FOOTBALL_KEY_REQUIRED'};
   const requestRows=options.requestRows||requestApiFootballRows,fetchImpl=options.fetchImpl||fetch,base=resolveApiFootballBaseUrl(env),url=new URL('/fixtures',base);url.searchParams.set('id',fixtureId);
   try{
-    const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:env.LIVE_KV});
+    const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:env.LIVE_KV,lane:'live'});
     const row=list(rows)[0];if(!row)return{...embedded,detailBlocker:'FIXTURE_DETAIL_NOT_FOUND'};
     const details={...fixtureDetailsFromRow(row),checkedAt:new Date(options.nowMs||Date.now()).toISOString()};await writeCachedFixture(env,fixtureId,details);return{...embedded,...details};
   }catch(error){return{...embedded,detailBlocker:/429|rate.?limit|too many requests/i.test(text(error?.message||error))?'FIXTURE_DETAIL_RATE_LIMITED':'FIXTURE_DETAIL_FAILED'};}

@@ -169,7 +169,7 @@ function bet365PipelineTraceSummary(trace = []) {
 }
 function apiFootballKey(env = {}) { return String(env.BETPRO_API_FOOTBALL_KEY || env.API_SPORTS_KEY || '').trim(); }
 async function apiFootballJson(fetchImpl,key,path,requestRows=requestApiFootballRows,store=null,apiBase=API_FOOTBALL_BASE) {
-  return requestRows({ url:`${apiBase}${path}`,headers:{ 'x-apisports-key':key },fetchImpl,store });
+  return requestRows({ url:`${apiBase}${path}`,headers:{ 'x-apisports-key':key },fetchImpl,store,lane:'live' });
 }
 function needsLiveStatisticsRecovery(event = {}) { const blockers = Array.isArray(event?.radar?.blockers) ? event.radar.blockers : []; return Boolean(event?.statisticsError) || blockers.includes('LIVE_STATS_MISSING'); }
 function statisticsRecoveryEligibilityDiagnostics(events = [], payloads = {}, restrictToBet365Matches = false) {

@@ -47,7 +47,7 @@ test('serializes concurrent evidence requests and spaces them from the observed 
     dailyQuota:{
       day,
       totalRequestsToday:2,
-      byLane:{ live:0,prematch:0,settlement:0,backfill:0,unspecified:2 },
+      byLane:{ live:0,prematch:0,settlement:0,backfill:0,calibration:0,warehouse:0,other_explicit:0,unspecified:2 },
       exhaustion:{ active:false,day:null,observedAt:null,requestsAtExhaustion:null },
       reservation:{ criticalLanes:['live','prematch','settlement'],backfillReserveRatio:5/95,criticalRequestsToday:2,backfillRequestsToday:0,backfillAllowedToday:0,backfillRemainingToday:0 }
     }
