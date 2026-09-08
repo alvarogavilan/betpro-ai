@@ -165,6 +165,7 @@ async function apiGet(fetchImpl,key,base,path,diagnostics,requestRows=requestApi
     headers:{ 'x-apisports-key':key },
     fetchImpl,
     store,
+    lane:'live',
     onResponse(response){
       const quota=responseQuota(response,path);
       diagnostics.responses.push(quota);

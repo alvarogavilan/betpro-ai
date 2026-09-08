@@ -11,14 +11,14 @@ function text(value) { return String(value ?? '').trim(); }
 function list(value) { return Array.isArray(value) ? value.filter(Boolean) : []; }
 function timeoutMs(env = {}) { const value = Number(env.BETPRO_FEED_TIMEOUT_MS || DEFAULT_TIMEOUT_MS); return Number.isFinite(value) && value > 0 ? value : DEFAULT_TIMEOUT_MS; }
 
-async function fetchRows(url, { apiKey, fetchImpl = fetch, timeout = DEFAULT_TIMEOUT_MS, requestRows = requestApiFootballRows, store = null } = {}) {
+async function fetchRows(url, { apiKey, fetchImpl = fetch, timeout = DEFAULT_TIMEOUT_MS, requestRows = requestApiFootballRows, store = null, lane = 'live' } = {}) {
   const timedFetch = async (requestUrl, init = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try { return await fetchImpl(requestUrl, { ...init, signal: controller.signal }); }
     finally { clearTimeout(timer); }
   };
-  return requestRows({ url, headers: { accept: 'application/json', 'x-apisports-key': apiKey }, fetchImpl: timedFetch, store });
+  return requestRows({ url, headers: { accept: 'application/json', 'x-apisports-key': apiKey }, fetchImpl: timedFetch, store, lane });
 }
 
 // A LIVE fixture is, by definition, already past kickoff -- unlike PREMATCH's

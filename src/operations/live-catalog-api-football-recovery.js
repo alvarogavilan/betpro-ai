@@ -191,7 +191,8 @@ async function recoverApiFootballLiveEventsFromBet365Catalog(env = {}, catalogEv
         url: `${apiBase}/fixtures?date=${encodeURIComponent(date)}`,
         headers: { 'x-apisports-key': key },
         fetchImpl,
-        store: env?.LIVE_KV
+        store: env?.LIVE_KV,
+        lane: 'live'
       });
       diagnostics.requests += 1;
       diagnostics.rowsReceived += Array.isArray(responseRows) ? responseRows.length : 0;

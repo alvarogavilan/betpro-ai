@@ -123,7 +123,7 @@ async function handleApiFootballMinimalDiagnostic(request, env = {}, fetchImpl =
   const url = `${DEFAULT_API_BASE}${endpointPath}`;
   let account = null, httpStatus = null, providerMessage = null, classification = null, ok = false;
   try {
-    const result = await requestApiFootballStatus({ url, headers: { accept: 'application/json', 'x-apisports-key': apiKey }, fetchImpl: guardedFetch(fetchImpl) });
+    const result = await requestApiFootballStatus({ url, headers: { accept: 'application/json', 'x-apisports-key': apiKey }, fetchImpl: guardedFetch(fetchImpl), lane: 'other_explicit' });
     account = result.account;
     httpStatus = result.httpStatus ?? 200;
     ok = true;
@@ -230,7 +230,7 @@ async function handleApiFootballLiveOddsDiagnostic(request, env = {}, fetchImpl 
   const liveFixturesUrl = `${base}/fixtures?live=all`;
   let liveFixturesRows = [], liveFixturesHttpStatus = null, liveFixturesError = null;
   try {
-    const payload = await requestApiFootballRows({ url: liveFixturesUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV });
+    const payload = await requestApiFootballRows({ url: liveFixturesUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV, lane: 'other_explicit' });
     liveFixturesRows = Array.isArray(payload?.response) ? payload.response : [];
     liveFixturesHttpStatus = 200;
   } catch (error) {
@@ -245,7 +245,7 @@ async function handleApiFootballLiveOddsDiagnostic(request, env = {}, fetchImpl 
   const oddsLiveUrl = `${base}/odds/live?fixture=${encodeURIComponent(probeFixture.fixtureId)}`;
   let oddsLiveRows = [], oddsLiveHttpStatus = null, oddsLiveError = null;
   try {
-    const payload = await requestApiFootballRows({ url: oddsLiveUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV });
+    const payload = await requestApiFootballRows({ url: oddsLiveUrl, headers, fetchImpl, returnPayload: true, store: env?.LIVE_KV, lane: 'other_explicit' });
     oddsLiveRows = Array.isArray(payload?.response) ? payload.response : [];
     oddsLiveHttpStatus = 200;
   } catch (error) {

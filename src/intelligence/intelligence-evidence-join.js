@@ -66,7 +66,10 @@ function legacyApiBase(env = {}) { const configured = text(env.BETPRO_API_FOOTBA
 function apiBase(env = {}) { return resolveApiFootballBaseUrl(env, legacyApiBase(env)); }
 function apiKey(env = {}) { const key = text(env.BETPRO_API_FOOTBALL_KEY); if (!key) throw new Error('provider_missing_env_BETPRO_API_FOOTBALL_KEY'); return key; }
 function endpoint(env, path, params = {}) { const url = new URL(`${apiBase(env)}${path}`); for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value); return url.toString(); }
-async function fetchApiFootball(env, path, params, fetchImpl = fetch) { return requestApiFootballRows({ url:endpoint(env,path,params),headers:{ accept:'application/json','x-apisports-key':apiKey(env) },fetchImpl }); }
+// lane:'prematch' -- joinIntelligenceEvidence (this module's only export used elsewhere) is
+// called exclusively from feed-pipeline.js's enrichWithIntelligence, itself gated to source==='remote'
+// (the real PREMATCH production cycle).
+async function fetchApiFootball(env, path, params, fetchImpl = fetch) { return requestApiFootballRows({ url:endpoint(env,path,params),headers:{ accept:'application/json','x-apisports-key':apiKey(env) },fetchImpl,lane:'prematch' }); }
 function kickoffOf(row = {}) { return Date.parse(row.fixture?.date || row.date || ''); }
 function matchingFixture(rows = [], opportunity = {}) { const kickoff = Date.parse(opportunity.kickoff || opportunity.startTime || ''); return rows.find(row => compatibleTeam(row.teams?.home?.name, opportunity.homeTeam || opportunity.home) && compatibleTeam(row.teams?.away?.name, opportunity.awayTeam || opportunity.away) && Number.isFinite(kickoff) && Number.isFinite(kickoffOf(row)) && Math.abs(kickoff - kickoffOf(row)) <= MAX_KICKOFF_SKEW_MS) || null; }
 function utcDateWithOffset(date, offsetDays) { return new Date(date.getTime() + offsetDays * 86400000).toISOString().slice(0, 10); }

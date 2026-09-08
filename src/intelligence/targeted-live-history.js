@@ -92,7 +92,7 @@ async function fetchTeamHistory(env={},teamId,{fetchImpl=fetch,nowMs=Date.now(),
   if(!key||!id)return{ready:false,teamId:id,fixtures:[],seasons:[],blockers:[!key?'API_FOOTBALL_KEY_REQUIRED':'TEAM_ID_REQUIRED'],cacheHit:false,archiveHit:false};
   const budget=await claimTargetedHistoryRequest(env,nowMs);
   const url=new URL('/fixtures',resolveApiFootballBaseUrl(env));url.searchParams.set('team',id);url.searchParams.set('last',String(MAX_FIXTURES));url.searchParams.set('status','FT-AET-PEN');
-  const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:store(env)});
+  const rows=await requestRows({url:url.toString(),headers:{accept:'application/json','x-apisports-key':key},fetchImpl,store:store(env),lane:'live'});
   const fixtures=list(rows).filter(completed).map(row=>compactFixture(row,id)).filter(item=>item.externalId&&item.season&&item.observedAt);
   const availableSeasons=seasons(fixtures),ready=fixtures.length>0&&availableSeasons.length>=2;
   const result={ready,teamId:id,fixtures,seasons:availableSeasons,fetchedAt:new Date(nowMs).toISOString(),source:'api-football-targeted-history-v1',blockers:ready?[]:['HISTORICAL_BASELINE_INCOMPLETE'],cacheHit:false,archiveHit:false,budget};

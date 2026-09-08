@@ -33,7 +33,7 @@ function enrichRecordPublicationEvidence(record={},audit={}){const telegram=orig
 async function officialFixture(env,fixtureId,options={}){
   const key=text(env.BETPRO_API_FOOTBALL_KEY||env.API_SPORTS_KEY);if(!key)return{ok:false,error:'API_FOOTBALL_KEY_REQUIRED'};
   const base=resolveApiFootballBaseUrl(env,text(env.BETPRO_API_FOOTBALL_BASE_URL)||API_BASE),requestRows=options.requestRows||requestApiFootballRows;
-  let rows;try{rows=await requestRows({url:`${base}/fixtures?id=${encodeURIComponent(fixtureId)}`,headers:{'x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:env?.LIVE_KV});}catch(error){return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE',detail:text(error?.message||error)};}
+  let rows;try{rows=await requestRows({url:`${base}/fixtures?id=${encodeURIComponent(fixtureId)}`,headers:{'x-apisports-key':key},fetchImpl:options.fetchImpl||fetch,store:env?.LIVE_KV,lane:'settlement'});}catch(error){return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE',detail:text(error?.message||error)};}
   const row=rows?.[0];if(!row)return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE'};
   const status=text(row?.fixture?.status?.short).toUpperCase();if(!['FT','AET','PEN'].includes(status))return{ok:false,error:'EVENT_NOT_FINISHED',status};
   const home=number(row?.goals?.home),away=number(row?.goals?.away);if(home===null||away===null)return{ok:false,error:'FINAL_SCORE_REQUIRED'};
