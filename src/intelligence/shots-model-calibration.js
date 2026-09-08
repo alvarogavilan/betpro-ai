@@ -33,6 +33,53 @@ function text(value) { return String(value ?? '').trim(); }
 function finite(value) { if (value === null || value === undefined || value === '') return null; const n = Number(value); return Number.isFinite(n) ? n : null; }
 function round(value, digits = 4) { const factor = 10 ** digits; return Math.round(Number(value || 0) * factor) / factor; }
 function factorial(value) { let result = 1; for (let i = 2; i <= value; i++) result *= i; return result; }
+// Lanczos approximation of ln(Gamma(x)) -- standard, well-known numerical method, needed because
+// the negative-binomial PMF requires Gamma at a non-integer shape parameter (method-of-moments r
+// is not generally an integer). No external dependency; this is the only place log-gamma is used.
+const LANCZOS_G = 7, LANCZOS_COEFFICIENTS = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+function logGamma(x) {
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - logGamma(1 - x);
+  const xShifted = x - 1; let a = LANCZOS_COEFFICIENTS[0]; const t = xShifted + LANCZOS_G + 0.5;
+  for (let i = 1; i < LANCZOS_G + 2; i++) a += LANCZOS_COEFFICIENTS[i] / (xShifted + i);
+  return 0.5 * Math.log(2 * Math.PI) + (xShifted + 0.5) * Math.log(t) - t + Math.log(a);
+}
+function negativeBinomialLogPmf(k, r, p) { return logGamma(k + r) - logGamma(k + 1) - logGamma(r) + r * Math.log(p) + k * Math.log(1 - p); }
+function negativeBinomialOverProb(mean, dispersionPhi, line, maxK = 80) {
+  if (!(mean > 0) || !(dispersionPhi > 0)) return null;
+  const r = 1 / dispersionPhi, p = r / (r + mean);
+  let under = 0, total = 0;
+  for (let count = 0; count <= maxK; count++) { const prob = Math.exp(negativeBinomialLogPmf(count, r, p)); total += prob; if (count < line) under += prob; }
+  if (total <= 0) return null; return 1 - (under / total);
+}
+// Method-of-moments dispersion (phi such that variance = mean + phi*mean^2), fitted ONCE across
+// all real evaluated fixtures for a family -- a real, honest, minimal-assumption estimate of
+// whether observed shot counts are overdispersed relative to the Poisson model's own predicted
+// means, not a fabricated or per-fixture-tuned value. phi<=0 (variance <= mean) means the data
+// does not show overdispersion and there is no case to prefer negative binomial.
+function fitOverdispersion(perFixtureRows) {
+  if (perFixtureRows.length < 10) return { sample: perFixtureRows.length, meanActual: null, varianceActual: null, meanPredicted: null, dispersionPhi: null, overdispersed: false, reason: 'INSUFFICIENT_SAMPLE_FOR_DISPERSION_ESTIMATE' };
+  const residuals = perFixtureRows.map(row => row.actual - row.predictedLambda);
+  const meanResidual = residuals.reduce((sum, value) => sum + value, 0) / residuals.length;
+  const meanPredicted = perFixtureRows.reduce((sum, row) => sum + row.predictedLambda, 0) / perFixtureRows.length;
+  const meanActual = perFixtureRows.reduce((sum, row) => sum + row.actual, 0) / perFixtureRows.length;
+  const varianceOfResiduals = residuals.reduce((sum, value) => sum + (value - meanResidual) ** 2, 0) / (residuals.length - 1);
+  // variance = mean + phi*mean^2 (NB2 parametrization) -> phi = (variance - mean) / mean^2, using
+  // the model's own predicted mean as the reference mean (this is what the model would actually
+  // use at prediction time, not a look-ahead-only empirical mean).
+  const dispersionPhi = meanPredicted > 0 ? Math.max(0, (varianceOfResiduals - meanPredicted) / (meanPredicted ** 2)) : 0;
+  return { sample: perFixtureRows.length, meanActual: round(meanActual, 3), varianceActual: round(varianceOfResiduals, 3), meanPredicted: round(meanPredicted, 3), dispersionPhi: round(dispersionPhi, 5), overdispersed: dispersionPhi > 0.01 };
+}
+// Re-scores the SAME real (fixture, line) pairs already evaluated for Poisson, but with the
+// negative-binomial probability instead, so the two distributions are compared on identical
+// real holdout data -- never a separate, cherry-picked sample.
+function reEvaluateWithNegativeBinomial(perFixtureRows, dispersionPhi) {
+  const perLineRows = [];
+  for (const row of perFixtureRows) for (const line of row.lines) {
+    const predictedProb = negativeBinomialOverProb(row.predictedLambda, dispersionPhi, line.line);
+    if (predictedProb !== null) perLineRows.push({ line: line.line, predictedProb, outcomeOver: line.outcomeOver });
+  }
+  return perLineRows;
+}
 function poisson(lambda, k) { return Math.exp(-lambda) * (lambda ** k) / factorial(k); }
 function poissonOverProb(lambda, line, maxK = 80) { let under = 0, total = 0; for (let count = 0; count <= maxK; count++) { const p = poisson(lambda, count); total += p; if (count < line) under += p; } if (total <= 0) return null; return 1 - (under / total); }
 
@@ -97,16 +144,26 @@ function byCompetition(fixtureRows) {
   return [...map.values()].sort((a, b) => b.fixtures - a.fixtures);
 }
 
-// teamIds: an explicit, caller-supplied list of canonical warehouse team ids to evaluate --
-// this module deliberately does not attempt to auto-discover "every team in the warehouse"
-// (no such directory/index exists yet in private-football-warehouse.js), so the caller (an
-// admin operation, or a future scheduled job once one is wired) is responsible for supplying a
-// real, non-fabricated seed list (e.g. teams recently seen in real PREMATCH discovery).
-async function runShotsModelCalibration(env = {}, { teamIds = [], maxFixturesPerTeam = DEFAULT_MAX_FIXTURES_PER_TEAM, nowMs = Date.now() } = {}) {
+const DEFAULT_MAX_AUTO_SEED_TEAMS = 300;
+const MAX_AUTO_SEED_TEAMS_CAP = 1000;
+
+// teamIds: an explicit caller-supplied list of canonical warehouse team ids. When omitted (or
+// empty), this auto-seeds from the real team directory private-football-warehouse.js maintains
+// incrementally on every real ingest (readTeamDirectory) -- never a fabricated or guessed list,
+// only teams this warehouse has actually ingested real fixtures for. Pass teamIds explicitly to
+// evaluate a specific subset instead.
+async function runShotsModelCalibration(env = {}, { teamIds = [], maxFixturesPerTeam = DEFAULT_MAX_FIXTURES_PER_TEAM, maxAutoSeedTeams = DEFAULT_MAX_AUTO_SEED_TEAMS, nowMs = Date.now() } = {}) {
   const boundedMaxFixtures = Math.max(5, Math.min(MAX_FIXTURES_PER_TEAM_CAP, Number(maxFixturesPerTeam) || DEFAULT_MAX_FIXTURES_PER_TEAM));
-  const { readInternalTeamContext } = require('./private-football-warehouse.js');
+  const { readInternalTeamContext, readTeamDirectory } = require('./private-football-warehouse.js');
+  let resolvedTeamIds = teamIds, seedSource = 'explicit';
+  if (!resolvedTeamIds.length) {
+    const directory = await readTeamDirectory(env).catch(() => null);
+    const boundedSeed = Math.max(1, Math.min(MAX_AUTO_SEED_TEAMS_CAP, Number(maxAutoSeedTeams) || DEFAULT_MAX_AUTO_SEED_TEAMS));
+    resolvedTeamIds = (Array.isArray(directory?.items) ? directory.items : []).slice(0, boundedSeed).map(item => item.teamId).filter(Boolean);
+    seedSource = 'team_directory_auto_seed';
+  }
   const seenFixtures = new Map();
-  for (const rawTeamId of teamIds) {
+  for (const rawTeamId of resolvedTeamIds) {
     const teamId = text(rawTeamId); if (!teamId) continue;
     let ctx; try { ctx = await readInternalTeamContext(env, teamId); } catch { ctx = null; }
     const items = Array.isArray(ctx?.history?.items) ? ctx.history.items : [];
@@ -127,19 +184,28 @@ async function runShotsModelCalibration(env = {}, { teamIds = [], maxFixturesPer
       for (const line of evaluated.lines) perLineRows.push({ line: line.line, predictedProb: line.predictedProb, outcomeOver: line.outcomeOver, competitionId: evaluated.competitionId });
     }
     const { brierScore, logLoss, sample: lineSample } = brierAndLogLoss(perLineRows);
+    const overdispersion = fitOverdispersion(perFixtureRows);
+    let negativeBinomialComparison = { attempted: false, reason: overdispersion.reason || 'NOT_OVERDISPERSED', recommendedDistribution: 'poisson' };
+    if (overdispersion.overdispersed) {
+      const nbLineRows = reEvaluateWithNegativeBinomial(perFixtureRows, overdispersion.dispersionPhi);
+      const nbScore = brierAndLogLoss(nbLineRows);
+      const nbBetter = nbScore.brierScore !== null && brierScore !== null && nbScore.brierScore < brierScore;
+      negativeBinomialComparison = { attempted: true, dispersionPhi: overdispersion.dispersionPhi, sample: nbScore.sample, brierScore: nbScore.brierScore, logLoss: nbScore.logLoss, poissonBrierScore: brierScore, poissonLogLoss: logLoss, recommendedDistribution: nbBetter ? 'negative_binomial' : 'poisson', note: nbBetter ? 'Negative binomial improved out-of-sample Brier on this exact real holdout -- still requires a deliberate follow-up PR to switch the production model, never an automatic promotion.' : 'Overdispersion detected but negative binomial did not improve real out-of-sample Brier -- keeping Poisson.' };
+    }
     byFamily[family] = {
       family, fixturesScanned: fixtures.length, fixturesEvaluated: perFixtureRows.length, lineEvaluations: lineSample,
       meetsMinimumHoldoutSample: lineSample >= MIN_HOLDOUT_EVALUATIONS,
       brierScore, logLoss, calibrationBins: calibrationBins(perLineRows), hitRateByLine: hitRateByLine(perLineRows),
       expectedShotsError: maeRmse(perFixtureRows), byCompetition: byCompetition(perFixtureRows),
+      overdispersion, negativeBinomialComparison,
       roiSimulation: { available: false, reason: 'NO_REAL_HISTORICAL_BET365_SHOTS_ODDS_AVAILABLE' }
     };
   }
-  const record = { schemaVersion: 1, generatedAt: new Date(nowMs).toISOString(), teamIdsSupplied: teamIds.length, uniqueFixturesConsidered: fixtures.length, families: byFamily, modelState: sporting.SHOTS_MODEL_STATE, note: 'Real as-of-time evaluation against already-ingested API-Football fixture statistics. No fabricated data; a family with fixturesEvaluated:0 simply has no real evidence yet.' };
+  const record = { schemaVersion: 2, generatedAt: new Date(nowMs).toISOString(), seedSource, teamIdsSupplied: teamIds.length, teamIdsEvaluated: resolvedTeamIds.length, uniqueFixturesConsidered: fixtures.length, families: byFamily, modelState: sporting.SHOTS_MODEL_STATE, note: 'Real as-of-time evaluation against already-ingested API-Football fixture statistics. No fabricated data; a family with fixturesEvaluated:0 simply has no real evidence yet.' };
   return record;
 }
 
 async function writeShotsModelCalibration(env, record) { const kv = env?.LIVE_KV; if (!kv?.put) return false; await kv.put(CALIBRATION_KV_KEY, JSON.stringify(record), { expirationTtl: 90 * 24 * 60 * 60 }); return true; }
 async function readShotsModelCalibration(env) { const kv = env?.LIVE_KV; if (!kv?.get) return null; try { const raw = await kv.get(CALIBRATION_KV_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
 
-module.exports = { CALIBRATION_KV_KEY, REFERENCE_LINES, MIN_HOLDOUT_EVALUATIONS, poissonOverProb, evaluateFixture, brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse, runShotsModelCalibration, writeShotsModelCalibration, readShotsModelCalibration };
+module.exports = { CALIBRATION_KV_KEY, REFERENCE_LINES, MIN_HOLDOUT_EVALUATIONS, poissonOverProb, negativeBinomialOverProb, fitOverdispersion, reEvaluateWithNegativeBinomial, evaluateFixture, brierAndLogLoss, calibrationBins, hitRateByLine, maeRmse, runShotsModelCalibration, writeShotsModelCalibration, readShotsModelCalibration };

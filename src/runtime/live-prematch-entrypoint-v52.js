@@ -12,6 +12,7 @@ import { runLegacyManualLiveSettlementReconciliation } from '../operations/legac
 import { liveAuditResponse, summarizeGovernedLiveAudit, writeLiveAuditRecord } from '../operations/live-daily-audit-ledger.js';
 import { settlementOperationalStatusResponse } from '../operations/settlement-operational-status.js';
 import { settleLiveObservations, liveLearningStatusResponse } from '../operations/live-observation-learning.js';
+import { settleShotsShadowObservations } from '../intelligence/shots-shadow-observations.js';
 import { runBet365FootballMirrorCycle } from '../operations/bet365-football-mirror-cycle.js';
 import { readBet365FootballMirrorIndex, readBet365FootballMirrorEvent, readBet365FootballMirrorStatus } from '../ingestion/bet365-football-raw-mirror.js';
 
@@ -71,7 +72,7 @@ export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/warehouse-coverage')return warehouseCoverageResponse(env);if(path==='/health/bet365-mirror')return bet365MirrorHealthResponse(env);if(path==='/api/admin/bet365-mirror/run')return bet365MirrorRunResponse(request,env);if(path==='/api/admin/bet365-mirror/event')return bet365MirrorEventResponse(request,env);if(path==='/live/player-props-status')return playerPropStatusResponse(env);if(path==='/live/fast-status'||path==='/live/now')return fastLiveStatusResponse(env);if(path==='/live/audit-today')return liveAuditResponse(env);if(path==='/live/settlement-status')return settlementOperationalStatusResponse(env);if(path==='/live/learning-status')return liveLearningStatusResponse(env);return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){
     if(controller?.cron===FAST_LIVE_CRON){const cycle=runFastLiveCycle(env,{nowMs:scheduledTime(controller)});scheduleIdleWarehouseAfterFast({cycle,controller,env,ctx});return cycle;}
-    if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)}),settleLiveObservations(env,{nowMs:scheduledTime(controller)})]);
+    if(controller?.cron===SETTLEMENT_CRON)return Promise.allSettled([runtime.scheduled(controller,env,ctx),runLegacyManualLiveSettlementReconciliation(env,{nowMs:scheduledTime(controller)}),settleLiveObservations(env,{nowMs:scheduledTime(controller)}),settleShotsShadowObservations(env,{nowMs:scheduledTime(controller)})]);
     const cycle=runtime.scheduled(controller,env,ctx);
     schedulePlayerPropsAfterLive({cycle,controller,env,ctx});
     scheduleDailyWarehouseRefreshAfterLive({cycle,controller,env,ctx});
