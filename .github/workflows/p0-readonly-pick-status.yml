@@ -75,6 +75,16 @@ jobs:
             "$base/live/settlement-status"
           jq -e . live-settlement-status.json >/dev/null
 
+          # 2026-09-06 (CTO P0): "los lives son constantes, debe haber oportunidades seguras en
+          # algun sitio, se estara estancando" -- the automatic every-minute fast LIVE cycle
+          # already computes a real, exact bookmaker/market/selection/line/period filter cascade
+          # per candidate fixture (why LIVE_MARKET_QUOTES_REQUIRED fires), but nothing ever read
+          # it back out. Public, zero-cost (pure KV read), no admin token required.
+          curl --fail-with-body --silent --show-error --location \
+            --output live-fast-status.json \
+            "$base/live/fast-status"
+          jq -e . live-fast-status.json >/dev/null
+
       - name: Build strict allow-list P0 summary
         shell: bash
         run: |
@@ -84,11 +94,40 @@ jobs:
           const d=JSON.parse(fs.readFileSync('matching-diagnostics.json','utf8'));
           const learning=JSON.parse(fs.readFileSync('live-learning-status.json','utf8'));
           const settlement=JSON.parse(fs.readFileSync('live-settlement-status.json','utf8'));
+          const fastLive=JSON.parse(fs.readFileSync('live-fast-status.json','utf8'));
           const pm=p?.pickLanes?.prematch||{};
           const lv=p?.pickLanes?.live||{};
           const recovery=pm?.bet365ReferenceRecovery||{};
           const stats=d?.statisticsRecovery||{};
           const reasons=stats?.eligibilityReasons||{};
+          // 2026-09-06 (CTO P0): "los lives son constantes, debe haber oportunidades seguras en
+          // algun sitio, se estara estancando" -- the automatic every-minute fast LIVE cycle
+          // already computes a real, exact bookmaker/market/selection/line/period filter cascade
+          // per candidate fixture. Odds/prices/probabilities/EV/edge are intentionally dropped
+          // here (this workflow never exposes odds) -- only match counts and rejection reasons,
+          // which are exactly what's needed to see whether a candidate died at Bet365 presence,
+          // market family, selection, line or period.
+          const fastLiveEvents=Array.isArray(fastLive?.latest?.scan?.candidateFilterDiagnostics)?fastLive.latest.scan.candidateFilterDiagnostics:[];
+          const safeFastLiveCandidates=fastLiveEvents.slice(0,8).map(x=>({
+            fixtureId:x?.fixtureId??null,
+            blocker:x?.blocker||null,
+            totalNormalizedQuotes:Number(x?.totalNormalizedQuotes||0),
+            totalBet365Quotes:Number(x?.totalBet365Quotes||0),
+            candidateFilters:(Array.isArray(x?.candidateFilters)?x.candidateFilters:[]).slice(0,6).map(f=>({
+              requested:f?.requested||null,
+              matchesAfterBookmaker:Number(f?.matchesAfterBookmaker||0),
+              matchesAfterMarket:Number(f?.matchesAfterMarket||0),
+              matchesAfterSelection:Number(f?.matchesAfterSelection||0),
+              matchesAfterLine:Number(f?.matchesAfterLine||0),
+              matchesAfterPeriod:Number(f?.matchesAfterPeriod||0),
+              verified:f?.verified===true
+            })),
+            evaluatedMarkets:(Array.isArray(x?.evaluatedMarkets)?x.evaluatedMarkets:[]).slice(0,6).map(m=>({
+              market:m?.market||null,selection:m?.selection||null,line:m?.line??null,period:m?.period||null,
+              selectionEligible:m?.selectionEligible===true,
+              rejectionReasons:Array.isArray(m?.rejectionReasons)?m.rejectionReasons:[]
+            }))
+          }));
           const providers=Array.isArray(p?.observability?.providers)?p.observability.providers:[];
           const safeProviders=providers.map(x=>({
             provider:String(x?.provider||''),
@@ -191,7 +230,8 @@ jobs:
                   STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING:Number(reasons?.STATS_ALREADY_PRESENT_OR_NOT_MARKED_MISSING||0),
                   ELIGIBLE:Number(reasons?.ELIGIBLE||0)
                 }
-              }
+              },
+              fastCycleCandidateDiagnostics:safeFastLiveCandidates
             },
             providers:safeProviders,
             historicalPerformance:{
