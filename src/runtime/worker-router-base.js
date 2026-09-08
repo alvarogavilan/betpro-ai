@@ -165,6 +165,14 @@ function leagueDiscoveryFromCachedFeed(cached){
     prioritizedSportKeys:Array.isArray(discovery.prioritizedSportKeys)?discovery.prioritizedSportKeys:[],
     selectedSportKeys:Array.isArray(discovery.selectedSportKeys)?discovery.selectedSportKeys:[],
     successfulSportKeys:Array.isArray(discovery.successfulSportKeys)?discovery.successfulSportKeys:[],
+    // 2026-09-06 (CTO P0, real production evidence): "por que solo veo una liga si consultasteis
+    // 20 ligas reales" -- per-sport-key real event counts (before/after the real 24h prematch
+    // window filter), sport keys and integer counts only, aggregate-only, no odds/team/candidate
+    // identity -- distinguishes a real, benign fixture-calendar gap (a league with zero real
+    // fixtures in the next 24h right now) from a real downstream bug (fixtures existed but never
+    // reached an opportunity).
+    rawEventsBySportKey:discovery.rawEventsBySportKey&&typeof discovery.rawEventsBySportKey==='object'?discovery.rawEventsBySportKey:{},
+    eventsWithinWindowBySportKey:discovery.eventsWithinWindowBySportKey&&typeof discovery.eventsWithinWindowBySportKey==='object'?discovery.eventsWithinWindowBySportKey:{},
     overlappingSports:Number(discovery.overlappingSports||0),
     competitionTargetedSports:Number(discovery.competitionTargetedSports||0),
     eventRequestFailures:Array.isArray(discovery.eventRequestFailures)?discovery.eventRequestFailures.map(row=>({sportKey:row?.sportKey||null,error:row?.error||null})):[],

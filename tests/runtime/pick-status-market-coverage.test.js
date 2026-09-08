@@ -44,6 +44,8 @@ function cachedFeedResult(){
         prioritizedSportKeys:['soccer_epl','soccer_spain_la_liga','soccer_netherlands_eredivisie'],
         selectedSportKeys:['soccer_netherlands_eredivisie'],
         successfulSportKeys:['soccer_netherlands_eredivisie'],
+        rawEventsBySportKey:{soccer_netherlands_eredivisie:12},
+        eventsWithinWindowBySportKey:{soccer_netherlands_eredivisie:12},
         overlappingSports:0,
         competitionTargetedSports:0,
         eventRequestFailures:[],
@@ -145,6 +147,12 @@ test('public pick status surfaces the real, already-computed league-discovery di
   assert.deepEqual(status.leagueDiscovery.prioritizedSportKeys,['soccer_epl','soccer_spain_la_liga','soccer_netherlands_eredivisie']);
   assert.equal(status.leagueDiscovery.oddsRequestFailures.length,1);
   assert.equal(status.leagueDiscovery.oddsRequestFailures[0].sportKey,'soccer_epl');
+  // 2026-09-06 (CTO P0, real production evidence): "por que solo veo una liga si consultasteis
+  // 20 ligas reales" -- real per-league event counts before/after the 24h prematch window filter
+  // must also reach this same public status, so a benign fixture-calendar gap (no real fixtures
+  // in the next 24h right now) can be told apart from a real downstream bug.
+  assert.deepEqual(status.leagueDiscovery.rawEventsBySportKey,{soccer_netherlands_eredivisie:12});
+  assert.deepEqual(status.leagueDiscovery.eventsWithinWindowBySportKey,{soccer_netherlands_eredivisie:12});
   assert.equal(status.safety.leagueDiscoveryAggregateOnly,true);
 });
 
