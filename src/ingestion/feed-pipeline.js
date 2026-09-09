@@ -336,7 +336,34 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
     return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:String(error?.message||error),diagnostics:{...primaryDiagnostics,fallback:'odds-api-io',fallbackError:String(error?.message||error),...governedDiagnostics,recoveryRequests:0,reusedBet365References:0}}};
   }
 }
-function appendBet365ReferenceQuotes(items=[]){const input=Array.isArray(items)?items:[],output=[...input],seen=new Set(input.filter(item=>canonicalBookmakerKey(item.bookmaker)==='bet365').map(dedupKey));for(const item of input){if(!hasValidBet365Reference(item))continue;const ref=item.bet365Reference;if(!ref||String(ref.bookmaker||'').toLowerCase()!=='bet365')continue;const quote={...item,bookmaker:'Bet365',provider:'Bet365',market:ref.market||item.market,family:ref.family||item.family,period:ref.period||item.period||'full_match',line:Number.isFinite(Number(ref.line))?Number(ref.line):(Number.isFinite(Number(item.line))?Number(item.line):null),team:ref.team||item.team||null,player:ref.player||item.player||null,selection:ref.selection||item.selection,odd:Number(ref.decimalOdd),entryOdd:Number(ref.decimalOdd),currentOdd:Number(ref.decimalOdd),quoteTimestamp:ref.quoteTimestamp,bet365Reference:ref};const key=dedupKey(quote);if(seen.has(key))continue;seen.add(key);output.push(quote);}return output;}
+// 2026-09-10 (P0, real production evidence: 4,623 real stale_quote rejections in a single cycle
+// with Bet365 fallback recovery joining 0 rows): this used to seed a `seen` dedup set from every
+// native bet365-bookmaker row BEFORE any freshness check, then skip adding a derived quote from a
+// freshly recovered bet365Reference whenever its dedupKey (eventId+market+selection+bookmaker)
+// already matched an existing -- possibly stale -- native row. A stale native Bet365 quote and a
+// freshly recovered Bet365 reference for the exact same market/selection always collide on that
+// same key, so the stale one (already in `output` from the initial spread) permanently eclipsed
+// the fresh one, which was silently dropped before ever reaching buildMarketConsensus's own
+// freshness gate. Now every real Bet365-labeled candidate for a given exact identity (native rows
+// and reference-recovered rows alike) is compared by real quote age, and only the single freshest
+// one survives -- never two, never an arbitrary "first seen". This never changes MAX_QUOTE_AGE_MS
+// (<=900s) itself, only which exact quote gets judged against it.
+function appendBet365ReferenceQuotes(items=[],nowMs=Date.now()){
+  const input=Array.isArray(items)?items:[],passthrough=[],bestByKey=new Map();
+  const considerBet365Candidate=(quote)=>{
+    const key=dedupKey(quote),rawAge=quoteAgeMs(quote.quoteTimestamp,nowMs),age=Number.isFinite(rawAge)?rawAge:Infinity,existing=bestByKey.get(key);
+    if(!existing||age<existing.age)bestByKey.set(key,{quote,age});
+  };
+  for(const item of input){if(canonicalBookmakerKey(item.bookmaker)==='bet365')considerBet365Candidate(item);else passthrough.push(item);}
+  for(const item of input){
+    if(!hasValidBet365Reference(item))continue;
+    const ref=item.bet365Reference;
+    if(!ref||String(ref.bookmaker||'').toLowerCase()!=='bet365')continue;
+    const quote={...item,bookmaker:'Bet365',provider:'Bet365',market:ref.market||item.market,family:ref.family||item.family,period:ref.period||item.period||'full_match',line:Number.isFinite(Number(ref.line))?Number(ref.line):(Number.isFinite(Number(item.line))?Number(item.line):null),team:ref.team||item.team||null,player:ref.player||item.player||null,selection:ref.selection||item.selection,odd:Number(ref.decimalOdd),entryOdd:Number(ref.decimalOdd),currentOdd:Number(ref.decimalOdd),quoteTimestamp:ref.quoteTimestamp,bet365Reference:ref};
+    considerBet365Candidate(quote);
+  }
+  return[...passthrough,...[...bestByKey.values()].map(entry=>entry.quote)];
+}
 async function enrichWithIntelligence({accepted,env,source,fetchImpl,onSubStage}){const input=Array.isArray(accepted)?accepted:[];if(source!=='remote')return{accepted:input,metrics:{requested:false,joined:0,failed:0,skippedBlocked:0,errors:[]}};const nowMs=Date.now(),eligible=[],blocked=[];for(const item of input){if(stillPlausiblePick(item,nowMs))eligible.push(item);else blocked.push(item);}if(!eligible.length)return{accepted:input,metrics:{requested:false,joined:0,failed:0,skippedBlocked:blocked.length,skippedCheapGate:blocked.length,candidatesRequested:0,errors:[]}};const eligibleIds=new Set(eligible.map(item=>item.opportunityId)),joined=await joinIntelligenceEvidence(eligible,env,fetchImpl||fetch,onSubStage),byId=new Map(joined.opportunities.map(item=>[item.opportunityId,item])),output=input.map(item=>eligibleIds.has(item.opportunityId)?(byId.get(item.opportunityId)||item):item);return{accepted:output,metrics:{...joined.metrics,skippedBlocked:blocked.length,skippedCheapGate:blocked.length,candidatesRequested:eligible.length}};}
 // 2026-08-14 CEO diagnostic directive: a real audit-only scan hit a real HTTP 503 (Cloudflare
 // wall-clock limit) after 226s -- before this, only the total durationMs was visible, with no
