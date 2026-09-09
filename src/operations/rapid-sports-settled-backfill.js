@@ -3,7 +3,7 @@ import {normalizeRecord} from '../intelligence/rapid-sports-history-warehouse.js
 
 const BASE_URL='https://api.odds-api.io/v3';
 const PREFIX='operations:rapid-sports-settled-backfill:v1:';
-const TTL_SECONDS=30*24*60*60;
+const TTL_SECONDS=365*24*60*60;
 const MAX_EVENTS_PER_SPORT=1500;
 const text=v=>String(v??'').trim();
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;

@@ -1,5 +1,5 @@
 const PREFIX='operations:bet365-multisport-opening-ledger:v1:';
-const TTL_SECONDS=14*24*60*60;
+const TTL_SECONDS=365*24*60*60;
 const MAX_MARKETS_PER_EVENT=500;
 const MAX_INDEX_EVENTS=500;
 const text=value=>String(value??'').trim();
