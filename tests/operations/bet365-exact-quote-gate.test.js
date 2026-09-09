@@ -32,3 +32,61 @@ test('same line but stale/wrong candidate odds is blocked',async()=>{
   assert.equal(result.ok,false);
   assert.deepEqual(result.blockers,['BET365_EXACT_ODD_MISMATCH']);
 });
+
+// 2026-09-09 (P0, real production evidence): the pre-built mirror index is an unguided sample of
+// odds-api.io's first ~20-40 pending events -- a real accepted candidate whose fixture simply
+// wasn't in that arbitrary sample must not die here with BET365_MIRROR_FIXTURE_NOT_FOUND when a
+// real, verifiable Bet365 quote for it is genuinely fetchable right now. These prove the on-demand
+// fallback finds it, verifies it with the exact same rigor, and persists it into the mirror.
+test('a fixture missing from the mirror index is resolved on demand via the real odds-api.io catalog',async()=>{
+  const kv=new MemoryKV();
+  const testEnv={LIVE_KV:kv,BETPRO_ODDS_API_IO_KEY:'test-key'};
+  const nowMs=Date.parse(NOW);
+  const fetchImpl=async(url)=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v3/events'){
+      return{ok:true,status:200,json:async()=>[{id:'sevilla-betis',date:'2026-09-07T19:00:00.000Z',home:'Sevilla FC',away:'Real Betis',league:{name:'La Liga'}}]};
+    }
+    if(parsed.pathname==='/v3/odds'){
+      assert.equal(parsed.searchParams.get('eventId'),'sevilla-betis');
+      return{ok:true,status:200,json:async()=>({id:'sevilla-betis',home:'Sevilla FC',away:'Real Betis',date:'2026-09-07T19:00:00.000Z',bookmakers:{Bet365:[{name:'Match Winner',updatedAt:NOW,odds:[{selection:'home',odds:2.10},{selection:'draw',odds:3.20},{selection:'away',odds:3.60}]}]}})};
+    }
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result=await verifyExactBet365Quote(testEnv,{fixtureId:'af-999',homeTeam:'Sevilla FC',awayTeam:'Real Betis',kickoff:'2026-09-07T19:00:00.000Z',market:'match_winner',selection:'home',line:null,odds:2.10},{nowMs,fetchImpl});
+  assert.equal(result.ok,true);
+  assert.equal(result.verified.decimalOdd,2.10);
+  const persisted=await kv.get('operations:bet365-football-raw-mirror:event:v1:sevilla-betis');
+  assert.ok(persisted,'on-demand match should persist into the shared mirror storage');
+});
+
+// 2026-09-09 (P0, real bug): Number(null)===0 made lineEq(undefined, null) compare a missing
+// quote line against a fabricated 0 instead of null, so every no-line market family (match_winner,
+// btts, double_chance, draw_no_bet) always failed this gate even with an exact, fresh, correct
+// Bet365 quote. This exercises the ORIGINAL pre-built-index path (not the on-demand fallback) to
+// prove the fix independently of it.
+test('a real no-line match_winner candidate matches its Bet365 quote (line:null on both sides)',async()=>{
+  const eventId='sevilla-betis';
+  const index={schemaVersion:1,updatedAt:NOW,events:[{eventId,homeTeam:'Sevilla FC',awayTeam:'Real Betis',startsAt:'2026-09-07T19:00:00.000Z',capturedAt:NOW,marketCount:1}]};
+  const snap={schemaVersion:1,source:'odds-api.io',bookmaker:'Bet365',sport:'football',eventId,homeTeam:'Sevilla FC',awayTeam:'Real Betis',startsAt:'2026-09-07T19:00:00.000Z',capturedAt:NOW,payloadUpdatedAt:NOW,marketCount:1,markets:[{name:'Match Winner',updatedAt:NOW,odds:[{selection:'home',odds:2.10},{selection:'draw',odds:3.20},{selection:'away',odds:3.60}]}]};
+  const testEnv={LIVE_KV:new MemoryKV([
+    ['operations:bet365-football-raw-mirror:index:v1',JSON.stringify(index)],
+    [`operations:bet365-football-raw-mirror:event:v1:${encodeURIComponent(eventId)}`,JSON.stringify(snap)]
+  ])};
+  const result=await verifyExactBet365Quote(testEnv,{fixtureId:eventId,homeTeam:'Sevilla FC',awayTeam:'Real Betis',kickoff:'2026-09-07T19:00:00.000Z',market:'match_winner',selection:'home',line:null,odds:2.10},{nowMs:Date.parse(NOW)});
+  assert.equal(result.ok,true);
+  assert.equal(result.verified.decimalOdd,2.10);
+});
+
+test('on-demand fallback never fabricates a match and stays fail-closed when no real fixture matches',async()=>{
+  const kv=new MemoryKV();
+  const testEnv={LIVE_KV:kv,BETPRO_ODDS_API_IO_KEY:'test-key'};
+  const fetchImpl=async(url)=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/v3/events')return{ok:true,status:200,json:async()=>[{id:'unrelated',date:'2026-09-07T19:00:00.000Z',home:'Unrelated FC',away:'Other United',league:{name:'Somewhere'}}]};
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result=await verifyExactBet365Quote(testEnv,{fixtureId:'af-999',homeTeam:'Sevilla FC',awayTeam:'Real Betis',kickoff:'2026-09-07T19:00:00.000Z',market:'match_winner',selection:'home',line:null,odds:2.10},{nowMs:Date.parse(NOW),fetchImpl});
+  assert.equal(result.ok,false);
+  assert.deepEqual(result.blockers,['BET365_MIRROR_FIXTURE_NOT_FOUND']);
+});
