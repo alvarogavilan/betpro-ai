@@ -4,7 +4,7 @@ import {classifyVerifiedEsportsFormat} from './esports-format-segmentation.js';
 const SPORTS={ESPORTS:'esports',TABLE_TENNIS:'table_tennis'};
 const MIRROR_SPORTS={ESPORTS:'esports',TABLE_TENNIS:'table-tennis'};
 const STORE_PREFIX='intelligence:rapid-sports-history:v1:';
-const TTL_SECONDS=30*24*60*60;
+const TTL_SECONDS=365*24*60*60;
 const text=v=>String(v??'').trim();
 const lower=v=>text(v).toLowerCase();
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
