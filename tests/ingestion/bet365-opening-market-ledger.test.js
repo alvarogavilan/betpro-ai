@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordBet365MarketOpenings, readBet365OpeningEvent } from '../../src/ingestion/bet365-opening-market-ledger.js';
+import { recordBet365MarketOpenings, readBet365OpeningEvent, MAX_HISTORY_POINTS_PER_MARKET } from '../../src/ingestion/bet365-opening-market-ledger.js';
 import { persistBet365FootballRawPayload } from '../../src/ingestion/bet365-football-raw-mirror.js';
 
 class MemoryKV{constructor(){this.map=new Map();}async get(key){return this.map.get(key)??null;}async put(key,value){this.map.set(key,value);}}
@@ -14,6 +14,21 @@ test('records first seen market snapshot and later movement without losing the o
   assert.equal(second.newMarkets,0);assert.equal(second.changedMarkets,1);
   const stored=await readBet365OpeningEvent(env,'evt-1');
   assert.equal(stored.markets[0].opening.odds[0].over,'2.40');assert.equal(stored.markets[0].current.odds[0].over,'2.05');assert.equal(stored.markets[0].changeCount,1);assert.equal(stored.markets[0].firstSeenAt,'2026-09-07T00:00:00.000Z');assert.equal(stored.markets[0].lastChangedAt,'2026-09-07T00:00:10.000Z');
+  assert.deepEqual(stored.markets[0].history.map(point=>point.snapshot.odds[0].over),['2.40','2.05']);
+});
+
+test('does not duplicate unchanged captures but retains every actual bounded price movement',async()=>{
+  const kv=new MemoryKV(),env={LIVE_KV:kv};
+  const market=(at,over)=>[{name:'Totals',updatedAt:at,odds:[{hdp:2.5,over,under:'1.80'}]}];
+  await recordBet365MarketOpenings(env,snap(market('2026-09-07T00:00:00Z','2.40')),Date.parse('2026-09-07T00:00:00Z'));
+  // Identical provider snapshot: same updatedAt and odds, so it is not a new market movement.
+  await recordBet365MarketOpenings(env,snap(market('2026-09-07T00:00:00Z','2.40')),Date.parse('2026-09-07T00:00:05Z'));
+  await recordBet365MarketOpenings(env,snap(market('2026-09-07T00:00:10Z','2.20')),Date.parse('2026-09-07T00:00:10Z'));
+  await recordBet365MarketOpenings(env,snap(market('2026-09-07T00:00:20Z','2.05')),Date.parse('2026-09-07T00:00:20Z'));
+  const stored=await readBet365OpeningEvent(env,'evt-1'),row=stored.markets[0];
+  assert.equal(row.changeCount,2);
+  assert.deepEqual(row.history.map(point=>point.snapshot.odds[0].over),['2.40','2.20','2.05']);
+  assert.equal(MAX_HISTORY_POINTS_PER_MARKET,128);
 });
 
 test('raw mirror automatically feeds the opening ledger',async()=>{
