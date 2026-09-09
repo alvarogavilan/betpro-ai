@@ -3,6 +3,7 @@ import {
   readBet365FootballMirrorIndex,
   writeBet365FootballMirrorStatus
 } from '../ingestion/bet365-football-raw-mirror.js';
+import { knownUpstreamOddsApiIoRateLimit } from '../ingestion/odds-api-io-bet365-resilient-adapter.js';
 
 const BASE_URL='https://api.odds-api.io/v3';
 const MAX_MULTI_EVENT_IDS=10;
@@ -41,6 +42,28 @@ async function runBet365FootballMirrorCycle(env={},options={}){
   const limit=eventLimit(options.maxEvents??env?.BETPRO_BET365_FOOTBALL_MIRROR_EVENT_LIMIT);
   if(!apiKey){
     const status={schemaVersion:1,at,ok:false,reason:'BETPRO_ODDS_API_IO_KEY_MISSING',catalogRequests:0,oddsBatchRequests:0,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0,failures:[]};
+    await writeBet365FootballMirrorStatus(env,status).catch(()=>false);
+    return status;
+  }
+
+  // 2026-09-09 (P0, real production evidence): odds-api.io is a scarce, shared account (a real
+  // free-tier daily budget, per the account's own documented tier) with no per-consumer
+  // coordination -- this mirror cron previously spent its own catalog+odds/multi requests every
+  // single PREMATCH_CRON tick regardless of whether the SAME account was already known to be
+  // rate-limited from the real, funnel-critical PREMATCH cycle that just ran moments earlier this
+  // exact tick. Real evidence: two consecutive real cycles ~30 minutes apart both showed the
+  // critical path's own odds-api.io consensus call returning 429 (recoveryDiagnostics.rateLimited).
+  // This mirror's own output only ever feeds a diagnostic dashboard and the exact-quote gate's
+  // best-effort mirror index (which now also has its own on-demand, cache-first fallback --
+  // bet365-exact-quote-gate.js) -- it is never itself required for a pick to reach human review, so
+  // it is the correct place to yield scarce shared quota back to the critical lane instead of
+  // burning it on a real request that would almost certainly also 429. Reusing the SAME shared
+  // cooldown/audit signal the critical path already persists (knownUpstreamOddsApiIoRateLimit) --
+  // never a new, separate rate-limit heuristic -- so this skip only fires when the account is
+  // ACTUALLY known-recently-rate-limited, never guessed.
+  const knownRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs).catch(()=>null);
+  if(knownRateLimit){
+    const status={schemaVersion:1,at,ok:true,skipped:true,reason:'KNOWN_UPSTREAM_ODDS_API_IO_RATE_LIMIT_SKIPPED',knownRateLimit,catalogRequests:0,oddsBatchRequests:0,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0,failures:[]};
     await writeBet365FootballMirrorStatus(env,status).catch(()=>false);
     return status;
   }
