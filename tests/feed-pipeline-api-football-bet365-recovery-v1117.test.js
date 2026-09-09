@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { enrichWithBet365 } = require('../src/ingestion/feed-pipeline');
+const { enrichWithBet365, scoreEventFromEvidence, preselectEventsByHistoricalModel } = require('../src/ingestion/feed-pipeline');
 
 function decisiveRows() {
   const kickoff = new Date(Date.now() + 60 * 60 * 1000).toISOString();
@@ -233,4 +233,71 @@ test('API-Football primary recovery candidate selection also rotates across real
   assert.equal(secondIds.size,12);
   const overlap=[...firstIds].filter(id=>secondIds.has(id));
   assert.ok(overlap.length<12,`second real cycle must not attempt the exact same 12 candidates as the first (overlap=${overlap.length})`);
+});
+
+// 2026-09-10 (P0, CTO directive): the Bet365 clone/mirror plus BetPro's own historical/sporting
+// model must act as a PRESELECTION engine -- ranking candidates by real historical signal BEFORE
+// any scarce fresh-Bet365-quote recovery slot is spent -- instead of the scarce slots going purely
+// to whichever event happens to carry the most raw market rows. These tests prove the real scoring
+// function and its wiring into the recovery selection, without needing a live API-Football call.
+function lopsidedSportingAnalysis(){
+  return{
+    homeForm:{matches:10,averageGoalsFor:2.8,averageGoalsAgainst:0.4},
+    awayForm:{matches:10,averageGoalsFor:0.3,averageGoalsAgainst:2.5}
+  };
+}
+function lopsidedHistoricalContext(){
+  return{headToHead:{matches:4,averageTotalGoals:3.0}};
+}
+
+test('scoreEventFromEvidence: no usable historical sample falls back to a neutral, kickoff-aware score',()=>{
+  const soonKickoff=new Date(Date.now()+60*60*1000).toISOString();
+  const result=scoreEventFromEvidence({eventId:'evt-1',kickoff:soonKickoff,family:'match_winner',selection:'home'});
+  assert.equal(result.evidenceAvailable,false);
+  assert.ok(result.score>0&&result.score<0.6,`neutral score must stay bounded and low, got ${result.score}`);
+});
+
+test('scoreEventFromEvidence: a real lopsided historical matchup scores far higher than a neutral one',()=>{
+  const kickoff=new Date(Date.now()+60*60*1000).toISOString();
+  const strong=scoreEventFromEvidence({eventId:'evt-strong',kickoff,family:'match_winner',selection:'home',sportingAnalysis:lopsidedSportingAnalysis(),historicalContext:lopsidedHistoricalContext()});
+  const neutral=scoreEventFromEvidence({eventId:'evt-weak',kickoff,family:'match_winner',selection:'home'});
+  assert.equal(strong.evidenceAvailable,true);
+  assert.ok(strong.sampleSize>=20,`expected a real sample size, got ${strong.sampleSize}`);
+  assert.ok(strong.score>neutral.score,`a real historical edge (${strong.score}) must outrank a neutral guess (${neutral.score})`);
+});
+
+test('preselectEventsByHistoricalModel: fails safe (neutral scores, no crash) when evidence lookup throws',async()=>{
+  const rows=[{eventId:'evt-1',kickoff:new Date(Date.now()+60*60*1000).toISOString()},{eventId:'evt-2',kickoff:new Date(Date.now()+90*60*1000).toISOString()}];
+  const throwingJoin=async()=>{throw new Error('network_down');};
+  const result=await preselectEventsByHistoricalModel({},async()=>{throw new Error('must not be called');},Date.now(),rows,throwingJoin);
+  assert.equal(result.evidenceRequested,false);
+  assert.equal(result.scoresByEventId.size,2);
+  for(const score of result.scoresByEventId.values())assert.equal(score.evidenceAvailable,false);
+});
+
+test('odds-api.io recovery slots go to the historically strongest candidate even when it has fewer raw markets than its rivals',async()=>{
+  const kv=new MemoryKV();
+  const env={LIVE_KV:kv};
+  const kickoff=new Date(Date.now()+90*60*1000).toISOString();
+  function row(eventId,homeTeam,awayTeam,selection,extra={}){
+    return{
+      opportunityId:`${eventId}-${selection}`,eventId,homeTeam,awayTeam,kickoff,startTime:kickoff,
+      market:'match_winner',family:'match_winner',period:'full_match',selection,
+      bookmaker:'Peer One',provider:'Peer One',odd:2.1,currentOdd:2.1,entryOdd:2.1,
+      quoteTimestamp:new Date().toISOString(),radarState:'ANALYZE',ruleStatus:'PASSED',...extra
+    };
+  }
+  const strongRow=row('evt-strong','Alpha FC','Beta FC','home',{sportingAnalysis:lopsidedSportingAnalysis(),historicalContext:lopsidedHistoricalContext()});
+  const fillerRows=[];
+  for(let index=0;index<9;index+=1){
+    // Every filler event carries 2 raw market rows (more than evt-strong's 1) and zero historical
+    // evidence -- under the OLD raw-market-count sort these 9 fillers would fill all 8 recovery
+    // slots and evt-strong (fewer rows) would never be attempted at all.
+    fillerRows.push(row(`evt-filler-${index}`,`Filler Home ${index}`,`Filler Away ${index}`,'home'));
+    fillerRows.push(row(`evt-filler-${index}`,`Filler Home ${index}`,`Filler Away ${index}`,'draw'));
+  }
+  const rows=[strongRow,...fillerRows];
+  const result=await enrichWithBet365({accepted:rows,env,source:'remote',selectedProvider:'the-odds-api',fetchImpl:async()=>{throw new Error('no provider credentials in regression');}});
+  const selected=result.metrics.diagnostics.selectedRecoveryEventIdsSample;
+  assert.ok(selected.includes('evt-strong'),`the historically strongest candidate must claim one of the scarce recovery slots even with fewer raw markets, selected=${JSON.stringify(selected)}`);
 });

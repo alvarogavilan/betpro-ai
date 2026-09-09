@@ -11,6 +11,7 @@ const marketNormalizer = require('./bet365-market-normalizer');
 const { reserveCriticalWindow } = require('../intelligence/api-football-priority-reservation');
 const { canonicalBookmakerKey } = require('./bookmaker-canonicalization');
 const { persistShotsShadowObservation, SHOTS_FAMILIES: SHOTS_SHADOW_FAMILIES } = require('../intelligence/shots-shadow-observations');
+const { deriveLambdas, scoreGrid, settlementProfileFromGrid, conditionalWinProbability } = require('../intelligence/sporting-probability-model-base');
 
 const ALLOWED_MARKETS = new Set([...taxonomy.AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES, 'total_goals_over_2_5', 'both_teams_to_score']);
 const ALLOWED_STATUS = new Set(['scheduled', 'not_started', 'pre_match']);
@@ -200,6 +201,51 @@ function eventHasBet365DecisivePotential(accepted,eventId,index=null,nowMs=Date.
   const decisive=index instanceof Set?index:buildBet365DecisivePotentialIndex(accepted,nowMs);
   return decisive.has(String(eventId));
 }
+// 2026-09-10 (P0, CTO directive): BetPro already owns a paid, well-provisioned historical/sporting
+// evidence source (API-Football, joinIntelligenceEvidence) that is INDEPENDENT of the scarce,
+// currently rate-limited Bet365 fresh-quote budget (odds-api.io / the-odds-api). Before this,
+// EVERY governed recovery slot -- the few precious fresh-Bet365-lookup attempts each cycle can
+// afford -- was spent purely on "which event has the most raw markets" or "soonest kickoff",
+// never on which event is actually likely to become a real, valuable pick. That means a thin
+// market with 40 raw rows but no real edge could out-compete a genuinely promising fixture with
+// only 3 rows for one of the scarce slots, every single cycle. This scores every uncovered event
+// using ONLY data that does not require a fresh Bet365 quote -- historical sporting evidence
+// (already-paid API-Football form/H2H, the same source and the same persistent KV evidence cache
+// `joinIntelligenceEvidence` already uses, so a later, real evidence pass for an eventual pick
+// reuses this exact cache instead of paying twice) plus kickoff proximity -- and the scarce
+// Bet365-lookup slots below are now spent on the highest-scoring shortlist first. An event with
+// no usable historical sample (too new a fixture, evidence source unavailable) never crashes and
+// is never permanently excluded -- it falls back to a neutral score and the pre-existing
+// market-count/kickoff ordering as a tiebreaker, so the fairness rotation still eventually reaches
+// it. Never spends the Bet365/odds-api.io budget itself; never fabricates a probability or price.
+const PRESELECTION_NEUTRAL_SCORE=0.3;
+const PRESELECTION_KICKOFF_HORIZON_HOURS=48;
+function clamp01(value){return Math.max(0,Math.min(1,Number(value)||0));}
+function scoreEventFromEvidence(row={},nowMs=Date.now()){
+  const lambdas=deriveLambdas(row);
+  const kickoffMs=Date.parse(row.kickoff||row.startTime||row.startsAt||'');
+  const hoursUntilKickoff=Number.isFinite(kickoffMs)?(kickoffMs-nowMs)/(60*60*1000):null;
+  const kickoffScore=hoursUntilKickoff!==null&&hoursUntilKickoff>0?clamp01(1-Math.min(hoursUntilKickoff,PRESELECTION_KICKOFF_HORIZON_HOURS)/PRESELECTION_KICKOFF_HORIZON_HOURS):0;
+  if(!lambdas)return{score:round2(PRESELECTION_NEUTRAL_SCORE*0.7+kickoffScore*0.3),evidenceAvailable:false,sampleSize:0,signalStrength:0,kickoffScore:round2(kickoffScore)};
+  const grid=scoreGrid(lambdas.homeLambda,lambdas.awayLambda),profile=settlementProfileFromGrid(row,grid),probability=profile?conditionalWinProbability(profile):null;
+  const signalStrength=probability===null?0:clamp01(Math.abs(probability-0.5)*2);
+  const sampleSize=(lambdas.homeMatches||0)+(lambdas.awayMatches||0)+(lambdas.h2hMatches||0),evidenceQuality=clamp01(sampleSize/25);
+  const score=signalStrength*0.5+evidenceQuality*0.3+kickoffScore*0.2;
+  return{score:round2(score),evidenceAvailable:true,sampleSize,signalStrength:round2(signalStrength),evidenceQuality:round2(evidenceQuality),kickoffScore:round2(kickoffScore)};
+}
+async function preselectEventsByHistoricalModel(env,fetchImpl,nowMs,rows=[],joinEvidenceImpl=joinIntelligenceEvidence){
+  const scoresByEventId=new Map();
+  if(!Array.isArray(rows)||!rows.length)return{scoresByEventId,evidenceRequested:false};
+  try{
+    const joined=await joinEvidenceImpl(rows,env,fetchImpl||fetch);
+    const evidencedRows=Array.isArray(joined?.opportunities)?joined.opportunities:rows;
+    for(const row of evidencedRows)scoresByEventId.set(String(row.eventId),scoreEventFromEvidence(row,nowMs));
+    return{scoresByEventId,evidenceRequested:joined?.metrics?.requested===true,evidenceJoined:joined?.metrics?.joined||0};
+  }catch(error){
+    for(const row of rows)if(!scoresByEventId.has(String(row.eventId)))scoresByEventId.set(String(row.eventId),{score:PRESELECTION_NEUTRAL_SCORE,evidenceAvailable:false,sampleSize:0,error:String(error?.message||error)});
+    return{scoresByEventId,evidenceRequested:false,error:String(error?.message||error)};
+  }
+}
 // 2026-08-14 CEO diagnostic directive: two consecutive real killed runs (workflows 31808663589,
 // 31811457002 -- the second against #1054's deployed pre-filter fix) both stalled with
 // stageDurationsMs showing the SAME cumulative ~44s at normalizeFeed and no further stage ever
@@ -250,18 +296,23 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()];
   const decisivePotentialEventIds=buildBet365DecisivePotentialIndex(inline.opportunities,nowMs);
   const decisiveEventPool=uniqueEventCandidates.filter(item=>decisivePotentialEventIds.has(String(item.eventId)));
-  // 2026-09-09 (P0, real production evidence, same root cause as the odds-api.io recovery
-  // rotation below): this cap was a plain slice(0,12) over whatever order the candidates
-  // naturally arrived in -- with more than 12 real decisive candidates in a cycle (routine once
-  // the full active football catalog scan is guiding discovery), the same leading events would be
-  // the only ones ever attempted for API-Football Bet365 recovery, every cycle, forever. Rotates
-  // which real bounded window gets attempted using the same persisted-cursor pattern, never
-  // raising the per-cycle cap.
+  // 2026-09-10 (P0, CTO directive): score every decisive candidate with BetPro's own historical
+  // sporting model (API-Football evidence, INDEPENDENT of the scarce Bet365/odds-api.io budget)
+  // before spending a single fresh-quote recovery slot on it -- see preselectEventsByHistoricalModel
+  // above. Only the highest-scoring PRIORITY_SHORTLIST_MULTIPLIER-times-oversized shortlist ever
+  // reaches the rotation cursor, so a thin, low-signal market can no longer out-compete a
+  // genuinely promising fixture purely by having more raw rows. The rotation cursor is kept
+  // (2026-09-09 fix) so no candidate inside that shortlist is ever permanently starved.
+  const preselection=await preselectEventsByHistoricalModel(env,fetchImpl,nowMs,decisiveEventPool);
+  const preselectionScoreOf=eventId=>preselection.scoresByEventId.get(String(eventId))?.score??PRESELECTION_NEUTRAL_SCORE;
+  const PRIORITY_SHORTLIST_MULTIPLIER=3;
+  const decisiveEventPoolRanked=[...decisiveEventPool].sort((a,b)=>preselectionScoreOf(b.eventId)-preselectionScoreOf(a.eventId)||String(a.eventId).localeCompare(String(b.eventId)));
+  const decisiveEventShortlist=decisiveEventPoolRanked.slice(0,12*PRIORITY_SHORTLIST_MULTIPLIER);
   const apiFootballRecoveryRotationCursor=await readBet365RecoveryRotationCursor(env,API_FOOTBALL_RECOVERY_ROTATION_KEY);
-  const decisiveEventCandidates=rotateFromCursor(decisiveEventPool,apiFootballRecoveryRotationCursor).slice(0,12);
-  if(decisiveEventPool.length)await writeBet365RecoveryRotationCursor(env,apiFootballRecoveryRotationCursor+12,API_FOOTBALL_RECOVERY_ROTATION_KEY);
+  const decisiveEventCandidates=rotateFromCursor(decisiveEventShortlist,apiFootballRecoveryRotationCursor).slice(0,12);
+  if(decisiveEventShortlist.length)await writeBet365RecoveryRotationCursor(env,apiFootballRecoveryRotationCursor+12,API_FOOTBALL_RECOVERY_ROTATION_KEY);
   const skippedNoBet365Potential=uniqueEventCandidates.length-decisiveEventCandidates.length;
-  await emit('bet365CandidatesFiltered',{uniqueEventCandidates:uniqueEventCandidates.length,decisiveEventCandidates:decisiveEventCandidates.length,skippedNoBet365Potential});
+  await emit('bet365CandidatesFiltered',{uniqueEventCandidates:uniqueEventCandidates.length,decisiveEventCandidates:decisiveEventCandidates.length,skippedNoBet365Potential,preselectionEvidenceRequested:preselection.evidenceRequested===true,preselectionScoredEvents:preselection.scoresByEventId.size});
   let apiFootballEvents=[],apiFootballError=null,apiFootballDiscovery=null;
   if(decisiveEventCandidates.length){
     await emit('apiFootballBet365LookupStarting',{candidates:decisiveEventCandidates.length});
@@ -306,13 +357,18 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
     current.keys+=1;
     recoveryEventStats.set(eventId,current);
   }
+  // 2026-09-10 (P0, CTO directive): reuse the SAME historical-model preselection score computed
+  // above for the API-Football pass -- this fallback pool is mostly the same events, now still
+  // uncovered -- so the odds-api.io recovery budget (the scarcest of all, a free/limited account)
+  // is spent on the highest-scoring shortlist first, with raw market count only as a tiebreaker.
   const sortedRecoveryEvents=[...recoveryEventStats.values()]
-    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId));
+    .sort((a,b)=>preselectionScoreOf(b.eventId)-preselectionScoreOf(a.eventId)||b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId));
+  const recoveryShortlist=sortedRecoveryEvents.slice(0,recoveryEventLimit*3);
   const recoveryRotationCursor=await readBet365RecoveryRotationCursor(env);
-  const selectedRecoveryEventIds=new Set(rotateFromCursor(sortedRecoveryEvents,recoveryRotationCursor)
+  const selectedRecoveryEventIds=new Set(rotateFromCursor(recoveryShortlist,recoveryRotationCursor)
     .slice(0,recoveryEventLimit)
     .map(entry=>entry.eventId));
-  if(sortedRecoveryEvents.length)await writeBet365RecoveryRotationCursor(env,recoveryRotationCursor+recoveryEventLimit);
+  if(recoveryShortlist.length)await writeBet365RecoveryRotationCursor(env,recoveryRotationCursor+recoveryEventLimit);
   const uniqueRecoveryEntries=allUniqueRecoveryEntries.filter(item=>selectedRecoveryEventIds.has(String(item.eventId)));
   const uniqueRecoveryKeys=uniqueRecoveryEntries.length;
   const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size),recoveryRotationCursor,selectedRecoveryEventIdsSample:[...selectedRecoveryEventIds].slice(0,20)};
@@ -412,4 +468,4 @@ async function providersStatus(env={}){return{ok:true,dryRun:true,providers:awai
 async function providersTest({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 async function runProvidersDry({env={},body={},fetchImpl}={}){const remote=body.source==='remote'||body.provider||body.requestedProvider,allowRemote=body.confirmRemote===true&&body.dryRun!==false;return runFeedPickPipeline({env,source:remote?'remote':'fixture',requestedProvider:body.provider||body.requestedProvider||'auto',allowRemote,fetchImpl});}
 
-module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress,eventHasBet365DecisivePotential,buildBet365DecisivePotentialIndex,stillPlausiblePick};
+module.exports={ALLOWED_MARKETS,MARKET_SELECTIONS,CACHE_KEY,PICK_PREVIEW_CACHE_TTL_SECONDS,normalizeFeed,appendBet365ReferenceQuotes,runFeedPickPipeline,feedStatus,providersStatus,providersTest,runProvidersDry,fetchRemoteFeed,buildFixtureFeed,dedupKey,consensusKey,quoteDimensions,canonicalPipelineMarket,buildMarketConsensus,marketFamilySurvivalTable,enrichRawWithConsensus,enrichWithBet365,enrichWithIntelligence,coverageEventKey,hasValidBet365Reference,governedConsensusCandidate,crossProviderCoverage,attachInlineBet365Reference,reuseInlineBet365References,validInlineBet365Odd,eventNotAllowedSample,rejectionReasons,STAGE_PROGRESS_CACHE_KEY,recordStageProgress,eventHasBet365DecisivePotential,buildBet365DecisivePotentialIndex,stillPlausiblePick,scoreEventFromEvidence,preselectEventsByHistoricalModel};
