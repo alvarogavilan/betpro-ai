@@ -14,7 +14,8 @@ function marketIdentity(market={}){
   const parts=[marketName(market),text(market.period??market.segment??market.scope),text(market.team??market.teamName),text(market.player??market.playerName),text(market.line??market.hdp??market.handicap)].filter(Boolean);
   return parts.join('|').toLowerCase();
 }
-function fingerprint(value){try{return JSON.stringify(value,Object.keys(value||{}).sort());}catch{return JSON.stringify(value??null);}}
+function stableValue(value){if(Array.isArray(value))return value.map(stableValue);if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())out[key]=stableValue(value[key]);return out;}return value;}
+function fingerprint(value){try{return JSON.stringify(stableValue(value));}catch{return JSON.stringify(value??null);}}
 async function readJson(kv,key){try{const raw=await kv?.get?.(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function putJson(kv,key,value){if(!kv?.put)return false;await kv.put(key,JSON.stringify(value),{expirationTtl:TTL_SECONDS});return true;}
 
@@ -36,7 +37,7 @@ async function recordBet365MarketOpenings(env={},snapshot={},nowMs=Date.now()){
   for(const market of markets.slice(0,MAX_MARKETS_PER_EVENT)){
     const identity=marketIdentity(market),summary=summarizeMarket(market),fp=fingerprint(summary),old=existing.get(identity);
     if(!old){born.push({identity,name:summary.name});next.push({identity,name:summary.name,firstSeenAt:at,lastSeenAt:at,lastChangedAt:at,changeCount:0,opening:summary,current:summary,history:[historyPoint(at,summary)],lastFingerprint:fp});continue;}
-    const moved=text(old.lastFingerprint)!==fp;if(moved)changed.push({identity,name:summary.name});
+    const moved=old.current?fingerprint(old.current)!==fp:text(old.lastFingerprint)!==fp;if(moved)changed.push({identity,name:summary.name});
     const migratedHistory=Array.isArray(old.history)?old.history:[historyPoint(old.firstSeenAt||at,old.opening||summary)];
     next.push({...old,name:summary.name,lastSeenAt:at,lastChangedAt:moved?at:(old.lastChangedAt||old.firstSeenAt),changeCount:(Number(old.changeCount)||0)+(moved?1:0),current:summary,history:appendHistory({...old,history:migratedHistory},at,summary,moved),lastFingerprint:fp});
   }
@@ -51,5 +52,5 @@ async function recordBet365MarketOpenings(env={},snapshot={},nowMs=Date.now()){
 async function readBet365OpeningEvent(env={},eventId){return readJson(store(env),`${PREFIX}${keySafe(eventId)}`);}
 async function readBet365OpeningIndex(env={}){return readJson(store(env),INDEX_KEY);}
 
-export {PREFIX,INDEX_KEY,TTL_SECONDS,MAX_MARKETS_PER_EVENT,MAX_INDEX_EVENTS,MAX_HISTORY_POINTS_PER_MARKET,marketName,marketIdentity,fingerprint,summarizeMarket,historyPoint,appendHistory,recordBet365MarketOpenings,readBet365OpeningEvent,readBet365OpeningIndex};
+export {PREFIX,INDEX_KEY,TTL_SECONDS,MAX_MARKETS_PER_EVENT,MAX_INDEX_EVENTS,MAX_HISTORY_POINTS_PER_MARKET,marketName,marketIdentity,stableValue,fingerprint,summarizeMarket,historyPoint,appendHistory,recordBet365MarketOpenings,readBet365OpeningEvent,readBet365OpeningIndex};
 export default {recordBet365MarketOpenings,readBet365OpeningEvent,readBet365OpeningIndex};
