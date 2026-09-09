@@ -24,6 +24,9 @@ const MAX_CONSENSUS_STDDEV_PCT = 8;
 const MAX_CONSENSUS_RANGE_PCT = 15;
 const CACHE_KEY = 'feed:ingestion:last-preview:v1';
 const PICK_PREVIEW_CACHE_TTL_SECONDS = 1200;
+const BET365_RECOVERY_ROTATION_KEY = 'feed:prematch:bet365-recovery-rotation:v1';
+const API_FOOTBALL_RECOVERY_ROTATION_KEY = 'feed:prematch:api-football-recovery-rotation:v1';
+const BET365_RECOVERY_ROTATION_TTL_SECONDS = 24 * 60 * 60;
 
 function round2(value){return Math.round(Number(value||0)*100)/100;}
 function mean(values){return values.reduce((sum,value)=>sum+value,0)/(values.length||1);}
@@ -206,6 +209,31 @@ function eventHasBet365DecisivePotential(accepted,eventId,index=null,nowMs=Date.
 // right before each real, potentially rate-limited external call, so a future killed run reveals
 // whether the stall is the primary API-Football attempt, the odds-api.io fallback, or something
 // else -- evidence, not a guess. Purely additive; never changes what gets attempted.
+// 2026-09-09 (P0, real production evidence): a real stage-progress snapshot mid-cycle showed
+// totalRecoveryEvents:146 real events genuinely needing a fresh Bet365 lookup this cycle, with
+// only selectedRecoveryEvents:8 attempted and deferredRecoveryEvents:138 (94.5%) skipped --
+// exactly the owner's own "no evento debe quedar permanentemente fuera del analisis" concern,
+// since the selection below was a fixed, non-rotating sort (most distinct markets first, ties by
+// soonest kickoff): with 146 real candidates and a bounded 8-per-cycle budget, the SAME top-8
+// biggest-market events would win every single cycle forever, while the other 138 -- often minor
+// leagues with fewer real markets -- could never earn a turn no matter how many real hourly cycles
+// passed before their kickoff. This never raises the per-cycle request budget (still bounded by
+// recoveryEventLimit) -- it only rotates WHICH bounded window of the same real, already-computed
+// priority ordering gets attempted each cycle, guaranteeing every real candidate is eventually
+// tried within ceil(totalRecoveryEvents/recoveryEventLimit) real cycles instead of never.
+async function readBet365RecoveryRotationCursor(env,key=BET365_RECOVERY_ROTATION_KEY){
+  if(!env?.LIVE_KV?.get)return 0;
+  try{const raw=await env.LIVE_KV.get(key);const parsed=Number(raw);return Number.isFinite(parsed)&&parsed>=0?Math.floor(parsed):0;}catch{return 0;}
+}
+async function writeBet365RecoveryRotationCursor(env,cursor,key=BET365_RECOVERY_ROTATION_KEY){
+  if(!env?.LIVE_KV?.put)return;
+  try{await env.LIVE_KV.put(key,String(Math.max(0,Math.floor(cursor)||0)),{expirationTtl:BET365_RECOVERY_ROTATION_TTL_SECONDS});}catch{}
+}
+function rotateFromCursor(list,cursor){
+  if(!Array.isArray(list)||list.length<=1)return Array.isArray(list)?list:[];
+  const offset=((Math.floor(Number(cursor)||0)%list.length)+list.length)%list.length;
+  return[...list.slice(offset),...list.slice(0,offset)];
+}
 async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,onSubStage}){
   const emit=async(name,detail)=>{if(typeof onSubStage==='function')await onSubStage(name,detail);};
   if(source!=='remote'||!['the-odds-api','api-football'].includes(selectedProvider))return{accepted,metrics:{requested:false,reused:0,joined:0,unmatched:accepted.length,error:null,diagnostics:null}};
@@ -221,7 +249,17 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
   // requests). One call now issues at most one /fixtures request per distinct date.
   const uniqueEventCandidates=[...new Map(uncovered.map(item=>[String(item.eventId),item])).values()];
   const decisivePotentialEventIds=buildBet365DecisivePotentialIndex(inline.opportunities,nowMs);
-  const decisiveEventCandidates=uniqueEventCandidates.filter(item=>decisivePotentialEventIds.has(String(item.eventId))).slice(0,12);
+  const decisiveEventPool=uniqueEventCandidates.filter(item=>decisivePotentialEventIds.has(String(item.eventId)));
+  // 2026-09-09 (P0, real production evidence, same root cause as the odds-api.io recovery
+  // rotation below): this cap was a plain slice(0,12) over whatever order the candidates
+  // naturally arrived in -- with more than 12 real decisive candidates in a cycle (routine once
+  // the full active football catalog scan is guiding discovery), the same leading events would be
+  // the only ones ever attempted for API-Football Bet365 recovery, every cycle, forever. Rotates
+  // which real bounded window gets attempted using the same persisted-cursor pattern, never
+  // raising the per-cycle cap.
+  const apiFootballRecoveryRotationCursor=await readBet365RecoveryRotationCursor(env,API_FOOTBALL_RECOVERY_ROTATION_KEY);
+  const decisiveEventCandidates=rotateFromCursor(decisiveEventPool,apiFootballRecoveryRotationCursor).slice(0,12);
+  if(decisiveEventPool.length)await writeBet365RecoveryRotationCursor(env,apiFootballRecoveryRotationCursor+12,API_FOOTBALL_RECOVERY_ROTATION_KEY);
   const skippedNoBet365Potential=uniqueEventCandidates.length-decisiveEventCandidates.length;
   await emit('bet365CandidatesFiltered',{uniqueEventCandidates:uniqueEventCandidates.length,decisiveEventCandidates:decisiveEventCandidates.length,skippedNoBet365Potential});
   let apiFootballEvents=[],apiFootballError=null,apiFootballDiscovery=null;
@@ -234,7 +272,7 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
     }catch(error){apiFootballError=String(error?.message||error);}
     await emit('apiFootballBet365LookupCompleted',{recoveredEvents:apiFootballEvents.length,error:apiFootballError,rateLimited:apiFootballDiscovery?.rateLimited===true});
   }
-  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:decisiveEventCandidates.length>0,uniqueEventsAttempted:decisiveEventCandidates.length,skippedNoBet365Potential,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballDiscovery?.rateLimited===true,...apiFootballDiscovery}};
+  const apiFootballFeed={source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:apiFootballEvents,discovery:{attempted:decisiveEventCandidates.length>0,uniqueEventsAttempted:decisiveEventCandidates.length,skippedNoBet365Potential,recoveredEvents:apiFootballEvents.length,rateLimited:apiFootballDiscovery?.rateLimited===true,decisiveEventCandidateIdsSample:decisiveEventCandidates.map(item=>String(item.eventId)).slice(0,20),recoveryRotationCursor:apiFootballRecoveryRotationCursor,...apiFootballDiscovery}};
   const apiFootballJoin=apiFootballEvents.length?joinBet365Feed(uncovered,apiFootballFeed,nowMs):{opportunities:uncovered,joined:0,unmatched:uncovered.length,diagnostics:null};
   const apiFootballById=new Map(apiFootballJoin.opportunities.map(item=>[item.opportunityId,item])),afMerged=inline.opportunities.map(item=>hasValidBet365Reference(item)?item:(apiFootballById.get(item.opportunityId)||item)),stillUncovered=afMerged.filter(item=>!hasValidBet365Reference(item));
   const primaryDiagnostics={primary:'api-football-ultra',inlineReused:inline.reused,apiFootball:apiFootballFeed?.discovery||null,apiFootballError};
@@ -268,13 +306,16 @@ async function enrichWithBet365({accepted,env,source,selectedProvider,fetchImpl,
     current.keys+=1;
     recoveryEventStats.set(eventId,current);
   }
-  const selectedRecoveryEventIds=new Set([...recoveryEventStats.values()]
-    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId))
+  const sortedRecoveryEvents=[...recoveryEventStats.values()]
+    .sort((a,b)=>b.keys-a.keys||a.kickoffMs-b.kickoffMs||a.eventId.localeCompare(b.eventId));
+  const recoveryRotationCursor=await readBet365RecoveryRotationCursor(env);
+  const selectedRecoveryEventIds=new Set(rotateFromCursor(sortedRecoveryEvents,recoveryRotationCursor)
     .slice(0,recoveryEventLimit)
     .map(entry=>entry.eventId));
+  if(sortedRecoveryEvents.length)await writeBet365RecoveryRotationCursor(env,recoveryRotationCursor+recoveryEventLimit);
   const uniqueRecoveryEntries=allUniqueRecoveryEntries.filter(item=>selectedRecoveryEventIds.has(String(item.eventId)));
   const uniqueRecoveryKeys=uniqueRecoveryEntries.length;
-  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size)};
+  const governedDiagnostics={rawUncovered,uniqueRecoveryKeys,totalUniqueRecoveryKeys:allUniqueRecoveryEntries.length,skippedImpossibleRecovery,recoveryEventLimit,totalRecoveryEvents:recoveryEventStats.size,selectedRecoveryEvents:selectedRecoveryEventIds.size,deferredRecoveryEvents:Math.max(0,recoveryEventStats.size-selectedRecoveryEventIds.size),recoveryRotationCursor,selectedRecoveryEventIdsSample:[...selectedRecoveryEventIds].slice(0,20)};
   if(!uniqueRecoveryEntries.length||!String(env.BETPRO_ODDS_API_IO_KEY||'').trim())return{accepted:afMerged,metrics:{requested:true,reused:inline.reused,joined:inline.reused+apiFootballJoin.joined,unmatched:stillUncovered.length,error:uniqueRecoveryEntries.length?apiFootballError:null,diagnostics:{...primaryDiagnostics,fallback:uniqueRecoveryEntries.length?'odds_api_io_not_configured':'not_needed',...governedDiagnostics,recoveryRequests:0,reusedBet365References:0}}};
   await emit('oddsApiIoFallbackStarting',{stillUncovered:stillUncovered.length,...governedDiagnostics});
   try{

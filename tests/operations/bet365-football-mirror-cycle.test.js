@@ -43,6 +43,36 @@ test('football mirror discovers live+pending Bet365 events and persists every ra
   assert.equal(status.mirrorEvents,2);
 });
 
+// 2026-09-09 (P0, real production evidence): odds-api.io is a scarce, shared account with no
+// per-consumer coordination -- two consecutive real PREMATCH cycles both showed the funnel-
+// critical path's own odds-api.io consensus call rate-limited. This mirror cron's own output only
+// ever feeds a diagnostic dashboard and the exact-quote gate's best-effort index (which now has
+// its own on-demand fallback) -- never itself required for a pick, so it must yield scarce shared
+// quota back to the critical lane instead of spending a real request that would almost certainly
+// also 429. Reuses the SAME shared audit signal the critical path already persists.
+test('football mirror skips spending real requests when the shared account is already known to be rate-limited',async()=>{
+  const {runBet365FootballMirrorCycle}=await import('../../src/operations/bet365-football-mirror-cycle.js');
+  const {readBet365FootballMirrorStatus}=await import('../../src/ingestion/bet365-football-raw-mirror.js');
+  const kv=new MemoryKV();
+  const nowMs=Date.parse('2026-09-07T12:00:00Z');
+  await kv.put('provider:audit:last',JSON.stringify({
+    type:'provider_attempt_completed',providerId:'the-odds-api',at:new Date(nowMs-30000).toISOString(),
+    runtimeDiagnostics:{discovery:{consensus:{rateLimited:true}}}
+  }));
+  let calls=0;
+  const fetchImpl=async()=>{calls++;throw new Error('must_not_call_provider_when_known_rate_limited');};
+  const env={BETPRO_ODDS_API_IO_KEY:'secret',LIVE_KV:kv};
+  const result=await runBet365FootballMirrorCycle(env,{fetchImpl,nowMs});
+  assert.equal(result.ok,true);
+  assert.equal(result.skipped,true);
+  assert.equal(result.reason,'KNOWN_UPSTREAM_ODDS_API_IO_RATE_LIMIT_SKIPPED');
+  assert.equal(result.catalogRequests,0);
+  assert.equal(result.oddsBatchRequests,0);
+  assert.equal(calls,0,'no real provider request should be spent while the shared account is known-rate-limited');
+  const status=await readBet365FootballMirrorStatus(env);
+  assert.equal(status.skipped,true);
+});
+
 test('football mirror fails closed on provider 429 and persists bounded status',async()=>{
   const {runBet365FootballMirrorCycle}=await import('../../src/operations/bet365-football-mirror-cycle.js');
   const {readBet365FootballMirrorStatus}=await import('../../src/ingestion/bet365-football-raw-mirror.js');

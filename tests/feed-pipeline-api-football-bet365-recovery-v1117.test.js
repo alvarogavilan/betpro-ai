@@ -147,3 +147,90 @@ test('The Odds API selected PREMATCH retains existing Bet365 recovery admission'
   assert.equal(result.metrics.requested, true);
   assert.equal(subStages.some(stage => stage.name === 'apiFootballBet365LookupStarting'), true);
 });
+
+// 2026-09-09 (P0, real production evidence): a real stage-progress snapshot showed
+// totalRecoveryEvents:146 with only 8 ever selected and 138 permanently deferred every single
+// cycle, because selection was a fixed, non-rotating sort -- the same top-N "most markets" events
+// would win forever while the rest could never earn a turn. These prove the fix: the SAME real,
+// bounded per-cycle budget (recoveryEventLimit) now rotates which window of the real priority
+// ordering gets attempted, using a persisted KV cursor, so a second real cycle picks a genuinely
+// different set instead of repeating the first.
+class MemoryKV {
+  constructor() { this.map = new Map(); }
+  async get(key) { return this.map.get(key) ?? null; }
+  async put(key, value) { this.map.set(key, value); }
+}
+function manyDistinctUncoveredRows(count) {
+  const rows = [];
+  for (let index = 0; index < count; index += 1) {
+    const kickoff = new Date(Date.now() + (60 + index) * 60 * 1000).toISOString();
+    rows.push({
+      opportunityId: `evt-${index}-home`,
+      eventId: `evt-${index}`,
+      homeTeam: `Home ${index}`,
+      awayTeam: `Away ${index}`,
+      kickoff,
+      startTime: kickoff,
+      market: 'match_winner',
+      family: 'match_winner',
+      period: 'full_match',
+      selection: 'home',
+      bookmaker: 'Peer One',
+      provider: 'Peer One',
+      odd: 2.1,
+      currentOdd: 2.1,
+      entryOdd: 2.1,
+      quoteTimestamp: new Date().toISOString(),
+      radarState: 'ANALYZE',
+      ruleStatus: 'PASSED'
+    });
+  }
+  return rows;
+}
+
+test('Bet365 recovery selection rotates across real cycles instead of repeating the same events forever', async () => {
+  const kv = new MemoryKV();
+  const env = { LIVE_KV: kv };
+  const rows = manyDistinctUncoveredRows(20);
+
+  const first = await enrichWithBet365({ accepted: rows, env, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: async () => { throw new Error('no provider credentials in regression'); } });
+  const second = await enrichWithBet365({ accepted: rows, env, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: async () => { throw new Error('no provider credentials in regression'); } });
+
+  const firstDiag = first.metrics.diagnostics, secondDiag = second.metrics.diagnostics;
+  assert.equal(firstDiag.totalRecoveryEvents, 20);
+  assert.equal(firstDiag.selectedRecoveryEvents, 8);
+  assert.equal(firstDiag.deferredRecoveryEvents, 12);
+  assert.equal(secondDiag.recoveryRotationCursor, firstDiag.recoveryRotationCursor + 8, 'cursor must advance by the real per-cycle budget');
+
+  const firstIds = new Set(firstDiag.selectedRecoveryEventIdsSample);
+  const secondIds = new Set(secondDiag.selectedRecoveryEventIdsSample);
+  assert.equal(firstIds.size, 8);
+  assert.equal(secondIds.size, 8);
+  const overlap = [...firstIds].filter(id => secondIds.has(id));
+  assert.ok(overlap.length < 8, `second real cycle must not select the exact same 8 events as the first (overlap=${overlap.length})`);
+
+  // Given 20 real candidates and an 8-per-cycle budget, a third real cycle's rotation must reach
+  // into events the first two cycles never touched at all -- proving no candidate is permanently
+  // deferred, only bounded per cycle.
+  const third = await enrichWithBet365({ accepted: rows, env, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl: async () => { throw new Error('no provider credentials in regression'); } });
+  const thirdIds = new Set(third.metrics.diagnostics.selectedRecoveryEventIdsSample);
+  const everTouched = new Set([...firstIds, ...secondIds, ...thirdIds]);
+  assert.ok(everTouched.size > 8, `three real cycles must collectively cover more than one cycle's own budget (covered=${everTouched.size})`);
+});
+
+// Same real bug, same fix pattern, applied to the EARLIER API-Football primary-recovery cap
+// (decisiveEventCandidates.slice(0,12)) -- with more than 12 real decisive candidates in a cycle,
+// a plain slice would attempt the exact same leading 12 every single cycle forever.
+test('API-Football primary recovery candidate selection also rotates across real cycles',async()=>{
+  const kv=new MemoryKV();
+  const env={LIVE_KV:kv};
+  const rows=manyDistinctUncoveredRows(30);
+  const first=await enrichWithBet365({accepted:rows,env,source:'remote',selectedProvider:'api-football',fetchImpl:async()=>{throw new Error('no provider credentials in regression');}});
+  const second=await enrichWithBet365({accepted:rows,env,source:'remote',selectedProvider:'api-football',fetchImpl:async()=>{throw new Error('no provider credentials in regression');}});
+  const firstIds=new Set(first.metrics.diagnostics.apiFootball.decisiveEventCandidateIdsSample);
+  const secondIds=new Set(second.metrics.diagnostics.apiFootball.decisiveEventCandidateIdsSample);
+  assert.equal(firstIds.size,12);
+  assert.equal(secondIds.size,12);
+  const overlap=[...firstIds].filter(id=>secondIds.has(id));
+  assert.ok(overlap.length<12,`second real cycle must not attempt the exact same 12 candidates as the first (overlap=${overlap.length})`);
+});
