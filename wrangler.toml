@@ -1,6 +1,6 @@
-# Deployment marker: fast-history-report-v65-2026-09-10
+# Deployment marker: telegram-history-summary-v66-2026-09-10
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v65.js"
+main = "src/runtime/live-prematch-entrypoint-v66.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 
