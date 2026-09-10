@@ -4,6 +4,21 @@ const { canonicalMarketFamily } = require('../ingestion/prematch-market-taxonomy
 // this is intentionally a narrow, unambiguous allowlist so the check never
 // false-positives on a real line-bearing market it doesn't recognize by name.
 const NO_LINE_FAMILIES = new Set(['match_winner', 'h2h', 'double_chance', 'draw_no_bet', 'btts', 'both_teams_to_score']);
+// P0 2026-09-10 (CTO directive, real Fenerbahce vs AS Roma incident): "final winner" markets
+// (match_winner, h2h, plain "result"/"1x2" aliases not caught by canonicalMarketFamily's
+// FAMILY_ALIASES) must stay ANALYSIS_ONLY forever -- kept in storage/history/model training,
+// never delivered. They must never construct PENDING_HUMAN_REVIEW, persist as shadow pending,
+// or reach Telegram/X, unless a future explicit CEO override flag is set. When only a
+// match_winner-family candidate exists, the correct outcome is NO PICK, never a downgrade to a
+// worse market.
+const ANALYSIS_ONLY_DELIVERY_FAMILIES = new Set(['match_winner', 'h2h', 'result', '1x2']);
+function ceoOverrideAnalysisOnlyDelivery(env = {}) {
+  return enabled(env.BETPRO_CEO_OVERRIDE_MATCH_WINNER_DELIVERY_ENABLED);
+}
+// Tolerance covers only normal rounding of upstream percentages (e.g. 13.2% supplied vs a
+// 13.19% recomputation); it must never absorb a real inconsistency like the Fenerbahce/Roma
+// incident's supplied 0.1% vs a mathematically correct 13.2% (a 13.1pp gap).
+const QUANTITATIVE_CONSISTENCY_TOLERANCE = 0.01;
 
 function text(value){ return String(value ?? '').trim(); }
 function finite(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
@@ -35,7 +50,7 @@ function upstreamBlockedSignal(...sources){
 // populated. None of this is a threshold to relax: these are internal
 // contradictions that must always hard-block, regardless of which upstream stage
 // produced them.
-function impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}){
+function impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked,suppliedEdge,recomputedEdge,suppliedExpectedValue,recomputedExpectedValue}){
   const blockers=[];
   const {modelProbability,impliedProbability,edge,expectedValue,fairOdds,dataQuality,confidence}=quantitative;
   if(upstreamBlocked)blockers.push('UPSTREAM_MODEL_BLOCKED_SIGNAL_IGNORED');
@@ -45,10 +60,13 @@ function impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}){
   if(edge===null||edge<=0)blockers.push('EDGE_NOT_POSITIVE');
   if(dataQuality===null||dataQuality<=0)blockers.push('DATA_QUALITY_NOT_POSITIVE');
   if(isNoLineFamily(family)&&line!==null&&line!==undefined&&text(line)!=='')blockers.push('LINE_NOT_APPLICABLE_TO_SELECTION');
-  if(modelProbability!==null&&impliedProbability!==null&&edge!==null){
-    const expectedEdge=modelProbability-impliedProbability;
-    if(Math.abs(expectedEdge-edge)>0.0005)blockers.push('EDGE_INCONSISTENT_WITH_PROBABILITIES');
-  }
+  // P0 2026-09-10 (Fenerbahce vs AS Roma incident): a genuinely supplied upstream value must
+  // never be silently overwritten by a recomputation without comparison -- these hard-block
+  // whenever the two mathematically disagree beyond normal rounding, instead of the previous
+  // tautological check (which compared `edge` against the same formula that had already
+  // produced it, so it could never fire).
+  if(recomputedEdge!==null&&suppliedEdge!==null&&Math.abs(recomputedEdge-suppliedEdge)>QUANTITATIVE_CONSISTENCY_TOLERANCE)blockers.push('EDGE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS');
+  if(recomputedExpectedValue!==null&&suppliedExpectedValue!==null&&Math.abs(recomputedExpectedValue-suppliedExpectedValue)>QUANTITATIVE_CONSISTENCY_TOLERANCE)blockers.push('EXPECTED_VALUE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS');
   if(confidence!==null&&confidence>=70&&(dataQuality===null||dataQuality<=20||(expectedValue!==null&&expectedValue<=0)))blockers.push('CONFIDENCE_INCONSISTENT_WITH_DIAGNOSTICS');
   return blockers;
 }
@@ -88,10 +106,16 @@ function proposalFromCanonicalPick(pick={},options={}){
   const strengths=array(committee.strengths,grounded.strengths,source.strengths,pick.strengths);
   const modelProbability=probability(intelligence.modelProbability??intelligence.probability??pick.modelProbability??pick.probability??source.modelProbability??marketEvidence.modelProbability);
   const impliedProbability=referenceOdd!==null&&referenceOdd>1?1/referenceOdd:null;
+  // P0 2026-09-10 (Fenerbahce vs AS Roma incident, real pick: Bet365 @3.30, modelProbability
+  // 34.3%, suppliedExpectedValue 0.1% vs a mathematically correct ~13.2%): the recomputation
+  // must never silently discard a genuinely supplied upstream value. Both are kept distinct so
+  // impossibleMetricsBlockers can hard-block on disagreement instead of masking it.
   const suppliedEdge=probability(intelligence.edge??pick.edge??source.edge??marketEvidence.edge);
-  const edge=modelProbability!==null&&impliedProbability!==null?modelProbability-impliedProbability:suppliedEdge;
+  const recomputedEdge=modelProbability!==null&&impliedProbability!==null?modelProbability-impliedProbability:null;
+  const edge=recomputedEdge??suppliedEdge;
   const suppliedExpectedValue=probability(intelligence.expectedValue??pick.expectedValue??source.expectedValue??marketEvidence.expectedValue);
-  const expectedValue=modelProbability!==null&&referenceOdd!==null?modelProbability*referenceOdd-1:suppliedExpectedValue;
+  const recomputedExpectedValue=modelProbability!==null&&referenceOdd!==null?modelProbability*referenceOdd-1:null;
+  const expectedValue=recomputedExpectedValue??suppliedExpectedValue;
   const fairOdds=finite(intelligence.fairOdds??intelligence.fairOdd??pick.fairOdds??pick.fairOdd??source.fairOdds??marketEvidence.fairOdds)??(modelProbability!==null&&modelProbability>0?1/modelProbability:null);
   const minimumAcceptableOdd=finite(intelligence.minimumAcceptableOdd??intelligence.entryOddFloor??pick.minimumAcceptableOdd??pick.entryOddFloor??source.minimumAcceptableOdd??marketEvidence.minimumAcceptableOdd);
   const confidence=finite(intelligence.confidencePct??intelligence.confidence??pick.confidence??source.confidence);
@@ -126,9 +150,10 @@ function proposalFromCanonicalPick(pick={},options={}){
     const ageMs=currentMs-observedMs;
     if(ageMs<0||ageMs>DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS*1000)blockers.push('LIVE_PENDING_REVIEW_EXPIRED');
   }
+  if(ANALYSIS_ONLY_DELIVERY_FAMILIES.has(family)&&!ceoOverrideAnalysisOnlyDelivery(options.env))blockers.push('MATCH_WINNER_ANALYSIS_ONLY_POLICY');
   const quantitative={modelProbability,impliedProbability,edge,expectedValue,fairOdds,minimumAcceptableOdd,confidence,risk,riskLevel,dataQuality};
   const upstreamBlocked=upstreamBlockedSignal(pick,source,dossier);
-  blockers.push(...impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked}));
+  blockers.push(...impossibleMetricsBlockers({family,line,quantitative,upstreamBlocked,suppliedEdge,recomputedEdge,suppliedExpectedValue,recomputedExpectedValue}));
   if(blockers.length)return{ok:false,blockers:[...new Set(blockers)],proposal:null,evidenceHash:null};
   const candidate={
     fixtureId,homeTeam:text(fixture.home),awayTeam:text(fixture.away),competition:text(pick.competition||dossier.competition),division:text(pick.division||dossier.division),kickoff:text(fixture.kickoff),
@@ -252,7 +277,7 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   const safety={humanReviewRequired:true,automaticApproval:false,publicTelegram:false,x:false,betting:false,payments:false};
   if(!enabled(env.BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED))return{ok:true,attempted:false,skipped:'private_review_automation_disabled',safety};
   if(!bestPick)return reconcileLatestPendingReview({env,options,dependencies,safety});
-  const built=proposalFromCanonicalPick(bestPick,options);
+  const built=proposalFromCanonicalPick(bestPick,{...options,env});
   if(!built.ok)return{ok:false,attempted:true,stage:'validation',blockers:built.blockers,persisted:false,reviewRequested:false,safety};
   const loaded=dependencies||await defaultDependencies();
   const persisted=await loaded.persistShadowPickRecord(env,{proposal:built.proposal,evidenceHash:built.evidenceHash,now:nowIso(options)});
@@ -261,4 +286,4 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   return deliverPendingRecord({env,record:persisted.record,key:persisted.key,options,loaded,safety,persisted:!duplicate,recovery:false});
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY,DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,MIN_LIVE_REVIEW_ODDS,liveReviewMaxAgeSeconds};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY,DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,MIN_LIVE_REVIEW_ODDS,liveReviewMaxAgeSeconds,ANALYSIS_ONLY_DELIVERY_FAMILIES,QUANTITATIVE_CONSISTENCY_TOLERANCE};

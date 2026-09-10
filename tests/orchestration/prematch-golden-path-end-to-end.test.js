@@ -8,9 +8,16 @@ import { proposalFromCanonicalPick, handoffBestPickToPrivateReview } from '../..
 // approval, canonical pick construction, and the private-review handoff -- using only
 // realistic mock HTTP responses (the exact shapes api-football's /odds, /fixtures and
 // /fixtures/headtohead endpoints return). No pipeline module is mocked or bypassed.
-// Its purpose is to prove the golden path genuinely reaches PENDING_HUMAN_REVIEW when
-// given real 3-bookmaker Bet365-verified, positive-EV data -- something no existing
-// isolated unit test exercises together.
+//
+// P0 2026-09-10 (CTO directive, real Fenerbahce vs AS Roma incident): this fixture's fake
+// provider only ever quotes "Match Winner" (see apiFootballOddsResponse() below), so the only
+// real candidate the pipeline can build for it is match_winner. That family is now
+// ANALYSIS_ONLY-only -- it must never reach PENDING_HUMAN_REVIEW, shadow persistence or
+// Telegram. This test now proves the golden path's upstream mechanics (provider fetch, market
+// consensus, intelligence evidence join, committee approval, canonical pick construction) are
+// still fully intact and unmodified, while confirming proposalFromCanonicalPick correctly
+// refuses to deliver the resulting match_winner candidate -- the correct real-world outcome is
+// NO PICK, never a fabricated substitute.
 
 const NOW = Date.now();
 const KICKOFF = new Date(NOW + 8 * 3600 * 1000).toISOString();
@@ -94,7 +101,7 @@ const env = {
   BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED: 'true'
 };
 
-test('one realistic 3-bookmaker Bet365-verified prematch fixture reaches PENDING_HUMAN_REVIEW end-to-end', async () => {
+test('one realistic 3-bookmaker Bet365-verified prematch fixture builds a fully-governed match_winner candidate end-to-end, but ANALYSIS_ONLY correctly blocks its delivery (NO PICK)', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
   assert.ok(result.bestPick, 'expected a best pick to be selected from real 3-bookmaker consensus');
   assert.equal(result.bestPick.dossier?.committee?.approved, true);
@@ -102,8 +109,9 @@ test('one realistic 3-bookmaker Bet365-verified prematch fixture reaches PENDING
   assert.deepEqual(result.bestPick.dossier?.committee?.missingEvidence, []);
 
   const built = proposalFromCanonicalPick(result.bestPick);
-  assert.equal(built.ok, true, `proposal blockers: ${JSON.stringify(built.blockers)}`);
-  assert.equal(built.proposal.status, 'PENDING_HUMAN_REVIEW');
+  assert.equal(built.ok, false, `expected the ANALYSIS_ONLY policy to block this match_winner candidate; got blockers: ${JSON.stringify(built.blockers)}`);
+  assert.deepEqual(built.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
+  assert.equal(built.proposal, null);
 
   let persisted = null, telegram = null;
   const dependencies = {
@@ -117,11 +125,9 @@ test('one realistic 3-bookmaker Bet365-verified prematch fixture reaches PENDING
     }
   };
   const handoff = await handoffBestPickToPrivateReview({ env, bestPick: result.bestPick, dependencies });
-  assert.equal(handoff.ok, true);
-  assert.equal(handoff.persisted, true);
-  assert.equal(handoff.reviewRequested, true);
-  assert.equal(handoff.messageId, 424242);
-  assert.ok(persisted, 'shadow ledger persistence must have been invoked with the real proposal');
-  assert.equal(persisted.proposal.status, 'PENDING_HUMAN_REVIEW');
-  assert.ok(telegram, 'private Telegram review request must have been invoked');
+  assert.equal(handoff.ok, false);
+  assert.equal(handoff.stage, 'validation');
+  assert.deepEqual(handoff.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
+  assert.equal(persisted, null, 'a match_winner candidate must never reach Shadow Ledger persistence');
+  assert.equal(telegram, null, 'a match_winner candidate must never reach Telegram');
 });

@@ -14,12 +14,12 @@ function validPick(){
   return{
     id:'pick-fixture-receipt-home',eventId:'fixture-receipt',competition:'Liga de prueba',
     fixture:{home:'Equipo Local',away:'Equipo Visitante',kickoff:'2026-07-22T18:00:00.000Z',status:'PRE_MATCH'},
-    market:{name:'match_winner',selection:'Equipo Local'},
+    market:{name:'total_corners',selection:'Over',line:9.5},
     odds:{price:2.05,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.05,referenceBookmakerOddTimestamp:'2026-07-22T08:00:00.000Z',referenceBookmakerVerified:true},
     intelligence:{modelProbability:0.57,confidencePct:68,riskPct:32,dataQualityPct:90},
     committee:{approved:true,vetoes:[],risks,thesis},
     dossier:{eventId:'fixture-receipt',competition:'Liga de prueba',evidence:{historical:{sampleSize:30},sporting:{homeForm:{matches:10},awayForm:{matches:10}},market:{bookmakers:3,bet365Reference:{decimalOdd:2.05}}},committee:{approved:true,vetoes:[],risks,thesis}},
-    source:{opportunity:{eventId:'fixture-receipt',market:'match_winner',selection:'home',quoteTimestamp:'2026-07-22T08:00:00.000Z'}},
+    source:{opportunity:{eventId:'fixture-receipt',market:'total_corners',selection:'over',line:9.5,quoteTimestamp:'2026-07-22T08:00:00.000Z'}},
     generatedAt:'2026-07-22T08:00:05.000Z'
   };
 }

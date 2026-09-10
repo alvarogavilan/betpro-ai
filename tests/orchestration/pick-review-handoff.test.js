@@ -8,41 +8,46 @@ class MemoryKV{
   async put(key,value){this.map.set(key,value);}
 }
 
+// P0 2026-09-10 (CTO directive): match_winner is now ANALYSIS_ONLY and can never reach
+// PENDING_HUMAN_REVIEW (see the dedicated tests at the bottom of this file), so this file's
+// general happy-path fixture uses a real, deliverable derived market (total_corners) instead --
+// these tests exercise evidence/persistence/Telegram plumbing that is independent of market
+// family.
 function validPick(overrides={}){
-  const selection='home';
+  const selection='over';
   return {
-    id:'pick-fixture-1-home',
+    id:'pick-fixture-1-corners-over',
     eventId:'fixture-1',
     competition:'Liga de prueba',
     fixture:{home:'Equipo Local',away:'Equipo Visitante',kickoff:'2026-07-21T18:00:00.000Z',status:'PRE_MATCH'},
-    market:{name:'match_winner',selection:'Equipo Local'},
+    market:{name:'total_corners',selection:'Over',line:9.5},
     odds:{price:2.05,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.05,referenceBookmakerOddTimestamp:'2026-07-21T12:00:00.000Z',referenceBookmakerVerified:true,bestAvailableOdd:2.1,bestAvailableBookmaker:'Pinnacle'},
     intelligence:{confidencePct:68,riskPct:34,modelProbability:56.5,minimumAcceptableOdd:1.92,dataQualityPct:87},
     availableOdds:[{bookmaker:'Bet365',odd:2.05},{bookmaker:'Pinnacle',odd:2.1},{bookmaker:'10Bet',odd:2.02}],
     consensusTrace:{dispersionPct:0.04,rangePct:0.06},
     marketComparison:{
       requiredFamilies:3,actualFamilies:3,
-      ranked:[{market:'match_winner',odds:2.05,modelProbability:0.565,edge:0.0771951219512195,expectedValue:0.15825}],
+      ranked:[{market:'total_corners',odds:2.05,modelProbability:0.565,edge:0.0771951219512195,expectedValue:0.15825}],
       discarded:[
-        {market:'draw_no_bet',odds:1.52,modelProbability:0.66,reason:'edge_inferior'},
+        {market:'match_winner',odds:1.52,modelProbability:0.66,reason:'analysis_only_policy'},
         {market:'double_chance',odds:1.28,modelProbability:0.81,reason:'expected_value_inferior'}
       ]
     },
-    marketSelectionReason:'El resultado final conserva el mayor margen de valor después de comparar probabilidad, cuota y riesgo frente a las alternativas.',
-    discardedMarkets:[{market:'draw_no_bet',reason:'edge_inferior'},{market:'double_chance',reason:'expected_value_inferior'}],
-    explanation:{grounded:{summary:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.',risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.']}},
-    committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'},
+    marketSelectionReason:'El total de córners conserva el mayor margen de valor después de comparar probabilidad, cuota y riesgo frente a las alternativas.',
+    discardedMarkets:[{market:'match_winner',reason:'analysis_only_policy'},{market:'double_chance',reason:'expected_value_inferior'}],
+    explanation:{grounded:{summary:'El total de córners mantiene ventaja deportiva y de precio tras contrastar ritmo de juego, contexto táctico y consenso entre operadores.',risks:['El número de córners puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.']}},
+    committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['El número de córners puede desviarse de la producción esperada.'],strengths:['Mayor producción ofensiva reciente y precio superior a la cuota justa.'],thesis:'El total de córners mantiene ventaja deportiva y de precio tras contrastar ritmo de juego, contexto táctico y consenso entre operadores.'},
     dossier:{
       eventId:'fixture-1',competition:'Liga de prueba',
       evidence:{
         historical:{sampleSize:24,headToHead:{matches:4}},
         sporting:{homeForm:{matches:10},awayForm:{matches:10}},
-        market:{market:'match_winner',selection,bookmakers:3,bet365Reference:{decimalOdd:2.05}},
+        market:{market:'total_corners',selection,line:9.5,bookmakers:3,bet365Reference:{decimalOdd:2.05}},
         news:{verified:true,sources:['official']}
       },
-      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección home mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
+      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['El número de córners puede desviarse de la producción esperada.'],thesis:'El total de córners mantiene ventaja deportiva y de precio tras contrastar ritmo de juego, contexto táctico y consenso entre operadores.'}
     },
-    source:{opportunity:{eventId:'fixture-1',market:'match_winner',selection,quoteTimestamp:'2026-07-21T12:00:00.000Z',evidenceReference:'evidence-fixture-1'}},
+    source:{opportunity:{eventId:'fixture-1',market:'total_corners',selection,line:9.5,quoteTimestamp:'2026-07-21T12:00:00.000Z',evidenceReference:'evidence-fixture-1'}},
     generatedAt:'2026-07-21T12:00:05.000Z',
     ...overrides
   };
@@ -184,4 +189,88 @@ test('reuses an existing pending shadow record without sending a second review',
   assert.equal(result.messageId,111);
   assert.equal(result.chatId,'222');
   assert.equal(sent,false);
+});
+
+// P0 2026-09-10 (CTO directive, real Fenerbahce vs AS Roma incident): match_winner / h2h /
+// result / 1x2 must stay ANALYSIS_ONLY forever -- they keep being stored, modeled and compared,
+// but must never construct PENDING_HUMAN_REVIEW, persist as shadow pending, or reach
+// Telegram/X. The real incident: Bet365 @3.30, modelProbability 34.3%, a suppliedExpectedValue
+// of 0.1% silently overwritten by a correct ~13.2% recomputation with zero consistency check.
+function matchWinnerFenerbahceRomaPick(overrides={}){
+  return validPick({
+    id:'pick-fenerbahce-roma-match_winner-home',
+    market:{name:'match_winner',selection:'Victoria local'},
+    intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82},
+    marketComparison:undefined,
+    discardedMarkets:undefined,
+    marketSelectionReason:undefined,
+    odds:{price:3.30,referenceBookmaker:'Bet365',referenceBookmakerOdd:3.30,referenceBookmakerOddTimestamp:'2026-07-21T12:00:00.000Z',referenceBookmakerVerified:true,bestAvailableOdd:3.35,bestAvailableBookmaker:'Pinnacle'},
+    dossier:{
+      eventId:'fixture-1',competition:'Liga de prueba',
+      evidence:{
+        historical:{sampleSize:24,headToHead:{matches:4}},
+        sporting:{homeForm:{matches:10},awayForm:{matches:10}},
+        market:{market:'match_winner',selection:'home',bookmakers:3,bet365Reference:{decimalOdd:3.30}},
+        news:{verified:true,sources:['official']}
+      },
+      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente y contextualizada.'},{department:'sporting',approved:true,reason:'Tesis respaldada por forma y producción.'},{department:'market',approved:true,reason:'Bet365 y consenso de tres operadores verificados.'}],risks:['La eficacia ofensiva puede desviarse de la producción esperada.'],thesis:'La selección local mantiene ventaja deportiva y de precio tras contrastar forma, contexto táctico y consenso entre operadores.'}
+    },
+    source:{opportunity:{eventId:'fixture-1',market:'match_winner',selection:'home',quoteTimestamp:'2026-07-21T12:00:00.000Z',evidenceReference:'evidence-fixture-1'}},
+    ...overrides
+  });
+}
+
+test('Fenerbahce/Roma-like case: probability=.343, odd=3.30, suppliedExpectedValue=.001 is BLOCKED for mathematical inconsistency -- never Telegram, never PENDING_HUMAN_REVIEW',async()=>{
+  let persisted=false,sent=false;
+  const pick=matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.001}});
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:pick,
+    dependencies:{persistShadowPickRecord:async()=>{persisted=true;},sendPendingReviewTelegram:async()=>{sent=true;}}
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.stage,'validation');
+  assert.equal(result.blockers.includes('EXPECTED_VALUE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS'),true);
+  assert.equal(result.blockers.includes('MATCH_WINNER_ANALYSIS_ONLY_POLICY'),true,'this is also a match_winner family, so both real defects must be caught');
+  assert.equal(persisted,false);
+  assert.equal(sent,false);
+});
+
+test('probability=.343, odd=3.30, suppliedExpectedValue≈.132 is mathematically consistent (EV consistency gate passes; ANALYSIS_ONLY still blocks delivery since this is match_winner)',()=>{
+  const pick=matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.132}});
+  const result=proposalFromCanonicalPick(pick,{now:'2026-07-21T12:00:10.000Z'});
+  assert.equal(result.ok,false);
+  assert.deepEqual(result.blockers,['MATCH_WINNER_ANALYSIS_ONLY_POLICY'],'a mathematically consistent EV must not trigger the inconsistency blocker -- the sole remaining reason must be the ANALYSIS_ONLY policy');
+});
+
+test('an alternative market (total_corners) with the same Fenerbahce/Roma-style consistent EV reaches PENDING_HUMAN_REVIEW -- confirms the EV consistency gate itself never blocks a valid, non-match_winner candidate',async()=>{
+  const pick=validPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:56.5,dataQualityPct:82,expectedValue:0.15825}});
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:pick,options:{now:'2026-07-21T12:00:10.000Z'},
+    dependencies:{persistShadowPickRecord:async(_env,input)=>({ok:true,persisted:true,key:'betpro:shadow:picks:corners-1',record:{recordId:'corners-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{kickoff:'2026-07-21T18:00:00.000Z'},telegram:{sent:false,reviewRequested:false},auditTrail:[]}}),sendPendingReviewTelegram:async()=>({ok:true,messageId:1,chatId:'2',reviewId:'r1'})}
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.reviewRequested,true);
+});
+
+test('match_winner never reaches PENDING_HUMAN_REVIEW even without a CEO override env flag set, and a CEO override flag can explicitly re-enable it',()=>{
+  const blocked=proposalFromCanonicalPick(matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.132}}),{now:'2026-07-21T12:00:10.000Z'});
+  assert.equal(blocked.ok,false);
+  assert.equal(blocked.blockers.includes('MATCH_WINNER_ANALYSIS_ONLY_POLICY'),true);
+  const overridden=proposalFromCanonicalPick(matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.132}}),{now:'2026-07-21T12:00:10.000Z',env:{BETPRO_CEO_OVERRIDE_MATCH_WINNER_DELIVERY_ENABLED:'true'}});
+  assert.equal(overridden.ok,true,'an explicit future CEO authorization must be able to re-enable delivery');
+  assert.equal(overridden.proposal.status,'PENDING_HUMAN_REVIEW');
+});
+
+test('if only a match_winner candidate is valid, the correct outcome is NO PICK -- never substituted with a worse market',async()=>{
+  let persisted=false,sent=false;
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},
+    bestPick:matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.132}}),
+    dependencies:{persistShadowPickRecord:async()=>{persisted=true;},sendPendingReviewTelegram:async()=>{sent=true;}}
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.stage,'validation');
+  assert.equal(result.blockers.includes('MATCH_WINNER_ANALYSIS_ONLY_POLICY'),true);
+  assert.equal(persisted,false,'NO PICK must never fabricate a shadow-pending record');
+  assert.equal(sent,false,'NO PICK must never reach Telegram');
 });

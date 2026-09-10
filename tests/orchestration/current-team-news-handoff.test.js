@@ -24,14 +24,14 @@ function canonicalPick(currentTeamNews){
     eventId:'fixture-news-1',
     generatedAt:'2026-07-26T20:21:00.000Z',
     fixture:{home:'Local',away:'Visitante',kickoff:'2026-07-27T00:00:00.000Z',status:'PRE_MATCH'},
-    market:{name:'match_winner',selection:'home'},
+    market:{name:'total_corners',selection:'over',line:9.5},
     odds:{referenceBookmaker:'Bet365',referenceBookmakerVerified:true,referenceBookmakerOdd:2.2,referenceBookmakerOddTimestamp:'2026-07-26T20:21:00.000Z'},
     intelligence:{modelProbability:0.52,edge:0.065,expectedValue:0.144,fairOdds:1.92,minimumAcceptableOdd:2.05,confidence:78,dataQuality:86},
     dossier:{
       evidence:{historical:{verified:true},sporting:{verified:true},market:{verified:true},currentTeamNews},
       committee:{approved:true,vetoes:[],thesis:'La superioridad deportiva, el contexto competitivo y la información actual verificada sostienen una tesis suficientemente detallada para revisión humana.',risks:['Una lesión tardía o un cambio de alineación podría alterar el escenario.'],strengths:['Consenso de mercado y evidencia completa.']}
     },
-    source:{opportunity:{selection:'home',risks:['Una lesión tardía o un cambio de alineación podría alterar el escenario.']}}
+    source:{opportunity:{selection:'over',line:9.5,risks:['Una lesión tardía o un cambio de alineación podría alterar el escenario.']}}
   };
 }
 
