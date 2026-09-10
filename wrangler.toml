@@ -1,4 +1,4 @@
-# Deployment marker: rapid-sports-live-derived-every-minute-2026-09-10
+# Deployment marker: rapid-review-wired-prematch-audit-enabled-2026-09-10
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v63.js"
 compatibility_date = "2026-07-09"
@@ -58,7 +58,7 @@ BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-08-full-active-football-funnel-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
