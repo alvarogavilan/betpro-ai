@@ -1,5 +1,6 @@
 import * as base from './manual-prematch-market-audit-base.js';
 import bet365Adapter from '../ingestion/odds-api-io-bet365-adapter.js';
+import { readBet365FootballMirrorIndex } from '../ingestion/bet365-football-raw-mirror.js';
 
 export * from './manual-prematch-market-audit-base.js';
 
@@ -72,15 +73,42 @@ async function writeInventory(env={},state={},nowMs=Date.now()){
   const payload={version:'bet365-full-market-inventory-v1',generatedAt:new Date(nowMs).toISOString(),dateMadrid:base.madridDateKey(nowMs),source:'odds-api-io-bet365',events,analysisSummary:state.analysisSummary||{},safety:{bet365Only:true,quoteFreshnessMaxSeconds:900,humanReviewRequired:true,automaticBetting:false,publicPublication:false}};
   await kv.put(INVENTORY_KEY,JSON.stringify(payload),{expirationTtl:60*60*48});return true;
 }
+// 2026-09-10 (P0, CTO directive): the full-market audit must not sit idle just because
+// odds-api.io's live catalog call is rate-limited -- BetPro already owns a real, independently
+// populated Bet365 catalog (bet365-football-raw-mirror.js's index, filled by the football mirror
+// cron) covering a real recent snapshot of upcoming Bet365 football fixtures. When the live
+// catalog fetch fails, this reads that mirror index and keeps only events whose REAL stored
+// startsAt still falls inside the next 24h -- never fabricating a fixture or a kickoff time, only
+// reusing one already captured. If the mirror has nothing usable either, the original
+// rate-limited/blocked state is preserved exactly as before (a genuine external blocker, not
+// papered over).
+async function cloneFirstCatalogFallback(env,nowMs){
+  try{
+    const index=await readBet365FootballMirrorIndex(env);
+    const rows=Array.isArray(index?.events)?index.events:[];
+    const withinWindow=rows.filter(row=>{
+      const kickoffMs=Date.parse(row?.startsAt||'');
+      return Number.isFinite(kickoffMs)&&kickoffMs>nowMs&&kickoffMs<=nowMs+MAX_PREMATCH_HORIZON_MS;
+    });
+    return withinWindow.map(row=>base.compactCatalogEvent({id:row.eventId,competition:row.competition,homeTeam:row.homeTeam,awayTeam:row.awayTeam,startsAt:row.startsAt,status:'scheduled'}));
+  }catch{
+    return [];
+  }
+}
 async function initializeState(env={},fetchImpl=fetch,nowMs=Date.now()){
   if(!manualAuditDateAllowed(env,nowMs)){
     const status=dateBoundAuditStatus(env,nowMs);return{version:VERSION,initialized:true,status:'completed',dateMadrid:status.dateMadrid,windowStartsAt:null,windowEndsAt:null,startedAt:status.updatedAt,updatedAt:status.updatedAt,completedAt:status.updatedAt,catalog:[],total:0,cursor:0,acceptedEvents:[],marketAnalysisEvents:[],analysisSummary:{},failures:[],batches:[],rateLimited:false,capabilityBlocked:false,retryAt:null,preflightBlocker:'MANUAL_AUDIT_DATE_MISMATCH',peerDiscovery:{disabled:true,reason:'BET365_ONLY_FULL_MARKET_INVENTORY'},result:status.result};
   }
   const at=new Date(nowMs).toISOString(),windowEndsAt=new Date(nowMs+MAX_PREMATCH_HORIZON_MS).toISOString();
-  let catalog=[],rateLimited=false,capabilityBlocked=false,preflightBlocker=null;
+  let catalog=[],rateLimited=false,capabilityBlocked=false,preflightBlocker=null,catalogSource='odds-api-io-bet365',cloneFallbackUsed=false;
   try{catalog=(await fetchBet365PrematchEvents({...env,BETPRO_ODDS_API_IO_EVENT_LIMIT:String(MAX_CATALOG_EVENTS)},fetchImpl,nowMs)).slice(0,MAX_CATALOG_EVENTS).map(base.compactCatalogEvent);}
-  catch(error){const reason=clean(error?.message||error);rateLimited=base.rateLimitedReason(reason);capabilityBlocked=base.capabilityReason(reason);preflightBlocker=reason||'BET365_CATALOG_FETCH_FAILED';}
-  const state={version:VERSION,initialized:true,status:rateLimited?'rate_limited':capabilityBlocked?'blocked':catalog.length?'pending':'completed',dateMadrid:base.madridDateKey(nowMs),windowStartsAt:at,windowEndsAt,startedAt:at,updatedAt:at,completedAt:catalog.length||rateLimited||capabilityBlocked?null:at,catalog,total:catalog.length,cursor:0,acceptedEvents:[],marketAnalysisEvents:catalog,analysisSummary:{},failures:preflightBlocker?[{reason:preflightBlocker}]:[],batches:[],rateLimited,capabilityBlocked,retryAt:rateLimited?new Date(nowMs+60_000).toISOString():null,preflightBlocker,peerDiscovery:{disabled:true,reason:'BET365_ONLY_FULL_MARKET_INVENTORY',catalogEvents:catalog.length,sourceMode:'odds-api-io-bet365-all-markets',fallbackMode:null,referenceSource:'odds-api-io-bet365'},result:catalog.length?null:{ready:false,nearestBlocker:preflightBlocker||'NO_BET365_PREMATCH_EVENTS_NEXT_24H',picksReadyForReview:0}};
+  catch(error){
+    const reason=clean(error?.message||error);
+    rateLimited=base.rateLimitedReason(reason);capabilityBlocked=base.capabilityReason(reason);preflightBlocker=reason||'BET365_CATALOG_FETCH_FAILED';
+    const cloneCatalog=await cloneFirstCatalogFallback(env,nowMs);
+    if(cloneCatalog.length){catalog=cloneCatalog.slice(0,MAX_CATALOG_EVENTS);catalogSource='clone-first-bet365-football-raw-mirror';cloneFallbackUsed=true;rateLimited=false;capabilityBlocked=false;preflightBlocker=null;}
+  }
+  const state={version:VERSION,initialized:true,status:rateLimited?'rate_limited':capabilityBlocked?'blocked':catalog.length?'pending':'completed',dateMadrid:base.madridDateKey(nowMs),windowStartsAt:at,windowEndsAt,startedAt:at,updatedAt:at,completedAt:catalog.length||rateLimited||capabilityBlocked?null:at,catalog,total:catalog.length,cursor:0,acceptedEvents:[],marketAnalysisEvents:catalog,analysisSummary:{},failures:preflightBlocker?[{reason:preflightBlocker}]:[],batches:[],rateLimited,capabilityBlocked,retryAt:rateLimited?new Date(nowMs+60_000).toISOString():null,preflightBlocker,catalogSource,cloneFallbackUsed,peerDiscovery:{disabled:true,reason:'BET365_ONLY_FULL_MARKET_INVENTORY',catalogEvents:catalog.length,sourceMode:cloneFallbackUsed?'clone-first-bet365-football-raw-mirror':'odds-api-io-bet365-all-markets',fallbackMode:null,referenceSource:'odds-api-io-bet365'},result:catalog.length?null:{ready:false,nearestBlocker:preflightBlocker||'NO_BET365_PREMATCH_EVENTS_NEXT_24H',picksReadyForReview:0}};
   await base.writeState(runtimeEnv(env,nowMs,true),state);await writeInventory(env,state,nowMs);return state;
 }
 function prefetchBatchSize(env={}){const configured=Math.floor(Number(env.BETPRO_MANUAL_PREMATCH_AUDIT_BATCH_SIZE||base.DEFAULT_BATCH_SIZE||8));return Math.max(1,Math.min(MAX_PREFETCH_BATCH_SIZE,Number.isFinite(configured)?configured:8));}

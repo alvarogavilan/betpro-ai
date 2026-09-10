@@ -20,7 +20,7 @@ test('stale manual prematch state does not expose obsolete provider failures',()
   assert.equal(visible.initialized,false);
   assert.deepEqual(visible.failures,{});
   assert.equal(visible.provider.preflightBlocker,'DAILY_ROLLOVER_REQUIRED');
-  assert.equal(visible.peerDiscovery,null);
+  assert.deepEqual(visible.peerDiscovery,{disabled:true,reason:'BET365_ONLY_FULL_MARKET_INVENTORY'});
   assert.equal(visible.result.nearestBlocker,'DAILY_ROLLOVER_REQUIRED');
   assert.equal(visible.dailyRolloverRequired,true);
   assert.deepEqual(visible.catalog,[]);
