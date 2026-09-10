@@ -1,6 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {buildGlobalPrematchFixtureUniverse}=require('../../src/ingestion/global-prematch-fixture-universe');
+const {buildGlobalPrematchFixtureUniverse,persistGlobalPrematchFixtureUniverse,readGlobalPrematchFixtureUniverseIndex,readGlobalPrematchFixture}=require('../../src/ingestion/global-prematch-fixture-universe');
+
+function memoryKv(){const map=new Map();return{async get(key){return map.has(key)?map.get(key):null;},async put(key,value){map.set(key,value);}};}
 
 function candidate({id,sportKey,competition,home,away,startsAt,oddsAuthorized=true}){
   return{id,sport:'football',sportKey,competition,startsAt,homeTeam:home,awayTeam:away,status:'scheduled',odds:[],oddsAuthorized};
@@ -88,4 +90,36 @@ test('handles an empty cycle honestly (no fabricated fixtures)',()=>{
   const universe=buildGlobalPrematchFixtureUniverse({});
   assert.deepEqual(universe.fixtures,[]);
   assert.equal(universe.telemetry.totalFixtures,0);
+});
+
+// Issue #1453 requirement 3: "Persist canonical fixture identity ... firstSeenAt/lastSeenAt".
+test('persistGlobalPrematchFixtureUniverse preserves firstSeenAt across cycles and always advances lastSeenAt',async()=>{
+  const env={LIVE_KV:memoryKv()};
+  const universeCycle1={fixtures:[{fixtureId:'f1',sportKey:'soccer_epl',competition:'england league',tier:'major',homeTeam:'Home',awayTeam:'Away',kickoff:'2026-09-11T18:00:00.000Z',oddsAuthorized:true,hasOdds:true,blocker:null}]};
+  const first=await persistGlobalPrematchFixtureUniverse(env,universeCycle1,Date.parse('2026-09-10T10:00:00.000Z'));
+  assert.equal(first.ok,true);
+  assert.equal(first.persisted,1);
+
+  const stored1=await readGlobalPrematchFixture(env,'f1');
+  assert.equal(stored1.firstSeenAt,'2026-09-10T10:00:00.000Z');
+  assert.equal(stored1.lastSeenAt,'2026-09-10T10:00:00.000Z');
+
+  // Second cycle, same fixture, 5 minutes later -- firstSeenAt must not change, lastSeenAt must.
+  const second=await persistGlobalPrematchFixtureUniverse(env,universeCycle1,Date.parse('2026-09-10T10:05:00.000Z'));
+  assert.equal(second.persisted,1);
+  const stored2=await readGlobalPrematchFixture(env,'f1');
+  assert.equal(stored2.firstSeenAt,'2026-09-10T10:00:00.000Z','firstSeenAt must be preserved across cycles, never reset');
+  assert.equal(stored2.lastSeenAt,'2026-09-10T10:05:00.000Z');
+
+  const index=await readGlobalPrematchFixtureUniverseIndex(env);
+  assert.equal(index.fixtures.length,1);
+  assert.equal(index.fixtures[0].fixtureId,'f1');
+  assert.equal(index.fixtures[0].firstSeenAt,'2026-09-10T10:00:00.000Z');
+});
+
+test('persistGlobalPrematchFixtureUniverse never throws and reports itself unavailable when there is no KV store',async()=>{
+  const result=await persistGlobalPrematchFixtureUniverse({},{fixtures:[{fixtureId:'f1'}]},Date.now());
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'STORE_UNAVAILABLE');
+  assert.equal(result.persisted,0);
 });

@@ -11,8 +11,20 @@
 // or unpriced fixture is retained with an honest blocker instead of disappearing.
 const { isMajorMarketReference } = require('./prematch-league-priority');
 
+const PERSIST_PREFIX='ingestion:global-prematch-fixture-universe:v1:';
+// Fixtures live inside a 24h discovery horizon; a couple of days of retention is enough to keep
+// firstSeenAt stable across the fixture's whole discoverable lifetime without accumulating
+// indefinitely.
+const PERSIST_TTL_SECONDS=48*60*60;
+const MAX_INDEX_FIXTURES=1000;
+const INDEX_KEY=`${PERSIST_PREFIX}index`;
+
 function clean(value){return String(value??'').trim();}
 function fixtureId(value={}){return clean(value.id||value.eventId);}
+function store(env={}){return env?.LIVE_KV||env?.BETPRO_MEMORY||null;}
+function fixtureRecordKey(id){return `${PERSIST_PREFIX}fixture:${encodeURIComponent(id)}`;}
+async function readJson(kv,key){try{const raw=await kv?.get?.(key);return raw?JSON.parse(raw):null;}catch{return null;}}
+async function putJson(kv,key,value,ttlSeconds=PERSIST_TTL_SECONDS){if(!kv?.put)return false;await kv.put(key,JSON.stringify(value),{expirationTtl:ttlSeconds});return true;}
 
 function toFixture(candidate, pricedEvent){
   const source=candidate||pricedEvent||{};
@@ -88,4 +100,24 @@ function buildTelemetry(fixtures=[]){
   };
 }
 
-module.exports={buildGlobalPrematchFixtureUniverse,toFixture};
+// Persists canonical fixture identity (issue #1453 requirement 3): country/competition/tier,
+// team names, kickoff, source provenance flags, and firstSeenAt/lastSeenAt. firstSeenAt is
+// preserved across cycles once a fixture is first discovered; lastSeenAt always advances to the
+// current cycle. Never throws on a missing KV binding (unit tests, or an env without LIVE_KV) --
+// callers that don't need persistence can ignore the result.
+async function persistGlobalPrematchFixtureUniverse(env={},universe={},nowMs=Date.now()){
+  const kv=store(env);
+  if(!kv?.put)return{ok:false,reason:'STORE_UNAVAILABLE',persisted:0};
+  const nowIso=new Date(nowMs).toISOString();
+  const fixtures=(Array.isArray(universe?.fixtures)?universe.fixtures:[]).filter(fixture=>fixture?.fixtureId);
+  const previousRecords=await Promise.all(fixtures.map(fixture=>readJson(kv,fixtureRecordKey(fixture.fixtureId))));
+  const records=fixtures.map((fixture,index)=>({...fixture,firstSeenAt:previousRecords[index]?.firstSeenAt||nowIso,lastSeenAt:nowIso}));
+  await Promise.all(records.map(record=>putJson(kv,fixtureRecordKey(record.fixtureId),record)));
+  const indexRows=records.map(record=>({fixtureId:record.fixtureId,sportKey:record.sportKey,competition:record.competition,tier:record.tier,homeTeam:record.homeTeam,awayTeam:record.awayTeam,kickoff:record.kickoff,oddsAuthorized:record.oddsAuthorized,hasOdds:record.hasOdds,blocker:record.blocker,firstSeenAt:record.firstSeenAt,lastSeenAt:record.lastSeenAt}));
+  await putJson(kv,INDEX_KEY,{schemaVersion:1,updatedAt:nowIso,fixtures:indexRows.slice(0,MAX_INDEX_FIXTURES)});
+  return{ok:true,persisted:records.length};
+}
+async function readGlobalPrematchFixtureUniverseIndex(env={}){return readJson(store(env),INDEX_KEY);}
+async function readGlobalPrematchFixture(env={},id){return readJson(store(env),fixtureRecordKey(id));}
+
+module.exports={buildGlobalPrematchFixtureUniverse,toFixture,persistGlobalPrematchFixtureUniverse,readGlobalPrematchFixtureUniverseIndex,readGlobalPrematchFixture};

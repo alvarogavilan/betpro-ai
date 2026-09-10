@@ -3,7 +3,7 @@ const { fetchActiveTheOddsApiFootball } = require('./the-odds-api-active-footbal
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 const { fetchBet365SeedFeed } = require('./bet365-seed-feed');
 const { fetchApiFootballBet365Reference } = require('./api-football-bet365-reference');
-const { buildGlobalPrematchFixtureUniverse } = require('./global-prematch-fixture-universe');
+const { buildGlobalPrematchFixtureUniverse, persistGlobalPrematchFixtureUniverse } = require('./global-prematch-fixture-universe');
 
 const HEALTH = Object.freeze({ DISABLED:'DISABLED', NOT_CONFIGURED:'NOT_CONFIGURED', HEALTHY:'HEALTHY', DEGRADED:'DEGRADED', UNHEALTHY:'UNHEALTHY', RATE_LIMITED:'RATE_LIMITED', STALE:'STALE' });
 const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED' });
@@ -231,6 +231,10 @@ async function activeDiscoveryFeed(runtimeEnv, fetchImpl){
   // become invisible -- into the real fixture universe + per-cycle telemetry. Zero new provider
   // calls; purely additive to the existing discovery response.
   active.globalFixtureUniverse=buildGlobalPrematchFixtureUniverse(active);
+  // Persists firstSeenAt/lastSeenAt per fixture (issue #1453 requirement 3). Never allowed to
+  // affect the discovery result itself -- a KV outage or a test env without LIVE_KV must never
+  // change what this function returns.
+  await persistGlobalPrematchFixtureUniverse(runtimeEnv,active.globalFixtureUniverse,nowMs).catch(()=>null);
   return active;
 }
 async function theOddsApiRuntimeFeed(runtimeEnv, fetchImpl){
