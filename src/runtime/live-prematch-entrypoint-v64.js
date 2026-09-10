@@ -1,5 +1,6 @@
 import runtime from './live-prematch-entrypoint-v63.js';
 import { runDirectLivePublication } from '../operations/live-direct-publication-policy.js';
+import { publishRapidLiveCandidatesDirect } from '../operations/rapid-live-direct-adapter.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const STATUS_KEY='operations:live-direct-publication:last:v1';
@@ -25,9 +26,13 @@ async function pickHistory(env,limit=100){
   return{ok:true,generatedAt:new Date().toISOString(),counts,records:rows.slice(0,Math.max(1,Math.min(200,Number(limit)||100))),safety:{readOnly:true,noSecrets:true,noBetting:true}};
 }
 async function runAndPersist(env,nowMs){
-  // Allow the delegated scheduled pipeline to finish persisting candidates from this tick.
+  // Let v63 persist this tick's rapid-sports scan and the base football lane first.
   await new Promise(resolve=>setTimeout(resolve,1500));
-  const result=await runDirectLivePublication(env,{nowMs:Date.now()});
+  const [shadow,rapid]=await Promise.allSettled([
+    runDirectLivePublication(env,{nowMs:Date.now()}),
+    publishRapidLiveCandidatesDirect(env,{nowMs:Date.now()})
+  ]);
+  const result={ok:shadow.status==='fulfilled'&&rapid.status==='fulfilled'&&shadow.value?.ok!==false&&rapid.value?.ok!==false,shadow:shadow.status==='fulfilled'?shadow.value:{ok:false,error:String(shadow.reason)},rapid:rapid.status==='fulfilled'?rapid.value:{ok:false,error:String(rapid.reason)},policy:'CEO_DIRECT_LIVE_PUBLICATION_2026_09_10'};
   try{await store(env)?.put?.(STATUS_KEY,JSON.stringify({...result,at:new Date().toISOString()}),{expirationTtl:60*60*24*30});}catch{}
   return result;
 }
