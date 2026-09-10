@@ -25,6 +25,6 @@ test('prefetchCompleteMarketPeers is retired: no fetch is made, state is marked 
   const next=await audit.prefetchCompleteMarketPeers(runtime,state,async url=>{calls++;const parsed=new URL(url);return{ok:true,status:200,json:async()=>[payload('e1',new Date(nowMs).toISOString())]};},nowMs);
   assert.equal(calls,0,'no provider call is ever made under Bet365-only');
   assert.equal(next.peerDiscovery.disabled,true);
-  assert.equal(next.peerDiscovery.reason,'BET365_ONLY_NO_PEER_BOOKMAKERS');
+  assert.equal(next.peerDiscovery.reason,'BET365_ONLY_FULL_MARKET_INVENTORY');
   assert.deepEqual(next.analysisSummary,{},'no coverage analysis is produced since no fetch ever happens');
 });
