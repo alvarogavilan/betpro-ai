@@ -1,8 +1,10 @@
-# Deployment marker: fast-history-report-v65-2026-09-10
+# Deployment marker: fast-history-report-v65-workers-dev-access-2026-09-10
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v65.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
+workers_dev = true
+preview_urls = true
 
 [limits]
 cpu_ms = 120000
