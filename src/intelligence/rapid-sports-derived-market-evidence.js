@@ -1,4 +1,6 @@
 import {loadSettled,loadPrematch,splitEval} from './rapid-sports-threshold-opportunities.js';
+import {readBet365MultisportMirrorIndex,readBet365MultisportMirrorEvent} from '../ingestion/bet365-multisport-raw-mirror.js';
+import {normalizeRecord} from './rapid-sports-history-warehouse.js';
 
 const text=v=>String(v??'').trim();
 const lower=v=>text(v).toLowerCase();
@@ -52,17 +54,31 @@ function evidenceFor(history,event,market,options={}){
   ].map(([scope,rows])=>({scope,marketKind:k.kind,...splitEval(rows,won,{minTrain:Number(options.minTrain)||30,minHoldout:Number(options.minHoldout)||10,holdoutFraction:0.25})}));
 }
 function bestEvidence(groups=[]){return groups.filter(g=>g.evidenceReady).sort((a,b)=>(b.lower95??0)-(a.lower95??0)||(b.samples??0)-(a.samples??0))[0]||null;}
+async function loadLive(env,sport,maxEvents=200,nowMs=Date.now()){
+  const idx=await readBet365MultisportMirrorIndex(env,sport),rows=Array.isArray(idx?.events)?idx.events:[],out=[];
+  for(const row of rows.slice(0,Math.max(1,Math.min(250,Number(maxEvents)||200)))){
+    const snap=await readBet365MultisportMirrorEvent(env,sport,row.eventId);if(!snap)continue;
+    const rec=normalizeRecord(sport==='table-tennis'?'table_tennis':'esports',snap);
+    if(lower(rec.status)!=='live')continue;
+    const captured=Date.parse(rec.capturedAt||snap.capturedAt||'');
+    if(!Number.isFinite(captured)||Math.max(0,(Number(nowMs)-captured)/1000)>60)continue;
+    out.push({...rec,phase:'LIVE'});
+  }
+  return out;
+}
 function rowFor(event,market,evidence,nowMs=Date.now()){
   if(!evidence)return null;const odds=num(market.odds);if(odds===null||odds<1.40)return null;const p=num(evidence.lower95);if(p===null||p<=0.5)return null;
-  const ageSeconds=Math.max(0,(Number(nowMs)-Date.parse(market.capturedAt||event.capturedAt||0))/1000),ev=p*odds-1,edge=p-1/odds;
-  return{eventId:event.eventId,sport:event.sport,format:event.format,competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,selection:market.selection,line:market.line,odds,capturedAt:market.capturedAt||event.capturedAt,ageSeconds,fairProbabilityConservative:p,modelProbability:p,edge,ev,evidence:{...evidence,evidenceReady:true},sourceModel:'RAPID_DERIVED_MARKET_EMPIRICAL_V1',status:ev>0?'DERIVED_CONFIDENCE_CANDIDATE':'DERIVED_WATCH_ONLY'};
+  const capturedAt=market.capturedAt||event.capturedAt||null,ts=Date.parse(capturedAt||''),ageSeconds=Number.isFinite(ts)?Math.max(0,(Number(nowMs)-ts)/1000):Infinity;
+  const phase=event.phase||((lower(event.status)==='live')?'LIVE':'PREMATCH'),maxAgeSeconds=phase==='LIVE'?60:900;if(ageSeconds>maxAgeSeconds)return null;
+  const ev=p*odds-1,edge=p-1/odds;
+  return{eventId:event.eventId,sport:event.sport,phase,format:event.format,competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,selection:market.selection,line:market.line,odds,capturedAt,ageSeconds,maxAgeSeconds,fairProbabilityConservative:p,modelProbability:p,edge,ev,evidence:{...evidence,evidenceReady:true},sourceModel:'RAPID_DERIVED_MARKET_EMPIRICAL_V2',status:ev>0?'DERIVED_CONFIDENCE_CANDIDATE':'DERIVED_WATCH_ONLY'};
 }
 async function buildDerivedRapidSportsReport(env={},options={}){
   const nowMs=Number(options.nowMs??Date.now());
-  const [eh,th,ep,tp]=await Promise.all([loadSettled(env,'ESPORTS',1500),loadSettled(env,'TABLE_TENNIS',1500),loadPrematch(env,'esports',200,nowMs),loadPrematch(env,'table-tennis',200,nowMs)]);
-  const rows=[],watch=[];for(const [history,events] of [[eh,ep],[th,tp]])for(const event of events)for(const market of event.markets||[]){const kind=marketKind(market);if(!kind)continue;const groups=evidenceFor(history,event,market,options),best=bestEvidence(groups),row=rowFor(event,market,best,nowMs);watch.push({eventId:event.eventId,sport:event.sport,competition:event.competition,marketName:market.marketName,selection:market.selection,line:market.line,groups});if(row)rows.push(row);}
+  const [eh,th,ep,tp,el,tl]=await Promise.all([loadSettled(env,'ESPORTS',1500),loadSettled(env,'TABLE_TENNIS',1500),loadPrematch(env,'esports',200,nowMs),loadPrematch(env,'table-tennis',200,nowMs),loadLive(env,'esports',200,nowMs),loadLive(env,'table-tennis',200,nowMs)]);
+  const rows=[],watch=[];for(const [history,events] of [[eh,[...ep.map(e=>({...e,phase:'PREMATCH'})),...el]],[th,[...tp.map(e=>({...e,phase:'PREMATCH'})),...tl]]])for(const event of events)for(const market of event.markets||[]){const kind=marketKind(market);if(!kind)continue;const groups=evidenceFor(history,event,market,options),best=bestEvidence(groups),row=rowFor(event,market,best,nowMs);watch.push({eventId:event.eventId,sport:event.sport,phase:event.phase,competition:event.competition,marketName:market.marketName,selection:market.selection,line:market.line,groups});if(row)rows.push(row);}
   rows.sort((a,b)=>(b.fairProbabilityConservative??0)-(a.fairProbabilityConservative??0)||(b.evidence?.samples??0)-(a.evidence?.samples??0)||(b.ev??-99)-(a.ev??-99));
-  return{schemaVersion:1,generatedAt:new Date(nowMs).toISOString(),counts:{prematchEsports:ep.length,prematchTableTennis:tp.length,settledEsports:eh.length,settledTableTennis:th.length,derivedMarketsSeen:watch.length,statisticallyReady:rows.length,strong:rows.filter(r=>r.fairProbabilityConservative>=0.62).length,high:rows.filter(r=>r.fairProbabilityConservative>=0.68).length},candidates:rows.slice(0,50),watch:watch.slice(0,50),policy:{priority:'CONFIDENCE_FIRST',minimumOdds:1.40,minimumProbability:0.50,exactBet365RequiredForDiscovery:false,noFabricatedProbability:true}};
+  return{schemaVersion:2,generatedAt:new Date(nowMs).toISOString(),counts:{prematchEsports:ep.length,prematchTableTennis:tp.length,liveEsports:el.length,liveTableTennis:tl.length,settledEsports:eh.length,settledTableTennis:th.length,derivedMarketsSeen:watch.length,liveDerivedMarketsSeen:watch.filter(r=>r.phase==='LIVE').length,statisticallyReady:rows.length,liveStatisticallyReady:rows.filter(r=>r.phase==='LIVE').length,strong:rows.filter(r=>r.fairProbabilityConservative>=0.62).length,high:rows.filter(r=>r.fairProbabilityConservative>=0.68).length},candidates:rows.slice(0,50),watch:watch.slice(0,80),policy:{priority:'CONFIDENCE_FIRST',minimumOdds:1.40,minimumProbability:0.50,prematchFreshnessSeconds:900,liveFreshnessSeconds:60,exactBet365RequiredForDiscovery:false,noFabricatedProbability:true}};
 }
-export{marketKind,sideFromSelection,outcomeFor,compatibleHistory,evidenceFor,bestEvidence,rowFor,buildDerivedRapidSportsReport};
+export{marketKind,sideFromSelection,outcomeFor,compatibleHistory,evidenceFor,bestEvidence,loadLive,rowFor,buildDerivedRapidSportsReport};
 export default{buildDerivedRapidSportsReport};
