@@ -1,0 +1,28 @@
+import runtime from './live-prematch-entrypoint-v59.js';
+import {runBet365EsportsLiveMirror,readBet365EsportsLiveMirrorStatus} from '../operations/bet365-esports-live-mirror.js';
+import {runBet365TableTennisLiveMirror,readBet365TableTennisLiveMirrorStatus} from '../operations/bet365-table-tennis-live-mirror.js';
+import {readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-raw-mirror.js';
+
+const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
+function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
+async function rapidLiveStatus(env){
+  const [esStatus,ttStatus,esIndex,ttIndex]=await Promise.all([
+    readBet365EsportsLiveMirrorStatus(env).catch(()=>null),
+    readBet365TableTennisLiveMirrorStatus(env).catch(()=>null),
+    readBet365MultisportMirrorIndex(env,'esports').catch(()=>null),
+    readBet365MultisportMirrorIndex(env,'table-tennis').catch(()=>null)
+  ]);
+  return json({ok:true,mode:'BET365_RAPID_SPORTS_LIVE',generatedAt:new Date().toISOString(),esports:{status:esStatus,eventsTracked:Array.isArray(esIndex?.events)?esIndex.events.length:0},tableTennis:{status:ttStatus,eventsTracked:Array.isArray(ttIndex?.events)?ttIndex.events.length:0},safety:{bet365Only:true,noFabricatedOdds:true,humanReviewRequired:true}});
+}
+async function runRapidLiveMirrors(env,nowMs=Date.now()){
+  const results=await Promise.allSettled([
+    runBet365EsportsLiveMirror(env,{limit:10,nowMs}),
+    runBet365TableTennisLiveMirror(env,{limit:10,nowMs})
+  ]);
+  return {esports:results[0].status==='fulfilled'?results[0].value:{ok:false,error:String(results[0].reason||'unknown')},tableTennis:results[1].status==='fulfilled'?results[1].value:{ok:false,error:String(results[1].reason||'unknown')}};
+}
+export default{
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-live-sports')return rapidLiveStatus(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));return runtime.fetch(request,env,ctx);},
+  scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);if(String(controller?.cron||'')!=='* * * * *')return base;const mirrors=runRapidLiveMirrors(env).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(Promise.resolve(base).catch(()=>null));ctx.waitUntil(mirrors);return;}return Promise.allSettled([base,mirrors]);}
+};
+export{rapidLiveStatus,runRapidLiveMirrors};
