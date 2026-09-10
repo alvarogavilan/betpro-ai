@@ -109,7 +109,7 @@ test('preserves free event candidates when the quota-consuming odds endpoint ret
   assert.equal(out.events.length,0);
   assert.equal(out.eventCandidates.length,1);
   assert.deepEqual(out.eventCandidates[0],{
-    id:'g1',sport:'football',competition:'Gamma League',startsAt:kickoff,homeTeam:'Home',awayTeam:'Away',status:'scheduled',odds:[]
+    id:'g1',sport:'football',sportKey:'soccer_gamma',competition:'Gamma League',startsAt:kickoff,homeTeam:'Home',awayTeam:'Away',status:'scheduled',odds:[],oddsAuthorized:true
   });
   assert.equal(out.discovery.eventCandidates,1);
   assert.equal(out.discovery.overlappingEvents,1);

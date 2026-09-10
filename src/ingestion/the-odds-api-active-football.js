@@ -41,7 +41,12 @@ function isUsageCreditsExhausted(error={}){return clean(error?.providerErrorCode
 function footballSport(row={}){return row.active===true&&row.has_outrights!==true&&(clean(row.group).toLowerCase()==='soccer'||clean(row.key).startsWith('soccer_'));}
 function withinWindow(event={},nowMs=Date.now()){const kickoff=Date.parse(event.commence_time||''),delta=kickoff-nowMs;return Number.isFinite(kickoff)&&delta>=0&&delta<=MAX_PREMATCH_HORIZON_MS;}
 function elapsedAwareNowMs(baseNowMs,wallStartedAtMs,wallNowMs=Date.now()){const base=Number(baseNowMs),started=Number(wallStartedAtMs),current=Number(wallNowMs);if(!Number.isFinite(base)||!Number.isFinite(started)||!Number.isFinite(current))return baseNowMs;return base+Math.max(0,current-started);}
-function normalizeEventCandidate(event={},sport={}){return{id:clean(event.id),sport:'football',competition:clean(event.sport_title||sport.title||sport.description||sport.key),startsAt:event.commence_time,homeTeam:clean(event.home_team),awayTeam:clean(event.away_team),status:'scheduled',odds:[]};}
+// P0 2026-09-10 (issue #1453, global PREMATCH fixture universe): sportKey/oddsAuthorized are
+// additive fields so a downstream fixture-universe aggregator can tell which candidates came from
+// a CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS sport key (never priced, but still a real discovered
+// fixture that must not become invisible) without re-deriving it from the bare "football" sport
+// label this function has always returned.
+function normalizeEventCandidate(event={},sport={}){const sportKey=clean(sport.key)||null;return{id:clean(event.id),sport:'football',sportKey,competition:clean(event.sport_title||sport.title||sport.description||sport.key),startsAt:event.commence_time,homeTeam:clean(event.home_team),awayTeam:clean(event.away_team),status:'scheduled',odds:[],oddsAuthorized:sportKey?!CONFIRMED_UNAUTHORIZED_ODDS_SPORT_KEYS.has(sportKey):true};}
 function canonicalTeam(value){return clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(CLUB_NOISE,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
 function distinctiveTokens(value){return canonicalTeam(value).split(' ').filter(token=>token.length>=5);}
 function teamCompatible(left,right){const a=canonicalTeam(left),b=canonicalTeam(right);if(!a||!b)return false;if(a===b)return true;const aTokens=distinctiveTokens(a),bTokens=distinctiveTokens(b);if(!aTokens.length||!bTokens.length)return false;const smaller=aTokens.length<=bTokens.length?aTokens:bTokens,larger=aTokens.length<=bTokens.length?bTokens:aTokens;if(smaller.length===1&&smaller[0].length<7)return false;return smaller.every(token=>larger.includes(token));}
