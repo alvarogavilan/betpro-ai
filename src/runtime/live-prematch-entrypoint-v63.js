@@ -1,34 +1,31 @@
 import runtime from './live-prematch-entrypoint-v62.js';
 import {buildDerivedRapidSportsReport} from '../intelligence/rapid-sports-derived-market-evidence.js';
+import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const STATUS_KEY='operations:rapid-sports-derived-markets:status:v1';
 const SCAN_LOCK_PREFIX='operations:rapid-sports-derived-markets:scan-lock:v1:';
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
+function publicHandoff(result={}){const rows=Array.isArray(result?.results)?result.results:[];return{ok:result?.ok===true,attempted:result?.attempted===true,candidatesReceived:Number(result?.candidatesReceived||0),attempts:rows.filter(r=>r.attempted===true).length,successful:rows.filter(r=>r.ok===true).length,bySport:{esports:rows.filter(r=>String(r.sport).toLowerCase()==='esports').length,tableTennis:rows.filter(r=>String(r.sport).toLowerCase().replace('_','-')==='table-tennis').length},blockers:[...new Set(rows.flatMap(r=>Array.isArray(r.blockers)?r.blockers:[]))].slice(0,20),rows:rows.slice(0,10).map(r=>({eventId:r.eventId||null,sport:r.sport||null,phase:r.phase||null,marketName:r.marketName||null,selection:r.selection||null,line:r.line??null,odds:r.odds??null,probability:r.probability??null,attempted:r.attempted===true,ok:r.ok===true,skipped:r.skipped||null,stage:r.stage||null,blockers:Array.isArray(r.blockers)?r.blockers:[],error:r.error||null}))};}
 async function persist(env,report){try{await store(env)?.put?.(STATUS_KEY,JSON.stringify(report),{expirationTtl:7*24*60*60});}catch{}return report;}
-async function scan(env){return persist(env,await buildDerivedRapidSportsReport(env));}
+async function scan(env,nowMs=Date.now()){
+  const report=await buildDerivedRapidSportsReport(env,{nowMs});
+  let handoff={ok:false,attempted:false,candidatesReceived:0,results:[]};
+  try{handoff=await handoffRapidSportsCandidates(env,report.candidates,{nowMs,limit:3});}catch(error){handoff={ok:false,attempted:false,candidatesReceived:Array.isArray(report.candidates)?report.candidates.length:0,results:[{error:String(error?.message||error)}]};}
+  return persist(env,{...report,reviewHandoff:publicHandoff(handoff)});
+}
 async function read(env){try{const raw=await store(env)?.get?.(STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
 async function shouldScanThisMinute(env,scheduledTime=Date.now()){
   const kv=store(env);if(!kv)return true;
-  const minuteBucket=Math.floor(Number(scheduledTime||Date.now())/60000);
-  const key=`${SCAN_LOCK_PREFIX}${minuteBucket}`;
-  try{
-    if(await kv.get(key))return false;
-    await kv.put(key,'1',{expirationTtl:120});
-    return true;
-  }catch{return true;}
+  const minuteBucket=Math.floor(Number(scheduledTime||Date.now())/60000),key=`${SCAN_LOCK_PREFIX}${minuteBucket}`;
+  try{if(await kv.get(key))return false;await kv.put(key,'1',{expirationTtl:120});return true;}catch{return true;}
 }
-async function scanOncePerMinute(env,scheduledTime){
-  if(!(await shouldScanThisMinute(env,scheduledTime)))return null;
-  return scan(env);
-}
+async function scanOncePerMinute(env,scheduledTime){if(!(await shouldScanThisMinute(env,scheduledTime)))return null;return scan(env,Number(scheduledTime||Date.now()));}
 export default{
   async fetch(request,env,ctx){
     const path=new URL(request.url).pathname;
-    if(path==='/health/rapid-sports-derived-markets'){
-      const cached=await read(env);return json(cached||{ok:false,reason:'NO_DERIVED_MARKET_SCAN_YET'},cached?200:404);
-    }
+    if(path==='/health/rapid-sports-derived-markets'){const cached=await read(env);return json(cached||{ok:false,reason:'NO_DERIVED_MARKET_SCAN_YET'},cached?200:404);}
     return runtime.fetch(request,env,ctx);
   },
   async scheduled(controller,env,ctx){
@@ -37,4 +34,4 @@ export default{
     return base;
   }
 };
-export{STATUS_KEY,SCAN_LOCK_PREFIX,scan,read,shouldScanThisMinute,scanOncePerMinute};
+export{STATUS_KEY,SCAN_LOCK_PREFIX,publicHandoff,scan,read,shouldScanThisMinute,scanOncePerMinute};
