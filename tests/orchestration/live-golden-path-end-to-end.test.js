@@ -21,7 +21,12 @@ const NOW_ISO = new Date().toISOString();
 const selectedCandidate = {
   market: 'total_goals_live', selection: 'over', line: 2.5, period: 'live',
   bet365Verified: true, selectionEligible: true,
-  modelProbability: 0.58, edge: 0.06, expectedValue: 0.07, confidence: 72, opportunityScore: 80
+  // edge/expectedValue kept mathematically consistent with modelProbability (0.58) and the real
+  // Bet365 quote below (1.95): impliedProbability=1/1.95=0.5128, edge=0.58-0.5128=0.0672,
+  // expectedValue=0.58*1.95-1=0.131 -- P0 2026-09-10's supplied-vs-recomputed consistency gate
+  // (pick-review-handoff.js) now hard-blocks on genuine mismatches, so this fixture's synthetic
+  // numbers must actually agree instead of merely looking plausible.
+  modelProbability: 0.58, edge: 0.0672, expectedValue: 0.131, confidence: 72, opportunityScore: 80
 };
 
 // evaluateLiveConsensusCandidate/exactLiveQuotes match raw quotes against

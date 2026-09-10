@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runFeedPickPipeline } from '../../src/ingestion/feed-pipeline.js';
 import { proposalFromCanonicalPick } from '../../src/orchestration/pick-review-handoff.js';
-import { buildShadowPickRecord } from '../../src/operations/shadow-pick-ledger.js';
 
 // Issue #729 diagnosis (no code defect found -- this test documents and pins the exact,
 // current, intentional gate contract rather than fixing anything).
@@ -141,7 +140,7 @@ const env = {
   BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS: 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway'
 };
 
-test('a fully-evidenced real Bet365-only candidate no longer coincidentally triggers the news-evidence gate', async () => {
+test('a fully-evidenced real Bet365-only candidate no longer coincidentally triggers the news-evidence gate -- but is now correctly NO PICK under the match_winner ANALYSIS_ONLY policy', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
   assert.ok(result.bestPick, 'expected a committee-approved best pick from the real independent sporting model');
   assert.equal(result.bestPick.dossier?.committee?.approved, true);
@@ -153,41 +152,21 @@ test('a fully-evidenced real Bet365-only candidate no longer coincidentally trig
     'La profundidad observable de mercado es inferior a tres casas, lo que reduce la robustez del consenso.'
   ]);
 
+  // P0 2026-09-10 (CTO directive, real Fenerbahce vs AS Roma incident): this synthetic fixture's
+  // fake provider only ever quotes "Match Winner" (see apiFootballOddsResponse() above), so the
+  // real pipeline's only candidate for this fixture is match_winner. That family is now
+  // ANALYSIS_ONLY -- the model/evidence/committee pipeline above still runs for real and produces
+  // a fully-governed bestPick (proving the upstream pipeline itself is untouched), but
+  // proposalFromCanonicalPick must now refuse to deliver it. This is the correct, intended
+  // real-world outcome: NO PICK, not a fabricated substitute, and never a Telegram/shadow-pending
+  // record for a match_winner candidate.
   const built = proposalFromCanonicalPick(result.bestPick);
-  assert.equal(built.ok, true, `proposal blockers: ${JSON.stringify(built.blockers)}`);
-  assert.equal(built.proposal.status, 'PENDING_HUMAN_REVIEW');
-  // No code anywhere populates real currentTeamNewsEvidence, so it always arrives empty -- this
-  // real, absent data source is unchanged by the Bet365-only policy.
-  assert.deepEqual(built.proposal.currentTeamNewsEvidence, {});
+  assert.equal(built.ok, false, `expected the ANALYSIS_ONLY policy to block this match_winner candidate; got blockers: ${JSON.stringify(built.blockers)}`);
+  assert.deepEqual(built.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
+  assert.equal(built.proposal, null);
 
-  // 2026-09-03: with no risk sentence matching CRITICAL_NEWS_PATTERN, newsEvidenceBlockers() no
-  // longer blocks this scenario -- the Shadow Ledger now accepts it directly, still with an
-  // honestly empty currentTeamNewsEvidence (never fabricated). Verified empirically.
-  const shadow = buildShadowPickRecord({ proposal: built.proposal, evidenceHash: built.evidenceHash, now: NOW_ISO });
-  assert.equal(shadow.ok, true, `unexpected blockers: ${JSON.stringify(shadow.blockers)}`);
-  assert.deepEqual(shadow.blockers, []);
-
-  // Documents the news-evidence gate's contract still holds for a candidate whose risks genuinely
-  // do mention lineup/injury/tactics -- current-team-news-evidence-gate.test.js covers that
-  // directly and still passes; this just confirms an explicit currentTeamNewsEvidence dossier is
-  // still accepted as ok:true when supplied.
-  const satisfied = buildShadowPickRecord({
-    proposal: {
-      ...built.proposal,
-      currentTeamNewsEvidence: {
-        verified: true,
-        verifiedAt: NOW_ISO,
-        sources: ['official-club-feed'],
-        lineups: { status: 'NOT_APPLICABLE' },
-        absences: { status: 'NOT_APPLICABLE' },
-        suspensions: { status: 'NOT_APPLICABLE' },
-        rotations: { status: 'NOT_APPLICABLE' },
-        coachContext: { status: 'NOT_APPLICABLE' },
-        unresolvedCriticalRisks: []
-      }
-    },
-    evidenceHash: built.evidenceHash,
-    now: NOW_ISO
-  });
-  assert.equal(satisfied.ok, true, `unexpected blockers with a complete news dossier: ${JSON.stringify(satisfied.blockers)}`);
+  // The historical news-evidence gate contract (issue #729) still holds independently of the
+  // ANALYSIS_ONLY policy -- current-team-news-evidence-gate.test.js and
+  // current-team-news-handoff.test.js continue to cover it directly against a real, deliverable
+  // (non-match_winner) candidate.
 });

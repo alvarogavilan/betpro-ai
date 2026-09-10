@@ -20,11 +20,11 @@ function bestPick(){
   return{
     id:'pick-1',eventId:FIXTURE_ID,generatedAt:NOW,competition:'La Liga',
     fixture:{home:'Real Sociedad',away:'Villarreal',kickoff:'2026-07-27T20:00:00.000Z',status:'PRE_MATCH'},
-    market:{name:'match_winner',selection:'home'},
+    market:{name:'total_corners',selection:'over',line:9.5},
     odds:{price:2.45,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.45,referenceBookmakerVerified:true,referenceBookmakerOddTimestamp:NOW},
     intelligence:{modelProbability:0.48,edge:0.0718,expectedValue:0.176,fairOdds:2.08,confidence:78,risk:22,dataQuality:88},
     dossier:{eventId:FIXTURE_ID,competition:'La Liga',committee:{approved:true,vetoes:[],thesis:'La ventaja local, la forma reciente y el consenso de mercado sostienen una probabilidad superior a la implícita, con suficiente profundidad y estabilidad para revisión humana.',risks:['La forma reciente y el historial directo pueden no reflejar cambios de alineación, lesiones tardías o decisiones tácticas próximas al inicio.']},evidence:{historical:{verified:true},sporting:{verified:true},market:{verified:true}}},
-    source:{opportunity:{eventId:FIXTURE_ID,selection:'home',market:'match_winner',historicalContext:{verified:true},sportingAnalysis:{verified:true},marketAnalysis:{verified:true}}}
+    source:{opportunity:{eventId:FIXTURE_ID,selection:'over',line:9.5,market:'total_corners',historicalContext:{verified:true},sportingAnalysis:{verified:true},marketAnalysis:{verified:true}}}
   };
 }
 function response(payload){return{ok:true,status:200,json:async()=>payload};}
@@ -136,7 +136,7 @@ function realisticTheOddsApiPick(){
   return{
     id:'pick-1',eventId:ODDS_PROVIDER_EVENT_ID,generatedAt:NOW,competition:'La Liga',
     fixture:{home:'Real Sociedad',away:'Villarreal',kickoff:'2026-07-27T20:00:00.000Z',status:'PRE_MATCH'},
-    market:{name:'match_winner',selection:'home'},
+    market:{name:'total_corners',selection:'over',line:9.5},
     odds:{price:2.45,referenceBookmaker:'Bet365',referenceBookmakerOdd:2.45,referenceBookmakerVerified:true,referenceBookmakerOddTimestamp:NOW},
     intelligence:{modelProbability:0.48,edge:0.0718,expectedValue:0.176,fairOdds:2.08,confidence:78,risk:22,dataQuality:88},
     dossier:{
@@ -145,7 +145,7 @@ function realisticTheOddsApiPick(){
       evidence:{historical:{verified:true,fixtureId:REAL_FIXTURE_ID,source:'api-football'},sporting:{verified:true,fixtureId:REAL_FIXTURE_ID},market:{verified:true}},
       evidenceJoin:{model:'intelligence-evidence-join-v4',source:'api-football',fixtureId:REAL_FIXTURE_ID,joined:true}
     },
-    source:{opportunity:{eventId:ODDS_PROVIDER_EVENT_ID,selection:'home',market:'match_winner',historicalContext:{verified:true,fixtureId:REAL_FIXTURE_ID},sportingAnalysis:{verified:true,fixtureId:REAL_FIXTURE_ID},intelligenceEvidence:{fixtureId:REAL_FIXTURE_ID}}}
+    source:{opportunity:{eventId:ODDS_PROVIDER_EVENT_ID,selection:'over',line:9.5,market:'total_corners',historicalContext:{verified:true,fixtureId:REAL_FIXTURE_ID},sportingAnalysis:{verified:true,fixtureId:REAL_FIXTURE_ID},intelligenceEvidence:{fixtureId:REAL_FIXTURE_ID}}}
   };
 }
 

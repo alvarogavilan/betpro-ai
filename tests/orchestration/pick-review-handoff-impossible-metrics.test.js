@@ -87,10 +87,10 @@ test('a confidence score incompatible with zeroed diagnostics is independently f
   assert.equal(result.blockers.includes('DATA_QUALITY_NOT_POSITIVE'),true);
 });
 
-test('PASS-AFTER control: a genuinely consistent candidate for the same fixture/market is not blocked by the new gate',()=>{
+test('PASS-AFTER control: a genuinely consistent match_winner candidate clears every impossible-metrics gate, but is still ANALYSIS_ONLY (P0 2026-09-10, Fenerbahce vs AS Roma directive) -- it must never reach PENDING_HUMAN_REVIEW',()=>{
   const result=proposalFromCanonicalPick(incidentPayload({
     market:{name:'match_winner',selection:'Home'},
-    intelligence:{confidencePct:66,riskPct:35,modelProbability:32,fairOdds:2.6,dataQuality:78,edge:6,expectedValue:11},
+    intelligence:{confidencePct:66,riskPct:35,modelProbability:32,fairOdds:2.6,dataQuality:78},
     committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente.'},{department:'sporting',approved:true,reason:'Forma reciente favorable.'},{department:'market',approved:true,reason:'Bet365 y consenso verificado.'}],risks:['El rendimiento puede variar frente a la producción esperada.'],thesis:'Gremio llega con mejor producción ofensiva reciente frente a Club Bolivar, con contexto táctico favorable y precio Bet365 por encima de la cuota justa estimada por el modelo.'},
     dossier:{
       eventId:'incident-fixture-1',competition:'Copa Libertadores',
@@ -103,6 +103,28 @@ test('PASS-AFTER control: a genuinely consistent candidate for the same fixture/
       committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente.'},{department:'sporting',approved:true,reason:'Forma reciente favorable.'},{department:'market',approved:true,reason:'Bet365 y consenso verificado.'}],risks:['El rendimiento puede variar frente a la producción esperada.'],thesis:'Gremio llega con mejor producción ofensiva reciente frente a Club Bolivar, con contexto táctico favorable y precio Bet365 por encima de la cuota justa estimada por el modelo.'}
     },
     source:{opportunity:{eventId:'incident-fixture-1',market:'match_winner',selection:'home',quoteTimestamp:'2026-07-30T12:00:00.000Z'}},
+  }),{now:'2026-07-30T12:00:10.000Z'});
+  assert.equal(result.ok,false);
+  assert.deepEqual(result.blockers,['MATCH_WINNER_ANALYSIS_ONLY_POLICY'],'a match_winner candidate perfect on every other gate must be blocked by exactly the ANALYSIS_ONLY policy -- proving the other gates truly passed and this is the sole reason for NO PICK');
+  assert.equal(result.proposal,null);
+});
+
+test('the same candidate, re-labeled as a modeled derived market (total_corners), clears every gate including ANALYSIS_ONLY and reaches PENDING_HUMAN_REVIEW',()=>{
+  const result=proposalFromCanonicalPick(incidentPayload({
+    market:{name:'total_corners',selection:'Over',line:9.5},
+    intelligence:{confidencePct:66,riskPct:35,modelProbability:32,fairOdds:2.6,dataQuality:78},
+    committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente.'},{department:'sporting',approved:true,reason:'Forma reciente favorable.'},{department:'market',approved:true,reason:'Bet365 y consenso verificado.'}],risks:['El rendimiento puede variar frente a la producción esperada.'],thesis:'Gremio llega con mejor producción ofensiva reciente frente a Club Bolivar, con contexto táctico favorable y precio Bet365 por encima de la cuota justa estimada por el modelo.'},
+    dossier:{
+      eventId:'incident-fixture-1',competition:'Copa Libertadores',
+      evidence:{
+        historical:{sampleSize:18,headToHead:{matches:5}},
+        sporting:{homeForm:{matches:9},awayForm:{matches:9}},
+        market:{market:'total_corners',selection:'over',line:9.5,bookmakers:3,bet365Reference:{decimalOdd:2.6}},
+        news:{verified:true,sources:['official']}
+      },
+      committee:{approved:true,vetoes:[],votes:[{department:'historical',approved:true,reason:'Muestra suficiente.'},{department:'sporting',approved:true,reason:'Forma reciente favorable.'},{department:'market',approved:true,reason:'Bet365 y consenso verificado.'}],risks:['El rendimiento puede variar frente a la producción esperada.'],thesis:'Gremio llega con mejor producción ofensiva reciente frente a Club Bolivar, con contexto táctico favorable y precio Bet365 por encima de la cuota justa estimada por el modelo.'}
+    },
+    source:{opportunity:{eventId:'incident-fixture-1',market:'total_corners',selection:'over',line:9.5,quoteTimestamp:'2026-07-30T12:00:00.000Z'}},
   }),{now:'2026-07-30T12:00:10.000Z'});
   assert.equal(result.ok,true);
   assert.equal(result.proposal.status,'PENDING_HUMAN_REVIEW');
