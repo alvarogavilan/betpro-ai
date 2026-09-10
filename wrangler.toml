@@ -1,4 +1,4 @@
-# Deployment marker: rapid-sports-live-derived-markets-2026-09-10
+# Deployment marker: rapid-sports-live-derived-every-minute-2026-09-10
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v63.js"
 compatibility_date = "2026-07-09"
