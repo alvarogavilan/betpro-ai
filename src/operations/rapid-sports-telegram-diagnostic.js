@@ -7,7 +7,7 @@ const text=v=>String(v??'').trim();
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 function esc(v){return text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function n(v){const x=Number(v);return Number.isFinite(x)?x:0;}
-function fingerprint(report={},confidence={}){const c=report.counts||{},h=report.reviewHandoff||{},x=confidence.counts||{};return JSON.stringify([c.prematchEsports,c.prematchTableTennis,c.liveEsports,c.liveTableTennis,c.settledEsports,c.settledTableTennis,c.derivedMarketsSeen,c.statisticallyReady,c.liveStatisticallyReady,c.strong,c.high,h.candidatesReceived,h.attempts,h.successful,h.blockers,x.observedEvents,x.evidenceEvaluated,x.evidenceReady,x.pAbove50,x.oddsAbove140,x.positiveEV,x.candidates,x.exactBet365,x.committeeApproved,x.handedOff,x.reviewReady,confidence.blockers]);}
+function fingerprint(report={},confidence={}){const c=report.counts||{},h=report.reviewHandoff||{},x=confidence.counts||{};return JSON.stringify([c.prematchEsports,c.prematchTableTennis,c.liveEsports,c.liveTableTennis,c.settledEsports,c.settledTableTennis,c.derivedMarketsSeen,c.providerSpreadSeen,c.providerTotalsSeen,c.totalPointsMarketsSeen,c.totalPointsEvidenceReady,c.ambiguousPointSpreadObserved,c.statisticallyReady,c.liveStatisticallyReady,c.strong,c.high,h.candidatesReceived,h.attempts,h.successful,h.blockers,x.observedEvents,x.evidenceEvaluated,x.evidenceReady,x.pAbove50,x.oddsAbove140,x.positiveEV,x.candidates,x.exactBet365,x.committeeApproved,x.handedOff,x.reviewReady,confidence.blockers]);}
 function message(report={},confidence={}){
   const c=report.counts||{},h=report.reviewHandoff||{},x=confidence.counts||{},by=confidence.bySport||{},top=(report.candidates||[]).slice(0,3);
   const lines=[
@@ -15,6 +15,9 @@ function message(report={},confidence={}){
     `ESPORTS: PRE <b>${n(c.prematchEsports)}</b> · LIVE <b>${n(c.liveEsports)}</b> · históricos <b>${n(c.settledEsports)}</b>`,
     `TENIS MESA: PRE <b>${n(c.prematchTableTennis)}</b> · LIVE <b>${n(c.liveTableTennis)}</b> · históricos <b>${n(c.settledTableTennis)}</b>`,
     `Mercados derivados vistos: <b>${n(c.derivedMarketsSeen)}</b>`,
+    `Alias proveedor: Spread <b>${n(c.providerSpreadSeen)}</b> · Totals <b>${n(c.providerTotalsSeen)}</b>`,
+    `TT Total Points: vistos <b>${n(c.totalPointsMarketsSeen)}</b> · evidence ready <b>${n(c.totalPointsEvidenceReady)}</b>`,
+    `TT Spread ambiguo observado/sin pick: <b>${n(c.ambiguousPointSpreadObserved)}</b>`,
     `Statistically ready: <b>${n(c.statisticallyReady)}</b> · LIVE ready: <b>${n(c.liveStatisticallyReady)}</b>`,
     `STRONG ≥62%: <b>${n(c.strong)}</b> · HIGH ≥68%: <b>${n(c.high)}</b>`,
     `Handoff derivados: candidatos <b>${n(h.candidatesReceived)}</b> · intentos <b>${n(h.attempts)}</b> · éxitos <b>${n(h.successful)}</b>`
