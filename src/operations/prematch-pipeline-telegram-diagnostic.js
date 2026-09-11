@@ -32,7 +32,7 @@ function message(s={}){
   else lines.push('','PREMATCH sigue requiriendo revisión humana. Este diagnóstico no publica ni apuesta.');
   return lines.join('\n');
 }
-function fingerprint(s={}){return JSON.stringify([s.fetchedAt,s.completedAt,s.sameCycle,s.lastStage,s.observedEvents,s.consensusProcessed,s.consensusEligible,s.evidenceRequested,s.evidenceJoined,s.bet365Covered,s.acceptedForReview,s.picks,s.reviewBest,s.providerError,s.blockers]);}
+function fingerprint(s={}){return JSON.stringify([s.sameCycle,s.lastStage,s.observedEvents,s.consensusProcessed,s.consensusEligible,s.evidenceRequested,s.evidenceJoined,s.evidenceSkippedBlocked,s.bet365Covered,s.acceptedForReview,s.rejected,s.picks,s.reviewBest,s.blocked,s.providerError,s.blockers]);}
 async function send(token,chatId,body){const response=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:body,parse_mode:'HTML',disable_web_page_preview:true})});let json={};try{json=await response.json();}catch{}return response.ok&&json?.ok===true?{ok:true,messageId:json?.result?.message_id??null}:{ok:false,status:response.status,error:text(json?.description)||'TELEGRAM_SEND_FAILED'};}
 async function sendPrematchPipelineDiagnostic(env={},options={}){
   const kv=store(env);if(!kv?.get||!kv?.put)return{ok:false,reason:'STORE_REQUIRED'};
