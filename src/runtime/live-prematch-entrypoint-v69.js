@@ -2,6 +2,15 @@ import runtime from './live-prematch-entrypoint-v68.js';
 import {buildRapidSportsOpportunities} from '../intelligence/rapid-sports-opportunity-orchestrator.js';
 import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
 import {sendPrematchPipelineDiagnostic} from '../operations/prematch-pipeline-telegram-diagnostic.js';
+import {Bet365LiveStreamDurableObject} from './bet365-live-stream-durable-object.js';
+
+// !!! DURABLE OBJECT EXPORT -- DO NOT DROP ON THE NEXT VERSION BUMP !!!
+// wrangler.toml's [[durable_objects.bindings]] (added once Cloudflare Workers Paid + odds-api.io
+// websocket access are both active) binds directly to whatever file wrangler.toml's `main` points
+// to -- currently this one. Any future live-prematch-entrypoint-vNN.js that replaces this file as
+// `main` MUST re-export Bet365LiveStreamDurableObject by name, or the binding silently breaks the
+// entire production deploy. tests/runtime/bet365-live-stream-durable-object-export-guard.test.js
+// enforces this by resolving wrangler.toml's real `main` field and asserting the export exists.
 
 // 2026-09-12: no-op production redeploy marker. Previous Cloudflare merge builds failed
 // instantaneously during a burst of concurrent merges; this comment intentionally changes no
@@ -31,4 +40,4 @@ export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-confidence-force')return read(env,STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));return runtime.fetch(request,env,ctx);},
   scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const extra=Promise.resolve(base).catch(()=>null).then(()=>runConfidenceFirstRapidReview(env,Date.now())).catch(()=>null).then(()=>sendPrematchPipelineDiagnostic(env,{nowMs:Date.now()})).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}return extra;}
 };
-export{runConfidenceFirstRapidReview,STATUS_KEY,LAST_KEY,MIN_INTERVAL_MS};
+export{runConfidenceFirstRapidReview,STATUS_KEY,LAST_KEY,MIN_INTERVAL_MS,Bet365LiveStreamDurableObject};
