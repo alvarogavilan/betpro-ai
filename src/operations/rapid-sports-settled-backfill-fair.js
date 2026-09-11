@@ -8,9 +8,12 @@ const text=v=>String(v??'').trim();
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 const keyFrom=env=>text(env?.BETPRO_ODDS_API_IO_KEY);
 const cursorKey=family=>`${PREFIX}${family.toLowerCase()}:history-window-cursor`;
+const skipKey=family=>`${PREFIX}${family.toLowerCase()}:history-window-skip`;
 function apiUrl(path,params={}){const u=new URL(`${BASE_URL}${path}`);for(const[k,v]of Object.entries(params))if(v!==undefined&&v!==null&&v!=='')u.searchParams.set(k,v);return u.toString();}
 async function cursor(kv,family){try{const n=Number(await kv?.get?.(cursorKey(family)));return Number.isFinite(n)&&n>=0?Math.floor(n):0;}catch{return 0;}}
 async function setCursor(kv,family,n){try{await kv?.put?.(cursorKey(family),String(n),{expirationTtl:TTL_SECONDS});}catch{}}
+async function pageSkip(kv,family){try{const n=Number(await kv?.get?.(skipKey(family)));return Number.isFinite(n)&&n>=0?Math.floor(n):0;}catch{return 0;}}
+async function setPageSkip(kv,family,n){try{await kv?.put?.(skipKey(family),String(n),{expirationTtl:TTL_SECONDS});}catch{}}
 async function nextOrder(kv){let first='ESPORTS';try{const raw=text(await kv?.get?.(FIRST_KEY)).toUpperCase();if(raw==='TABLE_TENNIS'||raw==='ESPORTS')first=raw;}catch{}const second=first==='ESPORTS'?'TABLE_TENNIS':'ESPORTS';try{await kv?.put?.(FIRST_KEY,second,{expirationTtl:TTL_SECONDS});}catch{}return[first,second];}
 
 export async function backfillRapidSportsSettledFair(env={},options={}){
@@ -20,14 +23,24 @@ export async function backfillRapidSportsSettledFair(env={},options={}){
   const wanted=new Map(catalog.sports.map(s=>[s.family,s])),order=await nextOrder(kv),families=[];
   for(const family of order){
     const sport=wanted.get(family);if(!sport?.sportKey){families.push({family,ok:false,reason:'PROVIDER_SPORT_KEY_NOT_FOUND'});continue;}
-    const cur=await cursor(kv,family),window=historyWindow(nowMs,lookbackDays,windowDays,cur);
-    const response=await requestJson(apiUrl('/events',{apiKey,sport:sport.sportKey,status:'settled',from:window.from,to:window.to,limit}),{fetchImpl,retries:options.retries??0,baseDelayMs:options.baseDelayMs??3000});
-    if(!response.ok){families.push({family,ok:false,sportKey:sport.sportKey,httpStatus:response.httpStatus,reason:response.reason,historyWindow:window});if(response.httpStatus===429)break;continue;}
+    const cur=await cursor(kv,family),skip=await pageSkip(kv,family),window=historyWindow(nowMs,lookbackDays,windowDays,cur);
+    const response=await requestJson(apiUrl('/events',{apiKey,sport:sport.sportKey,status:'settled',from:window.from,to:window.to,limit,skip}),{fetchImpl,retries:options.retries??0,baseDelayMs:options.baseDelayMs??3000});
+    if(!response.ok){families.push({family,ok:false,sportKey:sport.sportKey,httpStatus:response.httpStatus,reason:response.reason,historyWindow:window,skip});if(response.httpStatus===429)break;continue;}
     const events=Array.isArray(response.body)?response.body:Array.isArray(response.body?.events)?response.body.events:[];
-    const next=(window.slot+1)%window.windowCount;await setCursor(kv,family,next);
-    if(events.length){const dedup=[...new Map(events.map(e=>[text(e.id||e.eventId),e])).values()];const persisted=await persistFamily(env,family,sport.sportKey,dedup,nowMs);families.push({ok:true,...persisted,windows:[{...window,events:events.length}],nextWindowSlot:next});}
-    else families.push({family,ok:false,sportKey:sport.sportKey,reason:'NO_SETTLED_EVENTS_RETURNED',windows:[{...window,events:0}],nextWindowSlot:next});
+    const pageFull=events.length>=limit;
+    const nextSkip=pageFull?skip+events.length:0;
+    const nextWindowSlot=pageFull?window.slot:(window.slot+1)%window.windowCount;
+    await setPageSkip(kv,family,nextSkip);
+    await setCursor(kv,family,nextWindowSlot);
+    if(events.length){
+      const dedup=[...new Map(events.map(e=>[text(e.id||e.eventId),e])).values()];
+      const persisted=await persistFamily(env,family,sport.sportKey,dedup,nowMs);
+      families.push({ok:true,...persisted,windows:[{...window,events:events.length,skip,pageFull}],nextWindowSlot,nextSkip,paginationContinues:pageFull});
+    } else {
+      families.push({family,ok:false,sportKey:sport.sportKey,reason:skip>0?'PAGINATION_EXHAUSTED_WINDOW':'NO_SETTLED_EVENTS_RETURNED',windows:[{...window,events:0,skip,pageFull:false}],nextWindowSlot,nextSkip:0,paginationContinues:false});
+    }
   }
-  return{ok:families.some(x=>x.ok),at:new Date(nowMs).toISOString(),lookbackDays,windowDays,order,families,rateLimitPolicy:{requestsPerFamilyPerCycle:1,retries:options.retries??0,alternateFirstFamilyEachCycle:true,stopAfter429:true},settledUsage:'OUTCOME_HISTORY_ONLY_CURRENT_QUOTES_STILL_REQUIRE_BET365',pickGenerationEnabled:false};
+  return{ok:families.some(x=>x.ok),at:new Date(nowMs).toISOString(),lookbackDays,windowDays,order,families,rateLimitPolicy:{requestsPerFamilyPerCycle:1,retries:options.retries??0,alternateFirstFamilyEachCycle:true,stopAfter429:true,pagination:'LIMIT_PLUS_SKIP_RESUME_SAME_WINDOW_WITHOUT_EXTRA_REQUESTS_PER_CYCLE'},settledUsage:'OUTCOME_HISTORY_ONLY_CURRENT_QUOTES_STILL_REQUIRE_BET365',pickGenerationEnabled:false};
 }
+export{skipKey,pageSkip,setPageSkip};
 export default{backfillRapidSportsSettledFair};
