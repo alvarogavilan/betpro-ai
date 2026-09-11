@@ -1,6 +1,6 @@
-# Deployment marker: rapid-sports-ceo-funnel-diagnostic-v67-2026-09-10
+# Deployment marker: zero-picks-root-cause-fixes-v68-2026-09-11
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v67.js"
+main = "src/runtime/live-prematch-entrypoint-v68.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
