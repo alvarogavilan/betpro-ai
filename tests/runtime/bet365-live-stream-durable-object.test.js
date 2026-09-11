@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Bet365LiveStreamDurableObject, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS } from '../../src/runtime/bet365-live-stream-durable-object.js';
+import { Bet365LiveStreamDurableObject, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS, wakeBet365LiveStreamDurableObject } from '../../src/runtime/bet365-live-stream-durable-object.js';
 
 class FakeSocket {
   constructor() { this.listeners = new Map(); this.readyState = 0; this.closeCalls = []; }
@@ -148,4 +148,21 @@ test('alarm() re-attempts a connection, the same mechanism Cloudflare uses to wa
   const { durableObject, sockets } = makeDO();
   await durableObject.alarm();
   assert.equal(sockets.length, 1);
+});
+
+test('wakeBet365LiveStreamDurableObject reports honestly when the binding is not configured yet', async () => {
+  const result = await wakeBet365LiveStreamDurableObject({});
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'BET365_LIVE_STREAM_BINDING_MISSING');
+});
+
+test('wakeBet365LiveStreamDurableObject calls /start on the singleton stub and returns its status', async () => {
+  const calls = [];
+  const stub = { fetch: async url => { calls.push(String(url)); return { json: async () => ({ ok: true, status: { connectionState: 'OPEN' } }) }; } };
+  const namespace = { idFromName: name => ({ name }), get: id => { assert.equal(id.name, 'singleton'); return stub; } };
+  const result = await wakeBet365LiveStreamDurableObject({ BET365_LIVE_STREAM: namespace });
+  assert.equal(result.ok, true);
+  assert.equal(result.status.connectionState, 'OPEN');
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /\/start$/);
 });

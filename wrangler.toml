@@ -81,6 +81,17 @@ BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 [[kv_namespaces]]
 binding = "LIVE_KV"
 
+# 2026-09-11: activates the always-on Bet365 live websocket stream (Bet365LiveStreamDurableObject,
+# src/runtime/bet365-live-stream-durable-object.js). Requires the Cloudflare Workers Paid plan --
+# Durable Objects do not exist on the free plan and this binding will fail to deploy without it.
+[[durable_objects.bindings]]
+name = "BET365_LIVE_STREAM"
+class_name = "Bet365LiveStreamDurableObject"
+
+[[migrations]]
+tag = "v1-bet365-live-stream"
+new_classes = ["Bet365LiveStreamDurableObject"]
+
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 

@@ -170,5 +170,25 @@ class Bet365LiveStreamDurableObject {
   }
 }
 
-export { Bet365LiveStreamDurableObject, STATUS_KEY, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS };
+// Cron-driven safety net: the Durable Object re-arms its own alarm on every ensureConnected()
+// call, so once started it should keep itself alive indefinitely without help. This exists only
+// to recover from the rare case of a total eviction with no pending alarm (or the very first
+// activation after deploy) -- calling /start on an already-connected instance is a cheap no-op
+// (ensureConnected() short-circuits when the socket is already open).
+async function wakeBet365LiveStreamDurableObject(env = {}) {
+  const namespace = env?.BET365_LIVE_STREAM;
+  if (!namespace?.idFromName || !namespace?.get) return { ok: false, reason: 'BET365_LIVE_STREAM_BINDING_MISSING' };
+  try {
+    const id = namespace.idFromName('singleton');
+    const stub = namespace.get(id);
+    const response = await stub.fetch('https://bet365-live-stream.internal/start');
+    let body = null;
+    try { body = await response.json(); } catch { body = null; }
+    return { ok: true, status: body?.status || null };
+  } catch (error) {
+    return { ok: false, reason: String(error?.message || error) };
+  }
+}
+
+export { Bet365LiveStreamDurableObject, STATUS_KEY, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS, wakeBet365LiveStreamDurableObject };
 export default Bet365LiveStreamDurableObject;
