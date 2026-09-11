@@ -18,9 +18,12 @@ test('official esports Spread/Totals aliases map only for verified map-series fo
   assert.equal(marketKind({marketName:'Totals',selection:'Over 4.5',line:4.5},{sport:'esports',format:'EA_FC_QUICK'}),null);
 });
 
-test('table-tennis Spread is a set handicap while Totals stays points-observation-only',()=>{
+test('table-tennis Spread is set handicap and Totals settles only from explicit point history',()=>{
   const tt={sport:'table_tennis',format:'SETKA_CUP'};
+  const total={marketName:'Totals',selection:'Under 74.5',line:74.5};
   assert.equal(marketKind({marketName:'Spread',selection:'HOME',line:-1.5},tt).kind,'SET_HANDICAP');
-  assert.equal(marketKind({marketName:'Totals',selection:'Over 74.5',line:74.5},tt).kind,'TOTAL_POINTS_OBSERVED_ONLY');
-  assert.equal(outcomeFor({score:{home:3,away:1}},tt,{marketName:'Totals',selection:'Over 74.5',line:74.5}),null);
+  assert.equal(marketKind(total,tt).kind,'TOTAL_POINTS');
+  assert.equal(outcomeFor({score:{home:3,away:1}},tt,total),null,'set score alone must never stand in for total points');
+  assert.equal(outcomeFor({score:{home:3,away:1},pointHistory:{totalPoints:74}},tt,total),true);
+  assert.equal(outcomeFor({score:{home:3,away:1},pointHistory:{totalPoints:75}},tt,total),false);
 });
