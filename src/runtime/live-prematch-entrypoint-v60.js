@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v59.js';
 import {runBet365EsportsLiveMirror,readBet365EsportsLiveMirrorStatus} from '../operations/bet365-esports-live-mirror.js';
 import {runBet365TableTennisLiveMirror,readBet365TableTennisLiveMirrorStatus} from '../operations/bet365-table-tennis-live-mirror.js';
+import {runBet365GenericLiveSportRotation} from '../operations/bet365-generic-live-sport-rotation.js';
 import {readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-raw-mirror.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
@@ -12,14 +13,19 @@ async function rapidLiveStatus(env){
     readBet365MultisportMirrorIndex(env,'esports').catch(()=>null),
     readBet365MultisportMirrorIndex(env,'table-tennis').catch(()=>null)
   ]);
-  return json({ok:true,mode:'BET365_RAPID_SPORTS_LIVE',generatedAt:new Date().toISOString(),esports:{status:esStatus,eventsTracked:Array.isArray(esIndex?.events)?esIndex.events.length:0},tableTennis:{status:ttStatus,eventsTracked:Array.isArray(ttIndex?.events)?ttIndex.events.length:0},safety:{bet365Only:true,noFabricatedOdds:true,humanReviewRequired:true}});
+  return json({ok:true,mode:'BET365_RAPID_SPORTS_LIVE_PLUS_ROTATING_MULTISPORT',generatedAt:new Date().toISOString(),esports:{status:esStatus,eventsTracked:Array.isArray(esIndex?.events)?esIndex.events.length:0},tableTennis:{status:ttStatus,eventsTracked:Array.isArray(ttIndex?.events)?ttIndex.events.length:0},additionalSports:{mode:'ONE_AVAILABLE_BET365_SPORT_PER_MINUTE',dynamicCatalog:true},safety:{bet365Only:true,noFabricatedOdds:true,humanReviewRequired:true,noAutoBetting:true}});
 }
 async function runRapidLiveMirrors(env,nowMs=Date.now()){
   const results=await Promise.allSettled([
     runBet365EsportsLiveMirror(env,{limit:10,nowMs}),
-    runBet365TableTennisLiveMirror(env,{limit:10,nowMs})
+    runBet365TableTennisLiveMirror(env,{limit:10,nowMs}),
+    runBet365GenericLiveSportRotation(env,{limit:10,nowMs})
   ]);
-  return {esports:results[0].status==='fulfilled'?results[0].value:{ok:false,error:String(results[0].reason||'unknown')},tableTennis:results[1].status==='fulfilled'?results[1].value:{ok:false,error:String(results[1].reason||'unknown')}};
+  return {
+    esports:results[0].status==='fulfilled'?results[0].value:{ok:false,error:String(results[0].reason||'unknown')},
+    tableTennis:results[1].status==='fulfilled'?results[1].value:{ok:false,error:String(results[1].reason||'unknown')},
+    rotatingSport:results[2].status==='fulfilled'?results[2].value:{ok:false,error:String(results[2].reason||'unknown')}
+  };
 }
 export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-live-sports')return rapidLiveStatus(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));return runtime.fetch(request,env,ctx);},
