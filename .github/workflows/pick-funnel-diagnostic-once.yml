@@ -72,11 +72,16 @@ jobs:
             --header 'accept: application/json' | tee odds-api-io-account.json
           echo
       - name: Force one real governed scan right now (dry-run, human review still required, no auto-publish)
+        # This can legitimately hit Cloudflare's own ~230s wall-clock kill on a heavy real cycle
+        # (documented elsewhere in this repo) with no response ever sent back -- bounded with
+        # --max-time so it fails fast instead of hanging the job, and never fails the whole
+        # diagnostic since every other step here is more important and unrelated.
+        continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
           base="${BETPRO_WORKER_BASE_URL%/}"
           echo "--- scan-now (real, current-moment funnel result) ---"
-          curl --silent --show-error --location \
+          curl --silent --show-error --location --max-time 200 \
             --request POST "$base/api/admin/picks/scan-now" \
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'x-confirm-remote: true' \
