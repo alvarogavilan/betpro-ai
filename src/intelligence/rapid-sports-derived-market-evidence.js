@@ -19,7 +19,7 @@ function marketKind(m={},event={}){
   if((n==='spread'||n==='spreads')&&sport==='esports'&&MAP_SERIES_FORMATS.has(format))return{kind:'MAP_HANDICAP',line,providerAlias:'Spread'};
   if((n==='totals'||n==='total')&&sport==='esports'&&MAP_SERIES_FORMATS.has(format))return{kind:'TOTAL_MAPS',line,providerAlias:'Totals'};
   if((n==='spread'||n==='spreads')&&sport==='table_tennis')return{kind:'SET_HANDICAP',line,providerAlias:'Spread'};
-  if((n==='totals'||n==='total')&&sport==='table_tennis')return{kind:'TOTAL_POINTS_OBSERVED_ONLY',line,providerAlias:'Totals'};
+  if((n==='totals'||n==='total')&&sport==='table_tennis')return{kind:'TOTAL_POINTS',line,providerAlias:'Totals'};
   if(/\+1\.5/.test(s)&&/map/.test(n))return{kind:'MAP_HANDICAP',line:line??1.5};
   if(/\+1\.5/.test(s)&&/set/.test(n))return{kind:'SET_HANDICAP',line:line??1.5};
   return null;
@@ -42,6 +42,7 @@ function sideFromSelection(event={},market={}){
   return null;
 }
 function settledScore(r={}){const h=num(r?.score?.home),a=num(r?.score?.away);return h===null||a===null?null:{home:h,away:a,total:h+a};}
+function settledTotalPoints(r={}){return num(r?.pointHistory?.totalPoints);}
 function historicalSideForSelected(record={},selectedId){
   if(!selectedId)return null;
   const h=playerId(record.home),a=playerId(record.away);
@@ -50,9 +51,12 @@ function historicalSideForSelected(record={},selectedId){
   return null;
 }
 function outcomeFor(record={},event={},market={}){
-  const score=settledScore(record),k=marketKind(market,event),side=sideFromSelection(event,market);if(!score||!k||!side)return null;
-  if(k.kind==='TOTAL_POINTS_OBSERVED_ONLY')return null;
+  const k=marketKind(market,event),side=sideFromSelection(event,market);if(!k||!side)return null;
   let line=num(market.line??k.line);
+  if(k.kind==='TOTAL_POINTS'){
+    const total=settledTotalPoints(record);if(total===null||line===null)return null;if(total===line)return null;return side==='OVER'?total>line:side==='UNDER'?total<line:null;
+  }
+  const score=settledScore(record);if(!score)return null;
   if(k.kind==='TOTAL_MAPS'||k.kind==='TOTAL_SETS'){
     if(line===null)return null;if(score.total===line)return null;return side==='OVER'?score.total>line:side==='UNDER'?score.total<line:null;
   }
@@ -108,14 +112,14 @@ function rowFor(event,market,evidence,nowMs=Date.now()){
   const capturedAt=market.capturedAt||event.capturedAt||null,ts=Date.parse(capturedAt||''),ageSeconds=Number.isFinite(ts)?Math.max(0,(Number(nowMs)-ts)/1000):Infinity;
   const phase=event.phase||((lower(event.status)==='live')?'LIVE':'PREMATCH'),maxAgeSeconds=phase==='LIVE'?60:900;if(ageSeconds>maxAgeSeconds)return null;
   const ev=p*odds-1,edge=p-1/odds;
-  return{eventId:event.eventId,sport:event.sport,phase,format:event.format,seriesFormat:event.seriesFormat||'UNKNOWN',competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,selection:market.selection,line:market.line,odds,capturedAt,ageSeconds,maxAgeSeconds,bookmaker:'Bet365',bet365MirrorObserved:true,fairProbabilityConservative:p,modelProbability:p,edge,ev,evidence:{...evidence,evidenceReady:true},sourceModel:'RAPID_DERIVED_MARKET_EMPIRICAL_V6',status:ev>0?'DERIVED_CONFIDENCE_CANDIDATE':'DERIVED_WATCH_ONLY'};
+  return{eventId:event.eventId,sport:event.sport,phase,format:event.format,seriesFormat:event.seriesFormat||'UNKNOWN',competition:event.competition,startsAt:event.startsAt,home:event.home,away:event.away,marketName:market.marketName,marketKind:evidence.marketKind||null,selection:market.selection,line:market.line,odds,capturedAt,ageSeconds,maxAgeSeconds,bookmaker:'Bet365',bet365MirrorObserved:true,fairProbabilityConservative:p,modelProbability:p,edge,ev,evidence:{...evidence,evidenceReady:true},sourceModel:'RAPID_DERIVED_MARKET_EMPIRICAL_V7',status:ev>0?'DERIVED_CONFIDENCE_CANDIDATE':'DERIVED_WATCH_ONLY'};
 }
 async function buildDerivedRapidSportsReport(env={},options={}){
   const nowMs=Number(options.nowMs??Date.now());
   const [eh,th,ep,tp,el,tl]=await Promise.all([loadSettled(env,'ESPORTS',1500),loadSettled(env,'TABLE_TENNIS',1500),loadPrematch(env,'esports',200,nowMs),loadPrematch(env,'table-tennis',200,nowMs),loadLive(env,'esports',200,nowMs),loadLive(env,'table-tennis',200,nowMs)]);
-  const rows=[],watch=[];for(const [history,events] of [[eh,[...ep.map(e=>({...e,phase:'PREMATCH'})),...el]],[th,[...tp.map(e=>({...e,phase:'PREMATCH'})),...tl]]])for(const event of events)for(const market of event.markets||[]){const kind=marketKind(market,event);if(!kind)continue;const groups=evidenceFor(history,event,market,options),best=bestEvidence(groups),row=kind.kind==='TOTAL_POINTS_OBSERVED_ONLY'?null:rowFor(event,market,best,nowMs);watch.push({eventId:event.eventId,sport:event.sport,phase:event.phase,format:event.format,seriesFormat:event.seriesFormat||'UNKNOWN',competition:event.competition,marketName:market.marketName,marketKind:kind.kind,providerAlias:kind.providerAlias||null,selection:market.selection,line:market.line,groups});if(row)rows.push(row);}
+  const rows=[],watch=[];for(const [history,events] of [[eh,[...ep.map(e=>({...e,phase:'PREMATCH'})),...el]],[th,[...tp.map(e=>({...e,phase:'PREMATCH'})),...tl]]])for(const event of events)for(const market of event.markets||[]){const kind=marketKind(market,event);if(!kind)continue;const groups=evidenceFor(history,event,market,options),best=bestEvidence(groups),row=rowFor(event,market,best,nowMs);watch.push({eventId:event.eventId,sport:event.sport,phase:event.phase,format:event.format,seriesFormat:event.seriesFormat||'UNKNOWN',competition:event.competition,marketName:market.marketName,marketKind:kind.kind,providerAlias:kind.providerAlias||null,selection:market.selection,line:market.line,groups});if(row)rows.push(row);}
   rows.sort((a,b)=>(b.fairProbabilityConservative??0)-(a.fairProbabilityConservative??0)||(b.evidence?.samples??0)-(a.evidence?.samples??0)||(b.ev??-99)-(a.ev??-99));
-  return{schemaVersion:6,generatedAt:new Date(nowMs).toISOString(),counts:{prematchEsports:ep.length,prematchTableTennis:tp.length,liveEsports:el.length,liveTableTennis:tl.length,settledEsports:eh.length,settledTableTennis:th.length,derivedMarketsSeen:watch.length,providerSpreadSeen:watch.filter(r=>r.providerAlias==='Spread').length,providerTotalsSeen:watch.filter(r=>r.providerAlias==='Totals').length,totalPointsObservedOnly:watch.filter(r=>r.marketKind==='TOTAL_POINTS_OBSERVED_ONLY').length,liveDerivedMarketsSeen:watch.filter(r=>r.phase==='LIVE').length,statisticallyReady:rows.length,liveStatisticallyReady:rows.filter(r=>r.phase==='LIVE').length,strong:rows.filter(r=>r.fairProbabilityConservative>=0.62).length,high:rows.filter(r=>r.fairProbabilityConservative>=0.68).length},candidates:rows.slice(0,50),watch:watch.slice(0,80),policy:{priority:'CONFIDENCE_FIRST',minimumOdds:1.40,minimumProbability:0.50,positiveEvSafetyBelt:true,prematchFreshnessSeconds:900,liveFreshnessSeconds:60,exactBet365CentsRequiredForDiscovery:false,bet365MirrorObservationRequiredForReview:true,providerMarketAliases:{esports:{Spread:'MAP_HANDICAP',Totals:'TOTAL_MAPS_FOR_VERIFIED_MAP_SERIES_FORMATS_ONLY'},tableTennis:{Spread:'SET_HANDICAP',Totals:'TOTAL_POINTS_OBSERVED_ONLY'}},handicapHistoryOrientation:'SELECTED_PARTICIPANT',seriesFormatPolicy:'EXPLICIT_BO3_BO5_SEGMENTATION_WHEN_AVAILABLE',noFabricatedProbability:true}};
+  return{schemaVersion:7,generatedAt:new Date(nowMs).toISOString(),counts:{prematchEsports:ep.length,prematchTableTennis:tp.length,liveEsports:el.length,liveTableTennis:tl.length,settledEsports:eh.length,settledTableTennis:th.length,derivedMarketsSeen:watch.length,providerSpreadSeen:watch.filter(r=>r.providerAlias==='Spread').length,providerTotalsSeen:watch.filter(r=>r.providerAlias==='Totals').length,totalPointsMarketsSeen:watch.filter(r=>r.marketKind==='TOTAL_POINTS').length,totalPointsEvidenceReady:rows.filter(r=>r.marketKind==='TOTAL_POINTS').length,liveDerivedMarketsSeen:watch.filter(r=>r.phase==='LIVE').length,statisticallyReady:rows.length,liveStatisticallyReady:rows.filter(r=>r.phase==='LIVE').length,strong:rows.filter(r=>r.fairProbabilityConservative>=0.62).length,high:rows.filter(r=>r.fairProbabilityConservative>=0.68).length},candidates:rows.slice(0,50),watch:watch.slice(0,80),policy:{priority:'CONFIDENCE_FIRST',minimumOdds:1.40,minimumProbability:0.50,positiveEvSafetyBelt:true,prematchFreshnessSeconds:900,liveFreshnessSeconds:60,exactBet365CentsRequiredForDiscovery:false,bet365MirrorObservationRequiredForReview:true,providerMarketAliases:{esports:{Spread:'MAP_HANDICAP',Totals:'TOTAL_MAPS_FOR_VERIFIED_MAP_SERIES_FORMATS_ONLY'},tableTennis:{Spread:'SET_HANDICAP',Totals:'TOTAL_POINTS_REQUIRES_EXPLICIT_SETTLED_PERIOD_POINTS'}},handicapHistoryOrientation:'SELECTED_PARTICIPANT',seriesFormatPolicy:'EXPLICIT_BO3_BO5_SEGMENTATION_WHEN_AVAILABLE',noFabricatedProbability:true}};
 }
-export{MAP_SERIES_FORMATS,marketKind,selectedParticipantId,sideFromSelection,historicalSideForSelected,outcomeFor,compatibleSeries,compatibleHistory,evidenceFor,bestEvidence,loadLive,rowFor,buildDerivedRapidSportsReport};
+export{MAP_SERIES_FORMATS,marketKind,selectedParticipantId,sideFromSelection,settledTotalPoints,historicalSideForSelected,outcomeFor,compatibleSeries,compatibleHistory,evidenceFor,bestEvidence,loadLive,rowFor,buildDerivedRapidSportsReport};
 export default{buildDerivedRapidSportsReport};
