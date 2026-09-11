@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v62.js';
 import {buildDerivedRapidSportsReport} from '../intelligence/rapid-sports-derived-market-evidence.js';
 import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
+import {sendRapidSportsDiagnostic} from '../operations/rapid-sports-telegram-diagnostic.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const STATUS_KEY='operations:rapid-sports-derived-markets:status:v1';
@@ -32,6 +33,7 @@ async function shouldScanThisMinute(env,scheduledTime=Date.now()){
   try{if(await kv.get(key))return false;await kv.put(key,'1',{expirationTtl:120});return true;}catch{return true;}
 }
 async function scanOncePerMinute(env,scheduledTime){if(!(await shouldScanThisMinute(env,scheduledTime)))return null;return scan(env,Number(scheduledTime||Date.now()));}
+async function scanThenDiagnostic(env,scheduledTime){const report=await scanOncePerMinute(env,scheduledTime);if(!report)return null;const diagnostic=await sendRapidSportsDiagnostic(env,{nowMs:Date.now()});return{report,diagnostic};}
 export default{
   async fetch(request,env,ctx){
     const path=new URL(request.url).pathname;
@@ -40,8 +42,8 @@ export default{
   },
   async scheduled(controller,env,ctx){
     const base=runtime.scheduled(controller,env,ctx);
-    ctx?.waitUntil?.(scanOncePerMinute(env,controller?.scheduledTime||Date.now()).catch(()=>null));
+    ctx?.waitUntil?.(scanThenDiagnostic(env,controller?.scheduledTime||Date.now()).catch(()=>null));
     return base;
   }
 };
-export{STATUS_KEY,SCAN_LOCK_PREFIX,inferredLine,normalizeCandidateIdentity,publicHandoff,scan,read,shouldScanThisMinute,scanOncePerMinute};
+export{STATUS_KEY,SCAN_LOCK_PREFIX,inferredLine,normalizeCandidateIdentity,publicHandoff,scan,read,shouldScanThisMinute,scanOncePerMinute,scanThenDiagnostic};
