@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summary,message} from '../../src/operations/prematch-pipeline-telegram-diagnostic.js';
+import {summary,message,fingerprint} from '../../src/operations/prematch-pipeline-telegram-diagnostic.js';
 
 const preview={
   fetchedAt:'2026-09-11T06:00:00.000Z',completedAt:'2026-09-11T06:00:10.000Z',eventsReceived:12,opportunitiesAccepted:3,opportunitiesRejected:9,
@@ -27,4 +27,11 @@ test('newer partial cycle never inherits counters from an older completed previe
   assert.equal(s.picks,null);
   assert.equal(s.reviewBest,null);
   assert.match(message(s),/se muestran como “\?”/);
+});
+
+test('identical completed funnel states dedupe even when cycle timestamps and durations change',()=>{
+  const first=summary(preview,{fetchedAt:preview.fetchedAt,lastStage:'completed',cumulativeMs:10000});
+  const nextPreview={...preview,fetchedAt:'2026-09-11T06:01:00.000Z',completedAt:'2026-09-11T06:01:12.000Z'};
+  const second=summary(nextPreview,{fetchedAt:nextPreview.fetchedAt,lastStage:'completed',cumulativeMs:12000});
+  assert.equal(fingerprint(first),fingerprint(second));
 });
