@@ -18,7 +18,7 @@ import { handleCombinationReviewAdmin } from '../operations/combination-review-a
 import { handlePrivateTelegramPickAdmin, handleTelegramWebhookDiagnosticsAdmin } from '../operations/private-telegram-pick-admin.js';
 import { handleTelegramReviewWebhook } from '../operations/telegram-review-webhook.js';
 import { handlePrivateTelegramReadinessAdmin, handlePrivateReviewTelegramTestAdmin } from '../operations/private-telegram-readiness-admin.js';
-import { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic } from '../operations/prematch-audit-only-admin.js';
+import { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleOddsApiIoSportsCatalogDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic } from '../operations/prematch-audit-only-admin.js';
 import { handleXMarketingAdmin, handleXMarketingPublicStatus, runScheduledXMarketing } from '../operations/x-marketing-admin.js';
 import { reportPickLaneOperationalCycle, readPickLaneOperationalStatus } from '../operations/pick-lane-operational-status.js';
 import pickReviewHandoff from '../orchestration/pick-review-handoff.js';
@@ -314,6 +314,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/picks/audit-only-diagnostic') return handleApiFootballMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/api-football-live-odds-diagnostic') return handleApiFootballLiveOddsDiagnostic(request, env);
       if (p === '/api/admin/picks/odds-api-io-account-diagnostic') return handleOddsApiIoAccountDiagnostic(request, env);
+      if (p === '/api/admin/picks/odds-api-io-sports-catalog-diagnostic') return handleOddsApiIoSportsCatalogDiagnostic(request, env);
       if (p === '/api/admin/picks/the-odds-api-account-diagnostic') return handleTheOddsApiMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/stage-progress-diagnostic') return handlePrematchStageProgressDiagnostic(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
+const { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleOddsApiIoSportsCatalogDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics } = require('../../src/operations/prematch-audit-only-admin');
 const { STAGE_PROGRESS_CACHE_KEY } = require('../../src/ingestion/feed-pipeline');
 
 const ADMIN_TOKEN = 'TEST_ONLY_ADMIN_VALUE';
@@ -321,6 +321,55 @@ test('handleOddsApiIoAccountDiagnostic surfaces a real provider failure (e.g. 40
   assert.equal(payload.ok, false);
   assert.equal(payload.httpStatus, 401);
   assert.deepEqual(payload.rawResponseBody, { error: 'invalid api key' });
+});
+
+function memoryKv() {
+  const store = new Map();
+  return { async get(key) { return store.get(key) ?? null; }, async put(key, value) { store.set(key, value); }, async delete(key) { store.delete(key); } };
+}
+
+test('handleOddsApiIoSportsCatalogDiagnostic requires the admin token', async () => {
+  const response = await handleOddsApiIoSportsCatalogDiagnostic(new Request('https://example.test/api/admin/picks/odds-api-io-sports-catalog-diagnostic'), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 401);
+});
+
+test('handleOddsApiIoSportsCatalogDiagnostic requires LIVE_KV', async () => {
+  const response = await handleOddsApiIoSportsCatalogDiagnostic(request('/api/admin/picks/odds-api-io-sports-catalog-diagnostic', { method: 'GET' }), { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN });
+  assert.equal(response.status, 424);
+  assert.equal((await response.json()).error, 'LIVE_KV_REQUIRED');
+});
+
+test('handleOddsApiIoSportsCatalogDiagnostic makes one real GET to /sports and reports every sport the provider itself lists, including tennis if present', async () => {
+  let calls = 0;
+  const fetchImpl = async (url) => {
+    calls += 1;
+    assert.match(String(url), /\/sports\?apiKey=/);
+    return { ok: true, status: 200, json: async () => ({ sports: [{ key: 'soccer_epl', name: 'EPL' }, { key: 'tennis_atp', name: 'ATP' }, { key: 'tennis_wta', name: 'WTA' }] }) };
+  };
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_ODDS_API_IO_KEY: 'real-production-odds-api-io-key', LIVE_KV: memoryKv() };
+  const response = await handleOddsApiIoSportsCatalogDiagnostic(request('/api/admin/picks/odds-api-io-sports-catalog-diagnostic', { method: 'GET' }), env, fetchImpl);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(calls, 1, 'exactly one real call, no odds quota spent');
+  const keys = payload.sports.map(row => row.sportKey).sort();
+  assert.deepEqual(keys, ['soccer_epl', 'tennis_atp', 'tennis_wta']);
+  // Provider-listed does not yet mean Bet365-confirmed -- this endpoint never claims more than
+  // the provider's own /sports response says.
+  assert.ok(payload.sports.every(row => row.bet365Coverage === 'UNPROVEN'));
+  assert.equal(payload.safety.mutatesAccount, false);
+  assert.equal(payload.safety.providerQuotaSpent, false);
+  assert.doesNotMatch(JSON.stringify(payload), /real-production-odds-api-io-key/);
+});
+
+test('handleOddsApiIoSportsCatalogDiagnostic surfaces a real provider failure honestly', async () => {
+  const fetchImpl = async () => ({ ok: false, status: 401, json: async () => ({ error: 'invalid api key' }) });
+  const env = { BETPRO_ADMIN_TOKEN: ADMIN_TOKEN, BETPRO_ODDS_API_IO_KEY: 'stale-key', LIVE_KV: memoryKv() };
+  const response = await handleOddsApiIoSportsCatalogDiagnostic(request('/api/admin/picks/odds-api-io-sports-catalog-diagnostic', { method: 'GET' }), env, fetchImpl);
+  assert.equal(response.status, 424);
+  const payload = await response.json();
+  assert.equal(payload.ok, false);
+  assert.equal(payload.status.httpStatus, 401);
 });
 
 // 2026-08-08 (issue #837, CEO directive): a direct, isolated diagnostic of BETPRO_THE_ODDS_API_KEY

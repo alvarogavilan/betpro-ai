@@ -2,6 +2,7 @@ const { runFeedPickPipeline, STAGE_PROGRESS_CACHE_KEY } = require('../ingestion/
 const { apiFootballRateSnapshot, requestApiFootballStatus, requestApiFootballRows } = require('../intelligence/api-football-backpressure');
 const { DEFAULT_API_BASE } = require('../intelligence/intelligence-evidence-join');
 const { extractSelectedBookmakers } = require('../ingestion/odds-api-io-selected-consensus');
+const { discoverBet365MultisportCatalog, readBet365MultisportCatalog } = require('./bet365-multisport-catalog-discovery');
 const { resolveApiFootballBaseUrl } = require('../ingestion/api-football-proxy-base-url');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
@@ -205,6 +206,32 @@ async function handleOddsApiIoAccountDiagnostic(request, env = {}, fetchImpl = f
   }, ok ? 200 : (httpStatus || 424));
 }
 
+// P0 2026-09-11 (CEO directive: "quiero mi empresa cubra absolutamente todo lo que ofrece
+// bet365, solo Bet no quiero nada más" -- expand real market coverage to every sport Bet365
+// itself offers, never a second bookmaker). Before building support for a new sport (tennis was
+// asked about first), we must know for real -- not assume from an unrelated football-specific
+// plan -- which sports the ALREADY-CONFIGURED odds-api.io key can actually reach with confirmed
+// Bet365 pricing. discoverBet365MultisportCatalog() (already written, never wired to a route)
+// calls odds-api.io's own /sports metadata endpoint -- a single, free, real, GET-only call, no
+// odds fetched, no quota spent, never touches Telegram or the Shadow Ledger. bet365Coverage on
+// each row stays 'UNPROVEN' until some other real code path actually observes a genuine Bet365
+// quote for that sport; this endpoint only proves which sports odds-api.io even lists, honestly,
+// as a first real step -- it never claims Bet365 coverage it hasn't verified.
+async function handleOddsApiIoSportsCatalogDiagnostic(request, env = {}, fetchImpl = fetch) {
+  if (!sameText(tokenFrom(request), env.BETPRO_ADMIN_TOKEN)) return json({ ok: false, error: 'unauthorized' }, 401);
+  if (request.method !== 'POST' && request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  if (!env?.LIVE_KV?.get || !env?.LIVE_KV?.put) return json({ ok: false, error: 'LIVE_KV_REQUIRED' }, 424);
+  const status = await discoverBet365MultisportCatalog(env, { fetchImpl: guardedFetch(fetchImpl) });
+  const catalog = status.ok ? await readBet365MultisportCatalog(env) : null;
+  return json({
+    ok: status.ok,
+    status,
+    sports: Array.isArray(catalog?.sports) ? catalog.sports : [],
+    coverageSemantics: catalog?.coverageSemantics || null,
+    safety: { mode: 'ODDS_API_IO_SPORTS_CATALOG_DIAGNOSTIC', telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0, mutatesAccount: false, httpMethodUsed: 'GET', providerQuotaSpent: false }
+  }, status.ok ? 200 : 424);
+}
+
 // 2026-08-12 (issue #421, CEO directive): before building any LIVE Bet365 path against
 // API-Football, we must know for real -- not guess -- whether its live-odds endpoint actually
 // carries bookmaker-attributed quotes (specifically Bet365, id 8) at all, since the codebase's
@@ -386,4 +413,4 @@ async function handlePrematchStageProgressDiagnostic(request, env = {}) {
   return json({ ok: true, cacheKey: STAGE_PROGRESS_CACHE_KEY, progress, parseError, safety: { mode: 'PREMATCH_STAGE_PROGRESS_DIAGNOSTIC', readOnly: true, telegramPrivateSent: false, telegramFreeSent: false, telegramPremiumSent: false, shadowLedgerRecordsCreated: 0 } });
 }
 
-module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
+module.exports = { handlePrematchAuditOnlyScan, handleApiFootballMinimalDiagnostic, handleApiFootballLiveOddsDiagnostic, handleOddsApiIoAccountDiagnostic, handleOddsApiIoSportsCatalogDiagnostic, handleTheOddsApiMinimalDiagnostic, handlePrematchStageProgressDiagnostic, guardedFetch, guardedKv, keyFingerprint, keyDiagnostics };
