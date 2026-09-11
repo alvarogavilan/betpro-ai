@@ -1,20 +1,21 @@
 import runtime from './live-prematch-entrypoint-v59.js';
 import {runBet365EsportsLiveMirror,readBet365EsportsLiveMirrorStatus} from '../operations/bet365-esports-live-mirror.js';
 import {runBet365TableTennisLiveMirror,readBet365TableTennisLiveMirrorStatus} from '../operations/bet365-table-tennis-live-mirror.js';
-import {runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus} from '../operations/bet365-generic-live-sport-rotation.js';
+import {runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus,readBet365GenericLiveMarketInventory} from '../operations/bet365-generic-live-sport-rotation.js';
 import {readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-raw-mirror.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 async function rapidLiveStatus(env){
-  const [esStatus,ttStatus,esIndex,ttIndex,rotatingStatus]=await Promise.all([
+  const [esStatus,ttStatus,esIndex,ttIndex,rotatingStatus,marketInventory]=await Promise.all([
     readBet365EsportsLiveMirrorStatus(env).catch(()=>null),
     readBet365TableTennisLiveMirrorStatus(env).catch(()=>null),
     readBet365MultisportMirrorIndex(env,'esports').catch(()=>null),
     readBet365MultisportMirrorIndex(env,'table-tennis').catch(()=>null),
-    readBet365GenericLiveSportRotationStatus(env).catch(()=>null)
+    readBet365GenericLiveSportRotationStatus(env).catch(()=>null),
+    readBet365GenericLiveMarketInventory(env).catch(()=>null)
   ]);
-  return json({ok:true,mode:'BET365_RAPID_SPORTS_LIVE_PLUS_ROTATING_MULTISPORT',generatedAt:new Date().toISOString(),esports:{status:esStatus,eventsTracked:Array.isArray(esIndex?.events)?esIndex.events.length:0},tableTennis:{status:ttStatus,eventsTracked:Array.isArray(ttIndex?.events)?ttIndex.events.length:0},additionalSports:{mode:'ONE_AVAILABLE_BET365_SPORT_PER_MINUTE',dynamicCatalog:true,lastRotation:rotatingStatus},safety:{bet365Only:true,noFabricatedOdds:true,humanReviewRequired:true,noAutoBetting:true}});
+  return json({ok:true,mode:'BET365_RAPID_SPORTS_LIVE_PLUS_ROTATING_MULTISPORT',generatedAt:new Date().toISOString(),esports:{status:esStatus,eventsTracked:Array.isArray(esIndex?.events)?esIndex.events.length:0},tableTennis:{status:ttStatus,eventsTracked:Array.isArray(ttIndex?.events)?ttIndex.events.length:0},additionalSports:{mode:'ONE_AVAILABLE_BET365_SPORT_PER_MINUTE',dynamicCatalog:true,lastRotation:rotatingStatus,marketInventory},safety:{bet365Only:true,noFabricatedOdds:true,humanReviewRequired:true,noAutoBetting:true}});
 }
 async function runRapidLiveMirrors(env,nowMs=Date.now()){
   const results=await Promise.allSettled([
