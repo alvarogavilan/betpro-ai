@@ -1,0 +1,33 @@
+import {fetchRapidSportsCatalog} from './rapid-sports-provider-catalog.js';
+import {PREFIX,requestJson,persistFamily,historyWindow} from './rapid-sports-settled-backfill.js';
+
+const BASE_URL='https://api.odds-api.io/v3';
+const TTL_SECONDS=365*24*60*60;
+const FIRST_KEY=`${PREFIX}fair-next-first-family`;
+const text=v=>String(v??'').trim();
+const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
+const keyFrom=env=>text(env?.BETPRO_ODDS_API_IO_KEY);
+const cursorKey=family=>`${PREFIX}${family.toLowerCase()}:history-window-cursor`;
+function apiUrl(path,params={}){const u=new URL(`${BASE_URL}${path}`);for(const[k,v]of Object.entries(params))if(v!==undefined&&v!==null&&v!=='')u.searchParams.set(k,v);return u.toString();}
+async function cursor(kv,family){try{const n=Number(await kv?.get?.(cursorKey(family)));return Number.isFinite(n)&&n>=0?Math.floor(n):0;}catch{return 0;}}
+async function setCursor(kv,family,n){try{await kv?.put?.(cursorKey(family),String(n),{expirationTtl:TTL_SECONDS});}catch{}}
+async function nextOrder(kv){let first='ESPORTS';try{const raw=text(await kv?.get?.(FIRST_KEY)).toUpperCase();if(raw==='TABLE_TENNIS'||raw==='ESPORTS')first=raw;}catch{}const second=first==='ESPORTS'?'TABLE_TENNIS':'ESPORTS';try{await kv?.put?.(FIRST_KEY,second,{expirationTtl:TTL_SECONDS});}catch{}return[first,second];}
+
+export async function backfillRapidSportsSettledFair(env={},options={}){
+  const apiKey=keyFrom(env);if(!apiKey)return{ok:false,reason:'BETPRO_ODDS_API_IO_KEY_MISSING',families:[]};
+  const nowMs=Number(options.nowMs??Date.now()),limit=Math.max(1,Math.min(100,Math.floor(Number(options.limit)||100))),lookbackDays=Math.max(1,Math.min(180,Math.floor(Number(options.lookbackDays)||60))),windowDays=Math.max(1,Math.min(10,Math.floor(Number(options.windowDays)||1))),fetchImpl=options.fetchImpl||fetch,kv=store(env);
+  const catalog=await fetchRapidSportsCatalog({fetchImpl});if(!catalog.ok)return{ok:false,reason:catalog.reason,httpStatus:catalog.httpStatus,families:[]};
+  const wanted=new Map(catalog.sports.map(s=>[s.family,s])),order=await nextOrder(kv),families=[];
+  for(const family of order){
+    const sport=wanted.get(family);if(!sport?.sportKey){families.push({family,ok:false,reason:'PROVIDER_SPORT_KEY_NOT_FOUND'});continue;}
+    const cur=await cursor(kv,family),window=historyWindow(nowMs,lookbackDays,windowDays,cur);
+    const response=await requestJson(apiUrl('/events',{apiKey,sport:sport.sportKey,status:'settled',from:window.from,to:window.to,limit}),{fetchImpl,retries:options.retries??0,baseDelayMs:options.baseDelayMs??3000});
+    if(!response.ok){families.push({family,ok:false,sportKey:sport.sportKey,httpStatus:response.httpStatus,reason:response.reason,historyWindow:window});if(response.httpStatus===429)break;continue;}
+    const events=Array.isArray(response.body)?response.body:Array.isArray(response.body?.events)?response.body.events:[];
+    const next=(window.slot+1)%window.windowCount;await setCursor(kv,family,next);
+    if(events.length){const dedup=[...new Map(events.map(e=>[text(e.id||e.eventId),e])).values()];const persisted=await persistFamily(env,family,sport.sportKey,dedup,nowMs);families.push({ok:true,...persisted,windows:[{...window,events:events.length}],nextWindowSlot:next});}
+    else families.push({family,ok:false,sportKey:sport.sportKey,reason:'NO_SETTLED_EVENTS_RETURNED',windows:[{...window,events:0}],nextWindowSlot:next});
+  }
+  return{ok:families.some(x=>x.ok),at:new Date(nowMs).toISOString(),lookbackDays,windowDays,order,families,rateLimitPolicy:{requestsPerFamilyPerCycle:1,retries:options.retries??0,alternateFirstFamilyEachCycle:true,stopAfter429:true},settledUsage:'OUTCOME_HISTORY_ONLY_CURRENT_QUOTES_STILL_REQUIRE_BET365',pickGenerationEnabled:false};
+}
+export default{backfillRapidSportsSettledFair};
