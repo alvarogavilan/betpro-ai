@@ -11,6 +11,7 @@ const DEFAULT_LIMIT=10;
 const MAX_LIMIT=20;
 const CATALOG_KEY='operations:bet365-generic-live-sport-rotation:v1:catalog';
 const LAST_STATUS_KEY='operations:bet365-generic-live-sport-rotation:v1:last-status';
+const MARKET_INVENTORY_KEY='operations:bet365-generic-live-sport-rotation:v1:market-inventory';
 const CATALOG_TTL_MS=24*60*60*1000;
 const EXCLUDED=new Set(['football','esports','table-tennis','table_tennis']);
 const PRIORITY=[
@@ -38,14 +39,25 @@ async function loadSportsCatalog(env={},fetchImpl=fetch,nowMs=Date.now()){
 }
 async function persistLastStatus(env,status){await putJson(env,LAST_STATUS_KEY,status);return status;}
 async function readBet365GenericLiveSportRotationStatus(env={}){return readJson(env,LAST_STATUS_KEY);}
+async function updateMarketInventory(env,sport,status,nowMs=Date.now()){
+  const current=await readJson(env,MARKET_INVENTORY_KEY)||{schemaVersion:1,updatedAt:null,sports:{}};
+  const previous=current?.sports?.[sport]||{};
+  const names=new Set([...(Array.isArray(previous.marketNames)?previous.marketNames:[]),...(Array.isArray(status?.rawMarketNames)?status.rawMarketNames:[])]);
+  const eventsObserved=Number(previous.eventsObserved||0)+Number(status?.eventsPersisted||0);
+  const marketSnapshots=Number(previous.marketSnapshots||0)+Number(status?.totalMarketsPersisted||0);
+  const nextSport={sport,lastSeenAt:new Date(nowMs).toISOString(),scanCount:Number(previous.scanCount||0)+1,eventsObserved,marketSnapshots,uniqueMarketCount:names.size,marketNames:[...names].sort().slice(0,500)};
+  const next={schemaVersion:1,updatedAt:new Date(nowMs).toISOString(),sports:{...(current.sports||{}),[sport]:nextSport}};
+  await putJson(env,MARKET_INVENTORY_KEY,next,30*24*60*60);return next;
+}
+async function readBet365GenericLiveMarketInventory(env={}){return readJson(env,MARKET_INVENTORY_KEY);}
 
 async function runBet365GenericLiveSportRotation(env={},options={}){
   const apiKey=keyFrom(env),fetchImpl=options.fetchImpl||fetch,nowMs=Number(options.nowMs??Date.now()),at=new Date(nowMs).toISOString(),limit=boundedLimit(options.limit);
-  if(!apiKey)return persistLastStatus(env,{schemaVersion:2,mode:'LIVE_ROTATING_MULTISPORT',at,ok:false,reason:'BETPRO_ODDS_API_IO_KEY_MISSING',sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});
+  if(!apiKey)return persistLastStatus(env,{schemaVersion:3,mode:'LIVE_ROTATING_MULTISPORT',at,ok:false,reason:'BETPRO_ODDS_API_IO_KEY_MISSING',sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});
   const knownRateLimit=await knownUpstreamOddsApiIoRateLimit(env,nowMs).catch(()=>null);
-  if(knownRateLimit)return persistLastStatus(env,{schemaVersion:2,mode:'LIVE_ROTATING_MULTISPORT',at,ok:true,skipped:true,reason:'KNOWN_UPSTREAM_ODDS_API_IO_RATE_LIMIT_SKIPPED',knownRateLimit,sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});
-  let catalog;try{catalog=await loadSportsCatalog(env,fetchImpl,nowMs);}catch(error){return persistLastStatus(env,{schemaVersion:2,mode:'LIVE_ROTATING_MULTISPORT',at,ok:false,reason:text(error?.message||error),sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});}
-  const available=catalog.sports||[],selected=chooseSport(available,nowMs);if(!selected)return persistLastStatus(env,{schemaVersion:2,mode:'LIVE_ROTATING_MULTISPORT',at,ok:true,skipped:true,reason:'NO_ADDITIONAL_SPORT_AVAILABLE',sport:null,availableSports:[]});
+  if(knownRateLimit)return persistLastStatus(env,{schemaVersion:3,mode:'LIVE_ROTATING_MULTISPORT',at,ok:true,skipped:true,reason:'KNOWN_UPSTREAM_ODDS_API_IO_RATE_LIMIT_SKIPPED',knownRateLimit,sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});
+  let catalog;try{catalog=await loadSportsCatalog(env,fetchImpl,nowMs);}catch(error){return persistLastStatus(env,{schemaVersion:3,mode:'LIVE_ROTATING_MULTISPORT',at,ok:false,reason:text(error?.message||error),sport:null,eventsDiscovered:0,eventsPersisted:0,totalMarketsPersisted:0});}
+  const available=catalog.sports||[],selected=chooseSport(available,nowMs);if(!selected)return persistLastStatus(env,{schemaVersion:3,mode:'LIVE_ROTATING_MULTISPORT',at,ok:true,skipped:true,reason:'NO_ADDITIONAL_SPORT_AVAILABLE',sport:null,availableSports:[]});
   const sport=selected.slug,failures=[];let events=[],oddsBatchRequests=0,eventsPersisted=0,totalMarketsPersisted=0;const rawMarketNames=new Set(),eventSummaries=[];
   try{const body=await jsonRequest(apiUrl('/events',{apiKey,sport,status:'live',bookmaker:'Bet365',limit}),fetchImpl);events=(Array.isArray(body)?body:[]).map(row=>identity(row,sport)).filter(row=>row.id);}catch(error){failures.push({stage:'events',reason:text(error?.message||error)});}
   for(const batch of chunks(events,MAX_MULTI_EVENT_IDS)){
@@ -63,9 +75,11 @@ async function runBet365GenericLiveSportRotation(env={},options={}){
     }catch(error){failures.push({stage:'odds_multi',eventIds:batch.map(row=>row.id),reason:text(error?.message||error)});if(Number(error?.status)===429)break;}
   }
   const index=await readBet365MultisportMirrorIndex(env,sport).catch(()=>null);
-  const status={schemaVersion:2,mode:'LIVE_ROTATING_MULTISPORT',at,ok:failures.length===0,sport,sportName:selected.name||sport,catalogCached:catalog.cached===true,availableSports:available.map(row=>row.slug),priorityOrder:rankSports(available).map(row=>row.slug),eventsDiscovered:events.length,oddsBatchRequests,eventsPersisted,totalMarketsPersisted,mirrorEvents:Array.isArray(index?.events)?index.events.length:0,rawMarketNames:[...rawMarketNames].sort(),eventSummaries,failures,safety:{bet365Only:true,oneAdditionalSportPerMinute:true,sportsCatalogCached24h:true,respectsSharedRateLimitCooldown:true,noPublication:true,noAutoBetting:true}};
-  await writeBet365MultisportMirrorStatus(env,sport,status).catch(()=>false);return persistLastStatus(env,status);
+  const status={schemaVersion:3,mode:'LIVE_ROTATING_MULTISPORT',at,ok:failures.length===0,sport,sportName:selected.name||sport,catalogCached:catalog.cached===true,availableSports:available.map(row=>row.slug),priorityOrder:rankSports(available).map(row=>row.slug),eventsDiscovered:events.length,oddsBatchRequests,eventsPersisted,totalMarketsPersisted,mirrorEvents:Array.isArray(index?.events)?index.events.length:0,rawMarketNames:[...rawMarketNames].sort(),eventSummaries,failures,safety:{bet365Only:true,oneAdditionalSportPerMinute:true,sportsCatalogCached24h:true,respectsSharedRateLimitCooldown:true,noPublication:true,noAutoBetting:true}};
+  await writeBet365MultisportMirrorStatus(env,sport,status).catch(()=>false);
+  const inventory=await updateMarketInventory(env,sport,status,nowMs).catch(()=>null);
+  return persistLastStatus(env,{...status,inventorySport:inventory?.sports?.[sport]||null});
 }
 
-export{BASE_URL,PRIORITY,EXCLUDED,CATALOG_KEY,LAST_STATUS_KEY,normalizeSportRows,rankSports,chooseSport,loadSportsCatalog,runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus};
-export default{runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus};
+export{BASE_URL,PRIORITY,EXCLUDED,CATALOG_KEY,LAST_STATUS_KEY,MARKET_INVENTORY_KEY,normalizeSportRows,rankSports,chooseSport,loadSportsCatalog,runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus,updateMarketInventory,readBet365GenericLiveMarketInventory};
+export default{runBet365GenericLiveSportRotation,readBet365GenericLiveSportRotationStatus,readBet365GenericLiveMarketInventory};
