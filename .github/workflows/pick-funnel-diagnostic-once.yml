@@ -61,3 +61,13 @@ jobs:
             --request GET "$base/api/operations/pick-status" \
             --header 'accept: application/json' | tee pick-status.json
           echo
+      - name: odds-api.io account diagnostic (single lightweight /bookmakers/selected call)
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          echo "--- odds-api-io-account-diagnostic ---"
+          curl --silent --show-error --location \
+            --request GET "$base/api/admin/picks/odds-api-io-account-diagnostic" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'accept: application/json' | tee odds-api-io-account.json
+          echo
