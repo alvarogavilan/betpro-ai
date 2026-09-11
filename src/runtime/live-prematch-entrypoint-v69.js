@@ -1,6 +1,7 @@
 import runtime from './live-prematch-entrypoint-v68.js';
 import {buildRapidSportsOpportunities} from '../intelligence/rapid-sports-opportunity-orchestrator.js';
 import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
+import {sendPrematchPipelineDiagnostic} from '../operations/prematch-pipeline-telegram-diagnostic.js';
 
 const STATUS_KEY='operations:rapid-sports-confidence-force:v1';
 const LAST_KEY='operations:rapid-sports-confidence-force:last-run:v1';
@@ -25,6 +26,6 @@ async function runConfidenceFirstRapidReview(env={},nowMs=Date.now()){
 }
 export default{
   fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-confidence-force')return read(env,STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));return runtime.fetch(request,env,ctx);},
-  scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const extra=Promise.resolve(base).catch(()=>null).then(()=>runConfidenceFirstRapidReview(env,Date.now())).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}return extra;}
+  scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const extra=Promise.resolve(base).catch(()=>null).then(()=>runConfidenceFirstRapidReview(env,Date.now())).catch(()=>null).then(()=>sendPrematchPipelineDiagnostic(env,{nowMs:Date.now()})).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}return extra;}
 };
 export{runConfidenceFirstRapidReview,STATUS_KEY,LAST_KEY,MIN_INTERVAL_MS};
