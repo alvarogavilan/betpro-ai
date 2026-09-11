@@ -3,6 +3,9 @@ import {buildRapidSportsOpportunities} from '../intelligence/rapid-sports-opport
 import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
 import {sendPrematchPipelineDiagnostic} from '../operations/prematch-pipeline-telegram-diagnostic.js';
 
+// 2026-09-12: no-op production redeploy marker. Previous Cloudflare merge builds failed
+// instantaneously during a burst of concurrent merges; this comment intentionally changes no
+// runtime behavior and exists only to request a clean Git-integration rebuild of current main.
 const STATUS_KEY='operations:rapid-sports-confidence-force:v1';
 const LAST_KEY='operations:rapid-sports-confidence-force:last-run:v1';
 const MIN_INTERVAL_MS=10*60*1000;
