@@ -5,6 +5,7 @@ const lower=v=>text(v).toLowerCase();
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 const SENT_PREFIX='operations:rapid-sports-private-review:sent:v2:';
+const APPROVABLE_STATUSES=new Set(['DERIVED_CONFIDENCE_CANDIDATE','EXACT_BET365_VERIFIED_CANDIDATE']);
 function display(p={}){return text(p.display||p.name||p.nickname);}
 function phaseOf(candidate={}){return text(candidate.phase).toUpperCase()==='LIVE'?'LIVE':'PREMATCH';}
 function ageLimit(candidate={}){return phaseOf(candidate)==='LIVE'?60:900;}
@@ -45,8 +46,9 @@ function canonicalRapidSportsPick(candidate={},nowMs=Date.now()){
 function candidateKey(c={}){return [c.eventId,c.marketName,c.selection,c.line??'',phaseOf(c)].map(v=>encodeURIComponent(text(v).toLowerCase())).join('|');}
 async function recentlyDelivered(env,candidate){try{return Boolean(await store(env)?.get?.(`${SENT_PREFIX}${candidateKey(candidate)}`));}catch{return false;}}
 async function markDelivered(env,candidate){try{await store(env)?.put?.(`${SENT_PREFIX}${candidateKey(candidate)}`,'1',{expirationTtl:phaseOf(candidate)==='LIVE'?1800:21600});}catch{}}
+function approvableCandidate(candidate={}){return APPROVABLE_STATUSES.has(text(candidate.status).toUpperCase())&&!analysisOnly(candidate);}
 async function handoffRapidSportsCandidates(env={},candidates=[],options={}){
-  const nowMs=Number(options.nowMs??Date.now()),rows=(Array.isArray(candidates)?candidates:[]).filter(c=>c?.status==='DERIVED_CONFIDENCE_CANDIDATE').sort((a,b)=>(num(b.fairProbabilityConservative)??0)-(num(a.fairProbabilityConservative)??0)||(num(b?.evidence?.samples)??0)-(num(a?.evidence?.samples)??0)),results=[];
+  const nowMs=Number(options.nowMs??Date.now()),all=Array.isArray(candidates)?candidates:[],rows=all.filter(approvableCandidate).sort((a,b)=>(num(b.fairProbabilityConservative)??0)-(num(a.fairProbabilityConservative)??0)||(num(b?.evidence?.samples)??0)-(num(a?.evidence?.samples)??0)),results=[];
   for(const candidate of rows.slice(0,Math.max(1,Math.min(6,Number(options.limit)||3)))){
     if(await recentlyDelivered(env,candidate)){results.push({eventId:candidate.eventId,sport:candidate.sport,phase:phaseOf(candidate),attempted:false,skipped:'RECENTLY_DELIVERED'});continue;}
     const pick=canonicalRapidSportsPick(candidate,nowMs);
@@ -55,8 +57,8 @@ async function handoffRapidSportsCandidates(env={},candidates=[],options={}){
     if(result?.ok===true&&(result?.reviewRequested===true||result?.persisted===true))await markDelivered(env,candidate);
     results.push({eventId:candidate.eventId,sport:candidate.sport,phase:phaseOf(candidate),marketName:candidate.marketName,selection:candidate.selection,line:candidate.line,odds:candidate.odds,probability:candidate.fairProbabilityConservative,...result});
   }
-  return{ok:results.some(r=>r.ok),attempted:results.some(r=>r.attempted),candidatesReceived:rows.length,results};
+  return{ok:results.some(r=>r.ok),attempted:results.some(r=>r.attempted),candidatesSupplied:all.length,candidatesReceived:rows.length,filteredStatuses:[...new Set(all.filter(c=>!approvableCandidate(c)).map(c=>text(c?.status)||'NO_STATUS'))],results};
 }
 const handoffRapidSportsExactCandidates=handoffRapidSportsCandidates;
-export{SENT_PREFIX,phaseOf,observationAge,realBet365Observation,analysisOnly,sourceEvidence,committeeFor,canonicalRapidSportsPick,candidateKey,handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
+export{SENT_PREFIX,APPROVABLE_STATUSES,phaseOf,observationAge,realBet365Observation,analysisOnly,sourceEvidence,committeeFor,canonicalRapidSportsPick,candidateKey,approvableCandidate,handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
 export default{handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
