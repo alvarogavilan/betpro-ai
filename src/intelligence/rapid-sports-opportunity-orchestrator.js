@@ -1,4 +1,5 @@
 import {buildRapidSportsThresholdOpportunities,loadPrematch} from './rapid-sports-threshold-opportunities.js';
+import {buildDerivedRapidSportsReport} from './rapid-sports-derived-market-evidence.js';
 import {verifyRapidSportsCandidates} from '../operations/rapid-sports-exact-quote-gate.js';
 
 const text=v=>String(v??'').trim();
@@ -18,6 +19,13 @@ function eligibleBaseCandidate(row={}){
   if(TT_HANDICAP_KINDS.has(kind))return Boolean(strictTableTennisSelection(row,row));
   return false;
 }
+function candidateIdentity(row={}){return [lower(row.sport),text(row.eventId),lower(row.marketName),lower(row.selection),row.line??'',text(row.phase||'PREMATCH').toUpperCase()].join('|');}
+function mergeOpportunityCandidates(derived=[],legacy=[]){
+  const out=[],seen=new Set();
+  for(const row of [...derived,...legacy]){if(!row||isMoneyline(row))continue;if(lower(row.sport)==='table_tennis'&&!eligibleBaseCandidate(row))continue;const key=candidateIdentity(row);if(seen.has(key))continue;seen.add(key);out.push(row);}
+  return out.sort((a,b)=>(num(b.fairProbabilityConservative)??0)-(num(a.fairProbabilityConservative)??0)||(num(b?.evidence?.samples)??0)-(num(a?.evidence?.samples)??0)||(num(b.ev)??-99)-(num(a.ev)??-99));
+}
+function exactBlockerCounts(failed=[]){const out={};for(const row of failed||[])for(const blocker of row?.exactBet365?.blockers||[])out[blocker]=(out[blocker]||0)+1;return out;}
 function validationPasses(validation={}){const h=validation?.holdout||{};return Boolean(validation?.modelReady&&(h.samples||0)>=30&&num(h.brier)!==null&&h.brier<0.25&&num(h.logLoss)!==null&&h.logLoss<0.693147&&num(h.accuracy)!==null&&h.accuracy>=0.55);}
 function eloModelPasses(elo={}){return Array.isArray(elo?.readyCompetitions)?elo.readyCompetitions.length>0:validationPasses(elo?.validation);}
 function evaluateEloMarket(event,market,rating,options={}){
@@ -36,15 +44,20 @@ function eloValueRows(report={},events=[],options={}){const elo=report?.tableTen
 function eloCandidates(report={},events=[],options={}){return eloValueRows(report,events,options).filter(r=>r.gatePass);}
 async function buildRapidSportsOpportunities(env={},options={}){
   const nowMs=Number(options.nowMs??Date.now());
-  const base=await buildRapidSportsThresholdOpportunities(env,{...options,nowMs});
+  const [base,derived]=await Promise.all([
+    buildRapidSportsThresholdOpportunities(env,{...options,nowMs}),
+    buildDerivedRapidSportsReport(env,{...options,nowMs})
+  ]);
   const tableEvents=await loadPrematch(env,'table-tennis',options.maxPrematch,nowMs);
   const watch=eloValueRows(base,tableEvents,{...options,nowMs});
-  const elo=[];
-  const baseEligible=(base.candidates||[]).filter(eligibleBaseCandidate);
-  const merged=[...baseEligible].sort((a,b)=>b.ev-a.ev||b.edge-a.edge).slice(0,25);
+  const derivedPrematch=(derived?.candidates||[]).filter(r=>text(r.phase||'PREMATCH').toUpperCase()==='PREMATCH');
+  const legacyEligible=(base.candidates||[]).filter(eligibleBaseCandidate);
+  const merged=mergeOpportunityCandidates(derivedPrematch,legacyEligible).slice(0,25);
   const exact=await verifyRapidSportsCandidates(env,merged,{nowMs,maxAgeMs:Number(options.maxAgeSeconds??900)*1000});
+  const blockerCounts=exactBlockerCounts(exact.failed);
   const eloReady=eloModelPasses(base?.tableTennisElo),competitionBlocked=watch.filter(r=>r.reasons?.includes('ELO_COMPETITION_VALIDATION_NOT_READY')).length;
-  return {...base,schemaVersion:13,counts:{...(base.counts||{}),baseCandidatesRaw:(base.candidates||[]).length,baseCandidatesEligible:baseEligible.length,eloModelReady:eloReady,eloReadyCompetitions:(base?.tableTennisElo?.readyCompetitions||[]).length,eloWatchRows:watch.length,eloCompetitionValidationBlocked:competitionBlocked,eloCandidates:0,candidates:merged.length,exactBet365Verified:exact.passed.length,exactBet365Blocked:exact.failed.length},eloValueWatchlist:watch.slice(0,20),eloCandidates:[],candidates:merged,exactBet365VerifiedCandidates:exact.passed.slice(0,25),exactBet365BlockedCandidates:exact.failed.slice(0,25),modelReady:Boolean(base.modelReady||eloReady),pickGenerationEnabled:false,policy:{priority:'CONFIDENCE_FIRST',minimumOdds:Number(options.minOdds??1.4),minimumProbabilityExclusive:0.5,positiveEdgeRequired:true,positiveEvRequired:true,matchWinnerDelivery:'ANALYSIS_ONLY',tableTennisDerivedAdmission:'VALIDATED_DERIVED_SCOPES_ONLY_TOTALS_OVER_UNDER_HANDICAPS_EXACT_PARTICIPANT'},blockers:exact.passed.length?['COMMITTEE_AND_HUMAN_REVIEW_GATES_REMAIN']:(merged.length?['NO_CANDIDATE_PASSES_EXACT_BET365_GATE']:(watch.length&&competitionBlocked===watch.length?['NO_TABLE_TENNIS_COMPETITION_HAS_VALIDATED_ELO_HOLDOUT']:(eloReady?['NO_CURRENT_DERIVED_VALUE_ROW_PASSES_CONFIDENCE_PRICE_AND_EVIDENCE_GATES']:base.blockers)))};
+  const dc=derived?.counts||{},bc=base?.counts||{};
+  return {...base,derivedReport:{schemaVersion:derived?.schemaVersion,generatedAt:derived?.generatedAt,counts:dc},schemaVersion:14,counts:{...bc,prematchEsports:Math.max(Number(bc.prematchEsports||0),Number(dc.prematchEsports||0)),prematchTableTennis:Math.max(Number(bc.prematchTableTennis||0),Number(dc.prematchTableTennis||0)),settledEsports:Math.max(Number(bc.settledEsports||0),Number(dc.settledEsports||0)),settledTableTennis:Math.max(Number(bc.settledTableTennis||0),Number(dc.settledTableTennis||0)),evidenceGroupsEvaluated:Number(bc.evidenceGroupsEvaluated||0)+Number(dc.derivedMarketsSeen||0),evidenceGroupsReady:Number(bc.evidenceGroupsReady||0)+Number(dc.statisticallyReady||0),pAbove50:Number(bc.pAbove50||0)+derivedPrematch.filter(r=>num(r.fairProbabilityConservative)>0.5).length,oddsAbove140:Number(bc.oddsAbove140||0)+derivedPrematch.filter(r=>num(r.odds)>=1.4).length,positiveEV:Number(bc.positiveEV||0)+derivedPrematch.filter(r=>num(r.ev)>0).length,baseCandidatesRaw:(base.candidates||[]).length,baseCandidatesEligible:legacyEligible.length,derivedCandidatesInput:derivedPrematch.length,mergedCandidatesForExact:merged.length,eloModelReady:eloReady,eloReadyCompetitions:(base?.tableTennisElo?.readyCompetitions||[]).length,eloWatchRows:watch.length,eloCompetitionValidationBlocked:competitionBlocked,eloCandidates:0,candidates:merged.length,exactBet365Verified:exact.passed.length,exactBet365Blocked:exact.failed.length},exactBet365BlockerCounts:blockerCounts,eloValueWatchlist:watch.slice(0,20),eloCandidates:[],candidates:merged,exactBet365VerifiedCandidates:exact.passed.slice(0,25),exactBet365BlockedCandidates:exact.failed.slice(0,25),modelReady:Boolean(base.modelReady||derivedPrematch.length||eloReady),pickGenerationEnabled:false,policy:{priority:'CONFIDENCE_FIRST',minimumOdds:Number(options.minOdds??1.4),minimumProbabilityExclusive:0.5,positiveEdgeRequired:true,positiveEvRequired:true,matchWinnerDelivery:'ANALYSIS_ONLY',derivedPrematchExactGate:'REQUIRED_BEFORE_COMMITTEE',tableTennisDerivedAdmission:'VALIDATED_DERIVED_SCOPES_ONLY_TOTALS_OVER_UNDER_HANDICAPS_EXACT_PARTICIPANT'},blockers:exact.passed.length?['COMMITTEE_AND_HUMAN_REVIEW_GATES_REMAIN']:(merged.length?['NO_CANDIDATE_PASSES_EXACT_BET365_GATE',...Object.keys(blockerCounts)]:(derivedPrematch.length?['DERIVED_CANDIDATES_FILTERED_BEFORE_EXACT_GATE']:(watch.length&&competitionBlocked===watch.length?['NO_TABLE_TENNIS_COMPETITION_HAS_VALIDATED_ELO_HOLDOUT']:(eloReady?['NO_CURRENT_DERIVED_VALUE_ROW_PASSES_CONFIDENCE_PRICE_AND_EVIDENCE_GATES']:base.blockers)))};
 }
-export{TT_DERIVED_SCOPES,TT_TOTAL_KINDS,TT_HANDICAP_KINDS,strictTableTennisSelection,eligibleBaseCandidate,validationPasses,eloModelPasses,evaluateEloMarket,eloValueRows,eloCandidates,buildRapidSportsOpportunities};
+export{TT_DERIVED_SCOPES,TT_TOTAL_KINDS,TT_HANDICAP_KINDS,strictTableTennisSelection,eligibleBaseCandidate,candidateIdentity,mergeOpportunityCandidates,exactBlockerCounts,validationPasses,eloModelPasses,evaluateEloMarket,eloValueRows,eloCandidates,buildRapidSportsOpportunities};
 export default{buildRapidSportsOpportunities};
