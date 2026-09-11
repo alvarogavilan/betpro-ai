@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runFeedPickPipeline } from '../../src/ingestion/feed-pipeline.js';
-import { proposalFromCanonicalPick, handoffBestPickToPrivateReview } from '../../src/orchestration/pick-review-handoff.js';
+import { handoffBestPickToPrivateReview } from '../../src/orchestration/pick-review-handoff.js';
 
 // This test drives one realistic prematch fixture through the entire real, unmodified
 // pipeline -- provider fetch, market consensus, intelligence evidence join, committee
@@ -101,23 +101,25 @@ const env = {
   BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED: 'true'
 };
 
-test('one realistic 3-bookmaker Bet365-verified prematch fixture builds a fully-governed match_winner candidate end-to-end, but ANALYSIS_ONLY correctly blocks its delivery (NO PICK)', async () => {
+test('one realistic 3-bookmaker Bet365-verified prematch fixture with only match_winner data produces NO PICK end-to-end, not a doomed candidate', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
-  assert.ok(result.bestPick, 'expected a best pick to be selected from real 3-bookmaker consensus');
-  assert.equal(result.bestPick.dossier?.committee?.approved, true);
-  assert.deepEqual(result.bestPick.dossier?.committee?.vetoes, []);
-  assert.deepEqual(result.bestPick.dossier?.committee?.missingEvidence, []);
-
-  const built = proposalFromCanonicalPick(result.bestPick);
-  assert.equal(built.ok, false, `expected the ANALYSIS_ONLY policy to block this match_winner candidate; got blockers: ${JSON.stringify(built.blockers)}`);
-  assert.deepEqual(built.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
-  assert.equal(built.proposal, null);
+  // P0 2026-09-11 (real production incident: a full day with zero PREMATCH picks). This fixture's
+  // fake provider only ever quotes "Match Winner" -- the only real candidate the pipeline can
+  // build for it is match_winner, which is ANALYSIS_ONLY for delivery. Before the
+  // selectBestPerFixture() fallback fix, orchestratePickPipeline still handed back a
+  // fully-governed match_winner bestPick, rejected only later at proposalFromCanonicalPick --
+  // masking, in real production, the fact that most fixtures had no real bestPick at all once
+  // match_winner delivery was blocked. Now the pipeline itself recognizes no deliverable
+  // alternative exists for this fixture and returns bestPick: null at the earliest stage -- the
+  // real, honest NO PICK outcome, never a fabricated substitute.
+  assert.equal(result.bestPick, null);
+  assert.deepEqual(result.picks, []);
 
   let persisted = null, telegram = null;
   const dependencies = {
     persistShadowPickRecord: async (_env, { proposal, evidenceHash }) => {
       persisted = { proposal, evidenceHash };
-      return { persisted: true, record: { recordId: 'SR-TEST-1', state: 'SHADOW_PENDING_HUMAN_REVIEW', observedAt: proposal.candidate.observedAt, publication: { live: proposal.candidate.live, kickoff: proposal.candidate.kickoff }, telegram: {} }, key: 'shadow:test:1' };
+      return { persisted: true, record: {}, key: 'shadow:test:1' };
     },
     sendPendingReviewTelegram: async (_env, record, key) => {
       telegram = { record, key };
@@ -125,9 +127,9 @@ test('one realistic 3-bookmaker Bet365-verified prematch fixture builds a fully-
     }
   };
   const handoff = await handoffBestPickToPrivateReview({ env, bestPick: result.bestPick, dependencies });
-  assert.equal(handoff.ok, false);
-  assert.equal(handoff.stage, 'validation');
-  assert.deepEqual(handoff.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
-  assert.equal(persisted, null, 'a match_winner candidate must never reach Shadow Ledger persistence');
-  assert.equal(telegram, null, 'a match_winner candidate must never reach Telegram');
+  assert.equal(handoff.ok, true);
+  assert.equal(handoff.attempted, false);
+  assert.equal(handoff.skipped, 'no_best_pick');
+  assert.equal(persisted, null, 'no candidate must ever reach Shadow Ledger persistence for this fixture');
+  assert.equal(telegram, null, 'no candidate must ever reach Telegram for this fixture');
 });

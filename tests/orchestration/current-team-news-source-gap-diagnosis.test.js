@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runFeedPickPipeline } from '../../src/ingestion/feed-pipeline.js';
-import { proposalFromCanonicalPick } from '../../src/orchestration/pick-review-handoff.js';
 
 // Issue #729 diagnosis (no code defect found -- this test documents and pins the exact,
 // current, intentional gate contract rather than fixing anything).
@@ -140,30 +139,18 @@ const env = {
   BETPRO_ODDS_API_IO_CONSENSUS_BOOKMAKERS: 'Bet365,Winamax FR,Unibet,SingBet,William Hill,Betway'
 };
 
-test('a fully-evidenced real Bet365-only candidate no longer coincidentally triggers the news-evidence gate -- but is now correctly NO PICK under the match_winner ANALYSIS_ONLY policy', async () => {
+test('a fully-evidenced real Bet365-only candidate whose only real market is match_winner is now correctly NO PICK end-to-end, not a doomed candidate', async () => {
   const result = await runFeedPickPipeline({ env, source: 'remote', requestedProvider: 'the-odds-api', allowRemote: true, fetchImpl });
-  assert.ok(result.bestPick, 'expected a committee-approved best pick from the real independent sporting model');
-  assert.equal(result.bestPick.dossier?.committee?.approved, true);
-
-  // 2026-09-03: under Bet365-only, market.bookmakerCount is permanently 1, so buildRisks()'s
-  // `bookmakerCount < 3` branch now always fires before the generic lineup/injury/tactics
-  // fallback ever could -- this sentence never matches CRITICAL_NEWS_PATTERN. Verified empirically.
-  assert.deepEqual(result.bestPick.dossier?.committee?.risks, [
-    'La profundidad observable de mercado es inferior a tres casas, lo que reduce la robustez del consenso.'
-  ]);
-
-  // P0 2026-09-10 (CTO directive, real Fenerbahce vs AS Roma incident): this synthetic fixture's
-  // fake provider only ever quotes "Match Winner" (see apiFootballOddsResponse() above), so the
-  // real pipeline's only candidate for this fixture is match_winner. That family is now
-  // ANALYSIS_ONLY -- the model/evidence/committee pipeline above still runs for real and produces
-  // a fully-governed bestPick (proving the upstream pipeline itself is untouched), but
-  // proposalFromCanonicalPick must now refuse to deliver it. This is the correct, intended
-  // real-world outcome: NO PICK, not a fabricated substitute, and never a Telegram/shadow-pending
-  // record for a match_winner candidate.
-  const built = proposalFromCanonicalPick(result.bestPick);
-  assert.equal(built.ok, false, `expected the ANALYSIS_ONLY policy to block this match_winner candidate; got blockers: ${JSON.stringify(built.blockers)}`);
-  assert.deepEqual(built.blockers, ['MATCH_WINNER_ANALYSIS_ONLY_POLICY']);
-  assert.equal(built.proposal, null);
+  // P0 2026-09-11 (real production incident: a full day with zero PREMATCH picks). This synthetic
+  // fixture's fake provider only ever quotes "Match Winner" (see apiFootballOddsResponse() above),
+  // so the real pipeline's only candidate for this fixture is match_winner -- ANALYSIS_ONLY for
+  // delivery. Before the selectBestPerFixture() fallback fix, orchestratePickPipeline still
+  // returned this fully-governed match_winner candidate as bestPick (rejected only later at
+  // proposalFromCanonicalPick). Now the pipeline itself recognizes no deliverable alternative
+  // exists for this fixture and returns bestPick: null at the earliest stage -- the real, honest
+  // NO PICK outcome, never a fabricated substitute, and never a Telegram/shadow-pending record.
+  assert.equal(result.bestPick, null);
+  assert.deepEqual(result.picks, []);
 
   // The historical news-evidence gate contract (issue #729) still holds independently of the
   // ANALYSIS_ONLY policy -- current-team-news-evidence-gate.test.js and
