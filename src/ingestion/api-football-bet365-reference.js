@@ -54,12 +54,12 @@ function nearestFixtureRows(candidate={},fixtureRows=[],limit=3){
 }
 function rawBet365RowDiagnostic(rows=[],nowMs=Date.now()){
   const row=Array.isArray(rows)?rows[0]:null;
-  if(!row)return{fixtureRowPresent:false,bet365BookmakerPresent:false,rawUpdate:null,ageSeconds:null,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null};
+  if(!row)return{fixtureRowPresent:false,bet365BookmakerPresent:false,rawUpdate:null,ageSeconds:null,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null,bets:[]};
   const bet365=(Array.isArray(row.bookmakers)?row.bookmakers:[]).find(book=>Number(book?.id)===BET365_BOOKMAKER_ID||canonicalBookmakerKey(book?.name)==='bet365');
   const rawUpdate=row.update||null;
   const ageMs=rawUpdate?nowMs-Date.parse(rawUpdate):null;
   const ageSeconds=Number.isFinite(ageMs)?Math.round(ageMs/1000):null;
-  if(!bet365)return{fixtureRowPresent:true,bet365BookmakerPresent:false,rawUpdate,ageSeconds,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null};
+  if(!bet365)return{fixtureRowPresent:true,bet365BookmakerPresent:false,rawUpdate,ageSeconds,freshWithin900s:false,freshWithinProviderWindow:false,maxQuoteAgeMs:MAX_QUOTE_AGE_MS,betNames:[],matchWinnerValues:null,bets:[]};
   const bets=Array.isArray(bet365.bets)?bet365.bets:[];
   const matchWinner=bets.find(bet=>clean(bet?.name).toLowerCase()==='match winner'||clean(bet?.name).toLowerCase()==='1x2');
   return{
@@ -71,8 +71,32 @@ function rawBet365RowDiagnostic(rows=[],nowMs=Date.now()){
     freshWithinProviderWindow:Number.isFinite(ageSeconds)&&ageSeconds>=0&&ageSeconds*1000<=MAX_QUOTE_AGE_MS,
     maxQuoteAgeMs:MAX_QUOTE_AGE_MS,
     betNames:bets.map(bet=>clean(bet?.name)).filter(Boolean),
-    matchWinnerValues:matchWinner?(Array.isArray(matchWinner.values)?matchWinner.values.map(value=>({value:value?.value,odd:value?.odd})):[]):null
+    matchWinnerValues:matchWinner?(Array.isArray(matchWinner.values)?matchWinner.values.map(value=>({value:value?.value,odd:value?.odd})):[]):null,
+    // P0 2026-09-11 (CEO directive: the Bet365 odds connection must never have a single point of
+    // failure): the raw, complete, unfiltered set of Bet365 markets for this fixture -- every bet
+    // API-Football's own response actually carries, not just match winner. This lets a caller
+    // build a full-market Bet365 payload from this SAME already-fetched row without a second
+    // request, e.g. as a genuine cross-provider fallback when odds-api.io itself is rate-limited
+    // or down (see rawBet365MarketPayload() below).
+    bets
   };
+}
+// Repackages the raw API-Football Bet365 `bets` array (this provider's native shape:
+// bets[].values[] with .value/.odd/.handicap) into the SAME raw shape odds-api.io's own payloads
+// carry (payload.bookmakers.Bet365 = [{name, updatedAt, odds:[{selection,odd,line}]}]) --
+// bet365-live-quote-normalizer.js's normalizeLiveQuotes()/normalizeBet365LiveQuotes() already
+// parse exactly this shape regardless of which real provider produced it. This never invents a
+// market, selection or price API-Football didn't itself report -- it is a pure reshape of the
+// same real data, so the exact-identity and freshness gates downstream apply completely
+// unchanged to whichever provider actually supplied the row.
+function rawBet365MarketPayload(diagnostic={}){
+  const bets=Array.isArray(diagnostic.bets)?diagnostic.bets:[];
+  if(!bets.length)return null;
+  return{bookmakers:{Bet365:bets.map(bet=>({
+    name:clean(bet?.name||bet?.label),
+    updatedAt:diagnostic.rawUpdate||null,
+    odds:(Array.isArray(bet?.values)?bet.values:[]).map(value=>({selection:value?.value??value?.name??value?.label,odd:value?.odd,line:value?.handicap??value?.total??value?.line??null}))
+  })).filter(market=>market.name&&market.odds.length)}};
 }
 function remapToCandidates(events=[],candidates=[]){
   if(!Array.isArray(candidates)||!candidates.length)return events;
@@ -118,7 +142,7 @@ function fixtureDecoratedOddsRows(payload={},fixture={}){
 async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKey,options={}){
   const stopAtFirstMatch=options.stopAtFirstMatch!==false,maxQuoteAgeMs=quoteAgeLimit(options);
   const base=resolveApiFootballBaseUrl(env);
-  const attempts=[],matchedEvents=[],dates=[...new Set(candidates.map(candidateDate).filter(Boolean))].slice(0,MAX_DATES);
+  const attempts=[],matchedEvents=[],rawPayloadsByCandidateId={},dates=[...new Set(candidates.map(candidateDate).filter(Boolean))].slice(0,MAX_DATES);
   let targetCandidatesAttempted=0,rateLimited=false;
   for(const date of dates){
     const dateCandidates=candidates.filter(candidate=>candidateDate(candidate)===date).slice(0,MAX_TARGETED_CANDIDATES);
@@ -149,6 +173,16 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
         const response=await requestPayload(fetchImpl,oddsUrl.toString(),apiKey,env?.LIVE_KV),payload=response.payload,rows=Array.isArray(payload?.response)?payload.response:[];
         const rawDiagnostic=rawBet365RowDiagnostic(rows,nowMs);
         attempts.push({stage:'ODDS_FIXTURE',date,fixtureId,...candidateIdentity,ok:true,rows:rows.length,quota:response.quota||null,rawBet365:rawDiagnostic,requestedMaxQuoteAgeMs:maxQuoteAgeMs});
+        // P0 2026-09-11 (CEO directive: the Bet365 connection must never have a single point of
+        // failure): capture the full raw Bet365 market payload for this candidate whenever the
+        // row is genuinely present and within the provider's own capability freshness window --
+        // independent of whether fromApiFootball()'s match_winner-oriented matching below
+        // succeeds, so a caller needing e.g. a live totals/handicap market (not match_winner) can
+        // still recover a real, complete Bet365 quote from this SAME already-made request.
+        if(rawDiagnostic.bet365BookmakerPresent&&rawDiagnostic.freshWithinProviderWindow){
+          const rawPayload=rawBet365MarketPayload(rawDiagnostic);
+          if(rawPayload&&candidateId)rawPayloadsByCandidateId[candidateId]={payload:rawPayload,rawUpdate:rawDiagnostic.rawUpdate,ageSeconds:rawDiagnostic.ageSeconds};
+        }
         let matched=false;
         if(rows.length){
           const enriched=await enrichApiFootballRows(payload,{url:oddsUrl.toString(),headers:{'x-apisports-key':apiKey},timeout:3000},fetchImpl,requestApiFootballRows,env?.LIVE_KV,'prematch');
@@ -158,7 +192,7 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
             matchedEvents.push(...mapped);
             attempts.push({stage:'CANDIDATE_MATCH',candidateId,...candidateIdentity,date,fixtureId,ok:true,reason:null,requestedMaxQuoteAgeMs:maxQuoteAgeMs});
             matched=true;
-            if(stopAtFirstMatch)return{events:matchedEvents,attempts,targetCandidatesAttempted,rateLimited:false,maxQuoteAgeMs};
+            if(stopAtFirstMatch)return{events:matchedEvents,attempts,targetCandidatesAttempted,rateLimited:false,maxQuoteAgeMs,rawPayloadsByCandidateId};
           }
         }
         if(!matched){
@@ -174,14 +208,14 @@ async function fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKe
     }
     if(rateLimited)break;
   }
-  return{events:matchedEvents,attempts,targetCandidatesAttempted,rateLimited,maxQuoteAgeMs};
+  return{events:matchedEvents,attempts,targetCandidatesAttempted,rateLimited,maxQuoteAgeMs,rawPayloadsByCandidateId};
 }
 async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date.now(),candidates=[],options={}){
   const apiKey=clean(env.BETPRO_API_FOOTBALL_KEY),maxQuoteAgeMs=quoteAgeLimit(options);
   if(!apiKey)return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:[],discovery:{attempted:false,reason:'API_FOOTBALL_KEY_REQUIRED'}};
   if(Array.isArray(candidates)&&candidates.length){
     const targeted=await fetchTargetedCandidateBet365(env,fetchImpl,nowMs,candidates,apiKey,options);
-    return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:targeted.events,discovery:{attempted:true,targetedCandidates:true,bookmakerId:BET365_BOOKMAKER_ID,maxQuoteAgeMs:targeted.maxQuoteAgeMs,maxTargetedCandidates:MAX_TARGETED_CANDIDATES,attempts:targeted.attempts,recoveredEvents:targeted.events.length,candidateMatchedEvents:targeted.events.length,targetCandidatesAttempted:targeted.targetCandidatesAttempted,rateLimited:targeted.rateLimited}};
+    return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:targeted.events,rawPayloadsByCandidateId:targeted.rawPayloadsByCandidateId||{},discovery:{attempted:true,targetedCandidates:true,bookmakerId:BET365_BOOKMAKER_ID,maxQuoteAgeMs:targeted.maxQuoteAgeMs,maxTargetedCandidates:MAX_TARGETED_CANDIDATES,attempts:targeted.attempts,recoveredEvents:targeted.events.length,candidateMatchedEvents:targeted.events.length,targetCandidatesAttempted:targeted.targetCandidatesAttempted,rateLimited:targeted.rateLimited}};
   }
   const base=resolveApiFootballBaseUrl(env);
   const attempts=[],events=[];
@@ -211,7 +245,7 @@ async function fetchApiFootballBet365Reference(env={},fetchImpl=fetch,nowMs=Date
     if(universeRateLimited)break;
   }
   const byFixture=new Map();for(const event of events){const key=[canonicalTeam(event.homeTeam),canonicalTeam(event.awayTeam),event.startsAt].join('|');if(!byFixture.has(key))byFixture.set(key,event);}const unique=[...byFixture.values()];
-  return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:unique,discovery:{attempted:true,targetedCandidates:false,bookmakerId:BET365_BOOKMAKER_ID,maxQuoteAgeMs,attempts,recoveredEvents:unique.length,candidateMatchedEvents:0,maxPagesPerDate:MAX_UNIVERSE_PAGES_PER_DATE,rateLimited:universeRateLimited}};
+  return{source:'api-football-bet365',fetchedAt:new Date(nowMs).toISOString(),events:unique,rawPayloadsByCandidateId:{},discovery:{attempted:true,targetedCandidates:false,bookmakerId:BET365_BOOKMAKER_ID,maxQuoteAgeMs,attempts,recoveredEvents:unique.length,candidateMatchedEvents:0,maxPagesPerDate:MAX_UNIVERSE_PAGES_PER_DATE,rateLimited:universeRateLimited}};
 }
 
-module.exports={BET365_BOOKMAKER_ID,MAX_QUOTE_AGE_MS,PICK_RECOVERY_MAX_QUOTE_AGE_MS,MAX_KICKOFF_SKEW_MS,MAX_TARGETED_CANDIDATES,MAX_UNIVERSE_PAGES_PER_DATE,quoteAgeLimit,canonicalTeam,teamCompatible,sameFixture,isFreshBet365,keepFreshBet365,remapToCandidates,candidateDate,fixtureDecoratedOddsRows,rawBet365RowDiagnostic,nearestFixtureRows,fetchTargetedCandidateBet365,fetchApiFootballBet365Reference};
+module.exports={BET365_BOOKMAKER_ID,MAX_QUOTE_AGE_MS,PICK_RECOVERY_MAX_QUOTE_AGE_MS,MAX_KICKOFF_SKEW_MS,MAX_TARGETED_CANDIDATES,MAX_UNIVERSE_PAGES_PER_DATE,quoteAgeLimit,canonicalTeam,teamCompatible,sameFixture,isFreshBet365,keepFreshBet365,remapToCandidates,candidateDate,fixtureDecoratedOddsRows,rawBet365RowDiagnostic,rawBet365MarketPayload,nearestFixtureRows,fetchTargetedCandidateBet365,fetchApiFootballBet365Reference};

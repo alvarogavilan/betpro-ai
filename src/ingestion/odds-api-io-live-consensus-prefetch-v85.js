@@ -1,4 +1,5 @@
 const liveAdapter=require('./odds-api-io-bet365-live-adapter.js');
+const { fetchApiFootballBet365Reference } = require('./api-football-bet365-reference.js');
 
 const BASE_URL='https://api.odds-api.io/v3';
 const DEFAULT_BOOKMAKERS=['Bet365'];
@@ -192,6 +193,63 @@ async function fetchReusableOddsPayloadBatch(env,eventIds=[],fetchImpl=fetch){
     return request(['Bet365'],'bet365_capability_fallback_multi',true,String(error?.message||error));
   }
 }
+// P0 2026-09-11 (CEO directive: "el enlace a las cuotas bet365 en cada momento... que no falle
+// nunca"). Real audit finding: unlike PREMATCH (which already falls back to API-Football's own
+// Bet365 reference when odds-api.io is rate-limited/down), the LIVE path had NO cross-provider
+// fallback at all -- a live fixture whose odds-api.io payload was missing because of a rate limit
+// simply had no recovery path this cycle. This closes that gap using the SAME real, Bet365-only,
+// never-fabricated second source PREMATCH already relies on: API-Football's own Bet365-bookmaker
+// (id 8) odds lookup, reshaped via rawBet365MarketPayload() into the exact raw payload shape
+// bet365-live-quote-normalizer.js already parses regardless of which provider produced it. The
+// normalizer's own hard-coded 60-second live freshness filter (MAX_LIVE_QUOTE_AGE_MS) still
+// applies unchanged to whatever this recovers -- a genuinely stale API-Football quote is silently
+// dropped there exactly as a stale odds-api.io one would be, never treated as fresh. This can only
+// ever recover a real fixture whose loss was caused by RATE-LIMITED odds-api.io misses
+// (BET365_LIVE_PAYLOAD_CACHE_MISSING / BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT) -- it
+// never touches a fixture odds-api.io itself never matched, and never substitutes a
+// non-Bet365 price.
+const RATE_LIMIT_LIVE_MISS_REASONS=new Set(['BET365_LIVE_PAYLOAD_CACHE_MISSING','BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT']);
+// The fixture whose request actually triggers a 429 is recorded with the raw provider error
+// message (e.g. "odds_api_io_http_429"), not one of the two named constants above -- those only
+// cover fixtures skipped AFTER that point once stoppedAfterRateLimit is already true. Reuse the
+// same rate-limit detection regex `rateLimited()` applies to real Error objects so every miss
+// genuinely caused by odds-api.io rate limiting is recognized, not just the later ones.
+function rateLimitCausedMissReason(reason){return RATE_LIMIT_LIVE_MISS_REASONS.has(reason)||/429|rate.?limit|too many requests/i.test(String(reason||''));}
+async function recoverLiveMissesViaApiFootball(env={},fixtures=[],matches=[],payloads={},nowMs=Date.now(),fetchImpl=fetch){
+  if(!text(env.BETPRO_API_FOOTBALL_KEY))return{attempted:false,reason:'API_FOOTBALL_KEY_MISSING',recovered:0};
+  const misses=(Array.isArray(matches)?matches:[]).filter(match=>match&&match.bet365Payload===false&&rateLimitCausedMissReason(match.reason));
+  if(!misses.length)return{attempted:false,reason:'NO_RATE_LIMITED_MISSES',recovered:0};
+  const byFixtureId=new Map((Array.isArray(fixtures)?fixtures:[]).map(fixture=>[String(fixture?.fixtureId),fixture]));
+  const candidates=[];
+  for(const miss of misses){
+    const fixture=byFixtureId.get(String(miss.fixtureId))||{};
+    const home=text(fixture.homeTeam||fixture.home),away=text(fixture.awayTeam||fixture.away),startsAt=fixture.kickoff||fixture.startsAt||fixture.startTime||fixture.commenceTime||null;
+    if(home&&away&&startsAt)candidates.push({id:String(miss.fixtureId),homeTeam:home,awayTeam:away,startsAt});
+  }
+  if(!candidates.length)return{attempted:false,reason:'NO_ELIGIBLE_CANDIDATES',recovered:0};
+  let reference;
+  try{
+    reference=await fetchApiFootballBet365Reference(env,fetchImpl,nowMs,candidates,{stopAtFirstMatch:false});
+  }catch(error){
+    return{attempted:true,candidatesAttempted:candidates.length,error:String(error?.message||error),recovered:0};
+  }
+  const rawPayloads=reference?.rawPayloadsByCandidateId||{};
+  let recovered=0;
+  for(const miss of misses){
+    const entry=rawPayloads[String(miss.fixtureId)];
+    if(!entry?.payload)continue;
+    payloads[String(miss.fixtureId)]=entry.payload;
+    await writeCachedPayload(env,miss.eventId,entry.payload,nowMs);
+    miss.bet365Payload=true;
+    miss.quoteMode='api_football_live_fallback';
+    miss.cacheUsed=false;
+    miss.fallbackUsed=true;
+    miss.fallbackSourceAgeSeconds=entry.ageSeconds;
+    miss.reason=null;
+    recovered+=1;
+  }
+  return{attempted:true,candidatesAttempted:candidates.length,recovered,discovery:reference?.discovery||null};
+}
 async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=Date.now(),options={}){
   apiKey(env);
   const queryLimit=oddsFixtureBudget(options);
@@ -226,7 +284,8 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
       payloads[String(fixtureId)]=cached.payload;
       matches.push({fixtureId,matched:true,eventId:String(matched.event.id),bet365Payload:true,quoteMode:'fresh_cache_during_cooldown',cacheUsed:true,cacheAgeMs:cached.ageMs,requestedBookmakers:liveQuoteBookmakers(env),returnedBookmakers:payloadBookmakers(cached.payload),fallbackUsed:false,matchStrategy:matched.strategy||'exact_alias',matchScore:Number.isFinite(matched.score)?matched.score:1});
     }
-    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v92',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:true,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsBatchRequests,oddsQueryFixtureIds,matches}};
+    const apiFootballLiveFallback=await recoverLiveMissesViaApiFootball(env,fixtures,matches,payloads,nowMs,fetchImpl);
+    return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v92',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:catalog.cooldown,suppressedByCooldown:true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit:true,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsBatchRequests,oddsQueryFixtureIds,matches,apiFootballLiveFallback}};
   }
   const pending=[];
   for(const fixture of Array.isArray(fixtures)?fixtures:[]){
@@ -312,7 +371,8 @@ async function fetchBet365LivePayloads(env={},fixtures=[],fetchImpl=fetch,nowMs=
     }
     cursor+=chunk.length;
   }
-  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v92',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsBatchRequests,oddsQueryFixtureIds,matches}};
+  const apiFootballLiveFallback=await recoverLiveMissesViaApiFootball(env,fixtures,matches,payloads,nowMs,fetchImpl);
+  return{payloads,diagnostics:{provider:'odds-api-io-live-consensus-prefetch-v92',catalogEvents:catalog.events.length,catalogEventDetails:catalogEventDetails(catalog.events),catalogAttempts:catalog.attempts,catalogCache:catalog.cache||null,dedicatedCatalogCache:dedicatedCatalogCache?{used:true,fetchedAt:dedicatedCatalogCache.fetchedAt,ageMs:dedicatedCatalogCache.ageMs,eventsAccepted:dedicatedCatalogCache.events.length}:{used:false},cooldown:oddsCooldown,suppressedByCooldown:catalog.suppressed===true,requestedBookmakers:liveQuoteBookmakers(env),stoppedAfterRateLimit,payloadCache,oddsQueryLimit:Number.isFinite(queryLimit)?queryLimit:null,oddsQueryCount,oddsBatchRequests,oddsQueryFixtureIds,matches,apiFootballLiveFallback}};
 }
 
-module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,MULTI_ODDS_MAX_EVENTS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,normalizedIdentityTokens,canonicalSquadQualifier,squadIdentitySignature,teamSquadIdentityCompatible,fixtureSquadIdentityCompatible,aliasFixture,aliasCatalog,matchLiveEvent,catalogMatchesAnyFixture,catalogCoversEveryFixture,resolveDedicatedLiveCatalogCacheFirst,resolveLiveCatalogForMatching,decoratePayload,fetchReusableOddsPayload,fetchReusableOddsPayloadBatch,fetchBet365LivePayloads};
+module.exports={...liveAdapter,DEFAULT_BOOKMAKERS,CAPABILITY_FALLBACK_STATUSES,LIVE_ODDS_PAYLOAD_CACHE_PREFIX,LIVE_CATALOG_CACHE_KEY,DEFAULT_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,MAX_LIVE_ODDS_PAYLOAD_CACHE_MAX_AGE_MS,LIVE_CATALOG_CACHE_MAX_AGE_MS,MULTI_ODDS_MAX_EVENTS,payloadCacheKey,payloadCacheMaxAge,readCachedPayload,writeCachedPayload,readLiveCatalogCache,writeLiveCatalogCache,liveQuoteBookmakers,payloadBookmakers,rateLimited,oddsFixtureBudget,providerSpellingAlias,normalizedIdentityTokens,canonicalSquadQualifier,squadIdentitySignature,teamSquadIdentityCompatible,fixtureSquadIdentityCompatible,aliasFixture,aliasCatalog,matchLiveEvent,catalogMatchesAnyFixture,catalogCoversEveryFixture,resolveDedicatedLiveCatalogCacheFirst,resolveLiveCatalogForMatching,decoratePayload,fetchReusableOddsPayload,fetchReusableOddsPayloadBatch,rateLimitCausedMissReason,recoverLiveMissesViaApiFootball,fetchBet365LivePayloads};

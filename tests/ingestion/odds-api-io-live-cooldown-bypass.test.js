@@ -153,10 +153,27 @@ test('a cached LIVE Bet365 payload at 901 seconds old is always rejected, regard
 // 2026-08-13 (CEO directive, real diagnostic evidence): API-Football's real /odds/live response
 // was confirmed (via /api/admin/picks/api-football-live-odds-diagnostic) to carry no genuine
 // per-bookmaker attribution -- fromApiFootball's live branch names every quote after a single
-// synthetic meta.bookmaker rather than any real bookmaker id in the response. This locks in that
-// no LIVE Bet365 path in this module ever manufactures a "Bet365" quote from that blended feed;
-// odds-api.io (a provider that genuinely names Bet365 per quote) remains the only real source.
-test('LIVE Bet365 acquisition never sources its quotes from API-Football',()=>{
+// synthetic meta.bookmaker rather than any real bookmaker id in the response. This module must
+// never manufacture a "Bet365" quote from that blended /odds/live feed.
+//
+// 2026-09-11 (real production incident: odds-api.io rate-limit fully starves a live fixture of
+// any Bet365 price for the whole outage, with the only defense a 45s payload cache -- confirmed
+// via code audit as the single biggest SPOF for "cuotas bet365 en cada momento"). This module now
+// also calls fetchApiFootballBet365Reference() as a narrow, rate-limit-only recovery path -- but
+// that function queries API-Football's regular /odds endpoint filtered to bookmaker=8 (Bet365),
+// the SAME genuinely per-bookmaker-attributed lookup PREMATCH's own resilient adapter already
+// trusts. It never touches /odds/live's blended feed, so the original diagnostic concern this
+// test protects against still holds. The invariant is therefore narrowed from "this file never
+// mentions API-Football at all" to "this file never reads from the blended /odds/live endpoint".
+test('LIVE Bet365 acquisition never sources its quotes from API-Football\'s unattributed /odds/live feed',()=>{
   const source=require('node:fs').readFileSync(require.resolve('../../src/ingestion/odds-api-io-live-consensus-prefetch-v85.js'),'utf8');
-  assert.doesNotMatch(source,/api-football|apiFootball|api\.football/i);
+  assert.doesNotMatch(source,/\/odds\/live/);
+});
+
+// The only permitted API-Football touchpoint is the scoped, rate-limit-only recovery helper --
+// never a general-purpose or always-on substitute for odds-api.io.
+test('the only API-Football entry point in this module is the scoped rate-limit recovery helper',()=>{
+  const source=require('node:fs').readFileSync(require.resolve('../../src/ingestion/odds-api-io-live-consensus-prefetch-v85.js'),'utf8');
+  assert.match(source,/function recoverLiveMissesViaApiFootball/);
+  assert.match(source,/RATE_LIMIT_LIVE_MISS_REASONS/);
 });
