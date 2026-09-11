@@ -71,3 +71,16 @@ jobs:
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             --header 'accept: application/json' | tee odds-api-io-account.json
           echo
+      - name: Force one real governed scan right now (dry-run, human review still required, no auto-publish)
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          echo "--- scan-now (real, current-moment funnel result) ---"
+          curl --silent --show-error --location \
+            --request POST "$base/api/admin/picks/scan-now" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header 'x-confirm-remote: true' \
+            --header 'content-type: application/json' \
+            --header 'accept: application/json' \
+            --data '{}' | tee scan-now.json
+          echo
