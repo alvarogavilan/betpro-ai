@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {backfillRapidSportsSettledFair,skipKey} from '../../src/operations/rapid-sports-settled-backfill-fair.js';
+import {backfillRapidSportsSettledFair,skipKey,anchorKey} from '../../src/operations/rapid-sports-settled-backfill-fair.js';
 import {PREFIX} from '../../src/operations/rapid-sports-settled-backfill.js';
 
 function kvStore(){
@@ -24,7 +24,7 @@ function settledEvents(prefix,count,day='2026-09-11T12:00:00.000Z'){
   }));
 }
 
-test('fair settled backfill resumes a full page with skip and advances only after final partial page',async()=>{
+test('fair settled backfill resumes a full page with skip on the exact anchored window and advances only after final partial page',async()=>{
   const kv=kvStore(),eventUrls=[];
   const fetchImpl=async url=>{
     const u=new URL(url);
@@ -50,6 +50,7 @@ test('fair settled backfill resumes a full page with skip and advances only afte
   for(const family of ['ESPORTS','TABLE_TENNIS']){
     assert.equal(await kv.get(skipKey(family)),'100');
     assert.equal(await kv.get(`${PREFIX}${family.toLowerCase()}:history-window-cursor`),'0');
+    assert.ok(await kv.get(anchorKey(family)));
     const row=first.families.find(x=>x.family===family);
     assert.equal(row.paginationContinues,true);
     assert.equal(row.nextSkip,100);
@@ -57,15 +58,25 @@ test('fair settled backfill resumes a full page with skip and advances only afte
   }
   assert.equal(eventUrls.slice(0,2).every(url=>new URL(url).searchParams.get('skip')==='0'),true);
 
-  const second=await backfillRapidSportsSettledFair(env,{fetchImpl,nowMs,limit:100,lookbackDays:60,windowDays:1});
+  const laterMs=nowMs+20*60*1000;
+  const second=await backfillRapidSportsSettledFair(env,{fetchImpl,nowMs:laterMs,limit:100,lookbackDays:60,windowDays:1});
   assert.equal(second.ok,true);
   for(const family of ['ESPORTS','TABLE_TENNIS']){
     assert.equal(await kv.get(skipKey(family)),'0');
     assert.equal(await kv.get(`${PREFIX}${family.toLowerCase()}:history-window-cursor`),'1');
+    assert.equal(await kv.get(anchorKey(family)),'');
     const row=second.families.find(x=>x.family===family);
     assert.equal(row.paginationContinues,false);
     assert.equal(row.nextSkip,0);
     assert.equal(row.nextWindowSlot,1);
+    assert.equal(row.windows[0].anchored,true);
   }
   assert.equal(eventUrls.slice(2,4).every(url=>new URL(url).searchParams.get('skip')==='100'),true);
+
+  for(const sport of ['esports','table-tennis']){
+    const firstUrl=new URL(eventUrls.find(url=>new URL(url).searchParams.get('sport')===sport&&new URL(url).searchParams.get('skip')==='0'));
+    const secondUrl=new URL(eventUrls.find(url=>new URL(url).searchParams.get('sport')===sport&&new URL(url).searchParams.get('skip')==='100'));
+    assert.equal(secondUrl.searchParams.get('from'),firstUrl.searchParams.get('from'));
+    assert.equal(secondUrl.searchParams.get('to'),firstUrl.searchParams.get('to'));
+  }
 });
