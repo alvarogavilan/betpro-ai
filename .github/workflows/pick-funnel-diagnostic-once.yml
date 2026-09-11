@@ -52,3 +52,12 @@ jobs:
             --request GET "$base/api/marketing/x/status" \
             --header 'accept: application/json' | tee x-status.json
           echo
+      - name: Full pick-status aggregate (scheduler, lanes, league discovery, EV, API-Football quota; no admin token required)
+        run: |
+          set -euo pipefail
+          base="${BETPRO_WORKER_BASE_URL%/}"
+          echo "--- operations/pick-status ---"
+          curl --silent --show-error --location \
+            --request GET "$base/api/operations/pick-status" \
+            --header 'accept: application/json' | tee pick-status.json
+          echo
