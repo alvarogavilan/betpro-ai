@@ -1,6 +1,6 @@
-# Deployment marker: rapid-confidence-first-core-handoff-2026-09-11
+# Deployment marker: bet365-all-sports-live-rotation-2026-09-12
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v69.js"
+main = "src/runtime/live-prematch-entrypoint-v70.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
