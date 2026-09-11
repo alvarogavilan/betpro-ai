@@ -115,7 +115,13 @@ test('a real fixture whose odds-side team name differs from API-Football\'s offi
   assert.equal(result.metrics.consensus.intelligenceEvidence.joined, 3);
   assert.equal(result.metrics.consensus.intelligenceEvidence.skippedBlocked, 0);
   assert.equal(result.metrics.consensus.intelligenceEvidence.candidatesRequested, 3);
-  assert.ok(result.picks.length > 0, 'expected at least one governed pick, none of the eligible real match-winner opportunities survived to review');
-  assert.ok(result.bestPick);
-  assert.equal(result.bestPick.dossier?.committee?.approved, true);
+  // P0 2026-09-11: this fixture's only real market is match_winner (3 selections, no
+  // alternative), and match_winner is ANALYSIS_ONLY for delivery. The evidence-join assertions
+  // above already prove this test's real intent -- that team-name-abbreviation matching in
+  // intelligence-evidence-join.js works correctly despite the odds-side/API-Football name
+  // mismatch (all 3 selections joined, none skipped/failed) -- independently of whether the
+  // resulting candidate is ever delivered. With no non-ANALYSIS_ONLY alternative for this
+  // fixture, the correct outcome is NO PICK, never a fabricated substitute.
+  assert.equal(result.picks.length, 0);
+  assert.equal(result.bestPick, null);
 });

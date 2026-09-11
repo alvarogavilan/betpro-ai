@@ -248,6 +248,60 @@ test('historical fetch error diagnostics never carry per-candidate detail -- onl
 // sporting model ever produced one) silently contributed a fabricated 0 to
 // avgBetProProbabilityPct/avgEdgePct instead of being excluded from the average -- pulling every
 // real, non-missing candidate's average down toward a value nothing actually reported.
+// P0 2026-09-11 (real production incident: a full day with zero PREMATCH picks). Root cause:
+// match_winner/h2h/result/1x2 are ANALYSIS_ONLY for delivery (pick-review-handoff.js), but
+// selectBestPerFixture() always delivered the single top-ranked opportunity per fixture with no
+// awareness of that policy -- and a confirmed real structural bias (deeper historical sample size
+// for match_winner -> higher confidence/dataQuality -> higher ranking score) means match_winner
+// wins the per-fixture ranking on most real cycles. Once delivery of that family was blocked,
+// nearly every fixture silently produced NO PICK even when a fully valid alternative (corners,
+// cards, totals, etc.) was ranked right below it for the exact same fixture. These tests prove the
+// fallback: the ANALYSIS_ONLY winner is skipped in favor of the next real, non-ANALYSIS_ONLY
+// candidate for that fixture -- never deleted, never silently dropped, just not delivered.
+const analysisOnlyBeatsAlternative = [
+  {
+    id: 'evt-fallback-mw', eventId: 'evt-fallback', home: 'Napoli', away: 'Roma', competition: 'Serie A',
+    market: 'match_winner', selection: 'home', odd: 1.95,
+    // Deliberately ranked HIGHER than the corners alternative below (higher score/confidence/dataQuality),
+    // reproducing the real structural bias that made match_winner win the ranking in production.
+    expectedValue: 9, expectedEdge: 5, confidence: 88, score: 92, dataQuality: 94, risk: 22, modelProbabilityPct: 55
+  },
+  {
+    id: 'evt-fallback-corners', eventId: 'evt-fallback', home: 'Napoli', away: 'Roma', competition: 'Serie A',
+    market: 'total_corners', selection: 'over', odd: 1.9,
+    expectedValue: 6, expectedEdge: 3, confidence: 70, score: 75, dataQuality: 80, risk: 30, modelProbabilityPct: 58
+  }
+];
+test('when the top-ranked candidate for a fixture is match_winner (ANALYSIS_ONLY), the real non-ANALYSIS_ONLY alternative is delivered instead -- never NO PICK when a valid alternative exists', async () => {
+  const result = await orchestratePickPipeline(analysisOnlyBeatsAlternative);
+  assert.equal(result.picks.length, 1);
+  assert.equal(result.bestPick.id, 'evt-fallback-corners', 'the real, valid, non-ANALYSIS_ONLY alternative must be delivered even though match_winner outranked it');
+  assert.equal(result.bestPick.market.family, 'total_corners');
+  // The match_winner candidate is never deleted -- it survives as a real, attributed alternative
+  // on the delivered pick's own dossier, for training/comparison/history.
+  assert.equal(result.bestPick.discardedMarkets.length, 1);
+  assert.equal(result.bestPick.discardedMarkets[0].market, 'match_winner');
+  assert.equal(result.bestPick.discardedMarkets[0].selection, 'home');
+});
+
+test('if every real candidate for a fixture is ANALYSIS_ONLY (match_winner/h2h/result/1x2), the correct outcome is NO PICK for that fixture, never a fabricated substitute', async () => {
+  const onlyAnalysisOnly = [
+    {
+      id: 'evt-only-mw', eventId: 'evt-only-analysis-only', home: 'Fenerbahce', away: 'AS Roma', competition: 'Europa League',
+      market: 'match_winner', selection: 'home', odd: 3.30,
+      expectedValue: 13, expectedEdge: 15, confidence: 78, score: 85, dataQuality: 82, risk: 28, modelProbabilityPct: 34.3
+    }
+  ];
+  const result = await orchestratePickPipeline(onlyAnalysisOnly);
+  assert.equal(result.picks.length, 0);
+  assert.equal(result.bestPick, null);
+});
+
+test('an already-non-ANALYSIS_ONLY top-ranked candidate is delivered exactly as before -- no behavior change for the common case', async () => {
+  const result = await orchestratePickPipeline(sameFixtureCandidates);
+  assert.equal(result.bestPick.id, 'evt-shared-dc', 'unchanged from the existing consolidation test above -- double_chance already wins on its own merits');
+});
+
 test('a genuinely missing modelProbabilityPct/expectedEdge is excluded from the family average, not fabricated as 0', () => {
   const decomposition = buildExpectedValueDecomposition([
     { event: { family: 'match_winner', competition: 'Premier League' }, opportunity: { odd: 2.0, modelProbabilityPct: 60, expectedValue: 5, expectedEdge: 10, blockedReasons: ['NON_POSITIVE_EXPECTED_VALUE'] } },

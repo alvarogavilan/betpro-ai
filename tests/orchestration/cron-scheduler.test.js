@@ -103,7 +103,11 @@ test('cron scheduler runs the full dry-run feed to pick pipeline and persists st
   assert.equal(result.ok, true);
   assert.equal(result.dryRun, true);
   assert.equal(result.metrics.opportunitiesAccepted, 3);
-  assert.equal(result.metrics.bestPickId, 'INGEST-fx-1001-match_winner-full_match--Real-Madrid-FixtureBook');
+  // P0 2026-09-11: fx-1001's match_winner opportunity outranks its total_goals_over_2_5
+  // alternative, but match_winner is ANALYSIS_ONLY for delivery -- selectBestPerFixture() now
+  // falls through to the real, valid, non-ANALYSIS_ONLY alternative instead. See
+  // pick-pipeline-orchestrator.test.js for the dedicated fallback tests.
+  assert.equal(result.metrics.bestPickId, 'INGEST-fx-1001-total_goals-full_match-0--Over-2-5-FixtureBook');
   assert.equal(result.cadence.intervalMinutes,15);
   assert.equal(result.cadence.mode,'candidate_follow_up');
   const status = await scheduler.schedulerStatus(e);

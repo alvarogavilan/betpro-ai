@@ -31,7 +31,12 @@ test('deduplicates by event market selection provider', () => {
 test('sorts opportunities and selects the best pick', async () => {
   const result = await runFeedPickPipeline({ env: { LIVE_KV: new MemoryKV() } });
   assert.equal(result.bestPick.eventId, 'fx-1001');
-  assert.equal(result.bestPick.market.name, 'match_winner');
+  // P0 2026-09-11: fx-1001's match_winner opportunity outranks its total_goals_over_2_5
+  // alternative (higher confidence/EV/dataQuality), but match_winner is ANALYSIS_ONLY for
+  // delivery -- selectBestPerFixture() now falls through to the real, valid, non-ANALYSIS_ONLY
+  // alternative for this fixture instead of match_winner. See
+  // pick-pipeline-orchestrator.test.js for the dedicated fallback tests.
+  assert.equal(result.bestPick.market.name, 'total_goals');
   assert.equal(result.picks[0].id, result.bestPick.id);
 });
 
