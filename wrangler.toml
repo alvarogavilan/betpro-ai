@@ -1,6 +1,6 @@
-# Deployment marker: manual-chile-live-pick-2026-09-12-v13
+# Deployment marker: zero-touch-qualified-picks-2026-09-12-v14
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v70.js"
+main = "src/runtime/live-prematch-entrypoint-v71.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
