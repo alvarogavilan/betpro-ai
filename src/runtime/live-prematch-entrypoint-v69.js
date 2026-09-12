@@ -3,6 +3,7 @@ import {buildDerivedRapidSportsReport} from '../intelligence/rapid-sports-derive
 import {verifyRapidSportsCandidates} from '../operations/rapid-sports-exact-quote-gate.js';
 import {handoffRapidSportsCandidates} from '../orchestration/rapid-sports-private-review.js';
 import {sendPrematchPipelineDiagnostic} from '../operations/prematch-pipeline-telegram-diagnostic.js';
+import {runCeoOneShotBroadcast,STATUS_KEY as CEO_BROADCAST_STATUS_KEY} from '../operations/ceo-one-shot-broadcast-20260912.js';
 import {Bet365LiveStreamDurableObject} from './bet365-live-stream-durable-object.js';
 
 // !!! DURABLE OBJECT EXPORT -- DO NOT DROP ON THE NEXT VERSION BUMP !!!
@@ -58,7 +59,7 @@ async function runConfidenceFirstRapidReview(env={},nowMs=Date.now()){
   await put(env,STATUS_KEY,status);return status;
 }
 export default{
-  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-confidence-force')return read(env,STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));return runtime.fetch(request,env,ctx);},
-  scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const extra=Promise.resolve(base).catch(()=>null).then(()=>runConfidenceFirstRapidReview(env,Date.now())).catch(()=>null).then(()=>sendPrematchPipelineDiagnostic(env,{nowMs:Date.now()})).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}return extra;}
+  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-confidence-force')return read(env,STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));if(path==='/health/ceo-one-shot-broadcast')return read(env,CEO_BROADCAST_STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));return runtime.fetch(request,env,ctx);},
+  scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const extra=Promise.resolve(base).catch(()=>null).then(()=>runCeoOneShotBroadcast(env,Date.now())).catch(()=>null).then(()=>runConfidenceFirstRapidReview(env,Date.now())).catch(()=>null).then(()=>sendPrematchPipelineDiagnostic(env,{nowMs:Date.now()})).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}return extra;}
 };
 export{runConfidenceFirstRapidReview,verifyByPhase,promotableCandidate,STATUS_KEY,LAST_KEY,MIN_INTERVAL_MS,Bet365LiveStreamDurableObject};
