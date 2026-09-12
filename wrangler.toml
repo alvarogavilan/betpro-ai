@@ -1,4 +1,4 @@
-# Deployment marker: x-growth-inbound-auto-replies-2026-09-13-v30
+# Deployment marker: x-growth-inbound-followback-2026-09-13-v31
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v81.js"
 compatibility_date = "2026-07-09"
@@ -40,6 +40,8 @@ BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES = "60"
 BETPRO_X_FOLLOW_RECOMMENDATION_DAILY_LIMIT = "5"
 BETPRO_X_INBOUND_AUTO_REPLY_ENABLED = "true"
 BETPRO_X_INBOUND_AUTO_REPLY_DAILY_LIMIT = "6"
+BETPRO_X_INBOUND_AUTO_FOLLOW_ENABLED = "true"
+BETPRO_X_INBOUND_AUTO_FOLLOW_DAILY_LIMIT = "3"
 BETPRO_X_ACCOUNT_USER_ID = ""
 BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
 BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "25"
