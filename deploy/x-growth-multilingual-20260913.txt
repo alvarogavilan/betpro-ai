@@ -1,0 +1,3 @@
+Deploy marker for X multilingual discovery.
+Purpose: trigger Cloudflare Worker build after the preceding [skip ci] commit skipped deployment.
+No GitHub Actions requested or required.
