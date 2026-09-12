@@ -1,6 +1,6 @@
-# Deployment marker: verified-green-growth-2026-09-12-v17
+# Deployment marker: osasuna-card-green-verified-2026-09-12-v18
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v74.js"
+main = "src/runtime/live-prematch-entrypoint-v75.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
