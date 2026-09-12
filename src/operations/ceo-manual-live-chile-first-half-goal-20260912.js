@@ -3,12 +3,12 @@ import {publishApprovedXPost} from '../marketing/x-controlled-publisher.js';
 
 const RECORD_ID='manual-chimbarongo-rodelindo-over05-1h-20260912';
 const RECORD_KEY=`betpro:shadow:picks:${RECORD_ID}`;
-const STATUS_KEY='operations:ceo-manual-live:chimbarongo-rodelindo-over05-1h-20260912:v2';
+const STATUS_KEY='operations:ceo-manual-live:chimbarongo-rodelindo-over05-1h-20260912:v3';
 const PICK_DAY='2026-09-12';
 const PICK_MAP_KEY=`betpro:picks:daily-number:${PICK_DAY}:${RECORD_ID}`;
 const PICK_COUNTER_KEY=`betpro:picks:daily-counter:${PICK_DAY}`;
 const TELEGRAM_RECEIPT_KEY=`betpro:telegram:manual-live:premium:${RECORD_ID}`;
-const TELEGRAM_NORMALIZED_KEY=`${TELEGRAM_RECEIPT_KEY}:normalized:v1`;
+const TELEGRAM_NORMALIZED_KEY=`${TELEGRAM_RECEIPT_KEY}:normalized:v2`;
 const X_RECEIPT_KEY=`betpro:x:manual-live:${RECORD_ID}`;
 const ODDS=1.57;
 const text=v=>String(v??'').trim();
@@ -23,7 +23,7 @@ function telegramMessage(pickNumber){return [
   '⏱ <b>LIVE</b> · 0-0 observado alrededor del 12\'','',
   '🎯 <b>1ª mitad — Más de 0.5 goles</b>',
   `<b>Cuota Bet365:</b> ${ODDS.toFixed(2)}`,'',
-  '📊 Queda más de media hora de primera parte para un único gol y se observó presión ofensiva reciente con córner de Chimbarongo.','',
+  '📊 <b>Contexto:</b> los partidos de Chimbarongo promedian 2.62 goles totales esta temporada (21 GF, 34 GC en 21) y los de Rodelindo 2.90 (24 GF, 37 GC en 21). Rodelindo ha encajado en 15 de sus últimos 17 partidos y el H2H de esta temporada acabó 1-1. En directo se observó además córner reciente de Chimbarongo y quedaban más de 30 minutos de primera parte para un único gol.','',
   '⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
 ].join('\n');}
 function xMessage(pickNumber){return [
@@ -31,7 +31,7 @@ function xMessage(pickNumber){return [
   '⚽ Chimbarongo FC vs Rodelindo Román',
   '🎯 1ª mitad · Más de 0.5 goles',
   `💰 Bet365 @${ODDS.toFixed(2)}`,
-  '⏱ 0-0 alrededor del 12\'',
+  '📊 2.62 y 2.90 goles totales/partido · Rodelindo encajó en 15/17',
   '#FutbolChile #ApuestasDeportivas #BetProAI'
 ].join('\n');}
 async function resolvePremium(env){let chat=publicTelegramChat(env,'premium');if(!chat?.ok){const recovered=await recoverPublicTelegramChat(env,'premium');if(recovered?.ok)chat=recovered;}return chat;}
@@ -42,7 +42,7 @@ export async function runCeoManualChileFirstHalfGoal(env={},nowMs=Date.now()){
   const kv=kvFrom(env);if(!kv?.get||!kv?.put)return{ok:false,error:'KV_UNAVAILABLE'};
   const done=await readJson(kv,STATUS_KEY);if(done?.completed===true){const existingTelegram=await readJson(kv,TELEGRAM_RECEIPT_KEY);if(existingTelegram?.messageId&&!await kv.get(TELEGRAM_NORMALIZED_KEY))await editExistingPremium(env,kv,existingTelegram,done.pickNumber,nowMs).catch(()=>null);return{...done,idempotent:true};}
   const pickNumber=await ensurePickNumber(kv),now=new Date(nowMs).toISOString();
-  let record=await readJson(kv,RECORD_KEY);if(!record){record={recordId:RECORD_ID,fixtureId:'manual-chimbarongo-rodelindo-2026-09-12',state:'HUMAN_APPROVED',createdAt:now,approvedAt:now,pickDay:PICK_DAY,pickNumber,odds:ODDS,market:'first_half_total_goals',selection:'over',line:0.5,humanReviewApproved:true,humanReviewDecision:{decision:'APPROVE',approvedBy:'CEO_ALVARO',approvalReference:'explicit-chat-approval-2026-09-12',destinations:['premium'],x:true},publication:{homeTeam:'Chimbarongo FC',awayTeam:'Rodelindo Román',competition:'Chile - Tercera División',status:'LIVE',live:true,minute:12,score:'0-0',market:'first_half_total_goals',selection:'over',line:0.5,odds:ODDS,bet365Verified:true,bet365VerificationSource:'CEO_REAL_TIME_APP_OBSERVATION',manualOverride:true,committeeApproved:false,modelProbability:null,expectedValue:null,evidenceReference:'user-supplied-bet365-live-screenshot-and-current-odds-1.57',sportsThesis:'Decisión aprobada internamente: 0-0 alrededor del minuto 12, queda más de media hora de primera parte para un único gol y la captura muestra córner reciente de Chimbarongo. La procedencia de aprobación se conserva solo en auditoría interna.'},delivery:{publicFanout:[]},auditTrail:[{event:'CEO_MANUAL_LIVE_OVERRIDE_CREATED',at:now,externalEffectsExecuted:false}]};await kv.put(RECORD_KEY,JSON.stringify(record));await kv.put('betpro:shadow:picks:latest',JSON.stringify({key:RECORD_KEY,recordId:RECORD_ID,createdAt:now,state:record.state}));}
+  let record=await readJson(kv,RECORD_KEY);if(!record){record={recordId:RECORD_ID,fixtureId:'manual-chimbarongo-rodelindo-2026-09-12',state:'HUMAN_APPROVED',createdAt:now,approvedAt:now,pickDay:PICK_DAY,pickNumber,odds:ODDS,market:'first_half_total_goals',selection:'over',line:0.5,humanReviewApproved:true,humanReviewDecision:{decision:'APPROVE',approvedBy:'CEO_ALVARO',approvalReference:'explicit-chat-approval-2026-09-12',destinations:['premium'],x:true},publication:{homeTeam:'Chimbarongo FC',awayTeam:'Rodelindo Román',competition:'Chile - Tercera División',status:'LIVE',live:true,minute:12,score:'0-0',market:'first_half_total_goals',selection:'over',line:0.5,odds:ODDS,bet365Verified:true,bet365VerificationSource:'CEO_REAL_TIME_APP_OBSERVATION',manualOverride:true,committeeApproved:false,modelProbability:null,expectedValue:null,evidenceReference:'user-supplied-bet365-live-screenshot-and-current-odds-1.57',sportsThesis:'Chimbarongo: 21 GF y 34 GC en 21 partidos (2.62 goles totales/partido). Rodelindo: 24 GF y 37 GC en 21 (2.90 totales/partido), encajó en 15 de sus últimos 17 y el H2H de esta temporada terminó 1-1. En directo, 0-0 alrededor del minuto 12 y córner reciente de Chimbarongo.'},delivery:{publicFanout:[]},auditTrail:[{event:'CEO_MANUAL_LIVE_OVERRIDE_CREATED',at:now,externalEffectsExecuted:false}]};await kv.put(RECORD_KEY,JSON.stringify(record));await kv.put('betpro:shadow:picks:latest',JSON.stringify({key:RECORD_KEY,recordId:RECORD_ID,createdAt:now,state:record.state}));}
   const premium=await sendPremium(env,kv,pickNumber,nowMs);const x=await sendX(env,kv,pickNumber,nowMs);const completed=premium?.ok===true&&x?.ok===true;const updated={...record,state:premium?.ok===true?'HUMAN_APPROVED_TELEGRAM_SENT':'HUMAN_APPROVED',delivery:{...(record.delivery||{}),publicFanout:premium?.ok?[{channel:'premium',ok:true,chatId:premium.chatId,messageId:premium.messageId,publishedAt:premium.publishedAt}]:[]},publicationDelivery:{...(record.publicationDelivery||{}),x:x?.ok?{ok:true,sent:true,postId:x.postId,publishedAt:x.publishedAt}:undefined},x:x?.ok?{sent:true,postId:x.postId,publishedAt:x.publishedAt}:undefined,auditTrail:[...(record.auditTrail||[]),{event:'CEO_MANUAL_LIVE_PUBLICATION_ATTEMPT',at:now,premium:{ok:premium?.ok===true,duplicate:premium?.duplicate===true},x:{ok:x?.ok===true,duplicate:x?.duplicate===true,postId:x?.postId||null}}]};await kv.put(RECORD_KEY,JSON.stringify(updated));const status={ok:completed,completed,at:now,recordId:RECORD_ID,pickNumber,odds:ODDS,premium,x,manualOverride:true,publicBrandingNormalized:true,freeChannelPublished:false,settlement:{automatic:false,reason:'FIRST_HALF_TOTAL_REQUIRES_HALF_TIME_SPECIFIC_OFFICIAL_SETTLEMENT'}};await kv.put(STATUS_KEY,JSON.stringify(status),{expirationTtl:604800});return status;}
 export{RECORD_ID,RECORD_KEY,STATUS_KEY};
 export default{runCeoManualChileFirstHalfGoal};
