@@ -1,0 +1,26 @@
+import {publishApprovedXPost} from './x-controlled-publisher.js';
+import {teamTag,competitionTag} from '../distribution/pick-distribution-staging.js';
+
+const SHADOW_PREFIX='betpro:shadow:picks:';
+const AMPLIFIED_PREFIX='betpro:x:settlement-growth-amplified:v1:';
+const STATUS_KEY='betpro:x:settlement-growth-amplifier:last:v1';
+const TTL=60*60*24*365;
+const text=v=>String(v??'').trim();
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null;};
+const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
+function marketLabel(record={}){const pub=record.publication||{};const selection=text(pub.selection||record.selection),line=pub.line??record.line,market=text(pub.market||record.market);return `${selection}${line!==null&&line!==undefined&&!selection.includes(String(line))?` ${line}`:''}${market?` · ${market.replaceAll('_',' ')}`:''}`.trim();}
+function resultFact(record={}){const s=record.settlement||{},cards=num(s?.cardCounts?.total),score=s.score||s.resolvedScore||null;if(cards!==null)return `${cards} tarjetas computables verificadas`;if(score&&num(score.home)!==null&&num(score.away)!==null)return `resultado oficial ${num(score.home)}-${num(score.away)}`;return text(s.reason||record.resultReason||'resultado oficial verificado');}
+function growthXText(record={}){
+ const pub=record.publication||{},home=text(pub.homeTeam||record.homeTeam||'Local'),away=text(pub.awayTeam||record.awayTeam||'Visitante'),competition=text(pub.competition||record.competition),odds=num(record.odds??pub.odds),market=marketLabel(record),fact=resultFact(record);
+ const tags=[teamTag(home),teamTag(away),competitionTag(competition),'#Bet365','#BetProAI'].filter(Boolean);
+ const suffix=`\n${[...new Set(tags)].join(' ')}`;
+ const lines=['🟢 OTRO VERDE · BETPRO AI',`${home} vs ${away}${competition?` · ${competition}`:''}`,`🎯 ${market}${odds?` @${odds.toFixed(2)} Bet365`:''} ✅`,`📊 ${fact}.`,'📣 Pick publicado antes. Resultado comprobado después. Síguenos para el próximo.'];
+ let body=lines.join('\n');const room=280-suffix.length;if(body.length>room){const compact=['🟢 OTRO VERDE · BETPRO AI',`${home} vs ${away}`,`🎯 ${market}${odds?` @${odds.toFixed(2)} Bet365`:''} ✅`,`📊 ${fact}.`,'📣 Síguenos para el próximo pick.'].join('\n');body=compact.length<=room?compact:`${compact.slice(0,Math.max(0,room-1)).trim()}…`;}
+ return `${body}${suffix}`;
+}
+function eligible(record={}){return record?.settlement?.settled===true&&text(record?.settlement?.outcome).toUpperCase()==='WON';}
+async function readRecords(env={},limit=12){const kv=store(env);if(!kv?.list||!kv?.get)return[];const listed=await kv.list({prefix:SHADOW_PREFIX,limit:1000}),keys=(listed?.keys||[]).filter(k=>!k.name.endsWith(':latest')),records=[];for(let i=0;i<keys.length&&records.length<limit;i+=40){const batch=await Promise.all(keys.slice(i,i+40).map(async k=>{try{const raw=await kv.get(k.name);return raw?JSON.parse(raw):null;}catch{return null;}}));for(const r of batch)if(r&&eligible(r))records.push(r);}return records.sort((a,b)=>Date.parse(b?.settlement?.settledAt||b?.updatedAt||0)-Date.parse(a?.settlement?.settledAt||a?.updatedAt||0)).slice(0,limit);}
+async function amplifyOne(env={},record={},options={}){const kv=store(env),recordId=text(record.recordId);if(!kv?.get||!kv?.put||!recordId)return{ok:false,skipped:true,reason:'KV_OR_RECORD_ID_REQUIRED'};const key=`${AMPLIFIED_PREFIX}${recordId}`,existing=await kv.get(key);if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,skipped:true,idempotent:true,recordId,postId:saved.postId||null};}const content=growthXText(record),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`verified-green-growth:${recordId}`,evidenceReference:`shadow:${recordId}:settlement`,content,externalEffectsExecuted:false},env,{fetchImpl:options.fetchImpl||fetch});if(!result.ok)return{ok:false,recordId,content,blockers:result.blockers||[],httpStatus:result.httpStatus||null};const publishedAt=new Date(options.nowMs??Date.now()).toISOString(),saved={recordId,postId:result.postId,publishedAt,content};await kv.put(key,JSON.stringify(saved),{expirationTtl:TTL});return{ok:true,recordId,postId:result.postId,publishedAt,content,externalEffectsExecuted:true};}
+export async function runSettlementGrowthAmplifier(env={},options={}){const kv=store(env);if(!kv?.put)return{ok:false,skipped:true,reason:'LIVE_KV_REQUIRED'};const records=await readRecords(env,Math.max(1,Math.min(20,Number(options.limit)||8))),results=[];for(const record of records){const row=await amplifyOne(env,record,options).catch(error=>({ok:false,recordId:record.recordId,error:text(error?.message||error)}));results.push(row);if(row.externalEffectsExecuted)break;}const report={ok:results.every(r=>r.ok!==false)||results.length===0,at:new Date(options.nowMs??Date.now()).toISOString(),eligible:records.length,results};await kv.put(STATUS_KEY,JSON.stringify(report),{expirationTtl:60*60*24*7});return report;}
+export{STATUS_KEY,AMPLIFIED_PREFIX,growthXText,eligible,readRecords,amplifyOne};
+export default{runSettlementGrowthAmplifier};
