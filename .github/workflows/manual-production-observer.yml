@@ -16,6 +16,7 @@ jobs:
   observe:
     runs-on: ubuntu-slim
     timeout-minutes: 5
+    environment: production
     env:
       BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
       BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
@@ -53,6 +54,27 @@ jobs:
           echo "rapid sports status http=$http"
           cat rapid-sports-status.json 2>/dev/null || echo '{}' > rapid-sports-status.json
 
+      # 2026-09-12 (explicit CEO request: "asegúrate que se compara todo con nuestra base de
+      # datos, si no está completa sigue hasta hacerlo"): real historical-backfill readiness and
+      # per-competition coverage -- both GET, read-only, no provider call (readiness only reads
+      # KV/env; coverage only reads the already-persisted library). admin-token gated since
+      # readiness exposes which secrets/config are configured (never their values).
+      - name: Capture historical backfill readiness and coverage when configured
+        if: env.BETPRO_ADMIN_TOKEN != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          curl --silent --show-error --location --output history-readiness.json \
+            "$base/api/admin/history/readiness" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" || echo '{}' > history-readiness.json
+          curl --silent --show-error --location --output history-coverage.json \
+            "$base/api/admin/history/coverage" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" || echo '{}' > history-coverage.json
+          curl --silent --show-error --location --output history-catalog.json \
+            "$base/api/admin/history/catalog" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" || echo '{}' > history-catalog.json
+
       - name: Build redacted summary
         shell: bash
         run: |
@@ -64,6 +86,9 @@ jobs:
           const x=read('x-status.json')||{};
           const matching=read('matching-diagnostics.json');
           const rapidSports=read('rapid-sports-status.json');
+          const historyReadiness=read('history-readiness.json');
+          const historyCoverage=read('history-coverage.json');
+          const historyCatalog=read('history-catalog.json');
           const out={
             generatedAt:new Date().toISOString(),
             scheduler:pick.scheduler||null,
@@ -82,6 +107,11 @@ jobs:
               blockers:rapidSports.status.blockers||null,
               handoff:rapidSports.status.handoff?{ok:rapidSports.status.handoff.ok===true,attempted:rapidSports.status.handoff.attempted===true}:null
             }:{ok:false,note:'no rapid sports status persisted yet'},
+            historyBackfill:{
+              readiness:historyReadiness?{ready:historyReadiness.ready===true,blockers:historyReadiness.blockers||null,quota:historyReadiness.quota||null}:null,
+              coverage:historyCoverage?{available:historyCoverage.coverage?.available===true,baseline:historyCoverage.coverage?.baseline||null,seasons:historyCoverage.coverage?.seasons||null,competitions:historyCoverage.coverage?.competitions||null,entities:historyCoverage.coverage?.entities||null}:null,
+              catalogMetrics:historyCatalog?.catalog?.metrics||null
+            },
             safety:{readOnly:true,providerCalls:false,telegram:false,xPublish:false,betting:false,payments:false}
           };
           fs.writeFileSync('manual-production-observer-summary.json',JSON.stringify(out,null,2));
@@ -101,4 +131,7 @@ jobs:
             x-status.json
             matching-diagnostics.json
             rapid-sports-status.json
+            history-readiness.json
+            history-coverage.json
+            history-catalog.json
             manual-production-observer-summary.json
