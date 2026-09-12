@@ -6,6 +6,19 @@ function text(value){return String(value??'').trim();}
 function finite(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null;}
 function unit(value){const parsed=finite(value);if(parsed===null)return null;return parsed>1?parsed/100:parsed;}
 
+const WATCHER_MARKET_FAMILY_ALIASES=Object.freeze({
+  match_winner:'match_winner',h2h:'h2h',draw_no_bet:'draw_no_bet',double_chance:'double_chance',
+  asian_handicap:'asian_handicap',european_handicap:'asian_handicap',spread:'spreads',spreads:'spreads',
+  total_goals:'totals',total_goals_over_2_5:'totals',totals:'totals',over_under:'over_under',
+  both_teams_to_score:'btts',btts:'btts',team_total_goals:'team_totals',team_totals:'team_totals',
+  total_corners:'corners',asian_corners:'corners',corner_winner:'corners',team_corners:'corners',corners:'corners',
+  total_cards:'cards',asian_cards:'cards',card_winner:'cards',team_cards:'cards',cards:'cards',
+  total_shots:'shots',shots_on_target:'shots',team_shots:'shots',team_shots_on_target:'shots',shots:'shots',
+  player_goals:'player_props',player_shots:'player_props',player_shots_on_target:'player_props',player_cards:'player_props',player_assists:'player_props',player_props:'player_props'
+});
+function selectorMarketFamily(value){const key=text(value).toLowerCase().replaceAll('-','_').replaceAll(' ','_');return WATCHER_MARKET_FAMILY_ALIASES[key]||key;}
+const CONFIDENCE_FIRST_OPTIONS=Object.freeze({minEdge:Number.EPSILON,minExpectedValue:Number.EPSILON});
+
 function sourceCandidates(readiness={}){
   for(const value of [
     readiness.prematchMarketCandidates,
@@ -48,9 +61,11 @@ function normalizeCandidate(entry={},fallbackPick={},now){
   const sourceRisk=unit(sourceOpportunity.risk??pick.intelligence?.riskPct);
   const sourceQuality=unit(sourceOpportunity.dataQuality??pick.intelligence?.dataQualityPct);
   const dispersion=unit(sourceOpportunity.consensusTrace?.dispersionPct);
+  const rawMarketFamily=text(pick.marketFamily||sourceOpportunity.market||market.family||market.name||pick.market);
   return {
     ...pick,
-    marketFamily:text(pick.marketFamily||sourceOpportunity.market||market.family||market.name||pick.market),
+    rawMarketFamily,
+    marketFamily:selectorMarketFamily(rawMarketFamily),
     market:text(sourceOpportunity.market||market.name||pick.market),
     selection:text(sourceOpportunity.selection||pick.selection||market.selection||pick.pick),
     line:pick.line??sourceOpportunity.line??market.line,
@@ -78,7 +93,7 @@ function selectedResult(result,fallbackPick,usedMultimarket){
     pick:{
       ...(fallbackPick||{}),
       ...source,
-      market:source.market??result.selected.marketFamily,
+      market:source.market??result.selected.rawMarketFamily??result.selected.marketFamily,
       selection:source.selection??result.selected.selection,
       line:source.line??result.selected.line,
       modelProbability:result.selected.modelProbability,
@@ -90,8 +105,9 @@ function selectedResult(result,fallbackPick,usedMultimarket){
       expectedValue:result.selected.expectedValue,
       marketIntelligence:{
         ...(object(source.marketIntelligence)||{}),
-        strategy:'PREMATCH_RISK_ADJUSTED_MULTIMARKET_VALUE_RANKING',
-        selectedMarket:result.selected.marketFamily,
+        strategy:'PREMATCH_CONFIDENCE_FIRST_MULTIMARKET_VALUE_RANKING',
+        selectedMarket:result.selected.rawMarketFamily??result.selected.marketFamily,
+        selectorMarketFamily:result.selected.marketFamily,
         selectedLine:result.selected.line??null,
         selectedEdge:result.selected.edge,
         selectedExpectedValue:result.selected.expectedValue,
@@ -118,20 +134,22 @@ function canonicalBlockers(result={}){
   return unique.length?unique:['NO_POSITIVE_VERIFIED_PREMATCH_MARKET'];
 }
 
+function selectorOptions(now){return{observedAt:now,...CONFIDENCE_FIRST_OPTIONS};}
 export function selectWatcherPrematchPick(readiness={},now=new Date().toISOString()){
   const fallbackPick=object(readiness.bestPick);
   const candidates=sourceCandidates(readiness).map(entry=>normalizeCandidate(entry,fallbackPick||{},now));
   if(candidates.length){
-    const result=selectBestPrematchMarket(candidates,{observedAt:now});
+    const result=selectBestPrematchMarket(candidates,selectorOptions(now));
     if(result.ok)return selectedResult(result,fallbackPick,true);
     return {pick:null,selection:result,usedMultimarket:true,blockers:canonicalBlockers(result)};
   }
   if(fallbackPick){
-    const result=selectBestPrematchMarket([normalizeCandidate(fallbackPick,fallbackPick,now)],{observedAt:now});
+    const result=selectBestPrematchMarket([normalizeCandidate(fallbackPick,fallbackPick,now)],selectorOptions(now));
     if(result.ok)return selectedResult(result,fallbackPick,false);
     return {pick:null,selection:result,usedMultimarket:false,blockers:canonicalBlockers(result)};
   }
   return {pick:null,selection:null,usedMultimarket:false,blockers:['NO_BEST_PICK']};
 }
 
+export {WATCHER_MARKET_FAMILY_ALIASES,selectorMarketFamily,CONFIDENCE_FIRST_OPTIONS};
 export default {selectWatcherPrematchPick};
