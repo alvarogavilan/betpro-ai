@@ -112,8 +112,50 @@ function addMarket(markets, market, selection, rationale, evidence = {}) {
   markets.push(candidate);
 }
 
-function recommendedMarkets(event = {}, values, dominantSide, score, signals = []) {
+function pairedMetricAvailable(values, key) {
+  return values.home[key] !== null && values.away[key] !== null;
+}
+
+function independentPaceMarkets(event = {}, values) {
   const markets = [];
+  const minute = finite(event.minute || event.fixture?.minute);
+  const goals = scoreline(event);
+  const totalCorners = (values.home.corners || 0) + (values.away.corners || 0);
+  const totalCards = (values.home.yellowCards || 0) + (values.away.yellowCards || 0) + (values.home.redCards || 0) + (values.away.redCards || 0);
+  const totalFouls = (values.home.fouls || 0) + (values.away.fouls || 0);
+  const totalShots = (values.home.totalShots || 0) + (values.away.totalShots || 0);
+  const totalShotsOnTarget = (values.home.shotsOnTarget || 0) + (values.away.shotsOnTarget || 0);
+
+  const cornerEvidence = pairedMetricAvailable(values, 'corners') ? 1 : 0;
+  const cardEvidence = Number(pairedMetricAvailable(values, 'yellowCards')) + Number(pairedMetricAvailable(values, 'fouls'));
+  const shotsEvidence = Number(pairedMetricAvailable(values, 'totalShots')) + Number(pairedMetricAvailable(values, 'shotsOnTarget'));
+
+  const baseEvidence = {
+    minute,
+    momentumScore: null,
+    scoreline: goals,
+    totalCorners,
+    totalCards,
+    totalFouls,
+    totalShots,
+    totalShotsOnTarget,
+    marketSpecificPaceSignal: true
+  };
+
+  if (cornerEvidence >= 1 && totalCorners >= 6 && (minute === null || minute <= 75)) {
+    addMarket(markets, 'corners_live', 'over', 'Ritmo real de córners suficiente para revisar una línea superior, sin exigir métricas ofensivas no necesarias para este mercado.', { ...baseEvidence, signalCount: cornerEvidence, evidenceFamily: 'corners' });
+  }
+  if (cardEvidence >= 1 && (totalCards >= 3 || totalFouls >= 18) && (minute === null || minute <= 75)) {
+    addMarket(markets, 'cards_live', 'over', 'Ritmo disciplinario real suficiente para revisar tarjetas, usando únicamente evidencia pertinente al mercado.', { ...baseEvidence, signalCount: cardEvidence, evidenceFamily: 'cards' });
+  }
+  if (shotsEvidence >= 2 && totalShots >= 16 && totalShotsOnTarget >= 5 && (minute === null || minute <= 80)) {
+    addMarket(markets, 'shots_live', 'over', 'Volumen real de remates y tiros a puerta suficiente para revisar mercados de tiros.', { ...baseEvidence, signalCount: shotsEvidence, evidenceFamily: 'shots' });
+  }
+  return markets;
+}
+
+function recommendedMarkets(event = {}, values, dominantSide, score, signals = []) {
+  const markets = independentPaceMarkets(event, values);
   const signalCount = Array.isArray(signals) ? signals.length : 0;
   if (!dominantSide || score < 58 || signalCount < 2) return markets;
 
@@ -151,10 +193,6 @@ function recommendedMarkets(event = {}, values, dominantSide, score, signals = [
   if ((totalXg >= 1.2 || totalShotsOnTarget >= 5) && (minute === null || minute <= 78)) {
     addMarket(markets, 'total_goals_live', 'over', 'Volumen ofensivo agregado compatible con más goles.', commonEvidence);
   }
-  // First-half overs are extremely time-sensitive. The previous rule allowed a candidate as late
-  // as 40' with only xG >= 0.65 OR 3 shots on target, which can surface a weak "one more goal"
-  // thesis with barely any time left. Fail closed unless several independent attacking signals
-  // agree, the chance is still temporally meaningful, and the observed volume is mature enough.
   const firstHalfGoalEvidenceMature = firstHalf && minute !== null && minute >= 8 && minute <= 34
     && score >= 64 && signalCount >= 3
     && totalXg >= 0.8 && totalShotsOnTarget >= 3 && totalShots >= 7;
@@ -163,15 +201,6 @@ function recommendedMarkets(event = {}, values, dominantSide, score, signals = [
   }
   if (goals.home === 0 && goals.away === 0 && totalXg >= 1.4 && totalShotsOnTarget >= 4 && (minute === null || minute <= 70)) {
     addMarket(markets, 'btts_live', 'yes', 'Ambos equipos siguen sin marcar pese a producción ofensiva conjunta.', commonEvidence);
-  }
-  if (totalCorners >= 6 && (minute === null || minute <= 75)) {
-    addMarket(markets, 'corners_live', 'over', 'Ritmo de córners suficiente para revisar una línea superior.', commonEvidence);
-  }
-  if ((totalCards >= 3 || totalFouls >= 18) && (minute === null || minute <= 75)) {
-    addMarket(markets, 'cards_live', 'over', 'Intensidad disciplinaria suficiente para revisar tarjetas.', commonEvidence);
-  }
-  if (totalShots >= 16 && totalShotsOnTarget >= 5 && (minute === null || minute <= 80)) {
-    addMarket(markets, 'shots_live', 'over', 'Volumen de remates suficiente para revisar mercados de tiros.', commonEvidence);
   }
   const handicapEvidenceMature = minute !== null && minute >= 15 && totalShots >= 8 && totalShotsOnTarget >= 3 && totalCorners >= 3;
   if (score >= 68 && signalCount >= 4 && handicapEvidenceMature && minute <= 72) {
@@ -201,29 +230,32 @@ function marketCoverage(values, recommended = []) {
 function buildLiveRadar(event = {}) {
   const status = String(event.status || event.type || event.fixture?.status || '').toUpperCase();
   const live = ['LIVE', 'IN_PROGRESS', 'IN-PLAY', 'IN_PLAY'].includes(status);
-  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v4' };
+  if (!live) return { applicable: false, allowed: true, blockers: [], advisories: [], model: 'live-radar-v5-market-specific' };
   const stats = event.liveStats || event.statistics || event.fixture?.statistics || null;
-  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v4' };
+  if (!stats || typeof stats !== 'object') return { applicable: true, allowed: false, blockers: ['LIVE_STATS_MISSING'], advisories: [], model: 'live-radar-v5-market-specific' };
   const values = snapshot(stats);
   const coverage = metricCoverage(values);
+
   if (!coverage.sufficient) {
+    const markets = recommendedMarkets(event, values, null, 0, []);
     return {
       applicable: true,
       allowed: true,
-      blockers: ['LIVE_STATS_MISSING'],
-      advisories: ['LIVE_STATS_INSUFFICIENT'],
+      blockers: markets.length ? [] : ['LIVE_STATS_MISSING'],
+      advisories: markets.length ? ['LIVE_GLOBAL_STATS_INSUFFICIENT_MARKET_SPECIFIC_SIGNAL_ONLY'] : ['LIVE_STATS_INSUFFICIENT'],
       coverage,
-      marketCoverage: marketCoverage(values, []),
+      marketCoverage: marketCoverage(values, markets),
       values,
       momentumScore: null,
       dominantSide: null,
-      suggestedThesis: null,
+      suggestedThesis: markets.length ? 'Señal LIVE específica de mercado respaldada por métricas directamente pertinentes, sin inferir dominio global del partido.' : null,
       signals: [],
       signalCount: 0,
-      recommendedMarkets: [],
-      model: 'live-radar-v4'
+      recommendedMarkets: markets,
+      model: 'live-radar-v5-market-specific'
     };
   }
+
   const home = pressureScore(values, 'home');
   const away = pressureScore(values, 'away');
   const dominantSide = home.score === away.score ? null : home.score > away.score ? 'home' : 'away';
@@ -242,7 +274,7 @@ function buildLiveRadar(event = {}) {
     allowed: true,
     blockers: [],
     advisories,
-    model: 'live-radar-v4',
+    model: 'live-radar-v5-market-specific',
     period: event.period || null,
     momentumScore,
     dominantSide,
@@ -256,4 +288,4 @@ function buildLiveRadar(event = {}) {
   };
 }
 
-module.exports = { LIVE_STAT_KEYS, LIVE_MARKET_FAMILIES, finite, snapshot, metricCoverage, pressureScore, scoreline, addMarket, recommendedMarkets, marketCoverage, buildLiveRadar };
+module.exports = { LIVE_STAT_KEYS, LIVE_MARKET_FAMILIES, finite, snapshot, metricCoverage, pressureScore, scoreline, addMarket, pairedMetricAvailable, independentPaceMarkets, recommendedMarkets, marketCoverage, buildLiveRadar };
