@@ -48,6 +48,13 @@ function rows() {
   ];
 }
 
+function cornerOnlyRows() {
+  return [
+    { team:{ id:10,name:'Alpha FC' }, statistics:[{ type:'Corner Kicks',value:7 }] },
+    { team:{ id:20,name:'Beta United' }, statistics:[{ type:'Corner Kicks',value:3 }] }
+  ];
+}
+
 test('normalizes API-Football in-play status codes', () => {
   assert.equal(normalizeApiFootballStatus('1H'), 'IN_PROGRESS');
   assert.equal(normalizeApiFootballStatus('2H'), 'IN_PROGRESS');
@@ -79,6 +86,17 @@ test('builds an expanded quote-gated live radar from provider payloads', () => {
   assert.ok(radar.recommendedMarkets.some(item => item.market === 'btts_live'));
   assert.equal(radar.marketCoverage.completeForPick, false);
   assert.equal(radar.marketCoverage.blocker, 'LIVE_MARKET_QUOTES_REQUIRED');
+});
+
+test('keeps a corners LIVE signal alive with complete corner stats even when global metric coverage is below three families', () => {
+  const radar = buildApiFootballLiveRadar({ fixture: fixture(), statistics: cornerOnlyRows() });
+  assert.equal(radar.applicable, true);
+  assert.equal(radar.allowed, true);
+  assert.equal(radar.coverage.sufficient, false);
+  assert.deepEqual(radar.blockers, []);
+  assert.ok(radar.advisories.includes('LIVE_GLOBAL_STATS_INSUFFICIENT_MARKET_SPECIFIC_SIGNAL_ONLY'));
+  assert.ok(radar.recommendedMarkets.some(item => item.market === 'corners_live'));
+  assert.ok(radar.marketCoverage.signalled.includes('corners_live'));
 });
 
 test('fails closed when API-Football returns no live statistics', () => {
