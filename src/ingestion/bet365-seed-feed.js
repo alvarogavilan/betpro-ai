@@ -78,6 +78,33 @@ function blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, co
   };
 }
 
+async function fetchBet365ReferenceBatch(apiKey, sampled, fetchImpl, nowMs, events, failures) {
+  const batchSize=Math.max(1,Math.min(10,Number(bet365Adapter.MAX_MULTI_EVENT_IDS)||10));
+  let requests=0,examined=0,rateLimited=false;
+  for(let offset=0;offset<sampled.length;offset+=batchSize){
+    const batch=sampled.slice(offset,offset+batchSize);
+    if(!batch.length||rateLimited)break;
+    try{
+      requests++;
+      const result=await bet365Adapter.fetchMultiEventConsensus(apiKey,batch,['Bet365'],fetchImpl);
+      const byId=new Map((Array.isArray(result?.payload)?result.payload:[]).map(item=>[clean(item?.id),item]).filter(([id])=>id));
+      for(const event of batch){
+        examined++;
+        const payload=byId.get(clean(event?.id));
+        if(!payload){failures.push({eventId:event.id||null,reason:'BET365_ODDS_PAYLOAD_MISSING',stage:'REFERENCE_BATCH_FALLBACK'});continue;}
+        const odds=bet365Adapter.normalizeBet365Markets(event,payload,nowMs);
+        if(odds.length)events.push({...event,odds,evidenceRole:'BET365_REFERENCE_SEED_ALL_GOVERNED_MARKETS'});
+        else failures.push({eventId:event.id||null,reason:'BET365_FRESH_GOVERNED_MARKETS_MISSING',stage:'REFERENCE_BATCH_FALLBACK'});
+      }
+    }catch(error){
+      const reason=clean(error?.message||error);
+      failures.push({eventIds:batch.map(event=>event.id).filter(Boolean),reason,stage:'REFERENCE_BATCH_FALLBACK'});
+      if(reason==='odds_api_io_http_429')rateLimited=true;
+    }
+  }
+  return{requests,examined,rateLimited};
+}
+
 async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now(), targetEvents = [], options = {}) {
   const apiKey = clean(env.BETPRO_ODDS_API_IO_KEY);
   if (!apiKey) throw new Error('provider_missing_env_BETPRO_ODDS_API_IO_KEY');
@@ -141,28 +168,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     return blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, consensusDiscovery });
   }
 
-  let referenceCandidatesExamined = 0;
-  let referenceRateLimited = false;
-  for (const event of sampled) {
-    referenceCandidatesExamined++;
-    try {
-      const { payload } = await bet365Adapter.fetchBet365Reference(apiKey, event, fetchImpl);
-      const odds = bet365Adapter.normalizeMoneyline(event, payload, nowMs);
-      if (odds.length) {
-        events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED' });
-        break;
-      }
-      failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING', stage:'REFERENCE_FALLBACK' });
-    } catch (error) {
-      const reason = clean(error?.message || error);
-      failures.push({ eventId:event.id || null, reason, stage:'REFERENCE_FALLBACK' });
-      if (reason === 'odds_api_io_http_429') {
-        referenceRateLimited = true;
-        break;
-      }
-    }
-  }
-
+  const reference=await fetchBet365ReferenceBatch(apiKey,sampled,fetchImpl,nowMs,events,failures);
   const capabilityFallback = consensusDiscovery?.capabilityBlocked === true;
   return {
     source:'odds-api-io-bet365-seed',
@@ -170,21 +176,23 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     events,
     discovery:{
       mode:capabilityFallback
-        ? 'bet365_reference_seed_after_consensus_capability_blocked'
-        : 'bet365_reference_seed_after_empty_contextual_discovery',
+        ? 'bet365_reference_batch_after_consensus_capability_blocked'
+        : 'bet365_reference_batch_after_empty_contextual_discovery',
       candidatesReceived:candidates.length,
-      candidatesExamined:referenceCandidatesExamined,
+      candidatesExamined:reference.examined,
       sampledEventIds:sampled.map(event=>event.id),
       eventsAccepted:events.length,
       failures,
       consensus:consensusDiscovery,
       consensusSkippedBecauseAlreadyAttempted:skipConsensus,
       consensusCapabilityBlocked:capabilityFallback,
-      referenceFallbackAllowed:capabilityFallback,
-      referenceRateLimited,
+      referenceFallbackAllowed:true,
+      referenceRateLimited:reference.rateLimited,
+      referenceBatchRequests:reference.requests,
       distributedCatalogueProbe:true,
-      stopsAfterFirstVerifiedEvent:true,
+      stopsAfterFirstVerifiedEvent:false,
       bet365ReferenceOnly:true,
+      preservedAllGovernedBet365Markets:true,
       minimumBookmakersRequired:3,
       committeeStillRequired:true,
       humanReviewStillRequired:true
@@ -200,5 +208,6 @@ module.exports = {
   verifiedProviderTeamName,
   normalizeVerifiedProviderFixture,
   selectSeedProbeEvents,
+  fetchBet365ReferenceBatch,
   fetchBet365SeedFeed
 };
