@@ -6,7 +6,11 @@ import {readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-ra
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const text=value=>String(value??'').trim();
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
-const PREMATCH_AUTO_INTERVAL_MS=60*60*1000;
+// PREMATCH quotes are rejected after 900s elsewhere in the governed funnel. Refreshing only
+// once per hour made esports/table-tennis structurally stale for ~45 minutes of every hour.
+// Ten minutes keeps the mirror continuously inside the 15-minute freshness gate without
+// weakening any probability, evidence, Bet365 or human-review requirement.
+const PREMATCH_AUTO_INTERVAL_MS=10*60*1000;
 const ESPORTS_PREMATCH_AUTO_LAST_RUN_KEY='operations:bet365-esports-prematch:auto:last-run:v1';
 const TT_PREMATCH_AUTO_LAST_RUN_KEY='operations:bet365-table-tennis-prematch:auto:last-run:v1';
 const PREMATCH_AUTO_LAST_RUN_KEY=ESPORTS_PREMATCH_AUTO_LAST_RUN_KEY;
@@ -29,7 +33,7 @@ async function runScheduledTableTennisPrematchMirror(env={},nowMs=Date.now()){
   try{return await runBet365TableTennisPrematchMirror(env,{limit:40,horizonHours:24,nowMs});}
   catch(error){return{ok:false,at:new Date(nowMs).toISOString(),reason:text(error?.message||error)||'table_tennis_prematch_auto_failed'};}
 }
-async function prematchHealth(env,sport,statusReader,key){const [status,index,last]=await Promise.all([statusReader(env),readBet365MultisportMirrorIndex(env,sport),lastRunFor(env,key)]);const events=Array.isArray(index?.events)?index.events:[];return json({ok:Boolean(status?.ok),mode:`BET365_${sport.toUpperCase().replace('-','_')}_PREMATCH_RAW_MIRROR`,bookmaker:'Bet365',sport,pickGenerationEnabled:false,autoSchedule:{enabled:true,intervalMinutes:60,lastRunAt:last?new Date(last).toISOString():null},updatedAt:status?.at||index?.updatedAt||null,eventsTracked:events.length,lastCycle:status||null});}
+async function prematchHealth(env,sport,statusReader,key){const [status,index,last]=await Promise.all([statusReader(env),readBet365MultisportMirrorIndex(env,sport),lastRunFor(env,key)]);const events=Array.isArray(index?.events)?index.events:[];return json({ok:Boolean(status?.ok),mode:`BET365_${sport.toUpperCase().replace('-','_')}_PREMATCH_RAW_MIRROR`,bookmaker:'Bet365',sport,pickGenerationEnabled:false,autoSchedule:{enabled:true,intervalMinutes:PREMATCH_AUTO_INTERVAL_MS/60000,lastRunAt:last?new Date(last).toISOString():null},updatedAt:status?.at||index?.updatedAt||null,eventsTracked:events.length,lastCycle:status||null});}
 async function esportsPrematchHealthResponse(env){return prematchHealth(env,'esports',readBet365EsportsPrematchMirrorStatus,ESPORTS_PREMATCH_AUTO_LAST_RUN_KEY);}
 async function tableTennisPrematchHealthResponse(env){return prematchHealth(env,'table-tennis',readBet365TableTennisPrematchMirrorStatus,TT_PREMATCH_AUTO_LAST_RUN_KEY);}
 async function probe(request,env,runner,maxLimit=50){if(!adminAuthorized(request,env))return json({ok:false,error:'unauthorized'},401);if(String(request.method||'GET').toUpperCase()!=='POST')return json({ok:false,error:'method_not_allowed'},405);const url=new URL(request.url),rawLimit=text(url.searchParams.get('limit')),rawHours=text(url.searchParams.get('horizonHours')),limit=rawLimit?Number(rawLimit):20,horizonHours=rawHours?Number(rawHours):24;if(rawLimit&&(!Number.isFinite(limit)||limit<1||limit>maxLimit))return json({ok:false,error:`limit_must_be_1_to_${maxLimit}`},400);if(rawHours&&(!Number.isFinite(horizonHours)||horizonHours<1||horizonHours>48))return json({ok:false,error:'horizonHours_must_be_1_to_48'},400);try{const result=await runner(env,{limit,horizonHours});return json(result,result?.ok?200:424);}catch(error){return json({ok:false,error:text(error?.message||error)||'prematch_probe_failed'},424);}}
