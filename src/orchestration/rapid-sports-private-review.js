@@ -1,10 +1,11 @@
-import {handoffBestPickToPrivateReview} from './pick-review-handoff.js';
+import {handoffBestPickToPrivateReview,proposalFromCanonicalPick} from './pick-review-handoff.js';
+import {persistShadowPickRecord} from '../operations/shadow-pick-ledger-exact.js';
 
 const text=v=>String(v??'').trim();
 const lower=v=>text(v).toLowerCase();
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
-const SENT_PREFIX='operations:rapid-sports-private-review:sent:v2:';
+const SENT_PREFIX='operations:rapid-sports-private-review:sent:v3:';
 const APPROVABLE_STATUSES=new Set(['DERIVED_CONFIDENCE_CANDIDATE','EXACT_BET365_VERIFIED_CANDIDATE']);
 function display(p={}){return text(p.display||p.name||p.nickname);}
 function phaseOf(candidate={}){return text(candidate.phase).toUpperCase()==='LIVE'?'LIVE':'PREMATCH';}
@@ -47,18 +48,28 @@ function candidateKey(c={}){return [c.eventId,c.marketName,c.selection,c.line??'
 async function recentlyDelivered(env,candidate){try{return Boolean(await store(env)?.get?.(`${SENT_PREFIX}${candidateKey(candidate)}`));}catch{return false;}}
 async function markDelivered(env,candidate){try{await store(env)?.put?.(`${SENT_PREFIX}${candidateKey(candidate)}`,'1',{expirationTtl:phaseOf(candidate)==='LIVE'?1800:21600});}catch{}}
 function approvableCandidate(candidate={}){return APPROVABLE_STATUSES.has(text(candidate.status).toUpperCase())&&!analysisOnly(candidate);}
+async function persistPrematchForAutomaticPublication(env={},pick={},nowMs=Date.now()){
+  const now=new Date(nowMs).toISOString(),built=proposalFromCanonicalPick(pick,{now,env});
+  if(!built?.ok)return{ok:false,attempted:true,stage:'validation',blockers:built?.blockers||['RAPID_PREMATCH_VALIDATION_FAILED'],persisted:false,reviewRequested:false,automaticPublicationPending:false};
+  const persisted=await persistShadowPickRecord(env,{proposal:built.proposal,evidenceHash:built.evidenceHash,now});
+  const duplicate=Array.isArray(persisted?.blockers)&&persisted.blockers.includes('SHADOW_RECORD_ALREADY_EXISTS');
+  if(!persisted?.persisted&&!duplicate)return{ok:false,attempted:true,stage:'shadow_ledger',blockers:persisted?.blockers||['SHADOW_PICK_PERSIST_FAILED'],persisted:false,reviewRequested:false,automaticPublicationPending:false,exactQuoteVerification:persisted?.exactQuoteVerification};
+  return{ok:true,attempted:true,stage:'zero_touch_shadow_ready',persisted:persisted?.persisted===true||duplicate,idempotent:duplicate,reviewRequested:false,automaticPublicationPending:true,recordId:persisted?.record?.recordId||null,key:persisted?.key||null,state:persisted?.record?.state||'SHADOW_PENDING_HUMAN_REVIEW',exactQuoteVerification:persisted?.exactQuoteVerification};
+}
 async function handoffRapidSportsCandidates(env={},candidates=[],options={}){
   const nowMs=Number(options.nowMs??Date.now()),all=Array.isArray(candidates)?candidates:[],rows=all.filter(approvableCandidate).sort((a,b)=>(num(b.fairProbabilityConservative)??0)-(num(a.fairProbabilityConservative)??0)||(num(b?.evidence?.samples)??0)-(num(a?.evidence?.samples)??0)),results=[];
   for(const candidate of rows.slice(0,Math.max(1,Math.min(6,Number(options.limit)||3)))){
     if(await recentlyDelivered(env,candidate)){results.push({eventId:candidate.eventId,sport:candidate.sport,phase:phaseOf(candidate),attempted:false,skipped:'RECENTLY_DELIVERED'});continue;}
     const pick=canonicalRapidSportsPick(candidate,nowMs);
     if(pick.committee.approved!==true){results.push({eventId:candidate.eventId,sport:candidate.sport,phase:phaseOf(candidate),attempted:false,blockers:pick.committee.vetoes});continue;}
-    const result=await handoffBestPickToPrivateReview({env,bestPick:pick,options:{now:new Date(nowMs).toISOString()}}).catch(error=>({ok:false,attempted:true,error:text(error?.message||error)}));
+    const result=phaseOf(candidate)==='PREMATCH'
+      ?await persistPrematchForAutomaticPublication(env,pick,nowMs).catch(error=>({ok:false,attempted:true,error:text(error?.message||error),reviewRequested:false,automaticPublicationPending:false}))
+      :await handoffBestPickToPrivateReview({env,bestPick:pick,options:{now:new Date(nowMs).toISOString()}}).catch(error=>({ok:false,attempted:true,error:text(error?.message||error)}));
     if(result?.ok===true&&(result?.reviewRequested===true||result?.persisted===true))await markDelivered(env,candidate);
     results.push({eventId:candidate.eventId,sport:candidate.sport,phase:phaseOf(candidate),marketName:candidate.marketName,selection:candidate.selection,line:candidate.line,odds:candidate.odds,probability:candidate.fairProbabilityConservative,...result});
   }
   return{ok:results.some(r=>r.ok),attempted:results.some(r=>r.attempted),candidatesSupplied:all.length,candidatesReceived:rows.length,filteredStatuses:[...new Set(all.filter(c=>!approvableCandidate(c)).map(c=>text(c?.status)||'NO_STATUS'))],results};
 }
 const handoffRapidSportsExactCandidates=handoffRapidSportsCandidates;
-export{SENT_PREFIX,APPROVABLE_STATUSES,phaseOf,observationAge,realBet365Observation,analysisOnly,sourceEvidence,committeeFor,canonicalRapidSportsPick,candidateKey,approvableCandidate,handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
+export{SENT_PREFIX,APPROVABLE_STATUSES,phaseOf,observationAge,realBet365Observation,analysisOnly,sourceEvidence,committeeFor,canonicalRapidSportsPick,candidateKey,approvableCandidate,persistPrematchForAutomaticPublication,handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
 export default{handoffRapidSportsCandidates,handoffRapidSportsExactCandidates};
