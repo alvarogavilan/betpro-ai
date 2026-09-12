@@ -1,4 +1,4 @@
-import {fetchRapidSportsCatalog} from './rapid-sports-provider-catalog.js';
+import {fetchRapidSportsCatalog,rotatedSportKeyForFamily} from './rapid-sports-provider-catalog.js';
 import {PREFIX,requestJson,persistFamily,historyWindow} from './rapid-sports-settled-backfill.js';
 import {readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-raw-mirror.js';
 
@@ -52,9 +52,9 @@ export async function backfillRapidSportsSettledFair(env={},options={}){
   const apiKey=keyFrom(env);if(!apiKey)return{ok:false,reason:'BETPRO_ODDS_API_IO_KEY_MISSING',families:[]};
   const nowMs=Number(options.nowMs??Date.now()),limit=Math.max(1,Math.min(100,Math.floor(Number(options.limit)||100))),lookbackDays=Math.max(1,Math.min(180,Math.floor(Number(options.lookbackDays)||60))),windowDays=Math.max(1,Math.min(10,Math.floor(Number(options.windowDays)||1))),fetchImpl=options.fetchImpl||fetch,kv=store(env);
   const catalog=await fetchRapidSportsCatalog({fetchImpl});if(!catalog.ok)return{ok:false,reason:catalog.reason,httpStatus:catalog.httpStatus,families:[]};
-  const wanted=new Map(catalog.sports.map(s=>[s.family,s])),order=await nextOrder(kv),families=[];
+  const order=await nextOrder(kv),families=[];
   for(const family of order){
-    const sport=wanted.get(family);if(!sport?.sportKey){families.push({family,ok:false,reason:'PROVIDER_SPORT_KEY_NOT_FOUND'});continue;}
+    const sport=await rotatedSportKeyForFamily(env,catalog,family);if(!sport?.sportKey){families.push({family,ok:false,reason:'PROVIDER_SPORT_KEY_NOT_FOUND'});continue;}
     const mode=await nextHistoryMode(kv,family);
     if(mode==='PARTICIPANT'){
       const target=await nextTargetParticipant(env,kv,family,nowMs);
