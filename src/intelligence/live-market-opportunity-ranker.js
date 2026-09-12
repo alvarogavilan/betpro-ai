@@ -16,6 +16,7 @@ const DEFAULT_MIN_ODDS=1.40;
 const DEFAULT_MIN_EDGE=0.03;
 const DEFAULT_MIN_EXPECTED_VALUE=0.05;
 const DEFAULT_MIN_SIGNAL_COUNT=3;
+const MARKET_MIN_SIGNAL_COUNT=Object.freeze({corners_live:1,cards_live:1,shots_live:2});
 
 function finite(value){
   if(value===null||value===undefined||value==='')return null;
@@ -57,11 +58,14 @@ function additionalGoalsRequired(candidate={}){
 function asianHandicapBinarySettlementSupported(line){
   const value=finite(line);
   if(value===null)return false;
-  // Until BetPro has a validated multi-outcome settlement model, only x.5 Asian lines are
-  // safe for the generic binary win/loss EV calculation. Integers have pushes and quarter
-  // lines have half-win/half-loss outcomes, so both must fail closed.
   const fractional=Math.abs(value-Math.trunc(value));
   return Math.abs(fractional-0.5)<1e-9;
+}
+
+function marketMinSignalCount(candidate={},options={}){
+  const configured=finite(options.minSignalCount);
+  if(configured!==null)return configured;
+  return MARKET_MIN_SIGNAL_COUNT[candidate?.market]??DEFAULT_MIN_SIGNAL_COUNT;
 }
 
 function evaluateMarketOpportunity(candidate={},options={}){
@@ -72,7 +76,7 @@ function evaluateMarketOpportunity(candidate={},options={}){
   const minOdds=DEFAULT_MIN_ODDS;
   const minEdge=finite(options.minEdge)??DEFAULT_MIN_EDGE;
   const minExpectedValue=finite(options.minExpectedValue)??DEFAULT_MIN_EXPECTED_VALUE;
-  const minSignalCount=finite(options.minSignalCount)??DEFAULT_MIN_SIGNAL_COUNT;
+  const minSignalCount=marketMinSignalCount(candidate,options);
   const minute=finite(candidate.minute??evidence.minute);
   const signalCount=finite(candidate.signalCount??evidence.signalCount);
   const requiredGoals=additionalGoalsRequired(candidate);
@@ -90,8 +94,6 @@ function evaluateMarketOpportunity(candidate={},options={}){
   if(signalCount===null||signalCount<minSignalCount)rejectionReasons.push('LIVE_SIGNAL_COUNT_INSUFFICIENT');
 
   const impliedProbability=quote!==null&&quote>1?1/quote:null;
-  // For unsupported AH settlement geometry these figures remain diagnostic only; selectionEligible
-  // is forced false above so they can never reach CEO approval/publication as legitimate Value.
   const edge=probability!==null&&impliedProbability!==null?probability-impliedProbability:null;
   const expectedValue=probability!==null&&quote!==null&&quote>1?(probability*quote)-1:null;
 
@@ -148,11 +150,13 @@ module.exports={
   DEFAULT_MIN_EDGE,
   DEFAULT_MIN_EXPECTED_VALUE,
   DEFAULT_MIN_SIGNAL_COUNT,
+  MARKET_MIN_SIGNAL_COUNT,
   clampProbability,
   evidenceBreadth,
   modelProbability,
   additionalGoalsRequired,
   asianHandicapBinarySettlementSupported,
+  marketMinSignalCount,
   evaluateMarketOpportunity,
   opportunityScore,
   rankVerifiedMarketOpportunities
