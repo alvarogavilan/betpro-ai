@@ -42,7 +42,7 @@ test('esports remains exact-competition only and never receives TT family fallba
   assert.equal(groups.allowTtFamilyFallback,false);
 });
 
-test('TT evidence exposes the fallback as an additional scope without removing exact scopes',()=>{
+test('TT handicap evidence stays participant-bounded and never uses family-wide totals scope',()=>{
   const history=Array.from({length:8},(_,i)=>row({competition:`Setka Cup Group ${i%2?'A':'C'}`,home:i%2?'Alice':'Opponent',away:i%2?'Opponent':'Alice',homeScore:i%2?3:1,awayScore:i%2?1:3}));
   const event={sport:'table_tennis',competition:'Setka Cup Group B',format:'SETKA_CUP',home:player('Alice'),away:player('Carol')};
   const market={marketName:'Spread',selection:'HOME',line:-1.5};
@@ -50,4 +50,20 @@ test('TT evidence exposes the fallback as an additional scope without removing e
   assert.deepEqual(evidence.map(x=>x.scope),['COMPETITION_DERIVATIVE','COMPETITION_PARTICIPANTS_DERIVATIVE','COMPETITION_H2H_DERIVATIVE','TT_FAMILY_PARTICIPANTS_DERIVATIVE']);
   assert.equal(evidence[0].samples,0);
   assert.ok(evidence[3].samples>0);
+});
+
+test('TT total sets may use all settled matches in the same verified family while preserving train and holdout gates',()=>{
+  const history=[
+    ...Array.from({length:6},(_,i)=>row({competition:`Setka Cup Group ${i}`,home:'Alice',away:`Opponent ${i}`,homeScore:3,awayScore:1})),
+    ...Array.from({length:6},(_,i)=>row({competition:`Setka Cup Other ${i}`,home:`X ${i}`,away:`Y ${i}`,homeScore:3,awayScore:2}))
+  ];
+  const event={sport:'table_tennis',competition:'Setka Cup New Group',format:'SETKA_CUP',home:player('New A'),away:player('New B')};
+  const market={marketName:'Totals',selection:'Over 3.5',line:3.5};
+  const evidence=evidenceFor(history,event,market,{minTrain:6,minHoldout:3});
+  assert.deepEqual(evidence.map(x=>x.scope),['COMPETITION_DERIVATIVE','COMPETITION_PARTICIPANTS_DERIVATIVE','COMPETITION_H2H_DERIVATIVE','TT_FAMILY_PARTICIPANTS_DERIVATIVE','TT_FAMILY_TOTAL_DERIVATIVE']);
+  const familyTotal=evidence.at(-1);
+  assert.equal(familyTotal.samples,12);
+  assert.equal(familyTotal.train.samples,9);
+  assert.equal(familyTotal.holdout.samples,3);
+  assert.equal(familyTotal.evidenceReady,true);
 });
