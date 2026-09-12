@@ -51,9 +51,10 @@ async function scan(env,nowMs=Date.now(),context={}){
   const candidates=(Array.isArray(rawReport.candidates)?rawReport.candidates:[]).map(normalizeCandidateIdentity);
   let exact={passed:[],failed:[],counts:{input:candidates.length,passed:0,failed:0},blockers:{}};
   try{exact=await verifyByPhase(env,candidates,nowMs);}catch(error){exact={passed:[],failed:[],counts:{input:candidates.length,passed:0,failed:candidates.length},blockers:{EXACT_GATE_EXCEPTION:1},error:String(error?.message||error)};}
-  const report={...rawReport,generatedAt:new Date(nowMs).toISOString(),generatedAtMs:Number(nowMs),mirrorBarrier:context.mirrorBarrier||null,candidates,exactVerification:{counts:exact.counts,blockers:exact.blockers,error:exact.error||null,failed:exact.failed.slice(0,10).map(r=>({eventId:r.eventId,sport:r.sport,phase:r.phase,marketName:r.marketName,selection:r.selection,line:r.line,blockers:r?.exactBet365?.blockers||[]}))}};
+  const exactVerifiedCandidates=(Array.isArray(exact.passed)?exact.passed:[]).map(candidate=>({...candidate,exactBet365Verified:true,exactBet365VerifiedAt:new Date(nowMs).toISOString()}));
+  const report={...rawReport,generatedAt:new Date(nowMs).toISOString(),generatedAtMs:Number(nowMs),mirrorBarrier:context.mirrorBarrier||null,candidates,exactVerifiedCandidates,exactVerification:{counts:exact.counts,blockers:exact.blockers,error:exact.error||null,passed:exactVerifiedCandidates.slice(0,20).map(r=>({eventId:r.eventId,sport:r.sport,phase:r.phase,marketName:r.marketName,selection:r.selection,line:r.line,odds:r.odds,capturedAt:r.capturedAt||null})),failed:exact.failed.slice(0,10).map(r=>({eventId:r.eventId,sport:r.sport,phase:r.phase,marketName:r.marketName,selection:r.selection,line:r.line,blockers:r?.exactBet365?.blockers||[]}))}};
   let handoff={ok:false,attempted:false,candidatesReceived:0,results:[]};
-  try{handoff=await handoffRapidSportsCandidates(env,exact.passed,{nowMs,limit:3});}catch(error){handoff={ok:false,attempted:false,candidatesReceived:exact.passed.length,results:[{error:String(error?.message||error)}]};}
+  try{handoff=await handoffRapidSportsCandidates(env,exactVerifiedCandidates,{nowMs,limit:3});}catch(error){handoff={ok:false,attempted:false,candidatesReceived:exactVerifiedCandidates.length,results:[{error:String(error?.message||error)}]};}
   return persist(env,{...report,reviewHandoff:publicHandoff(handoff)});
 }
 async function read(env){try{const raw=await store(env)?.get?.(STATUS_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
