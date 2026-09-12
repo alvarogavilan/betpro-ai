@@ -4,6 +4,7 @@ import {fetchOwnXGrowthSnapshot,readXGrowthSnapshot} from '../marketing/x-growth
 import {runXEngagementBoost,readXEngagementBoostStatus} from '../marketing/x-engagement-boost.js';
 import {notifyXDiscoveryOpportunities,readXDiscoveryOpportunityNotification} from '../marketing/x-discovery-opportunity-notifier.js';
 import {runXInboundMonitor,readXInboundStatus} from '../marketing/x-inbound-monitor.js';
+import {runXContextualOutreach,readXContextualOutreachStatus} from '../marketing/x-contextual-outreach.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
@@ -14,6 +15,7 @@ async function runGrowthMonitor(env,options={}){return fetchOwnXGrowthSnapshot(e
 async function runEngagementBoost(env,options={}){return runXEngagementBoost(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runDiscoveryNotification(env,options={}){return notifyXDiscoveryOpportunities(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runInbound(env,options={}){return runXInboundMonitor(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
+async function runOutreach(env,options={}){return runXContextualOutreach(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 export default{
  async fetch(request,env,ctx){
   const path=new URL(request.url).pathname;
@@ -22,6 +24,7 @@ export default{
   if(path==='/health/x-engagement-boost')return readXEngagementBoostStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-discovery-opportunities')return readXDiscoveryOpportunityNotification(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-inbound')return readXInboundStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
+  if(path==='/health/x-contextual-outreach')return readXContextualOutreachStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/api/operations/x-cienciano-green-recovery/force'){const result=await runRecovery(env);return json(result,result?.ok?200:500);}
   if(path==='/api/operations/x-growth-monitor/force'){const result=await runGrowthMonitor(env,{force:true});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-engagement-boost/force'){const result=await runEngagementBoost(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
@@ -37,7 +40,8 @@ export default{
    const engagement=await runEngagementBoost(env,{nowMs:Date.now()});
    const discoveryNotification=await runDiscoveryNotification(env,{nowMs:Date.now()});
    const inbound=await runInbound(env,{nowMs:Date.now()});
-   return{recovery,growth,engagement,discoveryNotification,inbound};
+   const outreach=await runOutreach(env,{nowMs:Date.now()});
+   return{recovery,growth,engagement,discoveryNotification,inbound,outreach};
   });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}
   return extra;
