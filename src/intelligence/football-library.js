@@ -66,6 +66,7 @@ export function entityKey(entity) {
 function indexKey(type, value) {
   return `library:v1:index:${type}:${encodeURIComponent(text(value))}`;
 }
+export { indexKey };
 
 async function readJson(store, key, fallback = null) {
   const raw = await store.get(key);
@@ -141,6 +142,12 @@ export async function getLibraryEntity(env, type, canonicalId) {
   const store = memoryStore(env);
   if (!store) return null;
   return readJson(store, entityKey({ type: slug(type), canonicalId: text(canonicalId) }), null);
+}
+
+export async function getLibraryIndex(env, type, value) {
+  const store = memoryStore(env);
+  if (!store) return [];
+  return readJson(store, indexKey(type, value), []);
 }
 
 async function getMany(env, ids = []) {
