@@ -1,6 +1,6 @@
-# Deployment marker: cienciano-anba-green-2026-09-12-v24
+# Deployment marker: live-direct-v2-2026-09-12-v25
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v78.js"
+main = "src/runtime/live-prematch-entrypoint-v79.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
@@ -51,7 +51,7 @@ BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
-BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED = "true"
+BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED = "false"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "8"
