@@ -9,6 +9,7 @@ const MAX_LIVE_AGE_SECONDS=60;
 const MIN_ODDS=1.40;
 const FREE_DAILY_MAX=3;
 const FREE_MIN_PROBABILITY=0.62;
+const ELIGIBLE_STATES=['SHADOW_PENDING_HUMAN_REVIEW','SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT'];
 
 const text=v=>String(v??'').trim();
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;};
@@ -104,14 +105,27 @@ export async function publishLiveShadowRecord(env={},key='',record={},options={}
   const updated=await persistDelivery(env,key,record,telegram,x,nowMs);
   return{ok:premium.ok===true,attempted:true,recordId:record.recordId,premium,free,x,updatedState:updated.state,policy:POLICY_ID};
 }
+function addBlockers(counts,blockers=[]){for(const blocker of blockers)counts[blocker]=(counts[blocker]||0)+1;return counts;}
 export async function runDirectLivePublication(env={},options={}){
-  if(!enabled(env.BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED))return{ok:true,attempted:false,skipped:'LIVE_DIRECT_PUBLICATION_DISABLED',processed:0,results:[]};
-  if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,attempted:false,blockers:['LIVE_KV_REQUIRED'],processed:0,results:[]};
+  if(!enabled(env.BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED))return{ok:true,attempted:false,skipped:'LIVE_DIRECT_PUBLICATION_DISABLED',processed:0,results:[],funnel:{}};
+  if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,attempted:false,blockers:['LIVE_KV_REQUIRED'],processed:0,results:[],funnel:{}};
   const nowMs=Number(options.nowMs??Date.now()),listed=await env.LIVE_KV.list({prefix:SHADOW_PREFIX,limit:1000}),rows=[];
-  for(const item of listed?.keys||[]){if(item.name.endsWith(':latest'))continue;const raw=await env.LIVE_KV.get(item.name);if(!raw)continue;let record;try{record=JSON.parse(raw);}catch{continue;}if(!isLive(record))continue;if(!['SHADOW_PENDING_HUMAN_REVIEW','SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT'].includes(text(record.state)))continue;const age=liveAgeSeconds(record,nowMs);if(age>MAX_LIVE_AGE_SECONDS)continue;rows.push({key:item.name,record,prob:num(record?.publication?.modelProbability)??0});}
+  const funnel={shadowScanned:0,liveRecords:0,eligibleState:0,freshWithin60s:0,qualityReady:0,processed:0,publishedPremium:0,publishedFree:0,publishedX:0,stale:0,ineligibleState:0,blockers:{},states:{}};
+  for(const item of listed?.keys||[]){
+    if(item.name.endsWith(':latest'))continue;
+    funnel.shadowScanned++;
+    const raw=await env.LIVE_KV.get(item.name);if(!raw)continue;let record;try{record=JSON.parse(raw);}catch{continue;}
+    if(!isLive(record))continue;funnel.liveRecords++;
+    const state=text(record.state)||'UNKNOWN';funnel.states[state]=(funnel.states[state]||0)+1;
+    if(!ELIGIBLE_STATES.includes(state)){funnel.ineligibleState++;continue;}funnel.eligibleState++;
+    const age=liveAgeSeconds(record,nowMs);if(age>MAX_LIVE_AGE_SECONDS){funnel.stale++;addBlockers(funnel.blockers,['LIVE_QUOTE_STALE']);continue;}funnel.freshWithin60s++;
+    const blockers=publicationBlockers(record,nowMs);if(blockers.length){addBlockers(funnel.blockers,blockers);continue;}
+    funnel.qualityReady++;rows.push({key:item.name,record,prob:num(record?.publication?.modelProbability)??0});
+  }
   rows.sort((a,b)=>b.prob-a.prob);
-  const results=[];for(const row of rows.slice(0,12))results.push(await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs}));
-  return{ok:results.every(r=>r.ok!==false),attempted:results.length>0,processed:results.length,results,policy:POLICY_ID,freeDailyMax:FREE_DAILY_MAX,freeMinimumProbability:FREE_MIN_PROBABILITY};
+  const results=[];for(const row of rows.slice(0,12)){const result=await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs});results.push(result);if(Array.isArray(result?.blockers))addBlockers(funnel.blockers,result.blockers);}
+  funnel.processed=results.length;funnel.publishedPremium=results.filter(r=>r?.premium?.ok===true&&!r?.premium?.skipped).length;funnel.publishedFree=results.filter(r=>r?.free?.ok===true&&!r?.free?.skipped).length;funnel.publishedX=results.filter(r=>r?.x?.ok===true&&Boolean(r?.x?.postId)).length;
+  return{ok:results.every(r=>r.ok!==false),attempted:results.length>0,processed:results.length,results,policy:POLICY_ID,freeDailyMax:FREE_DAILY_MAX,freeMinimumProbability:FREE_MIN_PROBABILITY,funnel};
 }
-export { POLICY_ID,FREE_DAILY_MAX,FREE_MIN_PROBABILITY,publicationBlockers,freeQuality,xText,liveTelegramText };
+export { POLICY_ID,FREE_DAILY_MAX,FREE_MIN_PROBABILITY,ELIGIBLE_STATES,publicationBlockers,freeQuality,xText,liveTelegramText };
 export default {runDirectLivePublication,publishLiveShadowRecord};
