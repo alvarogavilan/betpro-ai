@@ -8,18 +8,41 @@ function topRejections(rejectionReasons={}){
     .map(([reason,count])=>({reason,count:num(count)}))
     .sort((a,b)=>b.count-a.count||a.reason.localeCompare(b.reason));
 }
+function reasonCount(reasons={},patterns=[]){
+  return Object.entries(reasons||{}).reduce((sum,[reason,count])=>patterns.some(pattern=>pattern.test(String(reason)))?sum+num(count):sum,0);
+}
+const BLOCKER_PATTERNS=Object.freeze({
+  freshness:[/stale/i,/fresh/i,/quote_age/i],
+  history:[/history/i,/sample/i,/train/i,/holdout/i,/evidence/i,/model.*ready/i],
+  identity:[/identity/i,/participant/i,/team.*match/i,/line.*match/i,/market_incomplete/i,/semantic/i],
+  ev:[/expected.*value/i,/(^|_)ev($|_)/i,/positive_value/i,/edge/i,/probability/i,/min_odds/i],
+  committee:[/committee/i,/veto/i],
+  bet365:[/bet365/i,/bookmaker/i,/exact.*quote/i],
+  exploratory:[/exploratory/i,/shadow/i]
+});
+function blockerSummary(rejectionReasons={}){
+  const out={};for(const[key,patterns]of Object.entries(BLOCKER_PATTERNS))out[key]=reasonCount(rejectionReasons,patterns);
+  const ranked=Object.entries(out).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  return{...out,topBlocker:ranked[0]?.[1]>0?ranked[0][0]:null,topBlockerCount:ranked[0]?.[1]||0};
+}
 function familyRows(rows=[]){
-  return (Array.isArray(rows)?rows:[]).map(row=>({
-    family:clean(row?.family)||'UNKNOWN',
-    requested:num(row?.requested),
-    normalized:num(row?.normalized),
-    bet365Verified:num(row?.bet365Verified),
-    exactIdentity:num(row?.exactIdentity),
-    structurallyEligible:num(row?.positiveValue),
-    committeeApproved:num(row?.committeeApproved),
-    humanReviewReady:num(row?.eligibleForReview),
-    rejectionReasons:row?.rejectionReasons||{}
-  })).sort((a,b)=>b.requested-a.requested||a.family.localeCompare(b.family));
+  return (Array.isArray(rows)?rows:[]).map(row=>{
+    const rejectionReasons=row?.rejectionReasons||{},blocked=blockerSummary(rejectionReasons);
+    return{
+      family:clean(row?.family)||'UNKNOWN',
+      requested:num(row?.requested),
+      normalized:num(row?.normalized),
+      bet365Verified:num(row?.bet365Verified),
+      exactIdentity:num(row?.exactIdentity),
+      structurallyEligible:num(row?.positiveValue),
+      committeeApproved:num(row?.committeeApproved),
+      humanReviewReady:num(row?.eligibleForReview),
+      blocked,
+      topBlocker:blocked.topBlocker,
+      topBlockerCount:blocked.topBlockerCount,
+      rejectionReasons
+    };
+  }).sort((a,b)=>b.requested-a.requested||a.family.localeCompare(b.family));
 }
 function evSummary(value){
   if(!value||typeof value!=='object')return null;
@@ -63,10 +86,11 @@ async function readLastPrematchFunnel(env={}){
       marketIncomplete:num(preview?.rejectionReasons?.market_incomplete),
       bet365VerificationRequired:num(preview?.rejectionReasons?.bet365_verification_required),
       modelEvaluatedFamilies:families.filter(row=>row.structurallyEligible>0).map(row=>row.family),
-      zeroNormalizedFamilies:families.filter(row=>row.requested>0&&row.normalized===0).map(row=>row.family)
+      zeroNormalizedFamilies:families.filter(row=>row.requested>0&&row.normalized===0).map(row=>row.family),
+      zeroReadyFamilies:families.filter(row=>row.normalized>0&&row.humanReviewReady===0).map(row=>({family:row.family,topBlocker:row.topBlocker,topBlockerCount:row.topBlockerCount}))
     },
     safety:{readOnly:true,providerCalls:false,oddsExposed:false,secretsExposed:false,gatesChanged:false}
   };
 }
 
-module.exports={PREVIEW_KEY,readLastPrematchFunnel,topRejections,familyRows};
+module.exports={PREVIEW_KEY,BLOCKER_PATTERNS,readLastPrematchFunnel,topRejections,reasonCount,blockerSummary,familyRows};
