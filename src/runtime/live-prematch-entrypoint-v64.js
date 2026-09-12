@@ -4,6 +4,7 @@ import { publishRapidLiveCandidatesDirect } from '../operations/rapid-live-direc
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const STATUS_KEY='operations:live-direct-publication:last:v1';
+const RAPID_STATUS_KEY='operations:rapid-sports-derived-markets:status:v1';
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 const text=v=>String(v??'').trim();
@@ -25,14 +26,24 @@ async function pickHistory(env,limit=100){
   const counts={totalShadow:rows.length,published:published.length,settled:settled.length,won:settled.filter(r=>r.outcome==='WON').length,lost:settled.filter(r=>r.outcome==='LOST').length,push:settled.filter(r=>r.outcome==='PUSH').length,void:settled.filter(r=>r.outcome==='VOID').length,pendingSettlement:published.filter(r=>!r.outcome).length};
   return{ok:true,generatedAt:new Date().toISOString(),counts,records:rows.slice(0,Math.max(1,Math.min(200,Number(limit)||100))),safety:{readOnly:true,noSecrets:true,noBetting:true}};
 }
+async function waitForFreshRapidStatus(env,scheduledTime,maxWaitMs=12000){
+  const kv=store(env);if(!kv?.get)return{fresh:false,reason:'STORE_UNAVAILABLE',waitedMs:0};
+  const target=Math.floor(Number(scheduledTime||Date.now())/60000)*60000,started=Date.now();
+  while(Date.now()-started<maxWaitMs){
+    try{
+      const raw=await kv.get(RAPID_STATUS_KEY);if(raw){const parsed=JSON.parse(raw),stamp=Number(parsed?.generatedAtMs)||Date.parse(parsed?.generatedAt||'');if(Number.isFinite(stamp)&&stamp>=target)return{fresh:true,generatedAt:parsed.generatedAt||new Date(stamp).toISOString(),waitedMs:Date.now()-started};}
+    }catch{}
+    await new Promise(resolve=>setTimeout(resolve,300));
+  }
+  return{fresh:false,reason:'SAME_TICK_RAPID_STATUS_TIMEOUT',waitedMs:Date.now()-started};
+}
 async function runAndPersist(env,nowMs){
-  // Let v63 persist this tick's rapid-sports scan and the base football lane first.
-  await new Promise(resolve=>setTimeout(resolve,1500));
+  const rapidBarrier=await waitForFreshRapidStatus(env,nowMs);
   const [shadow,rapid]=await Promise.allSettled([
     runDirectLivePublication(env,{nowMs:Date.now()}),
     publishRapidLiveCandidatesDirect(env,{nowMs:Date.now()})
   ]);
-  const result={ok:shadow.status==='fulfilled'&&rapid.status==='fulfilled'&&shadow.value?.ok!==false&&rapid.value?.ok!==false,shadow:shadow.status==='fulfilled'?shadow.value:{ok:false,error:String(shadow.reason)},rapid:rapid.status==='fulfilled'?rapid.value:{ok:false,error:String(rapid.reason)},policy:'CEO_DIRECT_LIVE_PUBLICATION_2026_09_10'};
+  const result={ok:shadow.status==='fulfilled'&&rapid.status==='fulfilled'&&shadow.value?.ok!==false&&rapid.value?.ok!==false,rapidBarrier,shadow:shadow.status==='fulfilled'?shadow.value:{ok:false,error:String(shadow.reason)},rapid:rapid.status==='fulfilled'?rapid.value:{ok:false,error:String(rapid.reason)},policy:'CEO_DIRECT_LIVE_PUBLICATION_2026_09_10'};
   try{await store(env)?.put?.(STATUS_KEY,JSON.stringify({...result,at:new Date().toISOString()}),{expirationTtl:60*60*24*30});}catch{}
   return result;
 }
@@ -50,4 +61,4 @@ export default{
     return base;
   }
 };
-export{STATUS_KEY,pickHistory,sanitizedRecord,publicDelivery,runAndPersist};
+export{STATUS_KEY,RAPID_STATUS_KEY,pickHistory,sanitizedRecord,publicDelivery,waitForFreshRapidStatus,runAndPersist};
