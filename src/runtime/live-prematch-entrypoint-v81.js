@@ -1,6 +1,7 @@
 import runtime,{Bet365LiveStreamDurableObject} from './live-prematch-entrypoint-v80.js';
 import {runCiencianoXGreenRecovery,STATUS_KEY as X_GREEN_RECOVERY_STATUS_KEY} from '../marketing/cienciano-x-green-recovery.js';
 import {fetchOwnXGrowthSnapshot,readXGrowthSnapshot} from '../marketing/x-growth-monitor.js';
+import {runXContentOptimizer,readXContentOptimizer} from '../marketing/x-content-optimizer.js';
 import {runXEngagementBoost,readXEngagementBoostStatus} from '../marketing/x-engagement-boost.js';
 import {notifyXDiscoveryOpportunities,readXDiscoveryOpportunityNotification} from '../marketing/x-discovery-opportunity-notifier.js';
 import {runXInboundMonitor,readXInboundStatus} from '../marketing/x-inbound-monitor.js';
@@ -12,6 +13,7 @@ async function read(env,key){try{const raw=await store(env)?.get?.(key);return r
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 async function runRecovery(env){return runCiencianoXGreenRecovery(env,{nowMs:Date.now()}).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runGrowthMonitor(env,options={}){return fetchOwnXGrowthSnapshot(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
+async function runOptimizer(env,options={}){return runXContentOptimizer(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runEngagementBoost(env,options={}){return runXEngagementBoost(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runDiscoveryNotification(env,options={}){return notifyXDiscoveryOpportunities(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runInbound(env,options={}){return runXInboundMonitor(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
@@ -21,12 +23,14 @@ export default{
   const path=new URL(request.url).pathname;
   if(path==='/health/x-cienciano-green-recovery')return read(env,X_GREEN_RECOVERY_STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-growth-monitor')return readXGrowthSnapshot(env).then(status=>json({ok:Boolean(status),status},status?200:404));
+  if(path==='/health/x-content-optimizer')return readXContentOptimizer(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-engagement-boost')return readXEngagementBoostStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-discovery-opportunities')return readXDiscoveryOpportunityNotification(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-inbound')return readXInboundStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-contextual-outreach')return readXContextualOutreachStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/api/operations/x-cienciano-green-recovery/force'){const result=await runRecovery(env);return json(result,result?.ok?200:500);}
-  if(path==='/api/operations/x-growth-monitor/force'){const result=await runGrowthMonitor(env,{force:true});return json(result,result?.ok?200:502);}
+  if(path==='/api/operations/x-growth-monitor/force'){const growth=await runGrowthMonitor(env,{force:true});const optimizer=await runOptimizer(env,{snapshot:growth?.recentPosts?growth:null,now:new Date().toISOString()});return json({growth,optimizer},growth?.ok?200:502);}
+  if(path==='/api/operations/x-content-optimizer/force'){const result=await runOptimizer(env,{now:new Date().toISOString()});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-engagement-boost/force'){const result=await runEngagementBoost(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-discovery-opportunities/force'){const result=await runDiscoveryNotification(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-inbound/force'){const result=await runInbound(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
@@ -37,11 +41,12 @@ export default{
   const extra=Promise.resolve(base).catch(()=>null).then(async()=>{
    const recovery=await runRecovery(env);
    const growth=await runGrowthMonitor(env);
+   const optimizer=await runOptimizer(env,{snapshot:growth?.recentPosts?growth:null,now:new Date().toISOString()});
    const engagement=await runEngagementBoost(env,{nowMs:Date.now()});
    const discoveryNotification=await runDiscoveryNotification(env,{nowMs:Date.now()});
    const inbound=await runInbound(env,{nowMs:Date.now()});
    const outreach=await runOutreach(env,{nowMs:Date.now()});
-   return{recovery,growth,engagement,discoveryNotification,inbound,outreach};
+   return{recovery,growth,optimizer,engagement,discoveryNotification,inbound,outreach};
   });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}
   return extra;
