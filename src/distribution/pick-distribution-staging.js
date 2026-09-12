@@ -16,12 +16,37 @@ function number(value) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+function hashtag(value) {
+  return `#${text(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'')}`;
+}
+
+function teamTag(team='') {
+  const raw=text(team);
+  if(!raw)return '';
+  const simplified=raw
+    .replace(/^(ca|rcd|rc|cf|fc|ud|cd)\s+/i,'')
+    .replace(/\s+(cf|fc|ud|cd)$/i,'')
+    .trim();
+  return hashtag(simplified||raw);
+}
+
+function competitionTag(competition='') {
+  const raw=text(competition).toLowerCase();
+  if(!raw)return '';
+  if(/la\s*liga|laliga/.test(raw))return '#LaLiga';
+  if(/premier/.test(raw))return '#PremierLeague';
+  if(/champions/.test(raw))return '#ChampionsLeague';
+  if(/europa\s*league/.test(raw))return '#EuropaLeague';
+  return hashtag(competition);
+}
+
 function normalizePick(input = {}) {
   const blockers = [];
   const pickId = text(input.pickId || input.id);
   const fixtureId = text(input.fixtureId);
   const homeTeam = text(input.homeTeam);
   const awayTeam = text(input.awayTeam);
+  const competition = text(input.competition || input.league);
   const market = text(input.market);
   const selection = text(input.selection);
   const odds = number(input.odds);
@@ -46,6 +71,7 @@ function normalizePick(input = {}) {
     fixtureId,
     homeTeam,
     awayTeam,
+    competition,
     market,
     selection,
     odds,
@@ -60,16 +86,22 @@ function telegramCopy(pick) {
   return [
     '⚽ BETPRO AI — PICK EN REVISIÓN',
     `${pick.homeTeam} vs ${pick.awayTeam}`,
+    pick.competition?`🏆 ${pick.competition}`:null,
     `📌 ${pick.market}: ${pick.selection}`,
     `💰 Cuota Bet365 verificada: ${pick.odds.toFixed(2)}`,
     `🧠 Tesis: ${pick.thesis}`,
     '🔒 Pendiente de aprobación humana. No es una publicación automática.'
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 function xCopy(pick) {
-  const base = `⚽ ${pick.homeTeam} vs ${pick.awayTeam}\n📌 ${pick.selection} @ ${pick.odds.toFixed(2)} Bet365\n🧠 ${pick.thesis}\n🔒 Pendiente de revisión humana #BetProAI`;
-  return base.length <= 280 ? base : `${base.slice(0, 276)}…`;
+  const tags=[teamTag(pick.homeTeam),teamTag(pick.awayTeam),competitionTag(pick.competition),'#ApuestasDeportivas','#BetProAI'].filter(Boolean);
+  const header=`⚽ ${pick.homeTeam} vs ${pick.awayTeam}${pick.competition?` · ${pick.competition}`:''}`;
+  const core=`${header}\n📌 ${pick.market}: ${pick.selection} @ ${pick.odds.toFixed(2)} Bet365\n🧠 ${pick.thesis}`;
+  const suffix=`\n${[...new Set(tags)].join(' ')}`;
+  const room=Math.max(0,280-suffix.length);
+  const trimmed=core.length<=room?core:`${core.slice(0,Math.max(0,room-1)).trim()}…`;
+  return `${trimmed}${suffix}`;
 }
 
 export function buildDistributionStaging(input = {}) {
@@ -110,4 +142,5 @@ export function buildDistributionStaging(input = {}) {
   };
 }
 
+export {teamTag,competitionTag,xCopy};
 export default { buildDistributionStaging };
