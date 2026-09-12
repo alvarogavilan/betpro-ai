@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const {
   evaluateMarketOpportunity,
   opportunityScore,
-  rankVerifiedMarketOpportunities
+  rankVerifiedMarketOpportunities,
+  marketMinSignalCount
 }=require('../src/intelligence/live-market-opportunity-ranker');
 
 const live=(overrides={})=>({minute:61,evidence:{score:72,signalCount:4,minute:61},...overrides});
@@ -44,6 +45,22 @@ test('requires probability, exact line, minute and sufficient observable signals
 
   const shallow=evaluateMarketOpportunity(live({market:'next_goal',selection:'home',bet365Verified:true,bet365Quote:{price:2.1},modelProbability:0.55,evidence:{signalCount:2,minute:61}}));
   assert.ok(shallow.rejectionReasons.includes('LIVE_SIGNAL_COUNT_INSUFFICIENT'));
+});
+
+test('uses market-specific signal minima for independent pace markets',()=>{
+  assert.equal(marketMinSignalCount({market:'corners_live'}),1);
+  assert.equal(marketMinSignalCount({market:'cards_live'}),1);
+  assert.equal(marketMinSignalCount({market:'shots_live'}),2);
+  assert.equal(marketMinSignalCount({market:'next_goal'}),3);
+
+  const corners=evaluateMarketOpportunity(live({market:'corners_live',selection:'over',line:8.5,bet365Verified:true,bet365Quote:{price:2},modelProbability:0.62,evidence:{signalCount:1,totalCorners:8,minute:61}}));
+  assert.equal(corners.rejectionReasons.includes('LIVE_SIGNAL_COUNT_INSUFFICIENT'),false);
+
+  const cards=evaluateMarketOpportunity(live({market:'cards_live',selection:'over',line:4.5,bet365Verified:true,bet365Quote:{price:2},modelProbability:0.62,evidence:{signalCount:1,totalCards:4,minute:61}}));
+  assert.equal(cards.rejectionReasons.includes('LIVE_SIGNAL_COUNT_INSUFFICIENT'),false);
+
+  const shotsTooShallow=evaluateMarketOpportunity(live({market:'shots_live',selection:'over',line:23.5,bet365Verified:true,bet365Quote:{price:2},modelProbability:0.62,evidence:{signalCount:1,totalShots:20,minute:61}}));
+  assert.ok(shotsTooShallow.rejectionReasons.includes('LIVE_SIGNAL_COUNT_INSUFFICIENT'));
 });
 
 test('requires material live edge and expected value instead of any positive difference',()=>{
