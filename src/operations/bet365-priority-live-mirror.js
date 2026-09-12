@@ -13,15 +13,24 @@ function rowsFrom(body){return Array.isArray(body)?body:Array.isArray(body?.even
 function sportOf(row={}){const raw=lower(row?.sport?.slug||row?.sport?.name||row?.sport||row?.league?.sport?.slug||row?.league?.sport);return raw==='tabletennis'?'table-tennis':raw;}
 function participantId(row={},side='home'){const raw=side==='home'?(row.homeId??row.home_id??row?.home?.id):(row.awayId??row.away_id??row?.away?.id);return text(raw)||null;}
 function identity(row={}){const sport=sportOf(row);return{id:text(row.id||row.eventId),sport,competition:text(row?.league?.name||row?.league||row?.competition),homeTeam:text(row.home||row.homeTeam),awayTeam:text(row.away||row.awayTeam),homeId:participantId(row,'home'),awayId:participantId(row,'away'),startsAt:row.date||row.startsAt||null,status:text(row.status)||'live',scores:row?.scores??null,clock:row?.clock??null};}
+function rotateRows(rows=[],offset=0){
+  if(!Array.isArray(rows)||rows.length<=1)return Array.isArray(rows)?rows:[];
+  const normalized=((Math.floor(Number(offset)||0)%rows.length)+rows.length)%rows.length;
+  return normalized?[...rows.slice(normalized),...rows.slice(0,normalized)]:rows;
+}
 function balancedPriority(rows=[],nowMs=Date.now(),limit=MAX_EVENTS){
   const normalized=rows.map(identity).filter(row=>row.id&&TARGET_SPORTS.has(row.sport));
   const tt=normalized.filter(row=>row.sport==='table-tennis'),es=normalized.filter(row=>row.sport==='esports');
-  const firstTt=Math.floor(Number(nowMs)/600000)%2===0,out=[];let i=0,j=0;
-  while(out.length<limit&&(i<tt.length||j<es.length)){
-    if(firstTt){if(i<tt.length)out.push(tt[i++]);if(out.length<limit&&j<es.length)out.push(es[j++]);}
-    else{if(j<es.length)out.push(es[j++]);if(out.length<limit&&i<tt.length)out.push(tt[i++]);}
+  const bucket=Math.floor(Number(nowMs)/600000);
+  const ttOffset=tt.length?bucket%tt.length:0;
+  const esOffset=es.length?bucket%es.length:0;
+  const ttRotated=rotateRows(tt,ttOffset),esRotated=rotateRows(es,esOffset);
+  const firstTt=bucket%2===0,out=[];let i=0,j=0;
+  while(out.length<limit&&(i<ttRotated.length||j<esRotated.length)){
+    if(firstTt){if(i<ttRotated.length)out.push(ttRotated[i++]);if(out.length<limit&&j<esRotated.length)out.push(esRotated[j++]);}
+    else{if(j<esRotated.length)out.push(esRotated[j++]);if(out.length<limit&&i<ttRotated.length)out.push(ttRotated[i++]);}
   }
-  return{selected:out.slice(0,limit),available:{esports:es.length,tableTennis:tt.length},priority:firstTt?'TABLE_TENNIS_FIRST':'ESPORTS_FIRST'};
+  return{selected:out.slice(0,limit),available:{esports:es.length,tableTennis:tt.length},priority:firstTt?'TABLE_TENNIS_FIRST':'ESPORTS_FIRST',rotation:{bucket,esportsOffset:esOffset,tableTennisOffset:ttOffset,windowSize:limit}};
 }
 async function runBet365PriorityLiveMirror(env={},options={}){
   const apiKey=keyFrom(env),fetchImpl=options.fetchImpl||fetch,nowMs=Number(options.nowMs??Date.now()),at=new Date(nowMs).toISOString();
@@ -35,7 +44,7 @@ async function runBet365PriorityLiveMirror(env={},options={}){
   if(batch.length){try{providerRequests++;payloads=rowsFrom(await jsonRequest(apiUrl('/odds/multi',{apiKey,eventIds:batch.map(row=>row.id).join(','),bookmakers:'Bet365'}),fetchImpl));}catch(error){failures.push({stage:'odds_multi',reason:text(error?.message||error),eventIds:batch.map(row=>row.id)});}}
   const identities=new Map(batch.map(row=>[row.id,row])),persistedBySport={esports:0,tableTennis:0},marketsBySport={esports:0,tableTennis:0},events=[];
   for(const payload of payloads){const eventId=text(payload?.id||payload?.eventId),ident=identities.get(eventId);if(!eventId||!ident)continue;try{const persisted=await persistBet365MultisportRawPayload(env,{...payload,sport:ident.sport},ident,nowMs);persistedBySport[ident.sport==='table-tennis'?'tableTennis':'esports']++;marketsBySport[ident.sport==='table-tennis'?'tableTennis':'esports']+=Number(persisted?.marketCount)||0;events.push({eventId,sport:ident.sport,competition:ident.competition,homeTeam:ident.homeTeam,awayTeam:ident.awayTeam,marketCount:Number(persisted?.marketCount)||0});}catch(error){failures.push({stage:'persist',eventId,reason:text(error?.message||error)});}}
-  const base={schemaVersion:1,mode:'PRIORITY_COMBINED_LIVE',at,ok:failures.length===0,providerRequests,allLiveEventsDiscovered:liveRows.length,targetEventsAvailable:priority.available,priority:priority.priority,eventsSelected:batch.length,eventsPersisted:persistedBySport,totalMarketsPersisted:marketsBySport,events,failures,safety:{bet365Only:true,maxEventsPerOddsBatch:10,noThresholdChanges:true,noAutoBetting:true,sharedRateLimitRespected:true}};
+  const base={schemaVersion:2,mode:'PRIORITY_COMBINED_LIVE_ROTATING',at,ok:failures.length===0,providerRequests,allLiveEventsDiscovered:liveRows.length,targetEventsAvailable:priority.available,priority:priority.priority,rotation:priority.rotation,eventsSelected:batch.length,eventsPersisted:persistedBySport,totalMarketsPersisted:marketsBySport,events,failures,safety:{bet365Only:true,maxEventsPerOddsBatch:10,noThresholdChanges:true,noAutoBetting:true,sharedRateLimitRespected:true,providerRequestsUnchanged:true}};
   await Promise.all([
     writeBet365MultisportMirrorStatus(env,'esports',{...base,sport:'esports',eventsPersisted:persistedBySport.esports,totalMarketsPersisted:marketsBySport.esports}),
     writeBet365MultisportMirrorStatus(env,'table-tennis',{...base,sport:'table-tennis',eventsPersisted:persistedBySport.tableTennis,totalMarketsPersisted:marketsBySport.tableTennis})
@@ -43,5 +52,5 @@ async function runBet365PriorityLiveMirror(env={},options={}){
   return base;
 }
 
-export{BASE_URL,MAX_EVENTS,TARGET_SPORTS,sportOf,identity,balancedPriority,runBet365PriorityLiveMirror};
+export{BASE_URL,MAX_EVENTS,TARGET_SPORTS,sportOf,identity,rotateRows,balancedPriority,runBet365PriorityLiveMirror};
 export default{runBet365PriorityLiveMirror};
