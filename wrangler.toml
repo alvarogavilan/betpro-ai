@@ -1,6 +1,6 @@
-# Deployment marker: full-pick-funnel-recovery-2026-09-12-v12
+# Deployment marker: manual-chile-live-pick-2026-09-12-v13
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v69.js"
+main = "src/runtime/live-prematch-entrypoint-v70.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
