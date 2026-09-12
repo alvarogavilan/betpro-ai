@@ -1,7 +1,7 @@
 import { publishApprovedXPost } from './x-controlled-publisher.js';
 import { searchRecentPosts, scoreDiscoveredPost, safetyFilterCandidate, draftReplyForCandidate } from './x-discovery.js';
 
-export const X_CONTEXTUAL_OUTREACH_STATUS_KEY='betpro:marketing:x:contextual-outreach:last:v1';
+export const X_CONTEXTUAL_OUTREACH_STATUS_KEY='betpro:marketing:x:contextual-outreach:last:v2';
 const text=v=>String(v??'').trim();
 const enabled=v=>v===true||text(v).toLowerCase()==='true';
 const store=env=>env?.MARKETING_KV||env?.LIVE_KV||null;
@@ -10,6 +10,7 @@ function madridDate(nowMs){return new Intl.DateTimeFormat('en-CA',{timeZone:'Eur
 async function readJson(kv,key,fallback){try{const raw=await kv?.get?.(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
 async function writeJson(kv,key,value,ttl=60*60*24*120){await kv.put(key,JSON.stringify(value),{expirationTtl:ttl});}
 function ageHours(candidate,nowMs){const t=Date.parse(candidate?.createdAt||'');return Number.isFinite(t)?Math.max(0,(nowMs-t)/3600000):999;}
+function conversationPotential(candidate,nowMs){const age=ageHours(candidate,nowMs),freshness=Math.max(0,1-age/6),replies=num(candidate.replyCount),retweets=num(candidate.retweetCount),likes=num(candidate.likeCount),relevance=num(candidate?.relevance?.score);return Number((relevance+(replies*6)+(retweets*4)+Math.min(8,likes)+(freshness*12)).toFixed(2));}
 function eligible(candidate,nowMs){
  const safety=safetyFilterCandidate(candidate);if(!safety.safe)return false;
  if(!candidate?.authorId||!candidate?.authorUsername||!/^[A-Za-z0-9_]{1,15}$/.test(candidate.authorUsername))return false;
@@ -27,21 +28,21 @@ export async function runXContextualOutreach(env={},options={}){
  const intervalMin=Math.max(60,num(env.BETPRO_X_CONTEXTUAL_OUTREACH_INTERVAL_MINUTES,120));
  const previous=await readJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,null),previousMs=Date.parse(previous?.at||'');
  if(!options.force&&Number.isFinite(previousMs)&&nowMs-previousMs<intervalMin*60000)return{ok:true,skipped:'OUTREACH_INTERVAL_NOT_DUE'};
- const date=madridDate(nowMs),dailyKey=`betpro:marketing:x:contextual-outreach:daily:v1:${date}`;
+ const date=madridDate(nowMs),dailyKey=`betpro:marketing:x:contextual-outreach:daily:v2:${date}`;
  const daily=await readJson(kv,dailyKey,{count:0,postIds:[]});
  const limit=Math.min(2,Math.max(1,num(env.BETPRO_X_CONTEXTUAL_OUTREACH_DAILY_LIMIT,2)));
  if(num(daily.count)>=limit)return{ok:true,skipped:'OUTREACH_DAILY_LIMIT',date,count:num(daily.count),limit};
  const search=await searchRecentPosts(env,{...options,now,maxResults:25});
  if(!search.ok){const status={ok:false,at:now,blockers:search.blockers||['X_SEARCH_FAILED']};await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);return status;}
- const candidates=search.candidates.map(c=>scoreDiscoveredPost(c,{nowMs})).filter(c=>eligible(c,nowMs)).sort((a,b)=>b.relevance.score-a.relevance.score);
+ const candidates=search.candidates.map(c=>scoreDiscoveredPost(c,{nowMs})).filter(c=>eligible(c,nowMs)).map(c=>({...c,conversationPotential:conversationPotential(c,nowMs)})).sort((a,b)=>b.conversationPotential-a.conversationPotential||b.relevance.score-a.relevance.score);
  let selected=null;
- for(const c of candidates){const key=`betpro:marketing:x:contextual-outreach:post:v1:${c.postId}`;if(!await kv.get(key)){selected=c;break;}}
+ for(const c of candidates){const key=`betpro:marketing:x:contextual-outreach:post:v2:${c.postId}`;if(!await kv.get(key)){selected=c;break;}}
  if(!selected){const status={ok:true,at:now,skipped:'NO_SAFE_HIGH_RELEVANCE_CANDIDATE',term:search.term,candidatesFound:search.candidates.length};await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);return status;}
  const draft=draftReplyForCandidate(selected);
- const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:`betpro-x-contextual-outreach:v1:${selected.postId}`,content:draft.content,evidenceReference:draft.evidenceReference,replyToPostId:selected.postId,externalEffectsExecuted:false},env,options);
- const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,replyPostId:result.postId||null,blockers:result.blockers||[]};
+ const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:`betpro-x-contextual-outreach:v2:${selected.postId}`,content:draft.content,evidenceReference:draft.evidenceReference,replyToPostId:selected.postId,externalEffectsExecuted:false},env,options);
+ const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,conversationPotential:selected.conversationPotential,replyPostId:result.postId||null,blockers:result.blockers||[]};
  await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);
- if(result.ok){await writeJson(kv,`betpro:marketing:x:contextual-outreach:post:v1:${selected.postId}`,{at:now,replyPostId:result.postId,targetAuthor:selected.authorUsername});await writeJson(kv,dailyKey,{count:num(daily.count)+1,postIds:[selected.postId,...(daily.postIds||[])].slice(0,10)});}
+ if(result.ok){await writeJson(kv,`betpro:marketing:x:contextual-outreach:post:v2:${selected.postId}`,{at:now,replyPostId:result.postId,targetAuthor:selected.authorUsername});await writeJson(kv,dailyKey,{count:num(daily.count)+1,postIds:[selected.postId,...(daily.postIds||[])].slice(0,10)});}
  return status;
 }
 export async function readXContextualOutreachStatus(env={}){return readJson(store(env),X_CONTEXTUAL_OUTREACH_STATUS_KEY,null);}
