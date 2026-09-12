@@ -3,6 +3,7 @@
 // Legacy Core and product handlers are injected unchanged from worker.js.
 
 import { handleHistoricalBackfillAdmin } from '../operations/historical-backfill-admin.js';
+import { handleFootballBlindBacktestAdmin } from '../operations/football-blind-backtest-admin.js';
 import { handleInternalPickAdmin } from '../operations/internal-pick-admin.js';
 import { handleOddsApiIoVerifyAdmin } from '../operations/odds-api-io-verify-admin.js';
 import { handleOddsApiIoBookmakerSelectionAdmin } from '../operations/odds-api-io-bookmaker-selection-admin.js';
@@ -309,6 +310,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       const url = new URL(request.url), p = url.pathname;
       if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
+      if (p.startsWith('/api/admin/backtest/football/')) return handleFootballBlindBacktestAdmin(request, env);
       if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
       if (p === '/api/admin/picks/audit-only-scan') return handlePrematchAuditOnlyScan(request, env);
       if (p === '/api/admin/picks/audit-only-diagnostic') return handleApiFootballMinimalDiagnostic(request, env);

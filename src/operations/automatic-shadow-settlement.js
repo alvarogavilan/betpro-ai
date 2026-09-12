@@ -4,6 +4,8 @@ import { normalizeTelegramDestinations, telegramTokenCandidates, publicTelegramC
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
 import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
+import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
+import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
@@ -36,6 +38,36 @@ function settle(record,home,away){const text=marketText(record),total=home+away,
  const explanation=`${opening} ${reason} La cuota y la evidencia originales quedan preservadas; el veredicto se calcula únicamente con el resultado oficial.`;
  return{ok:true,outcome,reason,explanation,score:{home,away,total},resolver:'deterministic_official_score_v4'};}
 
+function rapidSportFamily(record={}){
+  const sporting=record?.publication?.evidence?.sporting||record?.publication?.sportingEvidence||{};
+  const sport=clean(sporting.sport).toLowerCase();
+  if(sport==='table_tennis'||sport==='table-tennis')return'TABLE_TENNIS';
+  if(sport==='esports')return'ESPORTS';
+  return null;
+}
+async function rapidSportsFixtureResult(env,record,options={}){
+  const family=rapidSportFamily(record);
+  if(!family)return{ok:false,error:'RAPID_SPORTS_FAMILY_REQUIRED'};
+  const eventId=clean(record.fixtureId);
+  if(!eventId)return{ok:false,error:'FIXTURE_ID_REQUIRED'};
+  const raw=await readRapidSportsSettledEvent(env,family,eventId).catch(()=>null);
+  const normalized=raw?.normalized;
+  if(!normalized)return{ok:false,error:'RAPID_SPORTS_SETTLED_RECORD_NOT_FOUND'};
+  if(!normalized.settled)return{ok:false,error:'RAPID_SPORTS_EVENT_NOT_FINISHED'};
+  const pub=record.publication||{},market={marketName:pub.market,selection:pub.selection,line:pub.line};
+  const won=rapidSportsOutcomeFor(normalized,normalized,market);
+  if(won===null)return{ok:false,error:'RAPID_SPORTS_MARKET_OUTCOME_UNRESOLVED',permanent:true};
+  return{ok:true,family,outcome:won?'WON':'LOST',home:normalized?.score?.home??null,away:normalized?.score?.away??null,pointHistory:normalized.pointHistory||null,status:normalized.status||'FINISHED',source:'rapid_sports_settled_backfill',observedAt:normalized.capturedAt||new Date().toISOString()};
+}
+function settleRapidSports(record,official){
+  const pub=record.publication||{},market=clean(pub.market),selection=clean(pub.selection),line=pub.line,home=number(official.home),away=number(official.away),total=home!==null&&away!==null?home+away:null;
+  const scoreLabel=home!==null&&away!==null?`${home}-${away}`:'resultado registrado';
+  const lineLabel=line!==null&&line!==undefined&&line!==''?` línea ${line}`:'';
+  const reason=`Resultado oficial ${scoreLabel} registrado en el histórico de liquidación de deportes rápidos (Bet365) para ${market}${lineLabel} · selección ${selection}.`;
+  const opening=official.outcome==='WON'?'El pick quedó ganado.':'El pick quedó perdido.';
+  const explanation=`${opening} ${reason} La cuota y la evidencia originales quedan preservadas; el veredicto se calcula únicamente con el resultado oficial ya observado y almacenado por el backfill de deportes rápidos, nunca inventado.`;
+  return{ok:true,outcome:official.outcome,reason,explanation,score:{home,away,total},resolver:'deterministic_rapid_sports_settled_backfill_v1'};
+}
 
 function successfulTelegramDeliveries(record={}){
   const pools=[record?.delivery?.publicFanout,record?.telegram?.publicFanout,record?.telegram?.deliveries,record?.publicationDelivery?.telegram];
@@ -164,15 +196,19 @@ export async function runAutomaticShadowSettlement(env={},options={}){
  const records=await recordsToSettle(env,Math.max(1,Math.min(10,Number(env.BETPRO_AUTO_SETTLEMENT_LIMIT||5)))),results=[];
  for(const initialRecord of records){
   let record=initialRecord,resolved=resolvedFromSettlement(record),newlySettled=false,official=null;
+  const rapidFamily=rapidSportFamily(record);
   if(!resolved){
-    official=await fixtureResult(env,record.fixtureId,{...options,record});if(!official.ok){const attemptedAt=new Date(options.at??Date.now()).toISOString(),permanent=['FIXTURE_ID_REQUIRED','OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED','OFFICIAL_FIXTURE_IDENTITY_AMBIGUOUS'].includes(official.error),nextRetryAt=permanent?null:new Date((options.at??Date.now())+60*60*1000).toISOString();record={...record,settlementResolution:{status:'BLOCKED',blocker:official.error,attemptedAt,permanent,nextRetryAt}};await persistRecord(env,record);results.push({recordId:record.recordId,settled:false,blocker:official.error,permanent,nextRetryAt});continue;}
-    if(isCardMarket(record)){const cardEvidence=await officialCardEvidence(env,official,record,options);resolved=cardEvidence.ok?settleCardMarket(record,cardEvidence,official):{ok:false,blocker:cardEvidence.error||'OFFICIAL_CARD_EVIDENCE_REQUIRED'};}else resolved=settle(record,official.home,official.away);if(!resolved.ok){const attemptedAt=new Date(options.at??Date.now()).toISOString(),nextRetryAt=new Date((options.at??Date.now())+60*60*1000).toISOString();record={...record,settlementResolution:{status:'BLOCKED',blocker:resolved.blocker,attemptedAt,permanent:false,nextRetryAt}};await persistRecord(env,record);results.push({recordId:record.recordId,settled:false,blocker:resolved.blocker,nextRetryAt});continue;}
-    const historicalLearning=await archiveOfficialFixture(env,official,options),settledAt=new Date(options.at??Date.now()).toISOString(),settlement={settled:true,outcome:resolved.outcome,reason:resolved.reason,score:resolved.score,closingOdds:null,capturedOdds:number(record.odds??record.publication?.odds),clv:null,settledAt,source:'automatic_official_result',officialResult:{home:official.home,away:official.away,status:official.status,source:official.source,observedAt:official.observedAt,cardCounts:resolved.cardCounts||null,cardEvidenceSource:resolved.cardEvidenceSource||null},historicalLearning,explanation:resolved.explanation,resolver:resolved.resolver,publication:{telegram:{completed:false},x:{completed:false}}};
+    official=rapidFamily?await rapidSportsFixtureResult(env,record,{...options,record}):await fixtureResult(env,record.fixtureId,{...options,record});if(!official.ok){const attemptedAt=new Date(options.at??Date.now()).toISOString(),permanent=official.permanent===true||['FIXTURE_ID_REQUIRED','OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED','OFFICIAL_FIXTURE_IDENTITY_AMBIGUOUS','RAPID_SPORTS_FAMILY_REQUIRED'].includes(official.error),nextRetryAt=permanent?null:new Date((options.at??Date.now())+60*60*1000).toISOString();record={...record,settlementResolution:{status:'BLOCKED',blocker:official.error,attemptedAt,permanent,nextRetryAt}};await persistRecord(env,record);results.push({recordId:record.recordId,settled:false,blocker:official.error,permanent,nextRetryAt});continue;}
+    if(rapidFamily)resolved=settleRapidSports(record,official);else if(isCardMarket(record)){const cardEvidence=await officialCardEvidence(env,official,record,options);resolved=cardEvidence.ok?settleCardMarket(record,cardEvidence,official):{ok:false,blocker:cardEvidence.error||'OFFICIAL_CARD_EVIDENCE_REQUIRED'};}else resolved=settle(record,official.home,official.away);if(!resolved.ok){const attemptedAt=new Date(options.at??Date.now()).toISOString(),nextRetryAt=new Date((options.at??Date.now())+60*60*1000).toISOString();record={...record,settlementResolution:{status:'BLOCKED',blocker:resolved.blocker,attemptedAt,permanent:false,nextRetryAt}};await persistRecord(env,record);results.push({recordId:record.recordId,settled:false,blocker:resolved.blocker,nextRetryAt});continue;}
+    const historicalLearning=rapidFamily?{archived:true,attemptedAt:new Date(options.at??Date.now()).toISOString(),archivedAt:new Date(options.at??Date.now()).toISOString(),note:'NOT_APPLICABLE_RAPID_SPORTS_ALREADY_IN_SETTLED_BACKFILL'}:await archiveOfficialFixture(env,official,options),settledAt=new Date(options.at??Date.now()).toISOString(),settlement={settled:true,outcome:resolved.outcome,reason:resolved.reason,score:resolved.score,closingOdds:null,capturedOdds:number(record.odds??record.publication?.odds),clv:null,settledAt,source:rapidFamily?'automatic_rapid_sports_settled_backfill':'automatic_official_result',officialResult:{home:official.home,away:official.away,status:official.status,source:official.source,observedAt:official.observedAt,cardCounts:resolved.cardCounts||null,cardEvidenceSource:resolved.cardEvidenceSource||null},historicalLearning,explanation:resolved.explanation,resolver:resolved.resolver,publication:{telegram:{completed:false},x:{completed:false}}};
     const auditTrail=[...(Array.isArray(record.auditTrail)?record.auditTrail:[]),{event:'PICK_AUTOMATICALLY_SETTLED',at:settledAt,outcome:resolved.outcome,score:resolved.score,explanation:resolved.explanation,source:settlement.source,externalEffectsExecuted:false}];
     record={...record,state:SETTLED_STATE,outcome:resolved.outcome,closingOdds:null,clv:null,resultReason:resolved.reason,resultExplanation:resolved.explanation,settlement,auditTrail};
     await persistRecord(env,record);newlySettled=true;
   }
-  if(record?.settlement?.historicalLearning?.archived!==true){official=official||await fixtureResult(env,record.fixtureId,{...options,record});const historicalLearning=official?.ok?await archiveOfficialFixture(env,official,options):{archived:false,attemptedAt:new Date(timeMs(options.at)).toISOString(),nextRetryAt:new Date(timeMs(options.at)+60*60*1000).toISOString(),blocker:official?.error||'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE'};record={...record,settlement:{...record.settlement,historicalLearning}};await persistRecord(env,record);}
+  if(record?.settlement?.historicalLearning?.archived!==true){
+    if(rapidFamily){record={...record,settlement:{...record.settlement,historicalLearning:{archived:true,attemptedAt:new Date(timeMs(options.at)).toISOString(),archivedAt:new Date(timeMs(options.at)).toISOString(),note:'NOT_APPLICABLE_RAPID_SPORTS_ALREADY_IN_SETTLED_BACKFILL'}}};await persistRecord(env,record);}
+    else{official=official||await fixtureResult(env,record.fixtureId,{...options,record});const historicalLearning=official?.ok?await archiveOfficialFixture(env,official,options):{archived:false,attemptedAt:new Date(timeMs(options.at)).toISOString(),nextRetryAt:new Date(timeMs(options.at)+60*60*1000).toISOString(),blocker:official?.error||'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE'};record={...record,settlement:{...record.settlement,historicalLearning}};await persistRecord(env,record);}
+  }
   const telegram=await publishSettlementToTelegram(env,record,resolved,options).catch(error=>({ok:false,completed:false,error:clean(error?.message||error),externalEffectsExecuted:false}));
   const x=await publishSettlementToX(env,record,resolved,options).catch(error=>({ok:false,completed:false,error:clean(error?.message||error),externalEffectsExecuted:false}));
   const publishedAt=new Date(options.at??Date.now()).toISOString(),publication={telegram,x,completed:telegram.completed===true&&x.completed===true,updatedAt:publishedAt};
@@ -184,5 +220,5 @@ export async function runAutomaticShadowSettlement(env={},options={}){
  const settledCount=results.filter(r=>r.settled).length,newlySettledCount=results.filter(r=>r.newlySettled).length,blockers={};for(const result of results){const code=clean(result?.blocker||result?.error);if(code)blockers[code]=(blockers[code]||0)+1;}const runStatus={model:'betpro-automatic-settlement-run-v1',at:new Date(options.at??Date.now()).toISOString(),attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers};await env.LIVE_KV.put(SETTLEMENT_RUN_STATUS_KEY,JSON.stringify(runStatus));
  return{ok:true,attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true,operationalRunStatusPersisted:true}};
 }
-export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY};
+export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports};
 export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};
