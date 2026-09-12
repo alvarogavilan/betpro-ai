@@ -34,7 +34,7 @@ async function scan(env,nowMs=Date.now()){
   const candidates=(Array.isArray(rawReport.candidates)?rawReport.candidates:[]).map(normalizeCandidateIdentity);
   let exact={passed:[],failed:[],counts:{input:candidates.length,passed:0,failed:0},blockers:{}};
   try{exact=await verifyByPhase(env,candidates,nowMs);}catch(error){exact={passed:[],failed:[],counts:{input:candidates.length,passed:0,failed:candidates.length},blockers:{EXACT_GATE_EXCEPTION:1},error:String(error?.message||error)};}
-  const report={...rawReport,candidates,exactVerification:{counts:exact.counts,blockers:exact.blockers,error:exact.error||null,failed:exact.failed.slice(0,10).map(r=>({eventId:r.eventId,sport:r.sport,phase:r.phase,marketName:r.marketName,selection:r.selection,line:r.line,blockers:r?.exactBet365?.blockers||[]}))}};
+  const report={...rawReport,generatedAt:new Date(nowMs).toISOString(),generatedAtMs:Number(nowMs),candidates,exactVerification:{counts:exact.counts,blockers:exact.blockers,error:exact.error||null,failed:exact.failed.slice(0,10).map(r=>({eventId:r.eventId,sport:r.sport,phase:r.phase,marketName:r.marketName,selection:r.selection,line:r.line,blockers:r?.exactBet365?.blockers||[]}))}};
   let handoff={ok:false,attempted:false,candidatesReceived:0,results:[]};
   try{handoff=await handoffRapidSportsCandidates(env,exact.passed,{nowMs,limit:3});}catch(error){handoff={ok:false,attempted:false,candidatesReceived:exact.passed.length,results:[{error:String(error?.message||error)}]};}
   return persist(env,{...report,reviewHandoff:publicHandoff(handoff)});
