@@ -1,21 +1,29 @@
 import runtime,{Bet365LiveStreamDurableObject} from './live-prematch-entrypoint-v80.js';
 import {runCiencianoXGreenRecovery,STATUS_KEY as X_GREEN_RECOVERY_STATUS_KEY} from '../marketing/cienciano-x-green-recovery.js';
+import {fetchOwnXGrowthSnapshot,readXGrowthSnapshot} from '../marketing/x-growth-monitor.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 async function read(env,key){try{const raw=await store(env)?.get?.(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 async function runRecovery(env){return runCiencianoXGreenRecovery(env,{nowMs:Date.now()}).catch(error=>({ok:false,error:String(error?.message||error)}));}
+async function runGrowthMonitor(env,options={}){return fetchOwnXGrowthSnapshot(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 export default{
  async fetch(request,env,ctx){
   const path=new URL(request.url).pathname;
   if(path==='/health/x-cienciano-green-recovery')return read(env,X_GREEN_RECOVERY_STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));
+  if(path==='/health/x-growth-monitor')return readXGrowthSnapshot(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/api/operations/x-cienciano-green-recovery/force'){const result=await runRecovery(env);return json(result,result?.ok?200:500);}
+  if(path==='/api/operations/x-growth-monitor/force'){const result=await runGrowthMonitor(env,{force:true});return json(result,result?.ok?200:502);}
   return runtime.fetch(request,env,ctx);
  },
  scheduled(controller,env,ctx){
   const base=runtime.scheduled(controller,env,ctx);
-  const extra=Promise.resolve(base).catch(()=>null).then(()=>runRecovery(env));
+  const extra=Promise.resolve(base).catch(()=>null).then(async()=>{
+   const recovery=await runRecovery(env);
+   const growth=await runGrowthMonitor(env);
+   return{recovery,growth};
+  });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}
   return extra;
  }
