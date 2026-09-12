@@ -1,6 +1,8 @@
 const bet365Adapter = require('./odds-api-io-bet365-adapter');
 const { installSelectedConsensusRecovery } = require('./odds-api-io-selected-consensus');
+const { installBet365IndependentRecovery } = require('./odds-api-io-bet365-independent-recovery');
 installSelectedConsensusRecovery(bet365Adapter);
+installBet365IndependentRecovery(bet365Adapter);
 
 const DEFAULT_SEED_LIMIT = 12;
 const MAX_SEED_LIMIT = 12;
@@ -126,7 +128,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       const consensus = await bet365Adapter.fetchOddsApiIoConsensusFeed(consensusEnv, fetchImpl, nowMs, sampled);
       consensusDiscovery = consensus.discovery || null;
       for (const event of Array.isArray(consensus.events) ? consensus.events : []) {
-        events.push({ ...normalizeVerifiedProviderFixture(event), evidenceRole:'BET365_MULTI_BOOKMAKER_SEED' });
+        events.push({ ...normalizeVerifiedProviderFixture(event), evidenceRole:event.evidenceRole||'BET365_MULTI_BOOKMAKER_SEED' });
       }
     } catch (error) {
       const reason = clean(error?.message || error);
@@ -145,9 +147,11 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       fetchedAt:new Date(nowMs).toISOString(),
       events,
       discovery:{
-        mode:consensusDiscovery?.selectedBookmakerConsensus?.eventsAccepted>0
-          ?'bet365_catalog_selected_multi_bookmaker_consensus'
-          :'bet365_catalog_distributed_multi_bookmaker_consensus',
+        mode:events.some(event=>event.evidenceRole==='BET365_INDEPENDENT_RECOVERY')
+          ?'bet365_independent_recovery_after_empty_consensus'
+          :consensusDiscovery?.selectedBookmakerConsensus?.eventsAccepted>0
+            ?'bet365_catalog_selected_multi_bookmaker_consensus'
+            :'bet365_catalog_distributed_multi_bookmaker_consensus',
         candidatesReceived:candidates.length,
         candidatesExamined:consensusDiscovery?.candidatesExamined || 0,
         sampledEventIds:sampled.map(event=>event.id),
@@ -155,8 +159,8 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
         failures,
         consensus:consensusDiscovery,
         distributedCatalogueProbe:true,
-        stopsAfterFirstVerifiedConsensus:true,
-        bet365ReferenceOnly:false,
+        stopsAfterFirstVerifiedConsensus:false,
+        bet365ReferenceOnly:events.some(event=>event.evidenceRole==='BET365_INDEPENDENT_RECOVERY'),
         minimumBookmakersRequired:3,
         committeeStillRequired:true,
         humanReviewStillRequired:true
