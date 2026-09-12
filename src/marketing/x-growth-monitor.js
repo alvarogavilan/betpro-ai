@@ -1,8 +1,8 @@
 import { buildOAuth1Authorization, requiredOAuthSecrets, safeXApiError } from './x-controlled-publisher.js';
 
-export const X_GROWTH_MONITOR_KEY='betpro:marketing:x:growth-monitor:last:v2';
-export const X_GROWTH_HISTORY_KEY='betpro:marketing:x:growth-monitor:history:v2';
-export const X_GROWTH_ALERT_KEY='betpro:marketing:x:growth-monitor:last-alert:v2';
+export const X_GROWTH_MONITOR_KEY='betpro:marketing:x:growth-monitor:last:v3';
+export const X_GROWTH_HISTORY_KEY='betpro:marketing:x:growth-monitor:history:v3';
+export const X_GROWTH_ALERT_KEY='betpro:marketing:x:growth-monitor:last-alert:v3';
 const ME_URL='https://api.x.com/2/users/me';
 const text=v=>String(v??'').trim();
 const num=v=>Number.isFinite(Number(v))?Number(v):0;
@@ -14,7 +14,8 @@ function creds(env={}){const c=requiredOAuthSecrets(env);return c.consumerKey&&c
 function delta(current={},previous={}){const out={};for(const key of Object.keys(current))out[key]=num(current[key])-num(previous?.[key]);return out;}
 function metrics(m={}){return{likes:num(m.like_count),replies:num(m.reply_count),retweets:num(m.retweet_count),quotes:num(m.quote_count),impressions:num(m.impression_count)};}
 function sumMetrics(items=[]){return items.reduce((a,item)=>{for(const k of ['likes','replies','retweets','quotes','impressions'])a[k]+=num(item?.metrics?.[k]);return a;},{likes:0,replies:0,retweets:0,quotes:0,impressions:0});}
-function perPostDelta(current=[],previous=[]){const before=new Map(previous.map(item=>[text(item.id),item]));const totals={likes:0,replies:0,retweets:0,quotes:0,impressions:0,newPosts:0,postsWithGrowth:0};const items=[];for(const item of current){const prior=before.get(text(item.id));const d={};for(const k of ['likes','replies','retweets','quotes','impressions'])d[k]=Math.max(0,num(item.metrics?.[k])-num(prior?.metrics?.[k]));if(!prior)totals.newPosts+=1;const gained=['likes','replies','retweets','quotes','impressions'].some(k=>d[k]>0);if(gained)totals.postsWithGrowth+=1;for(const k of ['likes','replies','retweets','quotes','impressions'])totals[k]+=d[k];items.push({id:item.id,delta:d,newPost:!prior,gained});}return{totals,items};}
+export function classifyXContentTheme(value=''){const c=text(value).toLowerCase();if(/esport|cs2|counter.?strike|valorant|league of legends|\blol\b/.test(c))return'ESPORTS';if(/tenis de mesa|table tennis/.test(c))return'TABLE_TENNIS';if(/✅|green|acertad|ganad|resultado/.test(c))return'RESULT';if(/live|en directo|minuto|ritmo|corner|c[oó]rner|tarjeta|tiro a puerta/.test(c))return'LIVE';if(/value|\bev\b|cuota|precio/.test(c))return'VALUE';if(/f[uú]tbol|football|partido|laliga|champions|europa league/.test(c))return'FOOTBALL';return'OTHER';}
+function perPostDelta(current=[],previous=[]){const before=new Map(previous.map(item=>[text(item.id),item]));const totals={likes:0,replies:0,retweets:0,quotes:0,impressions:0,newPosts:0,postsWithGrowth:0};const items=[];for(const item of current){const prior=before.get(text(item.id));const d={};for(const k of ['likes','replies','retweets','quotes','impressions'])d[k]=Math.max(0,num(item.metrics?.[k])-num(prior?.metrics?.[k]));if(!prior)totals.newPosts+=1;const gained=['likes','replies','retweets','quotes','impressions'].some(k=>d[k]>0);if(gained)totals.postsWithGrowth+=1;for(const k of ['likes','replies','retweets','quotes','impressions'])totals[k]+=d[k];items.push({id:item.id,theme:item.theme||'OTHER',delta:d,newPost:!prior,gained});}return{totals,items};}
 
 async function signedGet(urlBase,params,credentials,fetchImpl){
  const authorization=buildOAuth1Authorization('GET',urlBase,credentials,{queryParams:params});
@@ -43,7 +44,7 @@ export async function fetchOwnXGrowthSnapshot(env={},options={}){
  const tweetsBase=`https://api.x.com/2/users/${encodeURIComponent(userId)}/tweets`;
  const tweets=await signedGet(tweetsBase,{max_results:'25','tweet.fields':'public_metrics,created_at'},credentials,fetchImpl);
  if(!tweets.ok)return{ok:false,blockers:['X_API_TWEETS_REJECTED'],httpStatus:tweets.httpStatus,apiError:tweets.error};
- const items=(Array.isArray(tweets.payload?.data)?tweets.payload.data:[]).map(tweet=>({id:text(tweet.id),createdAt:text(tweet.created_at)||null,metrics:metrics(tweet.public_metrics||{})})).filter(item=>item.id);
+ const items=(Array.isArray(tweets.payload?.data)?tweets.payload.data:[]).map(tweet=>{const content=text(tweet.text);return{id:text(tweet.id),createdAt:text(tweet.created_at)||null,text:content,theme:classifyXContentTheme(content),metrics:metrics(tweet.public_metrics||{})};}).filter(item=>item.id);
  const engagement=sumMetrics(items),postGrowth=perPostDelta(items,previous?.recentPosts?.items||[]);
  const pm=user.public_metrics||{};
  const account={followers:num(pm.followers_count),following:num(pm.following_count),tweets:num(pm.tweet_count),listed:num(pm.listed_count)};
@@ -57,4 +58,4 @@ export async function fetchOwnXGrowthSnapshot(env={},options={}){
 
 export async function readXGrowthSnapshot(env={}){return readJson(store(env),X_GROWTH_MONITOR_KEY,null);}
 
-export default{fetchOwnXGrowthSnapshot,readXGrowthSnapshot,X_GROWTH_MONITOR_KEY,X_GROWTH_HISTORY_KEY,X_GROWTH_ALERT_KEY};
+export default{fetchOwnXGrowthSnapshot,readXGrowthSnapshot,classifyXContentTheme,X_GROWTH_MONITOR_KEY,X_GROWTH_HISTORY_KEY,X_GROWTH_ALERT_KEY};
