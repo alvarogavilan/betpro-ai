@@ -1,4 +1,4 @@
-# Deployment marker: full-pick-funnel-recovery-2026-09-12-v10
+# Deployment marker: full-pick-funnel-recovery-2026-09-12-v11
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v69.js"
 compatibility_date = "2026-07-09"
@@ -43,8 +43,8 @@ BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "25"
 BETPRO_CURRENT_TEAM_NEWS_MAX_PER_CYCLE = "2"
 BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "true"
 BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
-BETPRO_LIVE_SCAN_LIMIT = "12"
-BETPRO_LIVE_BET365_QUERY_LIMIT = "2"
+BETPRO_LIVE_SCAN_LIMIT = "20"
+BETPRO_LIVE_BET365_QUERY_LIMIT = "8"
 BETPRO_LIVE_EMPTY_STATS_ATTEMPTS = "2"
 BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
