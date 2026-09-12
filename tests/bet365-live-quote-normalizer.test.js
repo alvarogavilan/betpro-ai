@@ -22,6 +22,17 @@ test('normalizes fresh Bet365 live quotes with exact market, selection and line'
   assert.equal(quotes[1].line,2.5);
 });
 
+test('treats Bet365 full_match as the same live full-match period for exact verification',()=>{
+  const quotes=normalizeBet365LiveQuotes(payload(),nowMs);
+  const corners=quotes.find(row=>row.market==='total_corners'&&row.line===9.5);
+  assert.ok(corners);
+  assert.equal(corners.period,'live');
+  const verified=verifyBet365LiveCandidate({ market:'corners_live',selection:'over',line:9.5 },quotes);
+  assert.equal(verified.verified,true);
+  assert.equal(verified.quote.period,'live');
+  assert.equal(verified.quote.decimalOdd,1.88);
+});
+
 test('rejects stale live quotes',()=>{
   const stale=new Date(nowMs-MAX_LIVE_QUOTE_AGE_MS-1).toISOString();
   assert.deepEqual(normalizeBet365LiveQuotes(payload(stale),nowMs),[]);
