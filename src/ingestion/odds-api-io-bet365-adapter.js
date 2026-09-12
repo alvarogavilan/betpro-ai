@@ -47,21 +47,37 @@ const MARKET_ALIASES = Object.freeze({
 // Bet365 completeness in governedConsensusMarket is mandatory, and every
 // line-bearing family added here is grouped by its EXACT line (never merging e.g. a 2.5
 // handicap with a 3.0 handicap as the same market) -- see LINE_GROUPED_MARKETS below.
+// 2026-09-12 (real production evidence, issue #837, explicit CEO request: "asegúrate que el
+// prematch cubre todo lo que hay, tiros, córners, tarjetas y todas las variables de cada
+// evento"): widened from a small hand-duplicated subset to every family
+// prematch-market-taxonomy.js's own AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES already considers a
+// first-class, real, deliverable market (excluding player-scoped families, which that taxonomy
+// itself never marks auto-eligible). total_goals_over_2_5 stays as its own fixed-2.5 special case
+// (11 real downstream consumers key off that exact name) alongside the new generic total_goals.
 const GOVERNED_PREMATCH_MARKETS = Object.freeze(new Set([
   'match_winner','both_teams_to_score','total_goals_over_2_5','total_goals',
-  'double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards'
+  'double_chance','draw_no_bet','asian_handicap','european_handicap',
+  'total_corners','asian_corners','corner_winner','team_corners',
+  'total_cards','asian_cards','card_winner','team_cards',
+  'total_shots','shots_on_target','team_shots','team_shots_on_target',
+  'team_total_goals','first_team_to_score','last_team_to_score','odd_even_goals','clean_sheet','win_to_nil'
 ]));
-// total_goals_over_2_5 is excluded here: pipelineCanonicalQuote() already fixes its line at
-// exactly 2.5, so every quote tagged with that market name shares one line by construction --
-// it never needs per-call line grouping. These five genuinely carry a variable real line.
-// 2026-09-12 (real production evidence, issue #837): the exact-2.5 special case below meant any
-// real Bet365 total_goals quote at another real line (1.5, 3.5, ...) was silently discarded here
-// -- never reaching odds-api.io Bet365-verified recovery at all -- while the taxonomy
-// (prematch-market-taxonomy.js) already treats plain 'total_goals' as a first-class, line-bearing
-// AUTO_ELIGIBLE family with its own generic over/under selection handling. total_goals is added
-// here as its own governed, line-grouped family alongside (never instead of) total_goals_over_2_5,
-// so the fixed-2.5 byte-identical path this module already guarantees stays completely unchanged.
-const LINE_GROUPED_MARKETS = Object.freeze(new Set(['asian_handicap','european_handicap','total_corners','total_cards','total_goals']));
+// Families whose real line varies per real Bet365 quote -- each exact line is its own market
+// (never merged with a different line, the same "Bet365-line-first" principle used everywhere
+// else in this pipeline). total_goals_over_2_5 is deliberately excluded: pipelineCanonicalQuote()
+// already fixes its line at exactly 2.5 by construction, so it never needs per-call grouping.
+const LINE_GROUPED_MARKETS = Object.freeze(new Set([
+  'asian_handicap','european_handicap','total_goals',
+  'total_corners','asian_corners','team_corners',
+  'total_cards','asian_cards','team_cards',
+  'total_shots','shots_on_target','team_shots','team_shots_on_target','team_total_goals'
+]));
+// Families where a single quote only identifies a real, distinct market once anchored to WHICH
+// team it's about (e.g. "home team total corners over 5.5" and "away team total corners over
+// 5.5" are two different real markets that happen to share family/selection/line) -- reuses
+// prematch-market-taxonomy.js's own TEAM_REQUIRED_FAMILIES so this module never drifts from the
+// single source of truth for which families carry that dimension.
+const TEAM_SCOPED_MARKETS = marketTaxonomy.TEAM_REQUIRED_FAMILIES;
 let pendingConsensusReferenceFeed = null;
 
 function clean(value) { return String(value || '').trim(); }
@@ -239,7 +255,17 @@ function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
 function quoteIdentity(quote = {}) {
   return [clean(quote.bookmaker).toLowerCase(),clean(quote.market),clean(quote.period || 'full_match'),clean(quote.selection),quote.line ?? '',clean(quote.team),clean(quote.player)].join('|');
 }
-const EXPANDED_GOVERNED_FAMILIES = Object.freeze(new Set(['double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards','total_goals']));
+// Every family governed here except the two hand-special-cased ones above (match_winner, btts)
+// and the fixed-2.5 total_goals_over_2_5 case below -- kept as ITS OWN set (not simply "every
+// GOVERNED_PREMATCH_MARKETS entry") so a market added to GOVERNED_PREMATCH_MARKETS in the future
+// must always be deliberately added here too, never silently inherited.
+const EXPANDED_GOVERNED_FAMILIES = Object.freeze(new Set([
+  'double_chance','draw_no_bet','asian_handicap','european_handicap','total_goals',
+  'total_corners','asian_corners','corner_winner','team_corners',
+  'total_cards','asian_cards','card_winner','team_cards',
+  'total_shots','shots_on_target','team_shots','team_shots_on_target',
+  'team_total_goals','first_team_to_score','last_team_to_score','odd_even_goals','clean_sheet','win_to_nil'
+]));
 function pipelineCanonicalQuote(quote = {}) {
   const family = marketTaxonomy.canonicalMarketFamily(quote.market || quote.family);
   if (family === 'match_winner') return { ...quote, market:'match_winner', family:'match_winner', period:quote.period || 'full_match' };
@@ -256,6 +282,11 @@ function pipelineCanonicalQuote(quote = {}) {
   const required = marketTaxonomy.requiredSelectionsForMarket({ family });
   const selection = clean(quote.selection);
   if (!required || !required.includes(selection)) return null;
+  // A team-scoped family (e.g. team_corners) with no resolved team can never be identified as a
+  // specific real market -- reject rather than guess which side it was about. The normalizer
+  // (bet365-market-normalizer-base.js's teamFrom()) already resolves this from the real payload
+  // whenever possible; ...quote below preserves whatever it found.
+  if (TEAM_SCOPED_MARKETS.has(family) && !clean(quote.team)) return null;
   const lineRequired = marketTaxonomy.LINE_REQUIRED_FAMILIES.has(family);
   const line = lineRequired ? marketTaxonomy.finiteLine(quote.line) : null;
   if (lineRequired && line === null) return null;
@@ -336,13 +367,15 @@ function requiredSelectionsFor(market) {
 // regardless of line") but must never be used to decide real consensus acceptance for a
 // line-bearing family -- governedConsensusMarket() below always supplies an exact line for
 // those.
-function completeBookmakersForMarket(odds = [], market = 'match_winner', line = null) {
+function completeBookmakersForMarket(odds = [], market = 'match_winner', line = null, team = null) {
   const requiredSelections = requiredSelectionsFor(market) || ['home','draw','away'];
   const filterByLine = LINE_GROUPED_MARKETS.has(market) && line !== null;
+  const filterByTeam = TEAM_SCOPED_MARKETS.has(market) && team !== null;
   const groups = new Map();
   for (const quote of odds) {
     if (clean(quote.market) !== market) continue;
     if (filterByLine && Number(quote.line) !== Number(line)) continue;
+    if (filterByTeam && clean(quote.team) !== team) continue;
     // Canonicalized (issue #837, 2026-08-07): a Bet365 feed-tier duplicate (e.g. "Bet365 (no
     // latency)") from ANY provider must collapse into the same 'bet365' key here too, or a
     // cross-provider third-bookmaker attempt could count the same real brand twice.
@@ -358,26 +391,48 @@ function completeBookmakersForMarket(odds = [], market = 'match_winner', line = 
 // were the same market, exactly the identity-mixing this must never do. Anchored on Bet365's
 // own quoted line(s) for that family (the "Bet365-line-first" principle already used
 // elsewhere in this pipeline for the same reason): a line Bet365 never quotes could never
-// pass Bet365 verification downstream anyway.
-function bet365LinesForMarket(odds = [], market) {
+// pass Bet365 verification downstream anyway. `team` narrows to Bet365's own lines for that
+// specific team on a team-scoped family (e.g. home team_corners might genuinely be quoted at a
+// different line than away team_corners) -- omitted for non-team-scoped families.
+function bet365LinesForMarket(odds = [], market, team = null) {
   const lines = new Set();
   for (const quote of odds) {
     if (clean(quote.market) !== market || canonicalBookmakerKey(quote.bookmaker) !== 'bet365') continue;
+    if (team !== null && clean(quote.team) !== team) continue;
     if (quote.line !== undefined && quote.line !== null && Number.isFinite(Number(quote.line))) lines.add(Number(quote.line));
   }
   return [...lines];
 }
+// Same "anchor on Bet365's own real dimension" principle as bet365LinesForMarket, but for WHICH
+// team a team-scoped family is about -- "home team corners" and "away team corners" are two
+// distinct real markets that happen to share family/selection/line, so a team Bet365 never
+// quotes for this market could never pass verification anyway.
+function bet365TeamsForMarket(odds = [], market) {
+  const teams = new Set();
+  for (const quote of odds) {
+    if (clean(quote.market) !== market || canonicalBookmakerKey(quote.bookmaker) !== 'bet365') continue;
+    const team = clean(quote.team);
+    if (team === 'home' || team === 'away') teams.add(team);
+  }
+  return [...teams];
+}
+function candidateMarketsFor(odds, market) {
+  if (!TEAM_SCOPED_MARKETS.has(market)) {
+    return LINE_GROUPED_MARKETS.has(market)
+      ? bet365LinesForMarket(odds, market).map(line => ({ line, team:null }))
+      : [{ line:null, team:null }];
+  }
+  const teams = bet365TeamsForMarket(odds, market);
+  return LINE_GROUPED_MARKETS.has(market)
+    ? teams.flatMap(team => bet365LinesForMarket(odds, market, team).map(line => ({ line, team })))
+    : teams.map(team => ({ line:null, team }));
+}
 function governedConsensusMarket(odds = []) {
   for (const market of GOVERNED_PREMATCH_MARKETS) {
-    if (LINE_GROUPED_MARKETS.has(market)) {
-      for (const line of bet365LinesForMarket(odds, market)) {
-        const books = completeBookmakersForMarket(odds, market, line);
-        if (books.has('bet365')) return { market, line, bookmakers:books };
-      }
-      continue;
+    for (const { line, team } of candidateMarketsFor(odds, market)) {
+      const books = completeBookmakersForMarket(odds, market, line, team);
+      if (books.has('bet365')) return { market, ...(line !== null ? { line } : {}), ...(team !== null ? { team } : {}), bookmakers:books };
     }
-    const books = completeBookmakersForMarket(odds, market);
-    if (books.has('bet365')) return { market, bookmakers:books };
   }
   return null;
 }
@@ -385,22 +440,17 @@ function governedConsensusMarket(odds = []) {
 // that reaches real 3-bookmaker/Bet365 consensus (in GOVERNED_PREMATCH_MARKETS iteration
 // order) -- it never asks whether another governed family ALSO reached genuine consensus on
 // the same fixture. allGovernedConsensusMarkets() answers exactly that, using the identical
-// per-family consensus/line rules as governedConsensusMarket(), so every entry it returns is a
-// real, equally-verified alternative -- never a fabricated one. Selection behavior itself is
-// deliberately left unchanged (still first-match, to avoid destabilizing the tested
+// per-family consensus/line/team rules as governedConsensusMarket(), so every entry it returns
+// is a real, equally-verified alternative -- never a fabricated one. Selection behavior itself
+// is deliberately left unchanged (still first-match, to avoid destabilizing the tested
 // acceptance path); this only surfaces what else was ALSO real for honest comparison.
 function allGovernedConsensusMarkets(odds = []) {
   const results = [];
   for (const market of GOVERNED_PREMATCH_MARKETS) {
-    if (LINE_GROUPED_MARKETS.has(market)) {
-      for (const line of bet365LinesForMarket(odds, market)) {
-        const books = completeBookmakersForMarket(odds, market, line);
-        if (books.has('bet365')) results.push({ market, line, bookmakers:books });
-      }
-      continue;
+    for (const { line, team } of candidateMarketsFor(odds, market)) {
+      const books = completeBookmakersForMarket(odds, market, line, team);
+      if (books.has('bet365')) results.push({ market, ...(line !== null ? { line } : {}), ...(team !== null ? { team } : {}), bookmakers:books });
     }
-    const books = completeBookmakersForMarket(odds, market);
-    if (books.has('bet365')) results.push({ market, bookmakers:books });
   }
   return results;
 }

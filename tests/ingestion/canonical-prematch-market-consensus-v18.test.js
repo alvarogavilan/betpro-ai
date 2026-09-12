@@ -181,6 +181,102 @@ test('total_goals at a non-2.5 real Bet365 line reaches consensus, anchored on t
   assert.equal(governedConsensusMarket(mergeConsensusOdds([],goals25)).market,'total_goals_over_2_5');
 });
 
+// 2026-09-12 (explicit CEO request: "asegúrate que el prematch cubre todo lo que hay, tiros,
+// córners, tarjetas y todas las variables de cada evento") -- widened GOVERNED_PREMATCH_MARKETS
+// from a small hand-duplicated subset to every family prematch-market-taxonomy.js's own
+// AUTO_ELIGIBLE_PREMATCH_MARKET_FAMILIES considers real and deliverable. Non-team-scoped,
+// line-bearing families (shots) work exactly like the already-proven total_corners/total_cards.
+test('total_shots and shots_on_target (real shot-volume markets) reach consensus like any other line-grouped family',()=>{
+  const shots=['over','under'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'total_shots',selection,line:22.5,decimalOdd:1.9,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'total_shots',selection,line:22.5,decimalOdd:1.88,timestamp:fresh}
+  ]);
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],shots)).market,'total_shots');
+  const onTarget=['over','under'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'shots_on_target',selection,line:8.5,decimalOdd:1.95,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'shots_on_target',selection,line:8.5,decimalOdd:1.9,timestamp:fresh}
+  ]);
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],onTarget)).market,'shots_on_target');
+});
+
+// A no-line, team-scoped family: yes/no anchored on a specific team.
+test('clean_sheet and win_to_nil are anchored on the exact team Bet365 quotes them for, never conflated with the other team',()=>{
+  const homeCleanSheet=[
+    {bookmaker:'Bet365',market:'clean_sheet',selection:'yes',team:'home',decimalOdd:2.5,timestamp:fresh},
+    {bookmaker:'Bet365',market:'clean_sheet',selection:'no',team:'home',decimalOdd:1.5,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'clean_sheet',selection:'yes',team:'home',decimalOdd:2.55,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'clean_sheet',selection:'no',team:'home',decimalOdd:1.48,timestamp:fresh},
+    // Away side: Bet365 only ever quotes "yes" -- genuinely incomplete, must never borrow "no" from home.
+    {bookmaker:'Bet365',market:'clean_sheet',selection:'yes',team:'away',decimalOdd:3.0,timestamp:fresh}
+  ];
+  const merged=mergeConsensusOdds([],homeCleanSheet);
+  const homeConsensus=completeBookmakersForMarket(merged,'clean_sheet',null,'home');
+  assert.equal(homeConsensus.has('bet365'),true);
+  const awayConsensus=completeBookmakersForMarket(merged,'clean_sheet',null,'away');
+  assert.equal(awayConsensus.has('bet365'),false,'away clean_sheet is genuinely incomplete and must not inherit the home side\'s "no" selection');
+  const winToNil=['yes','no'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'win_to_nil',selection,team:'away',decimalOdd:2.0,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'win_to_nil',selection,team:'away',decimalOdd:2.02,timestamp:fresh}
+  ]);
+  const winToNilConsensus=governedConsensusMarket(mergeConsensusOdds([],winToNil));
+  assert.equal(winToNilConsensus.market,'win_to_nil');
+  assert.equal(winToNilConsensus.team,'away');
+});
+
+// A team-scoped family that ALSO carries a line -- the hardest real case: home and away can
+// genuinely be quoted at different lines, and neither must ever be treated as complete using
+// the other side's selections or line.
+test('team_corners requires Bet365 complete on the exact team AND exact line, home and away never conflated',()=>{
+  const rows=[
+    ...['over','under'].map(selection=>({bookmaker:'Bet365',market:'team_corners',selection,team:'home',line:5.5,decimalOdd:1.9,timestamp:fresh})),
+    ...['over','under'].map(selection=>({bookmaker:'Winamax FR',market:'team_corners',selection,team:'home',line:5.5,decimalOdd:1.88,timestamp:fresh})),
+    // Away: Bet365 only quotes "over" at a DIFFERENT line (4.5) -- genuinely incomplete.
+    {bookmaker:'Bet365',market:'team_corners',selection:'over',team:'away',line:4.5,decimalOdd:2.1,timestamp:fresh}
+  ];
+  const merged=mergeConsensusOdds([],rows);
+  const consensus=governedConsensusMarket(merged);
+  assert.equal(consensus.market,'team_corners');
+  assert.equal(consensus.team,'home');
+  assert.equal(consensus.line,5.5);
+  assert.equal(completeBookmakersForMarket(merged,'team_corners',4.5,'away').has('bet365'),false);
+  assert.equal(completeBookmakersForMarket(merged,'team_corners',5.5,'away').has('bet365'),false,'away must never borrow the home side\'s line or selections');
+});
+
+test('team_cards mirrors team_corners exact team+line anchoring',()=>{
+  const rows=['over','under'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'team_cards',selection,team:'away',line:2.5,decimalOdd:1.85,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'team_cards',selection,team:'away',line:2.5,decimalOdd:1.82,timestamp:fresh}
+  ]);
+  const consensus=governedConsensusMarket(mergeConsensusOdds([],rows));
+  assert.equal(consensus.market,'team_cards');
+  assert.equal(consensus.team,'away');
+  assert.equal(consensus.line,2.5);
+});
+
+// 3-way, no-line families (corner_winner/card_winner) share match_winner's shape.
+test('corner_winner and card_winner reach consensus like match_winner once Bet365 is genuinely complete',()=>{
+  const cornerWinner=['home','draw','away'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'corner_winner',selection,decimalOdd:2.3,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'corner_winner',selection,decimalOdd:2.35,timestamp:fresh}
+  ]);
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],cornerWinner)).market,'corner_winner');
+  const cardWinner=['home','draw','away'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'card_winner',selection,decimalOdd:2.4,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'card_winner',selection,decimalOdd:2.42,timestamp:fresh}
+  ]);
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],cardWinner)).market,'card_winner');
+});
+
+// A quote for a team-scoped family with no resolved team can never be identified as a specific
+// real market -- must fail closed, never guess which side it was about.
+test('a team-scoped quote with no resolved team is rejected outright, never guessed',()=>{
+  const unresolved=pipelineCanonicalQuote({market:'team_corners',selection:'over',line:5.5,decimalOdd:1.9});
+  assert.equal(unresolved,null);
+  const resolved=pipelineCanonicalQuote({market:'team_corners',selection:'over',line:5.5,team:'home',decimalOdd:1.9});
+  assert.equal(resolved.market,'team_corners');
+  assert.equal(resolved.team,'home');
+});
+
 test('selected-account recovery accepts complete BTTS consensus without spending API-Football quota',async()=>{
   let apiFootballCalls=0;
   const fetchImpl=async url=>{
