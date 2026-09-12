@@ -1,4 +1,4 @@
-# Deployment marker: restore-x-settlement-growth-2026-09-13-v26
+# Deployment marker: enable-governed-x-growth-2026-09-13-v27
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v80.js"
 compatibility_date = "2026-07-09"
@@ -33,7 +33,7 @@ BETPRO_BET365_FOOTBALL_MIRROR_EVENT_LIMIT = "40"
 BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED = "false"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
-BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "false"
+BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
 BETPRO_X_AUTOMATIC_DAILY_LIMIT = "4"
 BETPRO_X_AUTOMATIC_MIN_SPACING_MINUTES = "90"
 BETPRO_X_GROWTH_CYCLE_INTERVAL_MINUTES = "60"
