@@ -20,13 +20,13 @@ async function markAutoPrematchRun(env,ms){return markRunFor(env,ESPORTS_PREMATC
 async function runScheduledEsportsPrematchMirror(env={},nowMs=Date.now()){
   const last=await lastRunFor(env,ESPORTS_PREMATCH_AUTO_LAST_RUN_KEY);if(nowMs-last<PREMATCH_AUTO_INTERVAL_MS)return{ok:true,skipped:true,reason:'PREMATCH_AUTO_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};
   await markRunFor(env,ESPORTS_PREMATCH_AUTO_LAST_RUN_KEY,nowMs);
-  try{return await runBet365EsportsPrematchMirror(env,{limit:20,horizonHours:24,nowMs});}
+  try{return await runBet365EsportsPrematchMirror(env,{limit:50,horizonHours:24,nowMs});}
   catch(error){return{ok:false,at:new Date(nowMs).toISOString(),reason:text(error?.message||error)||'esports_prematch_auto_failed'};}
 }
 async function runScheduledTableTennisPrematchMirror(env={},nowMs=Date.now()){
   const last=await lastRunFor(env,TT_PREMATCH_AUTO_LAST_RUN_KEY);if(nowMs-last<PREMATCH_AUTO_INTERVAL_MS)return{ok:true,skipped:true,reason:'PREMATCH_AUTO_INTERVAL_NOT_ELAPSED',lastRunAt:last?new Date(last).toISOString():null};
   await markRunFor(env,TT_PREMATCH_AUTO_LAST_RUN_KEY,nowMs);
-  try{return await runBet365TableTennisPrematchMirror(env,{limit:20,horizonHours:24,nowMs});}
+  try{return await runBet365TableTennisPrematchMirror(env,{limit:40,horizonHours:24,nowMs});}
   catch(error){return{ok:false,at:new Date(nowMs).toISOString(),reason:text(error?.message||error)||'table_tennis_prematch_auto_failed'};}
 }
 async function prematchHealth(env,sport,statusReader,key){const [status,index,last]=await Promise.all([statusReader(env),readBet365MultisportMirrorIndex(env,sport),lastRunFor(env,key)]);const events=Array.isArray(index?.events)?index.events:[];return json({ok:Boolean(status?.ok),mode:`BET365_${sport.toUpperCase().replace('-','_')}_PREMATCH_RAW_MIRROR`,bookmaker:'Bet365',sport,pickGenerationEnabled:false,autoSchedule:{enabled:true,intervalMinutes:60,lastRunAt:last?new Date(last).toISOString():null},updatedAt:status?.at||index?.updatedAt||null,eventsTracked:events.length,lastCycle:status||null});}
