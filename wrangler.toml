@@ -1,6 +1,6 @@
-# Deployment marker: single-canonical-settlement-2026-09-12-v21
+# Deployment marker: single-canonical-settlement-2026-09-12-v22
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v73.js"
+main = "src/runtime/live-prematch-entrypoint-v76.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
