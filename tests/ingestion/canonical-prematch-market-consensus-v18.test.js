@@ -26,7 +26,18 @@ function response(payload,status=200){return{ok:status>=200&&status<300,status,j
 test('maps internal market families to the exact feed-pipeline contract',()=>{
   assert.equal(pipelineCanonicalQuote({market:'btts',selection:'yes',decimalOdd:1.8}).market,'both_teams_to_score');
   assert.equal(pipelineCanonicalQuote({market:'total_goals',line:2.5,selection:'over',decimalOdd:1.9}).market,'total_goals_over_2_5');
-  assert.equal(pipelineCanonicalQuote({market:'total_goals',line:3.5,selection:'over',decimalOdd:2.1}),null);
+  // 2026-09-12 (real production evidence, issue #837): a real Bet365 total_goals quote at any
+  // OTHER real line (not just the historical fixed 2.5) previously never got a canonical mapping
+  // at all here -- silently discarded before ever reaching odds-api.io Bet365-verified recovery,
+  // a real contributor to `stale_quote` rejections since that line could then never be refreshed
+  // through this path. It now survives as its own governed, line-grouped 'total_goals' family,
+  // exactly like every other variable-line family (asian_handicap, total_corners, ...) --
+  // total_goals_over_2_5's fixed-2.5 mapping above is completely unchanged.
+  const otherLineGoals=pipelineCanonicalQuote({market:'total_goals',line:3.5,selection:'over',decimalOdd:2.1});
+  assert.equal(otherLineGoals.market,'total_goals');
+  assert.equal(otherLineGoals.line,3.5);
+  assert.equal(pipelineCanonicalQuote({market:'total_goals',line:3.5,selection:'not_a_real_selection',decimalOdd:2.1}),null);
+  assert.equal(pipelineCanonicalQuote({market:'total_goals',selection:'over',decimalOdd:2.1}),null);
   // 2026-08-03 (1X2-bias fix): double_chance (and draw_no_bet/asian_handicap/
   // european_handicap/total_corners/total_cards) are no longer discarded -- they were the
   // actual structural cause of 1X2 dominating every survivor, not merely a provider capacity
@@ -143,6 +154,31 @@ test('draw_no_bet and total_corners also produce valid canonical quotes eligible
   const cornersConsensus=governedConsensusMarket(mergeConsensusOdds([],corners));
   assert.equal(cornersConsensus.market,'total_corners');
   assert.equal(cornersConsensus.line,9.5);
+});
+
+// 2026-09-12 (real production evidence, issue #837): total_goals at any real Bet365-quoted line
+// other than 2.5 now reaches real consensus exactly like every other variable-line family --
+// it previously could never survive pipelineCanonicalQuote() at all, so a genuine, complete
+// Bet365 quote at (say) 3.5 total goals was silently discarded before ever being evaluated.
+test('total_goals at a non-2.5 real Bet365 line reaches consensus, anchored on that exact line',()=>{
+  const goals35=['over','under'].flatMap(selection=>[
+    {bookmaker:'Bet365',market:'total_goals',selection,line:3.5,decimalOdd:1.85,timestamp:fresh},
+    {bookmaker:'Winamax FR',market:'total_goals',selection,line:3.5,decimalOdd:1.87,timestamp:fresh}
+  ]);
+  const consensus=governedConsensusMarket(mergeConsensusOdds([],goals35));
+  assert.equal(consensus.market,'total_goals');
+  assert.equal(consensus.line,3.5);
+  // Bet365 missing one of its own selections on this line still fails closed.
+  const bet365Incomplete=goals35.filter(row=>!(row.bookmaker==='Bet365'&&row.selection==='under'));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],bet365Incomplete)),null);
+  // A Bet365 quote complete on 3.5 must never be conflated with a different real line (1.5) --
+  // each line is a distinct market, per LINE_GROUPED_MARKETS.
+  const onlyOnDifferentLine=['over','under'].map(selection=>({bookmaker:'Bet365',market:'total_goals',selection,line:1.5,decimalOdd:1.6,timestamp:fresh}));
+  assert.equal(completeBookmakersForMarket(mergeConsensusOdds([],onlyOnDifferentLine),'total_goals',3.5).size,0);
+  // The historical fixed-2.5 mapping is completely unaffected by total_goals now also being a
+  // LINE_GROUPED_MARKETS entry -- it still becomes total_goals_over_2_5, never plain total_goals.
+  const goals25=['over','under'].map(selection=>({bookmaker:'Bet365',market:'total_goals',selection,line:2.5,decimalOdd:1.9,timestamp:fresh}));
+  assert.equal(governedConsensusMarket(mergeConsensusOdds([],goals25)).market,'total_goals_over_2_5');
 });
 
 test('selected-account recovery accepts complete BTTS consensus without spending API-Football quota',async()=>{

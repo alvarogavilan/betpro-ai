@@ -48,13 +48,20 @@ const MARKET_ALIASES = Object.freeze({
 // line-bearing family added here is grouped by its EXACT line (never merging e.g. a 2.5
 // handicap with a 3.0 handicap as the same market) -- see LINE_GROUPED_MARKETS below.
 const GOVERNED_PREMATCH_MARKETS = Object.freeze(new Set([
-  'match_winner','both_teams_to_score','total_goals_over_2_5',
+  'match_winner','both_teams_to_score','total_goals_over_2_5','total_goals',
   'double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards'
 ]));
 // total_goals_over_2_5 is excluded here: pipelineCanonicalQuote() already fixes its line at
 // exactly 2.5, so every quote tagged with that market name shares one line by construction --
-// it never needs per-call line grouping. These four genuinely carry a variable real line.
-const LINE_GROUPED_MARKETS = Object.freeze(new Set(['asian_handicap','european_handicap','total_corners','total_cards']));
+// it never needs per-call line grouping. These five genuinely carry a variable real line.
+// 2026-09-12 (real production evidence, issue #837): the exact-2.5 special case below meant any
+// real Bet365 total_goals quote at another real line (1.5, 3.5, ...) was silently discarded here
+// -- never reaching odds-api.io Bet365-verified recovery at all -- while the taxonomy
+// (prematch-market-taxonomy.js) already treats plain 'total_goals' as a first-class, line-bearing
+// AUTO_ELIGIBLE family with its own generic over/under selection handling. total_goals is added
+// here as its own governed, line-grouped family alongside (never instead of) total_goals_over_2_5,
+// so the fixed-2.5 byte-identical path this module already guarantees stays completely unchanged.
+const LINE_GROUPED_MARKETS = Object.freeze(new Set(['asian_handicap','european_handicap','total_corners','total_cards','total_goals']));
 let pendingConsensusReferenceFeed = null;
 
 function clean(value) { return String(value || '').trim(); }
@@ -232,13 +239,17 @@ function normalizeAlternativeMarkets(payload = {}, nowMs = Date.now()) {
 function quoteIdentity(quote = {}) {
   return [clean(quote.bookmaker).toLowerCase(),clean(quote.market),clean(quote.period || 'full_match'),clean(quote.selection),quote.line ?? '',clean(quote.team),clean(quote.player)].join('|');
 }
-const EXPANDED_GOVERNED_FAMILIES = Object.freeze(new Set(['double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards']));
+const EXPANDED_GOVERNED_FAMILIES = Object.freeze(new Set(['double_chance','draw_no_bet','asian_handicap','european_handicap','total_corners','total_cards','total_goals']));
 function pipelineCanonicalQuote(quote = {}) {
   const family = marketTaxonomy.canonicalMarketFamily(quote.market || quote.family);
   if (family === 'match_winner') return { ...quote, market:'match_winner', family:'match_winner', period:quote.period || 'full_match' };
   if (family === 'btts') return { ...quote, market:'both_teams_to_score', family:'both_teams_to_score', period:quote.period || 'full_match' };
-  if (family === 'total_goals') {
-    if (marketTaxonomy.finiteLine(quote.line) !== 2.5) return null;
+  // total_goals at exactly the 2.5 line keeps its historical, byte-identical mapping to the
+  // dedicated total_goals_over_2_5 family (see the 11 real downstream consumers of that exact
+  // family name). Any OTHER real Bet365-quoted line (1.5, 3.5, ...) previously had no path
+  // through this module at all -- falls through below to be governed generically like every
+  // other line-bearing family (asian_handicap, total_corners, ...), never merged with the 2.5 case.
+  if (family === 'total_goals' && marketTaxonomy.finiteLine(quote.line) === 2.5) {
     return { ...quote, market:'total_goals_over_2_5', family:'total_goals_over_2_5', period:quote.period || 'full_match', line:2.5 };
   }
   if (!EXPANDED_GOVERNED_FAMILIES.has(family)) return null;
