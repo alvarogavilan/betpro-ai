@@ -147,12 +147,12 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
     referenceCandidatesExamined++;
     try {
       const { payload } = await bet365Adapter.fetchBet365Reference(apiKey, event, fetchImpl);
-      const odds = bet365Adapter.normalizeMoneyline(event, payload, nowMs);
+      const odds = bet365Adapter.normalizeBet365Markets(event, payload, nowMs);
       if (odds.length) {
-        events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED' });
+        events.push({ ...event, odds, evidenceRole:'BET365_REFERENCE_SEED_ALL_GOVERNED_MARKETS' });
         break;
       }
-      failures.push({ eventId:event.id || null, reason:'BET365_FRESH_MONEYLINE_MISSING', stage:'REFERENCE_FALLBACK' });
+      failures.push({ eventId:event.id || null, reason:'BET365_FRESH_GOVERNED_MARKETS_MISSING', stage:'REFERENCE_FALLBACK' });
     } catch (error) {
       const reason = clean(error?.message || error);
       failures.push({ eventId:event.id || null, reason, stage:'REFERENCE_FALLBACK' });
@@ -185,6 +185,7 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       distributedCatalogueProbe:true,
       stopsAfterFirstVerifiedEvent:true,
       bet365ReferenceOnly:true,
+      preservedAllGovernedBet365Markets:true,
       minimumBookmakersRequired:3,
       committeeStillRequired:true,
       humanReviewStillRequired:true
