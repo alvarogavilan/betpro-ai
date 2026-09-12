@@ -1,6 +1,7 @@
 import runtime,{Bet365LiveStreamDurableObject} from './live-prematch-entrypoint-v80.js';
 import {runCiencianoXGreenRecovery,STATUS_KEY as X_GREEN_RECOVERY_STATUS_KEY} from '../marketing/cienciano-x-green-recovery.js';
 import {fetchOwnXGrowthSnapshot,readXGrowthSnapshot} from '../marketing/x-growth-monitor.js';
+import {runXEngagementBoost,readXEngagementBoostStatus} from '../marketing/x-engagement-boost.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
@@ -8,13 +9,16 @@ async function read(env,key){try{const raw=await store(env)?.get?.(key);return r
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
 async function runRecovery(env){return runCiencianoXGreenRecovery(env,{nowMs:Date.now()}).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runGrowthMonitor(env,options={}){return fetchOwnXGrowthSnapshot(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
+async function runEngagementBoost(env,options={}){return runXEngagementBoost(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 export default{
  async fetch(request,env,ctx){
   const path=new URL(request.url).pathname;
   if(path==='/health/x-cienciano-green-recovery')return read(env,X_GREEN_RECOVERY_STATUS_KEY).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-growth-monitor')return readXGrowthSnapshot(env).then(status=>json({ok:Boolean(status),status},status?200:404));
+  if(path==='/health/x-engagement-boost')return readXEngagementBoostStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/api/operations/x-cienciano-green-recovery/force'){const result=await runRecovery(env);return json(result,result?.ok?200:500);}
   if(path==='/api/operations/x-growth-monitor/force'){const result=await runGrowthMonitor(env,{force:true});return json(result,result?.ok?200:502);}
+  if(path==='/api/operations/x-engagement-boost/force'){const result=await runEngagementBoost(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   return runtime.fetch(request,env,ctx);
  },
  scheduled(controller,env,ctx){
@@ -22,7 +26,8 @@ export default{
   const extra=Promise.resolve(base).catch(()=>null).then(async()=>{
    const recovery=await runRecovery(env);
    const growth=await runGrowthMonitor(env);
-   return{recovery,growth};
+   const engagement=await runEngagementBoost(env,{nowMs:Date.now()});
+   return{recovery,growth,engagement};
   });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}
   return extra;
