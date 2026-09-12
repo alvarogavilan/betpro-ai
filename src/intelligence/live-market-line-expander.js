@@ -30,7 +30,7 @@ function normalizedPeriod(value){
   const raw=String(value??'').trim().toLowerCase();
   if(['1h','first_half','first half','ht'].includes(raw)) return '1h';
   if(['2h','second_half','second half'].includes(raw)) return '2h';
-  if(['live','full_match','full match','match','ft'].includes(raw)) return raw==='full_match'||raw==='full match'?'full_match':'live';
+  if(['live','full_match','full match','match','full time','ft','in play','in-play'].includes(raw)) return 'live';
   return raw;
 }
 function quoteMarketForCandidate(candidate={}){ return QUOTE_MARKET_BY_CANDIDATE[candidate?.market]||candidate?.market||null; }
