@@ -43,7 +43,8 @@ async function funnelText(env){
  lines.push('','FAMILY SURVIVAL');
  for(const row of (report.families||[]).slice(0,30)){
   const reject=Object.entries(row.rejectionReasons||{}).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,3).map(([k,v])=>`${k}:${v}`).join(',');
-  lines.push(` - ${row.family} | requested=${row.requested} normalized=${row.normalized} bet365=${row.bet365Verified} identity=${row.exactIdentity} eligible=${row.structurallyEligible} committee=${row.committeeApproved} review=${row.humanReviewReady} | rejects=${reject||'none'}`);
+  const b=row.blocked||{};
+  lines.push(` - ${row.family} | observed=${row.requested} normalized=${row.normalized} bet365=${row.bet365Verified} identity=${row.exactIdentity} ready=${row.structurallyEligible} committee=${row.committeeApproved} candidates=${row.humanReviewReady} | freshness=${b.freshness||0} history=${b.history||0} identityBlocked=${b.identity||0} ev=${b.ev||0} committeeBlocked=${b.committee||0} bet365Blocked=${b.bet365||0} exploratory=${b.exploratory||0} | topBlocker=${row.topBlocker||'none'}:${row.topBlockerCount||0} | rejects=${reject||'none'}`);
  }
  lines.push('',`ExploratoryOnly=${report.diagnosis?.exploratoryOnly||0} | MarketIncomplete=${report.diagnosis?.marketIncomplete||0} | StaleQuote=${report.diagnosis?.staleQuote||0} | Bet365Missing=${report.diagnosis?.bet365VerificationRequired||0}`);
  lines.push('Safety: read-only, zero provider calls, no odds/secrets, no gate changes.');
