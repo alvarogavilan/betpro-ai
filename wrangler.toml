@@ -1,6 +1,6 @@
-# Deployment marker: chimbarongo-green-2026-09-12-v15
+# Deployment marker: rapid-prematch-zero-touch-2026-09-12-v16
 name = "betpro-ai-os-dev"
-main = "src/runtime/live-prematch-entrypoint-v72.js"
+main = "src/runtime/live-prematch-entrypoint-v73.js"
 compatibility_date = "2026-07-09"
 keep_vars = true
 workers_dev = true
