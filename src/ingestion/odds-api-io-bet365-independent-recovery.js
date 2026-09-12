@@ -17,10 +17,17 @@ function bet365Markets(payload={}){const books=payload?.bookmakers||{};const key
 function freshMarkets(payload={},nowMs=Date.now()){
   return bet365Markets(payload).flatMap(market=>{const timestamp=market?.updatedAt||payload?.updatedAt||null,age=nowMs-Date.parse(timestamp||'');return Number.isFinite(age)&&age>=0&&age<=MAX_QUOTE_AGE_MS?[{...market,updatedAt:timestamp,timestamp}]:[];});
 }
+function transportSafeQuote(quote={}){
+  const team=clean(quote?.team).toLowerCase();
+  if(!team)return quote;
+  const family=clean(quote?.family||quote?.market).toLowerCase();
+  return{...quote,family:family||quote.family,market:`${family}::${team}`,transportMarketIdentity:`${family}::${team}`,team};
+}
 function normalizeRichBet365Markets(candidate={},payload={},nowMs=Date.now()){
   const markets=freshMarkets(payload,nowMs);if(!markets.length)return[];
   return fullMarketNormalizer.normalizeBet365MarketRows(markets,{bookmaker:'Bet365',timestamp:payload?.updatedAt||null,context:{homeTeam:candidate?.homeTeam||candidate?.home,awayTeam:candidate?.awayTeam||candidate?.away}})
-    .filter(quote=>taxonomy.autoEligibleMarketQuote(quote)&&Number.isFinite(Number(quote?.decimalOdd))&&Number(quote.decimalOdd)>1);
+    .filter(quote=>taxonomy.autoEligibleMarketQuote(quote)&&Number.isFinite(Number(quote?.decimalOdd))&&Number(quote.decimalOdd)>1)
+    .map(transportSafeQuote);
 }
 function quoteKey(quote={}){return[clean(quote.bookmaker).toLowerCase(),taxonomy.marketIdentity(quote),clean(quote.selection)].join('|');}
 function mergeExact(candidate={},bet365Odds=[]){const merged=new Map();for(const quote of [...(Array.isArray(candidate?.odds)?candidate.odds:[]),...bet365Odds]){if(!quote)continue;merged.set(quoteKey(quote),quote);}return[...merged.values()];}
@@ -48,7 +55,7 @@ async function recoverBet365Independent(adapter,env={},fetchImpl=fetch,nowMs=Dat
       if(reason==='odds_api_io_http_429')rateLimited=true;
     }
   }
-  return{events,discovery:{attempted:true,requests,candidatesReceived:input.length,eventsRecovered:events.length,richQuotes,failures,rateLimited,mode:'BET365_INDEPENDENT_RICH_MARKET_BATCH_RECOVERY',exactMarketIdentity:true,thresholdsUnchanged:true,humanReviewStillRequired:true}};
+  return{events,discovery:{attempted:true,requests,candidatesReceived:input.length,eventsRecovered:events.length,richQuotes,failures,rateLimited,mode:'BET365_INDEPENDENT_RICH_MARKET_BATCH_RECOVERY',exactMarketIdentity:true,teamTransportIdentitySafe:true,thresholdsUnchanged:true,humanReviewStillRequired:true}};
 }
 function installBet365IndependentRecovery(adapter){
   if(!adapter||adapter[INSTALL_MARK]===true)return adapter;
@@ -63,4 +70,4 @@ function installBet365IndependentRecovery(adapter){
   };
   Object.defineProperty(adapter,INSTALL_MARK,{value:true,enumerable:false});return adapter;
 }
-module.exports={MAX_MULTI_EVENT_IDS,MAX_QUOTE_AGE_MS,recoverable,bet365Markets,freshMarkets,normalizeRichBet365Markets,mergeExact,recoverBet365Independent,installBet365IndependentRecovery};
+module.exports={MAX_MULTI_EVENT_IDS,MAX_QUOTE_AGE_MS,recoverable,bet365Markets,freshMarkets,transportSafeQuote,normalizeRichBet365Markets,mergeExact,recoverBet365Independent,installBet365IndependentRecovery};
