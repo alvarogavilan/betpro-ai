@@ -40,6 +40,19 @@ jobs:
             --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
             -o matching-diagnostics.json
 
+      # 2026-09-12 (explicit CEO request: check table tennis / esports coverage): public,
+      # zero-cost (pure KV read, no admin token, no provider call) rapid-sports status. Never
+      # fails the job -- this KV key simply may not exist yet if the cycle hasn't run since a
+      # redeploy, and that absence is itself real diagnostic information, not an error.
+      - name: Capture rapid sports (table tennis / esports) status
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output rapid-sports-status.json --write-out '%{http_code}' "$base/health/rapid-confidence-force" || echo "000")
+          echo "rapid sports status http=$http"
+          cat rapid-sports-status.json 2>/dev/null || echo '{}' > rapid-sports-status.json
+
       - name: Build redacted summary
         shell: bash
         run: |
@@ -50,6 +63,7 @@ jobs:
           const audit=read('production-audit.json')||{};
           const x=read('x-status.json')||{};
           const matching=read('matching-diagnostics.json');
+          const rapidSports=read('rapid-sports-status.json');
           const out={
             generatedAt:new Date().toISOString(),
             scheduler:pick.scheduler||null,
@@ -60,6 +74,14 @@ jobs:
             productionAudit:{ok:audit.ok===true,nearestBlocker:audit.nearestBlocker||null},
             x:{state:x.state||x.status||null,nearestBlocker:x.nearestBlocker||null},
             matching:matching?{ok:matching.ok===true,summary:matching.summary||null}:null,
+            rapidSports:rapidSports&&rapidSports.status?{
+              ok:rapidSports.ok===true,
+              at:rapidSports.status.at||null,
+              counts:rapidSports.status.counts||null,
+              bySport:rapidSports.status.bySport||null,
+              blockers:rapidSports.status.blockers||null,
+              handoff:rapidSports.status.handoff?{ok:rapidSports.status.handoff.ok===true,attempted:rapidSports.status.handoff.attempted===true}:null
+            }:{ok:false,note:'no rapid sports status persisted yet'},
             safety:{readOnly:true,providerCalls:false,telegram:false,xPublish:false,betting:false,payments:false}
           };
           fs.writeFileSync('manual-production-observer-summary.json',JSON.stringify(out,null,2));
@@ -78,4 +100,5 @@ jobs:
             production-audit.json
             x-status.json
             matching-diagnostics.json
+            rapid-sports-status.json
             manual-production-observer-summary.json
