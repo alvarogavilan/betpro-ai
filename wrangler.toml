@@ -32,6 +32,19 @@ BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT = "40"
 BETPRO_BET365_FOOTBALL_MIRROR_EVENT_LIMIT = "40"
 BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED = "false"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
+# 2026-09-12 (explicit CEO request: "asegúrate que se compara todo con nuestra base de datos,
+# si no está completa sigue hasta hacerlo"): real production evidence showed the historical
+# database completely empty (coverage.baseline.observedSeasons: 0, seasons: [], competitions: [])
+# because historicalQuotaPolicy() (api-football-quota-guard.js) requires BETPRO_API_FOOTBALL_
+# DAILY_LIMIT>0 AND BETPRO_API_FOOTBALL_RESERVED_FOR_OPERATIONS strictly below it to ever enable
+# historical backfill at all -- neither var was ever configured, so historical-backfill-admin.js's
+# readiness always reported HISTORICAL_QUOTA_NOT_EXPLICITLY_ENABLED regardless of real API-Football
+# capacity. 75000 matches the account's own confirmed real Ultra-plan daily limit (issue #837, CEO
+# comment: "Plan: Ultra, Daily limit: 75,000"); reserving 74000 for live/prematch/settlement leaves
+# real headroom strictly above the already-separately-capped 25/day history lane (line above),
+# never competing with operational lanes for capacity.
+BETPRO_API_FOOTBALL_DAILY_LIMIT = "75000"
+BETPRO_API_FOOTBALL_RESERVED_FOR_OPERATIONS = "74000"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
 BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED = "true"
 BETPRO_X_AUTOMATIC_DAILY_LIMIT = "6"
