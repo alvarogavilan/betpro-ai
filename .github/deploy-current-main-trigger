@@ -1,2 +1,2 @@
-deploy exact main: exact Bet365 quote gate + eSports LIVE mirror + deep football market coverage — 2026-09-07
-source main before marker: 67d49c590301c930e7395843cf2d41dcbb7c6664
+force redeploy: Cloudflare Workers Builds check failed on the PR #1530 merge commit (build ID 66bea28a-bb63-4807-91a5-22b5c800e21d) with no detail exposed via GitHub; local `npx esbuild worker.js --bundle` and `npx wrangler deploy --dry-run` both succeed cleanly against this exact commit, so this retriggers a real deploy of the same code — 2026-09-13
+source main before marker: 4e98f7fa2a5929ccd0855a2c7244fecdf4bc5f97
