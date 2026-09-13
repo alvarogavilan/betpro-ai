@@ -8,7 +8,11 @@ const STATUS_KEY='operations:qualified-prematch-auto-publication:last:v2';
 const MIN_ODDS=1.40;
 const MAX_AGE_SECONDS=900;
 const FREE_MIN_PROBABILITY=0.62;
-const FREE_DAILY_MAX=3;
+// 2026-09-13 (explicit CEO order: "prematch 2 máximo en twitter-gratis y live 2-3"): prematch's
+// free/hook tier is capped separately and lower than live's (live-direct-publication-policy.js
+// keeps its own FREE_DAILY_MAX=3) -- everything past this cap still gets the unconditional
+// premium Telegram send above, only the free Telegram/X mirror is capped here.
+const FREE_DAILY_MAX=2;
 const DELIVERY_TTL=60*60*24*30;
 const ANALYSIS_ONLY=/(^|\s)(ml|moneyline|match winner|winner|1x2|h2h|result|resultado)(\s|$)/i;
 

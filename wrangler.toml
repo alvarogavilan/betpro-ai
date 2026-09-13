@@ -71,7 +71,14 @@ BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
-BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED = "false"
+# 2026-09-13 (explicit CEO order: "los picks live... no los apruebo yo, envíalos directamente al
+# grupo premium, y gratis-Twitter los que sean mejores"): flipped on so runDirectLivePublication()
+# (live-direct-publication-policy.js) auto-sends every fully-evidenced, committee-approved,
+# Bet365-verified LIVE pick straight to the premium Telegram group, with the best (probability
+# >=0.62, capped per day) also mirrored to free Telegram/X. pick-review-handoff.js's
+# deliverPendingRecord() now skips the manual CEO-approval Telegram ping for LIVE records once
+# this is true, so the same record is never both auto-published AND sent for manual approval.
+BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
 BETPRO_LIVE_FAST_BET365_QUERY_LIMIT = "8"
