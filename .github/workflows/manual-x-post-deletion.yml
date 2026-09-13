@@ -1,0 +1,69 @@
+name: Manual X Post Deletion
+
+# 2026-09-13 (explicit CEO order: "borra los duplicados que no vuelva a pasar" -- the cross-path
+# X-publish idempotency bug, fixed in PR #1536, let the same pick reach X four times). Removes
+# exactly one already-published X post by its exact, CEO-supplied postId, via the admin-gated
+# DELETE route added in PR #1537 (src/operations/x-marketing-admin.js). Never lists, searches, or
+# infers which post to remove -- workflow_dispatch only, requires the id to be typed in explicitly
+# by a human, no schedule, no self-trigger. Cloudflare owns recurring execution; this is explicit
+# one-shot manual recovery only.
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Exact numeric X (Twitter) post id to delete. Never a URL, never a guess.'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-x-post-deletion
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      POST_ID: ${{ inputs.post_id }}
+    steps:
+      - name: Validate post id looks numeric
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$POST_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::post_id must be the exact numeric X post id (got: $POST_ID)"
+            exit 1
+          fi
+
+      - name: Delete the exact post via the admin-gated route
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output delete-result.json --write-out '%{http_code}' \
+            -X POST "$base/api/admin/marketing/x/delete-post" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header "content-type: application/json" \
+            --data "{\"postId\":\"$POST_ID\"}")
+          echo "delete-post response http=$http"
+          cat delete-result.json
+          echo
+          if [ "$http" != "200" ]; then
+            echo "::error::deletion did not succeed (http=$http)"
+            exit 1
+          fi
+
+      - name: Upload deletion receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-x-post-deletion-${{ github.run_id }}
+          retention-days: 2
+          if-no-files-found: ignore
+          path: delete-result.json
