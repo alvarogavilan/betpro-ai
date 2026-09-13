@@ -90,3 +90,65 @@ test('on-demand fallback never fabricates a match and stays fail-closed when no 
   assert.equal(result.ok,false);
   assert.deepEqual(result.blockers,['BET365_MIRROR_FIXTURE_NOT_FOUND']);
 });
+
+// 2026-09-13 (real production evidence, P0 issue #837): a genuinely good, real accepted
+// PREMATCH candidate this cycle died with BET365_MIRROR_QUOTE_STALE even though its exact fixture
+// WAS found in the broad mirror index -- just with a stale capturedAt (the broad mirror is
+// refreshed by a separate, unguided cron sampling a bounded batch each cycle, so a specific
+// fixture can legitimately go stale between refreshes). Previously finding a row here, even a
+// stale one, skipped the on-demand refresh path entirely. These prove staleness now falls
+// through to the same real on-demand refresh already proven above for the "missing" case.
+test('a fixture found in the broad mirror but genuinely stale is refreshed on demand instead of failing', async () => {
+  const eventId = 'getafe-celta';
+  const staleAt = '2026-09-07T09:00:00.000Z'; // 60 minutes before NOW -- older than the 900s prematch freshness window
+  const index = { schemaVersion: 1, updatedAt: staleAt, events: [{ eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', startsAt: '2026-09-07T17:00:00.000Z', capturedAt: staleAt, marketCount: 1 }] };
+  const staleSnap = { schemaVersion: 1, source: 'odds-api.io', bookmaker: 'Bet365', sport: 'football', eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', startsAt: '2026-09-07T17:00:00.000Z', capturedAt: staleAt, payloadUpdatedAt: staleAt, marketCount: 1, markets: [{ name: 'Match Winner', updatedAt: staleAt, odds: [{ selection: 'home', odds: 1.5 }] }] };
+  const kv = new MemoryKV([
+    ['operations:bet365-football-raw-mirror:index:v1', JSON.stringify(index)],
+    [`operations:bet365-football-raw-mirror:event:v1:${encodeURIComponent(eventId)}`, JSON.stringify(staleSnap)]
+  ]);
+  const testEnv = { LIVE_KV: kv, BETPRO_ODDS_API_IO_KEY: 'test-key' };
+  const nowMs = Date.parse(NOW);
+  let oddsFetchCount = 0;
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname === '/v3/events') return { ok: true, status: 200, json: async () => [{ id: eventId, date: '2026-09-07T17:00:00.000Z', home: 'Getafe CF', away: 'RC Celta de Vigo', league: { name: 'La Liga' } }] };
+    if (parsed.pathname === '/v3/odds') {
+      oddsFetchCount++;
+      return { ok: true, status: 200, json: async () => ({ id: eventId, home: 'Getafe CF', away: 'RC Celta de Vigo', date: '2026-09-07T17:00:00.000Z', bookmakers: { Bet365: [{ name: 'Asian Handicap', updatedAt: NOW, odds: [{ selection: 'Getafe CF -0.5', line: -0.5, odds: 1.80 }, { selection: 'RC Celta de Vigo +0.5', line: 0.5, odds: 2.05 }] }] } }) };
+    }
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result = await verifyExactBet365Quote(testEnv, { fixtureId: eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', kickoff: '2026-09-07T17:00:00.000Z', market: 'asian_handicap', selection: 'away', line: 0.5, odds: 2.05 }, { nowMs, fetchImpl });
+  assert.equal(result.ok, true, 'a real, fresh on-demand quote must rescue a candidate whose broad-mirror row was merely stale, not absent');
+  assert.equal(result.verified.decimalOdd, 2.05);
+  assert.equal(oddsFetchCount, 1, 'the on-demand refresh must be a single bounded fetch, never a retry loop');
+});
+
+test('a stale broad-mirror row is kept as the fail-closed fallback when the on-demand refresh genuinely finds nothing', async () => {
+  const eventId = 'getafe-celta';
+  const staleAt = '2026-09-07T09:00:00.000Z';
+  const index = { schemaVersion: 1, updatedAt: staleAt, events: [{ eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', startsAt: '2026-09-07T17:00:00.000Z', capturedAt: staleAt, marketCount: 1 }] };
+  const staleSnap = { schemaVersion: 1, source: 'odds-api.io', bookmaker: 'Bet365', sport: 'football', eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', startsAt: '2026-09-07T17:00:00.000Z', capturedAt: staleAt, payloadUpdatedAt: staleAt, marketCount: 1, markets: [] };
+  const kv = new MemoryKV([
+    ['operations:bet365-football-raw-mirror:index:v1', JSON.stringify(index)],
+    [`operations:bet365-football-raw-mirror:event:v1:${encodeURIComponent(eventId)}`, JSON.stringify(staleSnap)]
+  ]);
+  const testEnv = { LIVE_KV: kv, BETPRO_ODDS_API_IO_KEY: 'test-key' };
+  const nowMs = Date.parse(NOW);
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.pathname === '/v3/events') return { ok: true, status: 200, json: async () => [] };
+    throw new Error(`unexpected_url_${url}`);
+  };
+  const result = await verifyExactBet365Quote(testEnv, { fixtureId: eventId, homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', kickoff: '2026-09-07T17:00:00.000Z', market: 'asian_handicap', selection: 'away', line: 0.5, odds: 2.05 }, { nowMs, fetchImpl });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.blockers, ['BET365_MIRROR_QUOTE_STALE'], 'must still fail closed on the real stale snapshot, never fabricate freshness');
+});
+
+test('a genuinely fresh broad-mirror row never triggers an on-demand refresh (cache-hit fast path preserved)', async () => {
+  const testEnv = { ...env(), BETPRO_ODDS_API_IO_KEY: 'test-key' };
+  const fetchImpl = async (url) => { throw new Error(`should never be called for a fresh row: ${url}`); };
+  const result = await verifyExactBet365Quote(testEnv, { fixtureId: 'getafe-celta', homeTeam: 'Getafe CF', awayTeam: 'RC Celta de Vigo', kickoff: '2026-09-07T17:00:00.000Z', market: 'asian_handicap', selection: 'away', line: 0.5, odds: 2.05 }, { nowMs: Date.parse(NOW), fetchImpl });
+  assert.equal(result.ok, true);
+});

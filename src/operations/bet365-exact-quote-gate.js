@@ -76,19 +76,40 @@ async function resolveOnDemandSnapshot(env={},candidate={},target={},options={})
   }
 }
 
+async function freshMirrorSnapshot(env,eventId,nowMs,maxAgeMs){
+  const snapshot=await readBet365FootballMirrorEvent(env,eventId);
+  const capturedMs=Date.parse(snapshot?.capturedAt||''),ageMs=nowMs-capturedMs;
+  const fresh=Boolean(snapshot)&&Number.isFinite(capturedMs)&&ageMs>=0&&ageMs<=maxAgeMs;
+  return{snapshot:snapshot||null,fresh};
+}
+// 2026-09-13 (real production evidence, P0 issue #837: a genuinely good, real accepted PREMATCH
+// candidate this cycle failed BET365_MIRROR_QUOTE_STALE and never reached the CEO at all): the
+// broad mirror index is refreshed by a SEPARATE, unguided cron sampling a bounded batch of
+// pending events each cycle (see resolveOnDemandSnapshot's own comment below) -- a real fixture
+// the PREMATCH pipeline just found a genuine, positive-EV candidate for can legitimately sit
+// stale in that broad sample between refreshes. Previously, finding ANY row here (even a stale
+// one) skipped the on-demand refresh entirely, so this failed even though a fresh, targeted
+// quote for that exact fixture was one bounded real API call away. This function only ever runs
+// for the small number of candidates that already passed every other real gate (never the full
+// per-cycle opportunity set), so falling through to on-demand on staleness costs at most one
+// bounded catalog + per-event fetch per candidate -- the same real budget already documented and
+// accepted for the "not found at all" case.
 async function resolveMirrorSnapshot(env={},candidate={},options={}){
   const index=await readBet365FootballMirrorIndex(env);
   const rows=Array.isArray(index?.events)?index.events:[];
   const target=candidateFixture(candidate);
   let row=rows.find(r=>text(r.eventId)===text(candidate.fixtureId));
   if(!row){const matches=rows.filter(r=>matchesFixture(target,{eventId:r.eventId,homeTeam:r.homeTeam,awayTeam:r.awayTeam,startsAt:r.startsAt}));if(matches.length===1)row=matches[0];}
-  if(row)return readBet365FootballMirrorEvent(env,row.eventId);
-  return resolveOnDemandSnapshot(env,candidate,target,options);
+  const nowMs=Number(options.nowMs??Date.now()),maxAgeMs=Number(options.maxAgeMs??(candidate.live===true?60_000:900_000));
+  const broad=row?await freshMirrorSnapshot(env,row.eventId,nowMs,maxAgeMs):{snapshot:null,fresh:false};
+  if(broad.fresh)return broad.snapshot;
+  const onDemand=await resolveOnDemandSnapshot(env,candidate,target,options);
+  return onDemand||broad.snapshot;
 }
 
 export async function verifyExactBet365Quote(env={},candidate={},options={}){
   const nowMs=Number(options.nowMs??Date.now()),maxAgeMs=Number(options.maxAgeMs??(candidate.live===true?60_000:900_000));
-  const snapshot=await resolveMirrorSnapshot(env,candidate,{...options,nowMs});
+  const snapshot=await resolveMirrorSnapshot(env,candidate,{...options,nowMs,maxAgeMs});
   if(!snapshot)return{ok:false,blockers:['BET365_MIRROR_FIXTURE_NOT_FOUND'],verified:null};
   const capturedMs=Date.parse(snapshot.capturedAt||''),ageMs=nowMs-capturedMs;
   if(!Number.isFinite(capturedMs)||ageMs<0||ageMs>maxAgeMs)return{ok:false,blockers:['BET365_MIRROR_QUOTE_STALE'],verified:null,ageMs:Number.isFinite(ageMs)?ageMs:null,maxAgeMs};
