@@ -233,8 +233,22 @@ async function markNotificationFailed({env={},record,key,options={},error,diagno
   try{await env.LIVE_KV.put(key,JSON.stringify(updated));}catch{}
 }
 
+// 2026-09-13 (explicit CEO order: "los picks live... no los apruebo yo, envíalos directamente
+// al grupo premium"): live-direct-publication-policy.js's runDirectLivePublication() already
+// auto-publishes any SHADOW_PENDING_HUMAN_REVIEW record with publication.live===true straight to
+// premium (and free/X when it qualifies) once BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED is true --
+// it reads the exact same shadow KV record this function persists. Without this check, a LIVE
+// record would ALSO get the manual "please approve" Telegram ping below, duplicating (and
+// contradicting) the auto-publication that already handles it. The record is still persisted
+// (persistShadowPickRecord runs before this function, see handoffBestPickToPrivateReview) so
+// runDirectLivePublication can find it -- only the manual-review notification is skipped.
+function liveDirectPublicationHandlesDelivery(record={},env={}){
+  const live=record?.publication?.live===true||String(record?.publication?.status||'').toLowerCase().includes('live');
+  return live&&enabled(env.BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED);
+}
 async function deliverPendingRecord({env={},record,key,options={},loaded,safety,persisted=false,recovery=false}={}){
   if(record?.state!=='SHADOW_PENDING_HUMAN_REVIEW')return{ok:true,attempted:recovery,persisted,idempotent:true,skipped:'shadow_record_already_processed',recordId:record?.recordId||null,reviewRequested:false,notificationStatus:record?.telegram?.notificationStatus||null,recoveredPendingReview:recovery,safety};
+  if(liveDirectPublicationHandlesDelivery(record,env))return{ok:true,attempted:false,persisted,skipped:'live_direct_publication_handles_delivery',recordId:record?.recordId||null,reviewRequested:false,recoveredPendingReview:recovery,safety};
   const freshness=pendingReviewFreshness(record,env,options);
   if(!freshness.ok)return{ok:true,attempted:false,persisted,skipped:'pending_review_not_fresh',recordId:record?.recordId||null,blockers:freshness.blockers,reviewRequested:false,recoveredPendingReview:recovery,safety};
   const storedReceipt={messageId:record?.telegram?.reviewMessageId??null,chatId:record?.telegram?.reviewChatId??null};
@@ -286,4 +300,4 @@ async function handoffBestPickToPrivateReview({env={},bestPick=null,options={},d
   return deliverPendingRecord({env,record:persisted.record,key:persisted.key,options,loaded,safety,persisted:!duplicate,recovery:false});
 }
 
-module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY,DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,MIN_LIVE_REVIEW_ODDS,liveReviewMaxAgeSeconds,ANALYSIS_ONLY_DELIVERY_FAMILIES,QUANTITATIVE_CONSISTENCY_TOLERANCE};
+module.exports={proposalFromCanonicalPick,handoffBestPickToPrivateReview,reconcileLatestPendingReview,pendingReviewFreshness,readLatestShadowRecord,deliverPendingRecord,liveDirectPublicationHandlesDelivery,stableHash,probability,hasTelegramReceipt,LATEST_SHADOW_POINTER_KEY,DEFAULT_LIVE_PENDING_MAX_AGE_SECONDS,MIN_LIVE_REVIEW_ODDS,liveReviewMaxAgeSeconds,ANALYSIS_ONLY_DELIVERY_FAMILIES,QUANTITATIVE_CONSISTENCY_TOLERANCE};

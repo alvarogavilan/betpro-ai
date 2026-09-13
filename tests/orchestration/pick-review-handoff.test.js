@@ -274,3 +274,61 @@ test('if only a match_winner candidate is valid, the correct outcome is NO PICK 
   assert.equal(persisted,false,'NO PICK must never fabricate a shadow-pending record');
   assert.equal(sent,false,'NO PICK must never reach Telegram');
 });
+
+// 2026-09-13 (explicit CEO order: "los picks live... no los apruebo yo, envíalos directamente al
+// grupo premium"): once BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED is true, live-direct-publication-
+// policy.js's runDirectLivePublication() already auto-publishes any SHADOW_PENDING_HUMAN_REVIEW
+// record with publication.live===true straight to premium (and free/X when it qualifies) --
+// reading the exact same shadow KV record persistShadowPickRecord writes here. Without a skip,
+// the manual "please approve" Telegram ping below would ALSO fire for the same record.
+test('a LIVE record is persisted (so the auto-publication cron can find it) but never sent for manual Telegram approval once live direct publication is enabled',async()=>{
+  let telegramCalled=false;
+  const record={recordId:'live-record-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{live:true,status:'LIVE',kickoff:null},telegram:{sent:false,reviewRequested:false},auditTrail:[]};
+  const dependencies={
+    persistShadowPickRecord:async(_env,input)=>({ok:true,persisted:true,key:'betpro:shadow:picks:live-record-1',record}),
+    sendPendingReviewTelegram:async()=>{telegramCalled=true;return{ok:true,messageId:1,chatId:'2',reviewId:'r1'};}
+  };
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true',BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED:'true'},
+    bestPick:validPick({fixture:{home:'Equipo Local',away:'Equipo Visitante',status:'LIVE',live:true}}),
+    options:{now:'2026-07-21T12:00:10.000Z'},dependencies
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.persisted,true);
+  assert.equal(result.reviewRequested,false);
+  assert.equal(result.skipped,'live_direct_publication_handles_delivery');
+  assert.equal(telegramCalled,false,'the manual CEO-approval Telegram ping must never fire for a LIVE record once direct publication owns it');
+});
+
+test('a LIVE record still goes through the normal manual-review Telegram ping when live direct publication is disabled',async()=>{
+  let telegramCalled=false;
+  const record={recordId:'live-record-2',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',observedAt:'2026-07-21T12:00:00.000Z',publication:{live:true,status:'LIVE',kickoff:null},telegram:{sent:false,reviewRequested:false},auditTrail:[]};
+  const dependencies={
+    persistShadowPickRecord:async(_env,input)=>({ok:true,persisted:true,key:'betpro:shadow:picks:live-record-2',record}),
+    sendPendingReviewTelegram:async()=>{telegramCalled=true;return{ok:true,messageId:1,chatId:'2',reviewId:'r1'};}
+  };
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true',BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED:'false'},
+    bestPick:validPick({fixture:{home:'Equipo Local',away:'Equipo Visitante',status:'LIVE',live:true}}),
+    options:{now:'2026-07-21T12:00:10.000Z'},dependencies
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.reviewRequested,true);
+  assert.equal(telegramCalled,true);
+});
+
+test('a PREMATCH record is unaffected by live direct publication being enabled',async()=>{
+  let telegramCalled=false;
+  const record={recordId:'prematch-record-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{live:false,status:'PRE_MATCH',kickoff:'2026-07-21T18:00:00.000Z'},telegram:{sent:false,reviewRequested:false},auditTrail:[]};
+  const dependencies={
+    persistShadowPickRecord:async(_env,input)=>({ok:true,persisted:true,key:'betpro:shadow:picks:prematch-record-1',record}),
+    sendPendingReviewTelegram:async()=>{telegramCalled=true;return{ok:true,messageId:1,chatId:'2',reviewId:'r1'};}
+  };
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true',BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED:'true'},
+    bestPick:validPick(),options:{now:'2026-07-21T12:00:10.000Z'},dependencies
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.reviewRequested,true);
+  assert.equal(telegramCalled,true,'prematch must keep going through manual review regardless of the live-only direct publication flag');
+});
