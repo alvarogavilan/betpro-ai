@@ -1,1 +1,1 @@
-module.exports=require('./sporting-probability-model-v4.js');
+module.exports=require('./sporting-probability-model-v5.js');
