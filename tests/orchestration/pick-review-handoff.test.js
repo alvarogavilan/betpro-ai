@@ -252,6 +252,43 @@ test('an alternative market (total_corners) with the same Fenerbahce/Roma-style 
   assert.equal(result.reviewRequested,true);
 });
 
+// 2026-09-13 (real production evidence, P0 issue #837: the one real BET365_INDEPENDENT candidate
+// accepted this cycle -- genuinely correct, positive-EV -- died at this exact gate with
+// EXPECTED_VALUE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS). Root cause: the sporting model correctly
+// computes expectedValue as decisiveMass*(p*odd-1) for any market with real push probability (an
+// asian-handicap quarter line, a whole-number total), since a push returns the stake either way --
+// but this gate's own recomputation used the simplified two-outcome p*odd-1 formula, which only
+// agrees with the model's real number when push is exactly 0. p=0.565, odd=2.05: naive p*odd-1=
+// 0.15825, but with a genuine 10% push probability the model's real, correct expectedValue is
+// 0.90*0.15825=0.142425 -- a 1.58 percentage-point gap that exceeds the gate's 1pp tolerance despite
+// both numbers being mathematically correct. This must now pass.
+test('a genuine push-bearing market (asian_handicap quarter line, pushProbabilityPct=10) with the model-correct decisiveMass-scaled expectedValue is NOT hard-blocked',async()=>{
+  const pick=validPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:56.5,dataQualityPct:82,expectedValue:0.142425,pushProbabilityPct:10}});
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:pick,options:{now:'2026-07-21T12:00:10.000Z'},
+    dependencies:{persistShadowPickRecord:async()=>({ok:true,persisted:true,key:'betpro:shadow:picks:push-1',record:{recordId:'push-1',state:'SHADOW_PENDING_HUMAN_REVIEW',createdAt:'2026-07-21T12:00:10.000Z',publication:{kickoff:'2026-07-21T18:00:00.000Z'},telegram:{sent:false,reviewRequested:false},auditTrail:[]}}),sendPendingReviewTelegram:async()=>({ok:true,messageId:1,chatId:'2',reviewId:'r1'})}
+  });
+  assert.equal(result.ok,true,`expected the push-adjusted EV to pass the consistency gate; blockers: ${(result.blockers||[]).join(',')}`);
+  assert.equal(result.reviewRequested,true);
+});
+test('the same push-bearing candidate is correctly rejected as inconsistent if its supplied expectedValue ignores the real push probability (naive p*odd-1 instead of the model-correct decisiveMass-scaled value)',()=>{
+  const pick=validPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:56.5,dataQualityPct:82,expectedValue:0.15825,pushProbabilityPct:10}});
+  const result=proposalFromCanonicalPick(pick,{now:'2026-07-21T12:00:10.000Z'});
+  assert.equal(result.ok,false);
+  assert.equal(result.blockers.includes('EXPECTED_VALUE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS'),true,'the naive (push-ignorant) supplied EV must still be caught as inconsistent once a real push probability is present');
+});
+test('a genuinely inconsistent EV on a zero-push market is completely unaffected by the push-probability fix (pushProbabilityPct absent defaults to 0, decisiveMass=1)',async()=>{
+  let persisted=false;
+  const pick=validPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:56.5,dataQualityPct:82,expectedValue:0.01}});
+  const result=await handoffBestPickToPrivateReview({
+    env:{BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED:'true'},bestPick:pick,
+    dependencies:{persistShadowPickRecord:async()=>{persisted=true;},sendPendingReviewTelegram:async()=>{}}
+  });
+  assert.equal(result.ok,false);
+  assert.equal(result.blockers.includes('EXPECTED_VALUE_INCONSISTENT_WITH_PROBABILITY_AND_ODDS'),true);
+  assert.equal(persisted,false);
+});
+
 test('match_winner never reaches PENDING_HUMAN_REVIEW even without a CEO override env flag set, and a CEO override flag can explicitly re-enable it',()=>{
   const blocked=proposalFromCanonicalPick(matchWinnerFenerbahceRomaPick({intelligence:{confidencePct:78,riskPct:28,modelProbability:34.3,dataQualityPct:82,expectedValue:.132}}),{now:'2026-07-21T12:00:10.000Z'});
   assert.equal(blocked.ok,false);

@@ -114,7 +114,20 @@ function proposalFromCanonicalPick(pick={},options={}){
   const recomputedEdge=modelProbability!==null&&impliedProbability!==null?modelProbability-impliedProbability:null;
   const edge=recomputedEdge??suppliedEdge;
   const suppliedExpectedValue=probability(intelligence.expectedValue??pick.expectedValue??source.expectedValue??marketEvidence.expectedValue);
-  const recomputedExpectedValue=modelProbability!==null&&referenceOdd!==null?modelProbability*referenceOdd-1:null;
+  // 2026-09-13 (real production evidence, P0): the independent/hybrid sporting model
+  // (sporting-probability-model-base.js) correctly computes expectedValue as
+  // decisiveMass*(modelProbability*referenceOdd-1), where decisiveMass=1-pushProbability -- a
+  // genuine push (asian-handicap quarter line, whole-number total) returns the stake either way,
+  // so it dampens both the upside and the downside of the bet, never just cancels out. This
+  // recomputation must match that exact formula or a perfectly correct supplied expectedValue for
+  // any real push-bearing market would disagree with a naive p*odd-1 recompute by more than the
+  // gate's tolerance and hard-block a genuinely good pick. pushProbabilityPct is real, already
+  // computed by the model itself (never fabricated here) and defaults to 0 (decisiveMass=1) when
+  // absent, which reduces to the exact original formula -- a zero-push market (e.g. the original
+  // Fenerbahce/AS Roma incident) is completely unaffected and still hard-blocks exactly as before.
+  const pushProbability=probability(intelligence.pushProbabilityPct??pick.pushProbabilityPct??source.pushProbabilityPct??marketEvidence.pushProbabilityPct)??0;
+  const decisiveMass=Math.max(0,Math.min(1,1-pushProbability));
+  const recomputedExpectedValue=modelProbability!==null&&referenceOdd!==null?decisiveMass*(modelProbability*referenceOdd-1):null;
   const expectedValue=recomputedExpectedValue??suppliedExpectedValue;
   const fairOdds=finite(intelligence.fairOdds??intelligence.fairOdd??pick.fairOdds??pick.fairOdd??source.fairOdds??marketEvidence.fairOdds)??(modelProbability!==null&&modelProbability>0?1/modelProbability:null);
   const minimumAcceptableOdd=finite(intelligence.minimumAcceptableOdd??intelligence.entryOddFloor??pick.minimumAcceptableOdd??pick.entryOddFloor??source.minimumAcceptableOdd??marketEvidence.minimumAcceptableOdd);
