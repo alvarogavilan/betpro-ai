@@ -297,6 +297,27 @@ test('if every real candidate for a fixture is ANALYSIS_ONLY (match_winner/h2h/r
   assert.equal(result.bestPick, null);
 });
 
+// 2026-09-13 (real production evidence, P0): pick-review-handoff.js's mandatory EV consistency
+// gate needs the model's real, already-computed push probability to correctly recompute
+// expectedValue for any market with genuine push mass (an asian-handicap quarter line, a
+// whole-number total) -- otherwise a perfectly correct supplied EV for such a market can disagree
+// with a naive (push-ignorant) recomputation and get hard-blocked as a false positive. This proves
+// the real value survives from the model's own consensusTrace all the way onto the canonical
+// pick's `intelligence`, for both the independent and hybrid model lanes, and is null (never a
+// fabricated 0) when no model ran at all.
+test('threads the real pushProbabilityPct from the independent/hybrid model consensusTrace onto intelligence.pushProbabilityPct', async () => {
+  const independentEvent = { ...events[1], consensusTrace: { independentModel: { pushProbabilityPct: 12.5 } } };
+  const independentResult = await orchestratePickPipeline([independentEvent]);
+  assert.equal(independentResult.bestPick.intelligence.pushProbabilityPct, 12.5);
+
+  const hybridEvent = { ...events[1], consensusTrace: { sportingModel: { pushProbabilityPct: 4.2 } } };
+  const hybridResult = await orchestratePickPipeline([hybridEvent]);
+  assert.equal(hybridResult.bestPick.intelligence.pushProbabilityPct, 4.2);
+
+  const noModelResult = await orchestratePickPipeline([events[1]]);
+  assert.equal(noModelResult.bestPick.intelligence.pushProbabilityPct, null, 'never fabricate a push probability when no real model data is present');
+});
+
 test('an already-non-ANALYSIS_ONLY top-ranked candidate is delivered exactly as before -- no behavior change for the common case', async () => {
   const result = await orchestratePickPipeline(sameFixtureCandidates);
   assert.equal(result.bestPick.id, 'evt-shared-dc', 'unchanged from the existing consolidation test above -- double_chance already wins on its own merits');
