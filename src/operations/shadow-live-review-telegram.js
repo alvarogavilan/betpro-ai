@@ -1,7 +1,22 @@
 const MANUAL_CANDIDATE_PREFIX='betpro:ceo:manual-live:candidate:v1:';
 const FINE_GRAINED_PREFIX='betpro:ceo:live-nearmiss:notified:v9:';
 const FIXTURE_PREFIX='betpro:ceo:live-fixture-notified:v1:';
-const CANDIDATE_TTL_SECONDS=30*60;
+// 2026-09-13 (real CEO report: "cuando envío los picks aprobados a grupos me deniega... candidato
+// caducado"): this KV blob is the ONLY thing the approve/discard/revalidate buttons on the
+// Telegram message can read back (handleManualLivePublishCallback -> manualCandidateKey(id)) --
+// it is written ONCE, the moment the pick is first sent, and never refreshed afterward (later
+// scan cycles for the same fixture hit the separate FIXTURE_PREFIX dedup and return early without
+// touching this blob). A 30-minute TTL silently killed it while the underlying Telegram message
+// and its buttons stayed visible and clickable for the rest of the match -- a real, live,
+// still-decidable pick died with a confusing "candidato caducado" the moment the CEO took more
+// than half an hour to notice the notification, which a full match (90 min + stoppage/ET/pens)
+// makes routine, not exceptional. The REAL freshness gate that matters (exact Bet365 quote <=60s
+// old, live fixture state revalidated) still runs independently at click time in
+// buildInstantCurrent/revalidateFreshBet365 -- this TTL only ever gated whether that real check
+// could even be attempted. Extended to comfortably outlive any real match (regulation + stoppage
+// + extra time + penalties + a realistic human reaction window), never weakening any actual
+// freshness/EV/edge gate.
+const CANDIDATE_TTL_SECONDS=3*60*60;
 const FIXTURE_TTL_SECONDS=60*60*48;
 const MIN_LIVE_ODDS=1.40;
 const MAX_REVIEW_AGE_SECONDS=60;
