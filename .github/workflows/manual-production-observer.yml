@@ -89,6 +89,21 @@ jobs:
           echo "live direct publication status http=$http"
           cat live-direct-publication.json 2>/dev/null || echo '{}' > live-direct-publication.json
 
+      # 2026-09-13 (explicit CEO report: "todos los picks sin resultados ni nada"). automatic-
+      # shadow-settlement.js runs on SETTLEMENT_CRON (every 5 min, live-prematch-schedule-v50.js)
+      # and settlement-operational-status.js already exposes the real, aggregate shadow-ledger
+      # settlement state (pending/settled/notification-failed counts, last automatic run) at this
+      # public, no-admin-token route -- never surfaced in this observer before. Read-only, no
+      # provider call, no secrets.
+      - name: Capture settlement status (are published picks ever graded WON/LOST/PUSH?)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output settlement-status.json --write-out '%{http_code}' "$base/live/settlement-status" || echo "000")
+          echo "settlement status http=$http"
+          cat settlement-status.json 2>/dev/null || echo '{}' > settlement-status.json
+
       - name: Build redacted summary
         shell: bash
         run: |
@@ -104,6 +119,7 @@ jobs:
           const historyCoverage=read('history-coverage.json');
           const historyCatalog=read('history-catalog.json');
           const liveDirectPublication=read('live-direct-publication.json');
+          const settlement=read('settlement-status.json');
           const out={
             generatedAt:new Date().toISOString(),
             scheduler:pick.scheduler||null,
@@ -140,6 +156,12 @@ jobs:
               rapid:liveDirectPublication.rapid?{ok:liveDirectPublication.rapid.ok===true,skipped:liveDirectPublication.rapid.skipped||null}:null,
               reason:liveDirectPublication.reason||null
             }:{ok:false,note:'no live-direct-publication run persisted yet'},
+            settlement:settlement?{
+              ok:settlement.ok===true,
+              shadow:settlement.shadow||null,
+              automaticSettlement:settlement.automaticSettlement||null,
+              legacyReconciliation:settlement.legacyReconciliation||null
+            }:{ok:false,note:'no settlement status available'},
             safety:{readOnly:true,providerCalls:false,telegram:false,xPublish:false,betting:false,payments:false}
           };
           fs.writeFileSync('manual-production-observer-summary.json',JSON.stringify(out,null,2));
@@ -163,4 +185,5 @@ jobs:
             history-coverage.json
             history-catalog.json
             live-direct-publication.json
+            settlement-status.json
             manual-production-observer-summary.json
