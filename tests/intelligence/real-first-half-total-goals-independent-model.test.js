@@ -48,15 +48,42 @@ test('total goals 1st half fails closed when either team lacks real first-half e
   assert.equal(result.consensusTrace.independentModel.modelKind, 'first_half_goals');
 });
 
-test('first_half period is supported ONLY for total_goals -- every other family/period combination stays untouched', () => {
+// 2026-09-13 (explicit CEO order: "rebusca... alcanza el nivel máximo posible"): first_half
+// widened from total_goals-only to every real goal-grid family Bet365 quotes first-half markets
+// for (settlementProfileFromGrid/probabilityFromGrid already handled these generically -- the
+// old restriction was purely an admission-list gap). btts now genuinely prices from the same
+// real first-half team form; second_half stays untouched since no real first-half-relative data
+// (or dedicated model) exists for it.
+test('first_half now prices every real goal-grid family (e.g. btts), while second_half stays untouched', () => {
   const btts = sporting.applySportingProbabilityModel(firstHalfEvent({ market: 'btts', family: 'btts', selection: 'yes', line: undefined }));
-  assert.deepEqual(btts, firstHalfEvent({ market: 'btts', family: 'btts', selection: 'yes', line: undefined }));
+  assert.equal(btts.metricsSource.mode, sporting.INDEPENDENT_MODE);
+  assert.equal(btts.consensusTrace.independentModel.modelKind, 'first_half_goals');
+  assert.ok(!btts.blockedReasons.includes('INDEPENDENT_MARKET_MODEL_UNSUPPORTED'));
   const secondHalf = sporting.applySportingProbabilityModel(firstHalfEvent({ period: 'second_half' }));
   assert.deepEqual(secondHalf, firstHalfEvent({ period: 'second_half' }));
+});
+
+test('first_half still rejects a corners/cards/shots family outright -- no real first-half-split tendency data exists for those', () => {
+  const corners = sporting.applySportingProbabilityModel(firstHalfEvent({ market: 'total_corners', family: 'total_corners', selection: 'over', line: 4.5 }));
+  assert.deepEqual(corners, firstHalfEvent({ market: 'total_corners', family: 'total_corners', selection: 'over', line: 4.5 }));
 });
 
 test('first_half total_goals is only priced in the independent lane, never the hybrid market-blend lane', () => {
   const event = firstHalfEvent({ valueLane: undefined, metricsSource: { mode: 'market_consensus_v1' } });
   const result = sporting.applySportingProbabilityModel(event);
   assert.deepEqual(result, event);
+});
+
+test('first_half asian_handicap reaches real independent settlement math via the same first-half goal grid', () => {
+  const event = firstHalfEvent({ market: 'asian_handicap', family: 'asian_handicap', selection: 'home', line: -0.25, modelProbabilityPct: 50 });
+  const result = sporting.applySportingProbabilityModel(event);
+  assert.equal(result.consensusTrace.independentModel.modelKind, 'first_half_goals');
+  assert.ok(!result.blockedReasons.includes('INDEPENDENT_MARKET_MODEL_UNSUPPORTED'));
+});
+
+test('first_half double_chance (a 3-way-derived market) reaches real independent settlement math', () => {
+  const event = firstHalfEvent({ market: 'double_chance', family: 'double_chance', selection: 'home_or_draw', line: undefined, modelProbabilityPct: 65 });
+  const result = sporting.applySportingProbabilityModel(event);
+  assert.equal(result.consensusTrace.independentModel.modelKind, 'first_half_goals');
+  assert.ok(!result.blockedReasons.includes('INDEPENDENT_MARKET_MODEL_UNSUPPORTED'));
 });
