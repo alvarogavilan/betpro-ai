@@ -2,13 +2,19 @@ import { summarizeLiveCandidateSnapshot, SNAPSHOT_KEY } from './live-candidate-p
 import { privateReviewTelegramCredentialPairs } from '../operations/private-review-telegram-sender.js';
 import { resolvePublicTelegramDestination } from '../operations/live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
+import { readXPublicationLock, writeXPublicationLock } from '../marketing/x-publish-idempotency.js';
 import { revalidateLiveFixtureBeforeTelegram } from './live-candidate-pre-send-revalidation.js';
 import liveQuoteNormalizer from '../intelligence/bet365-live-quote-normalizer.js';
 import oddsApiIoLiveAdapter from '../ingestion/odds-api-io-bet365-live-adapter.js';
 
 const CANDIDATE_KEY_PREFIX='betpro:ceo:manual-live:candidate:v1:';
 const AUDIT_KEY_PREFIX='betpro:ceo:manual-live:publish:v1:';
-const CANDIDATE_TTL_SECONDS=30*60;
+// 2026-09-13 (real CEO report: "candidato caducado" denying a still-live, still-decidable pick):
+// kept in lockstep with shadow-live-review-telegram.js's own CANDIDATE_TTL_SECONDS -- both read
+// and write the exact same KV blob (CANDIDATE_KEY_PREFIX===MANUAL_CANDIDATE_PREFIX there) for the
+// same real candidate, this one only on a "revalidar" click's rewrite. See that file's comment
+// for the full real-evidence root cause.
+const CANDIDATE_TTL_SECONDS=3*60*60;
 const AUDIT_TTL_SECONDS=60*60*24*365;
 const MAX_MANUAL_QUOTE_AGE_SECONDS=60;
 const MIN_GLOBAL_ODDS=1.40;
@@ -112,7 +118,17 @@ async function telegramSend(fetchImpl,token,chatId,message){const response=await
 async function answerCallback(fetchImpl,credentials,query,message,alert=false){if(!credentials?.token||!query?.id)return;await fetchImpl(`https://api.telegram.org/bot${credentials.token}/answerCallbackQuery`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({callback_query_id:query.id,text:message.slice(0,190),show_alert:alert})}).catch(()=>null);}
 function friendlyTelegramFailure(result={}){if(result.channel==='X')return`X: ${compact(result.error||result.reason||'fallo de publicación',70)}`;const reason=text(result.reason||result.blockers?.[0]),attempts=list(result.attempts),last=attempts[attempts.length-1]||{},description=text(last.error||result.error).toLowerCase(),label=result.channel==='free'?'Gratis':'Premium';if(reason.includes('FREE_TELEGRAM_CHAT_REQUIRED'))return'Gratis: destino no configurado';if(reason.includes('PREMIUM_TELEGRAM_CHAT_REQUIRED'))return'Premium: destino no configurado';if(reason.includes('TELEGRAM_BOT_TOKEN_REQUIRED'))return`${label}: bot no configurado`;if(description.includes('chat not found'))return`${label}: canal no encontrado`;if(description.includes('not enough rights')||description.includes('forbidden')||description.includes('not a member')||description.includes('bot was blocked'))return`${label}: el bot no tiene permiso`;if(last.errorCode===401||last.httpStatus===401)return`${label}: token del bot no autorizado`;return`${label}: ${compact(last.error||reason||'fallo de Telegram',70)}`;}
 async function sendPublicTelegram(env,channel,message,fetchImpl){const destination=resolvePublicTelegramDestination(env,channel);if(!destination.ok)return{ok:false,channel,reason:destination.reason,blockers:[destination.reason],chatIdSource:destination.chatIdSource||null,tokenSources:destination.tokenSources||[],externalEffectsExecuted:false,attempts:[]};const attempts=[];for(const credential of destination.credentials){const result=await telegramSend(fetchImpl,credential.token,destination.chatId,message);attempts.push({source:credential.source,chatIdSource:destination.chatIdSource,ok:result.ok===true,httpStatus:result.httpStatus??null,errorCode:result.errorCode??null,error:result.error??null});if(result.ok)return{ok:true,channel,messageId:result.messageId,tokenSource:credential.source,chatIdSource:destination.chatIdSource,externalEffectsExecuted:true,attempts};}return{ok:false,channel,reason:'TELEGRAM_SEND_FAILED',blockers:['TELEGRAM_SEND_FAILED'],chatIdSource:destination.chatIdSource,externalEffectsExecuted:false,attempts};}
-async function publishXInstant(data={},query={},id='',env={},fetchImpl=fetch){const startedAtMs=Date.now(),content=xText(data),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`telegram:${query?.id||id}`,evidenceReference:`${SNAPSHOT_KEY}:${data.fixtureId}:${data.freshBet365State?.checkedAt||data.bet365?.timestamp}`,content,externalEffectsExecuted:false},env,{fetchImpl});return{...result,content,publishLatencyMs:Date.now()-startedAtMs,publishedAt:result?.ok===true?new Date().toISOString():null};}
+// 2026-09-13 (real CEO report: "en Twitter 4 veces el mismo pick subido"): this was the one of
+// three X-publish call sites with NO idempotency guard at all -- a double Telegram callback
+// delivery (common; Telegram redelivers if the bot doesn't answer fast enough) or the automatic
+// live-direct-publication cron reaching the same underlying shadow record around the same time
+// could each post the exact same real pick to X with nothing to stop it. shadowRecordId (carried
+// through from the stored manual candidate, see manualCandidate() in shadow-live-review-telegram.js)
+// is the same real identity the other two X-publish paths already key their own locks on, so
+// checking/claiming it here closes the cross-path duplicate hole without touching the manual
+// candidate's own fingerprint-based id (used only for the Telegram button signature, never a
+// stable pick identity).
+async function publishXInstant(data={},query={},id='',env={},fetchImpl=fetch){const startedAtMs=Date.now(),recordId=text(data.shadowRecordId);if(recordId){const locked=await readXPublicationLock(env,recordId);if(locked)return{ok:true,skipped:true,duplicate:true,idempotent:true,reason:'X_ALREADY_PUBLISHED_VIA_ANOTHER_PATH',postId:locked.postId||null,content:xText(data),publishLatencyMs:Date.now()-startedAtMs,publishedAt:null};}const content=xText(data),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`telegram:${query?.id||id}`,evidenceReference:`${SNAPSHOT_KEY}:${data.fixtureId}:${data.freshBet365State?.checkedAt||data.bet365?.timestamp}`,content,externalEffectsExecuted:false},env,{fetchImpl});if(result?.ok&&result.postId&&recordId)await writeXPublicationLock(env,recordId,{postId:result.postId,publishedAt:new Date().toISOString(),source:'manual_live_publish_button'});return{...result,content,publishLatencyMs:Date.now()-startedAtMs,publishedAt:result?.ok===true?new Date().toISOString():null};}
 function auditContext(stored={},current={},query={},action='',destinationsList=[]){return{approvalMode:'CEO_MANUAL_OVERRIDE',approvedBy:'CEO',action,destinations:destinationsList,callback:{chatId:text(query?.message?.chat?.id),userId:text(query?.from?.id),messageId:query?.message?.message_id??null},automatedGate:{passed:stored.previewGatePassed===true,blocker:stored.blocker||null},automaticChecks:Array.isArray(stored.checks)?stored.checks:[],automaticPassedFilters:Array.isArray(stored.passedFilters)?stored.passedFilters:[],automaticFailedFilters:Array.isArray(stored.failedFilters)?stored.failedFilters:[],automaticPendingFilters:Array.isArray(stored.pendingFilters)?stored.pendingFilters:[],snapshotAt:current.snapshotAt||stored.snapshotAt||null,fixtureId:current.fixtureId||stored.fixtureId,market:current.market||stored.market,selection:current.selection||stored.selection,line:current.line??stored.line,period:current.period||stored.period,bet365:{price:current?.bet365?.price??stored?.bet365?.price,timestamp:current?.bet365?.timestamp??stored?.bet365?.timestamp,ageSeconds:current?.bet365?.ageSeconds??stored?.bet365?.ageSeconds}};}
 
 export async function handleManualLivePublishCallback(request,env={},options={}){
