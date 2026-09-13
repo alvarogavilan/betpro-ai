@@ -1,5 +1,6 @@
 import { telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
+import { readXPublicationLock, writeXPublicationLock } from '../marketing/x-publish-idempotency.js';
 
 const POLICY_ID='CEO_DIRECT_LIVE_PUBLICATION_2026_09_10';
 const SHADOW_PREFIX='betpro:shadow:picks:';
@@ -82,8 +83,9 @@ async function reserveFree(env,recordId,nowMs){const state=await freeState(env,n
 async function commitFree(env,state,nowMs){if(state.duplicate)return;const fingerprints=[...new Set([...state.fingerprints,state.fp])];await env.LIVE_KV.put(state.key,JSON.stringify({day:state.day,count:fingerprints.length,fingerprints,updatedAt:new Date(nowMs).toISOString()}),{expirationTtl:172800});}
 async function sendX(env,record={},options={}){
   const kv=env.LIVE_KV,key=`betpro:x:live-direct:${safe(record.recordId)}`,existing=await kv.get(key);if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,duplicate:true,idempotent:true,...saved};}
+  const crossPathLock=await readXPublicationLock(env,record.recordId);if(crossPathLock)return{ok:true,duplicate:true,idempotent:true,reason:'X_ALREADY_PUBLISHED_VIA_ANOTHER_PATH',postId:crossPathLock.postId||null};
   const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:POLICY_ID,content:xText(record),evidenceReference:text(record?.publication?.evidenceReference||record.evidenceHash||record.recordId),externalEffectsExecuted:false},{...env,BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED:'true'},options);
-  if(result?.ok&&result.postId)await kv.put(key,JSON.stringify({postId:result.postId,publishedAt:new Date(options.nowMs??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL});
+  if(result?.ok&&result.postId){await kv.put(key,JSON.stringify({postId:result.postId,publishedAt:new Date(options.nowMs??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL});await writeXPublicationLock(env,record.recordId,{postId:result.postId,publishedAt:new Date(options.nowMs??Date.now()).toISOString(),source:'live_direct_publication'});}
   return result;
 }
 async function persistDelivery(env,key,record,telegram=[],x=null,nowMs=Date.now()){

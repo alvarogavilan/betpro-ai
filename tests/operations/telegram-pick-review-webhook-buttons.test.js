@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleTelegramPickReviewWebhook, handleTelegramWebhookDiagnosticsAdmin } from '../../src/operations/private-telegram-pick-admin.js';
+import { writeXPublicationLock } from '../../src/marketing/x-publish-idempotency.js';
 
 const ADMIN_VALUE='TEST_ONLY_ADMIN_VALUE';
 const BOT_VALUE='TEST_ONLY_BOT_VALUE';
@@ -22,6 +23,7 @@ async function reviewIdFor(recordId){
   return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);
 }
 function baseEnv(LIVE_KV){return {BETPRO_ADMIN_TOKEN:ADMIN_VALUE,BETPRO_ALERT_BOT_TOKEN:BOT_VALUE,BETPRO_ALERT_CHAT_ID:CHAT_VALUE,BETPRO_TELEGRAM_FREE_CHAT_ID:FREE_VALUE,BETPRO_TELEGRAM_PREMIUM_CHAT_ID:PREMIUM_VALUE,LIVE_KV};}
+function baseEnvWithX(LIVE_KV){return {...baseEnv(LIVE_KV),BETPRO_X_CONSUMER_KEY:'k',BETPRO_X_CONSUMER_SECRET:'s',BETPRO_X_ACCESS_TOKEN:'t',BETPRO_X_ACCESS_TOKEN_SECRET:'ts'};}
 function baseRecord(recordId){
   const observedAt=new Date().toISOString();
   return {
@@ -100,6 +102,36 @@ test('Free button publishes once, answers the callback, clears the keyboard, and
     const stored=JSON.parse(LIVE_KV.store.get(key));
     assert.equal(stored.state,'HUMAN_APPROVED_TELEGRAM_SENT');
     assert.equal(stored.telegram.publicFanout.length,1);
+  } finally { globalThis.fetch=originalFetch; }
+});
+
+// 2026-09-13 (real CEO report: "en Twitter 4 veces el mismo pick subido, esto es un desastre").
+// Root cause: this Telegram-button X-publish path (publishApprovedPickToX) only ever checked its
+// own local idempotency key, never any other real path that could have already posted the exact
+// same underlying record to X (the automatic LIVE direct-publication cron, or the CEO's separate
+// manual "aprobar -> X" button). A shared, cross-path lock (x-publish-idempotency.js) now closes
+// that gap -- this proves the Telegram-button path itself respects a lock another path already
+// claimed for the exact same real recordId, never calling the real X API a second time.
+test('Free button skips X publication when another real path already published this exact record to X',async()=>{
+  const LIVE_KV=kv(),record=baseRecord('r-cross-path-x'),{key,id}=await setupRecord(LIVE_KV,record);
+  await writeXPublicationLock({LIVE_KV},'r-cross-path-x',{postId:'existing-post-999',source:'live_direct_publication'});
+  const data=await callbackData('f',id,ADMIN_VALUE),calls=[],originalFetch=globalThis.fetch;
+  globalThis.fetch=async(url,init)=>{
+    if(String(url).includes('api.x.com'))throw new Error('the real X API must never be called when another path already published this record');
+    const body=JSON.parse(init.body);calls.push({url:String(url),body});
+    if(String(url).includes('sendMessage'))return new Response(JSON.stringify({ok:true,result:{message_id:calls.length+900,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}});
+    return new Response(JSON.stringify({ok:true,result:{}}),{status:200,headers:{'content-type':'application/json'}});
+  };
+  try{
+    const response=await handleTelegramPickReviewWebhook(callbackRequest(data,CHAT_VALUE),baseEnvWithX(LIVE_KV));
+    assert.equal(response.status,200);
+    const payload=await response.json();
+    assert.equal(payload.state,'HUMAN_APPROVED_TELEGRAM_SENT');
+    assert.equal(payload.x.skipped,true);
+    assert.equal(payload.x.duplicate,true);
+    assert.equal(payload.x.reason,'X_ALREADY_PUBLISHED_VIA_ANOTHER_PATH');
+    const stored=JSON.parse(LIVE_KV.store.get(key));
+    assert.equal(stored.state,'HUMAN_APPROVED_TELEGRAM_SENT');
   } finally { globalThis.fetch=originalFetch; }
 });
 
