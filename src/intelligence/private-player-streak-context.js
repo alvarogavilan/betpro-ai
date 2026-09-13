@@ -41,8 +41,8 @@ export function findPlayerEntryInFixtureDetail(detail,rawPlayerId){
   return null;
 }
 export function statFromPlayerEntry(entry={}){
-  const stats=object(list(entry?.statistics)[0]),games=object(stats.games),shots=object(stats.shots),goals=object(stats.goals),cards=object(stats.cards);
-  return{minutes:numeric(games.minutes),rating:numeric(games.rating),goals:numeric(goals.total),assists:numeric(goals.assists),shotsTotal:numeric(shots.total),shotsOn:numeric(shots.on),yellowCards:numeric(cards.yellow),redCards:numeric(cards.red)};
+  const stats=object(list(entry?.statistics)[0]),games=object(stats.games),shots=object(stats.shots),goals=object(stats.goals),cards=object(stats.cards),tackles=object(stats.tackles),fouls=object(stats.fouls);
+  return{minutes:numeric(games.minutes),rating:numeric(games.rating),goals:numeric(goals.total),assists:numeric(goals.assists),shotsTotal:numeric(shots.total),shotsOn:numeric(shots.on),tacklesTotal:numeric(tackles.total),tacklesBlocks:numeric(tackles.blocks),tacklesInterceptions:numeric(tackles.interceptions),foulsCommitted:numeric(fouls.committed),foulsDrawn:numeric(fouls.drawn),yellowCards:numeric(cards.yellow),redCards:numeric(cards.red)};
 }
 function average(values=[]){const nums=values.filter(value=>Number.isFinite(value));return nums.length?round2(nums.reduce((sum,value)=>sum+value,0)/nums.length):null;}
 
@@ -77,8 +77,8 @@ export async function getPlayerStreakContext(env,rawPlayerId,{matches=DEFAULT_WI
     model:MODEL,available:true,playerId:canonicalId,playerName:playerRecord.name||null,teamId:playerRecord.teamId,
     requestedWindow,matchesFound:found.length,fixturesScanned:fixtures.length,
     sampleWarning:found.length<requestedWindow?`Only ${found.length} of the requested ${requestedWindow} real recent matches with ingested player data were found (scanned ${fixtures.length} of this team's real recorded fixtures).`:null,
-    averages:{minutes:average(found.map(match=>match.minutes)),goals:average(found.map(match=>match.goals)),assists:average(found.map(match=>match.assists)),shotsTotal:average(found.map(match=>match.shotsTotal)),shotsOn:average(found.map(match=>match.shotsOn)),rating:average(found.map(match=>match.rating))},
-    totals:{goals:found.reduce((sum,match)=>sum+(match.goals||0),0),assists:found.reduce((sum,match)=>sum+(match.assists||0),0),yellowCards:found.reduce((sum,match)=>sum+(match.yellowCards||0),0),redCards:found.reduce((sum,match)=>sum+(match.redCards||0),0)},
+    averages:{minutes:average(found.map(match=>match.minutes)),goals:average(found.map(match=>match.goals)),assists:average(found.map(match=>match.assists)),shotsTotal:average(found.map(match=>match.shotsTotal)),shotsOn:average(found.map(match=>match.shotsOn)),tacklesTotal:average(found.map(match=>match.tacklesTotal)),foulsCommitted:average(found.map(match=>match.foulsCommitted)),foulsDrawn:average(found.map(match=>match.foulsDrawn)),rating:average(found.map(match=>match.rating))},
+    totals:{goals:found.reduce((sum,match)=>sum+(match.goals||0),0),assists:found.reduce((sum,match)=>sum+(match.assists||0),0),yellowCards:found.reduce((sum,match)=>sum+(match.yellowCards||0),0),redCards:found.reduce((sum,match)=>sum+(match.redCards||0),0),tacklesTotal:found.reduce((sum,match)=>sum+(match.tacklesTotal||0),0),foulsCommitted:found.reduce((sum,match)=>sum+(match.foulsCommitted||0),0),foulsDrawn:found.reduce((sum,match)=>sum+(match.foulsDrawn||0),0)},
     matches:found,
     source:'real ingested api-football fixture player statistics'
   };

@@ -16,7 +16,7 @@ test('statFromPlayerEntry / findPlayerEntryInFixtureDetail read the real per-fix
   const detail={players:playersRow(90,2,3)};
   const entry=findPlayerEntryInFixtureDetail(detail,10);
   assert.ok(entry);
-  assert.deepEqual(statFromPlayerEntry(entry),{minutes:90,rating:7.1,goals:2,assists:0,shotsTotal:5,shotsOn:3,yellowCards:0,redCards:0});
+  assert.deepEqual(statFromPlayerEntry(entry),{minutes:90,rating:7.1,goals:2,assists:0,shotsTotal:5,shotsOn:3,tacklesTotal:null,tacklesBlocks:null,tacklesInterceptions:null,foulsCommitted:null,foulsDrawn:null,yellowCards:0,redCards:0});
   assert.equal(findPlayerEntryInFixtureDetail(detail,999),null);
 });
 
