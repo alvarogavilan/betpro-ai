@@ -208,12 +208,23 @@ async function fetchReusableOddsPayloadBatch(env,eventIds=[],fetchImpl=fetch){
 // (BET365_LIVE_PAYLOAD_CACHE_MISSING / BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT) -- it
 // never touches a fixture odds-api.io itself never matched, and never substitutes a
 // non-Bet365 price.
-const RATE_LIMIT_LIVE_MISS_REASONS=new Set(['BET365_LIVE_PAYLOAD_CACHE_MISSING','BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT']);
+// 2026-09-13 (CEO directive, real production evidence): a real live cycle matched a fixture
+// against the Bet365 catalog (bet365CatalogEvents:171, bet365MatchedFixtures:1) yet still ended
+// with zero payloads and nearestBlocker:BET365_LIVE_PAYLOAD_MISSING_FROM_MULTI -- the exact class
+// of "cuota que no llega a tiempo" the CEO flagged, but one this recovery helper never attempted
+// because that specific miss reason (odds-api.io's own /odds/multi response simply not including
+// a row for an event it had already matched into the catalog -- e.g. the event momentarily left
+// live betting, or that endpoint just hasn't indexed it yet) was never in this set, only genuine
+// 429/rate-limit misses were. The failure mode is identical from this fixture's point of view --
+// a matched, real fixture with no Bet365 payload this cycle -- so it gets the exact same real,
+// bounded, Bet365-only API-Football recovery attempt, never a fabricated or substituted price.
+const RATE_LIMIT_LIVE_MISS_REASONS=new Set(['BET365_LIVE_PAYLOAD_CACHE_MISSING','BET365_LIVE_PAYLOAD_CACHE_MISSING_AFTER_RATE_LIMIT','BET365_LIVE_PAYLOAD_MISSING_FROM_MULTI']);
 // The fixture whose request actually triggers a 429 is recorded with the raw provider error
-// message (e.g. "odds_api_io_http_429"), not one of the two named constants above -- those only
-// cover fixtures skipped AFTER that point once stoppedAfterRateLimit is already true. Reuse the
-// same rate-limit detection regex `rateLimited()` applies to real Error objects so every miss
-// genuinely caused by odds-api.io rate limiting is recognized, not just the later ones.
+// message (e.g. "odds_api_io_http_429"), not one of the named constants above -- those cover
+// fixtures skipped AFTER that point once stoppedAfterRateLimit is already true, plus the genuine
+// "matched but missing from the multi response" case. Reuse the same rate-limit detection regex
+// `rateLimited()` applies to real Error objects so every miss genuinely caused by odds-api.io rate
+// limiting is recognized, not just the later ones.
 function rateLimitCausedMissReason(reason){return RATE_LIMIT_LIVE_MISS_REASONS.has(reason)||/429|rate.?limit|too many requests/i.test(String(reason||''));}
 async function recoverLiveMissesViaApiFootball(env={},fixtures=[],matches=[],payloads={},nowMs=Date.now(),fetchImpl=fetch){
   if(!text(env.BETPRO_API_FOOTBALL_KEY))return{attempted:false,reason:'API_FOOTBALL_KEY_MISSING',recovered:0};

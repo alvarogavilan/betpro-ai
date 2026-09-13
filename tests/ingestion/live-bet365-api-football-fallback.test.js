@@ -20,12 +20,41 @@ test('recoverLiveMissesViaApiFootball does nothing when the API-Football key is 
   assert.equal(result.recovered,0);
 });
 
-test('recoverLiveMissesViaApiFootball does nothing when no miss was actually caused by an odds-api.io rate limit',async()=>{
-  const matches=[{fixtureId:1,bet365Payload:false,reason:'BET365_LIVE_PAYLOAD_MISSING_FROM_MULTI'}];
+test('recoverLiveMissesViaApiFootball does nothing when no miss is recoverable at all -- e.g. a self-imposed odds-query-budget exclusion, never a genuine provider gap',async()=>{
+  const matches=[{fixtureId:1,bet365Payload:false,reason:'BET365_ODDS_QUERY_BUDGET_EXCLUDED'}];
   const result=await prefetch.recoverLiveMissesViaApiFootball({BETPRO_API_FOOTBALL_KEY:'test'},[],matches,{},Date.now(),async()=>{throw new Error('must not fetch');});
   assert.equal(result.attempted,false);
   assert.equal(result.reason,'NO_RATE_LIMITED_MISSES');
   assert.equal(result.recovered,0);
+});
+
+// 2026-09-13 (CEO directive, real production evidence: a real live cycle matched a fixture into
+// the Bet365 catalog yet still ended with zero payloads and nearestBlocker
+// BET365_LIVE_PAYLOAD_MISSING_FROM_MULTI -- odds-api.io's own /odds/multi response simply didn't
+// include a row for an event it had already matched). This is exactly the same real "matched
+// fixture, no Bet365 payload this cycle" failure shape as a genuine rate-limit miss, so it must
+// get the same real, bounded, Bet365-only API-Football recovery attempt -- never left stranded.
+test('recoverLiveMissesViaApiFootball also recovers a fixture missing from the odds-api.io multi response, not just genuine rate-limit misses',async()=>{
+  const nowMs=Date.parse('2099-01-01T15:05:00Z');
+  const fixtures=[{fixtureId:'fx-live-multi',homeTeam:'Hearts',awayTeam:'Hibernian',startsAt:'2099-01-01T15:00:00Z'}];
+  const matches=[{fixtureId:'fx-live-multi',eventId:'odds-event-multi',matched:true,bet365Payload:false,quoteMode:null,cacheUsed:false,reason:'BET365_LIVE_PAYLOAD_MISSING_FROM_MULTI'}];
+  const payloads={};
+  const fetchImpl=async url=>{
+    const parsed=new URL(url);
+    if(parsed.pathname==='/fixtures')return response({response:[{fixture:{id:999,date:'2099-01-01T15:00:00Z'},league:{name:'Test League'},teams:{home:{name:'Hearts'},away:{name:'Hibernian'}}}]});
+    if(parsed.pathname==='/odds')return response({response:[{
+      fixture:{id:999,date:'2099-01-01T15:00:00Z'},league:{name:'Test League'},teams:{home:{name:'Hearts'},away:{name:'Hibernian'}},
+      update:new Date(nowMs-15_000).toISOString(),
+      bookmakers:[{id:8,name:'Bet365',bets:[{id:1,name:'Match Winner',values:[{value:'Home',odd:'2.20'},{value:'Draw',odd:'3.10'},{value:'Away',odd:'3.30'}]}]}]
+    }]});
+    throw new Error(`unexpected:${url}`);
+  };
+  const result=await prefetch.recoverLiveMissesViaApiFootball({BETPRO_API_FOOTBALL_KEY:'test'},fixtures,matches,payloads,nowMs,fetchImpl);
+  assert.equal(result.attempted,true);
+  assert.equal(result.recovered,1);
+  assert.equal(matches[0].bet365Payload,true);
+  assert.equal(matches[0].quoteMode,'api_football_live_fallback');
+  assert.ok(payloads['fx-live-multi']);
 });
 
 test('recoverLiveMissesViaApiFootball recovers a genuine rate-limited LIVE miss with a real, freshly-reshaped Bet365 payload',async()=>{
