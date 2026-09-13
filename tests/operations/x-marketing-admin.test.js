@@ -83,3 +83,34 @@ test('scheduled cycle runs the follower-growth discovery pass alongside the exis
   assert.equal(result.growthCycle.ran, false);
   assert.ok(result.growthCycle.blockers.includes('X_AUTOMATIC_POLICY_DISABLED'));
 });
+
+// 2026-09-13 (explicit CEO order to remove real duplicate posts, real production incident: the
+// cross-path X-publish idempotency bug let the same pick reach X four times before it was fixed).
+test('delete-post route is admin-gated, requires an explicit postId, and never guesses which post to remove', async () => {
+  const unauthorized = await handleXMarketingAdmin(request('/api/admin/marketing/x/delete-post', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ postId: '123' }) }), env());
+  assert.equal(unauthorized.status, 401);
+
+  const headers = { 'x-admin-token': 'admin', 'content-type': 'application/json' };
+  const missingId = await handleXMarketingAdmin(request('/api/admin/marketing/x/delete-post', { method: 'POST', headers, body: JSON.stringify({}) }), env());
+  assert.equal(missingId.status, 400);
+  assert.equal((await body(missingId)).error, 'X_POST_ID_REQUIRED');
+});
+
+test('delete-post route deletes exactly the CEO-supplied real post id and reports success', async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedUrl = null, capturedMethod = null;
+  globalThis.fetch = async (url, init) => { capturedUrl = String(url); capturedMethod = init.method; return new Response(JSON.stringify({ data: { deleted: true } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
+  try {
+    const response = await handleXMarketingAdmin(
+      request('/api/admin/marketing/x/delete-post', { method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' }, body: JSON.stringify({ postId: '2099192417786474911' }) }),
+      env()
+    );
+    assert.equal(response.status, 200);
+    const payload = await response.json();
+    assert.equal(payload.ok, true);
+    assert.equal(payload.deleted, true);
+    assert.equal(payload.postId, '2099192417786474911');
+    assert.equal(capturedUrl, 'https://api.x.com/2/tweets/2099192417786474911');
+    assert.equal(capturedMethod, 'DELETE');
+  } finally { globalThis.fetch = originalFetch; }
+});

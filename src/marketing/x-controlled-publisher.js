@@ -140,5 +140,28 @@ export async function publishApprovedXPost(input = {}, env = {}, options = {}) {
   }
   return { ok: true, channel: 'X', postId: text(payload.data.id), approvalMode: validation.approvalMode, replyToPostId: validation.replyToPostId, externalEffectsExecuted: true };
 }
+// 2026-09-13 (explicit CEO order, real production incident: the same pick posted to X four
+// times before x-publish-idempotency.js closed the underlying cross-path duplicate bug -- the
+// CEO needs a real, targeted way to remove a specific already-published post by its exact,
+// CEO-supplied ID, never a self-directed "find and delete duplicates" scan that could guess
+// wrong on a live public account). Deletion is real and irreversible on X's side, so this never
+// searches or infers which post to remove -- it only ever acts on an id the caller already knows.
+export async function deleteApprovedXPost(postId = '', env = {}, options = {}) {
+  const id = text(postId);
+  if (!id) return { ok: false, channel: 'X', blockers: ['X_POST_ID_REQUIRED'], externalEffectsExecuted: false };
+  const credentials = requiredOAuthSecrets(env);
+  const missing = ['consumerKey', 'consumerSecret', 'accessToken', 'accessTokenSecret'].filter((key) => !credentials[key]);
+  if (missing.length) return { ok: false, channel: 'X', blockers: missing.map((key) => `X_${key.replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}_REQUIRED`), externalEffectsExecuted: false };
+  const url = `${X_POST_URL}/${id}`;
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  const response = await fetchImpl(url, { method: 'DELETE', headers: { authorization: buildOAuth1Authorization('DELETE', url, credentials, options) } });
+  let payload = {}; try { payload = await response.json(); } catch {}
+  if (!response.ok || payload?.data?.deleted !== true) {
+    const apiError = safeXApiError(payload);
+    console.error('BETPRO_X_DELETION_REJECTED', JSON.stringify({ httpStatus: response.status, ...apiError }));
+    return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_DELETION'], httpStatus: response.status, apiError, externalEffectsExecuted: false };
+  }
+  return { ok: true, channel: 'X', postId: id, deleted: true, externalEffectsExecuted: true };
+}
 export { PROHIBITED_CLAIMS, safeXApiError, percentEncode, requiredOAuthSecrets };
-export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost };
+export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost, deleteApprovedXPost };
