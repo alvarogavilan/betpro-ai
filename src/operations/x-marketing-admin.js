@@ -1,6 +1,7 @@
 import { enqueueMarketingPost, listMarketingErrors, listMarketingQueue, processMarketingQueue, scheduleAutomaticGrowthPost } from '../marketing/x-marketing-os.js';
 import { buildXReadinessDiagnostics } from '../marketing/x-readiness-diagnostics.js';
 import { runXGrowthCycle } from '../marketing/x-discovery.js';
+import { deleteApprovedXPost } from '../marketing/x-controlled-publisher.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const CREDENTIAL_BLOCKERS=new Set(['X_CONSUMER_KEY_REQUIRED','X_CONSUMER_SECRET_REQUIRED','X_ACCESS_TOKEN_REQUIRED','X_ACCESS_TOKEN_SECRET_REQUIRED']);
@@ -65,7 +66,7 @@ export async function xMarketingPublicStatus(env={},options={}){
 
 export async function handleXMarketingPublicStatus(request,env={}){if(request.method!=='GET')return json({ok:false,error:'method_not_allowed'},405);return json(await xMarketingPublicStatus(env));}
 
-const ROUTES=new Set(['/api/admin/marketing/x/readiness','/api/admin/marketing/x/queue','/api/admin/marketing/x/errors','/api/admin/marketing/x/enqueue','/api/admin/marketing/x/process-next','/api/admin/marketing/x/schedule-growth']);
+const ROUTES=new Set(['/api/admin/marketing/x/readiness','/api/admin/marketing/x/queue','/api/admin/marketing/x/errors','/api/admin/marketing/x/enqueue','/api/admin/marketing/x/process-next','/api/admin/marketing/x/schedule-growth','/api/admin/marketing/x/delete-post']);
 export async function handleXMarketingAdmin(request,env={}){
   const url=new URL(request.url);
   if(!ROUTES.has(url.pathname))return json({ok:false,error:'not_found'},404);
@@ -76,6 +77,12 @@ export async function handleXMarketingAdmin(request,env={}){
   if(request.method!=='POST')return json({ok:false,error:'method_not_allowed'},405);
   if(url.pathname==='/api/admin/marketing/x/enqueue'){const body=await readJson(request);if(!body)return json({ok:false,error:'invalid_json'},400);const result=await enqueueMarketingPost(env,body);return json(result,result.ok?202:422);}
   if(url.pathname==='/api/admin/marketing/x/schedule-growth'){const scheduled=await scheduleAutomaticGrowthPost(env);return json(scheduled,scheduled.ok?200:422);}
+  // 2026-09-13 (explicit CEO order to remove real duplicate posts caused by the cross-path
+  // idempotency bug fixed alongside this endpoint). Deliberately requires the CEO's own exact,
+  // already-known postId in the request body -- never lists, searches, or infers which post(s)
+  // to remove. Real, irreversible action on a live public account: fails closed on any missing
+  // or malformed id rather than guessing.
+  if(url.pathname==='/api/admin/marketing/x/delete-post'){const body=await readJson(request);const postId=text(body?.postId);if(!postId)return json({ok:false,error:'X_POST_ID_REQUIRED'},400);const result=await deleteApprovedXPost(postId,env);return json(result,result.ok?200:422);}
   const result=await processMarketingQueue(env);return json(result,result.ok?200:502);
 }
 
