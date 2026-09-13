@@ -42,6 +42,28 @@ test('fixtureResult routes the official-score lookup through the shared API-Foot
   assert.ok(clock.waits.length>waitsBefore,'the official-score lookup must wait on the same shared queue state a real LIVE-lane consumer already established, instead of firing as an untracked direct fetch invisible to it');
 });
 
+// 2026-09-13 (explicit CEO report: "todos los picks sin resultados ni nada"): a record with no
+// fixtureId used to fail closed permanently as FIXTURE_ID_REQUIRED and never retry, even though
+// the date+team-name recovery lookup a few lines below never needed fixtureId at all.
+test('fixtureResult recovers by kickoff date and exact team names when fixtureId is missing',async()=>{
+  const calls=[];
+  const requestRows=async({url})=>{calls.push(url);return [{fixture:{id:777,status:{short:'FT'}},teams:{home:{name:'Sevilla'},away:{name:'Betis'}},goals:{home:2,away:1}}];};
+  const record={publication:{homeTeam:'Sevilla',awayTeam:'Betis',kickoff:'2026-09-02T18:00:00Z'}};
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test-key'},null,{requestRows,record});
+  assert.equal(result.ok,true);
+  assert.equal(result.home,2);
+  assert.equal(result.away,1);
+  assert.equal(result.source,'api-football-exact-team-date-recovery');
+  assert.equal(calls.length,1);
+  assert.ok(calls[0].includes('/fixtures?date='));
+});
+
+test('fixtureResult still fails closed as FIXTURE_ID_REQUIRED when there is truly nothing to recover from',async()=>{
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test-key'},null,{requestRows:async()=>[],record:{}});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'FIXTURE_ID_REQUIRED');
+});
+
 test('runAutomaticShadowSettlement threads the shared request queue into every fixture it settles',async()=>{
   const calls=[];
   const requestRows=async({url})=>{calls.push(url);return finishedFixturePayload(1,0).response;};

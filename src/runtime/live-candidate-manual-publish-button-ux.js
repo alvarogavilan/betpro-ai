@@ -13,9 +13,16 @@ export function friendlyManualCallbackText(value=''){
   if(lower.includes('live score changed'))return'No publicado · el marcador cambió desde el dossier. Revalida el candidato.';
   if(lower.includes('live fixture no longer live'))return'No publicado · el partido ya no está en un estado LIVE válido.';
   if(lower.includes('live state revalidation required'))return'No publicado · no se pudo confirmar el estado LIVE actual. Revalida antes de decidir.';
-  if(lower.includes('odds api io rate limited')||lower.includes('bet365 revalidation http 429'))return'No publicado · Bet365 no pudo revalidarse ahora por límite temporal del proveedor. Reintenta REVALIDAR.';
+  if(lower.includes('odds api io rate limited')||/bet365 revalidation http 429/.test(lower))return'No publicado · Bet365 no pudo revalidarse ahora por límite temporal del proveedor. Reintenta REVALIDAR.';
+  if(lower.includes('bet365 fixture identity required'))return'No publicado · faltan datos del partido (equipos/fixture) para localizar el evento en Bet365.';
+  if(lower.includes('bet365 live event not found'))return'No publicado · Bet365 ya no tiene ese partido disponible en el catálogo LIVE.';
+  if(lower.includes('bet365 event id recovery failed'))return'No publicado · fallo al recuperar el evento Bet365 (proveedor). Reintenta REVALIDAR.';
+  if(lower.includes('bet365 provider not configured'))return'No publicado · el proveedor de cuotas Bet365 no está configurado en el sistema.';
+  if(lower.includes('model probability required'))return'No publicado · falta la probabilidad del modelo para este candidato.';
+  if(lower.includes('instant revalidated candidate not eligible'))return'No publicado · el candidato revalidado ya no cumple los mínimos (cuota, frescura o datos) para publicarse.';
+  if(/bet365 revalidation http \d+/.test(lower))return`No publicado · Bet365 devolvió un error al revalidar (${lower.match(/bet365 revalidation http (\d+)/)[1]}). Reintenta REVALIDAR.`;
   if(lower.includes('bet365 revalidation failed'))return'No publicado · falló la comprobación fresca de Bet365. No se ha publicado nada.';
-  return'No publicado · la revalidación LIVE ya no cumple el estándar. Pulsa REVALIDAR para comprobar de nuevo.';
+  return`No publicado · la revalidación LIVE ya no cumple el estándar (${raw.slice('no publicado:'.length).trim().replace(/\.$/,'')}). Pulsa REVALIDAR para comprobar de nuevo.`;
 }
 
 export function wrapManualCallbackFetch(fetchImpl=fetch){
