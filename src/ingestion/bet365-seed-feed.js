@@ -73,7 +73,9 @@ function blockedConsensusSeed({ nowMs, candidates, sampled, events, failures, co
       distributedCatalogueProbe:true,
       stopsAfterFirstVerifiedConsensus:true,
       bet365ReferenceOnly:false,
-      minimumBookmakersRequired:3,
+      minimumBookmakersRequired:1,
+      bet365Mandatory:true,
+      pricingPolicy:'BET365_ONLY',
       committeeStillRequired:true,
       humanReviewStillRequired:true
     }
@@ -159,9 +161,11 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
         failures,
         consensus:consensusDiscovery,
         distributedCatalogueProbe:true,
-        stopsAfterFirstVerifiedConsensus:false,
+        stopsAfterFirstVerifiedConsensus:true,
         bet365ReferenceOnly:events.some(event=>event.evidenceRole==='BET365_INDEPENDENT_RECOVERY'),
-        minimumBookmakersRequired:3,
+        minimumBookmakersRequired:1,
+        bet365Mandatory:true,
+        pricingPolicy:'BET365_ONLY',
         committeeStillRequired:true,
         humanReviewStillRequired:true
       }
@@ -197,7 +201,9 @@ async function fetchBet365SeedFeed(env = {}, fetchImpl = fetch, nowMs = Date.now
       stopsAfterFirstVerifiedEvent:false,
       bet365ReferenceOnly:true,
       preservedAllGovernedBet365Markets:true,
-      minimumBookmakersRequired:3,
+      minimumBookmakersRequired:1,
+      bet365Mandatory:true,
+      pricingPolicy:'BET365_ONLY',
       committeeStillRequired:true,
       humanReviewStillRequired:true
     }
