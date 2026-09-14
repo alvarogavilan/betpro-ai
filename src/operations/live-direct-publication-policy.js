@@ -64,14 +64,33 @@ function applyRevalidatedQuote(record={},revalidation={}){
 }
 function freeQuality(record={}){const p=record.publication||{};return (num(p.modelProbability)??0)>=FREE_MIN_PROBABILITY;}
 function htmlEscape(v){return text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+// 2026-09-14 (real CEO report: "no queda claro lo que deberíamos apostar" -- a raw market code
+// like "total_goals_over_2_5" shown verbatim next to a genuine "under" selection reads as
+// self-contradictory; see qualified-prematch-auto-publication.js for the same fix and full
+// rationale). Never show a raw internal market code or a bare English over/under next to it.
+const MARKET_LABELS={
+  total_goals:'Total de goles',total_goals_over_2_5:'Total de goles','total_goals_over_2.5':'Total de goles',
+  total_goals_live:'Total de goles',first_half_total_goals_live:'Goles 1ª parte',
+  both_teams_to_score:'Ambos equipos marcan',btts:'Ambos equipos marcan',btts_live:'Ambos marcan',
+  team_total_goals:'Total de goles del equipo',asian_handicap:'Hándicap asiático',asian_handicap_live:'Hándicap asiático',
+  european_handicap:'Hándicap europeo',total_corners:'Total de córners',corners_live:'Córners',
+  total_cards:'Total de tarjetas',cards_live:'Tarjetas',total_shots:'Total de tiros',shots_live:'Tiros',
+  next_goal:'Próximo gol',team_to_score:'Equipo marcará'
+};
+function marketLabel(value){const key=text(value).toLowerCase();return MARKET_LABELS[key]||key.replaceAll('_',' ')||'Mercado';}
+function selectionLabel(p={}){
+  const raw=text(p.selection).toLowerCase(),hasLine=p.line!==null&&p.line!==undefined&&text(p.line)!=='',line=hasLine?` ${p.line}`:'';
+  const label=raw==='over'?'Más de':raw==='under'?'Menos de':raw==='yes'?'Sí':raw==='no'?'No':raw==='home'?(text(p.homeTeam)||'Local'):raw==='away'?(text(p.awayTeam)||'Visitante'):raw==='draw'?'Empate':text(p.selection).replaceAll('_',' ');
+  return `${label}${line}`.trim();
+}
 function liveTelegramText(record={}){
-  const p=record.publication||{},line=text(p.line),selection=[text(p.selection),line].filter(Boolean).join(' '),prob=num(p.modelProbability);
+  const p=record.publication||{},selection=selectionLabel(p),prob=num(p.modelProbability);
   return [
     '🚨 <b>BETPRO AI — PICK LIVE</b>','',
     `⚽ <b>${htmlEscape(p.homeTeam)} vs ${htmlEscape(p.awayTeam)}</b>`,
     p.competition?`🏆 ${htmlEscape(p.competition)}`:null,
     `⏱ <b>LIVE${num(p.minute)!==null?` ${num(p.minute)}'`:''}</b>${p.score?` · ${htmlEscape(p.score)}`:''}`,'',
-    `🎯 <b>${htmlEscape(p.market)}</b>`,
+    `🎯 <b>${htmlEscape(marketLabel(p.market))}</b>`,
     `<b>Selección:</b> ${htmlEscape(selection)}`,
     `<b>Cuota Bet365:</b> ${htmlEscape(num(record.odds??p.odds)?.toFixed?.(2)??record.odds??p.odds)}`,
     prob!==null?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,
@@ -81,8 +100,8 @@ function liveTelegramText(record={}){
   ].filter(v=>v!==null).join('\n');
 }
 function xText(record={}){
-  const p=record.publication||{},line=text(p.line),selection=[text(p.selection),line].filter(Boolean).join(' '),odds=num(record.odds??p.odds),prob=num(p.modelProbability);
-  let body=[`🚨 PICK LIVE · BETPRO AI`,`⚽ ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,`🎯 ${text(p.market)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null,'#BetProAI #ApuestasDeportivas'].filter(Boolean).join('\n');
+  const p=record.publication||{},selection=selectionLabel(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability);
+  let body=[`🚨 PICK LIVE · BETPRO AI`,`⚽ ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,`🎯 ${marketLabel(p.market)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null,'#BetProAI #ApuestasDeportivas'].filter(Boolean).join('\n');
   return body.length<=280?body:`${body.slice(0,250).trim()}…\n#BetProAI`;
 }
 async function sendTelegram(env,channel,message,recordId,options={}){

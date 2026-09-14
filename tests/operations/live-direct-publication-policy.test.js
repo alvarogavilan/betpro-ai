@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runDirectLivePublication, publishLiveShadowRecord, publicationBlockers, ELIGIBLE_STATES } from '../../src/operations/live-direct-publication-policy.js';
+import { runDirectLivePublication, publishLiveShadowRecord, publicationBlockers, ELIGIBLE_STATES, liveTelegramText, xText } from '../../src/operations/live-direct-publication-policy.js';
 
 class MemoryKV {
   constructor() { this.map = new Map(); }
@@ -119,4 +119,20 @@ test('publishLiveShadowRecord respects the OTHER quality gates (e.g. below-minim
   assert.equal(result.ok, false);
   assert.ok(result.blockers.includes('MINIMUM_ODDS_1_40_REQUIRED'));
   assert.equal(revalidatorCalled, false, 'must not waste a live revalidation call on a record that already fails a static gate');
+});
+
+// 2026-09-14 (real CEO report: "no queda claro lo que deberíamos apostar") -- a raw market code
+// that literally embeds "over" must never sit next to a genuine "under" selection.
+test('liveTelegramText never shows a raw market code that contradicts the real selection', () => {
+  const message = liveTelegramText({ publication: { homeTeam: 'Home', awayTeam: 'Away', market: 'total_goals_over_2_5', selection: 'under', line: 2.5, odds: 1.8, modelProbability: 0.7 } });
+  assert.match(message, /Total de goles/);
+  assert.doesNotMatch(message, /over/i);
+  assert.match(message, /Menos de 2\.5/);
+});
+
+test('xText (live) never shows a raw market code that contradicts the real selection', () => {
+  const post = xText({ publication: { homeTeam: 'Home', awayTeam: 'Away', market: 'total_goals_over_2_5', selection: 'under', line: 2.5, odds: 1.8, modelProbability: 0.7 } });
+  assert.match(post, /Total de goles/);
+  assert.doesNotMatch(post, /over/i);
+  assert.match(post, /Menos de 2\.5/);
 });

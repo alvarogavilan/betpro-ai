@@ -90,6 +90,37 @@ test('persists once and refuses silent overwrite',async()=>{
   assert.ok(await LIVE_KV.get('betpro:shadow:picks:latest'));
 });
 
+// 2026-09-14 (real CEO report: "me han vuelto a llegar repetidos picks"): the real review cycle
+// (governed-pick-review-cycle.js -> handoffBestPickToPrivateReview -> persistShadowPickRecord)
+// never passes an explicit recordId -- it relies entirely on the auto-derived fallback. The
+// fallback used to include observedAt, so re-evaluating the exact same still-decisive
+// fixture/market/selection on a later scan (a different observedAt, everything else identical)
+// minted a brand-new recordId every time, sailing straight past SHADOW_RECORD_ALREADY_EXISTS and
+// flowing through review/notification/auto-publish as if it were a new pick -- the same pick
+// arriving over and over.
+test('re-evaluating the exact same fixture/market/selection/line on a LATER scan (different observedAt) is recognized as the same logical pick, not a fresh duplicate',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const firstScan=proposal({candidate:{fixtureId:'fx-repeat',homeTeam:'Independiente',awayTeam:'San Lorenzo',market:'total_goals',selection:'under',line:2.5,odds:1.43,observedAt:'2026-07-16T12:00:00Z'}});
+  const secondScan=proposal({candidate:{fixtureId:'fx-repeat',homeTeam:'Independiente',awayTeam:'San Lorenzo',market:'total_goals',selection:'under',line:2.5,odds:1.43,observedAt:'2026-07-16T12:05:00Z'}});
+  const first=await persistShadowPickRecord({LIVE_KV},{proposal:firstScan,now:'2026-07-16T12:00:30Z'});
+  const second=await persistShadowPickRecord({LIVE_KV},{proposal:secondScan,now:'2026-07-16T12:05:30Z'});
+  assert.equal(first.persisted,true);
+  assert.equal(second.persisted,false,'a later re-evaluation of the identical opportunity must not mint a new record');
+  assert.deepEqual(second.blockers,['SHADOW_RECORD_ALREADY_EXISTS']);
+  assert.equal(first.record.recordId,second.record.recordId);
+});
+
+test('a genuinely different line for the same fixture/market/selection is still its own distinct pick',async()=>{
+  const LIVE_KV=new MemoryKV();
+  const overUnder25=proposal({candidate:{fixtureId:'fx-repeat',market:'total_goals',selection:'under',line:2.5,odds:1.43,observedAt:'2026-07-16T12:00:00Z'}});
+  const overUnder35=proposal({candidate:{fixtureId:'fx-repeat',market:'total_goals',selection:'under',line:3.5,odds:1.20,observedAt:'2026-07-16T12:00:00Z'}});
+  const first=await persistShadowPickRecord({LIVE_KV},{proposal:overUnder25,now:'2026-07-16T12:00:30Z'});
+  const second=await persistShadowPickRecord({LIVE_KV},{proposal:overUnder35,now:'2026-07-16T12:00:30Z'});
+  assert.equal(first.persisted,true);
+  assert.equal(second.persisted,true);
+  assert.notEqual(first.record.recordId,second.record.recordId);
+});
+
 test('persists without requesting Telegram review or using the network',async()=>{
   const LIVE_KV=new MemoryKV();
   const originalFetch=globalThis.fetch;
