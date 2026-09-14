@@ -84,4 +84,5 @@ export async function handleDuplicatePendingPickCleanup(request, env = {}) {
   return json(result, result.ok ? 200 : 422);
 }
 
-export default { findDuplicatePendingPicks, supersedeDuplicatePendingPicks, handleDuplicatePendingPickCleanup };
+export { logicalIdentity, safeKey };
+export default { findDuplicatePendingPicks, supersedeDuplicatePendingPicks, handleDuplicatePendingPickCleanup, logicalIdentity, safeKey };

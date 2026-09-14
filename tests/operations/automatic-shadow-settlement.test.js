@@ -128,6 +128,31 @@ test('publishes the final result to every Telegram group that actually received 
   assert.equal(requests.length,2,'the same settled pick must never be announced twice');
 });
 
+// 2026-09-14 (real CEO report: "has mandado 5 veces ganador de un solo pico y el resto no") --
+// pre-existing duplicate shadow records for the SAME real-world fixture+market+selection (minted
+// before the recordId dedup fix landed) each carried their own distinct recordId and their own
+// real Telegram delivery, so each one independently settled and independently announced its own
+// "GANADA" message for what is really a single bet.
+test('two duplicate shadow records for the same real-world pick only announce the result once, never once per duplicate',async()=>{
+  const kv=new MemoryKV(),requests=[];
+  const shared={fixtureId:'fx-777',market:'match winner',selection:'home',publication:{fixtureId:'fx-777',homeTeam:'Betis',awayTeam:'Getafe',market:'match winner',selection:'home',odds:2.1}};
+  const recordA={...shared,recordId:'rec-dup-a',odds:2.1,telegram:{publicFanout:[{channel:'premium',ok:true,messageId:501}]}};
+  const recordB={...shared,recordId:'rec-dup-b',odds:2.1,telegram:{publicFanout:[{channel:'premium',ok:true,messageId:602}]}};
+  const resolvedA=resolveOfficialScoreOutcome(recordA,2,0),resolvedB=resolveOfficialScoreOutcome(recordB,2,0);
+  const fetchImpl=async(url,init)=>{const body=JSON.parse(init.body);requests.push({url:String(url),body});return new Response(JSON.stringify({ok:true,result:{message_id:requests.length,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}});};
+  const env={LIVE_KV:kv,TELEGRAM_BOT_TOKEN:'test-token',BETPRO_TELEGRAM_PREMIUM_CHAT_ID:'premium-chat'};
+  const first=await publishSettlementToTelegram(env,recordA,resolvedA,{fetchImpl});
+  assert.equal(first.ok,true);
+  assert.equal(first.skipped,false);
+  assert.equal(requests.length,1);
+  const second=await publishSettlementToTelegram(env,recordB,resolvedB,{fetchImpl});
+  assert.equal(second.ok,true);
+  assert.equal(second.skipped,true);
+  assert.equal(second.reason,'DUPLICATE_LOGICAL_SETTLEMENT_ALREADY_DELIVERED');
+  assert.equal(second.claimedBy,'rec-dup-a');
+  assert.equal(requests.length,1,'the second duplicate record must never send its own separate "GANADA" message');
+});
+
 test('automatic settlement persists the official verdict before channel delivery and retries incomplete Telegram independently',async()=>{
   const kv=new MemoryKV();
   const settleableRecord={

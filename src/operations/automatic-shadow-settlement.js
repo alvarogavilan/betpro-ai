@@ -6,6 +6,7 @@ import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse
 import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
 import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
 import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
+import { logicalIdentity as pickLogicalIdentity } from './duplicate-pending-pick-cleanup.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
@@ -124,10 +125,25 @@ async function sendSettlementOne(fetchImpl,token,chatId,message,replyToMessageId
     ?{ok:true,messageId:body.result.message_id,chatId:clean(body?.result?.chat?.id||chatId),replyToMessageId:replyToMessageId??null}
     :{ok:false,status:response?.status??0,error:clean(body?.description)||'SETTLEMENT_TELEGRAM_SEND_FAILED',replyToMessageId:replyToMessageId??null};
 }
+// 2026-09-14 (real CEO report: "has mandado 5 veces ganador de un solo pico y el resto no") --
+// pre-existing duplicate shadow records (same real-world fixture+market+selection, minted before
+// the recordId dedup fix) each got approved and settled independently, and this function used to
+// dedupe delivery only per recordId -- so every duplicate sent its OWN "GANADA/PERDIDA" message
+// for what is actually a single real bet. The identity claim below blocks every record after the
+// first from notifying again for the same logical pick, without ever deleting or altering that
+// record's own settlement outcome (still fully kept for history/training).
+async function claimLogicalSettlement(env,identity,recordId,namespace){
+  if(!identity)return{claimedByOther:false};
+  const key=`betpro:settlement:logical-claim:${namespace}:v1:${identity}`,existing=await env.LIVE_KV.get(key);
+  if(existing){let claim={};try{claim=JSON.parse(existing);}catch{}if(clean(claim.recordId)&&clean(claim.recordId)!==clean(recordId))return{claimedByOther:true,claimedBy:clean(claim.recordId)};}
+  return{claimedByOther:false,key};
+}
 export async function publishSettlementToTelegram(env={},record={},resolved={},options={}){
   const destinations=settlementDestinations(record);
   if(!destinations.length)return{ok:true,skipped:true,reason:'NO_ORIGINAL_PUBLIC_DESTINATION',results:[],completed:true};
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,blockers:['LIVE_KV_REQUIRED'],results:[],completed:false};
+  const identity=pickLogicalIdentity(record),claim=await claimLogicalSettlement(env,identity,record.recordId,'telegram');
+  if(claim.claimedByOther)return{ok:true,skipped:true,duplicate:true,reason:'DUPLICATE_LOGICAL_SETTLEMENT_ALREADY_DELIVERED',claimedBy:claim.claimedBy,results:[],completed:true,externalEffectsExecuted:false};
   const fetchImpl=options.fetchImpl||fetch,message=settlementMessage(record,resolved),results=[];
   for(const channel of destinations){
     const original=originalTelegramDelivery(record,channel),resolvedChat=publicTelegramChat(env,channel),recoveredChat=!original?.chatId&&!resolvedChat?.chatId?await recoverPublicTelegramChat(env,channel):null,chatId=clean(original?.chatId||resolvedChat?.chatId||recoveredChat?.chatId),key=`betpro:telegram:settlement-published:${channel}:${clean(record.recordId)}`;
@@ -147,18 +163,22 @@ export async function publishSettlementToTelegram(env={},record={},resolved={},o
     if(result.ok)await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,channel,chatId,messageId:result.messageId,replyToMessageId:result.replyToMessageId,tokenSource:result.tokenSource,publishedAt:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL_SECONDS});
   }
   const ok=results.length===destinations.length&&results.every(item=>item.ok===true);
+  if(identity&&claim.key&&results.some(item=>item.ok===true&&!item.duplicate))await env.LIVE_KV.put(claim.key,JSON.stringify({recordId:record.recordId,at:new Date(options.at??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL_SECONDS});
   return{ok,skipped:false,destinations,results,completed:ok,blockers:ok?[]:['SETTLEMENT_TELEGRAM_DELIVERY_INCOMPLETE'],externalEffectsExecuted:results.some(item=>item.ok&&!item.duplicate)};
 }
 export async function publishSettlementToX(env={},record={},resolved={},options={}){
   const original=originalXPublication(record);
   if(!original)return{ok:true,skipped:true,reason:'NO_ORIGINAL_X_PUBLICATION',completed:true,externalEffectsExecuted:false};
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,completed:false,blockers:['LIVE_KV_REQUIRED'],externalEffectsExecuted:false};
+  const identity=pickLogicalIdentity(record),claim=await claimLogicalSettlement(env,identity,record.recordId,'x');
+  if(claim.claimedByOther)return{ok:true,skipped:true,duplicate:true,reason:'DUPLICATE_LOGICAL_SETTLEMENT_ALREADY_DELIVERED',claimedBy:claim.claimedBy,completed:true,externalEffectsExecuted:false};
   const key=`betpro:x:settlement-published:${clean(record.recordId)}`,existing=await env.LIVE_KV.get(key);
   if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,duplicate:true,idempotent:true,completed:true,postId:saved.postId??null,replyToPostId:saved.replyToPostId??original.postId,url:saved.url??null,externalEffectsExecuted:false};}
   const content=settlementXText(record,resolved),result=await publishApprovedXPost({state:'CEO_MANUAL_OVERRIDE',humanReviewApproved:true,approvedBy:'CEO_MANUAL_OVERRIDE',approvalReference:`settlement:${record.recordId}:${original.postId}`,evidenceReference:`shadow:${record.recordId}:official-settlement`,content,replyToPostId:original.postId,externalEffectsExecuted:false},env,{fetchImpl:options.fetchImpl||fetch});
   if(!result.ok)return{...result,completed:false,content,replyToPostId:original.postId};
   const publishedAt=new Date(options.at??Date.now()).toISOString(),url=`https://x.com/i/web/status/${result.postId}`;
   await env.LIVE_KV.put(key,JSON.stringify({recordId:record.recordId,postId:result.postId,replyToPostId:original.postId,url,publishedAt}),{expirationTtl:DELIVERY_TTL_SECONDS});
+  if(identity&&claim.key)await env.LIVE_KV.put(claim.key,JSON.stringify({recordId:record.recordId,at:publishedAt}),{expirationTtl:DELIVERY_TTL_SECONDS});
   return{...result,ok:true,completed:true,content,url,publishedAt,replyToPostId:original.postId};
 }
 
