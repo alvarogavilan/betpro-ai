@@ -15,7 +15,25 @@ export async function handleShadowPickHistoryAdmin(request,env={}){
  const url=new URL(request.url),limit=safeLimit(url.searchParams.get('limit')),state=clean(url.searchParams.get('state')).toUpperCase(),query=clean(url.searchParams.get('q')).toLowerCase();
  const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000});
  const keys=(listed?.keys||[]).map(item=>item.name).filter(name=>name!=='betpro:shadow:picks:latest'),map=new Map(),incomplete=[];
- for(const key of keys){try{const raw=await env.LIVE_KV.get(key);if(!raw)continue;const item=publicRecord(JSON.parse(raw));const haystack=[item.recordId,item.homeTeam,item.awayTeam,item.competition,item.market,item.selection,item.state,item.sportsThesis,item.resultExplanation].join(' ').toLowerCase();if(state&&clean(item.state).toUpperCase()!==state)continue;if(query&&!haystack.includes(query))continue;if(!item.homeTeam||!item.awayTeam||!item.market||!item.selection){incomplete.push(item);continue;}const id=identity(item),existing=map.get(id);if(!existing||richness(item)>richness(existing)||(richness(item)===richness(existing)&&Date.parse(item.createdAt||item.observedAt||0)>Date.parse(existing.createdAt||existing.observedAt||0)))map.set(id,item);}catch{}}
+ // 2026-09-14: this used to fetch every key one at a time in a serial await loop -- with a real
+ // production backlog that can approach the 1000-key list cap, that many sequential KV round
+ // trips routinely blew past Cloudflare's request wall-clock limit, so this endpoint (needed to
+ // diagnose a specific real report -- "el pick de Santa Cruz sigue sin veredicto") reliably timed
+ // out with a connection reset instead of ever answering. Batch the reads concurrently instead,
+ // the same pattern already used by settlement-operational-status.js's records().
+ for(let index=0;index<keys.length;index+=50){
+  const batch=await Promise.all(keys.slice(index,index+50).map(async key=>{try{const raw=await env.LIVE_KV.get(key);return raw?{key,raw}:null;}catch{return null;}}));
+  for(const entry of batch){
+   if(!entry)continue;
+   let item;try{item=publicRecord(JSON.parse(entry.raw));}catch{continue;}
+   const haystack=[item.recordId,item.homeTeam,item.awayTeam,item.competition,item.market,item.selection,item.state,item.sportsThesis,item.resultExplanation].join(' ').toLowerCase();
+   if(state&&clean(item.state).toUpperCase()!==state)continue;
+   if(query&&!haystack.includes(query))continue;
+   if(!item.homeTeam||!item.awayTeam||!item.market||!item.selection){incomplete.push(item);continue;}
+   const id=identity(item),existing=map.get(id);
+   if(!existing||richness(item)>richness(existing)||(richness(item)===richness(existing)&&Date.parse(item.createdAt||item.observedAt||0)>Date.parse(existing.createdAt||existing.observedAt||0)))map.set(id,item);
+  }
+ }
  const records=[...map.values()].sort((a,b)=>Date.parse(b.createdAt||b.observedAt||0)-Date.parse(a.createdAt||a.observedAt||0));
  return json({ok:true,readOnly:true,total:records.length,limit,results:records.slice(0,limit),duplicatesCollapsed:Math.max(0,keys.length-incomplete.length-records.length),incompleteHidden:incomplete.length,safety:{humanReviewRequired:true,automaticBetting:false,payments:false,tokenExposed:false}});
 }
