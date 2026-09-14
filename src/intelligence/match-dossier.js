@@ -19,7 +19,33 @@ function evidencePacket(event = {}) {
     sporting: object(event.sportingAnalysis || event.sportingContext || event.analysis),
     market: object(event.marketAnalysis || event.marketContext),
     live: object(event.liveStats || event.statistics || event.fixture?.statistics),
-    news: object(event.newsIntelligence || event.newsContext || event.lastMinuteIntelligence)
+    news: object(event.newsIntelligence || event.newsContext || event.lastMinuteIntelligence),
+    backtest: object(event.backtestConfidence)
+  };
+}
+
+// 2026-09-14 (explicit CEO request: "fortalecer el laboratorio de pruebas... que aporte más
+// seguridad"). football-backtest-ensemble.js's lookupBacktestConfidence() result -- if the caller
+// attached one -- is read here. This is an ADDITIVE gate: a market/competition this ensemble has
+// never measured (`covered:false`, or nothing attached at all yet) or hasn't yet accumulated
+// enough real trials for (`evidenceReady:false`) is treated as not-yet-measured, never as a
+// failure -- otherwise a partial rollout would silently block every pick in every market it
+// simply hasn't gotten to yet, which is exactly the kind of fabricated confidence (in either
+// direction) the whole system exists to avoid. It only ever vetoes once there is real,
+// sufficiently-sampled evidence that the independent model variants do NOT unanimously confirm
+// this market/competition beats chance.
+function backtestConfidenceValid(value) {
+  if (!value || typeof value !== 'object' || value.covered !== true) {
+    return { approved: true, reason: 'This market/competition has no backtest ensemble coverage yet; treated as not-yet-measured, never as a failure.' };
+  }
+  if (value.evidenceReady !== true) {
+    return { approved: true, reason: 'The backtest ensemble has not yet accumulated the minimum real sample for this market/competition; treated as not-yet-measured, never as a failure.' };
+  }
+  return {
+    approved: value.ensembleConfirmed === true,
+    reason: value.ensembleConfirmed === true
+      ? 'Every independent model variant in the backtest ensemble confirms historical calibration above chance for this market/competition.'
+      : 'The backtest ensemble has enough real sample, but at least one independent model variant does not confirm reliable historical calibration for this market/competition.'
   };
 }
 
@@ -150,6 +176,15 @@ function buildCommitteeDecision(event = {}) {
     !devilApproved
   ));
 
+  const backtestEvaluation = backtestConfidenceValid(evidence.backtest);
+  votes.push(departmentDecision(
+    'backtest_confidence',
+    backtestEvaluation.approved,
+    backtestEvaluation.reason,
+    evidence.backtest,
+    !backtestEvaluation.approved
+  ));
+
   const evidenceValidity = {
     historical: historicalApproved,
     sporting: sportingApproved,
@@ -207,5 +242,6 @@ module.exports = {
   sportingEvidenceValid,
   marketEvidenceValid,
   liveEvidenceValid,
-  thesisMatchesSelection
+  thesisMatchesSelection,
+  backtestConfidenceValid
 };

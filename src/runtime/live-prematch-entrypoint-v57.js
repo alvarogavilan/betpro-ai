@@ -7,6 +7,7 @@ import {buildRapidSportsWarehouse} from '../intelligence/rapid-sports-history-wa
 import {handoffRapidSportsExactCandidates} from '../orchestration/rapid-sports-private-review.js';
 import {readFastLiveStatus} from './live-fast-cycle-v53.js';
 import {sendCeoOpportunityPulse,liveStatusFresh} from '../operations/ceo-opportunity-pulse.js';
+import {runFootballBacktestEnsembleCronCycle} from '../intelligence/football-backtest-ensemble.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
@@ -39,6 +40,6 @@ async function reviewRadarResponse(env){const report=await buildPrematchReviewRa
 async function reviewRadarStatusResponse(env){const report=await readPrematchReviewRadarStatus(env);return json({ok:Boolean(report),mode:'MANDATORY_PREMATCH_REVIEW_RADAR_STATUS',status:report});}
 export default{
  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-sports-evidence')return rapidSportsHealth(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/ceo-now')return ceoNowResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-opportunities')return opportunitiesResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-now')return nowResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-status')return statusResponse(env);if(path==='/health/prematch-review-radar')return reviewRadarResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/prematch-review-radar/status')return reviewRadarStatusResponse(env);return runtime.fetch(request,env,ctx);},
- scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const chain=Promise.resolve(base).catch(()=>null).then(()=>runRapidCycle(env)).catch(()=>null).then(()=>runRapidPrematchCycle(env)).catch(()=>null).then(()=>buildPrematchReviewRadar(env,{maxRows:50})).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(chain);return;}return chain;}
+ scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const chain=Promise.resolve(base).catch(()=>null).then(()=>runRapidCycle(env)).catch(()=>null).then(()=>runRapidPrematchCycle(env)).catch(()=>null).then(()=>buildPrematchReviewRadar(env,{maxRows:50})).catch(()=>null).then(()=>runFootballBacktestEnsembleCronCycle(env)).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(chain);return;}return chain;}
 };
 export{rapidSportsNow,liveStatusAgeSeconds,bestLiveReview,ceoNowResponse,runRapidPrematchCycle,opportunitiesResponse,nowResponse,statusResponse,reviewRadarResponse,reviewRadarStatusResponse};

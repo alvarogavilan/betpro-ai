@@ -11,6 +11,7 @@ import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
 import { handleShadowPickHistoryAdmin } from '../operations/shadow-pick-history-admin.js';
+import { handleFootballBacktestEnsembleAdmin } from '../operations/football-backtest-ensemble-admin.js';
 import { handleDuplicatePendingPickCleanup } from '../operations/duplicate-pending-pick-cleanup.js';
 import { handleHumanReviewDecisionAdmin } from '../operations/human-review-decision-admin.js';
 import { handleShadowSettlementAdmin } from '../operations/shadow-settlement-admin.js';
@@ -312,6 +313,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       const url = new URL(request.url), p = url.pathname;
       if (p === '/api/telegram/pick-review-webhook') return handleTelegramReviewWebhook(request, env);
       if (p.startsWith('/api/admin/history/')) return handleHistoricalBackfillAdmin(request, env);
+      if (p.startsWith('/api/admin/backtest/football/ensemble/')) return handleFootballBacktestEnsembleAdmin(request, env);
       if (p.startsWith('/api/admin/backtest/football/')) return handleFootballBlindBacktestAdmin(request, env);
       if (p === '/api/admin/picks/scan-now') { normalizeRuntimeEnv(env); return handleManualGovernedPickScan(request,env,scheduledFeedOrchestrator); }
       if (p === '/api/admin/picks/audit-only-scan') return handlePrematchAuditOnlyScan(request, env);
