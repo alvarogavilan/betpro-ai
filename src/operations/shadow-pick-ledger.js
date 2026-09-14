@@ -65,7 +65,19 @@ export function buildShadowPickRecord(input = {}) {
   }
   blockers.push(...newsEvidenceBlockers(proposal,candidate));
   if(proposal?.safety?.humanReviewRequired===false || input.humanReviewApproved===true) blockers.push('HUMAN_REVIEW_MUST_REMAIN_PENDING');
-  const recordId=safeId(input.recordId || `${fixtureId}:${market}:${selection}:${observedAt}`); if(!recordId) blockers.push('RECORD_ID_REQUIRED');
+  // 2026-09-14 (real CEO report: "me han vuelto a llegar repetidos picks"): the fallback recordId
+  // used to include observedAt, which changes on every fresh scan of the same still-decisive
+  // fixture/market/selection -- so persistShadowPickRecord's own SHADOW_RECORD_ALREADY_EXISTS
+  // dedup below (line ~89) could never actually fire for the common case: the real review cycle
+  // (governed-pick-review-cycle.js -> handoffBestPickToPrivateReview) never passes an explicit
+  // recordId, so every re-evaluation of the same opportunity minted a brand-new key, sailed past
+  // the dedup as if never seen before, and flowed independently through review/notification/
+  // auto-publish -- the same pick arriving over and over. The logical identity of a pick is
+  // fixture+market+selection+line, never when it happened to be observed; line is included (not
+  // just fixture+market+selection) so a genuinely different line for the same market is still its
+  // own opportunity.
+  const line=text(candidate.line??proposal.line??'');
+  const recordId=safeId(input.recordId || `${fixtureId}:${market}:${selection}:${line}`); if(!recordId) blockers.push('RECORD_ID_REQUIRED');
   return {ok:blockers.length===0,blockers,record:blockers.length===0?{
     schemaVersion:5,recordId,state:'SHADOW_PENDING_HUMAN_REVIEW',fixtureId,market,selection,odds,
     observedAt:new Date(observedAt).toISOString(),proposalStatus:status,evidenceHash:text(input.evidenceHash),
