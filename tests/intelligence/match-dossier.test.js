@@ -80,8 +80,48 @@ test('match dossier preserves auditable selection-specific departmental evidence
   const dossier = buildMatchDossier(baseEvent());
   assert.equal(dossier.model, 'match-dossier-v2');
   assert.equal(dossier.committee.model, 'betpro-committee-v2');
-  assert.equal(dossier.committee.votes.length, 5);
+  assert.equal(dossier.committee.votes.length, 6);
   assert.equal(dossier.evidence.historical.sampleSize, 20);
   assert.equal(dossier.market, 'total_goals_over_2_5');
   assert.equal(dossier.selection, 'over');
+});
+
+// 2026-09-14 (explicit CEO request: "fortalecer el laboratorio de pruebas... que aporte más
+// seguridad"). backtest_confidence must never block a real pick just because the ensemble backtest
+// (football-backtest-ensemble.js) hasn't gotten to that market/competition yet -- a partial
+// rollout must read as "not yet measured", never as a manufactured pass or fail.
+test('backtest_confidence approves when no ensemble data has ever been attached (partial rollout is never a silent block)', () => {
+  const decision = buildCommitteeDecision(baseEvent());
+  const vote = decision.votes.find(v => v.department === 'backtest_confidence');
+  assert.equal(vote.approved, true);
+  assert.equal(vote.veto, false);
+  assert.equal(decision.approved, true);
+});
+
+test('backtest_confidence approves when the ensemble has never measured this exact market/competition', () => {
+  const decision = buildCommitteeDecision(baseEvent({ backtestConfidence: { covered: false } }));
+  const vote = decision.votes.find(v => v.department === 'backtest_confidence');
+  assert.equal(vote.approved, true);
+});
+
+test('backtest_confidence approves when the ensemble is covered but has not yet reached its minimum real sample', () => {
+  const decision = buildCommitteeDecision(baseEvent({ backtestConfidence: { covered: true, evidenceReady: false, ensembleConfirmed: false } }));
+  const vote = decision.votes.find(v => v.department === 'backtest_confidence');
+  assert.equal(vote.approved, true);
+});
+
+test('backtest_confidence approves when every independent model variant confirms real historical calibration above chance', () => {
+  const decision = buildCommitteeDecision(baseEvent({ backtestConfidence: { covered: true, evidenceReady: true, ensembleConfirmed: true } }));
+  const vote = decision.votes.find(v => v.department === 'backtest_confidence');
+  assert.equal(vote.approved, true);
+  assert.equal(decision.approved, true);
+});
+
+test('backtest_confidence VETOES only once there is real, sufficient sample and the variants do not unanimously agree', () => {
+  const decision = buildCommitteeDecision(baseEvent({ backtestConfidence: { covered: true, evidenceReady: true, ensembleConfirmed: false } }));
+  const vote = decision.votes.find(v => v.department === 'backtest_confidence');
+  assert.equal(vote.approved, false);
+  assert.equal(vote.veto, true);
+  assert.equal(decision.approved, false);
+  assert.ok(decision.vetoes.includes('backtest_confidence'));
 });
