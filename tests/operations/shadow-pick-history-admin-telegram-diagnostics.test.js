@@ -57,6 +57,35 @@ test('shadow pick history exposes real Telegram send-failure diagnostics without
   assert.ok(!serialized.includes('super-secret-chat-id'), 'must never expose the real chat id');
 });
 
+// 2026-09-14 (real production timeout: dispatching this endpoint against a real KV backlog
+// returned "curl: (56) Recv failure: Connection reset by peer" after ~73s): the handler used to
+// await one KV.get per key in a serial loop, so a few hundred keys meant a few hundred sequential
+// network round trips -- easily enough to blow past Cloudflare's request wall-clock limit. This
+// locks in that KV.get is never awaited one-at-a-time: with a concurrency tracker, the number of
+// simultaneously in-flight gets must exceed 1.
+test('reads shadow records concurrently in batches instead of one KV.get at a time', async () => {
+  const keyCount = 130;
+  const keys = Array.from({ length: keyCount }, (_, i) => ({ name: `betpro:shadow:picks:rec-${i}` }));
+  let inFlight = 0, maxInFlight = 0;
+  const env = {
+    BETPRO_ADMIN_TOKEN: 'test-admin-token',
+    LIVE_KV: {
+      async list() { return { keys }; },
+      async get(key) {
+        inFlight += 1; maxInFlight = Math.max(maxInFlight, inFlight);
+        await new Promise(resolve => setTimeout(resolve, 1));
+        inFlight -= 1;
+        const index = key.match(/rec-(\d+)$/)?.[1];
+        return index === undefined ? null : JSON.stringify(baseRecord({ recordId: `rec-${index}`, publication: { homeTeam: `Team ${index}`, awayTeam: 'Rival' } }));
+      }
+    }
+  };
+  const request = new Request('https://example.com/api/admin/picks/search', { headers: { 'x-admin-token': 'test-admin-token' }, });
+  const response = await handleShadowPickHistoryAdmin(request, env);
+  assert.equal(response.status, 200);
+  assert.ok(maxInFlight > 1, `expected concurrent KV reads, but max simultaneous in-flight gets was ${maxInFlight}`);
+});
+
 test('shadow pick history reports null Telegram diagnostics when a record never attempted a send', async () => {
   const record = baseRecord();
   const env = {
