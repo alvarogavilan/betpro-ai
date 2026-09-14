@@ -136,3 +136,23 @@ test('xText (live) never shows a raw market code that contradicts the real selec
   assert.doesNotMatch(post, /over/i);
   assert.match(post, /Menos de 2\.5/);
 });
+
+// 2026-09-14 (real CEO report, still open after the initial revalidation fix: "los lives no
+// llegan directos al grupo premium"): three independent production snapshots after that fix all
+// showed 12/12 attempted revalidations failing as BET365_LIVE_EVENT_NOT_FOUND. Root cause: the
+// current LIVE scan snapshot (which resolveBet365EventId's fast, already-verified match path
+// needs) was never read from KV or passed through -- every record was forced through the slower,
+// fuzzier live-catalog-fetch-and-match fallback instead.
+test('the current LIVE snapshot is read once per run and passed through to the revalidator', async () => {
+  const env = baseEnv();
+  const snapshotPayload = { verifiedCandidates: [{ fixtureId: 'fx-1', oddsEventId: 'evt-from-snapshot' }] };
+  await env.LIVE_KV.put('betpro:live-api:verified-scan-snapshot-v1', JSON.stringify(snapshotPayload));
+  await env.LIVE_KV.put('betpro:shadow:picks:shadow-live-1', JSON.stringify(liveRecord()));
+  let receivedSnapshot = 'not-called';
+  const telegram = fetchImplCountingTelegram();
+  await runDirectLivePublication(env, {
+    nowMs: Date.now(), fetchImpl: telegram.impl,
+    bet365Revalidator: async (_env, snapshot) => { receivedSnapshot = snapshot; return { ok: true, price: 1.85, impliedProbability: 1 / 1.85, edge: 0.1, expectedValue: 0.1, fairOdds: 1.4, ageSeconds: 1 }; }
+  });
+  assert.deepEqual(receivedSnapshot, snapshotPayload);
+});

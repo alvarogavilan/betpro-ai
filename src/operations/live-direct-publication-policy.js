@@ -2,6 +2,7 @@ import { telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat 
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { readXPublicationLock, writeXPublicationLock } from '../marketing/x-publish-idempotency.js';
 import { revalidateFreshBet365 } from '../runtime/live-candidate-manual-publish.js';
+import { SNAPSHOT_KEY } from '../runtime/live-candidate-preview-page.js';
 
 const POLICY_ID='CEO_DIRECT_LIVE_PUBLICATION_2026_09_10';
 const SHADOW_PREFIX='betpro:shadow:picks:';
@@ -163,6 +164,15 @@ export async function runDirectLivePublication(env={},options={}){
   if(!enabled(env.BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED))return{ok:true,attempted:false,skipped:'LIVE_DIRECT_PUBLICATION_DISABLED',processed:0,results:[],funnel:{}};
   if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,attempted:false,blockers:['LIVE_KV_REQUIRED'],processed:0,results:[],funnel:{}};
   const nowMs=Number(options.nowMs??Date.now()),listed=await env.LIVE_KV.list({prefix:SHADOW_PREFIX,limit:1000}),rows=[];
+  // 2026-09-14 (real CEO report, still open after the initial revalidation fix: "los lives no
+  // llegan directos al grupo premium"): three independent diagnostic snapshots after that fix
+  // all showed 12/12 attempted revalidations failing as BET365_LIVE_EVENT_NOT_FOUND. Without a
+  // snapshot passed in, resolveBet365EventId() (in live-candidate-manual-publish.js) could never
+  // take its fast, already-verified lookup path (oddsEventIdForFixture against the current LIVE
+  // scan snapshot) -- every single record was forced through a fresh, independent live-catalog
+  // fetch + fuzzy team-name match, the slower and less reliable fallback path. The manual approve
+  // buttons already read this same snapshot before revalidating; this automatic path never did.
+  const snapshotRaw=await env.LIVE_KV.get(SNAPSHOT_KEY);let snapshot=null;try{snapshot=snapshotRaw?JSON.parse(snapshotRaw):null;}catch{}
   const funnel={shadowScanned:0,liveRecords:0,eligibleState:0,identityAndQualityReady:0,revalidationAttempted:0,revalidationFresh:0,processed:0,publishedPremium:0,publishedFree:0,publishedX:0,ineligibleState:0,blockers:{},states:{}};
   for(const item of listed?.keys||[]){
     if(item.name.endsWith(':latest'))continue;
@@ -175,7 +185,7 @@ export async function runDirectLivePublication(env={},options={}){
     funnel.identityAndQualityReady++;rows.push({key:item.name,record,prob:num(record?.publication?.modelProbability)??0});
   }
   rows.sort((a,b)=>b.prob-a.prob);
-  const results=[];for(const row of rows.slice(0,12)){funnel.revalidationAttempted++;const result=await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs});results.push(result);if(result?.ok)funnel.revalidationFresh++;if(Array.isArray(result?.blockers))addBlockers(funnel.blockers,result.blockers);}
+  const results=[];for(const row of rows.slice(0,12)){funnel.revalidationAttempted++;const result=await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs,snapshot});results.push(result);if(result?.ok)funnel.revalidationFresh++;if(Array.isArray(result?.blockers))addBlockers(funnel.blockers,result.blockers);}
   funnel.processed=results.length;funnel.publishedPremium=results.filter(r=>r?.premium?.ok===true&&!r?.premium?.skipped).length;funnel.publishedFree=results.filter(r=>r?.free?.ok===true&&!r?.free?.skipped).length;funnel.publishedX=results.filter(r=>r?.x?.ok===true&&Boolean(r?.x?.postId)).length;
   return{ok:results.every(r=>r.ok!==false),attempted:results.length>0,processed:results.length,results,policy:POLICY_ID,freeDailyMax:FREE_DAILY_MAX,freeMinimumProbability:FREE_MIN_PROBABILITY,funnel};
 }
