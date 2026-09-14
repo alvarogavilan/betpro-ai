@@ -1,0 +1,64 @@
+name: Manual Duplicate Pending Pick Cleanup
+
+# 2026-09-14 (real CEO reports: "me han vuelto a llegar repetidos picks" / "otra vez acaba de
+# llegarme un pick prematch repetido al premium"). The recordId dedup fix (PR #1541) stops NEW
+# duplicate shadow records from being minted; it cannot retroactively merge records that were
+# already persisted as separate duplicates before it deployed. This dispatches the admin cleanup
+# added in PR #1543 (src/operations/duplicate-pending-pick-cleanup.js), which only ever touches
+# records still in SHADOW_PENDING_HUMAN_REVIEW (never anything already approved, sent, or
+# settled) and only ever changes their state field to SUPERSEDED_DUPLICATE -- nothing is deleted.
+# Defaults to a dry run; dry_run must be explicitly set to "false" to actually write anything.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = report only (default, safe). false = actually mark duplicates as superseded.'
+        required: true
+        type: choice
+        options: ['true', 'false']
+        default: 'true'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-duplicate-pending-pick-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Run the duplicate-pending-pick cleanup (dry-run unless explicitly disabled)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          if [ "$DRY_RUN" = "false" ]; then payload='{"dryRun":false}'; else payload='{"dryRun":true}'; fi
+          http=$(curl --silent --show-error --location --output cleanup-result.json --write-out '%{http_code}' \
+            -X POST "$base/api/admin/picks/duplicate-pending-cleanup" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN" \
+            --header "content-type: application/json" \
+            --data "$payload")
+          echo "duplicate-pending-cleanup response http=$http dry_run=$DRY_RUN"
+          cat cleanup-result.json
+          echo
+          if [ "$http" != "200" ]; then
+            echo "::error::cleanup call did not succeed (http=$http)"
+            exit 1
+          fi
+
+      - name: Upload cleanup receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-duplicate-pending-pick-cleanup-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: cleanup-result.json
