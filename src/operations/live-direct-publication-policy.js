@@ -1,12 +1,25 @@
 import { telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { readXPublicationLock, writeXPublicationLock } from '../marketing/x-publish-idempotency.js';
+import { revalidateFreshBet365 } from '../runtime/live-candidate-manual-publish.js';
 
 const POLICY_ID='CEO_DIRECT_LIVE_PUBLICATION_2026_09_10';
 const SHADOW_PREFIX='betpro:shadow:picks:';
 const FREE_COUNTER_PREFIX='betpro:telegram:live-free-daily:';
 const DELIVERY_TTL=60*60*24*30;
-const MAX_LIVE_AGE_SECONDS=60;
+// 2026-09-14 (real CEO report: "los lives no llegan automáticamente al grupo premium ... lo
+// dicho en Twitter y gratis"): this used to reject any record whose FROZEN record.observedAt
+// (set once, at record creation) was more than 60s old -- but a record sits in
+// SHADOW_PENDING_HUMAN_REVIEW for minutes/hours awaiting human review, and this cron only ticks
+// once a minute, so by the time it ever looked at a record its timestamp was almost always
+// already stale. Two independent production snapshots confirmed it: 0/6 then 0/22 eligible
+// records ever passed that gate (100% LIVE_QUOTE_STALE both times). Replaced with a genuine
+// live revalidation (the same revalidateFreshBet365 the manual approve buttons already use,
+// which fetches a real, current Bet365 quote) run right before publishing, instead of trusting
+// an old timestamp. MAX_REVALIDATION_ATTEMPT_AGE_SECONDS below is only an efficiency bound --
+// skip attempting revalidation for records old enough to almost certainly be from a finished
+// match -- it never substitutes for the real freshness check, which is now always live.
+const MAX_REVALIDATION_ATTEMPT_AGE_SECONDS=60*60*3;
 const MIN_ODDS=1.40;
 const FREE_DAILY_MAX=3;
 const FREE_MIN_PROBABILITY=0.62;
@@ -33,9 +46,21 @@ function publicationBlockers(record={},nowMs=Date.now()){
   if(odds===null||odds<MIN_ODDS)blockers.push('MINIMUM_ODDS_1_40_REQUIRED');
   if(prob===null||prob<=0.5)blockers.push('MODEL_PROBABILITY_NOT_ABOVE_50');
   if(ev===null||ev<=0)blockers.push('POSITIVE_EV_SAFETY_BELT_REQUIRED');
-  const age=liveAgeSeconds(record,nowMs);if(!Number.isFinite(age)||age>MAX_LIVE_AGE_SECONDS)blockers.push('LIVE_QUOTE_STALE');
+  const age=liveAgeSeconds(record,nowMs);if(!Number.isFinite(age)||age>MAX_REVALIDATION_ATTEMPT_AGE_SECONDS)blockers.push('LIVE_RECORD_TOO_OLD_TO_REVALIDATE');
   if(!text(p.homeTeam)||!text(p.awayTeam)||!text(p.market)||!text(p.selection))blockers.push('PUBLICATION_IDENTITY_INCOMPLETE');
   return [...new Set(blockers)];
+}
+function revalidationSubject(record={}){
+  const p=record.publication||{};
+  return{fixtureId:text(record.fixtureId||p.fixtureId),homeTeam:text(p.homeTeam),awayTeam:text(p.awayTeam),market:text(record.market||p.market),selection:text(record.selection||p.selection),line:p.line??record.line??null,period:text(p.period)||'live',modelProbability:num(p.modelProbability)};
+}
+async function revalidateLiveQuote(env,record,options={}){
+  const revalidator=options.bet365Revalidator||revalidateFreshBet365;
+  return revalidator(env,options.snapshot||{},revalidationSubject(record),options);
+}
+function applyRevalidatedQuote(record={},revalidation={}){
+  const p=record.publication||{};
+  return{...record,odds:revalidation.price,publication:{...p,odds:revalidation.price,bet365Verified:true,impliedProbability:revalidation.impliedProbability,edge:revalidation.edge,expectedValue:revalidation.expectedValue,fairOdds:revalidation.fairOdds}};
 }
 function freeQuality(record={}){const p=record.publication||{};return (num(p.modelProbability)??0)>=FREE_MIN_PROBABILITY;}
 function htmlEscape(v){return text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -89,30 +114,37 @@ async function sendX(env,record={},options={}){
   return result;
 }
 async function persistDelivery(env,key,record,telegram=[],x=null,nowMs=Date.now()){
-  const currentRaw=await env.LIVE_KV.get(key);let current=record;try{if(currentRaw)current=JSON.parse(currentRaw);}catch{}
+  const currentRaw=await env.LIVE_KV.get(key);let current=record;
+  // Re-reads the latest KV state (so concurrent unrelated changes since `record` was loaded
+  // aren't clobbered), but the odds/publication fields must come from `record` -- it carries
+  // the just-revalidated live quote, which must win over whatever stale quote is still in KV.
+  try{if(currentRaw){const stored=JSON.parse(currentRaw);current={...stored,odds:record.odds,publication:{...stored.publication,...record.publication}};}}catch{}
   const allTelegram=[...(Array.isArray(current?.delivery?.publicFanout)?current.delivery.publicFanout:[]),...telegram];
   const updated={...current,state:'LIVE_AUTO_TELEGRAM_SENT',humanReviewRequired:false,humanReviewApproved:false,automaticLivePolicy:true,automaticLiveAuthorizedBy:'CEO',automaticLivePolicyReference:POLICY_ID,delivery:{...(current.delivery||{}),publicFanout:allTelegram},publicationDelivery:{...(current.publicationDelivery||{}),telegram:allTelegram,x:x?.ok?{ok:true,sent:true,postId:x.postId||null,publishedAt:new Date(nowMs).toISOString()}:current?.publicationDelivery?.x},x:x?.ok?{...(current.x||{}),sent:true,postId:x.postId||null,publishedAt:new Date(nowMs).toISOString()}:current.x,auditTrail:[...(Array.isArray(current.auditTrail)?current.auditTrail:[]),{event:'LIVE_AUTO_PUBLICATION',at:new Date(nowMs).toISOString(),policy:POLICY_ID,telegram:telegram.map(r=>({channel:r.channel,ok:r.ok,duplicate:r.duplicate===true})),x:{ok:x?.ok===true,postId:x?.postId||null}}]};
   await env.LIVE_KV.put(key,JSON.stringify(updated));return updated;
 }
 export async function publishLiveShadowRecord(env={},key='',record={},options={}){
   const nowMs=Number(options.nowMs??Date.now()),blockers=publicationBlockers(record,nowMs);if(blockers.length)return{ok:false,attempted:false,recordId:record.recordId,blockers};
-  const premium=await sendTelegram(env,'premium',liveTelegramText(record),record.recordId,{...options,nowMs});
+  const revalidation=await revalidateLiveQuote(env,record,{...options,nowMs});
+  if(revalidation?.ok!==true)return{ok:false,attempted:false,recordId:record.recordId,blockers:[revalidation?.reason||'LIVE_QUOTE_STALE'],revalidation};
+  const freshRecord=applyRevalidatedQuote(record,revalidation);
+  const premium=await sendTelegram(env,'premium',liveTelegramText(freshRecord),freshRecord.recordId,{...options,nowMs});
   const telegram=[premium];let free=null,x=null;
-  if(freeQuality(record)){
-    const reservation=await reserveFree(env,record.recordId,nowMs);
-    if(reservation.allowed){free=await sendTelegram(env,'free',liveTelegramText(record),record.recordId,{...options,nowMs});telegram.push(free);if(free.ok){await commitFree(env,reservation,nowMs);x=await sendX(env,record,{...options,nowMs});}}
+  if(freeQuality(freshRecord)){
+    const reservation=await reserveFree(env,freshRecord.recordId,nowMs);
+    if(reservation.allowed){free=await sendTelegram(env,'free',liveTelegramText(freshRecord),freshRecord.recordId,{...options,nowMs});telegram.push(free);if(free.ok){await commitFree(env,reservation,nowMs);x=await sendX(env,freshRecord,{...options,nowMs});}}
     else free={ok:true,channel:'free',skipped:true,reason:'DAILY_FREE_LIVE_LIMIT_REACHED',limit:FREE_DAILY_MAX,count:reservation.count};
   }else free={ok:true,channel:'free',skipped:true,reason:'FREE_QUALITY_THRESHOLD_NOT_MET',minimumProbability:FREE_MIN_PROBABILITY};
   if(!telegram.includes(free))telegram.push(free);
-  const updated=await persistDelivery(env,key,record,telegram,x,nowMs);
-  return{ok:premium.ok===true,attempted:true,recordId:record.recordId,premium,free,x,updatedState:updated.state,policy:POLICY_ID};
+  const updated=await persistDelivery(env,key,freshRecord,telegram,x,nowMs);
+  return{ok:premium.ok===true,attempted:true,recordId:record.recordId,premium,free,x,updatedState:updated.state,policy:POLICY_ID,revalidation:{ok:true,price:revalidation.price,edge:revalidation.edge,expectedValue:revalidation.expectedValue,ageSeconds:revalidation.ageSeconds}};
 }
 function addBlockers(counts,blockers=[]){for(const blocker of blockers)counts[blocker]=(counts[blocker]||0)+1;return counts;}
 export async function runDirectLivePublication(env={},options={}){
   if(!enabled(env.BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED))return{ok:true,attempted:false,skipped:'LIVE_DIRECT_PUBLICATION_DISABLED',processed:0,results:[],funnel:{}};
   if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return{ok:false,attempted:false,blockers:['LIVE_KV_REQUIRED'],processed:0,results:[],funnel:{}};
   const nowMs=Number(options.nowMs??Date.now()),listed=await env.LIVE_KV.list({prefix:SHADOW_PREFIX,limit:1000}),rows=[];
-  const funnel={shadowScanned:0,liveRecords:0,eligibleState:0,freshWithin60s:0,qualityReady:0,processed:0,publishedPremium:0,publishedFree:0,publishedX:0,stale:0,ineligibleState:0,blockers:{},states:{}};
+  const funnel={shadowScanned:0,liveRecords:0,eligibleState:0,identityAndQualityReady:0,revalidationAttempted:0,revalidationFresh:0,processed:0,publishedPremium:0,publishedFree:0,publishedX:0,ineligibleState:0,blockers:{},states:{}};
   for(const item of listed?.keys||[]){
     if(item.name.endsWith(':latest'))continue;
     funnel.shadowScanned++;
@@ -120,12 +152,11 @@ export async function runDirectLivePublication(env={},options={}){
     if(!isLive(record))continue;funnel.liveRecords++;
     const state=text(record.state)||'UNKNOWN';funnel.states[state]=(funnel.states[state]||0)+1;
     if(!ELIGIBLE_STATES.includes(state)){funnel.ineligibleState++;continue;}funnel.eligibleState++;
-    const age=liveAgeSeconds(record,nowMs);if(age>MAX_LIVE_AGE_SECONDS){funnel.stale++;addBlockers(funnel.blockers,['LIVE_QUOTE_STALE']);continue;}funnel.freshWithin60s++;
     const blockers=publicationBlockers(record,nowMs);if(blockers.length){addBlockers(funnel.blockers,blockers);continue;}
-    funnel.qualityReady++;rows.push({key:item.name,record,prob:num(record?.publication?.modelProbability)??0});
+    funnel.identityAndQualityReady++;rows.push({key:item.name,record,prob:num(record?.publication?.modelProbability)??0});
   }
   rows.sort((a,b)=>b.prob-a.prob);
-  const results=[];for(const row of rows.slice(0,12)){const result=await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs});results.push(result);if(Array.isArray(result?.blockers))addBlockers(funnel.blockers,result.blockers);}
+  const results=[];for(const row of rows.slice(0,12)){funnel.revalidationAttempted++;const result=await publishLiveShadowRecord(env,row.key,row.record,{...options,nowMs});results.push(result);if(result?.ok)funnel.revalidationFresh++;if(Array.isArray(result?.blockers))addBlockers(funnel.blockers,result.blockers);}
   funnel.processed=results.length;funnel.publishedPremium=results.filter(r=>r?.premium?.ok===true&&!r?.premium?.skipped).length;funnel.publishedFree=results.filter(r=>r?.free?.ok===true&&!r?.free?.skipped).length;funnel.publishedX=results.filter(r=>r?.x?.ok===true&&Boolean(r?.x?.postId)).length;
   return{ok:results.every(r=>r.ok!==false),attempted:results.length>0,processed:results.length,results,policy:POLICY_ID,freeDailyMax:FREE_DAILY_MAX,freeMinimumProbability:FREE_MIN_PROBABILITY,funnel};
 }
