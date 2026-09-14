@@ -56,3 +56,23 @@ test('home/away selections resolve to the real team name, not a raw code', () =>
   assert.match(message, /Independiente/);
   assert.doesNotMatch(message, /Selección:.*home/i);
 });
+
+// 2026-09-14 (real CEO report: "aparecen los picks sin la hora y fecha del evento") -- the
+// kickoff was already captured on every record but never rendered in either the Telegram or the
+// X message, so a PREMATCH pick gave no clue when the match actually starts.
+test('the kickoff date and time are shown in the Telegram message, localized to Madrid time', () => {
+  const message = telegramText(record({ kickoff: '2026-09-20T21:00:00.000Z' }), 1);
+  assert.match(message, /🕒/);
+  assert.match(message, /hora España/);
+});
+
+test('the kickoff date and time are shown in the X post', () => {
+  const post = xText(record({ kickoff: '2026-09-20T21:00:00.000Z' }), 1);
+  assert.match(post, /🕒/);
+  assert.match(post, /hora España/);
+});
+
+test('a record with no kickoff at all still renders without throwing (no false date is invented)', () => {
+  const message = telegramText(record({ kickoff: undefined }), 1);
+  assert.doesNotMatch(message, /🕒/);
+});

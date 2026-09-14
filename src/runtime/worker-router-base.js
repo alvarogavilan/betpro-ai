@@ -10,6 +10,7 @@ import { handleOddsApiIoBookmakerSelectionAdmin } from '../operations/odds-api-i
 import { handleLiveRadarAdmin } from '../operations/live-radar-admin.js';
 import { handleVerifiedLiveRadarAdmin } from '../operations/live-radar-verified-admin.js';
 import { handleShadowPickLedgerAdmin } from '../operations/shadow-pick-ledger-admin.js';
+import { handleDuplicatePendingPickCleanup } from '../operations/duplicate-pending-pick-cleanup.js';
 import { handleHumanReviewDecisionAdmin } from '../operations/human-review-decision-admin.js';
 import { handleShadowSettlementAdmin } from '../operations/shadow-settlement-admin.js';
 import { handleApprovedPickDeliveryAdmin } from '../operations/approved-pick-delivery-admin.js';
@@ -320,6 +321,7 @@ export function createBetProWorker({legacyWorker,newWorker,normalizeRuntimeEnv,s
       if (p === '/api/admin/picks/the-odds-api-account-diagnostic') return handleTheOddsApiMinimalDiagnostic(request, env);
       if (p === '/api/admin/picks/stage-progress-diagnostic') return handlePrematchStageProgressDiagnostic(request, env);
       if (p === '/api/admin/picks/shadow-ledger') return handleShadowPickLedgerAdmin(request, env);
+      if (p === '/api/admin/picks/duplicate-pending-cleanup') return handleDuplicatePendingPickCleanup(request, env);
       if (p === '/api/admin/picks/review/readiness') return handlePrivateTelegramReadinessAdmin(request, env);
       if (p === '/api/admin/picks/review/telegram-test') return handlePrivateReviewTelegramTestAdmin(request, env);
       if (p === '/api/admin/picks/review/webhook-diagnostics') return handleTelegramWebhookDiagnosticsAdmin(request, env);
