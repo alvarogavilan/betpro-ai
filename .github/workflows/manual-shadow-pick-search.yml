@@ -1,0 +1,73 @@
+name: Manual Shadow Pick Search
+
+# 2026-09-14 (real CEO report: "tienes otro pick deportes Santa Cruz que ni has subido el
+# veredicto algo falla en la organización"). Dispatches the read-only admin search endpoint
+# added in this same change (GET /api/admin/picks/search, src/operations/shadow-pick-history-admin.js)
+# so a specific real production pick can be looked up by team/market/state and diagnosed with its
+# actual current state and blockers instead of guessing. Read-only: makes no writes, sends no
+# messages, changes no state.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'Free-text search (team, competition, market, selection, recordId substring)'
+        required: true
+        type: string
+      state:
+        description: 'Optional exact state filter (e.g. SETTLED, SHADOW_APPROVED). Leave empty for any state.'
+        required: false
+        type: string
+        default: ''
+      limit:
+        description: 'Max results to return'
+        required: false
+        type: string
+        default: '25'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-shadow-pick-search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+      QUERY: ${{ inputs.query }}
+      STATE_FILTER: ${{ inputs.state }}
+      RESULT_LIMIT: ${{ inputs.limit }}
+    steps:
+      - name: Search shadow picks (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          url="$base/api/admin/picks/search?q=$(python3 -c 'import urllib.parse,os;print(urllib.parse.quote(os.environ["QUERY"]))')&limit=$(python3 -c 'import urllib.parse,os;print(urllib.parse.quote(os.environ["RESULT_LIMIT"]))')"
+          if [ -n "$STATE_FILTER" ]; then
+            url="$url&state=$(python3 -c 'import urllib.parse,os;print(urllib.parse.quote(os.environ["STATE_FILTER"]))')"
+          fi
+          http=$(curl --silent --show-error --location --output search-result.json --write-out '%{http_code}' \
+            "$url" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN")
+          echo "shadow-pick-search response http=$http query=$QUERY state=${STATE_FILTER:-<any>}"
+          cat search-result.json
+          echo
+          if [ "$http" != "200" ]; then
+            echo "::error::search call did not succeed (http=$http)"
+            exit 1
+          fi
+
+      - name: Upload search result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-shadow-pick-search-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: search-result.json
