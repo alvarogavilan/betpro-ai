@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { telegramText, xText } from '../../src/operations/qualified-prematch-auto-publication.js';
+import { telegramText, xText, pickDayLabel } from '../../src/operations/qualified-prematch-auto-publication.js';
 
 function record(publicationOverrides = {}) {
   return {
@@ -75,4 +75,32 @@ test('the kickoff date and time are shown in the X post', () => {
 test('a record with no kickoff at all still renders without throwing (no false date is invented)', () => {
   const message = telegramText(record({ kickoff: undefined }), 1);
   assert.doesNotMatch(message, /🕒/);
+});
+
+// 2026-09-14 (real CEO report: "mandas picks como ahora que pone 6 pick del día, y es para
+// mañana hay que diferenciar") -- prematch picks are published ahead of kickoff, so a fixed
+// "DEL DÍA" label was often wrong when the match itself was scheduled for a later day.
+const MADRID_NOON_TODAY = '2026-09-14T12:00:00.000Z';
+test('pickDayLabel says "DEL DÍA" when the match kicks off the same Madrid day it is published', () => {
+  assert.equal(pickDayLabel('2026-09-14T21:00:00.000Z', Date.parse(MADRID_NOON_TODAY)), 'DEL DÍA');
+});
+test('pickDayLabel says "DE MAÑANA" when the match kicks off the next Madrid day', () => {
+  assert.equal(pickDayLabel('2026-09-15T21:00:00.000Z', Date.parse(MADRID_NOON_TODAY)), 'DE MAÑANA');
+});
+test('pickDayLabel says "DE PRÓXIMOS DÍAS" when the match is more than a day away', () => {
+  assert.equal(pickDayLabel('2026-09-20T21:00:00.000Z', Date.parse(MADRID_NOON_TODAY)), 'DE PRÓXIMOS DÍAS');
+});
+test('a pick published today for a match tomorrow is labeled "DE MAÑANA" instead of "DEL DÍA" (Telegram)', () => {
+  const message = telegramText(record({ kickoff: '2026-09-15T21:00:00.000Z' }), 6, Date.parse(MADRID_NOON_TODAY));
+  assert.match(message, /PICK #6 DE MAÑANA/);
+  assert.doesNotMatch(message, /PICK #6 DEL DÍA/);
+});
+test('a pick published today for a match tomorrow is labeled "DE MAÑANA" instead of "DEL DÍA" (X)', () => {
+  const post = xText(record({ kickoff: '2026-09-15T21:00:00.000Z' }), 6, Date.parse(MADRID_NOON_TODAY));
+  assert.match(post, /#6 DE MAÑANA/);
+  assert.doesNotMatch(post, /#6 DEL DÍA/);
+});
+test('a pick for a match later today still reads "DEL DÍA" (Telegram)', () => {
+  const message = telegramText(record({ kickoff: '2026-09-14T21:00:00.000Z' }), 6, Date.parse(MADRID_NOON_TODAY));
+  assert.match(message, /PICK #6 DEL DÍA/);
 });
