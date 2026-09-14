@@ -219,6 +219,39 @@ test('webhook diagnostics requires admin token and reports missing bot credentia
   assert.equal((await notConfigured.json()).tokenConfigured,false);
 });
 
+// 2026-09-14 (same root cause as the LIVE manual-publish retry-storm fixed earlier this session,
+// real CEO report: "otra vez acaba de llegarme un pick prematch repetido al premium"): the state
+// check here (record.state!=='SHADOW_PENDING_HUMAN_REVIEW') only catches a retry AFTER
+// publishApproved's slow multi-network-call work has already finished and persist() has flipped
+// the state -- a Telegram redelivery of the exact same tap landing WHILE that work is still in
+// flight found the record still pending and ran the whole publish again independently. Claiming
+// callback_query.id (unique per real tap, never reused by Telegram) as the very first KV write
+// closes that race regardless of how long the fanout takes.
+test('a redelivered callback_query.id (Telegram retry) is rejected before any resend, even while the record is still pending',async()=>{
+  const LIVE_KV=kv(),record=baseRecord('r-retry-storm'),{key,id}=await setupRecord(LIVE_KV,record);
+  const data=await callbackData('b',id,ADMIN_VALUE);
+  let sendMessageCalls=0,originalFetch=globalThis.fetch;
+  globalThis.fetch=async(url,init)=>{
+    const body=JSON.parse(init.body);
+    if(String(url).includes('sendMessage')){sendMessageCalls+=1;return new Response(JSON.stringify({ok:true,result:{message_id:sendMessageCalls+900,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}});}
+    return new Response(JSON.stringify({ok:true,result:{}}),{status:200,headers:{'content-type':'application/json'}});
+  };
+  try{
+    const first=await handleTelegramPickReviewWebhook(callbackRequest(data,CHAT_VALUE,555,'retry-storm-1'),baseEnv(LIVE_KV));
+    assert.equal((await first.json()).state,'HUMAN_APPROVED_TELEGRAM_SENT');
+    const sendMessageCallsAfterFirst=sendMessageCalls;
+    // Simulate Telegram redelivering the SAME callback_query (same id) again.
+    const retry=await handleTelegramPickReviewWebhook(callbackRequest(data,CHAT_VALUE,555,'retry-storm-1'),baseEnv(LIVE_KV));
+    const retryPayload=await retry.json();
+    assert.equal(retryPayload.ok,true);
+    assert.equal(retryPayload.duplicate,true);
+    assert.equal(retryPayload.reason,'CALLBACK_ALREADY_CLAIMED');
+    assert.equal(sendMessageCalls,sendMessageCallsAfterFirst,'the retried callback must not send any message a second time');
+    const stored=JSON.parse(LIVE_KV.store.get(key));
+    assert.equal(stored.telegram.publicFanout.length,2,'exactly one premium+free pair, not four sends');
+  } finally { globalThis.fetch=originalFetch; }
+});
+
 test('rejecting always answers the callback and clears the keyboard, and cannot be replayed',async()=>{
   const LIVE_KV=kv(),record=baseRecord('r-reject'),{key,id}=await setupRecord(LIVE_KV,record);
   const data=await callbackData('r',id,ADMIN_VALUE),calls=[],originalFetch=globalThis.fetch;
