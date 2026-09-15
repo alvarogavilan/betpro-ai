@@ -40,7 +40,17 @@ export default{
   if(path==='/api/operations/daily-digest/force'){const result=await runDailyDigest(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   return runtime.fetch(request,env,ctx);
  },
- scheduled(controller,env,ctx){
+ // 2026-09-15 (real CEO report: "cuando pongas ese resumen los picks del día siguiente que
+ // empiecen después; ya has enviado picks para hoy"): dailyDigest used to run LAST, inside the
+ // `extra` chain, strictly after `base` -- i.e. after the entire downstream live/prematch pick
+ // generation-and-publish chain for this same tick had already run and potentially published a
+ // new pick for the day that just started. On the one tick per day that actually rolls the Madrid
+ // date over, that ordering let a brand-new day's first pick land in the channel BEFORE the
+ // previous day's closing digest. Awaiting the digest check first (cheap on the other 1439 ticks:
+ // one KV read to see it's disabled or already claimed for the date) guarantees the digest is sent
+ // -- or at least attempted -- before this tick's own pick-generation chain runs at all.
+ async scheduled(controller,env,ctx){
+  const dailyDigest=await runDailyDigest(env,{nowMs:Date.now()});
   const base=runtime.scheduled(controller,env,ctx);
   const extra=Promise.resolve(base).catch(()=>null).then(async()=>{
    const recovery=await runRecovery(env);
@@ -50,7 +60,6 @@ export default{
    const discoveryNotification=await runDiscoveryNotification(env,{nowMs:Date.now()});
    const inbound=await runInbound(env,{nowMs:Date.now()});
    const outreach=await runOutreach(env,{nowMs:Date.now()});
-   const dailyDigest=await runDailyDigest(env,{nowMs:Date.now()});
    return{recovery,growth,optimizer,engagement,discoveryNotification,inbound,outreach,dailyDigest};
   });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}

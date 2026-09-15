@@ -16,16 +16,16 @@ function kv(initial = {}) {
     async list({ prefix, limit } = {}) { return { keys: [...map.keys()].filter(k => k.startsWith(prefix)).slice(0, limit || 1000).map(name => ({ name })), list_complete: true }; }
   };
 }
-function wonRecord(id, settledAtIso, odds = 1.9) {
+function wonRecord(id, settledAtIso, odds = 1.9, fixtureId = id) {
   return {
-    recordId: id, state: 'SETTLED', odds,
+    recordId: id, fixtureId, createdAt: settledAtIso, state: 'SETTLED', odds,
     publication: { homeTeam: 'A', awayTeam: 'B', market: 'total_goals', selection: 'over', line: 2.5, odds },
     delivery: { publicFanout: [{ channel: 'premium', ok: true, messageId: 111 }] },
     settlement: { settled: true, outcome: 'WON', settledAt: settledAtIso, capturedOdds: odds }
   };
 }
-function lostRecord(id, settledAtIso, odds = 1.9) {
-  const r = wonRecord(id, settledAtIso, odds);
+function lostRecord(id, settledAtIso, odds = 1.9, fixtureId = id) {
+  const r = wonRecord(id, settledAtIso, odds, fixtureId);
   r.settlement.outcome = 'LOST';
   return r;
 }
@@ -46,6 +46,18 @@ test('settledPicksForDay only returns publicly-delivered records settled on the 
   }) };
   const records = await settledPicksForDay(env, '2026-09-14');
   assert.deepEqual(records.map(r => r.recordId), ['b', 'a']);
+});
+
+test('settledPicksForDay collapses duplicate shadow records for the same real fixture+market+selection into one (real CEO report: "de los cuales 3 picks es el mismo")', async () => {
+  const env = { LIVE_KV: kv({
+    'betpro:shadow:picks:x1': JSON.stringify({ ...wonRecord('x1', '2026-09-14T19:00:00.000Z', 1.9, 'torpedo-torkasi-fixture'), createdAt: '2026-09-14T18:00:00.000Z' }),
+    'betpro:shadow:picks:x2': JSON.stringify({ ...wonRecord('x2', '2026-09-14T19:05:00.000Z', 1.9, 'torpedo-torkasi-fixture'), createdAt: '2026-09-14T17:00:00.000Z' }),
+    'betpro:shadow:picks:x3': JSON.stringify({ ...wonRecord('x3', '2026-09-14T19:10:00.000Z', 1.9, 'torpedo-torkasi-fixture'), createdAt: '2026-09-14T18:30:00.000Z' }),
+    'betpro:shadow:picks:y1': JSON.stringify(wonRecord('y1', '2026-09-14T20:00:00.000Z', 1.9, 'different-fixture'))
+  }) };
+  const records = await settledPicksForDay(env, '2026-09-14');
+  assert.equal(records.length, 2);
+  assert.deepEqual(records.map(r => r.recordId).sort(), ['x2', 'y1']); // x2 is the earliest-created of the three duplicates, so it's the one kept
 });
 
 test('dailyDigestTelegramText lists every pick, tallies units, and marks the day boundary', () => {
