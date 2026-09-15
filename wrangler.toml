@@ -123,11 +123,15 @@ BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 # majors-only filter) and auto-discovers every real competition+season already ingested there --
 # spends zero API-Football requests of its own.
 BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED = "true"
-# 2026-09-15 (real CEO order: "sigue con el laboratorio y la base de datos enorme, eso es el
-# pilar"). Was left at the code's own default (3 seasons/hour); this is the code's own maximum
-# (runFootballBacktestEnsembleCronCycle caps at 5) -- a pure config change, no new request volume
-# of its own since the lab only reads what the warehouse backfill above already ingested.
-BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN = "5"
+# 2026-09-15 (real CEO order: "quiero que alcances millones de picks ficticios y saques un %
+# altísimo de acierto"). The ensemble cycle itself spends zero API-Football requests -- it only
+# reads season-fixture/team-history rows the warehouse backfill above already ingested -- so
+# raising its own throughput has no interaction with the live/prematch/settlement request budget
+# at all. This is the code's own current maximum (runFootballBacktestEnsembleCronCycle caps at
+# 10 seasons every 10 minutes, up from 5 every hour): a pure config change, never a relaxed
+# confirmation threshold -- confirmedCount only grows because more real chronological
+# walk-forward samples exist, never by fabricating trials or lowering the reliability floor.
+BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN = "10"
 # 2026-09-15 (real CEO report: "al final de cada día... que aparezcan todos los picks del día,
 # junto a las unidades sumadas o perdidas... una frase motivadora... para... distinguir donde
 # empiezan los nuevos picks del día siguiente"). Runs once per Madrid calendar day (idempotent via

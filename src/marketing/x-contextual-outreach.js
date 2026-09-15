@@ -40,7 +40,11 @@ export async function runXContextualOutreach(env={},options={}){
  if(!selected){const status={ok:true,at:now,skipped:'NO_SAFE_HIGH_RELEVANCE_CANDIDATE',term:search.term,candidatesFound:search.candidates.length};await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);return status;}
  const draft=draftReplyForCandidate(selected);
  const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:`betpro-x-contextual-outreach:v2:${selected.postId}`,content:draft.content,evidenceReference:draft.evidenceReference,replyToPostId:selected.postId,externalEffectsExecuted:false},env,options);
- const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,conversationPotential:selected.conversationPotential,replyPostId:result.postId||null,blockers:result.blockers||[]};
+ // 2026-09-15 (real CEO report: "Twitter está estancado"): publishApprovedXPost() already returns
+ // the real X API error (httpStatus + apiError.detail/type) on a rejected reply, but this status
+ // object used to drop it, keeping only the generic X_API_REJECTED_PUBLICATION blocker code --
+ // making a real rejection undiagnosable from /health/x-contextual-outreach alone.
+ const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,conversationPotential:selected.conversationPotential,replyPostId:result.postId||null,blockers:result.blockers||[],httpStatus:result.httpStatus??null,apiError:result.apiError??null};
  await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);
  if(result.ok){await writeJson(kv,`betpro:marketing:x:contextual-outreach:post:v2:${selected.postId}`,{at:now,replyPostId:result.postId,targetAuthor:selected.authorUsername});await writeJson(kv,dailyKey,{count:num(daily.count)+1,postIds:[selected.postId,...(daily.postIds||[])].slice(0,10)});}
  return status;
