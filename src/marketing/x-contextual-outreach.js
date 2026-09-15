@@ -33,7 +33,12 @@ export async function runXContextualOutreach(env={},options={}){
  const limit=Math.min(2,Math.max(1,num(env.BETPRO_X_CONTEXTUAL_OUTREACH_DAILY_LIMIT,2)));
  if(num(daily.count)>=limit)return{ok:true,skipped:'OUTREACH_DAILY_LIMIT',date,count:num(daily.count),limit};
  const search=await searchRecentPosts(env,{...options,now,maxResults:25});
- if(!search.ok){const status={ok:false,at:now,blockers:search.blockers||['X_SEARCH_FAILED']};await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);return status;}
+ // 2026-09-15 (real production evidence: a forced attempt failed with blockers:["X_API_REJECTED_SEARCH"]
+ // and no further detail): searchRecentPosts() already returns the real X API httpStatus/apiError
+ // on a rejected search, same as publishApprovedXPost() does for a rejected reply -- this branch
+ // dropped both just like the reply branch below used to, for the same reason: undiagnosable
+ // without live Cloudflare log access.
+ if(!search.ok){const status={ok:false,at:now,blockers:search.blockers||['X_SEARCH_FAILED'],httpStatus:search.httpStatus??null,apiError:search.apiError??null};await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);return status;}
  const candidates=search.candidates.map(c=>scoreDiscoveredPost(c,{nowMs})).filter(c=>eligible(c,nowMs)).map(c=>({...c,conversationPotential:conversationPotential(c,nowMs)})).sort((a,b)=>b.conversationPotential-a.conversationPotential||b.relevance.score-a.relevance.score);
  let selected=null;
  for(const c of candidates){const key=`betpro:marketing:x:contextual-outreach:post:v2:${c.postId}`;if(!await kv.get(key)){selected=c;break;}}

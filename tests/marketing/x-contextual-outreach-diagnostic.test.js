@@ -43,6 +43,18 @@ test('a real X API rejection on the reply attempt surfaces its httpStatus and ap
   assert.equal(result.apiError.detail, 'You are not allowed to reply to this Tweet.');
 });
 
+test('a real X API rejection on the search step (before any reply is even attempted) also surfaces its httpStatus and apiError, not just a generic blocker code', async () => {
+  const fetchImpl = async (url) => {
+    if (String(url).includes('/tweets/search/')) return new Response(JSON.stringify({ title: 'Unauthorized', detail: 'Unauthorized to search recent Tweets.' }), { status: 401, headers: { 'content-type': 'application/json' } });
+    throw new Error('should never reach the reply step when search itself fails');
+  };
+  const result = await runXContextualOutreach(xEnv(), { fetchImpl, force: true });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.blockers, ['X_API_REJECTED_SEARCH']);
+  assert.equal(result.httpStatus, 401);
+  assert.equal(result.apiError.detail, 'Unauthorized to search recent Tweets.');
+});
+
 test('a successful reply still reports no apiError', async () => {
   const candidate = { postId: '1000', authorId: '112', authorUsername: 'realfan2', text: 'value y probabilidad en apuestas', createdAt: new Date().toISOString(), likeCount: 3, replyCount: 1, retweetCount: 0 };
   const fetchImpl = async (url) => {
