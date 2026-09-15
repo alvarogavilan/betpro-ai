@@ -4,6 +4,7 @@ import { unitStakePerformance } from './unit-stake-performance.js';
 import { detectRapidSport, rapidSportEmoji } from '../editorial/rapid-sports-presentation.js';
 import { outcomePresentation, originalTelegramDelivery, originalXPublication, friendlyMarket, friendlySelection } from './automatic-shadow-settlement.js';
 import { dailyClosing } from '../marketing/settlement-motivational-closings.js';
+import { logicalIdentity } from './duplicate-pending-pick-cleanup.js';
 
 // 2026-09-15 (real CEO report: "al final de cada día... que aparezcan todos los picks del día,
 // junto a las unidades sumadas o perdidas... y al final una frase motivadora... para... distinguir
@@ -48,11 +49,27 @@ async function readAll(env, prefix) {
 function wasPubliclyDelivered(record = {}) {
   return Boolean(originalTelegramDelivery(record, 'free') || originalTelegramDelivery(record, 'premium') || originalXPublication(record));
 }
+// 2026-09-15 (real CEO report: "de los cuales 3 picks es el mismo"): pre-existing duplicate shadow
+// records for the same real-world fixture+market+selection (minted before the recordId dedup fix
+// in duplicate-pending-pick-cleanup.js) each settle and deliver independently, so without collapsing
+// them here the digest lists the same real bet multiple times. Reuses the exact same identity
+// formula claimLogicalSettlement() already uses to block duplicate settlement notifications, keeping
+// only the earliest-created record per identity (the original pick); a record whose identity can't
+// be computed (missing fixtureId/market/selection) is kept as-is rather than silently dropped.
+function dedupedByLogicalIdentity(records = []) {
+  const byIdentity = new Map(), unidentifiable = [];
+  for (const record of records) {
+    const identity = logicalIdentity(record);
+    if (!identity) { unidentifiable.push(record); continue; }
+    const existing = byIdentity.get(identity);
+    if (!existing || Date.parse(record.createdAt || 0) < Date.parse(existing.createdAt || 0)) byIdentity.set(identity, record);
+  }
+  return [...byIdentity.values(), ...unidentifiable];
+}
 export async function settledPicksForDay(env, dateKey) {
   const all = await readAll(env, PREFIX);
-  return all
-    .filter(record => clean(record?.state) === 'SETTLED' && record?.settlement?.settled === true && madridDateOf(record?.settlement?.settledAt) === dateKey && wasPubliclyDelivered(record))
-    .sort((a, b) => Date.parse(a?.settlement?.settledAt || 0) - Date.parse(b?.settlement?.settledAt || 0));
+  const eligible = all.filter(record => clean(record?.state) === 'SETTLED' && record?.settlement?.settled === true && madridDateOf(record?.settlement?.settledAt) === dateKey && wasPubliclyDelivered(record));
+  return dedupedByLogicalIdentity(eligible).sort((a, b) => Date.parse(a?.settlement?.settledAt || 0) - Date.parse(b?.settlement?.settledAt || 0));
 }
 function pickLine(record, index) {
   const pub = record.publication || {}, sport = detectRapidSport(pub), presentation = outcomePresentation(record?.settlement?.outcome);
