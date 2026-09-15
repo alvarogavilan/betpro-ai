@@ -105,6 +105,13 @@ BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "3"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
+# 2026-09-15 (explicit CEO instruction: "el laboratorio debe consumir la base de datos interna que
+# tenemos, no hay necesidad de gastar API"; "todas las ligas del mundo, menores y mayores"; "el
+# laboratorio tiene que actuar automáticamente"). Reads only from private-football-warehouse.js
+# (already filled automatically and safely by BETPRO_PRIVATE_WAREHOUSE_* above, world-wide, no
+# majors-only filter) and auto-discovers every real competition+season already ingested there --
+# spends zero API-Football requests of its own.
+BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED = "true"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"

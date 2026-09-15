@@ -10,9 +10,35 @@
 // "ensemble of variants" standing in for "miles de pronosticadores": real statistical diversity
 // over the same real data, never invented data or a fabricated headline hit-rate.
 import {
-  finishedGoals, fixtureDateMs, readSeasonFixtures, readTeamHistory, teamRollingPriors,
-  blindPrediction, actualOutcome, wilsonLower, MARKETS
+  finishedGoals, fixtureDateMs, teamRollingPriors, blindPrediction, actualOutcome, wilsonLower, MARKETS
 } from './football-blind-walkforward-backtest.js';
+import { readSeasonFixturePartition, readInternalTeamContext, listSeasonFixturePartitions } from './private-football-warehouse.js';
+
+// 2026-09-15 (explicit CEO instruction: "el laboratorio debe consumir la base de datos interna que
+// tenemos, no hay necesidad de gastar API"; "todas las ligas del mundo, menores y mayores, no solo
+// las grandes ligas"). This used to read from football-library.js, which is only ever filled by a
+// manual admin call (global-football-backfill.js's /api/admin/history/* route) -- effectively
+// empty in real operation. private-football-warehouse.js is the store that is ALREADY filled
+// automatically and safely: private-football-warehouse-backfill.js runs on every idle live-cron
+// tick, discovers every league API-Football's account can see (no majors-only filter -- it
+// actually DEMOTES the 21 "elite" competitions in its own priority order so minor/regional leagues
+// get covered first), and every request it makes is tagged lane:'backfill', which
+// api-football-backpressure.js caps at ~5% of that day's live/prematch/settlement traffic (and cuts
+// to zero when those are busy) -- so pointing the lab here can never compete with real picks for
+// quota, and needs no new API calls of its own at all: it only ever reads what's already stored.
+function toLibraryShapedFixture(row = {}) {
+  return { canonicalId: row.canonicalId, data: { date: row.date, status: { short: row.status }, goals: { home: row?.goals?.home, away: row?.goals?.away }, homeTeamId: row.homeTeamId, awayTeamId: row.awayTeamId } };
+}
+async function readSeasonFixtures(env, competitionId, season) {
+  const partition = await readSeasonFixturePartition(env, competitionId, season);
+  const rows = Array.isArray(partition?.items) ? partition.items : [];
+  return rows.map(toLibraryShapedFixture).filter(fixture => finishedGoals(fixture)).sort((a, b) => fixtureDateMs(a) - fixtureDateMs(b));
+}
+async function readTeamHistory(env, teamId, beforeMs) {
+  const context = await readInternalTeamContext(env, teamId);
+  const rows = Array.isArray(context?.history?.items) ? context.history.items : [];
+  return rows.map(toLibraryShapedFixture).filter(fixture => { const ms = fixtureDateMs(fixture); return finishedGoals(fixture) && Number.isFinite(ms) && ms < beforeMs; }).sort((a, b) => fixtureDateMs(a) - fixtureDateMs(b));
+}
 
 const SEASON_BUCKET_PREFIX = 'intelligence:football-backtest-ensemble:season:v1:';
 const CHECKPOINT_KEY = 'intelligence:football-backtest-ensemble:checkpoint:v1';
@@ -104,16 +130,19 @@ async function readAllSeasonBuckets(env) {
 
 // Real production data will always be finite: this never runs "millions" of fabricated trials --
 // it keeps grinding, one real invocation at a time, through every real competition-season the
-// caller supplies, wrapping back to the start once it reaches the end so already-covered
-// competitions keep re-validating as more of their fixtures finish and history deepens. Each
-// invocation only ever touches maxSeasonsPerRun of them, so a single cron tick or admin call never
-// blows through the API-Football request budget.
+// internal warehouse has actually ingested (auto-discovered via listSeasonFixturePartitions --
+// every league API-Football's account covers, minor and major, never a curated list), wrapping
+// back to the start once it reaches the end so already-covered competitions keep re-validating as
+// more of their fixtures finish and history deepens. Each invocation only ever touches
+// maxSeasonsPerRun of them, and reads-only from data already ingested by another process, so a
+// single cron tick or admin call never spends a single real API-Football request of its own.
 async function runFootballBacktestEnsembleCycle(env = {}, options = {}) {
   if (!env?.LIVE_KV?.get || !env?.LIVE_KV?.put) return { ok: false, reason: 'LIVE_KV_REQUIRED' };
-  const targets = Array.isArray(options.competitionSeasons)
+  const explicit = Array.isArray(options.competitionSeasons)
     ? options.competitionSeasons.map(item => ({ competitionId: text(item?.competitionId), season: text(item?.season) })).filter(item => item.competitionId && item.season)
-    : [];
-  if (!targets.length) return { ok: false, reason: 'AT_LEAST_ONE_COMPETITION_SEASON_REQUIRED' };
+    : null;
+  const targets = explicit || await listSeasonFixturePartitions(env);
+  if (!targets.length) return { ok: false, reason: 'NO_INGESTED_COMPETITION_SEASONS_FOUND' };
   const maxPerRun = Math.max(1, Math.min(10, Number(options.maxSeasonsPerRun) || 5));
   let checkpoint = {};
   try { const raw = await env.LIVE_KV.get(CHECKPOINT_KEY); checkpoint = raw ? JSON.parse(raw) : {}; } catch { checkpoint = {}; }
@@ -209,34 +238,29 @@ function lookupBacktestConfidence(leaderboard = [], competitionId, market) {
   return { covered: true, ...row };
 }
 
-// 2026-09-14 (explicit CEO request: "realízalo una y otra vez"): a low-frequency, fault-isolated
-// hook for the LIVE scheduled() chain (see live-prematch-entrypoint-v57.js), mirroring exactly the
-// same min-interval + KV-timestamp guard runRapidPrematchCycle already uses in that same file.
-// Inert by default -- BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED must be explicitly set to 'true' AND
-// BETPRO_BACKTEST_ENSEMBLE_COMPETITION_SEASONS must name real competitions/seasons, so this never
-// starts consuming API-Football quota on its own; a partial/missing configuration always skips
-// rather than guessing a target list.
+// 2026-09-15 (explicit CEO instruction: "el laboratorio tiene que actuar automáticamente...
+// siempre basado en nuestra base de datos"): a low-frequency, fault-isolated hook for the LIVE
+// scheduled() chain (see live-prematch-entrypoint-v57.js), mirroring exactly the same min-interval
+// + KV-timestamp guard runRapidPrematchCycle already uses in that same file. The only gate left is
+// the explicit enable flag -- the competition/season target list is auto-discovered every cycle
+// from whatever the internal warehouse has actually ingested (listSeasonFixturePartitions), so
+// this needs no per-league configuration and automatically covers every league the warehouse ever
+// adds, world-wide, without spending a single real API-Football request of its own.
 const CRON_LAST_RUN_KEY = 'intelligence:football-backtest-ensemble:cron-last-run:v1';
 const CRON_MIN_INTERVAL_MS = 60 * 60 * 1000;
 
 function cronEnabled(env = {}) { return text(env.BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED).toLowerCase() === 'true'; }
-function cronCompetitionSeasons(env = {}) {
-  try {
-    const parsed = JSON.parse(text(env.BETPRO_BACKTEST_ENSEMBLE_COMPETITION_SEASONS) || '[]');
-    return Array.isArray(parsed) ? parsed.map(item => ({ competitionId: text(item?.competitionId), season: text(item?.season) })).filter(item => item.competitionId && item.season) : [];
-  } catch { return []; }
-}
 async function runFootballBacktestEnsembleCronCycle(env = {}, nowMs = Date.now()) {
   if (!cronEnabled(env)) return { ok: true, skipped: true, reason: 'DISABLED' };
   if (!env?.LIVE_KV?.get || !env?.LIVE_KV?.put) return { ok: true, skipped: true, reason: 'LIVE_KV_REQUIRED' };
   let last = 0;
   try { last = Number(await env.LIVE_KV.get(CRON_LAST_RUN_KEY)) || 0; } catch { last = 0; }
   if (nowMs - last < CRON_MIN_INTERVAL_MS) return { ok: true, skipped: true, reason: 'MIN_INTERVAL_NOT_ELAPSED', lastRunAt: last ? new Date(last).toISOString() : null };
-  const competitionSeasons = cronCompetitionSeasons(env);
-  if (!competitionSeasons.length) return { ok: true, skipped: true, reason: 'NO_COMPETITION_SEASONS_CONFIGURED' };
   await env.LIVE_KV.put(CRON_LAST_RUN_KEY, String(nowMs));
   const maxSeasonsPerRun = Math.max(1, Math.min(5, Number(env.BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN) || 3));
-  return runFootballBacktestEnsembleCycle(env, { competitionSeasons, maxSeasonsPerRun });
+  const cycle = await runFootballBacktestEnsembleCycle(env, { maxSeasonsPerRun });
+  if (cycle.ok === false && cycle.reason === 'NO_INGESTED_COMPETITION_SEASONS_FOUND') return { ok: true, skipped: true, reason: 'NO_INGESTED_COMPETITION_SEASONS_FOUND' };
+  return cycle;
 }
 
 export {
