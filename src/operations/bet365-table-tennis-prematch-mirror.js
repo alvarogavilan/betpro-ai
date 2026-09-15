@@ -38,7 +38,7 @@ async function runBet365TableTennisPrematchMirror(env={},options={}){
       for(const payload of Array.isArray(body)?body:[]){
         const eventId=text(payload?.id||payload?.eventId);if(!eventId)continue;
         const info=identities.get(eventId)||{sport:SPORT,status:'prematch'};
-        const persisted=await persistBet365MultisportRawPayload(env,{...payload,sport:SPORT},info,nowMs);
+        const persisted=await persistBet365MultisportRawPayload(env,{...payload,sport:SPORT},info,nowMs,{source:'bet365-table-tennis-prematch-mirror'});
         eventsPersisted++;totalMarketsPersisted+=Number(persisted?.marketCount)||0;
         for(const name of Array.isArray(persisted?.rawMarketNames)?persisted.rawMarketNames:[])if(text(name))rawMarketNames.add(text(name));
         eventSummaries.push({eventId,competition:info.competition||null,homeTeam:info.homeTeam||null,awayTeam:info.awayTeam||null,homeId:info.homeId||null,awayId:info.awayId||null,startsAt:info.startsAt||null,marketCount:Number(persisted?.marketCount)||0,rawMarketNames:Array.isArray(persisted?.rawMarketNames)?persisted.rawMarketNames:[]});

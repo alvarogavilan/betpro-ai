@@ -43,3 +43,32 @@ test('the daily digest check runs even when disabled, without blocking or throwi
   assert.equal(body.skipped, true);
   assert.equal(body.reason, 'DAILY_DIGEST_DISABLED');
 });
+
+// 2026-09-15 (real CEO report: a table-tennis pick showed a Totals line that did not match the
+// real Bet365 line, and diagnosing it required reconstructing the raw mirror snapshot from memory
+// since nothing exposed it directly). This admin route lets any future report be checked against
+// the real, persisted raw mirror event in seconds.
+test('the rapid-sports mirror admin routes require the admin token', async () => {
+  const env = { LIVE_KV: memoryKv(), BETPRO_ADMIN_TOKEN: 'secret' };
+  const unauthorized = await entrypoint.fetch(new Request('https://example.test/api/admin/rapid-sports-mirror/event?sport=table-tennis&eventId=1'), env, {});
+  assert.equal(unauthorized.status, 401);
+  const unauthorizedIndex = await entrypoint.fetch(new Request('https://example.test/api/admin/rapid-sports-mirror/index?sport=table-tennis'), env, {});
+  assert.equal(unauthorizedIndex.status, 401);
+});
+
+test('the rapid-sports mirror event admin route returns the real persisted snapshot for a known sport/eventId', async () => {
+  const kv = memoryKv();
+  await kv.put('operations:bet365-multisport-raw-mirror:v1:table-tennis:event:74686330', JSON.stringify({ sport: 'table-tennis', eventId: '74686330', markets: [] }));
+  const env = { LIVE_KV: kv, BETPRO_ADMIN_TOKEN: 'secret' };
+  const response = await entrypoint.fetch(new Request('https://example.test/api/admin/rapid-sports-mirror/event?sport=table-tennis&eventId=74686330', { headers: { 'x-admin-token': 'secret' } }), env, {});
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.event.eventId, '74686330');
+});
+
+test('the rapid-sports mirror event admin route 404s for an event that was never mirrored', async () => {
+  const env = { LIVE_KV: memoryKv(), BETPRO_ADMIN_TOKEN: 'secret' };
+  const response = await entrypoint.fetch(new Request('https://example.test/api/admin/rapid-sports-mirror/event?sport=table-tennis&eventId=missing', { headers: { 'x-admin-token': 'secret' } }), env, {});
+  assert.equal(response.status, 404);
+});

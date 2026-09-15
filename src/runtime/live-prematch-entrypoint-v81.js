@@ -7,11 +7,37 @@ import {notifyXDiscoveryOpportunities,readXDiscoveryOpportunityNotification} fro
 import {runXInboundMonitor,readXInboundStatus} from '../marketing/x-inbound-monitor.js';
 import {runXContextualOutreach,readXContextualOutreachStatus} from '../marketing/x-contextual-outreach.js';
 import {runDailyPickDigestCycle,readDailyDigestStatus,previousMadridDate} from '../operations/daily-pick-digest.js';
+import {readBet365MultisportMirrorEvent,readBet365MultisportMirrorIndex} from '../ingestion/bet365-multisport-raw-mirror.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
 async function read(env,key){try{const raw=await store(env)?.get?.(key);return raw?JSON.parse(raw):null;}catch{return null;}}
 function json(body,status=200){return new Response(JSON.stringify(body),{status,headers:JSON_HEADERS});}
+function text(value){return String(value??'').trim();}
+function adminTokenFrom(request){const direct=text(request.headers.get('x-admin-token'));if(direct)return direct;const bearer=text(request.headers.get('authorization'));return bearer.toLowerCase().startsWith('bearer ')?text(bearer.slice(7)):'';}
+function sameText(left,right){const a=text(left),b=text(right);if(!a||!b||a.length!==b.length)return false;let mismatch=0;for(let i=0;i<a.length;i+=1)mismatch|=a.charCodeAt(i)^b.charCodeAt(i);return mismatch===0;}
+function adminAuthorized(request,env){return sameText(adminTokenFrom(request),env?.BETPRO_ADMIN_TOKEN);}
+// 2026-09-15 (real CEO report: two table-tennis picks were auto-published where the Totals line
+// shown did not match the real Bet365 line). Diagnosing it required reconstructing, from memory
+// and code alone, what the raw odds-api.io/Bet365 mirror snapshot actually held for that fixture at
+// pick-generation time -- because nothing exposed it directly, and by the time of the report the
+// mirror had already been overwritten by the next ~10-minute refresh. This read-only, admin-token
+// gated route (mirrors the existing football /api/admin/bet365-mirror/event) lets any future report
+// be checked against the real, current raw markets array in seconds instead of guessed at.
+async function multisportMirrorEventResponse(request,env){
+ if(!adminAuthorized(request,env))return json({ok:false,error:'unauthorized'},401);
+ const url=new URL(request.url),sport=text(url.searchParams.get('sport')),eventId=text(url.searchParams.get('eventId'));
+ if(!sport||!eventId)return json({ok:false,error:'sport_and_eventId_required'},400);
+ const event=await readBet365MultisportMirrorEvent(env,sport,eventId);
+ return json({ok:Boolean(event),event:event||null},event?200:404);
+}
+async function multisportMirrorIndexResponse(request,env){
+ if(!adminAuthorized(request,env))return json({ok:false,error:'unauthorized'},401);
+ const url=new URL(request.url),sport=text(url.searchParams.get('sport'));
+ if(!sport)return json({ok:false,error:'sport_required'},400);
+ const index=await readBet365MultisportMirrorIndex(env,sport);
+ return json({ok:Boolean(index),index:index||null},index?200:404);
+}
 async function runRecovery(env){return runCiencianoXGreenRecovery(env,{nowMs:Date.now()}).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runGrowthMonitor(env,options={}){return fetchOwnXGrowthSnapshot(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runOptimizer(env,options={}){return runXContentOptimizer(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
@@ -39,6 +65,8 @@ export default{
   if(path==='/api/operations/x-inbound/force'){const result=await runInbound(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   if(path==='/health/daily-digest')return readDailyDigestStatus(env).then(status=>json({ok:Boolean(status),dateKey:previousMadridDate(),status},status?200:404));
   if(path==='/api/operations/daily-digest/force'){const result=await runDailyDigest(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
+  if(path==='/api/admin/rapid-sports-mirror/event')return multisportMirrorEventResponse(request,env);
+  if(path==='/api/admin/rapid-sports-mirror/index')return multisportMirrorIndexResponse(request,env);
   return runtime.fetch(request,env,ctx);
  },
  // 2026-09-15 (real CEO report: "cuando pongas ese resumen los picks del día siguiente que
