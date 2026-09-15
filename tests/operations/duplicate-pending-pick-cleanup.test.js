@@ -82,6 +82,37 @@ test('supersedeDuplicatePendingPicks with dryRun:false marks all but the kept re
   assert.equal(kept.state, 'SHADOW_PENDING_HUMAN_REVIEW', 'the kept record must be untouched');
 });
 
+// 2026-09-15 (real CEO report: "el resumen del día... tenía 4 repetidos"): logicalIdentity() used
+// to hash the raw market/selection/line text, so the exact same real-world bet could produce two
+// different identity keys purely from cosmetic text differences -- and therefore never be
+// recognized as duplicates by the digest/settlement-notification dedup that reuses this same
+// function. These lock in that a taxonomy-alias market name and a differently-formatted line
+// number now collapse into the identical identity, the same real bet they always were.
+test('a taxonomy-alias market name (e.g. "total_goals_over_2_5" vs canonical "total_goals") no longer produces a different identity for the same real bet', async () => {
+  const kv = new MemoryKV();
+  await kv.put('betpro:shadow:picks:rec-alias', JSON.stringify(pendingRecord({ recordId: 'rec-alias', market: 'total_goals_over_2_5', observedAt: '2026-09-14T09:00:00.000Z' })));
+  await kv.put('betpro:shadow:picks:rec-canonical', JSON.stringify(pendingRecord({ recordId: 'rec-canonical', market: 'total_goals', observedAt: '2026-09-14T10:30:00.000Z' })));
+  const result = await findDuplicatePendingPicks({ LIVE_KV: kv });
+  assert.equal(result.duplicateGroupCount, 1, 'the alias and the canonical market name must be recognized as the same real bet');
+  assert.equal(result.groups[0].keep.record.recordId, 'rec-canonical');
+});
+
+test('a differently-formatted line ("2.5" vs "2.50") no longer produces a different identity for the same real bet', async () => {
+  const kv = new MemoryKV();
+  await kv.put('betpro:shadow:picks:rec-a', JSON.stringify(pendingRecord({ recordId: 'rec-a', publication: { line: 2.5, homeTeam: 'A', awayTeam: 'B' }, observedAt: '2026-09-14T09:00:00.000Z' })));
+  await kv.put('betpro:shadow:picks:rec-b', JSON.stringify(pendingRecord({ recordId: 'rec-b', publication: { line: '2.50', homeTeam: 'A', awayTeam: 'B' }, observedAt: '2026-09-14T10:30:00.000Z' })));
+  const result = await findDuplicatePendingPicks({ LIVE_KV: kv });
+  assert.equal(result.duplicateGroupCount, 1);
+});
+
+test('a Spanish/numeric selection alias ("local"/"1" vs "home") no longer produces a different identity for the same real bet', async () => {
+  const kv = new MemoryKV();
+  await kv.put('betpro:shadow:picks:rec-es', JSON.stringify(pendingRecord({ recordId: 'rec-es', market: 'match_winner', selection: 'local', observedAt: '2026-09-14T09:00:00.000Z' })));
+  await kv.put('betpro:shadow:picks:rec-en', JSON.stringify(pendingRecord({ recordId: 'rec-en', market: 'match_winner', selection: 'home', observedAt: '2026-09-14T10:30:00.000Z' })));
+  const result = await findDuplicatePendingPicks({ LIVE_KV: kv });
+  assert.equal(result.duplicateGroupCount, 1);
+});
+
 test('the admin route requires the admin token and defaults to a dry run', async () => {
   const kv = new MemoryKV();
   await kv.put('betpro:shadow:picks:rec-old', JSON.stringify(pendingRecord({ recordId: 'rec-old', observedAt: '2026-09-14T09:00:00.000Z' })));
