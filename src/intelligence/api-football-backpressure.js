@@ -2,6 +2,21 @@ const RATE_WINDOW_MS = 60 * 1000;
 const RATE_BUFFER_MS = 250;
 const FALLBACK_RETRY_MS = 1000;
 const MAX_RETRIES = 1;
+// 2026-09-15 (real production evidence: private-football-warehouse-backfill.js's coverage audit
+// showed 8019 of 10414 requests failing, the large majority in the 'detail' lane, with the
+// recorded lastFailure message "Cannot perform I/O on behalf of a different request... (I/O type:
+// SpanParent)" -- a Cloudflare Workers runtime error that fires when a pending Promise/timer
+// created under one invocation's request context is still unresolved when a LATER, separate
+// invocation touches it. state.queue below is a module-level singleton (by design, so concurrent
+// calls within one tick get paced against each other) that persists across warm-isolate
+// invocations -- but a scheduled() cron fires roughly once a minute, and if the previous
+// invocation's chained promise (a pending sleepImpl()/fetch pacing wait) hadn't settled yet when
+// the next invocation calls queuedRequest(), that next invocation's real network call ends up
+// chained as a .then() on a promise that belongs to the PREVIOUS (already torn-down) request's
+// I/O context -- exactly the observed error. QUEUE_STALE_MS lets queuedRequest() detect a queue
+// that's older than any plausible same-tick pacing chain and start a fresh, safely-resolved one
+// instead of ever awaiting a promise that could belong to a different invocation.
+const QUEUE_STALE_MS = 55 * 1000;
 // 2026-08-09 (issue #837): a short, bounded retry window for a MINUTE_RATE_LIMITED response that
 // carries no actionable Retry-After -- see the real-evidence comment on the retry decision in
 // requestRows() below for why this is now believed to be recoverable in seconds, not ~60s.
@@ -120,7 +135,7 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   // actually taken; rateLimited = responses this module classified as a real rate limit;
   // successful = calls that returned usable rows/account data.
   const metrics = { planned: 0, executed: 0, retried: 0, rateLimited: 0, successful: 0, blockedByBudget: 0 };
-  const state = { queue: Promise.resolve(), lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null, dailyQuota: null, dailyExhaustion: null };
+  const state = { queue: Promise.resolve(), queueTouchedAt: 0, lastRequestAt: 0, windowStartedAt: 0, limit: null, remaining: null, lastObserved: null, dailyQuota: null, dailyExhaustion: null };
 
   function utcDay(atMs) { return new Date(atMs).toISOString().slice(0, 10); }
   function dailyQuotaKvKey(day) { return `${DAILY_QUOTA_KV_KEY_PREFIX}${day}`; }
@@ -329,6 +344,8 @@ function createApiFootballBackpressure({ sleepImpl = sleep, now = () => Date.now
   }
 
   async function queuedRequest(task, store, { skipLowRemainingWait = false, lane = DEFAULT_API_FOOTBALL_LANE } = {}) {
+    if (state.queueTouchedAt && now() - state.queueTouchedAt > QUEUE_STALE_MS) state.queue = Promise.resolve();
+    state.queueTouchedAt = now();
     const run = state.queue.then(async () => {
       await hydrateFromStore(store);
       const observedAt = now();
