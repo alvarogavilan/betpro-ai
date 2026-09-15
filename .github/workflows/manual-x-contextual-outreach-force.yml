@@ -1,0 +1,49 @@
+name: Manual X Contextual Outreach Force
+
+# 2026-09-15 (real CEO report: "Twitter está estancado necesito crecimiento y seguidores").
+# Dispatches the real /api/operations/x-contextual-outreach/force route (x-contextual-outreach.js,
+# unauthenticated like its sibling /force routes in live-prematch-entrypoint-v81.js) so a genuine
+# reply attempt's real X API rejection reason (httpStatus + apiError.detail/type) or success
+# (replyPostId) can be captured on demand, instead of waiting up to 2 hours for the next scheduled
+# tick or needing live Cloudflare log access. This can make one real external effect (a public
+# reply) if a safe high-relevance candidate exists and X accepts it -- the same safety filters,
+# daily limit and idempotency the automatic path already enforces still apply -- so this is gated
+# behind the production environment's approval step, not run casually.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-x-contextual-outreach-force
+  cancel-in-progress: false
+
+jobs:
+  force:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+    steps:
+      - name: Force one real contextual-outreach attempt
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --request POST --output force-result.json --write-out '%{http_code}' \
+            "$base/api/operations/x-contextual-outreach/force")
+          echo "x-contextual-outreach force response http=$http"
+          cat force-result.json
+          echo
+
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-x-contextual-outreach-force-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: force-result.json
