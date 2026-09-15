@@ -1,10 +1,18 @@
 import { splitTelegramMessage } from './telegram-message-splitter.js';
+import { localizeKickoff } from '../editorial/kickoff-localization.js';
+import { detectRapidSport, rapidSportEmoji } from '../editorial/rapid-sports-presentation.js';
+import { friendlyMarketLabel, friendlySelectionLabel } from '../editorial/pick-friendly-labels.js';
 
 function text(value){ return String(value ?? '').trim(); }
 function number(value){ const parsed=Number(value); return Number.isFinite(parsed)?parsed:null; }
 function live(publication={}){ return publication.live===true||text(publication.status).toLowerCase().includes('live'); }
 function safeKey(value){ return text(value).toLowerCase().replace(/[^a-z0-9:_-]+/g,'-').replace(/^-+|-+$/g,''); }
 function escapeHtml(value){ return text(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+// 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks... quiero
+// sean lo más profesional posible, claros y concisos"): sportsThesis is an internal dossier field
+// with no length cap of its own -- a public pick alert must stay short and readable regardless of
+// how long that internal text happens to be, so it's compacted here rather than echoed verbatim.
+function compact(value,max=240){ const raw=text(value).replace(/\s+/g,' '); return raw.length<=max?raw:`${raw.slice(0,max-1).trim()}…`; }
 function immutableApproval(record={}){
   return ['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT'].includes(text(record.state))
     && record.humanReviewApproved===true
@@ -127,7 +135,7 @@ async function bootstrapDailyPickNumbers(env={},day=''){
   if(index>0)await env.LIVE_KV.put(counterKey,String(index),{expirationTtl:172800});
 }
 
-async function ensureDailyPickNumber(env={},record={},at=Date.now()){
+export async function ensureDailyPickNumber(env={},record={},at=Date.now()){
   const existing=number(record?.pickNumber);
   if(existing!==null&&existing>0)return existing;
   if(!env?.LIVE_KV?.get||!env?.LIVE_KV?.put)return null;
@@ -145,39 +153,53 @@ async function ensureDailyPickNumber(env={},record={},at=Date.now()){
   return next;
 }
 
+// 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks... quiero
+// sean lo más profesional posible, claros y concisos y evitando dudas a la hora de leer"). These two
+// builders used to show `publication.market`/`publication.selection` verbatim -- the raw internal
+// code, never translated -- and a header ("PICK LIVE APROBADO" / "PICK PREPARTIDO APROBADO") that
+// didn't match the wording the auto-publication paths use for the exact same kind of pick
+// (qualified-prematch-auto-publication.js's "PICK PREMATCH", live-direct-publication-policy.js's
+// "PICK LIVE"). A subscriber could see either wording/translation for the same kind of pick purely
+// depending on whether a human clicked the Telegram approve button or the automatic policy published
+// it first. Both now share the exact same header text, the same friendly market/selection dictionary,
+// and the same footer, so every public pick alert -- however it got approved -- looks identical.
 export function buildAutomaticLiveTelegramMessage(record={},publication={}){
-  const minute=number(publication.minute),score=text(publication.score),line=text(publication.line);
-  const selection=[text(publication.selection),line].filter(Boolean).join(' ');
+  const sport=detectRapidSport(publication),minute=number(publication.minute),score=text(publication.score);
+  const selection=friendlySelectionLabel(publication),market=friendlyMarketLabel(publication.market,publication);
+  const odds=number(publication.odds??record.odds);
   return [
-    '🚨 <b>BETPRO AI — PICK LIVE APROBADO</b>','',
-    `⚽ <b>${escapeHtml(publication.homeTeam)} vs ${escapeHtml(publication.awayTeam)}</b>`,
+    '🚨 <b>BETPRO AI — PICK LIVE</b>','',
+    `${rapidSportEmoji(sport)} <b>${escapeHtml(publication.homeTeam)} vs ${escapeHtml(publication.awayTeam)}</b>`,
     publication.competition?`🏆 ${escapeHtml(publication.competition)}`:null,
     `⏱ <b>LIVE${minute!==null?` ${minute}'`:''}</b>${score?` · ${escapeHtml(score)}`:''}`,'',
-    `🎯 <b>${escapeHtml(publication.market)}</b>`,
+    `🎯 <b>${escapeHtml(market)}</b>`,
     `<b>Selección:</b> ${escapeHtml(selection)}`,
-    `<b>Cuota Bet365:</b> ${escapeHtml(publication.odds??record.odds)}`,
+    `<b>Cuota Bet365:</b> ${escapeHtml(odds!==null?odds.toFixed(2):(publication.odds??record.odds))}`,
     publication.entryCondition?`✅ <b>Entrada:</b> ${escapeHtml(publication.entryCondition)}`:null,
     publication.invalidationCondition?`⛔ <b>Invalidación:</b> ${escapeHtml(publication.invalidationCondition)}`:null,'',
-    publication.sportsThesis?`🧠 ${escapeHtml(publication.sportsThesis)}`:null,'',
-    '✅ Bet365 verificada · Estadísticas LIVE verificadas · Comité sin vetos · Aprobación humana registrada',
-    '⚠️ Juego responsable. Ningún pronóstico garantiza beneficio.'
+    publication.sportsThesis?`🧠 ${escapeHtml(compact(publication.sportsThesis))}`:null,'',
+    '✅ Bet365 verificada · Comité sin vetos · Aprobación humana registrada',
+    '⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
   ].filter(value=>value!==null&&value!==undefined).join('\n');
 }
 
 export function buildApprovedTelegramMessage(record={},publication={}){
   if(live(publication))return buildAutomaticLiveTelegramMessage(record,publication);
-  const line=text(publication.line),selection=[text(publication.selection),line].filter(Boolean).join(' ');
+  const sport=detectRapidSport(publication),selection=friendlySelectionLabel(publication),market=friendlyMarketLabel(publication.market,publication);
+  const odds=number(publication.odds??record.odds);
+  const localizedKickoff=publication.kickoff?localizeKickoff(publication.kickoff,publication.venueTimeZone):{ok:false};
+  const kickoffLine=localizedKickoff.ok?`🕒 <b>${escapeHtml(localizedKickoff.madrid)} (hora España)</b>`:null;
   return [
-    '🎯 <b>BETPRO AI — PICK PREPARTIDO APROBADO</b>','',
-    `⚽ <b>${escapeHtml(publication.homeTeam)} vs ${escapeHtml(publication.awayTeam)}</b>`,
+    '🚨 <b>BETPRO AI — PICK PREMATCH</b>','',
+    `${rapidSportEmoji(sport)} <b>${escapeHtml(publication.homeTeam)} vs ${escapeHtml(publication.awayTeam)}</b>`,
     publication.competition?`🏆 ${escapeHtml(publication.competition)}`:null,
-    publication.kickoff?`🕒 ${escapeHtml(publication.kickoff)}`:null,'',
-    `🎯 <b>${escapeHtml(publication.market)}</b>`,
+    kickoffLine,'',
+    `🎯 <b>${escapeHtml(market)}</b>`,
     `<b>Selección:</b> ${escapeHtml(selection)}`,
-    `<b>Cuota Bet365:</b> ${escapeHtml(publication.odds??record.odds)}`,'',
-    publication.sportsThesis?`🧠 ${escapeHtml(publication.sportsThesis)}`:null,'',
+    `<b>Cuota Bet365:</b> ${escapeHtml(odds!==null?odds.toFixed(2):(publication.odds??record.odds))}`,'',
+    publication.sportsThesis?`🧠 ${escapeHtml(compact(publication.sportsThesis))}`:null,'',
     '✅ Bet365 verificada · Comité sin vetos · Aprobación humana registrada',
-    '⚠️ Juego responsable. Ningún pronóstico garantiza beneficio.'
+    '⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
   ].filter(value=>value!==null&&value!==undefined).join('\n');
 }
 
@@ -294,5 +316,6 @@ export default {
   normalizeTelegramDestinations,
   telegramTokenCandidates,
   publicTelegramChat,
-  resolvePublicTelegramDestination
+  resolvePublicTelegramDestination,
+  ensureDailyPickNumber
 };

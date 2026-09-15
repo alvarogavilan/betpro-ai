@@ -69,8 +69,25 @@ test('rejects pending pick with mandatory reason and audit trail',async()=>{
 });
 
 test('sends approved professional verdict to private, Free and Premium once and persists decision',async()=>{
+  // 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks... quiero
+  // sean lo más profesional posible, claros y concisos"): the elaborate internal review verdict
+  // (evidence bullets, risk analysis, "DECISIÓN RÁPIDA") is for Álvaro's own private approval chat
+  // only -- the public Free/Premium copy must use the exact same clean, standardized subscriber
+  // template every other pick-alert path uses, never the internal analysis language.
   const LIVE_KV=kvWith(baseRecord),originalFetch=globalThis.fetch,calls=[];
-  globalThis.fetch=async(url,init)=>{ assert.match(String(url),new RegExp(`bot${BOT_VALUE}`)); const body=JSON.parse(init.body); calls.push(body); assert.match(body.text,/PICK APROBADO/); assert.match(body.text,/APUESTA EXACTA/); assert.match(body.text,/QUÉ DICE BETPRO/); assert.match(body.text,/LO QUE PUEDE SALIR MAL/); assert.doesNotMatch(body.text,/API-Football|Odds-API|Historical sample available|Selection-specific/); return new Response(JSON.stringify({ok:true,result:{message_id:70+calls.length,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}}); };
+  globalThis.fetch=async(url,init)=>{
+    assert.match(String(url),new RegExp(`bot${BOT_VALUE}`));
+    const body=JSON.parse(init.body);calls.push(body);
+    if(body.chat_id===CHAT_VALUE){
+      assert.match(body.text,/PICK APROBADO/);assert.match(body.text,/APUESTA EXACTA/);assert.match(body.text,/QUÉ DICE BETPRO/);assert.match(body.text,/LO QUE PUEDE SALIR MAL/);
+    }else{
+      assert.match(body.text,/BETPRO AI — PICK PREMATCH/);
+      assert.match(body.text,/Resultado final \(1X2\)/);
+      assert.doesNotMatch(body.text,/APUESTA EXACTA|QUÉ DICE BETPRO|LO QUE PUEDE SALIR MAL|DECISIÓN RÁPIDA|Aprobado por Álvaro/);
+    }
+    assert.doesNotMatch(body.text,/API-Football|Odds-API|Historical sample available|Selection-specific/);
+    return new Response(JSON.stringify({ok:true,result:{message_id:70+calls.length,chat:{id:body.chat_id}}}),{status:200,headers:{'content-type':'application/json'}});
+  };
   try{
     const env=fullEnv(LIVE_KV);
     const first=await handlePrivateTelegramPickAdmin(request('/api/admin/picks/review-and-send',{approved:true,recordId:baseRecord.recordId}),env); assert.equal(first.status,200); const firstPayload=await first.json(); assert.equal(firstPayload.telegram.messageId,71);assert.deepEqual(calls.map(call=>call.chat_id),[CHAT_VALUE,FREE_VALUE,PREMIUM_VALUE]);assert.deepEqual(firstPayload.fanout.results.map(item=>item.channel),['free','premium']);
