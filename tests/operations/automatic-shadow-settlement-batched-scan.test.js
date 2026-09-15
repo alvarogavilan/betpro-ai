@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recordsToSettle } from '../../src/operations/automatic-shadow-settlement.js';
+import { recordsToSettle, blockedResolution, STARVATION_QUARANTINE_THRESHOLD } from '../../src/operations/automatic-shadow-settlement.js';
 
 test('settlement scans every Shadow record concurrently in one pass', async () => {
   const keys=Array.from({length:120},(_,index)=>({name:`betpro:shadow:picks:${String(index).padStart(3,'0')}`}));
@@ -55,4 +55,43 @@ test('settlement selector quarantines permanently irrecoverable legacy approvals
   const record={recordId:'legacy',state:'SHADOW_APPROVED',settlementResolution:{status:'BLOCKED',blocker:'OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED',permanent:true,nextRetryAt:null}};
   const env={LIVE_KV:{async list(){return{keys:[{name:'betpro:shadow:picks:legacy'}],list_complete:true};},async get(){return JSON.stringify(record);}}};
   assert.deepEqual(await recordsToSettle(env,5),[]);
+});
+
+// 2026-09-15 (real CEO report: "insisto en los veredictos... que no han llegado algunos de tenis
+// de mesa"). After PR #1567 made the scan deterministically oldest-first, real production evidence
+// showed recordId 74684338 (a real, resolvable table-tennis pick) had NEVER been attempted even
+// once, because three far-older legacy asian_handicap records (2026-09-13, hash-style fixtureId,
+// no numeric api-football id) kept re-qualifying on OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND -- a
+// blocker that is deliberately NOT permanent, so a genuinely pending result can be retried later --
+// and, being drastically older than anything else, always won the front of the age-sorted queue on
+// every retry forever. blockedResolution() closes this by escalating a blocker to permanent once it
+// has recurred identically STARVATION_QUARANTINE_THRESHOLD times in a row, since a same-day
+// exact-team-name lookup against an already-finished fixture list cannot change on retry.
+test('blockedResolution escalates a blocker to permanent after it recurs identically, closing the real starvation bug',()=>{
+  let record={recordId:'legacy'};
+  for(let attempt=1;attempt<STARVATION_QUARANTINE_THRESHOLD;attempt+=1){
+    const resolution=blockedResolution(record,'OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND',`2026-09-15T${10+attempt}:00:00.000Z`,false);
+    assert.equal(resolution.permanent,false,`attempt ${attempt} should not yet be permanent`);
+    assert.equal(resolution.consecutiveBlockCount,attempt);
+    assert.ok(resolution.nextRetryAt);
+    record={...record,settlementResolution:resolution};
+  }
+  const finalResolution=blockedResolution(record,'OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND','2026-09-16T00:00:00.000Z',false);
+  assert.equal(finalResolution.consecutiveBlockCount,STARVATION_QUARANTINE_THRESHOLD);
+  assert.equal(finalResolution.permanent,true);
+  assert.equal(finalResolution.nextRetryAt,null);
+});
+
+test('blockedResolution resets the streak when the blocker changes, never wrongly quarantining a record for a different, possibly-transient failure',()=>{
+  const record={recordId:'r',settlementResolution:{blocker:'OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND',consecutiveBlockCount:STARVATION_QUARANTINE_THRESHOLD-1}};
+  const resolution=blockedResolution(record,'EVENT_NOT_FINISHED','2026-09-15T10:00:00.000Z',false);
+  assert.equal(resolution.consecutiveBlockCount,1);
+  assert.equal(resolution.permanent,false);
+});
+
+test('blockedResolution still honors an immediately-permanent blocker regardless of streak',()=>{
+  const resolution=blockedResolution({},'FIXTURE_ID_REQUIRED','2026-09-15T10:00:00.000Z',true);
+  assert.equal(resolution.consecutiveBlockCount,1);
+  assert.equal(resolution.permanent,true);
+  assert.equal(resolution.nextRetryAt,null);
 });
