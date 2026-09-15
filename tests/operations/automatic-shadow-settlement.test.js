@@ -64,6 +64,31 @@ test('fixtureResult still fails closed as FIXTURE_ID_REQUIRED when there is trul
   assert.equal(result.error,'FIXTURE_ID_REQUIRED');
 });
 
+// 2026-09-15 (real CEO report: "asegúrate que todos los picks tienen su respuesta y explicación...
+// nada más terminen los eventos"): a LIVE pick's record never carries `kickoff` (the match was
+// already underway when picked), so a LIVE record missing fixtureId used to fail closed here
+// permanently -- via runAutomaticShadowSettlement's `permanent:true` -- and never get a verdict,
+// contradicting "para bien o para mal" once the match actually finished. observedAt/createdAt now
+// stand in for the missing kickoff so the same exact team+date recovery can still find it.
+test('fixtureResult recovers by observedAt date when a LIVE record has no kickoff at all',async()=>{
+  const calls=[];
+  const requestRows=async({url})=>{calls.push(url);return [{fixture:{id:888,status:{short:'FT'}},teams:{home:{name:'Sevilla'},away:{name:'Betis'}},goals:{home:3,away:0}}];};
+  const record={publication:{homeTeam:'Sevilla',awayTeam:'Betis',live:true},observedAt:'2026-09-02T20:15:00Z'};
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test-key'},null,{requestRows,record});
+  assert.equal(result.ok,true);
+  assert.equal(result.home,3);
+  assert.equal(result.away,0);
+  assert.equal(result.source,'api-football-exact-team-date-recovery');
+  assert.equal(calls.length,1);
+  assert.ok(calls[0].includes('/fixtures?date=2026-09-02'));
+});
+
+test('fixtureResult still fails closed when even observedAt/createdAt are missing for a no-kickoff record',async()=>{
+  const result=await fixtureResult({BETPRO_API_FOOTBALL_KEY:'test-key'},null,{requestRows:async()=>[],record:{publication:{homeTeam:'Sevilla',awayTeam:'Betis'}}});
+  assert.equal(result.ok,false);
+  assert.equal(result.error,'FIXTURE_ID_REQUIRED');
+});
+
 test('runAutomaticShadowSettlement threads the shared request queue into every fixture it settles',async()=>{
   const calls=[];
   const requestRows=async({url})=>{calls.push(url);return finishedFixturePayload(1,0).response;};
