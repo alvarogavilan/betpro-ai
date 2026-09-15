@@ -46,7 +46,7 @@ test('a plain "total_goals" market (already canonical, no embedded direction) st
 
 test('an unrecognized market code still degrades gracefully to a readable label instead of throwing', () => {
   const message = telegramText(record({ market: 'some_future_market_family', selection: 'yes' }), 1);
-  assert.match(message, /some future market family/);
+  assert.match(message, /Some Future Market Family/);
   assert.match(message, /Sí/);
 });
 

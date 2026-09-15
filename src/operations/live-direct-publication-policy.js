@@ -1,4 +1,6 @@
-import { telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
+import { telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat, ensureDailyPickNumber } from './live-telegram-fanout.js';
+import { detectRapidSport, rapidSportEmoji } from '../editorial/rapid-sports-presentation.js';
+import { friendlyMarketLabel, friendlySelectionLabel } from '../editorial/pick-friendly-labels.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { readXPublicationLock, writeXPublicationLock } from '../marketing/x-publish-idempotency.js';
 import { revalidateFreshBet365 } from '../runtime/live-candidate-manual-publish.js';
@@ -69,29 +71,19 @@ function htmlEscape(v){return text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')
 // like "total_goals_over_2_5" shown verbatim next to a genuine "under" selection reads as
 // self-contradictory; see qualified-prematch-auto-publication.js for the same fix and full
 // rationale). Never show a raw internal market code or a bare English over/under next to it.
-const MARKET_LABELS={
-  total_goals:'Total de goles',total_goals_over_2_5:'Total de goles','total_goals_over_2.5':'Total de goles',
-  total_goals_live:'Total de goles',first_half_total_goals_live:'Goles 1ª parte',
-  both_teams_to_score:'Ambos equipos marcan',btts:'Ambos equipos marcan',btts_live:'Ambos marcan',
-  team_total_goals:'Total de goles del equipo',asian_handicap:'Hándicap asiático',asian_handicap_live:'Hándicap asiático',
-  european_handicap:'Hándicap europeo',total_corners:'Total de córners',corners_live:'Córners',
-  total_cards:'Total de tarjetas',cards_live:'Tarjetas',total_shots:'Total de tiros',shots_live:'Tiros',
-  next_goal:'Próximo gol',team_to_score:'Equipo marcará'
-};
-function marketLabel(value){const key=text(value).toLowerCase();return MARKET_LABELS[key]||key.replaceAll('_',' ')||'Mercado';}
-function selectionLabel(p={}){
-  const raw=text(p.selection).toLowerCase(),hasLine=p.line!==null&&p.line!==undefined&&text(p.line)!=='',line=hasLine?` ${p.line}`:'';
-  const label=raw==='over'?'Más de':raw==='under'?'Menos de':raw==='yes'?'Sí':raw==='no'?'No':raw==='home'?(text(p.homeTeam)||'Local'):raw==='away'?(text(p.awayTeam)||'Visitante'):raw==='draw'?'Empate':text(p.selection).replaceAll('_',' ');
-  return `${label}${line}`.trim();
-}
-function liveTelegramText(record={}){
-  const p=record.publication||{},selection=selectionLabel(p),prob=num(p.modelProbability);
+// 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks... quiero
+// sean lo más profesional posible"): this used to keep its own, smaller market/selection dictionary
+// (missing several markets the other publication paths already knew, e.g. draw_no_bet) and always
+// showed the hardcoded football ball emoji even for a rapid-sports (table tennis/esports) LIVE pick.
+// Now shares the exact same dictionary and sport-aware emoji as every other pick message.
+function liveTelegramText(record={},pickNumber=null){
+  const p=record.publication||{},sport=detectRapidSport(p),selection=friendlySelectionLabel(p),market=friendlyMarketLabel(p.market,p),prob=num(p.modelProbability);
   return [
-    '🚨 <b>BETPRO AI — PICK LIVE</b>','',
-    `⚽ <b>${htmlEscape(p.homeTeam)} vs ${htmlEscape(p.awayTeam)}</b>`,
+    '🚨 <b>BETPRO AI — PICK LIVE</b>',pickNumber?`📌 <b>PICK #${pickNumber} DEL DÍA</b>`:null,'',
+    `${rapidSportEmoji(sport)} <b>${htmlEscape(p.homeTeam)} vs ${htmlEscape(p.awayTeam)}</b>`,
     p.competition?`🏆 ${htmlEscape(p.competition)}`:null,
     `⏱ <b>LIVE${num(p.minute)!==null?` ${num(p.minute)}'`:''}</b>${p.score?` · ${htmlEscape(p.score)}`:''}`,'',
-    `🎯 <b>${htmlEscape(marketLabel(p.market))}</b>`,
+    `🎯 <b>${htmlEscape(market)}</b>`,
     `<b>Selección:</b> ${htmlEscape(selection)}`,
     `<b>Cuota Bet365:</b> ${htmlEscape(num(record.odds??p.odds)?.toFixed?.(2)??record.odds??p.odds)}`,
     prob!==null?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,
@@ -100,9 +92,9 @@ function liveTelegramText(record={}){
     '⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
   ].filter(v=>v!==null).join('\n');
 }
-function xText(record={}){
-  const p=record.publication||{},selection=selectionLabel(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability);
-  let body=[`🚨 PICK LIVE · BETPRO AI`,`⚽ ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,`🎯 ${marketLabel(p.market)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null,'#BetProAI #ApuestasDeportivas'].filter(Boolean).join('\n');
+function xText(record={},pickNumber=null){
+  const p=record.publication||{},sport=detectRapidSport(p),selection=friendlySelectionLabel(p),market=friendlyMarketLabel(p.market,p),odds=num(record.odds??p.odds),prob=num(p.modelProbability);
+  let body=[`🚨 PICK LIVE · BETPRO AI${pickNumber?` · #${pickNumber} DEL DÍA`:''}`,`${rapidSportEmoji(sport)} ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,`🎯 ${market} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null,'#BetProAI #ApuestasDeportivas'].filter(Boolean).join('\n');
   return body.length<=280?body:`${body.slice(0,250).trim()}…\n#BetProAI`;
 }
 async function sendTelegram(env,channel,message,recordId,options={}){
@@ -126,10 +118,10 @@ async function sendTelegram(env,channel,message,recordId,options={}){
 async function freeState(env,nowMs){const day=madridDay(nowMs),key=`${FREE_COUNTER_PREFIX}${day}`,raw=await env.LIVE_KV.get(key);let parsed={};try{parsed=raw?JSON.parse(raw):{};}catch{}return{day,key,count:Number(parsed.count)||0,fingerprints:Array.isArray(parsed.fingerprints)?parsed.fingerprints:[]};}
 async function reserveFree(env,recordId,nowMs){const state=await freeState(env,nowMs),fp=safe(recordId);if(state.fingerprints.includes(fp))return{...state,fp,allowed:true,duplicate:true};if(state.count>=FREE_DAILY_MAX)return{...state,fp,allowed:false,duplicate:false};return{...state,fp,allowed:true,duplicate:false};}
 async function commitFree(env,state,nowMs){if(state.duplicate)return;const fingerprints=[...new Set([...state.fingerprints,state.fp])];await env.LIVE_KV.put(state.key,JSON.stringify({day:state.day,count:fingerprints.length,fingerprints,updatedAt:new Date(nowMs).toISOString()}),{expirationTtl:172800});}
-async function sendX(env,record={},options={}){
+async function sendX(env,record={},pickNumber=null,options={}){
   const kv=env.LIVE_KV,key=`betpro:x:live-direct:${safe(record.recordId)}`,existing=await kv.get(key);if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,duplicate:true,idempotent:true,...saved};}
   const crossPathLock=await readXPublicationLock(env,record.recordId);if(crossPathLock)return{ok:true,duplicate:true,idempotent:true,reason:'X_ALREADY_PUBLISHED_VIA_ANOTHER_PATH',postId:crossPathLock.postId||null};
-  const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:POLICY_ID,content:xText(record),evidenceReference:text(record?.publication?.evidenceReference||record.evidenceHash||record.recordId),externalEffectsExecuted:false},{...env,BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED:'true'},options);
+  const result=await publishApprovedXPost({state:'PENDING_AUTOMATIC_POLICY',automaticPolicyApproved:true,automaticPolicyReference:POLICY_ID,content:xText(record,pickNumber),evidenceReference:text(record?.publication?.evidenceReference||record.evidenceHash||record.recordId),externalEffectsExecuted:false},{...env,BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED:'true'},options);
   if(result?.ok&&result.postId){await kv.put(key,JSON.stringify({postId:result.postId,publishedAt:new Date(options.nowMs??Date.now()).toISOString()}),{expirationTtl:DELIVERY_TTL});await writeXPublicationLock(env,record.recordId,{postId:result.postId,publishedAt:new Date(options.nowMs??Date.now()).toISOString(),source:'live_direct_publication'});}
   return result;
 }
@@ -148,11 +140,17 @@ export async function publishLiveShadowRecord(env={},key='',record={},options={}
   const revalidation=await revalidateLiveQuote(env,record,{...options,nowMs});
   if(revalidation?.ok!==true)return{ok:false,attempted:false,recordId:record.recordId,blockers:[revalidation?.reason||'LIVE_QUOTE_STALE'],revalidation};
   const freshRecord=applyRevalidatedQuote(record,revalidation);
-  const premium=await sendTelegram(env,'premium',liveTelegramText(freshRecord),freshRecord.recordId,{...options,nowMs});
+  // 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks"):
+  // qualified-prematch-auto-publication.js and the human-approved fanout both number every public
+  // pick ("PICK #N DEL DÍA"), but a LIVE pick published through this automatic-direct path never
+  // did -- a subscriber saw numbered prematch picks and unnumbered live ones. Live matches are
+  // always "today" by definition, so the day label is always DEL DÍA.
+  const pickNumber=await ensureDailyPickNumber(env,freshRecord,nowMs);
+  const premium=await sendTelegram(env,'premium',liveTelegramText(freshRecord,pickNumber),freshRecord.recordId,{...options,nowMs});
   const telegram=[premium];let free=null,x=null;
   if(freeQuality(freshRecord)){
     const reservation=await reserveFree(env,freshRecord.recordId,nowMs);
-    if(reservation.allowed){free=await sendTelegram(env,'free',liveTelegramText(freshRecord),freshRecord.recordId,{...options,nowMs});telegram.push(free);if(free.ok){await commitFree(env,reservation,nowMs);x=await sendX(env,freshRecord,{...options,nowMs});}}
+    if(reservation.allowed){free=await sendTelegram(env,'free',liveTelegramText(freshRecord,pickNumber),freshRecord.recordId,{...options,nowMs});telegram.push(free);if(free.ok){await commitFree(env,reservation,nowMs);x=await sendX(env,freshRecord,pickNumber,{...options,nowMs});}}
     else free={ok:true,channel:'free',skipped:true,reason:'DAILY_FREE_LIVE_LIMIT_REACHED',limit:FREE_DAILY_MAX,count:reservation.count};
   }else free={ok:true,channel:'free',skipped:true,reason:'FREE_QUALITY_THRESHOLD_NOT_MET',minimumProbability:FREE_MIN_PROBABILITY};
   if(!telegram.includes(free))telegram.push(free);

@@ -2,7 +2,8 @@ import {telegramTokenCandidates,publicTelegramChat,recoverPublicTelegramChat} fr
 import {publishApprovedXPost} from '../marketing/x-controlled-publisher.js';
 import {teamTag,competitionTag} from '../distribution/pick-distribution-staging.js';
 import {localizeKickoff} from '../editorial/kickoff-localization.js';
-import {detectRapidSport,rapidSportEmoji,rapidSportMarketLabel,rapidSportSelectionLabel} from '../editorial/rapid-sports-presentation.js';
+import {detectRapidSport,rapidSportEmoji} from '../editorial/rapid-sports-presentation.js';
+import {friendlyMarketLabel,friendlySelectionLabel} from '../editorial/pick-friendly-labels.js';
 
 const POLICY_ID='QUALIFIED_PREMATCH_AUTO_PUBLICATION_2026_09_12';
 const SHADOW_PREFIX='betpro:shadow:picks:';
@@ -52,30 +53,9 @@ function htmlEscape(v){return text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')
 // its name even though it covers BOTH over and under bets; see prematch-market-taxonomy.js's
 // FAMILY_ALIASES, which canonicalizes it to plain "total_goals" everywhere else) next to the real
 // selection ("under 2.5") -- producing a message that visibly contradicts itself. The market name
-// must never carry a direction; only the selection does.
-const MARKET_LABELS={
-  match_winner:'Resultado final (1X2)',double_chance:'Doble oportunidad',draw_no_bet:'Empate no válido',
-  asian_handicap:'Hándicap asiático',european_handicap:'Hándicap europeo',
-  total_goals:'Total de goles',total_goals_over_2_5:'Total de goles','total_goals_over_2.5':'Total de goles',
-  both_teams_to_score:'Ambos equipos marcan',btts:'Ambos equipos marcan',team_total_goals:'Total de goles del equipo',
-  first_team_to_score:'Primer equipo en marcar',last_team_to_score:'Último equipo en marcar',
-  odd_even_goals:'Goles par/impar',clean_sheet:'Portería a cero',win_to_nil:'Gana sin encajar',
-  total_corners:'Total de córners',asian_corners:'Hándicap de córners',corner_winner:'Más córners',team_corners:'Córners del equipo',
-  total_cards:'Total de tarjetas',asian_cards:'Hándicap de tarjetas',card_winner:'Más tarjetas',team_cards:'Tarjetas del equipo',
-  total_shots:'Total de tiros',shots_on_target:'Tiros a puerta',team_shots:'Tiros del equipo',team_shots_on_target:'Tiros a puerta del equipo'
-};
-function marketLabel(value,sport='FOOTBALL'){
-  const rapidLabel=sport!=='FOOTBALL'?rapidSportMarketLabel(sport,value):null;
-  if(rapidLabel)return rapidLabel;
-  const key=text(value).toLowerCase();return MARKET_LABELS[key]||key.replaceAll('_',' ')||'Mercado';
-}
-function selectionLabel(p={},sport='FOOTBALL'){
-  const rapidLabel=sport!=='FOOTBALL'?rapidSportSelectionLabel(p.selection):null;
-  if(rapidLabel)return rapidLabel;
-  const raw=text(p.selection).toLowerCase(),hasLine=p.line!==null&&p.line!==undefined&&text(p.line)!=='',line=hasLine?` ${p.line}`:'';
-  const label=raw==='over'?'Más de':raw==='under'?'Menos de':raw==='yes'?'Sí':raw==='no'?'No':raw==='home'?(text(p.homeTeam)||'Local'):raw==='away'?(text(p.awayTeam)||'Visitante'):raw==='draw'?'Empate':raw==='home_or_draw'?'Local o empate':raw==='away_or_draw'?'Visitante o empate':raw==='home_or_away'?'Local o visitante':raw==='odd'?'Impar':raw==='even'?'Par':text(p.selection).replaceAll('_',' ');
-  return `${label}${line}`.trim();
-}
+// must never carry a direction; only the selection does. friendlyMarketLabel/friendlySelectionLabel
+// (../editorial/pick-friendly-labels.js) are the one shared dictionary every public and private pick
+// message now uses, so this fix (and its translation) can never drift out of sync with the others.
 // 2026-09-14 (real CEO report: "aparecen los picks sin la hora y fecha del evento"): the kickoff
 // was already captured on every record (publicationSnapshot() in shadow-pick-ledger.js) but never
 // rendered here -- a PREMATCH pick with no date/time is meaningless to act on. localizeKickoff is
@@ -101,13 +81,13 @@ function pickDayLabel(kickoff,nowMs=Date.now()){
   const diffDays=Math.round((Date.parse(`${matchDay}T00:00:00Z`)-Date.parse(`${today}T00:00:00Z`))/86400000);
   return diffDays===1?'DE MAÑANA':'DE PRÓXIMOS DÍAS';
 }
-function telegramText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=selectionLabel(p,sport),kickoff=kickoffLine(p);return [
+function telegramText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=friendlySelectionLabel(p),kickoff=kickoffLine(p);return [
   '🚨 <b>BETPRO AI — PICK PREMATCH</b>',`📌 <b>PICK #${pickNumber} ${pickDayLabel(p.kickoff,nowMs)}</b>`,'',
   `${rapidSportEmoji(sport)} <b>${htmlEscape(p.homeTeam)} vs ${htmlEscape(p.awayTeam)}</b>`,p.competition?`🏆 ${htmlEscape(p.competition)}`:null,kickoff?`<b>${htmlEscape(kickoff)}</b>`:null,'',
-  `🎯 <b>${htmlEscape(marketLabel(p.market,sport))}</b>`,`<b>Selección:</b> ${htmlEscape(selection)}`,odds?`💰 <b>Bet365:</b> ${odds.toFixed(2)}`:null,prob?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,
+  `🎯 <b>${htmlEscape(friendlyMarketLabel(p.market,p))}</b>`,`<b>Selección:</b> ${htmlEscape(selection)}`,odds?`💰 <b>Bet365:</b> ${odds.toFixed(2)}`:null,prob?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,
   p.sportsThesis?`📊 ${htmlEscape(p.sportsThesis)}`:null,'','✅ Bet365 verificada · Evidencia histórica/deportiva/mercado · Comité sin vetos','⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
 ].filter(v=>v!==null).join('\n');}
-function xText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=selectionLabel(p,sport),kickoff=kickoffLine(p),tags=[teamTag(p.homeTeam),teamTag(p.awayTeam),competitionTag(p.competition),'#Bet365','#ApuestasDeportivas','#BetProAI'].filter(Boolean),suffix=`\n${[...new Set(tags)].join(' ')}`,core=[`🚨 PICK PREMATCH · BETPRO AI · #${pickNumber} ${pickDayLabel(p.kickoff,nowMs)}`,`${rapidSportEmoji(sport)} ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,p.competition?`🏆 ${text(p.competition)}`:null,kickoff,`🎯 ${marketLabel(p.market,sport)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null].filter(Boolean).join('\n'),room=Math.max(0,280-suffix.length),trimmed=core.length<=room?core:`${core.slice(0,Math.max(0,room-1)).trim()}…`;return `${trimmed}${suffix}`;}
+function xText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=friendlySelectionLabel(p),kickoff=kickoffLine(p),tags=[teamTag(p.homeTeam),teamTag(p.awayTeam),competitionTag(p.competition),'#Bet365','#ApuestasDeportivas','#BetProAI'].filter(Boolean),suffix=`\n${[...new Set(tags)].join(' ')}`,core=[`🚨 PICK PREMATCH · BETPRO AI · #${pickNumber} ${pickDayLabel(p.kickoff,nowMs)}`,`${rapidSportEmoji(sport)} ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,p.competition?`🏆 ${text(p.competition)}`:null,kickoff,`🎯 ${friendlyMarketLabel(p.market,p)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null].filter(Boolean).join('\n'),room=Math.max(0,280-suffix.length),trimmed=core.length<=room?core:`${core.slice(0,Math.max(0,room-1)).trim()}…`;return `${trimmed}${suffix}`;}
 async function resolveChat(env,channel){let chat=publicTelegramChat(env,channel);if(!chat?.ok){const recovered=await recoverPublicTelegramChat(env,channel);if(recovered?.ok)chat=recovered;}return chat;}
 async function sendTelegram(env,channel,message,recordId,nowMs){const key=`betpro:telegram:prematch-auto:${channel}:${safe(recordId)}`,existing=await env.LIVE_KV.get(key);if(existing){let saved={};try{saved=JSON.parse(existing);}catch{}return{ok:true,channel,duplicate:true,...saved};}const chat=await resolveChat(env,channel);if(!chat?.ok||!text(chat.chatId))return{ok:false,channel,error:`${channel.toUpperCase()}_TELEGRAM_CHAT_REQUIRED`};const creds=telegramTokenCandidates(env,channel);if(!creds.length)return{ok:false,channel,error:'TELEGRAM_BOT_TOKEN_REQUIRED'};let last=null;for(const cred of creds){const response=await fetch(`https://api.telegram.org/bot${cred.token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chat.chatId,text:message,parse_mode:'HTML',disable_web_page_preview:true})});let body={};try{body=await response.json();}catch{}if(response.ok&&body?.ok===true&&body?.result?.message_id!==undefined){const receipt={messageId:body.result.message_id,chatId:text(body?.result?.chat?.id||chat.chatId),publishedAt:new Date(nowMs).toISOString(),tokenSource:cred.source};await env.LIVE_KV.put(key,JSON.stringify(receipt),{expirationTtl:DELIVERY_TTL});return{ok:true,channel,duplicate:false,...receipt};}last={status:response.status,error:text(body?.description)||'TELEGRAM_SEND_FAILED'};}return{ok:false,channel,...last};}
 async function freeState(env,nowMs){const day=madridDay(nowMs),key=`betpro:telegram:prematch-free-daily:${day}`,raw=await env.LIVE_KV.get(key);let parsed={};try{parsed=raw?JSON.parse(raw):{};}catch{}return{day,key,count:Number(parsed.count)||0,fingerprints:Array.isArray(parsed.fingerprints)?parsed.fingerprints:[]};}

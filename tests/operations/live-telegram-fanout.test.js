@@ -20,13 +20,34 @@ test('normalizes CEO destination aliases',()=>{
 test('builds responsible approved messages for LIVE and prematch',()=>{
   const liveMessage=buildApprovedTelegramMessage(record,livePublication);
   const prematchMessage=buildApprovedTelegramMessage(record,prematchPublication);
-  assert.match(liveMessage,/PICK LIVE APROBADO/);
-  assert.match(prematchMessage,/PICK PREPARTIDO APROBADO/);
+  // 2026-09-15 (real CEO report: "en Telegram veo distintos tipos de publicaciones de picks...
+  // quiero sean lo más profesional posible"): both headers now match the exact wording the
+  // automatic-publication paths use for the same kind of pick (qualified-prematch-auto-publication.js's
+  // "PICK PREMATCH", live-direct-publication-policy.js's "PICK LIVE") -- a subscriber must never see
+  // two different names for the same kind of pick depending on who/what approved it.
+  assert.match(liveMessage,/PICK LIVE</);
+  assert.match(prematchMessage,/PICK PREMATCH</);
   for(const message of [liveMessage,prematchMessage]){
     assert.match(message,/Cuota Bet365/);
     assert.match(message,/Aprobación humana registrada/);
     assert.match(message,/Juego responsable/);
   }
+});
+
+test('translates the raw internal market/selection code instead of leaking it verbatim',()=>{
+  // 2026-09-15 (real CEO report): these two builders used to show `publication.market` and
+  // `publication.selection` completely untranslated -- a public subscriber would see the raw
+  // internal code "corners_live"/"over" instead of a real Spanish label.
+  const liveMessage=buildApprovedTelegramMessage(record,livePublication);
+  assert.doesNotMatch(liveMessage,/corners_live/);
+  assert.match(liveMessage,/Córners/);
+  assert.match(liveMessage,/Más de 8\.5/);
+  assert.match(liveMessage,/⚽/);
+  const prematchMessage=buildApprovedTelegramMessage(record,prematchPublication);
+  assert.doesNotMatch(prematchMessage,/double_chance|home_or_draw/);
+  assert.match(prematchMessage,/Doble oportunidad/);
+  assert.match(prematchMessage,/Local o empate/);
+  assert.match(prematchMessage,/hora España/);
 });
 
 test('sends an approved LIVE pick to Premium and to Free while daily capacity remains',async()=>{
