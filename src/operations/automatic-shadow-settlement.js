@@ -7,6 +7,7 @@ import { motivationalClosing } from '../marketing/settlement-motivational-closin
 import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
 import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
 import { logicalIdentity as pickLogicalIdentity } from './duplicate-pending-pick-cleanup.js';
+import { detectRapidSport, rapidSportEmoji, rapidSportMarketLabel, rapidSportSelectionLabel } from '../editorial/rapid-sports-presentation.js';
 
 const API_BASE='https://v3.football.api-sports.io';
 const APPROVED_STATES=new Set(['SHADOW_APPROVED','HUMAN_APPROVED','HUMAN_APPROVED_TELEGRAM_SENT','LIVE_AUTO_TELEGRAM_SENT','SHADOW_APPROVED_FOR_PREMIUM','SHADOW_APPROVED_FOR_FREE','SHADOW_APPROVED_FOR_BOTH']);
@@ -89,15 +90,22 @@ function originalXPublication(record={}){
   const postId=clean(record?.xPostId||record?.publication?.xPostId);
   return postId?{postId,url:null}:null;
 }
-function friendlyMarket(value){const raw=clean(value),key=raw.toLowerCase().replaceAll('_',' ');if(/match winner|moneyline|h2h|resultado/.test(key))return'Resultado final (1X2)';if(/btts|both teams|ambos/.test(key))return'Ambos equipos marcan';if(/double chance|doble oportunidad/.test(key))return'Doble oportunidad';if(/draw no bet|dnb/.test(key))return'Empate no válido';if(/total|over under|goles/.test(key))return'Total de goles';return raw.replaceAll('_',' ');}
-function friendlySelection(record){const pub=record.publication||{},selection=clean(pub.selection||record.selection),key=selection.toLowerCase();if(['home','local','1'].includes(key))return clean(pub.homeTeam)||'Victoria local';if(['away','visitante','2'].includes(key))return clean(pub.awayTeam)||'Victoria visitante';if(['draw','empate','x'].includes(key))return'Empate';if(key==='yes')return'Sí';if(key==='no')return'No';const line=clean(pub.line??record.line);return line&&![line].includes(selection)?`${selection} ${line}`.trim():selection;}
+function friendlyMarket(value,sport='FOOTBALL'){
+  const rapidLabel=sport!=='FOOTBALL'?rapidSportMarketLabel(sport,value):null;
+  if(rapidLabel)return rapidLabel;
+  const raw=clean(value),key=raw.toLowerCase().replaceAll('_',' ');if(/match winner|moneyline|h2h|resultado/.test(key))return'Resultado final (1X2)';if(/btts|both teams|ambos/.test(key))return'Ambos equipos marcan';if(/double chance|doble oportunidad/.test(key))return'Doble oportunidad';if(/draw no bet|dnb/.test(key))return'Empate no válido';if(/total|over under|goles/.test(key))return'Total de goles';return raw.replaceAll('_',' ');}
+function friendlySelection(record,sport='FOOTBALL'){
+  const pub=record.publication||{},selection=clean(pub.selection||record.selection);
+  const rapidLabel=sport!=='FOOTBALL'?rapidSportSelectionLabel(selection):null;
+  if(rapidLabel)return rapidLabel;
+  const key=selection.toLowerCase();if(['home','local','1'].includes(key))return clean(pub.homeTeam)||'Victoria local';if(['away','visitante','2'].includes(key))return clean(pub.awayTeam)||'Victoria visitante';if(['draw','empate','x'].includes(key))return'Empate';if(key==='yes')return'Sí';if(key==='no')return'No';const line=clean(pub.line??record.line);return line&&![line].includes(selection)?`${selection} ${line}`.trim():selection;}
 function outcomePresentation(outcome=''){const key=clean(outcome).toUpperCase();if(key==='WON')return{icon:'🟢',label:'GANADA',xLabel:'GANADA'};if(key==='LOST')return{icon:'🔴',label:'PERDIDA',xLabel:'PERDIDA'};if(key==='PUSH')return{icon:'🟡',label:'PUSH / REEMBOLSADA',xLabel:'PUSH'};return{icon:'🟡',label:'ANULADA',xLabel:'ANULADA'};}
 function settlementMessage(record={},resolved={}){
-  const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),market=friendlyMarket(pub.market||record.market);
+  const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),market=friendlyMarket(pub.market||record.market,sport);
   const closing=motivationalClosing(resolved.outcome,record.recordId);
   return [
     `${presentation.icon} <b>BETPRO AI — ${presentation.label}</b>`,record.pickNumber?`📌 <b>PICK #${escapeHtml(record.pickNumber)} DEL DÍA</b>`:null,'',
-    `⚽ <b>${escapeHtml(pub.homeTeam||'Local')} ${escapeHtml(resolved?.score?.home)} - ${escapeHtml(resolved?.score?.away)} ${escapeHtml(pub.awayTeam||'Visitante')}</b>`,'',
+    `${rapidSportEmoji(sport)} <b>${escapeHtml(pub.homeTeam||'Local')} ${escapeHtml(resolved?.score?.home)} - ${escapeHtml(resolved?.score?.away)} ${escapeHtml(pub.awayTeam||'Visitante')}</b>`,'',
     `🎯 <b>Pick original:</b> ${escapeHtml(selection)}${market?` · ${escapeHtml(market)}`:''}`,
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
     `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
@@ -106,13 +114,14 @@ function settlementMessage(record={},resolved={}){
   ].filter(value=>value!==null).join('\n');
 }
 function settlementXText(record={},resolved={}){
-  const pub=record.publication||{},presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
+  const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
   const closing=motivationalClosing(resolved.outcome,record.recordId);
-  const tags='#BetProAI #Futbol #ApuestasDeportivas';
-  let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`⚽ ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,closing,tags].join('\n');
+  const emoji=rapidSportEmoji(sport);
+  const tags=sport==='TABLE_TENNIS'?'#BetProAI #TenisDeMesa #ApuestasDeportivas':sport==='ESPORTS'?'#BetProAI #Esports #ApuestasDeportivas':'#BetProAI #Futbol #ApuestasDeportivas';
+  let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,closing,tags].join('\n');
   if(content.length<=280)return content;
   const compactReason=reason.length>88?`${reason.slice(0,87).trim()}…`:reason;
-  content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`⚽ ${score}`,`🎯 ${pick}`,`🧾 ${compactReason}`,tags].join('\n');
+  content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${compactReason}`,tags].join('\n');
   if(content.length<=280)return content;
   return `${content.slice(0,280-tags.length-1).trimEnd()}\n${tags}`;
 }
@@ -245,5 +254,5 @@ export async function runAutomaticShadowSettlement(env={},options={}){
  const settledCount=results.filter(r=>r.settled).length,newlySettledCount=results.filter(r=>r.newlySettled).length,blockers={};for(const result of results){const code=clean(result?.blocker||result?.error);if(code)blockers[code]=(blockers[code]||0)+1;}const runStatus={model:'betpro-automatic-settlement-run-v1',at:new Date(options.at??Date.now()).toISOString(),attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers};await env.LIVE_KV.put(SETTLEMENT_RUN_STATUS_KEY,JSON.stringify(runStatus));
  return{ok:true,attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true,operationalRunStatusPersisted:true}};
 }
-export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports};
+export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports,friendlyMarket,friendlySelection};
 export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};

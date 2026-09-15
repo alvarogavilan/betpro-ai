@@ -93,16 +93,27 @@ BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
-BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
-BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "3"
+# 2026-09-15 (real CEO order: "si el problema es que no tenemos una base de datos... enorme;
+# debes buscar la manera que tengas muchos más datos, sin que nos interfiera en la creación de
+# picks"): each of these per-cycle budgets is already hard-capped in its own module (see
+# boundedBudget()/boundedRequestBudget() in private-football-warehouse-backfill.js,
+# private-football-daily-refresh-v3.js, private-venue-altitude-backfill.js,
+# private-fixture-weather-backfill.js, private-team-season-statistics-backfill.js, and
+# idleWarehouseBudget()/quotelessWarehouseBudget() in live-prematch-entrypoint-v52.js) and every
+# request they make is tagged lane:'backfill', which api-football-backpressure.js throttles
+# separately from (and never at the expense of) the live/prematch/settlement lanes -- raising
+# these to each module's own maximum only speeds up filling the SAME already-safe budget, it can
+# never compete with pick generation for quota.
+BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
+BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_ENABLED = "true"
-BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "3"
+BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "6"
 BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_ENABLED = "true"
-BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "5"
+BETPRO_PRIVATE_FIXTURE_WEATHER_BACKFILL_MAX_REQUESTS_PER_CYCLE = "10"
 BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_ENABLED = "true"
-BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_MAX_REQUESTS_PER_CYCLE = "2"
+BETPRO_PRIVATE_TEAM_SEASON_STATISTICS_BACKFILL_MAX_REQUESTS_PER_CYCLE = "4"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
-BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "3"
+BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "8"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 # 2026-09-15 (explicit CEO instruction: "el laboratorio debe consumir la base de datos interna que
@@ -112,6 +123,12 @@ BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
 # majors-only filter) and auto-discovers every real competition+season already ingested there --
 # spends zero API-Football requests of its own.
 BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED = "true"
+# 2026-09-15 (real CEO report: "al final de cada día... que aparezcan todos los picks del día,
+# junto a las unidades sumadas o perdidas... una frase motivadora... para... distinguir donde
+# empiezan los nuevos picks del día siguiente"). Runs once per Madrid calendar day (idempotent via
+# KV claim), summarizing every publicly-delivered, settled pick with a units tally and a closing
+# line, to both Telegram channels and X.
+BETPRO_DAILY_DIGEST_ENABLED = "true"
 
 [[kv_namespaces]]
 binding = "LIVE_KV"
