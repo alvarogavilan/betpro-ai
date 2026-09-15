@@ -1,0 +1,47 @@
+name: Manual Warehouse Coverage Check
+
+# 2026-09-15 (real CEO instruction: "esa base de datos debe estar ya casi completa si no lo está
+# sigue"). Read-only, unauthenticated health check (no admin token needed) against
+# /health/warehouse-coverage (live-prematch-entrypoint-v52.js) so the real, measured completion
+# state of the internal private-football-warehouse can be checked honestly instead of guessed.
+# Makes no writes, sends no messages, changes no state.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-warehouse-coverage-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+    steps:
+      - name: Fetch real warehouse coverage state (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output coverage-result.json --write-out '%{http_code}' "$base/health/warehouse-coverage")
+          echo "warehouse-coverage response http=$http"
+          cat coverage-result.json
+          echo
+          if [ "$http" != "200" ]; then
+            echo "::error::coverage check did not succeed (http=$http)"
+            exit 1
+          fi
+
+      - name: Upload coverage result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-warehouse-coverage-check-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: coverage-result.json

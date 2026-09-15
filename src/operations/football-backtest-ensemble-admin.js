@@ -56,10 +56,13 @@ export async function handleFootballBacktestEnsembleAdmin(request, env = {}) {
   try {
     if (request.method === 'POST' && url.pathname === '/api/admin/backtest/football/ensemble/run') {
       const body = await bodyJson(request);
-      const competitionSeasons = safeCompetitionSeasons(body);
-      if (!competitionSeasons.length) return json({ ok: false, error: 'at_least_one_real_competition_season_required', safety }, 400);
+      // 2026-09-15 (explicit CEO instruction: "el laboratorio tiene que actuar automáticamente...
+      // todas las ligas del mundo"): competitionSeasons is optional -- when omitted, the cycle
+      // auto-discovers every real competition+season the internal warehouse has already ingested
+      // (never a curated list); passing it explicitly still works for targeted admin re-runs.
+      const explicit = safeCompetitionSeasons(body);
       const options = safeOptions(body);
-      const cycle = await runFootballBacktestEnsembleCycle(env, { ...options, competitionSeasons });
+      const cycle = await runFootballBacktestEnsembleCycle(env, explicit.length ? { ...options, competitionSeasons: explicit } : options);
       return json({ ok: cycle.ok !== false, cycle, safety }, cycle.ok === false ? 422 : 200);
     }
     if (request.method === 'GET' && url.pathname === '/api/admin/backtest/football/ensemble/report') {

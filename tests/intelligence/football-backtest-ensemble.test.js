@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { upsertLibraryEntity } from '../../src/intelligence/football-library.js';
+import { ingestSeasonFixtures } from '../../src/intelligence/private-football-warehouse.js';
 import {
   MODEL_VARIANTS, variantSlice, runEnsembleBlindTrialsForSeason, bucketFromTrials,
   persistSeasonBucket, readAllSeasonBuckets, runFootballBacktestEnsembleCycle,
@@ -8,19 +8,23 @@ import {
   lookupBacktestConfidence, runFootballBacktestEnsembleCronCycle
 } from '../../src/intelligence/football-backtest-ensemble.js';
 
-// 2026-09-14 (explicit CEO request: "fortalecer el laboratorio de pruebas... que sean miles de
-// pronosticadores los que hacen esto"). These tests build real chronological league history via
-// the same football-library.js storage global-football-backfill.js writes to in production (never
-// a bespoke fake), and verify the ensemble only ever trusts a market/competition when EVERY
-// independent variant -- not just one favorable configuration -- clears its own real sample-size
-// and reliability bar.
+// 2026-09-15 (explicit CEO instructions: "fortalecer el laboratorio de pruebas... que sean miles
+// de pronosticadores los que hacen esto"; "el laboratorio debe consumir la base de datos interna
+// que tenemos, no hay necesidad de gastar API"; "todas las ligas del mundo, menores y mayores").
+// These tests build real chronological league history via the SAME private-football-warehouse.js
+// storage private-football-warehouse-backfill.js already fills automatically in production for
+// every league worldwide (never a bespoke fake, never football-library.js -- that store is only
+// ever filled by a manual admin call and is effectively unused in real operation), and verify the
+// ensemble only ever trusts a market/competition when EVERY independent variant -- not just one
+// favorable configuration -- clears its own real sample-size and reliability bar, and that the
+// target league list is auto-discovered from whatever is genuinely stored, never hardcoded.
 
 function memoryKv() {
   const values = new Map();
   return {
     async get(key) { return values.has(key) ? values.get(key) : null; },
     async put(key, value) { values.set(key, value); },
-    async list({ prefix, limit } = {}) { const keys = [...values.keys()].filter(k => k.startsWith(prefix)).slice(0, limit).map(name => ({ name })); return { keys }; }
+    async list({ prefix, limit } = {}) { const keys = [...values.keys()].filter(k => k.startsWith(prefix)).slice(0, limit).map(name => ({ name })); return { keys, list_complete: true }; }
   };
 }
 function env() { return { LIVE_KV: memoryKv() }; }
@@ -29,11 +33,12 @@ const COMPETITION = 'api-football:league:39';
 const SEASON = '2024';
 
 async function seedFixture(e, { id, date, home, away, homeGoals, awayGoals }) {
-  return upsertLibraryEntity(e, {
-    type: 'fixture', provider: 'api-football', externalId: id, canonicalId: `api-football:fixture:${id}`,
-    competitionId: COMPETITION, season: SEASON, name: `${home} vs ${away}`, observedAt: date,
-    data: { date, status: { short: 'FT' }, teamIds: [home, away], homeTeamId: home, awayTeamId: away, goals: { home: homeGoals, away: awayGoals } }
-  });
+  return ingestSeasonFixtures(e, [{
+    fixture: { id, date, status: { short: 'FT' } },
+    league: { id: COMPETITION, name: 'Test League', season: SEASON },
+    teams: { home: { id: home, name: home }, away: { id: away, name: away } },
+    goals: { home: homeGoals, away: awayGoals }
+  }], { leagueId: COMPETITION, season: SEASON });
 }
 
 test('exactly five real, independently-parameterized variants exist, and the first mirrors the single-model backtest default', () => {
@@ -177,10 +182,29 @@ test('runFootballBacktestEnsembleCycle is resumable: repeated calls advance thro
   assert.equal(third.processed[0].season, '2024', 'index 3 wraps back to the first target (index 0) in a 2-item list');
 });
 
-test('runFootballBacktestEnsembleCycle fails closed with no real competition-seasons supplied', async () => {
+test('runFootballBacktestEnsembleCycle fails closed when the warehouse has nothing ingested yet, never guessing a target list', async () => {
   const result = await runFootballBacktestEnsembleCycle(env(), {});
   assert.equal(result.ok, false);
-  assert.equal(result.reason, 'AT_LEAST_ONE_COMPETITION_SEASON_REQUIRED');
+  assert.equal(result.reason, 'NO_INGESTED_COMPETITION_SEASONS_FOUND');
+});
+
+test('runFootballBacktestEnsembleCycle auto-discovers real competition-seasons straight from the warehouse, never a hardcoded league list', async () => {
+  const e = env();
+  const A = 'api-football:team:A', B = 'api-football:team:B';
+  for (let i = 0; i < 15; i += 1) {
+    await seedFixture(e, { id: `auto-${i}`, date: `2024-01-${String((i % 28) + 1).padStart(2, '0')}T18:00:00.000Z`, home: i % 2 === 0 ? A : B, away: i % 2 === 0 ? B : A, homeGoals: 1, awayGoals: 0 });
+  }
+  const OTHER_COMPETITION = 'api-football:league:999';
+  await ingestSeasonFixtures(e, [{
+    fixture: { id: 'minor-1', date: '2024-02-01T18:00:00.000Z', status: { short: 'FT' } },
+    league: { id: OTHER_COMPETITION, name: 'A Minor Regional League', season: SEASON },
+    teams: { home: { id: 'api-football:team:C', name: 'C' }, away: { id: 'api-football:team:D', name: 'D' } },
+    goals: { home: 1, away: 1 }
+  }], { leagueId: OTHER_COMPETITION, season: SEASON });
+  const result = await runFootballBacktestEnsembleCycle(e, { maxSeasonsPerRun: 10 });
+  assert.equal(result.ok, true);
+  const processedCompetitions = result.processed.map(row => row.competitionId).sort();
+  assert.deepEqual(processedCompetitions, [COMPETITION, OTHER_COMPETITION].sort(), 'both the major and the minor league found in the warehouse must be discovered, with no curated list involved');
 });
 
 test('buildFootballBacktestEnsembleReport reads back real persisted buckets and the current checkpoint', async () => {
@@ -207,14 +231,18 @@ test('runFootballBacktestEnsembleCronCycle is disabled by default, even with LIV
   assert.equal(result.reason, 'DISABLED');
 });
 
-test('runFootballBacktestEnsembleCronCycle skips when enabled but no real competition-seasons are configured', async () => {
+test('runFootballBacktestEnsembleCronCycle skips when enabled but the warehouse has nothing ingested yet', async () => {
   const result = await runFootballBacktestEnsembleCronCycle({ ...env(), BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED: 'true' }, Date.now());
   assert.equal(result.skipped, true);
-  assert.equal(result.reason, 'NO_COMPETITION_SEASONS_CONFIGURED');
+  assert.equal(result.reason, 'NO_INGESTED_COMPETITION_SEASONS_FOUND');
 });
 
 test('runFootballBacktestEnsembleCronCycle respects its own minimum interval between real runs, like runRapidPrematchCycle does', async () => {
-  const e = { ...env(), BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED: 'true', BETPRO_BACKTEST_ENSEMBLE_COMPETITION_SEASONS: JSON.stringify([{ competitionId: COMPETITION, season: SEASON }]) };
+  const e = { ...env(), BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED: 'true' };
+  const A = 'api-football:team:A', B = 'api-football:team:B';
+  for (let i = 0; i < 15; i += 1) {
+    await seedFixture(e, { id: `cron-${i}`, date: `2024-01-${String((i % 28) + 1).padStart(2, '0')}T18:00:00.000Z`, home: i % 2 === 0 ? A : B, away: i % 2 === 0 ? B : A, homeGoals: 1, awayGoals: 0 });
+  }
   const baseMs = Date.now();
   const first = await runFootballBacktestEnsembleCronCycle(e, baseMs);
   assert.equal(first.skipped, undefined);

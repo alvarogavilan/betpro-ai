@@ -256,4 +256,33 @@ export async function readInternalMatchContext(env,input={}){
 
 export async function getPrivateWarehouseCoverage(env){const store=memoryStore(env);if(!store)return{model:MODEL,available:false};return readJson(store,key('coverage'),{model:MODEL,available:true,private:true,counts:{},datasets:{}});}
 
+// 2026-09-15 (explicit CEO instruction: "el laboratorio debe consumir la base de datos interna
+// que tenemos, no hay necesidad de gastar API"; "todas las ligas del mundo, menores y mayores").
+// No function existed to ask "which real competition+season partitions has this warehouse
+// actually ingested" -- callers previously had to be handed a curated league list by hand, which
+// is exactly what left the backtest lab pointed at a near-empty admin-only store instead of this
+// one (already fed automatically and safely, world-wide, by private-football-warehouse-backfill.js).
+// This lists the real season-fixtures partition keys straight out of KV -- it only ever reports
+// what has genuinely been ingested, never a guessed or hardcoded league set.
+const SEASON_FIXTURES_KEY_PREFIX=key('season-fixtures','');
+export async function listSeasonFixturePartitions(env,{limit=5000}={}){
+  const store=memoryStore(env);if(!store?.list)return[];
+  const pairs=[];let cursor;
+  do{
+    const page=await store.list({prefix:SEASON_FIXTURES_KEY_PREFIX,limit:1000,cursor});
+    for(const item of page?.keys||[]){
+      const suffix=text(item?.name).slice(SEASON_FIXTURES_KEY_PREFIX.length);
+      const separatorIndex=suffix.indexOf(':');
+      if(separatorIndex<=0)continue;
+      try{
+        const competitionId=decodeURIComponent(suffix.slice(0,separatorIndex)),season=decodeURIComponent(suffix.slice(separatorIndex+1));
+        if(competitionId&&season)pairs.push({competitionId,season});
+      }catch{/* skip a key that fails to decode rather than guessing its value */}
+      if(pairs.length>=limit)return pairs;
+    }
+    cursor=page?.list_complete===false?page?.cursor:undefined;
+  }while(cursor);
+  return pairs;
+}
+
 export const PRIVATE_FOOTBALL_WAREHOUSE=Object.freeze({MODEL,PREFIX,TEAM_HISTORY_LIMIT,TEAM_TRANSFER_LIMIT,TEAM_NEWS_LIMIT,FIXTURE_EVENT_LIMIT,FIXTURE_PLAYER_LIMIT,coverageCountSemantics:'LEGACY_MAX_PARTITION_UNTIL_GLOBAL_AUDIT'});
