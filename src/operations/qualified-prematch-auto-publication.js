@@ -4,6 +4,7 @@ import {teamTag,competitionTag} from '../distribution/pick-distribution-staging.
 import {localizeKickoff} from '../editorial/kickoff-localization.js';
 import {detectRapidSport,rapidSportEmoji} from '../editorial/rapid-sports-presentation.js';
 import {friendlyMarketLabel,friendlySelectionLabel} from '../editorial/pick-friendly-labels.js';
+import {keyEvidence,mainRisk} from './private-telegram-pick-admin.js';
 
 const POLICY_ID='QUALIFIED_PREMATCH_AUTO_PUBLICATION_2026_09_12';
 const SHADOW_PREFIX='betpro:shadow:picks:';
@@ -81,11 +82,25 @@ function pickDayLabel(kickoff,nowMs=Date.now()){
   const diffDays=Math.round((Date.parse(`${matchDay}T00:00:00Z`)-Date.parse(`${today}T00:00:00Z`))/86400000);
   return diffDays===1?'DE MAÑANA':'DE PRÓXIMOS DÍAS';
 }
-function telegramText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=friendlySelectionLabel(p),kickoff=kickoffLine(p);return [
+// 2026-09-15 (real CEO report, table tennis AND football pick #4 alike: "no veo muy claro e
+// identificado las explicaciones viene todo junto y mezclado" / "no claro y conciso, separado y
+// bien explicado"). This message used to dump the raw `sportsThesis` -- a single dense run-on
+// paragraph built upstream (committeeFor() in rapid-sports-private-review.js for table
+// tennis/esports, sporting-probability-model-base.js for football) that mixes teams, market,
+// odds, probability, sample size and methodology into one unbroken sentence -- as one line. Every
+// other field it repeated (teams, market, odds, probability) was already shown above it, clearly
+// labeled; only the actual reasoning and the risk were new information, buried inside the blob.
+// keyEvidence()/mainRisk() (private-telegram-pick-admin.js) already solve exactly this for the
+// private "PICK APROBADO"/"REVISIÓN FINAL" messages -- reusing them here gives the public
+// prematch message the same clearly separated, labeled sections instead of inventing a second
+// formatting scheme.
+function telegramText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=friendlySelectionLabel(p),kickoff=kickoffLine(p),evidence=keyEvidence(p),risk=mainRisk(p);return [
   '🚨 <b>BETPRO AI — PICK PREMATCH</b>',`📌 <b>PICK #${pickNumber} ${pickDayLabel(p.kickoff,nowMs)}</b>`,'',
   `${rapidSportEmoji(sport)} <b>${htmlEscape(p.homeTeam)} vs ${htmlEscape(p.awayTeam)}</b>`,p.competition?`🏆 ${htmlEscape(p.competition)}`:null,kickoff?`<b>${htmlEscape(kickoff)}</b>`:null,'',
-  `🎯 <b>${htmlEscape(friendlyMarketLabel(p.market,p))}</b>`,`<b>Selección:</b> ${htmlEscape(selection)}`,odds?`💰 <b>Bet365:</b> ${odds.toFixed(2)}`:null,prob?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,
-  p.sportsThesis?`📊 ${htmlEscape(p.sportsThesis)}`:null,'','✅ Bet365 verificada · Evidencia histórica/deportiva/mercado · Comité sin vetos','⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
+  `🎯 <b>${htmlEscape(friendlyMarketLabel(p.market,p))}</b>`,`<b>Selección:</b> ${htmlEscape(selection)}`,odds?`💰 <b>Bet365:</b> ${odds.toFixed(2)}`:null,prob?`🧠 <b>Probabilidad BetPro:</b> ${(prob*100).toFixed(1)}%`:null,'',
+  ...(evidence.length?['✅ <b>POR QUÉ NOS GUSTA</b>',...evidence,'']:[]),
+  ...(risk?['⚠️ <b>RIESGO PRINCIPAL</b>',htmlEscape(risk),'']:[]),
+  '✅ Bet365 verificada · Evidencia histórica/deportiva/mercado · Comité sin vetos','⚠️ Ningún pronóstico garantiza el resultado. Juego responsable.'
 ].filter(v=>v!==null).join('\n');}
 function xText(record,pickNumber,nowMs=Date.now()){const p=record.publication||{},sport=detectRapidSport(p),odds=num(record.odds??p.odds),prob=num(p.modelProbability),selection=friendlySelectionLabel(p),kickoff=kickoffLine(p),tags=[teamTag(p.homeTeam),teamTag(p.awayTeam),competitionTag(p.competition),'#Bet365','#ApuestasDeportivas','#BetProAI'].filter(Boolean),suffix=`\n${[...new Set(tags)].join(' ')}`,core=[`🚨 PICK PREMATCH · BETPRO AI · #${pickNumber} ${pickDayLabel(p.kickoff,nowMs)}`,`${rapidSportEmoji(sport)} ${text(p.homeTeam)} vs ${text(p.awayTeam)}`,p.competition?`🏆 ${text(p.competition)}`:null,kickoff,`🎯 ${friendlyMarketLabel(p.market,p)} · ${selection}`,odds?`💰 Bet365 @${odds.toFixed(2)}`:null,prob?`🧠 Prob. BetPro ${(prob*100).toFixed(1)}%`:null].filter(Boolean).join('\n'),room=Math.max(0,280-suffix.length),trimmed=core.length<=room?core:`${core.slice(0,Math.max(0,room-1)).trim()}…`;return `${trimmed}${suffix}`;}
 async function resolveChat(env,channel){let chat=publicTelegramChat(env,channel);if(!chat?.ok){const recovered=await recoverPublicTelegramChat(env,channel);if(recovered?.ok)chat=recovered;}return chat;}

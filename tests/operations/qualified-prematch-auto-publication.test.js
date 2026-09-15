@@ -145,3 +145,54 @@ test('an esports pick (sport evidence "esports") also gets its own emoji instead
   assert.match(message, /🎮/);
   assert.doesNotMatch(message, /⚽/);
 });
+
+// 2026-09-15 (real CEO report, table tennis AND football pick #4 alike: "no veo muy claro e
+// identificado las explicaciones viene todo junto y mezclado" / "no claro y conciso, separado y
+// bien explicado"). This is the real shape a rapid-sports proposal carries (sportsThesis built by
+// committeeFor() in rapid-sports-private-review.js -- one dense run-on paragraph mixing teams,
+// market, odds, probability, sample size and methodology into a single sentence with no internal
+// separation) alongside its own strengths/risks arrays (canonicalRapidSportsPick()'s committee).
+// The message must never dump that raw paragraph verbatim; it must show clearly labeled, separated
+// sections instead, reusing the exact structure already proven for the private review message.
+function denseThesisRecord(publicationOverrides = {}) {
+  return {
+    recordId: 'tt-rec-2',
+    publication: {
+      homeTeam: 'Stolfa, Jakub', awayTeam: 'Cermak, Vladimir', competition: 'Czech Republic - Czech Liga Pro',
+      market: 'Totals', selection: 'Under 77.5', line: 77.5, odds: 2.0, modelProbability: 0.725,
+      evidence: { sporting: { sport: 'table_tennis' }, historical: { samples: 160 }, market: {} },
+      sportsThesis: 'Stolfa, Jakub vs Cermak, Vladimir (Czech Republic - Czech Liga Pro), PREMATCH: Under 77.5 en Totals a referencia Bet365 2.00. Probabilidad conservadora 72.5%, muestra histórica 160, observación de mercado de hace 62s. La selección se prioriza por evidencia y probabilidad; el EV se usa solo como control para evitar precio matemáticamente negativo.',
+      strengths: ['Observación real del mirror Bet365 dentro de la ventana de frescura.', 'Probabilidad conservadora respaldada por histórico train/holdout.'],
+      risks: ['La estimación estadística puede fallar aunque el histórico esté validado.'],
+      ...publicationOverrides
+    }
+  };
+}
+test('the dense upstream sportsThesis paragraph is never dumped verbatim into the message', () => {
+  const message = telegramText(denseThesisRecord(), 4);
+  assert.doesNotMatch(message, /a referencia Bet365 2\.00\. Probabilidad conservadora/);
+  assert.doesNotMatch(message, /observación de mercado de hace/);
+});
+test('the message instead shows clearly labeled, separated evidence and risk sections', () => {
+  const message = telegramText(denseThesisRecord(), 4);
+  assert.match(message, /✅ <b>POR QUÉ NOS GUSTA<\/b>/);
+  assert.match(message, /• Observación real del mirror Bet365 dentro de la ventana de frescura\./);
+  assert.match(message, /⚠️ <b>RIESGO PRINCIPAL<\/b>/);
+  assert.match(message, /La estimación estadística puede fallar aunque el histórico esté validado\./);
+});
+test('the same separated structure applies to a football pick, not just table tennis/esports', () => {
+  const footballRecord = {
+    recordId: 'fb-rec-4',
+    publication: {
+      homeTeam: 'Sassuolo', awayTeam: 'Juventus', competition: 'Serie A - Italy',
+      market: 'asian_handicap', selection: 'away', line: 0.75, odds: 1.8, modelProbability: 0.737,
+      sportsThesis: 'Sassuolo vs Juventus (Serie A - Italy): away en asian_handicap a referencia Bet365 1.80. Modelo deportivo independiente: 1.4-1.1 goles esperados, probabilidad deportiva 70% y probabilidad híbrida 73.7% para away.',
+      strengths: ['Juventus llega con mejor forma reciente como visitante.'],
+      risks: ['Sassuolo puede aprovechar el factor local para reducir la diferencia.']
+    }
+  };
+  const message = telegramText(footballRecord, 4);
+  assert.doesNotMatch(message, /probabilidad deportiva 70% y probabilidad híbrida/);
+  assert.match(message, /✅ <b>POR QUÉ NOS GUSTA<\/b>/);
+  assert.match(message, /⚠️ <b>RIESGO PRINCIPAL<\/b>/);
+});
