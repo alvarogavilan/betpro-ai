@@ -6,6 +6,7 @@ import {runXEngagementBoost,readXEngagementBoostStatus} from '../marketing/x-eng
 import {notifyXDiscoveryOpportunities,readXDiscoveryOpportunityNotification} from '../marketing/x-discovery-opportunity-notifier.js';
 import {runXInboundMonitor,readXInboundStatus} from '../marketing/x-inbound-monitor.js';
 import {runXContextualOutreach,readXContextualOutreachStatus} from '../marketing/x-contextual-outreach.js';
+import {runDailyPickDigestCycle,readDailyDigestStatus,previousMadridDate} from '../operations/daily-pick-digest.js';
 
 const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
 const store=env=>env?.LIVE_KV||env?.BETPRO_MEMORY||null;
@@ -18,6 +19,7 @@ async function runEngagementBoost(env,options={}){return runXEngagementBoost(env
 async function runDiscoveryNotification(env,options={}){return notifyXDiscoveryOpportunities(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runInbound(env,options={}){return runXInboundMonitor(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 async function runOutreach(env,options={}){return runXContextualOutreach(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
+async function runDailyDigest(env,options={}){return runDailyPickDigestCycle(env,options).catch(error=>({ok:false,error:String(error?.message||error)}));}
 export default{
  async fetch(request,env,ctx){
   const path=new URL(request.url).pathname;
@@ -34,6 +36,8 @@ export default{
   if(path==='/api/operations/x-engagement-boost/force'){const result=await runEngagementBoost(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-discovery-opportunities/force'){const result=await runDiscoveryNotification(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-inbound/force'){const result=await runInbound(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
+  if(path==='/health/daily-digest')return readDailyDigestStatus(env).then(status=>json({ok:Boolean(status),dateKey:previousMadridDate(),status},status?200:404));
+  if(path==='/api/operations/daily-digest/force'){const result=await runDailyDigest(env,{nowMs:Date.now()});return json(result,result?.ok?200:502);}
   return runtime.fetch(request,env,ctx);
  },
  scheduled(controller,env,ctx){
@@ -46,7 +50,8 @@ export default{
    const discoveryNotification=await runDiscoveryNotification(env,{nowMs:Date.now()});
    const inbound=await runInbound(env,{nowMs:Date.now()});
    const outreach=await runOutreach(env,{nowMs:Date.now()});
-   return{recovery,growth,optimizer,engagement,discoveryNotification,inbound,outreach};
+   const dailyDigest=await runDailyDigest(env,{nowMs:Date.now()});
+   return{recovery,growth,optimizer,engagement,discoveryNotification,inbound,outreach,dailyDigest};
   });
   if(ctx?.waitUntil){ctx.waitUntil(extra);return base;}
   return extra;

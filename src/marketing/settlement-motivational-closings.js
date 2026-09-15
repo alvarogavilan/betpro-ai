@@ -29,6 +29,28 @@ const NEUTRAL_CLOSINGS = Object.freeze([
   'El resultado no define esta apuesta en concreto. Vamos con la siguiente exigiendo lo mismo de siempre.'
 ]);
 
+// 2026-09-15 (real CEO report: "al final de cada día... una frase motivadora o de psicología
+// enorme"). Per-pick closings above talk about a single result; this bank instead speaks to the
+// whole day's net result (profit/loss/break-even in units) so the daily digest can close on a
+// distinct, bigger register than any individual pick's closing line.
+const DAY_POSITIVE_CLOSINGS = Object.freeze([
+  'El día cierra en positivo, pero la fuerza real está en repetir el mismo proceso mañana, gane o pierda el mercado.',
+  'Un buen cierre no cambia el estándar de exigencia: la evidencia manda mañana exactamente igual que hoy.',
+  'Se suma una jornada más al histórico. La disciplina que lo hizo posible es lo único que se repite sin excusas.',
+  'Día ganador, pero la victoria pertenece al método, no a la suerte. Mañana se exige lo mismo, sin relajarse.'
+]);
+const DAY_NEGATIVE_CLOSINGS = Object.freeze([
+  'El día cierra en negativo. Se registra sin maquillaje: una racha no reescribe un proceso construido con evidencia real.',
+  'Jornada perdida en el marcador, no en el criterio. Mañana se sigue exigiendo la misma evidencia, sin desesperar ni forzar nada.',
+  'Un día rojo no invalida el trabajo de fondo. La constancia se mide en meses, nunca en una sola jornada.',
+  'Se pierde hoy. La fortaleza real no es no fallar nunca, sino sostener el mismo rigor justo después de un mal día.'
+]);
+const DAY_NEUTRAL_CLOSINGS = Object.freeze([
+  'Día parejo, sin sobresaltos. El mismo estándar de evidencia sigue mandando mañana.',
+  'Jornada de transición. Ni euforia ni desánimo: el proceso es lo único que se sostiene en el tiempo.',
+  'Un día neutro también enseña: paciencia y criterio, no la urgencia del resultado inmediato.'
+]);
+
 function text(value) { return String(value ?? '').trim(); }
 
 function stableIndex(seed, length) {
@@ -53,5 +75,13 @@ export function motivationalClosing(outcome, seed) {
   return bank[stableIndex(seed, bank.length)];
 }
 
-export { WON_CLOSINGS, LOST_CLOSINGS, NEUTRAL_CLOSINGS };
-export default { motivationalClosing };
+// `netUnits` is the day's net result (positive/negative/zero); `seed` should be stable per day
+// (e.g. the Madrid date key) so the same day always renders the same closing.
+export function dailyClosing(netUnits, seed) {
+  const value = Number(netUnits);
+  const bank = value > 0 ? DAY_POSITIVE_CLOSINGS : value < 0 ? DAY_NEGATIVE_CLOSINGS : DAY_NEUTRAL_CLOSINGS;
+  return bank[stableIndex(seed, bank.length)];
+}
+
+export { WON_CLOSINGS, LOST_CLOSINGS, NEUTRAL_CLOSINGS, DAY_POSITIVE_CLOSINGS, DAY_NEGATIVE_CLOSINGS, DAY_NEUTRAL_CLOSINGS };
+export default { motivationalClosing, dailyClosing };
