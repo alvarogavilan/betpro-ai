@@ -25,12 +25,19 @@ async function setParticipantCursor(kv,family,n){try{await kv?.put?.(participant
 async function nextOrder(kv){let first='ESPORTS';try{const raw=text(await kv?.get?.(FIRST_KEY)).toUpperCase();if(raw==='TABLE_TENNIS'||raw==='ESPORTS')first=raw;}catch{}const second=first==='ESPORTS'?'TABLE_TENNIS':'ESPORTS';try{await kv?.put?.(FIRST_KEY,second,{expirationTtl:TTL_SECONDS});}catch{}return[first,second];}
 async function nextHistoryMode(kv,family){let current='PARTICIPANT';try{const raw=text(await kv?.get?.(modeKey(family))).toUpperCase();if(raw==='PARTICIPANT'||raw==='FAMILY_WINDOW')current=raw;}catch{}const next=current==='PARTICIPANT'?'FAMILY_WINDOW':'PARTICIPANT';try{await kv?.put?.(modeKey(family),next,{expirationTtl:TTL_SECONDS});}catch{}return current;}
 function mirrorSport(family){return family==='TABLE_TENNIS'?'table-tennis':'esports';}
+// 2026-09-15 (real CEO report: "no ha llegado el resultado de este de tenis de mesa"). This used
+// to also drop a participant once their match's own startsAt was more than 2h in the past, even
+// when the mirror still captured them (i.e. still fresh by the 24h check below) -- so a real match
+// that took the settled-events provider longer than 2h to confirm as finished permanently fell out
+// of the actively-pursued participant list the moment that clock passed, leaving its result to the
+// much slower FAMILY_WINDOW rotation (up to dozens of cycles to revisit the right week). The 24h
+// capturedAt freshness check already bounds how large/stale this list can get; a separate,
+// tighter time-since-kickoff cutoff only ever shrinks real coverage without adding any real safety.
 async function currentParticipantIds(env,family,nowMs=Date.now()){
   const index=await readBet365MultisportMirrorIndex(env,mirrorSport(family)).catch(()=>null),rows=Array.isArray(index?.events)?index.events:[],ids=[];
   for(const row of rows){
-    const captured=Date.parse(row?.capturedAt||''),starts=Date.parse(row?.startsAt||'');
+    const captured=Date.parse(row?.capturedAt||'');
     if(Number.isFinite(captured)&&nowMs-captured>24*60*60*1000)continue;
-    if(Number.isFinite(starts)&&starts<nowMs-2*60*60*1000)continue;
     for(const id of [row?.homeId,row?.awayId])if(text(id)&&!ids.includes(text(id)))ids.push(text(id));
   }
   return ids;
