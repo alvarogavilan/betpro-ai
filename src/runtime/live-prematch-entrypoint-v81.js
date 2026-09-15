@@ -30,6 +30,7 @@ export default{
   if(path==='/health/x-discovery-opportunities')return readXDiscoveryOpportunityNotification(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-inbound')return readXInboundStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
   if(path==='/health/x-contextual-outreach')return readXContextualOutreachStatus(env).then(status=>json({ok:Boolean(status),status},status?200:404));
+  if(path==='/api/operations/x-contextual-outreach/force'){const result=await runOutreach(env,{nowMs:Date.now(),force:true});return json(result,result?.ok?200:502);}
   if(path==='/api/operations/x-cienciano-green-recovery/force'){const result=await runRecovery(env);return json(result,result?.ok?200:500);}
   if(path==='/api/operations/x-growth-monitor/force'){const growth=await runGrowthMonitor(env,{force:true});const optimizer=await runOptimizer(env,{snapshot:growth?.recentPosts?growth:null,now:new Date().toISOString()});return json({growth,optimizer},growth?.ok?200:502);}
   if(path==='/api/operations/x-content-optimizer/force'){const result=await runOptimizer(env,{now:new Date().toISOString()});return json(result,result?.ok?200:502);}

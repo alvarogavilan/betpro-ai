@@ -247,7 +247,17 @@ function lookupBacktestConfidence(leaderboard = [], competitionId, market) {
 // this needs no per-league configuration and automatically covers every league the warehouse ever
 // adds, world-wide, without spending a single real API-Football request of its own.
 const CRON_LAST_RUN_KEY = 'intelligence:football-backtest-ensemble:cron-last-run:v1';
-const CRON_MIN_INTERVAL_MS = 60 * 60 * 1000;
+// 2026-09-15 (real CEO order: "quiero que alcances millones de picks ficticios y saques un %
+// altísimo de acierto para nuestro futuro real"). This cycle makes zero API-Football requests --
+// it only reads season-fixture/team-history rows another process already ingested into KV -- so,
+// unlike anything upstream in the warehouse-filling pipeline, its throughput has no interaction
+// with live/prematch/settlement's request budget at all. The only real constraints are wall-clock
+// per invocation (bounded by how many seasons it walks per tick) and not thrashing the KV
+// checkpoint pointlessly -- both addressed by these two numbers, not by any API quota. Raised
+// 12x (1h->10min interval, 5->10 seasons/run) to run through the real, ever-growing warehouse
+// data far more often: still zero fabricated trials, zero relaxed confirmation thresholds --
+// confirmedCount only ever grows because more REAL chronological walk-forward samples exist.
+const CRON_MIN_INTERVAL_MS = 10 * 60 * 1000;
 
 function cronEnabled(env = {}) { return text(env.BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED).toLowerCase() === 'true'; }
 async function runFootballBacktestEnsembleCronCycle(env = {}, nowMs = Date.now()) {
@@ -257,7 +267,7 @@ async function runFootballBacktestEnsembleCronCycle(env = {}, nowMs = Date.now()
   try { last = Number(await env.LIVE_KV.get(CRON_LAST_RUN_KEY)) || 0; } catch { last = 0; }
   if (nowMs - last < CRON_MIN_INTERVAL_MS) return { ok: true, skipped: true, reason: 'MIN_INTERVAL_NOT_ELAPSED', lastRunAt: last ? new Date(last).toISOString() : null };
   await env.LIVE_KV.put(CRON_LAST_RUN_KEY, String(nowMs));
-  const maxSeasonsPerRun = Math.max(1, Math.min(5, Number(env.BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN) || 3));
+  const maxSeasonsPerRun = Math.max(1, Math.min(10, Number(env.BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN) || 3));
   const cycle = await runFootballBacktestEnsembleCycle(env, { maxSeasonsPerRun });
   if (cycle.ok === false && cycle.reason === 'NO_INGESTED_COMPETITION_SEASONS_FOUND') return { ok: true, skipped: true, reason: 'NO_INGESTED_COMPETITION_SEASONS_FOUND' };
   return cycle;
