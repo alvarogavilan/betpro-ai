@@ -104,6 +104,33 @@ jobs:
           echo "settlement status http=$http"
           cat settlement-status.json 2>/dev/null || echo '{}' > settlement-status.json
 
+      # 2026-09-15 (real CEO report: "aún no recibo ningun pick de esport, ni los prematch de
+      # hoy"): qualified-prematch-auto-publication.js already computes and persists its own real
+      # per-sport funnel (pending/qualified/published counts and blockers, split FOOTBALL/ESPORTS/
+      # TABLE_TENNIS/OTHER) at this public, no-admin-token health path -- never surfaced in this
+      # observer before, so "no esports pick ever" could only be guessed at rather than measured.
+      - name: Capture qualified prematch auto-publication funnel (bySport, incl. ESPORTS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output prematch-auto-publication.json --write-out '%{http_code}' "$base/health/qualified-prematch-auto-publication" || echo "000")
+          echo "prematch auto-publication status http=$http"
+          cat prematch-auto-publication.json 2>/dev/null || echo '{}' > prematch-auto-publication.json
+
+      # 2026-09-15 (real CEO report: "el resumen del día... tenía 4 repetidos"): daily-pick-digest.js
+      # persists its own claim (pickCount, telegramOk, xOk) for the most recently closed Madrid day
+      # at this public, no-admin-token health path -- surfaces whether the digest even ran and how
+      # many picks it counted, alongside the funnel above, without needing a new endpoint.
+      - name: Capture daily digest status
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output daily-digest.json --write-out '%{http_code}' "$base/health/daily-digest" || echo "000")
+          echo "daily digest status http=$http"
+          cat daily-digest.json 2>/dev/null || echo '{}' > daily-digest.json
+
       - name: Build redacted summary
         shell: bash
         run: |
@@ -120,6 +147,8 @@ jobs:
           const historyCatalog=read('history-catalog.json');
           const liveDirectPublication=read('live-direct-publication.json');
           const settlement=read('settlement-status.json');
+          const prematchAuto=read('prematch-auto-publication.json');
+          const dailyDigest=read('daily-digest.json');
           const out={
             generatedAt:new Date().toISOString(),
             scheduler:pick.scheduler||null,
@@ -162,6 +191,16 @@ jobs:
               automaticSettlement:settlement.automaticSettlement||null,
               legacyReconciliation:settlement.legacyReconciliation||null
             }:{ok:false,note:'no settlement status available'},
+            prematchAutoPublication:prematchAuto&&prematchAuto.status?{
+              ok:prematchAuto.ok===true,
+              at:prematchAuto.status.at||null,
+              funnel:prematchAuto.status.funnel||null
+            }:{ok:false,note:'no prematch auto-publication run persisted yet'},
+            dailyDigest:dailyDigest&&dailyDigest.status?{
+              ok:dailyDigest.ok===true,
+              dateKey:dailyDigest.dateKey||null,
+              status:dailyDigest.status||null
+            }:{ok:false,dateKey:dailyDigest?.dateKey||null,note:'no daily digest run persisted yet for this date'},
             safety:{readOnly:true,providerCalls:false,telegram:false,xPublish:false,betting:false,payments:false}
           };
           fs.writeFileSync('manual-production-observer-summary.json',JSON.stringify(out,null,2));
@@ -186,4 +225,6 @@ jobs:
             history-catalog.json
             live-direct-publication.json
             settlement-status.json
+            prematch-auto-publication.json
+            daily-digest.json
             manual-production-observer-summary.json
