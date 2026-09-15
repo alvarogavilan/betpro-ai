@@ -104,3 +104,44 @@ test('a pick for a match later today still reads "DEL DÍA" (Telegram)', () => {
   const message = telegramText(record({ kickoff: '2026-09-14T21:00:00.000Z' }), 6, Date.parse(MADRID_NOON_TODAY));
   assert.match(message, /PICK #6 DEL DÍA/);
 });
+
+// 2026-09-15 (real CEO report: "Ha llegado un pick de tenis de mesa, pero aparece con símbolo de
+// un balón de fútbol, y está muy mal redactado, debe tener otro formato al de fútbol"). This is
+// the real shape a table-tennis PREMATCH record has (pulled from production via the admin search
+// endpoint): market "Totals", selection combining direction+line into one string ("Under 85.5"),
+// player names as home/away, and evidence.sporting.sport === 'table_tennis'.
+function tableTennisRecord(publicationOverrides = {}) {
+  return {
+    recordId: 'tt-rec-1',
+    publication: {
+      homeTeam: 'Spanik, Tibor', awayTeam: 'Strowski, Karol', competition: 'International - TT Elite Series',
+      market: 'Totals', selection: 'Under 85.5', line: 85.5, odds: 1.833, modelProbability: 0.6418,
+      evidence: { sporting: { sport: 'table_tennis' } },
+      ...publicationOverrides
+    }
+  };
+}
+test('a real table-tennis pick shows the table-tennis emoji, never the football ball (Telegram)', () => {
+  const message = telegramText(tableTennisRecord(), 1);
+  assert.match(message, /🏓 <b>Spanik, Tibor vs Strowski, Karol<\/b>/);
+  assert.doesNotMatch(message, /⚽/);
+});
+test('a real table-tennis "Totals" market and "Under 85.5" selection render in Spanish, never raw English (Telegram)', () => {
+  const message = telegramText(tableTennisRecord(), 1);
+  assert.match(message, /Total de puntos/);
+  assert.match(message, /Menos de 85\.5/);
+  assert.doesNotMatch(message, /\bUnder\b|\bTotals\b/);
+});
+test('a real table-tennis pick shows the table-tennis emoji and Spanish labels on X too', () => {
+  const post = xText(tableTennisRecord(), 1);
+  assert.match(post, /🏓/);
+  assert.doesNotMatch(post, /⚽/);
+  assert.match(post, /Total de puntos/);
+  assert.match(post, /Menos de 85\.5/);
+});
+test('an esports pick (sport evidence "esports") also gets its own emoji instead of the football ball', () => {
+  const esportsRecord = { recordId: 'es-rec-1', publication: { homeTeam: 'Team Alpha', awayTeam: 'Team Beta', competition: 'ESL Battle football', market: 'Totals', selection: 'Over 3.5', line: 3.5, odds: 1.9, modelProbability: 0.6, evidence: { sporting: { sport: 'esports' } } } };
+  const message = telegramText(esportsRecord, 1);
+  assert.match(message, /🎮/);
+  assert.doesNotMatch(message, /⚽/);
+});
