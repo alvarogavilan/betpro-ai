@@ -1,0 +1,51 @@
+name: Manual Backtest Ensemble Report Check
+
+# 2026-09-15 (real CEO question: "Ya funciona el laboratorio?"). Dispatches the read-only
+# GET /api/admin/backtest/football/ensemble/report endpoint (football-backtest-ensemble-admin.js)
+# so the lab's real current state (which competitions/seasons it has actually validated, whether
+# any ensemble-confirmed markets exist yet) can be checked honestly instead of assumed. Read-only:
+# makes no writes, runs no cycle, changes no state.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-backtest-ensemble-report-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    environment: production
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+      BETPRO_ADMIN_TOKEN: ${{ secrets.BETPRO_ADMIN_TOKEN }}
+    steps:
+      - name: Fetch real ensemble report (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          http=$(curl --silent --show-error --location --output report-result.json --write-out '%{http_code}' \
+            "$base/api/admin/backtest/football/ensemble/report" \
+            --header "x-admin-token: $BETPRO_ADMIN_TOKEN")
+          echo "ensemble-report response http=$http"
+          cat report-result.json
+          echo
+          if [ "$http" != "200" ]; then
+            echo "::error::report call did not succeed (http=$http)"
+            exit 1
+          fi
+
+      - name: Upload report result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-backtest-ensemble-report-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: report-result.json

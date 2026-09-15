@@ -1,0 +1,48 @@
+name: Manual X Growth Status Check
+
+# 2026-09-15 (real CEO report: "Twitter está estancado necesito crecimiento y seguidores").
+# Dispatches the read-only /health/x-* status endpoints already exposed by
+# live-prematch-entrypoint-v81.js (x-growth-monitor, x-content-optimizer, x-engagement-boost,
+# x-discovery-opportunities, x-inbound, x-contextual-outreach) in one shot, so the real current
+# state of every X growth automation can be checked honestly instead of assumed. Read-only,
+# unauthenticated (these health routes carry no secrets): makes no writes, changes no state.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betpro-manual-x-growth-status-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    env:
+      BETPRO_PUBLIC_BASE_URL: https://betpro-ai-os-dev.k8mwkbp68y.workers.dev
+    steps:
+      - name: Fetch every real X growth status (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${BETPRO_PUBLIC_BASE_URL%/}"
+          for path in x-growth-monitor x-content-optimizer x-engagement-boost x-discovery-opportunities x-inbound x-contextual-outreach; do
+            echo "=== /health/$path ==="
+            http=$(curl --silent --show-error --location --output "result-$path.json" --write-out '%{http_code}' "$base/health/$path")
+            echo "http=$http"
+            cat "result-$path.json"
+            echo
+            echo
+          done
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-x-growth-status-${{ github.run_id }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: result-*.json
