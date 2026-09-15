@@ -245,24 +245,43 @@ async function fixtureResult(env,fixtureId,options={}){const key=clean(env.BETPR
 async function archiveOfficialFixture(env={},official={},options={}){const row=official?.fixtureRow,atMs=timeMs(options.at),attemptedAt=new Date(atMs).toISOString(),nextRetryAt=new Date(atMs+60*60*1000).toISOString();if(!row?.fixture?.id)return{archived:false,attemptedAt,nextRetryAt,blocker:'OFFICIAL_FIXTURE_ARCHIVE_ROW_REQUIRED'};try{const result=await ingestSeasonFixtures(env,[row],{leagueId:row?.league?.id,season:row?.league?.season,source:'shadow-settlement-official-result-v1'});return result?.ok===true&&Number(result?.count)>0?{archived:true,attemptedAt,archivedAt:attemptedAt,fixtureId:String(row.fixture.id),competitionId:result.competitionId||null,season:result.season||null}:{archived:false,attemptedAt,nextRetryAt,blocker:result?.reason||'OFFICIAL_FIXTURE_ARCHIVE_EMPTY'};}catch(error){return{archived:false,attemptedAt,nextRetryAt,blocker:'OFFICIAL_FIXTURE_ARCHIVE_FAILED',detail:clean(error?.message||error)};}}
 function deliveryComplete(record={}){const publication=record?.settlement?.publication;if(!publication)return false;return publication.telegram?.completed===true&&publication.x?.completed===true;}
 const SETTLEMENT_SCAN_BATCH_SIZE=50;
-const SETTLEMENT_SCAN_ROTATION_WINDOW_MS=5*60*1000;
-// 2026-09-15 (real CEO report: real table-tennis picks approved and published hours earlier --
-// e.g. recordId 74684338:totals:under-79-5:79-5, created 09:07 UTC -- still had NO settlement
-// attempt at all (settlementResolution never set) after 15+ real cron ticks, even though the match
-// had long finished and the record was a lexicographically early, easily reachable key). Root
-// cause: this scan always restarted from the very beginning of the KV-sorted key list on every
-// single run, so a persistent backlog of earlier-sorting approved records that keep re-qualifying
-// for retry every tick can consume the whole per-run `limit` before the scan ever reaches
-// later-sorting keys -- starving them forever, not just delaying them. Rotating the scan's start
-// position by a real time bucket (a full batch's worth of keys per rotation window) guarantees
-// every eligible record gets scanned within a bounded number of ticks, instead of the same early
-// ones being retried indefinitely while everything after them waits with no upper bound.
-function rotatedScanOrder(keys=[],nowMs=Date.now()){
-  if(!keys.length)return keys;
-  const bucket=Math.floor(Number(nowMs)/SETTLEMENT_SCAN_ROTATION_WINDOW_MS),offset=(bucket*SETTLEMENT_SCAN_BATCH_SIZE)%keys.length;
-  return offset===0?keys:[...keys.slice(offset),...keys.slice(0,offset)];
+// 2026-09-15 (real CEO report, confirmed by direct production evidence: recordIds
+// 74684338:totals:under-79-5:79-5 and 74686330:totals:under-92-5:92-5, approved and published at
+// 09:07/09:17 UTC, STILL had settlementResolution===null after 30+ real minutes and multiple
+// confirmed real cron ticks past the time-bucket rotation fix (rotatedScanOrder, same-day, earlier
+// commit) that was meant to fix exactly this). A time-based rotation only probabilistically visits
+// a different slice of the key space each tick -- it never guarantees the two oldest, most overdue
+// records specifically get picked, so a backlog of other approved records that keep re-qualifying
+// every tick can still crowd them out indefinitely if they happen to land in the rotated window
+// more often. This scan now reads every eligible candidate in one pass (already one bounded
+// KV list() call; the batching below is concurrency, not a stopping point) and always prioritizes
+// the longest-waiting unsettled approvals first -- deterministically, not by luck of key order or
+// timing. Nothing can be starved forever: the oldest record always wins the next available slot.
+function ageMs(record={},nowMs=Date.now()){const t=Date.parse(record?.observedAt||record?.publication?.observedAt||record?.createdAt||'');return Number.isFinite(t)?Math.max(0,nowMs-t):0;}
+async function recordsToSettle(env,limit=5,nowMs=Date.now()){
+  if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];
+  const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000}),keys=(listed?.keys||[]).filter(item=>!item.name.endsWith(':latest'));
+  const approvedCandidates=[],settledCandidates=[];
+  for(let index=0;index<keys.length;index+=SETTLEMENT_SCAN_BATCH_SIZE){
+    const batch=await Promise.all(keys.slice(index,index+SETTLEMENT_SCAN_BATCH_SIZE).map(async item=>{try{const raw=await env.LIVE_KV.get(item.name);return raw?JSON.parse(raw):null;}catch{return null;}}));
+    for(const record of batch){
+      if(!record)continue;
+      const alreadySettled=record?.settlement?.settled===true||clean(record.state)===SETTLED_STATE;
+      if(alreadySettled){
+        const learning=record?.settlement?.historicalLearning,retryAt=Date.parse(learning?.nextRetryAt||''),learningDue=learning?.archived!==true&&(!Number.isFinite(retryAt)||Date.now()>=retryAt);
+        if(!deliveryComplete(record)||learningDue)settledCandidates.push(record);
+      }else if(APPROVED_STATES.has(clean(record.state))){
+        const resolution=record?.settlementResolution,retryAt=Date.parse(resolution?.nextRetryAt||'');
+        if(resolution?.permanent===true)continue;
+        if(Number.isFinite(retryAt)&&Date.now()<retryAt)continue;
+        const kickoff=Date.parse(record.publication?.kickoff||'');
+        if(!Number.isFinite(kickoff)||Date.now()>=kickoff+90*60*1000)approvedCandidates.push(record);
+      }
+    }
+  }
+  approvedCandidates.sort((a,b)=>ageMs(b,nowMs)-ageMs(a,nowMs));
+  return[...approvedCandidates,...settledCandidates].slice(0,limit);
 }
-async function recordsToSettle(env,limit=5,nowMs=Date.now()){if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000}),keys=rotatedScanOrder((listed?.keys||[]).filter(item=>!item.name.endsWith(':latest')),nowMs),records=[];for(let index=0;index<keys.length&&records.length<limit;index+=SETTLEMENT_SCAN_BATCH_SIZE){const batch=await Promise.all(keys.slice(index,index+SETTLEMENT_SCAN_BATCH_SIZE).map(async item=>{try{const raw=await env.LIVE_KV.get(item.name);return raw?JSON.parse(raw):null;}catch{return null;}}));for(const record of batch){if(!record)continue;const alreadySettled=record?.settlement?.settled===true||clean(record.state)===SETTLED_STATE;if(alreadySettled){const learning=record?.settlement?.historicalLearning,retryAt=Date.parse(learning?.nextRetryAt||''),learningDue=learning?.archived!==true&&(!Number.isFinite(retryAt)||Date.now()>=retryAt);if(!deliveryComplete(record)||learningDue)records.push(record);}else if(APPROVED_STATES.has(clean(record.state))){const resolution=record?.settlementResolution,retryAt=Date.parse(resolution?.nextRetryAt||'');if(resolution?.permanent===true)continue;if(Number.isFinite(retryAt)&&Date.now()<retryAt)continue;const kickoff=Date.parse(record.publication?.kickoff||'');if(!Number.isFinite(kickoff)||Date.now()>=kickoff+90*60*1000)records.push(record);}if(records.length>=limit)break;}}return records.slice(0,limit);}
 function resolvedFromSettlement(record={}){const settlement=record?.settlement||{};const score=settlement?.score||settlement?.resolvedScore||settlement?.officialResult&&{home:settlement.officialResult.home,away:settlement.officialResult.away,total:number(settlement.officialResult.home)+number(settlement.officialResult.away)};if(!settlement.settled||!clean(settlement.outcome)||score?.home===null||score?.home===undefined||score?.away===null||score?.away===undefined)return null;return{ok:true,outcome:settlement.outcome,reason:clean(settlement.reason||record.resultReason||settlement.explanation),explanation:clean(settlement.explanation||record.resultExplanation),score:{home:number(score.home),away:number(score.away),total:number(score.total)??(number(score.home)+number(score.away))},resolver:settlement.resolver||'persisted_official_settlement'};}
 async function persistRecord(env,record){await env.LIVE_KV.put(keyFor(record),JSON.stringify(record));await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key:keyFor(record),recordId:record.recordId,createdAt:record.createdAt,state:record.state,settledAt:record?.settlement?.settledAt||null,outcome:record?.settlement?.outcome||record.outcome||null}));}
 export async function runAutomaticShadowSettlement(env={},options={}){
@@ -295,5 +314,5 @@ export async function runAutomaticShadowSettlement(env={},options={}){
  const settledCount=results.filter(r=>r.settled).length,newlySettledCount=results.filter(r=>r.newlySettled).length,blockers={};for(const result of results){const code=clean(result?.blocker||result?.error);if(code)blockers[code]=(blockers[code]||0)+1;}const runStatus={model:'betpro-automatic-settlement-run-v1',at:new Date(options.at??Date.now()).toISOString(),attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers};await env.LIVE_KV.put(SETTLEMENT_RUN_STATUS_KEY,JSON.stringify(runStatus));
  return{ok:true,attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true,operationalRunStatusPersisted:true}};
 }
-export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,rotatedScanOrder,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports,friendlyMarket,friendlySelection};
+export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports,friendlyMarket,friendlySelection};
 export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};
