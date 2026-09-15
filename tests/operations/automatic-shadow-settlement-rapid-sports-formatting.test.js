@@ -50,3 +50,24 @@ test('settlementMessage and settlementXText still render football normally (no r
   assert.match(content, /⚽/);
   assert.match(content, /#Futbol/);
 });
+
+// 2026-09-15 (real CEO report: "me gustaría que dieses una explicación motivadora en esos
+// resultados y las unidades ganadas o perdidas"). The motivational closing already existed
+// (motivationalClosing()); this locks in the previously-missing per-pick units won/lost, using the
+// exact same flat-1-unit model the daily digest already shows publicly.
+test('settlementMessage shows the real units won for a WON pick', () => {
+  const message = settlementMessage(tableTennisRecord({ odds: 1.91 }), { outcome: 'WON', score: { home: 60, away: 45 }, reason: 'x' });
+  assert.match(message, /Unidades:<\/b> \+0\.91u/);
+});
+test('settlementMessage shows -1.00u for a LOST pick regardless of the odds', () => {
+  const message = settlementMessage(tableTennisRecord({ odds: 2.5 }), { outcome: 'LOST', score: { home: 40, away: 50 }, reason: 'x' });
+  assert.match(message, /Unidades:<\/b> -1\.00u/);
+});
+test('settlementMessage shows +0.00u for a PUSH (same sign convention as the daily digest)', () => {
+  const message = settlementMessage(footballRecord({ odds: 1.8 }), { outcome: 'PUSH', score: { home: 2, away: 1 }, reason: 'x' });
+  assert.match(message, /Unidades:<\/b> \+0\.00u/);
+});
+test('settlementXText includes the same real units label', () => {
+  const content = settlementXText(tableTennisRecord({ odds: 1.91 }), { outcome: 'WON', score: { home: 60, away: 45 }, reason: 'x' });
+  assert.match(content, /💰 Unidades: \+0\.91u/);
+});

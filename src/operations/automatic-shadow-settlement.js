@@ -5,6 +5,7 @@ import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
 import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
 import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
+import { unitStakePerformance } from './unit-stake-performance.js';
 import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
 import { logicalIdentity as pickLogicalIdentity } from './duplicate-pending-pick-cleanup.js';
 import { detectRapidSport, rapidSportEmoji, rapidSportMarketLabel, rapidSportSelectionLabel } from '../editorial/rapid-sports-presentation.js';
@@ -100,27 +101,39 @@ function friendlySelection(record,sport='FOOTBALL'){
   if(rapidLabel)return rapidLabel;
   const key=selection.toLowerCase();if(['home','local','1'].includes(key))return clean(pub.homeTeam)||'Victoria local';if(['away','visitante','2'].includes(key))return clean(pub.awayTeam)||'Victoria visitante';if(['draw','empate','x'].includes(key))return'Empate';if(key==='yes')return'Sí';if(key==='no')return'No';const line=clean(pub.line??record.line);return line&&![line].includes(selection)?`${selection} ${line}`.trim():selection;}
 function outcomePresentation(outcome=''){const key=clean(outcome).toUpperCase();if(key==='WON')return{icon:'🟢',label:'GANADA',xLabel:'GANADA'};if(key==='LOST')return{icon:'🔴',label:'PERDIDA',xLabel:'PERDIDA'};if(key==='PUSH')return{icon:'🟡',label:'PUSH / REEMBOLSADA',xLabel:'PUSH'};return{icon:'🟡',label:'ANULADA',xLabel:'ANULADA'};}
+// 2026-09-15 (real CEO report: "me gustaría que dieses una explicación motivadora en esos
+// resultados y las unidades ganadas o perdidas"): the settlement message already carried the
+// motivational closing (motivationalClosing()) but never showed the actual units won/lost for
+// that specific pick -- reuses unit-stake-performance.js's unitStakePerformance() (the exact same
+// flat 1-unit-per-priced-record model the daily digest already shows publicly as "Unidades: +2.73u")
+// on a single-record array so this number is never a second, independently-invented calculation.
+function pickNetUnitsLabel(outcome,odds){const net=unitStakePerformance([{outcome,odds}]).netProfitEuros;return net===null?null:`${net>=0?'+':''}${net.toFixed(2)}u`;}
 function settlementMessage(record={},resolved={}){
   const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),market=friendlyMarket(pub.market||record.market,sport);
-  const closing=motivationalClosing(resolved.outcome,record.recordId);
+  const closing=motivationalClosing(resolved.outcome,record.recordId),unitsLabel=pickNetUnitsLabel(resolved.outcome,odds);
   return [
     `${presentation.icon} <b>BETPRO AI — ${presentation.label}</b>`,record.pickNumber?`📌 <b>PICK #${escapeHtml(record.pickNumber)} DEL DÍA</b>`:null,'',
     `${rapidSportEmoji(sport)} <b>${escapeHtml(pub.homeTeam||'Local')} ${escapeHtml(resolved?.score?.home)} - ${escapeHtml(resolved?.score?.away)} ${escapeHtml(pub.awayTeam||'Visitante')}</b>`,'',
     `🎯 <b>Pick original:</b> ${escapeHtml(selection)}${market?` · ${escapeHtml(market)}`:''}`,
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
     `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
+    unitsLabel?`💰 <b>Unidades:</b> ${escapeHtml(unitsLabel)}`:null,
     `📊 ${escapeHtml(closing)}`,'',
     `🔗 <b>ID:</b> ${escapeHtml(record.recordId)}`
   ].filter(value=>value!==null).join('\n');
 }
 function settlementXText(record={},resolved={}){
   const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
-  const closing=motivationalClosing(resolved.outcome,record.recordId);
+  const closing=motivationalClosing(resolved.outcome,record.recordId),unitsLabel=pickNetUnitsLabel(resolved.outcome,odds),unitsLine=unitsLabel?`💰 Unidades: ${unitsLabel}`:null;
   const emoji=rapidSportEmoji(sport);
   const tags=sport==='TABLE_TENNIS'?'#BetProAI #TenisDeMesa #ApuestasDeportivas':sport==='ESPORTS'?'#BetProAI #Esports #ApuestasDeportivas':'#BetProAI #Futbol #ApuestasDeportivas';
-  let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,closing,tags].join('\n');
+  let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,unitsLine,closing,tags].filter(Boolean).join('\n');
   if(content.length<=280)return content;
   const compactReason=reason.length>88?`${reason.slice(0,87).trim()}…`:reason;
+  // Under space pressure the motivational closing drops first -- units won/lost is the fact the
+  // CEO explicitly asked to keep visible, the closing is the part that can be inferred from WON/LOST.
+  content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${compactReason}`,unitsLine,tags].filter(Boolean).join('\n');
+  if(content.length<=280)return content;
   content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${compactReason}`,tags].join('\n');
   if(content.length<=280)return content;
   return `${content.slice(0,280-tags.length-1).trimEnd()}\n${tags}`;
@@ -231,13 +244,31 @@ async function fixtureResult(env,fixtureId,options={}){const key=clean(env.BETPR
   const record=options.record||{},kickoff=clean(record?.publication?.kickoff||record?.kickoff),dateSource=Number.isFinite(Date.parse(kickoff))?kickoff:clean(record?.observedAt||record?.publication?.observedAt||record?.createdAt),date=Number.isFinite(Date.parse(dateSource))?new Date(dateSource).toISOString().slice(0,10):'',home=normalizedTeam(record?.publication?.homeTeam||record?.homeTeam),away=normalizedTeam(record?.publication?.awayTeam||record?.awayTeam);if(!date||!home||!away)return{ok:false,error:clean(fixtureId)?'OFFICIAL_FIXTURE_RECOVERY_METADATA_REQUIRED':'FIXTURE_ID_REQUIRED',primaryError};let dayRows=[];try{dayRows=await requestRows({url:`${base}/fixtures?date=${encodeURIComponent(date)}`,headers,fetchImpl,store,lane:'settlement'});}catch(error){return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE',detail:clean(error?.message||error)};}const exact=(dayRows||[]).filter(row=>normalizedTeam(row?.teams?.home?.name)===home&&normalizedTeam(row?.teams?.away?.name)===away);if(exact.length===1){fixture=exact[0];source='api-football-exact-team-date-recovery';}else if(exact.length>1)return{ok:false,error:'OFFICIAL_FIXTURE_IDENTITY_AMBIGUOUS'};else return{ok:false,error:'OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND'};}if(!fixture)return{ok:false,error:'OFFICIAL_FIXTURE_RESULT_UNAVAILABLE'};const status=clean(fixture?.fixture?.status?.short).toUpperCase();if(!['FT','AET','PEN'].includes(status))return{ok:false,error:'EVENT_NOT_FINISHED',status};const home=number(fixture?.goals?.home),away=number(fixture?.goals?.away);if(home===null||away===null)return{ok:false,error:'FINAL_SCORE_REQUIRED'};return{ok:true,home,away,status,source,observedAt:new Date().toISOString(),fixtureRow:fixture};}
 async function archiveOfficialFixture(env={},official={},options={}){const row=official?.fixtureRow,atMs=timeMs(options.at),attemptedAt=new Date(atMs).toISOString(),nextRetryAt=new Date(atMs+60*60*1000).toISOString();if(!row?.fixture?.id)return{archived:false,attemptedAt,nextRetryAt,blocker:'OFFICIAL_FIXTURE_ARCHIVE_ROW_REQUIRED'};try{const result=await ingestSeasonFixtures(env,[row],{leagueId:row?.league?.id,season:row?.league?.season,source:'shadow-settlement-official-result-v1'});return result?.ok===true&&Number(result?.count)>0?{archived:true,attemptedAt,archivedAt:attemptedAt,fixtureId:String(row.fixture.id),competitionId:result.competitionId||null,season:result.season||null}:{archived:false,attemptedAt,nextRetryAt,blocker:result?.reason||'OFFICIAL_FIXTURE_ARCHIVE_EMPTY'};}catch(error){return{archived:false,attemptedAt,nextRetryAt,blocker:'OFFICIAL_FIXTURE_ARCHIVE_FAILED',detail:clean(error?.message||error)};}}
 function deliveryComplete(record={}){const publication=record?.settlement?.publication;if(!publication)return false;return publication.telegram?.completed===true&&publication.x?.completed===true;}
-async function recordsToSettle(env,limit=5){if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000}),keys=(listed?.keys||[]).filter(item=>!item.name.endsWith(':latest')),records=[];for(let index=0;index<keys.length&&records.length<limit;index+=50){const batch=await Promise.all(keys.slice(index,index+50).map(async item=>{try{const raw=await env.LIVE_KV.get(item.name);return raw?JSON.parse(raw):null;}catch{return null;}}));for(const record of batch){if(!record)continue;const alreadySettled=record?.settlement?.settled===true||clean(record.state)===SETTLED_STATE;if(alreadySettled){const learning=record?.settlement?.historicalLearning,retryAt=Date.parse(learning?.nextRetryAt||''),learningDue=learning?.archived!==true&&(!Number.isFinite(retryAt)||Date.now()>=retryAt);if(!deliveryComplete(record)||learningDue)records.push(record);}else if(APPROVED_STATES.has(clean(record.state))){const resolution=record?.settlementResolution,retryAt=Date.parse(resolution?.nextRetryAt||'');if(resolution?.permanent===true)continue;if(Number.isFinite(retryAt)&&Date.now()<retryAt)continue;const kickoff=Date.parse(record.publication?.kickoff||'');if(!Number.isFinite(kickoff)||Date.now()>=kickoff+90*60*1000)records.push(record);}if(records.length>=limit)break;}}return records.slice(0,limit);}
+const SETTLEMENT_SCAN_BATCH_SIZE=50;
+const SETTLEMENT_SCAN_ROTATION_WINDOW_MS=5*60*1000;
+// 2026-09-15 (real CEO report: real table-tennis picks approved and published hours earlier --
+// e.g. recordId 74684338:totals:under-79-5:79-5, created 09:07 UTC -- still had NO settlement
+// attempt at all (settlementResolution never set) after 15+ real cron ticks, even though the match
+// had long finished and the record was a lexicographically early, easily reachable key). Root
+// cause: this scan always restarted from the very beginning of the KV-sorted key list on every
+// single run, so a persistent backlog of earlier-sorting approved records that keep re-qualifying
+// for retry every tick can consume the whole per-run `limit` before the scan ever reaches
+// later-sorting keys -- starving them forever, not just delaying them. Rotating the scan's start
+// position by a real time bucket (a full batch's worth of keys per rotation window) guarantees
+// every eligible record gets scanned within a bounded number of ticks, instead of the same early
+// ones being retried indefinitely while everything after them waits with no upper bound.
+function rotatedScanOrder(keys=[],nowMs=Date.now()){
+  if(!keys.length)return keys;
+  const bucket=Math.floor(Number(nowMs)/SETTLEMENT_SCAN_ROTATION_WINDOW_MS),offset=(bucket*SETTLEMENT_SCAN_BATCH_SIZE)%keys.length;
+  return offset===0?keys:[...keys.slice(offset),...keys.slice(0,offset)];
+}
+async function recordsToSettle(env,limit=5,nowMs=Date.now()){if(!env?.LIVE_KV?.list||!env?.LIVE_KV?.get)return[];const listed=await env.LIVE_KV.list({prefix:'betpro:shadow:picks:',limit:1000}),keys=rotatedScanOrder((listed?.keys||[]).filter(item=>!item.name.endsWith(':latest')),nowMs),records=[];for(let index=0;index<keys.length&&records.length<limit;index+=SETTLEMENT_SCAN_BATCH_SIZE){const batch=await Promise.all(keys.slice(index,index+SETTLEMENT_SCAN_BATCH_SIZE).map(async item=>{try{const raw=await env.LIVE_KV.get(item.name);return raw?JSON.parse(raw):null;}catch{return null;}}));for(const record of batch){if(!record)continue;const alreadySettled=record?.settlement?.settled===true||clean(record.state)===SETTLED_STATE;if(alreadySettled){const learning=record?.settlement?.historicalLearning,retryAt=Date.parse(learning?.nextRetryAt||''),learningDue=learning?.archived!==true&&(!Number.isFinite(retryAt)||Date.now()>=retryAt);if(!deliveryComplete(record)||learningDue)records.push(record);}else if(APPROVED_STATES.has(clean(record.state))){const resolution=record?.settlementResolution,retryAt=Date.parse(resolution?.nextRetryAt||'');if(resolution?.permanent===true)continue;if(Number.isFinite(retryAt)&&Date.now()<retryAt)continue;const kickoff=Date.parse(record.publication?.kickoff||'');if(!Number.isFinite(kickoff)||Date.now()>=kickoff+90*60*1000)records.push(record);}if(records.length>=limit)break;}}return records.slice(0,limit);}
 function resolvedFromSettlement(record={}){const settlement=record?.settlement||{};const score=settlement?.score||settlement?.resolvedScore||settlement?.officialResult&&{home:settlement.officialResult.home,away:settlement.officialResult.away,total:number(settlement.officialResult.home)+number(settlement.officialResult.away)};if(!settlement.settled||!clean(settlement.outcome)||score?.home===null||score?.home===undefined||score?.away===null||score?.away===undefined)return null;return{ok:true,outcome:settlement.outcome,reason:clean(settlement.reason||record.resultReason||settlement.explanation),explanation:clean(settlement.explanation||record.resultExplanation),score:{home:number(score.home),away:number(score.away),total:number(score.total)??(number(score.home)+number(score.away))},resolver:settlement.resolver||'persisted_official_settlement'};}
 async function persistRecord(env,record){await env.LIVE_KV.put(keyFor(record),JSON.stringify(record));await env.LIVE_KV.put('betpro:shadow:picks:latest',JSON.stringify({key:keyFor(record),recordId:record.recordId,createdAt:record.createdAt,state:record.state,settledAt:record?.settlement?.settledAt||null,outcome:record?.settlement?.outcome||record.outcome||null}));}
 export async function runAutomaticShadowSettlement(env={},options={}){
  if(!enabled(env.BETPRO_AUTO_SETTLEMENT_ENABLED))return{ok:true,skipped:true,reason:'AUTO_SETTLEMENT_DISABLED'};
  if(!env?.LIVE_KV?.put)return{ok:false,skipped:true,reason:'LIVE_KV_REQUIRED'};
- const records=await recordsToSettle(env,Math.max(1,Math.min(10,Number(env.BETPRO_AUTO_SETTLEMENT_LIMIT||5)))),results=[];
+ const records=await recordsToSettle(env,Math.max(1,Math.min(10,Number(env.BETPRO_AUTO_SETTLEMENT_LIMIT||5))),options.at??Date.now()),results=[];
  for(const initialRecord of records){
   let record=initialRecord,resolved=resolvedFromSettlement(record),newlySettled=false,official=null;
   const rapidFamily=rapidSportFamily(record);
@@ -264,5 +295,5 @@ export async function runAutomaticShadowSettlement(env={},options={}){
  const settledCount=results.filter(r=>r.settled).length,newlySettledCount=results.filter(r=>r.newlySettled).length,blockers={};for(const result of results){const code=clean(result?.blocker||result?.error);if(code)blockers[code]=(blockers[code]||0)+1;}const runStatus={model:'betpro-automatic-settlement-run-v1',at:new Date(options.at??Date.now()).toISOString(),attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers};await env.LIVE_KV.put(SETTLEMENT_RUN_STATUS_KEY,JSON.stringify(runStatus));
  return{ok:true,attempted:records.length,settled:settledCount,newlySettled:newlySettledCount,blockers,results,safety:{automaticBetting:false,payments:false,publication:true,officialResultRequired:true,unsupportedMarketsFailClosed:true,resultPersistedBeforePublication:true,channelRetriesIndependent:true,xRequiresOriginalPublication:true,officialFixtureArchivedForLearning:true,operationalRunStatusPersisted:true}};
 }
-export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports,friendlyMarket,friendlySelection};
+export{settle as resolveOfficialScoreOutcome,settleCardMarket as resolveOfficialCardOutcome,officialCardEvidence,isCardMarket,fixtureResult,archiveOfficialFixture,settlementMessage,settlementXText,settlementDestinations,originalTelegramDelivery,originalXPublication,outcomePresentation,recordsToSettle,rotatedScanOrder,SETTLEMENT_RUN_STATUS_KEY,rapidSportFamily,rapidSportsFixtureResult,settleRapidSports,friendlyMarket,friendlySelection};
 export default{runAutomaticShadowSettlement,resolveOfficialScoreOutcome:settle,publishSettlementToTelegram,publishSettlementToX};
