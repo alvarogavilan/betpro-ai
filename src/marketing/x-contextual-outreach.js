@@ -2,6 +2,17 @@ import { publishApprovedXPost } from './x-controlled-publisher.js';
 import { searchRecentPosts, scoreDiscoveredPost, safetyFilterCandidate, draftReplyForCandidate } from './x-discovery.js';
 
 export const X_CONTEXTUAL_OUTREACH_STATUS_KEY='betpro:marketing:x:contextual-outreach:last:v2';
+// 2026-09-16 (real production evidence: /health/x-contextual-outreach showing
+// blockers:["X_API_REJECTED_PUBLICATION"], httpStatus:429 -- X's own account-level rate limit, not
+// a bug in this code). Before this fix, a 429 was surfaced for diagnosis but the NEXT attempt still
+// ran on the same fixed BETPRO_X_CONTEXTUAL_OUTREACH_INTERVAL_MINUTES cadence, which can land
+// squarely inside the same still-active rate-limit window and just fail again -- burning the
+// account's limited daily write budget on guaranteed-to-fail attempts instead of giving the window
+// time to actually reset. This adds a real, escalating cooldown keyed off repeated 429s (30min,
+// 60min, 120min, capped at 4h) that is checked before ever calling the network again, and clears
+// itself the moment an attempt is genuinely allowed through and does not 429.
+const COOLDOWN_KEY='betpro:marketing:x:contextual-outreach:rate-limit-cooldown:v1';
+const COOLDOWN_BASE_MINUTES=30,COOLDOWN_MAX_MINUTES=240;
 const text=v=>String(v??'').trim();
 const enabled=v=>v===true||text(v).toLowerCase()==='true';
 const store=env=>env?.MARKETING_KV||env?.LIVE_KV||null;
@@ -28,6 +39,8 @@ export async function runXContextualOutreach(env={},options={}){
  const intervalMin=Math.max(60,num(env.BETPRO_X_CONTEXTUAL_OUTREACH_INTERVAL_MINUTES,120));
  const previous=await readJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,null),previousMs=Date.parse(previous?.at||'');
  if(!options.force&&Number.isFinite(previousMs)&&nowMs-previousMs<intervalMin*60000)return{ok:true,skipped:'OUTREACH_INTERVAL_NOT_DUE'};
+ const cooldown=await readJson(kv,COOLDOWN_KEY,null),cooldownUntilMs=Date.parse(cooldown?.until||'');
+ if(!options.force&&Number.isFinite(cooldownUntilMs)&&nowMs<cooldownUntilMs)return{ok:true,skipped:'OUTREACH_RATE_LIMIT_COOLDOWN',cooldownUntil:cooldown.until,strikes:num(cooldown.strikes)};
  const date=madridDate(nowMs),dailyKey=`betpro:marketing:x:contextual-outreach:daily:v2:${date}`;
  const daily=await readJson(kv,dailyKey,{count:0,postIds:[]});
  const limit=Math.min(2,Math.max(1,num(env.BETPRO_X_CONTEXTUAL_OUTREACH_DAILY_LIMIT,2)));
@@ -49,9 +62,11 @@ export async function runXContextualOutreach(env={},options={}){
  // the real X API error (httpStatus + apiError.detail/type) on a rejected reply, but this status
  // object used to drop it, keeping only the generic X_API_REJECTED_PUBLICATION blocker code --
  // making a real rejection undiagnosable from /health/x-contextual-outreach alone.
- const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,conversationPotential:selected.conversationPotential,replyPostId:result.postId||null,blockers:result.blockers||[],httpStatus:result.httpStatus??null,apiError:result.apiError??null};
+ const rateLimited=result.httpStatus===429;
+ const status={ok:result.ok===true,at:now,term:search.term,targetPostId:selected.postId,targetAuthor:selected.authorUsername,relevanceScore:selected.relevance.score,conversationPotential:selected.conversationPotential,replyPostId:result.postId||null,blockers:result.blockers||[],httpStatus:result.httpStatus??null,apiError:result.apiError??null,rateLimited};
  await writeJson(kv,X_CONTEXTUAL_OUTREACH_STATUS_KEY,status);
- if(result.ok){await writeJson(kv,`betpro:marketing:x:contextual-outreach:post:v2:${selected.postId}`,{at:now,replyPostId:result.postId,targetAuthor:selected.authorUsername});await writeJson(kv,dailyKey,{count:num(daily.count)+1,postIds:[selected.postId,...(daily.postIds||[])].slice(0,10)});}
+ if(result.ok){await writeJson(kv,`betpro:marketing:x:contextual-outreach:post:v2:${selected.postId}`,{at:now,replyPostId:result.postId,targetAuthor:selected.authorUsername});await writeJson(kv,dailyKey,{count:num(daily.count)+1,postIds:[selected.postId,...(daily.postIds||[])].slice(0,10)});await writeJson(kv,COOLDOWN_KEY,{strikes:0,until:null});}
+ else if(rateLimited){const strikes=num(cooldown?.strikes,0)+1,minutes=Math.min(COOLDOWN_MAX_MINUTES,COOLDOWN_BASE_MINUTES*(2**(strikes-1))),until=new Date(nowMs+minutes*60000).toISOString();await writeJson(kv,COOLDOWN_KEY,{strikes,until,minutes,lastAt:now});status.cooldownUntil=until;status.cooldownMinutes=minutes;}
  return status;
 }
 export async function readXContextualOutreachStatus(env={}){return readJson(store(env),X_CONTEXTUAL_OUTREACH_STATUS_KEY,null);}
