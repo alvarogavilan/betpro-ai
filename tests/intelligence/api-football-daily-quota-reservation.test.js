@@ -54,7 +54,12 @@ test('every real fetchImpl call increments the real daily counter, attributed to
   await limiter.requestObject({ url: 'https://v3.football.api-sports.io/teams/statistics', lane: 'backfill', fetchImpl: async () => response({ remaining: 197, limit: 300, payload: { response: { team: { id: 1 } } } }) });
   const snap = limiter.snapshot();
   assert.equal(snap.dailyQuota.totalRequestsToday, 23);
-  assert.deepEqual(snap.dailyQuota.byLane, { live: 20, prematch: 1, settlement: 1, backfill: 1, unspecified: 0 });
+  // 2026-09-09 (a1850285): API_FOOTBALL_LANES grew from 5 to 8 lanes (added calibration,
+  // warehouse, other_explicit) to attribute every real call site instead of defaulting to
+  // 'unspecified'. This test's sibling (api-football-backpressure.test.js) was updated in that
+  // same commit; this one was missed. snapshot().dailyQuota.byLane always reports every known
+  // lane, so the untouched ones here are simply 0.
+  assert.deepEqual(snap.dailyQuota.byLane, { live: 20, prematch: 1, settlement: 1, backfill: 1, calibration: 0, warehouse: 0, other_explicit: 0, unspecified: 0 });
 });
 
 test('a real fetchImpl call with no lane specified is counted under "unspecified", never silently guessed into another lane', async () => {
