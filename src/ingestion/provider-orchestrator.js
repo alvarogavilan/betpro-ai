@@ -6,7 +6,7 @@ const { fetchApiFootballBet365Reference } = require('./api-football-bet365-refer
 const { buildGlobalPrematchFixtureUniverse, persistGlobalPrematchFixtureUniverse } = require('./global-prematch-fixture-universe');
 
 const HEALTH = Object.freeze({ DISABLED:'DISABLED', NOT_CONFIGURED:'NOT_CONFIGURED', HEALTHY:'HEALTHY', DEGRADED:'DEGRADED', UNHEALTHY:'UNHEALTHY', RATE_LIMITED:'RATE_LIMITED', STALE:'STALE' });
-const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED' });
+const ERRORS = Object.freeze({ AUTH_ERROR:'AUTH_ERROR', RATE_LIMITED:'RATE_LIMITED', TIMEOUT:'TIMEOUT', NETWORK_ERROR:'NETWORK_ERROR', INVALID_RESPONSE:'INVALID_RESPONSE', EMPTY_RESPONSE:'EMPTY_RESPONSE', STALE_DATA:'STALE_DATA', PROVIDER_DISABLED:'PROVIDER_DISABLED', PROVIDER_NOT_CONFIGURED:'PROVIDER_NOT_CONFIGURED', BUDGET_EXHAUSTED:'BUDGET_EXHAUSTED', CROSS_REQUEST_IO_ERROR:'CROSS_REQUEST_IO_ERROR' });
 const PROVIDER_META = Object.freeze({
   [PROVIDERS.generic]: { displayName:'Generic feed provider', priority:30, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5','both_teams_to_score'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_FEED_PROVIDER_URL'], fallbackProviderIds:[] },
   [PROVIDERS.theOddsApi]: { displayName:'The Odds API', priority:10, supportedSports:['football'], supportedMarkets:['match_winner','total_goals_over_2_5'], supportsFixtures:true, supportsOdds:true, secretKeys:['BETPRO_THE_ODDS_API_KEY'], fallbackProviderIds:[PROVIDERS.apiFootball, PROVIDERS.generic] },
@@ -84,6 +84,20 @@ async function registry(env={}){ const rows=[]; for(const id of Object.keys(PROV
 async function selectProvider(env={}, requested){ const rows=await registry(env); const wanted=requested && requested !== 'auto' ? rows.filter(r=>r.providerId===requested) : rows; return wanted.find(r=>r.enabled && r.configured && r.quota.remaining >= r.estimatedRequestCost && r.healthStatus !== HEALTH.RATE_LIMITED) || null; }
 function classify(e){
   const m=String(e?.message||e||'').toLowerCase();
+  // 2026-09-16 (real CEO report: "no he recibido nada hoy en premium/gratis/twitter" -- a full-day
+  // production outage). Real evidence: a live diagnostic captured this exact provider attempt
+  // failing with "Cannot perform I/O on behalf of a different request... (I/O type: SpanParent)",
+  // a Cloudflare Workers runtime error already diagnosed once before, in a DIFFERENT module
+  // (api-football-backpressure.js's own module-level pacing queue, fixed there via QUEUE_STALE_MS)
+  // -- it fires when a pending Promise/stream created under one invocation's request context is
+  // still referenced by a LATER, separate invocation. Here it fell through to the generic
+  // NETWORK_ERROR bucket, indistinguishable from a real connectivity failure, which is exactly why
+  // a genuine, real, same-day production outage produced an empty rejectionReasons list -- nobody
+  // could see WHY every provider failed. Classifying it distinctly does not fix the underlying
+  // cross-invocation reuse (that requires finding and fixing whichever caller is holding a stale
+  // I/O object across scheduled() ticks -- a different, deeper fix), but it makes the next
+  // occurrence immediately diagnosable instead of silently indistinguishable from a network blip.
+  if(m.includes('i/o on behalf of a different request')||m.includes('spanparent')) return ERRORS.CROSS_REQUEST_IO_ERROR;
   if(e?.name==='AbortError'||m.includes('timeout')||m.includes('abort')) return ERRORS.TIMEOUT;
   if(m.includes('401')||m.includes('403')||m.includes('auth')||m.includes('unauthorized')) return ERRORS.AUTH_ERROR;
   if(m.includes('429')||m.includes('rate')||m.includes('too many requests')||m.includes('requests per minute')||m.includes('limit of requests')) return ERRORS.RATE_LIMITED;
@@ -287,6 +301,14 @@ async function orchestrateProviderFetch({ env={}, requestedProvider='auto', allo
     // throwing away real fixtures that a later, correct, per-quote gate is fully equipped to filter.
     const fresh=freshness(raw, selected.freshnessWindowSeconds); attempt.freshness=fresh; attempt.ok=true; attempt.completedAt=nowIso(); if(selected.providerId===PROVIDERS.theOddsApi) attempt.runtimeDiagnostics=raw.runtimeDiagnostics||runtimeDiagnostics(raw,activeDiscoveryEnabled(runtimeEnv)); attempts.push(attempt); await mark(env,selected.providerId,'success'); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:true, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); return { ok:true, blocked:false, selectedProvider:selected.providerId, requestedProvider, fallbackUsed, attempts, raw, freshness:fresh, providerHealth:await registry(env), startedAt, completedAt:nowIso() }; } catch(e){ const errorType=classify(e); attempt.ok=false; attempt.errorType=errorType; attempt.error=redactText(e?.message||e); if(e?.runtimeDiagnostics) attempt.runtimeDiagnostics=e.runtimeDiagnostics; attempt.completedAt=nowIso(); attempts.push(attempt); await mark(env,selected.providerId,'failure',errorType,e?.message||e); await audit(env,'provider_attempt_completed',{providerId:selected.providerId, ok:false, errorType, error:attempt.error, runtimeDiagnostics:attempt.runtimeDiagnostics||null}); const ids=selected.fallbackProviderIds||[]; const rows=await registry(env); selected=rows.find(row=>ids.includes(row.providerId)&&selectableProvider(row,tried)) || null; fallbackUsed=fallbackUsed||!!selected; } }
   const lastDiagnostics=[...attempts].reverse().find(attempt=>attempt.runtimeDiagnostics)?.runtimeDiagnostics||null;
-  return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, raw:{source:'blocked',fetchedAt:nowIso(),events:[],runtimeDiagnostics:lastDiagnostics}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
+  // 2026-09-16 (real CEO report, full-day outage): every failed attempt already records a real,
+  // specific providerId+errorType+redacted message -- none of that ever reached the operator-facing
+  // telemetry (pick-lane-operational-status-base.js's rejectionEntries() reads
+  // feedResult.rejectionReasons, which this result never set, so a real ALL_PROVIDERS_FAILED day
+  // always rendered an empty rejection list with no way to tell WHY). Surfacing the real per-attempt
+  // reasons here is a pure visibility fix -- it changes nothing about which provider is selected or
+  // how failures are handled, it only stops throwing away evidence that already existed.
+  const rejectionReasons={};for(const attempt of attempts){if(attempt.ok)continue;const key=`${attempt.providerId}:${attempt.errorType}`;rejectionReasons[key]=(rejectionReasons[key]||0)+1;}
+  return { ok:false, blocked:true, errorType:'ALL_PROVIDERS_FAILED', requestedProvider, selectedProvider:null, fallbackUsed, attempts, rejectionReasons, raw:{source:'blocked',fetchedAt:nowIso(),events:[],runtimeDiagnostics:lastDiagnostics}, providerHealth:await registry(env), startedAt, completedAt:nowIso() };
 }
 module.exports={ HEALTH, ERRORS, registry, selectProvider, orchestrateProviderFetch, redactText, freshness, activeDiscoveryFeed, activeDiscoveryEnabled, theOddsApiRuntimeFeed, runtimeDiagnostics, activeDiscoveryFailure, guidedDiscoveryEnv, canonicalFixtureTeam, fixtureTeamCompatible, sameProviderFixture, mergeProviderEvents, consensusCandidates, quoteIdentity };

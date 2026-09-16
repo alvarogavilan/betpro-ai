@@ -334,6 +334,31 @@ test('todos los proveedores fallan devuelve bloqueado', async()=>{
   assert.equal(out.errorType, 'ALL_PROVIDERS_FAILED');
 });
 
+// 2026-09-16 (real CEO report: "no he recibido nada hoy en premium/gratis/twitter" -- a real,
+// same-day full outage). Real evidence captured a live diagnostic where every provider attempt
+// failed and the operator-facing rejectionReasons list was completely empty -- attempts already
+// carried a real providerId+errorType+message each, but ALL_PROVIDERS_FAILED never surfaced them,
+// so nobody could tell WHY. This is a pure visibility fix: it must never change which provider
+// gets selected or how a failure is otherwise handled.
+test('todos los proveedores fallan: rejectionReasons expone el motivo real de cada intento, no una lista vacía', async()=>{
+  const out = await orchestrateProviderFetch({ env:env(), allowRemote:true, requestedProvider:'auto', fetchImpl:async()=>response({},500) });
+  assert.equal(out.errorType, 'ALL_PROVIDERS_FAILED');
+  assert.ok(out.rejectionReasons && Object.keys(out.rejectionReasons).length > 0, 'a real ALL_PROVIDERS_FAILED must never render an empty rejection reason list');
+  assert.ok(Object.values(out.rejectionReasons).every(count => count > 0));
+});
+
+// 2026-09-16 (same real CEO report): a real production diagnostic captured this exact Cloudflare
+// Workers runtime error during a live-fetch attempt -- previously it fell through to the generic
+// NETWORK_ERROR bucket, indistinguishable from a real connectivity failure. This is the same class
+// of bug already diagnosed once in api-football-backpressure.js's own module-level queue (fixed
+// there via QUEUE_STALE_MS); classifying it distinctly here does not fix the underlying cross-
+// invocation I/O reuse, but makes the next occurrence immediately diagnosable instead of hidden.
+test('un error real de "I/O en nombre de una request distinta" de Cloudflare se clasifica de forma distinguible, no como NETWORK_ERROR genérico', async()=>{
+  const out = await orchestrateProviderFetch({ env:env(), allowRemote:true, requestedProvider:'auto', fetchImpl:async()=>{ throw new Error('Cannot perform I/O on behalf of a different request. I/O objects (such as streams, request/response bodies, and others) created in the context of one request handler cannot be accessed from a different request\'s handler. (I/O type: SpanParent)'); } });
+  assert.equal(out.errorType, 'ALL_PROVIDERS_FAILED');
+  assert.ok(Object.keys(out.rejectionReasons).some(key => key.includes('CROSS_REQUEST_IO_ERROR')), 'must be classified distinctly, not silently folded into NETWORK_ERROR');
+});
+
 // 2026-08-06 real evidence (audit-only scan run 31130500220): API-Football planned 5, executed 6,
 // successful 4, rateLimited 2 in the same real cycle -- yet the whole attempt used to be thrown
 // away by fetchApiFootballPrematchFeed the moment the rate-limited page hit, so this exact same
