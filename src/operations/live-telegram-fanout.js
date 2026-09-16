@@ -135,6 +135,20 @@ async function bootstrapDailyPickNumbers(env={},day=''){
   if(index>0)await env.LIVE_KV.put(counterKey,String(index),{expirationTtl:172800});
 }
 
+// 2026-09-16 (real CEO report: "el pick número 4 se ha repetido dos veces en el grupo premium").
+// This used to be a plain get-current-counter -> increment -> put, with no compare-and-swap --
+// Cloudflare KV has none. Three independent cron paths call this (qualified-prematch-auto-
+// publication.js, live-direct-publication-policy.js, and the human-approved Telegram admin path),
+// and this codebase already documents elsewhere that scheduled() itself can overlap its own
+// previous invocation. Two of those calls can each read the same counter value and each mint the
+// same "next" number for two DIFFERENT recordIds -- each send is still correctly deduplicated per
+// recordId (so both really get delivered), but both display the same "PICK #N DEL DÍA", which is
+// indistinguishable from a real duplicate to a subscriber. KV has no atomic increment either, so
+// this cannot be made perfectly race-free without a Durable Object -- but claiming the number
+// with a reverse "ticket" key and reading it back closes the vast majority of the real window:
+// a genuine simultaneous winner is detected (the read-back isn't ours) and this simply retries the
+// next number instead of silently handing out a shared one.
+const PICK_NUMBER_CLAIM_ATTEMPTS=20;
 export async function ensureDailyPickNumber(env={},record={},at=Date.now()){
   const existing=number(record?.pickNumber);
   if(existing!==null&&existing>0)return existing;
@@ -143,12 +157,22 @@ export async function ensureDailyPickNumber(env={},record={},at=Date.now()){
   if(!recordId)return null;
   const day=madridDay(at);await bootstrapDailyPickNumbers(env,day);const mapKey=`betpro:picks:daily-number:${day}:${safeKey(recordId)}`,saved=number(await env.LIVE_KV.get(mapKey));
   if(saved!==null&&saved>0)return saved;
-  const counterKey=`betpro:picks:daily-counter:${day}`,current=Math.max(0,number(await env.LIVE_KV.get(counterKey))||0),next=current+1;
-  await env.LIVE_KV.put(counterKey,String(next),{expirationTtl:172800});
-  await env.LIVE_KV.put(mapKey,String(next),{expirationTtl:172800});
-  if(record?.recordId){
-    const shadowKey=`betpro:shadow:picks:${record.recordId}`;
-    try{const raw=await env.LIVE_KV.get(shadowKey);if(raw){const canonical=JSON.parse(raw);if(!(number(canonical?.pickNumber)>0))await env.LIVE_KV.put(shadowKey,JSON.stringify({...canonical,pickNumber:next,pickDay:day}));}}catch{}
+  const counterKey=`betpro:picks:daily-counter:${day}`;
+  let next=Math.max(0,number(await env.LIVE_KV.get(counterKey))||0)+1;
+  for(let attempt=0;attempt<PICK_NUMBER_CLAIM_ATTEMPTS;attempt++){
+    const ticketKey=`betpro:picks:daily-ticket:${day}:${next}`,priorTicket=text(await env.LIVE_KV.get(ticketKey));
+    if(priorTicket&&priorTicket!==recordId){next+=1;continue;}
+    await env.LIVE_KV.put(ticketKey,recordId,{expirationTtl:172800});
+    const confirmedTicket=text(await env.LIVE_KV.get(ticketKey));
+    if(confirmedTicket!==recordId){next+=1;continue;}
+    const latestCounter=Math.max(next,Math.max(0,number(await env.LIVE_KV.get(counterKey))||0));
+    await env.LIVE_KV.put(counterKey,String(latestCounter),{expirationTtl:172800});
+    await env.LIVE_KV.put(mapKey,String(next),{expirationTtl:172800});
+    if(record?.recordId){
+      const shadowKey=`betpro:shadow:picks:${record.recordId}`;
+      try{const raw=await env.LIVE_KV.get(shadowKey);if(raw){const canonical=JSON.parse(raw);if(!(number(canonical?.pickNumber)>0))await env.LIVE_KV.put(shadowKey,JSON.stringify({...canonical,pickNumber:next,pickDay:day}));}}catch{}
+    }
+    return next;
   }
   return next;
 }
