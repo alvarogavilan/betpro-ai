@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleXMarketingAdmin, runScheduledXMarketing } from '../../src/operations/x-marketing-admin.js';
+import { buildFollowRecommendations } from '../../src/marketing/x-discovery.js';
 
 function memoryKv() {
   const values = new Map();
@@ -112,5 +113,64 @@ test('delete-post route deletes exactly the CEO-supplied real post id and report
     assert.equal(payload.postId, '2099192417786474911');
     assert.equal(capturedUrl, 'https://api.x.com/2/tweets/2099192417786474911');
     assert.equal(capturedMethod, 'DELETE');
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+// 2026-09-16 (real CEO report: "Twitter no hay manera que mejore?... necesitamos seguidores ya"):
+// the follow-recommendation queue existed but had no admin surface at all -- only a Telegram
+// digest capped at 3 accounts with no way to act. These two routes are the missing tool.
+
+test('update-bio route requires a real bio and executes the real v1.1 profile update', async () => {
+  const runtime = env();
+  const missing = await handleXMarketingAdmin(request('/api/admin/marketing/x/update-bio', { method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' }, body: JSON.stringify({ bio: '' }) }), runtime);
+  assert.equal(missing.status, 400);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ id_str: '1' }), { status: 200, headers: { 'content-type': 'application/json' } });
+  try {
+    const response = await handleXMarketingAdmin(request('/api/admin/marketing/x/update-bio', { method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' }, body: JSON.stringify({ bio: 'Picks reales, resultados públicos.' }) }), runtime);
+    assert.equal(response.status, 200);
+    assert.equal((await body(response)).ok, true);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test('pin-post route requires a real postId and executes the real v2 pin', async () => {
+  const runtime = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  const missing = await handleXMarketingAdmin(request('/api/admin/marketing/x/pin-post', { method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' }, body: JSON.stringify({ postId: '' }) }), runtime);
+  assert.equal(missing.status, 400);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: { pinned: true } }), { status: 200, headers: { 'content-type': 'application/json' } });
+  try {
+    const response = await handleXMarketingAdmin(request('/api/admin/marketing/x/pin-post', { method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' }, body: JSON.stringify({ postId: '999' }) }), runtime);
+    assert.equal(response.status, 200);
+    assert.equal((await body(response)).pinned, true);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test('follow-recommendations route lists what the growth cycle has queued for human review', async () => {
+  const runtime = env();
+  await buildFollowRecommendations(runtime, [{ authorId: 'author-1', authorUsername: 'realfan', postId: 'p1', relevance: { score: 40 } }]);
+  const response = await handleXMarketingAdmin(request('/api/admin/marketing/x/follow-recommendations', { headers: { 'x-admin-token': 'admin' } }), runtime);
+  assert.equal(response.status, 200);
+  const payload = await body(response);
+  assert.equal(payload.recommendations[0].authorId, 'author-1');
+  assert.equal(payload.recommendations[0].state, 'PENDING_HUMAN_REVIEW');
+});
+
+test('approve-follows route requires admin auth and a real authorId list, then executes the real follow', async () => {
+  const runtime = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(runtime, [{ authorId: 'author-2', authorUsername: 'realfan2', postId: 'p2', relevance: { score: 40 } }]);
+  const unauthorized = await handleXMarketingAdmin(request('/api/admin/marketing/x/approve-follows', { method: 'POST', body: JSON.stringify({ authorIds: ['author-2'] }) }), runtime);
+  assert.equal(unauthorized.status, 401);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: { following: true } }), { status: 200, headers: { 'content-type': 'application/json' } });
+  try {
+    const response = await handleXMarketingAdmin(request('/api/admin/marketing/x/approve-follows', {
+      method: 'POST', headers: { 'x-admin-token': 'admin', 'content-type': 'application/json' },
+      body: JSON.stringify({ authorIds: ['author-2'], approvedBy: 'CEO' })
+    }), runtime);
+    assert.equal(response.status, 200);
+    const payload = await body(response);
+    assert.equal(payload.completed, 1);
+    assert.equal(payload.results[0].state, 'HUMAN_APPROVED_EXECUTED');
   } finally { globalThis.fetch = originalFetch; }
 });

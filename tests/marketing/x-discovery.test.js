@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  approveFollowRecommendations,
   buildDiscoveryQuery,
+  buildFollowRecommendations,
   draftReplyForCandidate,
   followAccount,
   listFollowRecommendations,
@@ -147,6 +149,65 @@ test('followAccount performs a real, signed follow call when explicitly invoked 
   assert.equal(result.following, true);
   assert.match(capturedUrl, /\/2\/users\/me-1\/following$/);
   assert.deepEqual(capturedBody, { target_user_id: 'target-1' });
+});
+
+// ---- 5. approveFollowRecommendations: the missing tool for a human to actually clear the review
+// queue (real CEO report: "Twitter no hay manera que mejore?... necesitamos seguidores ya").
+// followAccount() and the PENDING_HUMAN_REVIEW gate already worked; there was simply no way for a
+// human to act on more than the 2-3 accounts a Telegram digest could show. This never auto-selects
+// anything -- it only acts on the exact authorIds explicitly supplied by the caller.
+
+test('approveFollowRecommendations executes a real follow for an explicitly-approved pending recommendation', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-1', authorUsername: 'realfan', postId: 'p1', relevance: { score: 40 } }]);
+  const result = await approveFollowRecommendations(testEnv, ['author-1'], {
+    approvedBy: 'CEO',
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ data: { following: true } }) })
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.completed, 1);
+  assert.equal(result.results[0].ok, true);
+  assert.equal(result.results[0].state, 'HUMAN_APPROVED_EXECUTED');
+  const stored = await listFollowRecommendations(testEnv);
+  assert.equal(stored[0].state, 'HUMAN_APPROVED_EXECUTED');
+  assert.equal(stored[0].approvedBy, 'CEO');
+});
+
+test('approveFollowRecommendations records a real X API failure instead of silently marking it followed', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-2', authorUsername: 'someone', postId: 'p2', relevance: { score: 40 } }]);
+  const result = await approveFollowRecommendations(testEnv, ['author-2'], {
+    fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({ title: 'Forbidden', detail: 'cannot follow' }) })
+  });
+  assert.equal(result.results[0].ok, false);
+  assert.equal(result.results[0].state, 'HUMAN_APPROVED_FOLLOW_FAILED');
+  const stored = await listFollowRecommendations(testEnv);
+  assert.equal(stored[0].state, 'HUMAN_APPROVED_FOLLOW_FAILED');
+});
+
+test('approveFollowRecommendations never re-follows an already-actioned recommendation, even if requested again', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-3', authorUsername: 'x', postId: 'p3', relevance: { score: 40 } }]);
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ({ data: { following: true } }) }; };
+  await approveFollowRecommendations(testEnv, ['author-3'], { fetchImpl });
+  const second = await approveFollowRecommendations(testEnv, ['author-3'], { fetchImpl });
+  assert.equal(calls, 1, 'the network follow call must never repeat for an already-actioned recommendation');
+  assert.equal(second.results[0].ok, false);
+  assert.deepEqual(second.results[0].blockers, ['ALREADY_ACTIONED']);
+});
+
+test('approveFollowRecommendations reports an unknown authorId honestly instead of pretending it worked', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  const result = await approveFollowRecommendations(testEnv, ['never-recommended'], { fetchImpl: async () => { throw new Error('must not call network'); } });
+  assert.equal(result.results[0].ok, false);
+  assert.deepEqual(result.results[0].blockers, ['RECOMMENDATION_NOT_FOUND']);
+});
+
+test('approveFollowRecommendations fails closed with no authorIds supplied, never guessing which ones to approve', async () => {
+  const result = await approveFollowRecommendations(env(), []);
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.blockers, ['X_FOLLOW_AUTHOR_IDS_REQUIRED']);
 });
 
 // ---- 6. Orchestrator ----
