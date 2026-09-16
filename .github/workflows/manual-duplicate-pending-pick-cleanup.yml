@@ -8,6 +8,7 @@ name: Manual Duplicate Pending Pick Cleanup
 # records still in SHADOW_PENDING_HUMAN_REVIEW (never anything already approved, sent, or
 # settled) and only ever changes their state field to SUPERSEDED_DUPLICATE -- nothing is deleted.
 # Defaults to a dry run; dry_run must be explicitly set to "false" to actually write anything.
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=idempotent_state_only_write_must_not_be_interrupted_mid_call
 on:
   workflow_dispatch:
     inputs:

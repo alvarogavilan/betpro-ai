@@ -10,6 +10,7 @@ name: Manual X Contextual Outreach Force
 # daily limit and idempotency the automatic path already enforces still apply -- so this is gated
 # behind the production environment's approval step, not run casually.
 
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=can_send_one_real_public_x_reply_must_not_be_interrupted_mid_send
 on:
   workflow_dispatch: {}
 

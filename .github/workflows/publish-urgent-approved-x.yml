@@ -1,5 +1,6 @@
 name: Publish Urgent Approved X Pick
 
+# BETPRO_ACTIONS_ALLOW_LONG_RETENTION_REASON=immutable_human_approved_publication_audit
 on:
   push:
     branches: [main]

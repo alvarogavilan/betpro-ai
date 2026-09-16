@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: betpro-manual-x-growth-status-check
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   check:
