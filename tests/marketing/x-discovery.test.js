@@ -39,11 +39,17 @@ test('searchRecentPosts fails closed when OAuth credentials are incomplete', asy
   assert.ok(result.blockers.includes('X_CONSUMER_SECRET_REQUIRED'));
 });
 
+// 2026-09-13 (999e2d2f): buildDiscoveryQuery no longer forces lang:es when a caller passes an
+// explicit term without a lang -- doing so used to starve non-Spanish esports/table-tennis
+// discovery. A manually-specified term now needs an explicit lang to get one; this test verifies
+// the Spanish query-building path, so it now asks for lang:'es' explicitly like a real caller
+// searching Spanish-language content would.
 test('searchRecentPosts signs a real GET request with query params and returns structured candidates', async () => {
   let capturedUrl = null;
   let capturedAuth = null;
   const result = await searchRecentPosts(env(), {
     term: '#ApuestasDeportivas',
+    lang: 'es',
     now: '2026-08-01T10:00:00.000Z',
     nonce: 'nonce-1',
     timestamp: '1784000000',
@@ -111,7 +117,10 @@ test('rejects spam-shaped source content', () => {
 
 test('drafted replies stay generic, on-topic and free of prohibited/multibook language', () => {
   const draft = draftReplyForCandidate({ text: 'Qué opináis del Value en este mercado' });
-  assert.match(draft.content, /Value/);
+  // 2026-09-13 (0d02e43d): the value-betting reply template's wording was rewritten to use
+  // lowercase "value" mid-sentence (correct Spanish style for a borrowed English word here,
+  // not a proper noun); this test still expected the original capitalized "Value".
+  assert.match(draft.content, /value/i);
   assert.doesNotMatch(draft.content, /apuesta\s+segura|ganancia\s+garantizada/i);
   assert.ok(draft.evidenceReference.startsWith('betpro-discovery:reply:'));
 });
@@ -313,9 +322,12 @@ test('runXGrowthCycle never issues a network call to the follow endpoint, even w
   assert.ok(result.followRecommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
   assert.ok(result.followRecommendations.every((entry) => entry.externalEffectsExecuted === false));
   assert.equal(result.followRecommendationsSkipped, 0);
+  // listFollowRecommendations returns the raw array (matching its real consumers,
+  // x-discovery-opportunity-notifier.js and x-marketing-admin.js's follow-recommendations route),
+  // not a {recommendations:[...]} wrapper.
   const stored = await listFollowRecommendations(environment);
-  assert.equal(stored.recommendations.length, 2);
-  assert.ok(stored.recommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
+  assert.equal(stored.length, 2);
+  assert.ok(stored.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
 });
 
 test('runXGrowthCycle caps follow recommendations at the configured daily limit without ever calling the network', async () => {
@@ -384,6 +396,6 @@ test('runXGrowthCycle cannot execute a follow without explicit human approval, e
     assert.equal(result.ok, true);
   }
   const stored = await listFollowRecommendations(environment);
-  assert.equal(stored.recommendations.length, 5);
-  assert.ok(stored.recommendations.every((entry) => entry.externalEffectsExecuted === false));
+  assert.equal(stored.length, 5);
+  assert.ok(stored.every((entry) => entry.externalEffectsExecuted === false));
 });
