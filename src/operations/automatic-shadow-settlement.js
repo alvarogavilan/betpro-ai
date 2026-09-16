@@ -3,7 +3,7 @@ import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-
 import { normalizeTelegramDestinations, telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
-import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
+import { motivationalClosing, motivationalIcon } from '../marketing/settlement-motivational-closings.js';
 import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
 import { unitStakePerformance } from './unit-stake-performance.js';
 import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
@@ -118,13 +118,13 @@ function settlementMessage(record={},resolved={}){
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
     `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
     unitsLabel?`💰 <b>Unidades:</b> ${escapeHtml(unitsLabel)}`:null,
-    `📊 ${escapeHtml(closing)}`,'',
+    `${motivationalIcon(resolved.outcome,record.recordId)} ${escapeHtml(closing)}`,'',
     `🔗 <b>ID:</b> ${escapeHtml(record.recordId)}`
   ].filter(value=>value!==null).join('\n');
 }
 function settlementXText(record={},resolved={}){
   const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
-  const closing=motivationalClosing(resolved.outcome,record.recordId),unitsLabel=pickNetUnitsLabel(resolved.outcome,odds),unitsLine=unitsLabel?`💰 Unidades: ${unitsLabel}`:null;
+  const closing=`${motivationalIcon(resolved.outcome,record.recordId)} ${motivationalClosing(resolved.outcome,record.recordId)}`,unitsLabel=pickNetUnitsLabel(resolved.outcome,odds),unitsLine=unitsLabel?`💰 Unidades: ${unitsLabel}`:null;
   const emoji=rapidSportEmoji(sport);
   const tags=sport==='TABLE_TENNIS'?'#BetProAI #TenisDeMesa #ApuestasDeportivas':sport==='ESPORTS'?'#BetProAI #Esports #ApuestasDeportivas':'#BetProAI #Futbol #ApuestasDeportivas';
   let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,unitsLine,closing,tags].filter(Boolean).join('\n');
