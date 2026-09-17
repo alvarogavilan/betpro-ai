@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Bet365LiveStreamDurableObject, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS } from '../../src/runtime/bet365-live-stream-durable-object.js';
+import { Bet365LiveStreamDurableObject, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS } from '../../src/runtime/bet365-live-stream-durable-object.js';
+
+// P0 2026-09-17 (real CEO emergency: Cloudflare billed $27,411.91 for Aug 17 - Sep 16, 2026,
+// $27,229.00 of it "Durable Objects Storage Rows Written"). Root cause: persistStatus() called
+// this.state.storage.put() unconditionally on every single websocket message this always-on
+// connection ever received. FAIL_CLOSED_COST_EMERGENCY in the source file now hard-stops every
+// connection, write and alarm reschedule. These tests verify that fail-closed reality, replacing
+// the previous tests that verified the (currently disabled) connect/reconnect/persist design --
+// see git history for those if this is ever safely re-enabled after a real fix (throttling/
+// batching persistStatus() instead of calling it per-message) is designed and reviewed.
 
 class FakeSocket {
   constructor() { this.listeners = new Map(); this.readyState = 0; this.closeCalls = []; }
@@ -30,99 +39,68 @@ function makeDO(overrides = {}) {
   return { durableObject, storage, env, sockets };
 }
 
-test('reconnectDelayMs backs off exponentially and caps at the max delay', () => {
+test('reconnectDelayMs backs off exponentially and caps at the max delay (pure function, unaffected by the fail-closed gate)', () => {
   assert.equal(reconnectDelayMs(0), RECONNECT_BASE_DELAY_MS);
   assert.equal(reconnectDelayMs(1), RECONNECT_BASE_DELAY_MS * 2);
   assert.equal(reconnectDelayMs(2), RECONNECT_BASE_DELAY_MS * 4);
   assert.equal(reconnectDelayMs(20), RECONNECT_MAX_DELAY_MS);
 });
 
-test('ensureConnected opens a real socket to the Bet365 websocket feed and schedules a health-check alarm', async () => {
+test('ensureConnected never opens a socket, never writes storage, never schedules an alarm', async () => {
   const { durableObject, storage, sockets } = makeDO();
   const result = await durableObject.ensureConnected();
-  assert.equal(result.connecting, true);
-  assert.equal(sockets.length, 1);
-  assert.equal(durableObject.connectionState, 'CONNECTING');
-  assert.equal(storage.alarmAt !== null, true);
-  const status = await storage.get('durable_object:bet365-live-stream:status:v1');
-  assert.equal(status.connectionState, 'CONNECTING');
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'FAIL_CLOSED_COST_EMERGENCY');
+  assert.equal(sockets.length, 0, 'must never construct a socket while the cost emergency gate is on');
+  assert.equal(durableObject.connectionState, 'FAIL_CLOSED_COST_EMERGENCY');
+  assert.equal(storage.alarmAt, null, 'must never schedule a future alarm, which would perpetuate the loop');
+  assert.equal(storage.map.size, 0, 'must never write to Durable Object storage');
 });
 
-test('a second ensureConnected call while already open never opens a duplicate socket', async () => {
-  const { durableObject, sockets } = makeDO();
-  await durableObject.ensureConnected();
-  sockets[0].readyState = 1;
-  sockets[0].emit('open');
-  const result = await durableObject.ensureConnected();
-  assert.equal(result.alreadyOpen, true);
-  assert.equal(sockets.length, 1, 'no second socket constructed');
-});
-
-test('a real Bet365 market update message is persisted via the shared persistStreamMessage path and counted', async () => {
-  const persisted = [];
-  const persistMessage = async (env, msg) => { persisted.push(msg); return { ok: true }; };
-  const { durableObject, sockets } = makeDO({ persistMessage });
-  await durableObject.ensureConnected();
-  sockets[0].readyState = 1;
-  sockets[0].emit('open');
-  const message = { type: 'updated', bookie: 'Bet365', id: 'evt-1', seq: 42, markets: [{ name: 'Match Winner' }] };
-  sockets[0].emit('message', { data: JSON.stringify(message) });
-  await new Promise(resolve => setTimeout(resolve, 0));
-  assert.equal(durableObject.messages, 1);
-  assert.equal(durableObject.bet365Messages, 1);
-  assert.equal(durableObject.lastSeq, 42);
-  assert.equal(persisted.length, 1);
-  assert.deepEqual(persisted[0], message);
-});
-
-test('a non-Bet365 message is counted but never persisted', async () => {
-  const persisted = [];
-  const persistMessage = async (env, msg) => { persisted.push(msg); return { ok: true }; };
-  const { durableObject, sockets } = makeDO({ persistMessage });
-  await durableObject.ensureConnected();
-  sockets[0].readyState = 1;
-  sockets[0].emit('open');
-  sockets[0].emit('message', { data: JSON.stringify({ type: 'updated', bookie: 'Unibet', id: 'evt-2', markets: [] }) });
-  await new Promise(resolve => setTimeout(resolve, 0));
-  assert.equal(durableObject.messages, 1);
-  assert.equal(durableObject.bet365Messages, 0);
-  assert.equal(persisted.length, 0, 'a non-Bet365 quote must never reach persistence');
-});
-
-test('a welcome/informational message never gets persisted as if it were a real market update', async () => {
-  const persisted = [];
-  const persistMessage = async (env, msg) => { persisted.push(msg); return { ok: true }; };
-  const { durableObject, sockets } = makeDO({ persistMessage });
-  await durableObject.ensureConnected();
-  sockets[0].readyState = 1;
-  sockets[0].emit('open');
-  sockets[0].emit('message', { data: JSON.stringify({ type: 'welcome', bookmakers: ['Bet365'] }) });
-  await new Promise(resolve => setTimeout(resolve, 0));
-  assert.equal(persisted.length, 0);
-});
-
-test('a socket close schedules a reconnect with backoff instead of leaving the stream dead', async () => {
-  const { durableObject, storage, sockets } = makeDO();
-  await durableObject.ensureConnected();
-  sockets[0].readyState = 1;
-  sockets[0].emit('open');
-  sockets[0].emit('close', { code: 1006 });
-  await new Promise(resolve => setTimeout(resolve, 0));
-  assert.equal(durableObject.connectionState, 'CLOSED');
-  assert.equal(durableObject.reconnectAttempts, 1);
-  assert.equal(storage.alarmAt !== null, true);
-});
-
-test('a known upstream odds-api.io rate limit is respected instead of hammering the provider', async () => {
+test('a known upstream rate-limit cooldown path also stays fully inert under the cost emergency gate', async () => {
   const cooldown = { resetAt: '2026-09-12T00:00:00.000Z', remainingMs: 60000 };
   const knownUpstreamRateLimit = async () => cooldown;
   const { durableObject, storage, sockets } = makeDO({ knownUpstreamRateLimit });
   const result = await durableObject.ensureConnected();
   assert.equal(result.ok, false);
-  assert.equal(result.reason, 'KNOWN_UPSTREAM_RATE_LIMIT');
-  assert.equal(sockets.length, 0, 'must never even attempt a connection during a known cooldown');
-  assert.equal(durableObject.connectionState, 'RATE_LIMIT_COOLDOWN');
-  assert.ok(storage.alarmAt >= Date.now() + ALARM_INTERVAL_MS - 5000);
+  assert.equal(result.reason, 'FAIL_CLOSED_COST_EMERGENCY');
+  assert.equal(sockets.length, 0);
+  assert.equal(storage.alarmAt, null);
+});
+
+test('alarm() disconnects any existing socket and never re-attempts a connection', async () => {
+  const { durableObject, storage, sockets } = makeDO();
+  const socket = new FakeSocket();
+  socket.readyState = 1;
+  durableObject.socket = socket;
+  await durableObject.alarm();
+  assert.equal(socket.closeCalls.length, 1, 'any existing connection must be actively closed, not left running');
+  assert.equal(durableObject.socket, null);
+  assert.equal(sockets.length, 0, 'must never construct a new socket');
+  assert.equal(storage.alarmAt, null, 'must never reschedule itself, which is exactly what perpetuated the cost');
+});
+
+test('persistStatus computes the real in-memory status but never writes it to Durable Object storage or KV', async () => {
+  const { durableObject, storage, env } = makeDO();
+  durableObject.connectionState = 'SOME_STATE';
+  const status = await durableObject.persistStatus();
+  assert.equal(status.mode, 'FAIL_CLOSED_COST_EMERGENCY');
+  assert.equal(status.connectionState, 'SOME_STATE');
+  assert.equal(storage.map.size, 0, 'must never write to Durable Object storage');
+  assert.equal(env.LIVE_KV.map.size, 0, 'must never write to KV either');
+});
+
+test('a stray message on an already-open socket from before the fail-closed deploy never persists or writes status', async () => {
+  const persisted = [];
+  const persistMessage = async (env, msg) => { persisted.push(msg); return { ok: true }; };
+  const { durableObject, storage } = makeDO({ persistMessage });
+  const socket = new FakeSocket();
+  durableObject.wireSocket(socket);
+  socket.readyState = 1;
+  socket.emit('message', { data: JSON.stringify({ type: 'updated', bookie: 'Bet365', id: 'evt-1', seq: 42, markets: [{ name: 'Match Winner' }] }) });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(persisted.length, 0, 'even a real Bet365 market update must never be persisted while the cost emergency gate is on');
+  assert.equal(storage.map.size, 0);
 });
 
 test('the /status route reports the real current connection state without opening a new socket', async () => {
@@ -133,19 +111,21 @@ test('the /status route reports the real current connection state without openin
   assert.equal(sockets.length, 0, 'a status read must never itself open a connection');
 });
 
-test('the /start route triggers a connection attempt and /stop cleanly closes it', async () => {
-  const { durableObject, sockets } = makeDO();
+test('the /start route no longer opens a connection while the cost emergency gate is on', async () => {
+  const { durableObject, sockets, storage } = makeDO();
   await durableObject.fetch(new Request('https://durable-object.test/start'));
-  assert.equal(sockets.length, 1);
-  sockets[0].readyState = 1;
-  const stopResponse = await durableObject.fetch(new Request('https://durable-object.test/stop'));
-  assert.equal(stopResponse.status, 200);
-  assert.equal(sockets[0].closeCalls.length, 1);
-  assert.equal(durableObject.connectionState, 'STOPPED');
+  assert.equal(sockets.length, 0);
+  assert.equal(storage.alarmAt, null);
 });
 
-test('alarm() re-attempts a connection, the same mechanism Cloudflare uses to wake a hibernated Durable Object', async () => {
-  const { durableObject, sockets } = makeDO();
-  await durableObject.alarm();
-  assert.equal(sockets.length, 1);
+test('the /stop route still cleanly closes any existing socket and never writes storage', async () => {
+  const { durableObject, storage } = makeDO();
+  const socket = new FakeSocket();
+  socket.readyState = 1;
+  durableObject.socket = socket;
+  const stopResponse = await durableObject.fetch(new Request('https://durable-object.test/stop'));
+  assert.equal(stopResponse.status, 200);
+  assert.equal(socket.closeCalls.length, 1);
+  assert.equal(durableObject.connectionState, 'STOPPED');
+  assert.equal(storage.map.size, 0);
 });

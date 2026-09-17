@@ -16,6 +16,21 @@ import { persistStreamMessage } from '../operations/bet365-websocket-proxy.js';
 // unit-tested in plain Node: the WebSocket constructor and the storage/alarm surface are the only
 // Workers-runtime primitives it touches, both injectable via options for tests.
 
+// P0 2026-09-17 (real CEO emergency: Cloudflare billed $27,411.91 for Aug 17 - Sep 16, 2026,
+// $27,229.00 of it "Durable Objects Storage Rows Written" -- ~$2,000/day and climbing). This is
+// the only class in the entire codebase that touches state.storage (grep-confirmed). Root cause:
+// persistStatus() below called this.state.storage.put() unconditionally on every single websocket
+// message (not just Bet365 ones, not just state transitions), for as long as this instance's
+// always-on connection to odds-api.io's live feed stayed open -- a busy live feed across every
+// concurrent football match produces enough messages to explain millions of row-writes a month.
+// FAIL_CLOSED_COST_EMERGENCY hard-stops every write, every new connection and every alarm
+// reschedule: it is the single gate every method below checks first. This does NOT delete any
+// already-written data (state.storage.get / KV reads for /status still work) -- it only stops
+// new writes and new connections, per explicit owner instruction to preserve evidence while
+// finding and fixing the real root cause (batching/throttling persistStatus() instead of calling
+// it per-message) before ever re-enabling this.
+const FAIL_CLOSED_COST_EMERGENCY = true;
+
 const RECONNECT_BASE_DELAY_MS = 5000;
 const RECONNECT_MAX_DELAY_MS = 5 * 60 * 1000;
 const RECONNECT_MAX_ATTEMPTS_FOR_BACKOFF = 6;
@@ -56,12 +71,18 @@ class Bet365LiveStreamDurableObject {
   }
 
   async alarm() {
+    if (FAIL_CLOSED_COST_EMERGENCY) { this.disconnect('fail_closed_cost_emergency'); return; }
     await this.ensureConnected();
   }
 
   isOpen() { return Number(this.socket?.readyState) === 1; }
 
   async ensureConnected(nowMs = Date.now()) {
+    if (FAIL_CLOSED_COST_EMERGENCY) {
+      this.disconnect('fail_closed_cost_emergency');
+      this.connectionState = 'FAIL_CLOSED_COST_EMERGENCY';
+      return { ok: false, reason: 'FAIL_CLOSED_COST_EMERGENCY' };
+    }
     if (this.socket && this.isOpen()) return { ok: true, alreadyOpen: true };
     if (this.knownUpstreamRateLimit) {
       const cooldown = await this.knownUpstreamRateLimit(this.env, nowMs).catch(() => null);
@@ -106,7 +127,7 @@ class Bet365LiveStreamDurableObject {
       const isBet365 = Boolean(msg) && text(msg.bookie).toLowerCase() === 'bet365';
       if (isBet365) {
         this.bet365Messages += 1;
-        if (['updated', 'created'].includes(text(msg.type))) {
+        if (!FAIL_CLOSED_COST_EMERGENCY && ['updated', 'created'].includes(text(msg.type))) {
           this.persistMessage(this.env, msg, Date.now()).catch(() => null);
         }
       }
@@ -137,6 +158,7 @@ class Bet365LiveStreamDurableObject {
   }
 
   async scheduleAlarm(delayMs) {
+    if (FAIL_CLOSED_COST_EMERGENCY) return;
     if (!this.state?.storage?.setAlarm) return;
     try { await this.state.storage.setAlarm(Date.now() + Math.max(1000, Number(delayMs) || ALARM_INTERVAL_MS)); } catch { /* best-effort scheduling */ }
   }
@@ -145,7 +167,7 @@ class Bet365LiveStreamDurableObject {
     const status = {
       schemaVersion: 1,
       updatedAt: new Date().toISOString(),
-      mode: 'BET365_DURABLE_LIVE_STREAM',
+      mode: FAIL_CLOSED_COST_EMERGENCY ? 'FAIL_CLOSED_COST_EMERGENCY' : 'BET365_DURABLE_LIVE_STREAM',
       bookmaker: 'Bet365',
       connectionState: this.connectionState,
       reconnectAttempts: this.reconnectAttempts,
@@ -157,6 +179,7 @@ class Bet365LiveStreamDurableObject {
       lastError: this.lastError,
       safety: { bet365Only: true, noFabricatedOdds: true, humanReviewRequired: true, noAutoBetting: true }
     };
+    if (FAIL_CLOSED_COST_EMERGENCY) return status;
     if (this.state?.storage?.put) { try { await this.state.storage.put(STATUS_KEY, status); } catch { /* best-effort */ } }
     if (this.env?.LIVE_KV?.put) { try { await this.env.LIVE_KV.put(STATUS_KEY, JSON.stringify(status), { expirationTtl: 24 * 60 * 60 }); } catch { /* best-effort */ } }
     return status;
