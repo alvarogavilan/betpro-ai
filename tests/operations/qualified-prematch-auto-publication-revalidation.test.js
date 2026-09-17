@@ -91,6 +91,51 @@ test('publishOne still requires the base publicationBlockers gate before ever re
   assert.ok(blockers.includes('BET365_VERIFICATION_REQUIRED'));
 });
 
+// 2026-09-17 (real CEO report: "sigo sin recibir a Telegram los resultados de todos los picks"):
+// publishOne() used to always flip the record's state to SHADOW_APPROVED_FOR_BOTH regardless of
+// whether the premium Telegram send actually succeeded. That put a record whose original
+// announcement failed into automatic-shadow-settlement.js's APPROVED_STATES, so it later got a
+// real verdict computed but its result was silently dropped forever (NO_ORIGINAL_PUBLIC_DESTINATION),
+// since no successful delivery was ever recorded. This locks in the fix: on a failed premium send,
+// the record must stay in SHADOW_PENDING_HUMAN_REVIEW so the very next cron tick retries the real
+// send, instead of being handed off to settlement with nothing to notify.
+test('publishOne keeps a record retryable (does not fake-approve it) when the premium Telegram send actually fails', async () => {
+  const store = new Map();
+  const env = {
+    LIVE_KV: { async get(key) { return store.has(key) ? store.get(key) : null; }, async put(key, value) { store.set(key, value); } },
+    BETPRO_TELEGRAM_PREMIUM_CHAT_ID: '-100999', BETPRO_TELEGRAM_BOT_TOKEN: 'bot-token'
+  };
+  const originalFetch = globalThis.fetch;
+  let telegramCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('api.telegram.org')) {
+      telegramCalls += 1;
+      if (telegramCalls === 1) return { ok: false, status: 500, json: async () => ({ description: 'Internal Server Error' }) };
+      return { ok: true, json: async () => ({ ok: true, result: { message_id: 777, chat: { id: '-100999' } } }) };
+    }
+    return { ok: false, json: async () => ({}) };
+  };
+  try {
+    const record = footballRecord();
+    const key = 'betpro:shadow:picks:rec-bunyodkor';
+    const verifier = async () => ({ ok: true, blockers: [], verified: { decimalOdd: 2.08 } });
+
+    const firstAttempt = await publishOne(env, key, record, NOW, { exactQuoteVerifier: verifier });
+    assert.equal(firstAttempt.premium.ok, false, 'the mocked first send must actually fail');
+    const afterFailure = JSON.parse(store.get(key));
+    assert.equal(afterFailure.state, 'SHADOW_PENDING_HUMAN_REVIEW', 'a failed original send must never be treated as approved/delivered');
+    assert.equal(afterFailure.humanReviewApproved, undefined, 'must not silently flip approval flags on a failed send');
+
+    const secondAttempt = await publishOne(env, key, afterFailure, NOW + 60_000, { exactQuoteVerifier: verifier });
+    assert.equal(secondAttempt.premium.ok, true, 'the next tick must actually retry and succeed once the send works');
+    const afterSuccess = JSON.parse(store.get(key));
+    assert.equal(afterSuccess.state, 'SHADOW_APPROVED_FOR_BOTH');
+    assert.equal(telegramCalls, 2, 'must not have skipped or duplicated the retry');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('publishOne proceeds to a normal publish when the final revalidation genuinely passes (no regression)', async () => {
   const store = new Map();
   const env = { LIVE_KV: {
