@@ -40,6 +40,19 @@ async function reviewRadarResponse(env){const report=await buildPrematchReviewRa
 async function reviewRadarStatusResponse(env){const report=await readPrematchReviewRadarStatus(env);return json({ok:Boolean(report),mode:'MANDATORY_PREMATCH_REVIEW_RADAR_STATUS',status:report});}
 export default{
  fetch(request,env,ctx){const path=new URL(request.url).pathname;if(path==='/health/rapid-sports-evidence')return rapidSportsHealth(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/ceo-now')return ceoNowResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-opportunities')return opportunitiesResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-now')return nowResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/rapid-sports-status')return statusResponse(env);if(path==='/health/prematch-review-radar')return reviewRadarResponse(env).catch(error=>json({ok:false,error:String(error?.message||error)},500));if(path==='/health/prematch-review-radar/status')return reviewRadarStatusResponse(env);return runtime.fetch(request,env,ctx);},
- scheduled(controller,env,ctx){const base=runtime.scheduled(controller,env,ctx);const chain=Promise.resolve(base).catch(()=>null).then(()=>runRapidCycle(env)).catch(()=>null).then(()=>runRapidPrematchCycle(env)).catch(()=>null).then(()=>buildPrematchReviewRadar(env,{maxRows:50})).catch(()=>null).then(()=>runFootballBacktestEnsembleCronCycle(env)).catch(()=>null);if(ctx?.waitUntil){ctx.waitUntil(chain);return;}return chain;}
+ // 2026-09-17 (real structural risk found while investigating a stalled backtest lab checkpoint):
+ // runFootballBacktestEnsembleCronCycle used to sit as the LAST .then() in this chain, behind
+ // runtime.scheduled() (v55's own deep chain), runRapidCycle, and runRapidPrematchCycle -- a real
+ // network-bound step (API-Football history fetches, warehouse builds, opportunity scoring, a CEO
+ // Telegram pulse). This is the exact same tail-of-a-long-chain exposure worker.js's own scheduled()
+ // already documents having root-caused for a missed daily good-morning message ("si esa cadena no
+ // terminaba a tiempo... nunca se llegaba a la última línea"), and wrangler.toml's real
+ // `[limits] cpu_ms = 120000` budget makes it a genuine constraint here too, not a hypothetical one.
+ // The ensemble cycle spends zero API-Football requests of its own (it only reads warehouse rows
+ // already ingested separately) so it has no reason to be gated behind, or to gate, the rest of
+ // this chain -- running it concurrently via Promise.all guarantees it gets an independent shot at
+ // executing every single cron tick, regardless of how long the real-network rapid/prematch
+ // pipeline takes.
+ scheduled(controller,env,ctx){const ensemble=Promise.resolve().then(()=>runFootballBacktestEnsembleCronCycle(env)).catch(()=>null);const base=runtime.scheduled(controller,env,ctx);const chain=Promise.resolve(base).catch(()=>null).then(()=>runRapidCycle(env)).catch(()=>null).then(()=>runRapidPrematchCycle(env)).catch(()=>null).then(()=>buildPrematchReviewRadar(env,{maxRows:50})).catch(()=>null);const combined=Promise.all([ensemble,chain]);if(ctx?.waitUntil){ctx.waitUntil(combined);return;}return combined;}
 };
 export{rapidSportsNow,liveStatusAgeSeconds,bestLiveReview,ceoNowResponse,runRapidPrematchCycle,opportunitiesResponse,nowResponse,statusResponse,reviewRadarResponse,reviewRadarStatusResponse};
