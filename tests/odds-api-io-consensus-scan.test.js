@@ -225,6 +225,11 @@ test('peer-bookmaker counting and mode selection are retired: always Bet365-refe
 
 // 2026-09-03 (issue #837, owner-authorized Bet365-only policy): the candidate's own real peers
 // (Peer One/Peer Two) are irrelevant either way now -- Bet365 alone always suffices to accept.
+// The old ">=9" threshold dated back to c6cb1825 (2026-08-03), when consensus could still combine
+// odds from multiple real bookmakers (e.g. 3 bookmakers x 3 match_winner selections = 9+ rows).
+// Since #837 excluded peers globally, bet365ProtectedMarkets() below (ML=3 + Double Chance=3 +
+// DNB=2) can only ever produce exactly 8 real rows from Bet365 alone -- verified by running this
+// exact fixture through the real fetchOddsApiIoConsensusFeed().
 test('accepts active consensus from Bet365 alone; the candidate\'s own peers never survive into it', async () => {
   const candidates = [{ id:'1', homeTeam:'Home', awayTeam:'Away', startsAt:'2026-07-14T20:00:00.000Z', odds:peerOdds }];
   const requested = [];
@@ -236,7 +241,7 @@ test('accepts active consensus from Bet365 alone; the candidate\'s own peers nev
   assert.equal(result.events.length, 1);
   assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
   for(const bookmaker of ['Peer One','Peer Two']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false,'peers never survive under Bet365-only');
-  assert.ok(result.events[0].odds.length >= 9);
+  assert.equal(result.events[0].odds.length, 8);
   assert.equal(result.events[0].consensusMarket,'match_winner');
   assert.equal(result.discovery.mode, 'active_consensus_plus_bet365_reference');
   assert.equal(result.discovery.bet365RequestOnly, true);
@@ -274,7 +279,7 @@ test('a wide bookmaker basket configured in env is ignored; only Bet365 is reque
   assert.equal(result.discovery.bookmakerRequests,1);
   assert.equal(hasCompleteMatchWinner(result.events[0].odds,'Bet365'),true);
   for(const bookmaker of ['SingBet','Unibet']) assert.equal(result.events[0].odds.some(row=>row.bookmaker===bookmaker),false,'peers in the payload never survive under Bet365-only');
-  assert.ok(result.events[0].odds.length >= 9);
+  assert.equal(result.events[0].odds.length, 8);
   assert.equal(result.events[0].odds.every(row=>row.market&&row.selection&&row.bookmaker&&row.decimalOdd>1),true);
 });
 
