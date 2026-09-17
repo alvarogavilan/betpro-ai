@@ -101,7 +101,20 @@ test('reports insufficient coverage without adding a new publishability veto', (
   assert.equal(radar.marketCoverage.completeForPick, false);
 });
 
-test('does not manufacture a thesis or market recommendation without meaningful momentum', () => {
+// A market recommendation requiring a dominant side (which team, not just how much action) can
+// never be manufactured without real directional momentum -- these are the only ones checked
+// here. next_goal/team_to_score/total_goals_live/first_half_total_goals_live/btts_live/
+// asian_handicap_live all require knowing which side to back.
+const DIRECTIONAL_MARKETS = ['next_goal', 'team_to_score', 'total_goals_live', 'first_half_total_goals_live', 'btts_live', 'asian_handicap_live'];
+
+// 2026-09-12 (1ba8df3d, "allow market-specific pace signals with partial stats"): corners_live/
+// shots_live/cards_live can also fire as non-directional TOTALS candidates from real aggregate
+// match pace alone (marketSpecificPaceSignal:true, momentumScore/confidence null) -- a busy,
+// evenly-matched game is a legitimate reason to review an Over corners/shots line even with zero
+// directional advantage. This never fabricates a thesis (suggestedThesis/dominantSide-driven
+// direction) and never auto-publishes: every candidate here still requires a real Bet365 quote
+// and human review (PENDING_MARKET_QUOTE, bet365Required, humanReviewRequired all true).
+test('does not manufacture a directional thesis or market recommendation without meaningful momentum', () => {
   const balanced = liveEvent({
     liveStats: {
       home: { xg: 0.8, shotsOnTarget: 3, totalShots: 8, dangerousAttacks: 24, corners: 3, possession: 50 },
@@ -111,11 +124,14 @@ test('does not manufacture a thesis or market recommendation without meaningful 
   const radar = buildLiveRadar(balanced);
   assert.equal(radar.allowed, true);
   assert.equal(radar.suggestedThesis, null);
+  assert.equal(radar.dominantSide, null);
   assert.ok(radar.advisories.includes('LIVE_MOMENTUM_INSUFFICIENT'));
-  assert.deepEqual(radar.recommendedMarkets, []);
+  assert.ok(radar.recommendedMarkets.every(item => !DIRECTIONAL_MARKETS.includes(item.market)), 'only non-directional pace-based totals markets may appear, never a directional one');
+  assert.ok(radar.recommendedMarkets.every(item => item.evidence.marketSpecificPaceSignal === true && item.confidence === null), 'every surviving candidate must be pace-based evidence, never a fabricated momentum-driven one');
+  assert.ok(radar.recommendedMarkets.every(item => item.status === 'PENDING_MARKET_QUOTE' && item.bet365Required === true && item.humanReviewRequired === true));
 });
 
-test('does not promote a one-signal anomaly into a candidate', () => {
+test('does not promote a one-signal anomaly into a directional candidate', () => {
   const radar = buildLiveRadar(liveEvent({
     liveStats: {
       home: { xg: 1.6, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 20, corners: 3, possession: 50 },
@@ -124,7 +140,8 @@ test('does not promote a one-signal anomaly into a candidate', () => {
   }));
   assert.ok(radar.signalCount < 2);
   assert.equal(radar.suggestedThesis, null);
-  assert.deepEqual(radar.recommendedMarkets, []);
+  assert.ok(radar.recommendedMarkets.every(item => !DIRECTIONAL_MARKETS.includes(item.market)), 'only non-directional pace-based totals markets may appear, never a directional one');
+  assert.ok(radar.recommendedMarkets.every(item => item.evidence.marketSpecificPaceSignal === true && item.confidence === null), 'every surviving candidate must be pace-based evidence, never a fabricated momentum-driven one');
 });
 
 test('is neutral for prematch events', () => {
