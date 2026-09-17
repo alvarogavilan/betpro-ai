@@ -1,4 +1,7 @@
-# Deployment marker: x-growth-contextual-outreach-2026-09-13-v32
+# EMERGENCY COST-SAFE PRODUCTION CONFIG — 2026-09-17
+# Cloudflare billing incident #02331941. Scheduled execution is deliberately disabled in source
+# so a future Git deploy cannot silently recreate the four production cron triggers removed by CEO.
+# Keep HTTP/read paths available while the Durable Objects write incident is investigated.
 name = "betpro-ai-os-dev"
 main = "src/runtime/live-prematch-entrypoint-v81.js"
 compatibility_date = "2026-07-09"
@@ -10,10 +13,10 @@ preview_urls = true
 cpu_ms = 120000
 
 [vars]
-BETPRO_RUNTIME_BUILD = "live-bet365-only-user-authorized-2026-09-02-v1"
+BETPRO_RUNTIME_BUILD = "cost-safe-emergency-2026-09-17-v1"
 BETPRO_FEED_PROVIDER = "the-odds-api"
 BETPRO_FEED_PROVIDER_ENABLED = "true"
-BETPRO_CRON_ENABLED = "true"
+BETPRO_CRON_ENABLED = "false"
 BETPRO_CRON_DRY_RUN = "true"
 BETPRO_LEGACY_CRON_ENABLED = "false"
 BETPRO_CRON_DAY_INTERVAL_MINUTES = "60"
@@ -32,17 +35,6 @@ BETPRO_THE_ODDS_API_ODDS_SPORT_LIMIT = "40"
 BETPRO_BET365_FOOTBALL_MIRROR_EVENT_LIMIT = "40"
 BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED = "false"
 BETPRO_HISTORY_DAILY_REQUEST_BUDGET = "25"
-# 2026-09-12 (explicit CEO request: "asegúrate que se compara todo con nuestra base de datos,
-# si no está completa sigue hasta hacerlo"): real production evidence showed the historical
-# database completely empty (coverage.baseline.observedSeasons: 0, seasons: [], competitions: [])
-# because historicalQuotaPolicy() (api-football-quota-guard.js) requires BETPRO_API_FOOTBALL_
-# DAILY_LIMIT>0 AND BETPRO_API_FOOTBALL_RESERVED_FOR_OPERATIONS strictly below it to ever enable
-# historical backfill at all -- neither var was ever configured, so historical-backfill-admin.js's
-# readiness always reported HISTORICAL_QUOTA_NOT_EXPLICITLY_ENABLED regardless of real API-Football
-# capacity. 75000 matches the account's own confirmed real Ultra-plan daily limit (issue #837, CEO
-# comment: "Plan: Ultra, Daily limit: 75,000"); reserving 74000 for live/prematch/settlement leaves
-# real headroom strictly above the already-separately-capped 25/day history lane (line above),
-# never competing with operational lanes for capacity.
 BETPRO_API_FOOTBALL_DAILY_LIMIT = "75000"
 BETPRO_API_FOOTBALL_RESERVED_FOR_OPERATIONS = "74000"
 BETPRO_X_MARKETING_QUEUE_ENABLED = "true"
@@ -62,7 +54,7 @@ BETPRO_X_ACCOUNT_USER_ID = ""
 BETPRO_PRIVATE_REVIEW_AUTOMATION_ENABLED = "true"
 BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = "25"
 BETPRO_CURRENT_TEAM_NEWS_MAX_PER_CYCLE = "2"
-BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "true"
+BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED = "false"
 BETPRO_LIVE_PRIVATE_REVIEW_LIMIT = "8"
 BETPRO_LIVE_SCAN_LIMIT = "20"
 BETPRO_LIVE_BET365_QUERY_LIMIT = "8"
@@ -71,13 +63,6 @@ BETPRO_BET365_FALLBACK_EVENT_LIMIT = "8"
 BETPRO_TARGETED_LIVE_HISTORY_ENABLED = "true"
 BETPRO_GLOBAL_MIN_ODDS = "1.40"
 BETPRO_CEO_LIVE_MIN_ODDS = "1.40"
-# 2026-09-13 (explicit CEO order: "los picks live... no los apruebo yo, envíalos directamente al
-# grupo premium, y gratis-Twitter los que sean mejores"): flipped on so runDirectLivePublication()
-# (live-direct-publication-policy.js) auto-sends every fully-evidenced, committee-approved,
-# Bet365-verified LIVE pick straight to the premium Telegram group, with the best (probability
-# >=0.62, capped per day) also mirrored to free Telegram/X. pick-review-handoff.js's
-# deliverPendingRecord() now skips the manual CEO-approval Telegram ping for LIVE records once
-# this is true, so the same record is never both auto-published AND sent for manual approval.
 BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED = "true"
 BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED = "false"
 BETPRO_LIVE_FAST_SCAN_LIMIT = "20"
@@ -89,21 +74,10 @@ BETPRO_PLAYER_PROP_SCAN_ENABLED = "true"
 BETPRO_PLAYER_PROP_SCAN_INTERVAL_SECONDS = "60"
 BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "2026-09-08-full-active-football-funnel-v1"
 BETPRO_FORCE_GOVERNED_SCAN_MAX_ATTEMPTS = "3"
-BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"
+BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"
 BETPRO_AUTO_SETTLEMENT_ENABLED = "true"
 BETPRO_AUTO_SETTLEMENT_LIMIT = "5"
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_ENABLED = "true"
-# 2026-09-15 (real CEO order: "si el problema es que no tenemos una base de datos... enorme;
-# debes buscar la manera que tengas muchos más datos, sin que nos interfiera en la creación de
-# picks"): each of these per-cycle budgets is already hard-capped in its own module (see
-# boundedBudget()/boundedRequestBudget() in private-football-warehouse-backfill.js,
-# private-football-daily-refresh-v3.js, private-venue-altitude-backfill.js,
-# private-fixture-weather-backfill.js, private-team-season-statistics-backfill.js, and
-# idleWarehouseBudget()/quotelessWarehouseBudget() in live-prematch-entrypoint-v52.js) and every
-# request they make is tagged lane:'backfill', which api-football-backpressure.js throttles
-# separately from (and never at the expense of) the live/prematch/settlement lanes -- raising
-# these to each module's own maximum only speeds up filling the SAME already-safe budget, it can
-# never compete with pick generation for quota.
 BETPRO_PRIVATE_WAREHOUSE_BACKFILL_MAX_REQUESTS_PER_CYCLE = "12"
 BETPRO_PRIVATE_WAREHOUSE_DAILY_REFRESH_MAX_REQUESTS = "6"
 BETPRO_PRIVATE_VENUE_ALTITUDE_BACKFILL_ENABLED = "true"
@@ -116,27 +90,8 @@ BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_ENABLED = "true"
 BETPRO_PRIVATE_WAREHOUSE_IDLE_FAST_MAX_REQUESTS = "8"
 BETPRO_PRIVATE_WAREHOUSE_QUOTELESS_FAST_MAX_REQUESTS = "2"
 BETPRO_LIVE_SKIP_PREMATCH_FEED = "false"
-# 2026-09-15 (explicit CEO instruction: "el laboratorio debe consumir la base de datos interna que
-# tenemos, no hay necesidad de gastar API"; "todas las ligas del mundo, menores y mayores"; "el
-# laboratorio tiene que actuar automáticamente"). Reads only from private-football-warehouse.js
-# (already filled automatically and safely by BETPRO_PRIVATE_WAREHOUSE_* above, world-wide, no
-# majors-only filter) and auto-discovers every real competition+season already ingested there --
-# spends zero API-Football requests of its own.
-BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED = "true"
-# 2026-09-15 (real CEO order: "quiero que alcances millones de picks ficticios y saques un %
-# altísimo de acierto"). The ensemble cycle itself spends zero API-Football requests -- it only
-# reads season-fixture/team-history rows the warehouse backfill above already ingested -- so
-# raising its own throughput has no interaction with the live/prematch/settlement request budget
-# at all. This is the code's own current maximum (runFootballBacktestEnsembleCronCycle caps at
-# 10 seasons every 10 minutes, up from 5 every hour): a pure config change, never a relaxed
-# confirmation threshold -- confirmedCount only grows because more real chronological
-# walk-forward samples exist, never by fabricating trials or lowering the reliability floor.
+BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED = "false"
 BETPRO_BACKTEST_ENSEMBLE_MAX_SEASONS_PER_RUN = "10"
-# 2026-09-15 (real CEO report: "al final de cada día... que aparezcan todos los picks del día,
-# junto a las unidades sumadas o perdidas... una frase motivadora... para... distinguir donde
-# empiezan los nuevos picks del día siguiente"). Runs once per Madrid calendar day (idempotent via
-# KV claim), summarizing every publicly-delivered, settled pick with a units tally and a closing
-# line, to both Telegram channels and X.
 BETPRO_DAILY_DIGEST_ENABLED = "true"
 
 [[kv_namespaces]]
@@ -145,5 +100,5 @@ binding = "LIVE_KV"
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 
-[triggers]
-crons = ["* * * * *", "10,25,40,55 * * * *", "7 * * * *", "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"]
+# IMPORTANT: no [triggers] block while billing incident #02331941 is under investigation.
+# Re-enable scheduled execution only after a bounded cost model and write circuit breaker are proven.
