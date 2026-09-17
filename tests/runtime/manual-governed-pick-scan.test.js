@@ -58,7 +58,11 @@ test('production config preserves the current bounded governed scan and both lan
   // third-source fallback this flag controlled is now permanently disabled everywhere (see
   // apiFootballThirdSourceAttemptLimit() in odds-api-io-selected-consensus.js), so it's off here too.
   assert.match(config,/^BETPRO_MANUAL_PREMATCH_API_FOOTBALL_FALLBACK_ENABLED\s*=\s*"false"$/m);
-  assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED\s*=\s*"false"$/m);
+  // Stable "true" since cb16789c (2026-08-11), well before and unaffected by the 2026-09-03
+  // Bet365-only retirement and its 2026-09-10 owner-authorized reactivation (c3444388) --
+  // exclusivity is enforced inside the audit's own code (bookmaker=Bet365 forced, peer discovery
+  // permanently disabled), not by this cron flag. See tests/manual-prematch-next-24h-fallback.test.js.
+  assert.match(config,/^BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED\s*=\s*"true"$/m);
   assert.match(config,/^BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED\s*=\s*"true"$/m);
   // 2026-09-05 (owner directive): PREMATCH re-enabled now that Bet365-only is globally live
   // (#1333) and the centralized API-Football daily-quota reservation (#1330) protects

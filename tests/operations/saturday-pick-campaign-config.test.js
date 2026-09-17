@@ -13,7 +13,11 @@ test('current governed campaign preserves Bet365 consensus and dry-run safety',(
   // e.g. "live-three-bookmaker-consensus-2026-09-02-r2") -- match just the required date shape.
   assert.match(wrangler,/# Deployment marker: .+-\d{4}-\d{2}-\d{2}(-.+)?/);
   assert.match(wrangler,/BETPRO_FORCE_GOVERNED_SCAN_ONCE_VERSION = "\d{4}-\d{2}-\d{2}-.+"/);
-  assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "false"/);
+  // Stable "true" since cb16789c (2026-08-11), well before and unaffected by the 2026-09-03
+  // Bet365-only retirement and its 2026-09-10 owner-authorized reactivation (c3444388) --
+  // exclusivity is enforced inside the audit's own code (bookmaker=Bet365 forced, peer discovery
+  // permanently disabled), not by this cron flag. See tests/manual-prematch-next-24h-fallback.test.js.
+  assert.match(wrangler,/BETPRO_MANUAL_PREMATCH_AUDIT_CRON_ENABLED = "true"/);
   // 2026-09-05 (owner directive): the dedicated "7 * * * *" PREMATCH cron, dropped on 2026-08-30
   // alongside the (since-reversed) LIVE-only hard-stop, is restored here -- PREMATCH's own hourly
   // acquisition tick was otherwise permanently unreachable even after BETPRO_LIVE_SKIP_PREMATCH_FEED
