@@ -1,20 +1,13 @@
 import { buildBet365WebSocketUrl } from '../ingestion/odds-api-io-bet365-websocket-capability.js';
 import { persistStreamMessage } from '../operations/bet365-websocket-proxy.js';
 
-// P0 2026-09-11 (CEO directive: "quiero tener a Bet365 como si yo estuviera dentro siguiendo
-// cualquier evento al segundo... todo por funcionamiento propio sin depender de nada"). The
-// on-demand proxy in bet365-websocket-proxy.js only stays connected for as long as some external
-// client keeps its own socket open -- nobody does that autonomously. A Cloudflare Durable Object
-// is the one primitive that can hold a single, always-on outbound connection to odds-api.io's
-// real Bet365 websocket feed (wss://api.odds-api.io/v3/ws) independent of any inbound request,
-// reconnecting on its own with backoff, persisting every real Bet365 market update the instant it
-// arrives via the SAME persistStreamMessage() the on-demand proxy already uses -- never a second,
-// divergent persistence path. This requires BOTH odds-api.io websocket access (currently refused,
-// same free-plan limitation blocking the 500-req/day REST cap) and Cloudflare's Workers Paid plan
-// (Durable Objects do not exist on the free Workers plan) -- neither is active yet as of writing.
-// This class is deliberately self-contained and network-free at construction time so it can be
-// unit-tested in plain Node: the WebSocket constructor and the storage/alarm surface are the only
-// Workers-runtime primitives it touches, both injectable via options for tests.
+// EMERGENCY COST QUARANTINE — 2026-09-17 / Cloudflare case #02331941
+// This Durable Object previously persisted status on every websocket message and scheduled
+// recurring alarms. During the billing investigation it MUST fail closed even if a stale
+// deployment/config accidentally exposes a binding or calls /start. Re-enabling requires BOTH
+// an explicit code change here and a reviewed deployment; an environment variable alone cannot
+// bypass this guard.
+const EMERGENCY_DURABLE_OBJECT_QUARANTINE = true;
 
 const RECONNECT_BASE_DELAY_MS = 5000;
 const RECONNECT_MAX_DELAY_MS = 5 * 60 * 1000;
@@ -37,17 +30,30 @@ class Bet365LiveStreamDurableObject {
     this.persistMessage = options.persistMessage || persistStreamMessage;
     this.knownUpstreamRateLimit = options.knownUpstreamRateLimit || null;
     this.socket = null;
-    this.connectionState = 'IDLE';
+    this.connectionState = EMERGENCY_DURABLE_OBJECT_QUARANTINE ? 'QUARANTINED' : 'IDLE';
     this.reconnectAttempts = 0;
     this.messages = 0;
     this.bet365Messages = 0;
     this.lastSeq = null;
     this.lastMessageAt = null;
     this.lastCloseCode = null;
-    this.lastError = null;
+    this.lastError = EMERGENCY_DURABLE_OBJECT_QUARANTINE ? 'EMERGENCY_COST_QUARANTINE' : null;
+  }
+
+  quarantineResponse() {
+    return new Response(JSON.stringify({
+      ok: false,
+      quarantined: true,
+      error: 'EMERGENCY_COST_QUARANTINE',
+      case: '02331941',
+      writesDisabled: true,
+      alarmsDisabled: true,
+      websocketDisabled: true
+    }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   }
 
   async fetch(request) {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return this.quarantineResponse();
     const url = new URL(request.url);
     if (url.pathname === '/status') return this.statusResponse();
     if (url.pathname === '/start') { await this.ensureConnected(); return this.statusResponse(); }
@@ -56,12 +62,14 @@ class Bet365LiveStreamDurableObject {
   }
 
   async alarm() {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return;
     await this.ensureConnected();
   }
 
   isOpen() { return Number(this.socket?.readyState) === 1; }
 
   async ensureConnected(nowMs = Date.now()) {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return { ok: false, quarantined: true, reason: 'EMERGENCY_COST_QUARANTINE' };
     if (this.socket && this.isOpen()) return { ok: true, alreadyOpen: true };
     if (this.knownUpstreamRateLimit) {
       const cooldown = await this.knownUpstreamRateLimit(this.env, nowMs).catch(() => null);
@@ -92,6 +100,7 @@ class Bet365LiveStreamDurableObject {
   }
 
   wireSocket(socket) {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return;
     socket.addEventListener('open', () => {
       this.connectionState = 'OPEN';
       this.reconnectAttempts = 0;
@@ -128,15 +137,17 @@ class Bet365LiveStreamDurableObject {
   disconnect(reason = 'stopped') {
     try { this.socket?.close?.(1000, reason); } catch { /* best-effort close */ }
     this.socket = null;
-    this.connectionState = 'STOPPED';
+    this.connectionState = EMERGENCY_DURABLE_OBJECT_QUARANTINE ? 'QUARANTINED' : 'STOPPED';
   }
 
   async scheduleReconnect() {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return;
     this.reconnectAttempts += 1;
     await this.scheduleAlarm(reconnectDelayMs(this.reconnectAttempts));
   }
 
   async scheduleAlarm(delayMs) {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return;
     if (!this.state?.storage?.setAlarm) return;
     try { await this.state.storage.setAlarm(Date.now() + Math.max(1000, Number(delayMs) || ALARM_INTERVAL_MS)); } catch { /* best-effort scheduling */ }
   }
@@ -145,7 +156,7 @@ class Bet365LiveStreamDurableObject {
     const status = {
       schemaVersion: 1,
       updatedAt: new Date().toISOString(),
-      mode: 'BET365_DURABLE_LIVE_STREAM',
+      mode: EMERGENCY_DURABLE_OBJECT_QUARANTINE ? 'EMERGENCY_COST_QUARANTINE' : 'BET365_DURABLE_LIVE_STREAM',
       bookmaker: 'Bet365',
       connectionState: this.connectionState,
       reconnectAttempts: this.reconnectAttempts,
@@ -155,14 +166,16 @@ class Bet365LiveStreamDurableObject {
       lastMessageAt: this.lastMessageAt,
       lastCloseCode: this.lastCloseCode,
       lastError: this.lastError,
-      safety: { bet365Only: true, noFabricatedOdds: true, humanReviewRequired: true, noAutoBetting: true }
+      safety: { bet365Only: true, noFabricatedOdds: true, humanReviewRequired: true, noAutoBetting: true, emergencyWritesDisabled: EMERGENCY_DURABLE_OBJECT_QUARANTINE }
     };
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return status;
     if (this.state?.storage?.put) { try { await this.state.storage.put(STATUS_KEY, status); } catch { /* best-effort */ } }
     if (this.env?.LIVE_KV?.put) { try { await this.env.LIVE_KV.put(STATUS_KEY, JSON.stringify(status), { expirationTtl: 24 * 60 * 60 }); } catch { /* best-effort */ } }
     return status;
   }
 
   async statusResponse() {
+    if (EMERGENCY_DURABLE_OBJECT_QUARANTINE) return this.quarantineResponse();
     let status = null;
     if (this.state?.storage?.get) { try { status = await this.state.storage.get(STATUS_KEY); } catch { status = null; } }
     if (!status) status = { connectionState: this.connectionState, messages: this.messages, bet365Messages: this.bet365Messages };
@@ -170,5 +183,5 @@ class Bet365LiveStreamDurableObject {
   }
 }
 
-export { Bet365LiveStreamDurableObject, STATUS_KEY, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS };
+export { Bet365LiveStreamDurableObject, STATUS_KEY, reconnectDelayMs, RECONNECT_BASE_DELAY_MS, RECONNECT_MAX_DELAY_MS, ALARM_INTERVAL_MS, EMERGENCY_DURABLE_OBJECT_QUARANTINE };
 export default Bet365LiveStreamDurableObject;
