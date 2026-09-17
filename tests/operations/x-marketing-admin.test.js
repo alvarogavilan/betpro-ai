@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleXMarketingAdmin, runScheduledXMarketing } from '../../src/operations/x-marketing-admin.js';
 import { buildFollowRecommendations } from '../../src/marketing/x-discovery.js';
+import { listMarketingQueue } from '../../src/marketing/x-marketing-os.js';
 
 function memoryKv() {
   const values = new Map();
@@ -83,6 +84,19 @@ test('scheduled cycle runs the follower-growth discovery pass alongside the exis
   assert.equal(result.growthCycle.ok, false);
   assert.equal(result.growthCycle.ran, false);
   assert.ok(result.growthCycle.blockers.includes('X_AUTOMATIC_POLICY_DISABLED'));
+});
+
+// 2026-09-17 (real finding: worker.scheduled() -- which reaches this function on every real cron
+// tick -- and x-growth-engine-v2.js's scheduleFollowerGrowthPost, invoked directly on the same
+// "* * * * *" default tick in live-prematch-entrypoint-v50.js's runDefaultScheduledCycle, both
+// automatically enqueued content into the SAME shared daily-limit queue, silently competing for
+// it). The automatic call into the older scheduleAutomaticGrowthPost is retired from this cron
+// path -- the manual /api/admin/marketing/x/schedule-growth route still calls it deliberately.
+test('the automatic cron path no longer enqueues its own scheduleAutomaticGrowthPost post (retired to stop competing with x-growth-engine-v2 for the same daily cap)', async () => {
+  const runtime = env({ BETPRO_X_MARKETING_QUEUE_ENABLED: 'true', BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED: 'true' });
+  await runScheduledXMarketing(runtime, { fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ data: [], includes: {} }) }) });
+  const { queue } = await listMarketingQueue(runtime);
+  assert.equal(queue.some(post => post.id.startsWith('x-auto-')), false, 'the old automatic scheduler must never enqueue on this path anymore');
 });
 
 // 2026-09-13 (explicit CEO order to remove real duplicate posts, real production incident: the

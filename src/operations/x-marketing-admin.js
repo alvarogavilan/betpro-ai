@@ -107,9 +107,15 @@ export async function runScheduledXMarketing(env={},options={}){
   if(!enabled(env.BETPRO_X_MARKETING_QUEUE_ENABLED))result={ok:true,processed:false,skipped:'x_marketing_queue_disabled'};
   else if(enabled(env.BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED)&&!credentialState(env).complete)result={ok:true,processed:false,skipped:'x_oauth_credentials_incomplete'};
   else{
-    const scheduled=await scheduleAutomaticGrowthPost(env,options);
-    if(scheduled.ok===false)result={ok:false,processed:false,scheduled};
-    else{const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,scheduled,processed};}
+    // 2026-09-17 (real finding: two independent automatic content schedulers were both wired into
+    // the live cron path -- this one via worker.scheduled() on every tick, and x-growth-engine-v2.js's
+    // scheduleFollowerGrowthPost directly on the same "* * * * *" default tick, both competing for
+    // the SAME shared automaticDailyLimit/automaticPostsForDay cap in x-marketing-os.js). The v2
+    // engine runs first each tick and has real event-driven content (VERIFIED_PIPELINE_PROOF), so
+    // this scheduler's own automatic call is retired here to leave a single, coherent posting
+    // strategy -- scheduleAutomaticGrowthPost stays fully intact and callable as a deliberate manual
+    // action via the existing /api/admin/marketing/x/schedule-growth route, just never automatically.
+    const processed=await processMarketingQueue(env,options);result={ok:processed.ok!==false,processed};
     // Active follower-acquisition pass: real search + scored replies (queued for human review,
     // never auto-published) + a bounded, human-review-only follow recommendation list (zero
     // external effect -- following is never executed automatically, per owner directive).
