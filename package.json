@@ -7,6 +7,7 @@
     "export:standalone": "node scripts/export-standalone.mjs",
     "db:status": "node scripts/db-status.mjs",
     "config:check": "node scripts/config-check.mjs",
+    "verify:backup": "node scripts/verify-backup.mjs",
     "test": "node scripts/run-tests-isolated.mjs",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
