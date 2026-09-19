@@ -26,26 +26,61 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
-const FORBIDDEN = ['wrangler', 'cloudflare:', 'DurableObject', 'CF_VERSION_METADATA'];
+// FASE F (independence review): the full forbidden-token list for the
+// standalone productive graph.
+const FORBIDDEN = ['wrangler', 'cloudflare:', 'DurableObject', 'DurableObjectState', 'KVNamespace', 'CF_VERSION_METADATA', 'caches.default'];
 
 function readSource(relativePath) {
   return readFileSync(path.join(REPO_ROOT, relativePath), 'utf8');
 }
 
-test('src/standalone/**/*.js and src/storage/**/*.js never reference wrangler, cloudflare:, DurableObject, CF_VERSION_METADATA, or .scheduled(', () => {
-  const files = execFileSync('git', ['ls-files', 'src/standalone', 'src/storage'], { cwd: REPO_ROOT, encoding: 'utf8' })
+// Removes // line comments and /* */ blocks (including JSDoc) before
+// scanning, so a doc comment explaining "this matches Cloudflare's
+// KVNamespace shape" doesn't count as a dependency on it - only real code
+// does. Deliberately conservative (does not special-case // inside a
+// string literal), which is fine here: none of the scanned files put a
+// forbidden token inside a string on the same line as a `//` marker.
+function stripComments(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
     .split('\n')
-    .filter((f) => f.endsWith('.js'));
-  assert.ok(files.length > 0, 'expected to find standalone/storage source files to scan');
+    .filter((line) => !line.trim().startsWith('//'))
+    .join('\n');
+}
+
+// runtime-adapter.js's entire job is detecting whether Cloudflare-only
+// globals (DurableObjectState, KVNamespace, caches) exist, so it can
+// report isCloudflareWorker:false when they don't - it necessarily
+// references their NAMES as string literals for that lookup. That is
+// detection, not a dependency: the file works identically whether or not
+// those globals exist, and nothing here imports, extends, or requires
+// them. Excluded from this literal-token scan for that reason.
+const RUNTIME_DETECTOR_FILE = 'src/core/adapters/runtime-adapter.js';
+
+test('src/standalone/**/*.js, src/storage/**/*.js, and src/core/**/*.js never DEPEND ON wrangler, cloudflare:, DurableObject(State), KVNamespace, CF_VERSION_METADATA, caches.default, or .scheduled( (comments and the runtime-detector\'s own name literals excluded)', () => {
+  const files = execFileSync('git', ['ls-files', 'src/standalone', 'src/storage', 'src/core'], { cwd: REPO_ROOT, encoding: 'utf8' })
+    .split('\n')
+    .filter((f) => f.endsWith('.js') && f !== RUNTIME_DETECTOR_FILE);
+  assert.ok(files.length > 0, 'expected to find standalone/storage/core source files to scan');
 
   const offenders = [];
   for (const file of files) {
-    const source = readSource(file);
+    const code = stripComments(readSource(file));
     for (const token of [...FORBIDDEN, '.scheduled(']) {
-      if (source.includes(token)) offenders.push(`${file}: contains "${token}"`);
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = /^[A-Za-z0-9_]/.test(token) ? new RegExp(`\\b${escaped}\\b`) : new RegExp(escaped);
+      if (pattern.test(code)) offenders.push(`${file}: contains "${token}"`);
     }
   }
-  assert.deepEqual(offenders, [], `standalone-specific code must not reference Cloudflare-only constructs:\n${offenders.join('\n')}`);
+  assert.deepEqual(offenders, [], `standalone-specific code must not depend on Cloudflare-only constructs:\n${offenders.join('\n')}`);
+});
+
+test('the runtime-detector file itself only ever references the forbidden globals as string-literal lookups, never imports/extends/instantiates them', () => {
+  const source = readSource(RUNTIME_DETECTOR_FILE);
+  assert.doesNotMatch(source, /^import\b/m, 'the runtime detector must not import anything');
+  assert.doesNotMatch(source, /extends\s+(DurableObject|KVNamespace)/, 'must not extend a Cloudflare-only class');
+  assert.doesNotMatch(source, /new\s+(DurableObject|KVNamespace)/, 'must not instantiate a Cloudflare-only class');
+  assert.match(source, /FORBIDDEN_GLOBAL_NAMES/, 'must use the documented name-lookup pattern this exception is granted for');
 });
 
 test('worker.js (the one shared file the standalone server imports) does not itself import the Durable Object class or wrangler', () => {
