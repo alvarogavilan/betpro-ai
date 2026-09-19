@@ -95,7 +95,29 @@ test('GET /ready returns 200 when admin token and storage are configured', async
     const body = await res.json();
     assert.equal(body.ok, true);
     assert.equal(body.checks.adminTokenConfigured, true);
-    assert.equal(body.checks.sqliteWritable, true);
+    assert.equal(body.checks.sqliteReadable, true);
+  } finally {
+    await stopServer(server);
+  }
+});
+
+test('GET /ready does not write a row to the database (read-only probe)', async () => {
+  const server = await startServer({ port: 18794 });
+  try {
+    const { SqliteKVNamespace } = await import('../../src/storage/sqlite-kv-namespace.js');
+    const before = new SqliteKVNamespace(server.dbPath);
+    const sizeBefore = before.size();
+    before.close();
+
+    await fetch(`${server.base}/ready`);
+    await fetch(`${server.base}/ready`);
+    await fetch(`${server.base}/ready`);
+
+    const after = new SqliteKVNamespace(server.dbPath);
+    const sizeAfter = after.size();
+    after.close();
+
+    assert.equal(sizeAfter, sizeBefore, 'three /ready calls must not add any row to the database');
   } finally {
     await stopServer(server);
   }
