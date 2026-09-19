@@ -12,6 +12,7 @@
     "test:independence": "node scripts/test-independence.mjs",
     "package:standalone": "node scripts/package-standalone.mjs",
     "rotate:backups": "node scripts/rotate-backups.mjs",
+    "watchdog:standalone": "node scripts/watchdog-standalone.mjs",
     "test": "node scripts/run-tests-isolated.mjs",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
