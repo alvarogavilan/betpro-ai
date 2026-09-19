@@ -2,6 +2,7 @@
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
+    "start:standalone": "node src/standalone/server.js",
     "test": "node scripts/run-tests-isolated.mjs",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
