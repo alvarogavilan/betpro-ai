@@ -41,7 +41,12 @@ class SqliteKVNamespace {
       fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     }
     this.dbPath = dbPath;
+    this.readonly = readonly;
     this.db = new DatabaseSync(dbPath, { readOnly: readonly });
+    // busy_timeout: if a backup (VACUUM INTO) or another connection briefly
+    // holds a lock, retry for up to 5s instead of failing the request
+    // immediately - a write during a backup should wait, not error out.
+    this.db.exec('PRAGMA busy_timeout = 5000;');
     if (!readonly) {
       this.db.exec('PRAGMA journal_mode = WAL;');
       this.db.exec('PRAGMA synchronous = NORMAL;');
@@ -70,7 +75,10 @@ class SqliteKVNamespace {
     const row = this._stmtGet.get(key);
     if (!row) return null;
     if (row.expires_at !== null && row.expires_at !== undefined && Number(row.expires_at) <= nowMs()) {
-      this._stmtDelete.run(key);
+      // Lazy-delete the expired row - but only when this namespace can
+      // write. A readonly-opened namespace (backup/export tooling) must
+      // never attempt a write; it just treats the row as absent in memory.
+      if (!this.readonly) this._stmtDelete.run(key);
       return null;
     }
     const wantsJson = options === 'json' || (options && typeof options === 'object' && options.type === 'json');
@@ -111,13 +119,23 @@ class SqliteKVNamespace {
     // Prune expired rows under this prefix lazily, so list() never returns
     // stale keys - real KV expires lazily too, this just makes it explicit
     // and keeps the table from growing unbounded with dead TTL rows.
-    this.db
-      .prepare('DELETE FROM kv_store WHERE key LIKE ? ESCAPE \'\\\' AND expires_at IS NOT NULL AND expires_at <= ?')
-      .run(`${escapeLike(prefix)}%`, now);
-    const rows = this.db
+    // Skipped entirely when this namespace is readonly (backup/export
+    // tooling): filter expired rows out in memory instead of writing.
+    if (!this.readonly) {
+      this.db
+        .prepare('DELETE FROM kv_store WHERE key LIKE ? ESCAPE \'\\\' AND expires_at IS NOT NULL AND expires_at <= ?')
+        .run(`${escapeLike(prefix)}%`, now);
+    }
+    const rawRows = this.db
       .prepare('SELECT key, expires_at FROM kv_store WHERE key LIKE ? ESCAPE \'\\\' ORDER BY key LIMIT ? OFFSET ?')
       .all(`${escapeLike(prefix)}%`, limit + 1, offset);
-    const listComplete = rows.length <= limit;
+    // listComplete/cursor are computed from rawRows (pre-filter) so
+    // pagination stays correct across the underlying table even when some
+    // rows in this window are filtered out for expiry below.
+    const listComplete = rawRows.length <= limit;
+    const rows = this.readonly
+      ? rawRows.filter((row) => row.expires_at === null || row.expires_at === undefined || Number(row.expires_at) > now)
+      : rawRows;
     const page = rows.slice(0, limit);
     return {
       keys: page.map((row) => ({
@@ -132,6 +150,40 @@ class SqliteKVNamespace {
   /** Total row count, ignoring expiry - diagnostic only, not part of the KV interface. */
   size() {
     return this.db.prepare('SELECT COUNT(*) AS n FROM kv_store').get().n;
+  }
+
+  /**
+   * Read-only liveness probe - proves the database file is open and
+   * queryable without writing a row. Use this for /ready, never put().
+   */
+  ping() {
+    return this.db.prepare('SELECT 1 AS ok').get()?.ok === 1;
+  }
+
+  /**
+   * Runs SQLite's own consistency check. Returns {ok:true} when the
+   * database is structurally sound, {ok:false, issues:[...]} otherwise.
+   * Read-only - does not write anything.
+   */
+  integrityCheck() {
+    const rows = this.db.prepare('PRAGMA integrity_check').all();
+    const issues = rows.map((row) => row.integrity_check).filter((line) => line !== 'ok');
+    return { ok: issues.length === 0, issues };
+  }
+
+  /**
+   * Writes a consistent, point-in-time copy of this database to destPath
+   * using SQLite's own VACUUM INTO - safe to run against a live database
+   * under concurrent reads/writes (WAL mode), no need to stop the server.
+   * destPath must not already exist (VACUUM INTO refuses to overwrite).
+   */
+  backupTo(destPath) {
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    if (fs.existsSync(destPath)) {
+      throw new Error(`SqliteKVNamespace.backupTo: destination already exists: ${destPath}`);
+    }
+    this.db.prepare('VACUUM INTO ?').run(destPath);
+    return destPath;
   }
 
   close() {
