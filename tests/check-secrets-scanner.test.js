@@ -45,6 +45,20 @@ test('a hash digest stored under a *_SHA256 name is not flagged, but the same va
   assert.match(unsafe.stderr, /literal secret-like value/);
 });
 
+test('a real committed .env file is still flagged, but the standard .env.example/.env.sample/.env.template/.env.dist convention is not', () => {
+  const realEnv = runScannerAgainst({ '.env': 'BETPRO_ADMIN_TOKEN=whatever\n' });
+  assert.equal(realEnv.status, 1, realEnv.stdout + realEnv.stderr);
+  assert.match(realEnv.stderr, /versioned env file/);
+
+  const localEnv = runScannerAgainst({ '.env.local': 'BETPRO_ADMIN_TOKEN=whatever\n' });
+  assert.equal(localEnv.status, 1, localEnv.stdout + localEnv.stderr);
+
+  for (const name of ['.env.example', '.env.sample', '.env.template', '.env.dist']) {
+    const result = runScannerAgainst({ [name]: 'BETPRO_ADMIN_TOKEN=CHANGE_ME\n' });
+    assert.equal(result.status, 0, `${name}: ${result.stdout + result.stderr}`);
+  }
+});
+
 test('high-entropy real-shaped secrets are still detected', () => {
   const result = runScannerAgainst({
     'suspect.js': [

@@ -12,6 +12,15 @@ const textExtensions = new Set([
 ]);
 
 const envFilePattern = /(^|\/)(\.env(?:\..*)?)$/i;
+// Standard "safe to commit" env-file naming convention: a template with no
+// real values, meant to be copied to .env locally. Exempted from the blanket
+// "versioned env file" flag below - but NOT from content scanning (see the
+// `!base.startsWith('.env')` exception a few lines down), so a real secret
+// accidentally pasted into one of these would still be caught by the normal
+// value-pattern detectors. A real .env / .env.local / .env.production etc.
+// is still flagged exactly as before - only these specific template suffixes
+// are exempt.
+const envFileSafeTemplatePattern = /(^|\/)\.env\.(example|sample|template|dist)$/i;
 const privateCredentialFilePattern = /(^|\/)(?:id_rsa|id_dsa|id_ecdsa|id_ed25519|.*\.(?:pem|p12|pfx|key))$/i;
 const fakeValuePattern = /^(?:example|sample|dummy|fake|test|testing|placeholder|changeme|replace_me|your[_-]?(?:token|key|secret|api[_-]?key)|xxx+|\*+|<[^>]+>)$/i;
 const symbolicEnvironmentReferencePattern = /^(?:TEST_ONLY_)?[A-Z][A-Z0-9_]{2,}$/;
@@ -63,7 +72,7 @@ const cloudflareTokenPattern = /\b(?:CF|CLOUDFLARE)[A-Z0-9_]*(?:TOKEN|KEY|SECRET
 
 for (const file of trackedFiles) {
   const base = basename(file);
-  if (envFilePattern.test(file)) addFinding(file, 1, 'versioned env file');
+  if (envFilePattern.test(file) && !envFileSafeTemplatePattern.test(file)) addFinding(file, 1, 'versioned env file');
   if (privateCredentialFilePattern.test(file)) addFinding(file, 1, 'versioned private credential file');
 
   const extension = extname(file);
