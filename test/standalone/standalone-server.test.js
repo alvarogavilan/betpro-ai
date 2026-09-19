@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
-const ADMIN_TOKEN = 'test-admin-token-for-node-test-suite';
+const ADMIN_TOKEN = 'test-admin-token-fixture';
 
 async function startServer({ port, dbPath, maxWritesPerCycle } = {}) {
   const resolvedDbPath = dbPath || path.join(os.tmpdir(), `betpro-standalone-test-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.sqlite`);
