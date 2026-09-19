@@ -21,13 +21,18 @@ async function main() {
   const schema = store.schemaStatus();
   const integrity = store.integrityCheck();
   const rowCount = store.size();
-  const stat = fs.statSync(dbPath);
+  // Include WAL/SHM sidecar files - in WAL mode, recent writes live there
+  // until checkpointed, so the main file alone understates real disk usage.
+  let sizeBytes = fs.statSync(dbPath).size;
+  for (const sidecar of [`${dbPath}-wal`, `${dbPath}-shm`]) {
+    if (fs.existsSync(sidecar)) sizeBytes += fs.statSync(sidecar).size;
+  }
   store.close();
 
   const report = {
     ok: integrity.ok && schema.migrationStatus !== 'newer_than_code',
     dbPath,
-    sizeBytes: stat.size,
+    sizeBytes,
     rowCount,
     schemaVersion: schema.schemaVersion,
     currentSchemaVersion: schema.currentSchemaVersion,

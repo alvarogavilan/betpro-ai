@@ -32,7 +32,7 @@ function timestampSlug(date = new Date()) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const dbPath = process.env.BETPRO_SQLITE_PATH || path.resolve(process.cwd(), 'data/betpro-standalone.sqlite');
-  const outDir = args.out || path.resolve(process.cwd(), 'backups');
+  const outDir = args.out || process.env.BETPRO_BACKUP_DIR || path.resolve(process.cwd(), 'backups');
   const destPath = path.join(outDir, `betpro-standalone-backup-${timestampSlug()}.sqlite`);
 
   console.log(`[backup] source db: ${dbPath}`);

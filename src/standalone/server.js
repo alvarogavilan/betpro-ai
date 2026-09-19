@@ -23,12 +23,17 @@
 
 import http from 'node:http';
 import path from 'node:path';
+import fs from 'node:fs';
 import worker from '../../worker.js';
 import { SqliteKVNamespace } from '../storage/sqlite-kv-namespace.js';
 import { withWriteBudget, WriteBudgetExceededError } from '../storage/write-budget-guard.js';
 import { beginProviderCallCycle, ProviderCallBudgetExceededError, ProviderCycleAbortedError } from './provider-call-budget.js';
 import { runAbortableCycle } from './abortable-cycle.js';
 import { ScanLock, ScanLockHeldError } from './scan-lock.js';
+import { readinessLevels } from './config-check.js';
+import { buildProviderRegistryFromEnv } from '../core/adapters/index.js';
+
+const PROCESS_START_MS = Date.now();
 
 const PORT = Number(process.env.BETPRO_STANDALONE_PORT || 8787);
 const HOST = process.env.BETPRO_STANDALONE_HOST || '0.0.0.0';
@@ -47,9 +52,51 @@ const MAX_BODY_BYTES = positiveInt(process.env.BETPRO_MAX_BODY_BYTES, 262144); /
 const HEADERS_TIMEOUT_MS = positiveInt(process.env.BETPRO_HEADERS_TIMEOUT_MS, 10000);
 const REQUEST_READ_TIMEOUT_MS = positiveInt(process.env.BETPRO_SOCKET_TIMEOUT_MS, 60000);
 
+// FASE L: additional cost/resource circuit breakers. BETPRO_MAX_SCAN_DURATION_MS
+// is an explicit alias for REQUEST_TIMEOUT_MS (same enforcement mechanism,
+// see runAbortableCycle below) - kept as a distinct env var name because
+// the hardening spec names it separately, but there is only one timeout
+// clock, not two independent ones.
+const MAX_DB_SIZE_MB = positiveInt(process.env.BETPRO_MAX_DB_SIZE_MB, 500);
+const MIN_FREE_DISK_MB = positiveInt(process.env.BETPRO_MIN_FREE_DISK_MB, 200);
+const MAX_SCAN_DURATION_MS = positiveInt(process.env.BETPRO_MAX_SCAN_DURATION_MS, REQUEST_TIMEOUT_MS);
+
 function positiveInt(raw, fallback) {
   const n = Number(raw);
   return Number.isInteger(n) && n > 0 ? n : fallback;
+}
+
+/** Read-only. Returns {ok, dbSizeMb, freeDiskMb, reason} - never deletes anything, ever. */
+function checkResourceLimits() {
+  // In WAL mode, recent writes live in the -wal sidecar file until a
+  // checkpoint folds them into the main file - measuring only DB_PATH
+  // itself undercounts real disk usage, sometimes drastically right after
+  // a burst of writes. Sum the main file and its WAL/SHM sidecars for an
+  // accurate total footprint.
+  let dbSizeMb = 0;
+  try {
+    for (const candidate of [DB_PATH, `${DB_PATH}-wal`, `${DB_PATH}-shm`]) {
+      if (fs.existsSync(candidate)) dbSizeMb += fs.statSync(candidate).size / (1024 * 1024);
+    }
+  } catch {
+    dbSizeMb = 0;
+  }
+  if (dbSizeMb > MAX_DB_SIZE_MB) {
+    return { ok: false, reason: 'db_size_limit_exceeded', dbSizeMb, maxDbSizeMb: MAX_DB_SIZE_MB, freeDiskMb: null };
+  }
+
+  let freeDiskMb = null;
+  try {
+    const stats = fs.statfsSync(path.dirname(DB_PATH));
+    freeDiskMb = (stats.bavail * stats.bsize) / (1024 * 1024);
+  } catch {
+    freeDiskMb = null; // statfsSync unsupported on this platform - do not fail closed on an unknown, only on a known-bad value
+  }
+  if (freeDiskMb !== null && freeDiskMb < MIN_FREE_DISK_MB) {
+    return { ok: false, reason: 'disk_space_limit_exceeded', dbSizeMb, freeDiskMb, minFreeDiskMb: MIN_FREE_DISK_MB };
+  }
+
+  return { ok: true, dbSizeMb, freeDiskMb, maxDbSizeMb: MAX_DB_SIZE_MB, minFreeDiskMb: MIN_FREE_DISK_MB };
 }
 
 function globalKillSwitchEngaged() {
@@ -153,6 +200,14 @@ async function handleScanNow(request, env) {
     return jsonResponse({ ok: false, error: 'unauthorized' }, 401);
   }
 
+  // FASE L: fail closed BEFORE acquiring the lock or doing any work if the
+  // database is over its size ceiling or free disk is too low. Never
+  // deletes data to "fix" this automatically - an operator must act.
+  const resources = checkResourceLimits();
+  if (!resources.ok) {
+    return jsonResponse({ ok: false, error: resources.reason, ...resources }, 503);
+  }
+
   let release;
   try {
     release = await scanLock.acquire(`standalone-${process.pid}-${Date.now()}`);
@@ -169,7 +224,7 @@ async function handleScanNow(request, env) {
   const cycle = beginProviderCallCycle({ maxProviderCallsPerCycle: MAX_PROVIDER_CALLS_PER_CYCLE, signal: controller.signal });
 
   const raced = await runAbortableCycle(() => worker.fetch(request, env, ctx), {
-    timeoutMs: REQUEST_TIMEOUT_MS,
+    timeoutMs: MAX_SCAN_DURATION_MS,
     controller,
     // P0-1: on timeout, abort in-flight/future outbound calls for this
     // cycle immediately - real network-level cancellation via the
@@ -200,7 +255,7 @@ async function handleScanNow(request, env) {
       {
         ok: false,
         error: 'request_timeout',
-        message: `REQUEST_TIMEOUT: scan-now exceeded ${REQUEST_TIMEOUT_MS}ms. The underlying cycle was aborted and is draining in the background - a new scan is blocked (scan_lock_held) until it fully settles.`,
+        message: `REQUEST_TIMEOUT: scan-now exceeded ${MAX_SCAN_DURATION_MS}ms. The underlying cycle was aborted and is draining in the background - a new scan is blocked (scan_lock_held) until it fully settles.`,
       },
       504
     );
@@ -263,6 +318,12 @@ async function handleHealth() {
 
 async function handleReady(env) {
   // P0-13: read-only - must never write a row on every health probe.
+  // FASE E: serviceReady/scanReady/publicationReady are reported
+  // separately and NEVER collapsed into one boolean - a missing OPTIONAL
+  // credential (a provider key, Telegram) must never be indistinguishable
+  // from the service itself being broken. The HTTP status code reflects
+  // serviceReady only (the signal a watchdog/load balancer needs); callers
+  // that care whether a real scan can run must check scanReady explicitly.
   const checks = {
     adminTokenConfigured: Boolean(env.BETPRO_ADMIN_TOKEN),
     sqliteReadable: false,
@@ -272,8 +333,23 @@ async function handleReady(env) {
   } catch {
     checks.sqliteReadable = false;
   }
-  const ready = Object.values(checks).every(Boolean);
-  return jsonResponse({ ok: ready, status: ready ? 'ready' : 'not_ready', checks, cloudflareRequired: false }, ready ? 200 : 503);
+  const serviceReady = checks.sqliteReadable === true;
+  const levels = readinessLevels(env);
+
+  return jsonResponse(
+    {
+      ok: serviceReady,
+      status: serviceReady ? 'ready' : 'not_ready',
+      checks,
+      serviceReady,
+      scanReady: levels.scanReady,
+      publicationReady: levels.publicationReady,
+      scanReadyReasons: levels.reasons.scanReady,
+      publicationReadyReasons: levels.reasons.publicationReady,
+      cloudflareRequired: false,
+    },
+    serviceReady ? 200 : 503
+  );
 }
 
 async function handleRoot() {
@@ -281,8 +357,73 @@ async function handleRoot() {
     ok: true,
     service: 'betpro-ai-standalone',
     cloudflareRequired: false,
-    endpoints: ['GET /health', 'GET /ready', 'POST /api/admin/picks/scan-now', 'GET /api/admin/picks/status'],
+    endpoints: ['GET /health', 'GET /ready', 'POST /api/admin/picks/scan-now', 'GET /api/admin/picks/status', 'GET /api/admin/system/status'],
     safety: { autoBetting: false, autoPublication: false, humanReviewRequired: true, bookmaker: 'bet365-only', minimumOdds: 1.4 },
+  });
+}
+
+function latestBackupInfo() {
+  const backupDir = process.env.BETPRO_BACKUP_DIR || path.resolve(process.cwd(), 'backups');
+  try {
+    const files = fs.readdirSync(backupDir).filter((name) => name.endsWith('.sqlite'));
+    if (!files.length) return { exists: false, ageSeconds: null, path: null };
+    let newest = null;
+    for (const name of files) {
+      const stat = fs.statSync(path.join(backupDir, name));
+      if (!newest || stat.mtimeMs > newest.mtimeMs) newest = { name, mtimeMs: stat.mtimeMs };
+    }
+    return { exists: true, ageSeconds: Math.floor((Date.now() - newest.mtimeMs) / 1000), path: path.join(backupDir, newest.name) };
+  } catch {
+    return { exists: false, ageSeconds: null, path: null };
+  }
+}
+
+/**
+ * FASE K: GET /api/admin/system/status - local observability, admin-token
+ * gated, SECRET-FREE. Never returns a token, API key, or any value that
+ * could be replayed as a credential - only booleans/counts/timestamps.
+ */
+async function handleSystemStatus(request, env) {
+  if (!adminAuthorized(request, env)) {
+    return jsonResponse({ ok: false, error: 'unauthorized' }, 401);
+  }
+
+  const schema = rawKv.schemaStatus();
+  const integrity = rawKv.integrityCheck();
+  const resources = checkResourceLimits();
+  const levels = readinessLevels(env);
+  const lockStatus = await scanLock.status();
+  const registry = buildProviderRegistryFromEnv(env);
+
+  return jsonResponse({
+    ok: true,
+    uptimeSeconds: Math.floor((Date.now() - PROCESS_START_MS) / 1000),
+    version: { node: process.version, betproStandalone: '1.0.0' },
+    cloudflareRequired: false,
+    db: {
+      sizeMb: Math.round(resources.dbSizeMb * 100) / 100,
+      rowCount: rawKv.size(),
+      schemaVersion: schema.schemaVersion,
+      migrationStatus: schema.migrationStatus,
+      integrityOk: integrity.ok,
+    },
+    disk: { freeMb: resources.freeDiskMb === null ? null : Math.round(resources.freeDiskMb) },
+    lastBackup: latestBackupInfo(),
+    costSafety: {
+      maxWritesPerCycle: MAX_WRITES_PER_CYCLE,
+      maxProviderCallsPerCycle: MAX_PROVIDER_CALLS_PER_CYCLE,
+      maxCandidatesPerCycle: MAX_CANDIDATES_PER_CYCLE,
+      maxDbSizeMb: MAX_DB_SIZE_MB,
+      minFreeDiskMb: MIN_FREE_DISK_MB,
+      maxScanDurationMs: MAX_SCAN_DURATION_MS,
+      scanLockTtlSeconds: SCAN_LOCK_TTL_SECONDS,
+    },
+    globalKillSwitchEngaged: globalKillSwitchEngaged(),
+    scanLock: { held: lockStatus.held === true, expiresAt: lockStatus.expiresAt || null },
+    providers: registry.list().map((p) => ({ name: p.name, providerConfigured: p.providerConfigured, providerHealthy: p.providerHealthy, capabilities: p.capabilities })),
+    serviceReady: true,
+    scanReady: levels.scanReady,
+    publicationReady: levels.publicationReady,
   });
 }
 
@@ -345,6 +486,7 @@ const server = http.createServer(async (req, res) => {
     else if (url.pathname === '/' && request.method === 'GET') response = await handleRoot();
     else if (url.pathname === '/api/admin/picks/scan-now' && request.method === 'POST') response = await handleScanNow(request, env);
     else if (url.pathname === '/api/admin/picks/status' && request.method === 'GET') response = await handlePickStatus(request, env);
+    else if (url.pathname === '/api/admin/system/status' && request.method === 'GET') response = await handleSystemStatus(request, env);
     else response = jsonResponse({ ok: false, error: 'not_found' }, 404);
 
     await sendFetchResponse(res, response);
