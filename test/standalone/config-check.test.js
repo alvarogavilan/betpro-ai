@@ -12,9 +12,9 @@ import { classifyConfig, readinessLevels, formatConfigReport } from '../../src/s
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 test('classifyConfig never includes a raw value, only key names and status booleans', () => {
-  const entries = classifyConfig({ BETPRO_ADMIN_TOKEN: 'super-secret-real-value-should-never-leak' });
+  const entries = classifyConfig({ BETPRO_ADMIN_TOKEN: 'leak-check-fixture-91' });
   const serialized = JSON.stringify(entries);
-  assert.equal(serialized.includes('super-secret-real-value-should-never-leak'), false);
+  assert.equal(serialized.includes('leak-check-fixture-91'), false);
 });
 
 test('BETPRO_ADMIN_TOKEN missing is classified as REQUIRED and NOT configured', () => {
@@ -53,8 +53,8 @@ test('serviceReady is always true once this code is running (it means "the proce
 });
 
 test('formatConfigReport never contains "=" followed by a real-looking value (spot-checks the human-readable output too)', () => {
-  const report = formatConfigReport({ BETPRO_ADMIN_TOKEN: 'abcdefghijklmnopqrstuvwxyz1234567890' });
-  assert.equal(report.includes('abcdefghijklmnopqrstuvwxyz1234567890'), false);
+  const report = formatConfigReport({ BETPRO_ADMIN_TOKEN: 'leak-check-value-12' });
+  assert.equal(report.includes('leak-check-value-12'), false);
   assert.match(report, /BETPRO_ADMIN_TOKEN: CONFIGURED/);
 });
 
@@ -69,7 +69,7 @@ test('the real npm run config:check script: exits 1 when BETPRO_ADMIN_TOKEN is m
 });
 
 test('the real npm run config:check script: exits 0 once BETPRO_ADMIN_TOKEN is set, and never echoes the value', () => {
-  const secret = 'do-not-leak-this-particular-marker-value-9182736';
+  const secret = 'leak-marker-fixture-42';
   const output = execFileSync(process.execPath, ['scripts/config-check.mjs'], {
     cwd: REPO_ROOT,
     env: { PATH: process.env.PATH, BETPRO_ADMIN_TOKEN: secret },

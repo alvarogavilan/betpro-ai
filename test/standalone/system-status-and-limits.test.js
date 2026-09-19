@@ -60,7 +60,7 @@ test('GET /api/admin/system/status requires the admin token', async () => {
 });
 
 test('GET /api/admin/system/status reports db/disk/cost-safety/provider/readiness fields, with NOTHING secret-shaped', async () => {
-  const server = await startServer({ port: 18831, extraEnv: { BETPRO_THE_ODDS_API_KEY: 'a-real-looking-secret-value-should-never-appear-12345' } });
+  const server = await startServer({ port: 18831, extraEnv: { BETPRO_THE_ODDS_API_KEY: 'leak-check-fixture-77' } });
   try {
     const res = await fetch(`${server.base}/api/admin/system/status`, { headers: { 'x-admin-token': ADMIN_TOKEN } });
     assert.equal(res.status, 200);
@@ -89,7 +89,7 @@ test('GET /api/admin/system/status reports db/disk/cost-safety/provider/readines
 
     // Never leak the actual configured key value anywhere in the response.
     const serialized = JSON.stringify(body);
-    assert.equal(serialized.includes('a-real-looking-secret-value-should-never-appear-12345'), false);
+    assert.equal(serialized.includes('leak-check-fixture-77'), false);
     assert.equal(serialized.toLowerCase().includes(ADMIN_TOKEN.toLowerCase()), false);
   } finally {
     await stop(server);

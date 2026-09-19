@@ -370,7 +370,133 @@ structurally rather than papering over. Run entirely locally with
 
 All of the above proven in `test/standalone/security.test.js`.
 
-## 8. Known next blocker
+## 9. Operational sovereignty (FASE A–R)
+
+A second hardening pass took the standalone server from "runs without
+Cloudflare" to "the code, config, and data can move to any machine without
+changing BetPro's Core logic." Everything below is real, tested code and
+scripts — not aspirational.
+
+### Core / infrastructure boundary (FASE A)
+
+`src/core/adapters/` defines the contracts BetPro Core is allowed to
+depend on — `StorageAdapter`, a `SportsDataProvider`/`OddsProvider` status
+registry, `NotificationAdapter`, `ClockAdapter`, `RuntimeAdapter` — each
+with a runtime conformance check. `SqliteKVNamespace` is proven to satisfy
+`StorageAdapter` unmodified (`test/core/adapter-contracts.test.js`). None
+of this changes pricing/odds logic — `src/policy/live-policy.js`'s
+`BET365_ONLY` policy is untouched and remains the mandatory pricing
+reference (FASE B).
+
+### Commands added this pass
+
+| Command | What it proves |
+|---|---|
+| `npm run config:check` | Classifies every relevant env var REQUIRED/OPTIONAL/DISABLED, CONFIGURED/MISSING — never prints a value. Exits nonzero if required config is missing. |
+| `npm run db:status` | Schema version, migration status, integrity, row count, file size — read-only. |
+| `npm run verify:backup` | A backup actually exists, passes `integrity_check`, opens, has the expected schema, restores to a temp file, and its data matches. |
+| `npm run disaster-recovery:test` | The full SERVER A DIES → BACKUP → SERVER B sequence, for real: spawn, seed, backup, SIGKILL, delete the original DB, restore on a new path, spawn a new server, verify `/health`/`/ready`/data survival, clean shutdown. |
+| `npm run test:independence` | Runs the independence suite and writes `docs/INDEPENDENCE_AUDIT.md` declaring "Cloudflare production dependency: ZERO" **only if every check passes**. |
+| `npm run package:standalone` | `git archive` → strip tests/wrangler.toml/`.github`/the stale lockfile/`ops/` → verify no secrets, no missing files → `.tar.gz`. Proven to boot for real outside this repository (no `.git` present). |
+| `npm run rotate:backups` | Takes a backup, prunes under hourly=24/daily=14/weekly=8 retention. Proven at scale against a simulated 90-day hourly history (2160 files). Registers no scheduler itself. |
+| `npm run watchdog:standalone` | Six read-only checks (process/health/ready/DB integrity/disk/backup age); FAIL CLOSED (exit 1) on any failure, never triggers a scan. |
+
+### Readiness split (FASE E)
+
+`/ready` reports `serviceReady`, `scanReady`, and `publicationReady`
+separately — the HTTP status code reflects `serviceReady` only, so a
+watchdog is never misled by an optional missing credential.
+`publicationReady:false` (no Telegram) never implies BetPro is broken.
+
+### Observability (FASE K)
+
+`GET /api/admin/system/status` (admin-token gated, secret-free): uptime,
+db size/schema/integrity, free disk, last backup age, cost-safety config,
+kill switch, scan lock state, provider configured/healthy, readiness
+levels.
+
+### Resource circuit breakers (FASE L)
+
+`BETPRO_MAX_DB_SIZE_MB` / `BETPRO_MIN_FREE_DISK_MB` fail scan-now closed
+(503) before any work — measured against the main SQLite file **plus** its
+`-wal`/`-shm` sidecars (a bug found and fixed while building this: WAL-mode
+writes live there until checkpointed, so measuring only the main file
+undercounts real disk usage).
+
+### Idempotency and publication decoupling (FASE M/N) — verified, not rebuilt
+
+Both requirements were already satisfied by the existing, unmodified
+pipeline. `test/core/idempotency-audit.test.js` and
+`test/core/publication-decoupling-audit.test.js` prove it against the real
+functions (`feed-pipeline.js`'s `dedupKey`, `pick-review-handoff.js`'s
+persist-before-notify ordering) rather than reimplementing either.
+
+### Schema versioning (FASE O)
+
+`src/storage/schema-migrations.js`: `CURRENT_SCHEMA_VERSION` + an ordered
+migration list, each in its own transaction (rollback on failure, proven
+by test). `npm run db:status` reports the version; a real v1→v2 migration
+(synthetic, since no production migration is needed yet) was proven to
+preserve existing rows across a schema change.
+
+### Docker + bare Node (FASE H)
+
+Two ways to run BetPro, neither mandatory:
+```bash
+npm run start:standalone                          # bare Node — proven dozens of times over in this test suite
+docker build -t betpro-standalone . && docker run -p 8787:8787 --env-file .env -v $(pwd)/data:/app/data betpro-standalone
+```
+**Honest limitation**: the sandboxed environment this work was done in has
+the Docker CLI but no reachable daemon (`docker info` fails to connect to
+`/var/run/docker.sock`) — the `docker build`/`docker run` path could not be
+executed here. What *is* proven: the Dockerfile runs no `npm install`
+step, references only files present in the package
+(`test/standalone/independence.test.js`), and the image's `CMD` is the
+exact same `node src/standalone/server.js` that has been proven to boot
+correctly hundreds of times in this suite. Run the two commands above on
+any machine with a working Docker daemon to confirm the build directly.
+
+### Moving backups off this machine (FASE I)
+
+`rotate:backups` never uploads anywhere. To move backups elsewhere, copy
+them like any other file — none of these is required, pick whichever is
+available:
+```bash
+# USB
+cp backups/*.sqlite /Volumes/MY_USB/betpro-backups/
+# NAS (rsync over SSH)
+rsync -av backups/ user@nas.local:/volume1/betpro-backups/
+# another server
+scp backups/*.sqlite user@other-host:/path/to/betpro-ai/backups/
+```
+
+### Portable data export (FASE C/G)
+
+`npm run export:standalone` covers candidates/Shadow Ledger, live audit,
+CEO live-feedback candidates, and scheduler status — redacts any
+secret-shaped field as defense-in-depth, excludes operational housekeeping
+rows (the scan lock). `npm run package:standalone` produces a
+GitHub-independent deployment artifact.
+
+### Emergency runbook (FASE Q)
+
+See `docs/EMERGENCY_RUNBOOK.md` — nine failure scenarios (dead server,
+corrupt DB, provider down, revoked key, Telegram down, full disk, stuck
+scan, stale backups, no internet), each with DETECT/STOP/RECOVER/VERIFY
+steps referencing the real commands above.
+
+### Sovereignty proof (FASE R)
+
+`test/standalone/sovereignty.test.js` covers all 15 requested scenarios —
+either directly (no-internet boot via a fetch-blocking preload, bare-Node
+boot, Telegram/X-independence, provider-down fail-closed) or by naming the
+exact existing test file that already proves it (crash/restart,
+disaster-recovery, timeout/lock/budget enforcement, secret-free
+logs/export/package). Its final rollup test reports
+`INFRASTRUCTURE_READY`/`SCAN_READY`/`PROVIDER_READY`/`DATA_READY`/
+`PUBLICATION_READY` from real endpoint responses in a single run.
+
+## 10. Known next blocker
 
 The standalone server has been verified locally end-to-end (see FASE 10
 evidence in the migration report): health, readiness, auth gates,
