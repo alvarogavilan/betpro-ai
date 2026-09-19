@@ -1,6 +1,6 @@
 # BetPro AI — Independence Audit
 
-Generated automatically by `npm run test:independence` at 2026-09-19T21:25:49.069Z.
+Generated automatically by `npm run test:independence` at 2026-09-19T21:40:18.215Z.
 This file is regenerated on every run - it is evidence, not a hand-written
 claim. Its content reflects exactly what test/standalone/independence.test.js verified on this run.
 
