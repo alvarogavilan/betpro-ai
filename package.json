@@ -3,16 +3,20 @@
     "deploy": "wrangler deploy --config wrangler.toml",
     "dev": "wrangler dev",
     "start:standalone": "node src/standalone/server.js",
+    "backup:standalone": "node scripts/backup-standalone.mjs",
+    "export:standalone": "node scripts/export-standalone.mjs",
     "test": "node scripts/run-tests-isolated.mjs",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
     "check:secrets": "node scripts/check-secrets.mjs",
     "ci": "npm test && npm run check && npx esbuild worker.js --bundle --format=esm --outfile=/tmp/betpro-worker-ci.js && npx wrangler deploy --config wrangler.toml --dry-run"
   },
-  "dependencies": {
-    "wrangler": "latest"
+  "_comments": {
+    "dependencies-vs-devDependencies": "wrangler/esbuild are ONLY needed for the Cloudflare deploy/dev/ci path (npm run deploy|dev|ci), never for the standalone server (src/standalone/server.js has zero runtime dependencies beyond Node's built-ins). Kept in devDependencies so a full local `npm install` still supports the Cloudflare-path scripts, while `npm install --omit=dev` (used to build the standalone Docker image) installs neither - see P0-8 in docs/STANDALONE_PRODUCTION.md."
   },
+  "dependencies": {},
   "devDependencies": {
+    "wrangler": "latest",
     "esbuild": "latest"
   },
   "engines": {

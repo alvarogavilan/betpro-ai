@@ -1,16 +1,16 @@
 # BetPro AI - standalone, Cloudflare-independent production image.
 # Runs the same worker.js sports-intelligence code as the Cloudflare
 # deployment, on plain Node, backed by local SQLite instead of Workers KV.
-# No Wrangler, no Cloudflare account, no Durable Objects at runtime.
+# No Wrangler, no Cloudflare SDK, no Durable Objects, no KV binding - this
+# image never installs or touches wrangler (P0-8 hardening: wrangler/esbuild
+# live in package.json's devDependencies, used only by the separate
+# Cloudflare deploy/dev/ci path - `npm run deploy|dev|ci`, never by this
+# image). The standalone server has zero runtime npm dependencies at all
+# (node:sqlite, node:http, node:crypto are all Node built-ins), so this
+# image deliberately runs no `npm install` step.
 FROM node:22-slim
 
 WORKDIR /app
-
-# Only wrangler/esbuild are declared dependencies (deploy/dev tooling for
-# the Cloudflare path); the standalone server itself has zero runtime
-# dependencies beyond Node's built-ins (node:sqlite, node:http).
-COPY package.json ./
-RUN npm install --omit=dev --ignore-scripts || true
 
 COPY . .
 
