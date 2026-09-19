@@ -20,6 +20,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { runMigrations, readSchemaStatus } from './schema-migrations.js';
 
 const DEFAULT_LIST_LIMIT = 1000;
 
@@ -59,6 +60,9 @@ class SqliteKVNamespace {
         );
       `);
       this.db.exec('CREATE INDEX IF NOT EXISTS kv_store_expires_at_idx ON kv_store(expires_at);');
+      this.migration = runMigrations(this.db);
+    } else {
+      this.migration = null;
     }
     this._stmtGet = this.db.prepare('SELECT value, expires_at FROM kv_store WHERE key = ?');
     this._stmtPut = this.db.prepare(
@@ -169,6 +173,11 @@ class SqliteKVNamespace {
     const rows = this.db.prepare('PRAGMA integrity_check').all();
     const issues = rows.map((row) => row.integrity_check).filter((line) => line !== 'ok');
     return { ok: issues.length === 0, issues };
+  }
+
+  /** Read-only schema version/migration status - safe on a readonly connection (P0-13-style: no write). */
+  schemaStatus() {
+    return readSchemaStatus(this.db);
   }
 
   /**
