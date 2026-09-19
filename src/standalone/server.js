@@ -5,11 +5,15 @@
 //   - env.LIVE_KV replaced by a local SQLite-backed store instead of a
 //     Cloudflare KV binding (src/storage/sqlite-kv-namespace.js),
 //   - a hard write budget on that store (src/storage/write-budget-guard.js),
-//   - a hard outbound-provider-call budget for the scan cycle
-//     (src/standalone/provider-call-budget.js),
+//   - a hard outbound-provider-call budget for the scan cycle, with real
+//     network-level cancellation on timeout
+//     (src/standalone/provider-call-budget.js, src/standalone/abortable-cycle.js),
 //   - a scan lock so two /api/admin/picks/scan-now calls can never run
-//     concurrently (src/standalone/scan-lock.js),
-//   - a request timeout and a global kill switch.
+//     concurrently, and a timed-out cycle is never left to overlap with a
+//     new one (src/standalone/scan-lock.js),
+//   - a request timeout and a global kill switch,
+//   - a hard, unconditional override of every automation/auto-publish flag
+//     for this lane - PENDING_HUMAN_REVIEW is the only possible outcome.
 //
 // No Wrangler, no Cloudflare account, no Durable Objects, no Cloudflare
 // cron are required to run this. See docs/STANDALONE_PRODUCTION.md.
@@ -22,18 +26,26 @@ import path from 'node:path';
 import worker from '../../worker.js';
 import { SqliteKVNamespace } from '../storage/sqlite-kv-namespace.js';
 import { withWriteBudget, WriteBudgetExceededError } from '../storage/write-budget-guard.js';
-import { withProviderCallBudget, ProviderCallBudgetExceededError } from './provider-call-budget.js';
+import { beginProviderCallCycle, ProviderCallBudgetExceededError, ProviderCycleAbortedError } from './provider-call-budget.js';
+import { runAbortableCycle } from './abortable-cycle.js';
 import { ScanLock, ScanLockHeldError } from './scan-lock.js';
 
 const PORT = Number(process.env.BETPRO_STANDALONE_PORT || 8787);
 const HOST = process.env.BETPRO_STANDALONE_HOST || '0.0.0.0';
 const DB_PATH = process.env.BETPRO_SQLITE_PATH || path.resolve(process.cwd(), 'data/betpro-standalone.sqlite');
 
-const MAX_WRITES_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_WRITES_PER_CYCLE, 200);
-const MAX_PROVIDER_CALLS_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_PROVIDER_CALLS_PER_CYCLE, 40);
-const MAX_CANDIDATES_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_CANDIDATES_PER_CYCLE, 5);
+// P0-3/4/5 (hardening review): lowered from the original 200/40/5 defaults.
+// Raise only after real measurement of a real cycle's needs - not before.
+const MAX_WRITES_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_WRITES_PER_CYCLE, 50);
+const MAX_PROVIDER_CALLS_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_PROVIDER_CALLS_PER_CYCLE, 10);
+const MAX_CANDIDATES_PER_CYCLE = positiveInt(process.env.BETPRO_MAX_CANDIDATES_PER_CYCLE, 3);
 const SCAN_LOCK_TTL_SECONDS = positiveInt(process.env.BETPRO_SCAN_LOCK_TTL_SECONDS, 300);
 const REQUEST_TIMEOUT_MS = positiveInt(process.env.BETPRO_REQUEST_TIMEOUT_MS, 45000);
+
+// P0-13: hard ceilings on the HTTP layer itself.
+const MAX_BODY_BYTES = positiveInt(process.env.BETPRO_MAX_BODY_BYTES, 262144); // 256 KiB - this API never needs more.
+const HEADERS_TIMEOUT_MS = positiveInt(process.env.BETPRO_HEADERS_TIMEOUT_MS, 10000);
+const REQUEST_READ_TIMEOUT_MS = positiveInt(process.env.BETPRO_SOCKET_TIMEOUT_MS, 60000);
 
 function positiveInt(raw, fallback) {
   const n = Number(raw);
@@ -53,7 +65,23 @@ const rawKv = new SqliteKVNamespace(DB_PATH);
 const scanLock = new ScanLock(rawKv, { lockTtlSeconds: SCAN_LOCK_TTL_SECONDS });
 const budgetedKv = withWriteBudget(rawKv, { maxWritesPerCycle: MAX_WRITES_PER_CYCLE });
 
-function buildEnv() {
+// P0-6: hard, unconditional overrides for this lane. Deliberately NOT
+// `env.X = env.X || 'false'` - that pattern lets an operator's own
+// process.env value of 'true' win. These assignments always win, even
+// over an explicit 'true' set elsewhere, because this lane's one and only
+// allowed outcome is PENDING_HUMAN_REVIEW - never automated publication,
+// settlement, or scheduled execution.
+const HARD_DISABLED_AUTOMATION_FLAGS = Object.freeze({
+  BETPRO_CRON_ENABLED: 'false',
+  BETPRO_LEGACY_CRON_ENABLED: 'false',
+  BETPRO_LIVE_PRIVATE_REVIEW_CRON_ENABLED: 'false',
+  BETPRO_COMBINATION_PRIVATE_REVIEW_CRON_ENABLED: 'false',
+  BETPRO_AUTO_SETTLEMENT_ENABLED: 'false',
+  BETPRO_X_AUTOMATIC_PUBLISHING_ENABLED: 'false',
+  BETPRO_LIVE_DIRECT_PUBLICATION_ENABLED: 'false',
+});
+
+function buildStandaloneEnv() {
   // Pass every BETPRO_/TELEGRAM_ configuration value straight through from
   // process.env (this is where operator secrets - admin token, provider
   // API keys, Telegram bot token - live for the standalone deployment; see
@@ -63,11 +91,23 @@ function buildEnv() {
     env.BETPRO_LIVE_SCAN_LIMIT = env.BETPRO_LIVE_SCAN_LIMIT || String(MAX_CANDIDATES_PER_CYCLE);
     env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE = env.BETPRO_PRIVATE_REVIEW_MAX_PER_CYCLE || String(MAX_CANDIDATES_PER_CYCLE);
   }
+  for (const [key, value] of Object.entries(HARD_DISABLED_AUTOMATION_FLAGS)) {
+    env[key] = value;
+  }
   return env;
 }
 
+const SECURITY_HEADERS = Object.freeze({
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'no-referrer',
+});
+
 function jsonResponse(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS },
+  });
 }
 
 function adminTokenFromRequest(request) {
@@ -98,23 +138,11 @@ function buildExecutionContext() {
   return {
     waitUntil(promise) {
       Promise.resolve(promise).catch((err) => {
-        console.error('[betpro-standalone] unhandled ctx.waitUntil rejection:', err);
+        console.error('[betpro-standalone] unhandled ctx.waitUntil rejection:', err?.message || err);
       });
     },
     passThroughOnException() {},
   };
-}
-
-async function withTimeout(promise, ms, onTimeoutMessage) {
-  let timer;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(onTimeoutMessage)), ms);
-  });
-  try {
-    return await Promise.race([promise, timeout]);
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function handleScanNow(request, env) {
@@ -137,12 +165,50 @@ async function handleScanNow(request, env) {
 
   budgetedKv.resetWriteBudget();
   const ctx = buildExecutionContext();
+  const controller = new AbortController();
+  const cycle = beginProviderCallCycle({ maxProviderCallsPerCycle: MAX_PROVIDER_CALLS_PER_CYCLE, signal: controller.signal });
+
+  const raced = await runAbortableCycle(() => worker.fetch(request, env, ctx), {
+    timeoutMs: REQUEST_TIMEOUT_MS,
+    controller,
+    // P0-1: on timeout, abort in-flight/future outbound calls for this
+    // cycle immediately - real network-level cancellation via the
+    // AbortSignal merged into every fetch() the cycle makes, plus an
+    // explicit refusal of any further call even if it doesn't check the
+    // signal itself.
+    onTimeout: () => cycle.abort(),
+  });
+
+  if (raced.timedOut) {
+    // Do NOT release the lock or end the provider-call cycle yet - the
+    // original worker.fetch() call may still be running (JS cannot force-
+    // kill a promise). We have stopped it from completing further outbound
+    // network calls (onTimeout above); we now drain it in the background
+    // and release the lock only once it truly settles, so a new scan can
+    // never overlap with this one's leftover work.
+    raced.drain.then(
+      () => {
+        cycle.end();
+        console.log(`[betpro-standalone] background drain of timed-out scan cycle finished (ok) - releasing scan lock now`);
+      },
+      (err) => {
+        cycle.end();
+        console.error(`[betpro-standalone] background drain of timed-out scan cycle finished (error) - releasing scan lock now:`, err?.code || err?.message || 'unknown_error');
+      }
+    ).finally(() => release());
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'request_timeout',
+        message: `REQUEST_TIMEOUT: scan-now exceeded ${REQUEST_TIMEOUT_MS}ms. The underlying cycle was aborted and is draining in the background - a new scan is blocked (scan_lock_held) until it fully settles.`,
+      },
+      504
+    );
+  }
 
   try {
-    const { result: response, providerCallsUsed } = await withProviderCallBudget(
-      () => withTimeout(worker.fetch(request, env, ctx), REQUEST_TIMEOUT_MS, `REQUEST_TIMEOUT: scan-now exceeded ${REQUEST_TIMEOUT_MS}ms`),
-      { maxProviderCallsPerCycle: MAX_PROVIDER_CALLS_PER_CYCLE }
-    );
+    if (!raced.ok) throw raced.error;
+    const response = raced.value;
     let body = null;
     try {
       body = await response.clone().json();
@@ -150,7 +216,10 @@ async function handleScanNow(request, env) {
       return response;
     }
     return jsonResponse(
-      { ...body, costSafety: { writeBudget: budgetedKv.writeBudgetStatus(), providerCallsUsed, maxProviderCallsPerCycle: MAX_PROVIDER_CALLS_PER_CYCLE } },
+      {
+        ...body,
+        costSafety: { writeBudget: budgetedKv.writeBudgetStatus(), ...cycle.stats() },
+      },
       response.status
     );
   } catch (err) {
@@ -160,12 +229,15 @@ async function handleScanNow(request, env) {
     if (err instanceof ProviderCallBudgetExceededError) {
       return jsonResponse({ ok: false, error: 'provider_call_budget_exceeded', code: err.code, callsAttempted: err.callsAttempted, maxProviderCallsPerCycle: err.maxProviderCallsPerCycle }, 503);
     }
-    if (String(err?.message || '').startsWith('REQUEST_TIMEOUT')) {
-      return jsonResponse({ ok: false, error: 'request_timeout', message: err.message }, 504);
+    if (err instanceof ProviderCycleAbortedError) {
+      return jsonResponse({ ok: false, error: 'provider_cycle_aborted', code: err.code }, 503);
     }
-    console.error('[betpro-standalone] scan-now failed:', err);
-    return jsonResponse({ ok: false, error: 'scan_failed', message: String(err?.message || err) }, 500);
+    // No stack trace, no raw error object to the client - log the detail
+    // server-side only, return a generic coded error to the caller.
+    console.error('[betpro-standalone] scan-now failed:', err?.message || err);
+    return jsonResponse({ ok: false, error: 'scan_failed' }, 500);
   } finally {
+    cycle.end();
     await release();
   }
 }
@@ -179,7 +251,10 @@ async function handlePickStatus(request, env) {
   target.search = '';
   const ctx = buildExecutionContext();
   const upstream = new Request(target.toString(), { method: 'GET', headers: request.headers });
-  return worker.fetch(upstream, env, ctx);
+  const response = await worker.fetch(upstream, env, ctx);
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+  return new Response(response.body, { status: response.status, headers });
 }
 
 async function handleHealth() {
@@ -187,22 +262,15 @@ async function handleHealth() {
 }
 
 async function handleReady(env) {
+  // P0-13: read-only - must never write a row on every health probe.
   const checks = {
     adminTokenConfigured: Boolean(env.BETPRO_ADMIN_TOKEN),
-    sqliteWritable: false,
-    scanLockReadable: false,
+    sqliteReadable: false,
   };
   try {
-    await rawKv.put('betpro:standalone:readiness-probe:v1', String(Date.now()), { expirationTtl: 60 });
-    checks.sqliteWritable = true;
+    checks.sqliteReadable = rawKv.ping() === true;
   } catch {
-    checks.sqliteWritable = false;
-  }
-  try {
-    await scanLock.status();
-    checks.scanLockReadable = true;
-  } catch {
-    checks.scanLockReadable = false;
+    checks.sqliteReadable = false;
   }
   const ready = Object.values(checks).every(Boolean);
   return jsonResponse({ ok: ready, status: ready ? 'ready' : 'not_ready', checks, cloudflareRequired: false }, ready ? 200 : 503);
@@ -218,6 +286,13 @@ async function handleRoot() {
   });
 }
 
+class BodyTooLargeError extends Error {
+  constructor(limit) {
+    super(`request body exceeded ${limit} bytes`);
+    this.name = 'BodyTooLargeError';
+  }
+}
+
 async function nodeRequestToFetchRequest(req) {
   const url = `http://${req.headers.host || `${HOST}:${PORT}`}${req.url}`;
   const headers = new Headers();
@@ -228,7 +303,14 @@ async function nodeRequestToFetchRequest(req) {
   let body;
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
+    let total = 0;
+    for await (const chunk of req) {
+      total += chunk.length;
+      if (total > MAX_BODY_BYTES) {
+        throw new BodyTooLargeError(MAX_BODY_BYTES);
+      }
+      chunks.push(chunk);
+    }
     body = chunks.length ? Buffer.concat(chunks) : undefined;
   }
   return new Request(url, { method: req.method, headers, body });
@@ -237,15 +319,25 @@ async function nodeRequestToFetchRequest(req) {
 async function sendFetchResponse(res, response) {
   res.statusCode = response.status;
   response.headers.forEach((value, key) => res.setHeader(key, value));
+  if (!res.hasHeader('x-content-type-options')) res.setHeader('x-content-type-options', 'nosniff');
   const buf = Buffer.from(await response.arrayBuffer());
   res.end(buf);
 }
 
 const server = http.createServer(async (req, res) => {
   try {
-    const request = await nodeRequestToFetchRequest(req);
+    let request;
+    try {
+      request = await nodeRequestToFetchRequest(req);
+    } catch (err) {
+      if (err instanceof BodyTooLargeError) {
+        await sendFetchResponse(res, jsonResponse({ ok: false, error: 'payload_too_large' }, 413));
+        return;
+      }
+      throw err;
+    }
     const url = new URL(request.url);
-    const env = buildEnv();
+    const env = buildStandaloneEnv();
 
     let response;
     if (url.pathname === '/health' && request.method === 'GET') response = await handleHealth();
@@ -257,24 +349,48 @@ const server = http.createServer(async (req, res) => {
 
     await sendFetchResponse(res, response);
   } catch (err) {
-    console.error('[betpro-standalone] request handler crashed:', err);
+    // P0-13: no stack trace, no error detail to the client - ever.
+    console.error('[betpro-standalone] request handler crashed:', err?.message || err);
     if (!res.headersSent) {
       res.statusCode = 500;
       res.setHeader('content-type', 'application/json; charset=utf-8');
+      res.setHeader('cache-control', 'no-store');
     }
-    res.end(JSON.stringify({ ok: false, error: 'internal_error', message: String(err?.message || err) }));
+    res.end(JSON.stringify({ ok: false, error: 'internal_error' }));
   }
 });
+
+// P0-13: bound how long we wait for headers and for the whole request.
+server.headersTimeout = HEADERS_TIMEOUT_MS;
+server.requestTimeout = REQUEST_READ_TIMEOUT_MS;
 
 server.listen(PORT, HOST, () => {
   console.log(`[betpro-standalone] listening on http://${HOST}:${PORT}`);
   console.log(`[betpro-standalone] sqlite store: ${DB_PATH}`);
   console.log('[betpro-standalone] Cloudflare NOT required for this process.');
-  console.log(`[betpro-standalone] cost safety: MAX_WRITES_PER_CYCLE=${MAX_WRITES_PER_CYCLE} MAX_PROVIDER_CALLS_PER_CYCLE=${MAX_PROVIDER_CALLS_PER_CYCLE} MAX_CANDIDATES_PER_CYCLE=${MAX_CANDIDATES_PER_CYCLE} SCAN_LOCK_TTL_SECONDS=${SCAN_LOCK_TTL_SECONDS} REQUEST_TIMEOUT_MS=${REQUEST_TIMEOUT_MS}`);
+  console.log(`[betpro-standalone] cost safety: MAX_WRITES_PER_CYCLE=${MAX_WRITES_PER_CYCLE} MAX_PROVIDER_CALLS_PER_CYCLE=${MAX_PROVIDER_CALLS_PER_CYCLE} MAX_CANDIDATES_PER_CYCLE=${MAX_CANDIDATES_PER_CYCLE} SCAN_LOCK_TTL_SECONDS=${SCAN_LOCK_TTL_SECONDS} REQUEST_TIMEOUT_MS=${REQUEST_TIMEOUT_MS} MAX_BODY_BYTES=${MAX_BODY_BYTES}`);
   if (globalKillSwitchEngaged()) console.warn('[betpro-standalone] GLOBAL_KILL_SWITCH is ENGAGED - scan-now will refuse all requests until BETPRO_GLOBAL_KILL_SWITCH is unset.');
 });
 
-process.on('SIGTERM', () => server.close(() => process.exit(0)));
-process.on('SIGINT', () => server.close(() => process.exit(0)));
+// P0-13: graceful shutdown - stop accepting new connections, let in-flight
+// ones finish, then close the SQLite handle cleanly before exiting.
+let shuttingDown = false;
+function gracefulShutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[betpro-standalone] received ${signal}, shutting down gracefully...`);
+  server.close(() => {
+    try {
+      rawKv.close();
+    } catch (err) {
+      console.error('[betpro-standalone] error closing sqlite on shutdown:', err?.message || err);
+    }
+    process.exit(0);
+  });
+  // Do not hang forever waiting for stubborn connections.
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 
 export default server;
