@@ -135,7 +135,7 @@ test('P0-10: export-standalone.mjs produces a document with zero secrets and red
     import('${path.join(REPO_ROOT, 'src/storage/sqlite-kv-namespace.js').replace(/\\/g, '/')}').then(async ({SqliteKVNamespace}) => {
       const s = new SqliteKVNamespace('${dbPath.replace(/\\/g, '/')}');
       await s.put('betpro:shadow:picks:CAND-1', JSON.stringify({id:'CAND-1', state:'PENDING_HUMAN_REVIEW'}));
-      await s.put('betpro:shadow:picks:CAND-2', JSON.stringify({id:'CAND-2', leakedToken: 'sk_live_abcdefghijklmnopqrstuvwx1234'}));
+      await s.put('betpro:shadow:picks:CAND-2', JSON.stringify({id:'CAND-2', leakedToken: 'planted-fixture-secret-value-42'}));
       await s.put('betpro:live-audit:v1:2026-09-19', JSON.stringify({event:'scan'}));
       await s.put('scheduler:audit:last:v1', JSON.stringify({lastRunAt: new Date().toISOString()}));
       await s.put('betpro:standalone:scan-lock:v1', JSON.stringify({holderId:'x'}));
@@ -152,7 +152,7 @@ test('P0-10: export-standalone.mjs produces a document with zero secrets and red
   assert.doesNotMatch(output, /REFUSING TO SHIP/);
 
   const written = fs.readFileSync(outPath, 'utf8');
-  assert.equal(written.includes('sk_live_abcdefghijklmnopqrstuvwx1234'), false, 'the planted secret value must never appear verbatim in the export');
+  assert.equal(written.includes('planted-fixture-secret-value-42'), false, 'the planted secret value must never appear verbatim in the export');
   assert.ok(written.includes('REDACTED'), 'the secret-shaped field must be redacted, not silently dropped without a trace');
 
   const doc = JSON.parse(written);
