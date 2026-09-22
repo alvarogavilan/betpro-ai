@@ -1,0 +1,28 @@
+# Reverse proxy + automatic, free, self-renewing TLS (Let's Encrypt via Caddy's built-in ACME
+# client - zero manual certificate handling) for the one thing the standalone server genuinely
+# needs public HTTPS for: Telegram's callback-button webhook
+# (POST https://{{DOMAIN}}/api/telegram/pick-review-webhook - see docs/CLOUDFLARE_RESCUE... no,
+# see docs/SELF_HOSTED_24_7.md "Telegram webhook" section for why this exists at all).
+#
+# {{DOMAIN}} is substituted by scripts/generate-caddy-config.mjs with your real free DNS name
+# (e.g. betproai.duckdns.org). Nothing else on this host needs to be reachable from the internet -
+# every other endpoint (scan-now, admin routes) is called from THIS SAME machine only (by the
+# systemd timers in deploy/systemd/), never from outside, so Caddy only ever proxies what a real
+# external caller (Telegram) needs.
+{{DOMAIN}} {
+	# Only the one real inbound path is exposed publicly - everything else on the standalone
+	# server (admin routes, scan-now) returns 404 here, since only local systemd timers call
+	# those directly on 127.0.0.1:8787, never through this public-facing proxy.
+	@telegramWebhook path /api/telegram/pick-review-webhook
+	handle @telegramWebhook {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		respond "not found" 404
+	}
+
+	log {
+		output file /var/log/caddy/betpro-access.log
+		format json
+	}
+}

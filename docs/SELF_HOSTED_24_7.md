@@ -34,15 +34,75 @@ node scripts/generate-systemd-units.mjs   # writes real unit files (your actual 
 
 That's the entire install. Nothing here needs Docker (though the existing `Dockerfile` still works if you prefer containers — swap `ExecStart=` in the generated `betpro-standalone.service` for `docker run` if so, the timers/watchdog logic is unchanged either way).
 
-## Where to actually run this (hosting recommendation)
+## Where to actually run this: free forever, not a trial
 
-You asked for a recommendation since you don't have a preference yet. Short version: **a small, cheap Linux VPS you fully control** — not another PaaS/SaaS you'd end up depending on the same way you depended on Cloudflare. Concretely:
+Explicit CEO decision: **zero cost, permanently** — not a 12-month trial that
+starts billing later. That rules out AWS/Azure free tiers (12 months, then
+billed) and rules out anything that bills per-request/per-write the way
+Cloudflare did (the actual root cause of the $27,411.91 incident wasn't
+"depending on a third party" in the abstract, it was *uncapped pay-per-use
+billing* — a genuinely free-forever tier with hard resource caps and no
+payment path at all structurally cannot repeat that).
 
-- **Hetzner Cloud CX22** (~€4-5/month, Germany/Finland/US datacenters) or **DigitalOcean/Vultr's cheapest droplet** (~$4-6/month) — either is comfortably enough for this workload (a single Node process + SQLite, no heavy compute). Plain Ubuntu/Debian, systemd already included, nothing exotic needed.
-- Avoid anything that re-introduces the exact dependency you're trying to remove: a "serverless"/managed-function platform, or a host that bills per-request/per-write the way Cloudflare did.
-- Whichever you pick, the only things this repo's tooling needs from it are: SSH access, Node ≥22, systemd (default on any modern distro), and a static IP or dynamic-DNS name if Telegram/X webhooks or the admin API need to reach it from outside — plain outbound HTTPS is all the sports-data providers/Telegram/X calls need, so an ordinary VPS with default networking is sufficient.
+**Recommendation: Oracle Cloud "Always Free" tier.** Real always-on compute
+(1-4 ARM cores / up to 24GB RAM on the Ampere A1 shape, or an
+`VM.Standard.E2.1.Micro`), a real public IPv4 address, genuinely free for
+the life of the account — not a trial, no auto-upgrade, no surprise bill.
+Honest caveat: like every major cloud provider's free tier, Oracle requires
+a card on file for identity verification at signup — it is not charged
+unless you explicitly upgrade the account away from Always Free, but it's
+worth knowing before you start. (Google Cloud's `e2-micro` free tier in
+specific US regions is a fallback with the same caveat, if Oracle's signup
+doesn't work out.)
 
-I can't provision a server myself — I have no cloud account credentials, and creating one is a real, recurring-cost decision that should be yours to make explicitly. Once you have SSH access to a host (yours or a fresh VPS), tell me and I'll run the install and wire everything above on it directly.
+### Concrete setup (free, no domain purchase needed)
+
+1. **Create the Oracle Always Free instance**: Ubuntu 22.04/24.04, the
+   Ampere A1 (or E2.1.Micro) always-free shape, in Oracle Cloud's console.
+   Note its public IP.
+2. **Open ports 80 and 443** in two places (both are required — Oracle's
+   own firewall AND the OS firewall both block by default): the instance's
+   VCN Security List / Network Security Group in the Oracle console, and
+   `sudo iptables`/`ufw` on the instance itself.
+3. **Get a free DNS name pointing at that IP** — no domain purchase needed.
+   [DuckDNS](https://www.duckdns.org) (free, sign in with an existing
+   account like Google/GitHub, pick a subdomain like
+   `betproai.duckdns.org`, point it at the instance's IP). Oracle's free-tier
+   IP is static, so this is a one-time setup, not a dynamic-update loop.
+4. **Install and run BetPro AI** on the instance:
+   ```bash
+   git clone <this repo>  # or npm run package:standalone's output
+   cd betpro-ai
+   ./scripts/install-standalone.sh
+   # edit .env: fill in real secrets, set BETPRO_PUBLIC_BASE_URL=https://betproai.duckdns.org
+   node scripts/generate-systemd-units.mjs   # then run the printed sudo commands
+   ```
+5. **Install Caddy for free, auto-renewing HTTPS** (only needed for
+   Telegram's callback-button webhook — see below):
+   ```bash
+   node scripts/generate-caddy-config.mjs    # reads BETPRO_PUBLIC_BASE_URL from .env
+   # then run the printed apt/sudo commands (deploy/caddy/generated/Caddyfile is the real config)
+   ```
+   Caddy gets and renews a real Let's Encrypt certificate for
+   `betproai.duckdns.org` automatically — no manual certificate handling,
+   ever, and no recurring cost.
+
+### Telegram webhook (why this is the one thing that needs to be public)
+
+The CEO review buttons (approve/reject a pick from Telegram) work via a
+real inbound webhook (`setWebhook`, called from several files in
+`src/operations/`) — Telegram itself needs to reach
+`https://betproai.duckdns.org/api/telegram/pick-review-webhook`. That is
+the *only* path Caddy exposes publicly (`deploy/caddy/Caddyfile.template` —
+everything else 404s at the proxy). `scan-now`, the admin API, and the
+watchdog are all called locally by the systemd timers on the same machine
+and never need to be reachable from the internet at all.
+
+I can't create the Oracle account or the instance myself — that needs the
+CEO's own identity/payment-verification step, which is exactly the kind of
+credential this session must never handle (same rule as the Cloudflare
+token). Once the instance exists and SSH access is available, tell me and
+I'll run every step above on it directly.
 
 ## Verification checklist once deployed
 
