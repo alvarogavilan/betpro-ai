@@ -1,0 +1,15 @@
+# Fires betpro-scan.service every 2 minutes - adjust OnUnitActiveSec below to change cadence
+# (this replaces whatever wrangler.toml's [triggers] cron interval was before the Cloudflare
+# incident; picked conservatively low here, raise only after real measurement, same principle as
+# BETPRO_MAX_WRITES_PER_CYCLE in .env.example).
+[Unit]
+Description=Periodic BetPro AI scan-now trigger
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=120
+AccuracySec=10
+Persistent=false
+
+[Install]
+WantedBy=timers.target

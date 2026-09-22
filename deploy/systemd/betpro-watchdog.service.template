@@ -1,0 +1,19 @@
+# Read-only health check (scripts/watchdog-standalone.mjs) - observability only, deliberately NOT
+# wired to auto-restart the server. The watchdog aggregates 5 independent checks (TCP/health/ready
+# liveness, DB integrity, free disk space, backup age) into one exit code by its own design
+# (see the script's own "FAIL CLOSED... no restart" comment) - most of its possible failures
+# (disk full, stale backup, a corrupt database) are NOT fixed by restarting the process, and
+# blindly restarting on every failure would just bounce a perfectly healthy server on a disk/backup
+# problem while doing nothing about the real cause. A crashed/unresponsive PROCESS is already
+# self-healed by betpro-standalone.service's own Restart=on-failure below - no watchdog needed for
+# that case. Check `systemctl status betpro-watchdog.service` / `journalctl -u betpro-watchdog` for
+# real failures; they need a human, not an auto-restart loop.
+[Unit]
+Description=BetPro AI standalone watchdog (oneshot, read-only, observability only)
+
+[Service]
+Type=oneshot
+WorkingDirectory={{REPO_ROOT}}
+EnvironmentFile={{REPO_ROOT}}/.env
+ExecStart=/usr/bin/env node {{REPO_ROOT}}/scripts/watchdog-standalone.mjs
+NoNewPrivileges=true

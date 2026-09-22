@@ -1,0 +1,13 @@
+# Local, on-host replacement for the Cloudflare cron that used to trigger scan-now. Fired only by
+# betpro-scan.timer - never GitHub Actions, never Cloudflare.
+[Unit]
+Description=BetPro AI standalone scan-now trigger (oneshot)
+After=betpro-standalone.service
+Requires=betpro-standalone.service
+
+[Service]
+Type=oneshot
+WorkingDirectory={{REPO_ROOT}}
+EnvironmentFile={{REPO_ROOT}}/.env
+ExecStart=/usr/bin/env node {{REPO_ROOT}}/scripts/scan-now.mjs
+NoNewPrivileges=true

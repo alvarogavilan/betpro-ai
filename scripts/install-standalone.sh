@@ -78,6 +78,13 @@ echo "    npm run start:standalone"
 echo "    # or: ./scripts/start-standalone.sh"
 echo "    # or: docker build -t betpro-standalone . && docker run -p 8787:8787 --env-file .env -v \$(pwd)/data:/app/data betpro-standalone"
 echo
+echo "For real 24/7 unattended operation (auto-restart on crash/reboot, a local scan-now"
+echo "trigger replacing Cloudflare's old cron, daily backups, a health watchdog) run:"
+echo
+echo "    node scripts/generate-systemd-units.mjs"
+echo
+echo "which prints the exact (never auto-run) sudo commands to install it. See docs/SELF_HOSTED_24_7.md."
+echo
 if [ "$CONFIG_CHECK_STATUS" -ne 0 ]; then
   echo "NOTE: config:check reported missing required configuration (see above) - edit .env before starting."
 fi

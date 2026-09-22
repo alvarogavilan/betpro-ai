@@ -1,0 +1,11 @@
+# Daily consistent SQLite snapshot (npm run backup:standalone -> scripts/backup-standalone.mjs,
+# already built and already verifies its own output before finishing).
+[Unit]
+Description=BetPro AI standalone daily backup (oneshot)
+
+[Service]
+Type=oneshot
+WorkingDirectory={{REPO_ROOT}}
+EnvironmentFile={{REPO_ROOT}}/.env
+ExecStart=/usr/bin/env node {{REPO_ROOT}}/scripts/backup-standalone.mjs
+NoNewPrivileges=true

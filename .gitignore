@@ -13,3 +13,6 @@ backups/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+
+# Generated systemd units embed a host-specific absolute path - never one-size-fits-all committed.
+deploy/systemd/generated/

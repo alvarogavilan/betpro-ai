@@ -1,0 +1,10 @@
+# Weekly backup retention (npm run rotate:backups -> scripts/rotate-backups.mjs, already built).
+[Unit]
+Description=BetPro AI standalone backup rotation (oneshot)
+
+[Service]
+Type=oneshot
+WorkingDirectory={{REPO_ROOT}}
+EnvironmentFile={{REPO_ROOT}}/.env
+ExecStart=/usr/bin/env node {{REPO_ROOT}}/scripts/rotate-backups.mjs
+NoNewPrivileges=true

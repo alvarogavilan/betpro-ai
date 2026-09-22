@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly BetPro AI standalone backup rotation
+
+[Timer]
+OnCalendar=Sun *-*-* 05:00:00
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

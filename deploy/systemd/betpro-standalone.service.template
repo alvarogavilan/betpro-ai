@@ -1,0 +1,27 @@
+# BetPro AI standalone server - systemd unit template.
+# Not applied automatically: scripts/install-standalone.sh --systemd generates a real copy (with
+# {{REPO_ROOT}} substituted for this checkout's real path) into deploy/systemd/generated/, and
+# prints the exact `sudo` commands to install it - this installer never runs sudo itself.
+[Unit]
+Description=BetPro AI standalone server (Cloudflare-independent)
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+WorkingDirectory={{REPO_ROOT}}
+EnvironmentFile={{REPO_ROOT}}/.env
+ExecStart=/usr/bin/env node {{REPO_ROOT}}/src/standalone/server.js
+# Real crash/OOM/process death -> systemd restarts it. Restart=on-failure (not "always") so a
+# deliberate `systemctl stop` is respected, never fought.
+Restart=on-failure
+RestartSec=5
+# No shell, no sudo, no network access beyond what the sports-data providers/Telegram/X already
+# require - this process never needs elevated privileges.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths={{REPO_ROOT}}/data {{REPO_ROOT}}/backups
+
+[Install]
+WantedBy=multi-user.target

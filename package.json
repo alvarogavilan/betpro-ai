@@ -16,6 +16,8 @@
     "cloudflare-rescue": "node scripts/cloudflare-rescue.mjs",
     "cloudflare-rescue:import": "node scripts/import-cloudflare-rescue.mjs",
     "cloudflare-rescue:verify": "node scripts/verify-cloudflare-rescue.mjs",
+    "scan:now": "node scripts/scan-now.mjs",
+    "generate:systemd": "node scripts/generate-systemd-units.mjs",
     "test": "node scripts/run-tests-isolated.mjs",
     "check": "npm run check:syntax && npm run check:secrets && git diff --check",
     "check:syntax": "node --check worker.js && git ls-files 'src/**/*.js' 'test/**/*.js' 'tests/**/*.js' | xargs -r -n 1 node --check",
