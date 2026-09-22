@@ -72,3 +72,17 @@ test('high-entropy real-shaped secrets are still detected', () => {
   const findingLines = result.stderr.split('\n').filter(line => line.startsWith('- '));
   assert.ok(findingLines.length >= 4, result.stderr);
 });
+
+// Cloudflare rescue tooling (scripts/cloudflare-rescue.mjs, FASE 11 of the rescue directive)
+// depends on this scanner already catching a real CLOUDFLARE_API_TOKEN/CF_*_KEY literal - this
+// locks that dependency in rather than assuming the existing cloudflareTokenPattern still works.
+test('a literal Cloudflare API token/key assignment is flagged, but the .env.example placeholder is not', () => {
+  const flagged = runScannerAgainst({
+    'oops.mjs': "const CLOUDFLARE_API_TOKEN='v1Aa2Bb3Cc4Dd5Ee6Ff7Gg8Hh9Ii0JjKkLlMmNnOo';"
+  });
+  assert.equal(flagged.status, 1, flagged.stdout + flagged.stderr);
+  assert.match(flagged.stderr, /literal secret-like value/);
+
+  const placeholder = runScannerAgainst({ '.env.example': 'CLOUDFLARE_API_TOKEN=\nCLOUDFLARE_ACCOUNT_ID=\n' });
+  assert.equal(placeholder.status, 0, placeholder.stdout + placeholder.stderr);
+});
