@@ -3,3 +3,13 @@ node_modules/
 .env.*
 .betpro-mac-node/
 .claude/
+
+# Cloudflare rescue: raw KV archive can contain real BetPro data (and values
+# that may themselves embed secrets) - never committed. See
+# scripts/cloudflare-rescue.mjs and docs/CLOUDFLARE_RESCUE.md.
+cloudflare-rescue/
+data/
+backups/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
