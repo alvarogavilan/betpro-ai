@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betpro-ci-manual
+  cancel-in-progress: true
+
 jobs:
   validate:
     name: Validate Repository

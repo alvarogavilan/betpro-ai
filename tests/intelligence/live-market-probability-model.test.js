@@ -114,7 +114,10 @@ test('radar output carries the complete evidence contract required by Value once
       away: { xg: 0.6, shotsOnTarget: 2, totalShots: 7, dangerousAttacks: 21, corners: 2, possession: 39, fouls: 13, yellowCards: 3, redCards: 0 }
     }
   });
-  assert.equal(result.model, 'live-radar-v4');
+  // 2026-09-12 (1ba8df3d): live-radar-engine.js's model identifier moved from 'live-radar-v4' to
+  // 'live-radar-v5-market-specific' when partial-stats market-specific pace signals were added;
+  // this test was never updated.
+  assert.equal(result.model, 'live-radar-v5-market-specific');
   assert.ok(result.recommendedMarkets.length >= 5);
   const totals = result.recommendedMarkets.find(item => item.market === 'total_goals_live');
   assert.deepEqual(totals.evidence.scoreline, { home: 1, away: 0, total: 1 });

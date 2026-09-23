@@ -95,3 +95,32 @@ test('blockedResolution still honors an immediately-permanent blocker regardless
   assert.equal(resolution.permanent,true);
   assert.equal(resolution.nextRetryAt,null);
 });
+
+// 2026-09-17 (real CEO report: "sigo sin recibir a Telegram los resultados de todos los picks"):
+// EVENT_NOT_FINISHED is genuinely time-dependent -- a postponed match or a slow official-status
+// update WILL eventually resolve with more waiting. The old 3-strike rule quarantined it exactly
+// like an unrecoverable identity mismatch, permanently losing the result for a pick that was still
+// perfectly resolvable. A record whose match kicked off recently must not be abandoned just
+// because 3 hourly retries haven't yet seen a final score.
+test('blockedResolution does not permanently abandon a recent record still blocked on a genuinely time-dependent reason',()=>{
+  let record={recordId:'recent',publication:{kickoff:'2026-09-15T09:00:00.000Z'}};
+  for(let attempt=1;attempt<=STARVATION_QUARANTINE_THRESHOLD+2;attempt+=1){
+    const resolution=blockedResolution(record,'EVENT_NOT_FINISHED',`2026-09-15T${10+attempt}:00:00.000Z`,false);
+    assert.equal(resolution.permanent,false,`attempt ${attempt} must still be retryable -- the match may simply not have finished yet`);
+    record={...record,settlementResolution:resolution};
+  }
+});
+
+// Same blocker, but the record is genuinely ancient (kickoff far in the past) -- continuing to
+// wait really is hopeless here, so the original anti-starvation behavior must still apply
+// unchanged: quarantine at the same 3rd strike as before this fix.
+test('blockedResolution still quarantines a genuinely time-dependent blocker once the record is old enough that waiting is hopeless',()=>{
+  let record={recordId:'stale',publication:{kickoff:'2026-08-01T09:00:00.000Z'}};
+  for(let attempt=1;attempt<STARVATION_QUARANTINE_THRESHOLD;attempt+=1){
+    const resolution=blockedResolution(record,'EVENT_NOT_FINISHED',`2026-09-15T${10+attempt}:00:00.000Z`,false);
+    assert.equal(resolution.permanent,false);
+    record={...record,settlementResolution:resolution};
+  }
+  const finalResolution=blockedResolution(record,'EVENT_NOT_FINISHED','2026-09-16T00:00:00.000Z',false);
+  assert.equal(finalResolution.permanent,true);
+});

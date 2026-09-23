@@ -163,5 +163,63 @@ export async function deleteApprovedXPost(postId = '', env = {}, options = {}) {
   }
   return { ok: true, channel: 'X', postId: id, deleted: true, externalEffectsExecuted: true };
 }
+// 2026-09-16 (real CEO report: "Twitter no hay manera que mejore?... necesitamos seguidores ya").
+// Confirmed by a full-repo search: no file anywhere touches the X profile bio or pinned tweet --
+// a classic near-zero-conversion cause for a brand-new account (someone lands on the profile from
+// a reply/mention, sees an empty bio and no pinned tweet, and has no reason to follow). This is a
+// real, irreversible, public-facing action on the live account, so it follows the exact same
+// fail-closed shape as deleteApprovedXPost() above: it never invents or auto-approves the bio
+// text itself -- it only ever sets the exact text explicitly supplied by the caller (the CEO
+// approves the copy once; this just executes it). Profile bio updates are a v1.1 endpoint (X's v2
+// API has no general profile-update route), which signs its form-encoded body params into the
+// OAuth1 signature base string -- unlike the JSON-body v2 calls above, where the body is never
+// part of the signature.
+const X_PROFILE_UPDATE_URL = 'https://api.x.com/1.1/account/update_profile.json';
+export async function updateXProfileBio(bio = '', env = {}, options = {}) {
+  const description = text(bio);
+  if (!description) return { ok: false, channel: 'X', blockers: ['X_PROFILE_BIO_REQUIRED'], externalEffectsExecuted: false };
+  if (description.length > 160) return { ok: false, channel: 'X', blockers: ['X_PROFILE_BIO_TOO_LONG'], externalEffectsExecuted: false };
+  const credentials = requiredOAuthSecrets(env);
+  const missing = ['consumerKey', 'consumerSecret', 'accessToken', 'accessTokenSecret'].filter((key) => !credentials[key]);
+  if (missing.length) return { ok: false, channel: 'X', blockers: missing.map((key) => `X_${key.replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}_REQUIRED`), externalEffectsExecuted: false };
+  const params = { include_entities: 'false', skip_status: 'true', description };
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  const authorization = buildOAuth1Authorization('POST', X_PROFILE_UPDATE_URL, credentials, { ...options, queryParams: params });
+  const formBody = Object.entries(params).map(([key, value]) => `${percentEncode(key)}=${percentEncode(value)}`).join('&');
+  const response = await fetchImpl(X_PROFILE_UPDATE_URL, { method: 'POST', headers: { authorization, 'content-type': 'application/x-www-form-urlencoded' }, body: formBody });
+  let payload = {}; try { payload = await response.json(); } catch {}
+  if (!response.ok || !text(payload?.id_str)) {
+    const apiError = safeXApiError(payload);
+    console.error('BETPRO_X_PROFILE_UPDATE_REJECTED', JSON.stringify({ httpStatus: response.status, ...apiError }));
+    return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PROFILE_UPDATE'], httpStatus: response.status, apiError, externalEffectsExecuted: false };
+  }
+  return { ok: true, channel: 'X', description, externalEffectsExecuted: true };
+}
+
+// Same real CEO report as updateXProfileBio() above -- a pinned tweet is the other half of a
+// brand-new profile's first impression, and no file anywhere pins one automatically. This never
+// selects which post to pin on its own: it only ever pins the exact, already-published postId the
+// caller supplies (the CEO picks a real, already-verified post -- e.g. a transparency/results
+// post -- never a fabricated one).
+function pinnedTweetsUrl(accountUserId) { return `https://api.x.com/2/users/${encodeURIComponent(accountUserId)}/pinned_tweets`; }
+export async function pinApprovedXPost(postId = '', env = {}, options = {}) {
+  const id = text(postId), accountUserId = text(env.BETPRO_X_ACCOUNT_USER_ID);
+  const credentials = requiredOAuthSecrets(env);
+  const missing = ['consumerKey', 'consumerSecret', 'accessToken', 'accessTokenSecret'].filter((key) => !credentials[key]);
+  const blockers = missing.map((key) => `X_${key.replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}_REQUIRED`);
+  if (!accountUserId) blockers.push('X_ACCOUNT_USER_ID_REQUIRED');
+  if (!id) blockers.push('X_POST_ID_REQUIRED');
+  if (blockers.length) return { ok: false, channel: 'X', blockers, externalEffectsExecuted: false };
+  const url = pinnedTweetsUrl(accountUserId), fetchImpl = options.fetchImpl || globalThis.fetch;
+  const response = await fetchImpl(url, { method: 'POST', headers: { authorization: buildOAuth1Authorization('POST', url, credentials, options), 'content-type': 'application/json' }, body: JSON.stringify({ tweet_id: id }) });
+  let payload = {}; try { payload = await response.json(); } catch {}
+  if (!response.ok || payload?.data?.pinned !== true) {
+    const apiError = safeXApiError(payload);
+    console.error('BETPRO_X_PIN_REJECTED', JSON.stringify({ httpStatus: response.status, ...apiError }));
+    return { ok: false, channel: 'X', blockers: ['X_API_REJECTED_PIN'], httpStatus: response.status, apiError, externalEffectsExecuted: false };
+  }
+  return { ok: true, channel: 'X', postId: id, pinned: true, externalEffectsExecuted: true };
+}
+
 export { PROHIBITED_CLAIMS, safeXApiError, percentEncode, requiredOAuthSecrets };
-export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost, deleteApprovedXPost };
+export default { validateXPublication, buildOAuth1Authorization, publishApprovedXPost, deleteApprovedXPost, updateXProfileBio, pinApprovedXPost };

@@ -63,9 +63,15 @@ test('eventHasBet365DecisivePotential is false for an event with zero accepted r
 
 test('enrichWithBet365 still attempts the real external Bet365 lookup for a single-bookmaker event, never skipping it, and never fabricates a match when nothing is found', async () => {
   let apiFootballCalls = 0;
-  const fetchImpl = async () => { apiFootballCalls += 1; return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [] }) }; };
+  // The 2026-09-10 historical-model preselection stage (preselectEventsByHistoricalModel) also
+  // calls out to this same generic fetchImpl for recent-form scoring, ahead of the targeted
+  // Bet365 lookup this test verifies -- unrelated to whether that lookup itself was skipped.
+  // Only count calls made from the 'apiFootballBet365LookupStarting' onSubStage marker onward.
+  let counting = false;
+  const onSubStage = async (name) => { if (name === 'apiFootballBet365LookupStarting') counting = true; };
+  const fetchImpl = async () => { if (counting) apiFootballCalls += 1; return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ response: [] }) }; };
   const accepted = [quote({ eventId: 'evt-1', selection: 'home', bookmaker: 'Pinnacle' })];
-  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl, onSubStage });
   assert.equal(apiFootballCalls, 1, 'Bet365 alone would be sufficient, so the real external call must now be attempted even for a single-bookmaker event');
   assert.equal(result.metrics.unmatched, 1, 'the mocked provider genuinely has no matching fixture, so it correctly ends up unmatched -- not fabricated');
   assert.equal(result.metrics.diagnostics.apiFootball.attempted, true);

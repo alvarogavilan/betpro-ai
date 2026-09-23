@@ -94,14 +94,14 @@ test('team_shots prices only the named team, opponent-adjusted, and stays SHADOW
   const result=sporting.applySportingProbabilityModel(event);
   assert.equal(result.radarState,'BLOCKED');
   assert.equal(result.shadowOnly,true);
-  assert.equal(result.consensusTrace.independentModel.modelKind,'team_total_shots');
+  assert.equal(result.consensusTrace.independentModel.modelKind,'team_shots');
 });
 
 test('team_shots fails closed when event.team does not exactly match either side',()=>{
   const event=fullTendencyEvent('team_shots',12.5,{team:'Some Other Club'});
   const result=sporting.applySportingProbabilityModel(event);
   assert.equal(result.ruleStatus,'BLOCKED');
-  assert.ok(result.reasonCodes.includes('INDEPENDENT_SAMPLE_TOO_SMALL'));
+  assert.ok(result.reasonCodes.includes('INDEPENDENT_TEAM_IDENTITY_UNRESOLVED'));
 });
 
 test('team_shots_on_target prices the away team when named',()=>{

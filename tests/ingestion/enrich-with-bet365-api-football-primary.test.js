@@ -75,12 +75,18 @@ test('API-Football (paid) resolves Bet365 without ever calling odds-api.io', asy
     if (parsed.hostname === 'api.odds-api.io') throw new Error('odds-api.io must never be called when API-Football already covers Bet365');
     return apiFootballFetch(calls)(url);
   };
-  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  // The 2026-09-10 historical-model preselection stage also calls /fixtures for this event's
+  // recent-form scoring, ahead of the targeted Bet365 lookup this test actually cares about --
+  // see the identical note on the batching test below. Scope the call-shape assertion to what
+  // happens from the targeted lookup onward so it isn't thrown off by that separate call site.
+  let targetedLookupStartIndex = 0;
+  const onSubStage = async (name) => { if (name === 'apiFootballBet365LookupStarting') targetedLookupStartIndex = calls.length; };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test', BETPRO_ODDS_API_IO_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl, onSubStage });
   assert.equal(result.metrics.joined, 7);
   assert.equal(result.metrics.unmatched, 0);
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
   assert.equal(result.metrics.diagnostics.primary, 'api-football-ultra');
-  assert.deepEqual(calls, ['/fixtures', '/odds']);
+  assert.deepEqual(calls.slice(targetedLookupStartIndex), ['/fixtures', '/odds']);
 });
 
 test('Bet365 is still resolved via API-Football when odds-api.io has no key configured at all', async () => {
@@ -220,11 +226,20 @@ test('every distinct event in the same cycle gets a real API-Football attempt, n
     }
     throw new Error(`unexpected:${url}`);
   };
-  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl });
+  // The 2026-09-10 historical-model preselection stage (preselectEventsByHistoricalModel ->
+  // joinIntelligenceEvidence) also calls /fixtures, once per distinct event around its kickoff
+  // date, for an unrelated purpose (recent-form scoring) that predates and is independent of the
+  // batched candidate-matching lookup this test targets. Marking where that stage ends via
+  // onSubStage keeps this assertion scoped to the actual targeted lookup instead of being thrown
+  // off by that separate, already-deduplicated call site.
+  let targetedLookupStartIndex = 0;
+  const onSubStage = async (name) => { if (name === 'apiFootballBet365LookupStarting') targetedLookupStartIndex = calls.length; };
+  const result = await enrichWithBet365({ accepted, env: { BETPRO_API_FOOTBALL_KEY: 'test' }, source: 'remote', selectedProvider: 'the-odds-api', fetchImpl, onSubStage });
   assert.equal(result.metrics.joined, 14, 'both distinct events get a real Bet365 match, not just the first, across every real quote row for each event');
   assert.equal(result.accepted.every(hasValidBet365Reference), true);
-  assert.equal(calls.filter(c => c.startsWith('/odds:')).length, 2, 'a real odds request was made per distinct event');
+  const targetedLookupCalls = calls.slice(targetedLookupStartIndex);
+  assert.equal(targetedLookupCalls.filter(c => c.startsWith('/odds:')).length, 2, 'a real odds request was made per distinct event');
   // 2026-08-12 CEO efficiency directive: both events share the same real date, so the batched
   // targeted lookup must request /fixtures for that date exactly once, not once per event.
-  assert.equal(calls.filter(c => c.startsWith('/fixtures')).length, 1, 'the shared date\'s fixture catalogue is only requested once for the whole batch');
+  assert.equal(targetedLookupCalls.filter(c => c.startsWith('/fixtures')).length, 1, 'the shared date\'s fixture catalogue is only requested once for the whole batch');
 });

@@ -34,3 +34,19 @@ test('scheduled() still resolves cleanly when ctx.waitUntil is used (the real Cl
   assert.ok(waited.length >= 1, 'at least one background task (this file\'s own chain, deeper layers may register their own) must be registered via ctx.waitUntil');
   await assert.doesNotReject(() => Promise.all(waited));
 });
+
+// 2026-09-17 (real structural risk: runFootballBacktestEnsembleCronCycle used to be the LAST
+// .then() in a chain behind runtime.scheduled(), runRapidCycle and runRapidPrematchCycle -- a
+// real network-bound step -- meaning a slow/rate-limited cycle could starve the ensemble cron of
+// its share of wrangler.toml's real `cpu_ms=120000` budget every single tick. It now runs via a
+// separate Promise.all branch instead of being chained after the rest. This test can only verify
+// the wiring actually reaches and completes the ensemble step (via its own KV timestamp write) --
+// proving true independence from a slow downstream step would need dependency injection this file
+// doesn't have; that would be a larger, separate refactor.
+test('scheduled() actually reaches and completes the backtest ensemble cron step, verified by its own KV write', async () => {
+  const kv = memoryKv();
+  const env = { LIVE_KV: kv, BETPRO_BACKTEST_ENSEMBLE_CRON_ENABLED: 'true' };
+  await entrypoint.scheduled({}, env, {});
+  const lastRun = await kv.get('intelligence:football-backtest-ensemble:cron-last-run:v1');
+  assert.ok(lastRun, 'the ensemble cron step must actually execute (not be silently skipped/starved) and record its own run timestamp');
+});

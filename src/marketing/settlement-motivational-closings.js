@@ -5,22 +5,46 @@
 // random, matching the rest of the codebase's "never random" content policy -- the same settled
 // pick always renders the same closing if the settlement message is rebuilt.
 
+// 2026-09-16 (real, repeated CEO report: "las explicaciones y resultados siguen pobres, me
+// gustaría más euforia cuando se gana y cuando se pierde frases motivadoras, hay que conseguir que
+// la gente no se decepcione" -- the second time this exact complaint landed after the first
+// closing bank already shipped). The original bank was honest but flat: zero exclamation marks,
+// zero celebratory language, the same five words on rotation (proceso, criterio, disciplina,
+// rigor, evidencia). A WON line never sounded happy and a LOST line read like a risk-disclosure
+// footnote, not something that comforts a disappointed follower. This rewrite keeps every hard
+// constraint intact -- never invents or exaggerates a real number, never claims a guarantee
+// (PROHIBITED_CLAIMS), never mentions other bookmakers (MULTIBOOK_LANGUAGE), a LOST line never
+// dresses the result up as a win -- while actually sounding like a win and like real encouragement,
+// and doubles the bank size (6 -> 12 each for WON/LOST) so the same phrase repeats far less often
+// at real pick volume.
 const WON_CLOSINGS = Object.freeze([
-  'Un acierto más para el registro; lo que se sostiene en el tiempo es el proceso, no un resultado aislado.',
-  'Ganada con la misma disciplina de siempre. Vamos con el siguiente análisis exigiendo lo mismo.',
-  'El criterio sostuvo la decisión y hoy el resultado acompañó. Se sigue igual, gane o pierda la próxima.',
-  'Otra pieza para el histórico verificable. La vara de evidencia no baja porque haya salido bien.',
-  'Acertar reafirma el método, pero el método ya valía antes de conocer el resultado.',
-  'Buen cierre de este pick. La próxima decisión se toma con el mismo rigor, sin relajar nada.'
+  '¡Otra ganada al bolsillo! El análisis lo pedía y el marcador lo confirmó — así se construye la racha, pick a pick.',
+  '¡Vamos con todo! Este acierto es la prueba de que el método funciona cuando se respeta sin atajos.',
+  '¡Sí señor! El criterio sostuvo la decisión y hoy el resultado acompañó — a por la siguiente con la misma hambre.',
+  'Otra vez en verde. La disciplina de siempre, hoy con premio — y mañana se exige exactamente lo mismo.',
+  '¡Buenísima! Cuando la evidencia manda y el resultado responde, se siente distinto — a celebrar y a seguir.',
+  'Sumamos otra al histórico verificable, con la misma vara de siempre. Así se gana con cabeza, no con suerte.',
+  '¡Directo al marcador! El trabajo de fondo se nota justo en momentos así — seguimos con el mismo nivel de exigencia.',
+  'Acertar reafirma el método, y hoy además sabe bien. A por el siguiente análisis con la misma energía.',
+  '¡Otra sonrisa para el grupo! El rigor de siempre, hoy convertido en resultado — que no baje la guardia nadie.',
+  'Buen cierre de este pick, de los que dan gusto. La próxima decisión se toma con el mismo nivel, sin relajar nada.',
+  '¡Esto es lo que buscamos! Evidencia real, paciencia y hoy premio — la próxima se ataca igual de fuerte.',
+  'Ganada con estilo. El método ya valía antes de conocer el resultado — hoy además lo confirma el marcador.'
 ]);
 
 const LOST_CLOSINGS = Object.freeze([
-  'Pick perdido. Se registra con la misma transparencia y el mismo detalle, sin maquillarlo.',
-  'No salió esta vez. La decisión se sostenía con evidencia real; el marcador no cambia eso.',
-  'Una selección bien fundamentada también puede perder. Se revisa el proceso, no se abandona.',
-  'Resultado adverso. Aquí no se borra ni se edita el historial: queda registrado exactamente igual.',
-  'Se pierde esta apuesta. La disciplina para la siguiente decisión no cambia por esto.',
-  'Un fallo no invalida el análisis: confirma que el fútbol se estudia, nunca se controla del todo.'
+  'Sabemos que duele ver esta cuota en rojo. El análisis fue sólido; hoy tocó perder, mañana volvemos con el mismo hambre.',
+  'No es un mal día para tirar la toalla — es un día más para confiar en el proceso que nos trajo hasta aquí. Seguimos juntos.',
+  'Esta vez no salió, y se dice claro, sin excusas. La decisión se sostenía con evidencia real; el marcador no cambia eso.',
+  'Un pinchazo duele, pero no borra el trabajo de fondo. Aquí no se maquilla nada: se registra igual y se sigue con la misma cabeza.',
+  'Va a haber días así — forman parte del camino. Lo que no cambia es el rigor con el que se elige la siguiente.',
+  'Pick perdido, ánimo intacto. Una selección bien fundamentada también puede fallar; el método sigue siendo el mismo.',
+  'Hoy no tocaba, y está bien decirlo así de claro. Mañana seguimos con la misma exigencia, sin bajar los brazos.',
+  'Resultado adverso, transparencia total: aquí no se borra ni se edita el historial. Vamos a por la próxima con la cabeza alta.',
+  'Un fallo no invalida el análisis — confirma que esto se estudia en serio, nunca se controla del todo. Seguimos.',
+  'Se siente perder, y no pasa nada por decirlo. La disciplina de siempre sigue intacta para la próxima decisión.',
+  'No salió, pero el criterio que hay detrás no se improvisa. Aquí seguimos, con el mismo nivel de exigencia de siempre.',
+  'Un día gris no define la racha. Se aprende, se revisa y se vuelve con la misma evidencia real de siempre.'
 ]);
 
 const NEUTRAL_CLOSINGS = Object.freeze([
@@ -28,6 +52,17 @@ const NEUTRAL_CLOSINGS = Object.freeze([
   'Ni acierto ni fallo en esta ocasión. Seguimos con el mismo rigor en la próxima selección.',
   'El resultado no define esta apuesta en concreto. Vamos con la siguiente exigiendo lo mismo de siempre.'
 ]);
+
+// 2026-09-16 (same real CEO report): the closing used to sit under one neutral 📊 icon regardless
+// of outcome, which flattened any chance of the message itself feeling different when we win vs
+// when we lose. A dedicated icon per outcome costs nothing and reads instantly, before a single
+// word is parsed.
+function motivationalIcon(outcome, seed) {
+  const key = text(outcome).toUpperCase();
+  if (key === 'WON') return stableIndex(seed, 2) === 0 ? '🎉' : '🔥';
+  if (key === 'LOST') return stableIndex(seed, 2) === 0 ? '💪' : '🤝';
+  return '📊';
+}
 
 // 2026-09-15 (real CEO report: "al final de cada día... una frase motivadora o de psicología
 // enorme"). Per-pick closings above talk about a single result; this bank instead speaks to the
@@ -83,5 +118,5 @@ export function dailyClosing(netUnits, seed) {
   return bank[stableIndex(seed, bank.length)];
 }
 
-export { WON_CLOSINGS, LOST_CLOSINGS, NEUTRAL_CLOSINGS, DAY_POSITIVE_CLOSINGS, DAY_NEGATIVE_CLOSINGS, DAY_NEUTRAL_CLOSINGS };
-export default { motivationalClosing, dailyClosing };
+export { WON_CLOSINGS, LOST_CLOSINGS, NEUTRAL_CLOSINGS, DAY_POSITIVE_CLOSINGS, DAY_NEGATIVE_CLOSINGS, DAY_NEUTRAL_CLOSINGS, motivationalIcon };
+export default { motivationalClosing, dailyClosing, motivationalIcon };

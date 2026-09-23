@@ -7,6 +7,7 @@ name: Manual X Post Deletion
 # infers which post to remove -- workflow_dispatch only, requires the id to be typed in explicitly
 # by a human, no schedule, no self-trigger. Cloudflare owns recurring execution; this is explicit
 # one-shot manual recovery only.
+# BETPRO_ACTIONS_ALLOW_NONCANCEL_REASON=irreversible_external_x_post_deletion_must_not_be_interrupted_mid_call
 on:
   workflow_dispatch:
     inputs:

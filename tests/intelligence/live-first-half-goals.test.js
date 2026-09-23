@@ -32,7 +32,10 @@ function bet365Quote(line,selection='over',period='1h'){
 test('API-Football adapter preserves the raw first-half period',()=>{
   const result=adapter.buildApiFootballLiveRadar({fixture:fixture('1H',32),statistics:statistics()});
   assert.equal(result.period,'1H');
-  assert.equal(result.model,'live-radar-v4');
+  // 2026-09-12 (1ba8df3d): live-radar-engine.js's model identifier moved from 'live-radar-v4' to
+  // 'live-radar-v5-market-specific' when partial-stats market-specific pace signals were added;
+  // this test was never updated.
+  assert.equal(result.model,'live-radar-v5-market-specific');
 });
 
 test('radar signals a first-half total only during a verified first-half window',()=>{

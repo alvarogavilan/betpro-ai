@@ -29,7 +29,7 @@ permissions:
 
 concurrency:
   group: betpro-manual-shadow-pick-search
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   search:

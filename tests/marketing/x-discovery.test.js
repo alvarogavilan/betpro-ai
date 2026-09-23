@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  approveFollowRecommendations,
   buildDiscoveryQuery,
+  buildFollowRecommendations,
   draftReplyForCandidate,
   followAccount,
   listFollowRecommendations,
@@ -37,11 +39,17 @@ test('searchRecentPosts fails closed when OAuth credentials are incomplete', asy
   assert.ok(result.blockers.includes('X_CONSUMER_SECRET_REQUIRED'));
 });
 
+// 2026-09-13 (999e2d2f): buildDiscoveryQuery no longer forces lang:es when a caller passes an
+// explicit term without a lang -- doing so used to starve non-Spanish esports/table-tennis
+// discovery. A manually-specified term now needs an explicit lang to get one; this test verifies
+// the Spanish query-building path, so it now asks for lang:'es' explicitly like a real caller
+// searching Spanish-language content would.
 test('searchRecentPosts signs a real GET request with query params and returns structured candidates', async () => {
   let capturedUrl = null;
   let capturedAuth = null;
   const result = await searchRecentPosts(env(), {
     term: '#ApuestasDeportivas',
+    lang: 'es',
     now: '2026-08-01T10:00:00.000Z',
     nonce: 'nonce-1',
     timestamp: '1784000000',
@@ -109,7 +117,10 @@ test('rejects spam-shaped source content', () => {
 
 test('drafted replies stay generic, on-topic and free of prohibited/multibook language', () => {
   const draft = draftReplyForCandidate({ text: 'Qué opináis del Value en este mercado' });
-  assert.match(draft.content, /Value/);
+  // 2026-09-13 (0d02e43d): the value-betting reply template's wording was rewritten to use
+  // lowercase "value" mid-sentence (correct Spanish style for a borrowed English word here,
+  // not a proper noun); this test still expected the original capitalized "Value".
+  assert.match(draft.content, /value/i);
   assert.doesNotMatch(draft.content, /apuesta\s+segura|ganancia\s+garantizada/i);
   assert.ok(draft.evidenceReference.startsWith('betpro-discovery:reply:'));
 });
@@ -147,6 +158,65 @@ test('followAccount performs a real, signed follow call when explicitly invoked 
   assert.equal(result.following, true);
   assert.match(capturedUrl, /\/2\/users\/me-1\/following$/);
   assert.deepEqual(capturedBody, { target_user_id: 'target-1' });
+});
+
+// ---- 5. approveFollowRecommendations: the missing tool for a human to actually clear the review
+// queue (real CEO report: "Twitter no hay manera que mejore?... necesitamos seguidores ya").
+// followAccount() and the PENDING_HUMAN_REVIEW gate already worked; there was simply no way for a
+// human to act on more than the 2-3 accounts a Telegram digest could show. This never auto-selects
+// anything -- it only acts on the exact authorIds explicitly supplied by the caller.
+
+test('approveFollowRecommendations executes a real follow for an explicitly-approved pending recommendation', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-1', authorUsername: 'realfan', postId: 'p1', relevance: { score: 40 } }]);
+  const result = await approveFollowRecommendations(testEnv, ['author-1'], {
+    approvedBy: 'CEO',
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ data: { following: true } }) })
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.completed, 1);
+  assert.equal(result.results[0].ok, true);
+  assert.equal(result.results[0].state, 'HUMAN_APPROVED_EXECUTED');
+  const stored = await listFollowRecommendations(testEnv);
+  assert.equal(stored[0].state, 'HUMAN_APPROVED_EXECUTED');
+  assert.equal(stored[0].approvedBy, 'CEO');
+});
+
+test('approveFollowRecommendations records a real X API failure instead of silently marking it followed', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-2', authorUsername: 'someone', postId: 'p2', relevance: { score: 40 } }]);
+  const result = await approveFollowRecommendations(testEnv, ['author-2'], {
+    fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({ title: 'Forbidden', detail: 'cannot follow' }) })
+  });
+  assert.equal(result.results[0].ok, false);
+  assert.equal(result.results[0].state, 'HUMAN_APPROVED_FOLLOW_FAILED');
+  const stored = await listFollowRecommendations(testEnv);
+  assert.equal(stored[0].state, 'HUMAN_APPROVED_FOLLOW_FAILED');
+});
+
+test('approveFollowRecommendations never re-follows an already-actioned recommendation, even if requested again', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  await buildFollowRecommendations(testEnv, [{ authorId: 'author-3', authorUsername: 'x', postId: 'p3', relevance: { score: 40 } }]);
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; return { ok: true, status: 200, json: async () => ({ data: { following: true } }) }; };
+  await approveFollowRecommendations(testEnv, ['author-3'], { fetchImpl });
+  const second = await approveFollowRecommendations(testEnv, ['author-3'], { fetchImpl });
+  assert.equal(calls, 1, 'the network follow call must never repeat for an already-actioned recommendation');
+  assert.equal(second.results[0].ok, false);
+  assert.deepEqual(second.results[0].blockers, ['ALREADY_ACTIONED']);
+});
+
+test('approveFollowRecommendations reports an unknown authorId honestly instead of pretending it worked', async () => {
+  const testEnv = env({ BETPRO_X_ACCOUNT_USER_ID: 'me-1' });
+  const result = await approveFollowRecommendations(testEnv, ['never-recommended'], { fetchImpl: async () => { throw new Error('must not call network'); } });
+  assert.equal(result.results[0].ok, false);
+  assert.deepEqual(result.results[0].blockers, ['RECOMMENDATION_NOT_FOUND']);
+});
+
+test('approveFollowRecommendations fails closed with no authorIds supplied, never guessing which ones to approve', async () => {
+  const result = await approveFollowRecommendations(env(), []);
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.blockers, ['X_FOLLOW_AUTHOR_IDS_REQUIRED']);
 });
 
 // ---- 6. Orchestrator ----
@@ -252,9 +322,12 @@ test('runXGrowthCycle never issues a network call to the follow endpoint, even w
   assert.ok(result.followRecommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
   assert.ok(result.followRecommendations.every((entry) => entry.externalEffectsExecuted === false));
   assert.equal(result.followRecommendationsSkipped, 0);
+  // listFollowRecommendations returns the raw array (matching its real consumers,
+  // x-discovery-opportunity-notifier.js and x-marketing-admin.js's follow-recommendations route),
+  // not a {recommendations:[...]} wrapper.
   const stored = await listFollowRecommendations(environment);
-  assert.equal(stored.recommendations.length, 2);
-  assert.ok(stored.recommendations.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
+  assert.equal(stored.length, 2);
+  assert.ok(stored.every((entry) => entry.state === 'PENDING_HUMAN_REVIEW'));
 });
 
 test('runXGrowthCycle caps follow recommendations at the configured daily limit without ever calling the network', async () => {
@@ -323,6 +396,6 @@ test('runXGrowthCycle cannot execute a follow without explicit human approval, e
     assert.equal(result.ok, true);
   }
   const stored = await listFollowRecommendations(environment);
-  assert.equal(stored.recommendations.length, 5);
-  assert.ok(stored.recommendations.every((entry) => entry.externalEffectsExecuted === false));
+  assert.equal(stored.length, 5);
+  assert.ok(stored.every((entry) => entry.externalEffectsExecuted === false));
 });

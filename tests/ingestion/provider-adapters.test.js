@@ -63,14 +63,23 @@ test('the-odds-api preserves governed total lines without losing quote identity'
   assert.equal(raw.events[0].odds.every(odd => odd.bookmaker === 'Book One'), true);
 });
 
-test('api-football preserves provider selections while retaining canonical market families', () => {
+// 2026-09-05 (#1346, superseding this test's original team-name-preserving expectation): API-Football
+// labels Match Winner outcomes with the real team name, not literal "Home"/"Away" words. Before
+// #1346 threaded fixture context (home/awayTeam) into normalizeSelection, those team-name labels
+// were kept as-is here (e.g. 'real_madrid') -- but bet365-market-normalizer.js's canonicalSelection()
+// downstream had no such fixture context and silently dropped every one of them as
+// market_incomplete before reaching consensus or the probability model. #1346 fixed that by
+// canonicalizing match_winner/asian_handicap/draw_no_bet selections to home/away/draw right here,
+// using the fixture's own real team names -- see the Asian Handicap test below for the same
+// resolution. This test now verifies that current, intentional behavior instead of the stale one.
+test('api-football resolves Match Winner team-name selections to home/away/draw, retaining canonical market families', () => {
   const raw = fromApiFootball({ response: [{ fixture: { id: 10, date: '2099-08-12T18:00:00.000Z' }, league: { name: 'La Liga' }, teams: { home: { name: 'Real Madrid' }, away: { name: 'Valencia' } }, bookmakers: [{ name: 'Book Two', bets: [
     { name: 'Match Winner', values: [{ value: 'Real Madrid', odd: '1.8' }, { value: 'Draw', odd: '3.6' }, { value: 'Valencia', odd: '4.5' }] },
     { name: 'Over/Under', values: [{ value: 'Over 2.5', odd: '1.9' }, { value: 'Under 2.5', odd: '1.9' }, { value: 'Over 3.5', odd: '2.6' }] },
     { name: 'Both Teams Score', values: [{ value: 'Sí', odd: '1.7' }, { value: 'No', odd: '2.1' }] }
   ] }] }] });
   assert.deepEqual(raw.events[0].odds.map(odd => `${odd.market}:${odd.selection}`), [
-    'match_winner:real_madrid', 'match_winner:draw', 'match_winner:valencia',
+    'match_winner:home', 'match_winner:draw', 'match_winner:away',
     'btts:sí', 'btts:no'
   ]);
   assert.equal(raw.events[0].odds.every(odd => odd.bookmaker === 'Book Two'), true);

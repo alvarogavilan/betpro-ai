@@ -3,7 +3,7 @@ import { resolveApiFootballBaseUrl } from '../ingestion/api-football-proxy-base-
 import { normalizeTelegramDestinations, telegramTokenCandidates, publicTelegramChat, recoverPublicTelegramChat } from './live-telegram-fanout.js';
 import { publishApprovedXPost } from '../marketing/x-controlled-publisher.js';
 import { ingestSeasonFixtures } from '../intelligence/private-football-warehouse.js';
-import { motivationalClosing } from '../marketing/settlement-motivational-closings.js';
+import { motivationalClosing, motivationalIcon } from '../marketing/settlement-motivational-closings.js';
 import { readRapidSportsSettledEvent } from './rapid-sports-settled-backfill.js';
 import { unitStakePerformance } from './unit-stake-performance.js';
 import { outcomeFor as rapidSportsOutcomeFor } from '../intelligence/rapid-sports-derived-market-evidence.js';
@@ -118,13 +118,13 @@ function settlementMessage(record={},resolved={}){
     odds?`💰 <b>Cuota Bet365 publicada:</b> ${escapeHtml(odds.toFixed(2))}`:null,'',
     `🧾 <b>Veredicto:</b> ${escapeHtml(resolved.reason||resolved.explanation)}`,'',
     unitsLabel?`💰 <b>Unidades:</b> ${escapeHtml(unitsLabel)}`:null,
-    `📊 ${escapeHtml(closing)}`,'',
+    `${motivationalIcon(resolved.outcome,record.recordId)} ${escapeHtml(closing)}`,'',
     `🔗 <b>ID:</b> ${escapeHtml(record.recordId)}`
   ].filter(value=>value!==null).join('\n');
 }
 function settlementXText(record={},resolved={}){
   const pub=record.publication||{},sport=detectRapidSport(pub),presentation=outcomePresentation(resolved.outcome),odds=number(record.odds??pub.odds),selection=friendlySelection(record,sport),score=`${clean(pub.homeTeam||'Local')} ${resolved?.score?.home}-${resolved?.score?.away} ${clean(pub.awayTeam||'Visitante')}`,pick=`${selection}${odds?` @${odds.toFixed(2)}`:''}`,reason=clean(resolved.reason||resolved.explanation).replace(/\s+/g,' ');
-  const closing=motivationalClosing(resolved.outcome,record.recordId),unitsLabel=pickNetUnitsLabel(resolved.outcome,odds),unitsLine=unitsLabel?`💰 Unidades: ${unitsLabel}`:null;
+  const closing=`${motivationalIcon(resolved.outcome,record.recordId)} ${motivationalClosing(resolved.outcome,record.recordId)}`,unitsLabel=pickNetUnitsLabel(resolved.outcome,odds),unitsLine=unitsLabel?`💰 Unidades: ${unitsLabel}`:null;
   const emoji=rapidSportEmoji(sport);
   const tags=sport==='TABLE_TENNIS'?'#BetProAI #TenisDeMesa #ApuestasDeportivas':sport==='ESPORTS'?'#BetProAI #Esports #ApuestasDeportivas':'#BetProAI #Futbol #ApuestasDeportivas';
   let content=[`${presentation.icon} RESULTADO ${presentation.xLabel} · BETPRO AI${record.pickNumber?` · PICK #${record.pickNumber}`:''}`,`${emoji} ${score}`,`🎯 ${pick}`,`🧾 ${reason}`,unitsLine,closing,tags].filter(Boolean).join('\n');
@@ -260,9 +260,34 @@ const SETTLEMENT_SCAN_BATCH_SIZE=50;
 // permanent after repeated identical failures closes this without touching the matching logic
 // itself or shortening the retry window for a blocker that has only failed once or twice so far.
 const STARVATION_QUARANTINE_THRESHOLD=3;
+// 2026-09-17 (real CEO report: "sigo sin recibir a Telegram los resultados de todos los picks"):
+// the 3-strike escalation above used to apply identically to every blocker, including ones that
+// are genuinely time-dependent and WILL resolve with more waiting -- EVENT_NOT_FINISHED (a
+// postponed match, a slow official-status update), OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND /
+// OFFICIAL_FIXTURE_RESULT_UNAVAILABLE (the 2026-09-15 comment above already says this one is
+// "meant to allow a genuinely pending official result to be retried later"), and the rapid-sports
+// equivalents. A record hitting one of these 3 times in ~3h (the 1h cooldown) got permanently
+// abandoned even if the real-world event simply hadn't finished yet -- its result then never
+// reaches Telegram, silently, forever. Only escalate these specific blockers once the record is
+// old enough (24h past kickoff, or since observedAt/createdAt for LIVE picks which never carry a
+// kickoff) that continuing to wait is genuinely hopeless -- not just "failed 3 times".
+const TIME_DEPENDENT_BLOCKERS=new Set(['EVENT_NOT_FINISHED','OFFICIAL_FIXTURE_EXACT_MATCH_NOT_FOUND','OFFICIAL_FIXTURE_RESULT_UNAVAILABLE','RAPID_SPORTS_EVENT_NOT_FINISHED','RAPID_SPORTS_SETTLED_RECORD_NOT_FOUND']);
+const TIME_DEPENDENT_QUARANTINE_AGE_MS=24*60*60*1000;
+function blockerAgeMs(record={},nowMs=Date.now()){
+  const kickoff=Date.parse(record?.publication?.kickoff||'');
+  if(Number.isFinite(kickoff))return Math.max(0,nowMs-kickoff);
+  const observed=Date.parse(record?.observedAt||record?.publication?.observedAt||record?.createdAt||'');
+  // Age unknown (no kickoff/observedAt/createdAt at all) must default to "old enough" -- the real
+  // legacy records that motivated the original 3-strike fix are exactly this shape, and treating
+  // unknown age as "brand new" would let them re-qualify forever, reopening the starvation bug.
+  return Number.isFinite(observed)?Math.max(0,nowMs-observed):null;
+}
 function blockedResolution(record={},blocker,attemptedAt,basePermanent=false){
   const previous=record?.settlementResolution,consecutiveBlockCount=previous?.blocker===blocker?(Number(previous?.consecutiveBlockCount)||1)+1:1;
-  const permanent=basePermanent===true||consecutiveBlockCount>=STARVATION_QUARANTINE_THRESHOLD;
+  const streakExhausted=consecutiveBlockCount>=STARVATION_QUARANTINE_THRESHOLD;
+  const age=blockerAgeMs(record,Date.parse(attemptedAt));
+  const oldEnough=!TIME_DEPENDENT_BLOCKERS.has(blocker)||age===null||age>=TIME_DEPENDENT_QUARANTINE_AGE_MS;
+  const permanent=basePermanent===true||(streakExhausted&&oldEnough);
   const nextRetryAt=permanent?null:new Date(Date.parse(attemptedAt)+60*60*1000).toISOString();
   return{status:'BLOCKED',blocker,attemptedAt,permanent,nextRetryAt,consecutiveBlockCount};
 }
