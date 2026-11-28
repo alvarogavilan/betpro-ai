@@ -88,6 +88,23 @@ td.r,th.r{text-align:right}
     <p class="sub">Gol en la 1ª parte y en el partido, para ligas menores. Sube una captura de Bet365 y te dice si entrar.</p>
   </header>
 
+  <section class="panel" id="hoy">
+    <h2>Qué buscar hoy</h2>
+    <div class="verdict v-ESPERA">
+      <div><b>Avisos automáticos: todavía no conectados.</b> Llegarán a tu Telegram cuando instales el radar (guía, pasos 1–5).</div>
+      <div class="note">Mientras tanto: en Bet365 → <b>Directo</b>, busca partidos de estas ligas o equipos. Si encuentras uno <b>0-0 antes del minuto 15</b>, haz captura de las <b>Estadísticas</b> y súbela en el paso 1.</div>
+    </div>
+    <label>Buscar un equipo en la biblioteca<input id="buscar" type="text" placeholder="Ej.: Redcar, Lucan, Gallos…" autocomplete="off"></label>
+    <div id="buscarOut"></div>
+    <h2 style="font-size:1rem">Ligas con más goles</h2>
+    <div class="scroll"><table id="topLigas"></table></div>
+    <h2 style="font-size:1rem">Equipos con más goles en la 1ª parte</h2>
+    <div class="scroll"><table id="top1T"></table></div>
+    <h2 style="font-size:1rem">Equipos con más goles por partido</h2>
+    <div class="scroll"><table id="topEquipos"></table></div>
+    <p class="note" id="hoyNote">Cargando la biblioteca…</p>
+  </section>
+
   <section class="panel">
     <h2>1 · Captura de Bet365</h2>
     <div class="drop" id="drop">
@@ -166,7 +183,46 @@ td.r,th.r{text-align:right}
   const MARGIN = 1.06;
   // ---------- Biblioteca propia (clasificaciones y resultados de ligas menores) ----------
   let LIB = null;
-  fetch('biblioteca.json').then((r) => r.ok ? r.json() : null).then((j) => { LIB = j; render(); }).catch(() => {});
+  fetch('biblioteca.json').then((r) => r.ok ? r.json() : null).then((j) => { LIB = j; render(); renderHoy(); }).catch(() => { $('hoyNote').textContent = 'No se ha podido cargar la biblioteca. Recarga la página.'; });
+
+  // ---------- Qué buscar hoy (desde la biblioteca) ----------
+  function row(cells, cls) { const tr = el('tr', { className: cls || '' }); cells.forEach((c, i) => tr.append(el(i === 0 ? 'td' : 'td', { className: i === 0 ? '' : 'r num', textContent: c }))); return tr; }
+  function head(t, cols) { t.textContent = ''; const tr = el('tr'); cols.forEach((c, i) => tr.append(el('th', { className: i === 0 ? '' : 'r', textContent: c }))); t.append(tr); }
+  function allTeams() { const out = []; for (const l of LIB?.ligas || []) for (const t of l.equipos || []) out.push({ l, t }); return out; }
+  function renderHoy() {
+    if (!LIB) return;
+    const ligas = LIB.ligas.filter((l) => l.golesPorPartido && (l.partidos || 0) >= 40).sort((a, b) => b.golesPorPartido - a.golesPorPartido).slice(0, 15);
+    const tl = $('topLigas'); head(tl, ['Liga', 'Goles/partido', '+2,5', 'Gol 1ª parte']);
+    ligas.forEach((l) => tl.append(row([l.liga, l.golesPorPartido.toFixed(2), l.pctMas25 != null ? l.pctMas25 + ' %' : '—', l.pctGol1T != null ? l.pctGol1T + ' %' : '—'])));
+    const teams = allTeams();
+    const t1 = $('top1T'); head(t1, ['Equipo', 'Gol 1ª parte', 'Marca/encaja 1ª', 'Partidos']);
+    teams.filter((x) => x.t.primeraParte && x.t.primeraParte.pj >= 10).sort((a, b) => b.t.primeraParte.pctGol1T - a.t.primeraParte.pctGol1T).slice(0, 20)
+      .forEach(({ l, t }) => { const pp = t.primeraParte; const r = row([`${t.nombre} · ${l.liga}`, pp.pctGol1T + ' %', `${pp.gf1T} / ${pp.gc1T}`, String(pp.pj)]); t1.append(r); });
+    const te = $('topEquipos'); head(te, ['Equipo', 'Goles/partido', '+2,5', 'PJ']);
+    teams.filter((x) => (x.t.pj || 0) >= 8).map((x) => ({ ...x, g: (x.t.gf + x.t.gc) / x.t.pj })).sort((a, b) => b.g - a.g).slice(0, 25)
+      .forEach(({ l, t, g }) => te.append(row([`${t.nombre} · ${l.liga}`, g.toFixed(2), t.pctMas25 != null ? t.pctMas25 + ' %' : '—', String(t.pj)])));
+    const nT = teams.length, nP = LIB.ligas.reduce((s, l) => s + (l.partidos || 0), 0);
+    $('hoyNote').textContent = `Biblioteca: ${LIB.ligas.length} ligas, ${nT.toLocaleString('es-ES')} equipos, ${nP.toLocaleString('es-ES')} partidos de esta temporada (Wikipedia, actualizada ${String(LIB.generado).slice(0, 10)}).`;
+  }
+  $('buscar').addEventListener('input', () => {
+    const out = $('buscarOut'); out.textContent = '';
+    const q = $('buscar').value.trim(); if (!LIB || q.length < 3) return;
+    const A = words(q); if (!A.length) return;
+    const hits = allTeams().map((x) => { const B = new Set(words(x.t.nombre)); return { ...x, h: A.filter((w) => B.has(w)).length }; })
+      .filter((x) => x.h).sort((a, b) => b.h - a.h || (b.t.pj || 0) - (a.t.pj || 0)).slice(0, 6);
+    if (!hits.length) { out.append(el('p', { className: 'note', textContent: 'No está en la biblioteca.' })); return; }
+    for (const { l, t } of hits) {
+      const box = el('div', { className: 'libbox' });
+      box.append(el('h3', { textContent: `${t.nombre} · ${l.liga}${t.grupo ? ' · ' + t.grupo : ''}` }));
+      if (t.pj) box.append(el('div', { textContent: `${t.pos ? t.pos + 'º · ' : ''}${t.pj} PJ · ${t.g}G ${t.e}E ${t.p}P · goles ${t.gf}-${t.gc} · ${((t.gf + t.gc) / t.pj).toFixed(2)} goles/partido` }));
+      if (t.casa?.pj) box.append(el('div', { textContent: `En casa ${t.casa.gf}-${t.casa.gc} (${t.casa.pj} PJ) · Fuera ${t.fuera.gf}-${t.fuera.gc} (${t.fuera.pj} PJ)` }));
+      if (t.pctMas25 != null) box.append(el('div', { textContent: `+2,5 goles: ${t.pctMas25} % · ambos marcan: ${t.pctAmbosMarcan} % · sin marcar: ${t.pctSinMarcar} % · 0-0: ${t.pct00} %` }));
+      const pp = t.primeraParte;
+      if (pp?.pj) box.append(el('div', { textContent: `⏱ 1ª parte: gol en el ${pp.pctGol1T} % (${pp.pj} partidos) · marca ${pp.gf1T} y encaja ${pp.gc1T}` }));
+      box.append(el('div', { className: 'note', textContent: `Liga: ${l.golesPorPartido ?? '—'} goles/partido${l.pctGol1T != null ? ` · gol en 1ª parte ${l.pctGol1T} %` : ''}` }));
+      out.append(box);
+    }
+  });
   const STOP = new Set(['fc','afc','cf','sc','fk','sk','club','cd','ud','ac','as','sv','vv','rkv','rksv','the','de','and','ii','u23','u21','reserves','town','city','united','athletic']);
   const words = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
   // País de la captura ("México - Liga TDP" -> "mexico") para preferir equipos de ese país.
