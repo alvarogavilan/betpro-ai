@@ -1,0 +1,538 @@
+{
+ "datos": {
+  "partidos": 18004,
+  "con_historial": 13124,
+  "entrenamiento": 10747,
+  "test": 2377,
+  "test_desde": "2026-07-01",
+  "test_hasta": "2026-11-25"
+ },
+ "A_gol_1a_parte": {
+  "base_real_test": 0.724,
+  "filtro_normal": {
+   "apuestas": 35,
+   "aciertos": 25,
+   "pct": 0.714,
+   "cuota_media": 1.44,
+   "pct_necesario": 0.694,
+   "beneficio_u": 0.96,
+   "roi": 0.027,
+   "peor_racha_fallos": 2,
+   "peor_caida_u": 3.07,
+   "calibracion": [
+    {
+     "desde": 0.55,
+     "hasta": 0.6,
+     "n": 100,
+     "acierto": 0.71
+    },
+    {
+     "desde": 0.6,
+     "hasta": 0.65,
+     "n": 215,
+     "acierto": 0.684
+    },
+    {
+     "desde": 0.65,
+     "hasta": 0.7,
+     "n": 491,
+     "acierto": 0.688
+    },
+    {
+     "desde": 0.7,
+     "hasta": 0.75,
+     "n": 780,
+     "acierto": 0.737
+    },
+    {
+     "desde": 0.75,
+     "hasta": 0.8,
+     "n": 546,
+     "acierto": 0.723
+    },
+    {
+     "desde": 0.8,
+     "hasta": 0.85,
+     "n": 184,
+     "acierto": 0.815
+    },
+    {
+     "desde": 0.85,
+     "hasta": 0.9,
+     "n": 39,
+     "acierto": 0.897
+    }
+   ],
+   "muestra": [
+    {
+     "date": "2026-10-11",
+     "liga": "Portugal 1",
+     "partido": "Rio Ave - Nacional",
+     "prob": 0.762,
+     "cuota": 1.4,
+     "ok": true,
+     "ht": "1-1",
+     "ft": "3-2"
+    },
+    {
+     "date": "2026-10-18",
+     "liga": "España 1",
+     "partido": "Celta - Alaves",
+     "prob": 0.724,
+     "cuota": 1.43,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "2-1"
+    },
+    {
+     "date": "2026-10-24",
+     "liga": "Inglaterra 2",
+     "partido": "Blackburn - Wrexham",
+     "prob": 0.738,
+     "cuota": 1.41,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "2-0"
+    },
+    {
+     "date": "2026-10-24",
+     "liga": "Italia 2",
+     "partido": "Avellino - Padova",
+     "prob": 0.754,
+     "cuota": 1.4,
+     "ok": true,
+     "ht": "0-1",
+     "ft": "0-1"
+    },
+    {
+     "date": "2026-10-24",
+     "liga": "Italia 2",
+     "partido": "Sudtirol - Sampdoria",
+     "prob": 0.743,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "0-1",
+     "ft": "1-1"
+    },
+    {
+     "date": "2026-10-26",
+     "liga": "Francia 2",
+     "partido": "Boulogne - Reims",
+     "prob": 0.812,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-1"
+    },
+    {
+     "date": "2026-10-30",
+     "liga": "Francia 2",
+     "partido": "Laval - Boulogne",
+     "prob": 0.731,
+     "cuota": 1.44,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-0"
+    },
+    {
+     "date": "2026-11-01",
+     "liga": "Portugal 1",
+     "partido": "Sp Braga - Famalicao",
+     "prob": 0.731,
+     "cuota": 1.44,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "3-0"
+    },
+    {
+     "date": "2026-11-03",
+     "liga": "Inglaterra 2",
+     "partido": "Portsmouth - Swansea",
+     "prob": 0.76,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "3-1"
+    },
+    {
+     "date": "2026-11-06",
+     "liga": "España 1",
+     "partido": "Sevilla - Alaves",
+     "prob": 0.729,
+     "cuota": 1.43,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "0-0"
+    },
+    {
+     "date": "2026-11-07",
+     "liga": "Inglaterra 2",
+     "partido": "Portsmouth - Stoke",
+     "prob": 0.776,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-2"
+    },
+    {
+     "date": "2026-11-08",
+     "liga": "Portugal 1",
+     "partido": "Santa Clara - Gil Vicente",
+     "prob": 0.689,
+     "cuota": 1.5,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-2"
+    },
+    {
+     "date": "2026-11-08",
+     "liga": "España 2",
+     "partido": "Sp Gijon - Valladolid",
+     "prob": 0.792,
+     "cuota": 1.41,
+     "ok": true,
+     "ht": "0-2",
+     "ft": "1-2"
+    },
+    {
+     "date": "2026-11-14",
+     "liga": "Escocia 2",
+     "partido": "Ayr - Raith Rvs",
+     "prob": 0.727,
+     "cuota": 1.44,
+     "ok": true,
+     "ht": "2-0",
+     "ft": "3-1"
+    },
+    {
+     "date": "2026-11-22",
+     "liga": "Grecia 1",
+     "partido": "Levadeiakos - Atromitos",
+     "prob": 0.737,
+     "cuota": 1.48,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-1"
+    }
+   ]
+  },
+  "filtro_estricto": {
+   "apuestas": 13,
+   "aciertos": 9,
+   "pct": 0.692,
+   "cuota_media": 1.45,
+   "pct_necesario": 0.689,
+   "beneficio_u": 0.06,
+   "roi": 0.005,
+   "peor_racha_fallos": 2,
+   "peor_caida_u": 2.54,
+   "calibracion": [
+    {
+     "desde": 0.55,
+     "hasta": 0.6,
+     "n": 100,
+     "acierto": 0.71
+    },
+    {
+     "desde": 0.6,
+     "hasta": 0.65,
+     "n": 215,
+     "acierto": 0.684
+    },
+    {
+     "desde": 0.65,
+     "hasta": 0.7,
+     "n": 491,
+     "acierto": 0.688
+    },
+    {
+     "desde": 0.7,
+     "hasta": 0.75,
+     "n": 780,
+     "acierto": 0.737
+    },
+    {
+     "desde": 0.75,
+     "hasta": 0.8,
+     "n": 546,
+     "acierto": 0.723
+    },
+    {
+     "desde": 0.8,
+     "hasta": 0.85,
+     "n": 184,
+     "acierto": 0.815
+    },
+    {
+     "desde": 0.85,
+     "hasta": 0.9,
+     "n": 39,
+     "acierto": 0.897
+    }
+   ],
+   "muestra": [
+    {
+     "date": "2026-08-10",
+     "liga": "Portugal 1",
+     "partido": "Santa Clara - Nacional",
+     "prob": 0.775,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "2-2",
+     "ft": "2-2"
+    },
+    {
+     "date": "2026-08-22",
+     "liga": "Italia 1",
+     "partido": "Genoa - Napoli",
+     "prob": 0.78,
+     "cuota": 1.45,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "0-2"
+    },
+    {
+     "date": "2026-08-28",
+     "liga": "Italia 2",
+     "partido": "Cremonese - Modena",
+     "prob": 0.796,
+     "cuota": 1.46,
+     "ok": true,
+     "ht": "0-2",
+     "ft": "0-3"
+    },
+    {
+     "date": "2026-08-30",
+     "liga": "Portugal 1",
+     "partido": "Casa Pia - Moreirense",
+     "prob": 0.754,
+     "cuota": 1.48,
+     "ok": true,
+     "ht": "0-1",
+     "ft": "0-1"
+    },
+    {
+     "date": "2026-09-05",
+     "liga": "Italia 2",
+     "partido": "Sudtirol - Catanzaro",
+     "prob": 0.81,
+     "cuota": 1.43,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "2-0"
+    },
+    {
+     "date": "2026-09-06",
+     "liga": "España 2",
+     "partido": "Oviedo - Burgos",
+     "prob": 0.726,
+     "cuota": 1.51,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "0-0"
+    },
+    {
+     "date": "2026-09-08",
+     "liga": "Países Bajos 1",
+     "partido": "Utrecht - Go Ahead Eagles",
+     "prob": 0.81,
+     "cuota": 1.52,
+     "ok": true,
+     "ht": "0-1",
+     "ft": "3-3"
+    },
+    {
+     "date": "2026-09-13",
+     "liga": "Grecia 1",
+     "partido": "Kifisia - Levadeiakos",
+     "prob": 0.798,
+     "cuota": 1.41,
+     "ok": false,
+     "ht": "0-0",
+     "ft": "0-0"
+    },
+    {
+     "date": "2026-10-10",
+     "liga": "Grecia 1",
+     "partido": "Asteras Tripolis - Atromitos",
+     "prob": 0.776,
+     "cuota": 1.45,
+     "ok": true,
+     "ht": "2-1",
+     "ft": "2-1"
+    },
+    {
+     "date": "2026-10-26",
+     "liga": "Francia 2",
+     "partido": "Boulogne - Reims",
+     "prob": 0.812,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-1"
+    },
+    {
+     "date": "2026-11-07",
+     "liga": "Inglaterra 2",
+     "partido": "Portsmouth - Stoke",
+     "prob": 0.776,
+     "cuota": 1.42,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-2"
+    },
+    {
+     "date": "2026-11-08",
+     "liga": "España 2",
+     "partido": "Sp Gijon - Valladolid",
+     "prob": 0.792,
+     "cuota": 1.41,
+     "ok": true,
+     "ht": "0-2",
+     "ft": "1-2"
+    },
+    {
+     "date": "2026-11-22",
+     "liga": "Grecia 1",
+     "partido": "Levadeiakos - Atromitos",
+     "prob": 0.737,
+     "cuota": 1.48,
+     "ok": true,
+     "ht": "1-0",
+     "ft": "1-1"
+    }
+   ]
+  }
+ },
+ "B_gol_2a_parte_tras_00": {
+  "partidos_00": 655,
+  "base_real_test": 0.809,
+  "filtro_normal": {
+   "apuestas": 2,
+   "aciertos": 2,
+   "pct": 1.0,
+   "cuota_media": 1.44,
+   "pct_necesario": 0.697,
+   "beneficio_u": 0.87,
+   "roi": 0.435,
+   "peor_racha_fallos": 0,
+   "peor_caida_u": 0,
+   "calibracion": [
+    {
+     "desde": 0.7,
+     "hasta": 0.75,
+     "n": 137,
+     "acierto": 0.803
+    },
+    {
+     "desde": 0.75,
+     "hasta": 0.8,
+     "n": 267,
+     "acierto": 0.779
+    },
+    {
+     "desde": 0.8,
+     "hasta": 0.85,
+     "n": 172,
+     "acierto": 0.849
+    },
+    {
+     "desde": 0.85,
+     "hasta": 0.9,
+     "n": 56,
+     "acierto": 0.875
+    }
+   ],
+   "muestra": [
+    {
+     "date": "2026-08-15",
+     "liga": "España 1",
+     "partido": "Alaves - Getafe",
+     "prob": 0.787,
+     "cuota": 1.44,
+     "ok": true,
+     "ht": "0-0",
+     "ft": "3-0"
+    },
+    {
+     "date": "2026-09-13",
+     "liga": "España 1",
+     "partido": "Getafe - La Coruna",
+     "prob": 0.794,
+     "cuota": 1.43,
+     "ok": true,
+     "ht": "0-0",
+     "ft": "1-1"
+    }
+   ]
+  },
+  "filtro_estricto": {
+   "apuestas": 2,
+   "aciertos": 2,
+   "pct": 1.0,
+   "cuota_media": 1.44,
+   "pct_necesario": 0.697,
+   "beneficio_u": 0.87,
+   "roi": 0.435,
+   "peor_racha_fallos": 0,
+   "peor_caida_u": 0,
+   "calibracion": [
+    {
+     "desde": 0.7,
+     "hasta": 0.75,
+     "n": 137,
+     "acierto": 0.803
+    },
+    {
+     "desde": 0.75,
+     "hasta": 0.8,
+     "n": 267,
+     "acierto": 0.779
+    },
+    {
+     "desde": 0.8,
+     "hasta": 0.85,
+     "n": 172,
+     "acierto": 0.849
+    },
+    {
+     "desde": 0.85,
+     "hasta": 0.9,
+     "n": 56,
+     "acierto": 0.875
+    }
+   ],
+   "muestra": [
+    {
+     "date": "2026-08-15",
+     "liga": "España 1",
+     "partido": "Alaves - Getafe",
+     "prob": 0.787,
+     "cuota": 1.44,
+     "ok": true,
+     "ht": "0-0",
+     "ft": "3-0"
+    },
+    {
+     "date": "2026-09-13",
+     "liga": "España 1",
+     "partido": "Getafe - La Coruna",
+     "prob": 0.794,
+     "cuota": 1.43,
+     "ok": true,
+     "ht": "0-0",
+     "ft": "1-1"
+    }
+   ]
+  }
+ },
+ "parametros": {
+  "N_HIST": 40,
+  "MIN_HIST": 20,
+  "margen": 0.06,
+  "kA_m": 0.45,
+  "kB_m": 0.55,
+  "sA": 1.04,
+  "sB": 1.05
+ }
+}
