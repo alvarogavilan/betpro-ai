@@ -96,11 +96,33 @@ td.r,th.r{text-align:right}
 
   <nav class="tabs" id="tabs" aria-label="Deporte"><button id="tabFutbol" aria-pressed="true">⚽ Fútbol</button><button id="tabOtros" aria-pressed="false">🎾🏀 Otros deportes</button></nav>
 
+  <section class="panel" id="escaner">
+    <h2>🔎 Escanear el directo</h2>
+    <p class="note">En Bet365 abre <b>Directo → Tenis</b> o <b>Directo → Fútbol</b>, haz <b>una captura de la lista</b> de partidos y súbela. La app lee todos los partidos y cuotas de la pantalla, los cruza con la biblioteca y te marca solo los que cumplen un filón. Sin escribir nada.</p>
+    <input id="fileScan" type="file" accept="image/*">
+    <button class="primary" id="scanBtn" disabled>Escanear captura</button>
+    <div class="status" id="scanStatus"></div>
+    <div id="scanOut"></div>
+  </section>
+
   <section class="panel" id="picks">
     <h2>📅 Picks del día · gol en la 1ª parte</h2>
     <p class="note">Los partidos de las próximas horas con más probabilidad de gol antes del descanso (cuotas prepartido de Bet365 y método del backtest). <b>No entres antes del partido</b>: la cuota es muy baja. Espera al directo y, si sigue 0-0 y hay ritmo (5+ remates, 2+ a puerta), entra hacia el minuto indicado. Se actualizan solos cada mañana.</p>
     <div id="picksOut"><p class="note">Cargando los picks…</p></div>
     <div class="tiles" id="picksTiles"></div>
+  </section>
+
+  <section class="panel" id="filonesFutbol">
+    <h2>⚽ Filones del directo (17.992 partidos medidos)</h2>
+    <div class="filon top"><h3>⭐ Favorito fuerte pierde por 1 al descanso → no pierde</h3>
+      <div>Si el favorito claro (≥65 % antes del partido, cuota ≈1.50 o menos) se va al descanso perdiendo por un gol, termina empatando o ganando el <b>69,9 %</b>. La casa lo paga como si fuera ~58 % (cuota ~1.60). <b>Ventaja estimada +12 %.</b> Mercado: doble oportunidad del favorito. Cuota mínima <b>1.43</b>.</div></div>
+    <div class="filon top"><h3>⭐ Favorito fuerte no gana al descanso → marca en la 2ª parte</h3>
+      <div>Si va empatando o perdiendo al descanso, el favorito marca en la 2ª parte el <b>81,2 %</b> (la casa espera ~73 %). Cuota mínima <b>1.23</b>; suele estar en ~1.30.</div></div>
+    <div class="filon"><h3>Favorito fuerte 0-0 al descanso → gana</h3>
+      <div><b>64,7 %</b> real frente a ~58 % que espera la casa. Cuota mínima 1.55; suele estar en ~1.60.</div></div>
+    <div class="filon"><h3>Lo que la casa ya paga bien (sin ventaja)</h3>
+      <div class="note">Gol en la 2ª parte tras 0-0 (78–89 %), otro gol tras 1-0 (80 %), favorito que va ganando al descanso gana (92 %): se cumplen mucho, pero la cuota ya lo refleja. Tu gol en la 1ª parte con ritmo sigue siendo el mejor, porque el ritmo del directo es lo que la casa no ve.</div></div>
+    <p class="note">Las cuotas «de la casa» son estimadas con las cuotas prepartido. Apunta estas apuestas en el registro para confirmar el filón con tu dinero real, empezando con importes pequeños.</p>
   </section>
 
   <section class="panel" id="hoy">
@@ -542,7 +564,7 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
   function setTab(t) {
     const secs = [...document.querySelectorAll('.wrap > section')];
     const registro = secs[secs.length - 1];
-    for (const s of secs) { if (s === registro) continue; const otros = s.id === 'filones' || s.id === 'otros'; s.hidden = t === 'otros' ? !otros : otros; }
+    for (const s of secs) { if (s === registro || s.id === 'escaner') continue; const otros = s.id === 'filones' || s.id === 'otros'; s.hidden = t === 'otros' ? !otros : otros; }
     $('tabFutbol').setAttribute('aria-pressed', String(t !== 'otros')); $('tabOtros').setAttribute('aria-pressed', String(t === 'otros'));
     try { localStorage.setItem('betpro-tab', t); } catch {}
   }
@@ -574,6 +596,66 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
   }
   ['rkW', 'rkL', 'cuW'].forEach((id) => $(id).addEventListener('input', renderTenis));
   renderTenis();
+
+  // ---------- Escanear la lista de Directo de Bet365 ----------
+  let scanFile = null;
+  $('fileScan').addEventListener('change', (e) => { scanFile = e.target.files[0] || null; $('scanBtn').disabled = !(scanFile && sample); $('scanStatus').textContent = sample ? (scanFile ? 'Captura lista.' : '') : 'Esta vista no puede enviar imágenes a Claude.'; });
+  $('scanBtn').addEventListener('click', async () => {
+    if (!scanFile || !sample) return;
+    const out = $('scanOut'); out.textContent = ''; $('scanBtn').disabled = true; $('scanStatus').textContent = 'Leyendo todos los partidos de la captura…';
+    try {
+      const d = await sample.json(`La imagen es una captura de la lista de partidos EN DIRECTO de Bet365. Extrae TODOS los partidos visibles, sin inventar nada. Responde SOLO con JSON:
+{"deporte": "tenis"|"futbol"|"otro", "partidos": [{"competicion": texto o null, "local": texto, "visitante": texto,
+ "tenis_sets": [sets ganados local, sets ganados visitante] o null, "tenis_juegos_set_actual": [l, v] o null, "tenis_sets_detalle": [[juegos local, juegos visitante] de cada set terminado] o null,
+ "futbol_minuto": número o null ("Descanso" = 45), "futbol_marcador": [l, v] o null,
+ "cuota_local": número o null, "cuota_empate": número o null, "cuota_visitante": número o null}]}
+En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { images: [scanFile], modelTier: 'default' });
+      const res = [];
+      for (const m of d.partidos || []) {
+        if (d.deporte === 'tenis' && m.tenis_sets) {
+          const [sl, sv] = m.tenis_sets.map(Number);
+          if (!(sl + sv === 1)) { res.push({ m, tipo: 'tenis', estado: sl + sv === 0 ? 'Todavía en el 1er set' : 'Ya en el 3er set o terminado', v: null }); continue; }
+          const ganaL = sl === 1;
+          const w = ganaL ? m.local : m.visitante, l = ganaL ? m.visitante : m.local, cu = Number(ganaL ? m.cuota_local : m.cuota_visitante) || null;
+          const pw = findPlayer(w), pl = findPlayer(l);
+          const rw = pw?.x?.rank, rl = pl?.x?.rank;
+          if (!rw || !rl) { res.push({ m, tipo: 'tenis', estado: `Ganó el 1er set ${w}; sin ranking en la biblioteca`, v: null }); continue; }
+          const p = tenisProb(rw, rl), e = cu ? p * cu - 1 : null;
+          res.push({ m, tipo: 'tenis', estado: `${w} (nº ${rw}) ganó el 1er set a ${l} (nº ${rl})`, apuesta: `Gana ${w}`, p, cu, e, v: e == null ? 'ESPERA' : e >= 0.05 ? 'ENTRA' : e >= 0 ? 'ESPERA' : 'NO' });
+        } else if (d.deporte === 'futbol' && m.futbol_marcador) {
+          const [gl, gv] = m.futbol_marcador.map(Number), min = Number(m.futbol_minuto) || null;
+          const cl = Number(m.cuota_local) || null, cv = Number(m.cuota_visitante) || null;
+          if (gl + gv === 0 && min && min <= 20) {
+            const c = libContext({ partido: `${m.local} - ${m.visitante}`, liga: m.competicion || '' });
+            const g = c?.liga?.golesPorPartido;
+            res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min}${g ? ` · liga de ${g} goles/partido` : ''}`, apuesta: 'Candidato a gol en la 1ª parte: haz captura de sus Estadísticas y analízalo abajo', v: g && g >= 3 ? 'ENTRA' : 'ESPERA', p: null });
+          } else if (min && min >= 45 && min <= 50 && Math.abs(gl - gv) === 1 && cl && cv) {
+            // Al descanso: el favorito por cuota en directo que va perdiendo por 1.
+            const favL = cl < cv ? (gl < gv) : null, favV = cv < cl ? (gv < gl) : null;
+            if (favL || favV) res.push({ m, tipo: 'futbol', estado: `${favL ? m.local : m.visitante} (favorito) pierde por 1 al descanso`, apuesta: `Doble oportunidad ${favL ? m.local : m.visitante}`, p: 0.699, cu: null, v: 'ESPERA', nota: 'Comprueba que era favorito claro antes del partido (cuota ≤1.50) y que la doble oportunidad paga 1.43 o más.' });
+          }
+        }
+      }
+      const show = res.filter((r) => r.v);
+      out.append(el('p', { className: 'note', textContent: `${(d.partidos || []).length} partidos leídos (${d.deporte}). ${show.length ? 'Estos cumplen un filón:' : 'Ninguno cumple ahora mismo un filón: vuelve a escanear en unos minutos.'}` }));
+      for (const r of show.sort((a, b) => (b.e ?? -1) - (a.e ?? -1))) {
+        const box = el('div', { className: 'verdict v-' + r.v });
+        box.append(el('div', { className: 'note', textContent: `${r.m.local} vs ${r.m.visitante}${r.m.competicion ? ' · ' + r.m.competicion : ''}` }));
+        box.append(el('div', { className: 'chip', textContent: { ENTRA: r.tipo === 'futbol' && r.p == null ? 'Míralo' : 'Entra', ESPERA: 'Atento', NO: 'No entres' }[r.v] }));
+        box.append(el('div', { textContent: r.estado }));
+        if (r.apuesta) box.append(el('div', {}, el('b', { textContent: r.apuesta })));
+        if (r.p) { const kv = el('div', { className: 'kv' }); kv.append(el('span', {}, 'Se cumple ', el('b', { textContent: pct(r.p) }))); kv.append(el('span', {}, 'Cuota mínima ', el('b', { textContent: (1 / r.p).toFixed(2) }))); if (r.cu) kv.append(el('span', {}, `Bet365 @${r.cu.toFixed(2)} · ventaja `, el('b', { className: r.e >= 0 ? 'good' : 'bad', textContent: (r.e >= 0 ? '+' : '') + pct(r.e) }))); box.append(kv); }
+        if (r.nota) box.append(el('div', { className: 'note', textContent: r.nota }));
+        out.append(box);
+      }
+      const rest = res.filter((r) => !r.v);
+      if (rest.length) out.append(el('p', { className: 'note', textContent: 'Sin señal: ' + rest.map((r) => `${r.m.local}-${r.m.visitante} (${r.estado})`).join(' · ') }));
+      $('scanStatus').textContent = 'Listo.';
+    } catch (e) {
+      const code = e && e.code;
+      $('scanStatus').textContent = code === 'not_granted' ? 'No has dado permiso para usar Claude en esta página.' : code === 'rate_limited' ? 'Has llegado al límite de uso por ahora.' : 'No he podido leer la captura. Prueba con otra más nítida.';
+    } finally { $('scanBtn').disabled = !(scanFile && sample); }
+  });
 
   // ---------- Picks del día ----------
   function renderPicks(d) {
