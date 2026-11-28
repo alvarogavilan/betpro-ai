@@ -61,6 +61,8 @@ td.r,th.r{text-align:right}
 .tile .l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .res{display:flex;gap:4px}
 .res button{padding:5px 8px;font-size:.78rem;border-radius:7px}
+.libbox{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.libbox h3{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
 .p-ganada{background:var(--good-bg);color:var(--good)} .p-perdida{background:var(--bad-bg);color:var(--bad)}
 .p-pendiente{background:var(--warn-bg);color:var(--warn)} .p-nula{background:var(--soft);color:var(--muted)}
@@ -107,6 +109,7 @@ td.r,th.r{text-align:right}
 
   <section class="panel">
     <h2>3 · Veredicto</h2>
+    <div id="lib"></div>
     <div id="out"></div>
   </section>
 
@@ -145,6 +148,53 @@ td.r,th.r{text-align:right}
   // Directo: ritmo de ocasiones (xG aproximado con remates a puerta, remates fuera y córners).
   // Cuantos más minutos jugados, más pesa el directo (hasta el 50 %).
   const MARGIN = 1.06;
+  // ---------- Biblioteca propia (clasificaciones y resultados de ligas menores) ----------
+  let LIB = null;
+  fetch('biblioteca.json').then((r) => r.ok ? r.json() : null).then((j) => { LIB = j; render(); }).catch(() => {});
+  const STOP = new Set(['fc','afc','cf','sc','fk','sk','club','cd','ud','ac','as','sv','vv','rkv','rksv','the','de','and','ii','u23','u21','reserves','town','city','united','athletic']);
+  const words = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
+  function findTeam(name) {
+    if (!LIB || !name) return null;
+    const A = words(name); if (!A.length) return null;
+    let best = null;
+    for (const l of LIB.ligas || []) for (const t of l.equipos || []) {
+      const B = new Set(words(t.nombre)); const hit = A.filter((w) => B.has(w)).length;
+      if (hit && (!best || hit > best.hit)) best = { hit, liga: l, equipo: t };
+    }
+    return best;
+  }
+  function libContext(d) {
+    const [home, away] = String(d.partido).split(/\s+-\s+|\s+v\s+/i);
+    const h = findTeam(home), a = findTeam(away);
+    if (!h && !a) return null;
+    const liga = (h || a).liga;
+    const per = (t, k) => (t && t.pj ? t[k] / t.pj : null);
+    const half = (liga.golesPorPartido || 2.7) / 2;
+    const lam = ((per(h?.equipo, 'gf') ?? half) + (per(a?.equipo, 'gc') ?? half)) / 2 + ((per(a?.equipo, 'gf') ?? half) + (per(h?.equipo, 'gc') ?? half)) / 2;
+    const ratio = liga.golesPorPartido ? lam / liga.golesPorPartido : 1;
+    return { liga, h: h?.equipo, a: a?.equipo, lam, ratio };
+  }
+  function renderLib(d) {
+    const box = $('lib'); box.textContent = '';
+    const c = libContext(d);
+    if (!c) { if (LIB) box.append(el('p', { className: 'note', textContent: `Biblioteca: estos equipos no están en las ${LIB.ligas.length} ligas guardadas.` })); return null; }
+    const b = el('div', { className: 'libbox' });
+    b.append(el('h3', { textContent: `📚 Biblioteca · ${c.liga.liga}` }));
+    b.append(el('div', { textContent: `Liga: ${c.liga.golesPorPartido ?? '—'} goles/partido` + (c.liga.pctMas25 != null ? ` · ${c.liga.pctMas25} % con más de 2,5 · ${c.liga.pct00} % acaban 0-0` : '') + ` (${c.liga.partidos} partidos)` }));
+    for (const [lbl, t] of [['Local', c.h], ['Visitante', c.a]]) {
+      if (!t) { b.append(el('div', { className: 'note', textContent: `${lbl}: no encontrado en la biblioteca.` })); continue; }
+      const gf = (t.gf / t.pj).toFixed(1), gc = (t.gc / t.pj).toFixed(1);
+      let txt = `${lbl}: ${t.nombre}${t.pos ? ` (${t.pos}º${t.grupo ? ', ' + t.grupo : ''})` : ''} · ${t.pj} PJ · marca ${gf} y encaja ${gc} por partido`;
+      if (t.pctMas25 != null) txt += ` · ${t.pctMas25} % con más de 2,5 · se queda sin marcar el ${t.pctSinMarcar} %`;
+      b.append(el('div', { textContent: txt }));
+    }
+    const pctAdj = Math.round((c.ratio - 1) * 15);
+    b.append(el('div', { className: 'note', textContent: `Estos dos equipos juntos: ${c.lam.toFixed(2)} goles esperados (${c.ratio >= 1 ? 'más' : 'menos'} que la media de la liga). Ajuste aplicado al cálculo: ${pctAdj >= 0 ? '+' : ''}${pctAdj} %.` }));
+    b.append(el('div', { className: 'note', textContent: `Fuente: Wikipedia (CC BY-SA), actualizada ${String(LIB.generado).slice(0, 10)}. Sin datos de goles por mitad.` }));
+    box.append(b);
+    return c;
+  }
+
   function model(scope, odds, d) {
     if (!(odds > 1)) return null;
     const m = Math.max(0, d.minuto);
@@ -152,7 +202,8 @@ td.r,th.r{text-align:right}
     if (scope === '1H' && m >= 47) return { closed: true };
     const rem = Math.max(1, end - m);
     const pMkt = Math.min(0.97, (1 / odds) / MARGIN);
-    const lamMkt = -Math.log(1 - pMkt);
+    let lamMkt = -Math.log(1 - pMkt);
+    if (d.lib) lamMkt *= 1 + 0.15 * (Math.min(1.6, Math.max(0.6, d.lib.ratio)) - 1);
     const shots = d.remL + d.remV, sot = d.puL + d.puV, corners = d.coL + d.coV;
     const xg = 0.22 * sot + 0.04 * Math.max(0, shots - sot) + 0.02 * corners;
     const lamLive = (xg / Math.max(m, 3)) * rem;
@@ -182,6 +233,7 @@ td.r,th.r{text-align:right}
 
   function render() {
     const d = readForm();
+    d.lib = renderLib(d);
     const out = $('out'); out.textContent = '';
     const blocks = [['1H', 'Gol en la 1ª parte', d.c1h], ['FT', 'Gol en el partido', d.cft]];
     let any = false;

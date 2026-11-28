@@ -5,14 +5,74 @@ import { execFile } from 'node:child_process';
 import { config, missingConfig } from './config.mjs';
 import { Betfair } from './betfair.mjs';
 import { Ledger } from './ledger.mjs';
-import { sendTelegram, golesMessage, arbitrageMessage } from './telegram.mjs';
+import { sendTelegram, golesMessage, arbitrageMessage, ritmoMessage } from './telegram.mjs';
 import { FT_CODES, FH_CODES, captureLambdas, groupGoalMarkets, goalCandidates, classifyGoal, arbitrageCandidates, settle } from './scan.mjs';
 import { renderDashboard } from './dashboard.mjs';
+import { ApiFootball, loadLibrary, pickFixtures, readStats, liveCandidates, classifyLive, settleFromFixture } from './live.mjs';
+import { buildLibrary } from './biblioteca.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const bf = new Betfair(config.betfair);
 const ledger = new Ledger(config.dataDir);
-const live = { lastCycle: null, lastError: null, events: 0, markets: 0, goles: [], arbitrajes: [] };
+const live = { lastCycle: null, lastError: null, events: 0, markets: 0, goles: [], arbitrajes: [], ritmo: [], opcionB: !!config.apiFootball.key, bibliotecaLigas: 0 };
+const af = config.apiFootball.key ? new ApiFootball(config.apiFootball) : null;
+const libFile = path.join(config.dataDir, 'biblioteca.json');
+let library = loadLibrary(libFile);
+live.bibliotecaLigas = library?.ligas?.length || 0;
+
+// Biblioteca: se reconstruye sola una vez al día desde Wikipedia.
+let libBuilding = false;
+function refreshLibrary() {
+  if (libBuilding) return;
+  let age = Infinity;
+  try { age = Date.now() - fs.statSync(libFile).mtimeMs; } catch {}
+  if (age < 20 * 3600_000) return;
+  libBuilding = true;
+  buildLibrary(undefined, { log: (m) => log('Biblioteca:', m) }).then((lib) => {
+    if (lib.ligas.length) { fs.writeFileSync(libFile, JSON.stringify(lib)); library = lib; live.bibliotecaLigas = lib.ligas.length; log(`Biblioteca actualizada: ${lib.ligas.length} ligas`); }
+  }).catch((e) => log('Biblioteca: error', e.message)).finally(() => { libBuilding = false; });
+}
+
+// Opción B: estadísticas en directo y avisos de ritmo (también para partidos sin Betfair).
+async function liveStatsStep(cands) {
+  if (!af) return;
+  const fixtures = await af.live();
+  const chosen = pickFixtures(fixtures, config.apiFootball.statsPerCycle);
+  const statsById = new Map();
+  for (const f of chosen) statsById.set(f.fixture.id, readStats(await af.stats(f.fixture.id)));
+  const prices = cands.map((c) => { const [home, away] = c.partido.split(' v '); return { home, away, scope: c.scope, odds: c.cuota, key: c.key, cand: c }; });
+  const found = liveCandidates(chosen, statsById, library, prices, { ...config.goles, defaultLeagueGoals: config.apiFootball.defaultLeagueGoals });
+  live.ritmo = found.map((c) => ({ ...c, nivel: classifyLive(c, config.goles) })).sort((a, b) => b.prob - a.prob);
+  for (const c of live.ritmo) {
+    if (!c.nivel) continue;
+    const key = c.betfair ? c.betfair.key : c.key;
+    if (ledger.state.sent[key]) continue;
+    ledger.state.sent[key] = Date.now();
+    if (c.nivel === 'AVISO') {
+      const b = c.betfair.cand;
+      const r = await sendTelegram(config.telegram, golesMessage({ ...b, prob: c.prob, stats: c.stats, importe: config.goles.stake }, config.betfair.webBase));
+      ledger.add({ tipo: 'GOLES', liga: b.liga, partido: b.partido, mercado: b.mercado, seleccion: b.seleccion, minuto: c.minuto,
+        goles_al_avisar: c.goles, cuota: b.cuota, prob_modelo: c.prob.toFixed(3), importe: config.goles.stake, market_id: b.marketId,
+        selection_id: b.selectionId, detalle: `ritmo ${c.stats.shots}/${c.stats.sot}/${c.stats.corners} ` + (r.ok ? `telegram=${r.messageId}` : `telegram_error=${r.error}`) });
+    } else {
+      const r = await sendTelegram(config.telegram, ritmoMessage(c));
+      ledger.add({ tipo: 'RITMO', liga: c.liga, partido: c.partido, mercado: c.mercado, seleccion: `cuota mínima ${c.cuotaMinima}`, minuto: c.minuto,
+        goles_al_avisar: c.goles, cuota: c.cuotaMinima, prob_modelo: c.prob.toFixed(3), importe: config.goles.stake, market_id: '',
+        selection_id: `af:${c.fixtureId}`, detalle: `ritmo ${c.stats.shots}/${c.stats.sot}/${c.stats.corners} base=${c.base} ` + (r.ok ? `telegram=${r.messageId}` : `telegram_error=${r.error}`) });
+    }
+    log('RITMO', c.nivel, c.partido, c.mercado, `p=${c.prob.toFixed(2)}`);
+  }
+  // Liquidar avisos RITMO (con el resultado al descanso o final de API-Football).
+  const pendingRitmo = ledger.rows.filter((r) => r.tipo === 'RITMO' && r.resultado === 'pendiente').slice(0, 3);
+  for (const r of pendingRitmo) {
+    if (!af.canSpend()) break;
+    const fx = (await af.fixture(r.selection_id.replace('af:', '')))[0];
+    const res = settleFromFixture(r, fx);
+    if (res) { r.resultado = res; r.beneficio = (res === 'ganada' ? Number(r.importe) * (Number(r.cuota) - 1) : -Number(r.importe)).toFixed(2); }
+  }
+}
 
 async function catalogueByCode(codes, filter) {
   const out = [];
@@ -57,6 +117,9 @@ async function cycle() {
       market_id: c.marketId, selection_id: c.selectionId, detalle });
     log(tipo, c.partido, c.mercado, `@${c.cuota}`, `p=${c.prob.toFixed(2)}`);
   }
+
+  // 3b) Opción B: estadísticas en directo (si hay clave). Un fallo aquí no para el resto.
+  try { await liveStatsStep(cands); } catch (e) { log('Opción B:', e.message); live.lastErrorB = e.message; }
 
   // 4) Arbitraje (directo + prepartido).
   const allCat = [...preOU, ...preMO, ...liveGoals, ...liveMO];
@@ -105,6 +168,7 @@ async function loop() {
   try { await cycle(); }
   catch (e) { live.lastError = String(e.message || e); log('Error de ciclo:', live.lastError); }
   gitBackup();
+  refreshLibrary();
   await dailySummary().catch(() => {});
   setTimeout(loop, config.cycleSeconds * 1000);
 }
