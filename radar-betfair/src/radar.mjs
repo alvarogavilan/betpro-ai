@@ -105,6 +105,7 @@ async function loop() {
   try { await cycle(); }
   catch (e) { live.lastError = String(e.message || e); log('Error de ciclo:', live.lastError); }
   gitBackup();
+  await dailySummary().catch(() => {});
   setTimeout(loop, config.cycleSeconds * 1000);
 }
 
@@ -128,5 +129,33 @@ if (missing.length) {
   live.lastError = `Faltan variables: ${missing.join(', ')}`;
 } else {
   log('Radar arrancado');
-  loop();
+  startupMessage().finally(loop);
+}
+
+// Mensaje de arranque (máximo uno cada 12 h, para que la actualización nocturna no moleste).
+async function startupMessage() {
+  if (Date.now() - (ledger.state.lastStartMsg || 0) < 12 * 3600_000) return;
+  ledger.state.lastStartMsg = Date.now();
+  ledger.save();
+  const panel = config.publicUrl ? `\nPanel: ${config.publicUrl}` : '';
+  await sendTelegram(config.telegram, `✅ <b>Radar BetPro en marcha</b>\nVigilando Betfair: ⚽ LIVE GOLES y 💱 ARBITRAJE.${panel}`).catch(() => {});
+}
+
+// Resumen diario a partir de las 23:00 (hora de España).
+async function dailySummary() {
+  const now = new Date();
+  const madrid = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = (t) => madrid.find((x) => x.type === t)?.value;
+  const day = `${get('year')}-${get('month')}-${get('day')}`;
+  if (Number(get('hour')) < 23 || ledger.state.lastSummary === day) return;
+  ledger.state.lastSummary = day;
+  ledger.save();
+  const today = ledger.rows.filter((r) => r.fecha_hora.slice(0, 10) === now.toISOString().slice(0, 10));
+  const line = (tipo, label) => {
+    const s = ledger.summary(tipo);
+    const hoy = today.filter((r) => r.tipo === tipo).length;
+    return `${label}: hoy ${hoy} · total ${s.ganadas}/${s.n} acertadas${s.pct === null ? '' : ` (${(s.pct * 100).toFixed(0)} %)`} · ${s.beneficio.toFixed(2)} €`;
+  };
+  const arbs = today.filter((r) => r.tipo === 'ARBITRAJE').length;
+  await sendTelegram(config.telegram, ['📒 <b>Resumen del día</b>', line('GOLES', '⚽ Avisos de goles'), line('SOMBRA', '🧪 Sombra (sin aviso)'), `💱 Arbitrajes hoy: ${arbs}`].join('\n')).catch(() => {});
 }
