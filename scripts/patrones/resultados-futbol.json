@@ -1,0 +1,1178 @@
+{
+ "partidos": 18007,
+ "combinacionesProbadas": 72015,
+ "entrenamiento": "2024-08-01..2025-11-30",
+ "prueba": "2025-12-01..2026-11-25",
+ "casiNuncaFalla": {
+  "patrones": [
+   {
+    "patron": "Rangers fuera · Hándicap local · muchos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 86.7,
+     "roi": 65.6
+    },
+    "prueba": {
+     "apuestas": 10,
+     "acierto": 50.0,
+     "beneficio": 140
+    }
+   },
+   {
+    "patron": "Forfar en casa · Menos de 2.5 · normal",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 87.5,
+     "roi": 61.9
+    },
+    "prueba": {
+     "apuestas": 19,
+     "acierto": 42.1,
+     "beneficio": -291
+    }
+   },
+   {
+    "patron": "York en casa · Más de 2.5 · cuota 1.7-2.0",
+    "entreno": {
+     "apuestas": 21,
+     "acierto": 85.7,
+     "roi": 53.8
+    },
+    "prueba": {
+     "apuestas": 4,
+     "acierto": 25.0,
+     "beneficio": -215
+    }
+   },
+   {
+    "patron": "York en casa · Más de 2.5 · cuota 1.7-2.0 · normal",
+    "entreno": {
+     "apuestas": 21,
+     "acierto": 85.7,
+     "roi": 53.8
+    },
+    "prueba": {
+     "apuestas": 4,
+     "acierto": 25.0,
+     "beneficio": -215
+    }
+   },
+   {
+    "patron": "Lorient en casa · Hándicap local · cuota 1.7-2.0",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 59.0
+    },
+    "prueba": {
+     "apuestas": 12,
+     "acierto": 50.0,
+     "beneficio": 82
+    }
+   },
+   {
+    "patron": "Angers fuera · Hándicap visitante · cuota 1.7-2.0",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 87.5,
+     "roi": 58.9
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 37.5,
+     "beneficio": -224
+    }
+   },
+   {
+    "patron": "Forfar en casa · Menos de 2.5 · cuota 1.7-2.0 · normal",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 86.7,
+     "roi": 59.0
+    },
+    "prueba": {
+     "apuestas": 9,
+     "acierto": 44.4,
+     "beneficio": -149
+    }
+   },
+   {
+    "patron": "Bristol Rvs fuera · Hándicap local · cuota 1.7-2.0 · normal",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 87.5,
+     "roi": 57.1
+    },
+    "prueba": {
+     "apuestas": 12,
+     "acierto": 58.3,
+     "beneficio": 112
+    }
+   },
+   {
+    "patron": "Regensburg fuera · 1 (gana local)",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 41.9
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Liga F1 · 1 (gana local) · cuota 1.3-1.5",
+    "entreno": {
+     "apuestas": 47,
+     "acierto": 89.4,
+     "roi": 23.8
+    },
+    "prueba": {
+     "apuestas": 33,
+     "acierto": 60.6,
+     "beneficio": -478
+    }
+   },
+   {
+    "patron": "Karlsruhe fuera · Más de 2.5 · muchos goles",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 85.0,
+     "roi": 30.4
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 76.9,
+     "beneficio": 185
+    }
+   },
+   {
+    "patron": "Gil Vicente en casa · Menos de 2.5 · pocos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 86.7,
+     "roi": 34.9
+    },
+    "prueba": {
+     "apuestas": 6,
+     "acierto": 50.0,
+     "beneficio": -113
+    }
+   },
+   {
+    "patron": "Beerschot VA fuera · 1 (gana local)",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "roi": 30.2
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Benfica en casa · Más de 2.5 · muchos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 28.5
+    },
+    "prueba": {
+     "apuestas": 11,
+     "acierto": 72.7,
+     "beneficio": 69
+    }
+   },
+   {
+    "patron": "Fenerbahce en casa · Más de 2.5 · muchos goles",
+    "entreno": {
+     "apuestas": 21,
+     "acierto": 85.7,
+     "roi": 25.4
+    },
+    "prueba": {
+     "apuestas": 12,
+     "acierto": 83.3,
+     "beneficio": 276
+    }
+   },
+   {
+    "patron": "Real Madrid en casa · 1 (gana local) · muchos goles",
+    "entreno": {
+     "apuestas": 22,
+     "acierto": 90.9,
+     "roi": 17.3
+    },
+    "prueba": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "beneficio": 296
+    }
+   },
+   {
+    "patron": "Getafe en casa · Menos de 2.5 · cuota 1.3-1.5",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 86.7,
+     "roi": 20.4
+    },
+    "prueba": {
+     "apuestas": 14,
+     "acierto": 85.7,
+     "beneficio": 281
+    }
+   },
+   {
+    "patron": "Getafe en casa · Menos de 2.5 · cuota 1.3-1.5 · pocos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 86.7,
+     "roi": 20.4
+    },
+    "prueba": {
+     "apuestas": 14,
+     "acierto": 85.7,
+     "beneficio": 281
+    }
+   },
+   {
+    "patron": "Liga SP1 · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 40,
+     "acierto": 92.5,
+     "roi": 12.4
+    },
+    "prueba": {
+     "apuestas": 23,
+     "acierto": 100.0,
+     "beneficio": 417
+    }
+   },
+   {
+    "patron": "Real Madrid en casa · 1 (gana local)",
+    "entreno": {
+     "apuestas": 25,
+     "acierto": 88.0,
+     "roi": 15.2
+    },
+    "prueba": {
+     "apuestas": 19,
+     "acierto": 84.2,
+     "beneficio": 196
+    }
+   },
+   {
+    "patron": "Todas las ligas · Más de 2.5 · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 77,
+     "acierto": 87.0,
+     "roi": 8.5
+    },
+    "prueba": {
+     "apuestas": 75,
+     "acierto": 78.7,
+     "beneficio": -219
+    }
+   },
+   {
+    "patron": "Todas las ligas · Más de 2.5 · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 77,
+     "acierto": 87.0,
+     "roi": 8.5
+    },
+    "prueba": {
+     "apuestas": 75,
+     "acierto": 78.7,
+     "beneficio": -219
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · Más de 2.5",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 87.5,
+     "roi": 12.8
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 93.3,
+     "beneficio": 202
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · Más de 2.5 · muchos goles",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 87.5,
+     "roi": 12.8
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 93.3,
+     "beneficio": 202
+    }
+   },
+   {
+    "patron": "Liga N1 · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 42,
+     "acierto": 90.5,
+     "roi": 6.8
+    },
+    "prueba": {
+     "apuestas": 26,
+     "acierto": 73.1,
+     "beneficio": -324
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 19,
+     "acierto": 94.7,
+     "roi": 8.7
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 69.2,
+     "beneficio": -247
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 19,
+     "acierto": 94.7,
+     "roi": 8.7
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 69.2,
+     "beneficio": -247
+    }
+   },
+   {
+    "patron": "Barcelona en casa · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "roi": 8.8
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 100.0,
+     "beneficio": 218
+    }
+   },
+   {
+    "patron": "Barcelona en casa · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "roi": 8.8
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 100.0,
+     "beneficio": 218
+    }
+   },
+   {
+    "patron": "Liga N1 · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 43,
+     "acierto": 88.4,
+     "roi": 4.3
+    },
+    "prueba": {
+     "apuestas": 26,
+     "acierto": 73.1,
+     "beneficio": -324
+    }
+   },
+   {
+    "patron": "Liga P1 · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 48,
+     "acierto": 87.5,
+     "roi": 2.2
+    },
+    "prueba": {
+     "apuestas": 39,
+     "acierto": 89.7,
+     "beneficio": 154
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · 1 (gana local)",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 87.5,
+     "roi": 2.7
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 66.7,
+     "beneficio": -307
+    }
+   },
+   {
+    "patron": "Bayern Munich en casa · 1 (gana local) · muchos goles",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 87.5,
+     "roi": 2.7
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 66.7,
+     "beneficio": -307
+    }
+   },
+   {
+    "patron": "PSV Eindhoven en casa · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "roi": 1.7
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 75.0,
+     "beneficio": -98
+    }
+   },
+   {
+    "patron": "PSV Eindhoven en casa · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 88.9,
+     "roi": 1.7
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 75.0,
+     "beneficio": -98
+    }
+   },
+   {
+    "patron": "Sp Lisbon en casa · 1 (gana local) · muchos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 1.6
+    },
+    "prueba": {
+     "apuestas": 14,
+     "acierto": 78.6,
+     "beneficio": -114
+    }
+   },
+   {
+    "patron": "Sp Lisbon en casa · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 1.6
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 80.0,
+     "beneficio": -92
+    }
+   },
+   {
+    "patron": "Sp Lisbon en casa · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 88.2,
+     "roi": 1.6
+    },
+    "prueba": {
+     "apuestas": 13,
+     "acierto": 76.9,
+     "beneficio": -144
+    }
+   },
+   {
+    "patron": "Liga P1 · 1 (gana local) · cuota 1.0-1.3 · muchos goles",
+    "entreno": {
+     "apuestas": 45,
+     "acierto": 86.7,
+     "roi": 0.6
+    },
+    "prueba": {
+     "apuestas": 32,
+     "acierto": 87.5,
+     "beneficio": 21
+    }
+   },
+   {
+    "patron": "Celtic en casa · 1 (gana local) · cuota 1.0-1.3",
+    "entreno": {
+     "apuestas": 23,
+     "acierto": 87.0,
+     "roi": 0.0
+    },
+    "prueba": {
+     "apuestas": 11,
+     "acierto": 90.9,
+     "beneficio": 80
+    }
+   }
+  ],
+  "apuestas": 355,
+  "acierto": 72.7,
+  "beneficio": -288,
+  "roi": -0.8,
+  "meses": {
+   "2025-12": {
+    "apuestas": 28,
+    "acierto": 71.4,
+    "beneficio": -161
+   },
+   "2026-01": {
+    "apuestas": 32,
+    "acierto": 75.0,
+    "beneficio": -42
+   },
+   "2026-02": {
+    "apuestas": 41,
+    "acierto": 85.4,
+    "beneficio": 593
+   },
+   "2026-03": {
+    "apuestas": 25,
+    "acierto": 88.0,
+    "beneficio": 732
+   },
+   "2026-04": {
+    "apuestas": 35,
+    "acierto": 65.7,
+    "beneficio": -359
+   },
+   "2026-05": {
+    "apuestas": 26,
+    "acierto": 57.7,
+    "beneficio": -570
+   },
+   "2026-07": {
+    "apuestas": 1,
+    "acierto": 100.0,
+    "beneficio": 103
+   },
+   "2026-08": {
+    "apuestas": 34,
+    "acierto": 73.5,
+    "beneficio": 82
+   },
+   "2026-09": {
+    "apuestas": 47,
+    "acierto": 74.5,
+    "beneficio": 69
+   },
+   "2026-10": {
+    "apuestas": 50,
+    "acierto": 70.0,
+    "beneficio": -214
+   },
+   "2026-11": {
+    "apuestas": 36,
+    "acierto": 63.9,
+    "beneficio": -521
+   }
+  }
+ },
+ "masRentables": {
+  "patrones": [
+   {
+    "patron": "Rangers fuera · X (empate) · muchos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 60.0,
+     "roi": 169.2
+    },
+    "prueba": {
+     "apuestas": 10,
+     "acierto": 40.0,
+     "beneficio": 793
+    }
+   },
+   {
+    "patron": "Martigues fuera · 2 (gana visitante) · cuota 4.0-50.0",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 37.5,
+     "roi": 148.4
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Martigues fuera · 2 (gana visitante)",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 35.3,
+     "roi": 133.8
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Catanzaro fuera · X (empate) · pocos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 73.3,
+     "roi": 138.0
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 12.5,
+     "beneficio": -475
+    }
+   },
+   {
+    "patron": "Catanzaro fuera · X (empate) · cuota 2.6-4.0 · pocos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 73.3,
+     "roi": 138.0
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 12.5,
+     "beneficio": -475
+    }
+   },
+   {
+    "patron": "Hartlepool en casa · X (empate)",
+    "entreno": {
+     "apuestas": 34,
+     "acierto": 50.0,
+     "roi": 83.2
+    },
+    "prueba": {
+     "apuestas": 21,
+     "acierto": 9.5,
+     "beneficio": -1410
+    }
+   },
+   {
+    "patron": "Liga G1 · 2 (gana visitante) · cuota 2.6-4.0",
+    "entreno": {
+     "apuestas": 94,
+     "acierto": 47.9,
+     "roi": 49.6
+    },
+    "prueba": {
+     "apuestas": 57,
+     "acierto": 24.6,
+     "beneficio": -1230
+    }
+   },
+   {
+    "patron": "Liga G1 · 1 (gana local) · cuota 4.0-50.0 · normal",
+    "entreno": {
+     "apuestas": 44,
+     "acierto": 22.7,
+     "roi": 71.8
+    },
+    "prueba": {
+     "apuestas": 34,
+     "acierto": 8.8,
+     "beneficio": -1175
+    }
+   },
+   {
+    "patron": "Atromitos en casa · 2 (gana visitante) · pocos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 60.0,
+     "roi": 120.5
+    },
+    "prueba": {
+     "apuestas": 7,
+     "acierto": 28.6,
+     "beneficio": 30
+    }
+   },
+   {
+    "patron": "Volos NFC fuera · 2 (gana visitante)",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 45.8,
+     "roi": 94.3
+    },
+    "prueba": {
+     "apuestas": 14,
+     "acierto": 0.0,
+     "beneficio": -1400
+    }
+   },
+   {
+    "patron": "Accrington fuera · 2 (gana visitante) · cuota 4.0-50.0 · normal",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 43.8,
+     "roi": 115.3
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 12.5,
+     "beneficio": -390
+    }
+   },
+   {
+    "patron": "Rangers fuera · X (empate) · cuota 4.0-50.0",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 45.0,
+     "roi": 102.9
+    },
+    "prueba": {
+     "apuestas": 7,
+     "acierto": 42.9,
+     "beneficio": 733
+    }
+   },
+   {
+    "patron": "Venezia fuera · X (empate)",
+    "entreno": {
+     "apuestas": 26,
+     "acierto": 50.0,
+     "roi": 89.5
+    },
+    "prueba": {
+     "apuestas": 18,
+     "acierto": 33.3,
+     "beneficio": 235
+    }
+   },
+   {
+    "patron": "Sociedad en casa · 2 (gana visitante) · pocos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 41.2,
+     "roi": 110.3
+    },
+    "prueba": {
+     "apuestas": 1,
+     "acierto": 100.0,
+     "beneficio": 250
+    }
+   },
+   {
+    "patron": "Hartlepool en casa · X (empate) · normal",
+    "entreno": {
+     "apuestas": 30,
+     "acierto": 50.0,
+     "roi": 82.7
+    },
+    "prueba": {
+     "apuestas": 18,
+     "acierto": 11.1,
+     "beneficio": -1110
+    }
+   },
+   {
+    "patron": "Hartlepool en casa · X (empate) · cuota 2.6-4.0",
+    "entreno": {
+     "apuestas": 30,
+     "acierto": 50.0,
+     "roi": 80.7
+    },
+    "prueba": {
+     "apuestas": 20,
+     "acierto": 10.0,
+     "beneficio": -1310
+    }
+   },
+   {
+    "patron": "Liga D1 · 2 (gana visitante) · cuota 4.0-50.0 · normal",
+    "entreno": {
+     "apuestas": 44,
+     "acierto": 34.1,
+     "roi": 64.8
+    },
+    "prueba": {
+     "apuestas": 18,
+     "acierto": 11.1,
+     "beneficio": -767
+    }
+   },
+   {
+    "patron": "Hoffenheim fuera · X (empate) · muchos goles",
+    "entreno": {
+     "apuestas": 16,
+     "acierto": 50.0,
+     "roi": 105.3
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 20.0,
+     "beneficio": -365
+    }
+   },
+   {
+    "patron": "Kayserispor fuera · X (empate) · normal",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 55.6,
+     "roi": 99.2
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 50.0,
+     "beneficio": 615
+    }
+   },
+   {
+    "patron": "Wigan fuera · X (empate) · cuota 2.6-4.0 · pocos goles",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 60.0,
+     "roi": 93.2
+    },
+    "prueba": {
+     "apuestas": 9,
+     "acierto": 22.2,
+     "beneficio": -270
+    }
+   },
+   {
+    "patron": "Getafe fuera · 2 (gana visitante) · pocos goles",
+    "entreno": {
+     "apuestas": 22,
+     "acierto": 45.5,
+     "roi": 88.5
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 20.0,
+     "beneficio": -420
+    }
+   },
+   {
+    "patron": "Catanzaro fuera · X (empate)",
+    "entreno": {
+     "apuestas": 25,
+     "acierto": 56.0,
+     "roi": 82.4
+    },
+    "prueba": {
+     "apuestas": 21,
+     "acierto": 23.8,
+     "beneficio": -370
+    }
+   },
+   {
+    "patron": "Catanzaro fuera · X (empate) · cuota 2.6-4.0",
+    "entreno": {
+     "apuestas": 25,
+     "acierto": 56.0,
+     "roi": 82.4
+    },
+    "prueba": {
+     "apuestas": 19,
+     "acierto": 26.3,
+     "beneficio": -170
+    }
+   },
+   {
+    "patron": "Juventus fuera · X (empate) · pocos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 58.8,
+     "roi": 98.5
+    },
+    "prueba": {
+     "apuestas": 3,
+     "acierto": 33.3,
+     "beneficio": 10
+    }
+   },
+   {
+    "patron": "Juventus fuera · X (empate) · cuota 2.6-4.0 · pocos goles",
+    "entreno": {
+     "apuestas": 17,
+     "acierto": 58.8,
+     "roi": 98.5
+    },
+    "prueba": {
+     "apuestas": 3,
+     "acierto": 33.3,
+     "beneficio": 10
+    }
+   },
+   {
+    "patron": "Hartlepool en casa · X (empate) · cuota 2.6-4.0 · normal",
+    "entreno": {
+     "apuestas": 26,
+     "acierto": 50.0,
+     "roi": 79.6
+    },
+    "prueba": {
+     "apuestas": 18,
+     "acierto": 11.1,
+     "beneficio": -1110
+    }
+   },
+   {
+    "patron": "Gillingham fuera · X (empate) · pocos goles",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 60.0,
+     "roi": 89.8
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Gillingham fuera · X (empate) · cuota 2.6-4.0 · pocos goles",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 60.0,
+     "roi": 89.8
+    },
+    "prueba": {
+     "apuestas": 0,
+     "acierto": null,
+     "beneficio": 0
+    }
+   },
+   {
+    "patron": "Osasuna fuera · X (empate) · cuota 2.6-4.0",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 61.1,
+     "roi": 93.6
+    },
+    "prueba": {
+     "apuestas": 14,
+     "acierto": 14.3,
+     "beneficio": -750
+    }
+   },
+   {
+    "patron": "Besiktas en casa · 2 (gana visitante) · cuota 4.0-50.0",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 30.0,
+     "roi": 88.8
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 0.0,
+     "beneficio": -1500
+    }
+   },
+   {
+    "patron": "Rangers en casa · 2 (gana visitante) · cuota 4.0-50.0",
+    "entreno": {
+     "apuestas": 23,
+     "acierto": 17.4,
+     "roi": 82.4
+    },
+    "prueba": {
+     "apuestas": 16,
+     "acierto": 18.8,
+     "beneficio": 100
+    }
+   },
+   {
+    "patron": "Rangers en casa · 2 (gana visitante) · cuota 4.0-50.0 · muchos goles",
+    "entreno": {
+     "apuestas": 23,
+     "acierto": 17.4,
+     "roi": 82.4
+    },
+    "prueba": {
+     "apuestas": 12,
+     "acierto": 25.0,
+     "beneficio": 500
+    }
+   },
+   {
+    "patron": "Lens en casa · 2 (gana visitante) · normal",
+    "entreno": {
+     "apuestas": 20,
+     "acierto": 40.0,
+     "roi": 87.1
+    },
+    "prueba": {
+     "apuestas": 5,
+     "acierto": 20.0,
+     "beneficio": 200
+    }
+   },
+   {
+    "patron": "Empoli en casa · X (empate) · pocos goles",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 61.1,
+     "roi": 91.7
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 50.0,
+     "beneficio": 475
+    }
+   },
+   {
+    "patron": "Empoli en casa · X (empate) · cuota 2.6-4.0 · pocos goles",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 61.1,
+     "roi": 91.7
+    },
+    "prueba": {
+     "apuestas": 8,
+     "acierto": 50.0,
+     "beneficio": 475
+    }
+   },
+   {
+    "patron": "Accrington fuera · 2 (gana visitante) · cuota 4.0-50.0",
+    "entreno": {
+     "apuestas": 18,
+     "acierto": 38.9,
+     "roi": 91.4
+    },
+    "prueba": {
+     "apuestas": 11,
+     "acierto": 9.1,
+     "beneficio": -690
+    }
+   },
+   {
+    "patron": "Rangers fuera · X (empate)",
+    "entreno": {
+     "apuestas": 25,
+     "acierto": 40.0,
+     "roi": 77.5
+    },
+    "prueba": {
+     "apuestas": 21,
+     "acierto": 33.3,
+     "beneficio": 783
+    }
+   },
+   {
+    "patron": "Wigan fuera · X (empate) · pocos goles",
+    "entreno": {
+     "apuestas": 21,
+     "acierto": 57.1,
+     "roi": 84.0
+    },
+    "prueba": {
+     "apuestas": 10,
+     "acierto": 20.0,
+     "beneficio": -370
+    }
+   },
+   {
+    "patron": "Holstein Kiel fuera · X (empate) · muchos goles",
+    "entreno": {
+     "apuestas": 15,
+     "acierto": 33.3,
+     "roi": 98.3
+    },
+    "prueba": {
+     "apuestas": 9,
+     "acierto": 22.2,
+     "beneficio": -210
+    }
+   },
+   {
+    "patron": "Angers fuera · Menos de 2.5",
+    "entreno": {
+     "apuestas": 24,
+     "acierto": 79.2,
+     "roi": 77.6
+    },
+    "prueba": {
+     "apuestas": 15,
+     "acierto": 53.3,
+     "beneficio": 30
+    }
+   }
+  ],
+  "apuestas": 347,
+  "acierto": 21.3,
+  "beneficio": -7709,
+  "roi": -22.2,
+  "meses": {
+   "2025-12": {
+    "apuestas": 40,
+    "acierto": 25.0,
+    "beneficio": -377
+   },
+   "2026-01": {
+    "apuestas": 46,
+    "acierto": 15.2,
+    "beneficio": -2220
+   },
+   "2026-02": {
+    "apuestas": 47,
+    "acierto": 31.9,
+    "beneficio": 492
+   },
+   "2026-03": {
+    "apuestas": 34,
+    "acierto": 23.5,
+    "beneficio": -328
+   },
+   "2026-04": {
+    "apuestas": 40,
+    "acierto": 30.0,
+    "beneficio": 200
+   },
+   "2026-05": {
+    "apuestas": 25,
+    "acierto": 28.0,
+    "beneficio": 33
+   },
+   "2026-07": {
+    "apuestas": 1,
+    "acierto": 100.0,
+    "beneficio": 333
+   },
+   "2026-08": {
+    "apuestas": 28,
+    "acierto": 7.1,
+    "beneficio": -1900
+   },
+   "2026-09": {
+    "apuestas": 31,
+    "acierto": 12.9,
+    "beneficio": -1452
+   },
+   "2026-10": {
+    "apuestas": 32,
+    "acierto": 18.8,
+    "beneficio": -790
+   },
+   "2026-11": {
+    "apuestas": 23,
+    "acierto": 8.7,
+    "beneficio": -1700
+   }
+  }
+ },
+ "nCasiNunca": 41,
+ "nRentables": 122
+}
