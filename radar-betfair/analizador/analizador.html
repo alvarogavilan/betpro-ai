@@ -63,6 +63,19 @@ td.r,th.r{text-align:right}
 .res button{padding:5px 8px;font-size:.78rem;border-radius:7px}
 .libbox{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
 .libbox h3{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head strong{font-family:var(--f-display);font-size:1.3rem;text-transform:capitalize}
+.cal-head button{padding:6px 12px;font-size:1.1rem}
+.cal-total{font-family:var(--f-num);font-size:1.3rem;text-align:right}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:.68rem;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em;padding-bottom:2px}
+.cal .d{border-radius:8px;padding:5px 2px;text-align:center;min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:1px;background:var(--soft);font-size:.78rem;border:1px solid transparent;min-width:0}
+.cal .d.win{background:var(--good-bg);border-color:var(--good)}
+.cal .d.loss{background:var(--bad-bg);border-color:var(--bad)}
+.cal .d.today{outline:2px solid var(--accent);outline-offset:-2px}
+.cal .d.blank{background:transparent}
+.cal .d .v{font-family:var(--f-num);font-weight:500;font-size:.7rem;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.cal .d.win .v{color:var(--good)} .cal .d.loss .v{color:var(--bad)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
 .p-ganada{background:var(--good-bg);color:var(--good)} .p-perdida{background:var(--bad-bg);color:var(--bad)}
 .p-pendiente{background:var(--warn-bg);color:var(--warn)} .p-nula{background:var(--soft);color:var(--muted)}
@@ -126,6 +139,9 @@ td.r,th.r{text-align:right}
 
   <section class="panel">
     <h2>5 · Registro y ligas</h2>
+    <div class="cal-head"><button id="calPrev" aria-label="Mes anterior">‹</button><strong id="calTitle"></strong><button id="calNext" aria-label="Mes siguiente">›</button></div>
+    <div class="cal-total" id="calTotal"></div>
+    <div class="cal" id="cal"></div>
     <div class="tiles" id="tiles"></div>
     <h2 style="font-size:1rem">Por liga</h2>
     <div class="scroll"><table id="byLeague"></table></div>
@@ -348,7 +364,46 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
         el('td', { className: 'r num', textContent: `${Number(b.cuota).toFixed(2)} · ${b.importe} €` }), res));
     });
     if (!bets.length) t2.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Todavía no has apuntado ninguna apuesta. Pulsa «Apuntar» en el paso 4.' })));
+    renderCal();
   }
+
+  // ---------- Calendario mensual de beneficios ----------
+  const now0 = new Date();
+  let calY = now0.getFullYear(), calM = now0.getMonth();
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function renderCal() {
+    const byDay = new Map();
+    for (const b of bets) {
+      if (b.resultado !== 'ganada' && b.resultado !== 'perdida') continue;
+      const d = new Date(b.creada || Date.now());
+      if (isNaN(d)) continue;
+      const k = dayKey(d);
+      const r = byDay.get(k) || { p: 0, n: 0 };
+      r.p += profit(b); r.n++; byDay.set(k, r);
+    }
+    const first = new Date(calY, calM, 1);
+    $('calTitle').textContent = first.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    const days = new Date(calY, calM + 1, 0).getDate();
+    let total = 0;
+    for (let i = 1; i <= days; i++) { const r = byDay.get(dayKey(new Date(calY, calM, i))); if (r) total += r.p; }
+    const tot = $('calTotal'); tot.textContent = (total >= 0 ? '+' : '') + eur(total) + ' en el mes';
+    tot.className = 'cal-total ' + (total > 0 ? 'good' : total < 0 ? 'bad' : '');
+    const cal = $('cal'); cal.textContent = '';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((x) => cal.append(el('div', { className: 'dow', textContent: x })));
+    const lead = (first.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) cal.append(el('div', { className: 'd blank' }));
+    const todayK = dayKey(new Date());
+    for (let i = 1; i <= days; i++) {
+      const k = dayKey(new Date(calY, calM, i));
+      const r = byDay.get(k);
+      const cls = 'd' + (r ? (r.p > 0 ? ' win' : r.p < 0 ? ' loss' : '') : '') + (k === todayK ? ' today' : '');
+      const cell = el('div', { className: cls, title: r ? `${r.n} apuesta(s)` : '' }, el('div', { textContent: String(i) }));
+      if (r) cell.append(el('div', { className: 'v', textContent: (r.p >= 0 ? '+' : '−') + Math.abs(Math.round(r.p)) + '€' }));
+      cal.append(cell);
+    }
+  }
+  $('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
+  $('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
   renderBets();
 
   $('save').addEventListener('click', async () => {
