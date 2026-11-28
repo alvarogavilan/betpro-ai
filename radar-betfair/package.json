@@ -1,0 +1,7 @@
+{
+  "name": "betpro-radar-betfair",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/radar.mjs", "test": "node --test test/" },
+  "engines": { "node": ">=20" }
+}
