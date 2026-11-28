@@ -16,13 +16,25 @@ Mientras instalas el radar, ya puedes usar el **Analizador BetPro**: subes una c
 
 **Enlace:** **https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w**
 
-**Ponerla como app en la pantalla de inicio (1 minuto):**
-1. Abre el enlace en **Safari** (no en otra app) e inicia sesión en Claude si te lo pide.
-2. Pulsa el botón **Compartir** (el cuadrado con la flecha hacia arriba).
-3. Baja y pulsa **Añadir a pantalla de inicio** → nombre: `BetPro` → **Añadir**.
-4. Ya tienes el icono **BetPro** junto a Bet365.
+**Cómo abrirla (elige UNA forma):**
 
-También la encuentras en la app de **Claude** → menú → **Artifacts** → "Analizador BetPro".
+**Forma 1 · Desde la app de Claude (la más fácil)**
+1. En este chat con Claude, **toca el enlace** de arriba.
+2. Si se abre dentro de la app de Claude: ya está, la estás usando.
+
+**Forma 2 · Desde Safari (para tener el icono en la pantalla de inicio)**
+1. En este chat, **mantén pulsado** el enlace → **Copiar** (o "Copiar enlace").
+2. Abre **Safari** (la brújula azul).
+3. Toca la **barra de direcciones** de abajo → mantén pulsado → **Pegar e ir**.
+4. Si sale **"Iniciar sesión"** o **"Log in"**: entra con **la misma cuenta que usas en la app de Claude** (mismo correo, Google o Apple). Si eliges correo, te llega un código por email: cópialo y pégalo.
+5. Ya ves el **Analizador BetPro**.
+6. Para dejarla como app: pulsa **Compartir** (cuadrado con flecha hacia arriba, abajo en el centro) → baja → **Añadir a pantalla de inicio** → nombre `BetPro` → **Añadir**.
+
+**Si sale "no encontrado", "sin acceso" o una página en blanco:** estás con otra cuenta en Safari. Ve a **https://claude.ai**, cierra sesión (tu inicial arriba → Cerrar sesión), vuelve a entrar con tu cuenta de siempre y repite desde el paso 3.
+
+**Qué verás al abrirla:**
+- Arriba, **"Qué buscar hoy"**: las ligas con más goles, los equipos con más goles en la 1ª parte y un **buscador** para consultar cualquier equipo al momento (posición, goles, casa/fuera, % de partidos con más de 2,5, gol en la 1ª parte).
+- Los **avisos automáticos** ("este partido, este gol, esta cuota") **no salen aquí**: llegan a tu **Telegram** cuando instales el radar (pasos 1–5).
 
 **Cómo usarla en un partido:**
 1. En Bet365, abre el partido con la pestaña **Estadísticas** y la tabla de **1ª mitad - Goles** a la vista → haz captura.
