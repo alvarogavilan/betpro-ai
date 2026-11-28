@@ -1,0 +1,336 @@
+<title>Analizador BetPro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: una columna móvil; captura -> datos -> veredicto -> registro por liga */
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#13201b; --muted:#5a6a64; --line:#d2dcd8; --soft:#e3ebe7;
+  --accent:#0f6b55; --accent-ink:#ffffff; --good:#137a3f; --warn:#a85f00; --bad:#b42318;
+  --good-bg:#dff3e6; --warn-bg:#fbeed8; --bad-bg:#fbe2df;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1412; --panel:#151f1c; --ink:#e3ede9; --muted:#93a59e; --line:#28362f; --soft:#1c2925;
+  --accent:#3fbf98; --accent-ink:#05110d; --good:#4ccb7f; --warn:#f0a73a; --bad:#ff7b6e;
+  --good-bg:#16301f; --warn-bg:#33270f; --bad-bg:#3a1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1412; --panel:#151f1c; --ink:#e3ede9; --muted:#93a59e; --line:#28362f; --soft:#1c2925;
+  --accent:#3fbf98; --accent-ink:#05110d; --good:#4ccb7f; --warn:#f0a73a; --bad:#ff7b6e;
+  --good-bg:#16301f; --warn-bg:#33270f; --bad-bg:#3a1a17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--f-display);font-size:2rem;text-transform:uppercase;letter-spacing:.02em;margin:0}
+h2{font-family:var(--f-display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.sub,.note{color:var(--muted);font-size:.88rem;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:0}
+input,select{font:500 1rem var(--f-num);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+input[type=text],select{font-family:var(--f-body)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rowlabel{font-size:.85rem;font-weight:600;align-self:center}
+button{font:600 .95rem var(--f-body);border-radius:10px;padding:11px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.drop img{max-height:220px;border-radius:8px}
+.status{font-size:.88rem;color:var(--muted);min-height:1.2em}
+.verdict{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.v-ENTRA{background:var(--good-bg)} .v-ESPERA{background:var(--warn-bg)} .v-NO{background:var(--bad-bg)}
+.chip{font-family:var(--f-display);font-size:1.6rem;text-transform:uppercase;letter-spacing:.02em}
+.v-ENTRA .chip{color:var(--good)} .v-ESPERA .chip{color:var(--warn)} .v-NO .chip{color:var(--bad)}
+.big{font-family:var(--f-num);font-size:1.9rem;font-variant-numeric:tabular-nums}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}
+.kv b{font-family:var(--f-num);font-weight:500}
+.reasons{margin:0;padding-left:18px;font-size:.88rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+td.r,th.r{text-align:right}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--soft);border-radius:10px;padding:10px}
+.tile .n{font-family:var(--f-num);font-size:1.4rem}
+.tile .l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.res{display:flex;gap:4px}
+.res button{padding:5px 8px;font-size:.78rem;border-radius:7px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
+.p-ganada{background:var(--good-bg);color:var(--good)} .p-perdida{background:var(--bad-bg);color:var(--bad)}
+.p-pendiente{background:var(--warn-bg);color:var(--warn)} .p-nula{background:var(--soft);color:var(--muted)}
+@media (max-width:420px){.grid3{grid-template-columns:1fr 1fr 1fr}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Analizador BetPro</h1>
+    <p class="sub">Gol en la 1ª parte y en el partido, para ligas menores. Sube una captura de Bet365 y te dice si entrar.</p>
+  </header>
+
+  <section class="panel">
+    <h2>1 · Captura de Bet365</h2>
+    <div class="drop" id="drop">
+      <img id="preview" alt="Captura elegida" hidden>
+      <input id="file" type="file" accept="image/*">
+      <p class="note">Mejor con la pestaña <b>Estadísticas</b> abierta y la tabla de cuotas visible. También puedes pegar una imagen.</p>
+      <button class="primary" id="analyze" disabled>Leer captura</button>
+      <div class="status" id="status"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2 · Datos del partido</h2>
+    <p class="note">Se rellenan solos al leer la captura. Revisa el minuto: si en la captura no se ve, ponlo tú.</p>
+    <div class="grid">
+      <label>Liga<input id="liga" type="text" value="Inglaterra - Northern Premier League"></label>
+      <label>Partido<input id="partido" type="text" value="Redcar Athletic FC - Workington"></label>
+      <label>Minuto<input id="minuto" type="number" inputmode="decimal" value="14" min="0" max="120"></label>
+      <label>Marcador (local-visitante)<input id="marcador" type="text" value="0-0"></label>
+    </div>
+    <div class="grid3"><span></span><span class="note">Local</span><span class="note">Visitante</span></div>
+    <div class="grid3"><span class="rowlabel">Remates</span><input id="remL" type="number" inputmode="numeric" value="3"><input id="remV" type="number" inputmode="numeric" value="6"></div>
+    <div class="grid3"><span class="rowlabel">A puerta</span><input id="puL" type="number" inputmode="numeric" value="1"><input id="puV" type="number" inputmode="numeric" value="4"></div>
+    <div class="grid3"><span class="rowlabel">Córners</span><input id="coL" type="number" inputmode="numeric" value="1"><input id="coV" type="number" inputmode="numeric" value="4"></div>
+    <div class="grid3"><span class="rowlabel">Ataques peligrosos</span><input id="apL" type="number" inputmode="numeric" value="8"><input id="apV" type="number" inputmode="numeric" value="6"></div>
+    <div class="grid">
+      <label>Cuota gol 1ª parte (Más de)<input id="c1h" type="number" inputmode="decimal" step="0.01" value="1.44"></label>
+      <label>Cuota gol en el partido (Más de)<input id="cft" type="number" inputmode="decimal" step="0.01" placeholder="si se ve"></label>
+    </div>
+    <p class="note" id="sample-note">Ejemplo cargado: Redcar – Workington (min 14), la apuesta que ganaste.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3 · Veredicto</h2>
+    <div id="out"></div>
+  </section>
+
+  <section class="panel">
+    <h2>4 · Apuntar apuesta</h2>
+    <div class="grid">
+      <label>Mercado<select id="mercado"><option value="1H">Gol en la 1ª parte</option><option value="FT">Gol en el partido</option></select></label>
+      <label>Importe (€)<input id="importe" type="number" inputmode="decimal" value="100"></label>
+      <label>Cuota con la que entras<input id="cuotaEntrada" type="number" inputmode="decimal" step="0.01" value="1.44"></label>
+      <label>&nbsp;<button class="primary" id="save">Apuntar</button></label>
+    </div>
+    <div class="status" id="save-status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>5 · Registro y ligas</h2>
+    <div class="tiles" id="tiles"></div>
+    <h2 style="font-size:1rem">Por liga</h2>
+    <div class="scroll"><table id="byLeague"></table></div>
+    <h2 style="font-size:1rem">Apuestas</h2>
+    <div class="scroll"><table id="bets"></table></div>
+    <p class="note" id="db-note"></p>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const n = (id) => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : NaN; };
+  const pct = (x) => (x * 100).toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' %';
+  const eur = (x) => x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const el = (tag, props, ...kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); kids.forEach((k) => e.append(k)); return e; };
+
+  // ---------- Modelo ----------
+  // Base: lo que la cuota de Bet365 ya sabe (goles esperados en lo que queda, quitando ~6 % de margen).
+  // Directo: ritmo de ocasiones (xG aproximado con remates a puerta, remates fuera y córners).
+  // Cuantos más minutos jugados, más pesa el directo (hasta el 50 %).
+  const MARGIN = 1.06;
+  function model(scope, odds, d) {
+    if (!(odds > 1)) return null;
+    const m = Math.max(0, d.minuto);
+    const end = scope === '1H' ? 47 : 94;
+    if (scope === '1H' && m >= 47) return { closed: true };
+    const rem = Math.max(1, end - m);
+    const pMkt = Math.min(0.97, (1 / odds) / MARGIN);
+    const lamMkt = -Math.log(1 - pMkt);
+    const shots = d.remL + d.remV, sot = d.puL + d.puV, corners = d.coL + d.coV;
+    const xg = 0.22 * sot + 0.04 * Math.max(0, shots - sot) + 0.02 * corners;
+    const lamLive = (xg / Math.max(m, 3)) * rem;
+    const w = Math.min(0.5, m / (m + 30));
+    const lam = (1 - w) * lamMkt + w * lamLive;
+    const p = 1 - Math.exp(-lam);
+    const edge = p * odds - 1;
+    const ritmo = shots >= Math.max(4, m * 0.35) && sot >= 2;
+    const reasons = [];
+    reasons.push(`Quedan ~${Math.round(rem)} min ${scope === '1H' ? 'de 1ª parte' : 'de partido'}.`);
+    reasons.push(`Bet365 da por hecho un ${pct(pMkt)}; con el ritmo del directo sale ${pct(p)}.`);
+    reasons.push(ritmo ? `Buen ritmo: ${shots} remates, ${sot} a puerta en ${Math.round(m)}'.` : `Ritmo flojo: ${shots} remates, ${sot} a puerta en ${Math.round(m)}'.`);
+    let v = 'NO';
+    if (p >= 0.72 && edge >= 0.03 && rem >= 8 && ritmo) v = 'ENTRA';
+    else if (p >= 0.64 && edge > -0.03 && rem >= 8) v = 'ESPERA';
+    if (rem < 8) reasons.push('Queda muy poco tiempo.');
+    if (v === 'ESPERA') reasons.push(ritmo ? 'Casi: falta valor en la cuota. Si sube sin perder ritmo, entra.' : 'Falta ritmo. Espera a que haya más remates a puerta antes de entrar.');
+    return { p, pMkt, fair: 1 / p, edge, v, reasons, rem, ritmo };
+  }
+
+  function readForm() {
+    const [gl, gv] = String($('marcador').value).split('-').map((x) => parseInt(x, 10) || 0);
+    return { liga: $('liga').value.trim(), partido: $('partido').value.trim(), minuto: n('minuto') || 0,
+      goles: gl + gv, remL: n('remL') || 0, remV: n('remV') || 0, puL: n('puL') || 0, puV: n('puV') || 0,
+      coL: n('coL') || 0, coV: n('coV') || 0, apL: n('apL') || 0, apV: n('apV') || 0, c1h: n('c1h'), cft: n('cft') };
+  }
+
+  function render() {
+    const d = readForm();
+    const out = $('out'); out.textContent = '';
+    const blocks = [['1H', 'Gol en la 1ª parte', d.c1h], ['FT', 'Gol en el partido', d.cft]];
+    let any = false;
+    for (const [scope, name, odds] of blocks) {
+      const r = model(scope, odds, d);
+      if (!r) continue;
+      any = true;
+      if (r.closed) { out.append(el('p', { className: 'note', textContent: `${name}: la 1ª parte ya ha terminado.` })); continue; }
+      const box = el('div', { className: 'verdict v-' + r.v });
+      const label = { ENTRA: 'Entra', ESPERA: 'Espera', NO: 'No entres' }[r.v];
+      box.append(el('div', { className: 'note', textContent: `${name} · más de ${d.goles}.5 · cuota ${odds.toFixed(2)}` }));
+      box.append(el('div', { className: 'chip', textContent: label }));
+      box.append(el('div', { className: 'big', textContent: pct(r.p) }));
+      const kv = el('div', { className: 'kv' });
+      kv.append(el('span', {}, 'Cuota justa ', el('b', { textContent: r.fair.toFixed(2) })));
+      kv.append(el('span', {}, 'Ventaja ', el('b', { className: r.edge >= 0 ? 'good' : 'bad', textContent: (r.edge >= 0 ? '+' : '') + pct(r.edge) })));
+      kv.append(el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: (1.03 / r.p).toFixed(2) })));
+      box.append(kv);
+      const ul = el('ul', { className: 'reasons' }); r.reasons.forEach((t) => ul.append(el('li', { textContent: t }))); box.append(ul);
+      out.append(box);
+    }
+    if (!any) out.append(el('p', { className: 'note', textContent: 'Pon al menos una cuota (gol en la 1ª parte o en el partido).' }));
+    out.append(el('p', { className: 'note', textContent: 'Es una probabilidad, no una certeza: incluso al 80 % se falla 1 de cada 5. En ligas amateur las estadísticas de Bet365 pueden ser imprecisas.' }));
+    $('cuotaEntrada').value = ($('mercado').value === 'FT' ? d.cft : d.c1h) || '';
+  }
+  document.querySelectorAll('input,select').forEach((x) => { if (x.id !== 'file' && x.id !== 'importe' && x.id !== 'cuotaEntrada') x.addEventListener('input', render); });
+  $('mercado').addEventListener('change', render);
+  render();
+
+  // ---------- Leer captura con Claude ----------
+  let chosen = null, sample = null;
+  function choose(file) {
+    if (!file) return;
+    chosen = file;
+    const img = $('preview'); img.src = URL.createObjectURL(file); img.hidden = false;
+    $('analyze').disabled = !sample;
+    $('status').textContent = sample ? 'Captura lista. Pulsa «Leer captura».' : 'Esta vista no puede enviar imágenes a Claude: rellena los datos a mano.';
+  }
+  $('file').addEventListener('change', (e) => choose(e.target.files[0]));
+  document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith('image/')); if (f) choose(f); });
+
+  const PROMPT = `La imagen es una captura de la app de Bet365 de un partido de fútbol en directo.
+Extrae los datos y responde SOLO con un objeto JSON con estas claves (número o null si no se ve; no inventes nada):
+{"liga": texto, "local": texto, "visitante": texto, "minuto": número (si hay un reloj tipo 07:37 usa 7.6; si no se ve, null),
+"goles_local": número, "goles_visitante": número,
+"remates_local": número, "remates_visitante": número, "a_puerta_local": número, "a_puerta_visitante": número,
+"corners_local": número, "corners_visitante": número, "ataques_peligrosos_local": número, "ataques_peligrosos_visitante": número,
+"cuota_gol_1a_parte": cuota "Más de" de la línea (goles actuales + 0.5) en "1ª mitad - Goles",
+"cuota_gol_partido": cuota "Más de" de la línea (goles actuales + 0.5) en "Encuentro - Goles" o "Goles del partido"}
+En Bet365, "Remates / Remates a puerta" aparece como "3/1" a cada lado: el primero son remates y el segundo a puerta.
+Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amarillo.`;
+
+  $('analyze').addEventListener('click', async () => {
+    if (!chosen || !sample) return;
+    $('analyze').disabled = true; $('status').textContent = 'Leyendo la captura…';
+    try {
+      const d = await sample.json(PROMPT, { images: [chosen], modelTier: 'default' });
+      const set = (id, v) => { if (v !== null && v !== undefined && v !== '') $(id).value = v; };
+      set('liga', d.liga); if (d.local || d.visitante) $('partido').value = `${d.local || ''} - ${d.visitante || ''}`;
+      if (typeof d.minuto === 'number') $('minuto').value = Math.round(d.minuto * 10) / 10; else $('minuto').value = '';
+      if (d.goles_local !== null && d.goles_visitante !== null && d.goles_local !== undefined) $('marcador').value = `${d.goles_local}-${d.goles_visitante}`;
+      set('remL', d.remates_local); set('remV', d.remates_visitante); set('puL', d.a_puerta_local); set('puV', d.a_puerta_visitante);
+      set('coL', d.corners_local); set('coV', d.corners_visitante); set('apL', d.ataques_peligrosos_local); set('apV', d.ataques_peligrosos_visitante);
+      $('c1h').value = d.cuota_gol_1a_parte ?? ''; $('cft').value = d.cuota_gol_partido ?? '';
+      $('sample-note').textContent = 'Datos leídos de tu captura. Revísalos antes de apostar.';
+      $('status').textContent = typeof d.minuto === 'number' ? 'Listo.' : 'Listo. No se ve el minuto: escríbelo tú.';
+      render();
+    } catch (e) {
+      const code = e && e.code;
+      $('status').textContent = code === 'not_granted' ? 'No has dado permiso para usar Claude en esta página. Rellena los datos a mano.'
+        : code === 'rate_limited' ? 'Has llegado al límite de uso por ahora. Rellena los datos a mano o prueba más tarde.'
+        : 'No he podido leer la captura. Rellena los datos a mano.';
+    } finally { $('analyze').disabled = !chosen; }
+  });
+
+  // ---------- Registro (base de datos del artefacto) ----------
+  let db = null, bets = [];
+  function profit(b) { return b.resultado === 'ganada' ? b.importe * (b.cuota - 1) : b.resultado === 'perdida' ? -b.importe : 0; }
+  function renderBets() {
+    const closed = bets.filter((b) => b.resultado === 'ganada' || b.resultado === 'perdida');
+    const won = closed.filter((b) => b.resultado === 'ganada').length;
+    const pnl = closed.reduce((s, b) => s + profit(b), 0);
+    const staked = closed.reduce((s, b) => s + b.importe, 0);
+    const tiles = $('tiles'); tiles.textContent = '';
+    [[closed.length ? pct(won / closed.length) : '—', `Acierto (${won}/${closed.length})`],
+     [(pnl >= 0 ? '+' : '') + eur(pnl), 'Beneficio'], [staked ? (pnl >= 0 ? '+' : '') + pct(pnl / staked) : '—', 'Rentabilidad']]
+      .forEach(([v, l]) => tiles.append(el('div', { className: 'tile' }, el('div', { className: 'n', textContent: v }), el('div', { className: 'l', textContent: l }))));
+
+    const by = new Map();
+    for (const b of closed) { const k = b.liga || 'Sin liga'; const r = by.get(k) || { n: 0, w: 0, p: 0 }; r.n++; r.w += b.resultado === 'ganada' ? 1 : 0; r.p += profit(b); by.set(k, r); }
+    const t1 = $('byLeague'); t1.textContent = '';
+    t1.append(el('tr', {}, el('th', { textContent: 'Liga' }), el('th', { className: 'r', textContent: 'Acierto' }), el('th', { className: 'r', textContent: 'Beneficio' })));
+    [...by.entries()].sort((a, b) => b[1].p - a[1].p).forEach(([k, r]) => t1.append(el('tr', {}, el('td', { textContent: k }),
+      el('td', { className: 'r num', textContent: `${r.w}/${r.n}` }), el('td', { className: 'r num ' + (r.p >= 0 ? 'good' : 'bad'), textContent: (r.p >= 0 ? '+' : '') + eur(r.p) }))));
+    if (!by.size) t1.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Aún no hay apuestas cerradas.' })));
+
+    const t2 = $('bets'); t2.textContent = '';
+    t2.append(el('tr', {}, el('th', { textContent: 'Partido' }), el('th', { className: 'r', textContent: 'Cuota · €' }), el('th', { textContent: 'Resultado' })));
+    [...bets].sort((a, b) => (b.creada || '').localeCompare(a.creada || '')).forEach((b) => {
+      const res = el('td');
+      res.append(el('span', { className: 'pill p-' + b.resultado, textContent: b.resultado }));
+      if (b.resultado === 'pendiente' && db) {
+        const box = el('div', { className: 'res' });
+        [['ganada', 'Ganada'], ['perdida', 'Perdida'], ['nula', 'Nula']].forEach(([v, l]) => {
+          const btn = el('button', { textContent: l });
+          btn.addEventListener('click', () => db.collection('apuestas').doc(b.id).update({ resultado: v }).catch(() => { $('db-note').textContent = 'No se ha podido guardar. Inténtalo otra vez.'; }));
+          box.append(btn);
+        });
+        res.append(box);
+      }
+      t2.append(el('tr', {}, el('td', {}, el('div', { textContent: b.partido }), el('div', { className: 'note', textContent: `${b.liga} · ${b.mercado === 'FT' ? 'gol partido' : 'gol 1ª parte'} · min ${b.minuto ?? '—'}` })),
+        el('td', { className: 'r num', textContent: `${Number(b.cuota).toFixed(2)} · ${b.importe} €` }), res));
+    });
+    if (!bets.length) t2.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Todavía no has apuntado ninguna apuesta. Pulsa «Apuntar» en el paso 4.' })));
+  }
+  renderBets();
+
+  $('save').addEventListener('click', async () => {
+    if (!db) { $('save-status').textContent = 'El registro no está disponible en esta vista.'; return; }
+    const d = readForm(); const mercado = $('mercado').value;
+    const r = model(mercado, mercado === 'FT' ? d.cft : d.c1h, d);
+    const bet = { creada: new Date().toISOString(), liga: d.liga, partido: d.partido, mercado, minuto: Math.round(d.minuto),
+      marcador: $('marcador').value, cuota: n('cuotaEntrada'), importe: n('importe'), prob: r && !r.closed ? Math.round(r.p * 1000) / 1000 : null,
+      veredicto: r && !r.closed ? r.v : null, resultado: 'pendiente' };
+    if (!(bet.cuota > 1) || !(bet.importe > 0)) { $('save-status').textContent = 'Pon una cuota y un importe válidos.'; return; }
+    $('save').disabled = true;
+    try { await db.collection('apuestas').add(bet); $('save-status').textContent = 'Apuntada. Márcala como ganada o perdida cuando acabe.'; }
+    catch { $('save-status').textContent = 'No se ha podido guardar. Inténtalo otra vez.'; }
+    finally { $('save').disabled = false; }
+  });
+
+  // ---------- Capacidades ----------
+  (async () => {
+    const c = window.claude;
+    if (!c || !c.use) { $('db-note').textContent = 'Abre esta página en Claude para usar el registro y la lectura de capturas.'; return; }
+    c.use('sample').then(async (s) => {
+      if (!s) { $('status').textContent = 'La lectura automática no está disponible aquí: rellena los datos a mano.'; return; }
+      const lim = await s.limits().catch(() => null);
+      if (!lim || !lim.images) { $('status').textContent = 'Esta vista no puede enviar imágenes: rellena los datos a mano.'; return; }
+      sample = s; if (chosen) $('analyze').disabled = false;
+    });
+    const timer = setTimeout(() => { if (!db) $('db-note').textContent = 'El registro tarda en cargar. Recarga la página si no aparece.'; }, 10000);
+    db = await c.use('db');
+    if (!db) { clearTimeout(timer); $('db-note').textContent = 'Inicia sesión en Claude para guardar el registro.'; return; }
+    db.collection('apuestas').onSnapshot((snap) => {
+      clearTimeout(timer); $('db-note').textContent = '';
+      bets = snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+      renderBets();
+    }, () => { clearTimeout(timer); $('db-note').textContent = 'No se ha podido cargar el registro. Recarga la página.'; });
+  })();
+})();
+</script>
