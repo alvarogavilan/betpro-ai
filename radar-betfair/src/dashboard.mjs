@@ -35,8 +35,8 @@ th{color:var(--muted);font-size:.72rem;text-transform:uppercase}.good{color:var(
 </style></head><body>
 <h1>Radar BetPro</h1>
 <p class="muted">Último ciclo: ${html(live.lastCycle || 'aún no')} · ${live.events} partidos con mercados de gol · ${live.markets} mercados leídos
-${live.lastError ? `<br><b class="bad">Error: ${html(live.lastError)}</b>` : ''}</p>
-<div class="row">${summaryBox('⚽ Live goles (avisos)', ledger.summary('GOLES'))}${summaryBox('🧪 Sombra (solo registro)', ledger.summary('SOMBRA'))}</div>
+${live.lastError ? `<br><b class="bad">Error: ${html(live.lastError)}</b>` : ''}<br>Biblioteca: ${live.bibliotecaLigas} ligas · Estadísticas en directo (opción B): ${live.opcionB ? 'activadas' : 'desactivadas'}</p>
+<div class="row">${summaryBox('⚽ Live goles (avisos)', ledger.summary('GOLES'))}${summaryBox('🧪 Sombra (solo registro)', ledger.summary('SOMBRA'))}${live.opcionB ? summaryBox('🔥 Ritmo (sin Betfair)', ledger.summary('RITMO')) : ''}</div>
 <nav class="tabs"><a href="${tok}#goles">⚽ Live goles</a><a href="${tok}#arbitraje">💱 Arbitraje</a><a href="${tok}#registro">📒 Registro</a></nav>
 <section id="goles"><p class="muted">Avisa si la cuota está entre ${config.goles.minOdds} y ${config.goles.maxOdds} y la probabilidad es al menos ${pct(config.goles.minProb)}. Las filas en amarillo son avisos.</p>
 <div class="scroll"><table><tr><th>Partido</th><th>Mercado</th><th>Min</th><th>Goles</th><th>Betfair</th><th>Prob.</th><th></th></tr>${g}</table></div></section>

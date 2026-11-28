@@ -130,6 +130,27 @@ Todo lo demás es automático: se reinicia si falla, arranca solo si se reinicia
 
 ---
 
+## 📸 Analizador de capturas (para ligas que el radar no vea)
+
+Ábrelo en el iPhone y guárdalo en favoritos: **https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w**
+
+1. En Bet365 abre el partido con **Estadísticas** y la tabla de cuotas a la vista y haz una captura.
+2. En el Analizador: elige la captura → **Leer captura**.
+3. Te da **ENTRA / ESPERA / NO**, el porcentaje y la cuota mínima, y te enseña lo que dice la **biblioteca** de esos equipos: posición, goles por partido y % de partidos con más de 2,5.
+4. Si entras, pulsa **Apuntar**. Al acabar, marca **Ganada** o **Perdida**: verás tu acierto y tu beneficio **por liga**.
+
+## 🔥 Activar la opción B (estadísticas en directo) cuando quieras
+
+Con la opción B el radar ve remates, remates a puerta y córners en directo, y te avisa también de partidos que **no están en Betfair** ("⚽ LIVE GOLES · RITMO: entra si Bet365 paga X o más").
+
+1. Crea una cuenta en **https://dashboard.api-football.com/register** y contrata el plan **Pro** (unos 18 € al mes). Copia tu **API Key** desde el panel.
+2. En Termius pega: `sudo nano /opt/betpro-ai/radar-betfair/.env`
+3. Baja al final del archivo y añade esta línea con tu clave:
+   `API_FOOTBALL_KEY="tu_clave"`
+4. Guarda (**Ctrl+O**, Intro, **Ctrl+X**) y pega: `sudo systemctl restart betpro-radar`
+
+En el panel verás "Estadísticas en directo (opción B): activadas". Para desactivarla, borra esa línea y reinicia igual.
+
 ## 🆘 Si algo sale mal
 
 | Qué ves | Qué hacer |

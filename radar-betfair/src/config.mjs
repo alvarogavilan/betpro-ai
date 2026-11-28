@@ -35,6 +35,14 @@ export const config = {
     minProfitPct: num(env.ARB_BENEFICIO_MIN, 0.005),
     prematchHours: num(env.ARB_HORAS_PREPARTIDO, 3),
   },
+  // Opción B (estadísticas en directo). Vacío = desactivado.
+  apiFootball: {
+    key: env.API_FOOTBALL_KEY || '',
+    base: env.API_FOOTBALL_URL || 'https://v3.football.api-sports.io',
+    dailyBudget: num(env.API_FOOTBALL_PRESUPUESTO_DIARIO, 7000),
+    statsPerCycle: num(env.API_FOOTBALL_ESTADISTICAS_POR_CICLO, 4),
+    defaultLeagueGoals: num(env.GOLES_MEDIA_POR_DEFECTO, 2.9),
+  },
   cycleSeconds: num(env.CICLO_SEGUNDOS, 60),
   dataDir: env.DATA_DIR || new URL('../data/', import.meta.url).pathname,
   port: num(env.PORT, 8080),

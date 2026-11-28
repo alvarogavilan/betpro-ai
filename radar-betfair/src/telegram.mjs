@@ -13,11 +13,33 @@ export function golesMessage(c, webBase) {
     `🎯 <b>${html(c.mercado)}</b>: ${html(c.seleccion)}`,
     `💰 Betfair <b>@${c.cuota.toFixed(2)}</b> (hay ${eur(c.disponible)} disponibles)`,
     `📊 Probabilidad del modelo: <b>${pct(c.prob)}</b> · cuota justa ${(1 / c.prob).toFixed(2)}`,
+    ...(c.stats ? [`🔥 Directo: ${c.stats.shots} remates, ${c.stats.sot} a puerta, ${c.stats.corners} córners`] : []),
     `🧮 Goles esperados en lo que queda: ${c.golesEsperados.toFixed(2)} en ~${Math.round(c.restantes)} min`,
     `💶 Importe: ${eur(c.importe)}`,
     '',
     `<a href="${html(webBase + c.marketId)}">Abrir mercado en Betfair</a>`,
     '<i>El minuto es aproximado. Si la cuota ya bajó de la indicada, no entres.</i>',
+  ].join('\n');
+}
+
+export function ritmoMessage(c) {
+  const b = c.biblioteca;
+  const lib = b ? [`📚 Biblioteca: ${html(b.liga)} · ${b.golesLiga ?? '—'} goles/partido`
+    + (b.local ? ` · ${html(b.local.nombre)} ${(b.local.gf / Math.max(1, b.local.pj)).toFixed(1)}-${(b.local.gc / Math.max(1, b.local.pj)).toFixed(1)}` : '')
+    + (b.visitante ? ` · ${html(b.visitante.nombre)} ${(b.visitante.gf / Math.max(1, b.visitante.pj)).toFixed(1)}-${(b.visitante.gc / Math.max(1, b.visitante.pj)).toFixed(1)}` : '')] : [];
+  return [
+    '⚽ <b>LIVE GOLES · RITMO</b>',
+    `<b>${html(c.partido)}</b>`,
+    `🏆 ${html(c.liga)}`,
+    `⏱ Min ${c.minuto} · Goles: ${c.goles}`,
+    '',
+    `🎯 <b>${html(c.mercado)}</b>`,
+    `🔥 Directo: ${c.stats.shots} remates, ${c.stats.sot} a puerta, ${c.stats.corners} córners`,
+    `📊 Probabilidad: <b>${pct(c.prob)}</b> (base: ${html(c.base)})`,
+    ...lib,
+    '',
+    `👉 Mira Bet365: <b>entra si paga ${c.cuotaMinima.toFixed(2)} o más</b>`,
+    '<i>Este partido no tiene precio en Betfair: la cuota la compruebas tú.</i>',
   ].join('\n');
 }
 
