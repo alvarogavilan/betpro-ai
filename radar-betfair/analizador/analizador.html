@@ -96,6 +96,7 @@ td.r,th.r{text-align:right}
     </div>
     <label>Buscar un equipo en la biblioteca<input id="buscar" type="text" placeholder="Ej.: Redcar, Lucan, Gallos…" autocomplete="off"></label>
     <div id="buscarOut"></div>
+    <div id="buscarOut2"></div>
     <h2 style="font-size:1rem">Ligas con más goles</h2>
     <div class="scroll"><table id="topLigas"></table></div>
     <h2 style="font-size:1rem">Equipos con más goles en la 1ª parte</h2>
@@ -103,6 +104,18 @@ td.r,th.r{text-align:right}
     <h2 style="font-size:1rem">Equipos con más goles por partido</h2>
     <div class="scroll"><table id="topEquipos"></table></div>
     <p class="note" id="hoyNote">Cargando la biblioteca…</p>
+  </section>
+
+  <section class="panel" id="otros">
+    <h2>Tenis, baloncesto, eSoccer y tenis de mesa</h2>
+    <p class="note">Sube la captura de Bet365 del partido en directo (marcador, estadísticas y cuotas a la vista). Claude la lee, busca a los jugadores o equipos en la biblioteca y te da su opinión. En estos deportes no hay un modelo probado como en el gol de 1ª parte: tómalo como una segunda opinión bien informada.</p>
+    <div class="grid">
+      <label>Deporte<select id="dep"><option value="tenis">Tenis</option><option value="baloncesto">Baloncesto</option><option value="esoccer">eSoccer (fútbol virtual)</option><option value="tt">Tenis de mesa</option></select></label>
+      <label>Captura<input id="file2" type="file" accept="image/*"></label>
+    </div>
+    <button class="primary" id="analyze2" disabled>Analizar captura</button>
+    <div class="status" id="status2"></div>
+    <div id="out2"></div>
   </section>
 
   <section class="panel">
@@ -428,7 +441,7 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
         });
         res.append(box);
       }
-      t2.append(el('tr', {}, el('td', {}, el('div', { textContent: b.partido }), el('div', { className: 'note', textContent: `${b.liga} · ${b.mercado === 'FT' ? 'gol partido' : 'gol 1ª parte'} · min ${b.minuto ?? '—'}` })),
+      t2.append(el('tr', {}, el('td', {}, el('div', { textContent: b.partido }), el('div', { className: 'note', textContent: b.descripcion ? `${b.liga} · ${b.descripcion}` : `${b.liga} · ${b.mercado === 'FT' ? 'gol partido' : 'gol 1ª parte'} · min ${b.minuto ?? '—'}` })),
         el('td', { className: 'r num', textContent: `${Number(b.cuota).toFixed(2)} · ${b.importe} €` }), res));
     });
     if (!bets.length) t2.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Todavía no has apuntado ninguna apuesta. Pulsa «Apuntar» en el paso 4.' })));
@@ -473,6 +486,102 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
   $('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
   $('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
   renderBets();
+
+  // ---------- Otros deportes: tenis, baloncesto, eSoccer, tenis de mesa ----------
+  let TEN = null, BAS = null, chosen2 = null;
+  fetch('tenis.json').then((r) => r.ok ? r.json() : null).then((j) => { TEN = j; }).catch(() => {});
+  fetch('baloncesto.json').then((r) => r.ok ? r.json() : null).then((j) => { BAS = j; }).catch(() => {});
+  const bestBy = (list, name, nameOf) => {
+    const A = words(name); if (!A.length) return null;
+    let best = null;
+    for (const x of list) { const B = new Set(words(nameOf(x))); const h = A.filter((w) => B.has(w)).length; if (h && (!best || h > best.h)) best = { h, x, exacto: h >= A.length }; }
+    return best;
+  };
+  const findPlayer = (n) => TEN ? bestBy(TEN.jugadores, n, (j) => j.nombre) : null;
+  const findBasket = (n) => { if (!BAS) return null; const all = []; for (const l of BAS.ligas) for (const t of l.equipos) all.push({ ...t, liga: l.liga, ligaPts: l.puntosPorPartido }); return bestBy(all, n, (t) => t.nombre); };
+  function tennisCard(j, aprox) {
+    const b = el('div', { className: 'libbox' });
+    b.append(el('h3', { textContent: `🎾 ${j.nombre} · ${j.circuito}${j.rank ? ' · nº ' + j.rank : ''} · ${j.pais || ''}` }));
+    if (aprox) b.append(el('div', { className: 'note warn', textContent: '⚠️ Nombre parecido, no exacto: comprueba que es la misma persona.' }));
+    b.append(el('div', { textContent: `Últimos 12 meses: ${j.g}-${j.p} (${j.pctVictorias} %) · últimos 10: ${j.ultimos10}` }));
+    b.append(el('div', { textContent: 'Superficie: ' + Object.entries(j.superficie).map(([k, v]) => `${({ Hard: 'dura', Clay: 'tierra', Grass: 'hierba', Carpet: 'moqueta' })[k] || k} ${v.pctVictorias} % (${v.pj})`).join(' · ') }));
+    b.append(el('div', { textContent: `Juegos por partido ${j.juegosPorPartido ?? '—'} · van a 3er set ${j.pctTercerSet ?? '—'} % · con tie-break ${j.pctTiebreak ?? '—'} % · gana el 1er set ${j.pctGana1erSet ?? '—'} %` }));
+    if (j.saque) b.append(el('div', { textContent: `Saque: gana ${j.saque.pctJuegosGanados} % de sus juegos · 1er saque ${j.saque.pct1erSaque} % (gana ${j.saque.pctGana1er} %) · 2º gana ${j.saque.pctGana2o} % · aces ${j.saque.acesPorJuego}/juego · break salvados ${j.saque.pctBreakSalvados} %` }));
+    if (j.resto) b.append(el('div', { textContent: `Resto: rompe el ${j.resto.pctJuegosRotos} % de los juegos al saque del rival` }));
+    b.append(el('div', { className: 'note', textContent: `Niveles: ${Object.entries(j.niveles).map(([k, v]) => `${k} ${v}`).join(', ')} · datos hasta ${TEN.hasta.slice(0, 4)}-${TEN.hasta.slice(4, 6)}` }));
+    return b;
+  }
+  function basketCard(t, aprox) {
+    const b = el('div', { className: 'libbox' });
+    b.append(el('h3', { textContent: `🏀 ${t.nombre} · ${t.liga}${t.pos ? ' · ' + t.pos + 'º' : ''}` }));
+    if (aprox) b.append(el('div', { className: 'note warn', textContent: '⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.' }));
+    b.append(el('div', { textContent: `${t.g}-${t.p} · anota ${t.puntosAFavor} y recibe ${t.puntosEnContra} por partido · ${t.puntosPorPartido} puntos totales (liga: ${t.ligaPts})` }));
+    if (t.casa?.pj) b.append(el('div', { textContent: `En casa ${Math.round(t.casa.gf / t.casa.pj)}-${Math.round(t.casa.gc / t.casa.pj)} · fuera ${Math.round(t.fuera.gf / Math.max(1, t.fuera.pj))}-${Math.round(t.fuera.gc / Math.max(1, t.fuera.pj))} (media por partido)` }));
+    return b;
+  }
+  $('buscar').addEventListener('input', () => {
+    const out = $('buscarOut2'); out.textContent = '';
+    const q = $('buscar').value.trim(); if (q.length < 3) return;
+    const p = findPlayer(q); if (p && p.h) out.append(tennisCard(p.x, !p.exacto));
+    const t = findBasket(q); if (t && t.h) out.append(basketCard(t.x, !t.exacto));
+  });
+  $('file2').addEventListener('change', (e) => { chosen2 = e.target.files[0] || null; $('analyze2').disabled = !(chosen2 && sample); $('status2').textContent = sample ? (chosen2 ? 'Captura lista.' : '') : 'Esta vista no puede enviar imágenes a Claude.'; });
+  const DEP = { tenis: 'tenis', baloncesto: 'baloncesto', esoccer: 'eSoccer (fútbol virtual, partidos cortos de FIFA/EA FC entre jugadores con apodo, p. ej. Esoccer Battle, GT Leagues)', tt: 'tenis de mesa' };
+  $('analyze2').addEventListener('click', async () => {
+    if (!chosen2 || !sample) return;
+    const dep = $('dep').value; const out = $('out2'); out.textContent = '';
+    $('analyze2').disabled = true; $('status2').textContent = 'Leyendo la captura…';
+    try {
+      const ex = await sample.json(`La imagen es una captura de Bet365 de un partido en directo de ${DEP[dep]}. Extrae SOLO lo que se ve, sin inventar, y responde con un objeto JSON:
+{"competicion": texto, "participantes": [nombre1, nombre2], "marcador": texto (sets/juegos/puntos, cuartos, goles…), "momento": texto (set y juego, cuarto y tiempo, minuto…), "estadisticas": objeto con las estadísticas visibles (nombre: valor), "mercados": [{"mercado": texto, "seleccion": texto, "cuota": número}]}`, { images: [chosen2], modelTier: 'default' });
+      const lib = [];
+      for (const n of ex.participantes || []) {
+        if (dep === 'tenis') { const p = findPlayer(n); if (p) { lib.push({ nombre: n, biblioteca: p.x, exacto: p.exacto }); out.append(tennisCard(p.x, !p.exacto)); } }
+        if (dep === 'baloncesto') { const t = findBasket(n); if (t) { lib.push({ nombre: n, biblioteca: t.x, exacto: t.exacto }); out.append(basketCard(t.x, !t.exacto)); } }
+      }
+      if (!lib.length) out.append(el('p', { className: 'note', textContent: dep === 'esoccer' || dep === 'tt' ? 'Para eSoccer y tenis de mesa no existen datos abiertos: la biblioteca de estos jugadores se irá formando con tus propias apuestas apuntadas aquí (acierto por jugador y liga en el registro).' : 'Estos participantes no están en la biblioteca.' }));
+      $('status2').textContent = 'Analizando…';
+      const prev = bets.filter((b) => (ex.participantes || []).some((n) => words(b.partido).some((w) => words(n).includes(w)))).map((b) => ({ partido: b.partido, descripcion: b.descripcion, cuota: b.cuota, resultado: b.resultado }));
+      const v = await sample.json(`Eres un analista de apuestas en directo de ${DEP[dep]}. Datos leídos de la captura de Bet365: ${JSON.stringify(ex)}.
+Datos de la biblioteca (pueden faltar o ser antiguos; "exacto": false significa que el nombre solo se parece): ${JSON.stringify(lib).slice(0, 6000)}.
+Apuestas anteriores del usuario con estos participantes: ${JSON.stringify(prev).slice(0, 1500)}.
+Elige, entre los mercados visibles, la apuesta con mejor relación entre probabilidad y cuota (el usuario prefiere cuotas de 1.40 a 1.60 con mucha seguridad). Estima la probabilidad real de forma prudente y honesta. Si ninguna tiene valor, dilo.
+Responde SOLO con JSON: {"veredicto": "ENTRA"|"ESPERA"|"NO", "apuesta": texto, "cuota": número o null, "probabilidad": número entre 0 y 1, "razones": [3 o 4 frases cortas], "riesgos": [1 o 2 frases cortas]}`, { modelTier: 'default', cache: false });
+      const box = el('div', { className: 'verdict v-' + (['ENTRA', 'ESPERA', 'NO'].includes(v.veredicto) ? v.veredicto : 'ESPERA') });
+      box.append(el('div', { className: 'note', textContent: `${(ex.participantes || []).join(' vs ')} · ${ex.marcador || ''} · ${ex.momento || ''}` }));
+      box.append(el('div', { className: 'chip', textContent: { ENTRA: 'Entra', ESPERA: 'Espera', NO: 'No entres' }[v.veredicto] || 'Espera' }));
+      box.append(el('div', { textContent: `${v.apuesta || ''}${v.cuota ? ' @' + Number(v.cuota).toFixed(2) : ''}` }));
+      if (v.probabilidad) {
+        const kv = el('div', { className: 'kv' });
+        kv.append(el('span', {}, 'Probabilidad estimada ', el('b', { textContent: pct(v.probabilidad) })));
+        kv.append(el('span', {}, 'Cuota justa ', el('b', { textContent: (1 / v.probabilidad).toFixed(2) })));
+        if (v.cuota) { const e = v.probabilidad * v.cuota - 1; kv.append(el('span', {}, 'Ventaja ', el('b', { className: e >= 0 ? 'good' : 'bad', textContent: (e >= 0 ? '+' : '') + pct(e) }))); }
+        box.append(kv);
+      }
+      const ul = el('ul', { className: 'reasons' }); [...(v.razones || []), ...(v.riesgos || []).map((r) => '⚠️ ' + r)].forEach((t) => ul.append(el('li', { textContent: t }))); box.append(ul);
+      box.append(el('div', { className: 'note', textContent: 'Opinión de Claude con los datos de la captura y la biblioteca. No es un modelo probado: úsala como segunda opinión.' }));
+      if (db && v.apuesta) {
+        const row = el('div', { className: 'grid' });
+        const imp = el('input', { type: 'number', inputMode: 'decimal', value: '50', id: 'imp2' });
+        const cu = el('input', { type: 'number', inputMode: 'decimal', step: '0.01', value: v.cuota || '', id: 'cu2' });
+        const btn = el('button', { className: 'primary', textContent: 'Apuntar esta apuesta' });
+        btn.addEventListener('click', async () => {
+          const c = parseFloat(String(cu.value).replace(',', '.')), i = parseFloat(String(imp.value).replace(',', '.'));
+          if (!(c > 1) || !(i > 0)) return;
+          btn.disabled = true;
+          try { await db.collection('apuestas').add({ creada: new Date().toISOString(), deporte: dep, liga: `${({ tenis: 'Tenis', baloncesto: 'Baloncesto', esoccer: 'eSoccer', tt: 'Tenis de mesa' })[dep]} - ${ex.competicion || ''}`, partido: (ex.participantes || []).join(' - '), mercado: 'OTRO', descripcion: v.apuesta, minuto: null, marcador: ex.marcador || '', cuota: c, importe: i, prob: v.probabilidad || null, veredicto: v.veredicto || null, resultado: 'pendiente' }); btn.textContent = 'Apuntada ✓'; }
+          catch { btn.disabled = false; btn.textContent = 'No se pudo guardar, prueba otra vez'; }
+        });
+        row.append(el('label', {}, 'Importe (€)', imp), el('label', {}, 'Cuota con la que entras', cu), el('label', {}, ' ', btn));
+        box.append(row);
+      }
+      out.append(box);
+      $('status2').textContent = 'Listo.';
+    } catch (e) {
+      const code = e && e.code;
+      $('status2').textContent = code === 'not_granted' ? 'No has dado permiso para usar Claude en esta página.' : code === 'rate_limited' ? 'Has llegado al límite de uso por ahora. Prueba más tarde.' : 'No he podido analizar la captura. Prueba con otra más nítida.';
+    } finally { $('analyze2').disabled = !(chosen2 && sample); }
+  });
 
   $('save').addEventListener('click', async () => {
     if (!db) { $('save-status').textContent = 'El registro no está disponible en esta vista.'; return; }
