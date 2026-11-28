@@ -76,6 +76,12 @@ td.r,th.r{text-align:right}
 .cal .d.blank{background:transparent}
 .cal .d .v{font-family:var(--f-num);font-weight:500;font-size:.7rem;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
 .cal .d.win .v{color:var(--good)} .cal .d.loss .v{color:var(--bad)}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 6px}
+.tabs button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.filon{border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.filon.top{border-left-color:var(--good);background:var(--good-bg)}
+.filon h3{margin:0;font-size:.98rem}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
 .p-ganada{background:var(--good-bg);color:var(--good)} .p-perdida{background:var(--bad-bg);color:var(--bad)}
 .p-pendiente{background:var(--warn-bg);color:var(--warn)} .p-nula{background:var(--soft);color:var(--muted)}
@@ -87,6 +93,8 @@ td.r,th.r{text-align:right}
     <h1>Analizador BetPro</h1>
     <p class="sub">Gol en la 1ª parte y en el partido, para ligas menores. Sube una captura de Bet365 y te dice si entrar.</p>
   </header>
+
+  <nav class="tabs" id="tabs" aria-label="Deporte"><button id="tabFutbol" aria-pressed="true">⚽ Fútbol</button><button id="tabOtros" aria-pressed="false">🎾🏀 Otros deportes</button></nav>
 
   <section class="panel" id="picks">
     <h2>📅 Picks del día · gol en la 1ª parte</h2>
@@ -111,6 +119,33 @@ td.r,th.r{text-align:right}
     <h2 style="font-size:1rem">Equipos con más goles por partido</h2>
     <div class="scroll"><table id="topEquipos"></table></div>
     <p class="note" id="hoyNote">Cargando la biblioteca…</p>
+  </section>
+
+  <section class="panel" id="filones">
+    <h2>🎾 Filones del tenis (medidos con datos reales)</h2>
+    <p class="note">24.975 partidos de ATP, WTA, Challenger e ITF (dic 2025 – jun 2026), con los rankings de antes de cada partido. Igual que en fútbol: un % alto solo da dinero si la cuota paga más que la «cuota mínima».</p>
+    <div class="filon top"><h3>⭐ El «tapado» gana el 1er set → gana el partido</h3>
+      <div>Cuando el jugador de <b>peor ranking</b> gana el 1er set, gana el partido el <b>73,5 %</b> (7.923 partidos). Con rankings parecidos (menos de 50 puestos) sube al <b>78,7 %</b>; con 50–150, al <b>75,6 %</b>.</div>
+      <div class="note">Por qué puede ser un filón: tras ese set la casa le sigue viendo inferior y a menudo paga 1.45–1.65. Cuota mínima para ganar dinero: <b>1.27–1.36</b>. Mismo plan que el 0-0 con ritmo: entra solo en directo y apúntala para medirlo.</div></div>
+    <div class="filon"><h3>El favorito gana el 1er set → gana el partido</h3>
+      <div><b>88,5 %</b> (13.159 partidos); <b>93,3 %</b> si le saca 400+ puestos de ranking. Muy seguro, pero la cuota suele bajar a 1.05–1.15: solo compensa si la ves a <b>1.13 o más</b> (gap pequeño) o <b>1.08+</b> (gap grande).</div></div>
+    <div class="filon"><h3>El ganador del 1er set gana el partido</h3>
+      <div><b>83,7 %</b> en general (ITF 84,5 %, Challenger 81,9 %, ATP/WTA 82 %). Cuota mínima <b>1.20</b>.</div></div>
+    <div class="filon"><h3>Más de 16,5 juegos en el partido</h3>
+      <div><b>77,8 %</b> de los partidos al mejor de 3 sets; con dos buenos sacadores (ganan 80 %+ de sus juegos al saque) <b>más de 18,5 juegos: 79,9 %</b>. Cuota mínima 1.29 / 1.26.</div></div>
+    <div class="filon"><h3>Lo que NO funciona</h3>
+      <div class="note">Favorito que pierde el 1er set y remonta: solo 26,5 %. Partido igualado a 3 sets: 35 %. El favorito por ranking sin más: 54 % si se llevan menos de 50 puestos.</div></div>
+
+    <h2 style="font-size:1rem">Calculadora de tenis en directo (tras el 1er set)</h2>
+    <div class="grid">
+      <label>Ranking del que ganó el 1er set<input id="rkW" type="number" inputmode="numeric" value="180"></label>
+      <label>Ranking del que lo perdió<input id="rkL" type="number" inputmode="numeric" value="140"></label>
+      <label>Cuota en Bet365 del que ganó el 1er set<input id="cuW" type="number" inputmode="decimal" step="0.01" value="1.55"></label>
+    </div>
+    <div id="calcTenis"></div>
+
+    <h2 style="font-size:1rem">🏀 NBA: lo que dicen los datos</h2>
+    <div class="note">30 equipos, temporada 2026–27: media de 225,9 puntos por partido. En la pestaña ⚽ Fútbol, en el buscador de «Qué buscar hoy», escribe un equipo NBA y verás su % de partidos de más de 220,5 y 230,5, casa/fuera y quién lidera puntos, rebotes y asistencias. Todavía no hay muestra suficiente para un filón tan claro como el del tenis.</div>
   </section>
 
   <section class="panel" id="otros">
@@ -502,6 +537,43 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
   $('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
   $('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
   renderBets();
+
+  // ---------- Pestañas ----------
+  function setTab(t) {
+    const secs = [...document.querySelectorAll('.wrap > section')];
+    const registro = secs[secs.length - 1];
+    for (const s of secs) { if (s === registro) continue; const otros = s.id === 'filones' || s.id === 'otros'; s.hidden = t === 'otros' ? !otros : otros; }
+    $('tabFutbol').setAttribute('aria-pressed', String(t !== 'otros')); $('tabOtros').setAttribute('aria-pressed', String(t === 'otros'));
+    try { localStorage.setItem('betpro-tab', t); } catch {}
+  }
+  $('tabFutbol').addEventListener('click', () => setTab('futbol'));
+  $('tabOtros').addEventListener('click', () => setTab('otros'));
+  let tab0 = 'futbol'; try { tab0 = localStorage.getItem('betpro-tab') || 'futbol'; } catch {}
+  setTab(tab0);
+
+  // ---------- Calculadora de tenis (tablas del análisis de 24.975 partidos) ----------
+  function tenisProb(rkW, rkL) {
+    const gap = Math.abs(rkW - rkL);
+    if (rkW <= rkL) return gap < 50 ? 0.834 : gap < 150 ? 0.854 : gap < 400 ? 0.888 : 0.933; // el favorito ganó el 1er set
+    return gap < 50 ? 0.787 : gap < 150 ? 0.756 : gap < 400 ? 0.731 : 0.641;                  // el tapado ganó el 1er set
+  }
+  function renderTenis() {
+    const w = n('rkW'), l = n('rkL'), c = n('cuW'), out = $('calcTenis'); out.textContent = '';
+    if (!(w > 0) || !(l > 0)) return;
+    const p = tenisProb(w, l), e = c > 1 ? p * c - 1 : null;
+    const v = e == null ? 'ESPERA' : e >= 0.05 ? 'ENTRA' : e >= 0 ? 'ESPERA' : 'NO';
+    const box = el('div', { className: 'verdict v-' + v });
+    box.append(el('div', { className: 'chip', textContent: { ENTRA: 'Entra', ESPERA: 'Justo', NO: 'No entres' }[v] }));
+    box.append(el('div', { className: 'big', textContent: pct(p) }));
+    const kv = el('div', { className: 'kv' });
+    kv.append(el('span', {}, 'Cuota mínima ', el('b', { textContent: (1 / p).toFixed(2) })));
+    if (e != null) kv.append(el('span', {}, 'Ventaja ', el('b', { className: e >= 0 ? 'good' : 'bad', textContent: (e >= 0 ? '+' : '') + pct(e) })));
+    box.append(kv);
+    box.append(el('div', { className: 'note', textContent: `${w <= l ? 'Ganó el 1er set el favorito' : 'Ganó el 1er set el de peor ranking'} (diferencia de ${Math.abs(w - l)} puestos). % de partidos reales en los que acabó ganando. No tiene en cuenta lesiones ni cómo va el 2º set: mira también la captura.` }));
+    out.append(box);
+  }
+  ['rkW', 'rkL', 'cuW'].forEach((id) => $(id).addEventListener('input', renderTenis));
+  renderTenis();
 
   // ---------- Picks del día ----------
   function renderPicks(d) {
