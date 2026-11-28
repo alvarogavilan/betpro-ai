@@ -1,0 +1,124 @@
+// Picks del día: partidos de las próximas horas con más probabilidad de gol en la 1ª parte,
+// cuota aproximada de Bet365 y minuto en el que, si sigue 0-0, la cuota en directo llega a tu rango.
+// Base: cuotas prepartido Más/Menos 2.5 (football-data.co.uk) con el reparto calibrado en el backtest
+// (45 % de los goles en la 1ª parte), más un ajuste pequeño con la biblioteca propia.
+// Uso: node src/picks.mjs <biblioteca.json> [salida.json] [horas]
+import fs from 'node:fs';
+import { lambdaFromOverUnder25 } from './model.mjs';
+import { sameTeam } from './live.mjs';
+
+export const FIXTURES_URL = 'https://www.football-data.co.uk/fixtures.csv';
+const MARGEN = 1.06; // margen aproximado de Bet365 en mercados de gol
+const LIGAS = { E0: 'Inglaterra - Premier League', E1: 'Inglaterra - Championship', E2: 'Inglaterra - League One', E3: 'Inglaterra - League Two',
+  EC: 'Inglaterra - National League', SC0: 'Escocia - Premiership', SC1: 'Escocia - Championship', SC2: 'Escocia - League One', SC3: 'Escocia - League Two',
+  D1: 'Alemania - Bundesliga', D2: 'Alemania - 2. Bundesliga', I1: 'Italia - Serie A', I2: 'Italia - Serie B', SP1: 'España - LaLiga', SP2: 'España - Segunda División',
+  F1: 'Francia - Ligue 1', F2: 'Francia - Ligue 2', N1: 'Países Bajos - Eredivisie', B1: 'Bélgica - Pro League', P1: 'Portugal - Primeira Liga', T1: 'Turquía - Süper Lig', G1: 'Grecia - Super League' };
+
+export function parseCsv(text) {
+  const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+  const head = lines.shift().split(',');
+  return lines.map((l) => { const v = l.split(','); return Object.fromEntries(head.map((h, i) => [h, v[i] ?? ''])); });
+}
+
+/** Fecha y hora del CSV (hora de Reino Unido) a Date. */
+export function kickoff(date, time) {
+  const [d, m, y] = date.split('/').map(Number);
+  const [hh, mm] = (time || '15:00').split(':').map(Number);
+  // Hora de Reino Unido: UTC en invierno, UTC+1 en verano (último domingo de marzo a último domingo de octubre).
+  const lastSun = (month) => { const x = new Date(Date.UTC(y, month + 1, 0)); x.setUTCDate(x.getUTCDate() - x.getUTCDay()); return x; };
+  const utc = Date.UTC(y, m - 1, d, hh, mm);
+  const bst = utc >= lastSun(2).getTime() + 3600_000 && utc < lastSun(9).getTime() + 3600_000;
+  return new Date(utc - (bst ? 3600_000 : 0));
+}
+
+const num = (x) => { const n = parseFloat(x); return Number.isFinite(n) && n > 1 ? n : null; };
+
+/** Minuto (con 0-0) en que la cuota en directo de "gol en la 1ª parte" llega a `objetivo`. */
+export function minutoParaCuota(lam1H, objetivo) {
+  for (let m = 0; m <= 40; m++) {
+    const p = 1 - Math.exp(-lam1H * (47 - m) / 47);
+    if (1 / (p * MARGEN) >= objetivo) return m;
+  }
+  return null;
+}
+
+export function findTeam(lib, name) {
+  for (const l of lib?.ligas || []) for (const t of l.equipos || []) if (sameTeam(name, t.nombre)) return t;
+  return null;
+}
+
+export function buildPicks(fixtures, lib, { now = new Date(), horas = 36, max = 10 } = {}) {
+  const out = [];
+  for (const f of fixtures) {
+    const ko = kickoff(f.Date, f.Time);
+    if (ko < now || ko - now > horas * 3600_000) continue;
+    const over = num(f['Avg>2.5']) || num(f['B365>2.5']), under = num(f['Avg<2.5']) || num(f['B365<2.5']);
+    const lam = lambdaFromOverUnder25(over, under);
+    if (!lam) continue;
+    let lam1H = 0.45 * lam;
+    // Ajuste pequeño con la biblioteca: % de partidos con gol en la 1ª parte de cada equipo (si hay 10+ partidos).
+    const h = findTeam(lib, f.HomeTeam), a = findTeam(lib, f.AwayTeam);
+    const pp = [h?.primeraParte, a?.primeraParte].filter((x) => x && x.pj >= 10);
+    let ajuste = null;
+    if (pp.length) {
+      const pLib = pp.reduce((s, x) => s + x.pctGol1T, 0) / pp.length / 100;
+      const lamLib = -Math.log(1 - Math.min(0.95, pLib));
+      lam1H = 0.8 * lam1H + 0.2 * lamLib;
+      ajuste = Math.round(pLib * 100);
+    }
+    const p1H = 1 - Math.exp(-lam1H);
+    out.push({
+      liga: LIGAS[f.Div] || f.Div, partido: `${f.HomeTeam} - ${f.AwayTeam}`, inicio: ko.toISOString(),
+      golesEsperados: Math.round(lam * 100) / 100, prob1T: Math.round(p1H * 1000) / 1000,
+      cuota1TAprox: Math.round((1 / (p1H * MARGEN)) * 100) / 100,
+      cuotaMas25: num(f['B365>2.5']), probPartido: Math.round((1 - Math.exp(-lam)) * 1000) / 1000,
+      minutoCuota144: minutoParaCuota(lam1H, 1.44), minutoCuota150: minutoParaCuota(lam1H, 1.50),
+      bibliotecaPctGol1T: ajuste,
+    });
+  }
+  return out.sort((x, y) => y.prob1T - x.prob1T).slice(0, max);
+}
+
+if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] === '--evaluar') {
+  const file = process.argv[3];
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  resultadosTemporada(new Date(data.picks[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
+} else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
+  const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
+  const horas = Number(process.argv[4] || 36);
+  fetch(FIXTURES_URL).then((r) => r.text()).then((t) => {
+    const picks = buildPicks(parseCsv(t), lib, { horas });
+    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks };
+    fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
+    for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.44 hacia min ${p.minutoCuota144 ?? '—'} · 1.50 hacia min ${p.minutoCuota150 ?? '—'}`);
+  });
+}
+
+// ---------- Comprobar picks pasados con el resultado al descanso ----------
+export const DIVS = Object.keys(LIGAS);
+export const temporadaCodigo = (d) => { const y = d.getUTCFullYear() % 100, m = d.getUTCMonth(); const a = m >= 6 ? y : y - 1; return `${String(a).padStart(2, '0')}${String(a + 1).padStart(2, '0')}`; };
+
+/** Marca cada pick con acierto true/false (gol antes del descanso) si el resultado ya está publicado. */
+export function evaluarPicks(picks, resultRows) {
+  for (const p of picks) {
+    if (p.acierto != null) continue;
+    const [home, away] = p.partido.split(' - ');
+    const dia = new Date(p.inicio).toISOString().slice(0, 10);
+    const r = resultRows.find((x) => {
+      const [d, m, y] = (x.Date || '').split('/');
+      const iso = `${y.length === 2 ? '20' + y : y}-${m}-${d}`;
+      return Math.abs(new Date(iso) - new Date(dia)) <= 86400_000 && sameTeam(x.HomeTeam, home) && sameTeam(x.AwayTeam, away);
+    });
+    if (r && r.HTHG !== '' && r.HTAG !== '') { p.marcadorDescanso = `${r.HTHG}-${r.HTAG}`; p.acierto = Number(r.HTHG) + Number(r.HTAG) > 0; }
+  }
+  return picks;
+}
+
+export async function resultadosTemporada(fecha = new Date(), fetchImpl = globalThis.fetch) {
+  const rows = [];
+  for (const d of DIVS) {
+    const res = await fetchImpl(`https://www.football-data.co.uk/mmz4281/${temporadaCodigo(fecha)}/${d}.csv`);
+    if (res.ok) rows.push(...parseCsv(await res.text()));
+  }
+  return rows;
+}
