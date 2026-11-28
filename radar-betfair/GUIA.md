@@ -1,108 +1,95 @@
-# Guía: poner en marcha el Radar BetPro
+# Guía rápida: Radar BetPro
 
-Tiempo total: unos 30–40 minutos. Todo se puede hacer desde el iPhone.
+Unos 25 minutos, todo desde el iPhone. Vas a conseguir 4 cosas (A, B, C, D) y pegar un único comando.
 
-Necesitas 5 cosas. Apúntalas en una nota a medida que las consigas:
-
-| # | Qué | Dónde se consigue |
-|---|---|---|
-| A | Clave de Betfair (la "DELAYED") | Paso 2 |
-| B | Token del bot de Telegram | Paso 3 |
-| C | Tu número de chat de Telegram | Paso 3 |
-| D | IP y contraseña del servidor | Paso 4 |
-| E | Token de GitHub (solo lectura) | Paso 5 |
-
-Nunca pegues estas claves en el chat con Claude: solo en el servidor, cuando el instalador te las pida.
+> Las claves no se pegan nunca en el chat con Claude: solo en el servidor, cuando el instalador las pide.
 
 ---
 
-## Paso 1 · Unir la pull request
+## A · Clave de Betfair (gratis, 3 min)
 
-Abre la pull request de esta rama en GitHub (pestaña **Pull requests** del repo `betpro-ai`) y pulsa **Merge pull request** → **Confirm merge**.
+1. Inicia sesión en Betfair en el navegador del iPhone.
+2. Abre: **https://apps.betfair.com/visualisers/api-ng-account-operations/**
+   - Si arriba el "Session Token" sale vacío, inicia sesión en https://www.betfair.com en esa misma pestaña y recarga.
+3. Pulsa **createDeveloperAppKeys** → nombre: `radarbetpro` → **Execute**.
+4. Pulsa **getDeveloperAppKeys** → **Execute**. Copia la clave que pone **DELAYED** (versión `1.0-DELAYED`).
 
-## Paso 2 · Clave de Betfair (gratis)
+👉 Esa es tu **A**. También te hará falta tu usuario y contraseña de Betfair.
 
-1. Inicia sesión en tu cuenta de Betfair desde el navegador.
-2. Abre la herramienta de cuentas de Betfair: <https://apps.betfair.com/visualisers/api-ng-account-operations/>
-   - Si arriba no sale tu sesión ("Session Token" vacío), inicia sesión en <https://www.betfair.com> en esa misma pestaña y recarga.
-3. En la lista de la izquierda pulsa **createDeveloperAppKeys**, escribe un nombre (por ejemplo `radarbetpro`) y pulsa **Execute**.
-4. Pulsa **getDeveloperAppKeys** → **Execute**. Salen dos claves: copia la que pone **DELAYED** (versión `1.0-DELAYED`). Esa es tu **A**.
+Si te da error por ser una cuenta española, mira https://betfair-developer-docs.atlassian.net/wiki/x/fjYp y avisa a Claude.
 
-Si tu cuenta española no te deja crearla, guía oficial de Betfair: <https://betfair-developer-docs.atlassian.net/wiki/x/YSMp> (claves) y <https://betfair-developer-docs.atlassian.net/wiki/x/fjYp> (cuentas españolas). Avisa a Claude si se bloquea aquí.
+## B · Bot de Telegram (1 min)
 
-## Paso 3 · Telegram
+1. Abre **https://t.me/BotFather** → escribe `/newbot`.
+2. Nombre: `Radar BetPro`. Usuario: algo que acabe en `bot`, por ejemplo `radarbetpro_alvaro_bot`.
+3. Te da un token largo (`123456:ABC...`).
 
-1. Abre <https://t.me/BotFather> → escribe `/mybots` → elige tu bot de BetPro → **API Token**. Cópialo: es tu **B**.
-   - Si no tienes bot: escribe `/newbot`, ponle un nombre y te dará el token.
-2. Abre tu bot y pulsa **Iniciar** (si no, no puede escribirte).
-3. Abre <https://t.me/userinfobot> → **Iniciar**. El número que pone en **Id** es tu **C**.
+👉 Ese es tu **B**. Abre el enlace del bot nuevo que te da BotFather y pulsa **Iniciar**.
 
-## Paso 4 · Servidor IONOS
+(El número de chat lo detecta el instalador solo.)
 
-1. Entra en <https://www.ionos.es/servidores/vps> y contrata el VPS más barato.
-   - Sistema operativo: **Ubuntu 24.04**. Centro de datos: **España** o **Alemania**.
-2. Cuando esté listo, entra en <https://my.ionos.es> → **Servidores y cloud** → tu servidor. Copia la **IP** y la **contraseña inicial** (usuario `root`). Eso es tu **D**.
-3. En ese mismo panel: **Red** → **Políticas de firewall** → tu política → añade una regla **TCP, puerto 8080**. Sin esto no podrás ver el panel web.
+## C · Token de GitHub (2 min)
 
-## Paso 5 · Token de GitHub (para descargar el código)
-
-1. Abre <https://github.com/settings/personal-access-tokens/new>.
-2. Nombre: `servidor-radar`. Caducidad: 1 año.
+1. Abre **https://github.com/settings/personal-access-tokens/new**
+2. Nombre: `servidor-radar` · Caducidad: **1 año**.
 3. **Repository access** → **Only select repositories** → `betpro-ai`.
 4. **Permissions** → **Contents** → **Read-only**.
-5. **Generate token** y cópialo: es tu **E**.
+5. **Generate token** y cópialo.
 
-## Paso 6 · Conectarte al servidor desde el iPhone
+👉 Ese es tu **C**. Sirve para que el servidor descargue el código y se actualice solo cada noche.
 
-1. Instala **Termius** (gratis) desde la App Store: <https://termius.com>
-2. **New Host** → Hostname: la IP (**D**) · Username: `root` · Password: la contraseña (**D**) → conectar.
+## D · Servidor IONOS (10 min)
 
-## Paso 7 · Instalar (copia y pega)
+1. Contrata el VPS más barato en **https://www.ionos.es/servidores/vps**
+   - Sistema: **Ubuntu 24.04** · Centro de datos: **España** o **Alemania**.
+2. Cuando esté listo: **https://my.ionos.es** → **Servidores y cloud** → tu servidor. Copia la **IP** y la **contraseña** de `root`.
+3. Para ver el panel web: en ese mismo sitio, **Red** → **Políticas de firewall** → añade **TCP puerto 8080**. Es opcional: sin esto los avisos de Telegram funcionan igual.
 
-Pega este bloque tal cual en Termius y pulsa Intro:
+👉 IP y contraseña son tu **D**.
+
+---
+
+## Instalar (5 min)
+
+1. Instala **Termius** (gratis) desde la App Store: https://termius.com
+2. **New Host** → Hostname: tu IP · Username: `root` · Password: tu contraseña → conectar.
+3. Pega este comando entero y pulsa Intro:
 
 ```bash
-apt-get update && apt-get install -y git && git clone https://github.com/alvarogavilan/betpro-ai /opt/betpro-ai
+apt-get update -y && apt-get install -y git && read -r -p "Token de GitHub: " T && git clone "https://alvarogavilan:$T@github.com/alvarogavilan/betpro-ai" /opt/betpro-ai && bash /opt/betpro-ai/radar-betfair/instalar.sh
 ```
 
-Cuando pida **Username** escribe `alvarogavilan`; en **Password** pega el token de GitHub (**E**).
+4. Contesta lo que te pregunta:
+   - Token de GitHub → **C**
+   - Clave de Betfair → **A**, luego tu usuario y contraseña de Betfair (comprueba al momento que funcionan)
+   - Token de Telegram → **B**
+   - Cuando te lo pida, envía `hola` a tu bot y pulsa Intro
+   - Importe por aviso (Intro = 50 €)
 
-Después pega:
+Al terminar te llega a Telegram: **✅ Radar BetPro en marcha**, con el enlace de tu panel.
 
-```bash
-sudo bash /opt/betpro-ai/radar-betfair/instalar.sh
-```
+---
 
-El instalador te pedirá, una a una, **A**, tu usuario y contraseña de Betfair, **B**, **C** y el importe fijo por aviso. Al terminar te enseña el **enlace de tu panel**: guárdalo en favoritos.
+## Qué recibirás
 
-## Paso 8 · Comprobar que funciona
+- **⚽ LIVE GOLES**: gol en la 1ª parte o en el partido, con la cuota de Betfair (1.50 o más), la probabilidad (75 % o más) y el enlace al mercado.
+- **💱 ARBITRAJE**: siempre pone "no es un aviso de goles" e indica cuánto poner en cada resultado.
+- **📒 Resumen del día** a las 23:00: avisos, aciertos y beneficio.
 
-- Abre el enlace del panel. Arriba debe poner "Último ciclo" con la hora actual y sin errores en rojo.
-- Pestañas: **⚽ Live goles** (partidos en directo y su probabilidad), **💱 Arbitraje** y **📒 Registro**.
-- Los avisos llegan a Telegram:
-  - **⚽ LIVE GOLES**: gol en la 1ª parte o en el partido, con la cuota de Betfair, la probabilidad y el enlace al mercado.
-  - **💱 ARBITRAJE**: dice siempre "no es un aviso de goles" e indica cuánto poner en cada resultado.
+Puede pasar un rato sin avisos: solo avisa cuando se cumplen las dos condiciones.
 
-Puede pasar un rato sin avisos: solo avisa cuando la cuota es de 1.50 o más **y** la probabilidad es del 75 % o más.
+Todo es automático: se reinicia solo si falla, arranca con el servidor y se actualiza cada noche a las 04:30.
 
 ## Si algo falla
 
-| Lo que ves | Qué hacer |
+| Lo que pasa | Qué hacer |
 |---|---|
-| El panel no abre | Revisa el puerto 8080 del paso 4.3 |
-| "Login Betfair fallido" en el panel | Usuario, contraseña o clave mal escritos: `sudo bash /opt/betpro-ai/radar-betfair/instalar.sh --reconfigurar` |
-| No llegan mensajes de Telegram | Pulsa **Iniciar** en tu bot (paso 3.2) y revisa el chat ID |
-| Cualquier otra cosa | En Termius: `journalctl -u betpro-radar -n 50 --no-pager` y manda una captura a Claude |
+| No llega el mensaje "en marcha" | En Termius: `journalctl -u betpro-radar -n 50 --no-pager` y manda captura a Claude |
+| Error de Betfair | `sudo bash /opt/betpro-ai/radar-betfair/instalar.sh --reconfigurar` |
+| El panel no abre | Abre el puerto 8080 (apartado D.3) |
 
-## Actualizar cuando Claude haga mejoras
+## Cambiar ajustes (opcional)
 
-```bash
-cd /opt/betpro-ai && sudo git pull && sudo systemctl restart betpro-radar
-```
+`sudo nano /opt/betpro-ai/radar-betfair/.env`, cambia el valor y luego `sudo systemctl restart betpro-radar`:
 
-## Ajustes opcionales
-
-Se cambian en `/opt/betpro-ai/radar-betfair/.env` (con `sudo nano`) y luego `sudo systemctl restart betpro-radar`:
-
-- `GOLES_CUOTA_MIN=1.50` · `GOLES_CUOTA_MAX=1.90` · `GOLES_PROB_MIN=0.75` · `GOLES_IMPORTE=50`
-- `ARB_IMPORTE_TOTAL=100` · `BETFAIR_COMMISSION=0.05`
+`GOLES_CUOTA_MIN=1.50` · `GOLES_PROB_MIN=0.75` · `GOLES_IMPORTE=50` · `ARB_IMPORTE_TOTAL=100`

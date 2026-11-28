@@ -39,6 +39,7 @@ export const config = {
   dataDir: env.DATA_DIR || new URL('../data/', import.meta.url).pathname,
   port: num(env.PORT, 8080),
   dashboardToken: env.DASHBOARD_TOKEN || '',
+  publicUrl: env.PUBLIC_URL || '',
   gitBackup: env.REGISTRO_GIT === '1',
 };
 
