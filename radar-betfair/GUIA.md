@@ -10,18 +10,18 @@ Hazlo **en este orden**. Abre las **Notas** del iPhone y crea una nota llamada *
 
 ---
 
-## PASO 1 · Crear tu bot de Telegram (2 minutos)
+## PASO 1 · Copiar el token de tu bot de Telegram (1 minuto)
+
+Vas a usar el bot que ya tienes en tu canal: **🔵BetPro AI Alerts Álvaro🔵**.
 
 1. Abre este enlace en el iPhone: **https://t.me/BotFather**
-2. Se abre Telegram. Pulsa **Iniciar** (abajo).
-3. Escribe exactamente esto y envíalo: `/newbot`
-4. Te pregunta el nombre. Escribe: `Radar BetPro` y envía.
-5. Te pregunta el usuario del bot. Tiene que terminar en `bot` y no puede estar usado. Escribe por ejemplo: `radarbetpro_alvaro_bot` (si te dice que ya existe, añade un número: `radarbetpro_alvaro7_bot`).
-6. BotFather te responde con un mensaje largo. Dentro hay una línea así:
-   `123456789:AAH...xyz` (números, dos puntos y letras)
-7. **Mantén pulsado** ese texto → **Copiar** → pégalo en tu nota como:
+2. Escribe y envía: `/mybots`
+3. Pulsa en **BetPro AI Alerts Álvaro** → pulsa **API Token**.
+4. Te enseña un texto así: `123456789:AAH...xyz` (números, dos puntos y letras).
+5. **Mantén pulsado** ese texto → **Copiar** → pégalo en tu nota como:
    **TELEGRAM:** `123456789:AAH...xyz`
-8. En ese mismo mensaje hay un enlace `t.me/radarbetpro_alvaro_bot`. **Púlsalo** y luego pulsa **Iniciar**.
+   ⚠️ No pulses "Revoke" (eso cambiaría el token).
+6. Abre el chat privado con ese bot (búscalo en Telegram por su nombre) y pulsa **Iniciar** si te sale el botón.
 
 ✅ Paso 1 terminado.
 
@@ -101,6 +101,8 @@ apt-get update -y && apt-get install -y git && read -r -p "Token de GitHub: " T 
 | `Contraseña de Betfair (no se verá al escribir):` | Escribe tu contraseña de Betfair → Intro. **No verás nada mientras escribes: es normal.** |
 | `Token del bot de Telegram (no se verá…):` | Pega tu **TELEGRAM** → Intro (tampoco se verá) |
 | `Abre tu bot… envíale la palabra: hola` | Ve a Telegram, abre tu bot, escribe `hola` y envíalo. Vuelve a Termius y pulsa Intro |
+| `Este bot está conectado al BetPro antiguo… ¿Lo desconecto…? (s/n)` | Escribe `s` → Intro. Luego vuelve a enviar `hola` al bot y pulsa Intro. (Solo sale si el bot seguía enlazado al sistema antiguo.) |
+| `¿Quieres los avisos también en tu canal de Telegram? (s/n)` | Escribe `s` → Intro. Ve a tu canal **BetPro LIVE**, publica la palabra `radar` (luego la puedes borrar), vuelve a Termius y pulsa Intro. Si solo los quieres para ti, escribe `n`. |
 | `Importe fijo por aviso… [50]:` | Pulsa Intro para 50 €, o escribe otro número (por ejemplo `100`) → Intro |
 
 4. Al final verás:
@@ -137,7 +139,7 @@ Todo lo demás es automático: se reinicia si falla, arranca solo si se reinicia
 | `fatal: destination path '/opt/betpro-ai' already exists` | Ya se descargó antes. Pega solo: `bash /opt/betpro-ai/radar-betfair/instalar.sh` |
 | `Usuario o contraseña incorrectos` | Revisa tu usuario y contraseña de Betfair; te lo vuelve a preguntar. |
 | `No he podido crearla solo` (la clave de Betfair) | Pega en Termius `journalctl -u betpro-radar -n 30 --no-pager` y manda captura a Claude. |
-| No llega "Radar BetPro en marcha" | Comprueba que pulsaste **Iniciar** en tu bot (paso 1.8). Luego en Termius: `sudo bash /opt/betpro-ai/radar-betfair/instalar.sh --reconfigurar` |
+| No llega "Radar BetPro en marcha" | Comprueba que pulsaste **Iniciar** en tu bot (paso 1.6). Luego en Termius: `sudo bash /opt/betpro-ai/radar-betfair/instalar.sh --reconfigurar` |
 | El panel web no abre | Haz el punto 7 del paso 3 (puerto 8080). Los avisos de Telegram funcionan igual sin el panel. |
 
 ## 🔧 Cambiar el importe o las cuotas (opcional)

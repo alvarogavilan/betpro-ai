@@ -38,12 +38,17 @@ betfair_login() { # $1 appkey $2 user $3 pass -> imprime el estado
     .then(r=>r.json()).then(d=>console.log(d.status==="SUCCESS"?"OK":(d.error||d.status||"ERROR"))).catch(e=>console.log("SIN_CONEXION"))'
 }
 
-telegram_chat_id() { # $1 token -> chat id del último mensaje recibido, o error
-  TGT="$1" node -e '
+telegram_chat_id() { # $1 token, $2 "private" o "channel" -> id del último chat de ese tipo, o ERROR:...
+  TGT="$1" KIND="$2" node -e '
     fetch(`https://api.telegram.org/bot${process.env.TGT}/getUpdates`).then(r=>r.json()).then(d=>{
       if(!d.ok){console.log("ERROR:"+(d.description||"token"));return}
-      const m=[...d.result].reverse().map(u=>u.message||u.edited_message).find(Boolean);
-      console.log(m?String(m.chat.id):"VACIO")}).catch(()=>console.log("ERROR:sin_conexion"))'
+      const chats=[...d.result].reverse().map(u=>(u.message||u.edited_message||u.channel_post||u.my_chat_member||{}).chat).filter(Boolean);
+      const c=chats.find(c=>process.env.KIND==="channel"?c.type==="channel":c.type==="private");
+      console.log(c?String(c.id):"VACIO")}).catch(()=>console.log("ERROR:sin_conexion"))'
+}
+
+telegram_webhook_off() { # el bot antiguo de BetPro puede tener un webhook activo que impide leer mensajes
+  TGT="$1" node -e 'fetch(`https://api.telegram.org/bot${process.env.TGT}/deleteWebhook`).then(r=>r.json()).then(d=>console.log(d.ok?"OK":"ERROR")).catch(()=>console.log("ERROR"))'
 }
 
 echo "== 2/5 Claves"
@@ -72,14 +77,33 @@ else
   TGT="$(ask_secret "Token del bot de Telegram")"
   echo "Abre tu bot en Telegram, pulsa Iniciar y envíale la palabra: hola"
   read -r -p "Cuando lo hayas enviado, pulsa Intro..." _ </dev/tty
-  TGC="$(telegram_chat_id "$TGT")"
+  TGC="$(telegram_chat_id "$TGT" private)"
+  case "$TGC" in *webhook*)
+    warn "Este bot está conectado al BetPro antiguo (webhook) y por eso no puedo leer tus mensajes."
+    if [ "$(ask "¿Lo desconecto del BetPro antiguo para usarlo aquí? (s/n)")" = "s" ]; then
+      telegram_webhook_off "$TGT" >/dev/null
+      echo "Hecho. Envía otra vez la palabra hola a tu bot."
+      read -r -p "Cuando lo hayas enviado, pulsa Intro..." _ </dev/tty
+      TGC="$(telegram_chat_id "$TGT" private)"
+    fi;;
+  esac
   case "$TGC" in
     ERROR:*|VACIO)
       warn "No he podido leer tu chat automáticamente ($TGC)."
       echo "Abre https://t.me/userinfobot , pulsa Iniciar y copia el número de 'Id'."
       TGC="$(ask "Tu número de chat de Telegram")";;
-    *) ok "Chat de Telegram detectado";;
+    *) ok "Chat privado detectado";;
   esac
+
+  if [ "$(ask "¿Quieres los avisos también en tu canal de Telegram? (s/n)")" = "s" ]; then
+    echo "El bot debe ser administrador del canal. Publica en el canal la palabra: radar"
+    read -r -p "Cuando la hayas publicado, pulsa Intro..." _ </dev/tty
+    CH="$(telegram_chat_id "$TGT" channel)"
+    case "$CH" in
+      ERROR:*|VACIO) warn "No he encontrado el canal ($CH). Los avisos irán solo a tu chat privado.";;
+      *) TGC="$TGC,$CH"; ok "Canal detectado: los avisos irán al chat privado y al canal";;
+    esac
+  fi
 
   IMP="$(read -r -p "Importe fijo por aviso de goles en euros [50]: " v </dev/tty; printf '%s' "${v:-50}")"
   DTK="$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
