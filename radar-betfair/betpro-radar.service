@@ -1,0 +1,15 @@
+[Unit]
+Description=Radar BetPro (Betfair)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/betpro-ai/radar-betfair
+EnvironmentFile=/opt/betpro-ai/radar-betfair/.env
+ExecStart=/usr/bin/node src/radar.mjs
+Restart=always
+RestartSec=5
+User=betpro
+
+[Install]
+WantedBy=multi-user.target
