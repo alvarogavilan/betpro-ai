@@ -22,6 +22,8 @@ Limitaciones: el minuto es aproximado (Betfair no da el reloj del partido). No u
 
 ## Instalación en un VPS (Ubuntu 24.04)
 
+Guía paso a paso con enlaces: [GUIA.md](GUIA.md). Lo más fácil es `sudo bash instalar.sh`, que pide las claves una a una. Instalación manual:
+
 ```bash
 # 1) Node y el código
 sudo apt-get update && sudo apt-get install -y nodejs git
