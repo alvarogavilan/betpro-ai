@@ -2,7 +2,7 @@
 
 **Tiempo:** unos 30 minutos · **Coste:** solo el servidor de IONOS · **Dispositivo:** tu iPhone
 
-Al terminar te llegarán a Telegram los avisos **⚽ LIVE GOLES** y **💱 ARBITRAJE**, sin que tengas que hacer nada más.
+Al terminar te llegarán a tu Telegram privado los avisos **⚽ LIVE GOLES** y **💱 ARBITRAJE**, sin que tengas que hacer nada más.
 
 Hazlo **en este orden**. Abre las **Notas** del iPhone y crea una nota llamada **"Radar"**: ahí irás pegando lo que copies.
 
@@ -102,7 +102,7 @@ apt-get update -y && apt-get install -y git && read -r -p "Token de GitHub: " T 
 | `Token del bot de Telegram (no se verá…):` | Pega tu **TELEGRAM** → Intro (tampoco se verá) |
 | `Abre tu bot… envíale la palabra: hola` | Ve a Telegram, abre tu bot, escribe `hola` y envíalo. Vuelve a Termius y pulsa Intro |
 | `Este bot está conectado al BetPro antiguo… ¿Lo desconecto…? (s/n)` | Escribe `s` → Intro. Luego vuelve a enviar `hola` al bot y pulsa Intro. (Solo sale si el bot seguía enlazado al sistema antiguo.) |
-| `¿Quieres los avisos también en tu canal de Telegram? (s/n)` | Escribe `s` → Intro. Ve a tu canal **BetPro LIVE**, publica la palabra `radar` (luego la puedes borrar), vuelve a Termius y pulsa Intro. Si solo los quieres para ti, escribe `n`. |
+| `¿Quieres los avisos también en tu canal de Telegram? (s/n)` | Escribe **`n`** → Intro. Así los avisos llegan **solo a ti** y tus suscriptores no ven nada. (Más adelante, para enviarlos también al canal: `sudo bash /opt/betpro-ai/radar-betfair/instalar.sh --reconfigurar`, contesta `s` y publica `radar` en el canal.) |
 | `Importe fijo por aviso… [50]:` | Pulsa Intro para 50 €, o escribe otro número (por ejemplo `100`) → Intro |
 
 4. Al final verás:
