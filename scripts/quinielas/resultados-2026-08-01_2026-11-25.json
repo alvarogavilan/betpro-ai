@@ -1,0 +1,2805 @@
+{
+ "desde": "2026-08-01",
+ "hasta": "2026-11-25",
+ "partidos": 2679,
+ "apuestaPorPronostico": 100,
+ "top": 10,
+ "mercados": {
+  "Ambos marcan": {
+   "apuestas": 713,
+   "aciertos": 423,
+   "pct": 59.3,
+   "cuotaMedia": 1.61,
+   "beneficio": -3662,
+   "roi": -5.1,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 58.3,
+     "beneficio": -773
+    },
+    "2026-09": {
+     "apuestas": 205,
+     "pct": 58.5,
+     "beneficio": -1197
+    },
+    "2026-10": {
+     "apuestas": 204,
+     "pct": 61.8,
+     "beneficio": -370
+    },
+    "2026-11": {
+     "apuestas": 141,
+     "pct": 58.2,
+     "beneficio": -1322
+    }
+   }
+  },
+  "Doble oportunidad del favorito": {
+   "apuestas": 708,
+   "aciertos": 584,
+   "pct": 82.5,
+   "cuotaMedia": 1.15,
+   "beneficio": -4344,
+   "roi": -6.1,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 162,
+     "pct": 80.9,
+     "beneficio": -1475
+    },
+    "2026-09": {
+     "apuestas": 203,
+     "pct": 81.8,
+     "beneficio": -1285
+    },
+    "2026-10": {
+     "apuestas": 203,
+     "pct": 84.7,
+     "beneficio": -805
+    },
+    "2026-11": {
+     "apuestas": 140,
+     "pct": 82.1,
+     "beneficio": -779
+    }
+   }
+  },
+  "Gana el favorito": {
+   "apuestas": 711,
+   "aciertos": 471,
+   "pct": 66.2,
+   "cuotaMedia": 1.61,
+   "beneficio": 1189,
+   "roi": 1.7,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 58.9,
+     "beneficio": -2146
+    },
+    "2026-09": {
+     "apuestas": 205,
+     "pct": 68.3,
+     "beneficio": 1524
+    },
+    "2026-10": {
+     "apuestas": 203,
+     "pct": 67.5,
+     "beneficio": 692
+    },
+    "2026-11": {
+     "apuestas": 140,
+     "pct": 70.0,
+     "beneficio": 1119
+    }
+   }
+  },
+  "Gol en la 1ª parte": {
+   "apuestas": 713,
+   "aciertos": 549,
+   "pct": 77.0,
+   "cuotaMedia": 1.26,
+   "beneficio": -2634,
+   "roi": -3.7,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 77.3,
+     "beneficio": -363
+    },
+    "2026-09": {
+     "apuestas": 205,
+     "pct": 78.0,
+     "beneficio": -410
+    },
+    "2026-10": {
+     "apuestas": 204,
+     "pct": 77.5,
+     "beneficio": -751
+    },
+    "2026-11": {
+     "apuestas": 141,
+     "pct": 74.5,
+     "beneficio": -1110
+    }
+   }
+  },
+  "Menos de 2.5 goles": {
+   "apuestas": 711,
+   "aciertos": 374,
+   "pct": 52.6,
+   "cuotaMedia": 1.85,
+   "beneficio": -2945,
+   "roi": -4.1,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 56.4,
+     "beneficio": -112
+    },
+    "2026-09": {
+     "apuestas": 205,
+     "pct": 54.6,
+     "beneficio": 314
+    },
+    "2026-10": {
+     "apuestas": 203,
+     "pct": 47.3,
+     "beneficio": -2769
+    },
+    "2026-11": {
+     "apuestas": 140,
+     "pct": 52.9,
+     "beneficio": -378
+    }
+   }
+  },
+  "Más de 1.5 goles": {
+   "apuestas": 712,
+   "aciertos": 590,
+   "pct": 82.9,
+   "cuotaMedia": 1.16,
+   "beneficio": -3078,
+   "roi": -4.3,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 83.4,
+     "beneficio": -417
+    },
+    "2026-09": {
+     "apuestas": 204,
+     "pct": 78.4,
+     "beneficio": -1859
+    },
+    "2026-10": {
+     "apuestas": 204,
+     "pct": 86.8,
+     "beneficio": -108
+    },
+    "2026-11": {
+     "apuestas": 141,
+     "pct": 83.0,
+     "beneficio": -694
+    }
+   }
+  },
+  "Más de 2.5 goles": {
+   "apuestas": 711,
+   "aciertos": 462,
+   "pct": 65.0,
+   "cuotaMedia": 1.59,
+   "beneficio": 790,
+   "roi": 1.1,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 163,
+     "pct": 65.6,
+     "beneficio": 485
+    },
+    "2026-09": {
+     "apuestas": 205,
+     "pct": 62.4,
+     "beneficio": -425
+    },
+    "2026-10": {
+     "apuestas": 203,
+     "pct": 68.5,
+     "beneficio": 1222
+    },
+    "2026-11": {
+     "apuestas": 140,
+     "pct": 62.9,
+     "beneficio": -492
+    }
+   }
+  }
+ },
+ "rango140_160": {
+  "Ambos marcan": {
+   "apuestas": 401,
+   "aciertos": 254,
+   "pct": 63.3,
+   "cuotaMedia": 1.52,
+   "beneficio": -1682,
+   "roi": -4.2,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 80,
+     "pct": 66.2,
+     "beneficio": 179
+    },
+    "2026-09": {
+     "apuestas": 104,
+     "pct": 65.4,
+     "beneficio": -120
+    },
+    "2026-10": {
+     "apuestas": 124,
+     "pct": 59.7,
+     "beneficio": -1338
+    },
+    "2026-11": {
+     "apuestas": 93,
+     "pct": 63.4,
+     "beneficio": -403
+    }
+   }
+  },
+  "Doble oportunidad del favorito": {
+   "apuestas": 267,
+   "aciertos": 164,
+   "pct": 61.4,
+   "cuotaMedia": 1.43,
+   "beneficio": -3323,
+   "roi": -12.4,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 56,
+     "pct": 57.1,
+     "beneficio": -1034
+    },
+    "2026-09": {
+     "apuestas": 73,
+     "pct": 64.4,
+     "beneficio": -617
+    },
+    "2026-10": {
+     "apuestas": 83,
+     "pct": 60.2,
+     "beneficio": -1170
+    },
+    "2026-11": {
+     "apuestas": 55,
+     "pct": 63.6,
+     "beneficio": -502
+    }
+   }
+  },
+  "Gana el favorito": {
+   "apuestas": 309,
+   "aciertos": 213,
+   "pct": 68.9,
+   "cuotaMedia": 1.5,
+   "beneficio": 1027,
+   "roi": 3.3,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 70,
+     "pct": 60.0,
+     "beneficio": -695
+    },
+    "2026-09": {
+     "apuestas": 74,
+     "pct": 68.9,
+     "beneficio": 244
+    },
+    "2026-10": {
+     "apuestas": 99,
+     "pct": 74.7,
+     "beneficio": 1174
+    },
+    "2026-11": {
+     "apuestas": 66,
+     "pct": 69.7,
+     "beneficio": 304
+    }
+   }
+  },
+  "Gol en la 1ª parte": {
+   "apuestas": 278,
+   "aciertos": 179,
+   "pct": 64.4,
+   "cuotaMedia": 1.43,
+   "beneficio": -2192,
+   "roi": -7.9,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 82,
+     "pct": 62.2,
+     "beneficio": -906
+    },
+    "2026-09": {
+     "apuestas": 84,
+     "pct": 65.5,
+     "beneficio": -499
+    },
+    "2026-10": {
+     "apuestas": 67,
+     "pct": 67.2,
+     "beneficio": -299
+    },
+    "2026-11": {
+     "apuestas": 45,
+     "pct": 62.2,
+     "beneficio": -488
+    }
+   }
+  },
+  "Menos de 2.5 goles": {
+   "apuestas": 72,
+   "aciertos": 49,
+   "pct": 68.1,
+   "cuotaMedia": 1.54,
+   "beneficio": 311,
+   "roi": 4.3,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 32,
+     "pct": 78.1,
+     "beneficio": 639
+    },
+    "2026-09": {
+     "apuestas": 22,
+     "pct": 54.5,
+     "beneficio": -371
+    },
+    "2026-10": {
+     "apuestas": 10,
+     "pct": 80.0,
+     "beneficio": 224
+    },
+    "2026-11": {
+     "apuestas": 8,
+     "pct": 50.0,
+     "beneficio": -181
+    }
+   }
+  },
+  "Más de 1.5 goles": {
+   "apuestas": 66,
+   "aciertos": 48,
+   "pct": 72.7,
+   "cuotaMedia": 1.44,
+   "beneficio": 283,
+   "roi": 4.3,
+   "cuotaReal": false,
+   "meses": {
+    "2026-08": {
+     "apuestas": 28,
+     "pct": 64.3,
+     "beneficio": -246
+    },
+    "2026-09": {
+     "apuestas": 22,
+     "pct": 77.3,
+     "beneficio": 249
+    },
+    "2026-10": {
+     "apuestas": 9,
+     "pct": 66.7,
+     "beneficio": -31
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "pct": 100.0,
+     "beneficio": 311
+    }
+   }
+  },
+  "Más de 2.5 goles": {
+   "apuestas": 391,
+   "aciertos": 275,
+   "pct": 70.3,
+   "cuotaMedia": 1.48,
+   "beneficio": 1645,
+   "roi": 4.2,
+   "cuotaReal": true,
+   "meses": {
+    "2026-08": {
+     "apuestas": 85,
+     "pct": 75.3,
+     "beneficio": 1137
+    },
+    "2026-09": {
+     "apuestas": 101,
+     "pct": 67.3,
+     "beneficio": 53
+    },
+    "2026-10": {
+     "apuestas": 128,
+     "pct": 69.5,
+     "beneficio": 252
+    },
+    "2026-11": {
+     "apuestas": 77,
+     "pct": 70.1,
+     "beneficio": 203
+    }
+   }
+  }
+ },
+ "ejemplo": {
+  "2026-11-23": [
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.605,
+    "cuota": 1.57,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.586,
+    "cuota": 1.6,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.585,
+    "cuota": 1.55,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Ambos marcan",
+    "prob": 0.574,
+    "cuota": 1.61,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.564,
+    "cuota": 1.64,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Ambos marcan",
+    "prob": 0.539,
+    "cuota": 1.71,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.514,
+    "cuota": 1.89,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.477,
+    "cuota": 1.98,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.857,
+    "cuota": 1.04,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.744,
+    "cuota": 1.2,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.736,
+    "cuota": 1.27,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.729,
+    "cuota": 1.26,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.716,
+    "cuota": 1.29,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.712,
+    "cuota": 1.33,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.699,
+    "cuota": 1.35,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.683,
+    "cuota": 1.3,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.633,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Gana el favorito",
+    "prob": 0.496,
+    "cuota": 1.76,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.489,
+    "cuota": 1.91,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Gana el favorito",
+    "prob": 0.476,
+    "cuota": 1.9,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.444,
+    "cuota": 2.15,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.435,
+    "cuota": 2.15,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.419,
+    "cuota": 2.2,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Gana el favorito",
+    "prob": 0.401,
+    "cuota": 2.25,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.755,
+    "cuota": 1.26,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.754,
+    "cuota": 1.25,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.736,
+    "cuota": 1.28,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.721,
+    "cuota": 1.29,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.709,
+    "cuota": 1.33,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.704,
+    "cuota": 1.3,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.695,
+    "cuota": 1.4,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.682,
+    "cuota": 1.33,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.545,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.486,
+    "cuota": 1.95,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.484,
+    "cuota": 1.95,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.455,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.438,
+    "cuota": 2.2,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.426,
+    "cuota": 2.15,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.406,
+    "cuota": 2.3,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.401,
+    "cuota": 2.35,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.816,
+    "cuota": 1.16,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.812,
+    "cuota": 1.16,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.799,
+    "cuota": 1.18,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.791,
+    "cuota": 1.19,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.779,
+    "cuota": 1.21,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.759,
+    "cuota": 1.24,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.757,
+    "cuota": 1.25,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.711,
+    "cuota": 1.33,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Turquía",
+    "partido": "Buyuksehyr - Corum",
+    "ht": "0-1",
+    "ft": "4-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.599,
+    "cuota": 1.57,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Serie A",
+    "partido": "Monza - Fiorentina",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.594,
+    "cuota": 1.62,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Segunda",
+    "partido": "Ceuta - Almeria",
+    "ht": "2-2",
+    "ft": "2-3",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.574,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "LaLiga",
+    "partido": "Levante - Elche",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.562,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Premier League",
+    "partido": "Brentford - Everton",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.545,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Nantes - Grenoble",
+    "ht": "0-0",
+    "ft": "1-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.516,
+    "cuota": 1.85,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Ligue 2",
+    "partido": "Sochaux - Dunkerque",
+    "ht": "1-1",
+    "ft": "2-3",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.514,
+    "cuota": 1.85,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-23",
+    "liga": "Grecia",
+    "partido": "Asteras Tripolis - Aris",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.455,
+    "cuota": 2.08,
+    "cuotaReal": true,
+    "acierto": false
+   }
+  ],
+  "2026-11-24": [
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Forest Green - Southend",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.705,
+    "cuota": 1.39,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Fylde - Halifax",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.667,
+    "cuota": 1.41,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League Two",
+    "partido": "Crawley Town - Barnet",
+    "ht": "0-0",
+    "ft": "0-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.639,
+    "cuota": 1.56,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Eastleigh - Yeovil",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Ambos marcan",
+    "prob": 0.632,
+    "cuota": 1.53,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.63,
+    "cuota": 1.54,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Woking - Worthing",
+    "ht": "1-1",
+    "ft": "4-3",
+    "mercado": "Ambos marcan",
+    "prob": 0.63,
+    "cuota": 1.49,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Altrincham - Wealdstone",
+    "ht": "0-0",
+    "ft": "3-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.627,
+    "cuota": 1.54,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Ambos marcan",
+    "prob": 0.624,
+    "cuota": 1.56,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Sheffield United - Southampton",
+    "ht": "0-1",
+    "ft": "1-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.61,
+    "cuota": 1.59,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Boston Utd - Barrow",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.608,
+    "cuota": 1.55,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Rangers - Aberdeen",
+    "ht": "0-1",
+    "ft": "3-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.912,
+    "cuota": 1.03,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Wolves - Derby",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.901,
+    "cuota": 1.02,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Middlesbrough - Swansea",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.848,
+    "cuota": 1.09,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Palermo - Sudtirol",
+    "ht": "3-0",
+    "ft": "4-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.845,
+    "cuota": 1.08,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.84,
+    "cuota": 1.08,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Scunthorpe - Gateshead",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.838,
+    "cuota": 1.08,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.834,
+    "cuota": 1.11,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Benevento - Empoli",
+    "ht": "2-0",
+    "ft": "5-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.833,
+    "cuota": 1.09,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Bradford - Barnsley",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.81,
+    "cuota": 1.14,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Hibernian - Dundee",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.804,
+    "cuota": 1.16,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Rangers - Aberdeen",
+    "ht": "0-1",
+    "ft": "3-2",
+    "mercado": "Gana el favorito",
+    "prob": 0.763,
+    "cuota": 1.25,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Wolves - Derby",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.723,
+    "cuota": 1.3,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Middlesbrough - Swansea",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.65,
+    "cuota": 1.45,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Gana el favorito",
+    "prob": 0.648,
+    "cuota": 1.4,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Scunthorpe - Gateshead",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Gana el favorito",
+    "prob": 0.639,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Gana el favorito",
+    "prob": 0.637,
+    "cuota": 1.48,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Palermo - Sudtirol",
+    "ht": "3-0",
+    "ft": "4-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.63,
+    "cuota": 1.42,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Benevento - Empoli",
+    "ht": "2-0",
+    "ft": "5-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.609,
+    "cuota": 1.49,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Bradford - Barnsley",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.597,
+    "cuota": 1.57,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Hibernian - Dundee",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.574,
+    "cuota": 1.62,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Forest Green - Southend",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.809,
+    "cuota": 1.19,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Rangers - Aberdeen",
+    "ht": "0-1",
+    "ft": "3-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.799,
+    "cuota": 1.2,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.798,
+    "cuota": 1.19,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.793,
+    "cuota": 1.2,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Scunthorpe - Gateshead",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.774,
+    "cuota": 1.21,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Woking - Worthing",
+    "ht": "1-1",
+    "ft": "4-3",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.774,
+    "cuota": 1.24,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Fylde - Halifax",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.77,
+    "cuota": 1.19,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Hibernian - Dundee",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.766,
+    "cuota": 1.28,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League Two",
+    "partido": "Crawley Town - Barnet",
+    "ht": "0-0",
+    "ft": "0-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.765,
+    "cuota": 1.25,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Middlesbrough - Swansea",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.764,
+    "cuota": 1.23,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League Two",
+    "partido": "Port Vale - Northampton",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.565,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Bristol City - Wrexham",
+    "ht": "0-1",
+    "ft": "1-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.562,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Virtus Entella - Verona",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.557,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Charlton - Lincoln",
+    "ht": "2-0",
+    "ft": "4-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.544,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Vicenza - Carrarese",
+    "ht": "0-1",
+    "ft": "0-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.527,
+    "cuota": 1.8,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Hornchurch - Sutton",
+    "ht": "0-0",
+    "ft": "0-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.524,
+    "cuota": 1.75,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Cesena - Ascoli",
+    "ht": "1-0",
+    "ft": "5-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.499,
+    "cuota": 1.9,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Stevenage - Sheffield Weds",
+    "ht": "0-0",
+    "ft": "0-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.483,
+    "cuota": 1.95,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Portsmouth - West Ham",
+    "ht": "1-0",
+    "ft": "1-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.469,
+    "cuota": 2.0,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Serie B",
+    "partido": "Benevento - Empoli",
+    "ht": "2-0",
+    "ft": "5-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.448,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.863,
+    "cuota": 1.09,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Forest Green - Southend",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.863,
+    "cuota": 1.09,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Fylde - Halifax",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.861,
+    "cuota": 1.1,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Rangers - Aberdeen",
+    "ht": "0-1",
+    "ft": "3-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.856,
+    "cuota": 1.1,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.855,
+    "cuota": 1.1,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Scunthorpe - Gateshead",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.849,
+    "cuota": 1.11,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Blackpool - Leicester",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.84,
+    "cuota": 1.12,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Bradford - Barnsley",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.84,
+    "cuota": 1.12,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Middlesbrough - Swansea",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.834,
+    "cuota": 1.13,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Woking - Worthing",
+    "ht": "1-1",
+    "ft": "4-3",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.827,
+    "cuota": 1.14,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Forest Green - Southend",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.678,
+    "cuota": 1.4,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Carlisle - Tamworth",
+    "ht": "0-0",
+    "ft": "1-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.677,
+    "cuota": 1.4,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Fylde - Halifax",
+    "ht": "0-0",
+    "ft": "0-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.673,
+    "cuota": 1.4,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Escocia 1",
+    "partido": "Rangers - Aberdeen",
+    "ht": "0-1",
+    "ft": "3-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.665,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Cardiff - Preston",
+    "ht": "0-2",
+    "ft": "0-4",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.663,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Scunthorpe - Gateshead",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.653,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Bradford - Barnsley",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.639,
+    "cuota": 1.5,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "League One",
+    "partido": "Blackpool - Leicester",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.638,
+    "cuota": 1.5,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "Championship",
+    "partido": "Middlesbrough - Swansea",
+    "ht": "1-1",
+    "ft": "2-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.628,
+    "cuota": 1.5,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-24",
+    "liga": "National League",
+    "partido": "Woking - Worthing",
+    "ht": "1-1",
+    "ft": "4-3",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.617,
+    "cuota": 1.53,
+    "cuotaReal": true,
+    "acierto": true
+   }
+  ],
+  "2026-11-25": [
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.616,
+    "cuota": 1.62,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.603,
+    "cuota": 1.58,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Ambos marcan",
+    "prob": 0.588,
+    "cuota": 1.65,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Boreham Wood - Aldershot",
+    "ht": "2-1",
+    "ft": "4-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.577,
+    "cuota": 1.67,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.569,
+    "cuota": 1.66,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.553,
+    "cuota": 1.7,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.551,
+    "cuota": 1.75,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Ambos marcan",
+    "prob": 0.527,
+    "cuota": 1.79,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Ambos marcan",
+    "prob": 0.516,
+    "cuota": 1.79,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Padova - Sampdoria",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Ambos marcan",
+    "prob": 0.497,
+    "cuota": 1.88,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.811,
+    "cuota": 1.14,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.802,
+    "cuota": 1.13,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.761,
+    "cuota": 1.18,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.733,
+    "cuota": 1.26,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.706,
+    "cuota": 1.32,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.695,
+    "cuota": 1.33,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.686,
+    "cuota": 1.34,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Padova - Sampdoria",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.671,
+    "cuota": 1.37,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.648,
+    "cuota": 1.44,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Doble oportunidad del favorito",
+    "prob": 0.644,
+    "cuota": 1.46,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Boreham Wood - Aldershot",
+    "ht": "2-1",
+    "ft": "4-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.781,
+    "cuota": 1.18,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.576,
+    "cuota": 1.62,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.556,
+    "cuota": 1.62,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Gana el favorito",
+    "prob": 0.475,
+    "cuota": 1.95,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.471,
+    "cuota": 1.9,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Gana el favorito",
+    "prob": 0.441,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.425,
+    "cuota": 2.2,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.401,
+    "cuota": 2.35,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Gana el favorito",
+    "prob": 0.379,
+    "cuota": 2.55,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gana el favorito",
+    "prob": 0.375,
+    "cuota": 2.5,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Boreham Wood - Aldershot",
+    "ht": "2-1",
+    "ft": "4-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.807,
+    "cuota": 1.15,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.761,
+    "cuota": 1.3,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.738,
+    "cuota": 1.32,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.728,
+    "cuota": 1.3,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.721,
+    "cuota": 1.33,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.721,
+    "cuota": 1.28,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.719,
+    "cuota": 1.29,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.708,
+    "cuota": 1.37,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.687,
+    "cuota": 1.32,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Gol en la 1ª parte",
+    "prob": 0.68,
+    "cuota": 1.4,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Padova - Sampdoria",
+    "ht": "1-1",
+    "ft": "1-2",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.549,
+    "cuota": 1.7,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.545,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.516,
+    "cuota": 1.8,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.487,
+    "cuota": 1.91,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.473,
+    "cuota": 2.0,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.469,
+    "cuota": 2.0,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.45,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.449,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.443,
+    "cuota": 2.1,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Menos de 2.5 goles",
+    "prob": 0.426,
+    "cuota": 2.15,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Boreham Wood - Aldershot",
+    "ht": "2-1",
+    "ft": "4-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.895,
+    "cuota": 1.05,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.799,
+    "cuota": 1.18,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.787,
+    "cuota": 1.2,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.783,
+    "cuota": 1.21,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.783,
+    "cuota": 1.2,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.769,
+    "cuota": 1.23,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.766,
+    "cuota": 1.23,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.756,
+    "cuota": 1.25,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.734,
+    "cuota": 1.28,
+    "cuotaReal": false,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 1.5 goles",
+    "prob": 0.711,
+    "cuota": 1.33,
+    "cuotaReal": false,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Boreham Wood - Aldershot",
+    "ht": "2-1",
+    "ft": "4-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.736,
+    "cuota": 1.29,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Hartlepool - Solihull",
+    "ht": "1-0",
+    "ft": "2-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.574,
+    "cuota": 1.67,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Bolton - West Brom",
+    "ht": "0-1",
+    "ft": "1-3",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.557,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "National League",
+    "partido": "Harrogate - Kidderminster",
+    "ht": "0-1",
+    "ft": "3-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.551,
+    "cuota": 1.7,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Burnley - Birmingham",
+    "ht": "0-1",
+    "ft": "0-2",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.55,
+    "cuota": 1.73,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Pisa - Modena",
+    "ht": "0-0",
+    "ft": "1-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.531,
+    "cuota": 1.8,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Mantova - Arezzo",
+    "ht": "1-0",
+    "ft": "3-0",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.527,
+    "cuota": 1.8,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Watford - Blackburn",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.513,
+    "cuota": 1.91,
+    "cuotaReal": true,
+    "acierto": false
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Championship",
+    "partido": "Stoke - Millwall",
+    "ht": "2-0",
+    "ft": "2-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.484,
+    "cuota": 2.0,
+    "cuotaReal": true,
+    "acierto": true
+   },
+   {
+    "dia": "2026-11-25",
+    "liga": "Serie B",
+    "partido": "Cremonese - Avellino",
+    "ht": "0-0",
+    "ft": "0-1",
+    "mercado": "Más de 2.5 goles",
+    "prob": 0.455,
+    "cuota": 2.08,
+    "cuotaReal": true,
+    "acierto": false
+   }
+  ]
+ }
+}
