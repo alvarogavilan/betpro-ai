@@ -173,6 +173,8 @@ td.r,th.r{text-align:right}
     <div class="cal-total" id="calTotal"></div>
     <div class="cal" id="cal"></div>
     <div class="tiles" id="tiles"></div>
+    <h2 style="font-size:1rem">Por jugador o equipo (tu biblioteca propia)</h2>
+    <div class="scroll"><table id="byPlayer"></table></div>
     <h2 style="font-size:1rem">Por liga</h2>
     <div class="scroll"><table id="byLeague"></table></div>
     <h2 style="font-size:1rem">Apuestas</h2>
@@ -426,6 +428,13 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
     [...by.entries()].sort((a, b) => b[1].p - a[1].p).forEach(([k, r]) => t1.append(el('tr', {}, el('td', { textContent: k }),
       el('td', { className: 'r num', textContent: `${r.w}/${r.n}` }), el('td', { className: 'r num ' + (r.p >= 0 ? 'good' : 'bad'), textContent: (r.p >= 0 ? '+' : '') + eur(r.p) }))));
     if (!by.size) t1.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Aún no hay apuestas cerradas.' })));
+    // Acierto por jugador o equipo (biblioteca propia para eSoccer, tenis de mesa y el resto).
+    const byP = new Map();
+    for (const b of closed) for (const n of String(b.partido || '').split(/\s+-\s+|\s+vs\.?\s+/i).map((x) => x.trim()).filter(Boolean)) { const r = byP.get(n) || { n: 0, w: 0, p: 0, dep: b.deporte || 'futbol' }; r.n++; r.w += b.resultado === 'ganada' ? 1 : 0; r.p += profit(b); byP.set(n, r); }
+    const tP = $('byPlayer'); tP.textContent = '';
+    tP.append(el('tr', {}, el('th', { textContent: 'Jugador / equipo' }), el('th', { className: 'r', textContent: 'Acierto' }), el('th', { className: 'r', textContent: 'Beneficio' })));
+    [...byP.entries()].filter(([, r]) => r.dep !== 'futbol' || r.n >= 2).sort((a, b) => b[1].n - a[1].n || b[1].p - a[1].p).slice(0, 30).forEach(([k, r]) => tP.append(el('tr', {}, el('td', { textContent: `${({ tenis: '🎾', baloncesto: '🏀', esoccer: '🎮', tt: '🏓' })[r.dep] || '⚽'} ${k}` }), el('td', { className: 'r num', textContent: `${r.w}/${r.n}` }), el('td', { className: 'r num ' + (r.p >= 0 ? 'good' : 'bad'), textContent: (r.p >= 0 ? '+' : '') + eur(r.p) }))));
+    if (tP.children.length === 1) tP.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Aparecerán aquí los jugadores de eSoccer y tenis de mesa (p. ej. Firmino) en cuanto apuntes y cierres apuestas suyas.' })));
 
     const t2 = $('bets'); t2.textContent = '';
     t2.append(el('tr', {}, el('th', { textContent: 'Partido' }), el('th', { className: 'r', textContent: 'Cuota · €' }), el('th', { textContent: 'Resultado' })));
@@ -517,6 +526,15 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
     if (aprox) b.append(el('div', { className: 'note warn', textContent: '⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.' }));
     b.append(el('div', { textContent: `${t.g}-${t.p} · anota ${t.puntosAFavor} y recibe ${t.puntosEnContra} por partido · ${t.puntosPorPartido} puntos totales (liga: ${t.ligaPts})` }));
     if (t.casa?.pj) b.append(el('div', { textContent: `En casa ${Math.round(t.casa.gf / t.casa.pj)}-${Math.round(t.casa.gc / t.casa.pj)} · fuera ${Math.round(t.fuera.gf / Math.max(1, t.fuera.pj))}-${Math.round(t.fuera.gc / Math.max(1, t.fuera.pj))} (media por partido)` }));
+    if (t.pctMas220 != null) b.append(el('div', { textContent: `Más de 220,5 puntos: ${t.pctMas220} % · más de 230,5: ${t.pctMas230} % · prórroga: ${t.pctProrroga} % · margen medio ${t.margenMedio > 0 ? '+' : ''}${t.margenMedio} · últimos 10: ${t.ultimos10}` }));
+    if (t.ultimosPartidos?.length) b.append(el('div', { className: 'note', textContent: 'Últimos: ' + t.ultimosPartidos.slice(-3).join(' · ') }));
+    for (const l of (t.lideres || []).slice(0, 5)) {
+      const parts = [];
+      if (l.maxAnotador) parts.push(`máximo anotador en ${l.maxAnotador} partidos (${l.puntosCuandoLidera} pts de media, tope ${l.maxPuntos})`);
+      if (l.maxReboteador) parts.push(`más rebotes en ${l.maxReboteador} (${l.rebotesCuandoLidera})`);
+      if (l.maxAsistente) parts.push(`más asistencias en ${l.maxAsistente} (${l.asistenciasCuandoLidera})`);
+      b.append(el('div', { textContent: `⭐ ${l.nombre}: ${parts.join(' · ')}` }));
+    }
     return b;
   }
   $('buscar').addEventListener('input', () => {
