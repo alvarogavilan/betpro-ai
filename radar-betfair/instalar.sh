@@ -51,9 +51,18 @@ if [ -f "$ENVF" ] && [ "${1:-}" != "--reconfigurar" ]; then
   ok "Ya hay claves guardadas (para cambiarlas: sudo bash instalar.sh --reconfigurar)"
 else
   while true; do
-    APP="$(ask "Clave de aplicación de Betfair (la DELAYED)")"
     USR="$(ask "Usuario de Betfair")"
     PAS="$(ask_secret "Contraseña de Betfair")"
+    echo "Creando tu clave gratuita de Betfair..."
+    k="$(BF_USER="$USR" BF_PASS="$PAS" node "$DIR/src/crear-clave.mjs")"
+    if [ "${k%% *}" = "OK" ]; then
+      APP="${k#OK }"; ok "Clave de Betfair creada automáticamente"
+    else
+      warn "No he podido crearla solo (${k#ERROR })."
+      case "$k" in *INVALID_USERNAME_OR_PASSWORD*) warn "Usuario o contraseña incorrectos."; continue;; esac
+      echo "Créala a mano (apartado A de la guía) y pégala aquí."
+      APP="$(ask "Clave de aplicación de Betfair (la DELAYED)")"
+    fi
     r="$(betfair_login "$APP" "$USR" "$PAS")"
     if [ "$r" = "OK" ]; then ok "Betfair conectado"; break; fi
     warn "Betfair no acepta los datos ($r). Revisa clave, usuario y contraseña."
