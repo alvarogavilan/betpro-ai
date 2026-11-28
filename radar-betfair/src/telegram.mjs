@@ -37,13 +37,25 @@ export function arbitrageMessage(a, webBase) {
   ].join('\n');
 }
 
+// Envía a uno o varios destinos (TELEGRAM_CHAT_ID admite varios separados por comas: chat privado y canal).
 export async function sendTelegram(cfg, text, fetchImpl = globalThis.fetch) {
-  if (!cfg.token || !cfg.chatId) return { ok: false, error: 'telegram_no_configurado' };
-  const res = await fetchImpl(`${cfg.apiBase || 'https://api.telegram.org'}/bot${cfg.token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: cfg.chatId, text, parse_mode: 'HTML', disable_web_page_preview: true }),
-  });
-  const data = await res.json().catch(() => ({}));
-  return data.ok ? { ok: true, messageId: data.result?.message_id } : { ok: false, error: data.description || res.status };
+  const ids = String(cfg.chatId || '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (!cfg.token || !ids.length) return { ok: false, error: 'telegram_no_configurado' };
+  const results = [];
+  for (const chatId of ids) {
+    try {
+      const res = await fetchImpl(`${cfg.apiBase || 'https://api.telegram.org'}/bot${cfg.token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      results.push(data.ok ? { ok: true, messageId: data.result?.message_id } : { ok: false, error: data.description || res.status });
+    } catch (e) {
+      results.push({ ok: false, error: String(e.message || e) });
+    }
+  }
+  const okOne = results.find((r) => r.ok);
+  return okOne ? { ok: true, messageId: results.map((r) => (r.ok ? r.messageId : 'x')).join('/') }
+    : { ok: false, error: results.map((r) => r.error).join(' | ') };
 }
