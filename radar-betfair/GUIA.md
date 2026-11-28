@@ -28,7 +28,11 @@ Mientras instalas el radar, ya puedes usar el **Analizador BetPro**: subes una c
 3. Toca la **barra de direcciones** de abajo → mantén pulsado → **Pegar e ir**.
 4. Si sale **"Iniciar sesión"** o **"Log in"**: entra con **la misma cuenta que usas en la app de Claude** (mismo correo, Google o Apple). Si eliges correo, te llega un código por email: cópialo y pégalo.
 5. Ya ves el **Analizador BetPro**.
-6. Para dejarla como app: pulsa **Compartir** (cuadrado con flecha hacia arriba, abajo en el centro) → baja → **Añadir a pantalla de inicio** → nombre `BetPro` → **Añadir**.
+6. Para dejarla como app en tu pantalla de inicio:
+   - Si se abre un panel **"Compartir este artefacto"**, ciérralo con la **X**: ese es de Claude y no sirve para esto.
+   - Ignora el aviso de arriba **"Ábrelo en la app Claude"**.
+   - Abajo a la derecha, pulsa los **tres puntos (•••)** de Safari → **Compartir** → desliza hacia abajo → **Añadir a pantalla de inicio** → nombre `BetPro` → **Añadir**.
+   - Si no ves "Añadir a pantalla de inicio", pulsa **Editar acciones** al final de esa lista y actívala.
 
 **Si sale "no encontrado", "sin acceso" o una página en blanco:** estás con otra cuenta en Safari. Ve a **https://claude.ai**, cierra sesión (tu inicial arriba → Cerrar sesión), vuelve a entrar con tu cuenta de siempre y repite desde el paso 3.
 
