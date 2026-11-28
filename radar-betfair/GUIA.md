@@ -1,22 +1,22 @@
 # Guía rápida: Radar BetPro
 
-Unos 25 minutos, todo desde el iPhone. Vas a conseguir 4 cosas (A, B, C, D) y pegar un único comando.
+Unos 25 minutos, todo desde el iPhone. Vas a preparar 3 cosas (B, C, D) más tu usuario de Betfair y pegar un único comando.
 
 > Las claves no se pegan nunca en el chat con Claude: solo en el servidor, cuando el instalador las pide.
 
 ---
 
-## A · Clave de Betfair (gratis, 3 min)
+## A · Betfair (nada que hacer ahora)
 
-1. Inicia sesión en Betfair en el navegador del iPhone.
-2. Abre: **https://apps.betfair.com/visualisers/api-ng-account-operations/**
-   - Si arriba el "Session Token" sale vacío, inicia sesión en https://www.betfair.com en esa misma pestaña y recarga.
-3. Pulsa **createDeveloperAppKeys** → nombre: `radarbetpro` → **Execute**.
-4. Pulsa **getDeveloperAppKeys** → **Execute**. Copia la clave que pone **DELAYED** (versión `1.0-DELAYED`).
+Solo necesitas tu **usuario y contraseña de Betfair**. El instalador crea solo la clave gratuita.
 
-👉 Esa es tu **A**. También te hará falta tu usuario y contraseña de Betfair.
+<details><summary>Solo si el instalador te dice que no ha podido crearla</summary>
 
-Si te da error por ser una cuenta española, mira https://betfair-developer-docs.atlassian.net/wiki/x/fjYp y avisa a Claude.
+1. En Safari, inicia sesión en https://www.betfair.com (no .es) y, en esa misma pestaña, abre https://apps.betfair.com/visualisers/api-ng-account-operations/
+2. Comprueba que arriba aparece algo en "Session Token". Si sale vacío, la herramienta no ve tu sesión: avisa a Claude.
+3. **createDeveloperAppKeys** → nombre `radarbetpro` → **Execute**; luego **getDeveloperAppKeys** → **Execute** y copia la clave **DELAYED**.
+
+</details>
 
 ## B · Bot de Telegram (1 min)
 
@@ -61,7 +61,7 @@ apt-get update -y && apt-get install -y git && read -r -p "Token de GitHub: " T 
 
 4. Contesta lo que te pregunta:
    - Token de GitHub → **C**
-   - Clave de Betfair → **A**, luego tu usuario y contraseña de Betfair (comprueba al momento que funcionan)
+   - Usuario y contraseña de Betfair (crea la clave sola y comprueba al momento que funciona)
    - Token de Telegram → **B**
    - Cuando te lo pida, envía `hola` a tu bot y pulsa Intro
    - Importe por aviso (Intro = 50 €)
