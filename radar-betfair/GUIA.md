@@ -10,6 +10,29 @@ Hazlo **en este orden**. Abre las **Notas** del iPhone y crea una nota llamada *
 
 ---
 
+## 📱 PASO 0 · Tu app ya funciona (úsala desde hoy)
+
+Mientras instalas el radar, ya puedes usar el **Analizador BetPro**: subes una captura del partido en directo y te dice **ENTRA / ESPERA / NO**.
+
+**Enlace:** **https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w**
+
+**Ponerla como app en la pantalla de inicio (1 minuto):**
+1. Abre el enlace en **Safari** (no en otra app) e inicia sesión en Claude si te lo pide.
+2. Pulsa el botón **Compartir** (el cuadrado con la flecha hacia arriba).
+3. Baja y pulsa **Añadir a pantalla de inicio** → nombre: `BetPro` → **Añadir**.
+4. Ya tienes el icono **BetPro** junto a Bet365.
+
+También la encuentras en la app de **Claude** → menú → **Artifacts** → "Analizador BetPro".
+
+**Cómo usarla en un partido:**
+1. En Bet365, abre el partido con la pestaña **Estadísticas** y la tabla de **1ª mitad - Goles** a la vista → haz captura.
+2. Abre **BetPro** → elige la captura → **Leer captura** (la primera vez te pide permiso para usar Claude: acéptalo).
+3. Revisa el **minuto** (si no se ve en la captura, escríbelo).
+4. Mira el veredicto: ✅ **ENTRA** / ⚠️ **ESPERA** / ❌ **NO**, el % y la cuota mínima. Debajo verás la **biblioteca**: posición y goles de los dos equipos.
+5. Si entras: paso 4 → importe y cuota → **Apuntar**. Al acabar, en el paso 5 pulsa **Ganada** o **Perdida**. El **calendario** se pinta solo en verde o rojo.
+
+---
+
 ## PASO 1 · Copiar el token de tu bot de Telegram (1 minuto)
 
 Vas a usar el bot que ya tienes en tu canal: **🔵BetPro AI Alerts Álvaro🔵**.

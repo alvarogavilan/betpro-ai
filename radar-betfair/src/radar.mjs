@@ -9,7 +9,7 @@ import { sendTelegram, golesMessage, arbitrageMessage, ritmoMessage } from './te
 import { FT_CODES, FH_CODES, captureLambdas, groupGoalMarkets, goalCandidates, classifyGoal, arbitrageCandidates, settle } from './scan.mjs';
 import { renderDashboard } from './dashboard.mjs';
 import { ApiFootball, loadLibrary, pickFixtures, readStats, liveCandidates, classifyLive, settleFromFixture } from './live.mjs';
-import { buildLibrary } from './biblioteca.mjs';
+import { buildFullLibrary } from './biblioteca-completa.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -30,7 +30,7 @@ function refreshLibrary() {
   try { age = Date.now() - fs.statSync(libFile).mtimeMs; } catch {}
   if (age < 20 * 3600_000) return;
   libBuilding = true;
-  buildLibrary(undefined, { log: (m) => log('Biblioteca:', m) }).then((lib) => {
+  buildFullLibrary({ log: (m) => log('Biblioteca:', m) }).then((lib) => {
     if (lib.ligas.length) { fs.writeFileSync(libFile, JSON.stringify(lib)); library = lib; live.bibliotecaLigas = lib.ligas.length; log(`Biblioteca actualizada: ${lib.ligas.length} ligas`); }
   }).catch((e) => log('Biblioteca: error', e.message)).finally(() => { libBuilding = false; });
 }

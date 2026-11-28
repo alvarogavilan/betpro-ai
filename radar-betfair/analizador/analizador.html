@@ -63,6 +63,19 @@ td.r,th.r{text-align:right}
 .res button{padding:5px 8px;font-size:.78rem;border-radius:7px}
 .libbox{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
 .libbox h3{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head strong{font-family:var(--f-display);font-size:1.3rem;text-transform:capitalize}
+.cal-head button{padding:6px 12px;font-size:1.1rem}
+.cal-total{font-family:var(--f-num);font-size:1.3rem;text-align:right}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:.68rem;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em;padding-bottom:2px}
+.cal .d{border-radius:8px;padding:5px 2px;text-align:center;min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:1px;background:var(--soft);font-size:.78rem;border:1px solid transparent;min-width:0}
+.cal .d.win{background:var(--good-bg);border-color:var(--good)}
+.cal .d.loss{background:var(--bad-bg);border-color:var(--bad)}
+.cal .d.today{outline:2px solid var(--accent);outline-offset:-2px}
+.cal .d.blank{background:transparent}
+.cal .d .v{font-family:var(--f-num);font-weight:500;font-size:.7rem;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.cal .d.win .v{color:var(--good)} .cal .d.loss .v{color:var(--bad)}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
 .p-ganada{background:var(--good-bg);color:var(--good)} .p-perdida{background:var(--bad-bg);color:var(--bad)}
 .p-pendiente{background:var(--warn-bg);color:var(--warn)} .p-nula{background:var(--soft);color:var(--muted)}
@@ -126,6 +139,9 @@ td.r,th.r{text-align:right}
 
   <section class="panel">
     <h2>5 · Registro y ligas</h2>
+    <div class="cal-head"><button id="calPrev" aria-label="Mes anterior">‹</button><strong id="calTitle"></strong><button id="calNext" aria-label="Mes siguiente">›</button></div>
+    <div class="cal-total" id="calTotal"></div>
+    <div class="cal" id="cal"></div>
     <div class="tiles" id="tiles"></div>
     <h2 style="font-size:1rem">Por liga</h2>
     <div class="scroll"><table id="byLeague"></table></div>
@@ -153,19 +169,26 @@ td.r,th.r{text-align:right}
   fetch('biblioteca.json').then((r) => r.ok ? r.json() : null).then((j) => { LIB = j; render(); }).catch(() => {});
   const STOP = new Set(['fc','afc','cf','sc','fk','sk','club','cd','ud','ac','as','sv','vv','rkv','rksv','the','de','and','ii','u23','u21','reserves','town','city','united','athletic']);
   const words = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
-  function findTeam(name) {
+  // País de la captura ("México - Liga TDP" -> "mexico") para preferir equipos de ese país.
+  const countryOf = (s) => String(s || '').split(' - ')[0].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  function findTeam(name, liga) {
     if (!LIB || !name) return null;
     const A = words(name); if (!A.length) return null;
+    const c = countryOf(liga);
     let best = null;
     for (const l of LIB.ligas || []) for (const t of l.equipos || []) {
       const B = new Set(words(t.nombre)); const hit = A.filter((w) => B.has(w)).length;
-      if (hit && (!best || hit > best.hit)) best = { hit, liga: l, equipo: t };
+      if (!hit) continue;
+      const score = hit * 10 + (c && countryOf(l.liga) === c ? 5 : 0) + (t.pj || 0) / 1000;
+      if (!best || score > best.score) best = { hit, score, liga: l, equipo: t, exacto: hit >= A.length && hit >= words(t.nombre).length };
     }
     return best;
   }
   function libContext(d) {
     const [home, away] = String(d.partido).split(/\s+-\s+|\s+v\s+/i);
-    const h = findTeam(home), a = findTeam(away);
+    const h = findTeam(home, d.liga), a = findTeam(away, d.liga);
+    if (h) h.equipo = { ...h.equipo, _aprox: !h.exacto };
+    if (a) a.equipo = { ...a.equipo, _aprox: !a.exacto };
     if (!h && !a) return null;
     const liga = (h || a).liga;
     const per = (t, k) => (t && t.pj ? t[k] / t.pj : null);
@@ -180,13 +203,18 @@ td.r,th.r{text-align:right}
     if (!c) { if (LIB) box.append(el('p', { className: 'note', textContent: `Biblioteca: estos equipos no están en las ${LIB.ligas.length} ligas guardadas.` })); return null; }
     const b = el('div', { className: 'libbox' });
     b.append(el('h3', { textContent: `📚 Biblioteca · ${c.liga.liga}` }));
-    b.append(el('div', { textContent: `Liga: ${c.liga.golesPorPartido ?? '—'} goles/partido` + (c.liga.pctMas25 != null ? ` · ${c.liga.pctMas25} % con más de 2,5 · ${c.liga.pct00} % acaban 0-0` : '') + ` (${c.liga.partidos} partidos)` }));
+    if (c.liga.pctGol1T != null) b.append(el('div', { textContent: `Liga: gol en la 1ª parte en el ${c.liga.pctGol1T} % de los partidos (${c.liga.partidosConMinutos} con minutos)` }));
+    if (c.liga.golesPorPartido != null) b.append(el('div', { textContent: `Liga: ${c.liga.golesPorPartido ?? '—'} goles/partido` + (c.liga.pctMas25 != null ? ` · ${c.liga.pctMas25} % con más de 2,5 · ${c.liga.pct00} % acaban 0-0` : '') + ` (${c.liga.partidos} partidos)` }));
+    void 0;
     for (const [lbl, t] of [['Local', c.h], ['Visitante', c.a]]) {
       if (!t) { b.append(el('div', { className: 'note', textContent: `${lbl}: no encontrado en la biblioteca.` })); continue; }
-      const gf = (t.gf / t.pj).toFixed(1), gc = (t.gc / t.pj).toFixed(1);
-      let txt = `${lbl}: ${t.nombre}${t.pos ? ` (${t.pos}º${t.grupo ? ', ' + t.grupo : ''})` : ''} · ${t.pj} PJ · marca ${gf} y encaja ${gc} por partido`;
+      const gf = t.pj ? (t.gf / t.pj).toFixed(1) : '—', gc = t.pj ? (t.gc / t.pj).toFixed(1) : '—';
+      let txt = `${lbl}: ${t.nombre}${t.pos ? ` (${t.pos}º${t.grupo ? ', ' + t.grupo : ''})` : ''}` + (t.pj ? ` · ${t.pj} PJ · marca ${gf} y encaja ${gc} por partido` : '');
       if (t.pctMas25 != null) txt += ` · ${t.pctMas25} % con más de 2,5 · se queda sin marcar el ${t.pctSinMarcar} %`;
       b.append(el('div', { textContent: txt }));
+      if (t._aprox) b.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que «${t.nombre}» es el mismo equipo antes de fiarte de estos datos.` }));
+      const pp = t.primeraParte;
+      if (pp && pp.pj) b.append(el('div', { textContent: `⏱ 1ª parte (${pp.pj} partidos con minutos): hay gol antes del descanso en el ${pp.pctGol1T} % · marca ${pp.gf1T} y encaja ${pp.gc1T} por 1ª parte` }));
     }
     const pctAdj = Math.round((c.ratio - 1) * 15);
     b.append(el('div', { className: 'note', textContent: `Estos dos equipos juntos: ${c.lam.toFixed(2)} goles esperados (${c.ratio >= 1 ? 'más' : 'menos'} que la media de la liga). Ajuste aplicado al cálculo: ${pctAdj >= 0 ? '+' : ''}${pctAdj} %.` }));
@@ -348,7 +376,46 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
         el('td', { className: 'r num', textContent: `${Number(b.cuota).toFixed(2)} · ${b.importe} €` }), res));
     });
     if (!bets.length) t2.append(el('tr', {}, el('td', { colSpan: 3, className: 'note', textContent: 'Todavía no has apuntado ninguna apuesta. Pulsa «Apuntar» en el paso 4.' })));
+    renderCal();
   }
+
+  // ---------- Calendario mensual de beneficios ----------
+  const now0 = new Date();
+  let calY = now0.getFullYear(), calM = now0.getMonth();
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function renderCal() {
+    const byDay = new Map();
+    for (const b of bets) {
+      if (b.resultado !== 'ganada' && b.resultado !== 'perdida') continue;
+      const d = new Date(b.creada || Date.now());
+      if (isNaN(d)) continue;
+      const k = dayKey(d);
+      const r = byDay.get(k) || { p: 0, n: 0 };
+      r.p += profit(b); r.n++; byDay.set(k, r);
+    }
+    const first = new Date(calY, calM, 1);
+    $('calTitle').textContent = first.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    const days = new Date(calY, calM + 1, 0).getDate();
+    let total = 0;
+    for (let i = 1; i <= days; i++) { const r = byDay.get(dayKey(new Date(calY, calM, i))); if (r) total += r.p; }
+    const tot = $('calTotal'); tot.textContent = (total >= 0 ? '+' : '') + eur(total) + ' en el mes';
+    tot.className = 'cal-total ' + (total > 0 ? 'good' : total < 0 ? 'bad' : '');
+    const cal = $('cal'); cal.textContent = '';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((x) => cal.append(el('div', { className: 'dow', textContent: x })));
+    const lead = (first.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) cal.append(el('div', { className: 'd blank' }));
+    const todayK = dayKey(new Date());
+    for (let i = 1; i <= days; i++) {
+      const k = dayKey(new Date(calY, calM, i));
+      const r = byDay.get(k);
+      const cls = 'd' + (r ? (r.p > 0 ? ' win' : r.p < 0 ? ' loss' : '') : '') + (k === todayK ? ' today' : '');
+      const cell = el('div', { className: cls, title: r ? `${r.n} apuesta(s)` : '' }, el('div', { textContent: String(i) }));
+      if (r) cell.append(el('div', { className: 'v', textContent: (r.p >= 0 ? '+' : '−') + Math.abs(Math.round(r.p)) + '€' }));
+      cal.append(cell);
+    }
+  }
+  $('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
+  $('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
   renderBets();
 
   $('save').addEventListener('click', async () => {
