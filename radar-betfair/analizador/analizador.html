@@ -169,19 +169,24 @@ td.r,th.r{text-align:right}
   fetch('biblioteca.json').then((r) => r.ok ? r.json() : null).then((j) => { LIB = j; render(); }).catch(() => {});
   const STOP = new Set(['fc','afc','cf','sc','fk','sk','club','cd','ud','ac','as','sv','vv','rkv','rksv','the','de','and','ii','u23','u21','reserves','town','city','united','athletic']);
   const words = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
-  function findTeam(name) {
+  // País de la captura ("México - Liga TDP" -> "mexico") para preferir equipos de ese país.
+  const countryOf = (s) => String(s || '').split(' - ')[0].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  function findTeam(name, liga) {
     if (!LIB || !name) return null;
     const A = words(name); if (!A.length) return null;
+    const c = countryOf(liga);
     let best = null;
     for (const l of LIB.ligas || []) for (const t of l.equipos || []) {
       const B = new Set(words(t.nombre)); const hit = A.filter((w) => B.has(w)).length;
-      if (hit && (!best || hit > best.hit)) best = { hit, liga: l, equipo: t };
+      if (!hit) continue;
+      const score = hit * 10 + (c && countryOf(l.liga) === c ? 5 : 0) + (t.pj || 0) / 1000;
+      if (!best || score > best.score) best = { hit, score, liga: l, equipo: t };
     }
     return best;
   }
   function libContext(d) {
     const [home, away] = String(d.partido).split(/\s+-\s+|\s+v\s+/i);
-    const h = findTeam(home), a = findTeam(away);
+    const h = findTeam(home, d.liga), a = findTeam(away, d.liga);
     if (!h && !a) return null;
     const liga = (h || a).liga;
     const per = (t, k) => (t && t.pj ? t[k] / t.pj : null);
