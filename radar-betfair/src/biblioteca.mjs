@@ -10,8 +10,6 @@ const UA = 'LeagueTablesResearch/1.0 (non-commercial research script; low reques
 // Temporadas a leer: [liga como la llama Bet365, página de Wikipedia]
 export const LIGAS = [
   ['Inglaterra - National League', '2026–27 National League'],
-  ['Inglaterra - National League North/South', '2026–27 National League North'],
-  ['Inglaterra - National League South', '2026–27 National League South'],
   ['Inglaterra - Northern Premier League', '2026–27 Northern Premier League'],
   ['Inglaterra - Southern League', '2026–27 Southern Football League'],
   ['Inglaterra - Isthmian League', '2026–27 Isthmian League'],
@@ -21,7 +19,8 @@ export const LIGAS = [
   ['Países Bajos - Tweede Divisie', '2026–27 Tweede Divisie'],
   ['Países Bajos - Derde Divisie', '2026–27 Derde Divisie'],
   ['Bélgica - Primera División B', '2026–27 Challenger Pro League'],
-  ['Austria - 2ª Liga', '2026–27 2. Liga (Austria)'],
+  ['Bélgica - División 1 Nacional', '2026–27 Belgian Division 1'],
+  ['Austria - 2ª Liga', '2026–27 Austrian Football Second League'],
   ['Alemania - Regionalliga Nord', '2026–27 Regionalliga Nord'],
   ['Alemania - Regionalliga West', '2026–27 Regionalliga West'],
   ['Alemania - Regionalliga Südwest', '2026–27 Regionalliga Südwest'],
@@ -30,7 +29,7 @@ export const LIGAS = [
   ['España - Primera Federación', '2026–27 Primera Federación'],
   ['España - Segunda Federación', '2026–27 Segunda Federación'],
   ['Italia - Serie C', '2026–27 Serie C'],
-  ['Portugal - Liga 3', '2026–27 Liga 3'],
+  ['Portugal - Liga 3', '2026–27 Liga 3 (Portugal)'],
   ['Dinamarca - 1ª División', '2026–27 Danish 1st Division'],
   ['Suiza - Challenge League', '2026–27 Swiss Challenge League'],
   ['Irlanda - First Division', '2026 League of Ireland First Division'],
@@ -41,7 +40,7 @@ export const LIGAS = [
   ['Brasil - Serie C', '2026 Campeonato Brasileiro Série C'],
   ['Argentina - Primera Nacional', '2026 Primera Nacional'],
   ['Chile - Primera B', '2026 Primera B de Chile'],
-  ['Colombia - Primera B', '2026 Categoría Primera B season'],
+  ['Colombia - Primera B', '2026 Categoría Primera B'],
   ['EE. UU. - USL Championship', '2026 USL Championship season'],
 ];
 
@@ -230,28 +229,50 @@ export function tableTemplates(text) {
   return [...out].slice(0, 6);
 }
 
-export async function buildLibrary(ligas = LIGAS, { fetchImpl, log = () => {}, pauseMs = 2500 } = {}) {
+/** Hasta 50 páginas en una sola petición (mucho más amable con los límites de Wikipedia). */
+export async function wikitextMany(titles, fetchImpl = globalThis.fetch) {
+  const out = new Map();
+  for (let i = 0; i < titles.length; i += 50) {
+    const chunk = titles.slice(i, i + 50);
+    const url = `${API}?action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(chunk.join('|'))}`;
+    let data = null;
+    for (let attempt = 0; attempt < 8 && !data; attempt++) {
+      const res = await fetchImpl(url, { headers: { 'User-Agent': UA } });
+      if (res.status === 429) { await sleep((Number(res.headers.get('retry-after')) || 30) * 1000 + 2000); continue; }
+      data = await res.json().catch(() => null);
+    }
+    if (!data?.query) continue;
+    // Mapa del título pedido al título final (normalizaciones y redirecciones).
+    const alias = new Map();
+    for (const n of data.query.normalized || []) alias.set(n.from, n.to);
+    for (const r of data.query.redirects || []) alias.set(r.from, r.to);
+    const byTitle = new Map((data.query.pages || []).filter((p) => !p.missing && p.revisions).map((p) => [p.title, p.revisions[0].slots.main.content]));
+    for (const t of chunk) {
+      let final = t; for (let k = 0; k < 3 && alias.has(final); k++) final = alias.get(final);
+      if (byTitle.has(final)) out.set(t, { title: final, text: byTitle.get(final) });
+    }
+    await sleep(3000);
+  }
+  return out;
+}
+
+export async function buildLibrary(ligas = LIGAS, { fetchImpl, log = () => {} } = {}) {
+  const pages = await wikitextMany(ligas.map(([, t]) => t), fetchImpl);
+  // Segunda pasada: plantillas con la tabla, para las páginas que no la traen dentro.
+  const need = new Map();
+  for (const [, t] of ligas) {
+    const p = pages.get(t);
+    if (p && !parseResults(p.text).length) for (const tpl of tableTemplates(p.text)) need.set(tpl.startsWith('Template:') ? tpl : `Template:${tpl}`, t);
+  }
+  const tpls = need.size ? await wikitextMany([...need.keys()], fetchImpl) : new Map();
+  for (const [tpl, t] of need) { const x = tpls.get(tpl); if (x) pages.get(t).text += '\n' + x.text; }
   const out = [];
-  for (const [liga, title] of ligas) {
-    let page = await wikitext(title, fetchImpl);
-    if (!page) {
-      await sleep(pauseMs);
-      const found = await searchTitle(title, fetchImpl);
-      if (found && /\d{4}/.test(found)) { await sleep(pauseMs); page = await wikitext(found, fetchImpl); }
-    }
-    if (!page) { log(`sin página: ${title}`); await sleep(pauseMs); continue; }
-    let text = page.text;
-    if (!/#invoke:\s*Sports (table|results)/i.test(text) || !parseResults(text).length) {
-      for (const t of tableTemplates(text)) {
-        await sleep(pauseMs);
-        const tp = await wikitext(t.startsWith('Template:') ? t : `Template:${t}`, fetchImpl);
-        if (tp) text += '\n' + tp.text;
-      }
-    }
-    const l = buildLeague(liga, page.title, text);
+  for (const [liga, t] of ligas) {
+    const p = pages.get(t);
+    if (!p) { log(`sin página: ${t}`); continue; }
+    const l = buildLeague(liga, p.title, p.text);
     if (l.equipos.length) { out.push(l); log(`${liga}: ${l.equipos.length} equipos, ${l.partidos} partidos, ${l.golesPorPartido} goles/partido${l.conResultados ? '' : ' (solo clasificación)'}`); }
-    else log(`sin tabla: ${page.title}`);
-    await sleep(pauseMs);
+    else log(`sin tabla: ${p.title}`);
   }
   return { generado: new Date().toISOString(), fuente: 'Wikipedia (CC BY-SA 4.0)', ligas: out };
 }
