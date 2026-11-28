@@ -180,13 +180,15 @@ td.r,th.r{text-align:right}
       const B = new Set(words(t.nombre)); const hit = A.filter((w) => B.has(w)).length;
       if (!hit) continue;
       const score = hit * 10 + (c && countryOf(l.liga) === c ? 5 : 0) + (t.pj || 0) / 1000;
-      if (!best || score > best.score) best = { hit, score, liga: l, equipo: t };
+      if (!best || score > best.score) best = { hit, score, liga: l, equipo: t, exacto: hit >= A.length && hit >= words(t.nombre).length };
     }
     return best;
   }
   function libContext(d) {
     const [home, away] = String(d.partido).split(/\s+-\s+|\s+v\s+/i);
     const h = findTeam(home, d.liga), a = findTeam(away, d.liga);
+    if (h) h.equipo = { ...h.equipo, _aprox: !h.exacto };
+    if (a) a.equipo = { ...a.equipo, _aprox: !a.exacto };
     if (!h && !a) return null;
     const liga = (h || a).liga;
     const per = (t, k) => (t && t.pj ? t[k] / t.pj : null);
@@ -210,6 +212,7 @@ td.r,th.r{text-align:right}
       let txt = `${lbl}: ${t.nombre}${t.pos ? ` (${t.pos}º${t.grupo ? ', ' + t.grupo : ''})` : ''}` + (t.pj ? ` · ${t.pj} PJ · marca ${gf} y encaja ${gc} por partido` : '');
       if (t.pctMas25 != null) txt += ` · ${t.pctMas25} % con más de 2,5 · se queda sin marcar el ${t.pctSinMarcar} %`;
       b.append(el('div', { textContent: txt }));
+      if (t._aprox) b.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que «${t.nombre}» es el mismo equipo antes de fiarte de estos datos.` }));
       const pp = t.primeraParte;
       if (pp && pp.pj) b.append(el('div', { textContent: `⏱ 1ª parte (${pp.pj} partidos con minutos): hay gol antes del descanso en el ${pp.pctGol1T} % · marca ${pp.gf1T} y encaja ${pp.gc1T} por 1ª parte` }));
     }
