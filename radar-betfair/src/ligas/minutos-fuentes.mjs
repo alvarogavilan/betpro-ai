@@ -1,0 +1,197 @@
+// Páginas de Wikipedia (CC BY-SA 4.0) que SÍ traen minutos de gol en sus fichas de partido.
+// Generado revisando 44 temporadas y ~670 páginas "<temporada> <club> season" de en.wikipedia
+// (búsqueda: hastemplate:"Football box collapsible") y las páginas de liga de es.wikipedia ({{Partido}}).
+// Formato: [liga, título exacto, idioma]. La mayoría son páginas de club: solo cubren los partidos de ese club,
+// así que los rivales salen con menos partidos (pj) que los clubes con página propia.
+// Las entradas "(fase final)" son páginas de temporada con fichas solo de las eliminatorias / liguilla.
+export const FUENTES_MINUTOS = [
+  // EE. UU. - USL Championship
+  ['EE. UU. - USL Championship', '2026 Indy Eleven season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Phoenix Rising FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 FC Tulsa season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Brooklyn FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Charleston Battery season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Monterey Bay FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Birmingham Legion FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Detroit City FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Lexington SC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Louisville City FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Miami FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Hartford Athletic season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Oakland Roots SC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Loudoun United FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 New Mexico United season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Pittsburgh Riverhounds SC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Rhode Island FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 San Antonio FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Sacramento Republic FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Orange County SC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Las Vegas Lights FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 El Paso Locomotive FC season', 'en'],
+  ['EE. UU. - USL Championship', '2026 Colorado Springs Switchbacks FC season', 'en'],
+  // EE. UU. - USL League One
+  ['EE. UU. - USL League One', '2026 Westchester SC season', 'en'],
+  ['EE. UU. - USL League One', '2026 AV Alta FC season', 'en'],
+  ['EE. UU. - USL League One', '2026 Charlotte Independence season', 'en'],
+  ['EE. UU. - USL League One', '2026 Spokane Velocity season', 'en'],
+  ['EE. UU. - USL League One', '2026 FC Naples season', 'en'],
+  ['EE. UU. - USL League One', '2026 Union Omaha season', 'en'],
+  ['EE. UU. - USL League One', '2026 Richmond Kickers season', 'en'],
+  ['EE. UU. - USL League One', '2026 Sarasota Paradise season', 'en'],
+  ['EE. UU. - USL League One', '2026 Forward Madison FC season', 'en'],
+  ['EE. UU. - USL League One', '2026 Fort Wayne FC season', 'en'],
+  ['EE. UU. - USL League One', '2026 New York Cosmos season', 'en'],
+  ['EE. UU. - USL League One', '2026 Corpus Christi FC season', 'en'],
+  ['EE. UU. - USL League One', '2026 Athletic Club Boise season', 'en'],
+  ['EE. UU. - USL League One', '2026 Portland Hearts of Pine season', 'en'],
+  ['EE. UU. - USL League One', '2026 Greenville Triumph SC season', 'en'],
+  // Canadá - Canadian Premier League
+  ['Canadá - Canadian Premier League', '2026 AFC Toronto season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Vancouver FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Pacific FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Forge FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Vancouver Rise FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Atlético Ottawa season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 HFX Wanderers FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Inter Toronto FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 Cavalry FC season', 'en'],
+  ['Canadá - Canadian Premier League', '2026 FC Supra du Québec season', 'en'],
+  // Noruega - 1ª División
+  ['Noruega - 1ª División', '2026 FK Haugesund season', 'en'],
+  ['Noruega - 1ª División', '2026 Lyn Fotball season', 'en'],
+  ['Noruega - 1ª División', '2026 Kongsvinger IL Toppfotball season', 'en'],
+  ['Noruega - 1ª División', '2026 Strømsgodset Toppfotball season', 'en'],
+  ['Noruega - 1ª División', '2026 Odds BK season', 'en'],
+  // Irlanda - Premier Division
+  ['Irlanda - Premier Division', '2026 Dundalk F.C. season', 'en'],
+  ['Irlanda - Premier Division', '2026 Bohemian F.C. season', 'en'],
+  ['Irlanda - Premier Division', '2026 Galway United F.C. season', 'en'],
+  ['Irlanda - Premier Division', '2026 Shelbourne F.C. season (Men\'s)', 'en'],
+  ['Irlanda - Premier Division', '2026 St Patrick\'s Athletic F.C. season', 'en'],
+  // Brasil - Serie B
+  ['Brasil - Serie B', '2026 América Futebol Clube (MG) season', 'en'],
+  ['Brasil - Serie B', '2026 Sport Club do Recife season', 'en'],
+  ['Brasil - Serie B', '2026 Cuiabá Esporte Clube season', 'en'],
+  ['Brasil - Serie B', '2026 Esporte Clube Juventude season', 'en'],
+  ['Brasil - Serie B', '2026 Athletic Club (MG) season', 'en'],
+  ['Brasil - Serie B', '2026 Fortaleza Esporte Clube season', 'en'],
+  ['Brasil - Serie B', '2026 Vila Nova Futebol Clube season', 'en'],
+  // Brasil - Serie C
+  ['Brasil - Serie C', '2026 Santa Cruz Futebol Clube season', 'en'],
+  // Países Bajos - Eerste Divisie
+  ['Países Bajos - Eerste Divisie', '2026–27 Jong FC Utrecht season', 'en'],
+  ['Países Bajos - Eerste Divisie', '2026–27 VVV-Venlo season', 'en'],
+  // Escocia - Championship
+  ['Escocia - Championship', '2026–27 Inverness Caledonian Thistle F.C. season', 'en'],
+  ['Escocia - Championship', '2026–27 Partick Thistle F.C. season', 'en'],
+  ['Escocia - Championship', '2026–27 Raith Rovers F.C. season', 'en'],
+  // Escocia - League One
+  ['Escocia - League One', '2026–27 Hamilton Academical F.C. season', 'en'],
+  ['Escocia - League One', '2026–27 Ross County F.C. season', 'en'],
+  // Escocia - League Two
+  ['Escocia - League Two', '2026–27 Dumbarton F.C. season', 'en'],
+  // Inglaterra - League One
+  ['Inglaterra - League One', '2026–27 Doncaster Rovers F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Blackpool F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Cambridge United F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Barnsley F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Stevenage F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Oxford United F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Burton Albion F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 AFC Wimbledon season', 'en'],
+  ['Inglaterra - League One', '2026–27 Plymouth Argyle F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Stockport County F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Leyton Orient F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Sheffield Wednesday F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Leicester City F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Peterborough United F.C. season', 'en'],
+  ['Inglaterra - League One', '2026–27 Milton Keynes Dons F.C. season', 'en'],
+  // Inglaterra - League Two
+  ['Inglaterra - League Two', '2026–27 Crawley Town F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Oldham Athletic A.F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Exeter City F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Shrewsbury Town F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Chesterfield F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Cheltenham Town F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Newport County A.F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Northampton Town F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Fleetwood Town F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Salford City F.C. season', 'en'],
+  ['Inglaterra - League Two', '2026–27 Port Vale F.C. season', 'en'],
+  // Inglaterra - Championship
+  ['Inglaterra - Championship', '2026–27 Cardiff City F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Southampton F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Swansea City A.F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Derby County F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 West Ham United F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Watford F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Norwich City F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Burnley F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Wolverhampton Wanderers F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Wrexham A.F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Stoke City F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Sheffield United F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Lincoln City F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Bristol City F.C. season', 'en'],
+  ['Inglaterra - Championship', '2026–27 Portsmouth F.C. season', 'en'],
+  // Inglaterra - National League
+  ['Inglaterra - National League', '2026–27 Weston-super-Mare A.F.C. season', 'en'],
+  ['Inglaterra - National League', '2026–27 Carlisle United F.C. season', 'en'],
+  // Alemania - 2. Bundesliga
+  ['Alemania - 2. Bundesliga', '2026–27 FC Energie Cottbus season', 'en'],
+  ['Alemania - 2. Bundesliga', '2026–27 1. FC Magdeburg season', 'en'],
+  ['Alemania - 2. Bundesliga', '2026–27 VfL Bochum season', 'en'],
+  ['Alemania - 2. Bundesliga', '2026–27 Hannover 96 season', 'en'],
+  // Alemania - 3. Liga
+  ['Alemania - 3. Liga', '2026–27 Fortuna Düsseldorf season', 'en'],
+  // Italia - Serie B
+  ['Italia - Serie B', '2026–27 Hellas Verona FC season', 'en'],
+  ['Italia - Serie B', '2026–27 UC Sampdoria season', 'en'],
+  // España - Segunda División
+  ['España - Segunda División', '2026–27 FC Andorra season', 'en'],
+  // EE. UU. - MLS Next Pro
+  ['EE. UU. - MLS Next Pro', '2026 Huntsville City FC season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 Toronto FC II season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 Carolina Core FC season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 Chattanooga FC season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 North Texas SC season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 CT United FC season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 Atlanta United 2 season', 'en'],
+  ['EE. UU. - MLS Next Pro', '2026 New England Revolution II season', 'en'],
+  // Argentina - Primera Nacional (fase final)
+  ['Argentina - Primera Nacional (fase final)', '2026 Primera Nacional', 'en'],
+  // Argentina - Primera C (fase final)
+  ['Argentina - Primera C (fase final)', 'Campeonato de Primera C 2026 (Argentina)', 'es'],
+  // Chile - Tercera División A (fase final)
+  ['Chile - Tercera División A (fase final)', 'Tercera División A de Chile 2026', 'es'],
+  // México - Liga de Expansión (Liguilla Apertura 2026)
+  ['México - Liga de Expansión (Liguilla Apertura 2026)', 'Torneo Apertura 2026 Liga de Expansión', 'es'],
+  // Costa Rica - Segunda División (fase final Apertura 2026)
+  ['Costa Rica - Segunda División (fase final Apertura 2026)', 'Torneo Apertura 2026 de Segunda División de Costa Rica', 'es'],
+];
+
+// Página de temporada de cada liga: su clasificación da la lista de equipos con la que se filtran los
+// partidos de liga (fuera copas, amistosos y partidos de otras competiciones). Las ligas sin entrada
+// (fases finales) usan todas las fichas de la página.
+export const TEMPORADAS_MINUTOS = {
+  'EE. UU. - USL Championship': ['2026 USL Championship season', 'en'],
+  'EE. UU. - USL League One': ['2026 USL League One season', 'en'],
+  'Canadá - Canadian Premier League': ['2026 Canadian Premier League season', 'en'],
+  'Noruega - 1ª División': ['2026 Norwegian First Division', 'en'],
+  'Irlanda - Premier Division': ['2026 League of Ireland Premier Division', 'en'],
+  'Brasil - Serie B': ['2026 Campeonato Brasileiro Série B', 'en'],
+  'Brasil - Serie C': ['2026 Campeonato Brasileiro Série C', 'en'],
+  'Países Bajos - Eerste Divisie': ['2026–27 Eerste Divisie', 'en'],
+  'Escocia - Championship': ['2026–27 Scottish Championship', 'en'],
+  'Escocia - League One': ['2026–27 Scottish League One', 'en'],
+  'Escocia - League Two': ['2026–27 Scottish League Two', 'en'],
+  'Inglaterra - League One': ['2026–27 EFL League One', 'en'],
+  'Inglaterra - League Two': ['2026–27 EFL League Two', 'en'],
+  'Inglaterra - Championship': ['2026–27 EFL Championship', 'en'],
+  'Inglaterra - National League': ['2026–27 National League', 'en'],
+  'Alemania - 2. Bundesliga': ['2026–27 2. Bundesliga', 'en'],
+  'Alemania - 3. Liga': ['2026–27 3. Liga', 'en'],
+  'Italia - Serie B': ['2026–27 Serie B', 'en'],
+  'España - Segunda División': ['2026–27 Segunda División', 'en'],
+  'EE. UU. - MLS Next Pro': ['2026 MLS Next Pro season', 'en'],
+};
