@@ -524,6 +524,9 @@ td.r,th.r{text-align:right}
     <div id="lib"></div>
     <div id="fcBox"></div>
     <div id="out"></div>
+    <label>Notas que sepas tú (bajas, sancionados, lluvia, se juegan el ascenso…)<textarea id="notas" rows="2" placeholder="p. ej. falta el máximo goleador local; el visitante necesita ganar"></textarea></label>
+    <button id="comiteBtn" class="primary">🧠 Que lo valore el comité</button>
+    <div id="comiteOut"></div>
   </section>
 
   <section class="panel">
@@ -750,8 +753,9 @@ td.r,th.r{text-align:right}
     const ult = P.slice(0, 10), conU = ult.filter((p) => g1(p) > 0).length;
     const u15 = P.slice(0, 15), conU15 = u15.filter((p) => g1(p) > 0).length;
     const marcaU = ult.filter((p) => mio(p) > 0).length, encajaU = ult.filter((p) => suyo(p) > 0).length;
+    let seguidos = 0; for (const p of P) { if (g1(p) > 0) seguidos++; else break; }
     const s0 = P.filter((p) => cero(p, m)); const s0g = s0.filter((p) => g1(p) > 0).length;
-    return { P, n, con, marca, encaja, gf: P.reduce((s, p) => s + mio(p), 0) / n, gc: P.reduce((s, p) => s + suyo(p), 0) / n, ult, conU, u15: u15.length, conU15, marcaU, encajaU, s0: s0.length, s0g };
+    return { P, n, con, marca, encaja, gf: P.reduce((s, p) => s + mio(p), 0) / n, gc: P.reduce((s, p) => s + suyo(p), 0) / n, ult, conU, u15: u15.length, conU15, marcaU, encajaU, seguidos, s0: s0.length, s0g };
   }
   function fichaHTML(a, b, m) {
     const box = el('div', { className: 'libbox' });
@@ -766,7 +770,7 @@ td.r,th.r{text-align:right}
       if (fcBuscar.aprox && fcBuscar.aprox.has(t)) box.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.` }));
       box.append(el('div', {}, el('b', { textContent: `Gol en la 1ª parte: ${pct(f.con / f.n)} de ${f.n} partidos` }), ` · marca antes del descanso en el ${pct(f.marca / f.n)} y encaja en el ${pct(f.encaja / f.n)} · media 1ª parte ${f.gf.toFixed(2)} a favor y ${f.gc.toFixed(2)} en contra.`));
       const r10 = f.conU / Math.max(1, f.ult.length), dif = r10 - f.con / f.n;
-      box.append(el('div', {}, el('b', { textContent: `Racha: ${f.conU}/${f.ult.length} en los últimos ${f.ult.length} · ${f.conU15}/${f.u15} en los últimos ${f.u15}` }), ` · en los últimos ${f.ult.length} marcó en la 1ª parte en ${f.marcaU} y encajó en ${f.encajaU}. ${Math.abs(dif) >= 0.1 ? (dif > 0 ? '🔥 Viene por encima de lo normal.' : '🧊 Viene por debajo de lo normal.') : 'En su línea.'}`));
+      box.append(el('div', {}, el('b', { textContent: `Racha: ${f.conU}/${f.ult.length} en los últimos ${f.ult.length} · ${f.conU15}/${f.u15} en los últimos ${f.u15} · ${f.seguidos} seguido${f.seguidos === 1 ? '' : 's'} con gol en la 1ª` }), ` · en los últimos ${f.ult.length} marcó en la 1ª parte en ${f.marcaU} y encajó en ${f.encajaU}. ${Math.abs(dif) >= 0.1 ? (dif > 0 ? '🔥 Viene por encima de lo normal.' : '🧊 Viene por debajo de lo normal.') : 'En su línea.'}`));
       if (f.s0) box.append(el('div', { textContent: `Cuando sigue 0-0 en el minuto ${m}: hubo gol antes del descanso en ${f.s0g} de ${f.s0} (${pct(f.s0g / f.s0)}).${f.s0 < 15 ? ' Muestra pequeña.' : ''}` }));
       const ul = el('div', { className: 'note' });
       ul.textContent = 'Últimos: ' + f.ult.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]}) ${nom(p[3])}`).join(' · ');
@@ -777,7 +781,7 @@ td.r,th.r{text-align:right}
     if (a != null && b != null) {
       const h2h = (FCidx.get(a) || []).map((i) => FC.partidos[i]).filter((p) => (p[2] === a && p[3] === b) || (p[2] === b && p[3] === a)).sort((x, y) => y[1] - x[1]);
       box.append(el('h3', { textContent: `Entre ellos: ${h2h.length} partido${h2h.length === 1 ? '' : 's'}` }));
-      if (h2h.length) box.append(el('div', { textContent: `Gol en la 1ª parte en ${h2h.filter((p) => g1(p) > 0).length} de ${h2h.length} · ` + h2h.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]})`).join(' · ') }));
+      if (h2h.length) box.append(el('div', { textContent: `Gol en la 1ª parte en ${h2h.filter((p) => g1(p) > 0).length} de ${h2h.length}${h2h.every((p) => g1(p) > 0) ? ' (en todos)' : ''} · ` + h2h.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]})`).join(' · ') }));
       if (filas.length === 2) {
         // Fórmula comprobada a ciegas en 23.118 partidos (validar_forma.py): liga + 50 % del histórico + 10 % de la racha de 10.
         const ligaR = FC.ligas[FC.equipos[a][1]].pctGol1T / 100;
@@ -787,7 +791,7 @@ td.r,th.r{text-align:right}
         box.append(el('div', {}, el('b', { textContent: `Juntos (liga + histórico + racha): gol en la 1ª parte ≈ ${pct(est)}` }), s0 ? ` · con 0-0 en el minuto ${m}: ${pct(s0g / s0)} (${s0g} de ${s0} partidos de los dos).` : ''));
       }
     }
-    box.append(el('div', { className: 'note', textContent: 'Fuente: Football Charts (CC BY 4.0), temporadas 2023–2026. Entre paréntesis, el resultado final.' }));
+    box.append(el('div', { className: 'note', textContent: 'Fuente: Football Charts (CC BY 4.0), temporadas 2023–2026 y la actual. Entre paréntesis, el resultado final. Comprobado a ciegas: 8+ partidos seguidos con gol en la 1ª suben solo ~4 puntos (73,5 % frente a 69,8 %) y los enfrentamientos casi no cambian nada (67–74 %).' }));
     return box;
   }
   // Histórico combinado, corregido con la validación a ciegas (validar_historico.py): el % de los equipos solo
@@ -814,6 +818,43 @@ td.r,th.r{text-align:right}
     out.append(fichaHTML(a, b, m));
   }
   ['hA', 'hB', 'hMin'].forEach((id) => $(id).addEventListener('input', renderHist));
+
+  // ---------- Comité: Claude interpreta todos los datos juntos ----------
+  let ULTIMO = null;
+  $('comiteBtn').addEventListener('click', async () => {
+    const out = $('comiteOut'); out.textContent = '';
+    if (!sample) { out.append(el('p', { className: 'note', textContent: 'El comité necesita abrir la página en Claude y dar permiso.' })); return; }
+    if (!ULTIMO) { out.append(el('p', { className: 'note', textContent: 'Pon antes la cuota de gol en la 1ª parte (o lee una captura).' })); return; }
+    const { r, d, odds } = ULTIMO;
+    const datos = { liga: d.liga, partido: d.partido, minuto: d.minuto, goles: d.goles, remates: [d.remL, d.remV], aPuerta: [d.puL, d.puV], corners: [d.coL, d.coV],
+      ataquesPeligrosos: [d.apL, d.apV], cuota1aParte: odds, criba: r.reasons, probabilidadCriba: Math.round(r.p * 1000) / 10, cuotaMinima: isFinite(r.cuotaNec) ? Math.round(r.cuotaNec * 100) / 100 : null,
+      historicoCombinado: d.hist ? { liga: Math.round(d.hist.liga * 1000) / 10, equipos0a0: Math.round(d.hist.eq * 1000) / 10, partidos: d.hist.n0, racha10: Math.round(d.hist.racha * 1000) / 10, historico: Math.round(d.hist.todo * 1000) / 10, entreEllos: d.hist.h2h, esperable: Math.round(d.hist.comb * 1000) / 10 } : null,
+      fichaEquipos: $('fcBox').innerText.slice(0, 3500), biblioteca: $('lib').innerText.slice(0, 1500), notasDelUsuario: $('notas').value.trim() || null };
+    $('comiteBtn').disabled = true; out.append(el('p', { className: 'note', textContent: 'El comité está deliberando…' }));
+    try {
+      const v = await sample.json(`Eres un comité de tres expertos en apuestas en directo de fútbol que deciden juntos si apostar a «gol en la 1ª parte» (más de ${d.goles}.5 antes del descanso) a cuota ${odds}.
+1) El ESTADÍSTICO interpreta el histórico: % de gol en la 1ª parte de cada equipo y de la liga, racha (últimos 10-15 y partidos seguidos), enfrentamientos entre ellos y qué pasó cuando iban 0-0 en este minuto.
+2) El ANALISTA DEL DIRECTO interpreta el partido: minuto, remates, a puerta, córners, ataques peligrosos y la criba.
+3) El GESTOR DE RIESGO compara la probabilidad con la cuota y decide.
+Reglas comprobadas con datos (respétalas): el histórico de los equipos solo se traslada en parte (equipos al 65-75 % rinden ~64 %); 8+ partidos seguidos con gol en la 1ª solo suben ~4 puntos; los enfrentamientos directos casi no cambian nada; los remates solos no bastan, cuentan si además es partido de goles; con 0-0 pasado el minuto 15 casi nunca se supera el 75 %. Las notas del usuario (bajas, sancionados, motivación) mueven como mucho 2-5 puntos; si no hay notas, no inventes bajas ni sancionados.
+Usa SOLO estos datos (no inventes otros): ${JSON.stringify(datos)}
+La probabilidad final debe quedar como mucho 5 puntos por encima de la mayor entre «probabilidadCriba» y «historicoCombinado.esperable». ENTRA solo si probabilidad × cuota ≥ 1,00 y la criba está cumplida.
+Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":número 0-1,"cuota_minima":número,"estadistico":frase,"directo":frase,"riesgo":frase,"a_favor":[2-3 frases cortas],"en_contra":[2-3 frases cortas]}`, { modelTier: 'default', cache: false });
+      out.textContent = '';
+      const vv = ['ENTRA', 'ESPERA', 'NO'].includes(v.veredicto) ? v.veredicto : 'ESPERA';
+      const box = el('div', { className: 'verdict v-' + vv });
+      box.append(el('div', { className: 'note', textContent: `Comité · ${d.partido} · min ${Math.round(d.minuto)} · cuota ${odds}` }));
+      box.append(el('div', { className: 'chip', textContent: { ENTRA: 'Entra', ESPERA: 'Espera', NO: 'No entres' }[vv] }));
+      if (v.probabilidad) box.append(el('div', { className: 'big', textContent: pct(Math.min(0.97, Number(v.probabilidad))) }));
+      if (v.cuota_minima) box.append(el('div', { className: 'kv' }, el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: Number(v.cuota_minima).toFixed(2) }))));
+      const ul = el('ul', { className: 'reasons' });
+      for (const [k, t] of [['📊 Estadístico', v.estadistico], ['⚽ Directo', v.directo], ['🛡️ Riesgo', v.riesgo]]) if (t) ul.append(el('li', {}, el('b', { textContent: k + ': ' }), t));
+      (v.a_favor || []).forEach((t) => ul.append(el('li', { textContent: '✅ ' + t }))); (v.en_contra || []).forEach((t) => ul.append(el('li', { textContent: '❌ ' + t })));
+      box.append(ul); out.append(box);
+    } catch (e) {
+      out.textContent = ''; out.append(el('p', { className: 'note', textContent: e && e.code === 'rate_limited' ? 'Límite de uso alcanzado; prueba más tarde.' : 'El comité no ha podido responder. Usa el veredicto de arriba.' }));
+    } finally { $('comiteBtn').disabled = false; }
+  });
 
   // ---------- Partidos parecidos (StatsBomb: minuto exacto, remates ±1, misma franja de «partido de goles») ----------
   let PAR = null;
@@ -881,6 +922,7 @@ td.r,th.r{text-align:right}
       const r = model(scope, odds, d);
       if (!r) continue;
       any = true;
+      if (scope === '1H') ULTIMO = { r, d, odds };
       if (r.closed) { out.append(el('p', { className: 'note', textContent: `${name}: la 1ª parte ya ha terminado.` })); continue; }
       const box = el('div', { className: 'verdict v-' + r.v });
       const label = { ENTRA: 'Entra', ESPERA: 'Espera', NO: 'No entres' }[r.v];
