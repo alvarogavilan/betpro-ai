@@ -99,7 +99,7 @@ td.r,th.r{text-align:right}
 
   <section class="panel" id="escaner">
     <h2>🔎 Escanear el directo</h2>
-    <p class="note">En Bet365 abre <b>Directo → Tenis</b> o <b>Directo → Fútbol</b>, haz <b>una captura de la lista</b> de partidos y súbela. La app lee todos los partidos y cuotas de la pantalla, los cruza con la biblioteca y te marca solo los que cumplen un filón. Sin escribir nada.</p>
+    <p class="note">En Bet365 abre <b>Directo → Tenis</b> o <b>Directo → Fútbol</b>, haz <b>una captura de la lista</b> de partidos y súbela. La app lee todos los partidos de la pantalla, cruza cada 0-0 (hasta el minuto 30) con el histórico de sus dos equipos y su liga (266 ligas) y te ordena los que más probabilidad tienen de gol en la 1ª parte. Sin escribir nada: luego haz captura de las Estadísticas del que te marque «Míralo ya».</p>
     <input id="fileScan" type="file" accept="image/*">
     <button class="primary" id="scanBtn" disabled>Escanear captura</button>
     <div class="status" id="scanStatus"></div>
@@ -1170,10 +1170,20 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
         } else if (d.deporte === 'futbol' && m.futbol_marcador) {
           const [gl, gv] = m.futbol_marcador.map(Number), min = Number(m.futbol_minuto) || null;
           const cl = Number(m.cuota_local) || null, cv = Number(m.cuota_visitante) || null;
-          if (gl + gv === 0 && min && min <= 20) {
-            const c = libContext({ partido: `${m.local} - ${m.visitante}`, liga: m.competicion || '' });
-            const g = c?.liga?.golesPorPartido;
-            res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min}${g ? ` · liga de ${g} goles/partido` : ''}`, apuesta: 'Candidato a gol en la 1ª parte: haz captura de sus Estadísticas y analízalo abajo', v: g && g >= 3 ? 'ENTRA' : 'ESPERA', p: null });
+          if (gl + gv === 0 && min && min <= 30) {
+            // Cruce con la biblioteca de 266 ligas: histórico de los dos equipos, su liga, racha y enfrentamientos.
+            const A = FC ? fcBuscar(m.local) : null, B = FC ? fcBuscar(m.visitante) : null;
+            const h = (A != null || B != null) ? historicoCombinado(A, B, Math.round(min)) : null;
+            if (h) {
+              const pmin = 1 / h.comb;
+              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
+                apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra solo si te pagan ≥ ${(pmin * 1.03).toFixed(2)} y hay 5+ remates (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
+                v: h.comb >= 0.68 ? 'ENTRA' : h.comb >= 0.6 ? 'ESPERA' : null });
+            } else {
+              const c = libContext({ partido: `${m.local} - ${m.visitante}`, liga: m.competicion || '' });
+              const g = c?.liga?.golesPorPartido;
+              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min}${g ? ` · liga de ${g} goles/partido` : ' · equipos no encontrados en la biblioteca'}`, apuesta: 'Sin histórico de estos equipos: haz captura de sus Estadísticas y analízalo abajo', v: g && g >= 3 ? 'ESPERA' : null, p: null });
+            }
           } else if (min && min >= 45 && min <= 50 && Math.abs(gl - gv) === 1 && cl && cv) {
             // Al descanso: el favorito por cuota en directo que va perdiendo por 1.
             const favL = cl < cv ? (gl < gv) : null, favV = cv < cl ? (gv < gl) : null;
@@ -1186,7 +1196,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
       for (const r of show.sort((a, b) => (b.e ?? -1) - (a.e ?? -1))) {
         const box = el('div', { className: 'verdict v-' + r.v });
         box.append(el('div', { className: 'note', textContent: `${r.m.local} vs ${r.m.visitante}${r.m.competicion ? ' · ' + r.m.competicion : ''}` }));
-        box.append(el('div', { className: 'chip', textContent: { ENTRA: r.tipo === 'futbol' && r.p == null ? 'Míralo' : 'Entra', ESPERA: 'Atento', NO: 'No entres' }[r.v] }));
+        box.append(el('div', { className: 'chip', textContent: { ENTRA: r.tipo === 'futbol' ? 'Míralo ya' : 'Entra', ESPERA: 'Atento', NO: 'No entres' }[r.v] }));
         box.append(el('div', { textContent: r.estado }));
         if (r.apuesta) box.append(el('div', {}, el('b', { textContent: r.apuesta })));
         if (r.p) { const kv = el('div', { className: 'kv' }); kv.append(el('span', {}, 'Se cumple ', el('b', { textContent: pct(r.p) }))); kv.append(el('span', {}, 'Cuota mínima ', el('b', { textContent: (1 / r.p).toFixed(2) }))); if (r.cu) kv.append(el('span', {}, `Bet365 @${r.cu.toFixed(2)} · ventaja `, el('b', { className: r.e >= 0 ? 'good' : 'bad', textContent: (r.e >= 0 ? '+' : '') + pct(r.e) }))); box.append(kv); }
