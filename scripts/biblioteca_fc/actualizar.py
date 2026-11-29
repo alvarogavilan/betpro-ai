@@ -67,8 +67,8 @@ from collections import defaultdict
 pl = defaultdict(list)
 for p in fc["partidos"]: pl[p[0]].append(p)
 for i, l in enumerate(fc["ligas"]):
-    P = pl[i]; n = len(P)
-    if not n: continue
+    P = [p for p in pl[i] if p[4] is not None]; n = len(P)
+    if not n or l.get("fuente") == "ep": continue
     l["partidos"] = n; l["temporadas"] = f"{min(p[1] for p in P) // 10000}-{max(p[1] for p in P) // 10000}"
     l["pctGol1T"] = round(100 * sum(1 for p in P if p[4] + p[5] > 0) / n, 1)
     l["goles1T"] = round(sum(p[4] + p[5] for p in P) / n, 2); l["goles"] = round(sum(p[6] + p[7] for p in P) / n, 2)
