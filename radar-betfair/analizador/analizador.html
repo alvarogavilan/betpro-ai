@@ -128,6 +128,12 @@ td.r,th.r{text-align:right}
     <p class="note">86.363 partidos de 65 competiciones (ligas y copas con equipos de categorías menores). Lo que falla 1 de cada 1.000 se paga a 1.001: no deja dinero. Con 0-0 al descanso hay gol en la 2ª parte el 76,9 % (cuota mínima 1.30); con 0-0 en el minuto 60, el 64,3 % (1.56).</p>
   </section>
 
+  <section class="panel" id="reglaRapida" style="border:2px solid var(--good,#1a7f37)">
+    <h2>⚡ Regla rápida: gol en la 1ª parte (5 segundos, sin captura)</h2>
+    <div class="filon top"><div><b>Entra solo si se cumplen las 5:</b><br>1️⃣ Partido de goles: liga/equipos que suelen marcar en la 1ª, o a 0-0 la cuota «1ª mitad más de 0.5» está en <b>1.50 o menos</b> pasado el minuto 15.<br>2️⃣ <b>5 o más remates</b> sumando los dos (en Bet365: «Remates / Remates a puerta», el primer número de cada lado).<br>3️⃣ Sigue <b>0-0</b>.<br>4️⃣ Minuto <b>30 o antes</b>.<br>5️⃣ Cuota <b>1.62 o más</b> → ganas a la larga. Entre 1.40 y 1.60 → quedas en tablas (≈ 0 %).</div></div>
+    <p class="note">Consejo de velocidad: deja abierto el partido en Bet365 con el mercado «1ª mitad – Goles» marcado con ⭐; cuando se cumplan 1–4, espera a que la cuota suba a 1.62 (va subiendo cada minuto sin gol) y entra en ese momento. Sin la criba (pocos remates o partido normal), ninguna cuota compensa.</p>
+  </section>
+
   <section class="panel" id="criba">
     <h2>🔎 La criba del gol en la 1ª parte (con el minuto de cada tiro)</h2>
     <p class="note">1.551 partidos de las 5 grandes ligas con el minuto de cada remate (StatsBomb, datos abiertos) y la cuota del mercado antes del partido. Partidos que siguen 0-0 en cada minuto: ¿llega el gol antes del descanso?</p>
@@ -662,19 +668,20 @@ td.r,th.r{text-align:right}
     const actividad = shots >= 5;
     let ajuste = prior && actividad ? 0.035 : (prior ? (m >= 25 ? -0.03 : 0) : -0.015);
     const p = Math.min(0.97, Math.max(0.02, pMkt + ajuste));
-    const edge = p * odds - 1, cuotaNec = 1 / p;
+    // Cuota a partir de la cual compensa: con la casa cobrando ~6 %, hace falta que la criba sume lo bastante.
+    const edge = p * odds - 1, cuotaNec = ajuste > 0 ? (1 - 1 / MARGIN) / ajuste : Infinity;
     const ok00 = d.goles === 0, okMin = m <= 30;
     const checks = [
       [prior, prior ? `Partido de goles: ${d.conozco ? 'lo conoces tú' : libAlto ? 'la biblioteca da ≥70 % de gol en la 1ª' : `el mercado le daba un ${pct(p0)} antes de empezar`}.` : `No es claramente de goles (el mercado le daba un ${pct(p0)} antes de empezar).`],
       [actividad, `${shots} remates (${sot} a puerta) en ${m}'. ${actividad ? 'Hay actividad.' : 'Hacen falta 5 o más.'}`],
       [ok00, ok00 ? 'Sigue 0-0.' : 'Ya hay gol: esta criba es para el 0-0.'],
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
-      [edge >= 0, `Con todo eso, el gol llega ~${pct(p)}: hace falta cuota ≥ ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)}.`],
+      [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
     const criba = prior && actividad && ok00 && okMin;
     const v = criba && edge >= 0 ? 'ENTRA' : criba ? 'ESPERA' : 'NO';
     const reasons = checks.map(([ok, t]) => `${ok ? '✅' : '❌'} ${t}`);
-    if (v === 'ESPERA') reasons.push(`Pasa la criba pero la cuota es corta: espera a que suba a ${cuotaNec.toFixed(2)} sin que baje el ritmo.`);
+    if (v === 'ESPERA') reasons.push(`Pasa la criba: entre 1.40 y ${cuotaNec.toFixed(2)} queda en tablas (${pct(edge)}). Ganas a la larga si entras a ${cuotaNec.toFixed(2)} o más.`);
     return { p, pMkt, fair: 1 / p, edge, v, reasons, rem: 47 - m, ritmo: actividad, cuotaNec };
   }
 
@@ -734,7 +741,7 @@ td.r,th.r{text-align:right}
       const kv = el('div', { className: 'kv' });
       kv.append(el('span', {}, 'Cuota justa ', el('b', { textContent: r.fair.toFixed(2) })));
       kv.append(el('span', {}, 'Ventaja ', el('b', { className: r.edge >= 0 ? 'good' : 'bad', textContent: (r.edge >= 0 ? '+' : '') + pct(r.edge) })));
-      kv.append(el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: (r.cuotaNec || 1.03 / r.p).toFixed(2) })));
+      kv.append(el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: r.cuotaNec === Infinity ? '—' : (r.cuotaNec || 1.03 / r.p).toFixed(2) })));
       box.append(kv);
       const ul = el('ul', { className: 'reasons' }); r.reasons.forEach((t) => ul.append(el('li', { textContent: t }))); box.append(ul);
       out.append(box);
