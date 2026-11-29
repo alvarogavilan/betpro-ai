@@ -1247,6 +1247,10 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
               const g = c?.liga?.golesPorPartido;
               res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min}${g ? ` · liga de ${g} goles/partido` : ' · equipos no encontrados en la biblioteca'}`, apuesta: 'Sin histórico de estos equipos: haz captura de sus Estadísticas y analízalo abajo', v: g && g >= 3 ? 'ESPERA' : null, p: null });
             }
+          } else if (min && min > 30 && !(min >= 45 && min <= 50 && Math.abs(gl - gv) === 1 && cl && cv)) {
+            res.push({ m, tipo: 'futbol', estado: `minuto ${min}, ${gl}-${gv}: fuera del método (gol en la 1ª parte, 0-0 hasta el minuto 30)`, v: null });
+          } else if (gl + gv > 0 && min && min <= 30) {
+            res.push({ m, tipo: 'futbol', estado: `minuto ${min}, ${gl}-${gv}: ya hay gol, fuera del método`, v: null });
           } else if (min && min >= 45 && min <= 50 && Math.abs(gl - gv) === 1 && cl && cv) {
             // Al descanso: el favorito por cuota en directo que va perdiendo por 1.
             const favL = cl < cv ? (gl < gv) : null, favV = cv < cl ? (gv < gl) : null;
