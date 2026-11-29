@@ -1,0 +1,430 @@
+{
+ "partidos": 7495,
+ "entreno": {
+  "≥0 % · cuota ≤2.0": {
+   "apuestas": 99,
+   "acierto": 60.6,
+   "cuotaMedia": 1.66,
+   "beneficio": -323,
+   "roi": -3.26,
+   "mesesPositivos": 6,
+   "mesesNegativos": 6
+  },
+  "≥0 % · cuota ≤3.0": {
+   "apuestas": 252,
+   "acierto": 48.8,
+   "cuotaMedia": 2.19,
+   "beneficio": 23,
+   "roi": 0.09,
+   "mesesPositivos": 6,
+   "mesesNegativos": 6
+  },
+  "≥0 % · cuota ≤5.0": {
+   "apuestas": 378,
+   "acierto": 41.3,
+   "cuotaMedia": 2.74,
+   "beneficio": -159,
+   "roi": -0.42,
+   "mesesPositivos": 5,
+   "mesesNegativos": 7
+  },
+  "≥0 % · cuota ≤10.0": {
+   "apuestas": 412,
+   "acierto": 38.6,
+   "cuotaMedia": 3.11,
+   "beneficio": -1609,
+   "roi": -3.91,
+   "mesesPositivos": 4,
+   "mesesNegativos": 8
+  },
+  "≥2 % · cuota ≤2.0": {
+   "apuestas": 18,
+   "acierto": 44.4,
+   "cuotaMedia": 1.72,
+   "beneficio": -401,
+   "roi": -22.28,
+   "mesesPositivos": 2,
+   "mesesNegativos": 4
+  },
+  "≥2 % · cuota ≤3.0": {
+   "apuestas": 86,
+   "acierto": 44.2,
+   "cuotaMedia": 2.36,
+   "beneficio": 322,
+   "roi": 3.74,
+   "mesesPositivos": 5,
+   "mesesNegativos": 6
+  },
+  "≥2 % · cuota ≤5.0": {
+   "apuestas": 166,
+   "acierto": 33.7,
+   "cuotaMedia": 3.06,
+   "beneficio": -856,
+   "roi": -5.16,
+   "mesesPositivos": 5,
+   "mesesNegativos": 6
+  },
+  "≥2 % · cuota ≤10.0": {
+   "apuestas": 190,
+   "acierto": 29.5,
+   "cuotaMedia": 3.62,
+   "beneficio": -3256,
+   "roi": -17.14,
+   "mesesPositivos": 3,
+   "mesesNegativos": 8
+  },
+  "≥3 % · cuota ≤2.0": {
+   "apuestas": 13,
+   "acierto": 46.2,
+   "cuotaMedia": 1.73,
+   "beneficio": -254,
+   "roi": -19.54,
+   "mesesPositivos": 2,
+   "mesesNegativos": 2
+  },
+  "≥3 % · cuota ≤3.0": {
+   "apuestas": 55,
+   "acierto": 43.6,
+   "cuotaMedia": 2.37,
+   "beneficio": 120,
+   "roi": 2.18,
+   "mesesPositivos": 4,
+   "mesesNegativos": 6
+  },
+  "≥3 % · cuota ≤5.0": {
+   "apuestas": 117,
+   "acierto": 34.2,
+   "cuotaMedia": 3.15,
+   "beneficio": 22,
+   "roi": 0.19,
+   "mesesPositivos": 4,
+   "mesesNegativos": 6
+  },
+  "≥3 % · cuota ≤10.0": {
+   "apuestas": 137,
+   "acierto": 29.2,
+   "cuotaMedia": 3.78,
+   "beneficio": -1978,
+   "roi": -14.44,
+   "mesesPositivos": 4,
+   "mesesNegativos": 6
+  },
+  "≥5 % · cuota ≤2.0": {
+   "apuestas": 5,
+   "acierto": 20.0,
+   "cuotaMedia": 1.73,
+   "beneficio": -309,
+   "roi": -61.8,
+   "mesesPositivos": 0,
+   "mesesNegativos": 3
+  },
+  "≥5 % · cuota ≤3.0": {
+   "apuestas": 17,
+   "acierto": 23.5,
+   "cuotaMedia": 2.27,
+   "beneficio": -788,
+   "roi": -46.35,
+   "mesesPositivos": 2,
+   "mesesNegativos": 5
+  },
+  "≥5 % · cuota ≤5.0": {
+   "apuestas": 52,
+   "acierto": 23.1,
+   "cuotaMedia": 3.36,
+   "beneficio": -1250,
+   "roi": -24.04,
+   "mesesPositivos": 4,
+   "mesesNegativos": 5
+  },
+  "≥5 % · cuota ≤10.0": {
+   "apuestas": 71,
+   "acierto": 16.9,
+   "cuotaMedia": 4.44,
+   "beneficio": -3150,
+   "roi": -44.37,
+   "mesesPositivos": 2,
+   "mesesNegativos": 8
+  },
+  "≥8 % · cuota ≤2.0": {
+   "apuestas": 2,
+   "acierto": 0.0,
+   "cuotaMedia": 1.63,
+   "beneficio": -200,
+   "roi": -100.0,
+   "mesesPositivos": 0,
+   "mesesNegativos": 2
+  },
+  "≥8 % · cuota ≤3.0": {
+   "apuestas": 4,
+   "acierto": 25.0,
+   "cuotaMedia": 2.05,
+   "beneficio": -180,
+   "roi": -45.0,
+   "mesesPositivos": 1,
+   "mesesNegativos": 1
+  },
+  "≥8 % · cuota ≤5.0": {
+   "apuestas": 14,
+   "acierto": 21.4,
+   "cuotaMedia": 3.4,
+   "beneficio": -360,
+   "roi": -25.71,
+   "mesesPositivos": 2,
+   "mesesNegativos": 4
+  },
+  "≥8 % · cuota ≤10.0": {
+   "apuestas": 26,
+   "acierto": 11.5,
+   "cuotaMedia": 5.33,
+   "beneficio": -1560,
+   "roi": -60.0,
+   "mesesPositivos": 2,
+   "mesesNegativos": 7
+  }
+ },
+ "elegido": "ventaja ≥0 % y cuota ≤3.0",
+ "entrenoElegido": {
+  "apuestas": 252,
+  "acierto": 48.8,
+  "cuotaMedia": 2.19,
+  "beneficio": 23,
+  "roi": 0.09,
+  "mesesPositivos": 6,
+  "mesesNegativos": 6
+ },
+ "prueba": {
+  "apuestas": 433,
+  "acierto": 48.3,
+  "cuotaMedia": 2.26,
+  "beneficio": 1235,
+  "roi": 2.85,
+  "mesesPositivos": 6,
+  "mesesNegativos": 7,
+  "meses": {
+   "2024-12": 153,
+   "2025-01": -257,
+   "2025-02": 163,
+   "2025-03": -230,
+   "2025-04": 1365,
+   "2025-05": 827,
+   "2025-06": -141,
+   "2025-07": -432,
+   "2025-08": -294,
+   "2025-09": 1273,
+   "2025-10": -1296,
+   "2025-11": 413,
+   "2026-01": -309
+  }
+ },
+ "pruebaTodasLasReglas": {
+  "≥0 % · cuota ≤2.0": {
+   "apuestas": 151,
+   "acierto": 62.3,
+   "cuotaMedia": 1.71,
+   "beneficio": 712,
+   "roi": 4.72,
+   "mesesPositivos": 7,
+   "mesesNegativos": 5
+  },
+  "≥0 % · cuota ≤3.0": {
+   "apuestas": 433,
+   "acierto": 48.3,
+   "cuotaMedia": 2.26,
+   "beneficio": 1235,
+   "roi": 2.85,
+   "mesesPositivos": 6,
+   "mesesNegativos": 7
+  },
+  "≥0 % · cuota ≤5.0": {
+   "apuestas": 651,
+   "acierto": 41.3,
+   "cuotaMedia": 2.79,
+   "beneficio": 2665,
+   "roi": 4.09,
+   "mesesPositivos": 9,
+   "mesesNegativos": 4
+  },
+  "≥0 % · cuota ≤10.0": {
+   "apuestas": 709,
+   "acierto": 38.5,
+   "cuotaMedia": 3.2,
+   "beneficio": -185,
+   "roi": -0.26,
+   "mesesPositivos": 6,
+   "mesesNegativos": 7
+  },
+  "≥2 % · cuota ≤2.0": {
+   "apuestas": 41,
+   "acierto": 70.7,
+   "cuotaMedia": 1.77,
+   "beneficio": 1025,
+   "roi": 25.0,
+   "mesesPositivos": 8,
+   "mesesNegativos": 3
+  },
+  "≥2 % · cuota ≤3.0": {
+   "apuestas": 164,
+   "acierto": 51.8,
+   "cuotaMedia": 2.36,
+   "beneficio": 2706,
+   "roi": 16.5,
+   "mesesPositivos": 9,
+   "mesesNegativos": 4
+  },
+  "≥2 % · cuota ≤5.0": {
+   "apuestas": 287,
+   "acierto": 42.2,
+   "cuotaMedia": 3.04,
+   "beneficio": 4582,
+   "roi": 15.97,
+   "mesesPositivos": 9,
+   "mesesNegativos": 4
+  },
+  "≥2 % · cuota ≤10.0": {
+   "apuestas": 328,
+   "acierto": 37.5,
+   "cuotaMedia": 3.65,
+   "beneficio": 2182,
+   "roi": 6.65,
+   "mesesPositivos": 9,
+   "mesesNegativos": 4
+  },
+  "≥3 % · cuota ≤2.0": {
+   "apuestas": 27,
+   "acierto": 63.0,
+   "cuotaMedia": 1.82,
+   "beneficio": 386,
+   "roi": 14.3,
+   "mesesPositivos": 7,
+   "mesesNegativos": 3
+  },
+  "≥3 % · cuota ≤3.0": {
+   "apuestas": 104,
+   "acierto": 51.9,
+   "cuotaMedia": 2.35,
+   "beneficio": 1801,
+   "roi": 17.32,
+   "mesesPositivos": 8,
+   "mesesNegativos": 3
+  },
+  "≥3 % · cuota ≤5.0": {
+   "apuestas": 206,
+   "acierto": 40.8,
+   "cuotaMedia": 3.15,
+   "beneficio": 3434,
+   "roi": 16.67,
+   "mesesPositivos": 10,
+   "mesesNegativos": 2
+  },
+  "≥3 % · cuota ≤10.0": {
+   "apuestas": 238,
+   "acierto": 36.1,
+   "cuotaMedia": 3.8,
+   "beneficio": 1934,
+   "roi": 8.13,
+   "mesesPositivos": 8,
+   "mesesNegativos": 5
+  },
+  "≥5 % · cuota ≤2.0": {
+   "apuestas": 11,
+   "acierto": 54.5,
+   "cuotaMedia": 1.93,
+   "beneficio": 64,
+   "roi": 5.82,
+   "mesesPositivos": 2,
+   "mesesNegativos": 2
+  },
+  "≥5 % · cuota ≤3.0": {
+   "apuestas": 46,
+   "acierto": 50.0,
+   "cuotaMedia": 2.41,
+   "beneficio": 685,
+   "roi": 14.89,
+   "mesesPositivos": 6,
+   "mesesNegativos": 3
+  },
+  "≥5 % · cuota ≤5.0": {
+   "apuestas": 105,
+   "acierto": 41.0,
+   "cuotaMedia": 3.33,
+   "beneficio": 2972,
+   "roi": 28.3,
+   "mesesPositivos": 8,
+   "mesesNegativos": 3
+  },
+  "≥5 % · cuota ≤10.0": {
+   "apuestas": 128,
+   "acierto": 34.4,
+   "cuotaMedia": 4.19,
+   "beneficio": 1372,
+   "roi": 10.72,
+   "mesesPositivos": 8,
+   "mesesNegativos": 4
+  },
+  "≥8 % · cuota ≤2.0": {
+   "apuestas": 2,
+   "acierto": 0.0,
+   "cuotaMedia": 1.85,
+   "beneficio": -200,
+   "roi": -100.0,
+   "mesesPositivos": 0,
+   "mesesNegativos": 2
+  },
+  "≥8 % · cuota ≤3.0": {
+   "apuestas": 13,
+   "acierto": 30.8,
+   "cuotaMedia": 2.59,
+   "beneficio": -262,
+   "roi": -20.15,
+   "mesesPositivos": 2,
+   "mesesNegativos": 4
+  },
+  "≥8 % · cuota ≤5.0": {
+   "apuestas": 44,
+   "acierto": 36.4,
+   "cuotaMedia": 3.7,
+   "beneficio": 1757,
+   "roi": 39.93,
+   "mesesPositivos": 6,
+   "mesesNegativos": 3
+  },
+  "≥8 % · cuota ≤10.0": {
+   "apuestas": 61,
+   "acierto": 26.2,
+   "cuotaMedia": 5.01,
+   "beneficio": 57,
+   "roi": 0.93,
+   "mesesPositivos": 5,
+   "mesesNegativos": 7
+  }
+ },
+ "porCircuito": {
+  "ATP 2025-2026": {
+   "apuestas": 207,
+   "acierto": 45.4,
+   "cuotaMedia": 2.31,
+   "beneficio": 72,
+   "roi": 0.35,
+   "mesesPositivos": 7,
+   "mesesNegativos": 6
+  },
+  "WTA 2024": {
+   "apuestas": 252,
+   "acierto": 48.8,
+   "cuotaMedia": 2.19,
+   "beneficio": 23,
+   "roi": 0.09,
+   "mesesPositivos": 6,
+   "mesesNegativos": 6
+  },
+  "WTA 2025-2026": {
+   "apuestas": 226,
+   "acierto": 50.9,
+   "cuotaMedia": 2.21,
+   "beneficio": 1163,
+   "roi": 5.15,
+   "mesesPositivos": 5,
+   "mesesNegativos": 8
+  }
+ }
+}
