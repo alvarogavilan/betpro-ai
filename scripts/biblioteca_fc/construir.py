@@ -14,7 +14,7 @@ for r in csv.DictReader(open(SRC, encoding="utf-8")):
         hh, ha = map(int, r["ht_result"].split(":")); fh, fa = map(int, r["ft_result"].split(":"))
     except (ValueError, AttributeError): continue
     k = (r["country"], r["league_name"])
-    if k not in lid: lid[k] = len(ligas); ligas.append(dict(pais=r["country"], nombre=r["league_name"]))
+    if k not in lid: lid[k] = len(ligas); ligas.append(dict(codigo=r["league"], pais=r["country"], nombre=r["league_name"]))
     L = lid[k]
     def e(n):
         kk = (L, n)
