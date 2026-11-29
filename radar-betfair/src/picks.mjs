@@ -122,7 +122,9 @@ export function buildValor(fixtures, { now = new Date(), horas = 36, umbral = 0.
   for (const f of fixtures) {
     const ko = kickoff(f.Date, f.Time);
     if (ko < now || ko - now > horas * 3600_000) continue;
-    const P = ['PPH', 'PPD', 'PPA'].map((k) => num(f[k]) || num(f[k.replace('PP', 'PS')]));
+    // Solo Pinnacle (PS*). Desde 2026-27 la columna PP* de football-data es Paddy Power (margen ~7 %), NO Pinnacle:
+    // compararse con ella no es valor. Sin Pinnacle no se marca ninguna apuesta.
+    const P = ['PSH', 'PSD', 'PSA'].map((k) => num(f[k]));
     const B = ['B365H', 'B365D', 'B365A'].map((k) => num(f[k]));
     if (P.includes(null) || B.includes(null)) continue;
     const inv = P.map((x) => 1 / x), t = inv.reduce((a, b) => a + b, 0);
