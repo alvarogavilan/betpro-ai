@@ -1,0 +1,607 @@
+{
+ "reglas": {
+  "Modelo estadísticas 1X2 base PS": {
+   "nombre": "Modelo estadísticas 1X2 base PS",
+   "apuestas": 3336,
+   "beneficio": -8522,
+   "roi": -2.55,
+   "cuotaMedia": 2.9,
+   "temporadasPos": 1,
+   "temporadasNeg": 5,
+   "mesesVerdes": 23,
+   "mesesRojos": 32,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": "edgeModelo>=0.06 cuota<=4",
+     "zTrain": 1.9,
+     "n": 911,
+     "beneficio": -3069,
+     "roi": -3.37
+    },
+    {
+     "temp": 2223,
+     "regla": "edgeModelo>=0.02 cuota<=4",
+     "zTrain": 1.22,
+     "n": 1837,
+     "beneficio": -3018,
+     "roi": -1.64
+    },
+    {
+     "temp": 2324,
+     "regla": "edgeModelo>=0.06 cuota<=4",
+     "zTrain": 1.12,
+     "n": 227,
+     "beneficio": -958,
+     "roi": -4.22
+    },
+    {
+     "temp": 2425,
+     "regla": "edgeModelo>=0.06 cuota<=4",
+     "zTrain": 0.95,
+     "n": 205,
+     "beneficio": 937,
+     "roi": 4.57
+    },
+    {
+     "temp": 2526,
+     "regla": "edgeModelo>=0.06 cuota<=4",
+     "zTrain": 1.03,
+     "n": 42,
+     "beneficio": -62,
+     "roi": -1.48
+    },
+    {
+     "temp": 2627,
+     "regla": "edgeModelo>=0.04 cuota<=10",
+     "zTrain": 1.06,
+     "n": 114,
+     "beneficio": -2352,
+     "roi": -20.63
+    }
+   ],
+   "seROI": 2.36
+  },
+  "Modelo estadísticas 1X2 base B365": {
+   "nombre": "Modelo estadísticas 1X2 base B365",
+   "apuestas": 499,
+   "beneficio": 645,
+   "roi": 1.29,
+   "cuotaMedia": 2.94,
+   "temporadasPos": 2,
+   "temporadasNeg": 2,
+   "mesesVerdes": 17,
+   "mesesRojos": 20,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": "edgeModelo>=0.08 cuota<=4",
+     "zTrain": 0.8,
+     "n": 402,
+     "beneficio": 180,
+     "roi": 0.45
+    },
+    {
+     "temp": 2223,
+     "regla": "edgeModelo>=0.1 cuota<=4",
+     "zTrain": 1.54,
+     "n": 68,
+     "beneficio": -181,
+     "roi": -2.66
+    },
+    {
+     "temp": 2324,
+     "regla": "edgeModelo>=0.1 cuota<=4",
+     "zTrain": 1.42,
+     "n": 13,
+     "beneficio": -89,
+     "roi": -6.85
+    },
+    {
+     "temp": 2425,
+     "regla": "edgeModelo>=0.1 cuota<=4",
+     "zTrain": 1.38,
+     "n": 16,
+     "beneficio": 735,
+     "roi": 45.94
+    },
+    {
+     "temp": 2526,
+     "regla": "edgeModelo>=0.1 cuota<=4",
+     "zTrain": 1.56,
+     "n": 0,
+     "beneficio": 0,
+     "roi": null
+    },
+    {
+     "temp": 2627,
+     "regla": "edgeModelo>=0.1 cuota<=4",
+     "zTrain": 1.56,
+     "n": 0,
+     "beneficio": 0,
+     "roi": null
+    }
+   ],
+   "seROI": 6.19
+  },
+  "Modelo estadísticas OU25 base PS": {
+   "nombre": "Modelo estadísticas OU25 base PS",
+   "apuestas": 311,
+   "beneficio": 2288,
+   "roi": 7.36,
+   "cuotaMedia": 2.21,
+   "temporadasPos": 3,
+   "temporadasNeg": 1,
+   "mesesVerdes": 22,
+   "mesesRojos": 14,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2223,
+     "regla": "edgeModelo>=0.02 cuota<=4",
+     "zTrain": 0.21,
+     "n": 192,
+     "beneficio": 2161,
+     "roi": 11.26
+    },
+    {
+     "temp": 2324,
+     "regla": "edgeModelo>=0.02 cuota<=4",
+     "zTrain": 0.84,
+     "n": 71,
+     "beneficio": -238,
+     "roi": -3.35
+    },
+    {
+     "temp": 2425,
+     "regla": "edgeModelo>=0.02 cuota<=4",
+     "zTrain": 0.74,
+     "n": 33,
+     "beneficio": 302,
+     "roi": 9.15
+    },
+    {
+     "temp": 2526,
+     "regla": "edgeModelo>=0.04 cuota<=4",
+     "zTrain": 0.94,
+     "n": 15,
+     "beneficio": 63,
+     "roi": 4.2
+    }
+   ],
+   "seROI": 6.33
+  },
+  "Modelo estadísticas OU25 base B365": {
+   "nombre": "Modelo estadísticas OU25 base B365",
+   "apuestas": 0,
+   "beneficio": 0,
+   "roi": null,
+   "cuotaMedia": null,
+   "temporadasPos": 0,
+   "temporadasNeg": 0,
+   "mesesVerdes": 0,
+   "mesesRojos": 0,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2223,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2324,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2425,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2526,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    },
+    {
+     "temp": 2627,
+     "regla": null,
+     "n": 0,
+     "beneficio": 0.0,
+     "roi": null
+    }
+   ],
+   "seROI": null
+  },
+  "Modelo estadísticas AH base PS": {
+   "nombre": "Modelo estadísticas AH base PS",
+   "apuestas": 1273,
+   "beneficio": 2274,
+   "roi": 1.79,
+   "cuotaMedia": 1.99,
+   "temporadasPos": 5,
+   "temporadasNeg": 0,
+   "mesesVerdes": 29,
+   "mesesRojos": 21,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": "edgeModelo>=0.08 cuota<=2.5",
+     "zTrain": 0.89,
+     "n": 631,
+     "beneficio": 1706,
+     "roi": 2.7
+    },
+    {
+     "temp": 2223,
+     "regla": "edgeModelo>=0.08 cuota<=2.5",
+     "zTrain": 1.14,
+     "n": 397,
+     "beneficio": 104,
+     "roi": 0.26
+    },
+    {
+     "temp": 2324,
+     "regla": "edgeModelo>=0.08 cuota<=2.5",
+     "zTrain": 1.04,
+     "n": 162,
+     "beneficio": 268,
+     "roi": 1.65
+    },
+    {
+     "temp": 2425,
+     "regla": "edgeModelo>=0.08 cuota<=2.5",
+     "zTrain": 1.06,
+     "n": 64,
+     "beneficio": 32,
+     "roi": 0.5
+    },
+    {
+     "temp": 2526,
+     "regla": "edgeModelo>=0.08 cuota<=2.5",
+     "zTrain": 1.05,
+     "n": 19,
+     "beneficio": 164,
+     "roi": 8.63
+    }
+   ],
+   "seROI": 2.63
+  },
+  "Modelo estadísticas AH base B365": {
+   "nombre": "Modelo estadísticas AH base B365",
+   "apuestas": 2603,
+   "beneficio": -997,
+   "roi": -0.38,
+   "cuotaMedia": 1.98,
+   "temporadasPos": 3,
+   "temporadasNeg": 3,
+   "mesesVerdes": 28,
+   "mesesRojos": 25,
+   "porTemporada": [
+    {
+     "temp": 2122,
+     "regla": "edgeModelo>=0.04 cuota<=2.5",
+     "zTrain": 0.61,
+     "n": 1742,
+     "beneficio": -313,
+     "roi": -0.18
+    },
+    {
+     "temp": 2223,
+     "regla": "edgeModelo>=0.06 cuota<=2.5",
+     "zTrain": 0.52,
+     "n": 734,
+     "beneficio": -935,
+     "roi": -1.27
+    },
+    {
+     "temp": 2324,
+     "regla": "edgeModelo>=0.1 cuota<=2.5",
+     "zTrain": 0.52,
+     "n": 52,
+     "beneficio": 547,
+     "roi": 10.53
+    },
+    {
+     "temp": 2425,
+     "regla": "edgeModelo>=0.1 cuota<=2.5",
+     "zTrain": 0.69,
+     "n": 11,
+     "beneficio": -592,
+     "roi": -53.82
+    },
+    {
+     "temp": 2526,
+     "regla": "edgeModelo>=0.06 cuota<=2.5",
+     "zTrain": 0.64,
+     "n": 43,
+     "beneficio": 55,
+     "roi": 1.28
+    },
+    {
+     "temp": 2627,
+     "regla": "edgeModelo>=0.06 cuota<=2.5",
+     "zTrain": 0.65,
+     "n": 21,
+     "beneficio": 241,
+     "roi": 11.48
+    }
+   ],
+   "seROI": 1.82
+  }
+ },
+ "logloss": {
+  "1X2-PS": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.58943,
+    "logloss_modelo": 0.58944,
+    "mejora_pct": -0.001
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.58366,
+    "logloss_modelo": 0.58427,
+    "mejora_pct": -0.105
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.58192,
+    "logloss_modelo": 0.58225,
+    "mejora_pct": -0.057
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.58133,
+    "logloss_modelo": 0.58085,
+    "mejora_pct": 0.084
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.58424,
+    "logloss_modelo": 0.58394,
+    "mejora_pct": 0.051
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.58717,
+    "logloss_modelo": 0.58677,
+    "mejora_pct": 0.069
+   },
+   {
+    "temp": 2627,
+    "logloss_base": 0.5761,
+    "logloss_modelo": 0.57585,
+    "mejora_pct": 0.043
+   }
+  ],
+  "1X2-B365": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.58986,
+    "logloss_modelo": 0.58987,
+    "mejora_pct": -0.002
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.58433,
+    "logloss_modelo": 0.58488,
+    "mejora_pct": -0.095
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.58237,
+    "logloss_modelo": 0.5826,
+    "mejora_pct": -0.039
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.58198,
+    "logloss_modelo": 0.58131,
+    "mejora_pct": 0.116
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.5847,
+    "logloss_modelo": 0.58425,
+    "mejora_pct": 0.077
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.58583,
+    "logloss_modelo": 0.58546,
+    "mejora_pct": 0.063
+   },
+   {
+    "temp": 2627,
+    "logloss_base": 0.57686,
+    "logloss_modelo": 0.57658,
+    "mejora_pct": 0.048
+   }
+  ],
+  "OU25-PS": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.67579,
+    "logloss_modelo": 0.6761,
+    "mejora_pct": -0.046
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.6805,
+    "logloss_modelo": 0.68062,
+    "mejora_pct": -0.018
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.67507,
+    "logloss_modelo": 0.67527,
+    "mejora_pct": -0.03
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.67416,
+    "logloss_modelo": 0.67419,
+    "mejora_pct": -0.004
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.67838,
+    "logloss_modelo": 0.6784,
+    "mejora_pct": -0.003
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.68182,
+    "logloss_modelo": 0.68207,
+    "mejora_pct": -0.036
+   }
+  ],
+  "OU25-B365": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.67609,
+    "logloss_modelo": 0.67627,
+    "mejora_pct": -0.027
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.68079,
+    "logloss_modelo": 0.68089,
+    "mejora_pct": -0.015
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.67552,
+    "logloss_modelo": 0.67563,
+    "mejora_pct": -0.015
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.67354,
+    "logloss_modelo": 0.67346,
+    "mejora_pct": 0.012
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.67828,
+    "logloss_modelo": 0.67831,
+    "mejora_pct": -0.004
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.68063,
+    "logloss_modelo": 0.6807,
+    "mejora_pct": -0.011
+   },
+   {
+    "temp": 2627,
+    "logloss_base": 0.66938,
+    "logloss_modelo": 0.66902,
+    "mejora_pct": 0.054
+   }
+  ],
+  "AH-PS": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.69183,
+    "logloss_modelo": 0.69247,
+    "mejora_pct": -0.092
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.69077,
+    "logloss_modelo": 0.69189,
+    "mejora_pct": -0.161
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.69118,
+    "logloss_modelo": 0.69284,
+    "mejora_pct": -0.24
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.691,
+    "logloss_modelo": 0.69084,
+    "mejora_pct": 0.023
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.69177,
+    "logloss_modelo": 0.69191,
+    "mejora_pct": -0.021
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.69069,
+    "logloss_modelo": 0.69198,
+    "mejora_pct": -0.186
+   }
+  ],
+  "AH-B365": [
+   {
+    "temp": 2021,
+    "logloss_base": 0.69165,
+    "logloss_modelo": 0.69255,
+    "mejora_pct": -0.131
+   },
+   {
+    "temp": 2122,
+    "logloss_base": 0.69128,
+    "logloss_modelo": 0.69213,
+    "mejora_pct": -0.123
+   },
+   {
+    "temp": 2223,
+    "logloss_base": 0.69139,
+    "logloss_modelo": 0.69304,
+    "mejora_pct": -0.238
+   },
+   {
+    "temp": 2324,
+    "logloss_base": 0.69131,
+    "logloss_modelo": 0.69112,
+    "mejora_pct": 0.027
+   },
+   {
+    "temp": 2425,
+    "logloss_base": 0.69166,
+    "logloss_modelo": 0.69182,
+    "mejora_pct": -0.024
+   },
+   {
+    "temp": 2526,
+    "logloss_base": 0.69207,
+    "logloss_modelo": 0.69291,
+    "mejora_pct": -0.122
+   },
+   {
+    "temp": 2627,
+    "logloss_base": 0.69088,
+    "logloss_modelo": 0.69158,
+    "mejora_pct": -0.101
+   }
+  ]
+ }
+}

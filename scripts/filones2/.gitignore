@@ -1,0 +1,4 @@
+*.pkl
+*.parquet
+*.npy
+__pycache__/

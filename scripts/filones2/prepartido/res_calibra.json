@@ -1,0 +1,464 @@
+{
+ "Calibrado 1X2 base PS efectoLiga=False": {
+  "nombre": "Calibrado 1X2 base PS efectoLiga=False",
+  "apuestas": 3285,
+  "beneficio": 18529,
+  "roi": 5.64,
+  "cuotaMedia": 3.15,
+  "temporadasPos": 4,
+  "temporadasNeg": 2,
+  "mesesVerdes": 27,
+  "mesesRojos": 27,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 1.28,
+    "n": 897,
+    "beneficio": 6418,
+    "roi": 7.15
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 1.9,
+    "n": 812,
+    "beneficio": 10842,
+    "roi": 13.35
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.94,
+    "n": 669,
+    "beneficio": 1439,
+    "roi": 2.15
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.82,
+    "n": 764,
+    "beneficio": 3086,
+    "roi": 4.04
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.88,
+    "n": 100,
+    "beneficio": -2254,
+    "roi": -22.54
+   },
+   {
+    "temp": 2627,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.63,
+    "n": 43,
+    "beneficio": -1002,
+    "roi": -23.3
+   }
+  ],
+  "seROI": 2.59
+ },
+ "Calibrado OU25 base PS efectoLiga=False": {
+  "nombre": "Calibrado OU25 base PS efectoLiga=False",
+  "apuestas": 84,
+  "beneficio": 464,
+  "roi": 5.52,
+  "cuotaMedia": 2.11,
+  "temporadasPos": 2,
+  "temporadasNeg": 1,
+  "mesesVerdes": 11,
+  "mesesRojos": 9,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.01 cuota<=4",
+    "zTrain": 1.22,
+    "n": 46,
+    "beneficio": -184,
+    "roi": -4.0
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.01 cuota<=4",
+    "zTrain": 1.06,
+    "n": 11,
+    "beneficio": 358,
+    "roi": 32.55
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.01 cuota<=4",
+    "zTrain": 1.21,
+    "n": 27,
+    "beneficio": 290,
+    "roi": 10.74
+   }
+  ],
+  "seROI": 11.94
+ },
+ "Calibrado 1X2 base PS efectoLiga=True": {
+  "nombre": "Calibrado 1X2 base PS efectoLiga=True",
+  "apuestas": 3548,
+  "beneficio": 14534,
+  "roi": 4.1,
+  "cuotaMedia": 3.12,
+  "temporadasPos": 5,
+  "temporadasNeg": 1,
+  "mesesVerdes": 33,
+  "mesesRojos": 22,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 1.24,
+    "n": 429,
+    "beneficio": 1951,
+    "roi": 4.55
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 1.55,
+    "n": 1222,
+    "beneficio": 5330,
+    "roi": 4.36
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 2.05,
+    "n": 329,
+    "beneficio": 4902,
+    "roi": 14.9
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.76,
+    "n": 1192,
+    "beneficio": 3192,
+    "roi": 2.68
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.76,
+    "n": 251,
+    "beneficio": 330,
+    "roi": 1.31
+   },
+   {
+    "temp": 2627,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.74,
+    "n": 125,
+    "beneficio": -1171,
+    "roi": -9.37
+   }
+  ],
+  "seROI": 2.47
+ },
+ "Calibrado OU25 base PS efectoLiga=True": {
+  "nombre": "Calibrado OU25 base PS efectoLiga=True",
+  "apuestas": 43,
+  "beneficio": -215,
+  "roi": -5.0,
+  "cuotaMedia": 2.09,
+  "temporadasPos": 0,
+  "temporadasNeg": 2,
+  "mesesVerdes": 5,
+  "mesesRojos": 6,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 0.69,
+    "n": 11,
+    "beneficio": -38,
+    "roi": -3.45
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 0.67,
+    "n": 32,
+    "beneficio": -177,
+    "roi": -5.53
+   }
+  ],
+  "seROI": 15.99
+ },
+ "Calibrado 1X2 base B365 efectoLiga=False": {
+  "nombre": "Calibrado 1X2 base B365 efectoLiga=False",
+  "apuestas": 717,
+  "beneficio": 7693,
+  "roi": 10.73,
+  "cuotaMedia": 3.05,
+  "temporadasPos": 3,
+  "temporadasNeg": 1,
+  "mesesVerdes": 22,
+  "mesesRojos": 19,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 1.06,
+    "n": 178,
+    "beneficio": 3691,
+    "roi": 20.74
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 2.0,
+    "n": 119,
+    "beneficio": -1818,
+    "roi": -15.28
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 1.31,
+    "n": 234,
+    "beneficio": 5115,
+    "roi": 21.86
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 2.28,
+    "n": 186,
+    "beneficio": 705,
+    "roi": 3.79
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 2.21,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   },
+   {
+    "temp": 2627,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 2.21,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 5.51
+ },
+ "Calibrado OU25 base B365 efectoLiga=False": {
+  "nombre": "Calibrado OU25 base B365 efectoLiga=False",
+  "apuestas": 0,
+  "beneficio": 0,
+  "roi": null,
+  "cuotaMedia": null,
+  "temporadasPos": 0,
+  "temporadasNeg": 0,
+  "mesesVerdes": 0,
+  "mesesRojos": 0,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2425,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2526,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2627,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   }
+  ],
+  "seROI": null
+ },
+ "Calibrado 1X2 base B365 efectoLiga=True": {
+  "nombre": "Calibrado 1X2 base B365 efectoLiga=True",
+  "apuestas": 953,
+  "beneficio": -4613,
+  "roi": -4.84,
+  "cuotaMedia": 3.09,
+  "temporadasPos": 3,
+  "temporadasNeg": 1,
+  "mesesVerdes": 15,
+  "mesesRojos": 17,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 0.82,
+    "n": 534,
+    "beneficio": -8890,
+    "roi": -16.65
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 0.48,
+    "n": 216,
+    "beneficio": 2315,
+    "roi": 10.72
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 1.01,
+    "n": 202,
+    "beneficio": 1812,
+    "roi": 8.97
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 1.31,
+    "n": 1,
+    "beneficio": 150,
+    "roi": 150.0
+   },
+   {
+    "temp": 2627,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 1.34,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 4.62
+ },
+ "Calibrado OU25 base B365 efectoLiga=True": {
+  "nombre": "Calibrado OU25 base B365 efectoLiga=True",
+  "apuestas": 0,
+  "beneficio": 0,
+  "roi": null,
+  "cuotaMedia": null,
+  "temporadasPos": 0,
+  "temporadasNeg": 0,
+  "mesesVerdes": 0,
+  "mesesRojos": 0,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2425,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2526,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2627,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   }
+  ],
+  "seROI": null
+ }
+}
