@@ -1,0 +1,1996 @@
+{
+ "apuestasFicticias": 640024,
+ "gruposProbados": 3370,
+ "mercados": {
+  "Tenis · Ganador del partido": {
+   "entreno": {
+    "apuestas": 15934,
+    "acierto": 50.0,
+    "beneficio": -112476,
+    "roi": -7.06,
+    "cuotaMedia": 2.66
+   },
+   "prueba": {
+    "apuestas": 5888,
+    "acierto": 50.0,
+    "beneficio": -37207,
+    "roi": -6.32,
+    "cuotaMedia": 2.53
+   },
+   "mes": {
+    "apuestas": 624,
+    "acierto": 50.0,
+    "beneficio": -4952,
+    "roi": -7.94,
+    "cuotaMedia": 2.5
+   }
+  },
+  "MLB · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 50.0,
+    "beneficio": -14801,
+    "roi": -5.12,
+    "cuotaMedia": 1.99
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 50.0,
+    "beneficio": -8308,
+    "roi": -4.03,
+    "cuotaMedia": 1.97
+   }
+  },
+  "MLB · Hándicap": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 50.0,
+    "beneficio": -16719,
+    "roi": -5.78,
+    "cuotaMedia": 1.98
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 50.0,
+    "beneficio": -10781,
+    "roi": -5.23,
+    "cuotaMedia": 1.98
+   }
+  },
+  "MLB · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 48.5,
+    "beneficio": -11913,
+    "roi": -4.12,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 47.8,
+    "beneficio": -8527,
+    "roi": -4.14,
+    "cuotaMedia": 1.92
+   }
+  },
+  "NBA · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -34204,
+    "roi": -6.51,
+    "cuotaMedia": 2.57
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -1159,
+    "roi": -13.47,
+    "cuotaMedia": 2.28
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -3598,
+    "roi": -8.78,
+    "cuotaMedia": 2.46
+   }
+  },
+  "NBA · Hándicap": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -22332,
+    "roi": -4.25,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -416,
+    "roi": -4.83,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -1862,
+    "roi": -4.54,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NBA · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -22761,
+    "roi": -4.33,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -359,
+    "roi": -4.17,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -1686,
+    "roi": -4.11,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NFL · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 49.8,
+    "beneficio": -3455,
+    "roi": -6.06,
+    "cuotaMedia": 2.39
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 49.5,
+    "beneficio": -281,
+    "roi": -1.33,
+    "cuotaMedia": 2.21
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -2037,
+    "roi": -18.19,
+    "cuotaMedia": 2.45
+   }
+  },
+  "NFL · Hándicap": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 50.0,
+    "beneficio": -2471,
+    "roi": -4.34,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 49.5,
+    "beneficio": -921,
+    "roi": -4.35,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -444,
+    "roi": -3.97,
+    "cuotaMedia": 1.92
+   }
+  },
+  "NFL · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 49.8,
+    "beneficio": -2441,
+    "roi": -4.28,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 50.0,
+    "beneficio": -976,
+    "roi": -4.6,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -479,
+    "roi": -4.28,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NHL · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 50.0,
+    "beneficio": -11711,
+    "roi": -4.2,
+    "cuotaMedia": 1.98
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 50.0,
+    "beneficio": -2620,
+    "roi": -7.12,
+    "cuotaMedia": 1.99
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -2188,
+    "roi": -5.67,
+    "cuotaMedia": 2.0
+   }
+  },
+  "NHL · Hándicap": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 50.0,
+    "beneficio": -19461,
+    "roi": -6.98,
+    "cuotaMedia": 2.08
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 50.0,
+    "beneficio": -1542,
+    "roi": -4.19,
+    "cuotaMedia": 2.07
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -2197,
+    "roi": -5.69,
+    "cuotaMedia": 2.08
+   }
+  },
+  "NHL · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 48.0,
+    "beneficio": -12286,
+    "roi": -4.41,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 49.7,
+    "beneficio": -1466,
+    "roi": -3.98,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -1660,
+    "roi": -4.3,
+    "cuotaMedia": 1.92
+   }
+  },
+  "Props jugadores · Prop de jugador": {
+   "entreno": {
+    "apuestas": 5428,
+    "acierto": 50.0,
+    "beneficio": -38030,
+    "roi": -7.01,
+    "cuotaMedia": 2.0
+   },
+   "mes": {
+    "apuestas": 5546,
+    "acierto": 50.0,
+    "beneficio": -39709,
+    "roi": -7.16,
+    "cuotaMedia": 2.0
+   }
+  },
+  "eSports · Ganador de la serie": {
+   "mes": {
+    "apuestas": 240,
+    "acierto": 50.0,
+    "beneficio": 49,
+    "roi": 0.21,
+    "cuotaMedia": 2.68
+   }
+  },
+  "Caballos · Ganador (simple gagnant)": {
+   "entreno": {
+    "apuestas": 200794,
+    "acierto": 12.4,
+    "beneficio": -4345240,
+    "roi": -21.64,
+    "cuotaMedia": 2.53
+   },
+   "prueba": {
+    "apuestas": 79672,
+    "acierto": 12.2,
+    "beneficio": -1617280,
+    "roi": -20.3,
+    "cuotaMedia": 2.55
+   }
+  },
+  "Caballos · Colocado (simple placé)": {
+   "entreno": {
+    "apuestas": 200794,
+    "acierto": 32.7,
+    "beneficio": -3618195,
+    "roi": -18.02,
+    "cuotaMedia": 1.83
+   },
+   "prueba": {
+    "apuestas": 79672,
+    "acierto": 32.2,
+    "beneficio": -1500715,
+    "roi": -18.84,
+    "cuotaMedia": 1.83
+   }
+  }
+ },
+ "porDeporte": {
+  "NFL": {
+   "elegidos": 11,
+   "aguantan": 6
+  },
+  "NBA": {
+   "elegidos": 12,
+   "aguantan": 0
+  },
+  "NHL": {
+   "elegidos": 8,
+   "aguantan": 1
+  },
+  "Props jugadores": {
+   "elegidos": 8,
+   "aguantan": 0
+  },
+  "MLB": {
+   "elegidos": 2,
+   "aguantan": 1
+  },
+  "Tenis": {
+   "elegidos": 4,
+   "aguantan": 2
+  }
+ },
+ "elegidosTop": [
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · prob=20-35 %",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 34.9,
+    "beneficio": 1528,
+    "roi": 24.25,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 26,
+    "acierto": 30.8,
+    "beneficio": 301,
+    "roi": 11.58,
+    "cuotaMedia": 3.58
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 14.3,
+    "beneficio": -737,
+    "roi": -52.63,
+    "cuotaMedia": 3.39
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · prob=20-35 % · rol=no favorito",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 34.9,
+    "beneficio": 1528,
+    "roi": 24.25,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 26,
+    "acierto": 30.8,
+    "beneficio": 301,
+    "roi": 11.58,
+    "cuotaMedia": 3.58
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 14.3,
+    "beneficio": -737,
+    "roi": -52.63,
+    "cuotaMedia": 3.39
+   }
+  },
+  {
+   "grupo": "NBA · Ganador (moneyline) · lado=local · linea=estable · prob=20-35 %",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 188,
+    "acierto": 35.6,
+    "beneficio": 3992,
+    "roi": 21.23,
+    "cuotaMedia": 3.47
+   },
+   "prueba": {
+    "apuestas": 1,
+    "acierto": 0.0,
+    "beneficio": -100,
+    "roi": -100.0,
+    "cuotaMedia": 2.99
+   },
+   "mes": {
+    "apuestas": 17,
+    "acierto": 17.6,
+    "beneficio": -727,
+    "roi": -42.79,
+    "cuotaMedia": 3.55
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · movimiento=en su contra · rol=no favorito · spread=pequeño",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 184,
+    "acierto": 59.8,
+    "beneficio": 2637,
+    "roi": 14.33,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 4,
+    "acierto": 25.0,
+    "beneficio": -213,
+    "roi": -53.14,
+    "cuotaMedia": 1.9
+   },
+   "mes": {
+    "apuestas": 11,
+    "acierto": 54.5,
+    "beneficio": 54,
+    "roi": 4.95,
+    "cuotaMedia": 1.93
+   }
+  },
+  {
+   "grupo": "NHL · Ganador (moneyline) · linea=baja 3+ pts · prob=35-50 %",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 161,
+    "acierto": 51.6,
+    "beneficio": 2233,
+    "roi": 13.87,
+    "cuotaMedia": 2.21
+   },
+   "prueba": {
+    "apuestas": 25,
+    "acierto": 40.0,
+    "beneficio": -261,
+    "roi": -10.45,
+    "cuotaMedia": 2.28
+   },
+   "mes": {
+    "apuestas": 23,
+    "acierto": 21.7,
+    "beneficio": -1253,
+    "roi": -54.49,
+    "cuotaMedia": 2.21
+   }
+  },
+  {
+   "grupo": "NHL · Ganador (moneyline) · linea=baja 3+ pts · prob=35-50 % · rol=no favorito",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 161,
+    "acierto": 51.6,
+    "beneficio": 2233,
+    "roi": 13.87,
+    "cuotaMedia": 2.21
+   },
+   "prueba": {
+    "apuestas": 25,
+    "acierto": 40.0,
+    "beneficio": -261,
+    "roi": -10.45,
+    "cuotaMedia": 2.28
+   },
+   "mes": {
+    "apuestas": 23,
+    "acierto": 21.7,
+    "beneficio": -1253,
+    "roi": -54.49,
+    "cuotaMedia": 2.21
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · lado=local · spread=hándicap grande",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 73,
+    "acierto": 58.9,
+    "beneficio": 952,
+    "roi": 13.04,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 19,
+    "acierto": 26.3,
+    "beneficio": -924,
+    "roi": -48.62,
+    "cuotaMedia": 1.93
+   },
+   "mes": {
+    "apuestas": 16,
+    "acierto": 56.2,
+    "beneficio": 131,
+    "roi": 8.17,
+    "cuotaMedia": 1.92
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · prob=20-35 %",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 107,
+    "acierto": 31.8,
+    "beneficio": 1266,
+    "roi": 11.83,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 37,
+    "acierto": 27.0,
+    "beneficio": -107,
+    "roi": -2.88,
+    "cuotaMedia": 3.46
+   },
+   "mes": {
+    "apuestas": 24,
+    "acierto": 12.5,
+    "beneficio": -1409,
+    "roi": -58.7,
+    "cuotaMedia": 3.47
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · prob=20-35 % · rol=no favorito",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 107,
+    "acierto": 31.8,
+    "beneficio": 1266,
+    "roi": 11.83,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 37,
+    "acierto": 27.0,
+    "beneficio": -107,
+    "roi": -2.88,
+    "cuotaMedia": 3.46
+   },
+   "mes": {
+    "apuestas": 24,
+    "acierto": 12.5,
+    "beneficio": -1409,
+    "roi": -58.7,
+    "cuotaMedia": 3.47
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · lado=visitante · movimiento=la línea se movió a su favor · spread=medio",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 58.7,
+    "beneficio": 735,
+    "roi": 11.67,
+    "cuotaMedia": 1.9
+   },
+   "prueba": {
+    "apuestas": 20,
+    "acierto": 55.0,
+    "beneficio": 196,
+    "roi": 9.8,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 57.1,
+    "beneficio": 113,
+    "roi": 8.05,
+    "cuotaMedia": 1.89
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · linea=estable · rol=no favorito",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 70,
+    "acierto": 35.7,
+    "beneficio": 759,
+    "roi": 10.84,
+    "cuotaMedia": 3.72
+   },
+   "prueba": {
+    "apuestas": 37,
+    "acierto": 37.8,
+    "beneficio": 779,
+    "roi": 21.06,
+    "cuotaMedia": 3.29
+   },
+   "mes": {
+    "apuestas": 17,
+    "acierto": 23.5,
+    "beneficio": -820,
+    "roi": -48.21,
+    "cuotaMedia": 3.63
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · movimiento=la línea se movió a su favor · rol=no favorito · spread=medio",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 60,
+    "acierto": 58.3,
+    "beneficio": 646,
+    "roi": 10.77,
+    "cuotaMedia": 1.9
+   },
+   "prueba": {
+    "apuestas": 19,
+    "acierto": 68.4,
+    "beneficio": 569,
+    "roi": 29.93,
+    "cuotaMedia": 1.89
+   },
+   "mes": {
+    "apuestas": 12,
+    "acierto": 33.3,
+    "beneficio": -450,
+    "roi": -37.54,
+    "cuotaMedia": 1.88
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · lado=local · movimiento=en su contra · spread=pequeño",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 169,
+    "acierto": 57.4,
+    "beneficio": 1695,
+    "roi": 10.03,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 5,
+    "acierto": 20.0,
+    "beneficio": -312,
+    "roi": -62.32,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 10,
+    "acierto": 40.0,
+    "beneficio": -240,
+    "roi": -23.96,
+    "cuotaMedia": 1.91
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Points · lado=más · prob=50-60 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 311,
+    "acierto": 63.0,
+    "beneficio": 3063,
+    "roi": 9.85,
+    "cuotaMedia": 1.74
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 278,
+    "acierto": 56.8,
+    "beneficio": -503,
+    "roi": -1.81,
+    "cuotaMedia": 1.74
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Shots On Goal · lado=menos · prob=50-60 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 202,
+    "acierto": 63.4,
+    "beneficio": 1796,
+    "roi": 8.89,
+    "cuotaMedia": 1.72
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 157,
+    "acierto": 54.1,
+    "beneficio": -1036,
+    "roi": -6.6,
+    "cuotaMedia": 1.72
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Assists · linea=estable · prob=20-35 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 168,
+    "acierto": 35.7,
+    "beneficio": 1484,
+    "roi": 8.83,
+    "cuotaMedia": 3.08
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 168,
+    "acierto": 23.8,
+    "beneficio": -4514,
+    "roi": -26.87,
+    "cuotaMedia": 3.12
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · movimiento=en su contra · spread=pequeño",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 401,
+    "acierto": 56.6,
+    "beneficio": 3437,
+    "roi": 8.57,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 11,
+    "acierto": 45.5,
+    "beneficio": -153,
+    "roi": -13.93,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 25,
+    "acierto": 48.0,
+    "beneficio": -203,
+    "roi": -8.13,
+    "cuotaMedia": 1.92
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · movimiento=la línea se movió a su favor · spread=medio",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 100,
+    "acierto": 57.0,
+    "beneficio": 841,
+    "roi": 8.41,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 33,
+    "acierto": 51.5,
+    "beneficio": 33,
+    "roi": 0.98,
+    "cuotaMedia": 1.9
+   },
+   "mes": {
+    "apuestas": 20,
+    "acierto": 45.0,
+    "beneficio": -297,
+    "roi": -14.85,
+    "cuotaMedia": 1.89
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Assists · lado=más · prob=20-35 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 169,
+    "acierto": 35.5,
+    "beneficio": 1384,
+    "roi": 8.19,
+    "cuotaMedia": 3.08
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 172,
+    "acierto": 25.0,
+    "beneficio": -4090,
+    "roi": -23.78,
+    "cuotaMedia": 3.12
+   }
+  },
+  {
+   "grupo": "MLB · Total de puntos/goles · lado=menos · movimiento=total bajó",
+   "dep": "MLB",
+   "entreno": {
+    "apuestas": 385,
+    "acierto": 53.8,
+    "beneficio": 3122,
+    "roi": 8.11,
+    "cuotaMedia": 1.95
+   },
+   "prueba": {
+    "apuestas": 315,
+    "acierto": 46.0,
+    "beneficio": -2053,
+    "roi": -6.52,
+    "cuotaMedia": 1.94
+   },
+   "mes": null
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · linea=sube 3+ pts · nivel=ATP/WTA 250-500 · prob=60-70 %",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 402,
+    "acierto": 73.6,
+    "beneficio": 3177,
+    "roi": 7.9,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 123,
+    "acierto": 68.3,
+    "beneficio": 92,
+    "roi": 0.75,
+    "cuotaMedia": 1.47
+   },
+   "mes": {
+    "apuestas": 11,
+    "acierto": 63.6,
+    "beneficio": -66,
+    "roi": -6.01,
+    "cuotaMedia": 1.47
+   }
+  },
+  {
+   "grupo": "NBA · Ganador (moneyline) · linea=sube 3+ pts · prob=35-50 %",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 213,
+    "acierto": 48.8,
+    "beneficio": 1610,
+    "roi": 7.56,
+    "cuotaMedia": 2.25
+   },
+   "prueba": {
+    "apuestas": 6,
+    "acierto": 16.7,
+    "beneficio": -345,
+    "roi": -57.49,
+    "cuotaMedia": 2.21
+   },
+   "mes": {
+    "apuestas": 18,
+    "acierto": 38.9,
+    "beneficio": -292,
+    "roi": -16.23,
+    "cuotaMedia": 2.3
+   }
+  },
+  {
+   "grupo": "NBA · Ganador (moneyline) · linea=sube 3+ pts · prob=35-50 % · rol=no favorito",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 213,
+    "acierto": 48.8,
+    "beneficio": 1610,
+    "roi": 7.56,
+    "cuotaMedia": 2.25
+   },
+   "prueba": {
+    "apuestas": 6,
+    "acierto": 16.7,
+    "beneficio": -345,
+    "roi": -57.49,
+    "cuotaMedia": 2.21
+   },
+   "mes": {
+    "apuestas": 18,
+    "acierto": 38.9,
+    "beneficio": -292,
+    "roi": -16.23,
+    "cuotaMedia": 2.3
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · lado=visitante · movimiento=en su contra · spread=pequeño",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 232,
+    "acierto": 56.0,
+    "beneficio": 1741,
+    "roi": 7.51,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 6,
+    "acierto": 66.7,
+    "beneficio": 158,
+    "roi": 26.39,
+    "cuotaMedia": 1.9
+   },
+   "mes": {
+    "apuestas": 15,
+    "acierto": 53.3,
+    "beneficio": 36,
+    "roi": 2.42,
+    "cuotaMedia": 1.93
+   }
+  },
+  {
+   "grupo": "NBA · Ganador (moneyline) · lado=visitante · linea=sube 3+ pts · rol=no favorito",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 239,
+    "acierto": 38.9,
+    "beneficio": 1769,
+    "roi": 7.4,
+    "cuotaMedia": 2.95
+   },
+   "prueba": {
+    "apuestas": 5,
+    "acierto": 40.0,
+    "beneficio": 67,
+    "roi": 13.47,
+    "cuotaMedia": 2.43
+   },
+   "mes": {
+    "apuestas": 20,
+    "acierto": 40.0,
+    "beneficio": -38,
+    "roi": -1.89,
+    "cuotaMedia": 2.77
+   }
+  },
+  {
+   "grupo": "NHL · Ganador (moneyline) · lado=local · linea=baja 3+ pts",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 209,
+    "acierto": 54.5,
+    "beneficio": 1525,
+    "roi": 7.3,
+    "cuotaMedia": 1.99
+   },
+   "prueba": {
+    "apuestas": 25,
+    "acierto": 48.0,
+    "beneficio": 1,
+    "roi": 0.02,
+    "cuotaMedia": 2.17
+   },
+   "mes": {
+    "apuestas": 25,
+    "acierto": 36.0,
+    "beneficio": -750,
+    "roi": -29.99,
+    "cuotaMedia": 2.15
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · linea=estable",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 121,
+    "acierto": 49.6,
+    "beneficio": 843,
+    "roi": 6.97,
+    "cuotaMedia": 2.78
+   },
+   "prueba": {
+    "apuestas": 58,
+    "acierto": 48.3,
+    "beneficio": 921,
+    "roi": 15.88,
+    "cuotaMedia": 2.69
+   },
+   "mes": {
+    "apuestas": 27,
+    "acierto": 40.7,
+    "beneficio": -823,
+    "roi": -30.49,
+    "cuotaMedia": 2.81
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Assists · prob=20-35 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 171,
+    "acierto": 35.1,
+    "beneficio": 1184,
+    "roi": 6.92,
+    "cuotaMedia": 3.08
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 176,
+    "acierto": 25.0,
+    "beneficio": -4203,
+    "roi": -23.88,
+    "cuotaMedia": 3.11
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Assists · liga=NHL · prob=20-35 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 171,
+    "acierto": 35.1,
+    "beneficio": 1184,
+    "roi": 6.92,
+    "cuotaMedia": 3.08
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 174,
+    "acierto": 24.7,
+    "beneficio": -4290,
+    "roi": -24.66,
+    "cuotaMedia": 3.11
+   }
+  },
+  {
+   "grupo": "NFL · Total de puntos/goles · lado=más · movimiento=total bajó",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 148,
+    "acierto": 55.4,
+    "beneficio": 991,
+    "roi": 6.69,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 52,
+    "acierto": 46.2,
+    "beneficio": -663,
+    "roi": -12.75,
+    "cuotaMedia": 1.9
+   },
+   "mes": {
+    "apuestas": 22,
+    "acierto": 54.5,
+    "beneficio": 88,
+    "roi": 4.0,
+    "cuotaMedia": 1.9
+   }
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · linea=sube 3+ pts · nivel=Masters/1000 · rol=no favorito",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 403,
+    "acierto": 41.7,
+    "beneficio": 2552,
+    "roi": 6.33,
+    "cuotaMedia": 2.66
+   },
+   "prueba": {
+    "apuestas": 127,
+    "acierto": 40.9,
+    "beneficio": 931,
+    "roi": 7.33,
+    "cuotaMedia": 2.76
+   },
+   "mes": {
+    "apuestas": 6,
+    "acierto": 66.7,
+    "beneficio": 561,
+    "roi": 93.43,
+    "cuotaMedia": 2.87
+   }
+  },
+  {
+   "grupo": "MLB · Ganador (moneyline) · lado=local · linea=estable · prob=35-50 %",
+   "dep": "MLB",
+   "entreno": {
+    "apuestas": 360,
+    "acierto": 49.4,
+    "beneficio": 2243,
+    "roi": 6.23,
+    "cuotaMedia": 2.17
+   },
+   "prueba": {
+    "apuestas": 268,
+    "acierto": 48.9,
+    "beneficio": 1507,
+    "roi": 5.62,
+    "cuotaMedia": 2.18
+   },
+   "mes": null
+  },
+  {
+   "grupo": "NHL · Ganador (moneyline) · linea=baja 3+ pts · rol=no favorito",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 187,
+    "acierto": 47.1,
+    "beneficio": 1063,
+    "roi": 5.69,
+    "cuotaMedia": 2.35
+   },
+   "prueba": {
+    "apuestas": 35,
+    "acierto": 34.3,
+    "beneficio": -709,
+    "roi": -20.27,
+    "cuotaMedia": 2.47
+   },
+   "mes": {
+    "apuestas": 31,
+    "acierto": 22.6,
+    "beneficio": -1346,
+    "roi": -43.41,
+    "cuotaMedia": 2.53
+   }
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · circuito=ATP · nivel=Masters/1000 · prob=20-35 %",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 402,
+    "acierto": 31.1,
+    "beneficio": 2068,
+    "roi": 5.14,
+    "cuotaMedia": 3.43
+   },
+   "prueba": {
+    "apuestas": 149,
+    "acierto": 30.9,
+    "beneficio": -88,
+    "roi": -0.59,
+    "cuotaMedia": 3.32
+   },
+   "mes": {
+    "apuestas": 26,
+    "acierto": 26.9,
+    "beneficio": -134,
+    "roi": -5.14,
+    "cuotaMedia": 3.48
+   }
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · circuito=ATP · linea=sube 3+ pts · prob=60-70 %",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 438,
+    "acierto": 71.5,
+    "beneficio": 2208,
+    "roi": 5.04,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 134,
+    "acierto": 64.2,
+    "beneficio": -620,
+    "roi": -4.62,
+    "cuotaMedia": 1.48
+   },
+   "mes": {
+    "apuestas": 12,
+    "acierto": 83.3,
+    "beneficio": 290,
+    "roi": 24.21,
+    "cuotaMedia": 1.49
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · lado=local · movimiento=en su contra · spread=hándicap grande",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 470,
+    "acierto": 54.5,
+    "beneficio": 2244,
+    "roi": 4.77,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 6,
+    "acierto": 50.0,
+    "beneficio": -26,
+    "roi": -4.36,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 26,
+    "acierto": 53.8,
+    "beneficio": 73,
+    "roi": 2.79,
+    "cuotaMedia": 1.91
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · lado=local · movimiento=sin movimiento · rol=no favorito",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 229,
+    "acierto": 54.6,
+    "beneficio": 1083,
+    "roi": 4.73,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "beneficio": -114,
+    "roi": -38.09,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 24,
+    "acierto": 50.0,
+    "beneficio": -105,
+    "roi": -4.38,
+    "cuotaMedia": 1.92
+   }
+  },
+  {
+   "grupo": "NHL · Hándicap · lado=visitante · movimiento=sin movimiento · rol=no favorito",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 847,
+    "acierto": 67.5,
+    "beneficio": 3998,
+    "roi": 4.72,
+    "cuotaMedia": 1.56
+   },
+   "prueba": {
+    "apuestas": 112,
+    "acierto": 66.1,
+    "beneficio": 221,
+    "roi": 1.97,
+    "cuotaMedia": 1.57
+   },
+   "mes": {
+    "apuestas": 105,
+    "acierto": 63.8,
+    "beneficio": -73,
+    "roi": -0.7,
+    "cuotaMedia": 1.58
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Threes Made · prob=35-50 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 170,
+    "acierto": 48.8,
+    "beneficio": 800,
+    "roi": 4.71,
+    "cuotaMedia": 2.15
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 238,
+    "acierto": 45.8,
+    "beneficio": -158,
+    "roi": -0.66,
+    "cuotaMedia": 2.16
+   }
+  },
+  {
+   "grupo": "Props jugadores · Prop de jugador · estadistica=Threes Made · liga=NBA · prob=35-50 %",
+   "dep": "Props jugadores",
+   "entreno": {
+    "apuestas": 170,
+    "acierto": 48.8,
+    "beneficio": 800,
+    "roi": 4.71,
+    "cuotaMedia": 2.15
+   },
+   "prueba": null,
+   "mes": {
+    "apuestas": 238,
+    "acierto": 45.8,
+    "beneficio": -158,
+    "roi": -0.66,
+    "cuotaMedia": 2.16
+   }
+  },
+  {
+   "grupo": "NHL · Ganador (moneyline) · lado=visitante · linea=estable · prob=35-50 %",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 599,
+    "acierto": 47.2,
+    "beneficio": 2778,
+    "roi": 4.64,
+    "cuotaMedia": 2.24
+   },
+   "prueba": {
+    "apuestas": 75,
+    "acierto": 36.0,
+    "beneficio": -1634,
+    "roi": -21.79,
+    "cuotaMedia": 2.23
+   },
+   "mes": {
+    "apuestas": 72,
+    "acierto": 56.9,
+    "beneficio": 1780,
+    "roi": 24.72,
+    "cuotaMedia": 2.21
+   }
+  },
+  {
+   "grupo": "NBA · Hándicap · lado=local · movimiento=en su contra · rol=no favorito",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 246,
+    "acierto": 54.5,
+    "beneficio": 1126,
+    "roi": 4.58,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 0.0,
+    "beneficio": -300,
+    "roi": -100.0,
+    "cuotaMedia": 1.93
+   },
+   "mes": {
+    "apuestas": 23,
+    "acierto": 43.5,
+    "beneficio": -396,
+    "roi": -17.21,
+    "cuotaMedia": 1.92
+   }
+  },
+  {
+   "grupo": "NBA · Ganador (moneyline) · linea=sube 3+ pts · rol=no favorito",
+   "dep": "NBA",
+   "entreno": {
+    "apuestas": 360,
+    "acierto": 40.0,
+    "beneficio": 1530,
+    "roi": 4.25,
+    "cuotaMedia": 2.86
+   },
+   "prueba": {
+    "apuestas": 8,
+    "acierto": 25.0,
+    "beneficio": -233,
+    "roi": -29.08,
+    "cuotaMedia": 2.4
+   },
+   "mes": {
+    "apuestas": 30,
+    "acierto": 36.7,
+    "beneficio": -184,
+    "roi": -6.12,
+    "cuotaMedia": 2.91
+   }
+  },
+  {
+   "grupo": "NHL · Hándicap · lado=visitante · rol=no favorito",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 903,
+    "acierto": 67.4,
+    "beneficio": 3665,
+    "roi": 4.06,
+    "cuotaMedia": 1.56
+   },
+   "prueba": {
+    "apuestas": 119,
+    "acierto": 64.7,
+    "beneficio": -58,
+    "roi": -0.49,
+    "cuotaMedia": 1.56
+   },
+   "mes": {
+    "apuestas": 117,
+    "acierto": 65.8,
+    "beneficio": 159,
+    "roi": 1.36,
+    "cuotaMedia": 1.57
+   }
+  },
+  {
+   "grupo": "NHL · Hándicap · lado=visitante · rol=no favorito · spread=±1.5",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 903,
+    "acierto": 67.4,
+    "beneficio": 3665,
+    "roi": 4.06,
+    "cuotaMedia": 1.56
+   },
+   "prueba": {
+    "apuestas": 119,
+    "acierto": 64.7,
+    "beneficio": -58,
+    "roi": -0.49,
+    "cuotaMedia": 1.56
+   },
+   "mes": {
+    "apuestas": 117,
+    "acierto": 65.8,
+    "beneficio": 159,
+    "roi": 1.36,
+    "cuotaMedia": 1.57
+   }
+  }
+ ],
+ "aguantanAciegas": [
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · linea=estable · rol=no favorito",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 70,
+    "acierto": 35.7,
+    "beneficio": 759,
+    "roi": 10.84,
+    "cuotaMedia": 3.72
+   },
+   "prueba": {
+    "apuestas": 37,
+    "acierto": 37.8,
+    "beneficio": 779,
+    "roi": 21.06,
+    "cuotaMedia": 3.29
+   },
+   "mes": {
+    "apuestas": 17,
+    "acierto": 23.5,
+    "beneficio": -820,
+    "roi": -48.21,
+    "cuotaMedia": 3.63
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · linea=estable",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 121,
+    "acierto": 49.6,
+    "beneficio": 843,
+    "roi": 6.97,
+    "cuotaMedia": 2.78
+   },
+   "prueba": {
+    "apuestas": 58,
+    "acierto": 48.3,
+    "beneficio": 921,
+    "roi": 15.88,
+    "cuotaMedia": 2.69
+   },
+   "mes": {
+    "apuestas": 27,
+    "acierto": 40.7,
+    "beneficio": -823,
+    "roi": -30.49,
+    "cuotaMedia": 2.81
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · prob=20-35 %",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 34.9,
+    "beneficio": 1528,
+    "roi": 24.25,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 26,
+    "acierto": 30.8,
+    "beneficio": 301,
+    "roi": 11.58,
+    "cuotaMedia": 3.58
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 14.3,
+    "beneficio": -737,
+    "roi": -52.63,
+    "cuotaMedia": 3.39
+   }
+  },
+  {
+   "grupo": "NFL · Ganador (moneyline) · lado=visitante · prob=20-35 % · rol=no favorito",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 34.9,
+    "beneficio": 1528,
+    "roi": 24.25,
+    "cuotaMedia": 3.53
+   },
+   "prueba": {
+    "apuestas": 26,
+    "acierto": 30.8,
+    "beneficio": 301,
+    "roi": 11.58,
+    "cuotaMedia": 3.58
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 14.3,
+    "beneficio": -737,
+    "roi": -52.63,
+    "cuotaMedia": 3.39
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · lado=visitante · movimiento=la línea se movió a su favor · spread=medio",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 63,
+    "acierto": 58.7,
+    "beneficio": 735,
+    "roi": 11.67,
+    "cuotaMedia": 1.9
+   },
+   "prueba": {
+    "apuestas": 20,
+    "acierto": 55.0,
+    "beneficio": 196,
+    "roi": 9.8,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 14,
+    "acierto": 57.1,
+    "beneficio": 113,
+    "roi": 8.05,
+    "cuotaMedia": 1.89
+   }
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · linea=sube 3+ pts · nivel=Masters/1000 · rol=no favorito",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 403,
+    "acierto": 41.7,
+    "beneficio": 2552,
+    "roi": 6.33,
+    "cuotaMedia": 2.66
+   },
+   "prueba": {
+    "apuestas": 127,
+    "acierto": 40.9,
+    "beneficio": 931,
+    "roi": 7.33,
+    "cuotaMedia": 2.76
+   },
+   "mes": {
+    "apuestas": 6,
+    "acierto": 66.7,
+    "beneficio": 561,
+    "roi": 93.43,
+    "cuotaMedia": 2.87
+   }
+  },
+  {
+   "grupo": "MLB · Ganador (moneyline) · lado=local · linea=estable · prob=35-50 %",
+   "dep": "MLB",
+   "entreno": {
+    "apuestas": 360,
+    "acierto": 49.4,
+    "beneficio": 2243,
+    "roi": 6.23,
+    "cuotaMedia": 2.17
+   },
+   "prueba": {
+    "apuestas": 268,
+    "acierto": 48.9,
+    "beneficio": 1507,
+    "roi": 5.62,
+    "cuotaMedia": 2.18
+   },
+   "mes": null
+  },
+  {
+   "grupo": "NHL · Hándicap · lado=visitante · movimiento=sin movimiento · rol=no favorito",
+   "dep": "NHL",
+   "entreno": {
+    "apuestas": 847,
+    "acierto": 67.5,
+    "beneficio": 3998,
+    "roi": 4.72,
+    "cuotaMedia": 1.56
+   },
+   "prueba": {
+    "apuestas": 112,
+    "acierto": 66.1,
+    "beneficio": 221,
+    "roi": 1.97,
+    "cuotaMedia": 1.57
+   },
+   "mes": {
+    "apuestas": 105,
+    "acierto": 63.8,
+    "beneficio": -73,
+    "roi": -0.7,
+    "cuotaMedia": 1.58
+   }
+  },
+  {
+   "grupo": "NFL · Hándicap · movimiento=la línea se movió a su favor · spread=medio",
+   "dep": "NFL",
+   "entreno": {
+    "apuestas": 100,
+    "acierto": 57.0,
+    "beneficio": 841,
+    "roi": 8.41,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 33,
+    "acierto": 51.5,
+    "beneficio": 33,
+    "roi": 0.98,
+    "cuotaMedia": 1.9
+   },
+   "mes": {
+    "apuestas": 20,
+    "acierto": 45.0,
+    "beneficio": -297,
+    "roi": -14.85,
+    "cuotaMedia": 1.89
+   }
+  },
+  {
+   "grupo": "Tenis · Ganador del partido · linea=sube 3+ pts · nivel=ATP/WTA 250-500 · prob=60-70 %",
+   "dep": "Tenis",
+   "entreno": {
+    "apuestas": 402,
+    "acierto": 73.6,
+    "beneficio": 3177,
+    "roi": 7.9,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 123,
+    "acierto": 68.3,
+    "beneficio": 92,
+    "roi": 0.75,
+    "cuotaMedia": 1.47
+   },
+   "mes": {
+    "apuestas": 11,
+    "acierto": 63.6,
+    "beneficio": -66,
+    "roi": -6.01,
+    "cuotaMedia": 1.47
+   }
+  }
+ ],
+ "mes": {
+  "desde": "2026-10-26",
+  "hasta": "2026-11-25",
+  "apuestas": 1365,
+  "beneficio": -7707,
+  "roi": -5.65,
+  "porDeporte": {
+   "NFL": {
+    "apuestas": 102,
+    "acierto": 43.1,
+    "beneficio": -1610,
+    "roi": -15.79
+   },
+   "NBA": {
+    "apuestas": 135,
+    "acierto": 42.2,
+    "beneficio": -1497,
+    "roi": -11.09
+   },
+   "NHL": {
+    "apuestas": 229,
+    "acierto": 57.6,
+    "beneficio": 880,
+    "roi": 3.84
+   },
+   "Props jugadores": {
+    "apuestas": 849,
+    "acierto": 46.6,
+    "beneficio": -5900,
+    "roi": -6.95
+   },
+   "Tenis": {
+    "apuestas": 50,
+    "acierto": 50.0,
+    "beneficio": 420,
+    "roi": 8.41
+   }
+  },
+  "dias": {
+   "2026-10-26": {
+    "apuestas": 12,
+    "aciertos": 10,
+    "beneficio": 667,
+    "deportes": {
+     "NFL": -13,
+     "NBA": 269,
+     "Tenis": 50,
+     "NHL": 362
+    }
+   },
+   "2026-10-27": {
+    "apuestas": 20,
+    "aciertos": 13,
+    "beneficio": 171,
+    "deportes": {
+     "NBA": 181,
+     "Tenis": -101,
+     "NHL": 91
+    }
+   },
+   "2026-10-28": {
+    "apuestas": 222,
+    "aciertos": 96,
+    "beneficio": -3522,
+    "deportes": {
+     "NBA": -100,
+     "NHL": -71,
+     "Props jugadores": -3352
+    }
+   },
+   "2026-10-29": {
+    "apuestas": 224,
+    "aciertos": 110,
+    "beneficio": -951,
+    "deportes": {
+     "NHL": -73,
+     "Props jugadores": -678,
+     "Tenis": -200
+    }
+   },
+   "2026-10-30": {
+    "apuestas": 185,
+    "aciertos": 90,
+    "beneficio": -406,
+    "deportes": {
+     "NBA": -231,
+     "Props jugadores": -209,
+     "NHL": 33
+    }
+   },
+   "2026-10-31": {
+    "apuestas": 281,
+    "aciertos": 126,
+    "beneficio": -2582,
+    "deportes": {
+     "NBA": -703,
+     "NHL": -261,
+     "Props jugadores": -1662,
+     "Tenis": 44
+    }
+   },
+   "2026-11-01": {
+    "apuestas": 27,
+    "aciertos": 9,
+    "beneficio": -856,
+    "deportes": {
+     "NFL": -604,
+     "NBA": -300,
+     "NHL": 49
+    }
+   },
+   "2026-11-02": {
+    "apuestas": 18,
+    "aciertos": 11,
+    "beneficio": 538,
+    "deportes": {
+     "NBA": 120,
+     "NFL": 146,
+     "Tenis": -80,
+     "NHL": 352
+    }
+   },
+   "2026-11-03": {
+    "apuestas": 21,
+    "aciertos": 10,
+    "beneficio": -106,
+    "deportes": {
+     "NHL": 24,
+     "Tenis": -129
+    }
+   },
+   "2026-11-04": {
+    "apuestas": 24,
+    "aciertos": 11,
+    "beneficio": 454,
+    "deportes": {
+     "NBA": -280,
+     "Tenis": 938,
+     "NHL": -204
+    }
+   },
+   "2026-11-05": {
+    "apuestas": 24,
+    "aciertos": 13,
+    "beneficio": -6,
+    "deportes": {
+     "NHL": -35,
+     "NFL": -113,
+     "Tenis": 141
+    }
+   },
+   "2026-11-06": {
+    "apuestas": 15,
+    "aciertos": 5,
+    "beneficio": -633,
+    "deportes": {
+     "NHL": -132,
+     "NBA": -403,
+     "Tenis": -99
+    }
+   },
+   "2026-11-07": {
+    "apuestas": 13,
+    "aciertos": 8,
+    "beneficio": 254,
+    "deportes": {
+     "NBA": 293,
+     "Tenis": -100,
+     "NHL": 61
+    }
+   },
+   "2026-11-08": {
+    "apuestas": 33,
+    "aciertos": 14,
+    "beneficio": -672,
+    "deportes": {
+     "NFL": -160,
+     "NHL": -500,
+     "Tenis": -100,
+     "NBA": 87
+    }
+   },
+   "2026-11-09": {
+    "apuestas": 7,
+    "aciertos": 3,
+    "beneficio": 46,
+    "deportes": {
+     "NBA": 346,
+     "NFL": -100,
+     "NHL": -200
+    }
+   },
+   "2026-11-10": {
+    "apuestas": 12,
+    "aciertos": 6,
+    "beneficio": -135,
+    "deportes": {
+     "NBA": -29,
+     "NHL": -106
+    }
+   },
+   "2026-11-11": {
+    "apuestas": 13,
+    "aciertos": 7,
+    "beneficio": 10,
+    "deportes": {
+     "NBA": 82,
+     "NHL": -72
+    }
+   },
+   "2026-11-12": {
+    "apuestas": 20,
+    "aciertos": 11,
+    "beneficio": -118,
+    "deportes": {
+     "NBA": -200,
+     "NHL": -111,
+     "NFL": 192
+    }
+   },
+   "2026-11-13": {
+    "apuestas": 10,
+    "aciertos": 6,
+    "beneficio": 375,
+    "deportes": {
+     "NBA": 180,
+     "NHL": 195
+    }
+   },
+   "2026-11-14": {
+    "apuestas": 20,
+    "aciertos": 14,
+    "beneficio": 664,
+    "deportes": {
+     "NHL": 676,
+     "NBA": -13
+    }
+   },
+   "2026-11-15": {
+    "apuestas": 35,
+    "aciertos": 15,
+    "beneficio": -926,
+    "deportes": {
+     "NFL": -490,
+     "NBA": -322,
+     "Tenis": 56,
+     "NHL": -170
+    }
+   },
+   "2026-11-16": {
+    "apuestas": 10,
+    "aciertos": 4,
+    "beneficio": -111,
+    "deportes": {
+     "NFL": 83,
+     "NBA": -308,
+     "NHL": 114
+    }
+   },
+   "2026-11-17": {
+    "apuestas": 19,
+    "aciertos": 10,
+    "beneficio": -111,
+    "deportes": {
+     "NBA": -300,
+     "NHL": 189
+    }
+   },
+   "2026-11-18": {
+    "apuestas": 9,
+    "aciertos": 6,
+    "beneficio": 331,
+    "deportes": {
+     "NBA": 233,
+     "NHL": 98
+    }
+   },
+   "2026-11-19": {
+    "apuestas": 24,
+    "aciertos": 14,
+    "beneficio": 246,
+    "deportes": {
+     "NBA": -400,
+     "NHL": 555,
+     "NFL": 91
+    }
+   },
+   "2026-11-20": {
+    "apuestas": 6,
+    "aciertos": 3,
+    "beneficio": -9,
+    "deportes": {
+     "NBA": -9
+    }
+   },
+   "2026-11-21": {
+    "apuestas": 25,
+    "aciertos": 13,
+    "beneficio": -67,
+    "deportes": {
+     "NHL": -149,
+     "NBA": 82
+    }
+   },
+   "2026-11-22": {
+    "apuestas": 36,
+    "aciertos": 16,
+    "beneficio": -252,
+    "deportes": {
+     "NFL": -644,
+     "NBA": 229,
+     "NHL": 163
+    }
+   }
+  }
+ }
+}

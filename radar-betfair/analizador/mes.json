@@ -4,31 +4,61 @@
  "apuestasEntreno": 385528,
  "apuestasPosiblesMes": 4947,
  "total": {
-  "apuestas": 175,
-  "beneficio": -799,
-  "roi": -4.57,
-  "diasPositivos": 6,
-  "diasNegativos": 16,
-  "diasConApuestas": 22
+  "apuestas": 1540,
+  "beneficio": -8506,
+  "roi": -5.52,
+  "diasPositivos": 11,
+  "diasNegativos": 20,
+  "diasConApuestas": 31
  },
  "porEstrategia": {
-  "Valor 1X2": {
+  "Fútbol · Valor 1X2": {
    "apuestas": 25,
    "acierto": 20.0,
    "beneficio": 525,
    "roi": 21.0
   },
-  "Valor más/menos 2.5": {
+  "Fútbol · Valor más/menos 2.5": {
    "apuestas": 22,
    "acierto": 31.8,
    "beneficio": -800,
    "roi": -36.36
   },
-  "Patrones liga x cuota": {
+  "Fútbol · Patrones liga x cuota": {
    "apuestas": 150,
    "acierto": 37.3,
    "beneficio": -756,
    "roi": -5.04
+  },
+  "NFL": {
+   "apuestas": 102,
+   "acierto": 43.1,
+   "beneficio": -1610,
+   "roi": -15.79
+  },
+  "NBA": {
+   "apuestas": 135,
+   "acierto": 42.2,
+   "beneficio": -1497,
+   "roi": -11.09
+  },
+  "NHL": {
+   "apuestas": 229,
+   "acierto": 57.6,
+   "beneficio": 880,
+   "roi": 3.84
+  },
+  "Props jugadores": {
+   "apuestas": 849,
+   "acierto": 46.6,
+   "beneficio": -5900,
+   "roi": -6.95
+  },
+  "Tenis": {
+   "apuestas": 50,
+   "acierto": 50.0,
+   "beneficio": 420,
+   "roi": 8.41
   }
  },
  "valor": {
@@ -356,12 +386,16 @@
  },
  "dias": {
   "2026-10-26": {
-   "apuestas": 2,
-   "aciertos": 1,
-   "beneficio": -14,
+   "apuestas": 14,
+   "aciertos": 11,
+   "beneficio": 653,
    "estrategias": {
-    "Valor más/menos 2.5": -100,
-    "Patrones liga x cuota": 86
+    "Fútbol · Valor más/menos 2.5": -100,
+    "Fútbol · Patrones liga x cuota": 86,
+    "NFL": -13,
+    "NBA": 269,
+    "Tenis": 50,
+    "NHL": 362
    },
    "seguras": {
     "apuestas": 6,
@@ -369,11 +403,14 @@
    }
   },
   "2026-10-27": {
-   "apuestas": 6,
-   "aciertos": 2,
-   "beneficio": -220,
+   "apuestas": 26,
+   "aciertos": 15,
+   "beneficio": -49,
    "estrategias": {
-    "Patrones liga x cuota": -220
+    "Fútbol · Patrones liga x cuota": -220,
+    "NBA": 181,
+    "Tenis": -101,
+    "NHL": 91
    },
    "seguras": {
     "apuestas": 26,
@@ -381,12 +418,15 @@
    }
   },
   "2026-10-28": {
-   "apuestas": 6,
-   "aciertos": 4,
-   "beneficio": 685,
+   "apuestas": 228,
+   "aciertos": 100,
+   "beneficio": -2837,
    "estrategias": {
-    "Valor 1X2": 475,
-    "Patrones liga x cuota": 210
+    "Fútbol · Valor 1X2": 475,
+    "Fútbol · Patrones liga x cuota": 210,
+    "NBA": -100,
+    "NHL": -71,
+    "Props jugadores": -3352
    },
    "seguras": {
     "apuestas": 17,
@@ -394,11 +434,14 @@
    }
   },
   "2026-10-29": {
-   "apuestas": 1,
-   "aciertos": 0,
-   "beneficio": -100,
+   "apuestas": 225,
+   "aciertos": 110,
+   "beneficio": -1051,
    "estrategias": {
-    "Patrones liga x cuota": -100
+    "Fútbol · Patrones liga x cuota": -100,
+    "NHL": -73,
+    "Props jugadores": -678,
+    "Tenis": -200
    },
    "seguras": {
     "apuestas": 2,
@@ -406,11 +449,14 @@
    }
   },
   "2026-10-30": {
-   "apuestas": 1,
-   "aciertos": 0,
-   "beneficio": -100,
+   "apuestas": 186,
+   "aciertos": 90,
+   "beneficio": -506,
    "estrategias": {
-    "Patrones liga x cuota": -100
+    "Fútbol · Patrones liga x cuota": -100,
+    "NBA": -231,
+    "Props jugadores": -209,
+    "NHL": 33
    },
    "seguras": {
     "apuestas": 18,
@@ -418,12 +464,16 @@
    }
   },
   "2026-10-31": {
-   "apuestas": 13,
-   "aciertos": 2,
-   "beneficio": -797,
+   "apuestas": 294,
+   "aciertos": 128,
+   "beneficio": -3379,
    "estrategias": {
-    "Valor 1X2": -100,
-    "Patrones liga x cuota": -697
+    "Fútbol · Valor 1X2": -100,
+    "Fútbol · Patrones liga x cuota": -697,
+    "NBA": -703,
+    "NHL": -261,
+    "Props jugadores": -1662,
+    "Tenis": 44
    },
    "seguras": {
     "apuestas": 106,
@@ -431,13 +481,16 @@
    }
   },
   "2026-11-01": {
-   "apuestas": 20,
-   "aciertos": 3,
-   "beneficio": -1287,
+   "apuestas": 47,
+   "aciertos": 12,
+   "beneficio": -2143,
    "estrategias": {
-    "Valor 1X2": -300,
-    "Valor más/menos 2.5": -410,
-    "Patrones liga x cuota": -577
+    "Fútbol · Valor 1X2": -300,
+    "Fútbol · Valor más/menos 2.5": -410,
+    "Fútbol · Patrones liga x cuota": -577,
+    "NFL": -604,
+    "NBA": -300,
+    "NHL": 49
    },
    "seguras": {
     "apuestas": 41,
@@ -445,13 +498,17 @@
    }
   },
   "2026-11-02": {
-   "apuestas": 8,
-   "aciertos": 5,
-   "beneficio": 264,
+   "apuestas": 26,
+   "aciertos": 16,
+   "beneficio": 802,
    "estrategias": {
-    "Valor 1X2": -100,
-    "Valor más/menos 2.5": -100,
-    "Patrones liga x cuota": 464
+    "Fútbol · Valor 1X2": -100,
+    "Fútbol · Valor más/menos 2.5": -100,
+    "Fútbol · Patrones liga x cuota": 464,
+    "NBA": 120,
+    "NFL": 146,
+    "Tenis": -80,
+    "NHL": 352
    },
    "seguras": {
     "apuestas": 12,
@@ -459,11 +516,13 @@
    }
   },
   "2026-11-03": {
-   "apuestas": 1,
-   "aciertos": 0,
-   "beneficio": -100,
+   "apuestas": 22,
+   "aciertos": 10,
+   "beneficio": -206,
    "estrategias": {
-    "Valor 1X2": -100
+    "Fútbol · Valor 1X2": -100,
+    "NHL": 24,
+    "Tenis": -129
    },
    "seguras": {
     "apuestas": 12,
@@ -471,21 +530,39 @@
    }
   },
   "2026-11-04": {
-   "apuestas": 0,
-   "aciertos": 0,
-   "beneficio": 0,
-   "estrategias": {},
+   "apuestas": 24,
+   "aciertos": 11,
+   "beneficio": 454,
+   "estrategias": {
+    "NBA": -280,
+    "Tenis": 938,
+    "NHL": -204
+   },
    "seguras": {
     "apuestas": 5,
     "fallos": 0
    }
   },
-  "2026-11-06": {
-   "apuestas": 2,
-   "aciertos": 2,
-   "beneficio": 500,
+  "2026-11-05": {
+   "apuestas": 24,
+   "aciertos": 13,
+   "beneficio": -6,
    "estrategias": {
-    "Patrones liga x cuota": 500
+    "NHL": -35,
+    "NFL": -113,
+    "Tenis": 141
+   },
+   "seguras": null
+  },
+  "2026-11-06": {
+   "apuestas": 17,
+   "aciertos": 7,
+   "beneficio": -133,
+   "estrategias": {
+    "Fútbol · Patrones liga x cuota": 500,
+    "NHL": -132,
+    "NBA": -403,
+    "Tenis": -99
    },
    "seguras": {
     "apuestas": 17,
@@ -493,12 +570,15 @@
    }
   },
   "2026-11-07": {
-   "apuestas": 22,
-   "aciertos": 13,
-   "beneficio": 1109,
+   "apuestas": 35,
+   "aciertos": 21,
+   "beneficio": 1363,
    "estrategias": {
-    "Valor 1X2": 125,
-    "Patrones liga x cuota": 984
+    "Fútbol · Valor 1X2": 125,
+    "Fútbol · Patrones liga x cuota": 984,
+    "NBA": 293,
+    "Tenis": -100,
+    "NHL": 61
    },
    "seguras": {
     "apuestas": 69,
@@ -506,13 +586,17 @@
    }
   },
   "2026-11-08": {
-   "apuestas": 28,
-   "aciertos": 11,
-   "beneficio": -235,
+   "apuestas": 61,
+   "aciertos": 25,
+   "beneficio": -907,
    "estrategias": {
-    "Valor 1X2": -400,
-    "Valor más/menos 2.5": -75,
-    "Patrones liga x cuota": 240
+    "Fútbol · Valor 1X2": -400,
+    "Fútbol · Valor más/menos 2.5": -75,
+    "Fútbol · Patrones liga x cuota": 240,
+    "NFL": -160,
+    "NHL": -500,
+    "Tenis": -100,
+    "NBA": 87
    },
    "seguras": {
     "apuestas": 49,
@@ -520,21 +604,67 @@
    }
   },
   "2026-11-09": {
-   "apuestas": 1,
-   "aciertos": 0,
-   "beneficio": -100,
+   "apuestas": 8,
+   "aciertos": 3,
+   "beneficio": -54,
    "estrategias": {
-    "Patrones liga x cuota": -100
+    "Fútbol · Patrones liga x cuota": -100,
+    "NBA": 346,
+    "NFL": -100,
+    "NHL": -200
+   },
+   "seguras": null
+  },
+  "2026-11-10": {
+   "apuestas": 12,
+   "aciertos": 6,
+   "beneficio": -135,
+   "estrategias": {
+    "NBA": -29,
+    "NHL": -106
+   },
+   "seguras": null
+  },
+  "2026-11-11": {
+   "apuestas": 13,
+   "aciertos": 7,
+   "beneficio": 10,
+   "estrategias": {
+    "NBA": 82,
+    "NHL": -72
+   },
+   "seguras": null
+  },
+  "2026-11-12": {
+   "apuestas": 20,
+   "aciertos": 11,
+   "beneficio": -118,
+   "estrategias": {
+    "NBA": -200,
+    "NHL": -111,
+    "NFL": 192
+   },
+   "seguras": null
+  },
+  "2026-11-13": {
+   "apuestas": 10,
+   "aciertos": 6,
+   "beneficio": 375,
+   "estrategias": {
+    "NBA": 180,
+    "NHL": 195
    },
    "seguras": null
   },
   "2026-11-14": {
-   "apuestas": 6,
-   "aciertos": 3,
-   "beneficio": -85,
+   "apuestas": 26,
+   "aciertos": 17,
+   "beneficio": 579,
    "estrategias": {
-    "Valor 1X2": -100,
-    "Patrones liga x cuota": 15
+    "Fútbol · Valor 1X2": -100,
+    "Fútbol · Patrones liga x cuota": 15,
+    "NHL": 676,
+    "NBA": -13
    },
    "seguras": {
     "apuestas": 42,
@@ -542,12 +672,16 @@
    }
   },
   "2026-11-15": {
-   "apuestas": 4,
-   "aciertos": 0,
-   "beneficio": -400,
+   "apuestas": 39,
+   "aciertos": 15,
+   "beneficio": -1326,
    "estrategias": {
-    "Valor 1X2": -100,
-    "Patrones liga x cuota": -300
+    "Fútbol · Valor 1X2": -100,
+    "Fútbol · Patrones liga x cuota": -300,
+    "NFL": -490,
+    "NBA": -322,
+    "Tenis": 56,
+    "NHL": -170
    },
    "seguras": {
     "apuestas": 1,
@@ -555,23 +689,58 @@
    }
   },
   "2026-11-16": {
-   "apuestas": 2,
-   "aciertos": 1,
-   "beneficio": -43,
+   "apuestas": 12,
+   "aciertos": 5,
+   "beneficio": -154,
    "estrategias": {
-    "Patrones liga x cuota": -43
+    "Fútbol · Patrones liga x cuota": -43,
+    "NFL": 83,
+    "NBA": -308,
+    "NHL": 114
    },
    "seguras": {
     "apuestas": 1,
     "fallos": 0
    }
   },
-  "2026-11-20": {
-   "apuestas": 4,
-   "aciertos": 2,
-   "beneficio": 1080,
+  "2026-11-17": {
+   "apuestas": 19,
+   "aciertos": 10,
+   "beneficio": -111,
    "estrategias": {
-    "Patrones liga x cuota": 1080
+    "NBA": -300,
+    "NHL": 189
+   },
+   "seguras": null
+  },
+  "2026-11-18": {
+   "apuestas": 9,
+   "aciertos": 6,
+   "beneficio": 331,
+   "estrategias": {
+    "NBA": 233,
+    "NHL": 98
+   },
+   "seguras": null
+  },
+  "2026-11-19": {
+   "apuestas": 24,
+   "aciertos": 14,
+   "beneficio": 246,
+   "estrategias": {
+    "NBA": -400,
+    "NHL": 555,
+    "NFL": 91
+   },
+   "seguras": null
+  },
+  "2026-11-20": {
+   "apuestas": 10,
+   "aciertos": 5,
+   "beneficio": 1071,
+   "estrategias": {
+    "Fútbol · Patrones liga x cuota": 1080,
+    "NBA": -9
    },
    "seguras": {
     "apuestas": 13,
@@ -579,12 +748,14 @@
    }
   },
   "2026-11-21": {
-   "apuestas": 16,
-   "aciertos": 3,
-   "beneficio": -378,
+   "apuestas": 41,
+   "aciertos": 16,
+   "beneficio": -445,
    "estrategias": {
-    "Valor 1X2": 500,
-    "Patrones liga x cuota": -878
+    "Fútbol · Valor 1X2": 500,
+    "Fútbol · Patrones liga x cuota": -878,
+    "NHL": -149,
+    "NBA": 82
    },
    "seguras": {
     "apuestas": 110,
@@ -592,13 +763,16 @@
    }
   },
   "2026-11-22": {
-   "apuestas": 23,
-   "aciertos": 7,
-   "beneficio": -470,
+   "apuestas": 59,
+   "aciertos": 23,
+   "beneficio": -722,
    "estrategias": {
-    "Valor 1X2": 200,
-    "Valor más/menos 2.5": -15,
-    "Patrones liga x cuota": -655
+    "Fútbol · Valor 1X2": 200,
+    "Fútbol · Valor más/menos 2.5": -15,
+    "Fútbol · Patrones liga x cuota": -655,
+    "NFL": -644,
+    "NBA": 229,
+    "NHL": 163
    },
    "seguras": {
     "apuestas": 36,
@@ -610,8 +784,8 @@
    "aciertos": 1,
    "beneficio": -233,
    "estrategias": {
-    "Valor más/menos 2.5": -100,
-    "Patrones liga x cuota": -133
+    "Fútbol · Valor más/menos 2.5": -100,
+    "Fútbol · Patrones liga x cuota": -133
    },
    "seguras": {
     "apuestas": 6,
@@ -623,8 +797,8 @@
    "aciertos": 1,
    "beneficio": 225,
    "estrategias": {
-    "Valor 1X2": 425,
-    "Patrones liga x cuota": -200
+    "Fútbol · Valor 1X2": 425,
+    "Fútbol · Patrones liga x cuota": -200
    },
    "seguras": {
     "apuestas": 30,
@@ -636,12 +810,350 @@
    "aciertos": 0,
    "beneficio": -100,
    "estrategias": {
-    "Patrones liga x cuota": -100
+    "Fútbol · Patrones liga x cuota": -100
    },
    "seguras": {
     "apuestas": 11,
     "fallos": 0
    }
   }
- }
+ },
+ "mercadosTodos": {
+  "Tenis · Ganador del partido": {
+   "entreno": {
+    "apuestas": 15934,
+    "acierto": 50.0,
+    "beneficio": -112476,
+    "roi": -7.06,
+    "cuotaMedia": 2.66
+   },
+   "prueba": {
+    "apuestas": 5888,
+    "acierto": 50.0,
+    "beneficio": -37207,
+    "roi": -6.32,
+    "cuotaMedia": 2.53
+   },
+   "mes": {
+    "apuestas": 624,
+    "acierto": 50.0,
+    "beneficio": -4952,
+    "roi": -7.94,
+    "cuotaMedia": 2.5
+   }
+  },
+  "MLB · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 50.0,
+    "beneficio": -14801,
+    "roi": -5.12,
+    "cuotaMedia": 1.99
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 50.0,
+    "beneficio": -8308,
+    "roi": -4.03,
+    "cuotaMedia": 1.97
+   }
+  },
+  "MLB · Hándicap": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 50.0,
+    "beneficio": -16719,
+    "roi": -5.78,
+    "cuotaMedia": 1.98
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 50.0,
+    "beneficio": -10781,
+    "roi": -5.23,
+    "cuotaMedia": 1.98
+   }
+  },
+  "MLB · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 2892,
+    "acierto": 48.5,
+    "beneficio": -11913,
+    "roi": -4.12,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 2062,
+    "acierto": 47.8,
+    "beneficio": -8527,
+    "roi": -4.14,
+    "cuotaMedia": 1.92
+   }
+  },
+  "NBA · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -34204,
+    "roi": -6.51,
+    "cuotaMedia": 2.57
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -1159,
+    "roi": -13.47,
+    "cuotaMedia": 2.28
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -3598,
+    "roi": -8.78,
+    "cuotaMedia": 2.46
+   }
+  },
+  "NBA · Hándicap": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -22332,
+    "roi": -4.25,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -416,
+    "roi": -4.83,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -1862,
+    "roi": -4.54,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NBA · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 5258,
+    "acierto": 50.0,
+    "beneficio": -22761,
+    "roi": -4.33,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 86,
+    "acierto": 50.0,
+    "beneficio": -359,
+    "roi": -4.17,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 410,
+    "acierto": 50.0,
+    "beneficio": -1686,
+    "roi": -4.11,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NFL · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 49.8,
+    "beneficio": -3455,
+    "roi": -6.06,
+    "cuotaMedia": 2.39
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 49.5,
+    "beneficio": -281,
+    "roi": -1.33,
+    "cuotaMedia": 2.21
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -2037,
+    "roi": -18.19,
+    "cuotaMedia": 2.45
+   }
+  },
+  "NFL · Hándicap": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 50.0,
+    "beneficio": -2471,
+    "roi": -4.34,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 49.5,
+    "beneficio": -921,
+    "roi": -4.35,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -444,
+    "roi": -3.97,
+    "cuotaMedia": 1.92
+   }
+  },
+  "NFL · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 570,
+    "acierto": 49.8,
+    "beneficio": -2441,
+    "roi": -4.28,
+    "cuotaMedia": 1.91
+   },
+   "prueba": {
+    "apuestas": 212,
+    "acierto": 50.0,
+    "beneficio": -976,
+    "roi": -4.6,
+    "cuotaMedia": 1.91
+   },
+   "mes": {
+    "apuestas": 112,
+    "acierto": 50.0,
+    "beneficio": -479,
+    "roi": -4.28,
+    "cuotaMedia": 1.91
+   }
+  },
+  "NHL · Ganador (moneyline)": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 50.0,
+    "beneficio": -11711,
+    "roi": -4.2,
+    "cuotaMedia": 1.98
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 50.0,
+    "beneficio": -2620,
+    "roi": -7.12,
+    "cuotaMedia": 1.99
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -2188,
+    "roi": -5.67,
+    "cuotaMedia": 2.0
+   }
+  },
+  "NHL · Hándicap": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 50.0,
+    "beneficio": -19461,
+    "roi": -6.98,
+    "cuotaMedia": 2.08
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 50.0,
+    "beneficio": -1542,
+    "roi": -4.19,
+    "cuotaMedia": 2.07
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -2197,
+    "roi": -5.69,
+    "cuotaMedia": 2.08
+   }
+  },
+  "NHL · Total de puntos/goles": {
+   "entreno": {
+    "apuestas": 2788,
+    "acierto": 48.0,
+    "beneficio": -12286,
+    "roi": -4.41,
+    "cuotaMedia": 1.92
+   },
+   "prueba": {
+    "apuestas": 368,
+    "acierto": 49.7,
+    "beneficio": -1466,
+    "roi": -3.98,
+    "cuotaMedia": 1.92
+   },
+   "mes": {
+    "apuestas": 386,
+    "acierto": 50.0,
+    "beneficio": -1660,
+    "roi": -4.3,
+    "cuotaMedia": 1.92
+   }
+  },
+  "Props jugadores · Prop de jugador": {
+   "entreno": {
+    "apuestas": 5428,
+    "acierto": 50.0,
+    "beneficio": -38030,
+    "roi": -7.01,
+    "cuotaMedia": 2.0
+   },
+   "mes": {
+    "apuestas": 5546,
+    "acierto": 50.0,
+    "beneficio": -39709,
+    "roi": -7.16,
+    "cuotaMedia": 2.0
+   }
+  },
+  "eSports · Ganador de la serie": {
+   "mes": {
+    "apuestas": 240,
+    "acierto": 50.0,
+    "beneficio": 49,
+    "roi": 0.21,
+    "cuotaMedia": 2.68
+   }
+  },
+  "Caballos · Ganador (simple gagnant)": {
+   "entreno": {
+    "apuestas": 200794,
+    "acierto": 12.4,
+    "beneficio": -4345240,
+    "roi": -21.64,
+    "cuotaMedia": 2.53
+   },
+   "prueba": {
+    "apuestas": 79672,
+    "acierto": 12.2,
+    "beneficio": -1617280,
+    "roi": -20.3,
+    "cuotaMedia": 2.55
+   }
+  },
+  "Caballos · Colocado (simple placé)": {
+   "entreno": {
+    "apuestas": 200794,
+    "acierto": 32.7,
+    "beneficio": -3618195,
+    "roi": -18.02,
+    "cuotaMedia": 1.83
+   },
+   "prueba": {
+    "apuestas": 79672,
+    "acierto": 32.2,
+    "beneficio": -1500715,
+    "roi": -18.84,
+    "cuotaMedia": 1.83
+   }
+  }
+ },
+ "apuestasFicticiasOtros": 640024
 }
