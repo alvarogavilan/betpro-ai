@@ -141,7 +141,8 @@ td.r,th.r{text-align:right}
       <tr><th>Mes (≥ 65 %, cuota 1.50)</th><th class="r">jul</th><th class="r">ago</th><th class="r">sep</th><th class="r">oct</th><th class="r">nov</th></tr>
       <tr><td>Beneficio (100 € por apuesta)</td><td class="r num bad">−50</td><td class="r num good">+200</td><td class="r num good">+350</td><td class="r num good">+1.100</td><td class="r num good">+1.100</td></tr>
     </table></div>
-    <div class="filon top"><h3>Conclusión</h3><div>Con tu método (equipos y liga de goles, 0-0 hacia el minuto 15) el gol llegó el <b>71,5 %</b> de las veces, y el modelo acertó lo que prometía (decía 65–70 %, fue 71,6 %). Eso gana <b>si entras a 1.44 o más</b>, y bien a partir de 1.50: 4 de 5 meses en verde. En el minuto 20 ya no compensa (62–64 %): hay que entrar <b>hacia el 15</b>. Faltan aquí los remates del directo; según los datos de StatsBomb, añadir la criba de 5+ remates suma ~3 puntos más. Ligas que mejor funcionaron: Tweede Divisie (77 %), 3ª checa (75–78 %), 2ª de Eslovaquia (76 %); la 3. Liga alemana, peor (59 %).</div></div>
+    <div class="filon top"><h3>⭐ Mejorado (elegido con jul–sep, comprobado a ciegas en oct–nov)</h3><div>Entrar <b>hacia el minuto 12</b> con 0-0, dando más peso al histórico de los equipos y a su racha, con listón del <b>66 %</b> y solo en <b>ligas con ≥74 % de gol en la 1ª parte</b>: <b>295 apuestas a ciegas, 75,3 % de acierto, +12,9 % a 1.50 y +8,4 % a 1.44</b> (ajuste anterior: 73 % y +9,6 %). La app ya usa este ajuste en el veredicto y en el escáner. Ojo: en el minuto 12 la cuota es algo más baja; no entres por debajo de 1.40.</div></div>
+    <div class="filon"><h3>Conclusión (ajuste anterior)</h3><div>Con tu método (equipos y liga de goles, 0-0 hacia el minuto 15) el gol llegó el <b>71,5 %</b> de las veces, y el modelo acertó lo que prometía (decía 65–70 %, fue 71,6 %). Eso gana <b>si entras a 1.44 o más</b>, y bien a partir de 1.50: 4 de 5 meses en verde. En el minuto 20 ya no compensa (62–64 %): hay que entrar <b>hacia el 15</b>. Faltan aquí los remates del directo; según los datos de StatsBomb, añadir la criba de 5+ remates suma ~3 puntos más. Ligas que mejor funcionaron: Tweede Divisie (77 %), 3ª checa (75–78 %), 2ª de Eslovaquia (76 %); la 3. Liga alemana, peor (59 %).</div></div>
     <p class="note">Cuidado: se supone que te dan la cuota indicada; en estos partidos Bet365 suele poner 1.40–1.55 hacia el minuto 15. Muestra de 5 meses: tendencia buena, no garantía.</p>
   </section>
 
@@ -711,7 +712,7 @@ td.r,th.r{text-align:right}
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
       [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
-    if (d.hist) { const h = d.hist; checks.push([h.comb >= 0.8, `Histórico ${h.estimado ? 'ESTIMADO (liga sin descanso publicado)' : 'comprobado'} (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos · racha ${pct(h.racha)} (histórico ${pct(h.todo)})${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.8 ? 'Situación de 80 %+.' : 'No llega al 80 %: con 0-0 a estas alturas casi nunca se llega.'}`]); }
+    if (d.hist) { const h = d.hist; if (h.ligaG1 != null) checks.push([h.ligaApta, `Liga: gol en la 1ª parte en el ${pct(h.ligaG1)} de sus partidos ${h.ligaApta ? '(apta: 74 % o más)' : '(por debajo del 74 % que funcionó en la prueba)'}.`]); checks.push([h.comb >= 0.66, `Histórico ${h.estimado ? 'ESTIMADO (liga sin descanso publicado)' : 'comprobado'} (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos · racha ${pct(h.racha)} (histórico ${pct(h.todo)})${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.66 ? 'Supera el 66 %: en la prueba a ciegas estos acertaron el 75 %.' : 'No llega al 66 % del método probado.'}`]); }
     const pc_ = parecidos(d, p0);
     if (pc_ && pc_.n) checks.push([pc_.w / pc_.n >= 1 / odds, `Partidos parecidos (0-0 en el ${pc_.m}', ${Math.max(0, pc_.r - 1)}-${pc_.r + 1} remates, ${pc_.txt}): de ${pc_.n}, marcaron antes del descanso ${pc_.w} (${pct(pc_.w / pc_.n)}) y no marcaron ${pc_.n - pc_.w}.` + (pc_.n2 ? ` Con 3 remates menos: ${pct(pc_.w2 / pc_.n2)} de ${pc_.n2}.` : '') + (pc_.n < 30 ? ' Muestra pequeña: tómalo con cautela.' : '')]);
     const criba = prior && actividad && ok00 && okMin;
@@ -848,8 +849,10 @@ td.r,th.r{text-align:right}
     let h2h = null;
     if (a != null && b != null) { const H = (FCidx.get(a) || []).map((i) => FC.partidos[i]).filter((p) => conHT(p) && ((p[2] === a && p[3] === b) || (p[2] === b && p[3] === a))); if (H.length) h2h = [H.filter((p) => g1(p) > 0).length, H.length]; }
     const todo = fs.reduce((s, f) => s + f.con / f.n, 0) / fs.length, racha = fs.reduce((s, f) => s + f.conU / Math.max(1, f.ult.length), 0) / fs.length, estimado = fs.some((f) => f.estimado);
-    const comb = liga + 0.3 * (eq - liga) * Math.min(1, n0 / 40) + 0.1 * (racha - todo);
-    return { liga, eq, n0, comb, h2h, m, racha, todo, estimado };
+    // Ajuste elegido con jul-sep 2026 y comprobado a ciegas en oct-nov 2026 (optimizar.py): 75,3 % de acierto.
+    const comb = liga + 0.7 * (eq - liga) * Math.min(1, n0 / 40) + 0.2 * (racha - todo);
+    const ligaG1 = L.pctGol1T != null ? L.pctGol1T / 100 : (L.goles ? 1 - Math.exp(-0.441 * L.goles) : null);
+    return { liga, eq, n0, comb, h2h, m, racha, todo, estimado, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74 };
   }
   function renderHist() {
     const out = $('hOut'); if (!out || !FC) return; out.textContent = '';
@@ -876,7 +879,7 @@ td.r,th.r{text-align:right}
 1) El ESTADÍSTICO interpreta el histórico: % de gol en la 1ª parte de cada equipo y de la liga, racha (últimos 10-15 y partidos seguidos), enfrentamientos entre ellos y qué pasó cuando iban 0-0 en este minuto.
 2) El ANALISTA DEL DIRECTO interpreta el partido: minuto, remates, a puerta, córners, ataques peligrosos y la criba.
 3) El GESTOR DE RIESGO compara la probabilidad con la cuota y decide.
-Reglas comprobadas con datos (respétalas): el histórico de los equipos solo se traslada en parte (equipos al 65-75 % rinden ~64 %); 8+ partidos seguidos con gol en la 1ª solo suben ~4 puntos; los enfrentamientos directos casi no cambian nada; los remates solos no bastan, cuentan si además es partido de goles; con 0-0 pasado el minuto 15 casi nunca se supera el 75 %. Las notas del usuario (bajas, sancionados, motivación) mueven como mucho 2-5 puntos; si no hay notas, no inventes bajas ni sancionados.
+Reglas comprobadas con datos (respétalas): el método probado a ciegas (0-0 hacia el minuto 12-15, «esperable» del histórico ≥66 % y liga con ≥74 % de gol en la 1ª parte) acertó el 75 % y ganó a cuota 1.44 o más; fuera de eso el acierto baja a 60-65 %; 8+ partidos seguidos con gol en la 1ª solo suben ~4 puntos; los enfrentamientos directos casi no cambian nada; los remates solos no bastan, cuentan si además es partido de goles; con 0-0 pasado el minuto 15 casi nunca se supera el 75 %. Las notas del usuario (bajas, sancionados, motivación) mueven como mucho 2-5 puntos; si no hay notas, no inventes bajas ni sancionados.
 Usa SOLO estos datos (no inventes otros): ${JSON.stringify(datos)}
 La probabilidad final debe quedar como mucho 5 puntos por encima de la mayor entre «probabilidadCriba» y «historicoCombinado.esperable». ENTRA solo si probabilidad × cuota ≥ 1,00 y la criba está cumplida.
 Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":número 0-1,"cuota_minima":número,"estadistico":frase,"directo":frase,"riesgo":frase,"a_favor":[2-3 frases cortas],"en_contra":[2-3 frases cortas]}`, { modelTier: 'default', cache: false });
@@ -1193,9 +1196,9 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
             const h = (A != null || B != null) ? historicoCombinado(A, B, Math.round(min)) : null;
             if (h) {
               const pmin = 1 / h.comb;
-              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
-                apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra solo si te pagan ≥ ${(pmin * 1.03).toFixed(2)} y hay 5+ remates (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
-                v: h.comb >= 0.68 ? 'ENTRA' : h.comb >= 0.6 ? 'ESPERA' : null });
+              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · liga ${h.ligaApta ? 'apta' : 'no apta'} (${h.ligaG1 != null ? pct(h.ligaG1) : '—'} gol 1ª) · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
+                apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra hacia el minuto 10-13, con 0-0, a 1.44 o más (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
+                v: h.comb >= 0.66 && h.ligaApta ? 'ENTRA' : h.comb >= 0.62 ? 'ESPERA' : null });
             } else {
               const c = libContext({ partido: `${m.local} - ${m.visitante}`, liga: m.competicion || '' });
               const g = c?.liga?.golesPorPartido;
