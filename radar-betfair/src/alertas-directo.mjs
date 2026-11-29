@@ -2,6 +2,7 @@
 // Cada pocos minutos: partidos en directo (API-Football) que van 0-0 entre el minuto 6 y el 20 -> se cruzan con la
 // biblioteca (analizador/fc.json, 266 ligas) igual que la app: liga + 0,7·(equipos − liga) + 0,2·(racha − histórico).
 // Si la probabilidad es ≥ 66 % y la liga es apta (≥ 74 % de gol en la 1ª parte), aviso por Telegram con los remates.
+// Amistosos de clubes y copas: se valoran con el histórico de cada club en su liga (media de las dos ligas).
 // Uso: API_FOOTBALL_KEY=… TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=… node src/alertas-directo.mjs [enviados.json]
 import fs from 'node:fs';
 
@@ -26,7 +27,7 @@ export function buscarEquipo(B, nombre, pais) {
     if (sc && pais && norm(B.FC.ligas[l].pais) === norm(pais)) sc += 0.5;
     if (sc > bs || (sc === bs && sc && (B.idx.get(i) || []).length > (B.idx.get(best) || []).length)) { bs = sc; best = i; }
   });
-  return bs >= 1.5 ? best : null;   // exige parecido claro (o mismo país)
+  return bs >= (pais ? 1.5 : 2) ? best : null;   // exige parecido claro (o mismo país)
 }
 const conHT = (p) => p[4] != null, g1 = (p) => p[4] + p[5];
 function cero(p, m) { if (p[8] == null) return null; const mins = p[8] ? p[8].split(',').map(Number) : []; return !mins.slice(0, g1(p)).some((x) => x < m); }
@@ -38,15 +39,18 @@ function ficha(B, t, m) {
 }
 export function probabilidad(B, a, b, m) {
   const fs_ = [a, b].map((t) => ficha(B, t, m)).filter(Boolean); if (fs_.length < 2) return null;
-  const L = B.FC.ligas[B.FC.equipos[a][1]];
-  const ks = Object.keys(L.curva || {});
-  let liga;
-  if (ks.length) { const c = L.curva[m] || L.curva[ks.reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x)]; liga = c[1] / c[0]; } else return null;
+  // Amistosos y copas: los dos equipos pueden ser de ligas distintas -> se usa la media de sus dos ligas.
+  const LL = [...new Set([B.FC.equipos[a][1], B.FC.equipos[b][1]])].map((i) => B.FC.ligas[i]);
+  const rates = LL.map((L) => { const ks = Object.keys(L.curva || {}); if (!ks.length) return null; const c = L.curva[m] || L.curva[ks.reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x)]; return c[1] / c[0]; }).filter((x) => x != null);
+  if (!rates.length) return null;
+  const liga = rates.reduce((x, y) => x + y, 0) / rates.length;
+  const g1s = LL.map((L) => (L.pctGol1T != null ? L.pctGol1T / 100 : null)).filter((x) => x != null);
+  const L = LL[0];
   const n0 = fs_.reduce((s, f) => s + f.s0, 0), eq = n0 ? fs_.reduce((s, f) => s + f.s0g, 0) / n0 : liga;
   const todo = fs_.reduce((s, f) => s + f.con / f.n, 0) / 2, racha = fs_.reduce((s, f) => s + f.conU / f.nu, 0) / 2;
   const prob = liga + 0.7 * (eq - liga) * Math.min(1, n0 / 40) + 0.2 * (racha - todo);
-  const ligaG1 = L.pctGol1T != null ? L.pctGol1T / 100 : null;
-  return { prob, ligaP: liga, eq, n0, racha, todo, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74, liga_nombre: `${L.pais} - ${L.nombre}` };
+  const ligaG1 = g1s.length ? g1s.reduce((x, y) => x + y, 0) / g1s.length : null;
+  return { prob, ligaP: liga, eq, n0, racha, todo, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74, liga_nombre: LL.map((x) => `${x.pais} - ${x.nombre}`).join(' / ') };
 }
 export function candidatos(B, fixtures) {
   const out = [];
@@ -54,8 +58,11 @@ export function candidatos(B, fixtures) {
     const m = f.fixture?.status?.elapsed, st = f.fixture?.status?.short;
     if (st !== '1H' || !(m >= 6 && m <= 20) || f.goals?.home !== 0 || f.goals?.away !== 0) continue;
     const pais = f.league?.country;
-    const a = buscarEquipo(B, f.teams?.home?.name, pais), b = buscarEquipo(B, f.teams?.away?.name, pais);
-    if (a == null || b == null || B.FC.equipos[a][1] !== B.FC.equipos[b][1]) continue;
+    const intl = /world|europe|international/i.test(pais || '');
+    const a = buscarEquipo(B, f.teams?.home?.name, intl ? null : pais), b = buscarEquipo(B, f.teams?.away?.name, intl ? null : pais);
+    if (a == null || b == null) continue;
+    const amistoso = /friendl|amistos|cup|copa|pokal|coupe|beker|trophy|shield/i.test(f.league?.name || '');
+    if (B.FC.equipos[a][1] !== B.FC.equipos[b][1] && !amistoso) continue;   // en liga, los dos deben ser de esa liga
     const r = probabilidad(B, a, b, Math.max(10, Math.min(20, m)));
     if (!r || r.prob < 0.66 || !r.ligaApta) continue;
     out.push({ id: f.fixture.id, minuto: m, liga: `${pais} - ${f.league?.name}`, local: f.teams.home.name, visitante: f.teams.away.name, ...r });
