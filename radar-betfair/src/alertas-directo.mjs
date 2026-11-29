@@ -45,9 +45,12 @@ export function buscarEquipo(B, nombre, pais) {
     return bs >= 1 ? best : null;
   };
   // Con país conocido, solo equipos de ese país; sin país (o si no hay ninguno), en todo el mundo con más exigencia.
-  if (P && !/world|europe|international/.test(P)) { const r = elegir(true); if (r != null) return r; }
+  const conocido = P && B.FC.ligas.some((L) => norm(L.pais) === P);
+  if (conocido && !/world|europe|international/.test(P)) { const r = elegir(true); if (r != null) return r; }
   const r = elegir(false);
-  return r != null && (B.nombres[r] === q || B.nombres[r].startsWith(q) || q.startsWith(B.nombres[r])) ? r : null;
+  if (r == null) return null;
+  if (P && !conocido) return B.nombres[r] === q ? r : null;   // país que no reconoce: solo nombre exacto
+  return B.nombres[r] === q || B.nombres[r].startsWith(q) || q.startsWith(B.nombres[r]) ? r : null;
 }
 const conHT = (p) => p[4] != null, g1 = (p) => p[4] + p[5];
 function cero(p, m) { if (p[8] == null) return null; const mins = p[8] ? p[8].split(',').map(Number) : []; return !mins.slice(0, g1(p)).some((x) => x < m); }
