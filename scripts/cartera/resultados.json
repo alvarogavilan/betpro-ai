@@ -1,0 +1,986 @@
+{
+ "estrategiasCandidatas": 191,
+ "apuestasPosibles": 455549,
+ "elegidasPorTemporada": {
+  "2020-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+",
+   "PRE · valor 1X2 ≥3 %"
+  ],
+  "2021-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "PRE · valor 1X2 ≥3 %"
+  ],
+  "2022-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+",
+   "PRE · valor 1X2 ≥3 %"
+  ],
+  "2023-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+",
+   "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+",
+   "PRE · valor 1X2 ≥3 %"
+  ],
+  "2024-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+",
+   "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+",
+   "PRE · valor 1X2 ≥3 %",
+   "PRE · valor 1X2 ≥5 %"
+  ],
+  "2025-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+",
+   "MLB · Total de puntos/goles · lado=menos",
+   "NBA · Ganador (moneyline) · prob=20-35 %",
+   "PRE · valor 1X2 ≥3 %",
+   "PRE · valor 1X2 ≥5 %",
+   "TEN · mejor cuota ≥4 % sobre el precio justo"
+  ],
+  "2026-07": [
+   "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9",
+   "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4",
+   "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4",
+   "MLB · Hándicap · movimiento=la línea se movió a su favor",
+   "MLB · Hándicap · rol=no favorito",
+   "NBA · Hándicap · movimiento=en su contra",
+   "NHL · Ganador (moneyline) · prob=35-50 %",
+   "NHL · Hándicap · rol=no favorito",
+   "PRE · valor 1X2 ≥3 %",
+   "PRE · valor 1X2 ≥5 %",
+   "TEN · mejor cuota ≥4 % sobre el precio justo",
+   "TEN · mejor cuota ≥6 % sobre el precio justo"
+  ]
+ },
+ "total": {
+  "apuestas": 12863,
+  "beneficio": -8403,
+  "roi": -0.65,
+  "mesesPositivos": 38,
+  "mesesNegativos": 37,
+  "gananciaMediaMesBueno": 1355,
+  "perdidaMediaMesMalo": -1619
+ },
+ "porEstrategia": {
+  "PRE · valor 1X2 ≥3 %": {
+   "apuestas": 1912,
+   "beneficio": 10727,
+   "roi": 5.61
+  },
+  "TEN · mejor cuota ≥4 % sobre el precio justo": {
+   "apuestas": 2224,
+   "beneficio": 3387,
+   "roi": 1.52
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": {
+   "apuestas": 183,
+   "beneficio": 2407,
+   "roi": 13.15
+  },
+  "PRE · valor 1X2 ≥5 %": {
+   "apuestas": 252,
+   "beneficio": 1526,
+   "roi": 6.06
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": {
+   "apuestas": 1146,
+   "beneficio": 1491,
+   "roi": 1.3
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4": {
+   "apuestas": 19,
+   "beneficio": 562,
+   "roi": 29.58
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": {
+   "apuestas": 50,
+   "beneficio": -549,
+   "roi": -10.99
+  },
+  "TEN · mejor cuota ≥6 % sobre el precio justo": {
+   "apuestas": 423,
+   "beneficio": -907,
+   "roi": -2.14
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": {
+   "apuestas": 707,
+   "beneficio": -945,
+   "roi": -1.34
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": {
+   "apuestas": 202,
+   "beneficio": -1086,
+   "roi": -5.38
+  },
+  "NBA · Hándicap · movimiento=en su contra": {
+   "apuestas": 184,
+   "beneficio": -1377,
+   "roi": -7.48
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": {
+   "apuestas": 314,
+   "beneficio": -1741,
+   "roi": -5.55
+  },
+  "NHL · Hándicap · rol=no favorito": {
+   "apuestas": 377,
+   "beneficio": -1805,
+   "roi": -4.79
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": {
+   "apuestas": 1323,
+   "beneficio": -2162,
+   "roi": -1.63
+  },
+  "NHL · Ganador (moneyline) · prob=35-50 %": {
+   "apuestas": 307,
+   "beneficio": -2246,
+   "roi": -7.32
+  },
+  "MLB · Total de puntos/goles · lado=menos": {
+   "apuestas": 1211,
+   "beneficio": -4267,
+   "roi": -3.52
+  },
+  "NBA · Ganador (moneyline) · prob=20-35 %": {
+   "apuestas": 488,
+   "beneficio": -5634,
+   "roi": -11.55
+  },
+  "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": {
+   "apuestas": 1541,
+   "beneficio": -5782,
+   "roi": -3.75
+  }
+ },
+ "meses": {
+  "2020-07": {
+   "apuestas": 87,
+   "beneficio": 1559,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -496,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -270,
+    "PRE · valor 1X2 ≥3 %": 2325
+   }
+  },
+  "2020-08": {
+   "apuestas": 25,
+   "beneficio": 860,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 160,
+    "PRE · valor 1X2 ≥3 %": 310,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": 390
+   }
+  },
+  "2020-09": {
+   "apuestas": 81,
+   "beneficio": -2371,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1460,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -604,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -307
+   }
+  },
+  "2020-10": {
+   "apuestas": 138,
+   "beneficio": -1706,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -1469,
+    "PRE · valor 1X2 ≥3 %": -190,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -47
+   }
+  },
+  "2020-11": {
+   "apuestas": 115,
+   "beneficio": 501,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": 61,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 186,
+    "PRE · valor 1X2 ≥3 %": 255
+   }
+  },
+  "2020-12": {
+   "apuestas": 212,
+   "beneficio": -1206,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -510,
+    "PRE · valor 1X2 ≥3 %": -495,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -200
+   }
+  },
+  "2021-01": {
+   "apuestas": 182,
+   "beneficio": -3792,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -1567,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -1370,
+    "PRE · valor 1X2 ≥3 %": -855
+   }
+  },
+  "2021-02": {
+   "apuestas": 165,
+   "beneficio": 387,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": -176,
+    "PRE · valor 1X2 ≥3 %": 240,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 323
+   }
+  },
+  "2021-03": {
+   "apuestas": 136,
+   "beneficio": -133,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -949,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": 276,
+    "PRE · valor 1X2 ≥3 %": 540
+   }
+  },
+  "2021-04": {
+   "apuestas": 176,
+   "beneficio": -157,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1310,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": 355,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 798
+   }
+  },
+  "2021-05": {
+   "apuestas": 152,
+   "beneficio": -142,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -359,
+    "DIR · 2ª parte más de 1.5 · descanso 1-0 · goles esp. 2.9+": 41,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 175
+   }
+  },
+  "2021-07": {
+   "apuestas": 17,
+   "beneficio": 920,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -86,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 342,
+    "PRE · valor 1X2 ≥3 %": 765
+   }
+  },
+  "2021-08": {
+   "apuestas": 145,
+   "beneficio": -1296,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -741,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -473,
+    "PRE · valor 1X2 ≥3 %": -178,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 95
+   }
+  },
+  "2021-09": {
+   "apuestas": 177,
+   "beneficio": 3239,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 24,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 142,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 333,
+    "PRE · valor 1X2 ≥3 %": 2740
+   }
+  },
+  "2021-10": {
+   "apuestas": 194,
+   "beneficio": 1900,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -760,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 168,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 762,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 1731
+   }
+  },
+  "2021-11": {
+   "apuestas": 166,
+   "beneficio": 1402,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -289,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -276,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 768,
+    "PRE · valor 1X2 ≥3 %": 1198
+   }
+  },
+  "2021-12": {
+   "apuestas": 148,
+   "beneficio": -73,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -538,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -322,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -158,
+    "PRE · valor 1X2 ≥3 %": 945
+   }
+  },
+  "2022-01": {
+   "apuestas": 166,
+   "beneficio": -3206,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -2371,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -520,
+    "PRE · valor 1X2 ≥3 %": -232,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -83
+   }
+  },
+  "2022-02": {
+   "apuestas": 178,
+   "beneficio": 158,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -1115,
+    "PRE · valor 1X2 ≥3 %": 140,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 255,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 879
+   }
+  },
+  "2022-03": {
+   "apuestas": 136,
+   "beneficio": 624,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -782,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -700,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": 563,
+    "PRE · valor 1X2 ≥3 %": 1542
+   }
+  },
+  "2022-04": {
+   "apuestas": 198,
+   "beneficio": 1940,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -671,
+    "PRE · valor 1X2 ≥3 %": -20,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 118,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 2512
+   }
+  },
+  "2022-05": {
+   "apuestas": 94,
+   "beneficio": 156,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.4-2.9": -1082,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -6,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 594,
+    "PRE · valor 1X2 ≥3 %": 650
+   }
+  },
+  "2022-07": {
+   "apuestas": 8,
+   "beneficio": -205,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -109,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -96
+   }
+  },
+  "2022-08": {
+   "apuestas": 114,
+   "beneficio": -661,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1170,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -351,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -185,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 1045
+   }
+  },
+  "2022-09": {
+   "apuestas": 67,
+   "beneficio": 252,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -283,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 57,
+    "PRE · valor 1X2 ≥3 %": 125,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 353
+   }
+  },
+  "2022-10": {
+   "apuestas": 133,
+   "beneficio": 3484,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 72,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 592,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 1261,
+    "PRE · valor 1X2 ≥3 %": 1560
+   }
+  },
+  "2022-11": {
+   "apuestas": 72,
+   "beneficio": -907,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -855,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -190,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -106,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 244
+   }
+  },
+  "2022-12": {
+   "apuestas": 46,
+   "beneficio": 865,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -307,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -136,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 433,
+    "PRE · valor 1X2 ≥3 %": 875
+   }
+  },
+  "2023-01": {
+   "apuestas": 86,
+   "beneficio": 391,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -1068,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -176,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 360,
+    "PRE · valor 1X2 ≥3 %": 1276
+   }
+  },
+  "2023-02": {
+   "apuestas": 86,
+   "beneficio": -1731,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -735,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -468,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -408,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -119
+   }
+  },
+  "2023-03": {
+   "apuestas": 68,
+   "beneficio": -6,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -770,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -236,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 417,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 583
+   }
+  },
+  "2023-04": {
+   "apuestas": 158,
+   "beneficio": -1741,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1195,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -719,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 67,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 106
+   }
+  },
+  "2023-05": {
+   "apuestas": 96,
+   "beneficio": -32,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -306,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 43,
+    "PRE · valor 1X2 ≥3 %": 50,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 182
+   }
+  },
+  "2023-06": {
+   "apuestas": 10,
+   "beneficio": -313,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -174,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -139
+   }
+  },
+  "2023-07": {
+   "apuestas": 7,
+   "beneficio": 44,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -200,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 244
+   }
+  },
+  "2023-08": {
+   "apuestas": 112,
+   "beneficio": 1059,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -421,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -41,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 130,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 184,
+    "PRE · valor 1X2 ≥3 %": 416,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 790
+   }
+  },
+  "2023-09": {
+   "apuestas": 173,
+   "beneficio": 218,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -369,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -196,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -133,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 157,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 226,
+    "PRE · valor 1X2 ≥3 %": 533
+   }
+  },
+  "2023-10": {
+   "apuestas": 133,
+   "beneficio": 614,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1060,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -119,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 85,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 315,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 328,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 1067
+   }
+  },
+  "2023-11": {
+   "apuestas": 117,
+   "beneficio": 1321,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 5,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 44,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 49,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 80,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 121,
+    "PRE · valor 1X2 ≥3 %": 1021
+   }
+  },
+  "2023-12": {
+   "apuestas": 149,
+   "beneficio": -1404,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -957,
+    "PRE · valor 1X2 ≥3 %": -482,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -285,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -62,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 44,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 338
+   }
+  },
+  "2024-01": {
+   "apuestas": 128,
+   "beneficio": 723,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -117,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -105,
+    "PRE · valor 1X2 ≥3 %": -45,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 135,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 285,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 569
+   }
+  },
+  "2024-02": {
+   "apuestas": 188,
+   "beneficio": 5197,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -257,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 71,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 227,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 812,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 1138,
+    "PRE · valor 1X2 ≥3 %": 3205
+   }
+  },
+  "2024-03": {
+   "apuestas": 156,
+   "beneficio": 3,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -200,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -174,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -139,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -61,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 168,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 409
+   }
+  },
+  "2024-04": {
+   "apuestas": 192,
+   "beneficio": 1271,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -655,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -269,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": 143,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 413,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 702,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 937
+   }
+  },
+  "2024-05": {
+   "apuestas": 120,
+   "beneficio": -2720,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -1575,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -639,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. 2.9+": -488,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -173,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -72,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 227
+   }
+  },
+  "2024-06": {
+   "apuestas": 4,
+   "beneficio": -400,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -200,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -100
+   }
+  },
+  "2024-07": {
+   "apuestas": 1,
+   "beneficio": -100,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -100
+   }
+  },
+  "2024-08": {
+   "apuestas": 108,
+   "beneficio": 1264,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -289,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -243,
+    "PRE · valor 1X2 ≥5 %": 150,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 213,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 363,
+    "PRE · valor 1X2 ≥3 %": 1070
+   }
+  },
+  "2024-09": {
+   "apuestas": 112,
+   "beneficio": -57,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -545,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -239,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -32,
+    "PRE · valor 1X2 ≥5 %": 100,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 195,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 464
+   }
+  },
+  "2024-10": {
+   "apuestas": 117,
+   "beneficio": 781,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -307,
+    "PRE · valor 1X2 ≥3 %": -247,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -98,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 14,
+    "PRE · valor 1X2 ≥5 %": 483,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 935
+   }
+  },
+  "2024-11": {
+   "apuestas": 106,
+   "beneficio": 1139,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥5 %": -260,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -196,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 65,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 198,
+    "PRE · valor 1X2 ≥3 %": 565,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 767
+   }
+  },
+  "2024-12": {
+   "apuestas": 120,
+   "beneficio": 521,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥5 %": -460,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -237,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -222,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 223,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 232,
+    "PRE · valor 1X2 ≥3 %": 985
+   }
+  },
+  "2025-01": {
+   "apuestas": 99,
+   "beneficio": -2330,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -1295,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -492,
+    "PRE · valor 1X2 ≥3 %": -337,
+    "PRE · valor 1X2 ≥5 %": -150,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -110,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 54
+   }
+  },
+  "2025-02": {
+   "apuestas": 108,
+   "beneficio": 4240,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -1059,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -79,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -66,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 334,
+    "PRE · valor 1X2 ≥5 %": 2095,
+    "PRE · valor 1X2 ≥3 %": 3015
+   }
+  },
+  "2025-03": {
+   "apuestas": 105,
+   "beneficio": -1154,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -475,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -316,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -300,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -220,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -118,
+    "PRE · valor 1X2 ≥5 %": 275
+   }
+  },
+  "2025-04": {
+   "apuestas": 123,
+   "beneficio": 1288,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -711,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -300,
+    "PRE · valor 1X2 ≥5 %": 135,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": 472,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 517,
+    "PRE · valor 1X2 ≥3 %": 1175
+   }
+  },
+  "2025-05": {
+   "apuestas": 102,
+   "beneficio": 752,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.9+": -625,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 86,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 205,
+    "PRE · valor 1X2 ≥3 %": 300,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 385,
+    "PRE · valor 1X2 ≥5 %": 400
+   }
+  },
+  "2025-06": {
+   "apuestas": 6,
+   "beneficio": -600,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -300,
+    "PRE · valor 1X2 ≥3 %": -200,
+    "PRE · valor 1X2 ≥5 %": -100
+   }
+  },
+  "2025-07": {
+   "apuestas": 567,
+   "beneficio": 2742,
+   "porEstrategia": {
+    "MLB · Total de puntos/goles · lado=menos": -952,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -100,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 3794
+   }
+  },
+  "2025-08": {
+   "apuestas": 641,
+   "beneficio": -2522,
+   "porEstrategia": {
+    "MLB · Total de puntos/goles · lado=menos": -4163,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -489,
+    "PRE · valor 1X2 ≥3 %": -110,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -66,
+    "PRE · valor 1X2 ≥5 %": -20,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 21,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": 54,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 2250
+   }
+  },
+  "2025-09": {
+   "apuestas": 643,
+   "beneficio": 1292,
+   "porEstrategia": {
+    "PRE · valor 1X2 ≥3 %": -490,
+    "PRE · valor 1X2 ≥5 %": -440,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -226,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -72,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 396,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": 452,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 740,
+    "MLB · Total de puntos/goles · lado=menos": 932
+   }
+  },
+  "2025-10": {
+   "apuestas": 321,
+   "beneficio": 3085,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -943,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -389,
+    "PRE · valor 1X2 ≥3 %": -354,
+    "MLB · Total de puntos/goles · lado=menos": 16,
+    "PRE · valor 1X2 ≥5 %": 33,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 135,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": 263,
+    "NBA · Ganador (moneyline) · prob=20-35 %": 462,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 3862
+   }
+  },
+  "2025-11": {
+   "apuestas": 205,
+   "beneficio": -5496,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -2013,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -1546,
+    "NBA · Ganador (moneyline) · prob=20-35 %": -1479,
+    "PRE · valor 1X2 ≥3 %": -415,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -141,
+    "PRE · valor 1X2 ≥5 %": -115,
+    "MLB · Total de puntos/goles · lado=menos": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -51,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 364
+   }
+  },
+  "2025-12": {
+   "apuestas": 148,
+   "beneficio": 2863,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -300,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -219,
+    "PRE · valor 1X2 ≥5 %": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -56,
+    "PRE · valor 1X2 ≥3 %": 25,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": 96,
+    "NBA · Ganador (moneyline) · prob=20-35 %": 3417
+   }
+  },
+  "2026-01": {
+   "apuestas": 313,
+   "beneficio": -3020,
+   "porEstrategia": {
+    "NBA · Ganador (moneyline) · prob=20-35 %": -1826,
+    "PRE · valor 1X2 ≥3 %": -300,
+    "PRE · valor 1X2 ≥5 %": -300,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -291,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -276,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -162,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 32,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 103
+   }
+  },
+  "2026-02": {
+   "apuestas": 330,
+   "beneficio": -6016,
+   "porEstrategia": {
+    "NBA · Ganador (moneyline) · prob=20-35 %": -2123,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -1200,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -1150,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -1001,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -400,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -141
+   }
+  },
+  "2026-03": {
+   "apuestas": 263,
+   "beneficio": -1472,
+   "porEstrategia": {
+    "NBA · Ganador (moneyline) · prob=20-35 %": -3601,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -341,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 88,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 218,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 955,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 1210
+   }
+  },
+  "2026-04": {
+   "apuestas": 315,
+   "beneficio": 1454,
+   "porEstrategia": {
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -824,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": -212,
+    "NBA · Ganador (moneyline) · prob=20-35 %": -104,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": 158,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 2437
+   }
+  },
+  "2026-05": {
+   "apuestas": 200,
+   "beneficio": 978,
+   "porEstrategia": {
+    "NBA · Ganador (moneyline) · prob=20-35 %": -575,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -257,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 186,
+    "DIR · 2ª parte más de 1.5 · descanso 3+ goles · goles esp. 2.9+": 545,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 1179
+   }
+  },
+  "2026-06": {
+   "apuestas": 139,
+   "beneficio": -781,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -977,
+    "NBA · Ganador (moneyline) · prob=20-35 %": 196
+   }
+  },
+  "2026-07": {
+   "apuestas": 205,
+   "beneficio": -1447,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -1009,
+    "TEN · mejor cuota ≥6 % sobre el precio justo": -438
+   }
+  },
+  "2026-08": {
+   "apuestas": 313,
+   "beneficio": -3780,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -1411,
+    "PRE · valor 1X2 ≥5 %": -1375,
+    "PRE · valor 1X2 ≥3 %": -520,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -415,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4": -79,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -46,
+    "TEN · mejor cuota ≥6 % sobre el precio justo": 165
+   }
+  },
+  "2026-09": {
+   "apuestas": 335,
+   "beneficio": -1756,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -2023,
+    "TEN · mejor cuota ≥6 % sobre el precio justo": -1395,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -100,
+    "NHL · Hándicap · rol=no favorito": -21,
+    "NHL · Ganador (moneyline) · prob=35-50 %": 24,
+    "PRE · valor 1X2 ≥3 %": 65,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 127,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": 388,
+    "PRE · valor 1X2 ≥5 %": 525,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4": 655
+   }
+  },
+  "2026-10": {
+   "apuestas": 737,
+   "beneficio": -362,
+   "porEstrategia": {
+    "NHL · Ganador (moneyline) · prob=35-50 %": -2041,
+    "NHL · Hándicap · rol=no favorito": -1307,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -436,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. <2.4": -100,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": -43,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4": -14,
+    "NBA · Hándicap · movimiento=en su contra": 31,
+    "TEN · mejor cuota ≥4 % sobre el precio justo": 281,
+    "PRE · valor 1X2 ≥5 %": 550,
+    "TEN · mejor cuota ≥6 % sobre el precio justo": 1156,
+    "PRE · valor 1X2 ≥3 %": 1560
+   }
+  },
+  "2026-11": {
+   "apuestas": 570,
+   "beneficio": -4795,
+   "porEstrategia": {
+    "TEN · mejor cuota ≥4 % sobre el precio justo": -2050,
+    "NBA · Hándicap · movimiento=en su contra": -1409,
+    "DIR · 2ª parte más de 1.5 · descanso 0-2 · goles esp. 2.4-2.9": -534,
+    "NHL · Hándicap · rol=no favorito": -478,
+    "TEN · mejor cuota ≥6 % sobre el precio justo": -395,
+    "NHL · Ganador (moneyline) · prob=35-50 %": -228,
+    "DIR · 2ª parte más de 1.5 · descanso 0-1 · goles esp. <2.4": -1,
+    "DIR · 2ª parte más de 1.5 · descanso 2-0 · goles esp. <2.4": 49,
+    "PRE · valor 1X2 ≥5 %": 100,
+    "PRE · valor 1X2 ≥3 %": 150
+   }
+  }
+ }
+}
