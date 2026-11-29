@@ -1,0 +1,59 @@
+partidos 55829 · apuestas ficticias 7,923,248 · grupos 11,634 · grupos >=93 % en entreno con prueba 795
+== Mercado entero (entreno -> prueba):
+  Más de 0.5 goles                    92.52% ->  93.22%  (1219 fallos en 17975)
+  Más de 1.5 goles                    74.59% ->  75.81%  (4349 fallos en 17975)
+  Menos de 3.5 goles                  71.89% ->  70.68%  (5270 fallos en 17975)
+  Menos de 4.5 goles                  86.47% ->  86.04%  (2510 fallos en 17975)
+  Menos de 5.5 goles                  94.47% ->  94.11%  (1058 fallos en 17975)
+  Gol en la 1ª parte (más de 0.5)     69.88% ->  70.85%  (5240 fallos en 17975)
+  Gol en la 2ª parte (más de 0.5)     78.00% ->  79.02%  (3771 fallos en 17975)
+  1ª parte menos de 2.5 goles         88.15% ->  87.66%  (2218 fallos en 17975)
+  2ª parte menos de 3.5 goles         94.23% ->  93.84%  (1107 fallos en 17975)
+  Doble oportunidad del favorito      76.47% ->  76.75%  (4180 fallos en 17975)
+  Gana el favorito                    50.22% ->  50.87%  (8831 fallos en 17975)
+  El favorito marca                   80.14% ->  81.68%  (3293 fallos en 17975)
+  Más de 5.5 córners                  90.88% ->  90.62%  (1584 fallos en 16882)
+  Más de 6.5 córners                  83.61% ->  83.21%  (2834 fallos en 16882)
+  Menos de 14.5 córners               91.06% ->  91.09%  (1505 fallos en 16882)
+  Menos de 15.5 córners               94.48% ->  94.62%  (909 fallos en 16882)
+  Menos de 7.5 amarillas              93.63% ->  93.58%  (1154 fallos en 17975)
+  Menos de 8.5 amarillas              97.15% ->  96.97%  (545 fallos en 17975)
+== Mejor grupo por mercado en la prueba a ciegas:
+  Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %: entreno 99.02% -> prueba 100.0% (0 fallos/282) · cuota mín 1.0 · cuota media None · benef None · meses sin fallo 23/23
+  Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2: entreno 98.63% -> prueba 99.47% (1 fallos/187) · cuota mín 1.005 · cuota media 1.01 · benef 86 · meses sin fallo 22/23
+  Menos de 15.5 córners · Grecia · favorito <45 %: entreno 97.82% -> prueba 99.44% (1 fallos/177) · cuota mín 1.006 · cuota media None · benef None · meses sin fallo 23/24
+  Más de 0.5 goles · goles esp. 3.4+ · favorito 75 %+: entreno 98.5% -> prueba 99.09% (3 fallos/330) · cuota mín 1.009 · cuota media 1.01 · benef 27 · meses sin fallo 21/24
+  Menos de 7.5 amarillas · goles esp. 3.4+ · favorito 75 %+: entreno 96.86% -> prueba 99.09% (3 fallos/330) · cuota mín 1.009 · cuota media None · benef None · meses sin fallo 21/24
+  Menos de 14.5 córners · Grecia · favorito <45 %: entreno 95.63% -> prueba 98.87% (2 fallos/177) · cuota mín 1.011 · cuota media None · benef None · meses sin fallo 22/24
+  El favorito marca · goles esp. 3.4+ · favorito 75 %+: entreno 96.11% -> prueba 98.18% (6 fallos/330) · cuota mín 1.019 · cuota media None · benef None · meses sin fallo 19/24
+  2ª parte menos de 3.5 goles · LaLiga 2 · goles esp. <2.2: entreno 97.46% -> prueba 97.86% (4 fallos/187) · cuota mín 1.022 · cuota media 1.01 · benef -217 · meses sin fallo 19/23
+  Más de 5.5 córners · 2. Bundesliga · favorito 45-55 %: entreno 94.78% -> prueba 96.8% (8 fallos/250) · cuota mín 1.033 · cuota media None · benef None · meses sin fallo 17/24
+  Doble oportunidad del favorito · goles esp. 3.4+ · favorito 75 %+: entreno 94.16% -> prueba 96.06% (13 fallos/330) · cuota mín 1.041 · cuota media 1.012 · benef -917 · meses sin fallo 15/24
+  Menos de 4.5 goles · goles esp. <2.2: entreno 94.54% -> prueba 94.17% (37 fallos/635) · cuota mín 1.062 · cuota media 1.019 · benef -2557 · meses sin fallo 7/25
+  1ª parte menos de 2.5 goles · LaLiga 2 · goles esp. <2.2: entreno 94.91% -> prueba 93.58% (12 fallos/187) · cuota mín 1.069 · cuota media 1.024 · benef -771 · meses sin fallo 13/23
+== Top 25:
+  Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %: 99.02% -> 100.0% (0/282) cuota mín 1.0 media None benef None
+  Menos de 8.5 amarillas · Eredivisie · favorito 45-55 %: 99.73% -> 100.0% (0/173) cuota mín 1.0 media None benef None
+  Menos de 8.5 amarillas · Bélgica · favorito 55-65 %: 99.05% -> 100.0% (0/144) cuota mín 1.0 media None benef None
+  Menos de 8.5 amarillas · Eredivisie: 99.59% -> 99.73% (2/729) cuota mín 1.003 media None benef None
+  Menos de 8.5 amarillas · goles esp. 3.4+ · favorito 75 %+: 98.65% -> 99.7% (1/330) cuota mín 1.003 media None benef None
+  Menos de 8.5 amarillas · Eredivisie · goles esp. 3.0-3.4: 99.82% -> 99.64% (1/275) cuota mín 1.004 media None benef None
+  Menos de 8.5 amarillas · Eredivisie · goles esp. 2.6-3.0: 99.29% -> 99.61% (1/256) cuota mín 1.004 media None benef None
+  Menos de 8.5 amarillas · Bélgica · goles esp. 3.0-3.4: 97.83% -> 99.47% (1/189) cuota mín 1.005 media None benef None
+  Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2: 98.63% -> 99.47% (1/187) cuota mín 1.005 media 1.01 benef 86
+  Menos de 8.5 amarillas · Serie A · favorito 55-65 %: 97.74% -> 99.46% (1/186) cuota mín 1.005 media None benef None
+  Menos de 15.5 córners · Grecia · favorito <45 %: 97.82% -> 99.44% (1/177) cuota mín 1.006 media None benef None
+  Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6: 98.96% -> 99.4% (3/500) cuota mín 1.006 media None benef None
+  Menos de 8.5 amarillas · League One · favorito <45 %: 98.62% -> 99.32% (4/589) cuota mín 1.007 media None benef None
+  Menos de 5.5 goles · goles esp. <2.2 · favorito 45-55 %: 97.98% -> 99.32% (1/148) cuota mín 1.007 media 1.01 benef 47
+  Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2 · favorito <45 %: 98.64% -> 99.25% (1/134) cuota mín 1.008 media 1.01 benef 33
+  Menos de 8.5 amarillas · Escocia 4 · goles esp. 2.6-3.0: 98.33% -> 99.24% (2/263) cuota mín 1.008 media None benef None
+  Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0 · favorito 55-65 %: 99.07% -> 99.23% (1/130) cuota mín 1.008 media None benef None
+  Menos de 5.5 goles · Grecia · favorito 45-55 %: 97.39% -> 99.15% (1/117) cuota mín 1.009 media 1.01 benef 17
+  Menos de 8.5 amarillas · Ligue 1 · favorito <45 %: 98.25% -> 99.12% (2/226) cuota mín 1.009 media None benef None
+  Menos de 8.5 amarillas · League Two · goles esp. 2.6-3.0: 99.06% -> 99.1% (6/666) cuota mín 1.009 media None benef None
+  Más de 0.5 goles · goles esp. 3.4+ · favorito 75 %+: 98.5% -> 99.09% (3/330) cuota mín 1.009 media 1.01 benef 27
+  Menos de 7.5 amarillas · goles esp. 3.4+ · favorito 75 %+: 96.86% -> 99.09% (3/330) cuota mín 1.009 media None benef None
+  Menos de 8.5 amarillas · National League · favorito 55-65 %: 99.72% -> 99.08% (2/218) cuota mín 1.009 media None benef None
+  Menos de 8.5 amarillas · Eredivisie · favorito <45 %: 99.49% -> 99.07% (2/215) cuota mín 1.009 media None benef None
+  Menos de 8.5 amarillas · League One · favorito 55-65 %: 99.08% -> 99.05% (2/210) cuota mín 1.01 media None benef None
