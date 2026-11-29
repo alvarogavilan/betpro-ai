@@ -1,14 +1,14 @@
 {
  "CONTROL regla fija 1X2 apertura edge>=3% cuota<=10 (22 ligas)": {
   "nombre": "CONTROL regla fija 1X2 apertura edge>=3% cuota<=10 (22 ligas)",
-  "apuestas": 2513,
-  "beneficio": 16472,
-  "roi": 6.55,
-  "cuotaMedia": 5.02,
-  "temporadasPos": 5,
+  "apuestas": 2405,
+  "beneficio": 15592,
+  "roi": 6.48,
+  "cuotaMedia": 4.99,
+  "temporadasPos": 4,
   "temporadasNeg": 2,
-  "mesesVerdes": 35,
-  "mesesRojos": 30,
+  "mesesVerdes": 32,
+  "mesesRojos": 29,
   "porTemporada": [
    {
     "temp": 2021,
@@ -45,15 +45,9 @@
     "n": 80,
     "beneficio": -1544,
     "roi": -19.3
-   },
-   {
-    "temp": 2627,
-    "n": 108,
-    "beneficio": 880,
-    "roi": 8.15
    }
   ],
-  "seROI": 4.1
+  "seROI": 4.18
  },
  "Situacional plano (sin Pinnacle) elegido a ciegas": {
   "nombre": "Situacional plano (sin Pinnacle) elegido a ciegas",

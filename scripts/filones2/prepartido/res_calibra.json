@@ -1,14 +1,14 @@
 {
  "Calibrado 1X2 base PS efectoLiga=False": {
   "nombre": "Calibrado 1X2 base PS efectoLiga=False",
-  "apuestas": 3285,
-  "beneficio": 18529,
-  "roi": 5.64,
+  "apuestas": 3242,
+  "beneficio": 19531,
+  "roi": 6.02,
   "cuotaMedia": 3.15,
   "temporadasPos": 4,
-  "temporadasNeg": 2,
+  "temporadasNeg": 1,
   "mesesVerdes": 27,
-  "mesesRojos": 27,
+  "mesesRojos": 23,
   "porTemporada": [
    {
     "temp": 2122,
@@ -49,17 +49,9 @@
     "n": 100,
     "beneficio": -2254,
     "roi": -22.54
-   },
-   {
-    "temp": 2627,
-    "regla": "edgeCal>=0.02 cuota<=4",
-    "zTrain": 2.63,
-    "n": 43,
-    "beneficio": -1002,
-    "roi": -23.3
    }
   ],
-  "seROI": 2.59
+  "seROI": 2.62
  },
  "Calibrado OU25 base PS efectoLiga=False": {
   "nombre": "Calibrado OU25 base PS efectoLiga=False",
@@ -115,14 +107,14 @@
  },
  "Calibrado 1X2 base PS efectoLiga=True": {
   "nombre": "Calibrado 1X2 base PS efectoLiga=True",
-  "apuestas": 3548,
-  "beneficio": 14534,
-  "roi": 4.1,
+  "apuestas": 3423,
+  "beneficio": 15705,
+  "roi": 4.59,
   "cuotaMedia": 3.12,
   "temporadasPos": 5,
-  "temporadasNeg": 1,
-  "mesesVerdes": 33,
-  "mesesRojos": 22,
+  "temporadasNeg": 0,
+  "mesesVerdes": 32,
+  "mesesRojos": 19,
   "porTemporada": [
    {
     "temp": 2122,
@@ -163,17 +155,9 @@
     "n": 251,
     "beneficio": 330,
     "roi": 1.31
-   },
-   {
-    "temp": 2627,
-    "regla": "edgeCal>=0.02 cuota<=4",
-    "zTrain": 2.74,
-    "n": 125,
-    "beneficio": -1171,
-    "roi": -9.37
    }
   ],
-  "seROI": 2.47
+  "seROI": 2.52
  },
  "Calibrado OU25 base PS efectoLiga=True": {
   "nombre": "Calibrado OU25 base PS efectoLiga=True",

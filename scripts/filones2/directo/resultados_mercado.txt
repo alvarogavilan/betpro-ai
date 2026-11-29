@@ -1,0 +1,85 @@
+partidos fd con cuota +/-2.5: 55962 {'Pinnacle cierre': 48495, 'Bet365 cierre': 7455, 'Pinnacle': 12} | con minutos TM: 23532 | sin cruce: 2014
+fracción de goles que quedan: {20: 0.834, 25: 0.787, 'HT': 0.554}
+
+== A (Z25), factor recalibración 0.991
+ P1:
+   todos_mercado          n= 1767 real 38.3% esperado 38.0% pts +0.3 | ROI a 1/(p·1.06) -7.2 (+4%: -3.5) cuota 2.62 meses 2/11
+   todos_mercadoRecal     n= 1767 real 38.3% esperado 37.5% pts +0.8 | ROI a 1/(p·1.06) -5.9 (+4%: -2.2) cuota 2.66 meses 3/11
+   todos_liga             n= 1767 real 38.3% esperado 35.8% pts +2.5 | ROI a 1/(p·1.06) +1.5 (+4%: +5.5) cuota 2.68 meses 6/11
+   filtro_vsLiga          n=   31 real 51.6% esperado 35.4% pts +16.2 | ROI a 1/(p·1.06) +37.3 (+4%: +42.8) cuota 2.71 meses 5/10
+   filtro_vsMercado       n=   31 real 51.6% esperado 50.7% pts +0.9 | ROI a 1/(p·1.06) -2.0 (+4%: +1.9) cuota 1.91 meses 5/10
+   filtro_vsMercadoRecal  n=   31 real 51.6% esperado 50.1% pts +1.5 | ROI a 1/(p·1.06) -0.8 (+4%: +3.2) cuota 1.93 meses 5/10
+ P2:
+   todos_mercado          n= 1734 real 36.6% esperado 37.1% pts -0.5 | ROI a 1/(p·1.06) -7.6 (+4%: -3.9) cuota 2.7 meses 3/12
+   todos_mercadoRecal     n= 1734 real 36.6% esperado 36.6% pts +0.0 | ROI a 1/(p·1.06) -6.2 (+4%: -2.5) cuota 2.74 meses 4/12
+   todos_liga             n= 1734 real 36.6% esperado 36.1% pts +0.5 | ROI a 1/(p·1.06) -3.6 (+4%: +0.2) cuota 2.65 meses 7/12
+   filtro_vsLiga          n=   23 real 52.2% esperado 36.0% pts +16.2 | ROI a 1/(p·1.06) +37.9 (+4%: +43.4) cuota 2.67 meses 5/9
+   filtro_vsMercado       n=   23 real 52.2% esperado 52.3% pts -0.1 | ROI a 1/(p·1.06) -3.9 (+4%: -0.1) cuota 1.84 meses 4/9
+   filtro_vsMercadoRecal  n=   23 real 52.2% esperado 51.7% pts +0.4 | ROI a 1/(p·1.06) -2.8 (+4%: +1.1) cuota 1.87 meses 4/9
+ P3:
+   todos_mercado          n= 1818 real 37.1% esperado 37.1% pts +0.0 | ROI a 1/(p·1.06) -6.0 (+4%: -2.2) cuota 2.67 meses 3/11
+   todos_mercadoRecal     n= 1818 real 37.1% esperado 36.6% pts +0.6 | ROI a 1/(p·1.06) -4.6 (+4%: -0.8) cuota 2.71 meses 4/11
+   todos_liga             n= 1818 real 37.1% esperado 36.1% pts +1.0 | ROI a 1/(p·1.06) -2.7 (+4%: +1.2) cuota 2.64 meses 4/11
+   filtro_vsLiga          n=   19 real 73.7% esperado 35.8% pts +37.9 | ROI a 1/(p·1.06) +95.3 (+4%: +103.1) cuota 2.68 meses 7/9
+   filtro_vsMercado       n=   19 real 73.7% esperado 50.7% pts +23.0 | ROI a 1/(p·1.06) +35.7 (+4%: +41.1) cuota 1.93 meses 6/9
+   filtro_vsMercadoRecal  n=   19 real 73.7% esperado 50.1% pts +23.5 | ROI a 1/(p·1.06) +37.3 (+4%: +42.8) cuota 1.95 meses 6/9
+
+== B (Z20), factor recalibración 0.999
+ P1:
+   todos_mercado          n= 2005 real 42.0% esperado 41.6% pts +0.4 | ROI a 1/(p·1.06) -6.2 (+4%: -2.4) cuota 2.38 meses 2/11
+   todos_mercadoRecal     n= 2005 real 42.0% esperado 41.6% pts +0.5 | ROI a 1/(p·1.06) -6.0 (+4%: -2.3) cuota 2.38 meses 2/11
+   todos_liga             n= 2005 real 42.0% esperado 39.8% pts +2.2 | ROI a 1/(p·1.06) +0.4 (+4%: +4.4) cuota 2.4 meses 6/11
+   filtro_vsLiga          n=   39 real 56.4% esperado 39.4% pts +17.0 | ROI a 1/(p·1.06) +35.0 (+4%: +40.4) cuota 2.43 meses 7/10
+   filtro_vsMercado       n=   39 real 56.4% esperado 53.7% pts +2.7 | ROI a 1/(p·1.06) +0.5 (+4%: +4.5) cuota 1.8 meses 7/10
+   filtro_vsMercadoRecal  n=   39 real 56.4% esperado 53.6% pts +2.8 | ROI a 1/(p·1.06) +0.6 (+4%: +4.6) cuota 1.81 meses 7/10
+ P2:
+   todos_mercado          n= 2010 real 40.6% esperado 40.8% pts -0.2 | ROI a 1/(p·1.06) -6.7 (+4%: -2.9) cuota 2.44 meses 2/12
+   todos_mercadoRecal     n= 2010 real 40.6% esperado 40.7% pts -0.1 | ROI a 1/(p·1.06) -6.5 (+4%: -2.8) cuota 2.44 meses 2/12
+   todos_liga             n= 2010 real 40.6% esperado 40.1% pts +0.5 | ROI a 1/(p·1.06) -3.8 (+4%: +0.1) cuota 2.38 meses 5/12
+   filtro_vsLiga          n=   31 real 58.1% esperado 40.0% pts +18.1 | ROI a 1/(p·1.06) +37.2 (+4%: +42.7) cuota 2.39 meses 7/9
+   filtro_vsMercado       n=   31 real 58.1% esperado 54.9% pts +3.2 | ROI a 1/(p·1.06) +1.1 (+4%: +5.1) cuota 1.76 meses 4/9
+   filtro_vsMercadoRecal  n=   31 real 58.1% esperado 54.8% pts +3.3 | ROI a 1/(p·1.06) +1.2 (+4%: +5.3) cuota 1.77 meses 4/9
+ P3:
+   todos_mercado          n= 2039 real 41.1% esperado 40.8% pts +0.3 | ROI a 1/(p·1.06) -5.3 (+4%: -1.5) cuota 2.42 meses 3/11
+   todos_mercadoRecal     n= 2039 real 41.1% esperado 40.8% pts +0.3 | ROI a 1/(p·1.06) -5.1 (+4%: -1.3) cuota 2.42 meses 3/11
+   todos_liga             n= 2039 real 41.1% esperado 40.2% pts +0.9 | ROI a 1/(p·1.06) -3.4 (+4%: +0.5) cuota 2.37 meses 2/11
+   filtro_vsLiga          n=   27 real 81.5% esperado 41.2% pts +40.3 | ROI a 1/(p·1.06) +87.2 (+4%: +94.6) cuota 2.33 meses 9/10
+   filtro_vsMercado       n=   27 real 81.5% esperado 56.1% pts +25.4 | ROI a 1/(p·1.06) +36.8 (+4%: +42.3) cuota 1.74 meses 7/10
+   filtro_vsMercadoRecal  n=   27 real 81.5% esperado 56.1% pts +25.4 | ROI a 1/(p·1.06) +37.0 (+4%: +42.4) cuota 1.74 meses 7/10
+
+== D (HT), factor recalibración 0.969
+ P1:
+   todos_mercado          n= 2181 real 42.8% esperado 43.4% pts -0.6 | ROI a 1/(p·1.06) -7.0 (+4%: -3.3) cuota 2.23 meses 4/12
+   todos_mercadoRecal     n= 2181 real 42.8% esperado 41.9% pts +0.9 | ROI a 1/(p·1.06) -3.6 (+4%: +0.3) cuota 2.31 meses 5/12
+   todos_liga             n= 2181 real 42.8% esperado 41.0% pts +1.8 | ROI a 1/(p·1.06) -1.3 (+4%: +2.7) cuota 2.32 meses 6/12
+   filtro_vsLiga          n=  127 real 51.2% esperado 39.1% pts +12.1 | ROI a 1/(p·1.06) +23.3 (+4%: +28.2) cuota 2.43 meses 8/10
+   filtro_vsMercado       n=  127 real 51.2% esperado 47.6% pts +3.6 | ROI a 1/(p·1.06) +0.8 (+4%: +4.8) cuota 2.03 meses 6/10
+   filtro_vsMercadoRecal  n=  127 real 51.2% esperado 46.0% pts +5.2 | ROI a 1/(p·1.06) +4.3 (+4%: +8.5) cuota 2.1 meses 6/10
+ P2:
+   todos_mercado          n= 2217 real 41.1% esperado 42.5% pts -1.4 | ROI a 1/(p·1.06) -8.7 (+4%: -5.0) cuota 2.27 meses 1/12
+   todos_mercadoRecal     n= 2217 real 41.1% esperado 41.0% pts +0.1 | ROI a 1/(p·1.06) -5.3 (+4%: -1.5) cuota 2.36 meses 3/12
+   todos_liga             n= 2217 real 41.1% esperado 41.1% pts +0.0 | ROI a 1/(p·1.06) -5.2 (+4%: -1.4) cuota 2.32 meses 4/12
+   filtro_vsLiga          n=   93 real 49.5% esperado 39.7% pts +9.7 | ROI a 1/(p·1.06) +18.2 (+4%: +22.9) cuota 2.4 meses 8/10
+   filtro_vsMercado       n=   93 real 49.5% esperado 46.8% pts +2.7 | ROI a 1/(p·1.06) -1.5 (+4%: +2.5) cuota 2.06 meses 5/10
+   filtro_vsMercadoRecal  n=   93 real 49.5% esperado 45.2% pts +4.2 | ROI a 1/(p·1.06) +2.0 (+4%: +6.1) cuota 2.13 meses 5/10
+ P3:
+   todos_mercado          n= 2917 real 44.1% esperado 44.1% pts -0.0 | ROI a 1/(p·1.06) -5.7 (+4%: -2.0) cuota 2.18 meses 2/15
+   todos_mercadoRecal     n= 2917 real 44.1% esperado 42.5% pts +1.5 | ROI a 1/(p·1.06) -2.3 (+4%: +1.6) cuota 2.27 meses 3/15
+   todos_liga             n= 2917 real 44.1% esperado 41.4% pts +2.6 | ROI a 1/(p·1.06) +0.5 (+4%: +4.5) cuota 2.3 meses 8/15
+   filtro_vsLiga          n=  179 real 46.4% esperado 39.5% pts +6.9 | ROI a 1/(p·1.06) +11.7 (+4%: +16.2) cuota 2.41 meses 10/14
+   filtro_vsMercado       n=  179 real 46.4% esperado 48.1% pts -1.7 | ROI a 1/(p·1.06) -9.5 (+4%: -5.9) cuota 2.0 meses 6/14
+   filtro_vsMercadoRecal  n=  179 real 46.4% esperado 46.5% pts -0.1 | ROI a 1/(p·1.06) -6.4 (+4%: -2.7) cuota 2.07 meses 6/14
+
+== Puntos sobre mercado recalibrado por tramo del filtro de equipos (d = prob_equipos - liga)
+ A d en [-1,0): P1 n=945 pts -0.4 ROI -8.8 | P2 n=935 pts -0.5 ROI -7.5 | P3 n=1015 pts +0.1 ROI -5.1
+ A d en [0,0.03): P1 n=449 pts +1.0 ROI -5.1 | P2 n=448 pts -0.5 ROI -7.8 | P3 n=489 pts +1.4 ROI -2.9
+ A d en [0.03,0.05): P1 n=201 pts +6.1 ROI +6.1 | P2 n=192 pts +4.4 ROI +4.7 | P3 n=170 pts -2.0 ROI -11.7
+ A d en [0.05,1): P1 n=172 pts +0.5 ROI -6.2 | P2 n=159 pts -0.8 ROI -7.6 | P3 n=144 pts +3.9 ROI +1.9
+ B d en [-1,0): P1 n=1051 pts -0.6 ROI -8.5 | P2 n=1057 pts -1.3 ROI -9.3 | P3 n=1120 pts +0.0 ROI -5.0
+ B d en [0,0.03): P1 n=519 pts +0.9 ROI -5.2 | P2 n=533 pts +0.7 ROI -4.4 | P3 n=545 pts +0.8 ROI -4.9
+ B d en [0.03,0.05): P1 n=226 pts +4.8 ROI +3.3 | P2 n=235 pts +4.2 ROI +3.0 | P3 n=203 pts -1.8 ROI -10.3
+ B d en [0.05,1): P1 n=209 pts +0.5 ROI -5.5 | P2 n=185 pts -1.3 ROI -8.9 | P3 n=171 pts +3.3 ROI -0.5
+ D d en [-1,0): P1 n=1007 pts +1.9 ROI -1.4 | P2 n=1156 pts +1.2 ROI -1.6 | P3 n=1343 pts +2.6 ROI +0.7
+ D d en [0,0.03): P1 n=748 pts +1.1 ROI -3.4 | P2 n=746 pts -2.0 ROI -11.2 | P3 n=1079 pts +0.6 ROI -4.9
+ D d en [0.03,0.05): P1 n=299 pts -4.5 ROI -14.9 | P2 n=222 pts +0.1 ROI -7.1 | P3 n=316 pts +1.0 ROI -3.7
+ D d en [0.05,1): P1 n=127 pts +5.2 ROI +4.3 | P2 n=93 pts +4.2 ROI +2.0 | P3 n=179 pts -0.1 ROI -6.4
