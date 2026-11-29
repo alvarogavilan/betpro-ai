@@ -1,0 +1,1721 @@
+{
+ "extra": {
+  "entrenamiento": "hasta 2020-12-31",
+  "prueba": "desde 2021-01-01",
+  "umbralesEntreno": {
+   "0%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "2%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "4%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "6%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "8%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "10%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "15%": {
+    "apuestas": 0,
+    "aciertos": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  },
+  "umbralElegido": "0%",
+  "prueba_resultado": {
+   "apuestas": 481,
+   "aciertos": 139,
+   "acierto": 28.9,
+   "beneficio": -559,
+   "roi": -1.16,
+   "cuotaMedia": 4.14
+  },
+  "pruebaTodosUmbrales": {
+   "0%": {
+    "apuestas": 481,
+    "aciertos": 139,
+    "acierto": 28.9,
+    "beneficio": -559,
+    "roi": -1.16,
+    "cuotaMedia": 4.14
+   },
+   "2%": {
+    "apuestas": 327,
+    "aciertos": 91,
+    "acierto": 27.8,
+    "beneficio": 509,
+    "roi": 1.56,
+    "cuotaMedia": 4.36
+   },
+   "4%": {
+    "apuestas": 222,
+    "aciertos": 65,
+    "acierto": 29.3,
+    "beneficio": 2459,
+    "roi": 11.08,
+    "cuotaMedia": 4.48
+   },
+   "6%": {
+    "apuestas": 163,
+    "aciertos": 43,
+    "acierto": 26.4,
+    "beneficio": 516,
+    "roi": 3.17,
+    "cuotaMedia": 4.68
+   },
+   "8%": {
+    "apuestas": 124,
+    "aciertos": 29,
+    "acierto": 23.4,
+    "beneficio": -1174,
+    "roi": -9.47,
+    "cuotaMedia": 4.76
+   },
+   "10%": {
+    "apuestas": 94,
+    "aciertos": 20,
+    "acierto": 21.3,
+    "beneficio": -1129,
+    "roi": -12.01,
+    "cuotaMedia": 4.86
+   },
+   "15%": {
+    "apuestas": 47,
+    "aciertos": 8,
+    "acierto": 17.0,
+    "beneficio": 443,
+    "roi": 9.43,
+    "cuotaMedia": 5.74
+   }
+  },
+  "porMercado": {
+   "X": {
+    "apuestas": 127,
+    "acierto": 22.8,
+    "beneficio": -900
+   },
+   "2": {
+    "apuestas": 193,
+    "acierto": 23.8,
+    "beneficio": -1722
+   },
+   "1": {
+    "apuestas": 161,
+    "acierto": 39.8,
+    "beneficio": 2063
+   }
+  },
+  "meses": {
+   "2025-08": {
+    "apuestas": 148,
+    "acierto": 37.8,
+    "beneficio": 3842
+   },
+   "2025-09": {
+    "apuestas": 152,
+    "acierto": 24.3,
+    "beneficio": -2811
+   },
+   "2025-10": {
+    "apuestas": 175,
+    "acierto": 26.3,
+    "beneficio": -990
+   },
+   "2025-11": {
+    "apuestas": 3,
+    "acierto": 0.0,
+    "beneficio": -300
+   },
+   "2025-12": {
+    "apuestas": 3,
+    "acierto": 0.0,
+    "beneficio": -300
+   }
+  },
+  "dias": {
+   "2025-08-15": {
+    "apuestas": 4,
+    "beneficio": 185
+   },
+   "2025-08-16": {
+    "apuestas": 21,
+    "beneficio": 1158
+   },
+   "2025-08-17": {
+    "apuestas": 22,
+    "beneficio": 773
+   },
+   "2025-08-18": {
+    "apuestas": 4,
+    "beneficio": -155
+   },
+   "2025-08-19": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-08-20": {
+    "apuestas": 4,
+    "beneficio": 10
+   },
+   "2025-08-22": {
+    "apuestas": 1,
+    "beneficio": 320
+   },
+   "2025-08-23": {
+    "apuestas": 15,
+    "beneficio": 260
+   },
+   "2025-08-24": {
+    "apuestas": 25,
+    "beneficio": 50
+   },
+   "2025-08-25": {
+    "apuestas": 9,
+    "beneficio": 580
+   },
+   "2025-08-29": {
+    "apuestas": 2,
+    "beneficio": 300
+   },
+   "2025-08-30": {
+    "apuestas": 13,
+    "beneficio": -50
+   },
+   "2025-08-31": {
+    "apuestas": 27,
+    "beneficio": 511
+   },
+   "2025-09-12": {
+    "apuestas": 5,
+    "beneficio": -500
+   },
+   "2025-09-13": {
+    "apuestas": 15,
+    "beneficio": -250
+   },
+   "2025-09-14": {
+    "apuestas": 21,
+    "beneficio": -847
+   },
+   "2025-09-15": {
+    "apuestas": 4,
+    "beneficio": 226
+   },
+   "2025-09-17": {
+    "apuestas": 1,
+    "beneficio": 275
+   },
+   "2025-09-18": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-09-19": {
+    "apuestas": 5,
+    "beneficio": -212
+   },
+   "2025-09-20": {
+    "apuestas": 23,
+    "beneficio": -824
+   },
+   "2025-09-21": {
+    "apuestas": 23,
+    "beneficio": -750
+   },
+   "2025-09-22": {
+    "apuestas": 7,
+    "beneficio": 70
+   },
+   "2025-09-23": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-09-24": {
+    "apuestas": 5,
+    "beneficio": 416
+   },
+   "2025-09-25": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-09-26": {
+    "apuestas": 6,
+    "beneficio": -600
+   },
+   "2025-09-27": {
+    "apuestas": 8,
+    "beneficio": -225
+   },
+   "2025-09-28": {
+    "apuestas": 18,
+    "beneficio": 1309
+   },
+   "2025-09-29": {
+    "apuestas": 6,
+    "beneficio": -399
+   },
+   "2025-10-02": {
+    "apuestas": 2,
+    "beneficio": 100
+   },
+   "2025-10-03": {
+    "apuestas": 2,
+    "beneficio": 100
+   },
+   "2025-10-04": {
+    "apuestas": 9,
+    "beneficio": 170
+   },
+   "2025-10-05": {
+    "apuestas": 15,
+    "beneficio": -1200
+   },
+   "2025-10-06": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-10-09": {
+    "apuestas": 1,
+    "beneficio": 190
+   },
+   "2025-10-10": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-10-11": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-10-12": {
+    "apuestas": 10,
+    "beneficio": 980
+   },
+   "2025-10-13": {
+    "apuestas": 1,
+    "beneficio": 240
+   },
+   "2025-10-15": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-10-16": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-10-17": {
+    "apuestas": 6,
+    "beneficio": 48
+   },
+   "2025-10-18": {
+    "apuestas": 18,
+    "beneficio": -348
+   },
+   "2025-10-19": {
+    "apuestas": 19,
+    "beneficio": 883
+   },
+   "2025-10-20": {
+    "apuestas": 4,
+    "beneficio": 250
+   },
+   "2025-10-21": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-10-22": {
+    "apuestas": 6,
+    "beneficio": -600
+   },
+   "2025-10-23": {
+    "apuestas": 3,
+    "beneficio": 225
+   },
+   "2025-10-24": {
+    "apuestas": 6,
+    "beneficio": -240
+   },
+   "2025-10-25": {
+    "apuestas": 23,
+    "beneficio": -585
+   },
+   "2025-10-26": {
+    "apuestas": 28,
+    "beneficio": 202
+   },
+   "2025-10-27": {
+    "apuestas": 8,
+    "beneficio": -5
+   },
+   "2025-10-28": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-10-30": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-11-24": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-11-28": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-11-29": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-12-04": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-12-07": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-12-08": {
+    "apuestas": 1,
+    "beneficio": -100
+   }
+  },
+  "mesesPositivos": 1,
+  "mesesTotales": 5,
+  "ejemplos": [
+   {
+    "fecha": "2025-10-16",
+    "liga": "Brazil - Serie A",
+    "partido": "Santos - Corinthians",
+    "mercado": "2",
+    "cuotaB365": 3.3,
+    "probReal": 0.312,
+    "gana": false
+   },
+   {
+    "fecha": "2025-10-18",
+    "liga": "Brazil - Serie A",
+    "partido": "Corinthians - Atletico-MG",
+    "mercado": "X",
+    "cuotaB365": 3.3,
+    "probReal": 0.303,
+    "gana": false
+   },
+   {
+    "fecha": "2025-10-20",
+    "liga": "Brazil - Serie A",
+    "partido": "Juventude - Bragantino",
+    "mercado": "1",
+    "cuotaB365": 3.2,
+    "probReal": 0.328,
+    "gana": true
+   },
+   {
+    "fecha": "2025-10-20",
+    "liga": "Brazil - Serie A",
+    "partido": "Vasco - Fluminense",
+    "mercado": "1",
+    "cuotaB365": 3.3,
+    "probReal": 0.338,
+    "gana": true
+   },
+   {
+    "fecha": "2025-10-25",
+    "liga": "Brazil - Serie A",
+    "partido": "Atletico-MG - Ceara",
+    "mercado": "X",
+    "cuotaB365": 3.5,
+    "probReal": 0.303,
+    "gana": false
+   },
+   {
+    "fecha": "2025-10-25",
+    "liga": "Brazil - Serie A",
+    "partido": "Fluminense - Internacional",
+    "mercado": "2",
+    "cuotaB365": 6.0,
+    "probReal": 0.212,
+    "gana": false
+   },
+   {
+    "fecha": "2025-10-26",
+    "liga": "Brazil - Serie A",
+    "partido": "Botafogo RJ - Santos",
+    "mercado": "X",
+    "cuotaB365": 4.0,
+    "probReal": 0.269,
+    "gana": true
+   },
+   {
+    "fecha": "2025-10-26",
+    "liga": "Brazil - Serie A",
+    "partido": "Botafogo RJ - Santos",
+    "mercado": "2",
+    "cuotaB365": 5.25,
+    "probReal": 0.204,
+    "gana": false
+   },
+   {
+    "fecha": "2025-10-26",
+    "liga": "Brazil - Serie A",
+    "partido": "Gremio - Juventude",
+    "mercado": "1",
+    "cuotaB365": 1.75,
+    "probReal": 0.579,
+    "gana": true
+   },
+   {
+    "fecha": "2025-10-26",
+    "liga": "Brazil - Serie A",
+    "partido": "Bragantino - Vasco",
+    "mercado": "2",
+    "cuotaB365": 3.5,
+    "probReal": 0.31,
+    "gana": true
+   },
+   {
+    "fecha": "2025-11-24",
+    "liga": "Brazil - Serie A",
+    "partido": "Mirassol - Ceara",
+    "mercado": "X",
+    "cuotaB365": 3.6,
+    "probReal": 0.279,
+    "gana": false
+   },
+   {
+    "fecha": "2025-11-28",
+    "liga": "Brazil - Serie A",
+    "partido": "Vasco - Internacional",
+    "mercado": "2",
+    "cuotaB365": 3.2,
+    "probReal": 0.315,
+    "gana": false
+   },
+   {
+    "fecha": "2025-11-29",
+    "liga": "Brazil - Serie A",
+    "partido": "Vitoria - Mirassol",
+    "mercado": "X",
+    "cuotaB365": 3.3,
+    "probReal": 0.303,
+    "gana": false
+   },
+   {
+    "fecha": "2025-12-04",
+    "liga": "Brazil - Serie A",
+    "partido": "Atletico-MG - Palmeiras",
+    "mercado": "1",
+    "cuotaB365": 3.7,
+    "probReal": 0.279,
+    "gana": false
+   },
+   {
+    "fecha": "2025-12-07",
+    "liga": "Brazil - Serie A",
+    "partido": "Fluminense - Bahia",
+    "mercado": "2",
+    "cuotaB365": 4.75,
+    "probReal": 0.213,
+    "gana": false
+   }
+  ]
+ },
+ "principal": {
+  "entrenamiento": "hasta 2025-06-30",
+  "prueba": "desde 2025-07-01",
+  "umbralesEntreno": {
+   "0%": {
+    "apuestas": 1787,
+    "aciertos": 541,
+    "acierto": 30.3,
+    "beneficio": -6802,
+    "roi": -3.81,
+    "cuotaMedia": 3.78
+   },
+   "2%": {
+    "apuestas": 1259,
+    "aciertos": 342,
+    "acierto": 27.2,
+    "beneficio": -14266,
+    "roi": -11.33,
+    "cuotaMedia": 3.98
+   },
+   "4%": {
+    "apuestas": 1001,
+    "aciertos": 264,
+    "acierto": 26.4,
+    "beneficio": -13519,
+    "roi": -13.51,
+    "cuotaMedia": 4.08
+   },
+   "6%": {
+    "apuestas": 860,
+    "aciertos": 221,
+    "acierto": 25.7,
+    "beneficio": -12544,
+    "roi": -14.59,
+    "cuotaMedia": 4.18
+   },
+   "8%": {
+    "apuestas": 786,
+    "aciertos": 196,
+    "acierto": 24.9,
+    "beneficio": -11434,
+    "roi": -14.55,
+    "cuotaMedia": 4.27
+   },
+   "10%": {
+    "apuestas": 705,
+    "aciertos": 172,
+    "acierto": 24.4,
+    "beneficio": -10592,
+    "roi": -15.02,
+    "cuotaMedia": 4.33
+   },
+   "15%": {
+    "apuestas": 595,
+    "aciertos": 137,
+    "acierto": 23.0,
+    "beneficio": -8877,
+    "roi": -14.92,
+    "cuotaMedia": 4.58
+   }
+  },
+  "umbralElegido": "0%",
+  "prueba_resultado": {
+   "apuestas": 1693,
+   "aciertos": 571,
+   "acierto": 33.7,
+   "beneficio": -11909,
+   "roi": -7.03,
+   "cuotaMedia": 3.38
+  },
+  "pruebaTodosUmbrales": {
+   "0%": {
+    "apuestas": 1693,
+    "aciertos": 571,
+    "acierto": 33.7,
+    "beneficio": -11909,
+    "roi": -7.03,
+    "cuotaMedia": 3.38
+   },
+   "2%": {
+    "apuestas": 1185,
+    "aciertos": 404,
+    "acierto": 34.1,
+    "beneficio": -10015,
+    "roi": -8.45,
+    "cuotaMedia": 3.39
+   },
+   "4%": {
+    "apuestas": 997,
+    "aciertos": 346,
+    "acierto": 34.7,
+    "beneficio": -8148,
+    "roi": -8.17,
+    "cuotaMedia": 3.36
+   },
+   "6%": {
+    "apuestas": 869,
+    "aciertos": 298,
+    "acierto": 34.3,
+    "beneficio": -7287,
+    "roi": -8.39,
+    "cuotaMedia": 3.39
+   },
+   "8%": {
+    "apuestas": 793,
+    "aciertos": 266,
+    "acierto": 33.5,
+    "beneficio": -6936,
+    "roi": -8.75,
+    "cuotaMedia": 3.42
+   },
+   "10%": {
+    "apuestas": 711,
+    "aciertos": 239,
+    "acierto": 33.6,
+    "beneficio": -4617,
+    "roi": -6.49,
+    "cuotaMedia": 3.48
+   },
+   "15%": {
+    "apuestas": 558,
+    "aciertos": 179,
+    "acierto": 32.1,
+    "beneficio": -3083,
+    "roi": -5.53,
+    "cuotaMedia": 3.6
+   }
+  },
+  "porMercado": {
+   "Menos de 2.5": {
+    "apuestas": 307,
+    "acierto": 45.3,
+    "beneficio": -1473
+   },
+   "2": {
+    "apuestas": 319,
+    "acierto": 21.3,
+    "beneficio": -3555
+   },
+   "1": {
+    "apuestas": 157,
+    "acierto": 29.9,
+    "beneficio": -1978
+   },
+   "Más de 2.5": {
+    "apuestas": 359,
+    "acierto": 46.5,
+    "beneficio": -2842
+   },
+   "X": {
+    "apuestas": 551,
+    "acierto": 27.2,
+    "beneficio": -2061
+   }
+  },
+  "meses": {
+   "2025-08": {
+    "apuestas": 164,
+    "acierto": 39.6,
+    "beneficio": 1707
+   },
+   "2025-09": {
+    "apuestas": 131,
+    "acierto": 32.1,
+    "beneficio": -1061
+   },
+   "2025-10": {
+    "apuestas": 211,
+    "acierto": 28.9,
+    "beneficio": -4224
+   },
+   "2025-11": {
+    "apuestas": 133,
+    "acierto": 30.1,
+    "beneficio": -3479
+   },
+   "2025-12": {
+    "apuestas": 98,
+    "acierto": 36.7,
+    "beneficio": 2199
+   },
+   "2026-01": {
+    "apuestas": 89,
+    "acierto": 41.6,
+    "beneficio": 1189
+   },
+   "2026-02": {
+    "apuestas": 101,
+    "acierto": 30.7,
+    "beneficio": -1898
+   },
+   "2026-03": {
+    "apuestas": 110,
+    "acierto": 37.3,
+    "beneficio": 154
+   },
+   "2026-04": {
+    "apuestas": 192,
+    "acierto": 37.5,
+    "beneficio": 426
+   },
+   "2026-05": {
+    "apuestas": 40,
+    "acierto": 25.0,
+    "beneficio": -1777
+   },
+   "2026-08": {
+    "apuestas": 96,
+    "acierto": 27.1,
+    "beneficio": -2698
+   },
+   "2026-09": {
+    "apuestas": 111,
+    "acierto": 37.8,
+    "beneficio": -1522
+   },
+   "2026-10": {
+    "apuestas": 142,
+    "acierto": 36.6,
+    "beneficio": 2274
+   },
+   "2026-11": {
+    "apuestas": 75,
+    "acierto": 21.3,
+    "beneficio": -3199
+   }
+  },
+  "dias": {
+   "2025-08-02": {
+    "apuestas": 10,
+    "beneficio": -365
+   },
+   "2025-08-09": {
+    "apuestas": 12,
+    "beneficio": 755
+   },
+   "2025-08-10": {
+    "apuestas": 7,
+    "beneficio": 370
+   },
+   "2025-08-11": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-08-16": {
+    "apuestas": 32,
+    "beneficio": 569
+   },
+   "2025-08-17": {
+    "apuestas": 3,
+    "beneficio": 40
+   },
+   "2025-08-18": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-08-19": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-08-20": {
+    "apuestas": 3,
+    "beneficio": 70
+   },
+   "2025-08-23": {
+    "apuestas": 23,
+    "beneficio": 411
+   },
+   "2025-08-24": {
+    "apuestas": 17,
+    "beneficio": -235
+   },
+   "2025-08-25": {
+    "apuestas": 6,
+    "beneficio": 185
+   },
+   "2025-08-30": {
+    "apuestas": 20,
+    "beneficio": 495
+   },
+   "2025-08-31": {
+    "apuestas": 24,
+    "beneficio": 112
+   },
+   "2025-09-01": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-09-06": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-09-08": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-09-13": {
+    "apuestas": 14,
+    "beneficio": -642
+   },
+   "2025-09-14": {
+    "apuestas": 19,
+    "beneficio": 448
+   },
+   "2025-09-15": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-09-19": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-09-20": {
+    "apuestas": 27,
+    "beneficio": -750
+   },
+   "2025-09-21": {
+    "apuestas": 21,
+    "beneficio": 1095
+   },
+   "2025-09-22": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-09-24": {
+    "apuestas": 4,
+    "beneficio": 373
+   },
+   "2025-09-26": {
+    "apuestas": 1,
+    "beneficio": 260
+   },
+   "2025-09-27": {
+    "apuestas": 16,
+    "beneficio": -1427
+   },
+   "2025-09-28": {
+    "apuestas": 9,
+    "beneficio": 450
+   },
+   "2025-09-29": {
+    "apuestas": 8,
+    "beneficio": 7
+   },
+   "2025-09-30": {
+    "apuestas": 2,
+    "beneficio": 125
+   },
+   "2025-10-01": {
+    "apuestas": 1,
+    "beneficio": 225
+   },
+   "2025-10-03": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-10-04": {
+    "apuestas": 22,
+    "beneficio": -150
+   },
+   "2025-10-05": {
+    "apuestas": 17,
+    "beneficio": -1240
+   },
+   "2025-10-06": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-10-11": {
+    "apuestas": 2,
+    "beneficio": -20
+   },
+   "2025-10-18": {
+    "apuestas": 33,
+    "beneficio": -124
+   },
+   "2025-10-19": {
+    "apuestas": 11,
+    "beneficio": -219
+   },
+   "2025-10-20": {
+    "apuestas": 2,
+    "beneficio": 275
+   },
+   "2025-10-24": {
+    "apuestas": 3,
+    "beneficio": 110
+   },
+   "2025-10-25": {
+    "apuestas": 76,
+    "beneficio": -2094
+   },
+   "2025-10-26": {
+    "apuestas": 34,
+    "beneficio": -704
+   },
+   "2025-10-27": {
+    "apuestas": 4,
+    "beneficio": 317
+   },
+   "2025-10-29": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-10-31": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-11-01": {
+    "apuestas": 11,
+    "beneficio": -465
+   },
+   "2025-11-02": {
+    "apuestas": 16,
+    "beneficio": 338
+   },
+   "2025-11-03": {
+    "apuestas": 4,
+    "beneficio": -90
+   },
+   "2025-11-05": {
+    "apuestas": 3,
+    "beneficio": -110
+   },
+   "2025-11-06": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-11-08": {
+    "apuestas": 12,
+    "beneficio": -890
+   },
+   "2025-11-09": {
+    "apuestas": 14,
+    "beneficio": -640
+   },
+   "2025-11-10": {
+    "apuestas": 1,
+    "beneficio": 230
+   },
+   "2025-11-15": {
+    "apuestas": 4,
+    "beneficio": -90
+   },
+   "2025-11-22": {
+    "apuestas": 38,
+    "beneficio": -1455
+   },
+   "2025-11-23": {
+    "apuestas": 8,
+    "beneficio": 28
+   },
+   "2025-11-24": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-11-26": {
+    "apuestas": 2,
+    "beneficio": 295
+   },
+   "2025-11-27": {
+    "apuestas": 1,
+    "beneficio": 90
+   },
+   "2025-11-29": {
+    "apuestas": 8,
+    "beneficio": -627
+   },
+   "2025-11-30": {
+    "apuestas": 8,
+    "beneficio": 207
+   },
+   "2025-12-01": {
+    "apuestas": 4,
+    "beneficio": 170
+   },
+   "2025-12-03": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-12-05": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2025-12-06": {
+    "apuestas": 8,
+    "beneficio": 360
+   },
+   "2025-12-07": {
+    "apuestas": 12,
+    "beneficio": 455
+   },
+   "2025-12-08": {
+    "apuestas": 15,
+    "beneficio": 40
+   },
+   "2025-12-13": {
+    "apuestas": 3,
+    "beneficio": 385
+   },
+   "2025-12-14": {
+    "apuestas": 6,
+    "beneficio": -249
+   },
+   "2025-12-15": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2025-12-20": {
+    "apuestas": 3,
+    "beneficio": 75
+   },
+   "2025-12-21": {
+    "apuestas": 10,
+    "beneficio": -57
+   },
+   "2025-12-26": {
+    "apuestas": 5,
+    "beneficio": 25
+   },
+   "2025-12-27": {
+    "apuestas": 24,
+    "beneficio": 1145
+   },
+   "2025-12-29": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2025-12-30": {
+    "apuestas": 1,
+    "beneficio": 550
+   },
+   "2026-01-01": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-01-03": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-01-04": {
+    "apuestas": 5,
+    "beneficio": 425
+   },
+   "2026-01-05": {
+    "apuestas": 2,
+    "beneficio": 3
+   },
+   "2026-01-07": {
+    "apuestas": 1,
+    "beneficio": 450
+   },
+   "2026-01-10": {
+    "apuestas": 2,
+    "beneficio": 100
+   },
+   "2026-01-11": {
+    "apuestas": 5,
+    "beneficio": 380
+   },
+   "2026-01-17": {
+    "apuestas": 7,
+    "beneficio": -360
+   },
+   "2026-01-18": {
+    "apuestas": 7,
+    "beneficio": -185
+   },
+   "2026-01-24": {
+    "apuestas": 27,
+    "beneficio": -519
+   },
+   "2026-01-25": {
+    "apuestas": 17,
+    "beneficio": 595
+   },
+   "2026-01-26": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-01-27": {
+    "apuestas": 4,
+    "beneficio": -50
+   },
+   "2026-01-30": {
+    "apuestas": 1,
+    "beneficio": 200
+   },
+   "2026-01-31": {
+    "apuestas": 6,
+    "beneficio": 650
+   },
+   "2026-02-01": {
+    "apuestas": 3,
+    "beneficio": -100
+   },
+   "2026-02-07": {
+    "apuestas": 9,
+    "beneficio": 40
+   },
+   "2026-02-08": {
+    "apuestas": 12,
+    "beneficio": 267
+   },
+   "2026-02-09": {
+    "apuestas": 3,
+    "beneficio": -45
+   },
+   "2026-02-14": {
+    "apuestas": 21,
+    "beneficio": -132
+   },
+   "2026-02-15": {
+    "apuestas": 15,
+    "beneficio": -825
+   },
+   "2026-02-16": {
+    "apuestas": 3,
+    "beneficio": 0
+   },
+   "2026-02-20": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-02-21": {
+    "apuestas": 4,
+    "beneficio": -400
+   },
+   "2026-02-22": {
+    "apuestas": 12,
+    "beneficio": -28
+   },
+   "2026-02-23": {
+    "apuestas": 6,
+    "beneficio": 80
+   },
+   "2026-02-25": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-02-28": {
+    "apuestas": 11,
+    "beneficio": -555
+   },
+   "2026-03-01": {
+    "apuestas": 4,
+    "beneficio": 85
+   },
+   "2026-03-02": {
+    "apuestas": 2,
+    "beneficio": 130
+   },
+   "2026-03-03": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-03-04": {
+    "apuestas": 3,
+    "beneficio": 335
+   },
+   "2026-03-07": {
+    "apuestas": 13,
+    "beneficio": -795
+   },
+   "2026-03-08": {
+    "apuestas": 11,
+    "beneficio": 27
+   },
+   "2026-03-09": {
+    "apuestas": 6,
+    "beneficio": -600
+   },
+   "2026-03-14": {
+    "apuestas": 17,
+    "beneficio": 811
+   },
+   "2026-03-15": {
+    "apuestas": 19,
+    "beneficio": 140
+   },
+   "2026-03-16": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-03-19": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-03-21": {
+    "apuestas": 10,
+    "beneficio": -330
+   },
+   "2026-03-22": {
+    "apuestas": 10,
+    "beneficio": 381
+   },
+   "2026-03-28": {
+    "apuestas": 10,
+    "beneficio": 470
+   },
+   "2026-04-02": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-04-03": {
+    "apuestas": 3,
+    "beneficio": 60
+   },
+   "2026-04-04": {
+    "apuestas": 9,
+    "beneficio": -715
+   },
+   "2026-04-05": {
+    "apuestas": 17,
+    "beneficio": 433
+   },
+   "2026-04-06": {
+    "apuestas": 85,
+    "beneficio": 790
+   },
+   "2026-04-11": {
+    "apuestas": 22,
+    "beneficio": 691
+   },
+   "2026-04-12": {
+    "apuestas": 14,
+    "beneficio": -1023
+   },
+   "2026-04-13": {
+    "apuestas": 5,
+    "beneficio": 140
+   },
+   "2026-04-14": {
+    "apuestas": 1,
+    "beneficio": 260
+   },
+   "2026-04-16": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-04-18": {
+    "apuestas": 17,
+    "beneficio": -172
+   },
+   "2026-04-19": {
+    "apuestas": 16,
+    "beneficio": 262
+   },
+   "2026-04-20": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-05-09": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-05-10": {
+    "apuestas": 10,
+    "beneficio": -474
+   },
+   "2026-05-11": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2026-05-12": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-05-13": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-05-16": {
+    "apuestas": 4,
+    "beneficio": 183
+   },
+   "2026-05-17": {
+    "apuestas": 16,
+    "beneficio": -486
+   },
+   "2026-05-23": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-05-24": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-05-31": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-08-01": {
+    "apuestas": 12,
+    "beneficio": 198
+   },
+   "2026-08-08": {
+    "apuestas": 4,
+    "beneficio": -60
+   },
+   "2026-08-14": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-08-15": {
+    "apuestas": 12,
+    "beneficio": -330
+   },
+   "2026-08-16": {
+    "apuestas": 10,
+    "beneficio": -265
+   },
+   "2026-08-17": {
+    "apuestas": 4,
+    "beneficio": 138
+   },
+   "2026-08-22": {
+    "apuestas": 11,
+    "beneficio": -114
+   },
+   "2026-08-23": {
+    "apuestas": 14,
+    "beneficio": -850
+   },
+   "2026-08-24": {
+    "apuestas": 5,
+    "beneficio": -190
+   },
+   "2026-08-26": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-08-29": {
+    "apuestas": 6,
+    "beneficio": -350
+   },
+   "2026-08-30": {
+    "apuestas": 9,
+    "beneficio": -335
+   },
+   "2026-08-31": {
+    "apuestas": 7,
+    "beneficio": -340
+   },
+   "2026-09-04": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-09-05": {
+    "apuestas": 12,
+    "beneficio": -538
+   },
+   "2026-09-06": {
+    "apuestas": 17,
+    "beneficio": 235
+   },
+   "2026-09-07": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2026-09-08": {
+    "apuestas": 2,
+    "beneficio": 55
+   },
+   "2026-09-09": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-09-10": {
+    "apuestas": 3,
+    "beneficio": -100
+   },
+   "2026-09-12": {
+    "apuestas": 11,
+    "beneficio": 385
+   },
+   "2026-09-13": {
+    "apuestas": 21,
+    "beneficio": 441
+   },
+   "2026-09-14": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-09-16": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-09-17": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-09-19": {
+    "apuestas": 15,
+    "beneficio": -634
+   },
+   "2026-09-20": {
+    "apuestas": 19,
+    "beneficio": -266
+   },
+   "2026-09-26": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-09-30": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-10-03": {
+    "apuestas": 12,
+    "beneficio": 124
+   },
+   "2026-10-04": {
+    "apuestas": 3,
+    "beneficio": -12
+   },
+   "2026-10-10": {
+    "apuestas": 28,
+    "beneficio": 613
+   },
+   "2026-10-11": {
+    "apuestas": 28,
+    "beneficio": -54
+   },
+   "2026-10-12": {
+    "apuestas": 8,
+    "beneficio": 700
+   },
+   "2026-10-16": {
+    "apuestas": 2,
+    "beneficio": 190
+   },
+   "2026-10-17": {
+    "apuestas": 10,
+    "beneficio": 836
+   },
+   "2026-10-18": {
+    "apuestas": 16,
+    "beneficio": 299
+   },
+   "2026-10-19": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-10-20": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-10-21": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-10-24": {
+    "apuestas": 6,
+    "beneficio": -85
+   },
+   "2026-10-25": {
+    "apuestas": 14,
+    "beneficio": -587
+   },
+   "2026-10-26": {
+    "apuestas": 2,
+    "beneficio": -200
+   },
+   "2026-10-28": {
+    "apuestas": 6,
+    "beneficio": 295
+   },
+   "2026-10-30": {
+    "apuestas": 1,
+    "beneficio": 95
+   },
+   "2026-10-31": {
+    "apuestas": 3,
+    "beneficio": 360
+   },
+   "2026-11-01": {
+    "apuestas": 22,
+    "beneficio": -1200
+   },
+   "2026-11-02": {
+    "apuestas": 8,
+    "beneficio": -475
+   },
+   "2026-11-03": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-11-06": {
+    "apuestas": 1,
+    "beneficio": -100
+   },
+   "2026-11-07": {
+    "apuestas": 5,
+    "beneficio": -255
+   },
+   "2026-11-08": {
+    "apuestas": 10,
+    "beneficio": -375
+   },
+   "2026-11-09": {
+    "apuestas": 3,
+    "beneficio": -300
+   },
+   "2026-11-21": {
+    "apuestas": 5,
+    "beneficio": 300
+   },
+   "2026-11-22": {
+    "apuestas": 14,
+    "beneficio": -815
+   },
+   "2026-11-23": {
+    "apuestas": 5,
+    "beneficio": -212
+   },
+   "2026-11-25": {
+    "apuestas": 1,
+    "beneficio": 333
+   }
+  },
+  "mesesPositivos": 6,
+  "mesesTotales": 14,
+  "ejemplos": [
+   {
+    "fecha": "2026-08-24",
+    "liga": "F2",
+    "partido": "Reims - Annecy",
+    "mercado": "X",
+    "cuotaB365": 3.5,
+    "probReal": 0.293,
+    "gana": false
+   },
+   {
+    "fecha": "2026-08-24",
+    "liga": "F2",
+    "partido": "Reims - Annecy",
+    "mercado": "2",
+    "cuotaB365": 4.0,
+    "probReal": 0.383,
+    "gana": false
+   },
+   {
+    "fecha": "2026-09-14",
+    "liga": "F2",
+    "partido": "Red Star - Metz",
+    "mercado": "X",
+    "cuotaB365": 3.0,
+    "probReal": 0.341,
+    "gana": false
+   },
+   {
+    "fecha": "2026-10-12",
+    "liga": "F2",
+    "partido": "Dijon - Metz",
+    "mercado": "X",
+    "cuotaB365": 3.2,
+    "probReal": 0.386,
+    "gana": false
+   },
+   {
+    "fecha": "2026-10-16",
+    "liga": "F2",
+    "partido": "Grenoble - Boulogne",
+    "mercado": "Más de 2.5",
+    "cuotaB365": 2.6,
+    "probReal": 0.388,
+    "gana": false
+   },
+   {
+    "fecha": "2026-10-19",
+    "liga": "F2",
+    "partido": "Rodez - Montpellier",
+    "mercado": "1",
+    "cuotaB365": 2.63,
+    "probReal": 0.382,
+    "gana": false
+   },
+   {
+    "fecha": "2026-10-26",
+    "liga": "F2",
+    "partido": "Montpellier - Red Star",
+    "mercado": "X",
+    "cuotaB365": 3.2,
+    "probReal": 0.371,
+    "gana": false
+   },
+   {
+    "fecha": "2026-10-26",
+    "liga": "F2",
+    "partido": "Montpellier - Red Star",
+    "mercado": "Menos de 2.5",
+    "cuotaB365": 1.95,
+    "probReal": 0.536,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-02",
+    "liga": "F2",
+    "partido": "Red Star - Nancy",
+    "mercado": "X",
+    "cuotaB365": 3.1,
+    "probReal": 0.362,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-02",
+    "liga": "F2",
+    "partido": "Reims - Sochaux",
+    "mercado": "X",
+    "cuotaB365": 3.4,
+    "probReal": 0.334,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-02",
+    "liga": "F2",
+    "partido": "Reims - Sochaux",
+    "mercado": "2",
+    "cuotaB365": 4.33,
+    "probReal": 0.334,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-07",
+    "liga": "F2",
+    "partido": "Pau FC - Nantes",
+    "mercado": "2",
+    "cuotaB365": 2.45,
+    "probReal": 0.412,
+    "gana": true
+   },
+   {
+    "fecha": "2026-11-23",
+    "liga": "F2",
+    "partido": "Nantes - Grenoble",
+    "mercado": "X",
+    "cuotaB365": 3.7,
+    "probReal": 0.366,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-23",
+    "liga": "F2",
+    "partido": "Nantes - Grenoble",
+    "mercado": "2",
+    "cuotaB365": 6.5,
+    "probReal": 0.315,
+    "gana": false
+   },
+   {
+    "fecha": "2026-11-23",
+    "liga": "F2",
+    "partido": "Sochaux - Dunkerque",
+    "mercado": "2",
+    "cuotaB365": 2.88,
+    "probReal": 0.398,
+    "gana": true
+   }
+  ]
+ }
+}
