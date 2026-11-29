@@ -1,0 +1,997 @@
+{
+ "meses": [
+  "2024-10",
+  "2024-11",
+  "2024-12",
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "estrategias": 191,
+ "reglas": {
+  "La mejor del último mes": {
+   "meses": {
+    "2025-01": {
+     "apuestas": 26,
+     "beneficio": -97,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-02": {
+     "apuestas": 65,
+     "beneficio": -610,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-03": {
+     "apuestas": 28,
+     "beneficio": -475,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-04": {
+     "apuestas": 109,
+     "beneficio": -7456,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=<20 %"
+     ]
+    },
+    "2025-05": {
+     "apuestas": 25,
+     "beneficio": 410,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-06": {
+     "apuestas": 6,
+     "beneficio": 418,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-07": {
+     "apuestas": 369,
+     "beneficio": 4230,
+     "estrategias": [
+      "MLB · Hándicap · rol=no favorito"
+     ]
+    },
+    "2025-08": {
+     "apuestas": 45,
+     "beneficio": 676,
+     "estrategias": [
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2025-09": {
+     "apuestas": 39,
+     "beneficio": 88,
+     "estrategias": [
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2025-10": {
+     "apuestas": 16,
+     "beneficio": 108,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=50-60 %"
+     ]
+    },
+    "2025-11": {
+     "apuestas": 31,
+     "beneficio": -246,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-12": {
+     "apuestas": 22,
+     "beneficio": -201,
+     "estrategias": [
+      "NHL · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-01": {
+     "apuestas": 84,
+     "beneficio": -1826,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2026-02": {
+     "apuestas": 26,
+     "beneficio": -750,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=<20 %"
+     ]
+    },
+    "2026-03": {
+     "apuestas": 164,
+     "beneficio": -2542,
+     "estrategias": [
+      "NHL · Ganador (moneyline) · prob=50-60 %"
+     ]
+    },
+    "2026-04": {
+     "apuestas": 24,
+     "beneficio": -1275,
+     "estrategias": [
+      "NHL · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2026-05": {
+     "apuestas": 38,
+     "beneficio": 18,
+     "estrategias": [
+      "NBA · Hándicap · lado=local"
+     ]
+    },
+    "2026-06": {
+     "apuestas": 5,
+     "beneficio": -310,
+     "estrategias": [
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2026-07": {
+     "apuestas": 390,
+     "beneficio": -2056,
+     "estrategias": [
+      "Tenis · Ganador del partido · superficie=Clay"
+     ]
+    },
+    "2026-08": {
+     "apuestas": 266,
+     "beneficio": -2095,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=baja 3+ pts"
+     ]
+    },
+    "2026-09": {
+     "apuestas": 177,
+     "beneficio": -2168,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=35-50 %"
+     ]
+    },
+    "2026-10": {
+     "apuestas": 17,
+     "beneficio": -728,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2026-11": {
+     "apuestas": 23,
+     "beneficio": 150,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    }
+   },
+   "beneficio": -16737,
+   "apuestas": 1995,
+   "roi": -8.39,
+   "mesesPositivos": 8,
+   "mesesTotales": 23
+  },
+  "Las 3 mejores de los últimos 3 meses": {
+   "meses": {
+    "2025-01": {
+     "apuestas": 396,
+     "beneficio": -350,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts"
+     ]
+    },
+    "2025-02": {
+     "apuestas": 217,
+     "beneficio": 1832,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "Tenis · Ganador del partido · ronda=final/semis",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts"
+     ]
+    },
+    "2025-03": {
+     "apuestas": 468,
+     "beneficio": -880,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-04": {
+     "apuestas": 818,
+     "beneficio": 1673,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Hándicap · rol=favorito",
+      "MLB · Hándicap · lado=local"
+     ]
+    },
+    "2025-05": {
+     "apuestas": 550,
+     "beneficio": -3447,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Ganador (moneyline) · prob=60-70 %"
+     ]
+    },
+    "2025-06": {
+     "apuestas": 30,
+     "beneficio": 263,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "MLB · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2025-09": {
+     "apuestas": 482,
+     "beneficio": -951,
+     "estrategias": [
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2025-10": {
+     "apuestas": 79,
+     "beneficio": 581,
+     "estrategias": [
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "NFL · Ganador (moneyline) · prob=50-60 %",
+      "NFL · Hándicap · rol=favorito"
+     ]
+    },
+    "2025-11": {
+     "apuestas": 346,
+     "beneficio": -3158,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Hándicap · rol=no favorito",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2025-12": {
+     "apuestas": 306,
+     "beneficio": -1132,
+     "estrategias": [
+      "NHL · Hándicap · movimiento=la línea se movió a su favor",
+      "NHL · Hándicap · rol=no favorito",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2026-01": {
+     "apuestas": 113,
+     "beneficio": -1578,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NHL · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-02": {
+     "apuestas": 137,
+     "beneficio": -308,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-03": {
+     "apuestas": 102,
+     "beneficio": -3192,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Ganador (moneyline) · prob=<20 %",
+      "NHL · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-04": {
+     "apuestas": 41,
+     "beneficio": -1771,
+     "estrategias": [
+      "NHL · Ganador (moneyline) · prob=20-35 %",
+      "NHL · Hándicap · movimiento=en su contra",
+      "NFL · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-05": {
+     "apuestas": 18,
+     "beneficio": -573,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=60-70 %",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts",
+      "NBA · Ganador (moneyline) · prob=90 %+"
+     ]
+    },
+    "2026-06": {
+     "apuestas": 13,
+     "beneficio": -1072,
+     "estrategias": [
+      "NBA · Hándicap · lado=local",
+      "NHL · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=60-70 %"
+     ]
+    },
+    "2026-09": {
+     "apuestas": 259,
+     "beneficio": -2537,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=90 %+",
+      "Tenis · Ganador del partido · ronda=final/semis",
+      "Tenis · Ganador del partido · prob=35-50 %"
+     ]
+    },
+    "2026-10": {
+     "apuestas": 78,
+     "beneficio": -982,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Hándicap · movimiento=en su contra",
+      "NFL · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2026-11": {
+     "apuestas": 163,
+     "beneficio": -958,
+     "estrategias": [
+      "NHL · Hándicap · movimiento=en su contra",
+      "eSports · Ganador de la serie · linea=estable",
+      "NFL · Ganador (moneyline) · lado=visitante"
+     ]
+    }
+   },
+   "beneficio": -18540,
+   "apuestas": 4616,
+   "roi": -4.02,
+   "mesesPositivos": 4,
+   "mesesTotales": 19
+  },
+  "Las 10 mejores de los últimos 6 meses": {
+   "meses": {
+    "2025-01": {
+     "apuestas": 1889,
+     "beneficio": -9034,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Ganador (moneyline) · prob=80-90 %",
+      "Tenis · Ganador del partido · prob=50-60 %"
+     ]
+    },
+    "2025-02": {
+     "apuestas": 1001,
+     "beneficio": 705,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "Tenis · Ganador del partido · ronda=final/semis",
+      "Tenis · Ganador del partido · prob=80-90 %"
+     ]
+    },
+    "2025-03": {
+     "apuestas": 1819,
+     "beneficio": -5926,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Total de puntos/goles · lado=más",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts"
+     ]
+    },
+    "2025-04": {
+     "apuestas": 2176,
+     "beneficio": -162,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Hándicap · rol=favorito",
+      "MLB · Hándicap · lado=local",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-05": {
+     "apuestas": 2020,
+     "beneficio": -20585,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Ganador (moneyline) · prob=60-70 %",
+      "MLB · Hándicap · lado=local",
+      "MLB · Ganador (moneyline) · rol=favorito"
+     ]
+    },
+    "2025-06": {
+     "apuestas": 925,
+     "beneficio": -3917,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Total de puntos/goles · lado=más",
+      "MLB · Total de puntos/goles · lado=menos",
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-07": {
+     "apuestas": 837,
+     "beneficio": 2580,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=50-60 %",
+      "MLB · Total de puntos/goles · lado=menos"
+     ]
+    },
+    "2025-08": {
+     "apuestas": 1305,
+     "beneficio": -5625,
+     "estrategias": [
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=50-60 %",
+      "MLB · Hándicap · rol=no favorito"
+     ]
+    },
+    "2025-09": {
+     "apuestas": 459,
+     "beneficio": -1606,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "NBA · Ganador (moneyline) · prob=80-90 %",
+      "MLB · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2025-10": {
+     "apuestas": 378,
+     "beneficio": -2305,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Ganador (moneyline) · prob=80-90 %",
+      "NFL · Ganador (moneyline) · prob=50-60 %",
+      "NFL · Hándicap · rol=favorito",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-11": {
+     "apuestas": 1559,
+     "beneficio": -10782,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Ganador (moneyline) · linea=baja 3+ pts",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts",
+      "NBA · Hándicap · rol=no favorito",
+      "NBA · Ganador (moneyline) · rol=no favorito"
+     ]
+    },
+    "2025-12": {
+     "apuestas": 582,
+     "beneficio": -1200,
+     "estrategias": [
+      "NHL · Hándicap · movimiento=la línea se movió a su favor",
+      "NHL · Hándicap · rol=no favorito",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts",
+      "NHL · Ganador (moneyline) · prob=35-50 %"
+     ]
+    },
+    "2026-01": {
+     "apuestas": 809,
+     "beneficio": -2710,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "NHL · Hándicap · movimiento=la línea se movió a su favor",
+      "NHL · Hándicap · rol=no favorito",
+      "NFL · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2026-02": {
+     "apuestas": 429,
+     "beneficio": -5731,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NHL · Hándicap · rol=no favorito"
+     ]
+    },
+    "2026-03": {
+     "apuestas": 650,
+     "beneficio": -1771,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NFL · Ganador (moneyline) · prob=80-90 %",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts"
+     ]
+    },
+    "2026-04": {
+     "apuestas": 336,
+     "beneficio": 78,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Ganador (moneyline) · prob=80-90 %",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=90 %+"
+     ]
+    },
+    "2026-05": {
+     "apuestas": 95,
+     "beneficio": -142,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Ganador (moneyline) · prob=35-50 %",
+      "NFL · Hándicap · rol=no favorito",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NFL · Ganador (moneyline) · rol=no favorito"
+     ]
+    },
+    "2026-06": {
+     "apuestas": 250,
+     "beneficio": -214,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Ganador (moneyline) · prob=35-50 %",
+      "NFL · Total de puntos/goles · lado=más",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NHL · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-07": {
+     "apuestas": 232,
+     "beneficio": -4005,
+     "estrategias": [
+      "NFL · Hándicap · movimiento=en su contra",
+      "NFL · Hándicap · lado=local",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NHL · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=90 %+"
+     ]
+    },
+    "2026-09": {
+     "apuestas": 34,
+     "beneficio": 297,
+     "estrategias": [
+      "NBA · Hándicap · lado=local",
+      "NBA · Ganador (moneyline) · prob=90 %+",
+      "NHL · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2026-10": {
+     "apuestas": 579,
+     "beneficio": -5603,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · prob=20-35 %",
+      "NFL · Hándicap · movimiento=en su contra",
+      "NHL · Ganador (moneyline) · prob=60-70 %",
+      "NBA · Hándicap · lado=local",
+      "NFL · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2026-11": {
+     "apuestas": 645,
+     "beneficio": -1605,
+     "estrategias": [
+      "NHL · Hándicap · movimiento=en su contra",
+      "eSports · Ganador de la serie · linea=estable",
+      "NFL · Ganador (moneyline) · lado=visitante",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)",
+      "NFL · Hándicap · lado=visitante"
+     ]
+    }
+   },
+   "beneficio": -79263,
+   "apuestas": 19009,
+   "roi": -4.17,
+   "mesesPositivos": 4,
+   "mesesTotales": 22
+  },
+  "Consenso: en positivo los 3 últimos meses": {
+   "meses": {
+    "2025-03": {
+     "apuestas": 238,
+     "beneficio": 715,
+     "estrategias": [
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-04": {
+     "apuestas": 182,
+     "beneficio": -173,
+     "estrategias": [
+      "NBA · Total de puntos/goles · lado=más",
+      "NBA · Ganador (moneyline) · prob=50-60 %"
+     ]
+    },
+    "2025-05": {
+     "apuestas": 39,
+     "beneficio": 314,
+     "estrategias": [
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-06": {
+     "apuestas": 7,
+     "beneficio": -310,
+     "estrategias": [
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-07": {
+     "apuestas": 11,
+     "beneficio": 94,
+     "estrategias": [
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-08": {
+     "apuestas": 793,
+     "beneficio": -1918,
+     "estrategias": [
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2025-10": {
+     "apuestas": 5,
+     "beneficio": -47,
+     "estrategias": [
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-01": {
+     "apuestas": 240,
+     "beneficio": -517,
+     "estrategias": [
+      "NFL · Ganador (moneyline) · lado=visitante",
+      "NHL · Ganador (moneyline) · prob=35-50 %"
+     ]
+    },
+    "2026-02": {
+     "apuestas": 355,
+     "beneficio": -4475,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NFL · Hándicap · rol=no favorito",
+      "NHL · Ganador (moneyline) · rol=no favorito",
+      "NHL · Ganador (moneyline) · prob=35-50 %"
+     ]
+    },
+    "2026-03": {
+     "apuestas": 112,
+     "beneficio": -1057,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NHL · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-04": {
+     "apuestas": 139,
+     "beneficio": -1883,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=80-90 %",
+      "NHL · Ganador (moneyline) · linea=baja 3+ pts",
+      "NHL · Hándicap · movimiento=en su contra"
+     ]
+    },
+    "2026-06": {
+     "apuestas": 10,
+     "beneficio": -772,
+     "estrategias": [
+      "NBA · Hándicap · lado=local",
+      "NHL · Ganador (moneyline) · prob=35-50 %"
+     ]
+    },
+    "2026-09": {
+     "apuestas": 36,
+     "beneficio": -85,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=90 %+"
+     ]
+    }
+   },
+   "beneficio": -10114,
+   "apuestas": 2167,
+   "roi": -4.67,
+   "mesesPositivos": 3,
+   "mesesTotales": 13
+  },
+  "Cartera: todo lo que gana >3 % en los últimos 6 meses": {
+   "meses": {
+    "2025-01": {
+     "apuestas": 631,
+     "beneficio": -1591,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=50-60 %",
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Ganador (moneyline) · prob=80-90 %",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-02": {
+     "apuestas": 333,
+     "beneficio": 1073,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=80-90 %",
+      "Tenis · Ganador del partido · ronda=final/semis",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-03": {
+     "apuestas": 557,
+     "beneficio": -1182,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Total de puntos/goles · lado=más",
+      "Fútbol · valor contra Pinnacle (Bet365 ≥3 %)"
+     ]
+    },
+    "2025-04": {
+     "apuestas": 2124,
+     "beneficio": -551,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Hándicap · lado=local",
+      "MLB · Hándicap · rol=favorito",
+      "MLB · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-05": {
+     "apuestas": 2020,
+     "beneficio": -20585,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=35-50 %",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Ganador (moneyline) · rol=favorito",
+      "MLB · Ganador (moneyline) · prob=50-60 %",
+      "MLB · Hándicap · lado=local"
+     ]
+    },
+    "2025-06": {
+     "apuestas": 921,
+     "beneficio": -3715,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=80-90 %",
+      "MLB · Ganador (moneyline) · lado=local",
+      "MLB · Total de puntos/goles · lado=menos",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-07": {
+     "apuestas": 749,
+     "beneficio": 3372,
+     "estrategias": [
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Total de puntos/goles · lado=menos",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %",
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2025-08": {
+     "apuestas": 1305,
+     "beneficio": -5625,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=90 %+",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Total de puntos/goles · lado=menos",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2025-09": {
+     "apuestas": 492,
+     "beneficio": -1483,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=90 %+",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "MLB · Ganador (moneyline) · prob=70-80 %",
+      "NBA · Ganador (moneyline) · prob=20-35 %"
+     ]
+    },
+    "2025-10": {
+     "apuestas": 755,
+     "beneficio": -3873,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=90 %+",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor",
+      "MLB · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2025-11": {
+     "apuestas": 2474,
+     "beneficio": -16156,
+     "estrategias": [
+      "MLB · Ganador (moneyline) · rol=no favorito",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2025-12": {
+     "apuestas": 1129,
+     "beneficio": -3337,
+     "estrategias": [
+      "MLB · Ganador (moneyline) · rol=no favorito",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-01": {
+     "apuestas": 1430,
+     "beneficio": -254,
+     "estrategias": [
+      "MLB · Ganador (moneyline) · rol=no favorito",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · rol=no favorito",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-02": {
+     "apuestas": 1429,
+     "beneficio": -17086,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=sube 3+ pts",
+      "Tenis · Ganador del partido · prob=90 %+",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts",
+      "MLB · Hándicap · movimiento=la línea se movió a su favor"
+     ]
+    },
+    "2026-03": {
+     "apuestas": 1190,
+     "beneficio": -1484,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=sube 3+ pts",
+      "Tenis · Ganador del partido · prob=60-70 %",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Total de puntos/goles · lado=menos",
+      "MLB · Ganador (moneyline) · linea=baja 3+ pts"
+     ]
+    },
+    "2026-04": {
+     "apuestas": 1016,
+     "beneficio": -1520,
+     "estrategias": [
+      "Tenis · Ganador del partido · prob=60-70 %",
+      "Tenis · Ganador del partido · prob=80-90 %",
+      "MLB · Ganador (moneyline) · rol=no favorito",
+      "MLB · Ganador (moneyline) · prob=35-50 %",
+      "MLB · Hándicap · lado=local"
+     ]
+    },
+    "2026-05": {
+     "apuestas": 463,
+     "beneficio": -502,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=sube 3+ pts",
+      "Tenis · Ganador del partido · prob=80-90 %",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=35-50 %"
+     ]
+    },
+    "2026-06": {
+     "apuestas": 255,
+     "beneficio": -486,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=sube 3+ pts",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=90 %+"
+     ]
+    },
+    "2026-07": {
+     "apuestas": 232,
+     "beneficio": -4005,
+     "estrategias": [
+      "Tenis · Ganador del partido · linea=sube 3+ pts",
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2026-09": {
+     "apuestas": 34,
+     "beneficio": 297,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · prob=60-70 %",
+      "NBA · Hándicap · lado=local",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=70-80 %"
+     ]
+    },
+    "2026-10": {
+     "apuestas": 1145,
+     "beneficio": -7423,
+     "estrategias": [
+      "NBA · Ganador (moneyline) · linea=sube 3+ pts",
+      "NBA · Hándicap · lado=local",
+      "NBA · Hándicap · rol=favorito",
+      "NBA · Hándicap · movimiento=en su contra",
+      "NBA · Total de puntos/goles · lado=más"
+     ]
+    },
+    "2026-11": {
+     "apuestas": 1320,
+     "beneficio": -6773,
+     "estrategias": [
+      "Tenis · Ganador del partido · ronda=final/semis",
+      "NBA · Hándicap · lado=visitante",
+      "NBA · Ganador (moneyline) · prob=35-50 %",
+      "NBA · Ganador (moneyline) · prob=70-80 %",
+      "NFL · Ganador (moneyline) · lado=visitante"
+     ]
+    }
+   },
+   "beneficio": -92889,
+   "apuestas": 22004,
+   "roi": -4.22,
+   "mesesPositivos": 3,
+   "mesesTotales": 22
+  }
+ }
+}
