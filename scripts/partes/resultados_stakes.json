@@ -1,0 +1,93 @@
+[
+ {
+  "regla": "Fija 100 €",
+  "apuestas": 2040,
+  "bancaFinal": 13802,
+  "beneficio": 8802,
+  "apostado": 204000,
+  "diasPositivos": 37.4,
+  "dias": 740,
+  "mesesPositivos": 29,
+  "meses": 64,
+  "peorCaidaPct": 90.1,
+  "quiebra": null
+ },
+ {
+  "regla": "1 % de la banca",
+  "apuestas": 2040,
+  "bancaFinal": 8011,
+  "beneficio": 3011,
+  "apostado": 113618,
+  "diasPositivos": 37.3,
+  "dias": 740,
+  "mesesPositivos": 27,
+  "meses": 64,
+  "peorCaidaPct": 41.0,
+  "quiebra": null
+ },
+ {
+  "regla": "Kelly 1/4 (más dinero cuanto más ventaja)",
+  "apuestas": 2040,
+  "bancaFinal": 8094,
+  "beneficio": 3094,
+  "apostado": 60036,
+  "diasPositivos": 36.4,
+  "dias": 740,
+  "mesesPositivos": 25,
+  "meses": 64,
+  "peorCaidaPct": 23.1,
+  "quiebra": null
+ },
+ {
+  "regla": "Según la ventaja (100 € por cada 3 %, tope 400 €)",
+  "apuestas": 143,
+  "bancaFinal": 0,
+  "beneficio": -5000,
+  "apostado": 25682,
+  "diasPositivos": 28.0,
+  "dias": 50,
+  "mesesPositivos": 1,
+  "meses": 5,
+  "peorCaidaPct": 100.0,
+  "quiebra": "2020-12"
+ },
+ {
+  "regla": "Martingala (doblar tras perder, tope 6.400 €)",
+  "apuestas": 8,
+  "bancaFinal": 0,
+  "beneficio": -5000,
+  "apostado": 5620,
+  "diasPositivos": 33.3,
+  "dias": 3,
+  "mesesPositivos": 1,
+  "meses": 2,
+  "peorCaidaPct": 100.0,
+  "quiebra": "2020-09"
+ },
+ {
+  "regla": "Solo cuotas bajas ≤ 2.20, fija 100 €",
+  "apuestas": 62,
+  "bancaFinal": 5636,
+  "beneficio": 636,
+  "apostado": 6200,
+  "diasPositivos": 54.3,
+  "dias": 46,
+  "mesesPositivos": 13,
+  "meses": 24,
+  "peorCaidaPct": 11.6,
+  "quiebra": null
+ },
+ {
+  "regla": "Solo cuotas bajas ≤ 2.20, martingala",
+  "apuestas": 62,
+  "bancaFinal": 7690,
+  "beneficio": 2690,
+  "apostado": 13000,
+  "diasPositivos": 60.9,
+  "dias": 46,
+  "mesesPositivos": 16,
+  "meses": 24,
+  "peorCaidaPct": 20.2,
+  "quiebra": null
+ }
+]

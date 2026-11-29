@@ -1,0 +1,1864 @@
+{
+ "partidosGoles": 55829,
+ "parteGoles2T": 0.549,
+ "situacionesGoles": 247,
+ "casiNuncaFallaGoles": [
+  {
+   "situacion": "3-0 al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 359,
+    "acierto": 99.7,
+    "esperaCasa": 99.8,
+    "fallaUnoDeCada": 359.0,
+    "cuotaMinima": 1.003,
+    "roi": 0.72
+   },
+   "prueba": {
+    "apuestas": 577,
+    "acierto": 99.7,
+    "esperaCasa": 99.8,
+    "fallaUnoDeCada": 288.5,
+    "cuotaMinima": 1.003,
+    "roi": 0.65
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · El que gana al descanso no pierde · 2.9+",
+   "entreno": {
+    "apuestas": 376,
+    "acierto": 98.9,
+    "esperaCasa": 98.7,
+    "fallaUnoDeCada": 94.0,
+    "cuotaMinima": 1.011,
+    "roi": 0.3
+   },
+   "prueba": {
+    "apuestas": 802,
+    "acierto": 98.1,
+    "esperaCasa": 98.7,
+    "fallaUnoDeCada": 53.5,
+    "cuotaMinima": 1.019,
+    "roi": -0.56
+   }
+  },
+  {
+   "situacion": "3-0 al descanso · El que gana al descanso gana el partido",
+   "entreno": {
+    "apuestas": 359,
+    "acierto": 97.8,
+    "esperaCasa": 99.1,
+    "fallaUnoDeCada": 44.9,
+    "cuotaMinima": 1.023,
+    "roi": -1.21
+   },
+   "prueba": {
+    "apuestas": 577,
+    "acierto": 97.9,
+    "esperaCasa": 99.2,
+    "fallaUnoDeCada": 48.1,
+    "cuotaMinima": 1.021,
+    "roi": -1.05
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 1453,
+    "acierto": 97.8,
+    "esperaCasa": 98.8,
+    "fallaUnoDeCada": 45.4,
+    "cuotaMinima": 1.023,
+    "roi": -1.11
+   },
+   "prueba": {
+    "apuestas": 2344,
+    "acierto": 97.8,
+    "esperaCasa": 98.8,
+    "fallaUnoDeCada": 46.0,
+    "cuotaMinima": 1.022,
+    "roi": -1.07
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · El que gana al descanso no pierde · 2.4-2.9",
+   "entreno": {
+    "apuestas": 809,
+    "acierto": 97.4,
+    "esperaCasa": 98.7,
+    "fallaUnoDeCada": 38.5,
+    "cuotaMinima": 1.027,
+    "roi": -1.59
+   },
+   "prueba": {
+    "apuestas": 1278,
+    "acierto": 97.8,
+    "esperaCasa": 98.8,
+    "fallaUnoDeCada": 45.6,
+    "cuotaMinima": 1.022,
+    "roi": -1.18
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 968,
+    "acierto": 98.1,
+    "esperaCasa": 98.0,
+    "fallaUnoDeCada": 53.8,
+    "cuotaMinima": 1.019,
+    "roi": -0.28
+   },
+   "prueba": {
+    "apuestas": 1556,
+    "acierto": 97.7,
+    "esperaCasa": 97.8,
+    "fallaUnoDeCada": 43.2,
+    "cuotaMinima": 1.024,
+    "roi": -0.63
+   }
+  },
+  {
+   "situacion": "2 goles al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 2481,
+    "acierto": 97.1,
+    "esperaCasa": 98.1,
+    "fallaUnoDeCada": 34.0,
+    "cuotaMinima": 1.03,
+    "roi": -1.73
+   },
+   "prueba": {
+    "apuestas": 3874,
+    "acierto": 97.3,
+    "esperaCasa": 98.1,
+    "fallaUnoDeCada": 37.2,
+    "cuotaMinima": 1.028,
+    "roi": -1.47
+   }
+  },
+  {
+   "situacion": "0-0 al descanso · 2ª parte: menos de 3.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 1921,
+    "acierto": 96.9,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 32.6,
+    "cuotaMinima": 1.032,
+    "roi": -2.1
+   },
+   "prueba": {
+    "apuestas": 1907,
+    "acierto": 96.9,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 32.3,
+    "cuotaMinima": 1.032,
+    "roi": -2.12
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · El que gana al descanso no pierde · 2.4-2.9",
+   "entreno": {
+    "apuestas": 607,
+    "acierto": 96.0,
+    "esperaCasa": 97.3,
+    "fallaUnoDeCada": 25.3,
+    "cuotaMinima": 1.041,
+    "roi": -2.78
+   },
+   "prueba": {
+    "apuestas": 909,
+    "acierto": 96.7,
+    "esperaCasa": 97.2,
+    "fallaUnoDeCada": 30.3,
+    "cuotaMinima": 1.034,
+    "roi": -2.14
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 96.0,
+    "esperaCasa": 97.2,
+    "fallaUnoDeCada": 25.1,
+    "cuotaMinima": 1.042,
+    "roi": -2.61
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 96.5,
+    "esperaCasa": 97.0,
+    "fallaUnoDeCada": 28.9,
+    "cuotaMinima": 1.036,
+    "roi": -2.09
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · 2ª parte: menos de 3.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 1112,
+    "acierto": 96.8,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 30.9,
+    "cuotaMinima": 1.033,
+    "roi": -2.27
+   },
+   "prueba": {
+    "apuestas": 1034,
+    "acierto": 96.5,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 28.7,
+    "cuotaMinima": 1.036,
+    "roi": -2.52
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: menos de 3.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 856,
+    "acierto": 96.7,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 30.6,
+    "cuotaMinima": 1.034,
+    "roi": -2.3
+   },
+   "prueba": {
+    "apuestas": 840,
+    "acierto": 96.5,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 29.0,
+    "cuotaMinima": 1.036,
+    "roi": -2.49
+   }
+  },
+  {
+   "situacion": "1-1 al descanso · 2ª parte: menos de 3.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 480,
+    "acierto": 96.7,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 30.0,
+    "cuotaMinima": 1.034,
+    "roi": -2.37
+   },
+   "prueba": {
+    "apuestas": 523,
+    "acierto": 96.4,
+    "esperaCasa": 96.2,
+    "fallaUnoDeCada": 27.5,
+    "cuotaMinima": 1.038,
+    "roi": -2.67
+   }
+  },
+  {
+   "situacion": "0-0 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 3954,
+    "acierto": 95.3,
+    "esperaCasa": 94.0,
+    "fallaUnoDeCada": 21.5,
+    "cuotaMinima": 1.049,
+    "roi": -3.51
+   },
+   "prueba": {
+    "apuestas": 5983,
+    "acierto": 95.5,
+    "esperaCasa": 94.0,
+    "fallaUnoDeCada": 22.2,
+    "cuotaMinima": 1.047,
+    "roi": -3.37
+   }
+  },
+  {
+   "situacion": "0-0 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 6845,
+    "acierto": 95.3,
+    "esperaCasa": 94.1,
+    "fallaUnoDeCada": 21.4,
+    "cuotaMinima": 1.049,
+    "roi": -3.13
+   },
+   "prueba": {
+    "apuestas": 9798,
+    "acierto": 95.1,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 20.3,
+    "cuotaMinima": 1.052,
+    "roi": -3.2
+   }
+  },
+  {
+   "situacion": "0 goles al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 6845,
+    "acierto": 95.3,
+    "esperaCasa": 94.1,
+    "fallaUnoDeCada": 21.4,
+    "cuotaMinima": 1.049,
+    "roi": -3.13
+   },
+   "prueba": {
+    "apuestas": 9798,
+    "acierto": 95.1,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 20.3,
+    "cuotaMinima": 1.052,
+    "roi": -3.2
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 2474,
+    "acierto": 94.9,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 19.5,
+    "cuotaMinima": 1.054,
+    "roi": -3.97
+   },
+   "prueba": {
+    "apuestas": 4083,
+    "acierto": 94.9,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 19.7,
+    "cuotaMinima": 1.053,
+    "roi": -3.9
+   }
+  },
+  {
+   "situacion": "1-1 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 1316,
+    "acierto": 94.8,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 19.4,
+    "cuotaMinima": 1.054,
+    "roi": -4.01
+   },
+   "prueba": {
+    "apuestas": 2071,
+    "acierto": 94.8,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 19.2,
+    "cuotaMinima": 1.055,
+    "roi": -4.03
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 809,
+    "acierto": 93.7,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 15.9,
+    "cuotaMinima": 1.067,
+    "roi": -5.15
+   },
+   "prueba": {
+    "apuestas": 1278,
+    "acierto": 94.7,
+    "esperaCasa": 93.8,
+    "fallaUnoDeCada": 18.8,
+    "cuotaMinima": 1.056,
+    "roi": -4.13
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 383,
+    "acierto": 93.7,
+    "esperaCasa": 93.8,
+    "fallaUnoDeCada": 16.0,
+    "cuotaMinima": 1.067,
+    "roi": -5.07
+   },
+   "prueba": {
+    "apuestas": 558,
+    "acierto": 94.4,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 18.0,
+    "cuotaMinima": 1.059,
+    "roi": -4.32
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 4467,
+    "acierto": 94.6,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 18.4,
+    "cuotaMinima": 1.058,
+    "roi": -3.67
+   },
+   "prueba": {
+    "apuestas": 6828,
+    "acierto": 94.0,
+    "esperaCasa": 93.2,
+    "fallaUnoDeCada": 16.6,
+    "cuotaMinima": 1.064,
+    "roi": -4.02
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 2126,
+    "acierto": 94.1,
+    "esperaCasa": 94.0,
+    "fallaUnoDeCada": 17.0,
+    "cuotaMinima": 1.062,
+    "roi": -4.75
+   },
+   "prueba": {
+    "apuestas": 3349,
+    "acierto": 93.8,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 16.2,
+    "cuotaMinima": 1.066,
+    "roi": -5.03
+   }
+  },
+  {
+   "situacion": "2-1 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 396,
+    "acierto": 93.2,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 14.7,
+    "cuotaMinima": 1.073,
+    "roi": -5.64
+   },
+   "prueba": {
+    "apuestas": 662,
+    "acierto": 93.8,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 16.1,
+    "cuotaMinima": 1.066,
+    "roi": -5.03
+   }
+  },
+  {
+   "situacion": "1 goles al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 8123,
+    "acierto": 94.3,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 17.7,
+    "cuotaMinima": 1.06,
+    "roi": -3.92
+   },
+   "prueba": {
+    "apuestas": 12247,
+    "acierto": 93.7,
+    "esperaCasa": 93.3,
+    "fallaUnoDeCada": 15.8,
+    "cuotaMinima": 1.067,
+    "roi": -4.39
+   }
+  },
+  {
+   "situacion": "1-1 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 2245,
+    "acierto": 94.7,
+    "esperaCasa": 93.7,
+    "fallaUnoDeCada": 19.0,
+    "cuotaMinima": 1.055,
+    "roi": -3.5
+   },
+   "prueba": {
+    "apuestas": 3514,
+    "acierto": 93.7,
+    "esperaCasa": 93.1,
+    "fallaUnoDeCada": 15.8,
+    "cuotaMinima": 1.067,
+    "roi": -4.3
+   }
+  },
+  {
+   "situacion": "3-0 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 359,
+    "acierto": 91.9,
+    "esperaCasa": 92.4,
+    "fallaUnoDeCada": 12.4,
+    "cuotaMinima": 1.088,
+    "roi": -5.4
+   },
+   "prueba": {
+    "apuestas": 577,
+    "acierto": 93.6,
+    "esperaCasa": 91.7,
+    "fallaUnoDeCada": 15.6,
+    "cuotaMinima": 1.069,
+    "roi": -3.22
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 607,
+    "acierto": 93.6,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 15.6,
+    "cuotaMinima": 1.069,
+    "roi": -5.27
+   },
+   "prueba": {
+    "apuestas": 909,
+    "acierto": 93.5,
+    "esperaCasa": 93.8,
+    "fallaUnoDeCada": 15.4,
+    "cuotaMinima": 1.069,
+    "roi": -5.33
+   }
+  },
+  {
+   "situacion": "2 goles al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 4726,
+    "acierto": 93.9,
+    "esperaCasa": 93.5,
+    "fallaUnoDeCada": 16.5,
+    "cuotaMinima": 1.064,
+    "roi": -4.19
+   },
+   "prueba": {
+    "apuestas": 7388,
+    "acierto": 93.4,
+    "esperaCasa": 92.9,
+    "fallaUnoDeCada": 15.1,
+    "cuotaMinima": 1.071,
+    "roi": -4.43
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 3656,
+    "acierto": 94.1,
+    "esperaCasa": 93.8,
+    "fallaUnoDeCada": 16.9,
+    "cuotaMinima": 1.063,
+    "roi": -4.23
+   },
+   "prueba": {
+    "apuestas": 5419,
+    "acierto": 93.3,
+    "esperaCasa": 93.4,
+    "fallaUnoDeCada": 15.0,
+    "cuotaMinima": 1.072,
+    "roi": -4.85
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 93.3,
+    "esperaCasa": 93.4,
+    "fallaUnoDeCada": 14.9,
+    "cuotaMinima": 1.072,
+    "roi": -4.87
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 93.2,
+    "esperaCasa": 93.1,
+    "fallaUnoDeCada": 14.7,
+    "cuotaMinima": 1.073,
+    "roi": -4.76
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 1453,
+    "acierto": 93.2,
+    "esperaCasa": 93.2,
+    "fallaUnoDeCada": 14.7,
+    "cuotaMinima": 1.073,
+    "roi": -4.77
+   },
+   "prueba": {
+    "apuestas": 2344,
+    "acierto": 93.0,
+    "esperaCasa": 92.5,
+    "fallaUnoDeCada": 14.4,
+    "cuotaMinima": 1.075,
+    "roi": -4.42
+   }
+  },
+  {
+   "situacion": "2-1 al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 700,
+    "acierto": 93.3,
+    "esperaCasa": 93.1,
+    "fallaUnoDeCada": 14.9,
+    "cuotaMinima": 1.072,
+    "roi": -4.63
+   },
+   "prueba": {
+    "apuestas": 1161,
+    "acierto": 93.0,
+    "esperaCasa": 92.6,
+    "fallaUnoDeCada": 14.3,
+    "cuotaMinima": 1.075,
+    "roi": -4.58
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · El que gana al descanso gana el partido · 2.9+",
+   "entreno": {
+    "apuestas": 376,
+    "acierto": 95.5,
+    "esperaCasa": 95.5,
+    "fallaUnoDeCada": 22.1,
+    "cuotaMinima": 1.047,
+    "roi": -1.14
+   },
+   "prueba": {
+    "apuestas": 802,
+    "acierto": 92.9,
+    "esperaCasa": 95.3,
+    "fallaUnoDeCada": 14.1,
+    "cuotaMinima": 1.077,
+    "roi": -3.97
+   }
+  },
+  {
+   "situacion": "3 goles al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 1905,
+    "acierto": 93.4,
+    "esperaCasa": 93.0,
+    "fallaUnoDeCada": 15.2,
+    "cuotaMinima": 1.07,
+    "roi": -4.4
+   },
+   "prueba": {
+    "apuestas": 3014,
+    "acierto": 92.8,
+    "esperaCasa": 92.5,
+    "fallaUnoDeCada": 13.8,
+    "cuotaMinima": 1.078,
+    "roi": -4.75
+   }
+  },
+  {
+   "situacion": "1-2 al descanso · 2ª parte: menos de 3.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 376,
+    "acierto": 94.9,
+    "esperaCasa": 93.9,
+    "fallaUnoDeCada": 19.8,
+    "cuotaMinima": 1.053,
+    "roi": -3.88
+   },
+   "prueba": {
+    "apuestas": 545,
+    "acierto": 92.5,
+    "esperaCasa": 93.8,
+    "fallaUnoDeCada": 13.3,
+    "cuotaMinima": 1.081,
+    "roi": -6.31
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · El que gana al descanso no pierde · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 1112,
+    "acierto": 91.1,
+    "esperaCasa": 94.3,
+    "fallaUnoDeCada": 11.2,
+    "cuotaMinima": 1.098,
+    "roi": -6.94
+   },
+   "prueba": {
+    "apuestas": 1034,
+    "acierto": 92.5,
+    "esperaCasa": 94.4,
+    "fallaUnoDeCada": 13.3,
+    "cuotaMinima": 1.082,
+    "roi": -5.71
+   }
+  },
+  {
+   "situacion": "2-1 al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 700,
+    "acierto": 90.0,
+    "esperaCasa": 93.2,
+    "fallaUnoDeCada": 10.0,
+    "cuotaMinima": 1.111,
+    "roi": -6.21
+   },
+   "prueba": {
+    "apuestas": 1161,
+    "acierto": 92.1,
+    "esperaCasa": 93.1,
+    "fallaUnoDeCada": 12.6,
+    "cuotaMinima": 1.086,
+    "roi": -4.12
+   }
+  },
+  {
+   "situacion": "0-0 al descanso · 2ª parte: menos de 3.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 970,
+    "acierto": 92.1,
+    "esperaCasa": 90.0,
+    "fallaUnoDeCada": 12.6,
+    "cuotaMinima": 1.086,
+    "roi": -3.59
+   },
+   "prueba": {
+    "apuestas": 1908,
+    "acierto": 92.0,
+    "esperaCasa": 90.2,
+    "fallaUnoDeCada": 12.5,
+    "cuotaMinima": 1.087,
+    "roi": -3.75
+   }
+  },
+  {
+   "situacion": "3 goles al descanso · El que gana al descanso no pierde",
+   "entreno": {
+    "apuestas": 1905,
+    "acierto": 92.8,
+    "esperaCasa": 93.5,
+    "fallaUnoDeCada": 13.9,
+    "cuotaMinima": 1.077,
+    "roi": -2.82
+   },
+   "prueba": {
+    "apuestas": 3014,
+    "acierto": 91.8,
+    "esperaCasa": 92.9,
+    "fallaUnoDeCada": 12.2,
+    "cuotaMinima": 1.09,
+    "roi": -3.6
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · 2ª parte: menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 1360,
+    "acierto": 92.6,
+    "esperaCasa": 92.5,
+    "fallaUnoDeCada": 13.6,
+    "cuotaMinima": 1.079,
+    "roi": -4.75
+   },
+   "prueba": {
+    "apuestas": 2206,
+    "acierto": 91.8,
+    "esperaCasa": 92.1,
+    "fallaUnoDeCada": 12.3,
+    "cuotaMinima": 1.089,
+    "roi": -5.42
+   }
+  }
+ ],
+ "superanALaCasa": [
+  {
+   "situacion": "2-0 al descanso · 2ª parte: más de 0.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 809,
+    "acierto": 79.7,
+    "esperaCasa": 76.7,
+    "fallaUnoDeCada": 4.9,
+    "cuotaMinima": 1.254,
+    "roi": -1.84
+   },
+   "prueba": {
+    "apuestas": 1278,
+    "acierto": 81.4,
+    "esperaCasa": 76.8,
+    "fallaUnoDeCada": 5.4,
+    "cuotaMinima": 1.229,
+    "roi": 0.06
+   }
+  },
+  {
+   "situacion": "1-2 al descanso · 2ª parte: más de 1.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 376,
+    "acierto": 41.0,
+    "esperaCasa": 42.8,
+    "fallaUnoDeCada": 1.7,
+    "cuotaMinima": 2.442,
+    "roi": -10.31
+   },
+   "prueba": {
+    "apuestas": 545,
+    "acierto": 47.7,
+    "esperaCasa": 43.2,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.096,
+    "roi": 4.44
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 0.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 607,
+    "acierto": 80.1,
+    "esperaCasa": 76.7,
+    "fallaUnoDeCada": 5.0,
+    "cuotaMinima": 1.249,
+    "roi": -1.49
+   },
+   "prueba": {
+    "apuestas": 909,
+    "acierto": 81.1,
+    "esperaCasa": 76.8,
+    "fallaUnoDeCada": 5.3,
+    "cuotaMinima": 1.233,
+    "roi": -0.39
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 0.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 2126,
+    "acierto": 78.6,
+    "esperaCasa": 76.5,
+    "fallaUnoDeCada": 4.7,
+    "cuotaMinima": 1.272,
+    "roi": -3.08
+   },
+   "prueba": {
+    "apuestas": 3349,
+    "acierto": 80.8,
+    "esperaCasa": 76.6,
+    "fallaUnoDeCada": 5.2,
+    "cuotaMinima": 1.238,
+    "roi": -0.5
+   }
+  },
+  {
+   "situacion": "1-1 al descanso · 2ª parte: más de 1.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 449,
+    "acierto": 49.2,
+    "esperaCasa": 51.6,
+    "fallaUnoDeCada": 2.0,
+    "cuotaMinima": 2.032,
+    "roi": -9.69
+   },
+   "prueba": {
+    "apuestas": 920,
+    "acierto": 56.2,
+    "esperaCasa": 52.1,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.779,
+    "roi": 1.77
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 1.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 856,
+    "acierto": 37.1,
+    "esperaCasa": 35.3,
+    "fallaUnoDeCada": 1.6,
+    "cuotaMinima": 2.692,
+    "roi": -0.61
+   },
+   "prueba": {
+    "apuestas": 840,
+    "acierto": 39.4,
+    "esperaCasa": 35.3,
+    "fallaUnoDeCada": 1.7,
+    "cuotaMinima": 2.538,
+    "roi": 5.22
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 0.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 856,
+    "acierto": 74.9,
+    "esperaCasa": 71.1,
+    "fallaUnoDeCada": 4.0,
+    "cuotaMinima": 1.335,
+    "roi": -0.58
+   },
+   "prueba": {
+    "apuestas": 840,
+    "acierto": 74.9,
+    "esperaCasa": 71.1,
+    "fallaUnoDeCada": 4.0,
+    "cuotaMinima": 1.335,
+    "roi": -0.65
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 1453,
+    "acierto": 79.8,
+    "esperaCasa": 77.2,
+    "fallaUnoDeCada": 5.0,
+    "cuotaMinima": 1.253,
+    "roi": -2.51
+   },
+   "prueba": {
+    "apuestas": 2344,
+    "acierto": 82.1,
+    "esperaCasa": 78.3,
+    "fallaUnoDeCada": 5.6,
+    "cuotaMinima": 1.218,
+    "roi": -1.02
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 79.8,
+    "esperaCasa": 76.9,
+    "fallaUnoDeCada": 4.9,
+    "cuotaMinima": 1.254,
+    "roi": -2.2
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 81.3,
+    "esperaCasa": 77.6,
+    "fallaUnoDeCada": 5.3,
+    "cuotaMinima": 1.23,
+    "roi": -1.15
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 1360,
+    "acierto": 49.3,
+    "esperaCasa": 45.4,
+    "fallaUnoDeCada": 2.0,
+    "cuotaMinima": 2.03,
+    "roi": 1.95
+   },
+   "prueba": {
+    "apuestas": 2206,
+    "acierto": 50.1,
+    "esperaCasa": 46.5,
+    "fallaUnoDeCada": 2.0,
+    "cuotaMinima": 1.995,
+    "roi": 0.94
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 3656,
+    "acierto": 79.3,
+    "esperaCasa": 76.3,
+    "fallaUnoDeCada": 4.8,
+    "cuotaMinima": 1.262,
+    "roi": -1.97
+   },
+   "prueba": {
+    "apuestas": 5419,
+    "acierto": 80.5,
+    "esperaCasa": 77.0,
+    "fallaUnoDeCada": 5.1,
+    "cuotaMinima": 1.241,
+    "roi": -1.3
+   }
+  },
+  {
+   "situacion": "1-1 al descanso · 2ª parte: más de 0.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 449,
+    "acierto": 83.3,
+    "esperaCasa": 82.2,
+    "fallaUnoDeCada": 6.0,
+    "cuotaMinima": 1.201,
+    "roi": -4.34
+   },
+   "prueba": {
+    "apuestas": 920,
+    "acierto": 86.0,
+    "esperaCasa": 82.5,
+    "fallaUnoDeCada": 7.1,
+    "cuotaMinima": 1.163,
+    "roi": -1.63
+   }
+  },
+  {
+   "situacion": "2-1 al descanso · 2ª parte: más de 0.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 396,
+    "acierto": 82.8,
+    "esperaCasa": 76.7,
+    "fallaUnoDeCada": 5.8,
+    "cuotaMinima": 1.207,
+    "roi": 1.86
+   },
+   "prueba": {
+    "apuestas": 662,
+    "acierto": 80.1,
+    "esperaCasa": 76.7,
+    "fallaUnoDeCada": 5.0,
+    "cuotaMinima": 1.249,
+    "roi": -1.54
+   }
+  },
+  {
+   "situacion": "1-2 al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 628,
+    "acierto": 43.3,
+    "esperaCasa": 43.6,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.309,
+    "roi": -5.11
+   },
+   "prueba": {
+    "apuestas": 949,
+    "acierto": 48.5,
+    "esperaCasa": 45.2,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.063,
+    "roi": 1.2
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 1.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 674,
+    "acierto": 55.5,
+    "esperaCasa": 51.7,
+    "fallaUnoDeCada": 2.2,
+    "cuotaMinima": 1.802,
+    "roi": 1.66
+   },
+   "prueba": {
+    "apuestas": 1230,
+    "acierto": 54.8,
+    "esperaCasa": 51.6,
+    "fallaUnoDeCada": 2.2,
+    "cuotaMinima": 1.825,
+    "roi": 0.27
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 3656,
+    "acierto": 45.1,
+    "esperaCasa": 42.5,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.216,
+    "roi": 0.06
+   },
+   "prueba": {
+    "apuestas": 5419,
+    "acierto": 46.7,
+    "esperaCasa": 43.6,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.141,
+    "roi": 1.33
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 1360,
+    "acierto": 81.6,
+    "esperaCasa": 78.2,
+    "fallaUnoDeCada": 5.4,
+    "cuotaMinima": 1.225,
+    "roi": -1.38
+   },
+   "prueba": {
+    "apuestas": 2206,
+    "acierto": 82.0,
+    "esperaCasa": 78.9,
+    "fallaUnoDeCada": 5.5,
+    "cuotaMinima": 1.22,
+    "roi": -2.13
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: más de 1.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 809,
+    "acierto": 42.8,
+    "esperaCasa": 42.8,
+    "fallaUnoDeCada": 1.7,
+    "cuotaMinima": 2.338,
+    "roi": -5.54
+   },
+   "prueba": {
+    "apuestas": 1278,
+    "acierto": 45.9,
+    "esperaCasa": 42.9,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.177,
+    "roi": 1.21
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: más de 0.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 376,
+    "acierto": 85.6,
+    "esperaCasa": 82.6,
+    "fallaUnoDeCada": 7.0,
+    "cuotaMinima": 1.168,
+    "roi": -2.28
+   },
+   "prueba": {
+    "apuestas": 802,
+    "acierto": 86.0,
+    "esperaCasa": 83.0,
+    "fallaUnoDeCada": 7.2,
+    "cuotaMinima": 1.162,
+    "roi": -2.33
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 1.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 2126,
+    "acierto": 45.1,
+    "esperaCasa": 42.6,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.219,
+    "roi": -0.18
+   },
+   "prueba": {
+    "apuestas": 3349,
+    "acierto": 45.6,
+    "esperaCasa": 42.7,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.195,
+    "roi": 0.74
+   }
+  },
+  {
+   "situacion": "2-0 al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 1453,
+    "acierto": 44.9,
+    "esperaCasa": 44.0,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.225,
+    "roi": -3.38
+   },
+   "prueba": {
+    "apuestas": 2344,
+    "acierto": 48.3,
+    "esperaCasa": 45.6,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.071,
+    "roi": 0.52
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 48.6,
+    "esperaCasa": 43.4,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.056,
+    "roi": 5.44
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 47.1,
+    "esperaCasa": 44.5,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.122,
+    "roi": 0.08
+   }
+  },
+  {
+   "situacion": "2 goles al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 4726,
+    "acierto": 77.7,
+    "esperaCasa": 76.8,
+    "fallaUnoDeCada": 4.5,
+    "cuotaMinima": 1.287,
+    "roi": -4.65
+   },
+   "prueba": {
+    "apuestas": 7388,
+    "acierto": 80.3,
+    "esperaCasa": 77.7,
+    "fallaUnoDeCada": 5.1,
+    "cuotaMinima": 1.245,
+    "roi": -2.57
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 1.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 607,
+    "acierto": 47.4,
+    "esperaCasa": 42.8,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.108,
+    "roi": 4.46
+   },
+   "prueba": {
+    "apuestas": 909,
+    "acierto": 45.5,
+    "esperaCasa": 43.0,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.196,
+    "roi": 0.06
+   }
+  },
+  {
+   "situacion": "0-1 al descanso · 2ª parte: más de 2.5 goles · goles esp. <2.4",
+   "entreno": {
+    "apuestas": 856,
+    "acierto": 12.5,
+    "esperaCasa": 13.0,
+    "fallaUnoDeCada": 1.1,
+    "cuotaMinima": 8.0,
+    "roi": -9.15
+   },
+   "prueba": {
+    "apuestas": 840,
+    "acierto": 15.4,
+    "esperaCasa": 13.0,
+    "fallaUnoDeCada": 1.2,
+    "cuotaMinima": 6.512,
+    "roi": 11.21
+   }
+  },
+  {
+   "situacion": "4+ goles al descanso · 2ª parte: más de 2.5 goles",
+   "entreno": {
+    "apuestas": 1360,
+    "acierto": 21.9,
+    "esperaCasa": 20.4,
+    "fallaUnoDeCada": 1.3,
+    "cuotaMinima": 4.564,
+    "roi": 0.84
+   },
+   "prueba": {
+    "apuestas": 2206,
+    "acierto": 23.7,
+    "esperaCasa": 21.3,
+    "fallaUnoDeCada": 1.3,
+    "cuotaMinima": 4.226,
+    "roi": 4.22
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · 2ª parte: más de 1.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 881,
+    "acierto": 52.6,
+    "esperaCasa": 51.9,
+    "fallaUnoDeCada": 2.1,
+    "cuotaMinima": 1.903,
+    "roi": -4.5
+   },
+   "prueba": {
+    "apuestas": 1711,
+    "acierto": 54.4,
+    "esperaCasa": 52.1,
+    "fallaUnoDeCada": 2.2,
+    "cuotaMinima": 1.838,
+    "roi": -1.06
+   }
+  },
+  {
+   "situacion": "1 goles al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 8123,
+    "acierto": 79.0,
+    "esperaCasa": 76.4,
+    "fallaUnoDeCada": 4.8,
+    "cuotaMinima": 1.266,
+    "roi": -2.38
+   },
+   "prueba": {
+    "apuestas": 12247,
+    "acierto": 79.3,
+    "esperaCasa": 77.1,
+    "fallaUnoDeCada": 4.8,
+    "cuotaMinima": 1.262,
+    "roi": -3.07
+   }
+  },
+  {
+   "situacion": "1-0 al descanso · 2ª parte: más de 0.5 goles · 2.9+",
+   "entreno": {
+    "apuestas": 881,
+    "acierto": 84.4,
+    "esperaCasa": 82.4,
+    "fallaUnoDeCada": 6.4,
+    "cuotaMinima": 1.184,
+    "roi": -3.36
+   },
+   "prueba": {
+    "apuestas": 1711,
+    "acierto": 84.7,
+    "esperaCasa": 82.5,
+    "fallaUnoDeCada": 6.6,
+    "cuotaMinima": 1.18,
+    "roi": -2.98
+   }
+  },
+  {
+   "situacion": "2-1 al descanso · 2ª parte: más de 0.5 goles",
+   "entreno": {
+    "apuestas": 700,
+    "acierto": 80.9,
+    "esperaCasa": 77.3,
+    "fallaUnoDeCada": 5.2,
+    "cuotaMinima": 1.237,
+    "roi": -1.45
+   },
+   "prueba": {
+    "apuestas": 1161,
+    "acierto": 80.4,
+    "esperaCasa": 78.2,
+    "fallaUnoDeCada": 5.1,
+    "cuotaMinima": 1.244,
+    "roi": -3.02
+   }
+  }
+ ],
+ "conBeneficioAciegas": [
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 2.5 goles",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 22.0,
+    "esperaCasa": 18.8,
+    "fallaUnoDeCada": 1.3,
+    "cuotaMinima": 4.549,
+    "roi": 10.67
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 21.0,
+    "esperaCasa": 19.6,
+    "fallaUnoDeCada": 1.3,
+    "cuotaMinima": 4.752,
+    "roi": 0.99
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 1.5 goles",
+   "entreno": {
+    "apuestas": 1028,
+    "acierto": 48.6,
+    "esperaCasa": 43.4,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.056,
+    "roi": 5.44
+   },
+   "prueba": {
+    "apuestas": 1530,
+    "acierto": 47.1,
+    "esperaCasa": 44.5,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.122,
+    "roi": 0.08
+   }
+  },
+  {
+   "situacion": "0-2 al descanso · 2ª parte: más de 1.5 goles · 2.4-2.9",
+   "entreno": {
+    "apuestas": 607,
+    "acierto": 47.4,
+    "esperaCasa": 42.8,
+    "fallaUnoDeCada": 1.9,
+    "cuotaMinima": 2.108,
+    "roi": 4.46
+   },
+   "prueba": {
+    "apuestas": 909,
+    "acierto": 45.5,
+    "esperaCasa": 43.0,
+    "fallaUnoDeCada": 1.8,
+    "cuotaMinima": 2.196,
+    "roi": 0.06
+   }
+  }
+ ],
+ "partidosTarjetas": 76286,
+ "tarjetas2TMedia": 2.67,
+ "tarjetas": {
+  "0 tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 21979,
+    "acierto": 64.3,
+    "cuotaMinima": 1.556
+   },
+   "menos de 1.5": {
+    "partidos": 21979,
+    "acierto": 35.7,
+    "cuotaMinima": 2.799
+   },
+   "más de 2.5": {
+    "partidos": 21979,
+    "acierto": 43.4,
+    "cuotaMinima": 2.302
+   },
+   "menos de 2.5": {
+    "partidos": 21979,
+    "acierto": 56.6,
+    "cuotaMinima": 1.768
+   },
+   "más de 3.5": {
+    "partidos": 21979,
+    "acierto": 25.6,
+    "cuotaMinima": 3.912
+   },
+   "menos de 3.5": {
+    "partidos": 21979,
+    "acierto": 74.4,
+    "cuotaMinima": 1.343
+   },
+   "más de 4.5": {
+    "partidos": 21979,
+    "acierto": 13.3,
+    "cuotaMinima": 7.532
+   },
+   "menos de 4.5": {
+    "partidos": 21979,
+    "acierto": 86.7,
+    "cuotaMinima": 1.153
+   },
+   "más de 5.5": {
+    "partidos": 21979,
+    "acierto": 6.1,
+    "cuotaMinima": 16.378
+   },
+   "menos de 5.5": {
+    "partidos": 21979,
+    "acierto": 93.9,
+    "cuotaMinima": 1.065
+   },
+   "más de 6.5": {
+    "partidos": 21979,
+    "acierto": 2.4,
+    "cuotaMinima": 40.929
+   },
+   "menos de 6.5": {
+    "partidos": 21979,
+    "acierto": 97.6,
+    "cuotaMinima": 1.025
+   },
+   "más de 7.5": {
+    "partidos": 21979,
+    "acierto": 0.9,
+    "cuotaMinima": 107.74
+   },
+   "menos de 7.5": {
+    "partidos": 21979,
+    "acierto": 99.1,
+    "cuotaMinima": 1.009
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 21979,
+    "acierto": 82.2,
+    "cuotaMinima": 1.216
+   }
+  },
+  "1 tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 23376,
+    "acierto": 91.2,
+    "cuotaMinima": 1.096
+   },
+   "menos de 1.5": {
+    "partidos": 23376,
+    "acierto": 8.8,
+    "cuotaMinima": 11.386
+   },
+   "más de 2.5": {
+    "partidos": 23376,
+    "acierto": 72.8,
+    "cuotaMinima": 1.374
+   },
+   "menos de 2.5": {
+    "partidos": 23376,
+    "acierto": 27.2,
+    "cuotaMinima": 3.675
+   },
+   "más de 3.5": {
+    "partidos": 23376,
+    "acierto": 50.1,
+    "cuotaMinima": 1.996
+   },
+   "menos de 3.5": {
+    "partidos": 23376,
+    "acierto": 49.9,
+    "cuotaMinima": 2.004
+   },
+   "más de 4.5": {
+    "partidos": 23376,
+    "acierto": 30.1,
+    "cuotaMinima": 3.323
+   },
+   "menos de 4.5": {
+    "partidos": 23376,
+    "acierto": 69.9,
+    "cuotaMinima": 1.431
+   },
+   "más de 5.5": {
+    "partidos": 23376,
+    "acierto": 15.9,
+    "cuotaMinima": 6.28
+   },
+   "menos de 5.5": {
+    "partidos": 23376,
+    "acierto": 84.1,
+    "cuotaMinima": 1.189
+   },
+   "más de 6.5": {
+    "partidos": 23376,
+    "acierto": 7.4,
+    "cuotaMinima": 13.45
+   },
+   "menos de 6.5": {
+    "partidos": 23376,
+    "acierto": 92.6,
+    "cuotaMinima": 1.08
+   },
+   "más de 7.5": {
+    "partidos": 23376,
+    "acierto": 3.3,
+    "cuotaMinima": 30.28
+   },
+   "menos de 7.5": {
+    "partidos": 23376,
+    "acierto": 96.7,
+    "cuotaMinima": 1.034
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 23376,
+    "acierto": 91.2,
+    "cuotaMinima": 1.096
+   }
+  },
+  "2 tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 17132,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 1.5": {
+    "partidos": 17132,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 2.5": {
+    "partidos": 17132,
+    "acierto": 92.5,
+    "cuotaMinima": 1.081
+   },
+   "menos de 2.5": {
+    "partidos": 17132,
+    "acierto": 7.5,
+    "cuotaMinima": 13.363
+   },
+   "más de 3.5": {
+    "partidos": 17132,
+    "acierto": 75.3,
+    "cuotaMinima": 1.327
+   },
+   "menos de 3.5": {
+    "partidos": 17132,
+    "acierto": 24.7,
+    "cuotaMinima": 4.055
+   },
+   "más de 4.5": {
+    "partidos": 17132,
+    "acierto": 52.2,
+    "cuotaMinima": 1.917
+   },
+   "menos de 4.5": {
+    "partidos": 17132,
+    "acierto": 47.8,
+    "cuotaMinima": 2.09
+   },
+   "más de 5.5": {
+    "partidos": 17132,
+    "acierto": 31.7,
+    "cuotaMinima": 3.152
+   },
+   "menos de 5.5": {
+    "partidos": 17132,
+    "acierto": 68.3,
+    "cuotaMinima": 1.465
+   },
+   "más de 6.5": {
+    "partidos": 17132,
+    "acierto": 17.0,
+    "cuotaMinima": 5.889
+   },
+   "menos de 6.5": {
+    "partidos": 17132,
+    "acierto": 83.0,
+    "cuotaMinima": 1.205
+   },
+   "más de 7.5": {
+    "partidos": 17132,
+    "acierto": 8.0,
+    "cuotaMinima": 12.514
+   },
+   "menos de 7.5": {
+    "partidos": 17132,
+    "acierto": 92.0,
+    "cuotaMinima": 1.087
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 17132,
+    "acierto": 92.5,
+    "cuotaMinima": 1.081
+   }
+  },
+  "3 tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 8835,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 1.5": {
+    "partidos": 8835,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 2.5": {
+    "partidos": 8835,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 2.5": {
+    "partidos": 8835,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 3.5": {
+    "partidos": 8835,
+    "acierto": 92.1,
+    "cuotaMinima": 1.085
+   },
+   "menos de 3.5": {
+    "partidos": 8835,
+    "acierto": 7.9,
+    "cuotaMinima": 12.731
+   },
+   "más de 4.5": {
+    "partidos": 8835,
+    "acierto": 74.6,
+    "cuotaMinima": 1.34
+   },
+   "menos de 4.5": {
+    "partidos": 8835,
+    "acierto": 25.4,
+    "cuotaMinima": 3.942
+   },
+   "más de 5.5": {
+    "partidos": 8835,
+    "acierto": 52.7,
+    "cuotaMinima": 1.898
+   },
+   "menos de 5.5": {
+    "partidos": 8835,
+    "acierto": 47.3,
+    "cuotaMinima": 2.114
+   },
+   "más de 6.5": {
+    "partidos": 8835,
+    "acierto": 31.8,
+    "cuotaMinima": 3.146
+   },
+   "menos de 6.5": {
+    "partidos": 8835,
+    "acierto": 68.2,
+    "cuotaMinima": 1.466
+   },
+   "más de 7.5": {
+    "partidos": 8835,
+    "acierto": 17.1,
+    "cuotaMinima": 5.847
+   },
+   "menos de 7.5": {
+    "partidos": 8835,
+    "acierto": 82.9,
+    "cuotaMinima": 1.206
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 8835,
+    "acierto": 92.1,
+    "cuotaMinima": 1.085
+   }
+  },
+  "4 tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 3484,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 1.5": {
+    "partidos": 3484,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 2.5": {
+    "partidos": 3484,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 2.5": {
+    "partidos": 3484,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 3.5": {
+    "partidos": 3484,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 3.5": {
+    "partidos": 3484,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 4.5": {
+    "partidos": 3484,
+    "acierto": 92.2,
+    "cuotaMinima": 1.084
+   },
+   "menos de 4.5": {
+    "partidos": 3484,
+    "acierto": 7.8,
+    "cuotaMinima": 12.856
+   },
+   "más de 5.5": {
+    "partidos": 3484,
+    "acierto": 74.2,
+    "cuotaMinima": 1.347
+   },
+   "menos de 5.5": {
+    "partidos": 3484,
+    "acierto": 25.8,
+    "cuotaMinima": 3.88
+   },
+   "más de 6.5": {
+    "partidos": 3484,
+    "acierto": 51.5,
+    "cuotaMinima": 1.941
+   },
+   "menos de 6.5": {
+    "partidos": 3484,
+    "acierto": 48.5,
+    "cuotaMinima": 2.063
+   },
+   "más de 7.5": {
+    "partidos": 3484,
+    "acierto": 32.2,
+    "cuotaMinima": 3.108
+   },
+   "menos de 7.5": {
+    "partidos": 3484,
+    "acierto": 67.8,
+    "cuotaMinima": 1.474
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 3484,
+    "acierto": 92.2,
+    "cuotaMinima": 1.084
+   }
+  },
+  "5+ tarjetas en la 1ª parte": {
+   "más de 1.5": {
+    "partidos": 1480,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 1.5": {
+    "partidos": 1480,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 2.5": {
+    "partidos": 1480,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 2.5": {
+    "partidos": 1480,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 3.5": {
+    "partidos": 1480,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 3.5": {
+    "partidos": 1480,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 4.5": {
+    "partidos": 1480,
+    "acierto": 100.0,
+    "cuotaMinima": 1.0
+   },
+   "menos de 4.5": {
+    "partidos": 1480,
+    "acierto": 0.0,
+    "cuotaMinima": null
+   },
+   "más de 5.5": {
+    "partidos": 1480,
+    "acierto": 94.7,
+    "cuotaMinima": 1.056
+   },
+   "menos de 5.5": {
+    "partidos": 1480,
+    "acierto": 5.3,
+    "cuotaMinima": 18.734
+   },
+   "más de 6.5": {
+    "partidos": 1480,
+    "acierto": 81.1,
+    "cuotaMinima": 1.232
+   },
+   "menos de 6.5": {
+    "partidos": 1480,
+    "acierto": 18.9,
+    "cuotaMinima": 5.305
+   },
+   "más de 7.5": {
+    "partidos": 1480,
+    "acierto": 60.3,
+    "cuotaMinima": 1.657
+   },
+   "menos de 7.5": {
+    "partidos": 1480,
+    "acierto": 39.7,
+    "cuotaMinima": 2.521
+   },
+   "alguna tarjeta en la 2ª parte": {
+    "partidos": 1480,
+    "acierto": 92.9,
+    "cuotaMinima": 1.076
+   }
+  }
+ }
+}
