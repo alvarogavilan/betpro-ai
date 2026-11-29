@@ -1,0 +1,1226 @@
+{
+ "antes del descanso · min 10 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 19793,
+    "acierto": 63.3,
+    "roi": -5.4,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 14322,
+    "acierto": 64.4,
+    "roi": -4.5,
+    "cuotaMedia": 1.48
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 11655,
+    "acierto": 64.7,
+    "roi": -4.4,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 9568,
+    "acierto": 65.6,
+    "roi": -3.5,
+    "cuotaMedia": 1.47
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 5484,
+    "acierto": 66.4,
+    "roi": -2.7,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 4257,
+    "acierto": 67.1,
+    "roi": -2.2,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 1436,
+    "acierto": 67.1,
+    "roi": -2.3,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 901,
+    "acierto": 69.1,
+    "roi": 0.1,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 118,
+    "acierto": 70.3,
+    "roi": 2.1,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 39,
+    "acierto": 71.8,
+    "roi": 3.7,
+    "cuotaMedia": 1.44
+   }
+  }
+ },
+ "antes del descanso · min 12 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 17575,
+    "acierto": 62.3,
+    "roi": -6.3,
+    "cuotaMedia": 1.51
+   },
+   "prueba": {
+    "apuestas": 14069,
+    "acierto": 63.5,
+    "roi": -4.3,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 9774,
+    "acierto": 63.9,
+    "roi": -5.1,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 7980,
+    "acierto": 65.0,
+    "roi": -3.1,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 4416,
+    "acierto": 65.5,
+    "roi": -3.6,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 3073,
+    "acierto": 67.0,
+    "roi": -1.4,
+    "cuotaMedia": 1.47
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 1172,
+    "acierto": 65.7,
+    "roi": -4.4,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 600,
+    "acierto": 67.5,
+    "roi": -1.9,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 96,
+    "acierto": 69.8,
+    "roi": 0.5,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 29,
+    "acierto": 75.9,
+    "roi": 9.2,
+    "cuotaMedia": 1.44
+   }
+  }
+ },
+ "antes del descanso · min 15 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 11790,
+    "acierto": 60.0,
+    "roi": -9.2,
+    "cuotaMedia": 1.51
+   },
+   "prueba": {
+    "apuestas": 9080,
+    "acierto": 62.3,
+    "roi": -4.9,
+    "cuotaMedia": 1.53
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 6146,
+    "acierto": 61.6,
+    "roi": -8.1,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 4376,
+    "acierto": 64.8,
+    "roi": -2.7,
+    "cuotaMedia": 1.5
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 2650,
+    "acierto": 62.7,
+    "roi": -7.5,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 1668,
+    "acierto": 66.2,
+    "roi": -2.0,
+    "cuotaMedia": 1.48
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 694,
+    "acierto": 62.4,
+    "roi": -8.9,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 355,
+    "acierto": 66.5,
+    "roi": -2.9,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 47,
+    "acierto": 61.7,
+    "roi": -11.0,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 13,
+    "acierto": 53.8,
+    "roi": -21.7,
+    "cuotaMedia": 1.46
+   }
+  }
+ },
+ "antes del descanso · min 20 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 2387,
+    "acierto": 55.8,
+    "roi": -13.7,
+    "cuotaMedia": 1.54
+   },
+   "prueba": {
+    "apuestas": 1266,
+    "acierto": 60.0,
+    "roi": -6.8,
+    "cuotaMedia": 1.55
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 1003,
+    "acierto": 56.8,
+    "roi": -12.9,
+    "cuotaMedia": 1.53
+   },
+   "prueba": {
+    "apuestas": 481,
+    "acierto": 62.0,
+    "roi": -4.4,
+    "cuotaMedia": 1.54
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 307,
+    "acierto": 53.7,
+    "roi": -18.3,
+    "cuotaMedia": 1.52
+   },
+   "prueba": {
+    "apuestas": 141,
+    "acierto": 63.1,
+    "roi": -2.9,
+    "cuotaMedia": 1.54
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 40,
+    "acierto": 55.0,
+    "roi": -18.0,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 23,
+    "acierto": 65.2,
+    "roi": -0.7,
+    "cuotaMedia": 1.52
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "roi": -53.2,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 1,
+    "acierto": 100.0,
+    "roi": 41.5,
+    "cuotaMedia": 1.42
+   }
+  }
+ },
+ "antes del descanso · min 15 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 3524,
+    "acierto": 61.1,
+    "roi": -8.1,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 2679,
+    "acierto": 60.0,
+    "roi": -9.2,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 2034,
+    "acierto": 61.1,
+    "roi": -9.2,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 1453,
+    "acierto": 60.9,
+    "roi": -8.8,
+    "cuotaMedia": 1.5
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 858,
+    "acierto": 61.1,
+    "roi": -10.3,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 672,
+    "acierto": 60.3,
+    "roi": -10.2,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 212,
+    "acierto": 62.3,
+    "roi": -9.2,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 204,
+    "acierto": 60.8,
+    "roi": -10.2,
+    "cuotaMedia": 1.48
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 13,
+    "acierto": 76.9,
+    "roi": 10.7,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 19,
+    "acierto": 57.9,
+    "roi": -16.0,
+    "cuotaMedia": 1.47
+   }
+  }
+ },
+ "antes del descanso · min 20 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 2191,
+    "acierto": 57.5,
+    "roi": -12.0,
+    "cuotaMedia": 1.53
+   },
+   "prueba": {
+    "apuestas": 1163,
+    "acierto": 59.8,
+    "roi": -8.5,
+    "cuotaMedia": 1.53
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 1027,
+    "acierto": 57.6,
+    "roi": -12.8,
+    "cuotaMedia": 1.51
+   },
+   "prueba": {
+    "apuestas": 545,
+    "acierto": 58.5,
+    "roi": -11.5,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 337,
+    "acierto": 56.4,
+    "roi": -15.6,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 245,
+    "acierto": 59.2,
+    "roi": -10.9,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 54,
+    "acierto": 64.8,
+    "roi": -4.0,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 63,
+    "acierto": 58.7,
+    "roi": -12.4,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 1,
+    "acierto": 100.0,
+    "roi": 48.0,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "roi": -49.8,
+    "cuotaMedia": 1.48
+   }
+  }
+ },
+ "antes del descanso · min 25 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 298,
+    "acierto": 45.3,
+    "roi": -30.3,
+    "cuotaMedia": 1.54
+   },
+   "prueba": {
+    "apuestas": 8,
+    "acierto": 12.5,
+    "roi": -80.0,
+    "cuotaMedia": 1.6
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 134,
+    "acierto": 46.3,
+    "roi": -29.7,
+    "cuotaMedia": 1.51
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 0.0,
+    "roi": -100.0,
+    "cuotaMedia": 1.6
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 37,
+    "acierto": 45.9,
+    "roi": -31.5,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 4,
+    "acierto": 50.0,
+    "roi": -25.1,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "prueba": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  }
+ },
+ "en el partido · min 45 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 723,
+    "acierto": 71.5,
+    "roi": 3.9,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 262,
+    "acierto": 69.8,
+    "roi": -0.1,
+    "cuotaMedia": 1.43
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 536,
+    "acierto": 71.1,
+    "roi": 2.6,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 205,
+    "acierto": 72.2,
+    "roi": 3.1,
+    "cuotaMedia": 1.43
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 304,
+    "acierto": 74.0,
+    "roi": 6.0,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 133,
+    "acierto": 72.9,
+    "roi": 4.0,
+    "cuotaMedia": 1.43
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 96,
+    "acierto": 74.0,
+    "roi": 5.4,
+    "cuotaMedia": 1.42
+   },
+   "prueba": {
+    "apuestas": 63,
+    "acierto": 76.2,
+    "roi": 8.6,
+    "cuotaMedia": 1.43
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 19,
+    "acierto": 78.9,
+    "roi": 11.7,
+    "cuotaMedia": 1.41
+   },
+   "prueba": {
+    "apuestas": 12,
+    "acierto": 91.7,
+    "roi": 30.2,
+    "cuotaMedia": 1.42
+   }
+  }
+ },
+ "en el partido · min 45 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 252,
+    "acierto": 76.2,
+    "roi": 9.1,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 21,
+    "acierto": 71.4,
+    "roi": 0.7,
+    "cuotaMedia": 1.41
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 218,
+    "acierto": 75.2,
+    "roi": 7.5,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 14,
+    "acierto": 78.6,
+    "roi": 10.8,
+    "cuotaMedia": 1.41
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 134,
+    "acierto": 76.9,
+    "roi": 9.5,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 12,
+    "acierto": 83.3,
+    "roi": 17.5,
+    "cuotaMedia": 1.41
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 29,
+    "acierto": 72.4,
+    "roi": 2.6,
+    "cuotaMedia": 1.42
+   },
+   "prueba": {
+    "apuestas": 5,
+    "acierto": 60.0,
+    "roi": -15.6,
+    "cuotaMedia": 1.41
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 3,
+    "acierto": 100.0,
+    "roi": 42.1,
+    "cuotaMedia": 1.42
+   },
+   "prueba": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  }
+ },
+ "en el partido · min 55 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 3347,
+    "acierto": 67.1,
+    "roi": -1.0,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 2443,
+    "acierto": 64.2,
+    "roi": -6.2,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 2283,
+    "acierto": 68.9,
+    "roi": 0.8,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 1712,
+    "acierto": 65.3,
+    "roi": -5.0,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 1140,
+    "acierto": 69.9,
+    "roi": 1.5,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 1012,
+    "acierto": 66.9,
+    "roi": -2.9,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 309,
+    "acierto": 68.9,
+    "roi": -0.6,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 381,
+    "acierto": 68.0,
+    "roi": -1.8,
+    "cuotaMedia": 1.44
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 37,
+    "acierto": 59.5,
+    "roi": -14.6,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 41,
+    "acierto": 65.9,
+    "roi": -6.1,
+    "cuotaMedia": 1.43
+   }
+  }
+ },
+ "en el partido · min 55 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 2143,
+    "acierto": 69.1,
+    "roi": 1.0,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 1423,
+    "acierto": 62.1,
+    "roi": -9.9,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 1544,
+    "acierto": 69.4,
+    "roi": 0.7,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 1076,
+    "acierto": 64.2,
+    "roi": -7.2,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 856,
+    "acierto": 68.3,
+    "roi": -1.7,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 647,
+    "acierto": 64.6,
+    "roi": -7.0,
+    "cuotaMedia": 1.44
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 278,
+    "acierto": 70.5,
+    "roi": 1.0,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 248,
+    "acierto": 63.3,
+    "roi": -9.2,
+    "cuotaMedia": 1.44
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 28,
+    "acierto": 57.1,
+    "roi": -18.4,
+    "cuotaMedia": 1.43
+   },
+   "prueba": {
+    "apuestas": 21,
+    "acierto": 76.2,
+    "roi": 8.6,
+    "cuotaMedia": 1.43
+   }
+  }
+ },
+ "en el partido · min 60 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 3306,
+    "acierto": 63.1,
+    "roi": -5.5,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 3363,
+    "acierto": 62.1,
+    "roi": -7.4,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 1921,
+    "acierto": 64.8,
+    "roi": -4.1,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 1995,
+    "acierto": 62.5,
+    "roi": -7.8,
+    "cuotaMedia": 1.48
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 817,
+    "acierto": 64.1,
+    "roi": -6.1,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 1018,
+    "acierto": 63.0,
+    "roi": -7.8,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 204,
+    "acierto": 68.1,
+    "roi": -0.9,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 303,
+    "acierto": 65.7,
+    "roi": -4.9,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 14,
+    "acierto": 71.4,
+    "roi": 3.6,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 29,
+    "acierto": 58.6,
+    "roi": -15.6,
+    "cuotaMedia": 1.44
+   }
+  }
+ },
+ "en el partido · min 60 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 4940,
+    "acierto": 65.2,
+    "roi": -3.9,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 3627,
+    "acierto": 61.0,
+    "roi": -10.2,
+    "cuotaMedia": 1.47
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 3336,
+    "acierto": 65.3,
+    "roi": -4.5,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 2462,
+    "acierto": 62.3,
+    "roi": -9.0,
+    "cuotaMedia": 1.46
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 1708,
+    "acierto": 64.8,
+    "roi": -6.1,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 1341,
+    "acierto": 64.5,
+    "roi": -6.5,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 503,
+    "acierto": 67.2,
+    "roi": -3.7,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 480,
+    "acierto": 65.6,
+    "roi": -5.5,
+    "cuotaMedia": 1.44
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 44,
+    "acierto": 65.9,
+    "roi": -6.1,
+    "cuotaMedia": 1.42
+   },
+   "prueba": {
+    "apuestas": 50,
+    "acierto": 66.0,
+    "roi": -5.7,
+    "cuotaMedia": 1.43
+   }
+  }
+ },
+ "en el partido · min 65 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 1444,
+    "acierto": 57.5,
+    "roi": -12.6,
+    "cuotaMedia": 1.52
+   },
+   "prueba": {
+    "apuestas": 1513,
+    "acierto": 58.9,
+    "roi": -9.8,
+    "cuotaMedia": 1.53
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 712,
+    "acierto": 58.8,
+    "roi": -12.0,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 640,
+    "acierto": 58.9,
+    "roi": -10.8,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 234,
+    "acierto": 62.4,
+    "roi": -8.0,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 247,
+    "acierto": 61.5,
+    "roi": -7.5,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 43,
+    "acierto": 60.5,
+    "roi": -11.8,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 50,
+    "acierto": 54.0,
+    "roi": -19.9,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "roi": -52.5,
+    "cuotaMedia": 1.42
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "roi": -47.9,
+    "cuotaMedia": 1.48
+   }
+  }
+ },
+ "en el partido · min 65 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 5225,
+    "acierto": 61.0,
+    "roi": -8.5,
+    "cuotaMedia": 1.5
+   },
+   "prueba": {
+    "apuestas": 4269,
+    "acierto": 59.8,
+    "roi": -10.2,
+    "cuotaMedia": 1.5
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 2944,
+    "acierto": 60.8,
+    "roi": -9.9,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 2371,
+    "acierto": 61.3,
+    "roi": -9.1,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 1272,
+    "acierto": 61.4,
+    "roi": -9.9,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 1114,
+    "acierto": 63.4,
+    "roi": -6.9,
+    "cuotaMedia": 1.47
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 317,
+    "acierto": 59.9,
+    "roi": -13.1,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 357,
+    "acierto": 65.8,
+    "roi": -4.5,
+    "cuotaMedia": 1.45
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 27,
+    "acierto": 59.3,
+    "roi": -13.7,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 34,
+    "acierto": 50.0,
+    "roi": -28.0,
+    "cuotaMedia": 1.43
+   }
+  }
+ },
+ "en el partido · min 70 · 0 goles ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 209,
+    "acierto": 55.0,
+    "roi": -16.8,
+    "cuotaMedia": 1.52
+   },
+   "prueba": {
+    "apuestas": 275,
+    "acierto": 56.0,
+    "roi": -14.3,
+    "cuotaMedia": 1.53
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 102,
+    "acierto": 59.8,
+    "roi": -11.2,
+    "cuotaMedia": 1.48
+   },
+   "prueba": {
+    "apuestas": 98,
+    "acierto": 52.0,
+    "roi": -21.7,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 46,
+    "acierto": 63.0,
+    "roi": -7.9,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 35,
+    "acierto": 51.4,
+    "roi": -24.4,
+    "cuotaMedia": 1.49
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 10,
+    "acierto": 50.0,
+    "roi": -27.8,
+    "cuotaMedia": 1.45
+   },
+   "prueba": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "roi": -49.6,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   },
+   "prueba": {
+    "apuestas": 0,
+    "acierto": null,
+    "roi": null,
+    "cuotaMedia": null
+   }
+  }
+ },
+ "en el partido · min 70 · 1 gol ya": {
+  "≥0 %": {
+   "entreno": {
+    "apuestas": 2575,
+    "acierto": 56.9,
+    "roi": -14.1,
+    "cuotaMedia": 1.51
+   },
+   "prueba": {
+    "apuestas": 1794,
+    "acierto": 58.2,
+    "roi": -10.7,
+    "cuotaMedia": 1.53
+   }
+  },
+  "≥62 %": {
+   "entreno": {
+    "apuestas": 1344,
+    "acierto": 56.8,
+    "roi": -15.4,
+    "cuotaMedia": 1.49
+   },
+   "prueba": {
+    "apuestas": 796,
+    "acierto": 57.9,
+    "roi": -12.0,
+    "cuotaMedia": 1.52
+   }
+  },
+  "≥66 %": {
+   "entreno": {
+    "apuestas": 543,
+    "acierto": 56.2,
+    "roi": -17.5,
+    "cuotaMedia": 1.47
+   },
+   "prueba": {
+    "apuestas": 291,
+    "acierto": 59.5,
+    "roi": -10.1,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥70 %": {
+   "entreno": {
+    "apuestas": 91,
+    "acierto": 57.1,
+    "roi": -16.5,
+    "cuotaMedia": 1.46
+   },
+   "prueba": {
+    "apuestas": 71,
+    "acierto": 64.8,
+    "roi": -2.5,
+    "cuotaMedia": 1.51
+   }
+  },
+  "≥75 %": {
+   "entreno": {
+    "apuestas": 3,
+    "acierto": 66.7,
+    "roi": -6.1,
+    "cuotaMedia": 1.44
+   },
+   "prueba": {
+    "apuestas": 6,
+    "acierto": 66.7,
+    "roi": -0.2,
+    "cuotaMedia": 1.5
+   }
+  }
+ }
+}

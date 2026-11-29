@@ -897,6 +897,31 @@ td.r,th.r{text-align:right}
     const ligaG1 = g1s.length ? g1s.reduce((x, y) => x + y, 0) / g1s.length : null;
     return { liga, eq, n0, comb, h2h, m, racha, todo, estimado, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74, ligaNombre: LL.map((x) => `${x.pais} ${x.nombre}`).join(' / ') };
   }
+  // Método «habrá gol» en cualquier minuto y marcador (scripts/metodo_goles/goles.py, validado a ciegas):
+  // % de veces que, en esa misma situación, llegó otro gol: liga + 0,7·(equipos − liga)·min(1, n/40).
+  function situacion(p, m, g, scope) {
+    if (p[4] == null || p[8] == null) return null;
+    const mins = p[8] ? p[8].split(',').map(Number).sort((x, y) => x - y) : [];
+    const completo = mins.length === p[6] + p[7], g1 = p[4] + p[5], m1 = mins.slice(0, g1), m2 = completo ? mins.slice(g1) : null;
+    if (scope === '1H') {
+      if (g === 0) { if (m1.length && m1[0] < m) return null; return g1 > 0; }
+      if (!completo || m1.filter((t) => t < m).length !== g) return null; return m1.length > g;
+    }
+    if (!completo) return null;
+    if (m <= 45) { if (g1 !== g) return null; return m2.length > 0; }
+    if (m1.length + m2.filter((t) => t < m).length !== g) return null; return m2.some((t) => t >= m);
+  }
+  function historicoSituacion(a, b, m, g, scope) {
+    if (!FC) return null;
+    const eqs = [a, b].filter((t) => t != null); if (!eqs.length) return null;
+    const ligas = [...new Set(eqs.map((t) => FCliga.get(t)))];
+    let nl = 0, wl = 0; for (const p of FC.partidos) { if (!ligas.includes(p[0])) continue; const r = situacion(p, m, g, scope); if (r == null) continue; nl++; wl += r; }
+    if (nl < 30) return null;
+    let ne = 0, we = 0; const vistos = new Set();
+    for (const t of eqs) for (const i of FCidx.get(t) || []) { if (vistos.has(i)) continue; vistos.add(i); const r = situacion(FC.partidos[i], m, g, scope); if (r == null) continue; ne++; we += r; }
+    const liga = wl / nl, eq = ne ? we / ne : liga, p = liga + 0.7 * (eq - liga) * Math.min(1, ne / 40);
+    return { p, liga, eq, nl, ne, m, g, scope, ligaNombre: ligas.map((i) => `${FC.ligas[i].pais} ${FC.ligas[i].nombre}`).join(' / ') };
+  }
   function renderHist() {
     const out = $('hOut'); if (!out || !FC) return; out.textContent = '';
     const a = fcBuscar($('hA').value), b = fcBuscar($('hB').value), m = Math.min(44, Math.max(1, Math.round(n('hMin')) || 20));
@@ -957,9 +982,26 @@ Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":númer
     return { n, w, txt, m, r, n2, w2 };
   }
 
+  function modeloSituacion(scope, odds, d) {
+    if (!FC || !d.equipos) return null;
+    const m = Math.max(1, Math.round(d.minuto)), sc = scope === '1H' ? '1H' : 'FT';
+    const h = historicoSituacion(d.equipos[0], d.equipos[1], sc === 'FT' && m < 45 ? m : m, d.goles, sc);
+    if (!h) return null;
+    const edge = h.p * odds - 1, cuotaNec = 1 / h.p;
+    const v = edge >= 0.03 && h.ne >= 20 ? 'ENTRA' : edge >= -0.03 ? 'ESPERA' : 'NO';
+    const reasons = [`[Datos de ${h.ligaNombre}] Cuando un partido iba así (minuto ${m}, ${d.goles} gol${d.goles === 1 ? '' : 'es'}), hubo otro gol ${sc === '1H' ? 'antes del descanso' : 'después'} en el ${pct(h.liga)} de la liga (${h.nl} partidos) y en el ${pct(h.eq)} de los de estos equipos (${h.ne}).`,
+      `Probabilidad ${pct(h.p)} → cuota justa ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).`];
+    if (sc === 'FT' && m >= 55) reasons.push('Prueba a ciegas: las apuestas de «otro gol» a partir del minuto 55 perdieron en general (−3 % a −24 %). Entra solo si la cuota supera claramente la justa.');
+    if (sc === 'FT' && m >= 44 && m <= 50 && d.goles === 0) reasons.push('Prueba a ciegas: 0-0 al descanso con ≥66 % ganó un +4 % (133 apuestas).');
+    if (h.ne < 20) reasons.push('Pocos partidos de estos equipos en esta situación: pesa sobre todo la liga.');
+    return { p: h.p, pMkt: 1 / odds, fair: cuotaNec, edge, v, reasons, rem: 0, ritmo: null, cuotaNec };
+  }
+
   function model(scope, odds, d) {
     if (!(odds > 1)) return null;
-    if (scope === '1H' && d.minuto < 47) return criba1T(odds, d);
+    if (scope === '1H' && d.minuto >= 46) return { closed: true };
+    if (scope === '1H' && d.goles === 0) return criba1T(odds, d);
+    { const r = modeloSituacion(scope, odds, d); if (r) return r; }
     const m = Math.max(0, d.minuto);
     const end = scope === '1H' ? 47 : 94;
     if (scope === '1H' && m >= 47) return { closed: true };
@@ -1000,6 +1042,7 @@ Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":númer
     const fb = $('fcBox'); fb.textContent = '';
     if (FC) { const [ta, tb] = String(d.partido).split(/\s+[-–]\s+/); const pa = fcPais(d.liga); const A = fcBuscar(ta, pa), B = fcBuscar(tb, pa);
       const mm = Math.min(44, Math.max(1, Math.round(d.minuto) || 20));
+      d.equipos = [A, B];
       if (A != null || B != null) { fb.append(fichaHTML(A, B, mm)); d.hist = historicoCombinado(A, B, mm); }
       else fb.append(el('p', { className: 'note', textContent: 'Histórico: estos equipos no están en las 92 ligas de la biblioteca partido a partido.' })); }
     const out = $('out'); out.textContent = '';
