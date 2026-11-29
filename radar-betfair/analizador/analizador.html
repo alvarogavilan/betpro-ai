@@ -691,6 +691,7 @@ td.r,th.r{text-align:right}
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
       [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
+    if (d.hist) { const h = d.hist; checks.push([h.comb >= 0.8, `Histórico comprobado (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.8 ? 'Situación de 80 %+.' : 'No llega al 80 %: con 0-0 a estas alturas casi nunca se llega.'}`]); }
     const pc_ = parecidos(d, p0);
     if (pc_ && pc_.n) checks.push([pc_.w / pc_.n >= 1 / odds, `Partidos parecidos (0-0 en el ${pc_.m}', ${Math.max(0, pc_.r - 1)}-${pc_.r + 1} remates, ${pc_.txt}): de ${pc_.n}, marcaron antes del descanso ${pc_.w} (${pct(pc_.w / pc_.n)}) y no marcaron ${pc_.n - pc_.w}.` + (pc_.n2 ? ` Con 3 remates menos: ${pct(pc_.w2 / pc_.n2)} de ${pc_.n2}.` : '') + (pc_.n < 30 ? ' Muestra pequeña: tómalo con cautela.' : '')]);
     const criba = prior && actividad && ok00 && okMin;
@@ -707,8 +708,28 @@ td.r,th.r{text-align:right}
     if (!j) return; FC = j; FCidx = new Map();
     j.partidos.forEach((p, i) => { for (const t of [p[2], p[3]]) { if (!FCidx.has(t)) FCidx.set(t, []); FCidx.get(t).push(i); } });
     const dl = $('fcEquipos'); j.equipos.forEach(([n, l]) => dl.append(el('option', { value: `${n} · ${j.ligas[l].pais}` })));
-    renderHist(); render();
+    renderHist(); render(); fcFusionar();
   }).catch(() => { $('hOut').textContent = 'No se ha podido cargar el histórico.'; });
+  // Temporada actual: la tarea diaria deja en la base de datos (colección «fc_actual») los partidos nuevos de cada liga.
+  let FCACT = null;
+  function fcFusionar() {
+    if (!FC || !FCACT || FC._fusionado === FCACT) return;
+    FC._fusionado = FCACT;
+    const cod = new Map(FC.ligas.map((l, i) => [l.codigo, i])), eq = new Map(FC.equipos.map((e, i) => [e[1] + '|' + e[0], i]));
+    const ya = new Set(FC.partidos.map((p) => `${p[0]}|${p[1]}|${p[2]}|${p[3]}`));
+    for (const d of FCACT) {
+      if (!d || !Array.isArray(d.partidos)) continue;
+      let li = cod.get(d.codigo);
+      if (li == null) { li = FC.ligas.length; FC.ligas.push({ codigo: d.codigo, pais: d.pais, nombre: d.nombre, curva: {}, pctGol1T: null }); cod.set(d.codigo, li); }
+      const e = (n) => { const k = li + '|' + n; if (!eq.has(k)) { eq.set(k, FC.equipos.length); FC.equipos.push([n, li]); $('fcEquipos').append(el('option', { value: `${n} · ${d.pais}` })); } return eq.get(k); };
+      for (const [f, h, a, hh, ha, fh, fa, mi] of d.partidos) {
+        const p = [li, f, e(h), e(a), hh, ha, fh, fa, mi]; const k = `${li}|${f}|${p[2]}|${p[3]}`;
+        if (ya.has(k)) continue; ya.add(k); FC.partidos.push(p);
+        for (const t of [p[2], p[3]]) { if (!FCidx.has(t)) FCidx.set(t, []); FCidx.get(t).push(FC.partidos.length - 1); }
+      }
+    }
+    renderHist(); render();
+  }
   function fcBuscar(q) {
     if (!FC || !q) return null;
     const qq = fcNorm(String(q).split(' · ')[0]); if (qq.length < 3) return null;
@@ -761,6 +782,22 @@ td.r,th.r{text-align:right}
     }
     box.append(el('div', { className: 'note', textContent: 'Fuente: Football Charts (CC BY 4.0), temporadas 2023–2026. Entre paréntesis, el resultado final.' }));
     return box;
+  }
+  // Histórico combinado, corregido con la validación a ciegas (validar_historico.py): el % de los equipos solo
+  // se traslada en un 30 % sobre el de su liga (equipos al 65-75 % -> 64,6 % real con liga al 62,3 %).
+  function historicoCombinado(a, b, m) {
+    const fs = [a, b].filter((t) => t != null).map((t) => fichaEquipo(t, m)).filter(Boolean);
+    if (!fs.length) return null;
+    const t0 = a != null ? a : b, L = FC.ligas[FC.equipos[t0][1]];
+    const ks = Object.keys(L.curva || {}); if (!ks.length) return null;
+    const c = L.curva[m] || L.curva[ks.reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x)];
+    const liga = c[1] / c[0];
+    const n0 = fs.reduce((s, f) => s + f.s0, 0), g0 = fs.reduce((s, f) => s + f.s0g, 0);
+    const eq = n0 ? g0 / n0 : liga;
+    let h2h = null;
+    if (a != null && b != null) { const H = (FCidx.get(a) || []).map((i) => FC.partidos[i]).filter((p) => (p[2] === a && p[3] === b) || (p[2] === b && p[3] === a)); if (H.length) h2h = [H.filter((p) => g1(p) > 0).length, H.length]; }
+    const comb = liga + 0.3 * (eq - liga) * Math.min(1, n0 / 40);
+    return { liga, eq, n0, comb, h2h, m };
   }
   function renderHist() {
     const out = $('hOut'); if (!out || !FC) return; out.textContent = '';
@@ -826,7 +863,8 @@ td.r,th.r{text-align:right}
     d.lib = renderLib(d);
     const fb = $('fcBox'); fb.textContent = '';
     if (FC) { const [ta, tb] = String(d.partido).split(/\s+[-–]\s+/); const A = fcBuscar(ta), B = fcBuscar(tb);
-      if (A != null || B != null) fb.append(fichaHTML(A, B, Math.min(44, Math.max(1, Math.round(d.minuto) || 20))));
+      const mm = Math.min(44, Math.max(1, Math.round(d.minuto) || 20));
+      if (A != null || B != null) { fb.append(fichaHTML(A, B, mm)); d.hist = historicoCombinado(A, B, mm); }
       else fb.append(el('p', { className: 'note', textContent: 'Histórico: estos equipos no están en las 92 ligas de la biblioteca partido a partido.' })); }
     const out = $('out'); out.textContent = '';
     const blocks = [['1H', 'Gol en la 1ª parte', d.c1h], ['FT', 'Gol en el partido', d.cft]];
@@ -1355,6 +1393,7 @@ Responde SOLO con JSON: {"veredicto": "ENTRA"|"ESPERA"|"NO", "apuesta": texto, "
     if (!db) { clearTimeout(timer); $('db-note').textContent = 'Inicia sesión en Claude para guardar el registro.'; return; }
     db.doc('picks/hoy').onSnapshot((snap) => { renderPicks(snap.data()); renderSeguras(snap.data()); renderValor(snap.data()); }, () => { $('picksOut').textContent = 'No se han podido cargar los picks.'; $('segurasOut').textContent = ''; $('valorOut').textContent = ''; });
     db.doc('picks/historial').onSnapshot((snap) => renderPicksHist(snap.data()), () => {});
+    db.collection('fc_actual').onSnapshot((snap) => { FCACT = snap.docs.map((x) => x.data()); fcFusionar(); }, () => {});
     db.collection('apuestas').onSnapshot((snap) => {
       clearTimeout(timer); $('db-note').textContent = '';
       bets = snap.docs.map((x) => ({ id: x.id, ...x.data() }));
