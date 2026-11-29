@@ -691,7 +691,7 @@ td.r,th.r{text-align:right}
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
       [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
-    if (d.hist) { const h = d.hist; checks.push([h.comb >= 0.8, `Histórico comprobado (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.8 ? 'Situación de 80 %+.' : 'No llega al 80 %: con 0-0 a estas alturas casi nunca se llega.'}`]); }
+    if (d.hist) { const h = d.hist; checks.push([h.comb >= 0.8, `Histórico comprobado (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos · racha ${pct(h.racha)} (histórico ${pct(h.todo)})${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.8 ? 'Situación de 80 %+.' : 'No llega al 80 %: con 0-0 a estas alturas casi nunca se llega.'}`]); }
     const pc_ = parecidos(d, p0);
     if (pc_ && pc_.n) checks.push([pc_.w / pc_.n >= 1 / odds, `Partidos parecidos (0-0 en el ${pc_.m}', ${Math.max(0, pc_.r - 1)}-${pc_.r + 1} remates, ${pc_.txt}): de ${pc_.n}, marcaron antes del descanso ${pc_.w} (${pct(pc_.w / pc_.n)}) y no marcaron ${pc_.n - pc_.w}.` + (pc_.n2 ? ` Con 3 remates menos: ${pct(pc_.w2 / pc_.n2)} de ${pc_.n2}.` : '') + (pc_.n < 30 ? ' Muestra pequeña: tómalo con cautela.' : '')]);
     const criba = prior && actividad && ok00 && okMin;
@@ -748,8 +748,10 @@ td.r,th.r{text-align:right}
     const mio = (p) => (p[2] === t ? p[4] : p[5]), suyo = (p) => (p[2] === t ? p[5] : p[4]);
     const marca = P.filter((p) => mio(p) > 0).length, encaja = P.filter((p) => suyo(p) > 0).length;
     const ult = P.slice(0, 10), conU = ult.filter((p) => g1(p) > 0).length;
+    const u15 = P.slice(0, 15), conU15 = u15.filter((p) => g1(p) > 0).length;
+    const marcaU = ult.filter((p) => mio(p) > 0).length, encajaU = ult.filter((p) => suyo(p) > 0).length;
     const s0 = P.filter((p) => cero(p, m)); const s0g = s0.filter((p) => g1(p) > 0).length;
-    return { P, n, con, marca, encaja, gf: P.reduce((s, p) => s + mio(p), 0) / n, gc: P.reduce((s, p) => s + suyo(p), 0) / n, ult, conU, s0: s0.length, s0g };
+    return { P, n, con, marca, encaja, gf: P.reduce((s, p) => s + mio(p), 0) / n, gc: P.reduce((s, p) => s + suyo(p), 0) / n, ult, conU, u15: u15.length, conU15, marcaU, encajaU, s0: s0.length, s0g };
   }
   function fichaHTML(a, b, m) {
     const box = el('div', { className: 'libbox' });
@@ -762,7 +764,9 @@ td.r,th.r{text-align:right}
       const L = FC.ligas[FC.equipos[t][1]];
       box.append(el('h3', { textContent: `${nom(t)} · ${L.pais} ${L.nombre}` }));
       if (fcBuscar.aprox && fcBuscar.aprox.has(t)) box.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.` }));
-      box.append(el('div', {}, el('b', { textContent: `Gol en la 1ª parte: ${pct(f.con / f.n)} de ${f.n} partidos` }), ` (últimos 10: ${f.conU}/10) · marca antes del descanso en el ${pct(f.marca / f.n)} y encaja en el ${pct(f.encaja / f.n)} · media 1ª parte ${f.gf.toFixed(2)} a favor y ${f.gc.toFixed(2)} en contra.`));
+      box.append(el('div', {}, el('b', { textContent: `Gol en la 1ª parte: ${pct(f.con / f.n)} de ${f.n} partidos` }), ` · marca antes del descanso en el ${pct(f.marca / f.n)} y encaja en el ${pct(f.encaja / f.n)} · media 1ª parte ${f.gf.toFixed(2)} a favor y ${f.gc.toFixed(2)} en contra.`));
+      const r10 = f.conU / Math.max(1, f.ult.length), dif = r10 - f.con / f.n;
+      box.append(el('div', {}, el('b', { textContent: `Racha: ${f.conU}/${f.ult.length} en los últimos ${f.ult.length} · ${f.conU15}/${f.u15} en los últimos ${f.u15}` }), ` · en los últimos ${f.ult.length} marcó en la 1ª parte en ${f.marcaU} y encajó en ${f.encajaU}. ${Math.abs(dif) >= 0.1 ? (dif > 0 ? '🔥 Viene por encima de lo normal.' : '🧊 Viene por debajo de lo normal.') : 'En su línea.'}`));
       if (f.s0) box.append(el('div', { textContent: `Cuando sigue 0-0 en el minuto ${m}: hubo gol antes del descanso en ${f.s0g} de ${f.s0} (${pct(f.s0g / f.s0)}).${f.s0 < 15 ? ' Muestra pequeña.' : ''}` }));
       const ul = el('div', { className: 'note' });
       ul.textContent = 'Últimos: ' + f.ult.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]}) ${nom(p[3])}`).join(' · ');
@@ -775,9 +779,12 @@ td.r,th.r{text-align:right}
       box.append(el('h3', { textContent: `Entre ellos: ${h2h.length} partido${h2h.length === 1 ? '' : 's'}` }));
       if (h2h.length) box.append(el('div', { textContent: `Gol en la 1ª parte en ${h2h.filter((p) => g1(p) > 0).length} de ${h2h.length} · ` + h2h.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]})`).join(' · ') }));
       if (filas.length === 2) {
-        const est = (filas[0].con / filas[0].n + filas[1].con / filas[1].n) / 2;
+        // Fórmula comprobada a ciegas en 23.118 partidos (validar_forma.py): liga + 50 % del histórico + 10 % de la racha de 10.
+        const ligaR = FC.ligas[FC.equipos[a][1]].pctGol1T / 100;
+        const todo = (filas[0].con / filas[0].n + filas[1].con / filas[1].n) / 2, racha = (filas[0].conU / Math.max(1, filas[0].ult.length) + filas[1].conU / Math.max(1, filas[1].ult.length)) / 2;
+        const est = ligaR + 0.5 * (todo - ligaR) + 0.1 * (racha - todo);
         const s0 = filas[0].s0 + filas[1].s0, s0g = filas[0].s0g + filas[1].s0g;
-        box.append(el('div', {}, el('b', { textContent: `Juntos: gol en la 1ª parte ≈ ${pct(est)}` }), s0 ? ` · con 0-0 en el minuto ${m}: ${pct(s0g / s0)} (${s0g} de ${s0} partidos de los dos).` : ''));
+        box.append(el('div', {}, el('b', { textContent: `Juntos (liga + histórico + racha): gol en la 1ª parte ≈ ${pct(est)}` }), s0 ? ` · con 0-0 en el minuto ${m}: ${pct(s0g / s0)} (${s0g} de ${s0} partidos de los dos).` : ''));
       }
     }
     box.append(el('div', { className: 'note', textContent: 'Fuente: Football Charts (CC BY 4.0), temporadas 2023–2026. Entre paréntesis, el resultado final.' }));
@@ -796,8 +803,9 @@ td.r,th.r{text-align:right}
     const eq = n0 ? g0 / n0 : liga;
     let h2h = null;
     if (a != null && b != null) { const H = (FCidx.get(a) || []).map((i) => FC.partidos[i]).filter((p) => (p[2] === a && p[3] === b) || (p[2] === b && p[3] === a)); if (H.length) h2h = [H.filter((p) => g1(p) > 0).length, H.length]; }
-    const comb = liga + 0.3 * (eq - liga) * Math.min(1, n0 / 40);
-    return { liga, eq, n0, comb, h2h, m };
+    const todo = fs.reduce((s, f) => s + f.con / f.n, 0) / fs.length, racha = fs.reduce((s, f) => s + f.conU / Math.max(1, f.ult.length), 0) / fs.length;
+    const comb = liga + 0.3 * (eq - liga) * Math.min(1, n0 / 40) + 0.1 * (racha - todo);
+    return { liga, eq, n0, comb, h2h, m, racha, todo };
   }
   function renderHist() {
     const out = $('hOut'); if (!out || !FC) return; out.textContent = '';

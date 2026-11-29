@@ -1,0 +1,58 @@
+{
+ "partidos": 23118,
+ "brier_liga": 0.20409,
+ "brier_todo": 0.20414,
+ "brier_ult5": 0.22136,
+ "brier_ult10": 0.21168,
+ "brier_ult15": 0.20871,
+ "mejorPeso": {
+  "todo": {
+   "brier": 0.20351,
+   "peso": 0.5
+  },
+  "ult10": {
+   "brier": 0.2039,
+   "peso": 0.15
+  },
+  "ult15": {
+   "brier": 0.20389,
+   "peso": 0.15
+  },
+  "ult5": {
+   "brier": 0.20395,
+   "peso": 0.1
+  }
+ },
+ "todoMasRacha10": {
+  "brier": 0.2035,
+  "pesoHistorico": 0.5,
+  "pesoRacha": 0.1
+ },
+ "porRacha10": {
+  "55-65 %": {
+   "partidos": 3842,
+   "golPrimeraParte": 68.4,
+   "historicoCompleto": 66.2
+  },
+  "65-75 %": {
+   "partidos": 7258,
+   "golPrimeraParte": 70.1,
+   "historicoCompleto": 69.3
+  },
+  "75-85 %": {
+   "partidos": 7123,
+   "golPrimeraParte": 72.8,
+   "historicoCompleto": 72.2
+  },
+  "85 %+": {
+   "partidos": 3541,
+   "golPrimeraParte": 75.6,
+   "historicoCompleto": 75.4
+  },
+  "<55 %": {
+   "partidos": 1354,
+   "golPrimeraParte": 65.4,
+   "historicoCompleto": 62.4
+  }
+ }
+}
