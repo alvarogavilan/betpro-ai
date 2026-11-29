@@ -739,13 +739,28 @@ td.r,th.r{text-align:right}
   let FC = null, FCidx = null;
   const fcNorm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(fc|cf|sc|ac|afc|club|cd|ud|sd|se|fk|sk|nk)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   fetch('fc.json').then((r) => r.ok ? r.json() : null).then((j) => {
-    if (!j) return; FC = j; FCidx = new Map();
-    j.partidos.forEach((p, i) => { for (const t of [p[2], p[3]]) { if (!FCidx.has(t)) FCidx.set(t, []); FCidx.get(t).push(i); } });
+    if (!j) return; FC = j; fcIndexar();
     const dl = $('fcEquipos'); j.equipos.forEach(([n, l]) => dl.append(el('option', { value: `${n} · ${j.ligas[l].pais}` })));
     renderHist(); render(); fcFusionar();
   }).catch(() => { $('hOut').textContent = 'No se ha podido cargar el histórico.'; });
   // Temporada actual: la tarea diaria deja en la base de datos (colección «fc_actual») los partidos nuevos de cada liga.
   let FCACT = null;
+  // Mismo criterio que radar-betfair/src/alertas-directo.mjs (auditado: 99,91 % de 4.318 equipos bien encontrados).
+  const fcIntl = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(L.nombre);
+  let FCnom = [], FCliga = new Map();
+  function fcIndexar() {
+    const idx0 = new Map();
+    FC.partidos.forEach((p, i) => { for (const t of [p[2], p[3]]) { if (!idx0.has(t)) idx0.set(t, []); idx0.get(t).push(i); } });
+    FCnom = FC.equipos.map(([n]) => fcNorm(n));
+    const grupos = new Map(), grupoDe = new Map();
+    FC.equipos.forEach(([n, l], i) => { const L = FC.ligas[l]; if (fcIntl(L)) return; const k = `${fcNorm(L.pais)}|${FCnom[i]}`; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); grupoDe.set(i, k); });
+    FCidx = new Map();
+    FC.equipos.forEach((_, i) => { const k = grupoDe.get(i); const ms = k ? grupos.get(k) : [i]; FCidx.set(i, [...new Set(ms.flatMap((x) => idx0.get(x) || []))]); });
+    FCliga = new Map();
+    FC.equipos.forEach((_, i) => { let best = null; for (const j of FCidx.get(i)) { const p = FC.partidos[j]; if (!fcIntl(FC.ligas[p[0]]) && (!best || p[1] > best[1])) best = p; } FCliga.set(i, best ? best[0] : FC.equipos[i][1]); });
+  }
+  const PAISES = { polonia: 'poland', hungria: 'hungary', inglaterra: 'england', escocia: 'scotland', gales: 'wales', irlanda: 'ireland', 'irlanda del norte': 'northern ireland', espana: 'spain', italia: 'italy', alemania: 'germany', francia: 'france', 'paises bajos': 'netherlands', holanda: 'netherlands', belgica: 'belgium', suiza: 'switzerland', 'republica checa': 'czech republic', chequia: 'czech republic', eslovaquia: 'slovakia', eslovenia: 'slovenia', croacia: 'croatia', rumania: 'romania', grecia: 'greece', turquia: 'turkey', chipre: 'cyprus', dinamarca: 'denmark', suecia: 'sweden', noruega: 'norway', finlandia: 'finland', islandia: 'iceland', letonia: 'latvia', lituania: 'lithuania', rusia: 'russia', ucrania: 'ukraine', brasil: 'brazil', peru: 'peru', mexico: 'mexico', 'estados unidos': 'usa', 'ee uu': 'usa', eeuu: 'usa', japon: 'japan', 'corea del sur': 'south korea', 'arabia saudi': 'saudi arabia', 'arabia saudita': 'saudi arabia', egipto: 'egypt', marruecos: 'morocco', argelia: 'algeria', tailandia: 'thailand', iran: 'iran', azerbaiyan: 'azerbaijan', kazajistan: 'kazakhstan', 'macedonia del norte': 'north macedonia', sudafrica: 'south africa' };
+  function fcPais(liga) { const x = fcNorm(String(liga || '').split(/\s+-\s+/)[0]); return PAISES[x] || x || null; }
   function fcFusionar() {
     if (!FC || !FCACT || FC._fusionado === FCACT) return;
     FC._fusionado = FCACT;
@@ -759,19 +774,32 @@ td.r,th.r{text-align:right}
       for (const [f, h, a, hh, ha, fh, fa, mi] of d.partidos) {
         const p = [li, f, e(h), e(a), hh, ha, fh, fa, mi]; const k = `${li}|${f}|${p[2]}|${p[3]}`;
         if (ya.has(k)) continue; ya.add(k); FC.partidos.push(p);
-        for (const t of [p[2], p[3]]) { if (!FCidx.has(t)) FCidx.set(t, []); FCidx.get(t).push(FC.partidos.length - 1); }
       }
     }
-    renderHist(); render();
+    fcIndexar(); renderHist(); render();
   }
-  function fcBuscar(q) {
+  function fcBuscar(q, pais) {
     if (!FC || !q) return null;
     const qq = fcNorm(String(q).split(' · ')[0]); if (qq.length < 3) return null;
-    let best = null, bs = 0;
+    const P = pais ? fcNorm(pais) : null;
     const filial = (x) => /\b(ii|iii|b|u19|u21|u23|reserves?|youth|women|w)\b/.test(x);
-    FC.equipos.forEach(([n], i) => { const nn = fcNorm(n); if (nn.length < 3 || filial(nn) !== filial(qq)) return; let sc = nn === qq ? 3 : nn.startsWith(qq) || qq.startsWith(nn) ? 2 : (nn.length >= 4 && qq.includes(nn)) || nn.includes(qq) ? 1 : 0; const base = sc; if (sc) { const Lg = FC.ligas[FC.equipos[i][1]]; if (Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) sc += 1.5; if (/cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(Lg.nombre) || /world|europe|international|south-america|asia|africa/i.test(Lg.pais)) sc -= 1; } if (sc > bs || (sc === bs && sc && (FCidx.get(i) || []).length > (FCidx.get(best) || []).length)) { bs = sc; best = i; fcBuscar.base = base; } });
-    if (bs && fcBuscar.base < 3) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(best);
-    return bs ? best : null;
+    const elegir = (soloPais) => {
+      let best = null, bs = 0, base = 0;
+      FC.equipos.forEach(([, l], i) => {
+        const nn = FCnom[i]; if (!nn || nn.length < 3 || filial(nn) !== filial(qq)) return;
+        const Lg = FC.ligas[l]; if (soloPais && fcNorm(Lg.pais) !== P) return;
+        const b0 = nn === qq ? 10 : nn.startsWith(qq) || qq.startsWith(nn) ? 5 : (nn.length >= 4 && qq.includes(nn)) || nn.includes(qq) ? 2 : 0;
+        if (!b0) return;
+        let sc = b0 + ((Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) ? 1.5 : 0) - (fcIntl(Lg) ? 3 : 0);
+        if (sc > bs || (sc === bs && (FCidx.get(i) || []).length > (FCidx.get(best) || []).length)) { bs = sc; best = i; base = b0; }
+      });
+      return best == null ? null : { best, base };
+    };
+    let r = P && !/world|europe|international/.test(P) ? elegir(true) : null;
+    if (!r) { r = elegir(false); if (r && r.base < 5) r = null; }
+    if (!r) return null;
+    if (r.base < 10) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(r.best);
+    return r.best;
   }
   const g1 = (p) => (p[4] == null ? null : p[4] + p[5]);
   const conHT = (p) => p[4] != null;
@@ -809,7 +837,7 @@ td.r,th.r{text-align:right}
     for (const t of [a, b]) {
       if (t == null) continue;
       const f = fichaEquipo(t, m); if (!f) continue;
-      const L = FC.ligas[FC.equipos[t][1]];
+      const L = FC.ligas[FCliga.get(t)];
       box.append(el('h3', { textContent: `${nom(t)} · ${L.pais} ${L.nombre}` }));
       if (fcBuscar.aprox && fcBuscar.aprox.has(t)) box.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.` }));
       if (f.estimado) {
@@ -836,7 +864,7 @@ td.r,th.r{text-align:right}
       if (h2h.length) box.append(el('div', { textContent: (hh2.length ? `Gol en la 1ª parte en ${hh2.filter((p) => g1(p) > 0).length} de ${hh2.length}${hh2.every((p) => g1(p) > 0) ? ' (en todos)' : ''} · ` : `Goles por partido entre ellos: ${(h2h.reduce((s, p) => s + p[6] + p[7], 0) / h2h.length).toFixed(2)} · `) + h2h.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${conHT(p) ? `${p[4]}-${p[5]} (${p[6]}-${p[7]})` : `${p[6]}-${p[7]}`}`).join(' · ') }));
       if (filas.length === 2) {
         // Fórmula comprobada a ciegas en 23.118 partidos (validar_forma.py): liga + 50 % del histórico + 10 % de la racha de 10.
-        const ligaR = FC.ligas[FC.equipos[a][1]].pctGol1T / 100;
+        const ligaR = (FC.ligas[FCliga.get(a)].pctGol1T ?? 70) / 100;
         const todo = (filas[0].con / filas[0].n + filas[1].con / filas[1].n) / 2, racha = (filas[0].conU / Math.max(1, filas[0].ult.length) + filas[1].conU / Math.max(1, filas[1].ult.length)) / 2;
         const est = ligaR + 0.5 * (todo - ligaR) + 0.1 * (racha - todo);
         const s0 = filas[0].s0 + filas[1].s0, s0g = filas[0].s0g + filas[1].s0g;
@@ -852,7 +880,7 @@ td.r,th.r{text-align:right}
     const fs = [a, b].filter((t) => t != null).map((t) => fichaEquipo(t, m)).filter(Boolean);
     if (!fs.length) return null;
     // Amistosos y copas: si los dos equipos son de ligas distintas, se usa la media de sus dos ligas.
-    const LL = [...new Set([a, b].filter((t) => t != null).map((t) => FC.equipos[t][1]))].map((i) => FC.ligas[i]);
+    const LL = [...new Set([a, b].filter((t) => t != null).map((t) => FCliga.get(t)))].map((i) => FC.ligas[i]);
     const tasa = (L) => { const ks = Object.keys(L.curva || {}); if (ks.length) { const c = L.curva[m] || L.curva[ks.reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x)]; return c[1] / c[0]; } return L.goles ? 1 - Math.exp(-0.441 * L.goles * (RESTO1T[Math.min(46, m)] || 0)) : null; };
     const rs = LL.map(tasa).filter((x) => x != null); if (!rs.length) return null;
     const liga = rs.reduce((x, y) => x + y, 0) / rs.length, L = LL[0];
@@ -968,7 +996,7 @@ Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":númer
     const d = readForm();
     d.lib = renderLib(d);
     const fb = $('fcBox'); fb.textContent = '';
-    if (FC) { const [ta, tb] = String(d.partido).split(/\s+[-–]\s+/); const A = fcBuscar(ta), B = fcBuscar(tb);
+    if (FC) { const [ta, tb] = String(d.partido).split(/\s+[-–]\s+/); const pa = fcPais(d.liga); const A = fcBuscar(ta, pa), B = fcBuscar(tb, pa);
       const mm = Math.min(44, Math.max(1, Math.round(d.minuto) || 20));
       if (A != null || B != null) { fb.append(fichaHTML(A, B, mm)); d.hist = historicoCombinado(A, B, mm); }
       else fb.append(el('p', { className: 'note', textContent: 'Histórico: estos equipos no están en las 92 ligas de la biblioteca partido a partido.' })); }
@@ -1205,7 +1233,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
           const cl = Number(m.cuota_local) || null, cv = Number(m.cuota_visitante) || null;
           if (gl + gv === 0 && min && min <= 30) {
             // Cruce con la biblioteca de 266 ligas: histórico de los dos equipos, su liga, racha y enfrentamientos.
-            const A = FC ? fcBuscar(m.local) : null, B = FC ? fcBuscar(m.visitante) : null;
+            const pa = fcPais(m.competicion); const A = FC ? fcBuscar(m.local, pa) : null, B = FC ? fcBuscar(m.visitante, pa) : null;
             const h = (A != null || B != null) ? historicoCombinado(A, B, Math.round(min)) : null;
             if (h) {
               const pmin = 1 / h.comb;

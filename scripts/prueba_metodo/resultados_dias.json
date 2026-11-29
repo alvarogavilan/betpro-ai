@@ -1,26 +1,26 @@
 {
  "ligasConPartidos": 45,
  "liston 66 · cuota 1.44": {
-  "apuestas": 498,
-  "acierto": 75.1,
-  "beneficio": 4056,
+  "apuestas": 513,
+  "acierto": 73.7,
+  "beneficio": 3132,
   "diasConApuestas": 83,
-  "apuestasPorDia": 6.0,
-  "diasPositivos": 52,
-  "diasNegativos": 31,
+  "apuestasPorDia": 6.2,
+  "diasPositivos": 49,
+  "diasNegativos": 34,
   "diasNeutros": 0,
   "meses": {
-   "2026-07": -156,
-   "2026-08": 648,
-   "2026-09": 1096,
-   "2026-10": 1248,
-   "2026-11": 1220
+   "2026-07": -256,
+   "2026-08": 436,
+   "2026-09": 1060,
+   "2026-10": 1004,
+   "2026-11": 888
   },
   "dias": {
    "2026-07-24": {
-    "apuestas": 1,
+    "apuestas": 2,
     "aciertos": 0,
-    "beneficio": -100
+    "beneficio": -200
    },
    "2026-07-31": {
     "apuestas": 2,
@@ -29,8 +29,8 @@
    },
    "2026-08-01": {
     "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 132
+    "aciertos": 2,
+    "beneficio": -12
    },
    "2026-08-02": {
     "apuestas": 1,
@@ -43,14 +43,14 @@
     "beneficio": -24
    },
    "2026-08-08": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 64
    },
    "2026-08-09": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 132
+    "apuestas": 4,
+    "aciertos": 4,
+    "beneficio": 176
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -73,9 +73,9 @@
     "beneficio": 208
    },
    "2026-08-16": {
-    "apuestas": 6,
-    "aciertos": 3,
-    "beneficio": -168
+    "apuestas": 7,
+    "aciertos": 4,
+    "beneficio": -124
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -88,9 +88,9 @@
     "beneficio": 44
    },
    "2026-08-21": {
-    "apuestas": 6,
-    "aciertos": 2,
-    "beneficio": -312
+    "apuestas": 5,
+    "aciertos": 1,
+    "beneficio": -356
    },
    "2026-08-22": {
     "apuestas": 7,
@@ -98,9 +98,9 @@
     "beneficio": 164
    },
    "2026-08-23": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 132
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 76
    },
    "2026-08-24": {
     "apuestas": 1,
@@ -114,8 +114,8 @@
    },
    "2026-08-28": {
     "apuestas": 5,
-    "aciertos": 4,
-    "beneficio": 76
+    "aciertos": 3,
+    "beneficio": -68
    },
    "2026-08-29": {
     "apuestas": 13,
@@ -123,16 +123,11 @@
     "beneficio": 140
    },
    "2026-08-30": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": -24
+    "apuestas": 7,
+    "aciertos": 5,
+    "beneficio": 20
    },
    "2026-08-31": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
-   },
-   "2026-09-01": {
     "apuestas": 1,
     "aciertos": 1,
     "beneficio": 44
@@ -143,19 +138,19 @@
     "beneficio": 44
    },
    "2026-09-04": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": -24
+    "apuestas": 5,
+    "aciertos": 3,
+    "beneficio": -68
    },
    "2026-09-05": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 108
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 152
    },
    "2026-09-06": {
-    "apuestas": 8,
-    "aciertos": 5,
-    "beneficio": -80
+    "apuestas": 9,
+    "aciertos": 6,
+    "beneficio": -36
    },
    "2026-09-07": {
     "apuestas": 2,
@@ -168,14 +163,14 @@
     "beneficio": 44
    },
    "2026-09-11": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 208
+    "apuestas": 9,
+    "aciertos": 8,
+    "beneficio": 252
    },
    "2026-09-12": {
-    "apuestas": 11,
-    "aciertos": 10,
-    "beneficio": 340
+    "apuestas": 14,
+    "aciertos": 11,
+    "beneficio": 184
    },
    "2026-09-13": {
     "apuestas": 4,
@@ -187,20 +182,25 @@
     "aciertos": 2,
     "beneficio": 88
    },
+   "2026-09-15": {
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 88
+   },
    "2026-09-16": {
     "apuestas": 5,
     "aciertos": 3,
     "beneficio": -68
    },
    "2026-09-18": {
-    "apuestas": 6,
-    "aciertos": 5,
-    "beneficio": 120
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 76
    },
    "2026-09-19": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 184
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 272
    },
    "2026-09-20": {
     "apuestas": 8,
@@ -218,9 +218,9 @@
     "beneficio": 132
    },
    "2026-09-26": {
-    "apuestas": 13,
-    "aciertos": 8,
-    "beneficio": -148
+    "apuestas": 15,
+    "aciertos": 9,
+    "beneficio": -204
    },
    "2026-09-27": {
     "apuestas": 6,
@@ -238,9 +238,9 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 19,
-    "aciertos": 18,
-    "beneficio": 692
+    "apuestas": 18,
+    "aciertos": 17,
+    "beneficio": 648
    },
    "2026-10-04": {
     "apuestas": 4,
@@ -263,14 +263,14 @@
     "beneficio": -280
    },
    "2026-10-10": {
-    "apuestas": 15,
-    "aciertos": 12,
-    "beneficio": 228
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 272
    },
    "2026-10-11": {
-    "apuestas": 8,
-    "aciertos": 6,
-    "beneficio": 64
+    "apuestas": 9,
+    "aciertos": 7,
+    "beneficio": 108
    },
    "2026-10-12": {
     "apuestas": 2,
@@ -278,9 +278,9 @@
     "beneficio": 88
    },
    "2026-10-13": {
-    "apuestas": 2,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": 88
+    "beneficio": -12
    },
    "2026-10-14": {
     "apuestas": 3,
@@ -313,9 +313,9 @@
     "beneficio": -68
    },
    "2026-10-24": {
-    "apuestas": 18,
-    "aciertos": 16,
-    "beneficio": 504
+    "apuestas": 17,
+    "aciertos": 15,
+    "beneficio": 460
    },
    "2026-10-25": {
     "apuestas": 8,
@@ -323,9 +323,9 @@
     "beneficio": 208
    },
    "2026-10-28": {
-    "apuestas": 3,
+    "apuestas": 4,
     "aciertos": 1,
-    "beneficio": -156
+    "beneficio": -256
    },
    "2026-10-30": {
     "apuestas": 9,
@@ -333,9 +333,9 @@
     "beneficio": 108
    },
    "2026-10-31": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 184
+    "apuestas": 13,
+    "aciertos": 10,
+    "beneficio": 140
    },
    "2026-11-01": {
     "apuestas": 11,
@@ -364,8 +364,8 @@
    },
    "2026-11-08": {
     "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "aciertos": 4,
+    "beneficio": -124
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -408,9 +408,9 @@
     "beneficio": 240
    },
    "2026-11-21": {
-    "apuestas": 18,
-    "aciertos": 12,
-    "beneficio": -72
+    "apuestas": 17,
+    "aciertos": 11,
+    "beneficio": -116
    },
    "2026-11-22": {
     "apuestas": 6,
@@ -429,32 +429,32 @@
    },
    "2026-11-28": {
     "apuestas": 7,
-    "aciertos": 6,
-    "beneficio": 164
+    "aciertos": 5,
+    "beneficio": 20
    }
   }
  },
  "liston 66 · cuota 1.50": {
-  "apuestas": 498,
-  "acierto": 75.1,
-  "beneficio": 6300,
+  "apuestas": 513,
+  "acierto": 73.7,
+  "beneficio": 5400,
   "diasConApuestas": 83,
-  "apuestasPorDia": 6.0,
-  "diasPositivos": 52,
-  "diasNegativos": 22,
+  "apuestasPorDia": 6.2,
+  "diasPositivos": 49,
+  "diasNegativos": 25,
   "diasNeutros": 9,
   "meses": {
-   "2026-07": -150,
-   "2026-08": 1050,
+   "2026-07": -250,
+   "2026-08": 850,
    "2026-09": 1600,
-   "2026-10": 1950,
-   "2026-11": 1850
+   "2026-10": 1700,
+   "2026-11": 1500
   },
   "dias": {
    "2026-07-24": {
-    "apuestas": 1,
+    "apuestas": 2,
     "aciertos": 0,
-    "beneficio": -100
+    "beneficio": -200
    },
    "2026-07-31": {
     "apuestas": 2,
@@ -463,8 +463,8 @@
    },
    "2026-08-01": {
     "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 150
+    "aciertos": 2,
+    "beneficio": 0
    },
    "2026-08-02": {
     "apuestas": 1,
@@ -477,14 +477,14 @@
     "beneficio": 0
    },
    "2026-08-08": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 100
    },
    "2026-08-09": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 150
+    "apuestas": 4,
+    "aciertos": 4,
+    "beneficio": 200
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -507,9 +507,9 @@
     "beneficio": 250
    },
    "2026-08-16": {
-    "apuestas": 6,
-    "aciertos": 3,
-    "beneficio": -150
+    "apuestas": 7,
+    "aciertos": 4,
+    "beneficio": -100
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -522,9 +522,9 @@
     "beneficio": 50
    },
    "2026-08-21": {
-    "apuestas": 6,
-    "aciertos": 2,
-    "beneficio": -300
+    "apuestas": 5,
+    "aciertos": 1,
+    "beneficio": -350
    },
    "2026-08-22": {
     "apuestas": 7,
@@ -532,9 +532,9 @@
     "beneficio": 200
    },
    "2026-08-23": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 150
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 100
    },
    "2026-08-24": {
     "apuestas": 1,
@@ -548,8 +548,8 @@
    },
    "2026-08-28": {
     "apuestas": 5,
-    "aciertos": 4,
-    "beneficio": 100
+    "aciertos": 3,
+    "beneficio": -50
    },
    "2026-08-29": {
     "apuestas": 13,
@@ -557,16 +557,11 @@
     "beneficio": 200
    },
    "2026-08-30": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": 0
-   },
-   "2026-08-31": {
-    "apuestas": 1,
-    "aciertos": 1,
+    "apuestas": 7,
+    "aciertos": 5,
     "beneficio": 50
    },
-   "2026-09-01": {
+   "2026-08-31": {
     "apuestas": 1,
     "aciertos": 1,
     "beneficio": 50
@@ -577,19 +572,19 @@
     "beneficio": 50
    },
    "2026-09-04": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": 0
+    "apuestas": 5,
+    "aciertos": 3,
+    "beneficio": -50
    },
    "2026-09-05": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 150
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 200
    },
    "2026-09-06": {
-    "apuestas": 8,
-    "aciertos": 5,
-    "beneficio": -50
+    "apuestas": 9,
+    "aciertos": 6,
+    "beneficio": 0
    },
    "2026-09-07": {
     "apuestas": 2,
@@ -602,14 +597,14 @@
     "beneficio": 50
    },
    "2026-09-11": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 250
+    "apuestas": 9,
+    "aciertos": 8,
+    "beneficio": 300
    },
    "2026-09-12": {
-    "apuestas": 11,
-    "aciertos": 10,
-    "beneficio": 400
+    "apuestas": 14,
+    "aciertos": 11,
+    "beneficio": 250
    },
    "2026-09-13": {
     "apuestas": 4,
@@ -621,20 +616,25 @@
     "aciertos": 2,
     "beneficio": 100
    },
+   "2026-09-15": {
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 100
+   },
    "2026-09-16": {
     "apuestas": 5,
     "aciertos": 3,
     "beneficio": -50
    },
    "2026-09-18": {
-    "apuestas": 6,
-    "aciertos": 5,
-    "beneficio": 150
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 100
    },
    "2026-09-19": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 250
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 350
    },
    "2026-09-20": {
     "apuestas": 8,
@@ -652,9 +652,9 @@
     "beneficio": 150
    },
    "2026-09-26": {
-    "apuestas": 13,
-    "aciertos": 8,
-    "beneficio": -100
+    "apuestas": 15,
+    "aciertos": 9,
+    "beneficio": -150
    },
    "2026-09-27": {
     "apuestas": 6,
@@ -672,9 +672,9 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 19,
-    "aciertos": 18,
-    "beneficio": 800
+    "apuestas": 18,
+    "aciertos": 17,
+    "beneficio": 750
    },
    "2026-10-04": {
     "apuestas": 4,
@@ -697,14 +697,14 @@
     "beneficio": -250
    },
    "2026-10-10": {
-    "apuestas": 15,
-    "aciertos": 12,
-    "beneficio": 300
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 350
    },
    "2026-10-11": {
-    "apuestas": 8,
-    "aciertos": 6,
-    "beneficio": 100
+    "apuestas": 9,
+    "aciertos": 7,
+    "beneficio": 150
    },
    "2026-10-12": {
     "apuestas": 2,
@@ -712,9 +712,9 @@
     "beneficio": 100
    },
    "2026-10-13": {
-    "apuestas": 2,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": 100
+    "beneficio": 0
    },
    "2026-10-14": {
     "apuestas": 3,
@@ -747,9 +747,9 @@
     "beneficio": -50
    },
    "2026-10-24": {
-    "apuestas": 18,
-    "aciertos": 16,
-    "beneficio": 600
+    "apuestas": 17,
+    "aciertos": 15,
+    "beneficio": 550
    },
    "2026-10-25": {
     "apuestas": 8,
@@ -757,9 +757,9 @@
     "beneficio": 250
    },
    "2026-10-28": {
-    "apuestas": 3,
+    "apuestas": 4,
     "aciertos": 1,
-    "beneficio": -150
+    "beneficio": -250
    },
    "2026-10-30": {
     "apuestas": 9,
@@ -767,9 +767,9 @@
     "beneficio": 150
    },
    "2026-10-31": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 250
+    "apuestas": 13,
+    "aciertos": 10,
+    "beneficio": 200
    },
    "2026-11-01": {
     "apuestas": 11,
@@ -798,8 +798,8 @@
    },
    "2026-11-08": {
     "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "aciertos": 4,
+    "beneficio": -100
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -842,9 +842,9 @@
     "beneficio": 300
    },
    "2026-11-21": {
-    "apuestas": 18,
-    "aciertos": 12,
-    "beneficio": 0
+    "apuestas": 17,
+    "aciertos": 11,
+    "beneficio": -50
    },
    "2026-11-22": {
     "apuestas": 6,
@@ -863,26 +863,26 @@
    },
    "2026-11-28": {
     "apuestas": 7,
-    "aciertos": 6,
-    "beneficio": 200
+    "aciertos": 5,
+    "beneficio": 50
    }
   }
  },
  "liston 68 · cuota 1.44": {
-  "apuestas": 390,
-  "acierto": 75.4,
-  "beneficio": 3336,
+  "apuestas": 393,
+  "acierto": 74.8,
+  "beneficio": 3036,
   "diasConApuestas": 77,
   "apuestasPorDia": 5.1,
-  "diasPositivos": 48,
-  "diasNegativos": 29,
+  "diasPositivos": 47,
+  "diasNegativos": 30,
   "diasNeutros": 0,
   "meses": {
    "2026-07": -100,
    "2026-08": 268,
-   "2026-09": 652,
-   "2026-10": 1632,
-   "2026-11": 884
+   "2026-09": 572,
+   "2026-10": 1500,
+   "2026-11": 796
   },
   "dias": {
    "2026-07-31": {
@@ -911,9 +911,9 @@
     "beneficio": 32
    },
    "2026-08-09": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 88
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -925,20 +925,15 @@
     "aciertos": 2,
     "beneficio": -12
    },
-   "2026-08-14": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
-   },
    "2026-08-15": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 208
+    "apuestas": 7,
+    "aciertos": 6,
+    "beneficio": 164
    },
    "2026-08-16": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -56
+    "apuestas": 4,
+    "aciertos": 2,
+    "beneficio": -112
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -961,9 +956,9 @@
     "beneficio": 76
    },
    "2026-08-23": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 88
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-08-24": {
     "apuestas": 1,
@@ -976,14 +971,14 @@
     "beneficio": -56
    },
    "2026-08-28": {
-    "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": -12
+    "apuestas": 2,
+    "aciertos": 1,
+    "beneficio": -56
    },
    "2026-08-29": {
-    "apuestas": 11,
+    "apuestas": 10,
     "aciertos": 8,
-    "beneficio": 52
+    "beneficio": 152
    },
    "2026-08-30": {
     "apuestas": 5,
@@ -996,19 +991,19 @@
     "beneficio": 44
    },
    "2026-09-04": {
-    "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": -12
+    "apuestas": 2,
+    "aciertos": 1,
+    "beneficio": -56
    },
    "2026-09-05": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 64
    },
    "2026-09-06": {
-    "apuestas": 6,
-    "aciertos": 5,
-    "beneficio": 120
+    "apuestas": 7,
+    "aciertos": 6,
+    "beneficio": 164
    },
    "2026-09-07": {
     "apuestas": 1,
@@ -1016,14 +1011,14 @@
     "beneficio": -100
    },
    "2026-09-11": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 176
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-09-12": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 208
+    "apuestas": 11,
+    "aciertos": 8,
+    "beneficio": 52
    },
    "2026-09-13": {
     "apuestas": 4,
@@ -1035,25 +1030,35 @@
     "aciertos": 1,
     "beneficio": 44
    },
+   "2026-09-15": {
+    "apuestas": 1,
+    "aciertos": 1,
+    "beneficio": 44
+   },
    "2026-09-16": {
     "apuestas": 4,
     "aciertos": 2,
     "beneficio": -112
    },
    "2026-09-18": {
-    "apuestas": 2,
+    "apuestas": 1,
     "aciertos": 1,
-    "beneficio": -56
+    "beneficio": 44
    },
    "2026-09-19": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 184
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 272
    },
    "2026-09-20": {
     "apuestas": 6,
     "aciertos": 6,
     "beneficio": 264
+   },
+   "2026-09-21": {
+    "apuestas": 1,
+    "aciertos": 0,
+    "beneficio": -100
    },
    "2026-09-25": {
     "apuestas": 2,
@@ -1061,9 +1066,9 @@
     "beneficio": 88
    },
    "2026-09-26": {
-    "apuestas": 11,
-    "aciertos": 6,
-    "beneficio": -236
+    "apuestas": 13,
+    "aciertos": 7,
+    "beneficio": -292
    },
    "2026-09-27": {
     "apuestas": 3,
@@ -1076,34 +1081,29 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 17,
-    "aciertos": 16,
-    "beneficio": 604
+    "apuestas": 18,
+    "aciertos": 17,
+    "beneficio": 648
    },
    "2026-10-04": {
-    "apuestas": 4,
+    "apuestas": 3,
     "aciertos": 1,
-    "beneficio": -256
+    "beneficio": -156
    },
    "2026-10-05": {
     "apuestas": 1,
     "aciertos": 1,
     "beneficio": 44
    },
-   "2026-10-06": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
-   },
    "2026-10-09": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "apuestas": 6,
+    "aciertos": 4,
+    "beneficio": -24
    },
    "2026-10-10": {
-    "apuestas": 11,
-    "aciertos": 9,
-    "beneficio": 196
+    "apuestas": 13,
+    "aciertos": 11,
+    "beneficio": 284
    },
    "2026-10-11": {
     "apuestas": 8,
@@ -1116,9 +1116,9 @@
     "beneficio": 88
    },
    "2026-10-13": {
-    "apuestas": 2,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": 88
+    "beneficio": -12
    },
    "2026-10-14": {
     "apuestas": 2,
@@ -1131,9 +1131,9 @@
     "beneficio": -24
    },
    "2026-10-17": {
-    "apuestas": 14,
-    "aciertos": 10,
-    "beneficio": 40
+    "apuestas": 13,
+    "aciertos": 9,
+    "beneficio": -4
    },
    "2026-10-18": {
     "apuestas": 5,
@@ -1141,14 +1141,14 @@
     "beneficio": -212
    },
    "2026-10-19": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 176
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-10-23": {
-    "apuestas": 5,
+    "apuestas": 4,
     "aciertos": 3,
-    "beneficio": -68
+    "beneficio": 32
    },
    "2026-10-24": {
     "apuestas": 14,
@@ -1166,19 +1166,19 @@
     "beneficio": -156
    },
    "2026-10-30": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 208
+    "apuestas": 6,
+    "aciertos": 5,
+    "beneficio": 120
    },
    "2026-10-31": {
-    "apuestas": 10,
+    "apuestas": 11,
     "aciertos": 8,
-    "beneficio": 152
+    "beneficio": 52
    },
    "2026-11-01": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 108
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 64
    },
    "2026-11-02": {
     "apuestas": 1,
@@ -1191,19 +1191,19 @@
     "beneficio": 44
    },
    "2026-11-06": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 64
    },
    "2026-11-07": {
-    "apuestas": 13,
+    "apuestas": 14,
     "aciertos": 11,
-    "beneficio": 284
+    "beneficio": 184
    },
    "2026-11-08": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": -24
+    "apuestas": 5,
+    "aciertos": 3,
+    "beneficio": -68
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -1241,14 +1241,14 @@
     "beneficio": -100
    },
    "2026-11-20": {
-    "apuestas": 11,
-    "aciertos": 9,
-    "beneficio": 196
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 152
    },
    "2026-11-21": {
-    "apuestas": 15,
-    "aciertos": 10,
-    "beneficio": -60
+    "apuestas": 14,
+    "aciertos": 9,
+    "beneficio": -104
    },
    "2026-11-22": {
     "apuestas": 5,
@@ -1262,8 +1262,8 @@
    },
    "2026-11-27": {
     "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": -12
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-11-28": {
     "apuestas": 5,
@@ -1273,20 +1273,20 @@
   }
  },
  "liston 68 · cuota 1.50": {
-  "apuestas": 390,
-  "acierto": 75.4,
-  "beneficio": 5100,
+  "apuestas": 393,
+  "acierto": 74.8,
+  "beneficio": 4800,
   "diasConApuestas": 77,
   "apuestasPorDia": 5.1,
   "diasPositivos": 48,
-  "diasNegativos": 22,
-  "diasNeutros": 7,
+  "diasNegativos": 25,
+  "diasNeutros": 4,
   "meses": {
    "2026-07": -100,
    "2026-08": 550,
-   "2026-09": 1000,
-   "2026-10": 2250,
-   "2026-11": 1400
+   "2026-09": 950,
+   "2026-10": 2100,
+   "2026-11": 1300
   },
   "dias": {
    "2026-07-31": {
@@ -1315,9 +1315,9 @@
     "beneficio": 50
    },
    "2026-08-09": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 100
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -1329,20 +1329,15 @@
     "aciertos": 2,
     "beneficio": 0
    },
-   "2026-08-14": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 50
-   },
    "2026-08-15": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 250
+    "apuestas": 7,
+    "aciertos": 6,
+    "beneficio": 200
    },
    "2026-08-16": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -50
+    "apuestas": 4,
+    "aciertos": 2,
+    "beneficio": -100
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -1365,9 +1360,9 @@
     "beneficio": 100
    },
    "2026-08-23": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 100
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-08-24": {
     "apuestas": 1,
@@ -1380,14 +1375,14 @@
     "beneficio": -50
    },
    "2026-08-28": {
-    "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": 0
+    "apuestas": 2,
+    "aciertos": 1,
+    "beneficio": -50
    },
    "2026-08-29": {
-    "apuestas": 11,
+    "apuestas": 10,
     "aciertos": 8,
-    "beneficio": 100
+    "beneficio": 200
    },
    "2026-08-30": {
     "apuestas": 5,
@@ -1400,19 +1395,19 @@
     "beneficio": 50
    },
    "2026-09-04": {
-    "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": 0
+    "apuestas": 2,
+    "aciertos": 1,
+    "beneficio": -50
    },
    "2026-09-05": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 100
    },
    "2026-09-06": {
-    "apuestas": 6,
-    "aciertos": 5,
-    "beneficio": 150
+    "apuestas": 7,
+    "aciertos": 6,
+    "beneficio": 200
    },
    "2026-09-07": {
     "apuestas": 1,
@@ -1420,14 +1415,14 @@
     "beneficio": -100
    },
    "2026-09-11": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 200
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-09-12": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 250
+    "apuestas": 11,
+    "aciertos": 8,
+    "beneficio": 100
    },
    "2026-09-13": {
     "apuestas": 4,
@@ -1439,25 +1434,35 @@
     "aciertos": 1,
     "beneficio": 50
    },
+   "2026-09-15": {
+    "apuestas": 1,
+    "aciertos": 1,
+    "beneficio": 50
+   },
    "2026-09-16": {
     "apuestas": 4,
     "aciertos": 2,
     "beneficio": -100
    },
    "2026-09-18": {
-    "apuestas": 2,
+    "apuestas": 1,
     "aciertos": 1,
-    "beneficio": -50
+    "beneficio": 50
    },
    "2026-09-19": {
-    "apuestas": 14,
-    "aciertos": 11,
-    "beneficio": 250
+    "apuestas": 16,
+    "aciertos": 13,
+    "beneficio": 350
    },
    "2026-09-20": {
     "apuestas": 6,
     "aciertos": 6,
     "beneficio": 300
+   },
+   "2026-09-21": {
+    "apuestas": 1,
+    "aciertos": 0,
+    "beneficio": -100
    },
    "2026-09-25": {
     "apuestas": 2,
@@ -1465,9 +1470,9 @@
     "beneficio": 100
    },
    "2026-09-26": {
-    "apuestas": 11,
-    "aciertos": 6,
-    "beneficio": -200
+    "apuestas": 13,
+    "aciertos": 7,
+    "beneficio": -250
    },
    "2026-09-27": {
     "apuestas": 3,
@@ -1480,34 +1485,29 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 17,
-    "aciertos": 16,
-    "beneficio": 700
+    "apuestas": 18,
+    "aciertos": 17,
+    "beneficio": 750
    },
    "2026-10-04": {
-    "apuestas": 4,
+    "apuestas": 3,
     "aciertos": 1,
-    "beneficio": -250
+    "beneficio": -150
    },
    "2026-10-05": {
     "apuestas": 1,
     "aciertos": 1,
     "beneficio": 50
    },
-   "2026-10-06": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 50
-   },
    "2026-10-09": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "apuestas": 6,
+    "aciertos": 4,
+    "beneficio": 0
    },
    "2026-10-10": {
-    "apuestas": 11,
-    "aciertos": 9,
-    "beneficio": 250
+    "apuestas": 13,
+    "aciertos": 11,
+    "beneficio": 350
    },
    "2026-10-11": {
     "apuestas": 8,
@@ -1520,9 +1520,9 @@
     "beneficio": 100
    },
    "2026-10-13": {
-    "apuestas": 2,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": 100
+    "beneficio": 0
    },
    "2026-10-14": {
     "apuestas": 2,
@@ -1535,9 +1535,9 @@
     "beneficio": 0
    },
    "2026-10-17": {
-    "apuestas": 14,
-    "aciertos": 10,
-    "beneficio": 100
+    "apuestas": 13,
+    "aciertos": 9,
+    "beneficio": 50
    },
    "2026-10-18": {
     "apuestas": 5,
@@ -1545,14 +1545,14 @@
     "beneficio": -200
    },
    "2026-10-19": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 200
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-10-23": {
-    "apuestas": 5,
+    "apuestas": 4,
     "aciertos": 3,
-    "beneficio": -50
+    "beneficio": 50
    },
    "2026-10-24": {
     "apuestas": 14,
@@ -1570,19 +1570,19 @@
     "beneficio": -150
    },
    "2026-10-30": {
-    "apuestas": 8,
-    "aciertos": 7,
-    "beneficio": 250
+    "apuestas": 6,
+    "aciertos": 5,
+    "beneficio": 150
    },
    "2026-10-31": {
-    "apuestas": 10,
+    "apuestas": 11,
     "aciertos": 8,
-    "beneficio": 200
+    "beneficio": 100
    },
    "2026-11-01": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 150
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 100
    },
    "2026-11-02": {
     "apuestas": 1,
@@ -1595,19 +1595,19 @@
     "beneficio": 50
    },
    "2026-11-06": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "apuestas": 8,
+    "aciertos": 6,
+    "beneficio": 100
    },
    "2026-11-07": {
-    "apuestas": 13,
+    "apuestas": 14,
     "aciertos": 11,
-    "beneficio": 350
+    "beneficio": 250
    },
    "2026-11-08": {
-    "apuestas": 6,
-    "aciertos": 4,
-    "beneficio": 0
+    "apuestas": 5,
+    "aciertos": 3,
+    "beneficio": -50
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -1645,14 +1645,14 @@
     "beneficio": -100
    },
    "2026-11-20": {
-    "apuestas": 11,
-    "aciertos": 9,
-    "beneficio": 250
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 200
    },
    "2026-11-21": {
-    "apuestas": 15,
-    "aciertos": 10,
-    "beneficio": 0
+    "apuestas": 14,
+    "aciertos": 9,
+    "beneficio": -50
    },
    "2026-11-22": {
     "apuestas": 5,
@@ -1666,8 +1666,8 @@
    },
    "2026-11-27": {
     "apuestas": 3,
-    "aciertos": 2,
-    "beneficio": 0
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-11-28": {
     "apuestas": 5,
@@ -1677,40 +1677,40 @@
   }
  },
  "liston 70 · cuota 1.44": {
-  "apuestas": 285,
-  "acierto": 75.8,
-  "beneficio": 2604,
-  "diasConApuestas": 73,
+  "apuestas": 276,
+  "acierto": 75.7,
+  "beneficio": 2496,
+  "diasConApuestas": 71,
   "apuestasPorDia": 3.9,
-  "diasPositivos": 48,
-  "diasNegativos": 25,
+  "diasPositivos": 47,
+  "diasNegativos": 24,
   "diasNeutros": 0,
   "meses": {
-   "2026-08": 152,
-   "2026-09": 460,
+   "2026-08": 176,
+   "2026-09": 548,
    "2026-10": 1332,
-   "2026-11": 660
+   "2026-11": 440
   },
   "dias": {
    "2026-08-01": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 88
+    "apuestas": 1,
+    "aciertos": 1,
+    "beneficio": 44
    },
    "2026-08-07": {
-    "apuestas": 3,
-    "aciertos": 1,
-    "beneficio": -156
+    "apuestas": 2,
+    "aciertos": 0,
+    "beneficio": -200
    },
    "2026-08-08": {
-    "apuestas": 4,
+    "apuestas": 3,
     "aciertos": 3,
-    "beneficio": 32
+    "beneficio": 132
    },
    "2026-08-09": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 88
+    "apuestas": 1,
+    "aciertos": 1,
+    "beneficio": 44
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -1722,20 +1722,15 @@
     "aciertos": 2,
     "beneficio": -12
    },
-   "2026-08-14": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
-   },
    "2026-08-15": {
     "apuestas": 3,
     "aciertos": 2,
     "beneficio": -12
    },
    "2026-08-16": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -56
+    "apuestas": 3,
+    "aciertos": 2,
+    "beneficio": -12
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -1748,9 +1743,9 @@
     "beneficio": 44
    },
    "2026-08-21": {
-    "apuestas": 3,
-    "aciertos": 1,
-    "beneficio": -156
+    "apuestas": 2,
+    "aciertos": 0,
+    "beneficio": -200
    },
    "2026-08-22": {
     "apuestas": 2,
@@ -1758,9 +1753,9 @@
     "beneficio": 88
    },
    "2026-08-23": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 88
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 132
    },
    "2026-08-26": {
     "apuestas": 1,
@@ -1773,9 +1768,9 @@
     "beneficio": -56
    },
    "2026-08-29": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 20
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 76
    },
    "2026-08-30": {
     "apuestas": 4,
@@ -1787,15 +1782,10 @@
     "aciertos": 1,
     "beneficio": 44
    },
-   "2026-09-04": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
-   },
    "2026-09-05": {
     "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -56
+    "aciertos": 2,
+    "beneficio": 88
    },
    "2026-09-06": {
     "apuestas": 6,
@@ -1813,9 +1803,9 @@
     "beneficio": 88
    },
    "2026-09-12": {
-    "apuestas": 6,
-    "aciertos": 6,
-    "beneficio": 264
+    "apuestas": 7,
+    "aciertos": 5,
+    "beneficio": 20
    },
    "2026-09-13": {
     "apuestas": 2,
@@ -1828,9 +1818,9 @@
     "beneficio": 44
    },
    "2026-09-16": {
-    "apuestas": 4,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": -112
+    "beneficio": -12
    },
    "2026-09-18": {
     "apuestas": 1,
@@ -1838,9 +1828,9 @@
     "beneficio": 44
    },
    "2026-09-19": {
-    "apuestas": 11,
-    "aciertos": 8,
-    "beneficio": 52
+    "apuestas": 12,
+    "aciertos": 9,
+    "beneficio": 96
    },
    "2026-09-20": {
     "apuestas": 4,
@@ -1853,14 +1843,14 @@
     "beneficio": 44
    },
    "2026-09-26": {
-    "apuestas": 9,
-    "aciertos": 5,
-    "beneficio": -180
+    "apuestas": 10,
+    "aciertos": 6,
+    "beneficio": -136
    },
    "2026-09-27": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 44
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 88
    },
    "2026-09-28": {
     "apuestas": 1,
@@ -1868,9 +1858,9 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 13,
-    "aciertos": 12,
-    "beneficio": 428
+    "apuestas": 12,
+    "aciertos": 11,
+    "beneficio": 384
    },
    "2026-10-04": {
     "apuestas": 1,
@@ -1888,9 +1878,9 @@
     "beneficio": -68
    },
    "2026-10-10": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 108
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 152
    },
    "2026-10-11": {
     "apuestas": 6,
@@ -1908,9 +1898,9 @@
     "beneficio": 88
    },
    "2026-10-14": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -56
+    "apuestas": 1,
+    "aciertos": 0,
+    "beneficio": -100
    },
    "2026-10-16": {
     "apuestas": 6,
@@ -1918,9 +1908,9 @@
     "beneficio": -24
    },
    "2026-10-17": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 108
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 152
    },
    "2026-10-18": {
     "apuestas": 5,
@@ -1938,9 +1928,9 @@
     "beneficio": 32
    },
    "2026-10-24": {
-    "apuestas": 11,
-    "aciertos": 10,
-    "beneficio": 340
+    "apuestas": 10,
+    "aciertos": 9,
+    "beneficio": 296
    },
    "2026-10-25": {
     "apuestas": 5,
@@ -1953,9 +1943,9 @@
     "beneficio": -156
    },
    "2026-10-30": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 176
+    "apuestas": 5,
+    "aciertos": 5,
+    "beneficio": 220
    },
    "2026-10-31": {
     "apuestas": 9,
@@ -1988,9 +1978,9 @@
     "beneficio": 240
    },
    "2026-11-08": {
-    "apuestas": 5,
-    "aciertos": 4,
-    "beneficio": 76
+    "apuestas": 4,
+    "aciertos": 3,
+    "beneficio": 32
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -2003,9 +1993,9 @@
     "beneficio": 44
    },
    "2026-11-14": {
-    "apuestas": 21,
-    "aciertos": 17,
-    "beneficio": 348
+    "apuestas": 19,
+    "aciertos": 15,
+    "beneficio": 260
    },
    "2026-11-15": {
     "apuestas": 3,
@@ -2038,9 +2028,9 @@
     "beneficio": -104
    },
    "2026-11-22": {
-    "apuestas": 5,
-    "aciertos": 3,
-    "beneficio": -68
+    "apuestas": 4,
+    "aciertos": 2,
+    "beneficio": -112
    },
    "2026-11-23": {
     "apuestas": 2,
@@ -2053,47 +2043,47 @@
     "beneficio": 88
    },
    "2026-11-28": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 132
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 88
    }
   }
  },
  "liston 70 · cuota 1.50": {
-  "apuestas": 285,
-  "acierto": 75.8,
-  "beneficio": 3900,
-  "diasConApuestas": 73,
+  "apuestas": 276,
+  "acierto": 75.7,
+  "beneficio": 3750,
+  "diasConApuestas": 71,
   "apuestasPorDia": 3.9,
-  "diasPositivos": 48,
-  "diasNegativos": 20,
-  "diasNeutros": 5,
+  "diasPositivos": 47,
+  "diasNegativos": 17,
+  "diasNeutros": 7,
   "meses": {
    "2026-08": 350,
-   "2026-09": 700,
+   "2026-09": 800,
    "2026-10": 1800,
-   "2026-11": 1050
+   "2026-11": 800
   },
   "dias": {
    "2026-08-01": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 100
-   },
-   "2026-08-07": {
-    "apuestas": 3,
+    "apuestas": 1,
     "aciertos": 1,
-    "beneficio": -150
-   },
-   "2026-08-08": {
-    "apuestas": 4,
-    "aciertos": 3,
     "beneficio": 50
    },
-   "2026-08-09": {
+   "2026-08-07": {
     "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 100
+    "aciertos": 0,
+    "beneficio": -200
+   },
+   "2026-08-08": {
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
+   },
+   "2026-08-09": {
+    "apuestas": 1,
+    "aciertos": 1,
+    "beneficio": 50
    },
    "2026-08-10": {
     "apuestas": 2,
@@ -2105,20 +2095,15 @@
     "aciertos": 2,
     "beneficio": 0
    },
-   "2026-08-14": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 50
-   },
    "2026-08-15": {
     "apuestas": 3,
     "aciertos": 2,
     "beneficio": 0
    },
    "2026-08-16": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -50
+    "apuestas": 3,
+    "aciertos": 2,
+    "beneficio": 0
    },
    "2026-08-17": {
     "apuestas": 1,
@@ -2131,9 +2116,9 @@
     "beneficio": 50
    },
    "2026-08-21": {
-    "apuestas": 3,
-    "aciertos": 1,
-    "beneficio": -150
+    "apuestas": 2,
+    "aciertos": 0,
+    "beneficio": -200
    },
    "2026-08-22": {
     "apuestas": 2,
@@ -2141,9 +2126,9 @@
     "beneficio": 100
    },
    "2026-08-23": {
-    "apuestas": 2,
-    "aciertos": 2,
-    "beneficio": 100
+    "apuestas": 3,
+    "aciertos": 3,
+    "beneficio": 150
    },
    "2026-08-26": {
     "apuestas": 1,
@@ -2156,9 +2141,9 @@
     "beneficio": -50
    },
    "2026-08-29": {
-    "apuestas": 7,
-    "aciertos": 5,
-    "beneficio": 50
+    "apuestas": 5,
+    "aciertos": 4,
+    "beneficio": 100
    },
    "2026-08-30": {
     "apuestas": 4,
@@ -2170,15 +2155,10 @@
     "aciertos": 1,
     "beneficio": 50
    },
-   "2026-09-04": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 50
-   },
    "2026-09-05": {
     "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -50
+    "aciertos": 2,
+    "beneficio": 100
    },
    "2026-09-06": {
     "apuestas": 6,
@@ -2196,9 +2176,9 @@
     "beneficio": 100
    },
    "2026-09-12": {
-    "apuestas": 6,
-    "aciertos": 6,
-    "beneficio": 300
+    "apuestas": 7,
+    "aciertos": 5,
+    "beneficio": 50
    },
    "2026-09-13": {
     "apuestas": 2,
@@ -2211,9 +2191,9 @@
     "beneficio": 50
    },
    "2026-09-16": {
-    "apuestas": 4,
+    "apuestas": 3,
     "aciertos": 2,
-    "beneficio": -100
+    "beneficio": 0
    },
    "2026-09-18": {
     "apuestas": 1,
@@ -2221,9 +2201,9 @@
     "beneficio": 50
    },
    "2026-09-19": {
-    "apuestas": 11,
-    "aciertos": 8,
-    "beneficio": 100
+    "apuestas": 12,
+    "aciertos": 9,
+    "beneficio": 150
    },
    "2026-09-20": {
     "apuestas": 4,
@@ -2236,14 +2216,14 @@
     "beneficio": 50
    },
    "2026-09-26": {
-    "apuestas": 9,
-    "aciertos": 5,
-    "beneficio": -150
+    "apuestas": 10,
+    "aciertos": 6,
+    "beneficio": -100
    },
    "2026-09-27": {
-    "apuestas": 1,
-    "aciertos": 1,
-    "beneficio": 50
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 100
    },
    "2026-09-28": {
     "apuestas": 1,
@@ -2251,9 +2231,9 @@
     "beneficio": -100
    },
    "2026-10-03": {
-    "apuestas": 13,
-    "aciertos": 12,
-    "beneficio": 500
+    "apuestas": 12,
+    "aciertos": 11,
+    "beneficio": 450
    },
    "2026-10-04": {
     "apuestas": 1,
@@ -2271,9 +2251,9 @@
     "beneficio": -50
    },
    "2026-10-10": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 150
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 200
    },
    "2026-10-11": {
     "apuestas": 6,
@@ -2291,9 +2271,9 @@
     "beneficio": 100
    },
    "2026-10-14": {
-    "apuestas": 2,
-    "aciertos": 1,
-    "beneficio": -50
+    "apuestas": 1,
+    "aciertos": 0,
+    "beneficio": -100
    },
    "2026-10-16": {
     "apuestas": 6,
@@ -2301,9 +2281,9 @@
     "beneficio": 0
    },
    "2026-10-17": {
-    "apuestas": 9,
-    "aciertos": 7,
-    "beneficio": 150
+    "apuestas": 10,
+    "aciertos": 8,
+    "beneficio": 200
    },
    "2026-10-18": {
     "apuestas": 5,
@@ -2321,9 +2301,9 @@
     "beneficio": 50
    },
    "2026-10-24": {
-    "apuestas": 11,
-    "aciertos": 10,
-    "beneficio": 400
+    "apuestas": 10,
+    "aciertos": 9,
+    "beneficio": 350
    },
    "2026-10-25": {
     "apuestas": 5,
@@ -2336,9 +2316,9 @@
     "beneficio": -150
    },
    "2026-10-30": {
-    "apuestas": 4,
-    "aciertos": 4,
-    "beneficio": 200
+    "apuestas": 5,
+    "aciertos": 5,
+    "beneficio": 250
    },
    "2026-10-31": {
     "apuestas": 9,
@@ -2371,9 +2351,9 @@
     "beneficio": 300
    },
    "2026-11-08": {
-    "apuestas": 5,
-    "aciertos": 4,
-    "beneficio": 100
+    "apuestas": 4,
+    "aciertos": 3,
+    "beneficio": 50
    },
    "2026-11-09": {
     "apuestas": 1,
@@ -2386,9 +2366,9 @@
     "beneficio": 50
    },
    "2026-11-14": {
-    "apuestas": 21,
-    "aciertos": 17,
-    "beneficio": 450
+    "apuestas": 19,
+    "aciertos": 15,
+    "beneficio": 350
    },
    "2026-11-15": {
     "apuestas": 3,
@@ -2421,9 +2401,9 @@
     "beneficio": -50
    },
    "2026-11-22": {
-    "apuestas": 5,
-    "aciertos": 3,
-    "beneficio": -50
+    "apuestas": 4,
+    "aciertos": 2,
+    "beneficio": -100
    },
    "2026-11-23": {
     "apuestas": 2,
@@ -2436,9 +2416,9 @@
     "beneficio": 100
    },
    "2026-11-28": {
-    "apuestas": 3,
-    "aciertos": 3,
-    "beneficio": 150
+    "apuestas": 2,
+    "aciertos": 2,
+    "beneficio": 100
    }
   }
  }
