@@ -33,10 +33,16 @@ export function kickoff(date, time) {
 
 const num = (x) => { const n = parseFloat(x); return Number.isFinite(n) && n > 1 ? n : null; };
 
+// Fracción de los goles de la 1ª parte que llegan DESPUÉS de cada minuto (0..45), medida con el minuto real de
+// 23.504 partidos (Transfermarkt x football-data, 2019-2022). Los goles se concentran al final de la 1ª parte.
+export const RESTO_1T = [1.0, 0.9912, 0.9781, 0.9613, 0.9439, 0.9235, 0.9024, 0.8814, 0.8611, 0.8414, 0.8202, 0.8004, 0.7808, 0.7583, 0.7349, 0.7139,
+  0.6936, 0.6721, 0.6516, 0.6298, 0.6084, 0.5871, 0.5658, 0.5448, 0.5236, 0.5019, 0.4824, 0.4601, 0.4387, 0.415, 0.3928, 0.3713, 0.347, 0.3259, 0.3017,
+  0.2799, 0.259, 0.2368, 0.2141, 0.1915, 0.1685, 0.1467, 0.1238, 0.1, 0.0749, 0.0];
+export const PARTE_1T = 0.441; // goles reales de la 1ª parte / goles esperados por Bet365
 /** Minuto (con 0-0) en que la cuota en directo de "gol en la 1ª parte" llega a `objetivo`. */
 export function minutoParaCuota(lam1H, objetivo) {
   for (let m = 0; m <= 40; m++) {
-    const p = 1 - Math.exp(-lam1H * (47 - m) / 47);
+    const p = 1 - Math.exp(-lam1H * RESTO_1T[m]);
     if (1 / (p * MARGEN) >= objetivo) return m;
   }
   return null;
@@ -55,7 +61,7 @@ export function buildPicks(fixtures, lib, { now = new Date(), horas = 36, max = 
     const over = num(f['Avg>2.5']) || num(f['B365>2.5']), under = num(f['Avg<2.5']) || num(f['B365<2.5']);
     const lam = lambdaFromOverUnder25(over, under);
     if (!lam) continue;
-    let lam1H = 0.45 * lam;
+    let lam1H = PARTE_1T * lam;
     // Ajuste pequeño con la biblioteca: % de partidos con gol en la 1ª parte de cada equipo (si hay 10+ partidos).
     const h = findTeam(lib, f.HomeTeam), a = findTeam(lib, f.AwayTeam);
     const pp = [h?.primeraParte, a?.primeraParte].filter((x) => x && x.pj >= 10);
@@ -72,7 +78,9 @@ export function buildPicks(fixtures, lib, { now = new Date(), horas = 36, max = 
       golesEsperados: Math.round(lam * 100) / 100, prob1T: Math.round(p1H * 1000) / 1000,
       cuota1TAprox: Math.round((1 / (p1H * MARGEN)) * 100) / 100,
       cuotaMas25: num(f['B365>2.5']), probPartido: Math.round((1 - Math.exp(-lam)) * 1000) / 1000,
-      minutoCuota144: minutoParaCuota(lam1H, 1.44), minutoCuota150: minutoParaCuota(lam1H, 1.50),
+      minutoCuota144: minutoParaCuota(lam1H, 1.44), minutoCuota150: minutoParaCuota(lam1H, 1.50), minutoCuota160: minutoParaCuota(lam1H, 1.60),
+      // Prueba a ciegas 2022-2026 (13.360 partidos): solo con 75 %+ según Bet365 la realidad supera a la casa (+4 puntos); entrar a 1.50-1.60.
+      apta: p1H >= 0.75,
       bibliotecaPctGol1T: ajuste,
     });
   }
@@ -121,7 +129,7 @@ if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] 
     const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras };
     for (const s of seguras) console.log(`SEGURA · ${s.partido} · ${s.mercado} · ${s.acierto} % (fallos ${s.fallosHistoricos}) · gana si la cuota es > ${s.cuotaMinima}`);
     fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
-    for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.44 hacia min ${p.minutoCuota144 ?? '—'} · 1.50 hacia min ${p.minutoCuota150 ?? '—'}`);
+    for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.50 hacia min ${p.minutoCuota150 ?? '—'} · 1.60 hacia min ${p.minutoCuota160 ?? '—'}${p.apta ? ' · APTA (75 %+)' : ''}`);
   });
 }
 

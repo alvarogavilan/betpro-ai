@@ -105,6 +105,28 @@ td.r,th.r{text-align:right}
     <div id="scanOut"></div>
   </section>
 
+  <section class="panel" id="directoReal">
+    <h2>⏱️ Gol en la 1ª parte en directo · con el minuto real de cada gol</h2>
+    <p class="note">23.504 partidos con la cuota de Bet365 antes del partido y el minuto exacto de cada gol (11 ligas, 2019–2026). Simulación: si sigue 0-0, se entra en el minuto en que la cuota en directo llega a la indicada (100 € por apuesta). Elegido con 2019–2022, comprobado a ciegas con 13.360 partidos de 2022–2026.</p>
+    <div class="scroll"><table>
+      <tr><th>Partidos (gol en 1ª según Bet365)</th><th class="r">Entrar a</th><th class="r">Apuestas</th><th class="r">Acierto</th><th class="r">Beneficio</th></tr>
+      <tr><td>Todos</td><td class="r num">1.44</td><td class="r num">10.898</td><td class="r num">65,7 %</td><td class="r num bad">−46.669 € (−4,3 %)</td></tr>
+      <tr><td>70–75 %</td><td class="r num">1.44</td><td class="r num">3.943</td><td class="r num">66,3 %</td><td class="r num bad">−15.060 € (−3,8 %)</td></tr>
+      <tr><td><b>75 % o más</b></td><td class="r num">1.44</td><td class="r num">1.466</td><td class="r num">68,7 %</td><td class="r num">−264 € (−0,2 %)</td></tr>
+      <tr><td><b>75 % o más</b></td><td class="r num">1.50 (min ~18)</td><td class="r num">1.360</td><td class="r num">66,2 %</td><td class="r num good">+742 € (+0,6 %)</td></tr>
+      <tr><td><b>75 % o más</b></td><td class="r num">1.60 (min ~21)</td><td class="r num">1.224</td><td class="r num">62,5 %</td><td class="r num good">+1.368 € (+1,1 %)</td></tr>
+    </table></div>
+    <div class="filon top"><h3>La clave</h3><div>Solo en los partidos en los que Bet365 ya espera <b>muchos goles</b> (cuota de <b>Más de 2.5 a 1.55 o menos</b> antes del partido, ≈75 % de gol en la 1ª) la realidad supera lo que espera la casa: con 0-0 en el minuto 20 marcan el <b>64 %</b> (la casa espera 60 %). En el resto de partidos entrar a 1.44 pierde a la larga. <b>Entra a 1.50–1.60, no a 1.44.</b> Por ligas, a ciegas: Escocia, Bélgica, Turquía, Premier y Bundesliga, mejor; Portugal, LaLiga y Ligue 1, peor.</div></div>
+    <div class="scroll"><table>
+      <tr><th>Desde el minuto…</th><th class="r">Como mucho 1 gol más</th><th class="r">Como mucho 2 goles más</th></tr>
+      <tr><td>70</td><td class="r num">81,3 % (falla 1/5)</td><td class="r num">96,0 % (1/25)</td></tr>
+      <tr><td>80</td><td class="r num">92,3 % (1/13)</td><td class="r num">99,1 % (1/111)</td></tr>
+      <tr><td>85</td><td class="r num">96,3 % (1/27)</td><td class="r num">99,75 % (1/402)</td></tr>
+      <tr><td>88</td><td class="r num">98,2 % (1/57)</td><td class="r num">99,93 % (1/1.489)</td></tr>
+    </table></div>
+    <p class="note">86.363 partidos de 65 competiciones (ligas y copas con equipos de categorías menores). Lo que falla 1 de cada 1.000 se paga a 1.001: no deja dinero. Con 0-0 al descanso hay gol en la 2ª parte el 76,9 % (cuota mínima 1.30); con 0-0 en el minuto 60, el 64,3 % (1.56).</p>
+  </section>
+
   <section class="panel" id="seguras">
     <h2>🛡️ Casi nunca fallan · hoy</h2>
     <p class="note">Reglas probadas con <b>7,9 millones de apuestas ficticias de 100 €</b> (55.829 partidos, 22 ligas, 2019–2026): elegidas con 2019–2024 y comprobadas a ciegas en 2024–2026 con <b>97,5 % de acierto o más</b>. Se actualizan solas cada mañana y al día siguiente se marcan ✅/❌.</p>
@@ -775,7 +797,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
       const res = p.acierto == null ? '' : (p.acierto ? ` · ✅ ${p.marcadorDescanso}` : ` · ❌ ${p.marcadorDescanso}`);
       t.append(el('tr', {}, el('td', {}, el('div', { textContent: `${hora} · ${p.partido}` }), el('div', { className: 'note', textContent: `${p.liga} · ${p.golesEsperados} goles esperados${p.bibliotecaPctGol1T != null ? ` · biblioteca: gol 1ª en ${p.bibliotecaPctGol1T} %` : ''}${res}` })),
         el('td', { className: 'r num', textContent: Math.round(p.prob1T * 100) + ' %' }), el('td', { className: 'r num', textContent: '~@' + p.cuota1TAprox }),
-        el('td', { className: 'r num', textContent: p.minutoCuota144 != null ? `1.44 ≈ min ${p.minutoCuota144}\n1.50 ≈ min ${p.minutoCuota150 ?? '—'}` : '—' })));
+        el('td', { className: 'r num', textContent: p.apta === false ? 'No apta (<75 %)' : (p.minutoCuota150 != null ? `${p.apta ? '✅ ' : ''}1.50 ≈ min ${p.minutoCuota150}\n1.60 ≈ min ${p.minutoCuota160 ?? '—'}` : '—') })));
     }
     out.append(el('div', { className: 'scroll' }, t));
     out.append(el('p', { className: 'note', textContent: `Actualizado ${new Date(d.generado).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}. Las cuotas son aproximadas: comprueba siempre la de Bet365 antes de entrar.` }));

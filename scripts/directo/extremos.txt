@@ -1,0 +1,12 @@
+partidos 86363
+min 60: ≤0 más: 32.25% (falla 1/1, cuota mín 3.100) | ≤1 más: 69.65% (falla 1/3, cuota mín 1.436) | ≤2 más: 90.53% (falla 1/11, cuota mín 1.105)
+min 70: ≤0 más: 43.98% (falla 1/2, cuota mín 2.274) | ≤1 más: 81.32% (falla 1/5, cuota mín 1.230) | ≤2 más: 96.03% (falla 1/25, cuota mín 1.041)
+min 75: ≤0 más: 51.46% (falla 1/2, cuota mín 1.943) | ≤1 más: 87.11% (falla 1/8, cuota mín 1.148) | ≤2 más: 97.92% (falla 1/48, cuota mín 1.021)
+min 80: ≤0 más: 60.43% (falla 1/3, cuota mín 1.655) | ≤1 más: 92.26% (falla 1/13, cuota mín 1.084) | ≤2 más: 99.10% (falla 1/111, cuota mín 1.009)
+min 85: ≤0 más: 71.17% (falla 1/3, cuota mín 1.405) | ≤1 más: 96.34% (falla 1/27, cuota mín 1.038) | ≤2 más: 99.75% (falla 1/402, cuota mín 1.002)
+min 88: ≤0 más: 78.79% (falla 1/5, cuota mín 1.269) | ≤1 más: 98.23% (falla 1/57, cuota mín 1.018) | ≤2 más: 99.93% (falla 1/1489, cuota mín 1.001)
+0-0 en min 45: algún gol después 76.9% de 25176 (cuota mín 1.30)
+0-0 en min 60: algún gol después 64.3% de 16244 (cuota mín 1.56)
+0-0 en min 70: algún gol después 52.2% de 12155 (cuota mín 1.91)
+0-0 en min 75: algún gol después 44.7% de 10499 (cuota mín 2.24)
+0-0 en min 80: algún gol después 35.9% de 9063 (cuota mín 2.78)

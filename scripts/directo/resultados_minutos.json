@@ -1,0 +1,4656 @@
+{
+ "partidos": 86349,
+ "conForma": 78079,
+ "apuestasFicticiasSituaciones": 53858448,
+ "competiciones": 65,
+ "metodo": {
+  "cuota 1.40": {
+   "todos": {
+    "entreno": {
+     "apuestas": 43094,
+     "aciertos": 28258,
+     "acierto": 65.6,
+     "fallaUnoDeCada": 2.9,
+     "cuotaMinima": 1.53,
+     "beneficio": -38497,
+     "roi": -0.89,
+     "mesesPositivos": 49,
+     "mesesTotales": 115
+    },
+    "prueba": {
+     "apuestas": 23717,
+     "aciertos": 15735,
+     "acierto": 66.3,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.51,
+     "beneficio": -23420,
+     "roi": -0.99,
+     "mesesPositivos": 19,
+     "mesesTotales": 51
+    }
+   },
+   "forma 1ª <55 %": {
+    "entreno": {
+     "apuestas": 3103,
+     "aciertos": 2085,
+     "acierto": 67.2,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 110706,
+     "roi": 35.68,
+     "mesesPositivos": 106,
+     "mesesTotales": 110
+    },
+    "prueba": {
+     "apuestas": 1279,
+     "aciertos": 856,
+     "acierto": 66.9,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 44372,
+     "roi": 34.69,
+     "mesesPositivos": 45,
+     "mesesTotales": 47
+    }
+   },
+   "forma 1ª 55-65 %": {
+    "entreno": {
+     "apuestas": 9237,
+     "aciertos": 6300,
+     "acierto": 68.2,
+     "fallaUnoDeCada": 3.1,
+     "cuotaMinima": 1.47,
+     "beneficio": 96400,
+     "roi": 10.44,
+     "mesesPositivos": 97,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 4334,
+     "aciertos": 2988,
+     "acierto": 68.9,
+     "fallaUnoDeCada": 3.2,
+     "cuotaMinima": 1.45,
+     "beneficio": 50535,
+     "roi": 11.66,
+     "mesesPositivos": 43,
+     "mesesTotales": 48
+    }
+   },
+   "forma 1ª 65-75 %": {
+    "entreno": {
+     "apuestas": 15887,
+     "aciertos": 10880,
+     "acierto": 68.5,
+     "fallaUnoDeCada": 3.2,
+     "cuotaMinima": 1.46,
+     "beneficio": -29218,
+     "roi": -1.84,
+     "mesesPositivos": 44,
+     "mesesTotales": 114
+    },
+    "prueba": {
+     "apuestas": 8511,
+     "aciertos": 5946,
+     "acierto": 69.9,
+     "fallaUnoDeCada": 3.3,
+     "cuotaMinima": 1.43,
+     "beneficio": 914,
+     "roi": 0.11,
+     "mesesPositivos": 27,
+     "mesesTotales": 50
+    }
+   },
+   "forma 1ª 75 %+": {
+    "entreno": {
+     "apuestas": 14867,
+     "aciertos": 8993,
+     "acierto": 60.5,
+     "fallaUnoDeCada": 2.5,
+     "cuotaMinima": 1.65,
+     "beneficio": -216385,
+     "roi": -14.55,
+     "mesesPositivos": 3,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 9593,
+     "aciertos": 5945,
+     "acierto": 62.0,
+     "fallaUnoDeCada": 2.6,
+     "cuotaMinima": 1.61,
+     "beneficio": -119241,
+     "roi": -12.43,
+     "mesesPositivos": 1,
+     "mesesTotales": 48
+    }
+   }
+  },
+  "cuota 1.44": {
+   "todos": {
+    "entreno": {
+     "apuestas": 41968,
+     "aciertos": 27132,
+     "acierto": 64.6,
+     "fallaUnoDeCada": 2.8,
+     "cuotaMinima": 1.55,
+     "beneficio": -28919,
+     "roi": -0.69,
+     "mesesPositivos": 51,
+     "mesesTotales": 115
+    },
+    "prueba": {
+     "apuestas": 23093,
+     "aciertos": 15111,
+     "acierto": 65.4,
+     "fallaUnoDeCada": 2.9,
+     "cuotaMinima": 1.53,
+     "beneficio": -13944,
+     "roi": -0.6,
+     "mesesPositivos": 22,
+     "mesesTotales": 51
+    }
+   },
+   "forma 1ª <55 %": {
+    "entreno": {
+     "apuestas": 3103,
+     "aciertos": 2085,
+     "acierto": 67.2,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 110706,
+     "roi": 35.68,
+     "mesesPositivos": 106,
+     "mesesTotales": 110
+    },
+    "prueba": {
+     "apuestas": 1279,
+     "aciertos": 856,
+     "acierto": 66.9,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 44372,
+     "roi": 34.69,
+     "mesesPositivos": 45,
+     "mesesTotales": 47
+    }
+   },
+   "forma 1ª 55-65 %": {
+    "entreno": {
+     "apuestas": 9237,
+     "aciertos": 6300,
+     "acierto": 68.2,
+     "fallaUnoDeCada": 3.1,
+     "cuotaMinima": 1.47,
+     "beneficio": 96400,
+     "roi": 10.44,
+     "mesesPositivos": 97,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 4334,
+     "aciertos": 2988,
+     "acierto": 68.9,
+     "fallaUnoDeCada": 3.2,
+     "cuotaMinima": 1.45,
+     "beneficio": 50535,
+     "roi": 11.66,
+     "mesesPositivos": 43,
+     "mesesTotales": 48
+    }
+   },
+   "forma 1ª 65-75 %": {
+    "entreno": {
+     "apuestas": 15475,
+     "aciertos": 10468,
+     "acierto": 67.6,
+     "fallaUnoDeCada": 3.1,
+     "cuotaMinima": 1.48,
+     "beneficio": -24863,
+     "roi": -1.61,
+     "mesesPositivos": 46,
+     "mesesTotales": 114
+    },
+    "prueba": {
+     "apuestas": 8286,
+     "aciertos": 5721,
+     "acierto": 69.0,
+     "fallaUnoDeCada": 3.2,
+     "cuotaMinima": 1.45,
+     "beneficio": 3697,
+     "roi": 0.45,
+     "mesesPositivos": 27,
+     "mesesTotales": 50
+    }
+   },
+   "forma 1ª 75 %+": {
+    "entreno": {
+     "apuestas": 14153,
+     "aciertos": 8279,
+     "acierto": 58.5,
+     "fallaUnoDeCada": 2.4,
+     "cuotaMinima": 1.71,
+     "beneficio": -211162,
+     "roi": -14.92,
+     "mesesPositivos": 3,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 9194,
+     "aciertos": 5546,
+     "acierto": 60.3,
+     "fallaUnoDeCada": 2.5,
+     "cuotaMinima": 1.66,
+     "beneficio": -112548,
+     "roi": -12.24,
+     "mesesPositivos": 1,
+     "mesesTotales": 48
+    }
+   }
+  },
+  "cuota 1.50": {
+   "todos": {
+    "entreno": {
+     "apuestas": 40420,
+     "aciertos": 25584,
+     "acierto": 63.3,
+     "fallaUnoDeCada": 2.7,
+     "cuotaMinima": 1.58,
+     "beneficio": -6789,
+     "roi": -0.17,
+     "mesesPositivos": 54,
+     "mesesTotales": 115
+    },
+    "prueba": {
+     "apuestas": 22150,
+     "aciertos": 14168,
+     "acierto": 64.0,
+     "fallaUnoDeCada": 2.8,
+     "cuotaMinima": 1.56,
+     "beneficio": -1296,
+     "roi": -0.06,
+     "mesesPositivos": 24,
+     "mesesTotales": 51
+    }
+   },
+   "forma 1ª <55 %": {
+    "entreno": {
+     "apuestas": 3103,
+     "aciertos": 2085,
+     "acierto": 67.2,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 110706,
+     "roi": 35.68,
+     "mesesPositivos": 106,
+     "mesesTotales": 110
+    },
+    "prueba": {
+     "apuestas": 1279,
+     "aciertos": 856,
+     "acierto": 66.9,
+     "fallaUnoDeCada": 3.0,
+     "cuotaMinima": 1.49,
+     "beneficio": 44372,
+     "roi": 34.69,
+     "mesesPositivos": 45,
+     "mesesTotales": 47
+    }
+   },
+   "forma 1ª 55-65 %": {
+    "entreno": {
+     "apuestas": 9231,
+     "aciertos": 6294,
+     "acierto": 68.2,
+     "fallaUnoDeCada": 3.1,
+     "cuotaMinima": 1.47,
+     "beneficio": 96733,
+     "roi": 10.48,
+     "mesesPositivos": 97,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 4332,
+     "aciertos": 2986,
+     "acierto": 68.9,
+     "fallaUnoDeCada": 3.2,
+     "cuotaMinima": 1.45,
+     "beneficio": 50640,
+     "roi": 11.69,
+     "mesesPositivos": 43,
+     "mesesTotales": 48
+    }
+   },
+   "forma 1ª 65-75 %": {
+    "entreno": {
+     "apuestas": 14669,
+     "aciertos": 9662,
+     "acierto": 65.9,
+     "fallaUnoDeCada": 2.9,
+     "cuotaMinima": 1.52,
+     "beneficio": -12187,
+     "roi": -0.83,
+     "mesesPositivos": 51,
+     "mesesTotales": 114
+    },
+    "prueba": {
+     "apuestas": 7864,
+     "aciertos": 5299,
+     "acierto": 67.4,
+     "fallaUnoDeCada": 3.1,
+     "cuotaMinima": 1.48,
+     "beneficio": 11251,
+     "roi": 1.43,
+     "mesesPositivos": 32,
+     "mesesTotales": 50
+    }
+   },
+   "forma 1ª 75 %+": {
+    "entreno": {
+     "apuestas": 13417,
+     "aciertos": 7543,
+     "acierto": 56.2,
+     "fallaUnoDeCada": 2.3,
+     "cuotaMinima": 1.78,
+     "beneficio": -202041,
+     "roi": -15.06,
+     "mesesPositivos": 3,
+     "mesesTotales": 113
+    },
+    "prueba": {
+     "apuestas": 8675,
+     "aciertos": 5027,
+     "acierto": 57.9,
+     "fallaUnoDeCada": 2.4,
+     "cuotaMinima": 1.73,
+     "beneficio": -107559,
+     "roi": -12.4,
+     "mesesPositivos": 1,
+     "mesesTotales": 48
+    }
+   }
+  }
+ },
+ "metodoPorCompeticion": [
+  {
+   "competicion": "Scotland - Scottish Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 127,
+    "aciertos": 99,
+    "acierto": 78.0,
+    "fallaUnoDeCada": 4.5,
+    "cuotaMinima": 1.28,
+    "beneficio": 1689,
+    "roi": 13.3,
+    "mesesPositivos": 34,
+    "mesesTotales": 48
+   },
+   "prueba": {
+    "apuestas": 55,
+    "aciertos": 44,
+    "acierto": 80.0,
+    "fallaUnoDeCada": 5.0,
+    "cuotaMinima": 1.25,
+    "beneficio": 894,
+    "roi": 16.25,
+    "mesesPositivos": 14,
+    "mesesTotales": 22
+   }
+  },
+  {
+   "competicion": "Scotland - Scottish Premiership",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 620,
+    "aciertos": 415,
+    "acierto": 66.9,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": -1624,
+    "roi": -2.62,
+    "mesesPositivos": 44,
+    "mesesTotales": 90
+   },
+   "prueba": {
+    "apuestas": 197,
+    "aciertos": 154,
+    "acierto": 78.2,
+    "fallaUnoDeCada": 4.6,
+    "cuotaMinima": 1.28,
+    "beneficio": 2717,
+    "roi": 13.79,
+    "mesesPositivos": 25,
+    "mesesTotales": 35
+   }
+  },
+  {
+   "competicion": "England - Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 293,
+    "aciertos": 189,
+    "acierto": 64.5,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -1842,
+    "roi": -6.29,
+    "mesesPositivos": 22,
+    "mesesTotales": 54
+   },
+   "prueba": {
+    "apuestas": 97,
+    "aciertos": 75,
+    "acierto": 77.3,
+    "fallaUnoDeCada": 4.4,
+    "cuotaMinima": 1.29,
+    "beneficio": 1210,
+    "roi": 12.47,
+    "mesesPositivos": 13,
+    "mesesTotales": 20
+   }
+  },
+  {
+   "competicion": "Italy - Italy Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 111,
+    "aciertos": 78,
+    "acierto": 70.3,
+    "fallaUnoDeCada": 3.4,
+    "cuotaMinima": 1.42,
+    "beneficio": 234,
+    "roi": 2.11,
+    "mesesPositivos": 15,
+    "mesesTotales": 39
+   },
+   "prueba": {
+    "apuestas": 51,
+    "aciertos": 39,
+    "acierto": 76.5,
+    "fallaUnoDeCada": 4.2,
+    "cuotaMinima": 1.31,
+    "beneficio": 574,
+    "roi": 11.25,
+    "mesesPositivos": 12,
+    "mesesTotales": 20
+   }
+  },
+  {
+   "competicion": "Spain - Copa Del Rey",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 173,
+    "aciertos": 118,
+    "acierto": 68.2,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.47,
+    "beneficio": -150,
+    "roi": -0.87,
+    "mesesPositivos": 26,
+    "mesesTotales": 46
+   },
+   "prueba": {
+    "apuestas": 80,
+    "aciertos": 61,
+    "acierto": 76.2,
+    "fallaUnoDeCada": 4.2,
+    "cuotaMinima": 1.31,
+    "beneficio": 863,
+    "roi": 10.79,
+    "mesesPositivos": 12,
+    "mesesTotales": 16
+   }
+  },
+  {
+   "competicion": "Denmark - Superliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 533,
+    "aciertos": 375,
+    "acierto": 70.4,
+    "fallaUnoDeCada": 3.4,
+    "cuotaMinima": 1.42,
+    "beneficio": 1265,
+    "roi": 2.37,
+    "mesesPositivos": 45,
+    "mesesTotales": 83
+   },
+   "prueba": {
+    "apuestas": 149,
+    "aciertos": 111,
+    "acierto": 74.5,
+    "fallaUnoDeCada": 3.9,
+    "cuotaMinima": 1.34,
+    "beneficio": 1257,
+    "roi": 8.44,
+    "mesesPositivos": 18,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Greece - Kypello Elladas",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 154,
+    "aciertos": 98,
+    "acierto": 63.6,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.57,
+    "beneficio": -1159,
+    "roi": -7.53,
+    "mesesPositivos": 27,
+    "mesesTotales": 55
+   },
+   "prueba": {
+    "apuestas": 66,
+    "aciertos": 49,
+    "acierto": 74.2,
+    "fallaUnoDeCada": 3.9,
+    "cuotaMinima": 1.35,
+    "beneficio": 520,
+    "roi": 7.88,
+    "mesesPositivos": 14,
+    "mesesTotales": 23
+   }
+  },
+  {
+   "competicion": "Greece - Kypello Elladas",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 460,
+    "aciertos": 277,
+    "acierto": 60.2,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.66,
+    "beneficio": -1453,
+    "roi": -3.16,
+    "mesesPositivos": 32,
+    "mesesTotales": 73
+   },
+   "prueba": {
+    "apuestas": 146,
+    "aciertos": 103,
+    "acierto": 70.5,
+    "fallaUnoDeCada": 3.4,
+    "cuotaMinima": 1.42,
+    "beneficio": 1106,
+    "roi": 7.58,
+    "mesesPositivos": 17,
+    "mesesTotales": 28
+   }
+  },
+  {
+   "competicion": "Italy - Italy Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 303,
+    "aciertos": 208,
+    "acierto": 68.6,
+    "fallaUnoDeCada": 3.2,
+    "cuotaMinima": 1.46,
+    "beneficio": 1246,
+    "roi": 4.11,
+    "mesesPositivos": 30,
+    "mesesTotales": 60
+   },
+   "prueba": {
+    "apuestas": 121,
+    "aciertos": 86,
+    "acierto": 71.1,
+    "fallaUnoDeCada": 3.5,
+    "cuotaMinima": 1.41,
+    "beneficio": 905,
+    "roi": 7.48,
+    "mesesPositivos": 17,
+    "mesesTotales": 25
+   }
+  },
+  {
+   "competicion": "Germany - Bundesliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 808,
+    "aciertos": 586,
+    "acierto": 72.5,
+    "fallaUnoDeCada": 3.6,
+    "cuotaMinima": 1.38,
+    "beneficio": 4503,
+    "roi": 5.57,
+    "mesesPositivos": 65,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 266,
+    "aciertos": 196,
+    "acierto": 73.7,
+    "fallaUnoDeCada": 3.8,
+    "cuotaMinima": 1.36,
+    "beneficio": 1928,
+    "roi": 7.25,
+    "mesesPositivos": 27,
+    "mesesTotales": 38
+   }
+  },
+  {
+   "competicion": "Netherlands - Knvb Beker",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 84,
+    "aciertos": 62,
+    "acierto": 73.8,
+    "fallaUnoDeCada": 3.8,
+    "cuotaMinima": 1.35,
+    "beneficio": 609,
+    "roi": 7.25,
+    "mesesPositivos": 27,
+    "mesesTotales": 41
+   },
+   "prueba": {
+    "apuestas": 57,
+    "aciertos": 42,
+    "acierto": 73.7,
+    "fallaUnoDeCada": 3.8,
+    "cuotaMinima": 1.36,
+    "beneficio": 411,
+    "roi": 7.21,
+    "mesesPositivos": 14,
+    "mesesTotales": 21
+   }
+  },
+  {
+   "competicion": "POCP",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 305,
+    "aciertos": 201,
+    "acierto": 65.9,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": 984,
+    "roi": 3.23,
+    "mesesPositivos": 39,
+    "mesesTotales": 60
+   },
+   "prueba": {
+    "apuestas": 72,
+    "aciertos": 52,
+    "acierto": 72.2,
+    "fallaUnoDeCada": 3.6,
+    "cuotaMinima": 1.38,
+    "beneficio": 507,
+    "roi": 7.04,
+    "mesesPositivos": 7,
+    "mesesTotales": 13
+   }
+  },
+  {
+   "competicion": "Germany - Dfb Pokal",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 187,
+    "aciertos": 118,
+    "acierto": 63.1,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -795,
+    "roi": -4.25,
+    "mesesPositivos": 25,
+    "mesesTotales": 50
+   },
+   "prueba": {
+    "apuestas": 115,
+    "aciertos": 82,
+    "acierto": 71.3,
+    "fallaUnoDeCada": 3.5,
+    "cuotaMinima": 1.4,
+    "beneficio": 738,
+    "roi": 6.42,
+    "mesesPositivos": 17,
+    "mesesTotales": 25
+   }
+  },
+  {
+   "competicion": "Belgium - Jupiler Pro League",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 811,
+    "aciertos": 542,
+    "acierto": 66.8,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": -2256,
+    "roi": -2.78,
+    "mesesPositivos": 43,
+    "mesesTotales": 89
+   },
+   "prueba": {
+    "apuestas": 311,
+    "aciertos": 226,
+    "acierto": 72.7,
+    "fallaUnoDeCada": 3.7,
+    "cuotaMinima": 1.38,
+    "beneficio": 1782,
+    "roi": 5.73,
+    "mesesPositivos": 21,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Uefa Europa League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 419,
+    "aciertos": 284,
+    "acierto": 67.8,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.48,
+    "beneficio": -636,
+    "roi": -1.52,
+    "mesesPositivos": 10,
+    "mesesTotales": 21
+   },
+   "prueba": {
+    "apuestas": 62,
+    "aciertos": 45,
+    "acierto": 72.6,
+    "fallaUnoDeCada": 3.6,
+    "cuotaMinima": 1.38,
+    "beneficio": 342,
+    "roi": 5.52,
+    "mesesPositivos": 4,
+    "mesesTotales": 6
+   }
+  },
+  {
+   "competicion": "Uefa Europa League",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 653,
+    "aciertos": 413,
+    "acierto": 63.2,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -5227,
+    "roi": -8.0,
+    "mesesPositivos": 26,
+    "mesesTotales": 73
+   },
+   "prueba": {
+    "apuestas": 156,
+    "aciertos": 113,
+    "acierto": 72.4,
+    "fallaUnoDeCada": 3.6,
+    "cuotaMinima": 1.38,
+    "beneficio": 847,
+    "roi": 5.43,
+    "mesesPositivos": 22,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Scotland - Scottish Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 413,
+    "aciertos": 288,
+    "acierto": 69.7,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.43,
+    "beneficio": 1570,
+    "roi": 3.8,
+    "mesesPositivos": 35,
+    "mesesTotales": 71
+   },
+   "prueba": {
+    "apuestas": 215,
+    "aciertos": 153,
+    "acierto": 71.2,
+    "fallaUnoDeCada": 3.5,
+    "cuotaMinima": 1.41,
+    "beneficio": 1025,
+    "roi": 4.77,
+    "mesesPositivos": 20,
+    "mesesTotales": 32
+   }
+  },
+  {
+   "competicion": "Russia - Russian Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 346,
+    "aciertos": 225,
+    "acierto": 65.0,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.54,
+    "beneficio": 326,
+    "roi": 0.94,
+    "mesesPositivos": 34,
+    "mesesTotales": 66
+   },
+   "prueba": {
+    "apuestas": 316,
+    "aciertos": 219,
+    "acierto": 69.3,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.44,
+    "beneficio": 1415,
+    "roi": 4.48,
+    "mesesPositivos": 18,
+    "mesesTotales": 32
+   }
+  },
+  {
+   "competicion": "Türkiye - Super Lig",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1017,
+    "aciertos": 681,
+    "acierto": 67.0,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": -2651,
+    "roi": -2.61,
+    "mesesPositivos": 49,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 399,
+    "aciertos": 285,
+    "acierto": 71.4,
+    "fallaUnoDeCada": 3.5,
+    "cuotaMinima": 1.4,
+    "beneficio": 1560,
+    "roi": 3.91,
+    "mesesPositivos": 24,
+    "mesesTotales": 42
+   }
+  },
+  {
+   "competicion": "England - Premier League",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1300,
+    "aciertos": 901,
+    "acierto": 69.3,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.44,
+    "beneficio": 1093,
+    "roi": 0.84,
+    "mesesPositivos": 49,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 400,
+    "aciertos": 284,
+    "acierto": 71.0,
+    "fallaUnoDeCada": 3.4,
+    "cuotaMinima": 1.41,
+    "beneficio": 1343,
+    "roi": 3.36,
+    "mesesPositivos": 24,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "England - Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 807,
+    "aciertos": 524,
+    "acierto": 64.9,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.54,
+    "beneficio": 44,
+    "roi": 0.05,
+    "mesesPositivos": 30,
+    "mesesTotales": 64
+   },
+   "prueba": {
+    "apuestas": 315,
+    "aciertos": 219,
+    "acierto": 69.5,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.44,
+    "beneficio": 1010,
+    "roi": 3.21,
+    "mesesPositivos": 20,
+    "mesesTotales": 27
+   }
+  },
+  {
+   "competicion": "Spain - Copa Del Rey",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 485,
+    "aciertos": 322,
+    "acierto": 66.4,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": 1316,
+    "roi": 2.71,
+    "mesesPositivos": 30,
+    "mesesTotales": 57
+   },
+   "prueba": {
+    "apuestas": 194,
+    "aciertos": 130,
+    "acierto": 67.0,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": 582,
+    "roi": 3.0,
+    "mesesPositivos": 12,
+    "mesesTotales": 22
+   }
+  },
+  {
+   "competicion": "Russia - Russian Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 109,
+    "aciertos": 79,
+    "acierto": 72.5,
+    "fallaUnoDeCada": 3.6,
+    "cuotaMinima": 1.38,
+    "beneficio": 576,
+    "roi": 5.28,
+    "mesesPositivos": 28,
+    "mesesTotales": 47
+   },
+   "prueba": {
+    "apuestas": 109,
+    "aciertos": 77,
+    "acierto": 70.6,
+    "fallaUnoDeCada": 3.4,
+    "cuotaMinima": 1.42,
+    "beneficio": 297,
+    "roi": 2.72,
+    "mesesPositivos": 14,
+    "mesesTotales": 27
+   }
+  },
+  {
+   "competicion": "Netherlands - Knvb Beker",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 261,
+    "aciertos": 182,
+    "acierto": 69.7,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.43,
+    "beneficio": 763,
+    "roi": 2.92,
+    "mesesPositivos": 37,
+    "mesesTotales": 65
+   },
+   "prueba": {
+    "apuestas": 184,
+    "aciertos": 127,
+    "acierto": 69.0,
+    "fallaUnoDeCada": 3.2,
+    "cuotaMinima": 1.45,
+    "beneficio": 438,
+    "roi": 2.38,
+    "mesesPositivos": 16,
+    "mesesTotales": 27
+   }
+  },
+  {
+   "competicion": "Germany - Bundesliga",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2302,
+    "aciertos": 1533,
+    "acierto": 66.6,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": -1249,
+    "roi": -0.54,
+    "mesesPositivos": 48,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 889,
+    "aciertos": 610,
+    "acierto": 68.6,
+    "fallaUnoDeCada": 3.2,
+    "cuotaMinima": 1.46,
+    "beneficio": 1652,
+    "roi": 1.86,
+    "mesesPositivos": 26,
+    "mesesTotales": 39
+   }
+  },
+  {
+   "competicion": "France - Ligue 1",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1168,
+    "aciertos": 780,
+    "acierto": 66.8,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": -3325,
+    "roi": -2.85,
+    "mesesPositivos": 51,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 408,
+    "aciertos": 284,
+    "acierto": 69.6,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.44,
+    "beneficio": 523,
+    "roi": 1.28,
+    "mesesPositivos": 22,
+    "mesesTotales": 41
+   }
+  },
+  {
+   "competicion": "Türkiye - Super Lig",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2718,
+    "aciertos": 1751,
+    "acierto": 64.4,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -1261,
+    "roi": -0.46,
+    "mesesPositivos": 49,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 1075,
+    "aciertos": 720,
+    "acierto": 67.0,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": 791,
+    "roi": 0.74,
+    "mesesPositivos": 23,
+    "mesesTotales": 42
+   }
+  },
+  {
+   "competicion": "Greece - Super League 1",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2088,
+    "aciertos": 1293,
+    "acierto": 61.9,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.61,
+    "beneficio": -707,
+    "roi": -0.34,
+    "mesesPositivos": 40,
+    "mesesTotales": 86
+   },
+   "prueba": {
+    "apuestas": 636,
+    "aciertos": 415,
+    "acierto": 65.3,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": 418,
+    "roi": 0.66,
+    "mesesPositivos": 16,
+    "mesesTotales": 32
+   }
+  },
+  {
+   "competicion": "Netherlands - Eredivisie",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 705,
+    "aciertos": 504,
+    "acierto": 71.5,
+    "fallaUnoDeCada": 3.5,
+    "cuotaMinima": 1.4,
+    "beneficio": 2832,
+    "roi": 4.02,
+    "mesesPositivos": 53,
+    "mesesTotales": 93
+   },
+   "prueba": {
+    "apuestas": 327,
+    "aciertos": 226,
+    "acierto": 69.1,
+    "fallaUnoDeCada": 3.2,
+    "cuotaMinima": 1.45,
+    "beneficio": 195,
+    "roi": 0.6,
+    "mesesPositivos": 21,
+    "mesesTotales": 39
+   }
+  },
+  {
+   "competicion": "Ukraine - Ukrainian Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 186,
+    "aciertos": 124,
+    "acierto": 66.7,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": 1127,
+    "roi": 6.06,
+    "mesesPositivos": 29,
+    "mesesTotales": 51
+   },
+   "prueba": {
+    "apuestas": 56,
+    "aciertos": 36,
+    "acierto": 64.3,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.56,
+    "beneficio": 28,
+    "roi": 0.5,
+    "mesesPositivos": 7,
+    "mesesTotales": 13
+   }
+  },
+  {
+   "competicion": "England - Premier League",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 3202,
+    "aciertos": 2090,
+    "acierto": 65.3,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -1163,
+    "roi": -0.36,
+    "mesesPositivos": 48,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 1191,
+    "aciertos": 800,
+    "acierto": 67.2,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": 443,
+    "roi": 0.37,
+    "mesesPositivos": 20,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Scotland - Scottish Premiership",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 1730,
+    "aciertos": 1128,
+    "acierto": 65.2,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -1293,
+    "roi": -0.75,
+    "mesesPositivos": 38,
+    "mesesTotales": 93
+   },
+   "prueba": {
+    "apuestas": 613,
+    "aciertos": 411,
+    "acierto": 67.0,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": 59,
+    "roi": 0.1,
+    "mesesPositivos": 16,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Uefa Europa League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 1199,
+    "aciertos": 761,
+    "acierto": 63.5,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -662,
+    "roi": -0.55,
+    "mesesPositivos": 12,
+    "mesesTotales": 21
+   },
+   "prueba": {
+    "apuestas": 173,
+    "aciertos": 114,
+    "acierto": 65.9,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": -33,
+    "roi": -0.19,
+    "mesesPositivos": 2,
+    "mesesTotales": 6
+   }
+  },
+  {
+   "competicion": "Netherlands - Eredivisie",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2222,
+    "aciertos": 1486,
+    "acierto": 66.9,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": 107,
+    "roi": 0.05,
+    "mesesPositivos": 47,
+    "mesesTotales": 96
+   },
+   "prueba": {
+    "apuestas": 906,
+    "aciertos": 601,
+    "acierto": 66.3,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": -850,
+    "roi": -0.94,
+    "mesesPositivos": 15,
+    "mesesTotales": 39
+   }
+  },
+  {
+   "competicion": "Portugal - Liga Portugal",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2485,
+    "aciertos": 1622,
+    "acierto": 65.3,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -253,
+    "roi": -0.1,
+    "mesesPositivos": 43,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 1064,
+    "aciertos": 679,
+    "acierto": 63.8,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.57,
+    "beneficio": -1277,
+    "roi": -1.2,
+    "mesesPositivos": 18,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Greece - Super League 1",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 708,
+    "aciertos": 459,
+    "acierto": 64.8,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.54,
+    "beneficio": -4058,
+    "roi": -5.73,
+    "mesesPositivos": 37,
+    "mesesTotales": 85
+   },
+   "prueba": {
+    "apuestas": 221,
+    "aciertos": 150,
+    "acierto": 67.9,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.47,
+    "beneficio": -273,
+    "roi": -1.24,
+    "mesesPositivos": 16,
+    "mesesTotales": 32
+   }
+  },
+  {
+   "competicion": "Italy - Serie A",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1200,
+    "aciertos": 829,
+    "acierto": 69.1,
+    "fallaUnoDeCada": 3.2,
+    "cuotaMinima": 1.45,
+    "beneficio": 599,
+    "roi": 0.5,
+    "mesesPositivos": 54,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 539,
+    "aciertos": 365,
+    "acierto": 67.7,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.48,
+    "beneficio": -803,
+    "roi": -1.49,
+    "mesesPositivos": 17,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Uefa Europa League",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 1666,
+    "aciertos": 1055,
+    "acierto": 63.3,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -3819,
+    "roi": -2.29,
+    "mesesPositivos": 33,
+    "mesesTotales": 78
+   },
+   "prueba": {
+    "apuestas": 506,
+    "aciertos": 330,
+    "acierto": 65.2,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -774,
+    "roi": -1.53,
+    "mesesPositivos": 16,
+    "mesesTotales": 33
+   }
+  },
+  {
+   "competicion": "Uefa Champions League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 208,
+    "aciertos": 137,
+    "acierto": 65.9,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": -893,
+    "roi": -4.29,
+    "mesesPositivos": 8,
+    "mesesTotales": 20
+   },
+   "prueba": {
+    "apuestas": 99,
+    "aciertos": 67,
+    "acierto": 67.7,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.48,
+    "beneficio": -155,
+    "roi": -1.57,
+    "mesesPositivos": 4,
+    "mesesTotales": 9
+   }
+  },
+  {
+   "competicion": "Russia - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2079,
+    "aciertos": 1302,
+    "acierto": 62.6,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.6,
+    "beneficio": -2811,
+    "roi": -1.35,
+    "mesesPositivos": 41,
+    "mesesTotales": 90
+   },
+   "prueba": {
+    "apuestas": 810,
+    "aciertos": 524,
+    "acierto": 64.7,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -1324,
+    "roi": -1.63,
+    "mesesPositivos": 16,
+    "mesesTotales": 38
+   }
+  },
+  {
+   "competicion": "Uefa Champions League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 582,
+    "aciertos": 365,
+    "acierto": 62.7,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.59,
+    "beneficio": -1002,
+    "roi": -1.72,
+    "mesesPositivos": 11,
+    "mesesTotales": 24
+   },
+   "prueba": {
+    "apuestas": 277,
+    "aciertos": 177,
+    "acierto": 63.9,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.56,
+    "beneficio": -461,
+    "roi": -1.66,
+    "mesesPositivos": 3,
+    "mesesTotales": 9
+   }
+  },
+  {
+   "competicion": "Spain - Laliga",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 3217,
+    "aciertos": 2030,
+    "acierto": 63.1,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -7277,
+    "roi": -2.26,
+    "mesesPositivos": 51,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 1326,
+    "aciertos": 842,
+    "acierto": 63.5,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.57,
+    "beneficio": -2213,
+    "roi": -1.67,
+    "mesesPositivos": 17,
+    "mesesTotales": 41
+   }
+  },
+  {
+   "competicion": "Denmark - Superliga",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 1430,
+    "aciertos": 948,
+    "acierto": 66.3,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": -798,
+    "roi": -0.56,
+    "mesesPositivos": 39,
+    "mesesTotales": 86
+   },
+   "prueba": {
+    "apuestas": 422,
+    "aciertos": 277,
+    "acierto": 65.6,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": -732,
+    "roi": -1.73,
+    "mesesPositivos": 13,
+    "mesesTotales": 31
+   }
+  },
+  {
+   "competicion": "Belgium - Jupiler Pro League",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 2021,
+    "aciertos": 1309,
+    "acierto": 64.8,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.54,
+    "beneficio": -3730,
+    "roi": -1.85,
+    "mesesPositivos": 37,
+    "mesesTotales": 89
+   },
+   "prueba": {
+    "apuestas": 793,
+    "aciertos": 521,
+    "acierto": 65.7,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": -1428,
+    "roi": -1.8,
+    "mesesPositivos": 15,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Ukraine - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 1510,
+    "aciertos": 963,
+    "acierto": 63.8,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.57,
+    "beneficio": -1305,
+    "roi": -0.86,
+    "mesesPositivos": 40,
+    "mesesTotales": 85
+   },
+   "prueba": {
+    "apuestas": 848,
+    "aciertos": 532,
+    "acierto": 62.7,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.59,
+    "beneficio": -1726,
+    "roi": -2.04,
+    "mesesPositivos": 16,
+    "mesesTotales": 38
+   }
+  },
+  {
+   "competicion": "Russia - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 725,
+    "aciertos": 447,
+    "acierto": 61.7,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.62,
+    "beneficio": -7488,
+    "roi": -10.33,
+    "mesesPositivos": 29,
+    "mesesTotales": 90
+   },
+   "prueba": {
+    "apuestas": 315,
+    "aciertos": 212,
+    "acierto": 67.3,
+    "fallaUnoDeCada": 3.1,
+    "cuotaMinima": 1.49,
+    "beneficio": -653,
+    "roi": -2.07,
+    "mesesPositivos": 16,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Italy - Serie A",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 3155,
+    "aciertos": 2044,
+    "acierto": 64.8,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.54,
+    "beneficio": -4036,
+    "roi": -1.28,
+    "mesesPositivos": 46,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 1332,
+    "aciertos": 857,
+    "acierto": 64.3,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -2843,
+    "roi": -2.13,
+    "mesesPositivos": 18,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "France - Ligue 1",
+   "tipo": "Ligas",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 3109,
+    "aciertos": 1994,
+    "acierto": 64.1,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.56,
+    "beneficio": -1525,
+    "roi": -0.49,
+    "mesesPositivos": 45,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 1025,
+    "aciertos": 662,
+    "acierto": 64.6,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -2680,
+    "roi": -2.61,
+    "mesesPositivos": 21,
+    "mesesTotales": 41
+   }
+  },
+  {
+   "competicion": "Scotland - Scottish Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 215,
+    "aciertos": 134,
+    "acierto": 62.3,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.6,
+    "beneficio": -1995,
+    "roi": -9.28,
+    "mesesPositivos": 24,
+    "mesesTotales": 59
+   },
+   "prueba": {
+    "apuestas": 144,
+    "aciertos": 96,
+    "acierto": 66.7,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.5,
+    "beneficio": -401,
+    "roi": -2.78,
+    "mesesPositivos": 16,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Uefa Conference League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 160,
+    "aciertos": 105,
+    "acierto": 65.6,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": 394,
+    "roi": 2.46,
+    "mesesPositivos": 2,
+    "mesesTotales": 2
+   },
+   "prueba": {
+    "apuestas": 689,
+    "aciertos": 429,
+    "acierto": 62.3,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.61,
+    "beneficio": -2107,
+    "roi": -3.06,
+    "mesesPositivos": 3,
+    "mesesTotales": 8
+   }
+  },
+  {
+   "competicion": "Uefa Conference League",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 104,
+    "aciertos": 69,
+    "acierto": 66.3,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": -85,
+    "roi": -0.82,
+    "mesesPositivos": 5,
+    "mesesTotales": 8
+   },
+   "prueba": {
+    "apuestas": 477,
+    "aciertos": 302,
+    "acierto": 63.3,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -1744,
+    "roi": -3.66,
+    "mesesPositivos": 9,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Uefa Europa League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 308,
+    "aciertos": 175,
+    "acierto": 56.8,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.76,
+    "beneficio": -5356,
+    "roi": -17.39,
+    "mesesPositivos": 6,
+    "mesesTotales": 21
+   },
+   "prueba": {
+    "apuestas": 59,
+    "aciertos": 39,
+    "acierto": 66.1,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": -227,
+    "roi": -3.85,
+    "mesesPositivos": 3,
+    "mesesTotales": 6
+   }
+  },
+  {
+   "competicion": "Uefa Champions League",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 328,
+    "aciertos": 244,
+    "acierto": 74.4,
+    "fallaUnoDeCada": 3.9,
+    "cuotaMinima": 1.34,
+    "beneficio": 2696,
+    "roi": 8.22,
+    "mesesPositivos": 43,
+    "mesesTotales": 69
+   },
+   "prueba": {
+    "apuestas": 150,
+    "aciertos": 99,
+    "acierto": 66.0,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.52,
+    "beneficio": -591,
+    "roi": -3.94,
+    "mesesPositivos": 11,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Italy - Italy Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 118,
+    "aciertos": 71,
+    "acierto": 60.2,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.66,
+    "beneficio": -1472,
+    "roi": -12.47,
+    "mesesPositivos": 16,
+    "mesesTotales": 43
+   },
+   "prueba": {
+    "apuestas": 43,
+    "aciertos": 28,
+    "acierto": 65.1,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.54,
+    "beneficio": -226,
+    "roi": -5.26,
+    "mesesPositivos": 10,
+    "mesesTotales": 20
+   }
+  },
+  {
+   "competicion": "Uefa Champions League",
+   "tipo": "Copas europeas y otras",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 956,
+    "aciertos": 619,
+    "acierto": 64.7,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.54,
+    "beneficio": -2892,
+    "roi": -3.03,
+    "mesesPositivos": 34,
+    "mesesTotales": 79
+   },
+   "prueba": {
+    "apuestas": 449,
+    "aciertos": 285,
+    "acierto": 63.5,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -2406,
+    "roi": -5.36,
+    "mesesPositivos": 14,
+    "mesesTotales": 35
+   }
+  },
+  {
+   "competicion": "Ukraine - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 572,
+    "aciertos": 380,
+    "acierto": 66.4,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.51,
+    "beneficio": -1928,
+    "roi": -3.37,
+    "mesesPositivos": 39,
+    "mesesTotales": 83
+   },
+   "prueba": {
+    "apuestas": 313,
+    "aciertos": 202,
+    "acierto": 64.5,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -1912,
+    "roi": -6.11,
+    "mesesPositivos": 15,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Russia - Russian Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 104,
+    "aciertos": 55,
+    "acierto": 52.9,
+    "fallaUnoDeCada": 2.1,
+    "cuotaMinima": 1.89,
+    "beneficio": -2397,
+    "roi": -23.05,
+    "mesesPositivos": 12,
+    "mesesTotales": 41
+   },
+   "prueba": {
+    "apuestas": 138,
+    "aciertos": 89,
+    "acierto": 64.5,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -847,
+    "roi": -6.14,
+    "mesesPositivos": 12,
+    "mesesTotales": 27
+   }
+  },
+  {
+   "competicion": "Germany - Bundesliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1141,
+    "aciertos": 693,
+    "acierto": 60.7,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.65,
+    "beneficio": -13278,
+    "roi": -11.64,
+    "mesesPositivos": 32,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 522,
+    "aciertos": 336,
+    "acierto": 64.4,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.55,
+    "beneficio": -3284,
+    "roi": -6.29,
+    "mesesPositivos": 13,
+    "mesesTotales": 39
+   }
+  },
+  {
+   "competicion": "Spain - Laliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1243,
+    "aciertos": 815,
+    "acierto": 65.6,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -5742,
+    "roi": -4.62,
+    "mesesPositivos": 46,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 498,
+    "aciertos": 319,
+    "acierto": 64.1,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.56,
+    "beneficio": -3394,
+    "roi": -6.82,
+    "mesesPositivos": 15,
+    "mesesTotales": 41
+   }
+  },
+  {
+   "competicion": "Denmark - Oddset Pokalen",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "todos",
+   "entreno": {
+    "apuestas": 210,
+    "aciertos": 147,
+    "acierto": 70.0,
+    "fallaUnoDeCada": 3.3,
+    "cuotaMinima": 1.43,
+    "beneficio": 1001,
+    "roi": 4.77,
+    "mesesPositivos": 39,
+    "mesesTotales": 66
+   },
+   "prueba": {
+    "apuestas": 168,
+    "aciertos": 106,
+    "acierto": 63.1,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -1188,
+    "roi": -7.07,
+    "mesesPositivos": 11,
+    "mesesTotales": 29
+   }
+  },
+  {
+   "competicion": "England - Fa Cup",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 263,
+    "aciertos": 162,
+    "acierto": 61.6,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.62,
+    "beneficio": -2724,
+    "roi": -10.36,
+    "mesesPositivos": 24,
+    "mesesTotales": 53
+   },
+   "prueba": {
+    "apuestas": 167,
+    "aciertos": 106,
+    "acierto": 63.5,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.58,
+    "beneficio": -1268,
+    "roi": -7.59,
+    "mesesPositivos": 13,
+    "mesesTotales": 25
+   }
+  },
+  {
+   "competicion": "Portugal - Liga Portugal",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1000,
+    "aciertos": 672,
+    "acierto": 67.2,
+    "fallaUnoDeCada": 3.0,
+    "cuotaMinima": 1.49,
+    "beneficio": -2226,
+    "roi": -2.23,
+    "mesesPositivos": 49,
+    "mesesTotales": 98
+   },
+   "prueba": {
+    "apuestas": 380,
+    "aciertos": 238,
+    "acierto": 62.6,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.6,
+    "beneficio": -3373,
+    "roi": -8.88,
+    "mesesPositivos": 15,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Portugal - Liga Portugal",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 785,
+    "aciertos": 449,
+    "acierto": 57.2,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.75,
+    "beneficio": -13234,
+    "roi": -16.86,
+    "mesesPositivos": 24,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 339,
+    "aciertos": 212,
+    "acierto": 62.5,
+    "fallaUnoDeCada": 2.7,
+    "cuotaMinima": 1.6,
+    "beneficio": -3085,
+    "roi": -9.1,
+    "mesesPositivos": 19,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "England - Premier League",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1039,
+    "aciertos": 593,
+    "acierto": 57.1,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.75,
+    "beneficio": -17683,
+    "roi": -17.02,
+    "mesesPositivos": 25,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 593,
+    "aciertos": 366,
+    "acierto": 61.7,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.62,
+    "beneficio": -6060,
+    "roi": -10.22,
+    "mesesPositivos": 11,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Scotland - Scottish Premiership",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 679,
+    "aciertos": 399,
+    "acierto": 58.8,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.7,
+    "beneficio": -9881,
+    "roi": -14.55,
+    "mesesPositivos": 27,
+    "mesesTotales": 92
+   },
+   "prueba": {
+    "apuestas": 315,
+    "aciertos": 194,
+    "acierto": 61.6,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.62,
+    "beneficio": -3287,
+    "roi": -10.43,
+    "mesesPositivos": 16,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Netherlands - Eredivisie",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1141,
+    "aciertos": 702,
+    "acierto": 61.5,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.63,
+    "beneficio": -11896,
+    "roi": -10.43,
+    "mesesPositivos": 36,
+    "mesesTotales": 96
+   },
+   "prueba": {
+    "apuestas": 438,
+    "aciertos": 267,
+    "acierto": 61.0,
+    "fallaUnoDeCada": 2.6,
+    "cuotaMinima": 1.64,
+    "beneficio": -4966,
+    "roi": -11.34,
+    "mesesPositivos": 9,
+    "mesesTotales": 39
+   }
+  },
+  {
+   "competicion": "Netherlands - Knvb Beker",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 148,
+    "aciertos": 96,
+    "acierto": 64.9,
+    "fallaUnoDeCada": 2.8,
+    "cuotaMinima": 1.54,
+    "beneficio": -821,
+    "roi": -5.55,
+    "mesesPositivos": 23,
+    "mesesTotales": 50
+   },
+   "prueba": {
+    "apuestas": 96,
+    "aciertos": 58,
+    "acierto": 60.4,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.66,
+    "beneficio": -1158,
+    "roi": -12.06,
+    "mesesPositivos": 9,
+    "mesesTotales": 25
+   }
+  },
+  {
+   "competicion": "Denmark - Superliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 627,
+    "aciertos": 374,
+    "acierto": 59.6,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.68,
+    "beneficio": -8304,
+    "roi": -13.24,
+    "mesesPositivos": 21,
+    "mesesTotales": 86
+   },
+   "prueba": {
+    "apuestas": 207,
+    "aciertos": 125,
+    "acierto": 60.4,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.66,
+    "beneficio": -2513,
+    "roi": -12.14,
+    "mesesPositivos": 8,
+    "mesesTotales": 30
+   }
+  },
+  {
+   "competicion": "Belgium - Jupiler Pro League",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 709,
+    "aciertos": 411,
+    "acierto": 58.0,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.73,
+    "beneficio": -11112,
+    "roi": -15.67,
+    "mesesPositivos": 23,
+    "mesesTotales": 86
+   },
+   "prueba": {
+    "apuestas": 333,
+    "aciertos": 201,
+    "acierto": 60.4,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.66,
+    "beneficio": -4062,
+    "roi": -12.2,
+    "mesesPositivos": 9,
+    "mesesTotales": 37
+   }
+  },
+  {
+   "competicion": "Greece - Super League 1",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 397,
+    "aciertos": 216,
+    "acierto": 54.4,
+    "fallaUnoDeCada": 2.2,
+    "cuotaMinima": 1.84,
+    "beneficio": -8308,
+    "roi": -20.93,
+    "mesesPositivos": 21,
+    "mesesTotales": 75
+   },
+   "prueba": {
+    "apuestas": 224,
+    "aciertos": 134,
+    "acierto": 59.8,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.67,
+    "beneficio": -2925,
+    "roi": -13.06,
+    "mesesPositivos": 11,
+    "mesesTotales": 31
+   }
+  },
+  {
+   "competicion": "Russia - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 507,
+    "aciertos": 301,
+    "acierto": 59.4,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.68,
+    "beneficio": -6944,
+    "roi": -13.7,
+    "mesesPositivos": 25,
+    "mesesTotales": 87
+   },
+   "prueba": {
+    "apuestas": 288,
+    "aciertos": 171,
+    "acierto": 59.4,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.68,
+    "beneficio": -3954,
+    "roi": -13.73,
+    "mesesPositivos": 11,
+    "mesesTotales": 36
+   }
+  },
+  {
+   "competicion": "Türkiye - Super Lig",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 802,
+    "aciertos": 453,
+    "acierto": 56.5,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.77,
+    "beneficio": -14314,
+    "roi": -17.85,
+    "mesesPositivos": 22,
+    "mesesTotales": 94
+   },
+   "prueba": {
+    "apuestas": 449,
+    "aciertos": 266,
+    "acierto": 59.2,
+    "fallaUnoDeCada": 2.5,
+    "cuotaMinima": 1.69,
+    "beneficio": -6213,
+    "roi": -13.84,
+    "mesesPositivos": 11,
+    "mesesTotales": 42
+   }
+  },
+  {
+   "competicion": "Uefa Champions League",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 458,
+    "aciertos": 267,
+    "acierto": 58.3,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.72,
+    "beneficio": -6965,
+    "roi": -15.21,
+    "mesesPositivos": 28,
+    "mesesTotales": 76
+   },
+   "prueba": {
+    "apuestas": 230,
+    "aciertos": 136,
+    "acierto": 59.1,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.69,
+    "beneficio": -3190,
+    "roi": -13.87,
+    "mesesPositivos": 10,
+    "mesesTotales": 33
+   }
+  },
+  {
+   "competicion": "Uefa Champions League Qualifying",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 141,
+    "aciertos": 81,
+    "acierto": 57.4,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.74,
+    "beneficio": -2331,
+    "roi": -16.53,
+    "mesesPositivos": 4,
+    "mesesTotales": 21
+   },
+   "prueba": {
+    "apuestas": 101,
+    "aciertos": 59,
+    "acierto": 58.4,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.71,
+    "beneficio": -1517,
+    "roi": -15.02,
+    "mesesPositivos": 3,
+    "mesesTotales": 8
+   }
+  },
+  {
+   "competicion": "Uefa Europa League",
+   "tipo": "Copas europeas y otras",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 495,
+    "aciertos": 281,
+    "acierto": 56.8,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.76,
+    "beneficio": -8639,
+    "roi": -17.45,
+    "mesesPositivos": 18,
+    "mesesTotales": 73
+   },
+   "prueba": {
+    "apuestas": 250,
+    "aciertos": 145,
+    "acierto": 58.0,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.72,
+    "beneficio": -3892,
+    "roi": -15.57,
+    "mesesPositivos": 9,
+    "mesesTotales": 32
+   }
+  },
+  {
+   "competicion": "Italy - Serie A",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1108,
+    "aciertos": 652,
+    "acierto": 58.8,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.7,
+    "beneficio": -15957,
+    "roi": -14.4,
+    "mesesPositivos": 31,
+    "mesesTotales": 99
+   },
+   "prueba": {
+    "apuestas": 427,
+    "aciertos": 248,
+    "acierto": 58.1,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.72,
+    "beneficio": -6653,
+    "roi": -15.58,
+    "mesesPositivos": 9,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Spain - Laliga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 945,
+    "aciertos": 541,
+    "acierto": 57.2,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.75,
+    "beneficio": -15846,
+    "roi": -16.77,
+    "mesesPositivos": 22,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 405,
+    "aciertos": 234,
+    "acierto": 57.8,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.73,
+    "beneficio": -6467,
+    "roi": -15.97,
+    "mesesPositivos": 7,
+    "mesesTotales": 40
+   }
+  },
+  {
+   "competicion": "Greece - Kypello Elladas",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 86,
+    "aciertos": 43,
+    "acierto": 50.0,
+    "fallaUnoDeCada": 2.0,
+    "cuotaMinima": 2.0,
+    "beneficio": -2348,
+    "roi": -27.3,
+    "mesesPositivos": 13,
+    "mesesTotales": 41
+   },
+   "prueba": {
+    "apuestas": 40,
+    "aciertos": 23,
+    "acierto": 57.5,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.74,
+    "beneficio": -651,
+    "roi": -16.27,
+    "mesesPositivos": 7,
+    "mesesTotales": 21
+   }
+  },
+  {
+   "competicion": "France - Ligue 1",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 945,
+    "aciertos": 553,
+    "acierto": 58.5,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.71,
+    "beneficio": -14082,
+    "roi": -14.9,
+    "mesesPositivos": 26,
+    "mesesTotales": 97
+   },
+   "prueba": {
+    "apuestas": 398,
+    "aciertos": 229,
+    "acierto": 57.5,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.74,
+    "beneficio": -6498,
+    "roi": -16.33,
+    "mesesPositivos": 11,
+    "mesesTotales": 41
+   }
+  },
+  {
+   "competicion": "Denmark - Oddset Pokalen",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 87,
+    "aciertos": 57,
+    "acierto": 65.5,
+    "fallaUnoDeCada": 2.9,
+    "cuotaMinima": 1.53,
+    "beneficio": -403,
+    "roi": -4.63,
+    "mesesPositivos": 23,
+    "mesesTotales": 36
+   },
+   "prueba": {
+    "apuestas": 97,
+    "aciertos": 55,
+    "acierto": 56.7,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.76,
+    "beneficio": -1687,
+    "roi": -17.39,
+    "mesesPositivos": 9,
+    "mesesTotales": 23
+   }
+  },
+  {
+   "competicion": "Ukraine - Premier Liga",
+   "tipo": "Ligas",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 396,
+    "aciertos": 224,
+    "acierto": 56.6,
+    "fallaUnoDeCada": 2.3,
+    "cuotaMinima": 1.77,
+    "beneficio": -7029,
+    "roi": -17.75,
+    "mesesPositivos": 25,
+    "mesesTotales": 79
+   },
+   "prueba": {
+    "apuestas": 218,
+    "aciertos": 120,
+    "acierto": 55.0,
+    "fallaUnoDeCada": 2.2,
+    "cuotaMinima": 1.82,
+    "beneficio": -4346,
+    "roi": -19.94,
+    "mesesPositivos": 8,
+    "mesesTotales": 34
+   }
+  },
+  {
+   "competicion": "Spain - Copa Del Rey",
+   "tipo": "Copas nacionales (incluye equipos de categorías menores)",
+   "forma": "forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 158,
+    "aciertos": 93,
+    "acierto": 58.9,
+    "fallaUnoDeCada": 2.4,
+    "cuotaMinima": 1.7,
+    "beneficio": -2269,
+    "roi": -14.36,
+    "mesesPositivos": 15,
+    "mesesTotales": 46
+   },
+   "prueba": {
+    "apuestas": 42,
+    "aciertos": 22,
+    "acierto": 52.4,
+    "fallaUnoDeCada": 2.1,
+    "cuotaMinima": 1.91,
+    "beneficio": -998,
+    "roi": -23.76,
+    "mesesPositivos": 4,
+    "mesesTotales": 15
+   }
+  }
+ ],
+ "curvaMinuto": {
+  "entreno": {
+   "forma 1ª 55-65 %": {
+    "min 0": {
+     "partidos00": 9237,
+     "golAntesDescanso": 68.2,
+     "cuotaMinima": 1.47
+    },
+    "min 5": {
+     "partidos00": 8392,
+     "golAntesDescanso": 65.0,
+     "cuotaMinima": 1.54
+    },
+    "min 10": {
+     "partidos00": 7481,
+     "golAntesDescanso": 60.7,
+     "cuotaMinima": 1.65
+    },
+    "min 15": {
+     "partidos00": 6612,
+     "golAntesDescanso": 55.6,
+     "cuotaMinima": 1.8
+    },
+    "min 20": {
+     "partidos00": 5848,
+     "golAntesDescanso": 49.8,
+     "cuotaMinima": 2.01
+    },
+    "min 25": {
+     "partidos00": 5149,
+     "golAntesDescanso": 43.0,
+     "cuotaMinima": 2.33
+    },
+    "min 30": {
+     "partidos00": 4554,
+     "golAntesDescanso": 35.5,
+     "cuotaMinima": 2.82
+    },
+    "min 35": {
+     "partidos00": 4036,
+     "golAntesDescanso": 27.2,
+     "cuotaMinima": 3.67
+    },
+    "min 40": {
+     "partidos00": 3522,
+     "golAntesDescanso": 16.6,
+     "cuotaMinima": 6.02
+    }
+   },
+   "forma 1ª 65-75 %": {
+    "min 0": {
+     "partidos00": 16534,
+     "golAntesDescanso": 69.7,
+     "cuotaMinima": 1.43
+    },
+    "min 5": {
+     "partidos00": 15040,
+     "golAntesDescanso": 66.7,
+     "cuotaMinima": 1.5
+    },
+    "min 10": {
+     "partidos00": 13240,
+     "golAntesDescanso": 62.2,
+     "cuotaMinima": 1.61
+    },
+    "min 15": {
+     "partidos00": 11623,
+     "golAntesDescanso": 56.9,
+     "cuotaMinima": 1.76
+    },
+    "min 20": {
+     "partidos00": 10153,
+     "golAntesDescanso": 50.7,
+     "cuotaMinima": 1.97
+    },
+    "min 25": {
+     "partidos00": 8956,
+     "golAntesDescanso": 44.1,
+     "cuotaMinima": 2.27
+    },
+    "min 30": {
+     "partidos00": 7850,
+     "golAntesDescanso": 36.2,
+     "cuotaMinima": 2.76
+    },
+    "min 35": {
+     "partidos00": 6895,
+     "golAntesDescanso": 27.4,
+     "cuotaMinima": 3.65
+    },
+    "min 40": {
+     "partidos00": 6001,
+     "golAntesDescanso": 16.6,
+     "cuotaMinima": 6.04
+    }
+   },
+   "forma 1ª 75 %+": {
+    "min 0": {
+     "partidos00": 20785,
+     "golAntesDescanso": 71.7,
+     "cuotaMinima": 1.39
+    },
+    "min 5": {
+     "partidos00": 18804,
+     "golAntesDescanso": 68.8,
+     "cuotaMinima": 1.45
+    },
+    "min 10": {
+     "partidos00": 16514,
+     "golAntesDescanso": 64.4,
+     "cuotaMinima": 1.55
+    },
+    "min 15": {
+     "partidos00": 14400,
+     "golAntesDescanso": 59.2,
+     "cuotaMinima": 1.69
+    },
+    "min 20": {
+     "partidos00": 12539,
+     "golAntesDescanso": 53.2,
+     "cuotaMinima": 1.88
+    },
+    "min 25": {
+     "partidos00": 10881,
+     "golAntesDescanso": 46.0,
+     "cuotaMinima": 2.17
+    },
+    "min 30": {
+     "partidos00": 9437,
+     "golAntesDescanso": 37.8,
+     "cuotaMinima": 2.65
+    },
+    "min 35": {
+     "partidos00": 8195,
+     "golAntesDescanso": 28.3,
+     "cuotaMinima": 3.53
+    },
+    "min 40": {
+     "partidos00": 7182,
+     "golAntesDescanso": 18.2,
+     "cuotaMinima": 5.49
+    }
+   },
+   "forma 1ª <55 %": {
+    "min 0": {
+     "partidos00": 3103,
+     "golAntesDescanso": 67.2,
+     "cuotaMinima": 1.49
+    },
+    "min 5": {
+     "partidos00": 2845,
+     "golAntesDescanso": 64.2,
+     "cuotaMinima": 1.56
+    },
+    "min 10": {
+     "partidos00": 2560,
+     "golAntesDescanso": 60.2,
+     "cuotaMinima": 1.66
+    },
+    "min 15": {
+     "partidos00": 2287,
+     "golAntesDescanso": 55.5,
+     "cuotaMinima": 1.8
+    },
+    "min 20": {
+     "partidos00": 2021,
+     "golAntesDescanso": 49.6,
+     "cuotaMinima": 2.01
+    },
+    "min 25": {
+     "partidos00": 1801,
+     "golAntesDescanso": 43.5,
+     "cuotaMinima": 2.3
+    },
+    "min 30": {
+     "partidos00": 1590,
+     "golAntesDescanso": 36.0,
+     "cuotaMinima": 2.78
+    },
+    "min 35": {
+     "partidos00": 1387,
+     "golAntesDescanso": 26.6,
+     "cuotaMinima": 3.76
+    },
+    "min 40": {
+     "partidos00": 1226,
+     "golAntesDescanso": 17.0,
+     "cuotaMinima": 5.89
+    }
+   }
+  },
+  "prueba": {
+   "forma 1ª 55-65 %": {
+    "min 0": {
+     "partidos00": 4334,
+     "golAntesDescanso": 68.9,
+     "cuotaMinima": 1.45
+    },
+    "min 5": {
+     "partidos00": 3934,
+     "golAntesDescanso": 65.8,
+     "cuotaMinima": 1.52
+    },
+    "min 10": {
+     "partidos00": 3428,
+     "golAntesDescanso": 60.7,
+     "cuotaMinima": 1.65
+    },
+    "min 15": {
+     "partidos00": 3069,
+     "golAntesDescanso": 56.1,
+     "cuotaMinima": 1.78
+    },
+    "min 20": {
+     "partidos00": 2720,
+     "golAntesDescanso": 50.5,
+     "cuotaMinima": 1.98
+    },
+    "min 25": {
+     "partidos00": 2396,
+     "golAntesDescanso": 43.8,
+     "cuotaMinima": 2.28
+    },
+    "min 30": {
+     "partidos00": 2136,
+     "golAntesDescanso": 37.0,
+     "cuotaMinima": 2.7
+    },
+    "min 35": {
+     "partidos00": 1884,
+     "golAntesDescanso": 28.6,
+     "cuotaMinima": 3.5
+    },
+    "min 40": {
+     "partidos00": 1650,
+     "golAntesDescanso": 18.4,
+     "cuotaMinima": 5.43
+    }
+   },
+   "forma 1ª 65-75 %": {
+    "min 0": {
+     "partidos00": 8880,
+     "golAntesDescanso": 71.1,
+     "cuotaMinima": 1.41
+    },
+    "min 5": {
+     "partidos00": 8033,
+     "golAntesDescanso": 68.1,
+     "cuotaMinima": 1.47
+    },
+    "min 10": {
+     "partidos00": 7073,
+     "golAntesDescanso": 63.7,
+     "cuotaMinima": 1.57
+    },
+    "min 15": {
+     "partidos00": 6188,
+     "golAntesDescanso": 58.5,
+     "cuotaMinima": 1.71
+    },
+    "min 20": {
+     "partidos00": 5418,
+     "golAntesDescanso": 52.7,
+     "cuotaMinima": 1.9
+    },
+    "min 25": {
+     "partidos00": 4746,
+     "golAntesDescanso": 46.0,
+     "cuotaMinima": 2.18
+    },
+    "min 30": {
+     "partidos00": 4172,
+     "golAntesDescanso": 38.5,
+     "cuotaMinima": 2.6
+    },
+    "min 35": {
+     "partidos00": 3658,
+     "golAntesDescanso": 29.9,
+     "cuotaMinima": 3.35
+    },
+    "min 40": {
+     "partidos00": 3191,
+     "golAntesDescanso": 19.6,
+     "cuotaMinima": 5.1
+    }
+   },
+   "forma 1ª 75 %+": {
+    "min 0": {
+     "partidos00": 13927,
+     "golAntesDescanso": 73.8,
+     "cuotaMinima": 1.35
+    },
+    "min 5": {
+     "partidos00": 12462,
+     "golAntesDescanso": 70.7,
+     "cuotaMinima": 1.41
+    },
+    "min 10": {
+     "partidos00": 10810,
+     "golAntesDescanso": 66.3,
+     "cuotaMinima": 1.51
+    },
+    "min 15": {
+     "partidos00": 9402,
+     "golAntesDescanso": 61.2,
+     "cuotaMinima": 1.63
+    },
+    "min 20": {
+     "partidos00": 8218,
+     "golAntesDescanso": 55.6,
+     "cuotaMinima": 1.8
+    },
+    "min 25": {
+     "partidos00": 7160,
+     "golAntesDescanso": 49.1,
+     "cuotaMinima": 2.04
+    },
+    "min 30": {
+     "partidos00": 6221,
+     "golAntesDescanso": 41.4,
+     "cuotaMinima": 2.42
+    },
+    "min 35": {
+     "partidos00": 5332,
+     "golAntesDescanso": 31.6,
+     "cuotaMinima": 3.17
+    },
+    "min 40": {
+     "partidos00": 4614,
+     "golAntesDescanso": 20.9,
+     "cuotaMinima": 4.78
+    }
+   },
+   "forma 1ª <55 %": {
+    "min 0": {
+     "partidos00": 1279,
+     "golAntesDescanso": 66.9,
+     "cuotaMinima": 1.49
+    },
+    "min 5": {
+     "partidos00": 1166,
+     "golAntesDescanso": 63.7,
+     "cuotaMinima": 1.57
+    },
+    "min 10": {
+     "partidos00": 1046,
+     "golAntesDescanso": 59.6,
+     "cuotaMinima": 1.68
+    },
+    "min 15": {
+     "partidos00": 932,
+     "golAntesDescanso": 54.6,
+     "cuotaMinima": 1.83
+    },
+    "min 20": {
+     "partidos00": 840,
+     "golAntesDescanso": 49.6,
+     "cuotaMinima": 2.01
+    },
+    "min 25": {
+     "partidos00": 760,
+     "golAntesDescanso": 44.3,
+     "cuotaMinima": 2.26
+    },
+    "min 30": {
+     "partidos00": 687,
+     "golAntesDescanso": 38.4,
+     "cuotaMinima": 2.6
+    },
+    "min 35": {
+     "partidos00": 593,
+     "golAntesDescanso": 28.7,
+     "cuotaMinima": 3.49
+    },
+    "min 40": {
+     "partidos00": 517,
+     "golAntesDescanso": 18.2,
+     "cuotaMinima": 5.5
+    }
+   }
+  }
+ },
+ "casiNuncaFalla": [
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 14011,
+    "acierto": 99.99
+   },
+   "prueba": {
+    "apuestas": 7670,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 7670",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 11848,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 6492,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 6492",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 7039,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 3916,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 3916",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 5156,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 3468,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 3468",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 6241,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 3331,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 3331",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 5238,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 2850,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2850",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 4206,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 2794,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2794",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 5206,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 2759,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2759",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 5203,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 2641,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2641",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 4972,
+    "acierto": 99.9
+   },
+   "prueba": {
+    "apuestas": 2632,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2632",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 3401,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 2450,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2450",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 4212,
+    "acierto": 99.98
+   },
+   "prueba": {
+    "apuestas": 2277,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2277",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 3531,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 2018,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 2018",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 3554,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1918,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1918",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 2752,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1893,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1893",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 3476,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1890,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1890",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 2538,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1877,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1877",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 2372,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1857,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1857",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 2480,
+    "acierto": 99.84
+   },
+   "prueba": {
+    "apuestas": 1767,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1767",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 5 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 2974,
+    "acierto": 99.9
+   },
+   "prueba": {
+    "apuestas": 1705,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1705",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 3080,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1687,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1687",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 75 · 1 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 3201,
+    "acierto": 99.75
+   },
+   "prueba": {
+    "apuestas": 1493,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1493",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 2982,
+    "acierto": 99.93
+   },
+   "prueba": {
+    "apuestas": 1473,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1473",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 2003,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1435,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1435",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 2924,
+    "acierto": 99.97
+   },
+   "prueba": {
+    "apuestas": 1425,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1425",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 1 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 2982,
+    "acierto": 99.97
+   },
+   "prueba": {
+    "apuestas": 1392,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1392",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2404,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1388,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1388",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1799,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1388,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1388",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 4 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1835,
+    "acierto": 99.95
+   },
+   "prueba": {
+    "apuestas": 1343,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1343",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 0 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2690,
+    "acierto": 99.93
+   },
+   "prueba": {
+    "apuestas": 1321,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1321",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 2786,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1310,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1310",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2508,
+    "acierto": 99.96
+   },
+   "prueba": {
+    "apuestas": 1308,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1308",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2426,
+    "acierto": 99.96
+   },
+   "prueba": {
+    "apuestas": 1277,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1277",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2041,
+    "acierto": 99.95
+   },
+   "prueba": {
+    "apuestas": 1209,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1209",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2041,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1171,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1171",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 2441,
+    "acierto": 99.96
+   },
+   "prueba": {
+    "apuestas": 1164,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1164",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2317,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1151,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1151",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 2379,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1141,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1141",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1964,
+    "acierto": 99.85
+   },
+   "prueba": {
+    "apuestas": 1134,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1134",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 2108,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1126,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1126",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 1 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 2204,
+    "acierto": 99.91
+   },
+   "prueba": {
+    "apuestas": 1092,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1092",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 2030,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1090,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1090",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1981,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1046,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1046",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1777,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1046,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1046",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1405,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1046,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1046",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 2249,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1032,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1032",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1433,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1013,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1013",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 1 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 2023,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 1011,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 1011",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1878,
+    "acierto": 99.89
+   },
+   "prueba": {
+    "apuestas": 988,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 988",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1291,
+    "acierto": 99.92
+   },
+   "prueba": {
+    "apuestas": 976,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 976",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 3 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 1962,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 890,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 890",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 5 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": {
+    "apuestas": 1234,
+    "acierto": 99.92
+   },
+   "prueba": {
+    "apuestas": 868,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 868",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 1868,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 848,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 848",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 6 goles · como mucho 3 goles más",
+   "entreno": {
+    "apuestas": 1471,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 844,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 844",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1103,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 841,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 841",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 2 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1586,
+    "acierto": 99.87
+   },
+   "prueba": {
+    "apuestas": 801,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 801",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1586,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 801,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 801",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1467,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 794,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 794",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1189,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 763,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 763",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 5 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 930,
+    "acierto": 99.78
+   },
+   "prueba": {
+    "apuestas": 729,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 729",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1056,
+    "acierto": 99.81
+   },
+   "prueba": {
+    "apuestas": 711,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 711",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 1079,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 684,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 684",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 5 goles · como mucho 3 goles más · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1232,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 658,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 658",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 70 · 0 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 1466,
+    "acierto": 99.59
+   },
+   "prueba": {
+    "apuestas": 655,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 655",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 75 · 4 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 953,
+    "acierto": 99.69
+   },
+   "prueba": {
+    "apuestas": 641,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 641",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 75 · 0 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1199,
+    "acierto": 99.75
+   },
+   "prueba": {
+    "apuestas": 633,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 633",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 796,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 627,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 627",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 0 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 1302,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 624,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 624",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1197,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 612,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 612",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 3 goles más · forma 1ª 55-65 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1198,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 597,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 597",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 2 goles · como mucho 3 goles más · forma 1ª 55-65 % · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1177,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 582,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 582",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 75 · 0 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 1289,
+    "acierto": 99.69
+   },
+   "prueba": {
+    "apuestas": 576,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 576",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 5 goles · como mucho 3 goles más · forma 1ª 65-75 %",
+   "entreno": {
+    "apuestas": 1007,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 562,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 562",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 5 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 3.0+",
+   "entreno": {
+    "apuestas": 679,
+    "acierto": 99.85
+   },
+   "prueba": {
+    "apuestas": 548,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 548",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 75 · 1 goles · como mucho 3 goles más · forma 1ª 55-65 % · forma goles <2.4",
+   "entreno": {
+    "apuestas": 1098,
+    "acierto": 99.54
+   },
+   "prueba": {
+    "apuestas": 540,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 540",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 70 · 1 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles <2.4",
+   "entreno": {
+    "apuestas": 1154,
+    "acierto": 99.65
+   },
+   "prueba": {
+    "apuestas": 536,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 536",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 0 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": {
+    "apuestas": 1045,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 533,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 533",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma goles <2.4",
+   "entreno": {
+    "apuestas": 1173,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 532,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 532",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles <2.4",
+   "entreno": {
+    "apuestas": 945,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 532,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 532",
+   "cuotaMinima": 1.0
+  },
+  {
+   "situacion": "min 85 · 4 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": {
+    "apuestas": 1103,
+    "acierto": 100.0
+   },
+   "prueba": {
+    "apuestas": 511,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "fallaUnoDeCada": "0 fallos en 511",
+   "cuotaMinima": 1.0
+  }
+ ],
+ "utiles": [
+  {
+   "situacion": "min 80 · 1 goles · como mucho 1 gol más",
+   "entreno": 93.0,
+   "prueba": 92.0,
+   "apuestasPrueba": 7079,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 45 · 1 goles · como mucho 3 goles más · Scotland - Scottish Premiership",
+   "entreno": 94.7,
+   "prueba": 92.0,
+   "apuestasPrueba": 323,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 1 goles · algún gol más en el partido · France - Ligue 1",
+   "entreno": 89.9,
+   "prueba": 92.0,
+   "apuestasPrueba": 423,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 5 · 0 goles · algún gol más en el partido · Türkiye - Super Lig",
+   "entreno": 91.8,
+   "prueba": 92.0,
+   "apuestasPrueba": 1209,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 0 goles · como mucho 1 gol más antes del descanso · Türkiye - Super Lig",
+   "entreno": 92.7,
+   "prueba": 92.0,
+   "apuestasPrueba": 612,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 45 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles 3.0+",
+   "entreno": 93.5,
+   "prueba": 92.0,
+   "apuestasPrueba": 497,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 2 goles · como mucho 2 goles más · forma goles <2.4",
+   "entreno": 92.4,
+   "prueba": 92.0,
+   "apuestasPrueba": 1356,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 3 goles · como mucho 2 goles más · forma 1ª 55-65 %",
+   "entreno": 91.0,
+   "prueba": 92.0,
+   "apuestasPrueba": 610,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 1 goles · como mucho 1 gol más · forma 1ª <55 %",
+   "entreno": 94.0,
+   "prueba": 92.0,
+   "apuestasPrueba": 337,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 1 gol más · forma 1ª 65-75 % · forma goles 3.0+",
+   "entreno": 92.4,
+   "prueba": 92.0,
+   "apuestasPrueba": 511,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 40 · 2 goles · como mucho 3 goles más · forma 1ª 65-75 % · forma goles <2.4",
+   "entreno": 92.9,
+   "prueba": 92.0,
+   "apuestasPrueba": 300,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 15 · 0 goles · algún gol más en el partido · Netherlands - Eredivisie · forma goles 3.0+",
+   "entreno": 93.3,
+   "prueba": 92.0,
+   "apuestasPrueba": 460,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · Germany - Bundesliga · forma goles 2.4-3.0",
+   "entreno": 91.2,
+   "prueba": 92.0,
+   "apuestasPrueba": 274,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · Portugal - Liga Portugal · forma 1ª 65-75 %",
+   "entreno": 91.1,
+   "prueba": 92.0,
+   "apuestasPrueba": 323,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · Türkiye - Super Lig · forma 1ª 65-75 %",
+   "entreno": 91.2,
+   "prueba": 92.0,
+   "apuestasPrueba": 337,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 1 gol más",
+   "entreno": 93.1,
+   "prueba": 91.9,
+   "apuestasPrueba": 7904,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 1 goles · como mucho 1 gol más · forma 1ª 65-75 %",
+   "entreno": 92.8,
+   "prueba": 91.9,
+   "apuestasPrueba": 2076,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 1 goles · como mucho 2 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": 91.4,
+   "prueba": 91.9,
+   "apuestasPrueba": 1744,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 1 goles · algún gol más en el partido · forma 1ª 75 %+",
+   "entreno": 91.6,
+   "prueba": 91.9,
+   "apuestasPrueba": 4456,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · forma 1ª 65-75 %",
+   "entreno": 90.9,
+   "prueba": 91.9,
+   "apuestasPrueba": 7073,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 0 goles · algún gol más en el partido · forma goles 3.0+",
+   "entreno": 90.4,
+   "prueba": 91.9,
+   "apuestasPrueba": 5819,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 25 · 0 goles · como mucho 1 gol más antes del descanso · forma 1ª 55-65 % · forma goles <2.4",
+   "entreno": 90.3,
+   "prueba": 91.9,
+   "apuestasPrueba": 1025,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 1 goles · como mucho 1 gol más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": 92.8,
+   "prueba": 91.9,
+   "apuestasPrueba": 1187,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · forma goles 2.4-3.0",
+   "entreno": 92.6,
+   "prueba": 91.9,
+   "apuestasPrueba": 4668,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 1 gol más · forma 1ª 55-65 %",
+   "entreno": 94.2,
+   "prueba": 91.9,
+   "apuestasPrueba": 1164,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": 92.3,
+   "prueba": 91.9,
+   "apuestasPrueba": 2020,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · Portugal - Liga Portugal",
+   "entreno": 93.8,
+   "prueba": 91.9,
+   "apuestasPrueba": 421,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 15 · 0 goles · algún gol más en el partido · Russia - Premier Liga · forma 1ª 75 %+",
+   "entreno": 89.6,
+   "prueba": 91.9,
+   "apuestasPrueba": 284,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 35 · 0 goles · como mucho 3 goles más · Greece - Super League 1",
+   "entreno": 92.8,
+   "prueba": 91.9,
+   "apuestasPrueba": 322,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 40 · 1 goles · como mucho 3 goles más · Italy - Serie A",
+   "entreno": 89.8,
+   "prueba": 91.9,
+   "apuestasPrueba": 579,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 25 · 2 goles · algún gol más en el partido · forma 1ª 75 %+",
+   "entreno": 90.1,
+   "prueba": 91.9,
+   "apuestasPrueba": 1556,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 4 goles · como mucho 1 gol más · forma goles 2.4-3.0",
+   "entreno": 92.3,
+   "prueba": 91.9,
+   "apuestasPrueba": 1548,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 40 · 1 goles · como mucho 3 goles más · forma 1ª <55 %",
+   "entreno": 94.2,
+   "prueba": 91.9,
+   "apuestasPrueba": 479,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 0 goles · algún gol más en el partido · Spain - Copa Del Rey",
+   "entreno": 90.4,
+   "prueba": 91.9,
+   "apuestasPrueba": 270,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · Scotland - Scottish Premiership · forma goles 2.4-3.0",
+   "entreno": 91.6,
+   "prueba": 91.9,
+   "apuestasPrueba": 358,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 45 · 3 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles 2.4-3.0",
+   "entreno": 92.7,
+   "prueba": 91.9,
+   "apuestasPrueba": 520,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 1 gol más · forma 1ª <55 %",
+   "entreno": 94.2,
+   "prueba": 91.9,
+   "apuestasPrueba": 223,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · France - Ligue 1 · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": 89.9,
+   "prueba": 91.9,
+   "apuestasPrueba": 223,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 35 · 0 goles · como mucho 3 goles más · Spain - Laliga · forma 1ª 65-75 %",
+   "entreno": 91.3,
+   "prueba": 91.9,
+   "apuestasPrueba": 247,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 65 · 2 goles · como mucho 2 goles más · England - Premier League · forma 1ª 75 %+",
+   "entreno": 94.0,
+   "prueba": 91.9,
+   "apuestasPrueba": 236,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 0 goles · como mucho 1 gol más antes del descanso",
+   "entreno": 93.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 14189,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 15 · 0 goles · algún gol más en el partido · Scotland - Scottish Premiership",
+   "entreno": 89.4,
+   "prueba": 91.8,
+   "apuestasPrueba": 551,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · forma goles 2.4-3.0",
+   "entreno": 91.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 10269,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 45 · 2 goles · como mucho 3 goles más · forma 1ª 75 %+",
+   "entreno": 91.9,
+   "prueba": 91.8,
+   "apuestasPrueba": 3222,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": 91.4,
+   "prueba": 91.8,
+   "apuestasPrueba": 3906,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 40 · 0 goles · como mucho 3 goles más · forma 1ª 55-65 %",
+   "entreno": 92.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 1650,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 5 · 0 goles · algún gol más en el partido · forma 1ª 55-65 % · forma goles 2.4-3.0",
+   "entreno": 91.9,
+   "prueba": 91.8,
+   "apuestasPrueba": 1975,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 0 goles · como mucho 2 goles más · forma 1ª 65-75 % · forma goles 3.0+",
+   "entreno": 92.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 343,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 1 goles · algún gol más en el partido · Spain - Laliga",
+   "entreno": 91.0,
+   "prueba": 91.8,
+   "apuestasPrueba": 294,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 2 goles · como mucho 1 gol más · Germany - Bundesliga",
+   "entreno": 92.5,
+   "prueba": 91.8,
+   "apuestasPrueba": 294,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 2 goles · algún gol más en el partido · forma 1ª 65-75 %",
+   "entreno": 89.9,
+   "prueba": 91.8,
+   "apuestasPrueba": 632,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 75 · 1 goles · como mucho 1 gol más · forma 1ª <55 % · forma goles <2.4",
+   "entreno": 90.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 245,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 0 goles · algún gol más en el partido · Belgium - Jupiler Pro League · forma 1ª 65-75 %",
+   "entreno": 90.5,
+   "prueba": 91.8,
+   "apuestasPrueba": 207,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 0 goles · como mucho 2 goles más · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": 92.8,
+   "prueba": 91.8,
+   "apuestasPrueba": 930,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 0 goles · algún gol más en el partido · Germany - Bundesliga · forma goles 3.0+",
+   "entreno": 90.8,
+   "prueba": 91.8,
+   "apuestasPrueba": 465,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 40 · 0 goles · como mucho 3 goles más · France - Ligue 1 · forma 1ª 75 %+",
+   "entreno": 91.2,
+   "prueba": 91.8,
+   "apuestasPrueba": 208,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · Türkiye - Super Lig · forma goles 2.4-3.0",
+   "entreno": 90.6,
+   "prueba": 91.8,
+   "apuestasPrueba": 232,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 35 · 0 goles · como mucho 3 goles más · forma 1ª 75 %+ · forma goles <2.4",
+   "entreno": 92.3,
+   "prueba": 91.8,
+   "apuestasPrueba": 342,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 0 goles · como mucho 1 gol más antes del descanso · Portugal - Liga Portugal · forma goles 2.4-3.0",
+   "entreno": 94.5,
+   "prueba": 91.8,
+   "apuestasPrueba": 319,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 0 goles · como mucho 1 gol más antes del descanso · Türkiye - Super Lig · forma goles 2.4-3.0",
+   "entreno": 94.0,
+   "prueba": 91.8,
+   "apuestasPrueba": 294,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 65 · 5 goles · como mucho 2 goles más",
+   "entreno": 92.3,
+   "prueba": 91.7,
+   "apuestasPrueba": 917,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 2 goles · como mucho 2 goles más · Ukraine - Premier Liga",
+   "entreno": 91.0,
+   "prueba": 91.7,
+   "apuestasPrueba": 205,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 15 · 1 goles · algún gol más en el partido · Belgium - Jupiler Pro League",
+   "entreno": 93.9,
+   "prueba": 91.7,
+   "apuestasPrueba": 288,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · forma 1ª 65-75 %",
+   "entreno": 92.6,
+   "prueba": 91.7,
+   "apuestasPrueba": 3219,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 1 goles · como mucho 2 goles más · forma goles 2.4-3.0",
+   "entreno": 91.3,
+   "prueba": 91.7,
+   "apuestasPrueba": 4119,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 1 gol más · forma 1ª 65-75 %",
+   "entreno": 92.5,
+   "prueba": 91.7,
+   "apuestasPrueba": 1772,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 60 · 0 goles · como mucho 2 goles más · forma 1ª 75 %+",
+   "entreno": 91.2,
+   "prueba": 91.7,
+   "apuestasPrueba": 2254,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 3 goles · como mucho 1 gol más · England - Premier League",
+   "entreno": 92.1,
+   "prueba": 91.7,
+   "apuestasPrueba": 315,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 0 goles · como mucho 1 gol más antes del descanso · Portugal - Liga Portugal",
+   "entreno": 93.7,
+   "prueba": 91.7,
+   "apuestasPrueba": 612,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 80 · 0 goles · como mucho 1 gol más · forma 1ª 75 %+",
+   "entreno": 92.7,
+   "prueba": 91.7,
+   "apuestasPrueba": 1195,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 65 · 3 goles · como mucho 2 goles más · forma 1ª 75 %+",
+   "entreno": 92.3,
+   "prueba": 91.7,
+   "apuestasPrueba": 2472,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 5 · 0 goles · algún gol más en el partido · Italy - Serie A",
+   "entreno": 92.4,
+   "prueba": 91.7,
+   "apuestasPrueba": 1380,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 10 · 0 goles · algún gol más en el partido · forma 1ª <55 % · forma goles 2.4-3.0",
+   "entreno": 89.5,
+   "prueba": 91.7,
+   "apuestasPrueba": 288,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 5 · 0 goles · algún gol más en el partido · Belgium - Jupiler Pro League · forma goles 2.4-3.0",
+   "entreno": 92.8,
+   "prueba": 91.7,
+   "apuestasPrueba": 484,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 65 · 3 goles · como mucho 2 goles más · Italy - Serie A",
+   "entreno": 93.6,
+   "prueba": 91.7,
+   "apuestasPrueba": 230,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 20 · 0 goles · algún gol más en el partido · Netherlands - Eredivisie · forma goles 2.4-3.0",
+   "entreno": 91.9,
+   "prueba": 91.7,
+   "apuestasPrueba": 264,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 30 · 1 goles · como mucho 1 gol más antes del descanso · France - Ligue 1 · forma goles 2.4-3.0",
+   "entreno": 92.2,
+   "prueba": 91.7,
+   "apuestasPrueba": 241,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 35 · 0 goles · como mucho 3 goles más · Italy - Serie A · forma 1ª 75 %+",
+   "entreno": 89.6,
+   "prueba": 91.7,
+   "apuestasPrueba": 254,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 15 · 0 goles · algún gol más en el partido · Spain - Laliga · forma 1ª 65-75 % · forma goles 2.4-3.0",
+   "entreno": 89.4,
+   "prueba": 91.7,
+   "apuestasPrueba": 228,
+   "cuotaMinima": 1.09
+  },
+  {
+   "situacion": "min 50 · 2 goles · como mucho 3 goles más · Netherlands - Eredivisie",
+   "entreno": 92.3,
+   "prueba": 91.6,
+   "apuestasPrueba": 344,
+   "cuotaMinima": 1.09
+  }
+ ]
+}

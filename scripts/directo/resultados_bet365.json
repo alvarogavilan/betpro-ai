@@ -1,0 +1,1702 @@
+{
+ "partidosCruzados": 23504,
+ "sinCruzar": 1996,
+ "entreno": 10144,
+ "prueba": 13360,
+ "shareGoles1T": 0.441,
+ "estrategia": {
+  "1.40": {
+   "todos": {
+    "entreno": {
+     "apuestas": 8804,
+     "acierto": 66.8,
+     "cuotaMedia": 1.43,
+     "cuotaMinima": 1.5,
+     "beneficio": -40837,
+     "roi": -4.64,
+     "minutoMedio": 5.2,
+     "mesesPositivos": 8,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 3.02
+    },
+    "prueba": {
+     "apuestas": 11415,
+     "acierto": 67.3,
+     "cuotaMedia": 1.42,
+     "cuotaMinima": 1.49,
+     "beneficio": -49279,
+     "roi": -4.32,
+     "minutoMedio": 5.5,
+     "mesesPositivos": 9,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 3.06
+    }
+   },
+   "gol 1ª según Bet365 <65 %": {
+    "entreno": {
+     "apuestas": 1396,
+     "acierto": 64.5,
+     "cuotaMedia": 1.5,
+     "cuotaMinima": 1.55,
+     "beneficio": -4301,
+     "roi": -3.08,
+     "minutoMedio": 0.0,
+     "mesesPositivos": 10,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.82
+    },
+    "prueba": {
+     "apuestas": 1344,
+     "acierto": 60.9,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.64,
+     "beneficio": -11267,
+     "roi": -8.38,
+     "minutoMedio": 0.0,
+     "mesesPositivos": 8,
+     "mesesTotales": 41,
+     "fallaUnoDeCada": 2.56
+    }
+   },
+   "65-70 %": {
+    "entreno": {
+     "apuestas": 3223,
+     "acierto": 66.1,
+     "cuotaMedia": 1.42,
+     "cuotaMinima": 1.51,
+     "beneficio": -20871,
+     "roi": -6.48,
+     "minutoMedio": 1.9,
+     "mesesPositivos": 7,
+     "mesesTotales": 32,
+     "fallaUnoDeCada": 2.95
+    },
+    "prueba": {
+     "apuestas": 4340,
+     "acierto": 67.2,
+     "cuotaMedia": 1.42,
+     "cuotaMinima": 1.49,
+     "beneficio": -21018,
+     "roi": -4.84,
+     "minutoMedio": 1.9,
+     "mesesPositivos": 11,
+     "mesesTotales": 44,
+     "fallaUnoDeCada": 3.05
+    }
+   },
+   "70-75 %": {
+    "entreno": {
+     "apuestas": 3131,
+     "acierto": 67.6,
+     "cuotaMedia": 1.41,
+     "cuotaMinima": 1.48,
+     "beneficio": -14360,
+     "roi": -4.59,
+     "minutoMedio": 8.1,
+     "mesesPositivos": 8,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 3.08
+    },
+    "prueba": {
+     "apuestas": 4164,
+     "acierto": 68.1,
+     "cuotaMedia": 1.41,
+     "cuotaMinima": 1.47,
+     "beneficio": -16842,
+     "roi": -4.04,
+     "minutoMedio": 8.0,
+     "mesesPositivos": 11,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 3.13
+    }
+   },
+   "75 %+": {
+    "entreno": {
+     "apuestas": 1054,
+     "acierto": 69.9,
+     "cuotaMedia": 1.41,
+     "cuotaMinima": 1.43,
+     "beneficio": -1305,
+     "roi": -1.24,
+     "minutoMedio": 13.8,
+     "mesesPositivos": 14,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 3.32
+    },
+    "prueba": {
+     "apuestas": 1567,
+     "acierto": 70.7,
+     "cuotaMedia": 1.41,
+     "cuotaMinima": 1.41,
+     "beneficio": -152,
+     "roi": -0.1,
+     "minutoMedio": 14.0,
+     "mesesPositivos": 20,
+     "mesesTotales": 43,
+     "fallaUnoDeCada": 3.41
+    }
+   }
+  },
+  "1.44": {
+   "todos": {
+    "entreno": {
+     "apuestas": 8429,
+     "acierto": 65.4,
+     "cuotaMedia": 1.46,
+     "cuotaMinima": 1.53,
+     "beneficio": -38648,
+     "roi": -4.59,
+     "minutoMedio": 7.0,
+     "mesesPositivos": 7,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.89
+    },
+    "prueba": {
+     "apuestas": 10898,
+     "acierto": 65.7,
+     "cuotaMedia": 1.46,
+     "cuotaMinima": 1.52,
+     "beneficio": -46669,
+     "roi": -4.28,
+     "minutoMedio": 7.3,
+     "mesesPositivos": 8,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.92
+    }
+   },
+   "gol 1ª según Bet365 <65 %": {
+    "entreno": {
+     "apuestas": 1396,
+     "acierto": 64.5,
+     "cuotaMedia": 1.5,
+     "cuotaMinima": 1.55,
+     "beneficio": -4301,
+     "roi": -3.08,
+     "minutoMedio": 0.0,
+     "mesesPositivos": 10,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.82
+    },
+    "prueba": {
+     "apuestas": 1344,
+     "acierto": 60.9,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.64,
+     "beneficio": -11267,
+     "roi": -8.38,
+     "minutoMedio": 0.0,
+     "mesesPositivos": 8,
+     "mesesTotales": 41,
+     "fallaUnoDeCada": 2.56
+    }
+   },
+   "65-70 %": {
+    "entreno": {
+     "apuestas": 3075,
+     "acierto": 64.5,
+     "cuotaMedia": 1.45,
+     "cuotaMinima": 1.55,
+     "beneficio": -19953,
+     "roi": -6.49,
+     "minutoMedio": 4.2,
+     "mesesPositivos": 8,
+     "mesesTotales": 32,
+     "fallaUnoDeCada": 2.81
+    },
+    "prueba": {
+     "apuestas": 4145,
+     "acierto": 65.7,
+     "cuotaMedia": 1.45,
+     "cuotaMinima": 1.52,
+     "beneficio": -20078,
+     "roi": -4.84,
+     "minutoMedio": 4.1,
+     "mesesPositivos": 14,
+     "mesesTotales": 44,
+     "fallaUnoDeCada": 2.91
+    }
+   },
+   "70-75 %": {
+    "entreno": {
+     "apuestas": 2965,
+     "acierto": 65.8,
+     "cuotaMedia": 1.45,
+     "cuotaMinima": 1.52,
+     "beneficio": -13438,
+     "roi": -4.53,
+     "minutoMedio": 10.2,
+     "mesesPositivos": 10,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.92
+    },
+    "prueba": {
+     "apuestas": 3943,
+     "acierto": 66.3,
+     "cuotaMedia": 1.45,
+     "cuotaMinima": 1.51,
+     "beneficio": -15060,
+     "roi": -3.82,
+     "minutoMedio": 10.1,
+     "mesesPositivos": 11,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.96
+    }
+   },
+   "75 %+": {
+    "entreno": {
+     "apuestas": 993,
+     "acierto": 68.1,
+     "cuotaMedia": 1.46,
+     "cuotaMinima": 1.47,
+     "beneficio": -955,
+     "roi": -0.96,
+     "minutoMedio": 15.6,
+     "mesesPositivos": 13,
+     "mesesTotales": 32,
+     "fallaUnoDeCada": 3.13
+    },
+    "prueba": {
+     "apuestas": 1466,
+     "acierto": 68.7,
+     "cuotaMedia": 1.45,
+     "cuotaMinima": 1.46,
+     "beneficio": -264,
+     "roi": -0.18,
+     "minutoMedio": 15.6,
+     "mesesPositivos": 21,
+     "mesesTotales": 43,
+     "fallaUnoDeCada": 3.19
+    }
+   }
+  },
+  "1.50": {
+   "todos": {
+    "entreno": {
+     "apuestas": 7896,
+     "acierto": 63.0,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.59,
+     "beneficio": -35735,
+     "roi": -4.53,
+     "minutoMedio": 9.6,
+     "mesesPositivos": 8,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.7
+    },
+    "prueba": {
+     "apuestas": 10160,
+     "acierto": 63.2,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.58,
+     "beneficio": -43967,
+     "roi": -4.33,
+     "minutoMedio": 10.0,
+     "mesesPositivos": 9,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.72
+    }
+   },
+   "gol 1ª según Bet365 <65 %": {
+    "entreno": {
+     "apuestas": 1377,
+     "acierto": 64.1,
+     "cuotaMedia": 1.52,
+     "cuotaMinima": 1.56,
+     "beneficio": -3678,
+     "roi": -2.67,
+     "minutoMedio": 1.5,
+     "mesesPositivos": 12,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.78
+    },
+    "prueba": {
+     "apuestas": 1315,
+     "acierto": 60.1,
+     "cuotaMedia": 1.52,
+     "cuotaMinima": 1.66,
+     "beneficio": -11286,
+     "roi": -8.58,
+     "minutoMedio": 1.5,
+     "mesesPositivos": 7,
+     "mesesTotales": 41,
+     "fallaUnoDeCada": 2.5
+    }
+   },
+   "65-70 %": {
+    "entreno": {
+     "apuestas": 2855,
+     "acierto": 61.7,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.62,
+     "beneficio": -18998,
+     "roi": -6.65,
+     "minutoMedio": 7.7,
+     "mesesPositivos": 8,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.61
+    },
+    "prueba": {
+     "apuestas": 3855,
+     "acierto": 63.1,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.58,
+     "beneficio": -18084,
+     "roi": -4.69,
+     "minutoMedio": 7.5,
+     "mesesPositivos": 15,
+     "mesesTotales": 44,
+     "fallaUnoDeCada": 2.71
+    }
+   },
+   "70-75 %": {
+    "entreno": {
+     "apuestas": 2749,
+     "acierto": 63.1,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.59,
+     "beneficio": -12246,
+     "roi": -4.45,
+     "minutoMedio": 12.9,
+     "mesesPositivos": 10,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.71
+    },
+    "prueba": {
+     "apuestas": 3630,
+     "acierto": 63.4,
+     "cuotaMedia": 1.51,
+     "cuotaMinima": 1.58,
+     "beneficio": -15339,
+     "roi": -4.23,
+     "minutoMedio": 12.8,
+     "mesesPositivos": 13,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.73
+    }
+   },
+   "75 %+": {
+    "entreno": {
+     "apuestas": 915,
+     "acierto": 65.4,
+     "cuotaMedia": 1.52,
+     "cuotaMinima": 1.53,
+     "beneficio": -814,
+     "roi": -0.89,
+     "minutoMedio": 17.9,
+     "mesesPositivos": 13,
+     "mesesTotales": 32,
+     "fallaUnoDeCada": 2.89
+    },
+    "prueba": {
+     "apuestas": 1360,
+     "acierto": 66.2,
+     "cuotaMedia": 1.52,
+     "cuotaMinima": 1.51,
+     "beneficio": 742,
+     "roi": 0.55,
+     "minutoMedio": 18.0,
+     "mesesPositivos": 22,
+     "mesesTotales": 43,
+     "fallaUnoDeCada": 2.96
+    }
+   }
+  },
+  "1.60": {
+   "todos": {
+    "entreno": {
+     "apuestas": 7173,
+     "acierto": 59.3,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.69,
+     "beneficio": -30260,
+     "roi": -4.22,
+     "minutoMedio": 13.7,
+     "mesesPositivos": 8,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.46
+    },
+    "prueba": {
+     "apuestas": 9176,
+     "acierto": 59.3,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.69,
+     "beneficio": -38454,
+     "roi": -4.19,
+     "minutoMedio": 14.1,
+     "mesesPositivos": 13,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.46
+    }
+   },
+   "gol 1ª según Bet365 <65 %": {
+    "entreno": {
+     "apuestas": 1247,
+     "acierto": 60.3,
+     "cuotaMedia": 1.61,
+     "cuotaMinima": 1.66,
+     "beneficio": -3428,
+     "roi": -2.75,
+     "minutoMedio": 6.5,
+     "mesesPositivos": 10,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.52
+    },
+    "prueba": {
+     "apuestas": 1185,
+     "acierto": 55.7,
+     "cuotaMedia": 1.61,
+     "cuotaMinima": 1.8,
+     "beneficio": -12005,
+     "roi": -10.13,
+     "minutoMedio": 6.4,
+     "mesesPositivos": 8,
+     "mesesTotales": 41,
+     "fallaUnoDeCada": 2.26
+    }
+   },
+   "65-70 %": {
+    "entreno": {
+     "apuestas": 2578,
+     "acierto": 57.6,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.74,
+     "beneficio": -17813,
+     "roi": -6.91,
+     "minutoMedio": 12.0,
+     "mesesPositivos": 8,
+     "mesesTotales": 31,
+     "fallaUnoDeCada": 2.36
+    },
+    "prueba": {
+     "apuestas": 3485,
+     "acierto": 59.2,
+     "cuotaMedia": 1.61,
+     "cuotaMinima": 1.69,
+     "beneficio": -15379,
+     "roi": -4.41,
+     "minutoMedio": 12.0,
+     "mesesPositivos": 16,
+     "mesesTotales": 44,
+     "fallaUnoDeCada": 2.45
+    }
+   },
+   "70-75 %": {
+    "entreno": {
+     "apuestas": 2526,
+     "acierto": 59.8,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.67,
+     "beneficio": -8391,
+     "roi": -3.32,
+     "minutoMedio": 16.5,
+     "mesesPositivos": 10,
+     "mesesTotales": 33,
+     "fallaUnoDeCada": 2.49
+    },
+    "prueba": {
+     "apuestas": 3282,
+     "acierto": 59.5,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.68,
+     "beneficio": -12438,
+     "roi": -3.79,
+     "minutoMedio": 16.5,
+     "mesesPositivos": 15,
+     "mesesTotales": 46,
+     "fallaUnoDeCada": 2.47
+    }
+   },
+   "75 %+": {
+    "entreno": {
+     "apuestas": 822,
+     "acierto": 61.4,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.63,
+     "beneficio": -628,
+     "roi": -0.76,
+     "minutoMedio": 20.9,
+     "mesesPositivos": 12,
+     "mesesTotales": 32,
+     "fallaUnoDeCada": 2.59
+    },
+    "prueba": {
+     "apuestas": 1224,
+     "acierto": 62.5,
+     "cuotaMedia": 1.62,
+     "cuotaMinima": 1.6,
+     "beneficio": 1368,
+     "roi": 1.12,
+     "minutoMedio": 21.1,
+     "mesesPositivos": 23,
+     "mesesTotales": 43,
+     "fallaUnoDeCada": 2.67
+    }
+   }
+  }
+ },
+ "porLiga": {
+  "Premier League · todos": {
+   "entreno": {
+    "apuestas": 934,
+    "acierto": 65.7,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.52,
+    "beneficio": -3952,
+    "roi": -4.23,
+    "minutoMedio": 7.4,
+    "mesesPositivos": 11,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.92
+   },
+   "prueba": {
+    "apuestas": 1179,
+    "acierto": 66.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.5,
+    "beneficio": -3395,
+    "roi": -2.88,
+    "minutoMedio": 9.5,
+    "mesesPositivos": 15,
+    "mesesTotales": 40,
+    "fallaUnoDeCada": 3.02
+   }
+  },
+  "Premier League · 70-75 %": {
+   "entreno": {
+    "apuestas": 340,
+    "acierto": 66.5,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.5,
+    "beneficio": -1169,
+    "roi": -3.44,
+    "minutoMedio": 10.3,
+    "mesesPositivos": 12,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.98
+   },
+   "prueba": {
+    "apuestas": 555,
+    "acierto": 65.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -2457,
+    "roi": -4.43,
+    "minutoMedio": 10.2,
+    "mesesPositivos": 14,
+    "mesesTotales": 40,
+    "fallaUnoDeCada": 2.92
+   }
+  },
+  "Premier League · 75 %+": {
+   "entreno": {
+    "apuestas": 100,
+    "acierto": 74.0,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.35,
+    "beneficio": 779,
+    "roi": 7.79,
+    "minutoMedio": 15.6,
+    "mesesPositivos": 18,
+    "mesesTotales": 26,
+    "fallaUnoDeCada": 3.85
+   },
+   "prueba": {
+    "apuestas": 252,
+    "acierto": 71.4,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.4,
+    "beneficio": 993,
+    "roi": 3.94,
+    "minutoMedio": 15.5,
+    "mesesPositivos": 22,
+    "mesesTotales": 37,
+    "fallaUnoDeCada": 3.5
+   }
+  },
+  "LaLiga · todos": {
+   "entreno": {
+    "apuestas": 1049,
+    "acierto": 61.5,
+    "cuotaMedia": 1.48,
+    "cuotaMinima": 1.63,
+    "beneficio": -9434,
+    "roi": -8.99,
+    "minutoMedio": 3.9,
+    "mesesPositivos": 9,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.6
+   },
+   "prueba": {
+    "apuestas": 1345,
+    "acierto": 64.2,
+    "cuotaMedia": 1.48,
+    "cuotaMinima": 1.56,
+    "beneficio": -7296,
+    "roi": -5.42,
+    "minutoMedio": 4.5,
+    "mesesPositivos": 15,
+    "mesesTotales": 41,
+    "fallaUnoDeCada": 2.79
+   }
+  },
+  "LaLiga · 70-75 %": {
+   "entreno": {
+    "apuestas": 165,
+    "acierto": 55.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.79,
+    "beneficio": -3142,
+    "roi": -19.04,
+    "minutoMedio": 10.0,
+    "mesesPositivos": 7,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.26
+   },
+   "prueba": {
+    "apuestas": 269,
+    "acierto": 66.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.49,
+    "beneficio": -765,
+    "roi": -2.84,
+    "minutoMedio": 9.9,
+    "mesesPositivos": 20,
+    "mesesTotales": 41,
+    "fallaUnoDeCada": 3.02
+   }
+  },
+  "LaLiga · 75 %+": {
+   "entreno": {
+    "apuestas": 55,
+    "acierto": 58.2,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.72,
+    "beneficio": -837,
+    "roi": -15.22,
+    "minutoMedio": 16.0,
+    "mesesPositivos": 7,
+    "mesesTotales": 24,
+    "fallaUnoDeCada": 2.39
+   },
+   "prueba": {
+    "apuestas": 99,
+    "acierto": 64.6,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.55,
+    "beneficio": -575,
+    "roi": -5.81,
+    "minutoMedio": 16.5,
+    "mesesPositivos": 10,
+    "mesesTotales": 34,
+    "fallaUnoDeCada": 2.83
+   }
+  },
+  "Serie A · todos": {
+   "entreno": {
+    "apuestas": 882,
+    "acierto": 67.3,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.48,
+    "beneficio": -1794,
+    "roi": -2.03,
+    "minutoMedio": 9.7,
+    "mesesPositivos": 12,
+    "mesesTotales": 30,
+    "fallaUnoDeCada": 3.06
+   },
+   "prueba": {
+    "apuestas": 1353,
+    "acierto": 64.9,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.54,
+    "beneficio": -7208,
+    "roi": -5.33,
+    "minutoMedio": 4.7,
+    "mesesPositivos": 12,
+    "mesesTotales": 40,
+    "fallaUnoDeCada": 2.85
+   }
+  },
+  "Serie A · 70-75 %": {
+   "entreno": {
+    "apuestas": 452,
+    "acierto": 69.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.43,
+    "beneficio": 592,
+    "roi": 1.31,
+    "minutoMedio": 10.6,
+    "mesesPositivos": 15,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 3.3
+   },
+   "prueba": {
+    "apuestas": 323,
+    "acierto": 65.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -1372,
+    "roi": -4.25,
+    "minutoMedio": 9.6,
+    "mesesPositivos": 18,
+    "mesesTotales": 40,
+    "fallaUnoDeCada": 2.94
+   }
+  },
+  "Serie A · 75 %+": {
+   "entreno": {
+    "apuestas": 152,
+    "acierto": 63.2,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.58,
+    "beneficio": -1209,
+    "roi": -7.95,
+    "minutoMedio": 15.4,
+    "mesesPositivos": 12,
+    "mesesTotales": 27,
+    "fallaUnoDeCada": 2.71
+   },
+   "prueba": {
+    "apuestas": 41,
+    "acierto": 65.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -170,
+    "roi": -4.14,
+    "minutoMedio": 15.2,
+    "mesesPositivos": 11,
+    "mesesTotales": 22,
+    "fallaUnoDeCada": 2.93
+   }
+  },
+  "Ligue 1 · todos": {
+   "entreno": {
+    "apuestas": 910,
+    "acierto": 68.4,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.46,
+    "beneficio": -119,
+    "roi": -0.13,
+    "minutoMedio": 5.3,
+    "mesesPositivos": 13,
+    "mesesTotales": 28,
+    "fallaUnoDeCada": 3.16
+   },
+   "prueba": {
+    "apuestas": 1061,
+    "acierto": 65.6,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -4994,
+    "roi": -4.71,
+    "minutoMedio": 7.9,
+    "mesesPositivos": 15,
+    "mesesTotales": 41,
+    "fallaUnoDeCada": 2.91
+   }
+  },
+  "Ligue 1 · 70-75 %": {
+   "entreno": {
+    "apuestas": 199,
+    "acierto": 73.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.35,
+    "beneficio": 1437,
+    "roi": 7.22,
+    "minutoMedio": 9.8,
+    "mesesPositivos": 19,
+    "mesesTotales": 28,
+    "fallaUnoDeCada": 3.83
+   },
+   "prueba": {
+    "apuestas": 451,
+    "acierto": 64.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.54,
+    "beneficio": -2686,
+    "roi": -5.96,
+    "minutoMedio": 10.1,
+    "mesesPositivos": 19,
+    "mesesTotales": 41,
+    "fallaUnoDeCada": 2.84
+   }
+  },
+  "Ligue 1 · 75 %+": {
+   "entreno": {
+    "apuestas": 69,
+    "acierto": 69.6,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.44,
+    "beneficio": 94,
+    "roi": 1.36,
+    "minutoMedio": 15.9,
+    "mesesPositivos": 14,
+    "mesesTotales": 25,
+    "fallaUnoDeCada": 3.29
+   },
+   "prueba": {
+    "apuestas": 112,
+    "acierto": 64.3,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.56,
+    "beneficio": -724,
+    "roi": -6.46,
+    "minutoMedio": 15.8,
+    "mesesPositivos": 15,
+    "mesesTotales": 35,
+    "fallaUnoDeCada": 2.8
+   }
+  },
+  "Bundesliga · todos": {
+   "entreno": {
+    "apuestas": 643,
+    "acierto": 64.4,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -4067,
+    "roi": -6.33,
+    "minutoMedio": 11.1,
+    "mesesPositivos": 12,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.81
+   },
+   "prueba": {
+    "apuestas": 872,
+    "acierto": 68.0,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.47,
+    "beneficio": -981,
+    "roi": -1.13,
+    "minutoMedio": 11.3,
+    "mesesPositivos": 18,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 3.13
+   }
+  },
+  "Bundesliga · 70-75 %": {
+   "entreno": {
+    "apuestas": 311,
+    "acierto": 64.3,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -2034,
+    "roi": -6.54,
+    "minutoMedio": 10.6,
+    "mesesPositivos": 14,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.8
+   },
+   "prueba": {
+    "apuestas": 430,
+    "acierto": 68.6,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.46,
+    "beneficio": -119,
+    "roi": -0.28,
+    "minutoMedio": 10.6,
+    "mesesPositivos": 23,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 3.19
+   }
+  },
+  "Bundesliga · 75 %+": {
+   "entreno": {
+    "apuestas": 193,
+    "acierto": 67.9,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.47,
+    "beneficio": -186,
+    "roi": -0.96,
+    "minutoMedio": 16.4,
+    "mesesPositivos": 13,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 3.11
+   },
+   "prueba": {
+    "apuestas": 275,
+    "acierto": 71.3,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.4,
+    "beneficio": 1034,
+    "roi": 3.76,
+    "minutoMedio": 16.3,
+    "mesesPositivos": 22,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 3.48
+   }
+  },
+  "Turquía · todos": {
+   "entreno": {
+    "apuestas": 944,
+    "acierto": 64.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -5803,
+    "roi": -6.15,
+    "minutoMedio": 7.6,
+    "mesesPositivos": 10,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.83
+   },
+   "prueba": {
+    "apuestas": 1075,
+    "acierto": 65.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -4973,
+    "roi": -4.63,
+    "minutoMedio": 8.5,
+    "mesesPositivos": 15,
+    "mesesTotales": 42,
+    "fallaUnoDeCada": 2.92
+   }
+  },
+  "Turquía · 70-75 %": {
+   "entreno": {
+    "apuestas": 458,
+    "acierto": 64.0,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.56,
+    "beneficio": -3350,
+    "roi": -7.31,
+    "minutoMedio": 9.7,
+    "mesesPositivos": 12,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.78
+   },
+   "prueba": {
+    "apuestas": 473,
+    "acierto": 64.5,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -3098,
+    "roi": -6.55,
+    "minutoMedio": 9.9,
+    "mesesPositivos": 15,
+    "mesesTotales": 42,
+    "fallaUnoDeCada": 2.82
+   }
+  },
+  "Turquía · 75 %+": {
+   "entreno": {
+    "apuestas": 50,
+    "acierto": 82.0,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.22,
+    "beneficio": 945,
+    "roi": 18.91,
+    "minutoMedio": 14.4,
+    "mesesPositivos": 13,
+    "mesesTotales": 17,
+    "fallaUnoDeCada": 5.56
+   },
+   "prueba": {
+    "apuestas": 147,
+    "acierto": 74.1,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.35,
+    "beneficio": 1104,
+    "roi": 7.51,
+    "minutoMedio": 15.2,
+    "mesesPositivos": 23,
+    "mesesTotales": 41,
+    "fallaUnoDeCada": 3.87
+   }
+  },
+  "Eredivisie · todos": {
+   "entreno": {
+    "apuestas": 600,
+    "acierto": 64.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -3688,
+    "roi": -6.15,
+    "minutoMedio": 10.9,
+    "mesesPositivos": 9,
+    "mesesTotales": 27,
+    "fallaUnoDeCada": 2.83
+   },
+   "prueba": {
+    "apuestas": 856,
+    "acierto": 64.5,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -5552,
+    "roi": -6.49,
+    "minutoMedio": 11.0,
+    "mesesPositivos": 10,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 2.82
+   }
+  },
+  "Eredivisie · 70-75 %": {
+   "entreno": {
+    "apuestas": 266,
+    "acierto": 66.2,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.51,
+    "beneficio": -1042,
+    "roi": -3.92,
+    "minutoMedio": 10.6,
+    "mesesPositivos": 15,
+    "mesesTotales": 27,
+    "fallaUnoDeCada": 2.96
+   },
+   "prueba": {
+    "apuestas": 458,
+    "acierto": 64.2,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.56,
+    "beneficio": -3159,
+    "roi": -6.9,
+    "minutoMedio": 10.4,
+    "mesesPositivos": 14,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 2.79
+   }
+  },
+  "Eredivisie · 75 %+": {
+   "entreno": {
+    "apuestas": 194,
+    "acierto": 64.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.54,
+    "beneficio": -1117,
+    "roi": -5.76,
+    "minutoMedio": 15.7,
+    "mesesPositivos": 11,
+    "mesesTotales": 27,
+    "fallaUnoDeCada": 2.85
+   },
+   "prueba": {
+    "apuestas": 250,
+    "acierto": 66.4,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.51,
+    "beneficio": -929,
+    "roi": -3.72,
+    "minutoMedio": 15.6,
+    "mesesPositivos": 19,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 2.98
+   }
+  },
+  "Portugal · todos": {
+   "entreno": {
+    "apuestas": 833,
+    "acierto": 66.9,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.5,
+    "beneficio": -1852,
+    "roi": -2.22,
+    "minutoMedio": 4.2,
+    "mesesPositivos": 12,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 3.02
+   },
+   "prueba": {
+    "apuestas": 1060,
+    "acierto": 63.9,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.57,
+    "beneficio": -7326,
+    "roi": -6.91,
+    "minutoMedio": 4.9,
+    "mesesPositivos": 14,
+    "mesesTotales": 40,
+    "fallaUnoDeCada": 2.77
+   }
+  },
+  "Portugal · 70-75 %": {
+   "entreno": {
+    "apuestas": 184,
+    "acierto": 64.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.55,
+    "beneficio": -1153,
+    "roi": -6.27,
+    "minutoMedio": 9.7,
+    "mesesPositivos": 12,
+    "mesesTotales": 29,
+    "fallaUnoDeCada": 2.83
+   },
+   "prueba": {
+    "apuestas": 222,
+    "acierto": 66.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.5,
+    "beneficio": -750,
+    "roi": -3.38,
+    "minutoMedio": 10.1,
+    "mesesPositivos": 19,
+    "mesesTotales": 39,
+    "fallaUnoDeCada": 3.0
+   }
+  },
+  "Portugal · 75 %+": {
+   "entreno": {
+    "apuestas": 34,
+    "acierto": 73.5,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.36,
+    "beneficio": 222,
+    "roi": 6.53,
+    "minutoMedio": 14.8,
+    "mesesPositivos": 15,
+    "mesesTotales": 23,
+    "fallaUnoDeCada": 3.78
+   },
+   "prueba": {
+    "apuestas": 92,
+    "acierto": 58.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.7,
+    "beneficio": -1370,
+    "roi": -14.89,
+    "minutoMedio": 15.0,
+    "mesesPositivos": 13,
+    "mesesTotales": 34,
+    "fallaUnoDeCada": 2.42
+   }
+  },
+  "Bélgica · todos": {
+   "entreno": {
+    "apuestas": 642,
+    "acierto": 65.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.52,
+    "beneficio": -2847,
+    "roi": -4.43,
+    "minutoMedio": 10.2,
+    "mesesPositivos": 8,
+    "mesesTotales": 28,
+    "fallaUnoDeCada": 2.93
+   },
+   "prueba": {
+    "apuestas": 812,
+    "acierto": 66.1,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.51,
+    "beneficio": -3344,
+    "roi": -4.12,
+    "minutoMedio": 9.1,
+    "mesesPositivos": 9,
+    "mesesTotales": 37,
+    "fallaUnoDeCada": 2.95
+   }
+  },
+  "Bélgica · 70-75 %": {
+   "entreno": {
+    "apuestas": 449,
+    "acierto": 65.0,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.54,
+    "beneficio": -2540,
+    "roi": -5.66,
+    "minutoMedio": 10.1,
+    "mesesPositivos": 10,
+    "mesesTotales": 28,
+    "fallaUnoDeCada": 2.86
+   },
+   "prueba": {
+    "apuestas": 496,
+    "acierto": 66.3,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.51,
+    "beneficio": -1897,
+    "roi": -3.82,
+    "minutoMedio": 10.1,
+    "mesesPositivos": 16,
+    "mesesTotales": 37,
+    "fallaUnoDeCada": 2.97
+   }
+  },
+  "Bélgica · 75 %+": {
+   "entreno": {
+    "apuestas": 105,
+    "acierto": 72.4,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.38,
+    "beneficio": 519,
+    "roi": 4.94,
+    "minutoMedio": 14.3,
+    "mesesPositivos": 16,
+    "mesesTotales": 26,
+    "fallaUnoDeCada": 3.62
+   },
+   "prueba": {
+    "apuestas": 82,
+    "acierto": 75.6,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.32,
+    "beneficio": 795,
+    "roi": 9.7,
+    "minutoMedio": 14.3,
+    "mesesPositivos": 14,
+    "mesesTotales": 27,
+    "fallaUnoDeCada": 4.1
+   }
+  },
+  "Grecia · todos": {
+   "entreno": {
+    "apuestas": 493,
+    "acierto": 65.1,
+    "cuotaMedia": 1.47,
+    "cuotaMinima": 1.54,
+    "beneficio": -2023,
+    "roi": -4.1,
+    "minutoMedio": 2.2,
+    "mesesPositivos": 8,
+    "mesesTotales": 22,
+    "fallaUnoDeCada": 2.87
+   },
+   "prueba": {
+    "apuestas": 642,
+    "acierto": 66.4,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.51,
+    "beneficio": -1957,
+    "roi": -3.05,
+    "minutoMedio": 3.9,
+    "mesesPositivos": 16,
+    "mesesTotales": 32,
+    "fallaUnoDeCada": 2.97
+   }
+  },
+  "Grecia · 70-75 %": {
+   "entreno": {
+    "apuestas": 51,
+    "acierto": 58.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.7,
+    "beneficio": -752,
+    "roi": -14.75,
+    "minutoMedio": 9.7,
+    "mesesPositivos": 6,
+    "mesesTotales": 19,
+    "fallaUnoDeCada": 2.43
+   },
+   "prueba": {
+    "apuestas": 116,
+    "acierto": 66.4,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.51,
+    "beneficio": -444,
+    "roi": -3.83,
+    "minutoMedio": 9.8,
+    "mesesPositivos": 16,
+    "mesesTotales": 32,
+    "fallaUnoDeCada": 2.97
+   }
+  },
+  "Grecia · 75 %+": {
+   "entreno": {
+    "apuestas": 4,
+    "acierto": 50.0,
+    "cuotaMedia": 1.44,
+    "cuotaMinima": 2.0,
+    "beneficio": -111,
+    "roi": -27.7,
+    "minutoMedio": 15.5,
+    "mesesPositivos": 1,
+    "mesesTotales": 3,
+    "fallaUnoDeCada": 2.0
+   },
+   "prueba": {
+    "apuestas": 27,
+    "acierto": 77.8,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.29,
+    "beneficio": 342,
+    "roi": 12.66,
+    "minutoMedio": 14.2,
+    "mesesPositivos": 13,
+    "mesesTotales": 18,
+    "fallaUnoDeCada": 4.5
+   }
+  },
+  "Escocia · todos": {
+   "entreno": {
+    "apuestas": 499,
+    "acierto": 64.1,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.56,
+    "beneficio": -3070,
+    "roi": -6.15,
+    "minutoMedio": 4.6,
+    "mesesPositivos": 7,
+    "mesesTotales": 26,
+    "fallaUnoDeCada": 2.79
+   },
+   "prueba": {
+    "apuestas": 643,
+    "acierto": 69.2,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.44,
+    "beneficio": 356,
+    "roi": 0.55,
+    "minutoMedio": 6.8,
+    "mesesPositivos": 17,
+    "mesesTotales": 37,
+    "fallaUnoDeCada": 3.25
+   }
+  },
+  "Escocia · 70-75 %": {
+   "entreno": {
+    "apuestas": 90,
+    "acierto": 66.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.5,
+    "beneficio": -286,
+    "roi": -3.17,
+    "minutoMedio": 10.3,
+    "mesesPositivos": 9,
+    "mesesTotales": 24,
+    "fallaUnoDeCada": 3.0
+   },
+   "prueba": {
+    "apuestas": 150,
+    "acierto": 76.7,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.3,
+    "beneficio": 1688,
+    "roi": 11.25,
+    "minutoMedio": 9.6,
+    "mesesPositivos": 20,
+    "mesesTotales": 34,
+    "fallaUnoDeCada": 4.29
+   }
+  },
+  "Escocia · 75 %+": {
+   "entreno": {
+    "apuestas": 37,
+    "acierto": 67.6,
+    "cuotaMedia": 1.46,
+    "cuotaMinima": 1.48,
+    "beneficio": -54,
+    "roi": -1.47,
+    "minutoMedio": 15.2,
+    "mesesPositivos": 7,
+    "mesesTotales": 17,
+    "fallaUnoDeCada": 3.08
+   },
+   "prueba": {
+    "apuestas": 89,
+    "acierto": 62.9,
+    "cuotaMedia": 1.45,
+    "cuotaMinima": 1.59,
+    "beneficio": -763,
+    "roi": -8.58,
+    "minutoMedio": 15.9,
+    "mesesPositivos": 17,
+    "mesesTotales": 33,
+    "fallaUnoDeCada": 2.7
+   }
+  }
+ },
+ "curva": {
+  "todos": {
+   "min 0": {
+    "partidos": 13360,
+    "real": 72.0,
+    "esperadoCasa": 70.8,
+    "cuotaMinima": 1.39,
+    "cuotaCasaAprox": 1.33
+   },
+   "min 10": {
+    "partidos": 10501,
+    "real": 64.4,
+    "esperadoCasa": 63.5,
+    "cuotaMinima": 1.55,
+    "cuotaCasaAprox": 1.49
+   },
+   "min 15": {
+    "partidos": 9191,
+    "real": 59.4,
+    "esperadoCasa": 58.3,
+    "cuotaMinima": 1.68,
+    "cuotaCasaAprox": 1.62
+   },
+   "min 20": {
+    "partidos": 8050,
+    "real": 53.6,
+    "esperadoCasa": 52.5,
+    "cuotaMinima": 1.87,
+    "cuotaCasaAprox": 1.8
+   },
+   "min 25": {
+    "partidos": 7051,
+    "real": 47.0,
+    "esperadoCasa": 45.8,
+    "cuotaMinima": 2.13,
+    "cuotaCasaAprox": 2.06
+   },
+   "min 30": {
+    "partidos": 6170,
+    "real": 39.4,
+    "esperadoCasa": 38.0,
+    "cuotaMinima": 2.53,
+    "cuotaCasaAprox": 2.48
+   },
+   "min 35": {
+    "partidos": 5384,
+    "real": 30.6,
+    "esperadoCasa": 28.8,
+    "cuotaMinima": 3.27,
+    "cuotaCasaAprox": 3.27
+   }
+  },
+  "gol 1ª según Bet365 <65 %": {
+   "min 0": {
+    "partidos": 1344,
+    "real": 60.9,
+    "esperadoCasa": 62.7,
+    "cuotaMinima": 1.64,
+    "cuotaCasaAprox": 1.5
+   },
+   "min 10": {
+    "partidos": 1090,
+    "real": 51.8,
+    "esperadoCasa": 55.5,
+    "cuotaMinima": 1.93,
+    "cuotaCasaAprox": 1.7
+   },
+   "min 15": {
+    "partidos": 990,
+    "real": 47.0,
+    "esperadoCasa": 50.6,
+    "cuotaMinima": 2.13,
+    "cuotaCasaAprox": 1.87
+   },
+   "min 20": {
+    "partidos": 898,
+    "real": 41.5,
+    "esperadoCasa": 45.1,
+    "cuotaMinima": 2.41,
+    "cuotaCasaAprox": 2.09
+   },
+   "min 25": {
+    "partidos": 813,
+    "real": 35.4,
+    "esperadoCasa": 39.0,
+    "cuotaMinima": 2.82,
+    "cuotaCasaAprox": 2.42
+   },
+   "min 30": {
+    "partidos": 746,
+    "real": 29.6,
+    "esperadoCasa": 32.1,
+    "cuotaMinima": 3.38,
+    "cuotaCasaAprox": 2.94
+   },
+   "min 35": {
+    "partidos": 679,
+    "real": 22.7,
+    "esperadoCasa": 24.1,
+    "cuotaMinima": 4.41,
+    "cuotaCasaAprox": 3.92
+   }
+  },
+  "65-70 %": {
+   "min 0": {
+    "partidos": 4497,
+    "real": 68.4,
+    "esperadoCasa": 67.7,
+    "cuotaMinima": 1.46,
+    "cuotaCasaAprox": 1.39
+   },
+   "min 10": {
+    "partidos": 3667,
+    "real": 61.2,
+    "esperadoCasa": 60.4,
+    "cuotaMinima": 1.63,
+    "cuotaCasaAprox": 1.56
+   },
+   "min 15": {
+    "partidos": 3255,
+    "real": 56.3,
+    "esperadoCasa": 55.3,
+    "cuotaMinima": 1.78,
+    "cuotaCasaAprox": 1.71
+   },
+   "min 20": {
+    "partidos": 2869,
+    "real": 50.4,
+    "esperadoCasa": 49.7,
+    "cuotaMinima": 1.98,
+    "cuotaCasaAprox": 1.9
+   },
+   "min 25": {
+    "partidos": 2547,
+    "real": 44.2,
+    "esperadoCasa": 43.2,
+    "cuotaMinima": 2.26,
+    "cuotaCasaAprox": 2.18
+   },
+   "min 30": {
+    "partidos": 2264,
+    "real": 37.2,
+    "esperadoCasa": 35.8,
+    "cuotaMinima": 2.69,
+    "cuotaCasaAprox": 2.63
+   },
+   "min 35": {
+    "partidos": 2003,
+    "real": 29.0,
+    "esperadoCasa": 27.1,
+    "cuotaMinima": 3.45,
+    "cuotaCasaAprox": 3.48
+   }
+  },
+  "70-75 %": {
+   "min 0": {
+    "partidos": 5093,
+    "real": 73.9,
+    "esperadoCasa": 72.4,
+    "cuotaMinima": 1.35,
+    "cuotaCasaAprox": 1.3
+   },
+   "min 10": {
+    "partidos": 3927,
+    "real": 66.1,
+    "esperadoCasa": 65.2,
+    "cuotaMinima": 1.51,
+    "cuotaCasaAprox": 1.45
+   },
+   "min 15": {
+    "partidos": 3422,
+    "real": 61.1,
+    "esperadoCasa": 60.1,
+    "cuotaMinima": 1.64,
+    "cuotaCasaAprox": 1.57
+   },
+   "min 20": {
+    "partidos": 3002,
+    "real": 55.7,
+    "esperadoCasa": 54.3,
+    "cuotaMinima": 1.8,
+    "cuotaCasaAprox": 1.74
+   },
+   "min 25": {
+    "partidos": 2601,
+    "real": 48.9,
+    "esperadoCasa": 47.6,
+    "cuotaMinima": 2.05,
+    "cuotaCasaAprox": 1.98
+   },
+   "min 30": {
+    "partidos": 2256,
+    "real": 41.0,
+    "esperadoCasa": 39.7,
+    "cuotaMinima": 2.44,
+    "cuotaCasaAprox": 2.38
+   },
+   "min 35": {
+    "partidos": 1954,
+    "real": 31.9,
+    "esperadoCasa": 30.2,
+    "cuotaMinima": 3.13,
+    "cuotaCasaAprox": 3.12
+   }
+  },
+  "75 %+": {
+   "min 0": {
+    "partidos": 2426,
+    "real": 81.1,
+    "esperadoCasa": 77.9,
+    "cuotaMinima": 1.23,
+    "cuotaCasaAprox": 1.21
+   },
+   "min 10": {
+    "partidos": 1817,
+    "real": 74.7,
+    "esperadoCasa": 71.0,
+    "cuotaMinima": 1.34,
+    "cuotaCasaAprox": 1.33
+   },
+   "min 15": {
+    "partidos": 1524,
+    "real": 69.9,
+    "esperadoCasa": 65.9,
+    "cuotaMinima": 1.43,
+    "cuotaCasaAprox": 1.43
+   },
+   "min 20": {
+    "partidos": 1281,
+    "real": 64.2,
+    "esperadoCasa": 59.9,
+    "cuotaMinima": 1.56,
+    "cuotaCasaAprox": 1.57
+   },
+   "min 25": {
+    "partidos": 1090,
+    "real": 57.9,
+    "esperadoCasa": 52.9,
+    "cuotaMinima": 1.73,
+    "cuotaCasaAprox": 1.78
+   },
+   "min 30": {
+    "partidos": 904,
+    "real": 49.2,
+    "esperadoCasa": 44.5,
+    "cuotaMinima": 2.03,
+    "cuotaCasaAprox": 2.12
+   },
+   "min 35": {
+    "partidos": 748,
+    "real": 38.6,
+    "esperadoCasa": 34.2,
+    "cuotaMinima": 2.59,
+    "cuotaCasaAprox": 2.76
+   }
+  }
+ },
+ "golesPorMinuto1T": [
+  0,
+  110,
+  164,
+  210,
+  217,
+  255,
+  264,
+  263,
+  253,
+  246,
+  265,
+  248,
+  245,
+  281,
+  292,
+  263,
+  254,
+  268,
+  257,
+  272,
+  268,
+  266,
+  266,
+  263,
+  265,
+  271,
+  244,
+  278,
+  268,
+  296,
+  277,
+  269,
+  304,
+  264,
+  302,
+  273,
+  261,
+  277,
+  284,
+  283,
+  287,
+  273,
+  285,
+  298,
+  314,
+  936
+ ]
+}
