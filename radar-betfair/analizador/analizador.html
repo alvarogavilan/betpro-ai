@@ -851,6 +851,7 @@ Responde SOLO con JSON: {"veredicto":"ENTRA"|"ESPERA"|"NO","probabilidad":númer
       for (const [k, t] of [['📊 Estadístico', v.estadistico], ['⚽ Directo', v.directo], ['🛡️ Riesgo', v.riesgo]]) if (t) ul.append(el('li', {}, el('b', { textContent: k + ': ' }), t));
       (v.a_favor || []).forEach((t) => ul.append(el('li', { textContent: '✅ ' + t }))); (v.en_contra || []).forEach((t) => ul.append(el('li', { textContent: '❌ ' + t })));
       box.append(ul); out.append(box);
+      $('status').textContent = `Comité: ${{ ENTRA: 'ENTRA', ESPERA: 'ESPERA', NO: 'NO ENTRES' }[vv]}${v.probabilidad ? ' · ' + pct(Math.min(0.97, Number(v.probabilidad))) : ''}${v.cuota_minima ? ' · entra si paga ≥ ' + Number(v.cuota_minima).toFixed(2) : ''}`;
     } catch (e) {
       out.textContent = ''; out.append(el('p', { className: 'note', textContent: e && e.code === 'rate_limited' ? 'Límite de uso alcanzado; prueba más tarde.' : 'El comité no ha podido responder. Usa el veredicto de arriba.' }));
     } finally { $('comiteBtn').disabled = false; }
@@ -981,8 +982,10 @@ Los córners son el icono de bandera, las tarjetas son los cuadrados rojo y amar
       set('coL', d.corners_local); set('coV', d.corners_visitante); set('apL', d.ataques_peligrosos_local); set('apV', d.ataques_peligrosos_visitante);
       $('c1h').value = d.cuota_gol_1a_parte ?? ''; $('cft').value = d.cuota_gol_partido ?? '';
       $('sample-note').textContent = 'Datos leídos de tu captura. Revísalos antes de apostar.';
-      $('status').textContent = typeof d.minuto === 'number' ? 'Listo.' : 'Listo. No se ve el minuto: escríbelo tú.';
+      $('status').textContent = typeof d.minuto === 'number' ? 'Listo. El comité está valorando el partido…' : 'Listo. No se ve el minuto: escríbelo tú y pulsa «Que lo valore el comité».';
       render();
+      // El comité valora solo, con todo el histórico, en cuanto se lee la captura.
+      if (typeof d.minuto === 'number' && ULTIMO) { $('comiteBtn').click(); setTimeout(() => $('comiteOut').scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
     } catch (e) {
       const code = e && e.code;
       $('status').textContent = code === 'not_granted' ? 'No has dado permiso para usar Claude en esta página. Rellena los datos a mano.'
