@@ -79,6 +79,7 @@ td.r,th.r{text-align:right}
 .tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 6px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.seg button{border:1px solid var(--soft);background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:13px}.seg button.on{background:var(--soft);color:var(--ink)}
+.estudio{display:none!important}
 .tabs button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .filon{border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .filon.top{border-left-color:var(--good);background:var(--good-bg)}
@@ -106,7 +107,7 @@ td.r,th.r{text-align:right}
     <div id="scanOut"></div>
   </section>
 
-  <section class="panel" id="directoReal">
+  <section class="panel estudio" id="directoReal">
     <h2>⏱️ Gol en la 1ª parte en directo · con el minuto real de cada gol</h2>
     <p class="note">23.504 partidos con la cuota de Bet365 antes del partido y el minuto exacto de cada gol (11 ligas, 2019–2026). Simulación: si sigue 0-0, se entra en el minuto en que la cuota en directo llega a la indicada (100 € por apuesta). Elegido con 2019–2022, comprobado a ciegas con 13.360 partidos de 2022–2026.</p>
     <div class="scroll"><table>
@@ -128,7 +129,7 @@ td.r,th.r{text-align:right}
     <p class="note">86.363 partidos de 65 competiciones (ligas y copas con equipos de categorías menores). Lo que falla 1 de cada 1.000 se paga a 1.001: no deja dinero. Con 0-0 al descanso hay gol en la 2ª parte el 76,9 % (cuota mínima 1.30); con 0-0 en el minuto 60, el 64,3 % (1.56).</p>
   </section>
 
-  <section class="panel" id="pruebaMetodo">
+  <section class="panel estudio" id="pruebaMetodo">
     <h2>🧪 Prueba de tu método (jul – nov 2026, a ciegas)</h2>
     <p class="note">3.240 situaciones reales de 0-0 en el minuto 15 o 20 en la biblioteca (temporada actual). Para cada una, la probabilidad se calculó <b>solo con partidos anteriores</b> (liga + histórico de los dos equipos + racha, como la app) y se apostaron 100 € a «gol en la 1ª parte».</p>
     <div class="scroll"><table>
@@ -146,7 +147,7 @@ td.r,th.r{text-align:right}
     <p class="note">Cuidado: se supone que te dan la cuota indicada; en estos partidos Bet365 suele poner 1.40–1.55 hacia el minuto 15. Muestra de 5 meses: tendencia buena, no garantía.</p>
   </section>
 
-  <section class="panel" id="cuadranteMetodo">
+  <section class="panel estudio" id="cuadranteMetodo">
     <h2>🗓 Cuadrante diario de tu método (jul – nov 2026, a ciegas)</h2>
     <p class="note">Cada día, todas las apuestas que el método habría marcado (0-0 hacia el minuto 12, probabilidad ≥ 66 %, liga apta), 100 € cada una, con lo que pasó de verdad. Toca un día para ver el detalle.</p>
     <div class="seg" id="cmVar"></div>
@@ -170,13 +171,13 @@ td.r,th.r{text-align:right}
     <div id="hOut"><p class="note">Cargando la biblioteca…</p></div>
   </section>
 
-  <section class="panel" id="reglaRapida" style="border:2px solid var(--good,#1a7f37)">
+  <section class="panel estudio" id="reglaRapida" style="border:2px solid var(--good,#1a7f37)">
     <h2>⚡ Regla rápida: gol en la 1ª parte (5 segundos, sin captura)</h2>
     <div class="filon top"><div><b>Entra solo si se cumplen las 5:</b><br>1️⃣ Partido de goles: liga/equipos que suelen marcar en la 1ª, o a 0-0 la cuota «1ª mitad más de 0.5» está en <b>1.50 o menos</b> pasado el minuto 15.<br>2️⃣ <b>5 o más remates</b> sumando los dos (en Bet365: «Remates / Remates a puerta», el primer número de cada lado).<br>3️⃣ Sigue <b>0-0</b>.<br>4️⃣ Minuto <b>30 o antes</b>.<br>5️⃣ Cuota <b>1.62 o más</b> → ganas a la larga. Entre 1.40 y 1.60 → quedas en tablas (≈ 0 %).</div></div>
     <p class="note">Consejo de velocidad: deja abierto el partido en Bet365 con el mercado «1ª mitad – Goles» marcado con ⭐; cuando se cumplan 1–4, espera a que la cuota suba a 1.62 (va subiendo cada minuto sin gol) y entra en ese momento. Sin la criba (pocos remates o partido normal), ninguna cuota compensa.</p>
   </section>
 
-  <section class="panel" id="criba">
+  <section class="panel estudio" id="criba">
     <h2>🔎 La criba del gol en la 1ª parte (con el minuto de cada tiro)</h2>
     <p class="note">1.551 partidos de las 5 grandes ligas con el minuto de cada remate (StatsBomb, datos abiertos) y la cuota del mercado antes del partido. Partidos que siguen 0-0 en cada minuto: ¿llega el gol antes del descanso?</p>
     <div class="scroll"><table>
@@ -190,7 +191,7 @@ td.r,th.r{text-align:right}
     <p class="note">Muestra pequeña (80–160 partidos por casilla): son tendencias, no certezas. Tus 4 de 4 encajan con esto: con la criba se acierta ~2 de cada 3 hacia el minuto 15–20.</p>
   </section>
 
-  <section class="panel" id="seguras">
+  <section class="panel estudio" id="seguras">
     <h2>🛡️ Casi nunca fallan · hoy</h2>
     <p class="note">Reglas probadas con <b>7,9 millones de apuestas ficticias de 100 €</b> (55.829 partidos, 22 ligas, 2019–2026): elegidas con 2019–2024 y comprobadas a ciegas en 2024–2026 con <b>97,5 % de acierto o más</b>. Se actualizan solas cada mañana y al día siguiente se marcan ✅/❌.</p>
     <div id="segurasOut"><p class="note">Cargando…</p></div>
@@ -214,7 +215,7 @@ td.r,th.r{text-align:right}
     <div class="tiles" id="picksTiles"></div>
   </section>
 
-  <section class="panel" id="filonesFutbol">
+  <section class="panel estudio" id="filonesFutbol">
     <h2>⚽ Filones del directo (17.992 partidos medidos)</h2>
     <div class="filon top"><h3>⭐ Favorito fuerte pierde por 1 al descanso → no pierde</h3>
       <div>Si el favorito claro (≥65 % antes del partido, cuota ≈1.50 o menos) se va al descanso perdiendo por un gol, termina empatando o ganando el <b>69,9 %</b>. La casa lo paga como si fuera ~58 % (cuota ~1.60). <b>Ventaja estimada +12 %.</b> Mercado: doble oportunidad del favorito. Cuota mínima <b>1.43</b>.</div></div>
@@ -231,17 +232,17 @@ td.r,th.r{text-align:right}
     <h2>💶 Valor de hoy: Bet365 paga más que Pinnacle</h2>
     <p class="note">La estrategia que aguanta 2020–2026 a ciegas. Se apuesta 100 € (o el 1 % de tu banca) <b>antes del partido</b> solo si Bet365 paga al menos un 3 % más que el precio justo de Pinnacle. Mira también William Hill: si paga más que Bet365, apuesta allí. Se actualiza sola cada mañana y al día siguiente se marca el resultado.</p>
     <div id="valorOut"><p class="note">Cargando…</p></div>
-    <div class="scroll"><table>
+    <div class="scroll estudio"><table>
       <tr><th>Casas usadas (1X2, umbral 3 %, 2020–2026)</th><th class="r">Apuestas</th><th class="r">Beneficio</th><th class="r">Meses + / −</th><th class="r">Mes bueno / malo</th></tr>
       <tr><td>Solo Bet365</td><td class="r num">1.890</td><td class="r num good">+8.002 € (+4,2 %)</td><td class="r num">29 / 35</td><td class="r num">+931 / −542</td></tr>
       <tr><td><b>Bet365 + William Hill</b> (la mejor de las dos)</td><td class="r num">2.547</td><td class="r num good"><b>+17.228 € (+6,8 %)</b></td><td class="r num"><b>35 / 30</b></td><td class="r num"><b>+1.028 / −625</b></td></tr>
       <tr><td>Bet365 + William Hill + bwin</td><td class="r num">2.736</td><td class="r num good">+17.156 € (+6,3 %)</td><td class="r num">34 / 31</td><td class="r num">+1.122 / −677</td></tr>
       <tr><td>Añadir Betfair Exchange (con comisión)</td><td class="r num">—</td><td class="r num bad">resta 2.000–3.000 €</td><td class="r num">—</td><td class="r num">—</td></tr>
     </table></div>
-    <p class="note">Bet365 + William Hill por año: 2020 −1.262 (desde agosto) · 2021 +2.181 · 2022 +4.912 · 2023 +703 · 2024 +6.403 · 2025 +3.336 · 2026 +955 (sin datos de William Hill desde mediados de 2025). Casino Barcelona no tiene histórico público. En Betfair Exchange las cuotas ya están al precio justo: cuando parece que «paga más» suele ser una cuota sin liquidez. Las casas limitan a quien apuesta siempre con valor.</p>
+    <p class="note estudio">Bet365 + William Hill por año: 2020 −1.262 (desde agosto) · 2021 +2.181 · 2022 +4.912 · 2023 +703 · 2024 +6.403 · 2025 +3.336 · 2026 +955 (sin datos de William Hill desde mediados de 2025). Casino Barcelona no tiene histórico público. En Betfair Exchange las cuotas ya están al precio justo: cuando parece que «paga más» suele ser una cuota sin liquidez. Las casas limitan a quien apuesta siempre con valor.</p>
   </section>
 
-  <section class="panel" id="tenisValor">
+  <section class="panel estudio" id="tenisValor">
     <h2>🎾 Tenis: Bet365 contra Pinnacle, 2020–2026</h2>
     <p class="note">23.608 partidos ATP y WTA de tennis-data.co.uk con cuotas de Bet365 y Pinnacle (faltan ATP 2023 y WTA 2020; en 2026 Pinnacle solo aparece en enero). Cada año la regla se elige <b>solo con los años anteriores</b> y se aplica a ciegas. 100 € por apuesta.</p>
     <div class="scroll"><table>
@@ -256,7 +257,7 @@ td.r,th.r{text-align:right}
     <div class="filon"><h3>Conclusión</h3><div>Con 6 años el tenis <b>gana poco y de forma irregular</b>: +2,3 % a ciegas, 2 años buenos y 2 malos, 24 meses en positivo y 21 en negativo; con el 1 % de la banca, 5.000 € pasan a 5.495 €. Mirando hacia atrás, «ventaja ≥3 % y cuota ≤3» habría ganado 5 de 6 años (+6,4 %), pero el método a ciegas no la habría elegido a tiempo. Es una ayuda pequeña, muy por detrás del fútbol con Bet365 + William Hill (+6,8 %, 6 de 7 años en positivo). Además, en 2026 tennis-data ya no trae cuotas de Pinnacle, así que no se puede seguir haciendo de forma automática.</div></div>
   </section>
 
-  <section class="panel" id="banca">
+  <section class="panel estudio" id="banca">
     <h2>🏦 Bet365 + William Hill: ganancias y banca (ago 2020 – nov 2026)</h2>
     <p class="note">38 ligas de fútbol (22 principales + 16 extra desde 2025), 2.796 apuestas de valor: se apuesta en la casa que pague más (Bet365 o William Hill) solo si supera en ≥3 % el precio justo de Pinnacle. Aciertan el 25,5 % a cuota media 4,94.</p>
     <div class="scroll"><table>
@@ -276,7 +277,7 @@ td.r,th.r{text-align:right}
     <p class="note">Otros deportes: no hay históricos públicos con cuotas de Bet365 ni de William Hill en tenis, baloncesto, hockey, NFL, dardos ni eSports, así que no se pueden calcular estas ganancias para ellos. Peor racha con el 1 %: la banca llegó a caer un 45 % antes de recuperarse.</p>
   </section>
 
-  <section class="panel" id="cartera">
+  <section class="panel estudio" id="cartera">
     <h2>🧭 La clave: prepartido + directo, todo mezclado (2020–2026)</h2>
     <p class="note">191 estrategias candidatas (valor prepartido, gol en la 1ª parte en directo con minuto real, 2ª parte según el descanso, prepartido + directo, tenis, NBA, NHL, MLB, NFL), 455.549 apuestas posibles de 100 €. Cada 1 de julio se eligen <b>solo con el pasado</b> las que ganaban y se juegan la temporada siguiente.</p>
     <div class="scroll"><table>
@@ -293,7 +294,7 @@ td.r,th.r{text-align:right}
     <p class="note">* 2020 desde julio. Peor racha acumulada: −3.634 €. Bet365 puede limitar la cuenta si se apuesta siempre así.</p>
   </section>
 
-  <section class="panel" id="comite">
+  <section class="panel estudio" id="comite">
     <h2>🧑‍⚖️ Árbitro y remontadas en tenis</h2>
     <div class="scroll"><table>
       <tr><th>Árbitros (elegidos con 2019–2022, a ciegas 2022–2026)</th><th class="r">Partidos</th><th class="r">Más de 3.5 amarillas</th></tr>
@@ -312,7 +313,7 @@ td.r,th.r{text-align:right}
     <p class="note">El árbitro influye en las tarjetas (±5 puntos), pero no en los goles. En tenis, el gran favorito que pierde el 1er set remonta 6 de cada 10: solo vale si en directo lo pagan a más de 1.68. No hay cuotas de directo históricas para comprobar si se paga más.</p>
   </section>
 
-  <section class="panel" id="partes">
+  <section class="panel estudio" id="partes">
     <h2>🧩 Lo que pasa en la 1ª parte → lo que pasa en el partido</h2>
     <p class="note">Goles: 55.829 partidos con cuota de Bet365 (2019–2026), patrones elegidos con 2019–2022 y comprobados a ciegas en 2022–2026. Tarjetas: minuto de cada tarjeta en 76.286 partidos de liga y copa.</p>
     <div class="scroll"><table>
@@ -345,7 +346,7 @@ td.r,th.r{text-align:right}
     <p class="note">Ninguna forma de repartir el dinero convierte una apuesta perdedora en ganadora: solo cambia cuánto sube y cuánto puede caer. Para tener más días en positivo hay que apostar a cuotas bajas, y entonces se gana menos y cada fallo duele más. La martingala parece funcionar hasta que llega una racha de 6–7 fallos: entonces lo pierde todo.</p>
   </section>
 
-  <section class="panel" id="rotacion">
+  <section class="panel estudio" id="rotacion">
     <h2>🔄 Rotar cada mes al deporte que mejor va (consenso)</h2>
     <p class="note">191 estrategias de 8 deportes (fútbol, tenis, NBA, NHL, MLB, NFL, props, eSports) con cuota real, oct 2024 – nov 2026. Cada mes se elige qué apostar <b>solo con los meses anteriores</b>. 100 € por apuesta.</p>
     <div class="scroll"><table>
@@ -359,7 +360,7 @@ td.r,th.r{text-align:right}
     <div class="filon"><h3>Por qué falla</h3><div>Que el baloncesto o el tenis vayan bien un mes no dice nada del siguiente: las rachas son azar y el margen de la casa (4–7 %) se cobra siempre. Rotar o «seguir lo que funciona» pierde justo ese margen, y gana menos meses que apostar al azar. No hay cuotas históricas públicas de dardos, tenis de mesa ni de eSports más allá de 30 días: ningún método de esos deportes se puede demostrar.</div></div>
   </section>
 
-  <section class="panel" id="anios">
+  <section class="panel estudio" id="anios">
     <h2>📈 Años mes a mes: ¿se puede ganar TODOS los meses?</h2>
     <p class="note">750.086 apuestas posibles con cuota real (22 ligas, julio 2019 – noviembre 2026), 100 € cada una. Cada temporada se elige la regla <b>solo con lo anterior</b> y se aplica a ciegas a la siguiente.</p>
     <div class="seg" id="aVar"></div>
@@ -374,7 +375,7 @@ td.r,th.r{text-align:right}
     <p class="note">Simulación con las 2.039 apuestas reales de la estrategia (4.000 meses por fila). Ganar casi todos los meses solo se consigue con miles de apuestas con ventaja al mes, y las casas limitan mucho antes a quien apuesta así. Ninguna combinación «gana siempre»: quien lo prometa está enseñando solo sus meses buenos.</p>
   </section>
 
-  <section class="panel" id="mesTodo">
+  <section class="panel estudio" id="mesTodo">
     <h2>📆 Un mes con TODOS los deportes, a ciegas (26 oct – 25 nov 2026)</h2>
     <p class="note">Fútbol, tenis ATP/WTA, NBA, NHL, NFL, props de jugadores (Pinnacle) y todo con cuota real de mercado. Cada estrategia se eligió <b>solo con el pasado</b> (≈1 millón de apuestas ficticias de 100 €) entre miles de grupos (favorito/no favorito, local/visitante, franja de probabilidad, movimiento de la línea, nivel, superficie…) y se aplicó tal cual al mes. Toca un día para ver el detalle.</p>
     <div class="tiles" id="mTiles"></div>
@@ -399,7 +400,7 @@ td.r,th.r{text-align:right}
     <p class="note">Apostando a todo se pierde justo el margen de la casa. Los grupos que ganaban en el pasado casi nunca aguantan a ciegas (NBA 0 de 12, props 0 de 8). Lo único que ha resistido varias pruebas es <b>buscar la cuota que paga más que el precio justo del mercado</b> (valor contra Pinnacle en fútbol: +3,5 % en 4 años). Aun así, en tenis la mejor cuota entre 23 casas ganó un +4–7 % en 2025 y perdió en 2026. No hay historiales públicos de tipsters verificados; los que venden «aciertos garantizados» no publican sus fallos.</p>
   </section>
 
-  <section class="panel" id="cuadrante">
+  <section class="panel estudio" id="cuadrante">
     <h2>🗓 Cuadrante: apuesta de valor (prueba a ciegas 2022–2026)</h2>
     <p class="note">Bet365 contra Pinnacle (la casa más afilada): se apuestan 100 € en Bet365 solo cuando paga al menos un 3 % más que la probabilidad real que marca Pinnacle. Umbral elegido con 2019–2022 y aplicado a ciegas en 26.158 partidos de 2022–2026, con cuotas reales.</p>
     <div class="tiles" id="vTiles"></div>
@@ -410,7 +411,7 @@ td.r,th.r{text-align:right}
     <p class="note">Ojo: acierta solo ~1 de cada 4 (cuotas medias de 5), con rachas malas de hasta −4.800 €; gana a largo plazo, no cada día. Bet365 suele limitar las cuentas que apuestan así.</p>
   </section>
 
-  <section class="panel" id="garantia">
+  <section class="panel estudio" id="garantia">
     <h2>🔒 ¿Existe la apuesta con garantía? (56.010 partidos, 2019–2026)</h2>
     <p class="note">100 € por apuesta con la cuota real de Bet365, como si se hubiera apostado así 7 años seguidos.</p>
     <div class="scroll"><table>
@@ -427,7 +428,7 @@ td.r,th.r{text-align:right}
       <div class="note">En tiempo real hay muchas más (duran minutos), pero para cazarlas hace falta un programa de pago vigilando las cuotas y las casas limitan a quien lo hace.</div></div>
   </section>
 
-  <section class="panel" id="quinielas">
+  <section class="panel estudio" id="quinielas">
     <h2>📊 Quinielas a ciegas (1 ago – 25 nov 2026)</h2>
     <p class="note">Cada día, los 10 pronósticos más probables de cada mercado, hechos solo con lo que se sabía antes del partido. 100 € por pronóstico. 2.679 partidos de 22 ligas. * = cuota estimada (la que pondría la casa); el resto, cuota real de Bet365.</p>
     <div class="scroll"><table>
@@ -471,7 +472,7 @@ td.r,th.r{text-align:right}
     <p class="note" id="hoyNote">Cargando la biblioteca…</p>
   </section>
 
-  <section class="panel" id="filones">
+  <section class="panel estudio" id="filones">
     <h2>🎾 Filones del tenis (medidos con datos reales)</h2>
     <p class="note">24.975 partidos de ATP, WTA, Challenger e ITF (dic 2025 – jun 2026), con los rankings de antes de cada partido. Igual que en fútbol: un % alto solo da dinero si la cuota paga más que la «cuota mínima».</p>
     <div class="filon top"><h3>⭐ El «tapado» gana el 1er set → gana el partido</h3>
