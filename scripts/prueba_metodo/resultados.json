@@ -1,0 +1,602 @@
+{
+ "partidosEvaluados": 1223,
+ "situaciones": 3240,
+ "resultados": {
+  "min 15 · prob ≥ 0 %": {
+   "apuestas": 1751,
+   "acierto": 63.0,
+   "probMedia": 59.2,
+   "cuotaMinima": 1.59,
+   "cuota 1.44": {
+    "beneficio": -16124,
+    "roi": -9.2,
+    "meses": {
+     "202607": -648,
+     "202608": -2244,
+     "202609": -3760,
+     "202610": -2244,
+     "202611": -7228
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": -9500,
+    "roi": -5.4,
+    "meses": {
+     "202607": -600,
+     "202608": -1200,
+     "202609": -2350,
+     "202610": -150,
+     "202611": -5200
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": 1540,
+    "roi": 0.9,
+    "meses": {
+     "202607": -520,
+     "202608": 540,
+     "202609": 0,
+     "202610": 3340,
+     "202611": -1820
+    },
+    "mesesPositivos": 3,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": 12580,
+    "roi": 7.2,
+    "meses": {
+     "202607": -440,
+     "202608": 2280,
+     "202609": 2350,
+     "202610": 6830,
+     "202611": 1560
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   }
+  },
+  "min 15 · prob ≥ 55 %": {
+   "apuestas": 1225,
+   "acierto": 66.0,
+   "probMedia": 62.3,
+   "cuotaMinima": 1.52,
+   "cuota 1.44": {
+    "beneficio": -6148,
+    "roi": -5.0,
+    "meses": {
+     "202607": 20,
+     "202608": -1312,
+     "202609": -1892,
+     "202610": 248,
+     "202611": -3212
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": -1300,
+    "roi": -1.1,
+    "meses": {
+     "202607": 50,
+     "202608": -400,
+     "202609": -800,
+     "202610": 1850,
+     "202611": -2000
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": 6780,
+    "roi": 5.5,
+    "meses": {
+     "202607": 100,
+     "202608": 1120,
+     "202609": 1020,
+     "202610": 4520,
+     "202611": 20
+    },
+    "mesesPositivos": 5,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": 14860,
+    "roi": 12.1,
+    "meses": {
+     "202607": 150,
+     "202608": 2640,
+     "202609": 2840,
+     "202610": 7190,
+     "202611": 2040
+    },
+    "mesesPositivos": 5,
+    "mesesTotales": 5
+   }
+  },
+  "min 15 · prob ≥ 60 %": {
+   "apuestas": 817,
+   "acierto": 68.3,
+   "probMedia": 64.7,
+   "cuotaMinima": 1.46,
+   "cuota 1.44": {
+    "beneficio": -1348,
+    "roi": -1.6,
+    "meses": {
+     "202607": -56,
+     "202608": -724,
+     "202609": -500,
+     "202610": 744,
+     "202611": -812
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": 2000,
+    "roi": 2.4,
+    "meses": {
+     "202607": -50,
+     "202608": -100,
+     "202609": 250,
+     "202610": 1800,
+     "202611": 100
+    },
+    "mesesPositivos": 3,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": 7580,
+    "roi": 9.3,
+    "meses": {
+     "202607": -40,
+     "202608": 940,
+     "202609": 1500,
+     "202610": 3560,
+     "202611": 1620
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": 13160,
+    "roi": 16.1,
+    "meses": {
+     "202607": -30,
+     "202608": 1980,
+     "202609": 2750,
+     "202610": 5320,
+     "202611": 3140
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   }
+  },
+  "min 15 · prob ≥ 65 %": {
+   "apuestas": 369,
+   "acierto": 71.5,
+   "probMedia": 67.6,
+   "cuotaMinima": 1.4,
+   "cuota 1.44": {
+    "beneficio": 1116,
+    "roi": 3.0,
+    "meses": {
+     "202607": -56,
+     "202608": -64,
+     "202609": -4,
+     "202610": 608,
+     "202611": 632
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": 2700,
+    "roi": 7.3,
+    "meses": {
+     "202607": -50,
+     "202608": 200,
+     "202609": 350,
+     "202610": 1100,
+     "202611": 1100
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": 5340,
+    "roi": 14.5,
+    "meses": {
+     "202607": -40,
+     "202608": 640,
+     "202609": 940,
+     "202610": 1920,
+     "202611": 1880
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": 7980,
+    "roi": 21.6,
+    "meses": {
+     "202607": -30,
+     "202608": 1080,
+     "202609": 1530,
+     "202610": 2740,
+     "202611": 2660
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   }
+  },
+  "min 15 · prob ≥ 70 %": {
+   "apuestas": 42,
+   "acierto": 71.4,
+   "probMedia": 72.0,
+   "cuotaMinima": 1.4,
+   "cuota 1.44": {
+    "beneficio": 120,
+    "roi": 2.9,
+    "meses": {
+     "202609": 64,
+     "202610": 60,
+     "202611": -4
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 3
+   },
+   "cuota 1.50": {
+    "beneficio": 300,
+    "roi": 7.1,
+    "meses": {
+     "202609": 100,
+     "202610": 150,
+     "202611": 50
+    },
+    "mesesPositivos": 3,
+    "mesesTotales": 3
+   },
+   "cuota 1.60": {
+    "beneficio": 600,
+    "roi": 14.3,
+    "meses": {
+     "202609": 160,
+     "202610": 300,
+     "202611": 140
+    },
+    "mesesPositivos": 3,
+    "mesesTotales": 3
+   },
+   "cuota 1.70": {
+    "beneficio": 900,
+    "roi": 21.4,
+    "meses": {
+     "202609": 220,
+     "202610": 450,
+     "202611": 230
+    },
+    "mesesPositivos": 3,
+    "mesesTotales": 3
+   }
+  },
+  "min 20 · prob ≥ 0 %": {
+   "apuestas": 1489,
+   "acierto": 56.5,
+   "probMedia": 53.1,
+   "cuotaMinima": 1.77,
+   "cuota 1.44": {
+    "beneficio": -27652,
+    "roi": -18.6,
+    "meses": {
+     "202607": -736,
+     "202608": -4532,
+     "202609": -6224,
+     "202610": -5676,
+     "202611": -10484
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": -22600,
+    "roi": -15.2,
+    "meses": {
+     "202607": -700,
+     "202608": -3800,
+     "202609": -5150,
+     "202610": -4050,
+     "202611": -8900
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": -14180,
+    "roi": -9.5,
+    "meses": {
+     "202607": -640,
+     "202608": -2580,
+     "202609": -3360,
+     "202610": -1340,
+     "202611": -6260
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": -5760,
+    "roi": -3.9,
+    "meses": {
+     "202607": -580,
+     "202608": -1360,
+     "202609": -1570,
+     "202610": 1370,
+     "202611": -3620
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 5
+   }
+  },
+  "min 20 · prob ≥ 55 %": {
+   "apuestas": 566,
+   "acierto": 62.5,
+   "probMedia": 59.3,
+   "cuotaMinima": 1.6,
+   "cuota 1.44": {
+    "beneficio": -5624,
+    "roi": -9.9,
+    "meses": {
+     "202607": -56,
+     "202608": -1316,
+     "202609": -1280,
+     "202610": -1184,
+     "202611": -1788
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.50": {
+    "beneficio": -3500,
+    "roi": -6.2,
+    "meses": {
+     "202607": -50,
+     "202608": -950,
+     "202609": -800,
+     "202610": -500,
+     "202611": -1200
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 5
+   },
+   "cuota 1.60": {
+    "beneficio": 40,
+    "roi": 0.1,
+    "meses": {
+     "202607": -40,
+     "202608": -340,
+     "202609": 0,
+     "202610": 640,
+     "202611": -220
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 5
+   },
+   "cuota 1.70": {
+    "beneficio": 3580,
+    "roi": 6.3,
+    "meses": {
+     "202607": -30,
+     "202608": 270,
+     "202609": 800,
+     "202610": 1780,
+     "202611": 760
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 5
+   }
+  },
+  "min 20 · prob ≥ 60 %": {
+   "apuestas": 215,
+   "acierto": 63.7,
+   "probMedia": 62.3,
+   "cuotaMinima": 1.57,
+   "cuota 1.44": {
+    "beneficio": -1772,
+    "roi": -8.2,
+    "meses": {
+     "202608": -464,
+     "202609": -556,
+     "202610": -420,
+     "202611": -332
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 4
+   },
+   "cuota 1.50": {
+    "beneficio": -950,
+    "roi": -4.4,
+    "meses": {
+     "202608": -350,
+     "202609": -400,
+     "202610": -150,
+     "202611": -50
+    },
+    "mesesPositivos": 0,
+    "mesesTotales": 4
+   },
+   "cuota 1.60": {
+    "beneficio": 420,
+    "roi": 2.0,
+    "meses": {
+     "202608": -160,
+     "202609": -140,
+     "202610": 300,
+     "202611": 420
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 4
+   },
+   "cuota 1.70": {
+    "beneficio": 1790,
+    "roi": 8.3,
+    "meses": {
+     "202608": 30,
+     "202609": 120,
+     "202610": 750,
+     "202611": 890
+    },
+    "mesesPositivos": 4,
+    "mesesTotales": 4
+   }
+  },
+  "min 20 · prob ≥ 65 %": {
+   "apuestas": 20,
+   "acierto": 65.0,
+   "probMedia": 66.7,
+   "cuotaMinima": 1.54,
+   "cuota 1.44": {
+    "beneficio": -128,
+    "roi": -6.4,
+    "meses": {
+     "202609": -56,
+     "202610": 8,
+     "202611": -80
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 3
+   },
+   "cuota 1.50": {
+    "beneficio": -50,
+    "roi": -2.5,
+    "meses": {
+     "202609": -50,
+     "202610": 50,
+     "202611": -50
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 3
+   },
+   "cuota 1.60": {
+    "beneficio": 80,
+    "roi": 4.0,
+    "meses": {
+     "202609": -40,
+     "202610": 120,
+     "202611": 0
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 3
+   },
+   "cuota 1.70": {
+    "beneficio": 210,
+    "roi": 10.5,
+    "meses": {
+     "202609": -30,
+     "202610": 190,
+     "202611": 50
+    },
+    "mesesPositivos": 2,
+    "mesesTotales": 3
+   }
+  },
+  "min 20 · prob ≥ 70 %": {
+   "apuestas": 1,
+   "acierto": 100.0,
+   "probMedia": 71.4,
+   "cuotaMinima": 1.0,
+   "cuota 1.44": {
+    "beneficio": 44,
+    "roi": 44.0,
+    "meses": {
+     "202611": 44
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 1
+   },
+   "cuota 1.50": {
+    "beneficio": 50,
+    "roi": 50.0,
+    "meses": {
+     "202611": 50
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 1
+   },
+   "cuota 1.60": {
+    "beneficio": 60,
+    "roi": 60.0,
+    "meses": {
+     "202611": 60
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 1
+   },
+   "cuota 1.70": {
+    "beneficio": 70,
+    "roi": 70.0,
+    "meses": {
+     "202611": 70
+    },
+    "mesesPositivos": 1,
+    "mesesTotales": 1
+   }
+  }
+ },
+ "calibracionMin15": {
+  "55-60 %": {
+   "partidos": 408,
+   "real": 61.3
+  },
+  "60-65 %": {
+   "partidos": 448,
+   "real": 65.6
+  },
+  "65-70 %": {
+   "partidos": 327,
+   "real": 71.6
+  },
+  "70 %+": {
+   "partidos": 42,
+   "real": 71.4
+  },
+  "<55 %": {
+   "partidos": 526,
+   "real": 56.3
+  }
+ },
+ "ligasMin15Prob65": {
+  "Germany - Regionalliga North": {
+   "apuestas": 83,
+   "acierto": 67.5
+  },
+  "Netherlands - Eerste Divisie": {
+   "apuestas": 80,
+   "acierto": 70.0
+  },
+  "Netherlands - Tweede Divisie": {
+   "apuestas": 69,
+   "acierto": 76.8
+  },
+  "Slovakia - 2. liga": {
+   "apuestas": 50,
+   "acierto": 76.0
+  },
+  "Czech Republic - 3. CFL - Group B": {
+   "apuestas": 32,
+   "acierto": 75.0
+  },
+  "Germany - 3. Liga": {
+   "apuestas": 32,
+   "acierto": 59.4
+  },
+  "Czech Republic - 3. CFL - Group A": {
+   "apuestas": 23,
+   "acierto": 78.3
+  }
+ }
+}
