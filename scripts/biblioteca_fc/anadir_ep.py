@@ -27,7 +27,12 @@ tcol = "name" if "name" in T.columns else T.columns[1]
 tname = dict(zip(T["id"], T[tcol]))
 x = f[(f.is_played) & (f.date_utc >= "2022-07-01")].merge(m, left_on="id", right_on="fixture_id", how="left")
 nuevas, nuevos = 0, 0
-nombres_ya = {e[0] for e in fc["equipos"]}   # solo los de las otras fuentes (antes de añadir nada)
+def nn(x):   # nombre normalizado: sin acentos, minúsculas, sin siglas de club
+    x = norm(x); return " ".join(w for w in x.split() if w not in ("fc", "fk", "sk", "nk", "cf", "sc", "ac", "afc", "club", "cd", "ud", "sd", "sv", "bk", "if", "ik"))
+nombres_ya = {nn(e[0]) for e in fc["equipos"]}   # solo los de las otras fuentes (antes de añadir nada)
+def ya_esta(n):
+    n = nn(n)
+    return n in nombres_ya or any(len(w) >= 5 and w in nombres_ya for w in [n.split()[0] if n else ""]) 
 eid = {(e[1], e[0]): i for i, e in enumerate(fc["equipos"])}
 for lid, g in x.groupby("league_id"):
     info = L[L.id == lid].iloc[0]
@@ -44,7 +49,7 @@ for lid, g in x.groupby("league_id"):
     tam = defaultdict(int); eqs = defaultdict(set)
     for r in g.itertuples(): k_ = raiz(r.home_team_id); tam[k_] += 1; eqs[k_] |= {r.home_team_id, r.away_team_id}
     # el grupo más grande que NO esté ya en la biblioteca con otra fuente (si la mezcla trae otra liga ya cubierta, se descarta esa parte)
-    validos = [k_ for k_ in sorted(tam, key=tam.get, reverse=True) if tam[k_] >= 60 and sum(1 for t in eqs[k_] if tname.get(t) in nombres_ya) / len(eqs[k_]) <= 0.6]
+    validos = [k_ for k_ in sorted(tam, key=tam.get, reverse=True) if tam[k_] >= 60 and sum(1 for t in eqs[k_] if ya_esta(tname.get(t, ""))) / len(eqs[k_]) <= 0.5]
     if not validos: print("  ya cubierta:", info["country"], info["name"]); continue
     principal = validos[0]
     if len(tam) > 1: print("  mezcla en", info["country"], info["name"], "-> me quedo con", tam[principal], "de", sum(tam.values()), "partidos")

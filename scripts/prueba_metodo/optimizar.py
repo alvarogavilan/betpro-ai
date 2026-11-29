@@ -6,7 +6,10 @@ import json, sys, itertools
 from collections import defaultdict
 FC, OUT = sys.argv[1:3]
 fc = json.load(open(FC, encoding="utf-8"))
-P = sorted([p for p in fc["partidos"] if p[4] is not None], key=lambda p: p[1])
+import re, unicodedata
+def _n(x): return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", str(x)).encode("ascii", "ignore").decode().lower()).strip()
+CLUB = [f"{_n(fc['ligas'][l]['pais'])}|{_n(n)}" for n, l in fc["equipos"]]   # mismo club en varias ligas de su país = un historial
+P = sorted([[p[0], p[1], CLUB[p[2]], CLUB[p[3]]] + p[4:] for p in fc["partidos"] if p[4] is not None], key=lambda p: p[1])
 def primer(p):
     if p[8] is None: return None
     return 999 if p[8] == "" else min(int(x) for x in p[8].split(","))
