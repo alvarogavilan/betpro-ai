@@ -769,8 +769,8 @@ td.r,th.r{text-align:right}
     const qq = fcNorm(String(q).split(' · ')[0]); if (qq.length < 3) return null;
     let best = null, bs = 0;
     const filial = (x) => /\b(ii|iii|b|u19|u21|u23|reserves?|youth|women|w)\b/.test(x);
-    FC.equipos.forEach(([n], i) => { const nn = fcNorm(n); if (nn.length < 3 || filial(nn) !== filial(qq)) return; let sc = nn === qq ? 3 : nn.startsWith(qq) || qq.startsWith(nn) ? 2 : (nn.length >= 4 && qq.includes(nn)) || nn.includes(qq) ? 1 : 0; if (sc > bs || (sc === bs && sc && (FCidx.get(i) || []).length > (FCidx.get(best) || []).length)) { bs = sc; best = i; } });
-    if (bs && bs < 3) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(best);
+    FC.equipos.forEach(([n], i) => { const nn = fcNorm(n); if (nn.length < 3 || filial(nn) !== filial(qq)) return; let sc = nn === qq ? 3 : nn.startsWith(qq) || qq.startsWith(nn) ? 2 : (nn.length >= 4 && qq.includes(nn)) || nn.includes(qq) ? 1 : 0; const base = sc; if (sc) { const Lg = FC.ligas[FC.equipos[i][1]]; if (Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) sc += 1.5; if (/cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(Lg.nombre) || /world|europe|international|south-america|asia|africa/i.test(Lg.pais)) sc -= 1; } if (sc > bs || (sc === bs && sc && (FCidx.get(i) || []).length > (FCidx.get(best) || []).length)) { bs = sc; best = i; fcBuscar.base = base; } });
+    if (bs && fcBuscar.base < 3) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(best);
     return bs ? best : null;
   }
   const g1 = (p) => (p[4] == null ? null : p[4] + p[5]);

@@ -25,9 +25,10 @@ export function buscarEquipo(B, nombre, pais) {
     const nn = B.nombres[i]; if (nn.length < 3 || filial(nn) !== filial(q)) return;
     let sc = nn === q ? 3 : nn.startsWith(q) || q.startsWith(nn) ? 2 : (nn.length >= 4 && q.includes(nn)) || nn.includes(q) ? 1 : 0;
     if (sc && pais && norm(B.FC.ligas[l].pais) === norm(pais)) sc += 0.5;
+    if (sc) { const Lg = B.FC.ligas[l]; if (Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) sc += 1.5; if (/cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(Lg.nombre) || /world|europe|international|south-america|asia|africa/i.test(Lg.pais)) sc -= 1; }   // ligas con datos de 1ª parte antes que copas
     if (sc > bs || (sc === bs && sc && (B.idx.get(i) || []).length > (B.idx.get(best) || []).length)) { bs = sc; best = i; }
   });
-  return bs >= (pais ? 1.5 : 2) ? best : null;   // exige parecido claro (o mismo país)
+  return bs >= (pais ? 1.5 : 2) ? best : null;   // (las ligas con datos suman 1,5)   // exige parecido claro (o mismo país)
 }
 const conHT = (p) => p[4] != null, g1 = (p) => p[4] + p[5];
 function cero(p, m) { if (p[8] == null) return null; const mins = p[8] ? p[8].split(',').map(Number) : []; return !mins.slice(0, g1(p)).some((x) => x < m); }
