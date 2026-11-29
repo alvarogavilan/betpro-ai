@@ -1,8 +1,8 @@
 name: Avisos gol 1ª parte (método probado)
 
 on:
-  schedule:
-    - cron: '*/15 9-22 * * *'   # cada 15 minutos, 9:00-22:45 UTC (10:00-23:45 en España)
+  # Se activará cada 15 minutos (cron '*/15 9-22 * * *') en cuanto existan los secretos
+  # BETPRO_API_FOOTBALL_KEY, BETPRO_ALERT_BOT_TOKEN y BETPRO_ALERT_CHAT_ID (comprobado el 29/11/2026: vacíos).
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,6 @@ jobs:
   avisar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: production
     env:
       API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY || secrets.API_SPORTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
