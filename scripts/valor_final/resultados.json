@@ -1,0 +1,1130 @@
+{
+ "desde": "2020-08",
+ "umbralExtras": "3 %",
+ "entrenoExtras": {
+  "2 %": {
+   "apuestas": 0,
+   "roi": null
+  },
+  "3 %": {
+   "apuestas": 0,
+   "roi": null
+  },
+  "5 %": {
+   "apuestas": 0,
+   "roi": null
+  },
+  "8 %": {
+   "apuestas": 0,
+   "roi": null
+  },
+  "12 %": {
+   "apuestas": 0,
+   "roi": null
+  }
+ },
+ "principales": {
+  "apuestas": 2549,
+  "acierto": 25.1,
+  "cuotaMedia": 5.0,
+  "beneficio": 17528,
+  "roi": 6.88,
+  "mesesPositivos": 36,
+  "mesesNegativos": 29,
+  "mediaMesBueno": 1000,
+  "mediaMesMalo": -637,
+  "porAnio": {
+   "2020": -962,
+   "2021": 2181,
+   "2022": 4912,
+   "2023": 703,
+   "2024": 6403,
+   "2025": 3336,
+   "2026": 955
+  },
+  "meses": {
+   "2020-08": 10,
+   "2020-09": -85,
+   "2020-10": -240,
+   "2020-11": 310,
+   "2020-12": -957,
+   "2021-01": -1025,
+   "2021-02": -85,
+   "2021-03": 1896,
+   "2021-04": -2195,
+   "2021-05": -351,
+   "2021-07": 665,
+   "2021-08": 785,
+   "2021-09": 2295,
+   "2021-10": -1295,
+   "2021-11": 831,
+   "2021-12": 660,
+   "2022-01": 38,
+   "2022-02": 219,
+   "2022-03": 2086,
+   "2022-04": 421,
+   "2022-05": 1140,
+   "2022-07": 175,
+   "2022-08": -1567,
+   "2022-09": -565,
+   "2022-10": 2845,
+   "2022-11": -1055,
+   "2022-12": 1175,
+   "2023-01": 976,
+   "2023-02": -739,
+   "2023-03": 175,
+   "2023-04": -68,
+   "2023-05": -450,
+   "2023-08": 354,
+   "2023-09": 796,
+   "2023-10": -1160,
+   "2023-11": 751,
+   "2023-12": 68,
+   "2024-01": 380,
+   "2024-02": 3425,
+   "2024-03": -740,
+   "2024-04": -170,
+   "2024-05": -2110,
+   "2024-06": -300,
+   "2024-07": -200,
+   "2024-08": 3610,
+   "2024-09": 735,
+   "2024-10": -277,
+   "2024-11": 915,
+   "2024-12": 1135,
+   "2025-01": -437,
+   "2025-02": 2965,
+   "2025-03": 877,
+   "2025-04": 1175,
+   "2025-05": 300,
+   "2025-06": -200,
+   "2025-08": -110,
+   "2025-09": -490,
+   "2025-10": -354,
+   "2025-11": -415,
+   "2025-12": 25,
+   "2026-01": -300,
+   "2026-08": -520,
+   "2026-09": 65,
+   "2026-10": 1560,
+   "2026-11": 150
+  }
+ },
+ "extras": {
+  "apuestas": 247,
+  "acierto": 29.1,
+  "cuotaMedia": 4.24,
+  "beneficio": 1373,
+  "roi": 5.56,
+  "mesesPositivos": 1,
+  "mesesNegativos": 3,
+  "mediaMesBueno": 3427,
+  "mediaMesMalo": -685,
+  "porAnio": {
+   "2025": 1373
+  },
+  "meses": {
+   "2025-08": 3427,
+   "2025-09": -773,
+   "2025-10": -1081,
+   "2025-12": -200
+  }
+ },
+ "total": {
+  "apuestas": 2796,
+  "acierto": 25.5,
+  "cuotaMedia": 4.94,
+  "beneficio": 18901,
+  "roi": 6.76,
+  "mesesPositivos": 36,
+  "mesesNegativos": 29,
+  "mediaMesBueno": 1091,
+  "mediaMesMalo": -703,
+  "porAnio": {
+   "2020": -962,
+   "2021": 2181,
+   "2022": 4912,
+   "2023": 703,
+   "2024": 6403,
+   "2025": 4709,
+   "2026": 955
+  },
+  "meses": {
+   "2020-08": 10,
+   "2020-09": -85,
+   "2020-10": -240,
+   "2020-11": 310,
+   "2020-12": -957,
+   "2021-01": -1025,
+   "2021-02": -85,
+   "2021-03": 1896,
+   "2021-04": -2195,
+   "2021-05": -351,
+   "2021-07": 665,
+   "2021-08": 785,
+   "2021-09": 2295,
+   "2021-10": -1295,
+   "2021-11": 831,
+   "2021-12": 660,
+   "2022-01": 38,
+   "2022-02": 219,
+   "2022-03": 2086,
+   "2022-04": 421,
+   "2022-05": 1140,
+   "2022-07": 175,
+   "2022-08": -1567,
+   "2022-09": -565,
+   "2022-10": 2845,
+   "2022-11": -1055,
+   "2022-12": 1175,
+   "2023-01": 976,
+   "2023-02": -739,
+   "2023-03": 175,
+   "2023-04": -68,
+   "2023-05": -450,
+   "2023-08": 354,
+   "2023-09": 796,
+   "2023-10": -1160,
+   "2023-11": 751,
+   "2023-12": 68,
+   "2024-01": 380,
+   "2024-02": 3425,
+   "2024-03": -740,
+   "2024-04": -170,
+   "2024-05": -2110,
+   "2024-06": -300,
+   "2024-07": -200,
+   "2024-08": 3610,
+   "2024-09": 735,
+   "2024-10": -277,
+   "2024-11": 915,
+   "2024-12": 1135,
+   "2025-01": -437,
+   "2025-02": 2965,
+   "2025-03": 877,
+   "2025-04": 1175,
+   "2025-05": 300,
+   "2025-06": -200,
+   "2025-08": 3317,
+   "2025-09": -1263,
+   "2025-10": -1435,
+   "2025-11": -415,
+   "2025-12": -175,
+   "2026-01": -300,
+   "2026-08": -520,
+   "2026-09": 65,
+   "2026-10": 1560,
+   "2026-11": 150
+  }
+ },
+ "porCasa": {
+  "Bet365": {
+   "apuestas": 2032,
+   "acierto": 23.6,
+   "cuotaMedia": 5.0,
+   "beneficio": 9403,
+   "roi": 4.63,
+   "mesesPositivos": 31,
+   "mesesNegativos": 33,
+   "mediaMesBueno": 959,
+   "mediaMesMalo": -616,
+   "porAnio": {
+    "2020": -1700,
+    "2021": 3461,
+    "2022": 2403,
+    "2023": -1171,
+    "2024": 1348,
+    "2025": 4107,
+    "2026": 955
+   }
+  },
+  "William Hill": {
+   "apuestas": 764,
+   "acierto": 30.5,
+   "cuotaMedia": 4.78,
+   "beneficio": 9498,
+   "roi": 12.43,
+   "mesesPositivos": 27,
+   "mesesNegativos": 24,
+   "mediaMesBueno": 713,
+   "mediaMesMalo": -406,
+   "porAnio": {
+    "2020": 738,
+    "2021": -1280,
+    "2022": 2509,
+    "2023": 1874,
+    "2024": 5055,
+    "2025": 602
+   }
+  }
+ },
+ "ligas": {
+  "N1": {
+   "apuestas": 162,
+   "acierto": 22.2,
+   "cuotaMedia": 6.33,
+   "beneficio": 4980,
+   "roi": 30.74,
+   "mesesPositivos": 26,
+   "mesesNegativos": 27,
+   "mediaMesBueno": 408,
+   "mediaMesMalo": -209,
+   "porAnio": {
+    "2020": -580,
+    "2021": 1275,
+    "2022": 3060,
+    "2023": 600,
+    "2024": -655,
+    "2025": 55,
+    "2026": 1225
+   }
+  },
+  "E2": {
+   "apuestas": 119,
+   "acierto": 26.1,
+   "cuotaMedia": 5.3,
+   "beneficio": 4831,
+   "roi": 40.6,
+   "mesesPositivos": 20,
+   "mesesNegativos": 26,
+   "mediaMesBueno": 523,
+   "mediaMesMalo": -216,
+   "porAnio": {
+    "2020": -300,
+    "2021": 1223,
+    "2022": 305,
+    "2023": -1067,
+    "2024": 3825,
+    "2025": 645,
+    "2026": 200
+   }
+  },
+  "G1": {
+   "apuestas": 197,
+   "acierto": 24.4,
+   "cuotaMedia": 5.36,
+   "beneficio": 3126,
+   "roi": 15.87,
+   "mesesPositivos": 24,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 406,
+   "mediaMesMalo": -236,
+   "porAnio": {
+    "2020": -965,
+    "2021": -380,
+    "2022": 590,
+    "2023": 178,
+    "2024": 1550,
+    "2025": 2428,
+    "2026": -275
+   }
+  },
+  "B1": {
+   "apuestas": 161,
+   "acierto": 30.4,
+   "cuotaMedia": 4.59,
+   "beneficio": 3123,
+   "roi": 19.4,
+   "mesesPositivos": 18,
+   "mesesNegativos": 33,
+   "mediaMesBueno": 525,
+   "mediaMesMalo": -192,
+   "porAnio": {
+    "2020": 770,
+    "2021": -895,
+    "2022": 1121,
+    "2023": -53,
+    "2024": 2580,
+    "2025": -300,
+    "2026": -100
+   }
+  },
+  "EC": {
+   "apuestas": 317,
+   "acierto": 30.6,
+   "cuotaMedia": 4.26,
+   "beneficio": 2858,
+   "roi": 9.02,
+   "mesesPositivos": 22,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 479,
+   "mediaMesMalo": -274,
+   "porAnio": {
+    "2020": 293,
+    "2021": -162,
+    "2022": 429,
+    "2023": 2731,
+    "2024": -2360,
+    "2025": 1787,
+    "2026": 140
+   }
+  },
+  "E0": {
+   "apuestas": 66,
+   "acierto": 18.2,
+   "cuotaMedia": 7.18,
+   "beneficio": 2520,
+   "roi": 38.18,
+   "mesesPositivos": 11,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 593,
+   "mediaMesMalo": -143,
+   "porAnio": {
+    "2020": 725,
+    "2021": 1170,
+    "2022": 350,
+    "2023": 775,
+    "2024": -700,
+    "2025": 500,
+    "2026": -300
+   }
+  },
+  "I2": {
+   "apuestas": 149,
+   "acierto": 36.2,
+   "cuotaMedia": 3.68,
+   "beneficio": 2485,
+   "roi": 16.68,
+   "mesesPositivos": 22,
+   "mesesNegativos": 25,
+   "mediaMesBueno": 294,
+   "mediaMesMalo": -159,
+   "porAnio": {
+    "2020": -650,
+    "2021": 2499,
+    "2022": -104,
+    "2023": 350,
+    "2024": 1105,
+    "2025": -1080,
+    "2026": 365
+   }
+  },
+  "E1": {
+   "apuestas": 76,
+   "acierto": 25.0,
+   "cuotaMedia": 5.39,
+   "beneficio": 2026,
+   "roi": 26.66,
+   "mesesPositivos": 13,
+   "mesesNegativos": 25,
+   "mediaMesBueno": 437,
+   "mediaMesMalo": -146,
+   "porAnio": {
+    "2020": -150,
+    "2021": 850,
+    "2022": 170,
+    "2023": 266,
+    "2024": 425,
+    "2025": -85,
+    "2026": 550
+   }
+  },
+  "F1": {
+   "apuestas": 82,
+   "acierto": 22.0,
+   "cuotaMedia": 6.52,
+   "beneficio": 1503,
+   "roi": 18.33,
+   "mesesPositivos": 16,
+   "mesesNegativos": 30,
+   "mediaMesBueno": 413,
+   "mediaMesMalo": -170,
+   "porAnio": {
+    "2020": 795,
+    "2021": 230,
+    "2022": -330,
+    "2023": -500,
+    "2024": -450,
+    "2025": 833,
+    "2026": 925
+   }
+  },
+  "Sweden - Allsvenskan": {
+   "apuestas": 12,
+   "acierto": 66.7,
+   "cuotaMedia": 3.19,
+   "beneficio": 1211,
+   "roi": 100.92,
+   "mesesPositivos": 2,
+   "mesesNegativos": 1,
+   "mediaMesBueno": 680,
+   "mediaMesMalo": -150,
+   "porAnio": {
+    "2025": 1211
+   }
+  },
+  "China - Super League": {
+   "apuestas": 40,
+   "acierto": 30.0,
+   "cuotaMedia": 4.62,
+   "beneficio": 1137,
+   "roi": 28.43,
+   "mesesPositivos": 2,
+   "mesesNegativos": 1,
+   "mediaMesBueno": 808,
+   "mediaMesMalo": -480,
+   "porAnio": {
+    "2025": 1137
+   }
+  },
+  "SP2": {
+   "apuestas": 257,
+   "acierto": 31.9,
+   "cuotaMedia": 3.66,
+   "beneficio": 1001,
+   "roi": 3.89,
+   "mesesPositivos": 23,
+   "mesesNegativos": 31,
+   "mediaMesBueno": 350,
+   "mediaMesMalo": -228,
+   "porAnio": {
+    "2020": 480,
+    "2021": -1377,
+    "2022": 2160,
+    "2023": -1120,
+    "2024": 1668,
+    "2025": -505,
+    "2026": -305
+   }
+  },
+  "Argentina - Liga Profesional": {
+   "apuestas": 33,
+   "acierto": 33.3,
+   "cuotaMedia": 4.31,
+   "beneficio": 979,
+   "roi": 29.67,
+   "mesesPositivos": 2,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 874,
+   "mediaMesMalo": -385,
+   "porAnio": {
+    "2025": 979
+   }
+  },
+  "I1": {
+   "apuestas": 82,
+   "acierto": 19.5,
+   "cuotaMedia": 6.76,
+   "beneficio": 758,
+   "roi": 9.24,
+   "mesesPositivos": 11,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 492,
+   "mediaMesMalo": -166,
+   "porAnio": {
+    "2020": -200,
+    "2021": 458,
+    "2022": -725,
+    "2023": 2280,
+    "2024": -30,
+    "2025": -1100,
+    "2026": 75
+   }
+  },
+  "Poland - Ekstraklasa": {
+   "apuestas": 6,
+   "acierto": 66.7,
+   "cuotaMedia": 3.23,
+   "beneficio": 708,
+   "roi": 118.0,
+   "mesesPositivos": 3,
+   "mesesNegativos": 0,
+   "mediaMesBueno": 236,
+   "mediaMesMalo": 0,
+   "porAnio": {
+    "2025": 708
+   }
+  },
+  "Switzerland - Super League": {
+   "apuestas": 4,
+   "acierto": 75.0,
+   "cuotaMedia": 3.49,
+   "beneficio": 420,
+   "roi": 105.0,
+   "mesesPositivos": 3,
+   "mesesNegativos": 0,
+   "mediaMesBueno": 140,
+   "mediaMesMalo": 0,
+   "porAnio": {
+    "2025": 420
+   }
+  },
+  "Romania - Superliga": {
+   "apuestas": 9,
+   "acierto": 44.4,
+   "cuotaMedia": 3.76,
+   "beneficio": 265,
+   "roi": 29.44,
+   "mesesPositivos": 2,
+   "mesesNegativos": 1,
+   "mediaMesBueno": 162,
+   "mediaMesMalo": -60,
+   "porAnio": {
+    "2025": 265
+   }
+  },
+  "P1": {
+   "apuestas": 57,
+   "acierto": 22.8,
+   "cuotaMedia": 5.35,
+   "beneficio": 170,
+   "roi": 2.98,
+   "mesesPositivos": 11,
+   "mesesNegativos": 21,
+   "mediaMesBueno": 334,
+   "mediaMesMalo": -167,
+   "porAnio": {
+    "2020": -400,
+    "2021": -1460,
+    "2022": 445,
+    "2023": 405,
+    "2024": 1405,
+    "2025": -500,
+    "2026": 275
+   }
+  },
+  "USA - MLS": {
+   "apuestas": 33,
+   "acierto": 24.2,
+   "cuotaMedia": 4.6,
+   "beneficio": 65,
+   "roi": 1.97,
+   "mesesPositivos": 1,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 360,
+   "mediaMesMalo": -148,
+   "porAnio": {
+    "2025": 65
+   }
+  },
+  "Finland - Veikkausliiga": {
+   "apuestas": 3,
+   "acierto": 33.3,
+   "cuotaMedia": 2.78,
+   "beneficio": 60,
+   "roi": 20.0,
+   "mesesPositivos": 1,
+   "mesesNegativos": 1,
+   "mediaMesBueno": 260,
+   "mediaMesMalo": -200,
+   "porAnio": {
+    "2025": 60
+   }
+  },
+  "Austria - Bundesliga": {
+   "apuestas": 12,
+   "acierto": 33.3,
+   "cuotaMedia": 3.61,
+   "beneficio": 50,
+   "roi": 4.17,
+   "mesesPositivos": 2,
+   "mesesNegativos": 1,
+   "mediaMesBueno": 225,
+   "mediaMesMalo": -400,
+   "porAnio": {
+    "2025": 50
+   }
+  },
+  "Ireland - Premier Division": {
+   "apuestas": 4,
+   "acierto": 25.0,
+   "cuotaMedia": 5.79,
+   "beneficio": 10,
+   "roi": 2.5,
+   "mesesPositivos": 1,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 310,
+   "mediaMesMalo": -150,
+   "porAnio": {
+    "2025": 10
+   }
+  },
+  "Brazil - Serie A": {
+   "apuestas": 25,
+   "acierto": 28.0,
+   "cuotaMedia": 4.17,
+   "beneficio": -50,
+   "roi": -2.0,
+   "mesesPositivos": 2,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 325,
+   "mediaMesMalo": -350,
+   "porAnio": {
+    "2025": -50
+   }
+  },
+  "F2": {
+   "apuestas": 113,
+   "acierto": 26.5,
+   "cuotaMedia": 4.01,
+   "beneficio": -130,
+   "roi": -1.15,
+   "mesesPositivos": 16,
+   "mesesNegativos": 27,
+   "mediaMesBueno": 291,
+   "mediaMesMalo": -177,
+   "porAnio": {
+    "2020": -765,
+    "2021": 1165,
+    "2022": -805,
+    "2023": 740,
+    "2024": -140,
+    "2025": -125,
+    "2026": -200
+   }
+  },
+  "Japan - J1 League": {
+   "apuestas": 21,
+   "acierto": 23.8,
+   "cuotaMedia": 3.57,
+   "beneficio": -170,
+   "roi": -8.1,
+   "mesesPositivos": 1,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 900,
+   "mediaMesMalo": -535,
+   "porAnio": {
+    "2025": -170
+   }
+  },
+  "Denmark - Superliga": {
+   "apuestas": 7,
+   "acierto": 14.3,
+   "cuotaMedia": 4.93,
+   "beneficio": -280,
+   "roi": -40.0,
+   "mesesPositivos": 1,
+   "mesesNegativos": 2,
+   "mediaMesBueno": 320,
+   "mediaMesMalo": -300,
+   "porAnio": {
+    "2025": -280
+   }
+  },
+  "SC3": {
+   "apuestas": 112,
+   "acierto": 25.9,
+   "cuotaMedia": 4.45,
+   "beneficio": -294,
+   "roi": -2.63,
+   "mesesPositivos": 13,
+   "mesesNegativos": 20,
+   "mediaMesBueno": 319,
+   "mediaMesMalo": -222,
+   "porAnio": {
+    "2020": -75,
+    "2021": -1145,
+    "2022": 198,
+    "2023": -385,
+    "2024": 950,
+    "2025": 163
+   }
+  },
+  "D2": {
+   "apuestas": 58,
+   "acierto": 20.7,
+   "cuotaMedia": 4.53,
+   "beneficio": -362,
+   "roi": -6.24,
+   "mesesPositivos": 8,
+   "mesesNegativos": 22,
+   "mediaMesBueno": 312,
+   "mediaMesMalo": -130,
+   "porAnio": {
+    "2020": 75,
+    "2021": -327,
+    "2022": 750,
+    "2023": -290,
+    "2024": -520,
+    "2025": -100,
+    "2026": 50
+   }
+  },
+  "T1": {
+   "apuestas": 97,
+   "acierto": 22.7,
+   "cuotaMedia": 4.99,
+   "beneficio": -712,
+   "roi": -7.34,
+   "mesesPositivos": 16,
+   "mesesNegativos": 21,
+   "mediaMesBueno": 256,
+   "mediaMesMalo": -229,
+   "porAnio": {
+    "2020": -400,
+    "2021": 235,
+    "2022": -647,
+    "2023": -695,
+    "2024": 1445,
+    "2025": -350,
+    "2026": -300
+   }
+  },
+  "SC0": {
+   "apuestas": 74,
+   "acierto": 16.2,
+   "cuotaMedia": 5.89,
+   "beneficio": -1035,
+   "roi": -13.99,
+   "mesesPositivos": 11,
+   "mesesNegativos": 26,
+   "mediaMesBueno": 333,
+   "mediaMesMalo": -181,
+   "porAnio": {
+    "2020": -200,
+    "2021": -600,
+    "2022": 335,
+    "2023": 680,
+    "2024": -530,
+    "2025": -350,
+    "2026": -370
+   }
+  },
+  "SC1": {
+   "apuestas": 40,
+   "acierto": 15.0,
+   "cuotaMedia": 4.6,
+   "beneficio": -1105,
+   "roi": -27.62,
+   "mesesPositivos": 5,
+   "mesesNegativos": 19,
+   "mediaMesBueno": 259,
+   "mediaMesMalo": -126,
+   "porAnio": {
+    "2021": 1025,
+    "2022": -400,
+    "2023": -400,
+    "2024": -1100,
+    "2025": -130,
+    "2026": -100
+   }
+  },
+  "Norway - Eliteserien": {
+   "apuestas": 15,
+   "acierto": 6.7,
+   "cuotaMedia": 5.02,
+   "beneficio": -1309,
+   "roi": -87.27,
+   "mesesPositivos": 0,
+   "mesesNegativos": 3,
+   "mediaMesBueno": 0,
+   "mediaMesMalo": -436,
+   "porAnio": {
+    "2025": -1309
+   }
+  },
+  "SP1": {
+   "apuestas": 57,
+   "acierto": 12.3,
+   "cuotaMedia": 6.29,
+   "beneficio": -1615,
+   "roi": -28.33,
+   "mesesPositivos": 7,
+   "mesesNegativos": 27,
+   "mediaMesBueno": 369,
+   "mediaMesMalo": -156,
+   "porAnio": {
+    "2020": 700,
+    "2021": 225,
+    "2022": -600,
+    "2023": -1100,
+    "2024": -190,
+    "2025": -250,
+    "2026": -400
+   }
+  },
+  "Mexico - Liga MX": {
+   "apuestas": 23,
+   "acierto": 8.7,
+   "cuotaMedia": 4.29,
+   "beneficio": -1723,
+   "roi": -74.91,
+   "mesesPositivos": 0,
+   "mesesNegativos": 3,
+   "mediaMesBueno": 0,
+   "mediaMesMalo": -574,
+   "porAnio": {
+    "2025": -1723
+   }
+  },
+  "E3": {
+   "apuestas": 133,
+   "acierto": 21.1,
+   "cuotaMedia": 4.98,
+   "beneficio": -1745,
+   "roi": -13.12,
+   "mesesPositivos": 20,
+   "mesesNegativos": 29,
+   "mediaMesBueno": 235,
+   "mediaMesMalo": -222,
+   "porAnio": {
+    "2020": 210,
+    "2021": -638,
+    "2022": 105,
+    "2023": -2007,
+    "2024": -465,
+    "2025": 1050,
+    "2026": 0
+   }
+  },
+  "SC2": {
+   "apuestas": 80,
+   "acierto": 17.5,
+   "cuotaMedia": 5.26,
+   "beneficio": -2130,
+   "roi": -26.62,
+   "mesesPositivos": 9,
+   "mesesNegativos": 30,
+   "mediaMesBueno": 311,
+   "mediaMesMalo": -164,
+   "porAnio": {
+    "2020": -400,
+    "2021": -715,
+    "2022": -395,
+    "2023": -210,
+    "2024": -1160,
+    "2025": 850,
+    "2026": -100
+   }
+  },
+  "D1": {
+   "apuestas": 60,
+   "acierto": 8.3,
+   "cuotaMedia": 7.11,
+   "beneficio": -2725,
+   "roi": -45.42,
+   "mesesPositivos": 5,
+   "mesesNegativos": 31,
+   "mediaMesBueno": 455,
+   "mediaMesMalo": -161,
+   "porAnio": {
+    "2020": 75,
+    "2021": -475,
+    "2022": -1100,
+    "2023": -475,
+    "2024": -250,
+    "2025": -100,
+    "2026": -400
+   }
+  }
+ },
+ "banca": {
+  "100 € fijos": {
+   "bancaFinal": 23901,
+   "beneficio": 18901,
+   "peorCaidaPct": 79.6,
+   "bancaAFinalDeAnio": {
+    "2020": 4038,
+    "2021": 6219,
+    "2022": 11131,
+    "2023": 11834,
+    "2024": 18237,
+    "2025": 22946,
+    "2026": 23901
+   },
+   "mesesPositivos": 36,
+   "mesesNegativos": 29
+  },
+  "1 % de la banca": {
+   "bancaFinal": 18795,
+   "beneficio": 13795,
+   "peorCaidaPct": 45.1,
+   "bancaAFinalDeAnio": {
+    "2020": 4390,
+    "2021": 4849,
+    "2022": 7257,
+    "2023": 7145,
+    "2024": 12084,
+    "2025": 17534,
+    "2026": 18795
+   },
+   "mesesPositivos": 33,
+   "mesesNegativos": 32
+  },
+  "2 % de la banca": {
+   "bancaFinal": 24076,
+   "beneficio": 19076,
+   "peorCaidaPct": 71.8,
+   "bancaAFinalDeAnio": {
+    "2020": 3614,
+    "2021": 3516,
+    "2022": 6658,
+    "2023": 5481,
+    "2024": 12616,
+    "2025": 22018,
+    "2026": 24076
+   },
+   "mesesPositivos": 32,
+   "mesesNegativos": 33
+  },
+  "3 % de la banca": {
+   "bancaFinal": 11305,
+   "beneficio": 6305,
+   "peorCaidaPct": 87.2,
+   "bancaAFinalDeAnio": {
+    "2020": 2799,
+    "2021": 1944,
+    "2022": 3978,
+    "2023": 2351,
+    "2024": 6023,
+    "2025": 10614,
+    "2026": 11305
+   },
+   "mesesPositivos": 29,
+   "mesesNegativos": 36
+  },
+  "Kelly 1/4 (tope 3 %)": {
+   "bancaFinal": 16834,
+   "beneficio": 11834,
+   "peorCaidaPct": 43.7,
+   "bancaAFinalDeAnio": {
+    "2020": 4758,
+    "2021": 5513,
+    "2022": 10893,
+    "2023": 11693,
+    "2024": 14994,
+    "2025": 16405,
+    "2026": 16834
+   },
+   "mesesPositivos": 39,
+   "mesesNegativos": 26
+  }
+ },
+ "ultimas": [
+  {
+   "fecha": "2026-11-07",
+   "liga": "E1",
+   "partido": "West Brom - Millwall",
+   "cuota": 3.8,
+   "casa": "Bet365",
+   "ventaja": 4.3,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-08",
+   "liga": "G1",
+   "partido": "Asteras Tripolis - Kalamata",
+   "cuota": 4.0,
+   "casa": "Bet365",
+   "ventaja": 7.2,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-08",
+   "liga": "G1",
+   "partido": "Iraklis - Panathinaikos",
+   "cuota": 8.0,
+   "casa": "Bet365",
+   "ventaja": 3.4,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-08",
+   "liga": "SP1",
+   "partido": "Villarreal - Getafe",
+   "cuota": 8.0,
+   "casa": "Bet365",
+   "ventaja": 5.4,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-08",
+   "liga": "D1",
+   "partido": "Freiburg - Union Berlin",
+   "cuota": 6.25,
+   "casa": "Bet365",
+   "ventaja": 5.6,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-14",
+   "liga": "E3",
+   "partido": "Salford - Northampton",
+   "cuota": 6.0,
+   "casa": "Bet365",
+   "ventaja": 11.1,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-15",
+   "liga": "SP2",
+   "partido": "Eibar - Cadiz",
+   "cuota": 5.5,
+   "casa": "Bet365",
+   "ventaja": 10.1,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-21",
+   "liga": "I1",
+   "partido": "Lazio - Lecce",
+   "cuota": 5.25,
+   "casa": "Bet365",
+   "ventaja": 3.9,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-21",
+   "liga": "E2",
+   "partido": "Reading - Bromley",
+   "cuota": 8.0,
+   "casa": "Bet365",
+   "ventaja": 6.0,
+   "gana": true
+  },
+  {
+   "fecha": "2026-11-21",
+   "liga": "E2",
+   "partido": "Bradford - Doncaster",
+   "cuota": 5.25,
+   "casa": "Bet365",
+   "ventaja": 3.6,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-22",
+   "liga": "N1",
+   "partido": "Sparta Rotterdam - AZ Alkmaar",
+   "cuota": 4.33,
+   "casa": "Bet365",
+   "ventaja": 3.5,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-22",
+   "liga": "N1",
+   "partido": "Go Ahead Eagles - For Sittard",
+   "cuota": 5.0,
+   "casa": "Bet365",
+   "ventaja": 5.1,
+   "gana": true
+  },
+  {
+   "fecha": "2026-11-22",
+   "liga": "G1",
+   "partido": "Olympiakos - Iraklis",
+   "cuota": 8.0,
+   "casa": "Bet365",
+   "ventaja": 3.5,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-24",
+   "liga": "I2",
+   "partido": "Benevento - Empoli",
+   "cuota": 6.25,
+   "casa": "Bet365",
+   "ventaja": 4.6,
+   "gana": false
+  },
+  {
+   "fecha": "2026-11-24",
+   "liga": "E1",
+   "partido": "Cardiff - Preston",
+   "cuota": 6.25,
+   "casa": "Bet365",
+   "ventaja": 4.6,
+   "gana": true
+  }
+ ]
+}
