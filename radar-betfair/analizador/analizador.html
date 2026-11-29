@@ -128,6 +128,20 @@ td.r,th.r{text-align:right}
     <p class="note">86.363 partidos de 65 competiciones (ligas y copas con equipos de categorías menores). Lo que falla 1 de cada 1.000 se paga a 1.001: no deja dinero. Con 0-0 al descanso hay gol en la 2ª parte el 76,9 % (cuota mínima 1.30); con 0-0 en el minuto 60, el 64,3 % (1.56).</p>
   </section>
 
+  <section class="panel" id="criba">
+    <h2>🔎 La criba del gol en la 1ª parte (con el minuto de cada tiro)</h2>
+    <p class="note">1.551 partidos de las 5 grandes ligas con el minuto de cada remate (StatsBomb, datos abiertos) y la cuota del mercado antes del partido. Partidos que siguen 0-0 en cada minuto: ¿llega el gol antes del descanso?</p>
+    <div class="scroll"><table>
+      <tr><th>0-0 en el minuto…</th><th class="r">De goles + 5 remates</th><th class="r">De goles, &lt;5 remates</th><th class="r">Normal + 5 remates</th><th class="r">Cuota mínima con criba</th></tr>
+      <tr><td>15</td><td class="r num good">64,6 % (casa 61,8)</td><td class="r num">62,1 % (61,1)</td><td class="r num bad">53,0 % (53,7)</td><td class="r num">1.55</td></tr>
+      <tr><td>20</td><td class="r num good">59,4 % (casa 55,7)</td><td class="r num bad">54,5 % (55,3)</td><td class="r num bad">46,6 % (48,2)</td><td class="r num">1.68</td></tr>
+      <tr><td>25</td><td class="r num good">50,3 % (casa 48,9)</td><td class="r num bad">45,1 % (48,2)</td><td class="r num bad">36,7 % (41,8)</td><td class="r num">1.99</td></tr>
+      <tr><td>30</td><td class="r num good">43,0 % (casa 40,6)</td><td class="r num bad">16,7 % (39,7)</td><td class="r num bad">30,5 % (34,6)</td><td class="r num">2.32</td></tr>
+    </table></div>
+    <div class="filon top"><h3>Tenías razón, a medias</h3><div>Los remates <b>solos no sirven</b> (en partidos normales con 5+ remates el gol llega incluso menos de lo que espera la casa) y los tiros a puerta tampoco marcan diferencia. Lo que funciona es <b>tu combinación</b>: partido de goles (liga y equipos que suelen marcar en la 1ª, o el mercado le daba ≥70 %) <b>y</b> 5+ remates con 0-0. Entonces el gol llega <b>3–4 puntos más</b> de lo que espera la casa. Con el margen del directo eso deja la cuota 1.44 en tablas (≈ −1 %) y da beneficio a partir de ~1.50–1.60. Sin la criba, entrar a 1.44 pierde ~7 %. El analizador de capturas (apartado 3) ya aplica esta criba y te dice la cuota mínima.</div></div>
+    <p class="note">Muestra pequeña (80–160 partidos por casilla): son tendencias, no certezas. Tus 4 de 4 encajan con esto: con la criba se acierta ~2 de cada 3 hacia el minuto 15–20.</p>
+  </section>
+
   <section class="panel" id="seguras">
     <h2>🛡️ Casi nunca fallan · hoy</h2>
     <p class="note">Reglas probadas con <b>7,9 millones de apuestas ficticias de 100 €</b> (55.829 partidos, 22 ligas, 2019–2026): elegidas con 2019–2024 y comprobadas a ciegas en 2024–2026 con <b>97,5 % de acierto o más</b>. Se actualizan solas cada mañana y al día siguiente se marcan ✅/❌.</p>
@@ -483,6 +497,7 @@ td.r,th.r{text-align:right}
       <label>Cuota gol 1ª parte (Más de)<input id="c1h" type="number" inputmode="decimal" step="0.01" value="1.44"></label>
       <label>Cuota gol en el partido (Más de)<input id="cft" type="number" inputmode="decimal" step="0.01" placeholder="si se ve"></label>
     </div>
+    <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="conozco" type="checkbox"> Conozco la liga y los equipos: casi siempre hay gol en la 1ª parte</label>
     <p class="note" id="sample-note">Ejemplo cargado: Redcar – Workington (min 14), la apuesta que ganaste.</p>
   </section>
 
@@ -630,8 +645,42 @@ td.r,th.r{text-align:right}
     return c;
   }
 
+  // Criba del gol en la 1ª parte, medida con el minuto de cada tiro (StatsBomb, 1.551 partidos) y la cuota del mercado:
+  // solo cuando el partido es «de goles» (≥70 % de gol en la 1ª según el mercado o la biblioteca) Y lleva 5+ remates sigue
+  // 0-0, el gol llega ~3,5 puntos más de lo que espera la casa. Con remates pero sin ser «de goles», o «de goles» sin
+  // remates pasado el minuto 25, llega MENOS. Por eso: criba + cuota mínima.
+  const RESTO1T = [1, .9912, .9781, .9613, .9439, .9235, .9024, .8814, .8611, .8414, .8202, .8004, .7808, .7583, .7349, .7139, .6936, .6721, .6516, .6298, .6084, .5871,
+    .5658, .5448, .5236, .5019, .4824, .4601, .4387, .415, .3928, .3713, .347, .3259, .3017, .2799, .259, .2368, .2141, .1915, .1685, .1467, .1238, .1, .0749, .03, .01, .01];
+  function criba1T(odds, d) {
+    const m = Math.min(46, Math.max(0, Math.round(d.minuto)));
+    const pMkt = Math.min(0.97, (1 / odds) / MARGIN);
+    const p0 = 1 - Math.pow(1 - pMkt, 1 / Math.max(0.05, RESTO1T[m]));   // lo que el mercado pensaba antes de empezar
+    const lib = d.lib; const pp = [lib?.h?.primeraParte, lib?.a?.primeraParte].filter((x) => x && x.pj >= 8);
+    const libAlto = (lib?.liga?.pctGol1T >= 70) || (pp.length === 2 && pp.every((x) => x.pctGol1T >= 70));
+    const prior = d.conozco || libAlto || p0 >= 0.70;
+    const shots = d.remL + d.remV, sot = d.puL + d.puV;
+    const actividad = shots >= 5;
+    let ajuste = prior && actividad ? 0.035 : (prior ? (m >= 25 ? -0.03 : 0) : -0.015);
+    const p = Math.min(0.97, Math.max(0.02, pMkt + ajuste));
+    const edge = p * odds - 1, cuotaNec = 1 / p;
+    const ok00 = d.goles === 0, okMin = m <= 30;
+    const checks = [
+      [prior, prior ? `Partido de goles: ${d.conozco ? 'lo conoces tú' : libAlto ? 'la biblioteca da ≥70 % de gol en la 1ª' : `el mercado le daba un ${pct(p0)} antes de empezar`}.` : `No es claramente de goles (el mercado le daba un ${pct(p0)} antes de empezar).`],
+      [actividad, `${shots} remates (${sot} a puerta) en ${m}'. ${actividad ? 'Hay actividad.' : 'Hacen falta 5 o más.'}`],
+      [ok00, ok00 ? 'Sigue 0-0.' : 'Ya hay gol: esta criba es para el 0-0.'],
+      [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
+      [edge >= 0, `Con todo eso, el gol llega ~${pct(p)}: hace falta cuota ≥ ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)}.`],
+    ];
+    const criba = prior && actividad && ok00 && okMin;
+    const v = criba && edge >= 0 ? 'ENTRA' : criba ? 'ESPERA' : 'NO';
+    const reasons = checks.map(([ok, t]) => `${ok ? '✅' : '❌'} ${t}`);
+    if (v === 'ESPERA') reasons.push(`Pasa la criba pero la cuota es corta: espera a que suba a ${cuotaNec.toFixed(2)} sin que baje el ritmo.`);
+    return { p, pMkt, fair: 1 / p, edge, v, reasons, rem: 47 - m, ritmo: actividad, cuotaNec };
+  }
+
   function model(scope, odds, d) {
     if (!(odds > 1)) return null;
+    if (scope === '1H' && d.minuto < 47) return criba1T(odds, d);
     const m = Math.max(0, d.minuto);
     const end = scope === '1H' ? 47 : 94;
     if (scope === '1H' && m >= 47) return { closed: true };
@@ -663,7 +712,7 @@ td.r,th.r{text-align:right}
     const [gl, gv] = String($('marcador').value).split('-').map((x) => parseInt(x, 10) || 0);
     return { liga: $('liga').value.trim(), partido: $('partido').value.trim(), minuto: n('minuto') || 0,
       goles: gl + gv, remL: n('remL') || 0, remV: n('remV') || 0, puL: n('puL') || 0, puV: n('puV') || 0,
-      coL: n('coL') || 0, coV: n('coV') || 0, apL: n('apL') || 0, apV: n('apV') || 0, c1h: n('c1h'), cft: n('cft') };
+      coL: n('coL') || 0, coV: n('coV') || 0, apL: n('apL') || 0, apV: n('apV') || 0, c1h: n('c1h'), cft: n('cft'), conozco: $('conozco').checked };
   }
 
   function render() {
@@ -685,7 +734,7 @@ td.r,th.r{text-align:right}
       const kv = el('div', { className: 'kv' });
       kv.append(el('span', {}, 'Cuota justa ', el('b', { textContent: r.fair.toFixed(2) })));
       kv.append(el('span', {}, 'Ventaja ', el('b', { className: r.edge >= 0 ? 'good' : 'bad', textContent: (r.edge >= 0 ? '+' : '') + pct(r.edge) })));
-      kv.append(el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: (1.03 / r.p).toFixed(2) })));
+      kv.append(el('span', {}, 'Entra si paga ≥ ', el('b', { textContent: (r.cuotaNec || 1.03 / r.p).toFixed(2) })));
       box.append(kv);
       const ul = el('ul', { className: 'reasons' }); r.reasons.forEach((t) => ul.append(el('li', { textContent: t }))); box.append(ul);
       out.append(box);
