@@ -146,6 +146,18 @@ td.r,th.r{text-align:right}
     <p class="note">Cuidado: se supone que te dan la cuota indicada; en estos partidos Bet365 suele poner 1.40–1.55 hacia el minuto 15. Muestra de 5 meses: tendencia buena, no garantía.</p>
   </section>
 
+  <section class="panel" id="cuadranteMetodo">
+    <h2>🗓 Cuadrante diario de tu método (jul – nov 2026, a ciegas)</h2>
+    <p class="note">Cada día, todas las apuestas que el método habría marcado (0-0 hacia el minuto 12, probabilidad ≥ 66 %, liga apta), 100 € cada una, con lo que pasó de verdad. Toca un día para ver el detalle.</p>
+    <div class="seg" id="cmVar"></div>
+    <div class="tiles" id="cmTiles"></div>
+    <div class="cal-head"><button id="cmPrev" aria-label="Mes anterior">‹</button><strong id="cmTitle"></strong><button id="cmNext" aria-label="Mes siguiente">›</button></div>
+    <div class="cal-total" id="cmTotal"></div>
+    <div class="cal" id="cmCal"></div>
+    <div id="cmDia" class="note"></div>
+    <p class="note">Hay apuestas casi todos los fines de semana y algunos días entre semana (los días vacíos no hubo ninguna que cumpliera). Con el listón del 70 % hay menos apuestas al día pero algo más seguras. Las ligas se amplían solas cada día; esta prueba se rehará con todas.</p>
+  </section>
+
   <section class="panel" id="historico">
     <h2>📚 Histórico partido a partido (266 ligas, 2022–2026)</h2>
     <p class="note">Escribe los dos equipos (vale parte del nombre). Sale el marcador al descanso de sus últimos partidos, cuántas veces hay gol en la 1ª parte, lo que marcan y encajan antes del descanso, sus enfrentamientos y qué pasa cuando siguen 0-0 en el minuto que digas. Datos: Football Charts (CC BY 4.0), 76.906 partidos con el minuto de cada gol.</p>
@@ -1259,6 +1271,34 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
     let acc = 0;
     for (const [m, v] of Object.entries(VAL.meses)) { acc += v.beneficio; tb.append(el('tr', {}, el('td', { textContent: m }), el('td', { className: 'r num', textContent: String(v.apuestas) }), el('td', { className: 'r num', textContent: v.acierto + ' %' }), el('td', { className: 'r num ' + (v.beneficio >= 0 ? 'good' : 'bad'), textContent: `${v.beneficio >= 0 ? '+' : ''}${eur(v.beneficio)} (acum. ${acc >= 0 ? '+' : ''}${Math.round(acc)} €)` }))); }
   }
+  // ---------- Cuadrante diario del método ----------
+  let CM = null, cmV = 'liston 66 · cuota 1.44', cmY = 2026, cmM = 10;
+  fetch('dias_metodo.json').then((r) => r.ok ? r.json() : null).then((j) => { if (!j) return; CM = j; renderCM(); }).catch(() => {});
+  function renderCM() {
+    if (!CM) return;
+    const sg = $('cmVar'); sg.textContent = '';
+    for (const k of Object.keys(CM)) { const b = el('button', { textContent: k.replace('liston', 'listón').replace('·', '%  ·'), className: k === cmV ? 'on' : '' }); b.addEventListener('click', () => { cmV = k; renderCM(); }); sg.append(b); }
+    const V = CM[cmV], t = $('cmTiles'); t.textContent = '';
+    [[(V.beneficio >= 0 ? '+' : '') + V.beneficio.toLocaleString('es-ES') + ' €', `${V.apuestas} apuestas · ${String(V.acierto).replace('.', ',')} % acertadas`], [`${V.apuestasPorDia}`.replace('.', ','), 'Apuestas por día con partidos'], [`${V.diasPositivos} / ${V.diasNegativos}`, 'Días + / −']]
+      .forEach(([v, l]) => t.append(el('div', { className: 'tile' }, el('div', { className: 'n', textContent: v }), el('div', { className: 'l', textContent: l }))));
+    const first = new Date(cmY, cmM, 1), days = new Date(cmY, cmM + 1, 0).getDate(), key = `${cmY}-${String(cmM + 1).padStart(2, '0')}`;
+    $('cmTitle').textContent = first.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    const tm = V.meses[key];
+    $('cmTotal').textContent = tm != null ? `${tm >= 0 ? '+' : ''}${tm.toLocaleString('es-ES')} € en el mes` : 'Sin apuestas este mes';
+    $('cmTotal').className = 'cal-total ' + (tm > 0 ? 'good' : tm < 0 ? 'bad' : '');
+    const cal = $('cmCal'); cal.textContent = '';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((x) => cal.append(el('div', { className: 'dow', textContent: x })));
+    for (let i = 0; i < (first.getDay() + 6) % 7; i++) cal.append(el('div', { className: 'd blank' }));
+    for (let i = 1; i <= days; i++) {
+      const k = `${key}-${String(i).padStart(2, '0')}`, r = V.dias[k];
+      const cell = el('div', { className: 'd' + (r ? (r.beneficio > 0 ? ' win' : r.beneficio < 0 ? ' loss' : '') : '') }, el('div', { textContent: String(i) }));
+      if (r) { cell.append(el('div', { className: 'v', textContent: (r.beneficio >= 0 ? '+' : '−') + Math.abs(r.beneficio) + '€' })); cell.addEventListener('click', () => { $('cmDia').textContent = `${k}: ${r.apuestas} apuesta${r.apuestas === 1 ? '' : 's'}, ${r.aciertos} acertada${r.aciertos === 1 ? '' : 's'} → ${r.beneficio >= 0 ? '+' : ''}${r.beneficio} €`; }); }
+      cal.append(cell);
+    }
+  }
+  $('cmPrev').addEventListener('click', () => { cmM--; if (cmM < 0) { cmM = 11; cmY--; } renderCM(); });
+  $('cmNext').addEventListener('click', () => { cmM++; if (cmM > 11) { cmM = 0; cmY++; } renderCM(); });
+
   let ANI = null, aV = 'Bet365 apertura';
   fetch('anios.json').then((r) => r.ok ? r.json() : null).then((j) => { if (!j) return; ANI = j; renderAni(); }).catch(() => {});
   function renderAni() {
