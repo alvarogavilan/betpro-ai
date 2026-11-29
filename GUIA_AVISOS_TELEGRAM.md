@@ -107,11 +107,11 @@ Si te equivocas en uno, pulsa sobre él → **Remove** y créalo de nuevo.
 > **De Treffers – Quick Boys** · min 11 · 0-0
 > Probabilidad 76 % (liga 72 % · estos equipos 74 % en 180 partidos · racha 95 %)
 > Remates 6 (2 a puerta) ✅
-> 👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga **≥ 1.44** (mejor 1.50). No entres por debajo de 1.40.
+> 👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga **≥ 1.50**. Por debajo de 1.50 no entres.
 
 Qué hacer al recibirlo:
 1. Abre el partido en Bet365 → mercado **«1ª mitad – Goles»** → **Más de 0.5**.
-2. Si sigue **0-0** y la cuota es **1.44 o más**, apuesta.
+2. Si sigue **0-0** y la cuota es **1.50 o más**, apuesta.
 3. Si quieres confirmación extra, haz captura de sus **Estadísticas** y pásala por la app: el comité te dirá «Entra», «Espera» o «No entres».
 
 **Cuánto apostar:** el **10–15 % de tu banca** en cada apuesta (con 400 €: 40–60 €). Cuando la banca crezca, la apuesta crece sola. Nunca dobles para recuperar.

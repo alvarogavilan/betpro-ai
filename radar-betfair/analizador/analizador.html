@@ -543,7 +543,7 @@ td.r,th.r{text-align:right}
     <div class="grid3"><span class="rowlabel">Córners</span><input id="coL" type="number" inputmode="numeric" value="1"><input id="coV" type="number" inputmode="numeric" value="4"></div>
     <div class="grid3"><span class="rowlabel">Ataques peligrosos</span><input id="apL" type="number" inputmode="numeric" value="8"><input id="apV" type="number" inputmode="numeric" value="6"></div>
     <div class="grid">
-      <label>Cuota gol 1ª parte (Más de)<input id="c1h" type="number" inputmode="decimal" step="0.01" value="1.44"></label>
+      <label>Cuota gol 1ª parte (Más de)<input id="c1h" type="number" inputmode="decimal" step="0.01" value="1.50"></label>
       <label>Cuota gol en el partido (Más de)<input id="cft" type="number" inputmode="decimal" step="0.01" placeholder="si se ve"></label>
     </div>
     <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="conozco" type="checkbox"> Conozco la liga y los equipos: casi siempre hay gol en la 1ª parte</label>
@@ -565,7 +565,7 @@ td.r,th.r{text-align:right}
     <div class="grid">
       <label>Mercado<select id="mercado"><option value="1H">Gol en la 1ª parte</option><option value="FT">Gol en el partido</option></select></label>
       <label>Importe (€)<input id="importe" type="number" inputmode="decimal" value="100"></label>
-      <label>Cuota con la que entras<input id="cuotaEntrada" type="number" inputmode="decimal" step="0.01" value="1.44"></label>
+      <label>Cuota con la que entras<input id="cuotaEntrada" type="number" inputmode="decimal" step="0.01" value="1.50"></label>
       <label>&nbsp;<button class="primary" id="save">Apuntar</button></label>
     </div>
     <div class="status" id="save-status"></div>
@@ -1283,7 +1283,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
             if (h) {
               const pmin = 1 / h.comb;
               res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · datos de: ${h.ligaNombre} · liga ${h.ligaApta ? 'apta' : 'no apta'} (${h.ligaG1 != null ? pct(h.ligaG1) : '—'} gol 1ª) · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
-                apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra hacia el minuto 10-13, con 0-0, a 1.44 o más (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
+                apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra hacia el minuto 10-13, con 0-0, a 1.50 o más (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
                 v: h.comb >= 0.66 && h.ligaApta ? 'ENTRA' : h.comb >= 0.62 ? 'ESPERA' : null });
             } else {
               const c = libContext({ partido: `${m.local} - ${m.visitante}`, liga: m.competicion || '' });

@@ -97,7 +97,7 @@ export function mensaje(c, remates) {
   return `⚽ <b>GOL 1ª PARTE · método probado</b>\n${c.liga}\n<b>${c.local} – ${c.visitante}</b> · min ${c.minuto} · 0-0\n` +
     `Probabilidad ${pct(c.prob)} (liga ${pct(c.ligaP)} · estos equipos ${pct(c.eq)} en ${c.n0} partidos · racha ${pct(c.racha)})\n` +
     (remates ? `Remates ${remates.total} (${remates.puerta} a puerta)${remates.total >= 5 ? ' ✅' : ' — espera a 5+'}\n` : '') +
-    `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.44</b> (mejor 1.50). No entres por debajo de 1.40.`;
+    `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.50</b>. Por debajo de 1.50 no entres: a la larga no deja beneficio.`;
 }
 async function main() {
   const key = process.env.API_FOOTBALL_KEY, tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
