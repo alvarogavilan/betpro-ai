@@ -128,6 +128,18 @@ td.r,th.r{text-align:right}
     <p class="note">86.363 partidos de 65 competiciones (ligas y copas con equipos de categorías menores). Lo que falla 1 de cada 1.000 se paga a 1.001: no deja dinero. Con 0-0 al descanso hay gol en la 2ª parte el 76,9 % (cuota mínima 1.30); con 0-0 en el minuto 60, el 64,3 % (1.56).</p>
   </section>
 
+  <section class="panel" id="historico">
+    <h2>📚 Histórico partido a partido (92 ligas, 2023–2026)</h2>
+    <p class="note">Escribe los dos equipos (vale parte del nombre). Sale el marcador al descanso de sus últimos partidos, cuántas veces hay gol en la 1ª parte, lo que marcan y encajan antes del descanso, sus enfrentamientos y qué pasa cuando siguen 0-0 en el minuto que digas. Datos: Football Charts (CC BY 4.0), 76.906 partidos con el minuto de cada gol.</p>
+    <div class="grid">
+      <label>Equipo 1<input id="hA" type="text" list="fcEquipos" placeholder="p. ej. Redcar"></label>
+      <label>Equipo 2<input id="hB" type="text" list="fcEquipos" placeholder="p. ej. Workington"></label>
+      <label>Si sigue 0-0 en el minuto<input id="hMin" type="number" inputmode="numeric" value="20" min="1" max="44"></label>
+    </div>
+    <datalist id="fcEquipos"></datalist>
+    <div id="hOut"><p class="note">Cargando la biblioteca…</p></div>
+  </section>
+
   <section class="panel" id="reglaRapida" style="border:2px solid var(--good,#1a7f37)">
     <h2>⚡ Regla rápida: gol en la 1ª parte (5 segundos, sin captura)</h2>
     <div class="filon top"><div><b>Entra solo si se cumplen las 5:</b><br>1️⃣ Partido de goles: liga/equipos que suelen marcar en la 1ª, o a 0-0 la cuota «1ª mitad más de 0.5» está en <b>1.50 o menos</b> pasado el minuto 15.<br>2️⃣ <b>5 o más remates</b> sumando los dos (en Bet365: «Remates / Remates a puerta», el primer número de cada lado).<br>3️⃣ Sigue <b>0-0</b>.<br>4️⃣ Minuto <b>30 o antes</b>.<br>5️⃣ Cuota <b>1.62 o más</b> → ganas a la larga. Entre 1.40 y 1.60 → quedas en tablas (≈ 0 %).</div></div>
@@ -510,6 +522,7 @@ td.r,th.r{text-align:right}
   <section class="panel">
     <h2>3 · Veredicto</h2>
     <div id="lib"></div>
+    <div id="fcBox"></div>
     <div id="out"></div>
   </section>
 
@@ -687,6 +700,76 @@ td.r,th.r{text-align:right}
     return { p, pMkt, fair: 1 / p, edge, v, reasons, rem: 47 - m, ritmo: actividad, cuotaNec };
   }
 
+  // ---------- Histórico partido a partido (Football Charts) ----------
+  let FC = null, FCidx = null;
+  const fcNorm = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(fc|cf|sc|ac|afc|club|cd|ud|sd|se|fk|sk|nk)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  fetch('fc.json').then((r) => r.ok ? r.json() : null).then((j) => {
+    if (!j) return; FC = j; FCidx = new Map();
+    j.partidos.forEach((p, i) => { for (const t of [p[2], p[3]]) { if (!FCidx.has(t)) FCidx.set(t, []); FCidx.get(t).push(i); } });
+    const dl = $('fcEquipos'); j.equipos.forEach(([n, l]) => dl.append(el('option', { value: `${n} · ${j.ligas[l].pais}` })));
+    renderHist(); render();
+  }).catch(() => { $('hOut').textContent = 'No se ha podido cargar el histórico.'; });
+  function fcBuscar(q) {
+    if (!FC || !q) return null;
+    const qq = fcNorm(String(q).split(' · ')[0]); if (qq.length < 3) return null;
+    let best = null, bs = 0;
+    const filial = (x) => /\b(ii|iii|b|u19|u21|u23|reserves?|youth|women|w)\b/.test(x);
+    FC.equipos.forEach(([n], i) => { const nn = fcNorm(n); if (nn.length < 3 || filial(nn) !== filial(qq)) return; let sc = nn === qq ? 3 : nn.startsWith(qq) || qq.startsWith(nn) ? 2 : (nn.length >= 4 && qq.includes(nn)) || nn.includes(qq) ? 1 : 0; if (sc > bs || (sc === bs && sc && (FCidx.get(i) || []).length > (FCidx.get(best) || []).length)) { bs = sc; best = i; } });
+    if (bs && bs < 3) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(best);
+    return bs ? best : null;
+  }
+  const g1 = (p) => p[4] + p[5];
+  function cero(p, m) { if (!p[8] && p[8] !== '') return null; const mins = p[8] ? p[8].split(',').map(Number) : []; return !mins.slice(0, g1(p)).some((x) => x < m); }
+  function fichaEquipo(t, m) {
+    const P = (FCidx.get(t) || []).map((i) => FC.partidos[i]).sort((a, b) => b[1] - a[1]);
+    const n = P.length; if (!n) return null;
+    const con = P.filter((p) => g1(p) > 0).length;
+    const mio = (p) => (p[2] === t ? p[4] : p[5]), suyo = (p) => (p[2] === t ? p[5] : p[4]);
+    const marca = P.filter((p) => mio(p) > 0).length, encaja = P.filter((p) => suyo(p) > 0).length;
+    const ult = P.slice(0, 10), conU = ult.filter((p) => g1(p) > 0).length;
+    const s0 = P.filter((p) => cero(p, m)); const s0g = s0.filter((p) => g1(p) > 0).length;
+    return { P, n, con, marca, encaja, gf: P.reduce((s, p) => s + mio(p), 0) / n, gc: P.reduce((s, p) => s + suyo(p), 0) / n, ult, conU, s0: s0.length, s0g };
+  }
+  function fichaHTML(a, b, m) {
+    const box = el('div', { className: 'libbox' });
+    const fechaTxt = (d) => `${String(d).slice(6, 8)}/${String(d).slice(4, 6)}/${String(d).slice(2, 4)}`;
+    const nom = (i) => FC.equipos[i][0];
+    const filas = [];
+    for (const t of [a, b]) {
+      if (t == null) continue;
+      const f = fichaEquipo(t, m); if (!f) continue;
+      const L = FC.ligas[FC.equipos[t][1]];
+      box.append(el('h3', { textContent: `${nom(t)} · ${L.pais} ${L.nombre}` }));
+      if (fcBuscar.aprox && fcBuscar.aprox.has(t)) box.append(el('div', { className: 'note warn', textContent: `⚠️ Nombre parecido, no exacto: comprueba que es el mismo equipo.` }));
+      box.append(el('div', {}, el('b', { textContent: `Gol en la 1ª parte: ${pct(f.con / f.n)} de ${f.n} partidos` }), ` (últimos 10: ${f.conU}/10) · marca antes del descanso en el ${pct(f.marca / f.n)} y encaja en el ${pct(f.encaja / f.n)} · media 1ª parte ${f.gf.toFixed(2)} a favor y ${f.gc.toFixed(2)} en contra.`));
+      if (f.s0) box.append(el('div', { textContent: `Cuando sigue 0-0 en el minuto ${m}: hubo gol antes del descanso en ${f.s0g} de ${f.s0} (${pct(f.s0g / f.s0)}).${f.s0 < 15 ? ' Muestra pequeña.' : ''}` }));
+      const ul = el('div', { className: 'note' });
+      ul.textContent = 'Últimos: ' + f.ult.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]}) ${nom(p[3])}`).join(' · ');
+      box.append(ul); filas.push(f);
+      const c = L.curva[m] || L.curva[Object.keys(L.curva).reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x, 20)];
+      if (c) box.append(el('div', { className: 'note', textContent: `Liga: gol en la 1ª parte en el ${L.pctGol1T} % · con 0-0 hacia el minuto ${m}, marcan antes del descanso el ${pct(c[1] / c[0])} (${c[0]} partidos).` }));
+    }
+    if (a != null && b != null) {
+      const h2h = (FCidx.get(a) || []).map((i) => FC.partidos[i]).filter((p) => (p[2] === a && p[3] === b) || (p[2] === b && p[3] === a)).sort((x, y) => y[1] - x[1]);
+      box.append(el('h3', { textContent: `Entre ellos: ${h2h.length} partido${h2h.length === 1 ? '' : 's'}` }));
+      if (h2h.length) box.append(el('div', { textContent: `Gol en la 1ª parte en ${h2h.filter((p) => g1(p) > 0).length} de ${h2h.length} · ` + h2h.map((p) => `${fechaTxt(p[1])} ${nom(p[2])} ${p[4]}-${p[5]} (${p[6]}-${p[7]})`).join(' · ') }));
+      if (filas.length === 2) {
+        const est = (filas[0].con / filas[0].n + filas[1].con / filas[1].n) / 2;
+        const s0 = filas[0].s0 + filas[1].s0, s0g = filas[0].s0g + filas[1].s0g;
+        box.append(el('div', {}, el('b', { textContent: `Juntos: gol en la 1ª parte ≈ ${pct(est)}` }), s0 ? ` · con 0-0 en el minuto ${m}: ${pct(s0g / s0)} (${s0g} de ${s0} partidos de los dos).` : ''));
+      }
+    }
+    box.append(el('div', { className: 'note', textContent: 'Fuente: Football Charts (CC BY 4.0), temporadas 2023–2026. Entre paréntesis, el resultado final.' }));
+    return box;
+  }
+  function renderHist() {
+    const out = $('hOut'); if (!out || !FC) return; out.textContent = '';
+    const a = fcBuscar($('hA').value), b = fcBuscar($('hB').value), m = Math.min(44, Math.max(1, Math.round(n('hMin')) || 20));
+    if (a == null && b == null) { out.append(el('p', { className: 'note', textContent: `${FC.equipos.length.toLocaleString('es-ES')} equipos de ${FC.ligas.length} ligas. Escribe al menos 3 letras de un equipo.` })); return; }
+    out.append(fichaHTML(a, b, m));
+  }
+  ['hA', 'hB', 'hMin'].forEach((id) => $(id).addEventListener('input', renderHist));
+
   // ---------- Partidos parecidos (StatsBomb: minuto exacto, remates ±1, misma franja de «partido de goles») ----------
   let PAR = null;
   fetch('parecidos.json').then((r) => r.ok ? r.json() : null).then((j) => { PAR = j; render(); }).catch(() => {});
@@ -741,6 +824,10 @@ td.r,th.r{text-align:right}
   function render() {
     const d = readForm();
     d.lib = renderLib(d);
+    const fb = $('fcBox'); fb.textContent = '';
+    if (FC) { const [ta, tb] = String(d.partido).split(/\s+[-–]\s+/); const A = fcBuscar(ta), B = fcBuscar(tb);
+      if (A != null || B != null) fb.append(fichaHTML(A, B, Math.min(44, Math.max(1, Math.round(d.minuto) || 20))));
+      else fb.append(el('p', { className: 'note', textContent: 'Histórico: estos equipos no están en las 92 ligas de la biblioteca partido a partido.' })); }
     const out = $('out'); out.textContent = '';
     const blocks = [['1H', 'Gol en la 1ª parte', d.c1h], ['FT', 'Gol en el partido', d.cft]];
     let any = false;
