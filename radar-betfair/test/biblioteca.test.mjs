@@ -36,3 +36,27 @@ test('cada partido tiene equipos de su misma liga y resultados coherentes', () =
   }
   assert.ok(mal / FC.partidos.length < 0.001, `${mal} partidos incoherentes`);
 });
+
+test('sin partidos duplicados ni fechas imposibles', () => {
+  const hoy = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+  const vistos = new Set(); let dup = 0, futuro = 0, viejo = 0;
+  for (const p of FC.partidos) {
+    const k = `${B.FC.equipos[p[2]][0]}|${B.FC.equipos[p[3]][0]}|${p[1]}|${FC.ligas[p[0]].pais}`;
+    if (vistos.has(k)) dup++; vistos.add(k);
+    if (p[1] > hoy + 1) futuro++; if (p[1] < 20150101) viejo++;
+  }
+  assert.ok(dup / FC.partidos.length < 0.002, `${dup} partidos duplicados`);
+  assert.equal(futuro, 0, `${futuro} partidos con fecha futura`);
+  assert.equal(viejo, 0, `${viejo} partidos anteriores a 2015`);
+});
+
+test('porcentajes de liga razonables (gol en la 1ª parte entre 45 % y 92 %)', () => {
+  const raros = FC.ligas.filter((l) => l.pctGol1T != null && (l.partidos || 0) >= 100 && (l.pctGol1T < 45 || l.pctGol1T > 92));
+  assert.equal(raros.length, 0, raros.map((l) => `${l.pais} ${l.nombre}: ${l.pctGol1T} %`).join(', '));
+});
+
+test('país desconocido: solo nombre exacto, nunca un parecido de otro país', () => {
+  assert.equal(buscarEquipo(B, 'Asan Mugunghwa XYZ', 'Planeta Marte'), null);
+  const t = buscarEquipo(B, 'Hartlepool', 'Planeta Marte');
+  assert.ok(t == null || B.FC.equipos[t][0] === 'Hartlepool');
+});

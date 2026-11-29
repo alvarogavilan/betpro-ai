@@ -29,6 +29,7 @@ x = f[(f.is_played) & (f.date_utc >= "2022-07-01")].merge(m, left_on="id", right
 nuevas, nuevos = 0, 0
 def nn(x):   # nombre normalizado: sin acentos, minúsculas, sin siglas de club
     x = norm(x); return " ".join(w for w in x.split() if w not in ("fc", "fk", "sk", "nk", "cf", "sc", "ac", "afc", "club", "cd", "ud", "sd", "sv", "bk", "if", "ik"))
+usados_ep = set()   # partidos (fecha, local, visitante) ya añadidos en esta carga
 nombres_ya = {nn(e[0]) for e in fc["equipos"]}   # solo los de las otras fuentes (antes de añadir nada)
 def ya_esta(n):
     n = nn(n)
@@ -51,9 +52,16 @@ for lid, g in x.groupby("league_id"):
     # el grupo más grande que NO esté ya en la biblioteca con otra fuente (si la mezcla trae otra liga ya cubierta, se descarta esa parte)
     validos = [k_ for k_ in sorted(tam, key=tam.get, reverse=True) if tam[k_] >= 60 and sum(1 for t in eqs[k_] if ya_esta(tname.get(t, ""))) / len(eqs[k_]) <= 0.5]
     if not validos: print("  ya cubierta:", info["country"], info["name"]); continue
-    principal = validos[0]
+    principal = None
+    for k_ in validos:   # el primer grupo cuyos partidos no estén ya en otra liga de esta carga
+        cl = [(str(r.date_utc)[:10], r.home_team_id, r.away_team_id) for r in g.itertuples() if raiz(r.home_team_id) == k_]
+        if cl and sum(1 for c_ in cl if c_ in usados_ep) / len(cl) <= 0.5: principal = k_; break
+    if principal is None: print("  repetida:", info["country"], info["name"]); continue
     if len(tam) > 1: print("  mezcla en", info["country"], info["name"], "-> me quedo con", tam[principal], "de", sum(tam.values()), "partidos")
     g = g[[raiz(t) == principal for t in g.home_team_id]]
+    claves = [(str(r.date_utc)[:10], r.home_team_id, r.away_team_id) for r in g.itertuples()]
+    g = g[[c_ not in usados_ep for c_ in claves]]
+    usados_ep |= set(claves)
     li = len(fc["ligas"]); fc["ligas"].append(dict(codigo=f"ep{lid}", pais=info["country"], nombre=info["name"], curva={}, fuente="ep")); nuevas += 1
     for r in g.itertuples():
         def e(t):
