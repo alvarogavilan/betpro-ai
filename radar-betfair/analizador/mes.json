@@ -1,0 +1,647 @@
+{
+ "mes": "2026-10-26 a 2026-11-25",
+ "entrenamientoHasta": "2026-10-26",
+ "apuestasEntreno": 385528,
+ "apuestasPosiblesMes": 4947,
+ "total": {
+  "apuestas": 175,
+  "beneficio": -799,
+  "roi": -4.57,
+  "diasPositivos": 6,
+  "diasNegativos": 16,
+  "diasConApuestas": 22
+ },
+ "porEstrategia": {
+  "Valor 1X2": {
+   "apuestas": 25,
+   "acierto": 20.0,
+   "beneficio": 525,
+   "roi": 21.0
+  },
+  "Valor más/menos 2.5": {
+   "apuestas": 22,
+   "acierto": 31.8,
+   "beneficio": -800,
+   "roi": -36.36
+  },
+  "Patrones liga x cuota": {
+   "apuestas": 150,
+   "acierto": 37.3,
+   "beneficio": -756,
+   "roi": -5.04
+  }
+ },
+ "valor": {
+  "Valor 1X2": {
+   "umbral": "3 %",
+   "entreno": {
+    "apuestas": 2692,
+    "acierto": 23.6,
+    "beneficio": 11552,
+    "roi": 4.29
+   },
+   "mes": {
+    "apuestas": 25,
+    "acierto": 20.0,
+    "beneficio": 525,
+    "roi": 21.0
+   }
+  },
+  "Valor más/menos 2.5": {
+   "umbral": "2 %",
+   "entreno": {
+    "apuestas": 583,
+    "acierto": 45.8,
+    "beneficio": 776,
+    "roi": 1.33
+   },
+   "mes": {
+    "apuestas": 22,
+    "acierto": 31.8,
+    "beneficio": -800,
+    "roi": -36.36
+   }
+  },
+  "Valor hándicap asiático": {
+   "umbral": "5 %",
+   "entreno": {
+    "apuestas": 87,
+    "acierto": 42.5,
+    "beneficio": -428,
+    "roi": -4.91
+   },
+   "mes": {
+    "apuestas": 0,
+    "acierto": null,
+    "beneficio": 0,
+    "roi": null
+   }
+  }
+ },
+ "patrones": [
+  {
+   "liga": "G1",
+   "mercado": "2 (visitante)",
+   "franja": "3.50-6.00",
+   "entreno": {
+    "apuestas": 455,
+    "acierto": 26.4,
+    "beneficio": 5030,
+    "roi": 11.05
+   },
+   "temporadasPositivas": "5/8",
+   "mes": {
+    "apuestas": 4,
+    "acierto": 0.0,
+    "beneficio": -400,
+    "roi": -100.0
+   }
+  },
+  {
+   "liga": "D1",
+   "mercado": "X (empate)",
+   "franja": "6.00-15.00",
+   "entreno": {
+    "apuestas": 223,
+    "acierto": 14.8,
+    "beneficio": 2275,
+    "roi": 10.2
+   },
+   "temporadasPositivas": "5/8",
+   "mes": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "beneficio": 1000,
+    "roi": 333.33
+   }
+  },
+  {
+   "liga": "I1",
+   "mercado": "2 (visitante)",
+   "franja": "1.60-2.00",
+   "entreno": {
+    "apuestas": 336,
+    "acierto": 62.2,
+    "beneficio": 3283,
+    "roi": 9.77
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 8,
+    "acierto": 50.0,
+    "beneficio": -87,
+    "roi": -10.88
+   }
+  },
+  {
+   "liga": "SC1",
+   "mercado": "2 (visitante)",
+   "franja": "3.50-6.00",
+   "entreno": {
+    "apuestas": 367,
+    "acierto": 25.1,
+    "beneficio": 3508,
+    "roi": 9.56
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 4,
+    "acierto": 0.0,
+    "beneficio": -400,
+    "roi": -100.0
+   }
+  },
+  {
+   "liga": "SP2",
+   "mercado": "Más de 2.5",
+   "franja": "1.60-2.00",
+   "entreno": {
+    "apuestas": 414,
+    "acierto": 60.1,
+    "beneficio": 3739,
+    "roi": 9.03
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 24,
+    "acierto": 45.8,
+    "beneficio": -416,
+    "roi": -17.33
+   }
+  },
+  {
+   "liga": "I2",
+   "mercado": "X (empate)",
+   "franja": "2.50-3.50",
+   "entreno": {
+    "apuestas": 2175,
+    "acierto": 34.3,
+    "beneficio": 17752,
+    "roi": 8.16
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 37,
+    "acierto": 32.4,
+    "beneficio": 130,
+    "roi": 3.51
+   }
+  },
+  {
+   "liga": "SP1",
+   "mercado": "2 (visitante)",
+   "franja": "2.00-2.50",
+   "entreno": {
+    "apuestas": 355,
+    "acierto": 48.2,
+    "beneficio": 2715,
+    "roi": 7.65
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 5,
+    "acierto": 20.0,
+    "beneficio": -295,
+    "roi": -59.0
+   }
+  },
+  {
+   "liga": "T1",
+   "mercado": "2 (visitante)",
+   "franja": "1.60-2.00",
+   "entreno": {
+    "apuestas": 212,
+    "acierto": 60.8,
+    "beneficio": 1545,
+    "roi": 7.29
+   },
+   "temporadasPositivas": "6/8",
+   "mes": {
+    "apuestas": 3,
+    "acierto": 100.0,
+    "beneficio": 245,
+    "roi": 81.67
+   }
+  },
+  {
+   "liga": "N1",
+   "mercado": "X (empate)",
+   "franja": "3.50-6.00",
+   "entreno": {
+    "apuestas": 1610,
+    "acierto": 26.3,
+    "beneficio": 11216,
+    "roi": 6.97
+   },
+   "temporadasPositivas": "7/8",
+   "mes": {
+    "apuestas": 22,
+    "acierto": 13.6,
+    "beneficio": -1100,
+    "roi": -50.0
+   }
+  },
+  {
+   "liga": "SP1",
+   "mercado": "1 (local)",
+   "franja": "1.30-1.60",
+   "entreno": {
+    "apuestas": 361,
+    "acierto": 74.2,
+    "beneficio": 2296,
+    "roi": 6.36
+   },
+   "temporadasPositivas": "7/8",
+   "mes": {
+    "apuestas": 4,
+    "acierto": 50.0,
+    "beneficio": -125,
+    "roi": -31.25
+   }
+  },
+  {
+   "liga": "I1",
+   "mercado": "Hándicap asiático visitante",
+   "franja": "2.00-2.50",
+   "entreno": {
+    "apuestas": 978,
+    "acierto": 48.8,
+    "beneficio": 6193,
+    "roi": 6.33
+   },
+   "temporadasPositivas": "7/8",
+   "mes": {
+    "apuestas": 18,
+    "acierto": 44.4,
+    "beneficio": -66,
+    "roi": -3.67
+   }
+  },
+  {
+   "liga": "G1",
+   "mercado": "Hándicap asiático visitante",
+   "franja": "2.00-2.50",
+   "entreno": {
+    "apuestas": 460,
+    "acierto": 48.3,
+    "beneficio": 2859,
+    "roi": 6.22
+   },
+   "temporadasPositivas": "5/8",
+   "mes": {
+    "apuestas": 3,
+    "acierto": 33.3,
+    "beneficio": 58,
+    "roi": 19.33
+   }
+  },
+  {
+   "liga": "G1",
+   "mercado": "X (empate)",
+   "franja": "2.50-3.50",
+   "entreno": {
+    "apuestas": 900,
+    "acierto": 33.1,
+    "beneficio": 4912,
+    "roi": 5.46
+   },
+   "temporadasPositivas": "5/8",
+   "mes": {
+    "apuestas": 8,
+    "acierto": 50.0,
+    "beneficio": 495,
+    "roi": 61.88
+   }
+  },
+  {
+   "liga": "SP2",
+   "mercado": "1 (local)",
+   "franja": "1.30-1.60",
+   "entreno": {
+    "apuestas": 205,
+    "acierto": 70.7,
+    "beneficio": 1044,
+    "roi": 5.09
+   },
+   "temporadasPositivas": "5/8",
+   "mes": {
+    "apuestas": 7,
+    "acierto": 85.7,
+    "beneficio": 205,
+    "roi": 29.29
+   }
+  }
+ ],
+ "seguras": {
+  "Menos de 8.5 amarillas": {
+   "apuestas": 567,
+   "fallos": 8,
+   "acierto": 98.6
+  },
+  "Menos de 15.5 córners": {
+   "apuestas": 44,
+   "fallos": 0,
+   "acierto": 100.0
+  },
+  "Menos de 5.5 goles": {
+   "apuestas": 10,
+   "fallos": 0,
+   "acierto": 100.0
+  },
+  "Más de 0.5 goles": {
+   "apuestas": 9,
+   "fallos": 0,
+   "acierto": 100.0
+  }
+ },
+ "dias": {
+  "2026-10-26": {
+   "apuestas": 2,
+   "aciertos": 1,
+   "beneficio": -14,
+   "estrategias": {
+    "Valor más/menos 2.5": -100,
+    "Patrones liga x cuota": 86
+   },
+   "seguras": {
+    "apuestas": 6,
+    "fallos": 0
+   }
+  },
+  "2026-10-27": {
+   "apuestas": 6,
+   "aciertos": 2,
+   "beneficio": -220,
+   "estrategias": {
+    "Patrones liga x cuota": -220
+   },
+   "seguras": {
+    "apuestas": 26,
+    "fallos": 1
+   }
+  },
+  "2026-10-28": {
+   "apuestas": 6,
+   "aciertos": 4,
+   "beneficio": 685,
+   "estrategias": {
+    "Valor 1X2": 475,
+    "Patrones liga x cuota": 210
+   },
+   "seguras": {
+    "apuestas": 17,
+    "fallos": 0
+   }
+  },
+  "2026-10-29": {
+   "apuestas": 1,
+   "aciertos": 0,
+   "beneficio": -100,
+   "estrategias": {
+    "Patrones liga x cuota": -100
+   },
+   "seguras": {
+    "apuestas": 2,
+    "fallos": 0
+   }
+  },
+  "2026-10-30": {
+   "apuestas": 1,
+   "aciertos": 0,
+   "beneficio": -100,
+   "estrategias": {
+    "Patrones liga x cuota": -100
+   },
+   "seguras": {
+    "apuestas": 18,
+    "fallos": 0
+   }
+  },
+  "2026-10-31": {
+   "apuestas": 13,
+   "aciertos": 2,
+   "beneficio": -797,
+   "estrategias": {
+    "Valor 1X2": -100,
+    "Patrones liga x cuota": -697
+   },
+   "seguras": {
+    "apuestas": 106,
+    "fallos": 2
+   }
+  },
+  "2026-11-01": {
+   "apuestas": 20,
+   "aciertos": 3,
+   "beneficio": -1287,
+   "estrategias": {
+    "Valor 1X2": -300,
+    "Valor más/menos 2.5": -410,
+    "Patrones liga x cuota": -577
+   },
+   "seguras": {
+    "apuestas": 41,
+    "fallos": 0
+   }
+  },
+  "2026-11-02": {
+   "apuestas": 8,
+   "aciertos": 5,
+   "beneficio": 264,
+   "estrategias": {
+    "Valor 1X2": -100,
+    "Valor más/menos 2.5": -100,
+    "Patrones liga x cuota": 464
+   },
+   "seguras": {
+    "apuestas": 12,
+    "fallos": 0
+   }
+  },
+  "2026-11-03": {
+   "apuestas": 1,
+   "aciertos": 0,
+   "beneficio": -100,
+   "estrategias": {
+    "Valor 1X2": -100
+   },
+   "seguras": {
+    "apuestas": 12,
+    "fallos": 0
+   }
+  },
+  "2026-11-04": {
+   "apuestas": 0,
+   "aciertos": 0,
+   "beneficio": 0,
+   "estrategias": {},
+   "seguras": {
+    "apuestas": 5,
+    "fallos": 0
+   }
+  },
+  "2026-11-06": {
+   "apuestas": 2,
+   "aciertos": 2,
+   "beneficio": 500,
+   "estrategias": {
+    "Patrones liga x cuota": 500
+   },
+   "seguras": {
+    "apuestas": 17,
+    "fallos": 0
+   }
+  },
+  "2026-11-07": {
+   "apuestas": 22,
+   "aciertos": 13,
+   "beneficio": 1109,
+   "estrategias": {
+    "Valor 1X2": 125,
+    "Patrones liga x cuota": 984
+   },
+   "seguras": {
+    "apuestas": 69,
+    "fallos": 0
+   }
+  },
+  "2026-11-08": {
+   "apuestas": 28,
+   "aciertos": 11,
+   "beneficio": -235,
+   "estrategias": {
+    "Valor 1X2": -400,
+    "Valor más/menos 2.5": -75,
+    "Patrones liga x cuota": 240
+   },
+   "seguras": {
+    "apuestas": 49,
+    "fallos": 2
+   }
+  },
+  "2026-11-09": {
+   "apuestas": 1,
+   "aciertos": 0,
+   "beneficio": -100,
+   "estrategias": {
+    "Patrones liga x cuota": -100
+   },
+   "seguras": null
+  },
+  "2026-11-14": {
+   "apuestas": 6,
+   "aciertos": 3,
+   "beneficio": -85,
+   "estrategias": {
+    "Valor 1X2": -100,
+    "Patrones liga x cuota": 15
+   },
+   "seguras": {
+    "apuestas": 42,
+    "fallos": 1
+   }
+  },
+  "2026-11-15": {
+   "apuestas": 4,
+   "aciertos": 0,
+   "beneficio": -400,
+   "estrategias": {
+    "Valor 1X2": -100,
+    "Patrones liga x cuota": -300
+   },
+   "seguras": {
+    "apuestas": 1,
+    "fallos": 0
+   }
+  },
+  "2026-11-16": {
+   "apuestas": 2,
+   "aciertos": 1,
+   "beneficio": -43,
+   "estrategias": {
+    "Patrones liga x cuota": -43
+   },
+   "seguras": {
+    "apuestas": 1,
+    "fallos": 0
+   }
+  },
+  "2026-11-20": {
+   "apuestas": 4,
+   "aciertos": 2,
+   "beneficio": 1080,
+   "estrategias": {
+    "Patrones liga x cuota": 1080
+   },
+   "seguras": {
+    "apuestas": 13,
+    "fallos": 0
+   }
+  },
+  "2026-11-21": {
+   "apuestas": 16,
+   "aciertos": 3,
+   "beneficio": -378,
+   "estrategias": {
+    "Valor 1X2": 500,
+    "Patrones liga x cuota": -878
+   },
+   "seguras": {
+    "apuestas": 110,
+    "fallos": 2
+   }
+  },
+  "2026-11-22": {
+   "apuestas": 23,
+   "aciertos": 7,
+   "beneficio": -470,
+   "estrategias": {
+    "Valor 1X2": 200,
+    "Valor más/menos 2.5": -15,
+    "Patrones liga x cuota": -655
+   },
+   "seguras": {
+    "apuestas": 36,
+    "fallos": 0
+   }
+  },
+  "2026-11-23": {
+   "apuestas": 4,
+   "aciertos": 1,
+   "beneficio": -233,
+   "estrategias": {
+    "Valor más/menos 2.5": -100,
+    "Patrones liga x cuota": -133
+   },
+   "seguras": {
+    "apuestas": 6,
+    "fallos": 0
+   }
+  },
+  "2026-11-24": {
+   "apuestas": 4,
+   "aciertos": 1,
+   "beneficio": 225,
+   "estrategias": {
+    "Valor 1X2": 425,
+    "Patrones liga x cuota": -200
+   },
+   "seguras": {
+    "apuestas": 30,
+    "fallos": 0
+   }
+  },
+  "2026-11-25": {
+   "apuestas": 1,
+   "aciertos": 0,
+   "beneficio": -100,
+   "estrategias": {
+    "Patrones liga x cuota": -100
+   },
+   "seguras": {
+    "apuestas": 11,
+    "fallos": 0
+   }
+  }
+ }
+}

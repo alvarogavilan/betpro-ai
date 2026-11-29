@@ -164,6 +164,19 @@ td.r,th.r{text-align:right}
     <p class="note">Las cuotas «de la casa» son estimadas con las cuotas prepartido. Apunta estas apuestas en el registro para confirmar el filón con tu dinero real, empezando con importes pequeños.</p>
   </section>
 
+  <section class="panel" id="mesTodo">
+    <h2>📆 Un mes con todo, a ciegas (26 oct – 25 nov 2026)</h2>
+    <p class="note">Todas las estrategias con cuota real de Bet365 (valor contra Pinnacle/Exchange en 1X2, más/menos 2.5 y hándicap asiático; patrones de liga × mercado × cuota), elegidas <b>solo con 385.528 apuestas anteriores</b> (2019 – 25/10/2026) y aplicadas tal cual al mes. 100 € por apuesta. Toca un día para ver el detalle.</p>
+    <div class="tiles" id="mTiles"></div>
+    <div class="cal-head"><button id="mPrev" aria-label="Mes anterior">‹</button><strong id="mTitle"></strong><button id="mNext" aria-label="Mes siguiente">›</button></div>
+    <div class="cal" id="mCal"></div>
+    <div id="mDia" class="note"></div>
+    <div class="scroll"><table id="mEstr"></table></div>
+    <div class="scroll"><table id="mSeg"></table></div>
+    <div class="filon"><h3>Conclusión del mes</h3><div>Con todo lo que tiene cuota real, el mes sale en <b>pérdidas (−799 €, −4,6 %)</b>: 6 días buenos y 16 malos. Solo el <b>valor 1X2 contra Pinnacle</b> gana (+525 €), y con solo 25 apuestas es poca muestra. Los «patrones» que ganaban en el pasado (+5–11 %) pierden en el mes: es el mismo espejismo de siempre. Lo «seguro» sin cuota (amarillas, córners, goles) acertó <b>656 de 664 (98,8 %)</b>, pero paga 1.01–1.05.</div></div>
+    <p class="note">Tenis, baloncesto, NBA y eSports no entran en los euros porque no hay cuotas históricas gratuitas: solo puedo medir aciertos (pestaña «Otros deportes»). El directo con minuto de gol tampoco entra porque los minutos solo llegan hasta julio de 2026.</p>
+  </section>
+
   <section class="panel" id="cuadrante">
     <h2>🗓 Cuadrante: apuesta de valor (prueba a ciegas 2022–2026)</h2>
     <p class="note">Bet365 contra Pinnacle (la casa más afilada): se apuestan 100 € en Bet365 solo cuando paga al menos un 3 % más que la probabilidad real que marca Pinnacle. Umbral elegido con 2019–2022 y aplicado a ciegas en 26.158 partidos de 2022–2026, con cuotas reales.</p>
@@ -783,6 +796,38 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
     let acc = 0;
     for (const [m, v] of Object.entries(VAL.meses)) { acc += v.beneficio; tb.append(el('tr', {}, el('td', { textContent: m }), el('td', { className: 'r num', textContent: String(v.apuestas) }), el('td', { className: 'r num', textContent: v.acierto + ' %' }), el('td', { className: 'r num ' + (v.beneficio >= 0 ? 'good' : 'bad'), textContent: `${v.beneficio >= 0 ? '+' : ''}${eur(v.beneficio)} (acum. ${acc >= 0 ? '+' : ''}${Math.round(acc)} €)` }))); }
   }
+  let MES = null, mY = 2026, mM = 10;
+  fetch('mes.json').then((r) => r.ok ? r.json() : null).then((j) => { if (!j) return; MES = j; renderMes(); }).catch(() => {});
+  function renderMes() {
+    if (!MES) return;
+    const T = MES.total, t = $('mTiles'); t.textContent = '';
+    [[(T.beneficio >= 0 ? '+' : '') + eur(T.beneficio), `Resultado del mes (${T.apuestas} apuestas)`], [(T.roi >= 0 ? '+' : '') + String(T.roi).replace('.', ',') + ' %', 'Por apuesta'], [`${T.diasPositivos} / ${T.diasNegativos}`, 'Días buenos / malos']]
+      .forEach(([v, l]) => t.append(el('div', { className: 'tile' }, el('div', { className: 'n', textContent: v }), el('div', { className: 'l', textContent: l }))));
+    const first = new Date(mY, mM, 1), days = new Date(mY, mM + 1, 0).getDate(), key = `${mY}-${String(mM + 1).padStart(2, '0')}`;
+    $('mTitle').textContent = first.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    const cal = $('mCal'); cal.textContent = '';
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((x) => cal.append(el('div', { className: 'dow', textContent: x })));
+    for (let i = 0; i < (first.getDay() + 6) % 7; i++) cal.append(el('div', { className: 'd blank' }));
+    for (let i = 1; i <= days; i++) {
+      const k = `${key}-${String(i).padStart(2, '0')}`, r = MES.dias[k];
+      const cell = el('div', { className: 'd' + (r && r.apuestas ? (r.beneficio > 0 ? ' win' : r.beneficio < 0 ? ' loss' : '') : '') }, el('div', { textContent: String(i) }));
+      if (r && r.apuestas) cell.append(el('div', { className: 'v', textContent: (r.beneficio >= 0 ? '+' : '−') + Math.abs(r.beneficio) + '€' }));
+      if (r) cell.addEventListener('click', () => {
+        const partes = Object.entries(r.estrategias).map(([a, b]) => `${a}: ${b >= 0 ? '+' : ''}${b} €`);
+        if (r.seguras) partes.push(`«Seguras» sin cuota: ${r.seguras.apuestas - r.seguras.fallos}/${r.seguras.apuestas} acertadas`);
+        $('mDia').textContent = `${k} · ${r.apuestas} apuestas · ${r.beneficio >= 0 ? '+' : ''}${r.beneficio} € — ` + partes.join(' · ');
+      });
+      cal.append(cell);
+    }
+    const tb = $('mEstr'); tb.textContent = '';
+    tb.append(el('tr', {}, el('th', { textContent: 'Estrategia (en el mes)' }), el('th', { className: 'r', textContent: 'Apuestas' }), el('th', { className: 'r', textContent: 'Acierto' }), el('th', { className: 'r', textContent: 'Beneficio' })));
+    for (const [n, v] of Object.entries(MES.porEstrategia)) tb.append(el('tr', {}, el('td', { textContent: n }), el('td', { className: 'r num', textContent: String(v.apuestas) }), el('td', { className: 'r num', textContent: v.acierto + ' %' }), el('td', { className: 'r num ' + (v.beneficio >= 0 ? 'good' : 'bad'), textContent: `${v.beneficio >= 0 ? '+' : ''}${eur(v.beneficio)} (${v.roi >= 0 ? '+' : ''}${v.roi} %)` })));
+    const ts = $('mSeg'); ts.textContent = '';
+    ts.append(el('tr', {}, el('th', { textContent: '«Seguras» sin cuota (en el mes)' }), el('th', { className: 'r', textContent: 'Apuestas' }), el('th', { className: 'r', textContent: 'Fallos' }), el('th', { className: 'r', textContent: 'Acierto' })));
+    for (const [n, v] of Object.entries(MES.seguras)) ts.append(el('tr', {}, el('td', { textContent: n }), el('td', { className: 'r num', textContent: String(v.apuestas) }), el('td', { className: 'r num', textContent: String(v.fallos) }), el('td', { className: 'r num', textContent: v.acierto + ' %' })));
+  }
+  $('mPrev').addEventListener('click', () => { mM--; if (mM < 0) { mM = 11; mY--; } renderMes(); });
+  $('mNext').addEventListener('click', () => { mM++; if (mM > 11) { mM = 0; mY++; } renderMes(); });
   $('vPrev').addEventListener('click', () => { vM--; if (vM < 0) { vM = 11; vY--; } renderVal(); });
   $('vNext').addEventListener('click', () => { vM++; if (vM > 11) { vM = 0; vY++; } renderVal(); });
 
