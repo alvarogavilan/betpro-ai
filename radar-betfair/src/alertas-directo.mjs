@@ -1,0 +1,92 @@
+// Avisos automáticos del método «gol en la 1ª parte» (probado a ciegas: 75,3 % de acierto en oct-nov 2026).
+// Cada pocos minutos: partidos en directo (API-Football) que van 0-0 entre el minuto 6 y el 20 -> se cruzan con la
+// biblioteca (analizador/fc.json, 266 ligas) igual que la app: liga + 0,7·(equipos − liga) + 0,2·(racha − histórico).
+// Si la probabilidad es ≥ 66 % y la liga es apta (≥ 74 % de gol en la 1ª parte), aviso por Telegram con los remates.
+// Uso: API_FOOTBALL_KEY=… TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=… node src/alertas-directo.mjs [enviados.json]
+import fs from 'node:fs';
+
+const RESTO1T = [1, .9912, .9781, .9613, .9439, .9235, .9024, .8814, .8611, .8414, .8202, .8004, .7808, .7583, .7349, .7139, .6936, .6721, .6516, .6298, .6084, .5871,
+  .5658, .5448, .5236, .5019, .4824, .4601, .4387, .415, .3928, .3713, .347, .3259, .3017, .2799, .259, .2368, .2141, .1915, .1685, .1467, .1238, .1, .0749, .03, .01, .01];
+export const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/\b(fc|cf|sc|ac|afc|club|cd|ud|sd|se|fk|sk|nk|sv|vv|bk|if|ik|cs|cfr|fsv|tsv|vfb|vfl|sg|tsg)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const filial = (x) => /\b(ii|iii|b|u19|u21|u23|reserves?|youth|women|w)\b/.test(x);
+
+export function cargarBiblioteca(file) {
+  const FC = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const idx = new Map();
+  FC.partidos.forEach((p, i) => { for (const t of [p[2], p[3]]) { if (!idx.has(t)) idx.set(t, []); idx.get(t).push(i); } });
+  return { FC, idx, nombres: FC.equipos.map(([n]) => norm(n)) };
+}
+export function buscarEquipo(B, nombre, pais) {
+  const q = norm(nombre); if (q.length < 3) return null;
+  let best = null, bs = 0;
+  B.FC.equipos.forEach(([, l], i) => {
+    const nn = B.nombres[i]; if (nn.length < 3 || filial(nn) !== filial(q)) return;
+    let sc = nn === q ? 3 : nn.startsWith(q) || q.startsWith(nn) ? 2 : (nn.length >= 4 && q.includes(nn)) || nn.includes(q) ? 1 : 0;
+    if (sc && pais && norm(B.FC.ligas[l].pais) === norm(pais)) sc += 0.5;
+    if (sc > bs || (sc === bs && sc && (B.idx.get(i) || []).length > (B.idx.get(best) || []).length)) { bs = sc; best = i; }
+  });
+  return bs >= 1.5 ? best : null;   // exige parecido claro (o mismo país)
+}
+const conHT = (p) => p[4] != null, g1 = (p) => p[4] + p[5];
+function cero(p, m) { if (p[8] == null) return null; const mins = p[8] ? p[8].split(',').map(Number) : []; return !mins.slice(0, g1(p)).some((x) => x < m); }
+function ficha(B, t, m) {
+  const P = (B.idx.get(t) || []).map((i) => B.FC.partidos[i]).filter(conHT).sort((a, b) => b[1] - a[1]);
+  if (!P.length) return null;
+  const s0 = P.filter((p) => cero(p, m)), ult = P.slice(0, 10);
+  return { n: P.length, con: P.filter((p) => g1(p) > 0).length, conU: ult.filter((p) => g1(p) > 0).length, nu: ult.length, s0: s0.length, s0g: s0.filter((p) => g1(p) > 0).length };
+}
+export function probabilidad(B, a, b, m) {
+  const fs_ = [a, b].map((t) => ficha(B, t, m)).filter(Boolean); if (fs_.length < 2) return null;
+  const L = B.FC.ligas[B.FC.equipos[a][1]];
+  const ks = Object.keys(L.curva || {});
+  let liga;
+  if (ks.length) { const c = L.curva[m] || L.curva[ks.reduce((x, y) => Math.abs(y - m) < Math.abs(x - m) ? y : x)]; liga = c[1] / c[0]; } else return null;
+  const n0 = fs_.reduce((s, f) => s + f.s0, 0), eq = n0 ? fs_.reduce((s, f) => s + f.s0g, 0) / n0 : liga;
+  const todo = fs_.reduce((s, f) => s + f.con / f.n, 0) / 2, racha = fs_.reduce((s, f) => s + f.conU / f.nu, 0) / 2;
+  const prob = liga + 0.7 * (eq - liga) * Math.min(1, n0 / 40) + 0.2 * (racha - todo);
+  const ligaG1 = L.pctGol1T != null ? L.pctGol1T / 100 : null;
+  return { prob, ligaP: liga, eq, n0, racha, todo, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74, liga_nombre: `${L.pais} - ${L.nombre}` };
+}
+export function candidatos(B, fixtures) {
+  const out = [];
+  for (const f of fixtures) {
+    const m = f.fixture?.status?.elapsed, st = f.fixture?.status?.short;
+    if (st !== '1H' || !(m >= 6 && m <= 20) || f.goals?.home !== 0 || f.goals?.away !== 0) continue;
+    const pais = f.league?.country;
+    const a = buscarEquipo(B, f.teams?.home?.name, pais), b = buscarEquipo(B, f.teams?.away?.name, pais);
+    if (a == null || b == null || B.FC.equipos[a][1] !== B.FC.equipos[b][1]) continue;
+    const r = probabilidad(B, a, b, Math.max(10, Math.min(20, m)));
+    if (!r || r.prob < 0.66 || !r.ligaApta) continue;
+    out.push({ id: f.fixture.id, minuto: m, liga: `${pais} - ${f.league?.name}`, local: f.teams.home.name, visitante: f.teams.away.name, ...r });
+  }
+  return out.sort((x, y) => y.prob - x.prob);
+}
+const pct = (x) => `${Math.round(x * 100)} %`;
+export function mensaje(c, remates) {
+  return `⚽ <b>GOL 1ª PARTE · método probado</b>\n${c.liga}\n<b>${c.local} – ${c.visitante}</b> · min ${c.minuto} · 0-0\n` +
+    `Probabilidad ${pct(c.prob)} (liga ${pct(c.ligaP)} · estos equipos ${pct(c.eq)} en ${c.n0} partidos · racha ${pct(c.racha)})\n` +
+    (remates ? `Remates ${remates.total} (${remates.puerta} a puerta)${remates.total >= 5 ? ' ✅' : ' — espera a 5+'}\n` : '') +
+    `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.44</b> (mejor 1.50). No entres por debajo de 1.40.`;
+}
+async function main() {
+  const key = process.env.API_FOOTBALL_KEY, tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  if (!key) { console.log('Falta API_FOOTBALL_KEY'); return; }
+  const fileSent = process.argv[2] || 'enviados.json';
+  let enviados = {}; try { enviados = JSON.parse(fs.readFileSync(fileSent, 'utf8')); } catch {}
+  const get = async (path) => { const r = await fetch(`https://v3.football.api-sports.io${path}`, { headers: { 'x-apisports-key': key } }); const j = await r.json(); if (j.errors && Object.keys(j.errors).length) throw new Error(JSON.stringify(j.errors)); return j.response || []; };
+  const B = cargarBiblioteca(new URL('../analizador/fc.json', import.meta.url));
+  const live = await get('/fixtures?live=all');
+  const cs = candidatos(B, live).filter((c) => !enviados[c.id]);
+  console.log(`en directo ${live.length} · candidatos ${cs.length}`);
+  for (const c of cs.slice(0, 3)) {
+    let rem = null;
+    try { const st = await get(`/fixtures/statistics?fixture=${c.id}`); const v = (n) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === n)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
+    const txt = mensaje(c, rem); console.log(txt.replace(/<[^>]+>/g, ''));
+    if (tok && chat) await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML', disable_web_page_preview: true }) });
+    enviados[c.id] = Date.now();
+  }
+  const limite = Date.now() - 6 * 3600_000; for (const k of Object.keys(enviados)) if (enviados[k] < limite) delete enviados[k];
+  fs.writeFileSync(fileSent, JSON.stringify(enviados));
+}
+if (process.argv[1] && process.argv[1].endsWith('alertas-directo.mjs')) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
