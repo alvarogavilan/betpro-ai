@@ -725,7 +725,7 @@ td.r,th.r{text-align:right}
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
       [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
-    if (d.hist) { const h = d.hist; if (h.ligaG1 != null) checks.push([h.ligaApta, `Liga: gol en la 1ª parte en el ${pct(h.ligaG1)} de sus partidos ${h.ligaApta ? '(apta: 74 % o más)' : '(por debajo del 74 % que funcionó en la prueba)'}.`]); checks.push([h.comb >= 0.66, `Histórico ${h.estimado ? 'ESTIMADO (liga sin descanso publicado)' : 'comprobado'} (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos · racha ${pct(h.racha)} (histórico ${pct(h.todo)})${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.66 ? 'Supera el 66 %: en la prueba a ciegas estos acertaron el 75 %.' : 'No llega al 66 % del método probado.'}`]); }
+    if (d.hist) { const h = d.hist; if (h.ligaG1 != null) checks.push([h.ligaApta, `Liga: gol en la 1ª parte en el ${pct(h.ligaG1)} de sus partidos ${h.ligaApta ? '(apta: 74 % o más)' : '(por debajo del 74 % que funcionó en la prueba)'}.`]); checks.push([h.comb >= 0.66, `[Datos de ${h.ligaNombre}] Histórico ${h.estimado ? 'ESTIMADO (liga sin descanso publicado)' : 'comprobado'} (0-0 en el ${h.m}'): liga ${pct(h.liga)} · estos equipos ${pct(h.eq)} en ${h.n0} partidos · racha ${pct(h.racha)} (histórico ${pct(h.todo)})${h.h2h ? ` · entre ellos gol en la 1ª en ${h.h2h[0]} de ${h.h2h[1]}` : ''} → lo esperable ${pct(h.comb)}. ${h.comb >= 0.66 ? 'Supera el 66 %: en la prueba a ciegas estos acertaron el 75 %.' : 'No llega al 66 % del método probado.'}`]); }
     const pc_ = parecidos(d, p0);
     if (pc_ && pc_.n) checks.push([pc_.w / pc_.n >= 1 / odds, `Partidos parecidos (0-0 en el ${pc_.m}', ${Math.max(0, pc_.r - 1)}-${pc_.r + 1} remates, ${pc_.txt}): de ${pc_.n}, marcaron antes del descanso ${pc_.w} (${pct(pc_.w / pc_.n)}) y no marcaron ${pc_.n - pc_.w}.` + (pc_.n2 ? ` Con 3 remates menos: ${pct(pc_.w2 / pc_.n2)} de ${pc_.n2}.` : '') + (pc_.n < 30 ? ' Muestra pequeña: tómalo con cautela.' : '')]);
     const criba = prior && actividad && ok00 && okMin;
@@ -865,7 +865,7 @@ td.r,th.r{text-align:right}
     const comb = liga + 0.7 * (eq - liga) * Math.min(1, n0 / 40) + 0.2 * (racha - todo);
     const g1s = LL.map((x) => (x.pctGol1T != null ? x.pctGol1T / 100 : (x.goles ? 1 - Math.exp(-0.441 * x.goles) : null))).filter((x) => x != null);
     const ligaG1 = g1s.length ? g1s.reduce((x, y) => x + y, 0) / g1s.length : null;
-    return { liga, eq, n0, comb, h2h, m, racha, todo, estimado, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74 };
+    return { liga, eq, n0, comb, h2h, m, racha, todo, estimado, ligaG1, ligaApta: ligaG1 != null && ligaG1 >= 0.74, ligaNombre: LL.map((x) => `${x.pais} ${x.nombre}`).join(' / ') };
   }
   function renderHist() {
     const out = $('hOut'); if (!out || !FC) return; out.textContent = '';
@@ -1209,7 +1209,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
             const h = (A != null || B != null) ? historicoCombinado(A, B, Math.round(min)) : null;
             if (h) {
               const pmin = 1 / h.comb;
-              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · liga ${h.ligaApta ? 'apta' : 'no apta'} (${h.ligaG1 != null ? pct(h.ligaG1) : '—'} gol 1ª) · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
+              res.push({ m, tipo: 'futbol', estado: `0-0 en el minuto ${min} · datos de: ${h.ligaNombre} · liga ${h.ligaApta ? 'apta' : 'no apta'} (${h.ligaG1 != null ? pct(h.ligaG1) : '—'} gol 1ª) · estos equipos ${pct(h.eq)} (${h.n0} partidos)${h.estimado ? ' · estimado' : ''}${h.h2h ? ` · entre ellos ${h.h2h[0]}/${h.h2h[1]}` : ''}`,
                 apuesta: `Gol en la 1ª parte: ~${pct(h.comb)} · entra hacia el minuto 10-13, con 0-0, a 1.44 o más (haz captura de sus Estadísticas)`, p: h.comb, cu: null, e: h.comb - 0.6,
                 v: h.comb >= 0.66 && h.ligaApta ? 'ENTRA' : h.comb >= 0.62 ? 'ESPERA' : null });
             } else {
