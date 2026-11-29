@@ -1,0 +1,452 @@
+{
+ "partidos": 23608,
+ "porAnioYCircuito": {
+  "ATP 2020": 1249,
+  "ATP 2021": 2445,
+  "ATP 2022": 2603,
+  "ATP 2023": 2,
+  "ATP 2024": 2698,
+  "ATP 2025": 2477,
+  "ATP 2026": 71,
+  "WTA 2020": 0,
+  "WTA 2021": 2367,
+  "WTA 2022": 2325,
+  "WTA 2023": 2460,
+  "WTA 2024": 2485,
+  "WTA 2025": 2325,
+  "WTA 2026": 101
+ },
+ "walkForward": {
+  "apuestas": 689,
+  "acierto": 38.0,
+  "beneficio": 1611,
+  "roi": 2.34,
+  "mesesPositivos": 24,
+  "mesesNegativos": 21,
+  "mediaMesBueno": 454,
+  "mediaMesMalo": -442,
+  "porAnio": {
+   "2022": 368,
+   "2023": -675,
+   "2024": -312,
+   "2025": 2430,
+   "2026": -200
+  },
+  "meses": {
+   "2022-01": -890,
+   "2022-02": -648,
+   "2022-03": 735,
+   "2022-04": 178,
+   "2022-05": 1070,
+   "2022-06": 647,
+   "2022-07": -120,
+   "2022-08": -972,
+   "2022-09": 750,
+   "2022-10": -282,
+   "2022-11": -100,
+   "2023-01": 40,
+   "2023-02": 0,
+   "2023-03": 233,
+   "2023-04": 13,
+   "2023-05": -500,
+   "2023-06": 160,
+   "2023-07": 266,
+   "2023-08": -800,
+   "2023-09": -100,
+   "2023-10": 113,
+   "2023-11": -100,
+   "2024-01": 212,
+   "2024-02": 956,
+   "2024-03": -948,
+   "2024-04": -565,
+   "2024-05": 839,
+   "2024-06": -706,
+   "2024-07": -192,
+   "2024-08": -985,
+   "2024-09": 1052,
+   "2024-10": -334,
+   "2024-11": -200,
+   "2024-12": 559,
+   "2025-01": 800,
+   "2025-02": -108,
+   "2025-03": -105,
+   "2025-04": 658,
+   "2025-05": 223,
+   "2025-06": 67,
+   "2025-07": -422,
+   "2025-08": 182,
+   "2025-09": 978,
+   "2025-10": 82,
+   "2025-11": 75,
+   "2026-01": -200
+  }
+ },
+ "reglaPorAnio": {
+  "2022": "ventaja ≥3 %, cuota ≤5.0 (en el pasado: 360 ap, 6.24 %)",
+  "2023": "ventaja ≥5 %, cuota ≤5.0 (en el pasado: 317 ap, 5.6 %)",
+  "2024": "ventaja ≥3 %, cuota ≤5.0 (en el pasado: 742 ap, 4.39 %)",
+  "2025": "ventaja ≥2 %, cuota ≤3.0 (en el pasado: 733 ap, 5.16 %)",
+  "2026": "ventaja ≥2 %, cuota ≤3.0 (en el pasado: 892 ap, 6.96 %)"
+ },
+ "bancaWalkForward": {
+  "1 %": {
+   "bancaFinal": 5495,
+   "peorCaidaPct": 31.8,
+   "porAnio": {
+    "2022": 5056,
+    "2023": 4694,
+    "2024": 4445,
+    "2025": 5607,
+    "2026": 5495
+   }
+  },
+  "2 %": {
+   "bancaFinal": 5298,
+   "peorCaidaPct": 56.2,
+   "porAnio": {
+    "2022": 4861,
+    "2023": 4133,
+    "2024": 3542,
+    "2025": 5516,
+    "2026": 5298
+   }
+  }
+ },
+ "reglasFijas": {
+  "ventaja ≥0 % · cuota ≤2.0": {
+   "apuestas": 1052,
+   "acierto": 62.4,
+   "beneficio": 270,
+   "roi": 0.26,
+   "mesesPositivos": 35,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 218,
+   "mediaMesMalo": -263,
+   "porAnio": {
+    "2020": -750,
+    "2021": 1473,
+    "2022": -568,
+    "2023": -126,
+    "2024": -624,
+    "2025": 1134,
+    "2026": -269
+   }
+  },
+  "ventaja ≥0 % · cuota ≤3.0": {
+   "apuestas": 2455,
+   "acierto": 50.5,
+   "beneficio": 4729,
+   "roi": 1.93,
+   "mesesPositivos": 38,
+   "mesesNegativos": 26,
+   "mediaMesBueno": 518,
+   "mediaMesMalo": -576,
+   "porAnio": {
+    "2020": -1455,
+    "2021": 5829,
+    "2022": 732,
+    "2023": -442,
+    "2024": -1017,
+    "2025": 1391,
+    "2026": -309
+   }
+  },
+  "ventaja ≥0 % · cuota ≤5.0": {
+   "apuestas": 3643,
+   "acierto": 42.5,
+   "beneficio": 2700,
+   "roi": 0.74,
+   "mesesPositivos": 35,
+   "mesesNegativos": 29,
+   "mediaMesBueno": 628,
+   "mediaMesMalo": -665,
+   "porAnio": {
+    "2020": -839,
+    "2021": 4035,
+    "2022": 362,
+    "2023": -487,
+    "2024": -2750,
+    "2025": 3155,
+    "2026": -776
+   }
+  },
+  "ventaja ≥0 % · cuota ≤10.0": {
+   "apuestas": 3920,
+   "acierto": 40.3,
+   "beneficio": -3150,
+   "roi": -0.8,
+   "mesesPositivos": 28,
+   "mesesNegativos": 36,
+   "mediaMesBueno": 752,
+   "mediaMesMalo": -672,
+   "porAnio": {
+    "2020": -1539,
+    "2021": 4135,
+    "2022": -2588,
+    "2023": 813,
+    "2024": -3700,
+    "2025": 705,
+    "2026": -976
+   }
+  },
+  "ventaja ≥2 % · cuota ≤2.0": {
+   "apuestas": 250,
+   "acierto": 58.4,
+   "beneficio": 31,
+   "roi": 0.12,
+   "mesesPositivos": 28,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 138,
+   "mediaMesMalo": -136,
+   "porAnio": {
+    "2020": -749,
+    "2021": -179,
+    "2022": 40,
+    "2023": -213,
+    "2024": 107,
+    "2025": 1125,
+    "2026": -100
+   }
+  },
+  "ventaja ≥2 % · cuota ≤3.0": {
+   "apuestas": 894,
+   "acierto": 47.8,
+   "beneficio": 6011,
+   "roi": 6.72,
+   "mesesPositivos": 34,
+   "mesesNegativos": 29,
+   "mediaMesBueno": 427,
+   "mediaMesMalo": -293,
+   "porAnio": {
+    "2020": -495,
+    "2021": 1703,
+    "2022": 334,
+    "2023": 299,
+    "2024": 1940,
+    "2025": 2430,
+    "2026": -200
+   }
+  },
+  "ventaja ≥2 % · cuota ≤5.0": {
+   "apuestas": 1637,
+   "acierto": 38.2,
+   "beneficio": 7291,
+   "roi": 4.45,
+   "mesesPositivos": 31,
+   "mesesNegativos": 33,
+   "mediaMesBueno": 673,
+   "mediaMesMalo": -411,
+   "porAnio": {
+    "2020": -804,
+    "2021": 2944,
+    "2022": 806,
+    "2023": 461,
+    "2024": 11,
+    "2025": 4140,
+    "2026": -267
+   }
+  },
+  "ventaja ≥2 % · cuota ≤10.0": {
+   "apuestas": 1832,
+   "acierto": 35.2,
+   "beneficio": 1091,
+   "roi": 0.6,
+   "mesesPositivos": 32,
+   "mesesNegativos": 32,
+   "mediaMesBueno": 540,
+   "mediaMesMalo": -506,
+   "porAnio": {
+    "2020": -1404,
+    "2021": 3144,
+    "2022": -544,
+    "2023": 911,
+    "2024": -2589,
+    "2025": 2040,
+    "2026": -467
+   }
+  },
+  "ventaja ≥3 % · cuota ≤2.0": {
+   "apuestas": 128,
+   "acierto": 53.9,
+   "beneficio": -980,
+   "roi": -7.66,
+   "mesesPositivos": 23,
+   "mesesNegativos": 27,
+   "mediaMesBueno": 98,
+   "mediaMesMalo": -120,
+   "porAnio": {
+    "2020": -608,
+    "2021": -793,
+    "2022": -102,
+    "2023": 161,
+    "2024": -24,
+    "2025": 386
+   }
+  },
+  "ventaja ≥3 % · cuota ≤3.0": {
+   "apuestas": 578,
+   "acierto": 46.2,
+   "beneficio": 3672,
+   "roi": 6.35,
+   "mesesPositivos": 31,
+   "mesesNegativos": 30,
+   "mediaMesBueno": 351,
+   "mediaMesMalo": -240,
+   "porAnio": {
+    "2020": -404,
+    "2021": 556,
+    "2022": 531,
+    "2023": 534,
+    "2024": 980,
+    "2025": 1475
+   }
+  },
+  "ventaja ≥3 % · cuota ≤5.0": {
+   "apuestas": 1170,
+   "acierto": 36.6,
+   "beneficio": 5817,
+   "roi": 4.97,
+   "mesesPositivos": 35,
+   "mesesNegativos": 28,
+   "mediaMesBueno": 531,
+   "mediaMesMalo": -456,
+   "porAnio": {
+    "2020": -866,
+    "2021": 3114,
+    "2022": 368,
+    "2023": 638,
+    "2024": -312,
+    "2025": 2842,
+    "2026": 33
+   }
+  },
+  "ventaja ≥3 % · cuota ≤10.0": {
+   "apuestas": 1335,
+   "acierto": 33.4,
+   "beneficio": 1467,
+   "roi": 1.1,
+   "mesesPositivos": 33,
+   "mesesNegativos": 31,
+   "mediaMesBueno": 491,
+   "mediaMesMalo": -475,
+   "porAnio": {
+    "2020": -1366,
+    "2021": 3714,
+    "2022": -1332,
+    "2023": 1388,
+    "2024": -2412,
+    "2025": 1542,
+    "2026": -67
+   }
+  },
+  "ventaja ≥5 % · cuota ≤2.0": {
+   "apuestas": 48,
+   "acierto": 45.8,
+   "beneficio": -802,
+   "roi": -16.71,
+   "mesesPositivos": 14,
+   "mesesNegativos": 17,
+   "mediaMesBueno": 88,
+   "mediaMesMalo": -120,
+   "porAnio": {
+    "2020": -350,
+    "2021": -487,
+    "2022": 176,
+    "2023": 31,
+    "2024": -236,
+    "2025": 64
+   }
+  },
+  "ventaja ≥5 % · cuota ≤3.0": {
+   "apuestas": 239,
+   "acierto": 42.3,
+   "beneficio": -49,
+   "roi": -0.21,
+   "mesesPositivos": 27,
+   "mesesNegativos": 29,
+   "mediaMesBueno": 191,
+   "mediaMesMalo": -179,
+   "porAnio": {
+    "2020": -438,
+    "2021": 231,
+    "2022": 403,
+    "2023": -103,
+    "2024": -827,
+    "2025": 685
+   }
+  },
+  "ventaja ≥5 % · cuota ≤5.0": {
+   "apuestas": 590,
+   "acierto": 33.4,
+   "beneficio": 2122,
+   "roi": 3.6,
+   "mesesPositivos": 34,
+   "mesesNegativos": 24,
+   "mediaMesBueno": 347,
+   "mediaMesMalo": -403,
+   "porAnio": {
+    "2020": -305,
+    "2021": 2436,
+    "2022": -355,
+    "2023": -675,
+    "2024": -1718,
+    "2025": 2406,
+    "2026": 333
+   }
+  },
+  "ventaja ≥5 % · cuota ≤10.0": {
+   "apuestas": 711,
+   "acierto": 29.4,
+   "beneficio": -1978,
+   "roi": -2.78,
+   "mesesPositivos": 30,
+   "mesesNegativos": 31,
+   "mediaMesBueno": 350,
+   "mediaMesMalo": -402,
+   "porAnio": {
+    "2020": -605,
+    "2021": 3186,
+    "2022": -1805,
+    "2023": 25,
+    "2024": -4018,
+    "2025": 1006,
+    "2026": 233
+   }
+  }
+ },
+ "porCircuito": {
+  "ATP": {
+   "apuestas": 300,
+   "acierto": 37.7,
+   "beneficio": 702,
+   "roi": 2.34,
+   "mesesPositivos": 18,
+   "mesesNegativos": 16,
+   "mediaMesBueno": 309,
+   "mediaMesMalo": -304,
+   "porAnio": {
+    "2022": 453,
+    "2024": -667,
+    "2025": 1016,
+    "2026": -100
+   }
+  },
+  "WTA": {
+   "apuestas": 389,
+   "acierto": 38.3,
+   "beneficio": 909,
+   "roi": 2.34,
+   "mesesPositivos": 22,
+   "mesesNegativos": 20,
+   "mediaMesBueno": 331,
+   "mediaMesMalo": -319,
+   "porAnio": {
+    "2022": -85,
+    "2023": -675,
+    "2024": 355,
+    "2025": 1414,
+    "2026": -100
+   }
+  }
+ }
+}
