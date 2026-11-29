@@ -1,0 +1,5209 @@
+{
+ "apuestasPosibles": 750086,
+ "combinacionesProbadas": 8529,
+ "combinacionesConMuestra": 662,
+ "combinacionesTodosMesesPositivosEnEntreno": 0,
+ "walkForward": {
+  "Bet365 apertura": {
+   "umbralPorTemporada": {
+    "2021": "3 %",
+    "2122": "3 %",
+    "2223": "3 %",
+    "2324": "3 %",
+    "2425": "3 %",
+    "2526": "3 %",
+    "2627": "3 %"
+   },
+   "apuestas": 2040,
+   "beneficio": 8802,
+   "roi": 4.31,
+   "mesesConApuestas": 64,
+   "mesesPositivos": 29,
+   "mesesNegativos": 34,
+   "peorMes": -1925,
+   "mejorMes": 3205,
+   "peorCaida": 3057,
+   "meses": {
+    "2020-08": {
+     "apuestas": 4,
+     "beneficio": -90
+    },
+    "2020-09": {
+     "apuestas": 23,
+     "beneficio": -1560
+    },
+    "2020-10": {
+     "apuestas": 46,
+     "beneficio": 30
+    },
+    "2020-11": {
+     "apuestas": 30,
+     "beneficio": 155
+    },
+    "2020-12": {
+     "apuestas": 60,
+     "beneficio": -495
+    },
+    "2021-01": {
+     "apuestas": 47,
+     "beneficio": -760
+    },
+    "2021-02": {
+     "apuestas": 46,
+     "beneficio": 240
+    },
+    "2021-03": {
+     "apuestas": 39,
+     "beneficio": 540
+    },
+    "2021-04": {
+     "apuestas": 55,
+     "beneficio": -1117
+    },
+    "2021-05": {
+     "apuestas": 69,
+     "beneficio": 251
+    },
+    "2021-07": {
+     "apuestas": 6,
+     "beneficio": 765
+    },
+    "2021-08": {
+     "apuestas": 41,
+     "beneficio": -178
+    },
+    "2021-09": {
+     "apuestas": 44,
+     "beneficio": 2860
+    },
+    "2021-10": {
+     "apuestas": 55,
+     "beneficio": -782
+    },
+    "2021-11": {
+     "apuestas": 49,
+     "beneficio": 1098
+    },
+    "2021-12": {
+     "apuestas": 42,
+     "beneficio": 745
+    },
+    "2022-01": {
+     "apuestas": 48,
+     "beneficio": -527
+    },
+    "2022-02": {
+     "apuestas": 53,
+     "beneficio": -260
+    },
+    "2022-03": {
+     "apuestas": 44,
+     "beneficio": 2457
+    },
+    "2022-04": {
+     "apuestas": 31,
+     "beneficio": 12
+    },
+    "2022-05": {
+     "apuestas": 22,
+     "beneficio": 450
+    },
+    "2022-08": {
+     "apuestas": 37,
+     "beneficio": -686
+    },
+    "2022-09": {
+     "apuestas": 20,
+     "beneficio": -75
+    },
+    "2022-10": {
+     "apuestas": 43,
+     "beneficio": 1160
+    },
+    "2022-11": {
+     "apuestas": 29,
+     "beneficio": -685
+    },
+    "2022-12": {
+     "apuestas": 14,
+     "beneficio": 875
+    },
+    "2023-01": {
+     "apuestas": 26,
+     "beneficio": 1516
+    },
+    "2023-02": {
+     "apuestas": 35,
+     "beneficio": -737
+    },
+    "2023-03": {
+     "apuestas": 26,
+     "beneficio": -1082
+    },
+    "2023-04": {
+     "apuestas": 57,
+     "beneficio": -980
+    },
+    "2023-05": {
+     "apuestas": 28,
+     "beneficio": 0
+    },
+    "2023-08": {
+     "apuestas": 35,
+     "beneficio": 682
+    },
+    "2023-09": {
+     "apuestas": 46,
+     "beneficio": 233
+    },
+    "2023-10": {
+     "apuestas": 27,
+     "beneficio": -1160
+    },
+    "2023-11": {
+     "apuestas": 20,
+     "beneficio": 1126
+    },
+    "2023-12": {
+     "apuestas": 37,
+     "beneficio": -482
+    },
+    "2024-01": {
+     "apuestas": 37,
+     "beneficio": -245
+    },
+    "2024-02": {
+     "apuestas": 43,
+     "beneficio": 3205
+    },
+    "2024-03": {
+     "apuestas": 38,
+     "beneficio": -400
+    },
+    "2024-04": {
+     "apuestas": 38,
+     "beneficio": -355
+    },
+    "2024-05": {
+     "apuestas": 26,
+     "beneficio": -1925
+    },
+    "2024-06": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-07": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 30,
+     "beneficio": 1070
+    },
+    "2024-09": {
+     "apuestas": 32,
+     "beneficio": -745
+    },
+    "2024-10": {
+     "apuestas": 35,
+     "beneficio": -72
+    },
+    "2024-11": {
+     "apuestas": 27,
+     "beneficio": 565
+    },
+    "2024-12": {
+     "apuestas": 36,
+     "beneficio": 785
+    },
+    "2025-01": {
+     "apuestas": 26,
+     "beneficio": -97
+    },
+    "2025-02": {
+     "apuestas": 31,
+     "beneficio": 2915
+    },
+    "2025-03": {
+     "apuestas": 28,
+     "beneficio": -475
+    },
+    "2025-04": {
+     "apuestas": 36,
+     "beneficio": 1475
+    },
+    "2025-05": {
+     "apuestas": 25,
+     "beneficio": 410
+    },
+    "2025-06": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-08": {
+     "apuestas": 14,
+     "beneficio": -310
+    },
+    "2025-09": {
+     "apuestas": 25,
+     "beneficio": -637
+    },
+    "2025-10": {
+     "apuestas": 49,
+     "beneficio": -441
+    },
+    "2025-11": {
+     "apuestas": 7,
+     "beneficio": -415
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "beneficio": 600
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2026-08": {
+     "apuestas": 39,
+     "beneficio": -520
+    },
+    "2026-09": {
+     "apuestas": 22,
+     "beneficio": 65
+    },
+    "2026-10": {
+     "apuestas": 25,
+     "beneficio": 1560
+    },
+    "2026-11": {
+     "apuestas": 23,
+     "beneficio": 150
+    }
+   }
+  },
+  "Bet365 cierre": {
+   "umbralPorTemporada": {
+    "2021": "5 %",
+    "2122": "5 %",
+    "2223": "5 %",
+    "2324": "5 %",
+    "2425": "5 %",
+    "2526": "5 %",
+    "2627": "5 %"
+   },
+   "apuestas": 1055,
+   "beneficio": -947,
+   "roi": -0.9,
+   "mesesConApuestas": 63,
+   "mesesPositivos": 29,
+   "mesesNegativos": 32,
+   "peorMes": -2286,
+   "mejorMes": 2062,
+   "peorCaida": 4346,
+   "meses": {
+    "2020-09": {
+     "apuestas": 11,
+     "beneficio": -192
+    },
+    "2020-10": {
+     "apuestas": 37,
+     "beneficio": 175
+    },
+    "2020-11": {
+     "apuestas": 20,
+     "beneficio": 650
+    },
+    "2020-12": {
+     "apuestas": 19,
+     "beneficio": 0
+    },
+    "2021-01": {
+     "apuestas": 25,
+     "beneficio": 628
+    },
+    "2021-02": {
+     "apuestas": 21,
+     "beneficio": -1206
+    },
+    "2021-03": {
+     "apuestas": 17,
+     "beneficio": 450
+    },
+    "2021-04": {
+     "apuestas": 31,
+     "beneficio": -230
+    },
+    "2021-05": {
+     "apuestas": 52,
+     "beneficio": -720
+    },
+    "2021-07": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2021-08": {
+     "apuestas": 18,
+     "beneficio": -690
+    },
+    "2021-09": {
+     "apuestas": 30,
+     "beneficio": 353
+    },
+    "2021-10": {
+     "apuestas": 33,
+     "beneficio": 1198
+    },
+    "2021-11": {
+     "apuestas": 25,
+     "beneficio": -515
+    },
+    "2021-12": {
+     "apuestas": 19,
+     "beneficio": 2062
+    },
+    "2022-01": {
+     "apuestas": 13,
+     "beneficio": -895
+    },
+    "2022-02": {
+     "apuestas": 20,
+     "beneficio": -1410
+    },
+    "2022-03": {
+     "apuestas": 17,
+     "beneficio": 1276
+    },
+    "2022-04": {
+     "apuestas": 16,
+     "beneficio": -60
+    },
+    "2022-05": {
+     "apuestas": 18,
+     "beneficio": 12
+    },
+    "2022-07": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2022-08": {
+     "apuestas": 14,
+     "beneficio": 820
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": -100
+    },
+    "2022-10": {
+     "apuestas": 8,
+     "beneficio": -275
+    },
+    "2022-11": {
+     "apuestas": 7,
+     "beneficio": 388
+    },
+    "2022-12": {
+     "apuestas": 5,
+     "beneficio": -270
+    },
+    "2023-01": {
+     "apuestas": 9,
+     "beneficio": 450
+    },
+    "2023-02": {
+     "apuestas": 13,
+     "beneficio": -590
+    },
+    "2023-03": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2023-04": {
+     "apuestas": 20,
+     "beneficio": -1600
+    },
+    "2023-05": {
+     "apuestas": 15,
+     "beneficio": 880
+    },
+    "2023-06": {
+     "apuestas": 3,
+     "beneficio": 533
+    },
+    "2023-08": {
+     "apuestas": 8,
+     "beneficio": 730
+    },
+    "2023-09": {
+     "apuestas": 13,
+     "beneficio": -1012
+    },
+    "2023-10": {
+     "apuestas": 10,
+     "beneficio": 25
+    },
+    "2023-11": {
+     "apuestas": 11,
+     "beneficio": 570
+    },
+    "2023-12": {
+     "apuestas": 8,
+     "beneficio": -110
+    },
+    "2024-01": {
+     "apuestas": 21,
+     "beneficio": -407
+    },
+    "2024-02": {
+     "apuestas": 11,
+     "beneficio": -235
+    },
+    "2024-03": {
+     "apuestas": 23,
+     "beneficio": 925
+    },
+    "2024-04": {
+     "apuestas": 17,
+     "beneficio": 1220
+    },
+    "2024-05": {
+     "apuestas": 11,
+     "beneficio": 95
+    },
+    "2024-08": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2024-09": {
+     "apuestas": 5,
+     "beneficio": 220
+    },
+    "2024-10": {
+     "apuestas": 7,
+     "beneficio": -300
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "beneficio": 1358
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "beneficio": -300
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "beneficio": 403
+    },
+    "2025-02": {
+     "apuestas": 15,
+     "beneficio": 125
+    },
+    "2025-03": {
+     "apuestas": 8,
+     "beneficio": 330
+    },
+    "2025-04": {
+     "apuestas": 14,
+     "beneficio": 40
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "beneficio": -450
+    },
+    "2025-07": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-08": {
+     "apuestas": 97,
+     "beneficio": 129
+    },
+    "2025-09": {
+     "apuestas": 66,
+     "beneficio": 167
+    },
+    "2025-10": {
+     "apuestas": 82,
+     "beneficio": -2286
+    },
+    "2025-11": {
+     "apuestas": 9,
+     "beneficio": -350
+    },
+    "2025-12": {
+     "apuestas": 7,
+     "beneficio": 24
+    },
+    "2026-01": {
+     "apuestas": 3,
+     "beneficio": -80
+    },
+    "2026-08": {
+     "apuestas": 7,
+     "beneficio": 0
+    },
+    "2026-09": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-10": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "beneficio": -700
+    }
+   }
+  },
+  "Mejor cuota apertura": {
+   "umbralPorTemporada": {
+    "2021": "5 %",
+    "2122": "8 %",
+    "2223": "8 %",
+    "2324": "8 %",
+    "2425": "12 %",
+    "2526": "12 %",
+    "2627": "12 %"
+   },
+   "apuestas": 1510,
+   "beneficio": -3465,
+   "roi": -2.29,
+   "mesesConApuestas": 65,
+   "mesesPositivos": 31,
+   "mesesNegativos": 34,
+   "peorMes": -2280,
+   "mejorMes": 1976,
+   "peorCaida": 9534,
+   "meses": {
+    "2020-08": {
+     "apuestas": 15,
+     "beneficio": -516
+    },
+    "2020-09": {
+     "apuestas": 48,
+     "beneficio": -227
+    },
+    "2020-10": {
+     "apuestas": 82,
+     "beneficio": -2075
+    },
+    "2020-11": {
+     "apuestas": 65,
+     "beneficio": 93
+    },
+    "2020-12": {
+     "apuestas": 72,
+     "beneficio": -614
+    },
+    "2021-01": {
+     "apuestas": 104,
+     "beneficio": -1321
+    },
+    "2021-02": {
+     "apuestas": 72,
+     "beneficio": 838
+    },
+    "2021-03": {
+     "apuestas": 73,
+     "beneficio": 1419
+    },
+    "2021-04": {
+     "apuestas": 78,
+     "beneficio": -1317
+    },
+    "2021-05": {
+     "apuestas": 109,
+     "beneficio": -607
+    },
+    "2021-07": {
+     "apuestas": 3,
+     "beneficio": 363
+    },
+    "2021-08": {
+     "apuestas": 23,
+     "beneficio": -178
+    },
+    "2021-09": {
+     "apuestas": 19,
+     "beneficio": 458
+    },
+    "2021-10": {
+     "apuestas": 24,
+     "beneficio": -1739
+    },
+    "2021-11": {
+     "apuestas": 18,
+     "beneficio": 883
+    },
+    "2021-12": {
+     "apuestas": 30,
+     "beneficio": 510
+    },
+    "2022-01": {
+     "apuestas": 29,
+     "beneficio": 885
+    },
+    "2022-02": {
+     "apuestas": 26,
+     "beneficio": -479
+    },
+    "2022-03": {
+     "apuestas": 12,
+     "beneficio": 68
+    },
+    "2022-04": {
+     "apuestas": 20,
+     "beneficio": 129
+    },
+    "2022-05": {
+     "apuestas": 23,
+     "beneficio": -545
+    },
+    "2022-07": {
+     "apuestas": 3,
+     "beneficio": 950
+    },
+    "2022-08": {
+     "apuestas": 27,
+     "beneficio": -2280
+    },
+    "2022-09": {
+     "apuestas": 15,
+     "beneficio": -826
+    },
+    "2022-10": {
+     "apuestas": 34,
+     "beneficio": -1816
+    },
+    "2022-11": {
+     "apuestas": 15,
+     "beneficio": -1090
+    },
+    "2022-12": {
+     "apuestas": 15,
+     "beneficio": -500
+    },
+    "2023-01": {
+     "apuestas": 14,
+     "beneficio": 1321
+    },
+    "2023-02": {
+     "apuestas": 14,
+     "beneficio": -300
+    },
+    "2023-03": {
+     "apuestas": 10,
+     "beneficio": -465
+    },
+    "2023-04": {
+     "apuestas": 31,
+     "beneficio": 718
+    },
+    "2023-05": {
+     "apuestas": 26,
+     "beneficio": -65
+    },
+    "2023-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-08": {
+     "apuestas": 22,
+     "beneficio": 988
+    },
+    "2023-09": {
+     "apuestas": 27,
+     "beneficio": -866
+    },
+    "2023-10": {
+     "apuestas": 9,
+     "beneficio": 132
+    },
+    "2023-11": {
+     "apuestas": 15,
+     "beneficio": 450
+    },
+    "2023-12": {
+     "apuestas": 21,
+     "beneficio": 1976
+    },
+    "2024-01": {
+     "apuestas": 20,
+     "beneficio": 1663
+    },
+    "2024-02": {
+     "apuestas": 15,
+     "beneficio": -547
+    },
+    "2024-03": {
+     "apuestas": 17,
+     "beneficio": -1320
+    },
+    "2024-04": {
+     "apuestas": 30,
+     "beneficio": 380
+    },
+    "2024-05": {
+     "apuestas": 28,
+     "beneficio": -723
+    },
+    "2024-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 6,
+     "beneficio": -50
+    },
+    "2024-09": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2024-10": {
+     "apuestas": 3,
+     "beneficio": 95
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "beneficio": 1100
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "beneficio": -600
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2025-02": {
+     "apuestas": 8,
+     "beneficio": 666
+    },
+    "2025-03": {
+     "apuestas": 8,
+     "beneficio": 1185
+    },
+    "2025-04": {
+     "apuestas": 14,
+     "beneficio": -265
+    },
+    "2025-05": {
+     "apuestas": 13,
+     "beneficio": 63
+    },
+    "2025-06": {
+     "apuestas": 2,
+     "beneficio": 250
+    },
+    "2025-08": {
+     "apuestas": 5,
+     "beneficio": 115
+    },
+    "2025-09": {
+     "apuestas": 14,
+     "beneficio": 208
+    },
+    "2025-10": {
+     "apuestas": 13,
+     "beneficio": 685
+    },
+    "2025-11": {
+     "apuestas": 5,
+     "beneficio": -185
+    },
+    "2025-12": {
+     "apuestas": 3,
+     "beneficio": 100
+    },
+    "2026-01": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-08": {
+     "apuestas": 15,
+     "beneficio": -365
+    },
+    "2026-09": {
+     "apuestas": 6,
+     "beneficio": 710
+    },
+    "2026-10": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2026-11": {
+     "apuestas": 9,
+     "beneficio": 715
+    }
+   }
+  }
+ },
+ "busqueda": [
+  {
+   "combinacion": "Mejor cuota apertura · I1 · cuota 1.5-2.0",
+   "entreno": {
+    "apuestas": 460,
+    "beneficio": 5423,
+    "roi": 11.79,
+    "mesesConApuestas": 30,
+    "mesesPositivos": 22,
+    "mesesNegativos": 8,
+    "peorMes": -414,
+    "mejorMes": 1348,
+    "peorCaida": 432
+   },
+   "pctMesesPositivosEntreno": 73.3,
+   "prueba": {
+    "apuestas": 228,
+    "beneficio": 294,
+    "roi": 1.29,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 16,
+    "mesesNegativos": 17,
+    "peorMes": -400,
+    "mejorMes": 503,
+    "peorCaida": 1342
+   },
+   "pctMesesPositivosPrueba": 48.5,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 12,
+     "beneficio": 34
+    },
+    "2022-09": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2022-10": {
+     "apuestas": 9,
+     "beneficio": 18
+    },
+    "2022-11": {
+     "apuestas": 10,
+     "beneficio": 220
+    },
+    "2023-01": {
+     "apuestas": 16,
+     "beneficio": -302
+    },
+    "2023-02": {
+     "apuestas": 4,
+     "beneficio": -32
+    },
+    "2023-03": {
+     "apuestas": 6,
+     "beneficio": -235
+    },
+    "2023-04": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2023-05": {
+     "apuestas": 12,
+     "beneficio": -84
+    },
+    "2023-06": {
+     "apuestas": 2,
+     "beneficio": -7
+    },
+    "2023-08": {
+     "apuestas": 6,
+     "beneficio": -220
+    },
+    "2023-09": {
+     "apuestas": 12,
+     "beneficio": 255
+    },
+    "2023-10": {
+     "apuestas": 13,
+     "beneficio": 323
+    },
+    "2023-11": {
+     "apuestas": 5,
+     "beneficio": 21
+    },
+    "2023-12": {
+     "apuestas": 17,
+     "beneficio": -111
+    },
+    "2024-01": {
+     "apuestas": 6,
+     "beneficio": -212
+    },
+    "2024-02": {
+     "apuestas": 15,
+     "beneficio": -72
+    },
+    "2024-03": {
+     "apuestas": 10,
+     "beneficio": 113
+    },
+    "2024-04": {
+     "apuestas": 11,
+     "beneficio": 161
+    },
+    "2024-05": {
+     "apuestas": 5,
+     "beneficio": -167
+    },
+    "2024-08": {
+     "apuestas": 6,
+     "beneficio": 137
+    },
+    "2024-09": {
+     "apuestas": 4,
+     "beneficio": 160
+    },
+    "2024-10": {
+     "apuestas": 3,
+     "beneficio": 36
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "beneficio": -25
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "beneficio": 111
+    },
+    "2025-01": {
+     "apuestas": 2,
+     "beneficio": -38
+    },
+    "2025-02": {
+     "apuestas": 3,
+     "beneficio": 225
+    },
+    "2025-03": {
+     "apuestas": 5,
+     "beneficio": 363
+    },
+    "2025-04": {
+     "apuestas": 6,
+     "beneficio": 503
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "beneficio": -129
+    },
+    "2025-09": {
+     "apuestas": 4,
+     "beneficio": -43
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "beneficio": 91
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · D1 · Menos 2.5 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 189,
+    "beneficio": 2619,
+    "roi": 13.86,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 21,
+    "mesesNegativos": 8,
+    "peorMes": -680,
+    "mejorMes": 671,
+    "peorCaida": 752
+   },
+   "pctMesesPositivosEntreno": 72.4,
+   "prueba": {
+    "apuestas": 154,
+    "beneficio": -1129,
+    "roi": -7.33,
+    "mesesConApuestas": 30,
+    "mesesPositivos": 15,
+    "mesesNegativos": 14,
+    "peorMes": -571,
+    "mejorMes": 527,
+    "peorCaida": 1909
+   },
+   "pctMesesPositivosPrueba": 50.0,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 8,
+     "beneficio": 276
+    },
+    "2022-09": {
+     "apuestas": 10,
+     "beneficio": 375
+    },
+    "2022-10": {
+     "apuestas": 10,
+     "beneficio": 105
+    },
+    "2022-11": {
+     "apuestas": 7,
+     "beneficio": 8
+    },
+    "2023-01": {
+     "apuestas": 2,
+     "beneficio": 16
+    },
+    "2023-02": {
+     "apuestas": 9,
+     "beneficio": -147
+    },
+    "2023-03": {
+     "apuestas": 5,
+     "beneficio": -272
+    },
+    "2023-04": {
+     "apuestas": 7,
+     "beneficio": -293
+    },
+    "2023-05": {
+     "apuestas": 6,
+     "beneficio": -172
+    },
+    "2023-08": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2023-09": {
+     "apuestas": 6,
+     "beneficio": 33
+    },
+    "2023-11": {
+     "apuestas": 6,
+     "beneficio": -244
+    },
+    "2023-12": {
+     "apuestas": 10,
+     "beneficio": 32
+    },
+    "2024-01": {
+     "apuestas": 6,
+     "beneficio": 284
+    },
+    "2024-02": {
+     "apuestas": 7,
+     "beneficio": 527
+    },
+    "2024-03": {
+     "apuestas": 6,
+     "beneficio": -150
+    },
+    "2024-04": {
+     "apuestas": 8,
+     "beneficio": 216
+    },
+    "2024-05": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "beneficio": -571
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "beneficio": 55
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 120
+    },
+    "2025-01": {
+     "apuestas": 6,
+     "beneficio": -132
+    },
+    "2025-02": {
+     "apuestas": 2,
+     "beneficio": 36
+    },
+    "2025-03": {
+     "apuestas": 2,
+     "beneficio": 49
+    },
+    "2025-04": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": 120
+    },
+    "2025-11": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-12": {
+     "apuestas": 2,
+     "beneficio": 0
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP2 · X · cuota 3.0-5.0",
+   "entreno": {
+    "apuestas": 569,
+    "beneficio": 4616,
+    "roi": 8.11,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 21,
+    "mesesNegativos": 8,
+    "peorMes": -1275,
+    "mejorMes": 1143,
+    "peorCaida": 3074
+   },
+   "pctMesesPositivosEntreno": 72.4,
+   "prueba": {
+    "apuestas": 452,
+    "beneficio": 3608,
+    "roi": 7.98,
+    "mesesConApuestas": 39,
+    "mesesPositivos": 24,
+    "mesesNegativos": 15,
+    "peorMes": -848,
+    "mejorMes": 1374,
+    "peorCaida": 1343
+   },
+   "pctMesesPositivosPrueba": 61.5,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 15,
+     "beneficio": -848
+    },
+    "2022-09": {
+     "apuestas": 18,
+     "beneficio": 144
+    },
+    "2022-10": {
+     "apuestas": 19,
+     "beneficio": -487
+    },
+    "2022-11": {
+     "apuestas": 21,
+     "beneficio": -152
+    },
+    "2022-12": {
+     "apuestas": 12,
+     "beneficio": 40
+    },
+    "2023-01": {
+     "apuestas": 14,
+     "beneficio": 210
+    },
+    "2023-02": {
+     "apuestas": 14,
+     "beneficio": 144
+    },
+    "2023-03": {
+     "apuestas": 16,
+     "beneficio": 705
+    },
+    "2023-04": {
+     "apuestas": 21,
+     "beneficio": -543
+    },
+    "2023-05": {
+     "apuestas": 10,
+     "beneficio": 660
+    },
+    "2023-08": {
+     "apuestas": 12,
+     "beneficio": 85
+    },
+    "2023-09": {
+     "apuestas": 15,
+     "beneficio": 434
+    },
+    "2023-10": {
+     "apuestas": 13,
+     "beneficio": 278
+    },
+    "2023-11": {
+     "apuestas": 11,
+     "beneficio": -485
+    },
+    "2023-12": {
+     "apuestas": 13,
+     "beneficio": 1374
+    },
+    "2024-01": {
+     "apuestas": 20,
+     "beneficio": -25
+    },
+    "2024-02": {
+     "apuestas": 15,
+     "beneficio": 440
+    },
+    "2024-03": {
+     "apuestas": 15,
+     "beneficio": -213
+    },
+    "2024-04": {
+     "apuestas": 9,
+     "beneficio": 22
+    },
+    "2024-05": {
+     "apuestas": 8,
+     "beneficio": 870
+    },
+    "2024-06": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2024-08": {
+     "apuestas": 6,
+     "beneficio": 394
+    },
+    "2024-09": {
+     "apuestas": 15,
+     "beneficio": 194
+    },
+    "2024-10": {
+     "apuestas": 17,
+     "beneficio": -98
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "beneficio": 338
+    },
+    "2024-12": {
+     "apuestas": 12,
+     "beneficio": 135
+    },
+    "2025-01": {
+     "apuestas": 8,
+     "beneficio": -120
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "beneficio": -422
+    },
+    "2025-03": {
+     "apuestas": 15,
+     "beneficio": 84
+    },
+    "2025-04": {
+     "apuestas": 10,
+     "beneficio": -390
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "beneficio": -305
+    },
+    "2025-06": {
+     "apuestas": 3,
+     "beneficio": 150
+    },
+    "2025-08": {
+     "apuestas": 14,
+     "beneficio": 525
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "beneficio": -95
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "beneficio": 470
+    },
+    "2025-11": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-12": {
+     "apuestas": 3,
+     "beneficio": 355
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 240
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "beneficio": 300
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP2 · X",
+   "entreno": {
+    "apuestas": 619,
+    "beneficio": 4357,
+    "roi": 7.04,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 21,
+    "mesesNegativos": 8,
+    "peorMes": -1182,
+    "mejorMes": 1236,
+    "peorCaida": 3763
+   },
+   "pctMesesPositivosEntreno": 72.4,
+   "prueba": {
+    "apuestas": 485,
+    "beneficio": 2344,
+    "roi": 4.83,
+    "mesesConApuestas": 39,
+    "mesesPositivos": 21,
+    "mesesNegativos": 18,
+    "peorMes": -848,
+    "mejorMes": 1374,
+    "peorCaida": 1703
+   },
+   "pctMesesPositivosPrueba": 53.8,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 15,
+     "beneficio": -848
+    },
+    "2022-09": {
+     "apuestas": 18,
+     "beneficio": 144
+    },
+    "2022-10": {
+     "apuestas": 19,
+     "beneficio": -487
+    },
+    "2022-11": {
+     "apuestas": 22,
+     "beneficio": -252
+    },
+    "2022-12": {
+     "apuestas": 12,
+     "beneficio": 40
+    },
+    "2023-01": {
+     "apuestas": 16,
+     "beneficio": 10
+    },
+    "2023-02": {
+     "apuestas": 15,
+     "beneficio": 44
+    },
+    "2023-03": {
+     "apuestas": 18,
+     "beneficio": 798
+    },
+    "2023-04": {
+     "apuestas": 22,
+     "beneficio": -643
+    },
+    "2023-05": {
+     "apuestas": 11,
+     "beneficio": 560
+    },
+    "2023-08": {
+     "apuestas": 13,
+     "beneficio": -15
+    },
+    "2023-09": {
+     "apuestas": 15,
+     "beneficio": 434
+    },
+    "2023-10": {
+     "apuestas": 13,
+     "beneficio": 278
+    },
+    "2023-11": {
+     "apuestas": 11,
+     "beneficio": -485
+    },
+    "2023-12": {
+     "apuestas": 13,
+     "beneficio": 1374
+    },
+    "2024-01": {
+     "apuestas": 20,
+     "beneficio": -25
+    },
+    "2024-02": {
+     "apuestas": 17,
+     "beneficio": 832
+    },
+    "2024-03": {
+     "apuestas": 17,
+     "beneficio": -120
+    },
+    "2024-04": {
+     "apuestas": 14,
+     "beneficio": 97
+    },
+    "2024-05": {
+     "apuestas": 12,
+     "beneficio": 470
+    },
+    "2024-06": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2024-08": {
+     "apuestas": 7,
+     "beneficio": 294
+    },
+    "2024-09": {
+     "apuestas": 16,
+     "beneficio": 94
+    },
+    "2024-10": {
+     "apuestas": 17,
+     "beneficio": -98
+    },
+    "2024-11": {
+     "apuestas": 11,
+     "beneficio": 521
+    },
+    "2024-12": {
+     "apuestas": 13,
+     "beneficio": 35
+    },
+    "2025-01": {
+     "apuestas": 8,
+     "beneficio": -120
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "beneficio": -422
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "beneficio": -16
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "beneficio": -490
+    },
+    "2025-05": {
+     "apuestas": 10,
+     "beneficio": -605
+    },
+    "2025-06": {
+     "apuestas": 5,
+     "beneficio": -50
+    },
+    "2025-08": {
+     "apuestas": 14,
+     "beneficio": 525
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "beneficio": -95
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "beneficio": 470
+    },
+    "2025-11": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-12": {
+     "apuestas": 3,
+     "beneficio": 355
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 240
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "beneficio": 300
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP1 · 1 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 301,
+    "beneficio": 6807,
+    "roi": 22.61,
+    "mesesConApuestas": 28,
+    "mesesPositivos": 20,
+    "mesesNegativos": 8,
+    "peorMes": -504,
+    "mejorMes": 1033,
+    "peorCaida": 504
+   },
+   "pctMesesPositivosEntreno": 71.4,
+   "prueba": {
+    "apuestas": 210,
+    "beneficio": 708,
+    "roi": 3.37,
+    "mesesConApuestas": 39,
+    "mesesPositivos": 14,
+    "mesesNegativos": 25,
+    "peorMes": -659,
+    "mejorMes": 1778,
+    "peorCaida": 1799
+   },
+   "pctMesesPositivosPrueba": 35.9,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 4,
+     "beneficio": -198
+    },
+    "2022-09": {
+     "apuestas": 9,
+     "beneficio": 186
+    },
+    "2022-10": {
+     "apuestas": 13,
+     "beneficio": -659
+    },
+    "2022-11": {
+     "apuestas": 7,
+     "beneficio": -175
+    },
+    "2022-12": {
+     "apuestas": 2,
+     "beneficio": -2
+    },
+    "2023-01": {
+     "apuestas": 9,
+     "beneficio": 913
+    },
+    "2023-02": {
+     "apuestas": 4,
+     "beneficio": 140
+    },
+    "2023-03": {
+     "apuestas": 2,
+     "beneficio": -38
+    },
+    "2023-04": {
+     "apuestas": 5,
+     "beneficio": -62
+    },
+    "2023-05": {
+     "apuestas": 20,
+     "beneficio": 1778
+    },
+    "2023-06": {
+     "apuestas": 1,
+     "beneficio": 174
+    },
+    "2023-08": {
+     "apuestas": 9,
+     "beneficio": -380
+    },
+    "2023-09": {
+     "apuestas": 12,
+     "beneficio": -201
+    },
+    "2023-10": {
+     "apuestas": 6,
+     "beneficio": -64
+    },
+    "2023-12": {
+     "apuestas": 9,
+     "beneficio": -355
+    },
+    "2024-01": {
+     "apuestas": 9,
+     "beneficio": -80
+    },
+    "2024-02": {
+     "apuestas": 4,
+     "beneficio": 141
+    },
+    "2024-03": {
+     "apuestas": 5,
+     "beneficio": -171
+    },
+    "2024-04": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-05": {
+     "apuestas": 7,
+     "beneficio": -23
+    },
+    "2024-08": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "beneficio": 371
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "beneficio": -116
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "beneficio": 5
+    },
+    "2024-12": {
+     "apuestas": 2,
+     "beneficio": 35
+    },
+    "2025-01": {
+     "apuestas": 7,
+     "beneficio": 693
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-03": {
+     "apuestas": 5,
+     "beneficio": -158
+    },
+    "2025-04": {
+     "apuestas": 6,
+     "beneficio": -600
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "beneficio": -34
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-09": {
+     "apuestas": 2,
+     "beneficio": 66
+    },
+    "2025-10": {
+     "apuestas": 3,
+     "beneficio": 27
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 3,
+     "beneficio": 45
+    },
+    "2026-01": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "beneficio": 610
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "beneficio": -60
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · I2 · cuota 1.5-2.0",
+   "entreno": {
+    "apuestas": 209,
+    "beneficio": 1056,
+    "roi": 5.05,
+    "mesesConApuestas": 28,
+    "mesesPositivos": 20,
+    "mesesNegativos": 8,
+    "peorMes": -624,
+    "mejorMes": 394,
+    "peorCaida": 1113
+   },
+   "pctMesesPositivosEntreno": 71.4,
+   "prueba": {
+    "apuestas": 88,
+    "beneficio": 269,
+    "roi": 3.06,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 16,
+    "mesesNegativos": 13,
+    "peorMes": -422,
+    "mejorMes": 228,
+    "peorCaida": 616
+   },
+   "pctMesesPositivosPrueba": 55.2,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 2,
+     "beneficio": -22
+    },
+    "2022-09": {
+     "apuestas": 3,
+     "beneficio": 73
+    },
+    "2022-10": {
+     "apuestas": 4,
+     "beneficio": -22
+    },
+    "2022-11": {
+     "apuestas": 6,
+     "beneficio": -422
+    },
+    "2022-12": {
+     "apuestas": 5,
+     "beneficio": 221
+    },
+    "2023-01": {
+     "apuestas": 6,
+     "beneficio": -244
+    },
+    "2023-02": {
+     "apuestas": 5,
+     "beneficio": -149
+    },
+    "2023-04": {
+     "apuestas": 3,
+     "beneficio": 228
+    },
+    "2023-05": {
+     "apuestas": 9,
+     "beneficio": -140
+    },
+    "2023-09": {
+     "apuestas": 1,
+     "beneficio": 71
+    },
+    "2023-10": {
+     "apuestas": 4,
+     "beneficio": 151
+    },
+    "2023-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-12": {
+     "apuestas": 4,
+     "beneficio": 189
+    },
+    "2024-01": {
+     "apuestas": 1,
+     "beneficio": 58
+    },
+    "2024-02": {
+     "apuestas": 5,
+     "beneficio": 225
+    },
+    "2024-03": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-04": {
+     "apuestas": 2,
+     "beneficio": 163
+    },
+    "2024-05": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 3,
+     "beneficio": 54
+    },
+    "2024-09": {
+     "apuestas": 5,
+     "beneficio": -130
+    },
+    "2024-10": {
+     "apuestas": 3,
+     "beneficio": 60
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": 67
+    },
+    "2025-01": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": 95
+    },
+    "2025-04": {
+     "apuestas": 2,
+     "beneficio": -42
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "beneficio": 55
+    },
+    "2025-10": {
+     "apuestas": 2,
+     "beneficio": -25
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": 67
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "beneficio": 88
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 2.0-3.0 · ventaja 2-4 %",
+   "entreno": {
+    "apuestas": 1322,
+    "beneficio": 3053,
+    "roi": 2.31,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 23,
+    "mesesNegativos": 10,
+    "peorMes": -1844,
+    "mejorMes": 1677,
+    "peorCaida": 3424
+   },
+   "pctMesesPositivosEntreno": 69.7,
+   "prueba": {
+    "apuestas": 718,
+    "beneficio": -4234,
+    "roi": -5.9,
+    "mesesConApuestas": 42,
+    "mesesPositivos": 14,
+    "mesesNegativos": 28,
+    "peorMes": -917,
+    "mejorMes": 702,
+    "peorCaida": 4722
+   },
+   "pctMesesPositivosPrueba": 33.3,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 5,
+     "beneficio": 243
+    },
+    "2022-08": {
+     "apuestas": 42,
+     "beneficio": -484
+    },
+    "2022-09": {
+     "apuestas": 32,
+     "beneficio": -353
+    },
+    "2022-10": {
+     "apuestas": 53,
+     "beneficio": -264
+    },
+    "2022-11": {
+     "apuestas": 22,
+     "beneficio": -797
+    },
+    "2022-12": {
+     "apuestas": 20,
+     "beneficio": 460
+    },
+    "2023-01": {
+     "apuestas": 32,
+     "beneficio": -484
+    },
+    "2023-02": {
+     "apuestas": 27,
+     "beneficio": -573
+    },
+    "2023-03": {
+     "apuestas": 16,
+     "beneficio": -917
+    },
+    "2023-04": {
+     "apuestas": 29,
+     "beneficio": 321
+    },
+    "2023-05": {
+     "apuestas": 29,
+     "beneficio": -534
+    },
+    "2023-06": {
+     "apuestas": 3,
+     "beneficio": -93
+    },
+    "2023-08": {
+     "apuestas": 21,
+     "beneficio": 397
+    },
+    "2023-09": {
+     "apuestas": 16,
+     "beneficio": 562
+    },
+    "2023-10": {
+     "apuestas": 22,
+     "beneficio": -473
+    },
+    "2023-11": {
+     "apuestas": 21,
+     "beneficio": -98
+    },
+    "2023-12": {
+     "apuestas": 36,
+     "beneficio": -438
+    },
+    "2024-01": {
+     "apuestas": 11,
+     "beneficio": -147
+    },
+    "2024-02": {
+     "apuestas": 33,
+     "beneficio": 379
+    },
+    "2024-03": {
+     "apuestas": 16,
+     "beneficio": -126
+    },
+    "2024-04": {
+     "apuestas": 24,
+     "beneficio": 702
+    },
+    "2024-05": {
+     "apuestas": 9,
+     "beneficio": 496
+    },
+    "2024-08": {
+     "apuestas": 7,
+     "beneficio": -77
+    },
+    "2024-09": {
+     "apuestas": 17,
+     "beneficio": -860
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "beneficio": -256
+    },
+    "2024-11": {
+     "apuestas": 15,
+     "beneficio": -603
+    },
+    "2024-12": {
+     "apuestas": 21,
+     "beneficio": -94
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "beneficio": -196
+    },
+    "2025-02": {
+     "apuestas": 15,
+     "beneficio": 248
+    },
+    "2025-03": {
+     "apuestas": 13,
+     "beneficio": 300
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "beneficio": -13
+    },
+    "2025-05": {
+     "apuestas": 14,
+     "beneficio": 589
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "beneficio": -600
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "beneficio": -349
+    },
+    "2025-10": {
+     "apuestas": 10,
+     "beneficio": 323
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "beneficio": -307
+    },
+    "2025-12": {
+     "apuestas": 7,
+     "beneficio": 88
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-08": {
+     "apuestas": 4,
+     "beneficio": -150
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "beneficio": -1
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-11": {
+     "apuestas": 3,
+     "beneficio": 245
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 2.0-3.0",
+   "entreno": {
+    "apuestas": 7031,
+    "beneficio": 14623,
+    "roi": 2.08,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 23,
+    "mesesNegativos": 10,
+    "peorMes": -2819,
+    "mejorMes": 3370,
+    "peorCaida": 3628
+   },
+   "pctMesesPositivosEntreno": 69.7,
+   "prueba": {
+    "apuestas": 4631,
+    "beneficio": -10312,
+    "roi": -2.23,
+    "mesesConApuestas": 45,
+    "mesesPositivos": 20,
+    "mesesNegativos": 25,
+    "peorMes": -4429,
+    "mejorMes": 2196,
+    "peorCaida": 15337
+   },
+   "pctMesesPositivosPrueba": 44.4,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 33,
+     "beneficio": 807
+    },
+    "2022-08": {
+     "apuestas": 242,
+     "beneficio": 1013
+    },
+    "2022-09": {
+     "apuestas": 185,
+     "beneficio": -1816
+    },
+    "2022-10": {
+     "apuestas": 310,
+     "beneficio": -1014
+    },
+    "2022-11": {
+     "apuestas": 141,
+     "beneficio": -625
+    },
+    "2022-12": {
+     "apuestas": 98,
+     "beneficio": -135
+    },
+    "2023-01": {
+     "apuestas": 180,
+     "beneficio": -2050
+    },
+    "2023-02": {
+     "apuestas": 189,
+     "beneficio": -2745
+    },
+    "2023-03": {
+     "apuestas": 134,
+     "beneficio": -4429
+    },
+    "2023-04": {
+     "apuestas": 228,
+     "beneficio": 25
+    },
+    "2023-05": {
+     "apuestas": 188,
+     "beneficio": -1894
+    },
+    "2023-06": {
+     "apuestas": 13,
+     "beneficio": 532
+    },
+    "2023-07": {
+     "apuestas": 5,
+     "beneficio": 8
+    },
+    "2023-08": {
+     "apuestas": 143,
+     "beneficio": -1194
+    },
+    "2023-09": {
+     "apuestas": 152,
+     "beneficio": 1405
+    },
+    "2023-10": {
+     "apuestas": 135,
+     "beneficio": -144
+    },
+    "2023-11": {
+     "apuestas": 140,
+     "beneficio": 220
+    },
+    "2023-12": {
+     "apuestas": 182,
+     "beneficio": 1972
+    },
+    "2024-01": {
+     "apuestas": 101,
+     "beneficio": -211
+    },
+    "2024-02": {
+     "apuestas": 167,
+     "beneficio": -1160
+    },
+    "2024-03": {
+     "apuestas": 120,
+     "beneficio": 1968
+    },
+    "2024-04": {
+     "apuestas": 171,
+     "beneficio": 1089
+    },
+    "2024-05": {
+     "apuestas": 64,
+     "beneficio": 2196
+    },
+    "2024-06": {
+     "apuestas": 4,
+     "beneficio": -192
+    },
+    "2024-08": {
+     "apuestas": 78,
+     "beneficio": -457
+    },
+    "2024-09": {
+     "apuestas": 114,
+     "beneficio": -844
+    },
+    "2024-10": {
+     "apuestas": 89,
+     "beneficio": -129
+    },
+    "2024-11": {
+     "apuestas": 124,
+     "beneficio": -1645
+    },
+    "2024-12": {
+     "apuestas": 133,
+     "beneficio": -306
+    },
+    "2025-01": {
+     "apuestas": 97,
+     "beneficio": -304
+    },
+    "2025-02": {
+     "apuestas": 99,
+     "beneficio": 713
+    },
+    "2025-03": {
+     "apuestas": 83,
+     "beneficio": 470
+    },
+    "2025-04": {
+     "apuestas": 81,
+     "beneficio": -645
+    },
+    "2025-05": {
+     "apuestas": 71,
+     "beneficio": 1803
+    },
+    "2025-06": {
+     "apuestas": 2,
+     "beneficio": 308
+    },
+    "2025-08": {
+     "apuestas": 44,
+     "beneficio": -1125
+    },
+    "2025-09": {
+     "apuestas": 68,
+     "beneficio": 76
+    },
+    "2025-10": {
+     "apuestas": 76,
+     "beneficio": -987
+    },
+    "2025-11": {
+     "apuestas": 29,
+     "beneficio": -978
+    },
+    "2025-12": {
+     "apuestas": 33,
+     "beneficio": -188
+    },
+    "2026-01": {
+     "apuestas": 11,
+     "beneficio": 8
+    },
+    "2026-08": {
+     "apuestas": 23,
+     "beneficio": -762
+    },
+    "2026-09": {
+     "apuestas": 22,
+     "beneficio": 248
+    },
+    "2026-10": {
+     "apuestas": 18,
+     "beneficio": 161
+    },
+    "2026-11": {
+     "apuestas": 11,
+     "beneficio": 645
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · E2 · cuota 1.5-2.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 342,
+    "beneficio": 1945,
+    "roi": 5.69,
+    "mesesConApuestas": 26,
+    "mesesPositivos": 18,
+    "mesesNegativos": 8,
+    "peorMes": -505,
+    "mejorMes": 783,
+    "peorCaida": 1335
+   },
+   "pctMesesPositivosEntreno": 69.2,
+   "prueba": {
+    "apuestas": 194,
+    "beneficio": -1192,
+    "roi": -6.14,
+    "mesesConApuestas": 31,
+    "mesesPositivos": 16,
+    "mesesNegativos": 15,
+    "peorMes": -525,
+    "mejorMes": 340,
+    "peorCaida": 1549
+   },
+   "pctMesesPositivosPrueba": 51.6,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 3,
+     "beneficio": 79
+    },
+    "2022-08": {
+     "apuestas": 11,
+     "beneficio": -525
+    },
+    "2022-09": {
+     "apuestas": 9,
+     "beneficio": -334
+    },
+    "2022-10": {
+     "apuestas": 15,
+     "beneficio": -20
+    },
+    "2022-11": {
+     "apuestas": 3,
+     "beneficio": 77
+    },
+    "2022-12": {
+     "apuestas": 6,
+     "beneficio": -19
+    },
+    "2023-01": {
+     "apuestas": 9,
+     "beneficio": 35
+    },
+    "2023-02": {
+     "apuestas": 12,
+     "beneficio": -265
+    },
+    "2023-03": {
+     "apuestas": 8,
+     "beneficio": 88
+    },
+    "2023-04": {
+     "apuestas": 8,
+     "beneficio": -47
+    },
+    "2023-05": {
+     "apuestas": 1,
+     "beneficio": 94
+    },
+    "2023-08": {
+     "apuestas": 7,
+     "beneficio": -121
+    },
+    "2023-09": {
+     "apuestas": 10,
+     "beneficio": 146
+    },
+    "2023-10": {
+     "apuestas": 8,
+     "beneficio": 150
+    },
+    "2023-11": {
+     "apuestas": 3,
+     "beneficio": 87
+    },
+    "2023-12": {
+     "apuestas": 7,
+     "beneficio": -328
+    },
+    "2024-01": {
+     "apuestas": 8,
+     "beneficio": 138
+    },
+    "2024-02": {
+     "apuestas": 8,
+     "beneficio": -73
+    },
+    "2024-03": {
+     "apuestas": 5,
+     "beneficio": 225
+    },
+    "2024-04": {
+     "apuestas": 7,
+     "beneficio": -137
+    },
+    "2024-08": {
+     "apuestas": 9,
+     "beneficio": 31
+    },
+    "2024-09": {
+     "apuestas": 1,
+     "beneficio": 83
+    },
+    "2024-10": {
+     "apuestas": 7,
+     "beneficio": 73
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "beneficio": -506
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 340
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2025-02": {
+     "apuestas": 4,
+     "beneficio": -23
+    },
+    "2025-04": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "beneficio": 91
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "beneficio": -209
+    },
+    "2025-09": {
+     "apuestas": 3,
+     "beneficio": 278
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP2 · X · ventaja 2-4 %",
+   "entreno": {
+    "apuestas": 195,
+    "beneficio": 4227,
+    "roi": 21.68,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 20,
+    "mesesNegativos": 9,
+    "peorMes": -802,
+    "mejorMes": 1300,
+    "peorCaida": 1811
+   },
+   "pctMesesPositivosEntreno": 69.0,
+   "prueba": {
+    "apuestas": 143,
+    "beneficio": -1374,
+    "roi": -9.61,
+    "mesesConApuestas": 37,
+    "mesesPositivos": 15,
+    "mesesNegativos": 21,
+    "peorMes": -592,
+    "mejorMes": 369,
+    "peorCaida": 2465
+   },
+   "pctMesesPositivosPrueba": 40.5,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": 369
+    },
+    "2022-10": {
+     "apuestas": 7,
+     "beneficio": -37
+    },
+    "2022-11": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2022-12": {
+     "apuestas": 3,
+     "beneficio": 0
+    },
+    "2023-01": {
+     "apuestas": 7,
+     "beneficio": -65
+    },
+    "2023-02": {
+     "apuestas": 5,
+     "beneficio": 118
+    },
+    "2023-03": {
+     "apuestas": 4,
+     "beneficio": 267
+    },
+    "2023-04": {
+     "apuestas": 9,
+     "beneficio": 32
+    },
+    "2023-05": {
+     "apuestas": 4,
+     "beneficio": 227
+    },
+    "2023-08": {
+     "apuestas": 4,
+     "beneficio": -75
+    },
+    "2023-09": {
+     "apuestas": 2,
+     "beneficio": 115
+    },
+    "2023-10": {
+     "apuestas": 3,
+     "beneficio": 310
+    },
+    "2023-11": {
+     "apuestas": 4,
+     "beneficio": -90
+    },
+    "2023-12": {
+     "apuestas": 2,
+     "beneficio": 175
+    },
+    "2024-01": {
+     "apuestas": 12,
+     "beneficio": -175
+    },
+    "2024-02": {
+     "apuestas": 4,
+     "beneficio": 230
+    },
+    "2024-03": {
+     "apuestas": 5,
+     "beneficio": 125
+    },
+    "2024-04": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-05": {
+     "apuestas": 5,
+     "beneficio": 150
+    },
+    "2024-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-09": {
+     "apuestas": 2,
+     "beneficio": 152
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "beneficio": -592
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "beneficio": -60
+    },
+    "2024-12": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-01": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-03": {
+     "apuestas": 6,
+     "beneficio": -295
+    },
+    "2025-04": {
+     "apuestas": 6,
+     "beneficio": -290
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-08": {
+     "apuestas": 2,
+     "beneficio": 170
+    },
+    "2025-09": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 1,
+     "beneficio": 225
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 240
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP2 · X · cuota 3.0-5.0 · ventaja 2-4 %",
+   "entreno": {
+    "apuestas": 181,
+    "beneficio": 3794,
+    "roi": 20.96,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 20,
+    "mesesNegativos": 9,
+    "peorMes": -600,
+    "mejorMes": 1500,
+    "peorCaida": 1409
+   },
+   "pctMesesPositivosEntreno": 69.0,
+   "prueba": {
+    "apuestas": 131,
+    "beneficio": -467,
+    "roi": -3.56,
+    "mesesConApuestas": 35,
+    "mesesPositivos": 15,
+    "mesesNegativos": 19,
+    "peorMes": -592,
+    "mejorMes": 369,
+    "peorCaida": 1967
+   },
+   "pctMesesPositivosPrueba": 42.9,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": 369
+    },
+    "2022-10": {
+     "apuestas": 7,
+     "beneficio": -37
+    },
+    "2022-11": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-12": {
+     "apuestas": 3,
+     "beneficio": 0
+    },
+    "2023-01": {
+     "apuestas": 5,
+     "beneficio": 135
+    },
+    "2023-02": {
+     "apuestas": 5,
+     "beneficio": 118
+    },
+    "2023-03": {
+     "apuestas": 4,
+     "beneficio": 267
+    },
+    "2023-04": {
+     "apuestas": 8,
+     "beneficio": 132
+    },
+    "2023-05": {
+     "apuestas": 4,
+     "beneficio": 227
+    },
+    "2023-08": {
+     "apuestas": 4,
+     "beneficio": -75
+    },
+    "2023-09": {
+     "apuestas": 2,
+     "beneficio": 115
+    },
+    "2023-10": {
+     "apuestas": 3,
+     "beneficio": 310
+    },
+    "2023-11": {
+     "apuestas": 4,
+     "beneficio": -90
+    },
+    "2023-12": {
+     "apuestas": 2,
+     "beneficio": 175
+    },
+    "2024-01": {
+     "apuestas": 12,
+     "beneficio": -175
+    },
+    "2024-02": {
+     "apuestas": 4,
+     "beneficio": 230
+    },
+    "2024-03": {
+     "apuestas": 4,
+     "beneficio": -68
+    },
+    "2024-04": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-05": {
+     "apuestas": 4,
+     "beneficio": 250
+    },
+    "2024-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-09": {
+     "apuestas": 2,
+     "beneficio": 152
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "beneficio": -592
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "beneficio": -60
+    },
+    "2024-12": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-01": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-03": {
+     "apuestas": 6,
+     "beneficio": -295
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "beneficio": -190
+    },
+    "2025-08": {
+     "apuestas": 2,
+     "beneficio": 170
+    },
+    "2025-09": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 1,
+     "beneficio": 225
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 240
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP1 · cuota 2.0-3.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 347,
+    "beneficio": 4424,
+    "roi": 12.75,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 20,
+    "mesesNegativos": 9,
+    "peorMes": -718,
+    "mejorMes": 1190,
+    "peorCaida": 1238
+   },
+   "pctMesesPositivosEntreno": 69.0,
+   "prueba": {
+    "apuestas": 245,
+    "beneficio": -1275,
+    "roi": -5.2,
+    "mesesConApuestas": 38,
+    "mesesPositivos": 19,
+    "mesesNegativos": 19,
+    "peorMes": -659,
+    "mejorMes": 477,
+    "peorCaida": 3174
+   },
+   "pctMesesPositivosPrueba": 50.0,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 11,
+     "beneficio": 302
+    },
+    "2022-09": {
+     "apuestas": 10,
+     "beneficio": -322
+    },
+    "2022-10": {
+     "apuestas": 8,
+     "beneficio": -586
+    },
+    "2022-11": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-12": {
+     "apuestas": 6,
+     "beneficio": -600
+    },
+    "2023-01": {
+     "apuestas": 10,
+     "beneficio": 462
+    },
+    "2023-02": {
+     "apuestas": 6,
+     "beneficio": -372
+    },
+    "2023-03": {
+     "apuestas": 10,
+     "beneficio": -75
+    },
+    "2023-04": {
+     "apuestas": 15,
+     "beneficio": -314
+    },
+    "2023-05": {
+     "apuestas": 18,
+     "beneficio": -261
+    },
+    "2023-06": {
+     "apuestas": 3,
+     "beneficio": 412
+    },
+    "2023-08": {
+     "apuestas": 5,
+     "beneficio": -298
+    },
+    "2023-09": {
+     "apuestas": 13,
+     "beneficio": -659
+    },
+    "2023-10": {
+     "apuestas": 4,
+     "beneficio": -161
+    },
+    "2023-11": {
+     "apuestas": 6,
+     "beneficio": 76
+    },
+    "2023-12": {
+     "apuestas": 6,
+     "beneficio": 95
+    },
+    "2024-01": {
+     "apuestas": 8,
+     "beneficio": -117
+    },
+    "2024-02": {
+     "apuestas": 3,
+     "beneficio": 110
+    },
+    "2024-03": {
+     "apuestas": 9,
+     "beneficio": 173
+    },
+    "2024-04": {
+     "apuestas": 7,
+     "beneficio": -186
+    },
+    "2024-05": {
+     "apuestas": 7,
+     "beneficio": 477
+    },
+    "2024-08": {
+     "apuestas": 3,
+     "beneficio": -93
+    },
+    "2024-09": {
+     "apuestas": 15,
+     "beneficio": 98
+    },
+    "2024-10": {
+     "apuestas": 8,
+     "beneficio": 80
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "beneficio": 111
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 360
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "beneficio": -176
+    },
+    "2025-02": {
+     "apuestas": 2,
+     "beneficio": 270
+    },
+    "2025-03": {
+     "apuestas": 2,
+     "beneficio": 13
+    },
+    "2025-04": {
+     "apuestas": 4,
+     "beneficio": -183
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "beneficio": 178
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "beneficio": 143
+    },
+    "2025-09": {
+     "apuestas": 2,
+     "beneficio": 66
+    },
+    "2025-10": {
+     "apuestas": 4,
+     "beneficio": 340
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "beneficio": 162
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP1 · cuota 2.0-3.0",
+   "entreno": {
+    "apuestas": 444,
+    "beneficio": 4345,
+    "roi": 9.79,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 20,
+    "mesesNegativos": 9,
+    "peorMes": -586,
+    "mejorMes": 1289,
+    "peorCaida": 1635
+   },
+   "pctMesesPositivosEntreno": 69.0,
+   "prueba": {
+    "apuestas": 289,
+    "beneficio": -2197,
+    "roi": -7.6,
+    "mesesConApuestas": 39,
+    "mesesPositivos": 15,
+    "mesesNegativos": 24,
+    "peorMes": -800,
+    "mejorMes": 737,
+    "peorCaida": 3891
+   },
+   "pctMesesPositivosPrueba": 38.5,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 13,
+     "beneficio": 375
+    },
+    "2022-09": {
+     "apuestas": 11,
+     "beneficio": -422
+    },
+    "2022-10": {
+     "apuestas": 13,
+     "beneficio": -431
+    },
+    "2022-11": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-12": {
+     "apuestas": 8,
+     "beneficio": -800
+    },
+    "2023-01": {
+     "apuestas": 11,
+     "beneficio": 608
+    },
+    "2023-02": {
+     "apuestas": 6,
+     "beneficio": -372
+    },
+    "2023-03": {
+     "apuestas": 10,
+     "beneficio": -75
+    },
+    "2023-04": {
+     "apuestas": 15,
+     "beneficio": -314
+    },
+    "2023-05": {
+     "apuestas": 21,
+     "beneficio": -161
+    },
+    "2023-06": {
+     "apuestas": 4,
+     "beneficio": 312
+    },
+    "2023-08": {
+     "apuestas": 5,
+     "beneficio": -298
+    },
+    "2023-09": {
+     "apuestas": 13,
+     "beneficio": -659
+    },
+    "2023-10": {
+     "apuestas": 5,
+     "beneficio": -261
+    },
+    "2023-11": {
+     "apuestas": 6,
+     "beneficio": 76
+    },
+    "2023-12": {
+     "apuestas": 9,
+     "beneficio": 26
+    },
+    "2024-01": {
+     "apuestas": 10,
+     "beneficio": -317
+    },
+    "2024-02": {
+     "apuestas": 6,
+     "beneficio": -190
+    },
+    "2024-03": {
+     "apuestas": 10,
+     "beneficio": 73
+    },
+    "2024-04": {
+     "apuestas": 8,
+     "beneficio": -286
+    },
+    "2024-05": {
+     "apuestas": 9,
+     "beneficio": 737
+    },
+    "2024-08": {
+     "apuestas": 4,
+     "beneficio": -193
+    },
+    "2024-09": {
+     "apuestas": 16,
+     "beneficio": -2
+    },
+    "2024-10": {
+     "apuestas": 10,
+     "beneficio": -120
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "beneficio": 111
+    },
+    "2024-12": {
+     "apuestas": 5,
+     "beneficio": 260
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "beneficio": -176
+    },
+    "2025-02": {
+     "apuestas": 3,
+     "beneficio": 425
+    },
+    "2025-03": {
+     "apuestas": 5,
+     "beneficio": 203
+    },
+    "2025-04": {
+     "apuestas": 6,
+     "beneficio": -124
+    },
+    "2025-05": {
+     "apuestas": 9,
+     "beneficio": 187
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "beneficio": 143
+    },
+    "2025-09": {
+     "apuestas": 2,
+     "beneficio": 66
+    },
+    "2025-10": {
+     "apuestas": 4,
+     "beneficio": 340
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-09": {
+     "apuestas": 3,
+     "beneficio": -38
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 1.5-2.0 · ventaja 2-4 %",
+   "entreno": {
+    "apuestas": 765,
+    "beneficio": 5341,
+    "roi": 6.98,
+    "mesesConApuestas": 32,
+    "mesesPositivos": 22,
+    "mesesNegativos": 10,
+    "peorMes": -461,
+    "mejorMes": 927,
+    "peorCaida": 905
+   },
+   "pctMesesPositivosEntreno": 68.8,
+   "prueba": {
+    "apuestas": 304,
+    "beneficio": 1759,
+    "roi": 5.79,
+    "mesesConApuestas": 38,
+    "mesesPositivos": 21,
+    "mesesNegativos": 17,
+    "peorMes": -348,
+    "mejorMes": 705,
+    "peorCaida": 1179
+   },
+   "pctMesesPositivosPrueba": 55.3,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 1,
+     "beneficio": 94
+    },
+    "2022-08": {
+     "apuestas": 33,
+     "beneficio": 176
+    },
+    "2022-09": {
+     "apuestas": 16,
+     "beneficio": -114
+    },
+    "2022-10": {
+     "apuestas": 25,
+     "beneficio": 705
+    },
+    "2022-11": {
+     "apuestas": 8,
+     "beneficio": 127
+    },
+    "2022-12": {
+     "apuestas": 9,
+     "beneficio": 528
+    },
+    "2023-01": {
+     "apuestas": 19,
+     "beneficio": 112
+    },
+    "2023-02": {
+     "apuestas": 13,
+     "beneficio": -348
+    },
+    "2023-03": {
+     "apuestas": 10,
+     "beneficio": 307
+    },
+    "2023-04": {
+     "apuestas": 14,
+     "beneficio": 61
+    },
+    "2023-05": {
+     "apuestas": 8,
+     "beneficio": -58
+    },
+    "2023-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-08": {
+     "apuestas": 9,
+     "beneficio": 205
+    },
+    "2023-09": {
+     "apuestas": 9,
+     "beneficio": -336
+    },
+    "2023-10": {
+     "apuestas": 7,
+     "beneficio": -214
+    },
+    "2023-11": {
+     "apuestas": 7,
+     "beneficio": -151
+    },
+    "2023-12": {
+     "apuestas": 13,
+     "beneficio": -61
+    },
+    "2024-01": {
+     "apuestas": 7,
+     "beneficio": -3
+    },
+    "2024-02": {
+     "apuestas": 12,
+     "beneficio": -255
+    },
+    "2024-03": {
+     "apuestas": 5,
+     "beneficio": 72
+    },
+    "2024-04": {
+     "apuestas": 12,
+     "beneficio": -91
+    },
+    "2024-08": {
+     "apuestas": 3,
+     "beneficio": 60
+    },
+    "2024-09": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "beneficio": 166
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "beneficio": 434
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 154
+    },
+    "2025-01": {
+     "apuestas": 6,
+     "beneficio": 132
+    },
+    "2025-02": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-03": {
+     "apuestas": 4,
+     "beneficio": 147
+    },
+    "2025-04": {
+     "apuestas": 9,
+     "beneficio": 12
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "beneficio": -8
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "beneficio": -62
+    },
+    "2025-09": {
+     "apuestas": 6,
+     "beneficio": 305
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "beneficio": 148
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 80
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "beneficio": 135
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · I2 · cuota 1.5-2.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 182,
+    "beneficio": 1337,
+    "roi": 7.35,
+    "mesesConApuestas": 28,
+    "mesesPositivos": 19,
+    "mesesNegativos": 9,
+    "peorMes": -524,
+    "mejorMes": 426,
+    "peorCaida": 842
+   },
+   "pctMesesPositivosEntreno": 67.9,
+   "prueba": {
+    "apuestas": 77,
+    "beneficio": -403,
+    "roi": -5.23,
+    "mesesConApuestas": 28,
+    "mesesPositivos": 13,
+    "mesesNegativos": 15,
+    "peorMes": -422,
+    "mejorMes": 228,
+    "peorCaida": 957
+   },
+   "pctMesesPositivosPrueba": 46.4,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 2,
+     "beneficio": -22
+    },
+    "2022-09": {
+     "apuestas": 3,
+     "beneficio": 73
+    },
+    "2022-10": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2022-11": {
+     "apuestas": 6,
+     "beneficio": -422
+    },
+    "2022-12": {
+     "apuestas": 4,
+     "beneficio": 138
+    },
+    "2023-01": {
+     "apuestas": 5,
+     "beneficio": -324
+    },
+    "2023-02": {
+     "apuestas": 5,
+     "beneficio": -149
+    },
+    "2023-04": {
+     "apuestas": 3,
+     "beneficio": 228
+    },
+    "2023-05": {
+     "apuestas": 8,
+     "beneficio": -40
+    },
+    "2023-09": {
+     "apuestas": 1,
+     "beneficio": 71
+    },
+    "2023-10": {
+     "apuestas": 4,
+     "beneficio": 151
+    },
+    "2023-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-12": {
+     "apuestas": 4,
+     "beneficio": 189
+    },
+    "2024-02": {
+     "apuestas": 5,
+     "beneficio": 225
+    },
+    "2024-03": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-04": {
+     "apuestas": 1,
+     "beneficio": 80
+    },
+    "2024-05": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 3,
+     "beneficio": 54
+    },
+    "2024-09": {
+     "apuestas": 5,
+     "beneficio": -130
+    },
+    "2024-10": {
+     "apuestas": 3,
+     "beneficio": 60
+    },
+    "2024-11": {
+     "apuestas": 2,
+     "beneficio": -15
+    },
+    "2025-01": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": 95
+    },
+    "2025-04": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "beneficio": -20
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": 67
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "beneficio": 88
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · F1 · cuota 1.5-2.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 365,
+    "beneficio": 210,
+    "roi": 0.58,
+    "mesesConApuestas": 28,
+    "mesesPositivos": 19,
+    "mesesNegativos": 9,
+    "peorMes": -641,
+    "mejorMes": 526,
+    "peorCaida": 1314
+   },
+   "pctMesesPositivosEntreno": 67.9,
+   "prueba": {
+    "apuestas": 166,
+    "beneficio": 984,
+    "roi": 5.93,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 23,
+    "mesesNegativos": 10,
+    "peorMes": -328,
+    "mejorMes": 317,
+    "peorCaida": 591
+   },
+   "pctMesesPositivosPrueba": 69.7,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 13,
+     "beneficio": 142
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": 317
+    },
+    "2022-10": {
+     "apuestas": 15,
+     "beneficio": 147
+    },
+    "2022-11": {
+     "apuestas": 8,
+     "beneficio": 76
+    },
+    "2022-12": {
+     "apuestas": 2,
+     "beneficio": -29
+    },
+    "2023-01": {
+     "apuestas": 9,
+     "beneficio": 161
+    },
+    "2023-02": {
+     "apuestas": 7,
+     "beneficio": 20
+    },
+    "2023-03": {
+     "apuestas": 6,
+     "beneficio": 270
+    },
+    "2023-04": {
+     "apuestas": 1,
+     "beneficio": 97
+    },
+    "2023-05": {
+     "apuestas": 13,
+     "beneficio": 69
+    },
+    "2023-06": {
+     "apuestas": 1,
+     "beneficio": 62
+    },
+    "2023-08": {
+     "apuestas": 5,
+     "beneficio": -318
+    },
+    "2023-09": {
+     "apuestas": 3,
+     "beneficio": 70
+    },
+    "2023-10": {
+     "apuestas": 6,
+     "beneficio": 278
+    },
+    "2023-11": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2023-12": {
+     "apuestas": 7,
+     "beneficio": 220
+    },
+    "2024-01": {
+     "apuestas": 5,
+     "beneficio": -133
+    },
+    "2024-02": {
+     "apuestas": 4,
+     "beneficio": 129
+    },
+    "2024-03": {
+     "apuestas": 7,
+     "beneficio": -328
+    },
+    "2024-04": {
+     "apuestas": 4,
+     "beneficio": -60
+    },
+    "2024-05": {
+     "apuestas": 6,
+     "beneficio": 134
+    },
+    "2024-08": {
+     "apuestas": 5,
+     "beneficio": 70
+    },
+    "2024-09": {
+     "apuestas": 4,
+     "beneficio": 173
+    },
+    "2024-10": {
+     "apuestas": 3,
+     "beneficio": 69
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": 76
+    },
+    "2024-12": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "beneficio": 11
+    },
+    "2025-02": {
+     "apuestas": 4,
+     "beneficio": -230
+    },
+    "2025-03": {
+     "apuestas": 1,
+     "beneficio": 50
+    },
+    "2025-04": {
+     "apuestas": 3,
+     "beneficio": -108
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "beneficio": -14
+    },
+    "2025-09": {
+     "apuestas": 1,
+     "beneficio": 83
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "beneficio": 80
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · E3 · 2 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 238,
+    "beneficio": 4053,
+    "roi": 17.03,
+    "mesesConApuestas": 27,
+    "mesesPositivos": 18,
+    "mesesNegativos": 9,
+    "peorMes": -419,
+    "mejorMes": 1323,
+    "peorCaida": 600
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 182,
+    "beneficio": 3584,
+    "roi": 19.69,
+    "mesesConApuestas": 35,
+    "mesesPositivos": 20,
+    "mesesNegativos": 12,
+    "peorMes": -600,
+    "mejorMes": 1010,
+    "peorCaida": 1880
+   },
+   "pctMesesPositivosPrueba": 57.1,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2022-09": {
+     "apuestas": 8,
+     "beneficio": 102
+    },
+    "2022-10": {
+     "apuestas": 6,
+     "beneficio": -600
+    },
+    "2022-11": {
+     "apuestas": 2,
+     "beneficio": 75
+    },
+    "2022-12": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2023-01": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2023-02": {
+     "apuestas": 6,
+     "beneficio": 243
+    },
+    "2023-03": {
+     "apuestas": 6,
+     "beneficio": -600
+    },
+    "2023-04": {
+     "apuestas": 6,
+     "beneficio": 0
+    },
+    "2023-05": {
+     "apuestas": 2,
+     "beneficio": 760
+    },
+    "2023-08": {
+     "apuestas": 4,
+     "beneficio": -50
+    },
+    "2023-09": {
+     "apuestas": 9,
+     "beneficio": 355
+    },
+    "2023-10": {
+     "apuestas": 6,
+     "beneficio": -400
+    },
+    "2023-11": {
+     "apuestas": 6,
+     "beneficio": 138
+    },
+    "2023-12": {
+     "apuestas": 1,
+     "beneficio": 450
+    },
+    "2024-01": {
+     "apuestas": 2,
+     "beneficio": 850
+    },
+    "2024-02": {
+     "apuestas": 6,
+     "beneficio": 325
+    },
+    "2024-03": {
+     "apuestas": 7,
+     "beneficio": 630
+    },
+    "2024-04": {
+     "apuestas": 9,
+     "beneficio": 615
+    },
+    "2024-08": {
+     "apuestas": 10,
+     "beneficio": 0
+    },
+    "2024-09": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "beneficio": 1010
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": 475
+    },
+    "2024-12": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "beneficio": 240
+    },
+    "2025-02": {
+     "apuestas": 4,
+     "beneficio": 100
+    },
+    "2025-03": {
+     "apuestas": 8,
+     "beneficio": -425
+    },
+    "2025-04": {
+     "apuestas": 6,
+     "beneficio": 516
+    },
+    "2025-08": {
+     "apuestas": 8,
+     "beneficio": 460
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "beneficio": 35
+    },
+    "2025-10": {
+     "apuestas": 5,
+     "beneficio": 270
+    },
+    "2026-08": {
+     "apuestas": 4,
+     "beneficio": 0
+    },
+    "2026-09": {
+     "apuestas": 9,
+     "beneficio": -600
+    },
+    "2026-10": {
+     "apuestas": 6,
+     "beneficio": 410
+    },
+    "2026-11": {
+     "apuestas": 2,
+     "beneficio": -200
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SC3 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 181,
+    "beneficio": 2584,
+    "roi": 14.28,
+    "mesesConApuestas": 24,
+    "mesesPositivos": 16,
+    "mesesNegativos": 8,
+    "peorMes": -432,
+    "mejorMes": 939,
+    "peorCaida": 500
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 183,
+    "beneficio": 1106,
+    "roi": 6.04,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 17,
+    "mesesNegativos": 15,
+    "peorMes": -514,
+    "mejorMes": 688,
+    "peorCaida": 787
+   },
+   "pctMesesPositivosPrueba": 51.5,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 3,
+     "beneficio": 156
+    },
+    "2022-08": {
+     "apuestas": 8,
+     "beneficio": -9
+    },
+    "2022-09": {
+     "apuestas": 5,
+     "beneficio": 265
+    },
+    "2022-10": {
+     "apuestas": 8,
+     "beneficio": 264
+    },
+    "2022-11": {
+     "apuestas": 4,
+     "beneficio": -40
+    },
+    "2022-12": {
+     "apuestas": 4,
+     "beneficio": -26
+    },
+    "2023-01": {
+     "apuestas": 5,
+     "beneficio": -294
+    },
+    "2023-02": {
+     "apuestas": 11,
+     "beneficio": -22
+    },
+    "2023-03": {
+     "apuestas": 7,
+     "beneficio": 150
+    },
+    "2023-04": {
+     "apuestas": 13,
+     "beneficio": 688
+    },
+    "2023-08": {
+     "apuestas": 7,
+     "beneficio": -495
+    },
+    "2023-09": {
+     "apuestas": 5,
+     "beneficio": 620
+    },
+    "2023-10": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2023-11": {
+     "apuestas": 4,
+     "beneficio": -73
+    },
+    "2023-12": {
+     "apuestas": 11,
+     "beneficio": -514
+    },
+    "2024-01": {
+     "apuestas": 5,
+     "beneficio": 115
+    },
+    "2024-02": {
+     "apuestas": 9,
+     "beneficio": 55
+    },
+    "2024-03": {
+     "apuestas": 9,
+     "beneficio": 200
+    },
+    "2024-04": {
+     "apuestas": 10,
+     "beneficio": 262
+    },
+    "2024-05": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 7,
+     "beneficio": 68
+    },
+    "2024-09": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "beneficio": 350
+    },
+    "2024-11": {
+     "apuestas": 6,
+     "beneficio": 200
+    },
+    "2024-12": {
+     "apuestas": 3,
+     "beneficio": -117
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "beneficio": 100
+    },
+    "2025-03": {
+     "apuestas": 8,
+     "beneficio": 260
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "beneficio": 40
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "beneficio": 0
+    },
+    "2025-09": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-10": {
+     "apuestas": 2,
+     "beneficio": 403
+    },
+    "2026-09": {
+     "apuestas": 2,
+     "beneficio": -200
+    }
+   }
+  },
+  {
+   "combinacion": "Bet365 cierre · cuota 2.0-3.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 252,
+    "beneficio": 3218,
+    "roi": 12.77,
+    "mesesConApuestas": 30,
+    "mesesPositivos": 20,
+    "mesesNegativos": 10,
+    "peorMes": -500,
+    "mejorMes": 794,
+    "peorCaida": 600
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 326,
+    "beneficio": -2638,
+    "roi": -8.09,
+    "mesesConApuestas": 40,
+    "mesesPositivos": 18,
+    "mesesNegativos": 21,
+    "peorMes": -1486,
+    "mejorMes": 821,
+    "peorCaida": 2734
+   },
+   "pctMesesPositivosPrueba": 45.0,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2022-08": {
+     "apuestas": 12,
+     "beneficio": -168
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": 135
+    },
+    "2022-10": {
+     "apuestas": 8,
+     "beneficio": 139
+    },
+    "2022-11": {
+     "apuestas": 7,
+     "beneficio": 42
+    },
+    "2022-12": {
+     "apuestas": 5,
+     "beneficio": -275
+    },
+    "2023-01": {
+     "apuestas": 9,
+     "beneficio": -253
+    },
+    "2023-02": {
+     "apuestas": 15,
+     "beneficio": -663
+    },
+    "2023-03": {
+     "apuestas": 11,
+     "beneficio": 168
+    },
+    "2023-04": {
+     "apuestas": 10,
+     "beneficio": -235
+    },
+    "2023-05": {
+     "apuestas": 7,
+     "beneficio": -425
+    },
+    "2023-08": {
+     "apuestas": 2,
+     "beneficio": 220
+    },
+    "2023-09": {
+     "apuestas": 6,
+     "beneficio": 113
+    },
+    "2023-10": {
+     "apuestas": 10,
+     "beneficio": 447
+    },
+    "2023-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-12": {
+     "apuestas": 4,
+     "beneficio": 28
+    },
+    "2024-01": {
+     "apuestas": 8,
+     "beneficio": -22
+    },
+    "2024-02": {
+     "apuestas": 3,
+     "beneficio": -12
+    },
+    "2024-03": {
+     "apuestas": 3,
+     "beneficio": 215
+    },
+    "2024-04": {
+     "apuestas": 8,
+     "beneficio": -40
+    },
+    "2024-05": {
+     "apuestas": 2,
+     "beneficio": 5
+    },
+    "2024-08": {
+     "apuestas": 2,
+     "beneficio": 60
+    },
+    "2024-09": {
+     "apuestas": 3,
+     "beneficio": 398
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "beneficio": 80
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": 278
+    },
+    "2024-12": {
+     "apuestas": 5,
+     "beneficio": -295
+    },
+    "2025-01": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-02": {
+     "apuestas": 6,
+     "beneficio": -37
+    },
+    "2025-03": {
+     "apuestas": 4,
+     "beneficio": 5
+    },
+    "2025-04": {
+     "apuestas": 2,
+     "beneficio": 88
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "beneficio": 0
+    },
+    "2025-07": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-08": {
+     "apuestas": 50,
+     "beneficio": -449
+    },
+    "2025-09": {
+     "apuestas": 41,
+     "beneficio": -1486
+    },
+    "2025-10": {
+     "apuestas": 44,
+     "beneficio": -95
+    },
+    "2025-11": {
+     "apuestas": 9,
+     "beneficio": 821
+    },
+    "2025-12": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-09": {
+     "apuestas": 2,
+     "beneficio": 75
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · E3 · cuota 2.0-3.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 339,
+    "beneficio": 3574,
+    "roi": 10.54,
+    "mesesConApuestas": 27,
+    "mesesPositivos": 18,
+    "mesesNegativos": 9,
+    "peorMes": -734,
+    "mejorMes": 1013,
+    "peorCaida": 734
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 178,
+    "beneficio": 119,
+    "roi": 0.67,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 17,
+    "mesesNegativos": 16,
+    "peorMes": -456,
+    "mejorMes": 466,
+    "peorCaida": 771
+   },
+   "pctMesesPositivosPrueba": 51.5,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 2,
+     "beneficio": 14
+    },
+    "2022-08": {
+     "apuestas": 13,
+     "beneficio": 466
+    },
+    "2022-09": {
+     "apuestas": 4,
+     "beneficio": 53
+    },
+    "2022-10": {
+     "apuestas": 13,
+     "beneficio": -456
+    },
+    "2022-11": {
+     "apuestas": 4,
+     "beneficio": 94
+    },
+    "2022-12": {
+     "apuestas": 2,
+     "beneficio": 13
+    },
+    "2023-01": {
+     "apuestas": 5,
+     "beneficio": 174
+    },
+    "2023-02": {
+     "apuestas": 6,
+     "beneficio": -183
+    },
+    "2023-03": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-04": {
+     "apuestas": 5,
+     "beneficio": 281
+    },
+    "2023-05": {
+     "apuestas": 3,
+     "beneficio": 155
+    },
+    "2023-08": {
+     "apuestas": 6,
+     "beneficio": -171
+    },
+    "2023-09": {
+     "apuestas": 12,
+     "beneficio": -100
+    },
+    "2023-10": {
+     "apuestas": 7,
+     "beneficio": 13
+    },
+    "2023-11": {
+     "apuestas": 9,
+     "beneficio": -16
+    },
+    "2023-12": {
+     "apuestas": 5,
+     "beneficio": 130
+    },
+    "2024-02": {
+     "apuestas": 10,
+     "beneficio": -335
+    },
+    "2024-03": {
+     "apuestas": 7,
+     "beneficio": 160
+    },
+    "2024-04": {
+     "apuestas": 11,
+     "beneficio": -130
+    },
+    "2024-08": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-09": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "beneficio": 400
+    },
+    "2024-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 245
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "beneficio": -74
+    },
+    "2025-02": {
+     "apuestas": 6,
+     "beneficio": 309
+    },
+    "2025-03": {
+     "apuestas": 7,
+     "beneficio": 10
+    },
+    "2025-04": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2025-08": {
+     "apuestas": 6,
+     "beneficio": -102
+    },
+    "2025-09": {
+     "apuestas": 4,
+     "beneficio": 135
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "beneficio": 134
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2026-09": {
+     "apuestas": 2,
+     "beneficio": -200
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 1.0-1.5 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 298,
+    "beneficio": 1896,
+    "roi": 6.36,
+    "mesesConApuestas": 30,
+    "mesesPositivos": 20,
+    "mesesNegativos": 10,
+    "peorMes": -358,
+    "mejorMes": 377,
+    "peorCaida": 632
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 120,
+    "beneficio": 838,
+    "roi": 6.98,
+    "mesesConApuestas": 34,
+    "mesesPositivos": 24,
+    "mesesNegativos": 10,
+    "peorMes": -259,
+    "mejorMes": 262,
+    "peorCaida": 473
+   },
+   "pctMesesPositivosPrueba": 70.6,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 4,
+     "beneficio": -131
+    },
+    "2022-09": {
+     "apuestas": 3,
+     "beneficio": -181
+    },
+    "2022-10": {
+     "apuestas": 7,
+     "beneficio": -17
+    },
+    "2022-11": {
+     "apuestas": 6,
+     "beneficio": 65
+    },
+    "2022-12": {
+     "apuestas": 3,
+     "beneficio": -29
+    },
+    "2023-01": {
+     "apuestas": 5,
+     "beneficio": 206
+    },
+    "2023-02": {
+     "apuestas": 6,
+     "beneficio": -184
+    },
+    "2023-03": {
+     "apuestas": 2,
+     "beneficio": -85
+    },
+    "2023-04": {
+     "apuestas": 7,
+     "beneficio": 155
+    },
+    "2023-05": {
+     "apuestas": 7,
+     "beneficio": 87
+    },
+    "2023-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2023-08": {
+     "apuestas": 4,
+     "beneficio": -259
+    },
+    "2023-09": {
+     "apuestas": 6,
+     "beneficio": 262
+    },
+    "2023-10": {
+     "apuestas": 3,
+     "beneficio": -13
+    },
+    "2023-11": {
+     "apuestas": 4,
+     "beneficio": 21
+    },
+    "2023-12": {
+     "apuestas": 9,
+     "beneficio": 61
+    },
+    "2024-01": {
+     "apuestas": 5,
+     "beneficio": 77
+    },
+    "2024-02": {
+     "apuestas": 2,
+     "beneficio": 76
+    },
+    "2024-04": {
+     "apuestas": 6,
+     "beneficio": 224
+    },
+    "2024-05": {
+     "apuestas": 3,
+     "beneficio": -159
+    },
+    "2024-08": {
+     "apuestas": 1,
+     "beneficio": 46
+    },
+    "2024-09": {
+     "apuestas": 3,
+     "beneficio": 110
+    },
+    "2024-10": {
+     "apuestas": 1,
+     "beneficio": 36
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "beneficio": 32
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 172
+    },
+    "2025-01": {
+     "apuestas": 2,
+     "beneficio": 83
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "beneficio": 14
+    },
+    "2025-03": {
+     "apuestas": 1,
+     "beneficio": 47
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "beneficio": 21
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "beneficio": 34
+    },
+    "2025-09": {
+     "apuestas": 2,
+     "beneficio": 57
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": 22
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "beneficio": 48
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "beneficio": 40
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 1.5-2.0",
+   "entreno": {
+    "apuestas": 5643,
+    "beneficio": 16938,
+    "roi": 3.0,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 22,
+    "mesesNegativos": 11,
+    "peorMes": -1745,
+    "mejorMes": 3396,
+    "peorCaida": 2893
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 2705,
+    "beneficio": 11049,
+    "roi": 4.08,
+    "mesesConApuestas": 45,
+    "mesesPositivos": 27,
+    "mesesNegativos": 18,
+    "peorMes": -901,
+    "mejorMes": 2807,
+    "peorCaida": 1196
+   },
+   "pctMesesPositivosPrueba": 60.0,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 13,
+     "beneficio": 344
+    },
+    "2022-08": {
+     "apuestas": 157,
+     "beneficio": 830
+    },
+    "2022-09": {
+     "apuestas": 116,
+     "beneficio": -386
+    },
+    "2022-10": {
+     "apuestas": 185,
+     "beneficio": 2807
+    },
+    "2022-11": {
+     "apuestas": 87,
+     "beneficio": -357
+    },
+    "2022-12": {
+     "apuestas": 62,
+     "beneficio": 1448
+    },
+    "2023-01": {
+     "apuestas": 132,
+     "beneficio": -19
+    },
+    "2023-02": {
+     "apuestas": 125,
+     "beneficio": -901
+    },
+    "2023-03": {
+     "apuestas": 91,
+     "beneficio": 396
+    },
+    "2023-04": {
+     "apuestas": 123,
+     "beneficio": 442
+    },
+    "2023-05": {
+     "apuestas": 107,
+     "beneficio": 954
+    },
+    "2023-06": {
+     "apuestas": 14,
+     "beneficio": -160
+    },
+    "2023-07": {
+     "apuestas": 2,
+     "beneficio": -1
+    },
+    "2023-08": {
+     "apuestas": 92,
+     "beneficio": -847
+    },
+    "2023-09": {
+     "apuestas": 110,
+     "beneficio": 1543
+    },
+    "2023-10": {
+     "apuestas": 85,
+     "beneficio": 1585
+    },
+    "2023-11": {
+     "apuestas": 68,
+     "beneficio": -192
+    },
+    "2023-12": {
+     "apuestas": 118,
+     "beneficio": 281
+    },
+    "2024-01": {
+     "apuestas": 63,
+     "beneficio": 71
+    },
+    "2024-02": {
+     "apuestas": 105,
+     "beneficio": 1302
+    },
+    "2024-03": {
+     "apuestas": 76,
+     "beneficio": -387
+    },
+    "2024-04": {
+     "apuestas": 95,
+     "beneficio": -809
+    },
+    "2024-05": {
+     "apuestas": 40,
+     "beneficio": 632
+    },
+    "2024-06": {
+     "apuestas": 2,
+     "beneficio": -7
+    },
+    "2024-08": {
+     "apuestas": 63,
+     "beneficio": 882
+    },
+    "2024-09": {
+     "apuestas": 48,
+     "beneficio": -560
+    },
+    "2024-10": {
+     "apuestas": 51,
+     "beneficio": 423
+    },
+    "2024-11": {
+     "apuestas": 78,
+     "beneficio": -7
+    },
+    "2024-12": {
+     "apuestas": 65,
+     "beneficio": 225
+    },
+    "2025-01": {
+     "apuestas": 43,
+     "beneficio": -859
+    },
+    "2025-02": {
+     "apuestas": 51,
+     "beneficio": 144
+    },
+    "2025-03": {
+     "apuestas": 41,
+     "beneficio": 745
+    },
+    "2025-04": {
+     "apuestas": 49,
+     "beneficio": -37
+    },
+    "2025-05": {
+     "apuestas": 29,
+     "beneficio": 339
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "beneficio": 77
+    },
+    "2025-08": {
+     "apuestas": 19,
+     "beneficio": -52
+    },
+    "2025-09": {
+     "apuestas": 36,
+     "beneficio": 1119
+    },
+    "2025-10": {
+     "apuestas": 31,
+     "beneficio": -342
+    },
+    "2025-11": {
+     "apuestas": 7,
+     "beneficio": 7
+    },
+    "2025-12": {
+     "apuestas": 9,
+     "beneficio": -147
+    },
+    "2026-01": {
+     "apuestas": 3,
+     "beneficio": 73
+    },
+    "2026-08": {
+     "apuestas": 5,
+     "beneficio": 47
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "beneficio": 122
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "beneficio": 190
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "beneficio": 91
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · cuota 2.0-3.0 · ventaja 0-2 %",
+   "entreno": {
+    "apuestas": 5318,
+    "beneficio": 8236,
+    "roi": 1.55,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 22,
+    "mesesNegativos": 11,
+    "peorMes": -3132,
+    "mejorMes": 2994,
+    "peorCaida": 3160
+   },
+   "pctMesesPositivosEntreno": 66.7,
+   "prueba": {
+    "apuestas": 3654,
+    "beneficio": -7718,
+    "roi": -2.11,
+    "mesesConApuestas": 45,
+    "mesesPositivos": 23,
+    "mesesNegativos": 22,
+    "peorMes": -3477,
+    "mejorMes": 1561,
+    "peorCaida": 13167
+   },
+   "pctMesesPositivosPrueba": 51.1,
+   "mesesPrueba": {
+    "2022-07": {
+     "apuestas": 26,
+     "beneficio": 494
+    },
+    "2022-08": {
+     "apuestas": 191,
+     "beneficio": 1418
+    },
+    "2022-09": {
+     "apuestas": 137,
+     "beneficio": -1654
+    },
+    "2022-10": {
+     "apuestas": 238,
+     "beneficio": -520
+    },
+    "2022-11": {
+     "apuestas": 113,
+     "beneficio": 267
+    },
+    "2022-12": {
+     "apuestas": 76,
+     "beneficio": -395
+    },
+    "2023-01": {
+     "apuestas": 142,
+     "beneficio": -1865
+    },
+    "2023-02": {
+     "apuestas": 154,
+     "beneficio": -2403
+    },
+    "2023-03": {
+     "apuestas": 113,
+     "beneficio": -3477
+    },
+    "2023-04": {
+     "apuestas": 184,
+     "beneficio": -249
+    },
+    "2023-05": {
+     "apuestas": 148,
+     "beneficio": -1659
+    },
+    "2023-06": {
+     "apuestas": 9,
+     "beneficio": 477
+    },
+    "2023-07": {
+     "apuestas": 5,
+     "beneficio": 8
+    },
+    "2023-08": {
+     "apuestas": 121,
+     "beneficio": -1697
+    },
+    "2023-09": {
+     "apuestas": 123,
+     "beneficio": 502
+    },
+    "2023-10": {
+     "apuestas": 109,
+     "beneficio": 462
+    },
+    "2023-11": {
+     "apuestas": 109,
+     "beneficio": 468
+    },
+    "2023-12": {
+     "apuestas": 132,
+     "beneficio": 1243
+    },
+    "2024-01": {
+     "apuestas": 86,
+     "beneficio": -172
+    },
+    "2024-02": {
+     "apuestas": 128,
+     "beneficio": -1447
+    },
+    "2024-03": {
+     "apuestas": 99,
+     "beneficio": 1561
+    },
+    "2024-04": {
+     "apuestas": 137,
+     "beneficio": 344
+    },
+    "2024-05": {
+     "apuestas": 53,
+     "beneficio": 1399
+    },
+    "2024-06": {
+     "apuestas": 4,
+     "beneficio": -192
+    },
+    "2024-08": {
+     "apuestas": 70,
+     "beneficio": -280
+    },
+    "2024-09": {
+     "apuestas": 93,
+     "beneficio": 210
+    },
+    "2024-10": {
+     "apuestas": 79,
+     "beneficio": 227
+    },
+    "2024-11": {
+     "apuestas": 102,
+     "beneficio": -1425
+    },
+    "2024-12": {
+     "apuestas": 105,
+     "beneficio": -14
+    },
+    "2025-01": {
+     "apuestas": 82,
+     "beneficio": -176
+    },
+    "2025-02": {
+     "apuestas": 77,
+     "beneficio": 512
+    },
+    "2025-03": {
+     "apuestas": 68,
+     "beneficio": 80
+    },
+    "2025-04": {
+     "apuestas": 60,
+     "beneficio": -270
+    },
+    "2025-05": {
+     "apuestas": 45,
+     "beneficio": 1013
+    },
+    "2025-06": {
+     "apuestas": 2,
+     "beneficio": 308
+    },
+    "2025-08": {
+     "apuestas": 31,
+     "beneficio": -565
+    },
+    "2025-09": {
+     "apuestas": 50,
+     "beneficio": 925
+    },
+    "2025-10": {
+     "apuestas": 52,
+     "beneficio": -896
+    },
+    "2025-11": {
+     "apuestas": 20,
+     "beneficio": -799
+    },
+    "2025-12": {
+     "apuestas": 26,
+     "beneficio": -276
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "beneficio": 208
+    },
+    "2026-08": {
+     "apuestas": 14,
+     "beneficio": -112
+    },
+    "2026-09": {
+     "apuestas": 14,
+     "beneficio": 83
+    },
+    "2026-10": {
+     "apuestas": 15,
+     "beneficio": 181
+    },
+    "2026-11": {
+     "apuestas": 3,
+     "beneficio": 435
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · SP2 · Más 2.5 · cuota 2.0-3.0",
+   "entreno": {
+    "apuestas": 182,
+    "beneficio": 2483,
+    "roi": 13.64,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 19,
+    "mesesNegativos": 10,
+    "peorMes": -365,
+    "mejorMes": 802,
+    "peorCaida": 399
+   },
+   "pctMesesPositivosEntreno": 65.5,
+   "prueba": {
+    "apuestas": 133,
+    "beneficio": -95,
+    "roi": -0.71,
+    "mesesConApuestas": 33,
+    "mesesPositivos": 16,
+    "mesesNegativos": 17,
+    "peorMes": -500,
+    "mejorMes": 624,
+    "peorCaida": 1444
+   },
+   "pctMesesPositivosPrueba": 48.5,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2022-09": {
+     "apuestas": 6,
+     "beneficio": -356
+    },
+    "2022-10": {
+     "apuestas": 9,
+     "beneficio": -188
+    },
+    "2022-11": {
+     "apuestas": 5,
+     "beneficio": -500
+    },
+    "2022-12": {
+     "apuestas": 4,
+     "beneficio": 350
+    },
+    "2023-01": {
+     "apuestas": 6,
+     "beneficio": -345
+    },
+    "2023-02": {
+     "apuestas": 15,
+     "beneficio": 548
+    },
+    "2023-03": {
+     "apuestas": 5,
+     "beneficio": -7
+    },
+    "2023-04": {
+     "apuestas": 3,
+     "beneficio": -20
+    },
+    "2023-05": {
+     "apuestas": 6,
+     "beneficio": 624
+    },
+    "2023-08": {
+     "apuestas": 3,
+     "beneficio": -56
+    },
+    "2023-09": {
+     "apuestas": 6,
+     "beneficio": 371
+    },
+    "2023-10": {
+     "apuestas": 4,
+     "beneficio": 75
+    },
+    "2023-11": {
+     "apuestas": 6,
+     "beneficio": 42
+    },
+    "2023-12": {
+     "apuestas": 5,
+     "beneficio": -5
+    },
+    "2024-01": {
+     "apuestas": 2,
+     "beneficio": 11
+    },
+    "2024-02": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2024-03": {
+     "apuestas": 4,
+     "beneficio": -190
+    },
+    "2024-04": {
+     "apuestas": 4,
+     "beneficio": 50
+    },
+    "2024-06": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2024-08": {
+     "apuestas": 3,
+     "beneficio": -89
+    },
+    "2024-09": {
+     "apuestas": 1,
+     "beneficio": 110
+    },
+    "2024-10": {
+     "apuestas": 4,
+     "beneficio": 20
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": 140
+    },
+    "2024-12": {
+     "apuestas": 4,
+     "beneficio": 15
+    },
+    "2025-01": {
+     "apuestas": 3,
+     "beneficio": 152
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "beneficio": -77
+    },
+    "2025-03": {
+     "apuestas": 2,
+     "beneficio": 55
+    },
+    "2025-04": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "beneficio": 175
+    },
+    "2025-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-11": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2026-01": {
+     "apuestas": 1,
+     "beneficio": 100
+    }
+   }
+  },
+  {
+   "combinacion": "Mejor cuota apertura · T1 · cuota 2.0-3.0",
+   "entreno": {
+    "apuestas": 381,
+    "beneficio": 3959,
+    "roi": 10.39,
+    "mesesConApuestas": 29,
+    "mesesPositivos": 19,
+    "mesesNegativos": 10,
+    "peorMes": -569,
+    "mejorMes": 1016,
+    "peorCaida": 762
+   },
+   "pctMesesPositivosEntreno": 65.5,
+   "prueba": {
+    "apuestas": 224,
+    "beneficio": 1668,
+    "roi": 7.45,
+    "mesesConApuestas": 37,
+    "mesesPositivos": 19,
+    "mesesNegativos": 18,
+    "peorMes": -400,
+    "mejorMes": 653,
+    "peorCaida": 1083
+   },
+   "pctMesesPositivosPrueba": 51.4,
+   "mesesPrueba": {
+    "2022-08": {
+     "apuestas": 8,
+     "beneficio": -141
+    },
+    "2022-09": {
+     "apuestas": 5,
+     "beneficio": -48
+    },
+    "2022-10": {
+     "apuestas": 10,
+     "beneficio": 570
+    },
+    "2022-11": {
+     "apuestas": 6,
+     "beneficio": 193
+    },
+    "2022-12": {
+     "apuestas": 5,
+     "beneficio": 129
+    },
+    "2023-01": {
+     "apuestas": 20,
+     "beneficio": -275
+    },
+    "2023-02": {
+     "apuestas": 5,
+     "beneficio": -43
+    },
+    "2023-03": {
+     "apuestas": 6,
+     "beneficio": 75
+    },
+    "2023-04": {
+     "apuestas": 10,
+     "beneficio": -92
+    },
+    "2023-05": {
+     "apuestas": 15,
+     "beneficio": -287
+    },
+    "2023-06": {
+     "apuestas": 3,
+     "beneficio": 165
+    },
+    "2023-08": {
+     "apuestas": 3,
+     "beneficio": 476
+    },
+    "2023-09": {
+     "apuestas": 16,
+     "beneficio": 160
+    },
+    "2023-10": {
+     "apuestas": 5,
+     "beneficio": 653
+    },
+    "2023-11": {
+     "apuestas": 10,
+     "beneficio": -191
+    },
+    "2023-12": {
+     "apuestas": 8,
+     "beneficio": -130
+    },
+    "2024-01": {
+     "apuestas": 15,
+     "beneficio": 280
+    },
+    "2024-02": {
+     "apuestas": 12,
+     "beneficio": -275
+    },
+    "2024-03": {
+     "apuestas": 2,
+     "beneficio": 259
+    },
+    "2024-04": {
+     "apuestas": 5,
+     "beneficio": 171
+    },
+    "2024-05": {
+     "apuestas": 8,
+     "beneficio": 371
+    },
+    "2024-08": {
+     "apuestas": 2,
+     "beneficio": 7
+    },
+    "2024-09": {
+     "apuestas": 5,
+     "beneficio": -62
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "beneficio": 23
+    },
+    "2024-11": {
+     "apuestas": 3,
+     "beneficio": -300
+    },
+    "2024-12": {
+     "apuestas": 5,
+     "beneficio": 140
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "beneficio": -196
+    },
+    "2025-02": {
+     "apuestas": 3,
+     "beneficio": -88
+    },
+    "2025-03": {
+     "apuestas": 4,
+     "beneficio": -400
+    },
+    "2025-04": {
+     "apuestas": 2,
+     "beneficio": -200
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "beneficio": 250
+    },
+    "2025-09": {
+     "apuestas": 6,
+     "beneficio": -161
+    },
+    "2025-10": {
+     "apuestas": 3,
+     "beneficio": 393
+    },
+    "2025-11": {
+     "apuestas": 1,
+     "beneficio": -100
+    },
+    "2025-12": {
+     "apuestas": 2,
+     "beneficio": 288
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "beneficio": 154
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "beneficio": -100
+    }
+   }
+  }
+ ]
+}
