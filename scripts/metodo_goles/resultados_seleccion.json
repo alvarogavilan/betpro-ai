@@ -1,0 +1,355 @@
+{
+ "filtros": {
+  "ligaAciertoMin": 0.72,
+  "ligaApuestasMin": 15,
+  "probMin": 0.66,
+  "cadaEquipoMin": 0.65,
+  "rachaCadaEquipoMin": 0
+ },
+ "eleccionPeriodo2": {
+  "apuestas": 269,
+  "porDia": 2.4,
+  "acierto": 71.7,
+  "beneficio": 892,
+  "roi": 3.3,
+  "diasVerdes": 64,
+  "mesesVerdes": "5/10"
+ },
+ "pruebaFinal_144": {
+  "apuestas": 90,
+  "porDia": 1.4,
+  "acierto": 63.3,
+  "beneficio": -792,
+  "roi": -8.8,
+  "diasVerdes": 56,
+  "mesesVerdes": "5/13"
+ },
+ "pruebaFinal_150": {
+  "apuestas": 90,
+  "porDia": 1.4,
+  "acierto": 63.3,
+  "beneficio": -450,
+  "roi": -5.0,
+  "diasVerdes": 56,
+  "mesesVerdes": "5/13"
+ },
+ "pruebaFinal_140": {
+  "apuestas": 90,
+  "porDia": 1.4,
+  "acierto": 63.3,
+  "beneficio": -1020,
+  "roi": -11.3,
+  "diasVerdes": 56,
+  "mesesVerdes": "5/13"
+ },
+ "metodoActual_144": {
+  "apuestas": 2569,
+  "porDia": 8.0,
+  "acierto": 71.2,
+  "beneficio": 6332,
+  "roi": 2.5,
+  "diasVerdes": 54,
+  "mesesVerdes": "12/17"
+ },
+ "metodoActual_150": {
+  "apuestas": 2569,
+  "porDia": 8.0,
+  "acierto": 71.2,
+  "beneficio": 17300,
+  "roi": 6.7,
+  "diasVerdes": 58,
+  "mesesVerdes": "14/17"
+ },
+ "periodo1_144": {
+  "apuestas": 136,
+  "porDia": 1.9,
+  "acierto": 76.5,
+  "beneficio": 1376,
+  "roi": 10.1,
+  "diasVerdes": 65,
+  "mesesVerdes": "5/8"
+ },
+ "top10": [
+  [
+   [
+    0.72,
+    15,
+    0.66,
+    0.65,
+    0
+   ],
+   {
+    "apuestas": 269,
+    "porDia": 2.4,
+    "acierto": 71.7,
+    "beneficio": 892,
+    "roi": 3.3,
+    "diasVerdes": 64,
+    "mesesVerdes": "5/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    30,
+    0.66,
+    0.65,
+    0
+   ],
+   {
+    "apuestas": 269,
+    "porDia": 2.4,
+    "acierto": 71.7,
+    "beneficio": 892,
+    "roi": 3.3,
+    "diasVerdes": 64,
+    "mesesVerdes": "5/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    15,
+    0.7,
+    0,
+    0
+   ],
+   {
+    "apuestas": 288,
+    "porDia": 2.5,
+    "acierto": 71.5,
+    "beneficio": 864,
+    "roi": 3.0,
+    "diasVerdes": 60,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    30,
+    0.7,
+    0,
+    0
+   ],
+   {
+    "apuestas": 288,
+    "porDia": 2.5,
+    "acierto": 71.5,
+    "beneficio": 864,
+    "roi": 3.0,
+    "diasVerdes": 60,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    15,
+    0.7,
+    0,
+    0.6
+   ],
+   {
+    "apuestas": 272,
+    "porDia": 2.5,
+    "acierto": 71.3,
+    "beneficio": 736,
+    "roi": 2.7,
+    "diasVerdes": 59,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    30,
+    0.7,
+    0,
+    0.6
+   ],
+   {
+    "apuestas": 272,
+    "porDia": 2.5,
+    "acierto": 71.3,
+    "beneficio": 736,
+    "roi": 2.7,
+    "diasVerdes": 59,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    15,
+    0.66,
+    0,
+    0.6
+   ],
+   {
+    "apuestas": 381,
+    "porDia": 3.2,
+    "acierto": 71.1,
+    "beneficio": 924,
+    "roi": 2.4,
+    "diasVerdes": 58,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    30,
+    0.66,
+    0,
+    0.6
+   ],
+   {
+    "apuestas": 381,
+    "porDia": 3.2,
+    "acierto": 71.1,
+    "beneficio": 924,
+    "roi": 2.4,
+    "diasVerdes": 58,
+    "mesesVerdes": "7/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    15,
+    0.66,
+    0,
+    0
+   ],
+   {
+    "apuestas": 448,
+    "porDia": 3.6,
+    "acierto": 70.5,
+    "beneficio": 704,
+    "roi": 1.6,
+    "diasVerdes": 57,
+    "mesesVerdes": "6/10"
+   }
+  ],
+  [
+   [
+    0.72,
+    30,
+    0.66,
+    0,
+    0
+   ],
+   {
+    "apuestas": 448,
+    "porDia": 3.6,
+    "acierto": 70.5,
+    "beneficio": 704,
+    "roi": 1.6,
+    "diasVerdes": 57,
+    "mesesVerdes": "6/10"
+   }
+  ]
+ ],
+ "ligasGarantia": [
+  {
+   "liga": "China · Super League",
+   "codigo": "china",
+   "apuestas": 166,
+   "acierto": 75.3
+  },
+  {
+   "liga": "Slovakia · 2. liga",
+   "codigo": "slovakia2",
+   "apuestas": 73,
+   "acierto": 75.3
+  }
+ ],
+ "ligasFuera": [
+  {
+   "liga": "Switzerland · Super League",
+   "apuestas": 114,
+   "acierto": 62.3
+  },
+  {
+   "liga": "Belgium · Super League Women",
+   "apuestas": 80,
+   "acierto": 63.8
+  },
+  {
+   "liga": "Slovenia · Prva liga",
+   "apuestas": 176,
+   "acierto": 66.5
+  },
+  {
+   "liga": "Germany · 3. Liga",
+   "apuestas": 500,
+   "acierto": 67.0
+  },
+  {
+   "liga": "Netherlands · Eredivisie",
+   "apuestas": 367,
+   "acierto": 67.6
+  },
+  {
+   "liga": "Scotland · Premiership",
+   "apuestas": 145,
+   "acierto": 67.6
+  },
+  {
+   "liga": "France · Premiere Ligue Women",
+   "apuestas": 156,
+   "acierto": 67.9
+  },
+  {
+   "liga": "Switzerland · Challenge League",
+   "apuestas": 160,
+   "acierto": 68.1
+  },
+  {
+   "liga": "England · Premier League",
+   "apuestas": 394,
+   "acierto": 68.3
+  },
+  {
+   "liga": "Germany · Regionalliga North",
+   "apuestas": 495,
+   "acierto": 68.9
+  },
+  {
+   "liga": "Czech Republic · 3. CFL - Group B",
+   "apuestas": 397,
+   "acierto": 69.0
+  },
+  {
+   "liga": "Netherlands · Eerste Divisie",
+   "apuestas": 674,
+   "acierto": 69.9
+  },
+  {
+   "liga": "Netherlands · Tweede Divisie",
+   "apuestas": 601,
+   "acierto": 69.9
+  },
+  {
+   "liga": "Germany · Bundesliga Women",
+   "apuestas": 201,
+   "acierto": 70.1
+  },
+  {
+   "liga": "Germany · Bundesliga",
+   "apuestas": 572,
+   "acierto": 70.6
+  },
+  {
+   "liga": "Estonia · Meistriliiga",
+   "apuestas": 79,
+   "acierto": 70.9
+  },
+  {
+   "liga": "Czech Republic · 3. CFL - Group A",
+   "apuestas": 341,
+   "acierto": 71.3
+  }
+ ]
+}

@@ -20,7 +20,7 @@ test('solo avisa de 0-0 en la 1ª parte entre el minuto 6 y el 20, liga apta y p
   assert.equal(candidatos(B, fx.map((f) => ({ ...f, goals: { home: 1, away: 0 } }))).length, 0);
   assert.equal(candidatos(B, fx.map((f) => ({ ...f, fixture: { ...f.fixture, status: { short: '1H', elapsed: 30 } } }))).length, 0);
   const txt = mensaje(cs[0], { total: 6, puerta: 2 });
-  assert.match(txt, /GOL 1ª PARTE/); assert.match(txt, /Netherlands - Tweede Divisie/); assert.match(txt, /≥ 1.44/);
+  assert.match(txt, /GOL 1ª PARTE/); assert.match(txt, /Netherlands - Tweede Divisie/); assert.match(txt, /≥ 1.50/);
 });
 
 test('amistosos de clubes: valora equipos de ligas distintas con la media de sus ligas', () => {
