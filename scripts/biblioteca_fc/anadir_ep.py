@@ -23,7 +23,7 @@ for lid, g in x.groupby("league_id"):
     info = L[L.id == lid].iloc[0]
     k = (norm(info["country"]), norm(info["name"]))
     if k in ya or k in ALIAS or len(g) < 60: continue
-    if any(w in k[1] for w in ("super cup", "supercup", "friendl", "women", "femenin", "u19", "u20", "u21", "u23")): continue
+    if any(w in k[1] for w in ("super cup", "supercup", "women", "femenin", "u19", "u20", "u21", "u23")): continue   # los amistosos sí entran
     li = len(fc["ligas"]); fc["ligas"].append(dict(codigo=f"ep{lid}", pais=info["country"], nombre=info["name"], curva={}, fuente="ep")); nuevas += 1
     for r in g.itertuples():
         def e(t):

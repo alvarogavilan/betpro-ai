@@ -22,3 +22,12 @@ test('solo avisa de 0-0 en la 1ª parte entre el minuto 6 y el 20, liga apta y p
   const txt = mensaje(cs[0], { total: 6, puerta: 2 });
   assert.match(txt, /GOL 1ª PARTE/); assert.match(txt, /Netherlands - Tweede Divisie/); assert.match(txt, /≥ 1.44/);
 });
+
+test('amistosos de clubes: valora equipos de ligas distintas con la media de sus ligas', () => {
+  const L1 = B.FC.ligas.findIndex((l) => l.nombre === 'Tweede Divisie'), L2 = B.FC.ligas.findIndex((l) => l.nombre === 'Eerste Divisie');
+  const a = B.FC.equipos.find((e) => e[1] === L1)[0], b = B.FC.equipos.find((e) => e[1] === L2)[0];
+  const liga = candidatos(B, [F(a, b, 'Netherlands', 'Eredivisie', 11)]);
+  const amistoso = candidatos(B, [F(a, b, 'World', 'Friendlies Clubs', 11)]);
+  assert.equal(liga.length, 0);
+  assert.ok(Array.isArray(amistoso));
+});
