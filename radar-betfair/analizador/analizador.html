@@ -678,11 +678,27 @@ td.r,th.r{text-align:right}
       [okMin, okMin ? `Minuto ${m}: aún queda tiempo.` : 'Pasado el minuto 30 ya no compensa.'],
       [edge >= 0, isFinite(cuotaNec) ? `Con todo eso, el gol llega ~${pct(p)}: compensa desde cuota ${cuotaNec.toFixed(2)}; te pagan ${odds.toFixed(2)} (${edge >= 0 ? '+' : ''}${pct(edge)}).` : `Sin la criba completa ninguna cuota compensa (ventaja ${pct(edge)}).`],
     ];
+    const pc_ = parecidos(d, p0);
+    if (pc_ && pc_.n) checks.push([pc_.w / pc_.n >= 1 / odds, `Partidos parecidos (0-0 en el ${pc_.m}', ${Math.max(0, pc_.r - 1)}-${pc_.r + 1} remates, ${pc_.txt}): de ${pc_.n}, marcaron antes del descanso ${pc_.w} (${pct(pc_.w / pc_.n)}) y no marcaron ${pc_.n - pc_.w}.` + (pc_.n2 ? ` Con 3 remates menos: ${pct(pc_.w2 / pc_.n2)} de ${pc_.n2}.` : '') + (pc_.n < 30 ? ' Muestra pequeña: tómalo con cautela.' : '')]);
     const criba = prior && actividad && ok00 && okMin;
     const v = criba && edge >= 0 ? 'ENTRA' : criba ? 'ESPERA' : 'NO';
     const reasons = checks.map(([ok, t]) => `${ok ? '✅' : '❌'} ${t}`);
     if (v === 'ESPERA') reasons.push(`Pasa la criba: entre 1.40 y ${cuotaNec.toFixed(2)} queda en tablas (${pct(edge)}). Ganas a la larga si entras a ${cuotaNec.toFixed(2)} o más.`);
     return { p, pMkt, fair: 1 / p, edge, v, reasons, rem: 47 - m, ritmo: actividad, cuotaNec };
+  }
+
+  // ---------- Partidos parecidos (StatsBomb: minuto exacto, remates ±1, misma franja de «partido de goles») ----------
+  let PAR = null;
+  fetch('parecidos.json').then((r) => r.ok ? r.json() : null).then((j) => { PAR = j; render(); }).catch(() => {});
+  function parecidos(d, p0) {
+    if (!PAR || d.goles !== 0) return null;
+    const m = Math.min(40, Math.max(5, Math.round(d.minuto))), r = Math.min(20, d.remL + d.remV);
+    const f = d.conozco ? Math.max(2, p0 < .6 ? 0 : p0 < .7 ? 1 : p0 < .8 ? 2 : 3) : (p0 < .6 ? 0 : p0 < .7 ? 1 : p0 < .8 ? 2 : 3);
+    const get = (mm, rr, ff) => PAR.tabla[`${mm}|${rr}|${ff}`] || [0, 0];
+    let [n, w] = get(m, r, f), txt = PAR.franjas[f];
+    if (n < 30) { const vec = [f - 1, f + 1].filter((x) => x >= 0 && x <= 3); for (const x of vec) { const [a, b] = get(m, r, x); n += a; w += b; } txt = 'franjas cercanas a ' + PAR.franjas[f]; }
+    const [n2, w2] = get(m, Math.max(0, r - 3), f);
+    return { n, w, txt, m, r, n2, w2 };
   }
 
   function model(scope, odds, d) {
