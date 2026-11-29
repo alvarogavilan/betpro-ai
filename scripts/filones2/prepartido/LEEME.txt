@@ -1,0 +1,5 @@
+Orden: cargar.py -> apuestas.py -> familias_valor.py, calibra.py, calib2.py, modelos.py, situacion.py, empates.py, bfe.py, movim.py, primera_parte.py
+Todo con python3 -I. Resultados en res_*.json; selecciones fuera de muestra del candidato en sel_recal_ape.pkl.
+Regla recomendada (Pinnacle re-calibrado): por selección H/D/A, logística logit(p_real)=a+b*logit(p_Pinnacle_apertura_sin_margen)
+ajustada con TODAS las temporadas anteriores; apostar si cuota max(B365,WH) apertura <= 4 y cuota*p_cal >= 1,02.
+AVISO: en 2026-27 la columna PP es Paddy Power (margen ~7 %), no Pinnacle; Pinnacle falta desde feb-2026 y WH desde 2025-26.

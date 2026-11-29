@@ -1,0 +1,969 @@
+{
+ "fraccionRestante": {
+  "20": 0.8341968911917098,
+  "25": 0.7865816394313804,
+  "HT": 0.5535810785336366
+ },
+ "factorRecalibracion": {
+  "A": 0.991,
+  "B": 0.999,
+  "D": 0.969
+ },
+ "fuentes": {
+  "Pinnacle cierre": 48495,
+  "Bet365 cierre": 7455,
+  "Pinnacle": 12
+ },
+ "candidatos": {
+  "A": {
+   "P1": {
+    "todos_mercado": {
+     "n": 1767,
+     "real": 38.3,
+     "esperado": 38.0,
+     "puntos": 0.3,
+     "roi": -7.2,
+     "roi4": -3.5,
+     "cuotaMedia": 2.62,
+     "meses": "2/11"
+    },
+    "todos_mercadoRecal": {
+     "n": 1767,
+     "real": 38.3,
+     "esperado": 37.5,
+     "puntos": 0.8,
+     "roi": -5.9,
+     "roi4": -2.2,
+     "cuotaMedia": 2.66,
+     "meses": "3/11"
+    },
+    "todos_liga": {
+     "n": 1767,
+     "real": 38.3,
+     "esperado": 35.8,
+     "puntos": 2.5,
+     "roi": 1.5,
+     "roi4": 5.5,
+     "cuotaMedia": 2.68,
+     "meses": "6/11"
+    },
+    "filtro_vsLiga": {
+     "n": 31,
+     "real": 51.6,
+     "esperado": 35.4,
+     "puntos": 16.2,
+     "roi": 37.3,
+     "roi4": 42.8,
+     "cuotaMedia": 2.71,
+     "meses": "5/10"
+    },
+    "filtro_vsMercado": {
+     "n": 31,
+     "real": 51.6,
+     "esperado": 50.7,
+     "puntos": 0.9,
+     "roi": -2.0,
+     "roi4": 1.9,
+     "cuotaMedia": 1.91,
+     "meses": "5/10"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 31,
+     "real": 51.6,
+     "esperado": 50.1,
+     "puntos": 1.5,
+     "roi": -0.8,
+     "roi4": 3.2,
+     "cuotaMedia": 1.93,
+     "meses": "5/10"
+    }
+   },
+   "P2": {
+    "todos_mercado": {
+     "n": 1734,
+     "real": 36.6,
+     "esperado": 37.1,
+     "puntos": -0.5,
+     "roi": -7.6,
+     "roi4": -3.9,
+     "cuotaMedia": 2.7,
+     "meses": "3/12"
+    },
+    "todos_mercadoRecal": {
+     "n": 1734,
+     "real": 36.6,
+     "esperado": 36.6,
+     "puntos": 0.0,
+     "roi": -6.2,
+     "roi4": -2.5,
+     "cuotaMedia": 2.74,
+     "meses": "4/12"
+    },
+    "todos_liga": {
+     "n": 1734,
+     "real": 36.6,
+     "esperado": 36.1,
+     "puntos": 0.5,
+     "roi": -3.6,
+     "roi4": 0.2,
+     "cuotaMedia": 2.65,
+     "meses": "7/12"
+    },
+    "filtro_vsLiga": {
+     "n": 23,
+     "real": 52.2,
+     "esperado": 36.0,
+     "puntos": 16.2,
+     "roi": 37.9,
+     "roi4": 43.4,
+     "cuotaMedia": 2.67,
+     "meses": "5/9"
+    },
+    "filtro_vsMercado": {
+     "n": 23,
+     "real": 52.2,
+     "esperado": 52.3,
+     "puntos": -0.1,
+     "roi": -3.9,
+     "roi4": -0.1,
+     "cuotaMedia": 1.84,
+     "meses": "4/9"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 23,
+     "real": 52.2,
+     "esperado": 51.7,
+     "puntos": 0.4,
+     "roi": -2.8,
+     "roi4": 1.1,
+     "cuotaMedia": 1.87,
+     "meses": "4/9"
+    }
+   },
+   "P3": {
+    "todos_mercado": {
+     "n": 1818,
+     "real": 37.1,
+     "esperado": 37.1,
+     "puntos": 0.0,
+     "roi": -6.0,
+     "roi4": -2.2,
+     "cuotaMedia": 2.67,
+     "meses": "3/11"
+    },
+    "todos_mercadoRecal": {
+     "n": 1818,
+     "real": 37.1,
+     "esperado": 36.6,
+     "puntos": 0.6,
+     "roi": -4.6,
+     "roi4": -0.8,
+     "cuotaMedia": 2.71,
+     "meses": "4/11"
+    },
+    "todos_liga": {
+     "n": 1818,
+     "real": 37.1,
+     "esperado": 36.1,
+     "puntos": 1.0,
+     "roi": -2.7,
+     "roi4": 1.2,
+     "cuotaMedia": 2.64,
+     "meses": "4/11"
+    },
+    "filtro_vsLiga": {
+     "n": 19,
+     "real": 73.7,
+     "esperado": 35.8,
+     "puntos": 37.9,
+     "roi": 95.3,
+     "roi4": 103.1,
+     "cuotaMedia": 2.68,
+     "meses": "7/9"
+    },
+    "filtro_vsMercado": {
+     "n": 19,
+     "real": 73.7,
+     "esperado": 50.7,
+     "puntos": 23.0,
+     "roi": 35.7,
+     "roi4": 41.1,
+     "cuotaMedia": 1.93,
+     "meses": "6/9"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 19,
+     "real": 73.7,
+     "esperado": 50.1,
+     "puntos": 23.5,
+     "roi": 37.3,
+     "roi4": 42.8,
+     "cuotaMedia": 1.95,
+     "meses": "6/9"
+    }
+   }
+  },
+  "B": {
+   "P1": {
+    "todos_mercado": {
+     "n": 2005,
+     "real": 42.0,
+     "esperado": 41.6,
+     "puntos": 0.4,
+     "roi": -6.2,
+     "roi4": -2.4,
+     "cuotaMedia": 2.38,
+     "meses": "2/11"
+    },
+    "todos_mercadoRecal": {
+     "n": 2005,
+     "real": 42.0,
+     "esperado": 41.6,
+     "puntos": 0.5,
+     "roi": -6.0,
+     "roi4": -2.3,
+     "cuotaMedia": 2.38,
+     "meses": "2/11"
+    },
+    "todos_liga": {
+     "n": 2005,
+     "real": 42.0,
+     "esperado": 39.8,
+     "puntos": 2.2,
+     "roi": 0.4,
+     "roi4": 4.4,
+     "cuotaMedia": 2.4,
+     "meses": "6/11"
+    },
+    "filtro_vsLiga": {
+     "n": 39,
+     "real": 56.4,
+     "esperado": 39.4,
+     "puntos": 17.0,
+     "roi": 35.0,
+     "roi4": 40.4,
+     "cuotaMedia": 2.43,
+     "meses": "7/10"
+    },
+    "filtro_vsMercado": {
+     "n": 39,
+     "real": 56.4,
+     "esperado": 53.7,
+     "puntos": 2.7,
+     "roi": 0.5,
+     "roi4": 4.5,
+     "cuotaMedia": 1.8,
+     "meses": "7/10"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 39,
+     "real": 56.4,
+     "esperado": 53.6,
+     "puntos": 2.8,
+     "roi": 0.6,
+     "roi4": 4.6,
+     "cuotaMedia": 1.81,
+     "meses": "7/10"
+    }
+   },
+   "P2": {
+    "todos_mercado": {
+     "n": 2010,
+     "real": 40.6,
+     "esperado": 40.8,
+     "puntos": -0.2,
+     "roi": -6.7,
+     "roi4": -2.9,
+     "cuotaMedia": 2.44,
+     "meses": "2/12"
+    },
+    "todos_mercadoRecal": {
+     "n": 2010,
+     "real": 40.6,
+     "esperado": 40.7,
+     "puntos": -0.1,
+     "roi": -6.5,
+     "roi4": -2.8,
+     "cuotaMedia": 2.44,
+     "meses": "2/12"
+    },
+    "todos_liga": {
+     "n": 2010,
+     "real": 40.6,
+     "esperado": 40.1,
+     "puntos": 0.5,
+     "roi": -3.8,
+     "roi4": 0.1,
+     "cuotaMedia": 2.38,
+     "meses": "5/12"
+    },
+    "filtro_vsLiga": {
+     "n": 31,
+     "real": 58.1,
+     "esperado": 40.0,
+     "puntos": 18.1,
+     "roi": 37.2,
+     "roi4": 42.7,
+     "cuotaMedia": 2.39,
+     "meses": "7/9"
+    },
+    "filtro_vsMercado": {
+     "n": 31,
+     "real": 58.1,
+     "esperado": 54.9,
+     "puntos": 3.2,
+     "roi": 1.1,
+     "roi4": 5.1,
+     "cuotaMedia": 1.76,
+     "meses": "4/9"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 31,
+     "real": 58.1,
+     "esperado": 54.8,
+     "puntos": 3.3,
+     "roi": 1.2,
+     "roi4": 5.3,
+     "cuotaMedia": 1.77,
+     "meses": "4/9"
+    }
+   },
+   "P3": {
+    "todos_mercado": {
+     "n": 2039,
+     "real": 41.1,
+     "esperado": 40.8,
+     "puntos": 0.3,
+     "roi": -5.3,
+     "roi4": -1.5,
+     "cuotaMedia": 2.42,
+     "meses": "3/11"
+    },
+    "todos_mercadoRecal": {
+     "n": 2039,
+     "real": 41.1,
+     "esperado": 40.8,
+     "puntos": 0.3,
+     "roi": -5.1,
+     "roi4": -1.3,
+     "cuotaMedia": 2.42,
+     "meses": "3/11"
+    },
+    "todos_liga": {
+     "n": 2039,
+     "real": 41.1,
+     "esperado": 40.2,
+     "puntos": 0.9,
+     "roi": -3.4,
+     "roi4": 0.5,
+     "cuotaMedia": 2.37,
+     "meses": "2/11"
+    },
+    "filtro_vsLiga": {
+     "n": 27,
+     "real": 81.5,
+     "esperado": 41.2,
+     "puntos": 40.3,
+     "roi": 87.2,
+     "roi4": 94.6,
+     "cuotaMedia": 2.33,
+     "meses": "9/10"
+    },
+    "filtro_vsMercado": {
+     "n": 27,
+     "real": 81.5,
+     "esperado": 56.1,
+     "puntos": 25.4,
+     "roi": 36.8,
+     "roi4": 42.3,
+     "cuotaMedia": 1.74,
+     "meses": "7/10"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 27,
+     "real": 81.5,
+     "esperado": 56.1,
+     "puntos": 25.4,
+     "roi": 37.0,
+     "roi4": 42.4,
+     "cuotaMedia": 1.74,
+     "meses": "7/10"
+    }
+   }
+  },
+  "D": {
+   "P1": {
+    "todos_mercado": {
+     "n": 2181,
+     "real": 42.8,
+     "esperado": 43.4,
+     "puntos": -0.6,
+     "roi": -7.0,
+     "roi4": -3.3,
+     "cuotaMedia": 2.23,
+     "meses": "4/12"
+    },
+    "todos_mercadoRecal": {
+     "n": 2181,
+     "real": 42.8,
+     "esperado": 41.9,
+     "puntos": 0.9,
+     "roi": -3.6,
+     "roi4": 0.3,
+     "cuotaMedia": 2.31,
+     "meses": "5/12"
+    },
+    "todos_liga": {
+     "n": 2181,
+     "real": 42.8,
+     "esperado": 41.0,
+     "puntos": 1.8,
+     "roi": -1.3,
+     "roi4": 2.7,
+     "cuotaMedia": 2.32,
+     "meses": "6/12"
+    },
+    "filtro_vsLiga": {
+     "n": 127,
+     "real": 51.2,
+     "esperado": 39.1,
+     "puntos": 12.1,
+     "roi": 23.3,
+     "roi4": 28.2,
+     "cuotaMedia": 2.43,
+     "meses": "8/10"
+    },
+    "filtro_vsMercado": {
+     "n": 127,
+     "real": 51.2,
+     "esperado": 47.6,
+     "puntos": 3.6,
+     "roi": 0.8,
+     "roi4": 4.8,
+     "cuotaMedia": 2.03,
+     "meses": "6/10"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 127,
+     "real": 51.2,
+     "esperado": 46.0,
+     "puntos": 5.2,
+     "roi": 4.3,
+     "roi4": 8.5,
+     "cuotaMedia": 2.1,
+     "meses": "6/10"
+    }
+   },
+   "P2": {
+    "todos_mercado": {
+     "n": 2217,
+     "real": 41.1,
+     "esperado": 42.5,
+     "puntos": -1.4,
+     "roi": -8.7,
+     "roi4": -5.0,
+     "cuotaMedia": 2.27,
+     "meses": "1/12"
+    },
+    "todos_mercadoRecal": {
+     "n": 2217,
+     "real": 41.1,
+     "esperado": 41.0,
+     "puntos": 0.1,
+     "roi": -5.3,
+     "roi4": -1.5,
+     "cuotaMedia": 2.36,
+     "meses": "3/12"
+    },
+    "todos_liga": {
+     "n": 2217,
+     "real": 41.1,
+     "esperado": 41.1,
+     "puntos": 0.0,
+     "roi": -5.2,
+     "roi4": -1.4,
+     "cuotaMedia": 2.32,
+     "meses": "4/12"
+    },
+    "filtro_vsLiga": {
+     "n": 93,
+     "real": 49.5,
+     "esperado": 39.7,
+     "puntos": 9.7,
+     "roi": 18.2,
+     "roi4": 22.9,
+     "cuotaMedia": 2.4,
+     "meses": "8/10"
+    },
+    "filtro_vsMercado": {
+     "n": 93,
+     "real": 49.5,
+     "esperado": 46.8,
+     "puntos": 2.7,
+     "roi": -1.5,
+     "roi4": 2.5,
+     "cuotaMedia": 2.06,
+     "meses": "5/10"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 93,
+     "real": 49.5,
+     "esperado": 45.2,
+     "puntos": 4.2,
+     "roi": 2.0,
+     "roi4": 6.1,
+     "cuotaMedia": 2.13,
+     "meses": "5/10"
+    }
+   },
+   "P3": {
+    "todos_mercado": {
+     "n": 2917,
+     "real": 44.1,
+     "esperado": 44.1,
+     "puntos": -0.0,
+     "roi": -5.7,
+     "roi4": -2.0,
+     "cuotaMedia": 2.18,
+     "meses": "2/15"
+    },
+    "todos_mercadoRecal": {
+     "n": 2917,
+     "real": 44.1,
+     "esperado": 42.5,
+     "puntos": 1.5,
+     "roi": -2.3,
+     "roi4": 1.6,
+     "cuotaMedia": 2.27,
+     "meses": "3/15"
+    },
+    "todos_liga": {
+     "n": 2917,
+     "real": 44.1,
+     "esperado": 41.4,
+     "puntos": 2.6,
+     "roi": 0.5,
+     "roi4": 4.5,
+     "cuotaMedia": 2.3,
+     "meses": "8/15"
+    },
+    "filtro_vsLiga": {
+     "n": 179,
+     "real": 46.4,
+     "esperado": 39.5,
+     "puntos": 6.9,
+     "roi": 11.7,
+     "roi4": 16.2,
+     "cuotaMedia": 2.41,
+     "meses": "10/14"
+    },
+    "filtro_vsMercado": {
+     "n": 179,
+     "real": 46.4,
+     "esperado": 48.1,
+     "puntos": -1.7,
+     "roi": -9.5,
+     "roi4": -5.9,
+     "cuotaMedia": 2.0,
+     "meses": "6/14"
+    },
+    "filtro_vsMercadoRecal": {
+     "n": 179,
+     "real": 46.4,
+     "esperado": 46.5,
+     "puntos": -0.1,
+     "roi": -6.4,
+     "roi4": -2.7,
+     "cuotaMedia": 2.07,
+     "meses": "6/14"
+    }
+   }
+  }
+ },
+ "gradiente": {
+  "A d[-1,0)": {
+   "P1": {
+    "n": 945,
+    "real": 33.7,
+    "esperado": 34.0,
+    "puntos": -0.4,
+    "roi": -8.8,
+    "roi4": -5.1,
+    "cuotaMedia": 2.9,
+    "meses": "4/11"
+   },
+   "P2": {
+    "n": 935,
+    "real": 32.4,
+    "esperado": 32.9,
+    "puntos": -0.5,
+    "roi": -7.5,
+    "roi4": -3.8,
+    "cuotaMedia": 3.01,
+    "meses": "4/12"
+   },
+   "P3": {
+    "n": 1015,
+    "real": 34.0,
+    "esperado": 33.9,
+    "puntos": 0.1,
+    "roi": -5.1,
+    "roi4": -1.4,
+    "cuotaMedia": 2.91,
+    "meses": "3/11"
+   }
+  },
+  "A d[0,0.03)": {
+   "P1": {
+    "n": 449,
+    "real": 40.5,
+    "esperado": 39.6,
+    "puntos": 1.0,
+    "roi": -5.1,
+    "roi4": -1.4,
+    "cuotaMedia": 2.48,
+    "meses": "6/11"
+   },
+   "P2": {
+    "n": 448,
+    "real": 38.6,
+    "esperado": 39.1,
+    "puntos": -0.5,
+    "roi": -7.8,
+    "roi4": -4.1,
+    "cuotaMedia": 2.52,
+    "meses": "4/11"
+   },
+   "P3": {
+    "n": 489,
+    "real": 39.3,
+    "esperado": 37.8,
+    "puntos": 1.4,
+    "roi": -2.9,
+    "roi4": 1.0,
+    "cuotaMedia": 2.59,
+    "meses": "5/11"
+   }
+  },
+  "A d[0.03,0.05)": {
+   "P1": {
+    "n": 201,
+    "real": 47.8,
+    "esperado": 41.6,
+    "puntos": 6.1,
+    "roi": 6.1,
+    "roi4": 10.3,
+    "cuotaMedia": 2.36,
+    "meses": "7/10"
+   },
+   "P2": {
+    "n": 192,
+    "real": 45.8,
+    "esperado": 41.4,
+    "puntos": 4.4,
+    "roi": 4.7,
+    "roi4": 8.9,
+    "cuotaMedia": 2.38,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 170,
+    "real": 40.0,
+    "esperado": 42.0,
+    "puntos": -2.0,
+    "roi": -11.7,
+    "roi4": -8.2,
+    "cuotaMedia": 2.33,
+    "meses": "5/10"
+   }
+  },
+  "A d[0.05,1)": {
+   "P1": {
+    "n": 172,
+    "real": 46.5,
+    "esperado": 46.0,
+    "puntos": 0.5,
+    "roi": -6.2,
+    "roi4": -2.5,
+    "cuotaMedia": 2.12,
+    "meses": "4/10"
+   },
+   "P2": {
+    "n": 159,
+    "real": 44.7,
+    "esperado": 45.5,
+    "puntos": -0.8,
+    "roi": -7.6,
+    "roi4": -3.9,
+    "cuotaMedia": 2.15,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 144,
+    "real": 48.6,
+    "esperado": 44.7,
+    "puntos": 3.9,
+    "roi": 1.9,
+    "roi4": 6.0,
+    "cuotaMedia": 2.2,
+    "meses": "6/10"
+   }
+  },
+  "B d[-1,0)": {
+   "P1": {
+    "n": 1051,
+    "real": 37.1,
+    "esperado": 37.8,
+    "puntos": -0.6,
+    "roi": -8.5,
+    "roi4": -4.9,
+    "cuotaMedia": 2.6,
+    "meses": "3/11"
+   },
+   "P2": {
+    "n": 1057,
+    "real": 35.5,
+    "esperado": 36.8,
+    "puntos": -1.3,
+    "roi": -9.3,
+    "roi4": -5.7,
+    "cuotaMedia": 2.68,
+    "meses": "4/12"
+   },
+   "P3": {
+    "n": 1120,
+    "real": 37.8,
+    "esperado": 37.7,
+    "puntos": 0.0,
+    "roi": -5.0,
+    "roi4": -1.2,
+    "cuotaMedia": 2.6,
+    "meses": "3/11"
+   }
+  },
+  "B d[0,0.03)": {
+   "P1": {
+    "n": 519,
+    "real": 44.9,
+    "esperado": 44.0,
+    "puntos": 0.9,
+    "roi": -5.2,
+    "roi4": -1.4,
+    "cuotaMedia": 2.22,
+    "meses": "6/11"
+   },
+   "P2": {
+    "n": 533,
+    "real": 43.7,
+    "esperado": 43.0,
+    "puntos": 0.7,
+    "roi": -4.4,
+    "roi4": -0.6,
+    "cuotaMedia": 2.28,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 545,
+    "real": 42.9,
+    "esperado": 42.2,
+    "puntos": 0.8,
+    "roi": -4.9,
+    "roi4": -1.0,
+    "cuotaMedia": 2.32,
+    "meses": "6/11"
+   }
+  },
+  "B d[0.03,0.05)": {
+   "P1": {
+    "n": 226,
+    "real": 50.4,
+    "esperado": 45.6,
+    "puntos": 4.8,
+    "roi": 3.3,
+    "roi4": 7.4,
+    "cuotaMedia": 2.15,
+    "meses": "7/10"
+   },
+   "P2": {
+    "n": 235,
+    "real": 50.2,
+    "esperado": 46.0,
+    "puntos": 4.2,
+    "roi": 3.0,
+    "roi4": 7.1,
+    "cuotaMedia": 2.14,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 203,
+    "real": 44.3,
+    "esperado": 46.2,
+    "puntos": -1.8,
+    "roi": -10.3,
+    "roi4": -6.8,
+    "cuotaMedia": 2.11,
+    "meses": "4/10"
+   }
+  },
+  "B d[0.05,1)": {
+   "P1": {
+    "n": 209,
+    "real": 50.7,
+    "esperado": 50.2,
+    "puntos": 0.5,
+    "roi": -5.5,
+    "roi4": -1.7,
+    "cuotaMedia": 1.94,
+    "meses": "6/10"
+   },
+   "P2": {
+    "n": 185,
+    "real": 48.6,
+    "esperado": 49.9,
+    "puntos": -1.3,
+    "roi": -8.9,
+    "roi4": -5.3,
+    "cuotaMedia": 1.95,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 171,
+    "real": 53.2,
+    "esperado": 49.9,
+    "puntos": 3.3,
+    "roi": -0.5,
+    "roi4": 3.5,
+    "cuotaMedia": 1.96,
+    "meses": "5/10"
+   }
+  },
+  "D d[-1,0)": {
+   "P1": {
+    "n": 1007,
+    "real": 41.5,
+    "esperado": 39.6,
+    "puntos": 1.9,
+    "roi": -1.4,
+    "roi4": 2.6,
+    "cuotaMedia": 2.44,
+    "meses": "6/12"
+   },
+   "P2": {
+    "n": 1156,
+    "real": 40.3,
+    "esperado": 39.1,
+    "puntos": 1.2,
+    "roi": -1.6,
+    "roi4": 2.3,
+    "cuotaMedia": 2.46,
+    "meses": "5/12"
+   },
+   "P3": {
+    "n": 1343,
+    "real": 43.2,
+    "esperado": 40.6,
+    "puntos": 2.6,
+    "roi": 0.7,
+    "roi4": 4.8,
+    "cuotaMedia": 2.37,
+    "meses": "6/14"
+   }
+  },
+  "D d[0,0.03)": {
+   "P1": {
+    "n": 748,
+    "real": 44.1,
+    "esperado": 43.1,
+    "puntos": 1.1,
+    "roi": -3.4,
+    "roi4": 0.5,
+    "cuotaMedia": 2.24,
+    "meses": "3/12"
+   },
+   "P2": {
+    "n": 746,
+    "real": 40.5,
+    "esperado": 42.5,
+    "puntos": -2.0,
+    "roi": -11.2,
+    "roi4": -7.7,
+    "cuotaMedia": 2.27,
+    "meses": "2/12"
+   },
+   "P3": {
+    "n": 1079,
+    "real": 44.1,
+    "esperado": 43.5,
+    "puntos": 0.6,
+    "roi": -4.9,
+    "roi4": -1.1,
+    "cuotaMedia": 2.21,
+    "meses": "4/15"
+   }
+  },
+  "D d[0.03,0.05)": {
+   "P1": {
+    "n": 299,
+    "real": 40.1,
+    "esperado": 44.6,
+    "puntos": -4.5,
+    "roi": -14.9,
+    "roi4": -11.5,
+    "cuotaMedia": 2.17,
+    "meses": "4/12"
+   },
+   "P2": {
+    "n": 222,
+    "real": 43.7,
+    "esperado": 43.6,
+    "puntos": 0.1,
+    "roi": -7.1,
+    "roi4": -3.4,
+    "cuotaMedia": 2.21,
+    "meses": "4/10"
+   },
+   "P3": {
+    "n": 316,
+    "real": 46.2,
+    "esperado": 45.2,
+    "puntos": 1.0,
+    "roi": -3.7,
+    "roi4": 0.2,
+    "cuotaMedia": 2.12,
+    "meses": "6/14"
+   }
+  },
+  "D d[0.05,1)": {
+   "P1": {
+    "n": 127,
+    "real": 51.2,
+    "esperado": 46.0,
+    "puntos": 5.2,
+    "roi": 4.3,
+    "roi4": 8.5,
+    "cuotaMedia": 2.1,
+    "meses": "6/10"
+   },
+   "P2": {
+    "n": 93,
+    "real": 49.5,
+    "esperado": 45.2,
+    "puntos": 4.2,
+    "roi": 2.0,
+    "roi4": 6.1,
+    "cuotaMedia": 2.13,
+    "meses": "5/10"
+   },
+   "P3": {
+    "n": 179,
+    "real": 46.4,
+    "esperado": 46.5,
+    "puntos": -0.1,
+    "roi": -6.4,
+    "roi4": -2.7,
+    "cuotaMedia": 2.07,
+    "meses": "6/14"
+   }
+  }
+ }
+}

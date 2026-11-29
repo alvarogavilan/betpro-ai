@@ -1,0 +1,110 @@
+{
+ "Pinnacle re-calibrado 1X2 ape": {
+  "nombre": "Pinnacle re-calibrado 1X2 ape",
+  "apuestas": 3242,
+  "beneficio": 19531,
+  "roi": 6.02,
+  "cuotaMedia": 3.15,
+  "temporadasPos": 4,
+  "temporadasNeg": 1,
+  "mesesVerdes": 27,
+  "mesesRojos": 23,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 1.28,
+    "n": 897,
+    "beneficio": 6418,
+    "roi": 7.15
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 1.9,
+    "n": 812,
+    "beneficio": 10842,
+    "roi": 13.35
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.94,
+    "n": 669,
+    "beneficio": 1439,
+    "roi": 2.15
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.82,
+    "n": 764,
+    "beneficio": 3086,
+    "roi": 4.04
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.02 cuota<=4",
+    "zTrain": 2.88,
+    "n": 100,
+    "beneficio": -2254,
+    "roi": -22.54
+   }
+  ],
+  "seROI": 2.62
+ },
+ "Pinnacle re-calibrado 1X2 cie": {
+  "nombre": "Pinnacle re-calibrado 1X2 cie",
+  "apuestas": 2301,
+  "beneficio": 8512,
+  "roi": 3.7,
+  "cuotaMedia": 2.67,
+  "temporadasPos": 3,
+  "temporadasNeg": 2,
+  "mesesVerdes": 31,
+  "mesesRojos": 20,
+  "porTemporada": [
+   {
+    "temp": 2122,
+    "regla": "edgeCal>=0.08 cuota<=10",
+    "zTrain": 0.57,
+    "n": 358,
+    "beneficio": 7243,
+    "roi": 20.23
+   },
+   {
+    "temp": 2223,
+    "regla": "edgeCal>=0.05 cuota<=4",
+    "zTrain": 2.08,
+    "n": 343,
+    "beneficio": -36,
+    "roi": -0.1
+   },
+   {
+    "temp": 2324,
+    "regla": "edgeCal>=0.0 cuota<=2.5",
+    "zTrain": 2.51,
+    "n": 671,
+    "beneficio": -1259,
+    "roi": -1.88
+   },
+   {
+    "temp": 2425,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 3.22,
+    "n": 708,
+    "beneficio": 1963,
+    "roi": 2.77
+   },
+   {
+    "temp": 2526,
+    "regla": "edgeCal>=0.03 cuota<=4",
+    "zTrain": 3.16,
+    "n": 221,
+    "beneficio": 601,
+    "roi": 2.72
+   }
+  ],
+  "seROI": 2.68
+ }
+}

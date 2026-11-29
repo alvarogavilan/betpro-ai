@@ -1,0 +1,36 @@
+Z25 O25 gen ligas 90 casos 1359
+   Spain LaLiga2: 66 (5%) pts +10.2
+   England National League North: 54 (4%) pts +13.9
+   England League One: 52 (4%) pts +3.5
+   Spain Segunda RFEF - Group 1: 39 (3%) pts +12.0
+   Poland Division 1: 35 (3%) pts +23.5
+   England National League: 32 (2%) pts +20.9
+   Spain LaLiga: 32 (2%) pts +16.7
+   England National League South: 30 (2%) pts -1.6
+   sin top5 P1: n=455 pts +7.5
+   sin top5 P2: n=368 pts +5.9
+   sin top5 P3: n=290 pts +9.7
+HT1-0 MAS2 sit-gen ligas 148 casos 2280
+   USA MLS: 66 (3%) pts +9.4
+   England National League South: 62 (3%) pts -3.3
+   England League One: 50 (2%) pts -0.5
+   England Championship: 47 (2%) pts +6.0
+   Spain Primera RFEF - Group 1: 45 (2%) pts +8.7
+   Argentina Liga Profesional: 38 (2%) pts +17.1
+   England League Two: 38 (2%) pts -1.4
+   England National League North: 38 (2%) pts -0.7
+   sin top5 P1: n=273 pts +6.4
+   sin top5 P2: n=723 pts +5.5
+   sin top5 P3: n=1014 pts +5.5
+T80g2 GL sit-gen ligas 92 casos 1816
+   England National League: 74 (4%) pts +5.7
+   England Championship: 61 (3%) pts -2.4
+   Italy Serie C - Group A: 53 (3%) pts +7.5
+   England League Two: 50 (3%) pts -9.8
+   Spain LaLiga2: 48 (3%) pts +1.1
+   Poland Ekstraklasa: 44 (2%) pts +14.6
+   France Ligue 3: 42 (2%) pts +5.6
+   England Premier League: 41 (2%) pts +5.4
+   sin top5 P1: n=236 pts +5.2
+   sin top5 P2: n=619 pts +5.4
+   sin top5 P3: n=675 pts +4.6

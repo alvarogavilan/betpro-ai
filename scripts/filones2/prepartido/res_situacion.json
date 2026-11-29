@@ -1,0 +1,185 @@
+{
+ "CONTROL regla fija 1X2 apertura edge>=3% cuota<=10 (22 ligas)": {
+  "nombre": "CONTROL regla fija 1X2 apertura edge>=3% cuota<=10 (22 ligas)",
+  "apuestas": 2405,
+  "beneficio": 15592,
+  "roi": 6.48,
+  "cuotaMedia": 4.99,
+  "temporadasPos": 4,
+  "temporadasNeg": 2,
+  "mesesVerdes": 32,
+  "mesesRojos": 29,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "n": 496,
+    "beneficio": -2710,
+    "roi": -5.46
+   },
+   {
+    "temp": 2122,
+    "n": 578,
+    "beneficio": 7627,
+    "roi": 13.2
+   },
+   {
+    "temp": 2223,
+    "n": 407,
+    "beneficio": 627,
+    "roi": 1.54
+   },
+   {
+    "temp": 2324,
+    "n": 429,
+    "beneficio": 944,
+    "roi": 2.2
+   },
+   {
+    "temp": 2425,
+    "n": 415,
+    "beneficio": 10648,
+    "roi": 25.66
+   },
+   {
+    "temp": 2526,
+    "n": 80,
+    "beneficio": -1544,
+    "roi": -19.3
+   }
+  ],
+  "seROI": 4.18
+ },
+ "Situacional plano (sin Pinnacle) elegido a ciegas": {
+  "nombre": "Situacional plano (sin Pinnacle) elegido a ciegas",
+  "apuestas": 1120,
+  "beneficio": -641,
+  "roi": -0.57,
+  "cuotaMedia": 1.68,
+  "temporadasPos": 3,
+  "temporadasNeg": 4,
+  "mesesVerdes": 28,
+  "mesesRojos": 33,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "OU25-U | parón | cuota <1.8",
+    "zTrain": 1.47,
+    "n": 366,
+    "beneficio": 2103,
+    "roi": 5.75
+   },
+   {
+    "temp": 2122,
+    "regla": "OU25-U | parón | cuota <1.8",
+    "zTrain": 2.03,
+    "n": 443,
+    "beneficio": -2260,
+    "roi": -5.1
+   },
+   {
+    "temp": 2223,
+    "regla": "OU25-U | visit descansado/local cansado | cuota <1.8",
+    "zTrain": 1.94,
+    "n": 83,
+    "beneficio": 354,
+    "roi": 4.27
+   },
+   {
+    "temp": 2324,
+    "regla": "OU25-U | visit descansado/local cansado | cuota <1.8",
+    "zTrain": 1.96,
+    "n": 41,
+    "beneficio": -1119,
+    "roi": -27.29
+   },
+   {
+    "temp": 2425,
+    "regla": "OU25-U | visit descansado/local cansado | cuota <1.8",
+    "zTrain": 1.24,
+    "n": 89,
+    "beneficio": 935,
+    "roi": 10.51
+   },
+   {
+    "temp": 2526,
+    "regla": "OU25-U | visit descansado/local cansado | cuota <1.8",
+    "zTrain": 1.62,
+    "n": 66,
+    "beneficio": -581,
+    "roi": -8.8
+   },
+   {
+    "temp": 2627,
+    "regla": "OU25-U | entre semana | cuota 2.5-3.6",
+    "zTrain": 2.64,
+    "n": 32,
+    "beneficio": -73,
+    "roi": -2.28
+   }
+  ],
+  "seROI": 2.48
+ },
+ "Empate plano Bet365/WH en ligas elegidas a ciegas": {
+  "nombre": "Empate plano Bet365/WH en ligas elegidas a ciegas",
+  "apuestas": 6842,
+  "beneficio": 288,
+  "roi": 0.04,
+  "cuotaMedia": 3.26,
+  "temporadasPos": 6,
+  "temporadasNeg": 1,
+  "mesesVerdes": 37,
+  "mesesRojos": 30,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "3.0-3.6 ['D2', 'E0', 'E2', 'E3', 'F2', 'G1', 'P1', 'SP2', 'T1']",
+    "n": 2233,
+    "beneficio": -13265,
+    "roi": -5.94
+   },
+   {
+    "temp": 2122,
+    "regla": "2.8-3.4 ['F2', 'G1', 'P1', 'SP1', 'T1']",
+    "n": 992,
+    "beneficio": 197,
+    "roi": 0.2
+   },
+   {
+    "temp": 2223,
+    "regla": "2.8-3.4 ['D1', 'G1', 'I2', 'P1', 'SC1', 'SP1']",
+    "n": 958,
+    "beneficio": 231,
+    "roi": 0.24
+   },
+   {
+    "temp": 2324,
+    "regla": "2.8-3.4 ['G1', 'I2', 'P1', 'SC1', 'SP1']",
+    "n": 715,
+    "beneficio": 5188,
+    "roi": 7.26
+   },
+   {
+    "temp": 2425,
+    "regla": "2.8-3.4 ['G1', 'I2', 'P1', 'SP1']",
+    "n": 758,
+    "beneficio": 3778,
+    "roi": 4.98
+   },
+   {
+    "temp": 2526,
+    "regla": "2.8-3.4 ['D1', 'G1', 'I1', 'I2', 'P1', 'SP1']",
+    "n": 962,
+    "beneficio": 3879,
+    "roi": 4.03
+   },
+   {
+    "temp": 2627,
+    "regla": "2.8-3.4 ['D1', 'G1', 'I2', 'P1', 'SP1']",
+    "n": 224,
+    "beneficio": 280,
+    "roi": 1.25
+   }
+  ],
+  "seROI": 1.81
+ }
+}

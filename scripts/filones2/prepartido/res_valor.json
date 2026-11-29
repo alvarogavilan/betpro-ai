@@ -1,0 +1,956 @@
+{
+ "1X2 apertura B365/WH vs Pinnacle apertura (control)": {
+  "nombre": "1X2 apertura B365/WH vs Pinnacle apertura (control)",
+  "apuestas": 1023,
+  "beneficio": 1070,
+  "roi": 1.05,
+  "cuotaMedia": 4.02,
+  "temporadasPos": 2,
+  "temporadasNeg": 4,
+  "mesesVerdes": 25,
+  "mesesRojos": 31,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.03 cuota<=10",
+    "zTrain": 1.51,
+    "n": 496,
+    "beneficio": -2710,
+    "roi": -5.46
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.03 cuota<=4",
+    "zTrain": 1.09,
+    "n": 292,
+    "beneficio": 6536,
+    "roi": 22.38
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.05 cuota<=4",
+    "zTrain": 2.39,
+    "n": 55,
+    "beneficio": 669,
+    "roi": 12.16
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.05 cuota<=4",
+    "zTrain": 2.46,
+    "n": 70,
+    "beneficio": -1330,
+    "roi": -19.0
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.00 cuota<=2.5",
+    "zTrain": 2.01,
+    "n": 54,
+    "beneficio": -493,
+    "roi": -9.13
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.04 cuota<=10",
+    "zTrain": 2.57,
+    "n": 56,
+    "beneficio": -1602,
+    "roi": -28.61
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.04 cuota<=10",
+    "zTrain": 2.38,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 5.36
+ },
+ "1X2 cierre B365/WH vs Pinnacle cierre": {
+  "nombre": "1X2 cierre B365/WH vs Pinnacle cierre",
+  "apuestas": 2292,
+  "beneficio": 7363,
+  "roi": 3.21,
+  "cuotaMedia": 4.13,
+  "temporadasPos": 5,
+  "temporadasNeg": 1,
+  "mesesVerdes": 30,
+  "mesesRojos": 24,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.02 cuota<=10",
+    "zTrain": 1.92,
+    "n": 1124,
+    "beneficio": -1370,
+    "roi": -1.22
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.07 cuota<=10",
+    "zTrain": 2.11,
+    "n": 422,
+    "beneficio": 3530,
+    "roi": 8.36
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.05 cuota<=10",
+    "zTrain": 2.43,
+    "n": 290,
+    "beneficio": 1856,
+    "roi": 6.4
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.07 cuota<=4",
+    "zTrain": 2.61,
+    "n": 121,
+    "beneficio": 284,
+    "roi": 2.35
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.04 cuota<=4",
+    "zTrain": 2.93,
+    "n": 320,
+    "beneficio": 2763,
+    "roi": 8.63
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.07 cuota<=2.5",
+    "zTrain": 3.21,
+    "n": 15,
+    "beneficio": 300,
+    "roi": 20.0
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.07 cuota<=2.5",
+    "zTrain": 3.29,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 3.64
+ },
+ "OU2.5 apertura B365 vs Pinnacle apertura": {
+  "nombre": "OU2.5 apertura B365 vs Pinnacle apertura",
+  "apuestas": 102,
+  "beneficio": -1045,
+  "roi": -10.25,
+  "cuotaMedia": 2.69,
+  "temporadasPos": 1,
+  "temporadasNeg": 2,
+  "mesesVerdes": 10,
+  "mesesRojos": 15,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.01 cuota<=4",
+    "zTrain": 0.21,
+    "n": 47,
+    "beneficio": -382,
+    "roi": -8.13
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.01 cuota<=4",
+    "zTrain": 0.03,
+    "n": 20,
+    "beneficio": 128,
+    "roi": 6.4
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.01 cuota<=4",
+    "zTrain": 0.08,
+    "n": 35,
+    "beneficio": -791,
+    "roi": -22.6
+   },
+   {
+    "temp": 2627,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   }
+  ],
+  "seROI": 12.82
+ },
+ "OU2.5 cierre B365 vs Pinnacle cierre": {
+  "nombre": "OU2.5 cierre B365 vs Pinnacle cierre",
+  "apuestas": 0,
+  "beneficio": 0,
+  "roi": null,
+  "cuotaMedia": null,
+  "temporadasPos": 0,
+  "temporadasNeg": 0,
+  "mesesVerdes": 0,
+  "mesesRojos": 0,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2324,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2425,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2526,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.03 cuota<=4",
+    "zTrain": 0.32,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": null
+ },
+ "AH apertura B365 vs Pinnacle apertura": {
+  "nombre": "AH apertura B365 vs Pinnacle apertura",
+  "apuestas": 456,
+  "beneficio": 2490,
+  "roi": 5.46,
+  "cuotaMedia": 1.98,
+  "temporadasPos": 4,
+  "temporadasNeg": 0,
+  "mesesVerdes": 23,
+  "mesesRojos": 12,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.00 cuota<=2.5",
+    "zTrain": 1.09,
+    "n": 306,
+    "beneficio": 896,
+    "roi": 2.93
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 1.98,
+    "n": 61,
+    "beneficio": 649,
+    "roi": 10.64
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 2.18,
+    "n": 29,
+    "beneficio": 754,
+    "roi": 25.98
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 2.5,
+    "n": 60,
+    "beneficio": 191,
+    "roi": 3.18
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 2.56,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 4.11
+ },
+ "AH cierre B365 vs Pinnacle cierre": {
+  "nombre": "AH cierre B365 vs Pinnacle cierre",
+  "apuestas": 899,
+  "beneficio": -2994,
+  "roi": -3.33,
+  "cuotaMedia": 1.97,
+  "temporadasPos": 0,
+  "temporadasNeg": 3,
+  "mesesVerdes": 12,
+  "mesesRojos": 17,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 0.26,
+    "n": 200,
+    "beneficio": -5,
+    "roi": -0.02
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 0.2,
+    "n": 130,
+    "beneficio": -865,
+    "roi": -6.65
+   },
+   {
+    "temp": 2425,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 0.19,
+    "n": 569,
+    "beneficio": -2125,
+    "roi": -3.73
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.05 cuota<=4",
+    "zTrain": 0.15,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 2.97
+ },
+ "[FUGA] 1X2 apertura vs Pinnacle cierre": {
+  "nombre": "[FUGA] 1X2 apertura vs Pinnacle cierre",
+  "apuestas": 9196,
+  "beneficio": 84860,
+  "roi": 9.23,
+  "cuotaMedia": 3.14,
+  "temporadasPos": 5,
+  "temporadasNeg": 1,
+  "mesesVerdes": 45,
+  "mesesRojos": 16,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.01 cuota<=10",
+    "zTrain": 3.03,
+    "n": 4244,
+    "beneficio": 29058,
+    "roi": 6.85
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.01 cuota<=4",
+    "zTrain": 4.33,
+    "n": 3596,
+    "beneficio": 26383,
+    "roi": 7.34
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.10 cuota<=4",
+    "zTrain": 5.83,
+    "n": 443,
+    "beneficio": 10314,
+    "roi": 23.28
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.10 cuota<=4",
+    "zTrain": 6.76,
+    "n": 410,
+    "beneficio": 7958,
+    "roi": 19.41
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.10 cuota<=4",
+    "zTrain": 7.27,
+    "n": 448,
+    "beneficio": 12167,
+    "roi": 27.16
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.10 cuota<=4",
+    "zTrain": 8.24,
+    "n": 55,
+    "beneficio": -1020,
+    "roi": -18.55
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.10 cuota<=4",
+    "zTrain": 8.04,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 1.56
+ },
+ "[FUGA] OU2.5 apertura vs Pinnacle cierre": {
+  "nombre": "[FUGA] OU2.5 apertura vs Pinnacle cierre",
+  "apuestas": 10824,
+  "beneficio": 63603,
+  "roi": 5.88,
+  "cuotaMedia": 1.98,
+  "temporadasPos": 6,
+  "temporadasNeg": 0,
+  "mesesVerdes": 46,
+  "mesesRojos": 18,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.03 cuota<=4",
+    "zTrain": 3.37,
+    "n": 1204,
+    "beneficio": 10621,
+    "roi": 8.82
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.03 cuota<=4",
+    "zTrain": 4.48,
+    "n": 1431,
+    "beneficio": 9238,
+    "roi": 6.46
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.00 cuota<=4",
+    "zTrain": 5.98,
+    "n": 2524,
+    "beneficio": 8231,
+    "roi": 3.26
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.00 cuota<=4",
+    "zTrain": 6.02,
+    "n": 2417,
+    "beneficio": 18469,
+    "roi": 7.64
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.00 cuota<=4",
+    "zTrain": 7.09,
+    "n": 2496,
+    "beneficio": 11745,
+    "roi": 4.71
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.00 cuota<=4",
+    "zTrain": 7.43,
+    "n": 752,
+    "beneficio": 5299,
+    "roi": 7.05
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.00 cuota<=4",
+    "zTrain": 7.67,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 0.95
+ },
+ "[FUGA] AH apertura vs Pinnacle cierre": {
+  "nombre": "[FUGA] AH apertura vs Pinnacle cierre",
+  "apuestas": 6367,
+  "beneficio": 18032,
+  "roi": 2.83,
+  "cuotaMedia": 2.01,
+  "temporadasPos": 5,
+  "temporadasNeg": 1,
+  "mesesVerdes": 47,
+  "mesesRojos": 16,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.04 cuota<=2.5",
+    "zTrain": 2.03,
+    "n": 847,
+    "beneficio": 209,
+    "roi": 0.25
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.03 cuota<=2.5",
+    "zTrain": 1.77,
+    "n": 1211,
+    "beneficio": 2612,
+    "roi": 2.16
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.01 cuota<=2.5",
+    "zTrain": 2.01,
+    "n": 1920,
+    "beneficio": 4668,
+    "roi": 2.43
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.03 cuota<=2.5",
+    "zTrain": 2.76,
+    "n": 1152,
+    "beneficio": 6698,
+    "roi": 5.81
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.03 cuota<=2.5",
+    "zTrain": 3.45,
+    "n": 1030,
+    "beneficio": 4132,
+    "roi": 4.01
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.03 cuota<=2.5",
+    "zTrain": 3.74,
+    "n": 207,
+    "beneficio": -289,
+    "roi": -1.39
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.03 cuota<=2.5",
+    "zTrain": 3.64,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 1.13
+ },
+ "1X2+OU+AH apertura vs Pinnacle apertura": {
+  "nombre": "1X2+OU+AH apertura vs Pinnacle apertura",
+  "apuestas": 1746,
+  "beneficio": 4231,
+  "roi": 2.42,
+  "cuotaMedia": 2.82,
+  "temporadasPos": 4,
+  "temporadasNeg": 2,
+  "mesesVerdes": 33,
+  "mesesRojos": 24,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.03 cuota<=10",
+    "zTrain": 1.63,
+    "n": 539,
+    "beneficio": -2680,
+    "roi": -4.97
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.00 cuota<=2.5",
+    "zTrain": 1.35,
+    "n": 872,
+    "beneficio": 2729,
+    "roi": 3.13
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 3.3,
+    "n": 159,
+    "beneficio": 2843,
+    "roi": 17.88
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 4.05,
+    "n": 72,
+    "beneficio": 596,
+    "roi": 8.28
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 4.05,
+    "n": 34,
+    "beneficio": 821,
+    "roi": 24.15
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 4.3,
+    "n": 70,
+    "beneficio": -79,
+    "roi": -1.12
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.02 cuota<=2.5",
+    "zTrain": 4.07,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 3.12
+ },
+ "1X2 cierre + movimiento Pinnacle (Bet365 tarda)": {
+  "nombre": "1X2 cierre + movimiento Pinnacle (Bet365 tarda)",
+  "apuestas": 1159,
+  "beneficio": 4992,
+  "roi": 4.31,
+  "cuotaMedia": 3.83,
+  "temporadasPos": 2,
+  "temporadasNeg": 4,
+  "mesesVerdes": 27,
+  "mesesRojos": 30,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.02 cuota<=10 & mov<=-0.03",
+    "zTrain": 0.94,
+    "n": 212,
+    "beneficio": -424,
+    "roi": -2.0
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.05 cuota<=10 & mov>=0.1",
+    "zTrain": 2.07,
+    "n": 359,
+    "beneficio": 5193,
+    "roi": 14.47
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.05 cuota<=10 & mov>=0.1",
+    "zTrain": 2.67,
+    "n": 151,
+    "beneficio": 1486,
+    "roi": 9.84
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.05 cuota<=10 & mov>=0.1",
+    "zTrain": 2.74,
+    "n": 173,
+    "beneficio": -339,
+    "roi": -1.96
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.00 cuota<=2.5 & mov>=0.03",
+    "zTrain": 2.81,
+    "n": 205,
+    "beneficio": -323,
+    "roi": -1.58
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.05 cuota<=4 & mov>=0.0",
+    "zTrain": 2.93,
+    "n": 59,
+    "beneficio": -601,
+    "roi": -10.19
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.05 cuota<=4 & mov>=0.0",
+    "zTrain": 2.76,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 4.88
+ },
+ "OU2.5 cierre + movimiento Pinnacle": {
+  "nombre": "OU2.5 cierre + movimiento Pinnacle",
+  "apuestas": 327,
+  "beneficio": 38,
+  "roi": 0.12,
+  "cuotaMedia": 2.21,
+  "temporadasPos": 2,
+  "temporadasNeg": 1,
+  "mesesVerdes": 13,
+  "mesesRojos": 16,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2122,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=-0.01 cuota<=4 & mov>=0.0",
+    "zTrain": 0.42,
+    "n": 173,
+    "beneficio": -1679,
+    "roi": -9.71
+   },
+   {
+    "temp": 2324,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0.0,
+    "roi": null
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=-0.01 cuota<=4 & mov<=-0.06",
+    "zTrain": 0.16,
+    "n": 49,
+    "beneficio": 498,
+    "roi": 10.16
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=-0.01 cuota<=2.5 & mov>=0.03",
+    "zTrain": 0.48,
+    "n": 105,
+    "beneficio": 1219,
+    "roi": 11.61
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.01 cuota<=2.5 & mov>=0.0",
+    "zTrain": 1.85,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 6.17
+ },
+ "1X2 apertura valor + contexto": {
+  "nombre": "1X2 apertura valor + contexto",
+  "apuestas": 1154,
+  "beneficio": 5714,
+  "roi": 4.95,
+  "cuotaMedia": 4.42,
+  "temporadasPos": 3,
+  "temporadasNeg": 3,
+  "mesesVerdes": 29,
+  "mesesRojos": 23,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": "edge>=0.03 cuota<=10 & fin de semana",
+    "zTrain": 2.0,
+    "n": 404,
+    "beneficio": -2031,
+    "roi": -5.03
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.03 cuota<=10 & fin de semana",
+    "zTrain": 1.28,
+    "n": 511,
+    "beneficio": 8009,
+    "roi": 15.67
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.03 cuota<=4 & fin de semana",
+    "zTrain": 2.46,
+    "n": 133,
+    "beneficio": 443,
+    "roi": 3.33
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.05 cuota<=4 & todo",
+    "zTrain": 2.46,
+    "n": 70,
+    "beneficio": -1330,
+    "roi": -19.0
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.03 cuota<=4 & solo visitante",
+    "zTrain": 2.73,
+    "n": 27,
+    "beneficio": 928,
+    "roi": 34.37
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.03 cuota<=4 & solo visitante",
+    "zTrain": 2.94,
+    "n": 9,
+    "beneficio": -305,
+    "roi": -33.89
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.03 cuota<=4 & solo visitante",
+    "zTrain": 2.81,
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 5.54
+ },
+ "Empates por liga (apertura, ligas elegidas a ciegas)": {
+  "nombre": "Empates por liga (apertura, ligas elegidas a ciegas)",
+  "apuestas": 1186,
+  "beneficio": 8536,
+  "roi": 7.2,
+  "cuotaMedia": 3.67,
+  "temporadasPos": 4,
+  "temporadasNeg": 1,
+  "mesesVerdes": 31,
+  "mesesRojos": 20,
+  "porTemporada": [
+   {
+    "temp": 2021,
+    "regla": null,
+    "n": 0,
+    "beneficio": 0
+   },
+   {
+    "temp": 2122,
+    "regla": "edge>=0.0 ligas=['E2', 'F2', 'G1']",
+    "n": 128,
+    "beneficio": 635,
+    "roi": 4.96
+   },
+   {
+    "temp": 2223,
+    "regla": "edge>=0.0 ligas=['E0', 'E2', 'F2', 'G1', 'I1', 'N1', 'SP1', 'SP2', 'T1']",
+    "n": 270,
+    "beneficio": 3626,
+    "roi": 13.43
+   },
+   {
+    "temp": 2324,
+    "regla": "edge>=0.0 ligas=['E0', 'E2', 'F2', 'G1', 'I1', 'N1', 'SP1', 'SP2', 'T1']",
+    "n": 372,
+    "beneficio": 4281,
+    "roi": 11.51
+   },
+   {
+    "temp": 2425,
+    "regla": "edge>=0.0 ligas=['E0', 'F1', 'F2', 'G1', 'I1', 'I2', 'N1', 'SC0', 'SP1', 'SP2', 'T1']",
+    "n": 343,
+    "beneficio": 301,
+    "roi": 0.88
+   },
+   {
+    "temp": 2526,
+    "regla": "edge>=0.0 ligas=['E0', 'E2', 'F2', 'G1', 'I1', 'I2', 'N1', 'SC0', 'SC3', 'SP1', 'SP2', 'T1']",
+    "n": 73,
+    "beneficio": -307,
+    "roi": -4.21
+   },
+   {
+    "temp": 2627,
+    "regla": "edge>=0.0 ligas=['E0', 'F2', 'G1', 'I1', 'I2', 'N1', 'SC0', 'SC3', 'SP1', 'SP2', 'T1']",
+    "n": 0,
+    "beneficio": 0,
+    "roi": null
+   }
+  ],
+  "seROI": 4.91
+ }
+}
