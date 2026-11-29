@@ -165,6 +165,20 @@ td.r,th.r{text-align:right}
     <p class="note">Las cuotas «de la casa» son estimadas con las cuotas prepartido. Apunta estas apuestas en el registro para confirmar el filón con tu dinero real, empezando con importes pequeños.</p>
   </section>
 
+  <section class="panel" id="valorHoy">
+    <h2>💶 Valor de hoy: Bet365 paga más que Pinnacle</h2>
+    <p class="note">La estrategia que aguanta 2020–2026 a ciegas. Se apuesta 100 € (o el 1 % de tu banca) <b>antes del partido</b> solo si Bet365 paga al menos un 3 % más que el precio justo de Pinnacle. Mira también William Hill: si paga más que Bet365, apuesta allí. Se actualiza sola cada mañana y al día siguiente se marca el resultado.</p>
+    <div id="valorOut"><p class="note">Cargando…</p></div>
+    <div class="scroll"><table>
+      <tr><th>Casas usadas (1X2, umbral 3 %, 2020–2026)</th><th class="r">Apuestas</th><th class="r">Beneficio</th><th class="r">Meses + / −</th><th class="r">Mes bueno / malo</th></tr>
+      <tr><td>Solo Bet365</td><td class="r num">1.890</td><td class="r num good">+8.002 € (+4,2 %)</td><td class="r num">29 / 35</td><td class="r num">+931 / −542</td></tr>
+      <tr><td><b>Bet365 + William Hill</b> (la mejor de las dos)</td><td class="r num">2.547</td><td class="r num good"><b>+17.228 € (+6,8 %)</b></td><td class="r num"><b>35 / 30</b></td><td class="r num"><b>+1.028 / −625</b></td></tr>
+      <tr><td>Bet365 + William Hill + bwin</td><td class="r num">2.736</td><td class="r num good">+17.156 € (+6,3 %)</td><td class="r num">34 / 31</td><td class="r num">+1.122 / −677</td></tr>
+      <tr><td>Añadir Betfair Exchange (con comisión)</td><td class="r num">—</td><td class="r num bad">resta 2.000–3.000 €</td><td class="r num">—</td><td class="r num">—</td></tr>
+    </table></div>
+    <p class="note">Bet365 + William Hill por año: 2020 −1.262 (desde agosto) · 2021 +2.181 · 2022 +4.912 · 2023 +703 · 2024 +6.403 · 2025 +3.336 · 2026 +955 (sin datos de William Hill desde mediados de 2025). Casino Barcelona no tiene histórico público. En Betfair Exchange las cuotas ya están al precio justo: cuando parece que «paga más» suele ser una cuota sin liquidez. Las casas limitan a quien apuesta siempre con valor.</p>
+  </section>
+
   <section class="panel" id="cartera">
     <h2>🧭 La clave: prepartido + directo, todo mezclado (2020–2026)</h2>
     <p class="note">191 estrategias candidatas (valor prepartido, gol en la 1ª parte en directo con minuto real, 2ª parte según el descanso, prepartido + directo, tenis, NBA, NHL, MLB, NFL), 455.549 apuestas posibles de 100 €. Cada 1 de julio se eligen <b>solo con el pasado</b> las que ganaban y se juegan la temporada siguiente.</p>
@@ -991,6 +1005,21 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
     }
     out.append(el('div', { className: 'scroll' }, t));
   }
+  function renderValor(d) {
+    const out = $('valorOut'); out.textContent = '';
+    const vv = d && Array.isArray(d.valor) ? d.valor : [];
+    if (!vv.length) { out.append(el('p', { className: 'note', textContent: 'Hoy no hay apuestas de valor en las próximas horas.' })); return; }
+    const t = el('table');
+    t.append(el('tr', {}, el('th', { textContent: 'Hora · partido · apuesta' }), el('th', { className: 'r', textContent: 'Bet365' }), el('th', { className: 'r', textContent: 'Justa' }), el('th', { className: 'r', textContent: 'Ventaja' })));
+    for (const p of vv) {
+      const hora = new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      const res = p.acierto == null ? '' : (p.acierto ? ` · ✅ +${p.beneficio} €` : ' · ❌ −100 €');
+      t.append(el('tr', {}, el('td', {}, el('div', { textContent: `${hora} · ${p.partido}` }), el('div', {}, el('b', { textContent: p.apuesta + res })), el('div', { className: 'note', textContent: p.liga })),
+        el('td', { className: 'r num', textContent: String(p.cuotaBet365) }), el('td', { className: 'r num', textContent: String(p.cuotaJusta) }), el('td', { className: 'r num good', textContent: '+' + String(p.ventaja).replace('.', ',') + ' %' })));
+    }
+    out.append(el('div', { className: 'scroll' }, t));
+    out.append(el('p', { className: 'note', textContent: 'Acierta ~1 de cada 4 (cuotas altas): es normal perder varios seguidos. Comprueba la cuota en Bet365 y en William Hill antes de apostar; si ha bajado por debajo de la justa, no apuestes.' }));
+  }
   function renderPicksHist(h) {
     const t = $('picksTiles'); t.textContent = '';
     if (!h || !h.total) return;
@@ -1130,7 +1159,7 @@ Responde SOLO con JSON: {"veredicto": "ENTRA"|"ESPERA"|"NO", "apuesta": texto, "
     const timer = setTimeout(() => { if (!db) $('db-note').textContent = 'El registro tarda en cargar. Recarga la página si no aparece.'; }, 10000);
     db = await c.use('db');
     if (!db) { clearTimeout(timer); $('db-note').textContent = 'Inicia sesión en Claude para guardar el registro.'; return; }
-    db.doc('picks/hoy').onSnapshot((snap) => { renderPicks(snap.data()); renderSeguras(snap.data()); }, () => { $('picksOut').textContent = 'No se han podido cargar los picks.'; $('segurasOut').textContent = ''; });
+    db.doc('picks/hoy').onSnapshot((snap) => { renderPicks(snap.data()); renderSeguras(snap.data()); renderValor(snap.data()); }, () => { $('picksOut').textContent = 'No se han podido cargar los picks.'; $('segurasOut').textContent = ''; $('valorOut').textContent = ''; });
     db.doc('picks/historial').onSnapshot((snap) => renderPicksHist(snap.data()), () => {});
     db.collection('apuestas').onSnapshot((snap) => {
       clearTimeout(timer); $('db-note').textContent = '';

@@ -115,10 +115,40 @@ export function buildSeguras(fixtures, { now = new Date(), horas = 36, max = 10,
   return out.sort((x, y) => y.acierto - x.acierto).slice(0, max);
 }
 
+// ---------- Valor: Bet365 paga >= 3 % más que el precio justo de Pinnacle (la estrategia que aguanta 2020-2026) ----------
+// Prueba a ciegas 1X2: Bet365 sola +8.002 € en 1.890 apuestas (+4,2 %); Bet365 + William Hill +17.228 € (+6,8 %).
+export function buildValor(fixtures, { now = new Date(), horas = 36, umbral = 0.03 } = {}) {
+  const out = [];
+  for (const f of fixtures) {
+    const ko = kickoff(f.Date, f.Time);
+    if (ko < now || ko - now > horas * 3600_000) continue;
+    const P = ['PPH', 'PPD', 'PPA'].map((k) => num(f[k]) || num(f[k.replace('PP', 'PS')]));
+    const B = ['B365H', 'B365D', 'B365A'].map((k) => num(f[k]));
+    if (P.includes(null) || B.includes(null)) continue;
+    const inv = P.map((x) => 1 / x), t = inv.reduce((a, b) => a + b, 0);
+    ['1', 'X', '2'].forEach((m, i) => {
+      const prob = inv[i] / t, ventaja = B[i] * prob - 1;
+      if (ventaja >= umbral && B[i] <= 10) out.push({ liga: LIGAS[f.Div] || f.Div, partido: `${f.HomeTeam} - ${f.AwayTeam}`, inicio: ko.toISOString(),
+        apuesta: m === '1' ? `Gana ${f.HomeTeam}` : m === '2' ? `Gana ${f.AwayTeam}` : 'Empate', mercado: m, cuotaBet365: B[i],
+        cuotaJusta: Math.round(100 / prob) / 100, ventaja: Math.round(ventaja * 1000) / 10 });
+    });
+  }
+  return out.sort((a, b) => b.ventaja - a.ventaja);
+}
+export function evaluarValor(valor = [], rows) {
+  for (const p of valor) {
+    if (p.acierto != null) continue;
+    const [home, away] = p.partido.split(' - '); const dia = new Date(p.inicio).toISOString().slice(0, 10);
+    const r = rows.find((x) => { const [d, m, y] = (x.Date || '').split('/'); return y && Math.abs(new Date(`${y.length === 2 ? '20' + y : y}-${m}-${d}`) - new Date(dia)) <= 86400_000 && sameTeam(x.HomeTeam, home) && sameTeam(x.AwayTeam, away); });
+    if (r && r.FTR) { p.acierto = ({ H: '1', D: 'X', A: '2' })[r.FTR] === p.mercado; p.beneficio = p.acierto ? Math.round((p.cuotaBet365 - 1) * 100) : -100; }
+  }
+  return valor;
+}
+
 if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] === '--evaluar') {
   const file = process.argv[3];
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  resultadosTemporada(new Date(data.picks[0]?.inicio || data.seguras?.[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); evaluarSeguras(data.seguras, rows); for (const s of data.seguras || []) console.log(`SEGURA ${s.partido} · ${s.mercado}: ${s.acierto_real == null ? 'sin resultado' : (s.acierto_real ? 'CUMPLIDA' : 'FALLADA')}`); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
+  resultadosTemporada(new Date(data.picks[0]?.inicio || data.seguras?.[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); evaluarSeguras(data.seguras, rows); evaluarValor(data.valor, rows); for (const v of data.valor || []) console.log(`VALOR ${v.partido} · ${v.apuesta}: ${v.acierto == null ? 'sin resultado' : (v.acierto ? 'GANADA' : 'perdida')} (${v.beneficio ?? 0} €)`); for (const s of data.seguras || []) console.log(`SEGURA ${s.partido} · ${s.mercado}: ${s.acierto_real == null ? 'sin resultado' : (s.acierto_real ? 'CUMPLIDA' : 'FALLADA')}`); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
 } else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
   const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
   const horas = Number(process.argv[4] || 36);
@@ -126,7 +156,9 @@ if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] 
     const picks = buildPicks(parseCsv(t), lib, { horas });
     const fx = parseCsv(t);
     const seguras = buildSeguras(fx, { horas });
-    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras };
+    const valor = buildValor(fx, { horas });
+    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras, valor };
+    for (const v of valor) console.log(`VALOR · ${v.partido} · ${v.apuesta} @${v.cuotaBet365} (justa ${v.cuotaJusta}, +${v.ventaja} %)`);
     for (const s of seguras) console.log(`SEGURA · ${s.partido} · ${s.mercado} · ${s.acierto} % (fallos ${s.fallosHistoricos}) · gana si la cuota es > ${s.cuotaMinima}`);
     fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
     for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.50 hacia min ${p.minutoCuota150 ?? '—'} · 1.60 hacia min ${p.minutoCuota160 ?? '—'}${p.apta ? ' · APTA (75 %+)' : ''}`);

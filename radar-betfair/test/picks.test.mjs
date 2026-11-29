@@ -43,3 +43,13 @@ test('cumpleSegura evalúa amarillas, goles, córners y «marca»', async () => 
   assert.equal(cumpleSegura('Marca Twente', r), false);
   assert.equal(cumpleSegura('Menos de 8.5 amarillas', { ...r, HY: '' }), null);
 });
+
+test('buildValor marca cuando Bet365 paga >= 3 % más que Pinnacle sin margen', async () => {
+  const { buildValor, evaluarValor } = await import('../src/picks.mjs');
+  const now = new Date(Date.UTC(2026, 10, 28, 10));
+  const fx = [{ Div: 'E0', Date: '28/11/2026', Time: '15:00', HomeTeam: 'Leeds', AwayTeam: 'Brentford', PPH: '2.50', PPD: '3.40', PPA: '2.95', B365H: '2.70', B365D: '3.30', B365A: '2.80' }];
+  const v = buildValor(fx, { now });
+  assert.equal(v.length, 1); assert.equal(v[0].mercado, '1'); assert.ok(v[0].ventaja >= 3);
+  evaluarValor(v, [{ Date: '28/11/2026', HomeTeam: 'Leeds', AwayTeam: 'Brentford', FTR: 'H' }]);
+  assert.equal(v[0].acierto, true); assert.equal(v[0].beneficio, 170);
+});
