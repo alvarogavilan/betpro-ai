@@ -1,0 +1,22 @@
+Racha seguida de partidos con gol en la 1ª parte (de un equipo) -> gol en la 1ª parte en el siguiente
+  0 seguidos: 16603 partidos · 69.8 %
+  1 seguidos: 11494 partidos · 70.1 %
+  2 seguidos: 8000 partidos · 71.6 %
+  3 seguidos: 5671 partidos · 69.5 %
+  4 seguidos: 3900 partidos · 70.9 %
+  5 seguidos: 2762 partidos · 73.5 %
+  6 seguidos: 2025 partidos · 73.5 %
+  7 seguidos: 1491 partidos · 74.2 %
+  8+ seguidos: 3958 partidos · 73.5 %
+Enfrentamientos anteriores entre los dos -> gol en la 1ª parte
+  0/1: 1391 partidos · 67.2 %
+  0/2: 370 partidos · 68.9 %
+  0/3: 103 partidos · 73.8 %
+  1/1: 3034 partidos · 71.5 %
+  1/2: 1554 partidos · 71.6 %
+  1/3: 652 partidos · 68.4 %
+  2/2: 1920 partidos · 70.8 %
+  2/3: 1492 partidos · 69.5 %
+  3/3: 1129 partidos · 71.7 %
+  alguno sin gol: 8384 partidos · 71.8 %
+  todos con gol: 2224 partidos · 74.1 %
