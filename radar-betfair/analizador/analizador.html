@@ -105,6 +105,23 @@ td.r,th.r{text-align:right}
     <div id="scanOut"></div>
   </section>
 
+  <section class="panel" id="seguras">
+    <h2>🛡️ Casi nunca fallan · hoy</h2>
+    <p class="note">Reglas probadas con <b>7,9 millones de apuestas ficticias de 100 €</b> (55.829 partidos, 22 ligas, 2019–2026): elegidas con 2019–2024 y comprobadas a ciegas en 2024–2026 con <b>97,5 % de acierto o más</b>. Se actualizan solas cada mañana y al día siguiente se marcan ✅/❌.</p>
+    <div id="segurasOut"><p class="note">Cargando…</p></div>
+    <div class="scroll"><table>
+      <tr><th>Mercado entero, sin filtrar (2024–2026)</th><th class="r">Acierto</th><th class="r">Falla 1 de cada</th></tr>
+      <tr><td>Menos de 8.5 amarillas</td><td class="r num">97,0 %</td><td class="r num">33</td></tr>
+      <tr><td>Menos de 15.5 córners</td><td class="r num">94,6 %</td><td class="r num">19</td></tr>
+      <tr><td>Menos de 5.5 goles</td><td class="r num">94,1 %</td><td class="r num">17</td></tr>
+      <tr><td>2ª parte menos de 3.5 goles</td><td class="r num">93,8 %</td><td class="r num">16</td></tr>
+      <tr><td>Más de 0.5 goles</td><td class="r num">93,2 %</td><td class="r num">15</td></tr>
+      <tr><td>Más de 5.5 córners</td><td class="r num">90,6 %</td><td class="r num">11</td></tr>
+      <tr><td>Tenis: el favorito (400+ puestos mejor) gana el 1er set → gana el partido</td><td class="r num">93,2 %</td><td class="r num">15</td></tr>
+    </table></div>
+    <p class="note">⚠️ Lo que casi nunca falla paga muy poco (1.01–1.05) y a veces Bet365 ni lo ofrece. <b>Solo ganas si la cuota es mayor que la «cuota mínima»</b>; si es menor, aunque aciertes casi siempre, a la larga pierdes.</p>
+  </section>
+
   <section class="panel" id="picks">
     <h2>📅 Picks del día · gol en la 1ª parte</h2>
     <p class="note">Los partidos de las próximas horas con más probabilidad de gol antes del descanso (cuotas prepartido de Bet365 y método del backtest). <b>No entres antes del partido</b>: la cuota es muy baja. Espera al directo y, si sigue 0-0 y hay ritmo (5+ remates, 2+ a puerta), entra hacia el minuto indicado. Se actualizan solos cada mañana.</p>
@@ -763,6 +780,20 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
     out.append(el('div', { className: 'scroll' }, t));
     out.append(el('p', { className: 'note', textContent: `Actualizado ${new Date(d.generado).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}. Las cuotas son aproximadas: comprueba siempre la de Bet365 antes de entrar.` }));
   }
+  function renderSeguras(d) {
+    const out = $('segurasOut'); out.textContent = '';
+    const ss = d && Array.isArray(d.seguras) ? d.seguras : [];
+    if (!ss.length) { out.append(el('p', { className: 'note', textContent: 'Hoy ningún partido cumple una regla segura.' })); return; }
+    const t = el('table');
+    t.append(el('tr', {}, el('th', { textContent: 'Hora · partido · apuesta' }), el('th', { className: 'r', textContent: 'Acierto' }), el('th', { className: 'r', textContent: 'Cuota mínima' })));
+    for (const p of ss) {
+      const hora = new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      const res = p.acierto_real == null ? '' : (p.acierto_real ? ' · ✅' : ' · ❌');
+      t.append(el('tr', {}, el('td', {}, el('div', { textContent: `${hora} · ${p.partido}` }), el('div', {}, el('b', { textContent: p.mercado + res })), el('div', { className: 'note', textContent: `${p.liga} · falló ${p.fallosHistoricos} veces` })),
+        el('td', { className: 'r num', textContent: String(p.acierto).replace('.', ',') + ' %' }), el('td', { className: 'r num', textContent: '> ' + p.cuotaMinima })));
+    }
+    out.append(el('div', { className: 'scroll' }, t));
+  }
   function renderPicksHist(h) {
     const t = $('picksTiles'); t.textContent = '';
     if (!h || !h.total) return;
@@ -902,7 +933,7 @@ Responde SOLO con JSON: {"veredicto": "ENTRA"|"ESPERA"|"NO", "apuesta": texto, "
     const timer = setTimeout(() => { if (!db) $('db-note').textContent = 'El registro tarda en cargar. Recarga la página si no aparece.'; }, 10000);
     db = await c.use('db');
     if (!db) { clearTimeout(timer); $('db-note').textContent = 'Inicia sesión en Claude para guardar el registro.'; return; }
-    db.doc('picks/hoy').onSnapshot((snap) => renderPicks(snap.data()), () => { $('picksOut').textContent = 'No se han podido cargar los picks.'; });
+    db.doc('picks/hoy').onSnapshot((snap) => { renderPicks(snap.data()); renderSeguras(snap.data()); }, () => { $('picksOut').textContent = 'No se han podido cargar los picks.'; $('segurasOut').textContent = ''; });
     db.doc('picks/historial').onSnapshot((snap) => renderPicksHist(snap.data()), () => {});
     db.collection('apuestas').onSnapshot((snap) => {
       clearTimeout(timer); $('db-note').textContent = '';

@@ -79,16 +79,47 @@ export function buildPicks(fixtures, lib, { now = new Date(), horas = 36, max = 
   return out.sort((x, y) => y.prob1T - x.prob1T).slice(0, max);
 }
 
+// ---------- «Casi nunca falla»: reglas validadas a ciegas con 7,9 millones de apuestas ficticias (scripts/casi-nunca) ----------
+export const REGLAS_SEGURAS = JSON.parse(fs.readFileSync(new URL('./seguras.json', import.meta.url), 'utf8'));
+const banda = (x, cortes, nombres) => { for (let i = 0; i < cortes.length; i++) if (x < cortes[i]) return nombres[i]; return nombres[nombres.length - 1]; };
+export function contextoPartido(f) {
+  const H = num(f.B365H), D = num(f.B365D), A = num(f.B365A), O = num(f['B365>2.5']), U = num(f['B365<2.5']);
+  if (!H || !D || !A || !O || !U) return null;
+  const lam = lambdaFromOverUnder25(O, U);
+  const pfav = Math.max(1 / H, 1 / A) / (1 / H + 1 / D + 1 / A);
+  return { div: f.Div, lam, pfav, fav: H <= A ? f.HomeTeam : f.AwayTeam,
+    goles: banda(lam, [2.2, 2.6, 3.0, 3.4], ['goles esp. <2.2', 'goles esp. 2.2-2.6', 'goles esp. 2.6-3.0', 'goles esp. 3.0-3.4', 'goles esp. 3.4+']),
+    favorito: banda(pfav, [0.45, 0.55, 0.65, 0.75], ['favorito <45 %', 'favorito 45-55 %', 'favorito 55-65 %', 'favorito 65-75 %', 'favorito 75 %+']) };
+}
+/** Para cada partido de las próximas horas, la regla más segura que cumple (si hay). */
+export function buildSeguras(fixtures, { now = new Date(), horas = 36, max = 10, reglas = REGLAS_SEGURAS } = {}) {
+  const out = [];
+  for (const f of fixtures) {
+    const ko = kickoff(f.Date, f.Time);
+    if (ko < now || ko - now > horas * 3600_000) continue;
+    const c = contextoPartido(f); if (!c) continue;
+    const r = reglas.find((x) => (x.liga === '*' || x.liga === c.div) && (x.goles === '*' || x.goles === c.goles) && (x.favorito === '*' || x.favorito === c.favorito));
+    if (!r) continue;
+    const mercado = r.mercado === 'El favorito marca' ? `Marca ${c.fav}` : r.mercado;
+    out.push({ liga: LIGAS[f.Div] || f.Div, partido: `${f.HomeTeam} - ${f.AwayTeam}`, inicio: ko.toISOString(), mercado,
+      acierto: r.acierto, fallosHistoricos: `${r.fallos} de ${r.apuestas}`, cuotaMinima: Math.round(10000 / r.acierto) / 100, regla: r.patron });
+  }
+  return out.sort((x, y) => y.acierto - x.acierto).slice(0, max);
+}
+
 if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] === '--evaluar') {
   const file = process.argv[3];
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  resultadosTemporada(new Date(data.picks[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
+  resultadosTemporada(new Date(data.picks[0]?.inicio || data.seguras?.[0]?.inicio || Date.now())).then((rows) => { evaluarPicks(data.picks, rows); evaluarSeguras(data.seguras, rows); for (const s of data.seguras || []) console.log(`SEGURA ${s.partido} · ${s.mercado}: ${s.acierto_real == null ? 'sin resultado' : (s.acierto_real ? 'CUMPLIDA' : 'FALLADA')}`); fs.writeFileSync(file, JSON.stringify(data, null, 1)); console.log(data.picks.map((p) => `${p.partido}: ${p.acierto == null ? 'sin resultado' : (p.acierto ? 'GOL 1ª parte' : '0-0 al descanso')}`).join('\n')); });
 } else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
   const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
   const horas = Number(process.argv[4] || 36);
   fetch(FIXTURES_URL).then((r) => r.text()).then((t) => {
     const picks = buildPicks(parseCsv(t), lib, { horas });
-    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks };
+    const fx = parseCsv(t);
+    const seguras = buildSeguras(fx, { horas });
+    const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras };
+    for (const s of seguras) console.log(`SEGURA · ${s.partido} · ${s.mercado} · ${s.acierto} % (fallos ${s.fallosHistoricos}) · gana si la cuota es > ${s.cuotaMinima}`);
     fs.writeFileSync(process.argv[3] || 'picks.json', JSON.stringify(res, null, 1));
     for (const p of picks) console.log(`${new Date(p.inicio).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' })} · ${p.liga} · ${p.partido} · gol 1ª parte ${(p.prob1T * 100).toFixed(0)} % · ~@${p.cuota1TAprox} · 1.44 hacia min ${p.minutoCuota144 ?? '—'} · 1.50 hacia min ${p.minutoCuota150 ?? '—'}`);
   });
@@ -112,6 +143,28 @@ export function evaluarPicks(picks, resultRows) {
     if (r && r.HTHG !== '' && r.HTAG !== '') { p.marcadorDescanso = `${r.HTHG}-${r.HTAG}`; p.acierto = Number(r.HTHG) + Number(r.HTAG) > 0; }
   }
   return picks;
+}
+
+/** ¿Se cumplió una apuesta «segura»? null si el resultado no tiene el dato. */
+export function cumpleSegura(mercado, r) {
+  const n = (k) => (r[k] === '' || r[k] == null ? NaN : Number(r[k]));
+  const g = n('FTHG') + n('FTAG'), g2 = g - n('HTHG') - n('HTAG'), c = n('HC') + n('AC'), y = n('HY') + n('AY');
+  const m = mercado.match(/^(Más|Menos) de (\d+\.5) (goles|córners|amarillas)$/);
+  let v = NaN;
+  if (m) { const x = { goles: g, 'córners': c, amarillas: y }[m[3]]; v = m[1] === 'Más' ? x > Number(m[2]) : x < Number(m[2]); }
+  else if (mercado === '2ª parte menos de 3.5 goles') v = g2 < 3.5;
+  else if (mercado.startsWith('Marca ')) { const t = mercado.slice(6); v = sameTeam(t, r.HomeTeam) ? n('FTHG') > 0 : n('FTAG') > 0; }
+  return typeof v === 'boolean' && !Number.isNaN(m ? ({ goles: g, 'córners': c, amarillas: y }[m[3]]) : g) ? v : null;
+}
+export function evaluarSeguras(seguras = [], resultRows) {
+  for (const p of seguras) {
+    if (p.acierto_real != null) continue;
+    const [home, away] = p.partido.split(' - ');
+    const dia = new Date(p.inicio).toISOString().slice(0, 10);
+    const r = resultRows.find((x) => { const [d, m, y] = (x.Date || '').split('/'); return y && Math.abs(new Date(`${y.length === 2 ? '20' + y : y}-${m}-${d}`) - new Date(dia)) <= 86400_000 && sameTeam(x.HomeTeam, home) && sameTeam(x.AwayTeam, away); });
+    if (r) { const v = cumpleSegura(p.mercado, r); if (v != null) p.acierto_real = v; }
+  }
+  return seguras;
 }
 
 export async function resultadosTemporada(fecha = new Date(), fetchImpl = globalThis.fetch) {

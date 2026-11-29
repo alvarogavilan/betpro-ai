@@ -1,0 +1,9542 @@
+{
+ "partidos": 55829,
+ "reglas": [
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 100.0,
+   "apuestas": 282,
+   "fallos": 0,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 100.0,
+   "apuestas": 173,
+   "fallos": 0,
+   "patron": "Menos de 8.5 amarillas · Eredivisie · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 99.73,
+   "apuestas": 729,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Eredivisie"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "favorito 75 %+",
+   "acierto": 99.7,
+   "apuestas": 330,
+   "fallos": 1,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.4+ · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "N1",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 99.64,
+   "apuestas": 275,
+   "fallos": 1,
+   "patron": "Menos de 8.5 amarillas · Eredivisie · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "N1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 99.61,
+   "apuestas": 256,
+   "fallos": 1,
+   "patron": "Menos de 8.5 amarillas · Eredivisie · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "SP2",
+   "goles": "goles esp. <2.2",
+   "favorito": "*",
+   "acierto": 99.47,
+   "apuestas": 187,
+   "fallos": 1,
+   "patron": "Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "B1",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 99.47,
+   "apuestas": 189,
+   "fallos": 1,
+   "patron": "Menos de 8.5 amarillas · Bélgica · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "*",
+   "favorito": "favorito 55-65 %",
+   "acierto": 99.46,
+   "apuestas": 186,
+   "fallos": 1,
+   "patron": "Menos de 8.5 amarillas · Serie A · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "G1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 99.44,
+   "apuestas": 177,
+   "fallos": 1,
+   "patron": "Menos de 15.5 córners · Grecia · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 99.4,
+   "apuestas": 500,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 99.32,
+   "apuestas": 589,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · League One · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC3",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 99.24,
+   "apuestas": 263,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Escocia 4 · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 99.12,
+   "apuestas": 226,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Ligue 1 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 99.1,
+   "apuestas": 666,
+   "fallos": 6,
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Más de 0.5 goles",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "favorito 75 %+",
+   "acierto": 99.09,
+   "apuestas": 330,
+   "fallos": 3,
+   "patron": "Más de 0.5 goles · goles esp. 3.4+ · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "favorito 75 %+",
+   "acierto": 99.09,
+   "apuestas": 330,
+   "fallos": 3,
+   "patron": "Menos de 7.5 amarillas · goles esp. 3.4+ · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "*",
+   "favorito": "favorito 55-65 %",
+   "acierto": 99.08,
+   "apuestas": 218,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · National League · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 99.07,
+   "apuestas": 215,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Eredivisie · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "*",
+   "favorito": "favorito 55-65 %",
+   "acierto": 99.05,
+   "apuestas": 210,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · League One · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 99.0,
+   "apuestas": 399,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Championship · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.99,
+   "apuestas": 1283,
+   "fallos": 13,
+   "patron": "Menos de 8.5 amarillas · League One"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 98.99,
+   "apuestas": 395,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.98,
+   "apuestas": 196,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "*",
+   "acierto": 98.91,
+   "apuestas": 737,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.4+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.91,
+   "apuestas": 460,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Serie A · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.9,
+   "apuestas": 181,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.6-3.0 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.89,
+   "apuestas": 631,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · League Two · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 14.5 córners",
+   "liga": "G1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.87,
+   "apuestas": 177,
+   "fallos": 2,
+   "patron": "Menos de 14.5 córners · Grecia · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.87,
+   "apuestas": 711,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · Ligue 1"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.86,
+   "apuestas": 880,
+   "fallos": 10,
+   "patron": "Menos de 8.5 amarillas · Serie A"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.84,
+   "apuestas": 172,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.84,
+   "apuestas": 173,
+   "fallos": 2,
+   "patron": "Menos de 7.5 amarillas · Eredivisie · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito <45 %",
+   "acierto": 98.83,
+   "apuestas": 256,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.83,
+   "apuestas": 171,
+   "fallos": 2,
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "N1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.83,
+   "apuestas": 256,
+   "fallos": 3,
+   "patron": "Menos de 7.5 amarillas · Eredivisie · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.77,
+   "apuestas": 729,
+   "fallos": 9,
+   "patron": "Menos de 7.5 amarillas · Eredivisie"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.75,
+   "apuestas": 562,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · National League · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.74,
+   "apuestas": 637,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.74,
+   "apuestas": 634,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · Championship · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.73,
+   "apuestas": 237,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · Escocia 2 · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F2",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.7,
+   "apuestas": 231,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · Ligue 2 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Más de 0.5 goles",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "*",
+   "acierto": 98.64,
+   "apuestas": 737,
+   "fallos": 10,
+   "patron": "Más de 0.5 goles · goles esp. 3.4+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.64,
+   "apuestas": 221,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · National League · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC3",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.63,
+   "apuestas": 219,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · Escocia 4 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.63,
+   "apuestas": 1316,
+   "fallos": 18,
+   "patron": "Menos de 8.5 amarillas · National League"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.62,
+   "apuestas": 1308,
+   "fallos": 18,
+   "patron": "Menos de 8.5 amarillas · Championship"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "favorito 65-75 %",
+   "acierto": 98.61,
+   "apuestas": 576,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.0-3.4 · favorito 65-75 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.61,
+   "apuestas": 1292,
+   "fallos": 18,
+   "patron": "Menos de 8.5 amarillas · League Two"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "N1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.6,
+   "apuestas": 215,
+   "fallos": 3,
+   "patron": "Menos de 7.5 amarillas · Eredivisie · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.58,
+   "apuestas": 635,
+   "fallos": 9,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "*",
+   "goles": "goles esp. <2.2",
+   "favorito": "*",
+   "acierto": 98.58,
+   "apuestas": 635,
+   "fallos": 9,
+   "patron": "Menos de 5.5 goles · goles esp. <2.2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito <45 %",
+   "acierto": 98.58,
+   "apuestas": 351,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · National League · goles esp. 2.6-3.0 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.57,
+   "apuestas": 349,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Ligue 1 · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.55,
+   "apuestas": 553,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F2",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.48,
+   "apuestas": 726,
+   "fallos": 11,
+   "patron": "Menos de 8.5 amarillas · Ligue 2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.42,
+   "apuestas": 442,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · League Two · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.41,
+   "apuestas": 251,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.6-3.0 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E0",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.4,
+   "apuestas": 250,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Premier · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "SP2",
+   "goles": "goles esp. <2.2",
+   "favorito": "*",
+   "acierto": 98.4,
+   "apuestas": 187,
+   "fallos": 3,
+   "patron": "Menos de 15.5 córners · LaLiga 2 · goles esp. <2.2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.39,
+   "apuestas": 434,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · League One · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.39,
+   "apuestas": 560,
+   "fallos": 9,
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.38,
+   "apuestas": 308,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Serie A · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.37,
+   "apuestas": 307,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Serie A · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E0",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.34,
+   "apuestas": 421,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · Premier · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.33,
+   "apuestas": 180,
+   "fallos": 3,
+   "patron": "Menos de 8.5 amarillas · Escocia 2 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "*",
+   "goles": "goles esp. <2.2",
+   "favorito": "favorito <45 %",
+   "acierto": 98.31,
+   "apuestas": 474,
+   "fallos": 8,
+   "patron": "Menos de 5.5 goles · goles esp. <2.2 · favorito <45 %"
+  },
+  {
+   "mercado": "Más de 0.5 goles",
+   "liga": "*",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "favorito 75 %+",
+   "acierto": 98.31,
+   "apuestas": 237,
+   "fallos": 4,
+   "patron": "Más de 0.5 goles · goles esp. 3.0-3.4 · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "I1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.31,
+   "apuestas": 236,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Serie A · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "T1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.3,
+   "apuestas": 176,
+   "fallos": 3,
+   "patron": "Menos de 15.5 córners · Turquía · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "D1",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 98.3,
+   "apuestas": 294,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Bundesliga · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E0",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.28,
+   "apuestas": 870,
+   "fallos": 15,
+   "patron": "Menos de 8.5 amarillas · Premier"
+  },
+  {
+   "mercado": "Más de 0.5 goles",
+   "liga": "*",
+   "goles": "*",
+   "favorito": "favorito 75 %+",
+   "acierto": 98.25,
+   "apuestas": 630,
+   "fallos": 11,
+   "patron": "Más de 0.5 goles · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E3",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 98.25,
+   "apuestas": 342,
+   "fallos": 6,
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E0",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 98.23,
+   "apuestas": 282,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Premier · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F2",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 98.21,
+   "apuestas": 390,
+   "fallos": 7,
+   "patron": "Menos de 8.5 amarillas · Ligue 2 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "B1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 98.21,
+   "apuestas": 725,
+   "fallos": 13,
+   "patron": "Menos de 8.5 amarillas · Bélgica"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 98.21,
+   "apuestas": 783,
+   "fallos": 14,
+   "patron": "Menos de 8.5 amarillas · National League · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "El favorito marca",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "favorito 75 %+",
+   "acierto": 98.18,
+   "apuestas": 330,
+   "fallos": 6,
+   "patron": "El favorito marca · goles esp. 3.4+ · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "favorito <45 %",
+   "acierto": 98.11,
+   "apuestas": 635,
+   "fallos": 12,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.0-3.4 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "*",
+   "favorito": "favorito 75 %+",
+   "acierto": 98.1,
+   "apuestas": 630,
+   "fallos": 12,
+   "patron": "Menos de 8.5 amarillas · favorito 75 %+"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.06,
+   "apuestas": 412,
+   "fallos": 8,
+   "patron": "Menos de 8.5 amarillas · Ligue 2 · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 98.04,
+   "apuestas": 255,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Ligue 2 · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito 55-65 %",
+   "acierto": 98.03,
+   "apuestas": 1576,
+   "fallos": 31,
+   "patron": "Menos de 8.5 amarillas · goles esp. 2.6-3.0 · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "G1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 98.0,
+   "apuestas": 300,
+   "fallos": 6,
+   "patron": "Menos de 15.5 córners · Grecia · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "EC",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 98.0,
+   "apuestas": 449,
+   "fallos": 9,
+   "patron": "Menos de 8.5 amarillas · National League · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E0",
+   "goles": "*",
+   "favorito": "favorito 55-65 %",
+   "acierto": 97.96,
+   "apuestas": 196,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Premier · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "E1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.96,
+   "apuestas": 196,
+   "fallos": 4,
+   "patron": "Menos de 5.5 goles · Championship · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC0",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 97.96,
+   "apuestas": 539,
+   "fallos": 11,
+   "patron": "Menos de 8.5 amarillas · Escocia"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC2",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 97.95,
+   "apuestas": 438,
+   "fallos": 9,
+   "patron": "Menos de 8.5 amarillas · Escocia 3"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "D1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.94,
+   "apuestas": 194,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Bundesliga · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 97.94,
+   "apuestas": 437,
+   "fallos": 9,
+   "patron": "Menos de 8.5 amarillas · Escocia 2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "B1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 97.92,
+   "apuestas": 289,
+   "fallos": 6,
+   "patron": "Menos de 8.5 amarillas · Bélgica · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "I2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.91,
+   "apuestas": 191,
+   "fallos": 4,
+   "patron": "Menos de 5.5 goles · Serie B · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "2ª parte menos de 3.5 goles",
+   "liga": "SP2",
+   "goles": "goles esp. <2.2",
+   "favorito": "*",
+   "acierto": 97.86,
+   "apuestas": 187,
+   "fallos": 4,
+   "patron": "2ª parte menos de 3.5 goles · LaLiga 2 · goles esp. <2.2"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "F2",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.84,
+   "apuestas": 231,
+   "fallos": 5,
+   "patron": "Menos de 7.5 amarillas · Ligue 2 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "I1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 97.83,
+   "apuestas": 460,
+   "fallos": 10,
+   "patron": "Menos de 5.5 goles · Serie A · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 97.82,
+   "apuestas": 2891,
+   "fallos": 63,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "N1",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "*",
+   "acierto": 97.82,
+   "apuestas": 275,
+   "fallos": 6,
+   "patron": "Menos de 7.5 amarillas · Eredivisie · goles esp. 3.0-3.4"
+  },
+  {
+   "mercado": "2ª parte menos de 3.5 goles",
+   "liga": "*",
+   "goles": "goles esp. <2.2",
+   "favorito": "*",
+   "acierto": 97.8,
+   "apuestas": 635,
+   "fallos": 14,
+   "patron": "2ª parte menos de 3.5 goles · goles esp. <2.2"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "F1",
+   "goles": "*",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.8,
+   "apuestas": 227,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · Ligue 1 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.78,
+   "apuestas": 225,
+   "fallos": 5,
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "SC1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 97.78,
+   "apuestas": 180,
+   "fallos": 4,
+   "patron": "Menos de 5.5 goles · Escocia 2 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC0",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 97.74,
+   "apuestas": 177,
+   "fallos": 4,
+   "patron": "Menos de 8.5 amarillas · Escocia · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "*",
+   "favorito": "favorito 55-65 %",
+   "acierto": 97.73,
+   "apuestas": 2958,
+   "fallos": 67,
+   "patron": "Menos de 8.5 amarillas · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "SC3",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 97.7,
+   "apuestas": 434,
+   "fallos": 10,
+   "patron": "Menos de 8.5 amarillas · Escocia 4"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.4+",
+   "favorito": "*",
+   "acierto": 97.69,
+   "apuestas": 737,
+   "fallos": 17,
+   "patron": "Menos de 7.5 amarillas · goles esp. 3.4+"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "E3",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.66,
+   "apuestas": 171,
+   "fallos": 4,
+   "patron": "Menos de 5.5 goles · League Two · goles esp. 2.2-2.6 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "E1",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "*",
+   "acierto": 97.65,
+   "apuestas": 637,
+   "fallos": 15,
+   "patron": "Menos de 5.5 goles · Championship · goles esp. 2.2-2.6"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "*",
+   "goles": "goles esp. 3.0-3.4",
+   "favorito": "favorito 45-55 %",
+   "acierto": 97.62,
+   "apuestas": 713,
+   "fallos": 17,
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.0-3.4 · favorito 45-55 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "I2",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 97.62,
+   "apuestas": 505,
+   "fallos": 12,
+   "patron": "Menos de 15.5 córners · Serie B · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "B1",
+   "goles": "goles esp. 2.6-3.0",
+   "favorito": "*",
+   "acierto": 97.62,
+   "apuestas": 421,
+   "fallos": 10,
+   "patron": "Menos de 8.5 amarillas · Bélgica · goles esp. 2.6-3.0"
+  },
+  {
+   "mercado": "2ª parte menos de 3.5 goles",
+   "liga": "*",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito 55-65 %",
+   "acierto": 97.57,
+   "apuestas": 535,
+   "fallos": 13,
+   "patron": "2ª parte menos de 3.5 goles · goles esp. 2.2-2.6 · favorito 55-65 %"
+  },
+  {
+   "mercado": "Menos de 8.5 amarillas",
+   "liga": "D1",
+   "goles": "*",
+   "favorito": "*",
+   "acierto": 97.57,
+   "apuestas": 701,
+   "fallos": 17,
+   "patron": "Menos de 8.5 amarillas · Bundesliga"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "P1",
+   "goles": "*",
+   "favorito": "favorito <45 %",
+   "acierto": 97.56,
+   "apuestas": 246,
+   "fallos": 6,
+   "patron": "Menos de 5.5 goles · Portugal · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 5.5 goles",
+   "liga": "E2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 97.52,
+   "apuestas": 282,
+   "fallos": 7,
+   "patron": "Menos de 5.5 goles · League One · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 7.5 amarillas",
+   "liga": "E2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 97.52,
+   "apuestas": 282,
+   "fallos": 7,
+   "patron": "Menos de 7.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %"
+  },
+  {
+   "mercado": "Menos de 15.5 córners",
+   "liga": "I2",
+   "goles": "goles esp. 2.2-2.6",
+   "favorito": "favorito <45 %",
+   "acierto": 97.5,
+   "apuestas": 400,
+   "fallos": 10,
+   "patron": "Menos de 15.5 córners · Serie B · goles esp. 2.2-2.6 · favorito <45 %"
+  }
+ ],
+ "apuestasFicticias": 7923248,
+ "gruposProbados": 11634,
+ "gruposQueSuperan93": 795,
+ "base": {
+  "Más de 0.5 goles": {
+   "entreno": 92.52,
+   "prueba": 93.22,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 1219
+  },
+  "Más de 1.5 goles": {
+   "entreno": 74.59,
+   "prueba": 75.81,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 4349
+  },
+  "Menos de 3.5 goles": {
+   "entreno": 71.89,
+   "prueba": 70.68,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 5270
+  },
+  "Menos de 4.5 goles": {
+   "entreno": 86.47,
+   "prueba": 86.04,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 2510
+  },
+  "Menos de 5.5 goles": {
+   "entreno": 94.47,
+   "prueba": 94.11,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 1058
+  },
+  "Gol en la 1ª parte (más de 0.5)": {
+   "entreno": 69.88,
+   "prueba": 70.85,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 5240
+  },
+  "Gol en la 2ª parte (más de 0.5)": {
+   "entreno": 78.0,
+   "prueba": 79.02,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 3771
+  },
+  "1ª parte menos de 2.5 goles": {
+   "entreno": 88.15,
+   "prueba": 87.66,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 2218
+  },
+  "2ª parte menos de 3.5 goles": {
+   "entreno": 94.23,
+   "prueba": 93.84,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 1107
+  },
+  "Doble oportunidad del favorito": {
+   "entreno": 76.47,
+   "prueba": 76.75,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 4180
+  },
+  "Gana el favorito": {
+   "entreno": 50.22,
+   "prueba": 50.87,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 8831
+  },
+  "El favorito marca": {
+   "entreno": 80.14,
+   "prueba": 81.68,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 3293
+  },
+  "Más de 5.5 córners": {
+   "entreno": 90.88,
+   "prueba": 90.62,
+   "apuestasPrueba": 16882,
+   "fallosPrueba": 1584
+  },
+  "Más de 6.5 córners": {
+   "entreno": 83.61,
+   "prueba": 83.21,
+   "apuestasPrueba": 16882,
+   "fallosPrueba": 2834
+  },
+  "Menos de 14.5 córners": {
+   "entreno": 91.06,
+   "prueba": 91.09,
+   "apuestasPrueba": 16882,
+   "fallosPrueba": 1505
+  },
+  "Menos de 15.5 córners": {
+   "entreno": 94.48,
+   "prueba": 94.62,
+   "apuestasPrueba": 16882,
+   "fallosPrueba": 909
+  },
+  "Menos de 7.5 amarillas": {
+   "entreno": 93.63,
+   "prueba": 93.58,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 1154
+  },
+  "Menos de 8.5 amarillas": {
+   "entreno": 97.15,
+   "prueba": 96.97,
+   "apuestasPrueba": 17975,
+   "fallosPrueba": 545
+  }
+ },
+ "mejorPorMercado": {
+  "Menos de 8.5 amarillas": {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 712,
+    "acierto": 99.02
+   },
+   "prueba": {
+    "apuestas": 282,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "cuotaMinima": 1.0,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  "Menos de 5.5 goles": {
+   "patron": "Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 1022,
+    "acierto": 98.63
+   },
+   "prueba": {
+    "apuestas": 187,
+    "fallos": 1,
+    "acierto": 99.47
+   },
+   "cuotaMinima": 1.005,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 86,
+   "mesesSinFallos": 22,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  "Menos de 15.5 córners": {
+   "patron": "Menos de 15.5 córners · Grecia · favorito <45 %",
+   "mercado": "Menos de 15.5 córners",
+   "entreno": {
+    "apuestas": 412,
+    "acierto": 97.82
+   },
+   "prueba": {
+    "apuestas": 177,
+    "fallos": 1,
+    "acierto": 99.44
+   },
+   "cuotaMinima": 1.006,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  "Más de 0.5 goles": {
+   "patron": "Más de 0.5 goles · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Más de 0.5 goles",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 98.5
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 3,
+    "acierto": 99.09
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 27,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 1
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 0
+    }
+   }
+  },
+  "Menos de 7.5 amarillas": {
+   "patron": "Menos de 7.5 amarillas · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 96.86
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 3,
+    "acierto": 99.09
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 1
+    }
+   }
+  },
+  "Menos de 14.5 córners": {
+   "patron": "Menos de 14.5 córners · Grecia · favorito <45 %",
+   "mercado": "Menos de 14.5 córners",
+   "entreno": {
+    "apuestas": 412,
+    "acierto": 95.63
+   },
+   "prueba": {
+    "apuestas": 177,
+    "fallos": 2,
+    "acierto": 98.87
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  "El favorito marca": {
+   "patron": "El favorito marca · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "El favorito marca",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 96.11
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 6,
+    "acierto": 98.18
+   },
+   "cuotaMinima": 1.019,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 19,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 2
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 1
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 0
+    }
+   }
+  },
+  "2ª parte menos de 3.5 goles": {
+   "patron": "2ª parte menos de 3.5 goles · LaLiga 2 · goles esp. <2.2",
+   "mercado": "2ª parte menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 1022,
+    "acierto": 97.46
+   },
+   "prueba": {
+    "apuestas": 187,
+    "fallos": 4,
+    "acierto": 97.86
+   },
+   "cuotaMinima": 1.022,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": -217,
+   "mesesSinFallos": 19,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 16,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 1
+    }
+   }
+  },
+  "Más de 5.5 córners": {
+   "patron": "Más de 5.5 córners · 2. Bundesliga · favorito 45-55 %",
+   "mercado": "Más de 5.5 córners",
+   "entreno": {
+    "apuestas": 517,
+    "acierto": 94.78
+   },
+   "prueba": {
+    "apuestas": 250,
+    "fallos": 8,
+    "acierto": 96.8
+   },
+   "cuotaMinima": 1.033,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 17,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 2
+    },
+    "2026-05": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 1
+    }
+   }
+  },
+  "Doble oportunidad del favorito": {
+   "patron": "Doble oportunidad del favorito · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Doble oportunidad del favorito",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 94.16
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 13,
+    "acierto": 96.06
+   },
+   "cuotaMinima": 1.041,
+   "cuotaMedia": 1.012,
+   "beneficioPrueba": -917,
+   "mesesSinFallos": 15,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 2
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 2
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 2
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 2
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 1
+    }
+   }
+  },
+  "Menos de 4.5 goles": {
+   "patron": "Menos de 4.5 goles · goles esp. <2.2",
+   "mercado": "Menos de 4.5 goles",
+   "entreno": {
+    "apuestas": 2071,
+    "acierto": 94.54
+   },
+   "prueba": {
+    "apuestas": 635,
+    "fallos": 37,
+    "acierto": 94.17
+   },
+   "cuotaMinima": 1.062,
+   "cuotaMedia": 1.019,
+   "beneficioPrueba": -2557,
+   "mesesSinFallos": 7,
+   "mesesTotales": 25,
+   "meses": {
+    "2024-08": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 35,
+     "fallos": 3
+    },
+    "2024-10": {
+     "apuestas": 34,
+     "fallos": 2
+    },
+    "2024-11": {
+     "apuestas": 30,
+     "fallos": 3
+    },
+    "2024-12": {
+     "apuestas": 32,
+     "fallos": 2
+    },
+    "2025-01": {
+     "apuestas": 41,
+     "fallos": 3
+    },
+    "2025-02": {
+     "apuestas": 62,
+     "fallos": 4
+    },
+    "2025-03": {
+     "apuestas": 64,
+     "fallos": 4
+    },
+    "2025-04": {
+     "apuestas": 50,
+     "fallos": 2
+    },
+    "2025-05": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 19,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 26,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 27,
+     "fallos": 2
+    },
+    "2025-12": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 37,
+     "fallos": 2
+    },
+    "2026-02": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 13,
+     "fallos": 3
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 5,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  "1ª parte menos de 2.5 goles": {
+   "patron": "1ª parte menos de 2.5 goles · LaLiga 2 · goles esp. <2.2",
+   "mercado": "1ª parte menos de 2.5 goles",
+   "entreno": {
+    "apuestas": 1022,
+    "acierto": 94.91
+   },
+   "prueba": {
+    "apuestas": 187,
+    "fallos": 12,
+    "acierto": 93.58
+   },
+   "cuotaMinima": 1.069,
+   "cuotaMedia": 1.024,
+   "beneficioPrueba": -771,
+   "mesesSinFallos": 13,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 13,
+     "fallos": 2
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 2
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 1
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 3,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 0
+    }
+   }
+  }
+ },
+ "top": [
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 712,
+    "acierto": 99.02
+   },
+   "prueba": {
+    "apuestas": 282,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "cuotaMinima": 1.0,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Eredivisie · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 364,
+    "acierto": 99.73
+   },
+   "prueba": {
+    "apuestas": 173,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "cuotaMinima": 1.0,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 24,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Bélgica · favorito 55-65 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 315,
+    "acierto": 99.05
+   },
+   "prueba": {
+    "apuestas": 144,
+    "fallos": 0,
+    "acierto": 100.0
+   },
+   "cuotaMinima": 1.0,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 25,
+   "mesesTotales": 25,
+   "meses": {
+    "2024-07": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-08": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Eredivisie",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1454,
+    "acierto": 99.59
+   },
+   "prueba": {
+    "apuestas": 729,
+    "fallos": 2,
+    "acierto": 99.73
+   },
+   "cuotaMinima": 1.003,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 29,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 22,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 98.65
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 1,
+    "acierto": 99.7
+   },
+   "cuotaMinima": 1.003,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Eredivisie · goles esp. 3.0-3.4",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 550,
+    "acierto": 99.82
+   },
+   "prueba": {
+    "apuestas": 275,
+    "fallos": 1,
+    "acierto": 99.64
+   },
+   "cuotaMinima": 1.004,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 18,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 12,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Eredivisie · goles esp. 2.6-3.0",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 561,
+    "acierto": 99.29
+   },
+   "prueba": {
+    "apuestas": 256,
+    "fallos": 1,
+    "acierto": 99.61
+   },
+   "cuotaMinima": 1.004,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 21,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Bélgica · goles esp. 3.0-3.4",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 461,
+    "acierto": 97.83
+   },
+   "prueba": {
+    "apuestas": 189,
+    "fallos": 1,
+    "acierto": 99.47
+   },
+   "cuotaMinima": 1.005,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 24,
+   "mesesTotales": 25,
+   "meses": {
+    "2024-07": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-08": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 12,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 1022,
+    "acierto": 98.63
+   },
+   "prueba": {
+    "apuestas": 187,
+    "fallos": 1,
+    "acierto": 99.47
+   },
+   "cuotaMinima": 1.005,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 86,
+   "mesesSinFallos": 22,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Serie A · favorito 55-65 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 399,
+    "acierto": 97.74
+   },
+   "prueba": {
+    "apuestas": 186,
+    "fallos": 1,
+    "acierto": 99.46
+   },
+   "cuotaMinima": 1.005,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 5,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 15.5 córners · Grecia · favorito <45 %",
+   "mercado": "Menos de 15.5 córners",
+   "entreno": {
+    "apuestas": 412,
+    "acierto": 97.82
+   },
+   "prueba": {
+    "apuestas": 177,
+    "fallos": 1,
+    "acierto": 99.44
+   },
+   "cuotaMinima": 1.006,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1249,
+    "acierto": 98.96
+   },
+   "prueba": {
+    "apuestas": 500,
+    "fallos": 3,
+    "acierto": 99.4
+   },
+   "cuotaMinima": 1.006,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 30,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 41,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 40,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 43,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 35,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 22,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1163,
+    "acierto": 98.62
+   },
+   "prueba": {
+    "apuestas": 589,
+    "fallos": 4,
+    "acierto": 99.32
+   },
+   "cuotaMinima": 1.007,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 29,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 23,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 24,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 11,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · goles esp. <2.2 · favorito 45-55 %",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 495,
+    "acierto": 97.98
+   },
+   "prueba": {
+    "apuestas": 148,
+    "fallos": 1,
+    "acierto": 99.32
+   },
+   "cuotaMinima": 1.007,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 47,
+   "mesesSinFallos": 22,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 3,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · LaLiga 2 · goles esp. <2.2 · favorito <45 %",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 734,
+    "acierto": 98.64
+   },
+   "prueba": {
+    "apuestas": 134,
+    "fallos": 1,
+    "acierto": 99.25
+   },
+   "cuotaMinima": 1.008,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 33,
+   "mesesSinFallos": 21,
+   "mesesTotales": 22,
+   "meses": {
+    "2024-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Escocia 4 · goles esp. 2.6-3.0",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 599,
+    "acierto": 98.33
+   },
+   "prueba": {
+    "apuestas": 263,
+    "fallos": 2,
+    "acierto": 99.24
+   },
+   "cuotaMinima": 1.008,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 7,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 23,
+     "fallos": 1
+    },
+    "2026-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0 · favorito 55-65 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 321,
+    "acierto": 99.07
+   },
+   "prueba": {
+    "apuestas": 130,
+    "fallos": 1,
+    "acierto": 99.23
+   },
+   "cuotaMinima": 1.008,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · Grecia · favorito 45-55 %",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 306,
+    "acierto": 97.39
+   },
+   "prueba": {
+    "apuestas": 117,
+    "fallos": 1,
+    "acierto": 99.15
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 17,
+   "mesesSinFallos": 23,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 6,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Ligue 1 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 627,
+    "acierto": 98.25
+   },
+   "prueba": {
+    "apuestas": 226,
+    "fallos": 2,
+    "acierto": 99.12
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 10,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.6-3.0",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 741,
+    "acierto": 99.06
+   },
+   "prueba": {
+    "apuestas": 666,
+    "fallos": 6,
+    "acierto": 99.1
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 37,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 47,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 24,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 50,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 14,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Más de 0.5 goles · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Más de 0.5 goles",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 98.5
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 3,
+    "acierto": 99.09
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 27,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 1
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 7.5 amarillas · goles esp. 3.4+ · favorito 75 %+",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 668,
+    "acierto": 96.86
+   },
+   "prueba": {
+    "apuestas": 330,
+    "fallos": 3,
+    "acierto": 99.09
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2026-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 18,
+     "fallos": 1
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · National League · favorito 55-65 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 358,
+    "acierto": 99.72
+   },
+   "prueba": {
+    "apuestas": 218,
+    "fallos": 2,
+    "acierto": 99.08
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 22,
+   "meses": {
+    "2024-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 5,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Eredivisie · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 391,
+    "acierto": 99.49
+   },
+   "prueba": {
+    "apuestas": 215,
+    "fallos": 2,
+    "acierto": 99.07
+   },
+   "cuotaMinima": 1.009,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · favorito 55-65 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 436,
+    "acierto": 99.08
+   },
+   "prueba": {
+    "apuestas": 210,
+    "fallos": 2,
+    "acierto": 99.05
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 6,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · Premier · goles esp. 2.2-2.6",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 455,
+    "acierto": 97.14
+   },
+   "prueba": {
+    "apuestas": 103,
+    "fallos": 1,
+    "acierto": 99.03
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": 2,
+   "mesesSinFallos": 20,
+   "mesesTotales": 21,
+   "meses": {
+    "2024-09": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 916,
+    "acierto": 99.02
+   },
+   "prueba": {
+    "apuestas": 399,
+    "fallos": 4,
+    "acierto": 99.0
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 18,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 14,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-09": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 16,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 2605,
+    "acierto": 98.73
+   },
+   "prueba": {
+    "apuestas": 1283,
+    "fallos": 13,
+    "acierto": 98.99
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 12,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 48,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 42,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 65,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 40,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 69,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 63,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 60,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 73,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 80,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 71,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 46,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 46,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 43,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 61,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 72,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 64,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 63,
+     "fallos": 2
+    },
+    "2026-04": {
+     "apuestas": 74,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 35,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 52,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 67,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 25,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1025,
+    "acierto": 99.22
+   },
+   "prueba": {
+    "apuestas": 395,
+    "fallos": 4,
+    "acierto": 98.99
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 21,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 20,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 26,
+     "fallos": 2
+    },
+    "2026-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 9,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6 · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 581,
+    "acierto": 99.14
+   },
+   "prueba": {
+    "apuestas": 196,
+    "fallos": 2,
+    "acierto": 98.98
+   },
+   "cuotaMinima": 1.01,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 22,
+   "meses": {
+    "2024-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.4+",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1128,
+    "acierto": 98.49
+   },
+   "prueba": {
+    "apuestas": 737,
+    "fallos": 8,
+    "acierto": 98.91
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 16,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 26,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 28,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 26,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 50,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 16,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 25,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 30,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 52,
+     "fallos": 1
+    },
+    "2026-08": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 50,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 78,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 54,
+     "fallos": 1
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Serie A · goles esp. 2.2-2.6",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 467,
+    "acierto": 95.5
+   },
+   "prueba": {
+    "apuestas": 460,
+    "fallos": 5,
+    "acierto": 98.91
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 25,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 25,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 17,
+     "fallos": 2
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 22,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.6-3.0 · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 302,
+    "acierto": 98.68
+   },
+   "prueba": {
+    "apuestas": 181,
+    "fallos": 2,
+    "acierto": 98.9
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2026-09": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 12,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League Two · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1451,
+    "acierto": 99.04
+   },
+   "prueba": {
+    "apuestas": 631,
+    "fallos": 7,
+    "acierto": 98.89
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 21,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 30,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 33,
+     "fallos": 2
+    },
+    "2025-01": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 39,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 40,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 9,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Ligue 1",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1720,
+    "acierto": 98.78
+   },
+   "prueba": {
+    "apuestas": 711,
+    "fallos": 8,
+    "acierto": 98.87
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 17,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 32,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 24,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 35,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 27,
+     "fallos": 2
+    },
+    "2025-10": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 35,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 23,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 14.5 córners · Grecia · favorito <45 %",
+   "mercado": "Menos de 14.5 córners",
+   "entreno": {
+    "apuestas": 412,
+    "acierto": 95.63
+   },
+   "prueba": {
+    "apuestas": 177,
+    "fallos": 2,
+    "acierto": 98.87
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Serie A",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1896,
+    "acierto": 96.57
+   },
+   "prueba": {
+    "apuestas": 880,
+    "fallos": 10,
+    "acierto": 98.86
+   },
+   "cuotaMinima": 1.011,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 15,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 39,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 45,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 41,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 42,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 39,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 40,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 40,
+     "fallos": 2
+    },
+    "2025-08": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 30,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 40,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 39,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 37,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 58,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 40,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 40,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 40,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 43,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 27,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 7.5 amarillas · Eredivisie · favorito 45-55 %",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 364,
+    "acierto": 98.35
+   },
+   "prueba": {
+    "apuestas": 173,
+    "fallos": 2,
+    "acierto": 98.84
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 7,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.2-2.6 · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 433,
+    "acierto": 98.85
+   },
+   "prueba": {
+    "apuestas": 172,
+    "fallos": 2,
+    "acierto": 98.84
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 22,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 443,
+    "acierto": 97.97
+   },
+   "prueba": {
+    "apuestas": 256,
+    "fallos": 3,
+    "acierto": 98.83
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 20,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 16,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 6,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 7.5 amarillas · Eredivisie · goles esp. 2.6-3.0",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 561,
+    "acierto": 98.4
+   },
+   "prueba": {
+    "apuestas": 256,
+    "fallos": 3,
+    "acierto": 98.83
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 21,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 16,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League Two · goles esp. 2.2-2.6 · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 553,
+    "acierto": 99.46
+   },
+   "prueba": {
+    "apuestas": 171,
+    "fallos": 2,
+    "acierto": 98.83
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 22,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 5,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 7.5 amarillas · Eredivisie",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 1454,
+    "acierto": 98.49
+   },
+   "prueba": {
+    "apuestas": 729,
+    "fallos": 9,
+    "acierto": 98.77
+   },
+   "cuotaMinima": 1.012,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 16,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 30,
+     "fallos": 2
+    },
+    "2024-09": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 29,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 27,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 33,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 32,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 22,
+     "fallos": 1
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · National League · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1174,
+    "acierto": 98.98
+   },
+   "prueba": {
+    "apuestas": 562,
+    "fallos": 7,
+    "acierto": 98.75
+   },
+   "cuotaMinima": 1.013,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 17,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 44,
+     "fallos": 2
+    },
+    "2024-09": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 35,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 28,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 23,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 18,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 35,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 17,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · goles esp. 2.2-2.6",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1732,
+    "acierto": 99.19
+   },
+   "prueba": {
+    "apuestas": 637,
+    "fallos": 8,
+    "acierto": 98.74
+   },
+   "cuotaMinima": 1.013,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 17,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 45,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 41,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 37,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 39,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 48,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 35,
+     "fallos": 2
+    },
+    "2025-09": {
+     "apuestas": 22,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 39,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 42,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 35,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 39,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 36,
+     "fallos": 2
+    },
+    "2026-03": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 9,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1333,
+    "acierto": 99.17
+   },
+   "prueba": {
+    "apuestas": 634,
+    "fallos": 8,
+    "acierto": 98.74
+   },
+   "cuotaMinima": 1.013,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 25,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 32,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 38,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 35,
+     "fallos": 2
+    },
+    "2026-03": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 25,
+     "fallos": 2
+    },
+    "2026-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 20,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Escocia 2 · goles esp. 2.2-2.6",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 333,
+    "acierto": 99.7
+   },
+   "prueba": {
+    "apuestas": 237,
+    "fallos": 3,
+    "acierto": 98.73
+   },
+   "cuotaMinima": 1.013,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 5,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 15,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 17,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Ligue 2 · favorito 45-55 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 563,
+    "acierto": 98.4
+   },
+   "prueba": {
+    "apuestas": 231,
+    "fallos": 3,
+    "acierto": 98.7
+   },
+   "cuotaMinima": 1.013,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 14,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 9,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 6,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "2ª parte menos de 3.5 goles · goles esp. <2.2 · favorito 45-55 %",
+   "mercado": "2ª parte menos de 3.5 goles",
+   "entreno": {
+    "apuestas": 495,
+    "acierto": 98.18
+   },
+   "prueba": {
+    "apuestas": 148,
+    "fallos": 2,
+    "acierto": 98.65
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": -54,
+   "mesesSinFallos": 21,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 3,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Más de 0.5 goles · goles esp. 3.4+",
+   "mercado": "Más de 0.5 goles",
+   "entreno": {
+    "apuestas": 1128,
+    "acierto": 97.87
+   },
+   "prueba": {
+    "apuestas": 737,
+    "fallos": 10,
+    "acierto": 98.64
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": -273,
+   "mesesSinFallos": 16,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 24,
+     "fallos": 2
+    },
+    "2024-12": {
+     "apuestas": 33,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 50,
+     "fallos": 1
+    },
+    "2025-08": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 15,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 30,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 52,
+     "fallos": 1
+    },
+    "2026-08": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 50,
+     "fallos": 2
+    },
+    "2026-10": {
+     "apuestas": 78,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 54,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · National League · goles esp. 2.2-2.6",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 676,
+    "acierto": 99.56
+   },
+   "prueba": {
+    "apuestas": 221,
+    "fallos": 3,
+    "acierto": 98.64
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 19,
+   "mesesTotales": 22,
+   "meses": {
+    "2024-08": {
+     "apuestas": 18,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 11,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 44,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · National League",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 2534,
+    "acierto": 99.41
+   },
+   "prueba": {
+    "apuestas": 1316,
+    "fallos": 18,
+    "acierto": 98.63
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 12,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 71,
+     "fallos": 2
+    },
+    "2024-09": {
+     "apuestas": 72,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 49,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 51,
+     "fallos": 2
+    },
+    "2024-12": {
+     "apuestas": 40,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 45,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 65,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 83,
+     "fallos": 1
+    },
+    "2025-04": {
+     "apuestas": 64,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 55,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 76,
+     "fallos": 2
+    },
+    "2025-10": {
+     "apuestas": 46,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 61,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 44,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 45,
+     "fallos": 3
+    },
+    "2026-02": {
+     "apuestas": 69,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 80,
+     "fallos": 2
+    },
+    "2026-04": {
+     "apuestas": 64,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 59,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 73,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 57,
+     "fallos": 2
+    },
+    "2026-11": {
+     "apuestas": 35,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Escocia 4 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 383,
+    "acierto": 97.91
+   },
+   "prueba": {
+    "apuestas": 219,
+    "fallos": 3,
+    "acierto": 98.63
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 9,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 3,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 2,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2026-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 6,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · Championship",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 2759,
+    "acierto": 99.06
+   },
+   "prueba": {
+    "apuestas": 1308,
+    "fallos": 18,
+    "acierto": 98.62
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 10,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 47,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 37,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 60,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 69,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 71,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 65,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 60,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 58,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 73,
+     "fallos": 2
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 48,
+     "fallos": 2
+    },
+    "2025-09": {
+     "apuestas": 43,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 53,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 70,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 72,
+     "fallos": 1
+    },
+    "2026-01": {
+     "apuestas": 69,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 62,
+     "fallos": 2
+    },
+    "2026-03": {
+     "apuestas": 50,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 73,
+     "fallos": 2
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 36,
+     "fallos": 1
+    },
+    "2026-09": {
+     "apuestas": 59,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 61,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 48,
+     "fallos": 1
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League Two",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 2642,
+    "acierto": 99.17
+   },
+   "prueba": {
+    "apuestas": 1292,
+    "fallos": 18,
+    "acierto": 98.61
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 13,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 47,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 46,
+     "fallos": 2
+    },
+    "2024-10": {
+     "apuestas": 70,
+     "fallos": 3
+    },
+    "2024-11": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 67,
+     "fallos": 2
+    },
+    "2025-01": {
+     "apuestas": 59,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 64,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 77,
+     "fallos": 2
+    },
+    "2025-04": {
+     "apuestas": 74,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 71,
+     "fallos": 2
+    },
+    "2025-09": {
+     "apuestas": 48,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 49,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 48,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 60,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 62,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 68,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 68,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 66,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 58,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 69,
+     "fallos": 2
+    },
+    "2026-11": {
+     "apuestas": 25,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · goles esp. 3.0-3.4 · favorito 65-75 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1282,
+    "acierto": 97.89
+   },
+   "prueba": {
+    "apuestas": 576,
+    "fallos": 8,
+    "acierto": 98.61
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 25,
+   "meses": {
+    "2024-07": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2024-08": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 28,
+     "fallos": 2
+    },
+    "2024-10": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 22,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 20,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 21,
+     "fallos": 1
+    },
+    "2025-11": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 27,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 31,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 18,
+     "fallos": 1
+    },
+    "2026-08": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 29,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 26,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 7.5 amarillas · Eredivisie · favorito <45 %",
+   "mercado": "Menos de 7.5 amarillas",
+   "entreno": {
+    "apuestas": 391,
+    "acierto": 98.47
+   },
+   "prueba": {
+    "apuestas": 215,
+    "fallos": 3,
+    "acierto": 98.6
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 21,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2025-10": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 15,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 10,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-02": {
+     "apuestas": 10,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2026-05": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 1
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · League One · goles esp. 2.6-3.0",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 1306,
+    "acierto": 98.47
+   },
+   "prueba": {
+    "apuestas": 635,
+    "fallos": 9,
+    "acierto": 98.58
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 15,
+   "mesesTotales": 24,
+   "meses": {
+    "2024-08": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 29,
+     "fallos": 1
+    },
+    "2024-10": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2024-11": {
+     "apuestas": 24,
+     "fallos": 1
+    },
+    "2024-12": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 33,
+     "fallos": 1
+    },
+    "2025-02": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 28,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 27,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 18,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 21,
+     "fallos": 0
+    },
+    "2025-12": {
+     "apuestas": 36,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 32,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2026-03": {
+     "apuestas": 34,
+     "fallos": 1
+    },
+    "2026-04": {
+     "apuestas": 39,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-10": {
+     "apuestas": 38,
+     "fallos": 1
+    },
+    "2026-11": {
+     "apuestas": 13,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 5.5 goles · goles esp. <2.2",
+   "mercado": "Menos de 5.5 goles",
+   "entreno": {
+    "apuestas": 2071,
+    "acierto": 98.17
+   },
+   "prueba": {
+    "apuestas": 635,
+    "fallos": 9,
+    "acierto": 98.58
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": 1.01,
+   "beneficioPrueba": -274,
+   "mesesSinFallos": 17,
+   "mesesTotales": 25,
+   "meses": {
+    "2024-08": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2024-09": {
+     "apuestas": 35,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 34,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 30,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 32,
+     "fallos": 1
+    },
+    "2025-01": {
+     "apuestas": 41,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 62,
+     "fallos": 1
+    },
+    "2025-03": {
+     "apuestas": 64,
+     "fallos": 2
+    },
+    "2025-04": {
+     "apuestas": 50,
+     "fallos": 1
+    },
+    "2025-05": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2025-06": {
+     "apuestas": 1,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2025-09": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 25,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 27,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 37,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 31,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 23,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2026-05": {
+     "apuestas": 6,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 8,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 5,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "patron": "Menos de 8.5 amarillas · National League · goles esp. 2.6-3.0 · favorito <45 %",
+   "mercado": "Menos de 8.5 amarillas",
+   "entreno": {
+    "apuestas": 669,
+    "acierto": 98.51
+   },
+   "prueba": {
+    "apuestas": 351,
+    "fallos": 5,
+    "acierto": 98.58
+   },
+   "cuotaMinima": 1.014,
+   "cuotaMedia": null,
+   "beneficioPrueba": null,
+   "mesesSinFallos": 18,
+   "mesesTotales": 23,
+   "meses": {
+    "2024-08": {
+     "apuestas": 29,
+     "fallos": 1
+    },
+    "2024-09": {
+     "apuestas": 26,
+     "fallos": 0
+    },
+    "2024-10": {
+     "apuestas": 17,
+     "fallos": 0
+    },
+    "2024-11": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2024-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2025-01": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2025-02": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2025-03": {
+     "apuestas": 9,
+     "fallos": 0
+    },
+    "2025-04": {
+     "apuestas": 13,
+     "fallos": 0
+    },
+    "2025-05": {
+     "apuestas": 4,
+     "fallos": 0
+    },
+    "2025-08": {
+     "apuestas": 15,
+     "fallos": 1
+    },
+    "2025-09": {
+     "apuestas": 24,
+     "fallos": 0
+    },
+    "2025-10": {
+     "apuestas": 12,
+     "fallos": 0
+    },
+    "2025-11": {
+     "apuestas": 19,
+     "fallos": 1
+    },
+    "2025-12": {
+     "apuestas": 7,
+     "fallos": 0
+    },
+    "2026-01": {
+     "apuestas": 13,
+     "fallos": 1
+    },
+    "2026-02": {
+     "apuestas": 22,
+     "fallos": 0
+    },
+    "2026-03": {
+     "apuestas": 19,
+     "fallos": 0
+    },
+    "2026-04": {
+     "apuestas": 14,
+     "fallos": 0
+    },
+    "2026-08": {
+     "apuestas": 16,
+     "fallos": 0
+    },
+    "2026-09": {
+     "apuestas": 24,
+     "fallos": 1
+    },
+    "2026-10": {
+     "apuestas": 11,
+     "fallos": 0
+    },
+    "2026-11": {
+     "apuestas": 7,
+     "fallos": 0
+    }
+   }
+  }
+ ]
+}
