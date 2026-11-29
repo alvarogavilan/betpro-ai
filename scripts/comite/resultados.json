@@ -1,0 +1,72 @@
+{
+ "arbitro": {
+  "arbitros": 210,
+  "partidosPrueba": 14642,
+  "mediaPrueba": {
+   "más de 3.5 amarillas": 53.3,
+   "más de 4.5": 33.9,
+   "más de 2.5 goles": 51.6
+  },
+  "tarjeteros": {
+   "arbitros": 11,
+   "partidos": 733,
+   "más de 3.5 amarillas": 57.2,
+   "más de 4.5": 35.3
+  },
+  "permisivos": {
+   "arbitros": 13,
+   "partidos": 1070,
+   "más de 3.5 amarillas": 47.0,
+   "más de 4.5": 28.3
+  },
+  "golesConArbitrosDeMuchosGoles": {
+   "arbitros": 12,
+   "apuestas": 1013,
+   "acierto": 53.0,
+   "beneficio": -3691,
+   "roi": -3.64
+  }
+ },
+ "tenis": {
+  "65-80 % · favorito PIERDE el 1er set": {
+   "partidos": 1262,
+   "favoritoGanaElPartido": 37.1,
+   "cuotaMinima": 2.7
+  },
+  "65-80 % · favorito gana el 1er set": {
+   "partidos": 2734,
+   "favoritoGanaElPartido": 90.1,
+   "cuotaMinima": 1.11
+  },
+  "80-90 % · favorito PIERDE el 1er set": {
+   "partidos": 272,
+   "favoritoGanaElPartido": 59.6,
+   "cuotaMinima": 1.68
+  },
+  "80-90 % · favorito gana el 1er set": {
+   "partidos": 1087,
+   "favoritoGanaElPartido": 94.2,
+   "cuotaMinima": 1.06
+  },
+  "90 %+ · favorito PIERDE el 1er set": {
+   "partidos": 39,
+   "favoritoGanaElPartido": 74.4,
+   "cuotaMinima": 1.34
+  },
+  "90 %+ · favorito gana el 1er set": {
+   "partidos": 493,
+   "favoritoGanaElPartido": 98.2,
+   "cuotaMinima": 1.02
+  },
+  "favorito 50-65 % · favorito PIERDE el 1er set": {
+   "partidos": 2131,
+   "favoritoGanaElPartido": 27.0,
+   "cuotaMinima": 3.71
+  },
+  "favorito 50-65 % · favorito gana el 1er set": {
+   "partidos": 2869,
+   "favoritoGanaElPartido": 82.7,
+   "cuotaMinima": 1.21
+  }
+ }
+}
