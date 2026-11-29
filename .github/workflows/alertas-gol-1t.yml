@@ -1,0 +1,44 @@
+name: Avisos gol 1ª parte (método probado)
+
+on:
+  schedule:
+    - cron: '*/15 9-22 * * *'   # cada 15 minutos, 9:00-22:45 UTC (10:00-23:45 en España)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alertas-gol-1t
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY || secrets.API_SPORTS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar avisos ya enviados
+        uses: actions/cache/restore@v4
+        with:
+          path: enviados.json
+          key: alertas-gol-1t-${{ github.run_id }}
+          restore-keys: alertas-gol-1t-
+      - name: Revisar el directo y avisar
+        run: node radar-betfair/src/alertas-directo.mjs enviados.json
+      - name: Guardar avisos enviados
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: enviados.json
+          key: alertas-gol-1t-${{ github.run_id }}
