@@ -1,0 +1,449 @@
+{
+ "fraccion12a45": 0.3581506576325229,
+ "factorRecal": 1.017,
+ "bloques": {
+  "todos 0-0 al 12'": {
+   "P1|mercado": {
+    "n": 2481,
+    "real": 63.7,
+    "esperado": 63.5,
+    "puntos": 0.2,
+    "roiMercado": -5.5,
+    "roi150": -4.5,
+    "cuotaMercado": 1.5,
+    "pctCuotaMercadoMin150": 47,
+    "meses": "3/11"
+   },
+   "P1|mercado recal.": {
+    "n": 2481,
+    "real": 63.7,
+    "esperado": 64.1,
+    "puntos": -0.4,
+    "roiMercado": -6.4,
+    "roi150": -4.5,
+    "cuotaMercado": 1.48,
+    "pctCuotaMercadoMin150": 44,
+    "meses": "2/11"
+   },
+   "P1|liga": {
+    "n": 2481,
+    "real": 63.7,
+    "esperado": 62.9,
+    "puntos": 0.8,
+    "roiMercado": -4.3,
+    "roi150": -4.5,
+    "cuotaMercado": 1.5,
+    "pctCuotaMercadoMin150": 39,
+    "meses": "4/11"
+   },
+   "P2|mercado": {
+    "n": 2499,
+    "real": 64.3,
+    "esperado": 63.0,
+    "puntos": 1.3,
+    "roiMercado": -4.1,
+    "roi150": -3.6,
+    "cuotaMercado": 1.51,
+    "pctCuotaMercadoMin150": 51,
+    "meses": "1/12"
+   },
+   "P2|mercado recal.": {
+    "n": 2499,
+    "real": 64.3,
+    "esperado": 63.6,
+    "puntos": 0.7,
+    "roiMercado": -5.0,
+    "roi150": -3.6,
+    "cuotaMercado": 1.5,
+    "pctCuotaMercadoMin150": 46,
+    "meses": "1/12"
+   },
+   "P2|liga": {
+    "n": 2499,
+    "real": 64.3,
+    "esperado": 63.2,
+    "puntos": 1.1,
+    "roiMercado": -4.0,
+    "roi150": -3.6,
+    "cuotaMercado": 1.5,
+    "pctCuotaMercadoMin150": 33,
+    "meses": "2/12"
+   },
+   "P3|mercado": {
+    "n": 2506,
+    "real": 63.4,
+    "esperado": 62.9,
+    "puntos": 0.4,
+    "roiMercado": -5.2,
+    "roi150": -4.9,
+    "cuotaMercado": 1.51,
+    "pctCuotaMercadoMin150": 50,
+    "meses": "1/11"
+   },
+   "P3|mercado recal.": {
+    "n": 2506,
+    "real": 63.4,
+    "esperado": 63.5,
+    "puntos": -0.2,
+    "roiMercado": -6.1,
+    "roi150": -4.9,
+    "cuotaMercado": 1.49,
+    "pctCuotaMercadoMin150": 46,
+    "meses": "0/11"
+   },
+   "P3|liga": {
+    "n": 2506,
+    "real": 63.4,
+    "esperado": 63.3,
+    "puntos": 0.1,
+    "roiMercado": -5.4,
+    "roi150": -4.9,
+    "cuotaMercado": 1.49,
+    "pctCuotaMercadoMin150": 28,
+    "meses": "1/11"
+   }
+  },
+  "regla actual: prob>=66% y liga 1ªparte>=74%": {
+   "P1|mercado": {
+    "n": 259,
+    "real": 71.0,
+    "esperado": 67.4,
+    "puntos": 3.6,
+    "roiMercado": -0.9,
+    "roi150": 6.6,
+    "cuotaMercado": 1.4,
+    "pctCuotaMercadoMin150": 14,
+    "meses": "5/11"
+   },
+   "P1|mercado recal.": {
+    "n": 259,
+    "real": 71.0,
+    "esperado": 68.0,
+    "puntos": 3.0,
+    "roiMercado": -1.8,
+    "roi150": 6.6,
+    "cuotaMercado": 1.39,
+    "pctCuotaMercadoMin150": 11,
+    "meses": "5/11"
+   },
+   "P1|liga": {
+    "n": 259,
+    "real": 71.0,
+    "esperado": 66.2,
+    "puntos": 4.9,
+    "roiMercado": 1.2,
+    "roi150": 6.6,
+    "cuotaMercado": 1.43,
+    "pctCuotaMercadoMin150": 0,
+    "meses": "6/11"
+   },
+   "P2|mercado": {
+    "n": 227,
+    "real": 69.2,
+    "esperado": 67.4,
+    "puntos": 1.8,
+    "roiMercado": -3.4,
+    "roi150": 3.7,
+    "cuotaMercado": 1.41,
+    "pctCuotaMercadoMin150": 15,
+    "meses": "5/11"
+   },
+   "P2|mercado recal.": {
+    "n": 227,
+    "real": 69.2,
+    "esperado": 68.0,
+    "puntos": 1.2,
+    "roiMercado": -4.3,
+    "roi150": 3.7,
+    "cuotaMercado": 1.39,
+    "pctCuotaMercadoMin150": 12,
+    "meses": "4/11"
+   },
+   "P2|liga": {
+    "n": 227,
+    "real": 69.2,
+    "esperado": 66.8,
+    "puntos": 2.3,
+    "roiMercado": -2.5,
+    "roi150": 3.7,
+    "cuotaMercado": 1.41,
+    "pctCuotaMercadoMin150": 0,
+    "meses": "5/11"
+   },
+   "P3|mercado": {
+    "n": 272,
+    "real": 71.0,
+    "esperado": 68.5,
+    "puntos": 2.5,
+    "roiMercado": -2.7,
+    "roi150": 6.4,
+    "cuotaMercado": 1.38,
+    "pctCuotaMercadoMin150": 11,
+    "meses": "4/10"
+   },
+   "P3|mercado recal.": {
+    "n": 272,
+    "real": 71.0,
+    "esperado": 69.1,
+    "puntos": 1.9,
+    "roiMercado": -3.6,
+    "roi150": 6.4,
+    "cuotaMercado": 1.37,
+    "pctCuotaMercadoMin150": 8,
+    "meses": "4/10"
+   },
+   "P3|liga": {
+    "n": 272,
+    "real": 71.0,
+    "esperado": 67.0,
+    "puntos": 3.9,
+    "roiMercado": -0.0,
+    "roi150": 6.4,
+    "cuotaMercado": 1.41,
+    "pctCuotaMercadoMin150": 0,
+    "meses": "5/10"
+   }
+  },
+  "regla relajada: prob>=66% (cualquier liga)": {
+   "P1|mercado": {
+    "n": 650,
+    "real": 68.6,
+    "esperado": 67.0,
+    "puntos": 1.6,
+    "roiMercado": -3.6,
+    "roi150": 2.9,
+    "cuotaMercado": 1.42,
+    "pctCuotaMercadoMin150": 19,
+    "meses": "3/11"
+   },
+   "P1|mercado recal.": {
+    "n": 650,
+    "real": 68.6,
+    "esperado": 67.6,
+    "puntos": 1.0,
+    "roiMercado": -4.5,
+    "roi150": 2.9,
+    "cuotaMercado": 1.4,
+    "pctCuotaMercadoMin150": 17,
+    "meses": "3/11"
+   },
+   "P1|liga": {
+    "n": 650,
+    "real": 68.6,
+    "esperado": 65.0,
+    "puntos": 3.6,
+    "roiMercado": -0.5,
+    "roi150": 2.9,
+    "cuotaMercado": 1.45,
+    "pctCuotaMercadoMin150": 10,
+    "meses": "4/11"
+   },
+   "P2|mercado": {
+    "n": 742,
+    "real": 68.5,
+    "esperado": 66.6,
+    "puntos": 1.9,
+    "roiMercado": -3.4,
+    "roi150": 2.7,
+    "cuotaMercado": 1.42,
+    "pctCuotaMercadoMin150": 23,
+    "meses": "4/12"
+   },
+   "P2|mercado recal.": {
+    "n": 742,
+    "real": 68.5,
+    "esperado": 67.2,
+    "puntos": 1.2,
+    "roiMercado": -4.3,
+    "roi150": 2.7,
+    "cuotaMercado": 1.41,
+    "pctCuotaMercadoMin150": 19,
+    "meses": "4/12"
+   },
+   "P2|liga": {
+    "n": 742,
+    "real": 68.5,
+    "esperado": 65.0,
+    "puntos": 3.5,
+    "roiMercado": -0.5,
+    "roi150": 2.7,
+    "cuotaMercado": 1.45,
+    "pctCuotaMercadoMin150": 9,
+    "meses": "4/12"
+   },
+   "P3|mercado": {
+    "n": 645,
+    "real": 65.7,
+    "esperado": 66.4,
+    "puntos": -0.7,
+    "roiMercado": -6.9,
+    "roi150": -1.4,
+    "cuotaMercado": 1.43,
+    "pctCuotaMercadoMin150": 24,
+    "meses": "3/11"
+   },
+   "P3|mercado recal.": {
+    "n": 645,
+    "real": 65.7,
+    "esperado": 67.0,
+    "puntos": -1.3,
+    "roiMercado": -7.8,
+    "roi150": -1.4,
+    "cuotaMercado": 1.41,
+    "pctCuotaMercadoMin150": 20,
+    "meses": "3/11"
+   },
+   "P3|liga": {
+    "n": 645,
+    "real": 65.7,
+    "esperado": 65.3,
+    "puntos": 0.4,
+    "roiMercado": -5.1,
+    "roi150": -1.4,
+    "cuotaMercado": 1.45,
+    "pctCuotaMercadoMin150": 7,
+    "meses": "3/11"
+   }
+  },
+  "tramo d[-1,0)": {
+   "P1": {
+    "n": 1252,
+    "real": 61.1,
+    "esperado": 62.1,
+    "puntos": -1.0,
+    "roiMercado": -7.4,
+    "roi150": -8.3,
+    "cuotaMercado": 1.53,
+    "pctCuotaMercadoMin150": 58,
+    "meses": "0/11"
+   },
+   "P2": {
+    "n": 1155,
+    "real": 62.1,
+    "esperado": 61.5,
+    "puntos": 0.5,
+    "roiMercado": -5.3,
+    "roi150": -6.9,
+    "cuotaMercado": 1.54,
+    "pctCuotaMercadoMin150": 59,
+    "meses": "3/11"
+   },
+   "P3": {
+    "n": 1219,
+    "real": 61.4,
+    "esperado": 62.1,
+    "puntos": -0.6,
+    "roiMercado": -6.7,
+    "roi150": -7.8,
+    "cuotaMercado": 1.53,
+    "pctCuotaMercadoMin150": 57,
+    "meses": "1/11"
+   }
+  },
+  "tramo d[0,0.03)": {
+   "P1": {
+    "n": 749,
+    "real": 64.9,
+    "esperado": 65.0,
+    "puntos": -0.1,
+    "roiMercado": -6.1,
+    "roi150": -2.7,
+    "cuotaMercado": 1.46,
+    "pctCuotaMercadoMin150": 35,
+    "meses": "3/11"
+   },
+   "P2": {
+    "n": 760,
+    "real": 65.3,
+    "esperado": 64.0,
+    "puntos": 1.3,
+    "roiMercado": -4.0,
+    "roi150": -2.1,
+    "cuotaMercado": 1.48,
+    "pctCuotaMercadoMin150": 43,
+    "meses": "4/12"
+   },
+   "P3": {
+    "n": 800,
+    "real": 64.2,
+    "esperado": 63.9,
+    "puntos": 0.3,
+    "roiMercado": -5.4,
+    "roi150": -3.6,
+    "cuotaMercado": 1.48,
+    "pctCuotaMercadoMin150": 42,
+    "meses": "2/11"
+   }
+  },
+  "tramo d[0.03,0.05)": {
+   "P1": {
+    "n": 278,
+    "real": 68.7,
+    "esperado": 66.8,
+    "puntos": 1.9,
+    "roiMercado": -2.8,
+    "roi150": 3.1,
+    "cuotaMercado": 1.42,
+    "pctCuotaMercadoMin150": 27,
+    "meses": "4/11"
+   },
+   "P2": {
+    "n": 367,
+    "real": 67.3,
+    "esperado": 66.2,
+    "puntos": 1.1,
+    "roiMercado": -4.5,
+    "roi150": 1.0,
+    "cuotaMercado": 1.43,
+    "pctCuotaMercadoMin150": 29,
+    "meses": "5/11"
+   },
+   "P3": {
+    "n": 293,
+    "real": 66.2,
+    "esperado": 65.8,
+    "puntos": 0.4,
+    "roiMercado": -4.8,
+    "roi150": -0.7,
+    "cuotaMercado": 1.44,
+    "pctCuotaMercadoMin150": 30,
+    "meses": "2/10"
+   }
+  },
+  "tramo d[0.05,1)": {
+   "P1": {
+    "n": 202,
+    "real": 68.3,
+    "esperado": 68.7,
+    "puntos": -0.4,
+    "roiMercado": -6.6,
+    "roi150": 2.5,
+    "cuotaMercado": 1.38,
+    "pctCuotaMercadoMin150": 11,
+    "meses": "2/10"
+   },
+   "P2": {
+    "n": 217,
+    "real": 67.3,
+    "esperado": 68.4,
+    "puntos": -1.1,
+    "roiMercado": -7.8,
+    "roi150": 0.9,
+    "cuotaMercado": 1.39,
+    "pctCuotaMercadoMin150": 18,
+    "meses": "2/11"
+   },
+   "P3": {
+    "n": 194,
+    "real": 67.5,
+    "esperado": 67.7,
+    "puntos": -0.2,
+    "roiMercado": -6.8,
+    "roi150": 1.3,
+    "cuotaMercado": 1.4,
+    "pctCuotaMercadoMin150": 23,
+    "meses": "5/11"
+   }
+  }
+ }
+}
