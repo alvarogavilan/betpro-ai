@@ -1,5 +1,5 @@
 {
- "casos": 11246,
+ "casos": 15993,
  "base": {
   "pesoEquipos": 0.3,
   "pesoRacha": 0.1,
@@ -7,16 +7,16 @@
   "liston": 0.65,
   "ligaMin": 0.0,
   "entreno": {
-   "apuestas": 161,
-   "acierto": 69.6,
-   "roi150": 4.3,
-   "roi144": 0.2
+   "apuestas": 227,
+   "acierto": 70.9,
+   "roi150": 6.4,
+   "roi144": 2.1
   },
   "prueba": {
-   "apuestas": 234,
-   "acierto": 71.4,
-   "roi150": 7.1,
-   "roi144": 2.8
+   "apuestas": 308,
+   "acierto": 69.2,
+   "roi150": 3.7,
+   "roi144": -0.4
   }
  },
  "mejoresEnEntreno": [
@@ -24,54 +24,73 @@
    "pesoEquipos": 0.7,
    "pesoRacha": 0.1,
    "minuto": 12,
-   "liston": 0.68,
-   "ligaMin": 0.7,
+   "liston": 0.7,
+   "ligaMin": 0.74,
    "entreno": {
-    "apuestas": 227,
-    "acierto": 75.8,
-    "roi150": 13.7,
-    "roi144": 9.1
+    "apuestas": 126,
+    "acierto": 77.0,
+    "roi150": 15.5,
+    "roi144": 10.9
    },
    "prueba": {
-    "apuestas": 302,
-    "acierto": 74.2,
-    "roi150": 11.3,
-    "roi144": 6.8
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.1,
-   "minuto": 12,
-   "liston": 0.68,
-   "ligaMin": 0.0,
-   "entreno": {
-    "apuestas": 231,
-    "acierto": 75.8,
+    "apuestas": 210,
+    "acierto": 75.7,
     "roi150": 13.6,
-    "roi144": 9.1
-   },
-   "prueba": {
-    "apuestas": 302,
-    "acierto": 74.2,
-    "roi150": 11.3,
-    "roi144": 6.8
+    "roi144": 9.0
    }
   },
   {
    "pesoEquipos": 0.5,
+   "pesoRacha": 0.1,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.74,
+   "entreno": {
+    "apuestas": 110,
+    "acierto": 76.4,
+    "roi150": 14.5,
+    "roi144": 10.0
+   },
+   "prueba": {
+    "apuestas": 198,
+    "acierto": 75.8,
+    "roi150": 13.6,
+    "roi144": 9.1
+   }
+  },
+  {
+   "pesoEquipos": 0.7,
    "pesoRacha": 0.2,
    "minuto": 12,
    "liston": 0.7,
    "ligaMin": 0.74,
    "entreno": {
-    "apuestas": 86,
-    "acierto": 75.6,
-    "roi150": 13.4,
-    "roi144": 8.8
+    "apuestas": 138,
+    "acierto": 75.4,
+    "roi150": 13.0,
+    "roi144": 8.5
    },
    "prueba": {
-    "apuestas": 181,
+    "apuestas": 228,
+    "acierto": 76.3,
+    "roi150": 14.5,
+    "roi144": 9.9
+   }
+  },
+  {
+   "pesoEquipos": 0.5,
+   "pesoRacha": 0.1,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.0,
+   "entreno": {
+    "apuestas": 112,
+    "acierto": 75.0,
+    "roi150": 12.5,
+    "roi144": 8.0
+   },
+   "prueba": {
+    "apuestas": 201,
     "acierto": 75.1,
     "roi150": 12.7,
     "roi144": 8.2
@@ -82,227 +101,208 @@
    "pesoRacha": 0.1,
    "minuto": 12,
    "liston": 0.7,
-   "ligaMin": 0.74,
+   "ligaMin": 0.7,
    "entreno": {
-    "apuestas": 81,
-    "acierto": 75.3,
-    "roi150": 13.0,
-    "roi144": 8.4
-   },
-   "prueba": {
-    "apuestas": 158,
-    "acierto": 76.6,
-    "roi150": 14.9,
-    "roi144": 10.3
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.1,
-   "minuto": 12,
-   "liston": 0.7,
-   "ligaMin": 0.74,
-   "entreno": {
-    "apuestas": 88,
+    "apuestas": 112,
     "acierto": 75.0,
     "roi150": 12.5,
     "roi144": 8.0
    },
    "prueba": {
-    "apuestas": 166,
-    "acierto": 75.3,
-    "roi150": 13.0,
-    "roi144": 8.4
+    "apuestas": 201,
+    "acierto": 75.1,
+    "roi150": 12.7,
+    "roi144": 8.2
    }
   },
   {
    "pesoEquipos": 0.3,
-   "pesoRacha": 0.2,
+   "pesoRacha": 0.1,
    "minuto": 12,
    "liston": 0.68,
    "ligaMin": 0.74,
    "entreno": {
-    "apuestas": 174,
-    "acierto": 74.7,
-    "roi150": 12.1,
-    "roi144": 7.6
+    "apuestas": 251,
+    "acierto": 74.9,
+    "roi150": 12.4,
+    "roi144": 7.9
    },
    "prueba": {
-    "apuestas": 265,
-    "acierto": 76.2,
-    "roi150": 14.3,
-    "roi144": 9.8
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.2,
-   "minuto": 12,
-   "liston": 0.7,
-   "ligaMin": 0.74,
-   "entreno": {
-    "apuestas": 95,
-    "acierto": 74.7,
-    "roi150": 12.1,
-    "roi144": 7.6
-   },
-   "prueba": {
-    "apuestas": 181,
-    "acierto": 76.2,
-    "roi150": 14.4,
-    "roi144": 9.8
-   }
-  },
-  {
-   "pesoEquipos": 0.5,
-   "pesoRacha": 0.2,
-   "minuto": 12,
-   "liston": 0.68,
-   "ligaMin": 0.7,
-   "entreno": {
-    "apuestas": 207,
-    "acierto": 74.4,
-    "roi150": 11.6,
-    "roi144": 7.1
-   },
-   "prueba": {
-    "apuestas": 303,
-    "acierto": 75.6,
-    "roi150": 13.4,
-    "roi144": 8.8
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.2,
-   "minuto": 12,
-   "liston": 0.7,
-   "ligaMin": 0.7,
-   "entreno": {
-    "apuestas": 121,
-    "acierto": 74.4,
-    "roi150": 11.6,
-    "roi144": 7.1
-   },
-   "prueba": {
-    "apuestas": 212,
+    "apuestas": 348,
     "acierto": 74.1,
-    "roi150": 11.1,
-    "roi144": 6.6
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.1,
-   "minuto": 12,
-   "liston": 0.68,
-   "ligaMin": 0.74,
-   "entreno": {
-    "apuestas": 156,
-    "acierto": 74.4,
-    "roi150": 11.5,
-    "roi144": 7.1
-   },
-   "prueba": {
-    "apuestas": 239,
-    "acierto": 76.6,
-    "roi150": 14.9,
-    "roi144": 10.3
-   }
-  },
-  {
-   "pesoEquipos": 0.3,
-   "pesoRacha": 0.1,
-   "minuto": 12,
-   "liston": 0.68,
-   "ligaMin": 0.74,
-   "entreno": {
-    "apuestas": 181,
-    "acierto": 74.0,
-    "roi150": 11.0,
-    "roi144": 6.6
-   },
-   "prueba": {
-    "apuestas": 264,
-    "acierto": 76.1,
-    "roi150": 14.2,
-    "roi144": 9.6
+    "roi150": 11.2,
+    "roi144": 6.8
    }
   },
   {
    "pesoEquipos": 0.5,
    "pesoRacha": 0.2,
-   "minuto": 15,
-   "liston": 0.64,
-   "ligaMin": 0.74,
-   "entreno": {
-    "apuestas": 187,
-    "acierto": 73.8,
-    "roi150": 10.7,
-    "roi144": 6.3
-   },
-   "prueba": {
-    "apuestas": 247,
-    "acierto": 72.1,
-    "roi150": 8.1,
-    "roi144": 3.8
-   }
-  },
-  {
-   "pesoEquipos": 0.7,
-   "pesoRacha": 0.2,
    "minuto": 12,
    "liston": 0.7,
-   "ligaMin": 0.0,
+   "ligaMin": 0.74,
    "entreno": {
     "apuestas": 122,
-    "acierto": 73.8,
-    "roi150": 10.7,
-    "roi144": 6.2
+    "acierto": 74.6,
+    "roi150": 11.9,
+    "roi144": 7.4
    },
    "prueba": {
-    "apuestas": 212,
-    "acierto": 74.1,
-    "roi150": 11.1,
-    "roi144": 6.6
+    "apuestas": 230,
+    "acierto": 74.8,
+    "roi150": 12.2,
+    "roi144": 7.7
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.2,
+   "minuto": 12,
+   "liston": 0.68,
+   "ligaMin": 0.74,
+   "entreno": {
+    "apuestas": 253,
+    "acierto": 74.3,
+    "roi150": 11.5,
+    "roi144": 7.0
+   },
+   "prueba": {
+    "apuestas": 344,
+    "acierto": 74.7,
+    "roi150": 12.1,
+    "roi144": 7.6
    }
   },
   {
    "pesoEquipos": 0.3,
    "pesoRacha": 0.1,
    "minuto": 12,
-   "liston": 0.66,
+   "liston": 0.68,
    "ligaMin": 0.0,
    "entreno": {
-    "apuestas": 320,
-    "acierto": 73.8,
-    "roi150": 10.6,
-    "roi144": 6.2
+    "apuestas": 256,
+    "acierto": 74.2,
+    "roi150": 11.3,
+    "roi144": 6.9
    },
    "prueba": {
-    "apuestas": 394,
-    "acierto": 72.8,
-    "roi150": 9.3,
-    "roi144": 4.9
+    "apuestas": 353,
+    "acierto": 73.4,
+    "roi150": 10.1,
+    "roi144": 5.7
    }
   },
   {
    "pesoEquipos": 0.3,
    "pesoRacha": 0.1,
    "minuto": 12,
-   "liston": 0.66,
+   "liston": 0.68,
    "ligaMin": 0.7,
    "entreno": {
-    "apuestas": 320,
-    "acierto": 73.8,
-    "roi150": 10.6,
-    "roi144": 6.2
+    "apuestas": 256,
+    "acierto": 74.2,
+    "roi150": 11.3,
+    "roi144": 6.9
    },
    "prueba": {
-    "apuestas": 394,
-    "acierto": 72.8,
-    "roi150": 9.3,
-    "roi144": 4.9
+    "apuestas": 353,
+    "acierto": 73.4,
+    "roi150": 10.1,
+    "roi144": 5.7
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.1,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.0,
+   "entreno": {
+    "apuestas": 93,
+    "acierto": 74.2,
+    "roi150": 11.3,
+    "roi144": 6.8
+   },
+   "prueba": {
+    "apuestas": 179,
+    "acierto": 73.7,
+    "roi150": 10.6,
+    "roi144": 6.2
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.1,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.7,
+   "entreno": {
+    "apuestas": 93,
+    "acierto": 74.2,
+    "roi150": 11.3,
+    "roi144": 6.8
+   },
+   "prueba": {
+    "apuestas": 179,
+    "acierto": 73.7,
+    "roi150": 10.6,
+    "roi144": 6.2
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.1,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.74,
+   "entreno": {
+    "apuestas": 93,
+    "acierto": 74.2,
+    "roi150": 11.3,
+    "roi144": 6.8
+   },
+   "prueba": {
+    "apuestas": 179,
+    "acierto": 73.7,
+    "roi150": 10.6,
+    "roi144": 6.2
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.2,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.0,
+   "entreno": {
+    "apuestas": 112,
+    "acierto": 74.1,
+    "roi150": 11.2,
+    "roi144": 6.7
+   },
+   "prueba": {
+    "apuestas": 231,
+    "acierto": 74.9,
+    "roi150": 12.3,
+    "roi144": 7.8
+   }
+  },
+  {
+   "pesoEquipos": 0.3,
+   "pesoRacha": 0.2,
+   "minuto": 12,
+   "liston": 0.7,
+   "ligaMin": 0.7,
+   "entreno": {
+    "apuestas": 112,
+    "acierto": 74.1,
+    "roi150": 11.2,
+    "roi144": 6.7
+   },
+   "prueba": {
+    "apuestas": 231,
+    "acierto": 74.9,
+    "roi150": 12.3,
+    "roi144": 7.8
    }
   }
  ]
