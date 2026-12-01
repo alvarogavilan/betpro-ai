@@ -13,7 +13,7 @@ export const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, 
 export const internacional = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super ?cup|supercopa|supercoppa|supertaca|friendl|champions(?!hip)|europa|conference|libertadores|sudamericana/i.test(L.nombre);
 // Palabras que no distinguen a un club (no bastan para dar por bueno un parecido)
 const GENERICAS = new Set('hapoel maccabi beitar bnei ironi real atletico athletic sporting dinamo dynamo union united city town rovers wanderers olympique olympic racing deportivo inter red star sport sports academy saint san santa sao'.split(' '));
-const ALIAS = { munchen: 'munich', muenchen: 'munich', koln: 'cologne', bsc: '', osk: '', of: '', the: '', de: '', del: '', la: '', 1: '', calcio: '', spor: '', kulubu: '' };
+const ALIAS = { utd: 'united', munchen: 'munich', muenchen: 'munich', koln: 'cologne', bsc: '', osk: '', of: '', the: '', de: '', del: '', la: '', 1: '', calcio: '', spor: '', kulubu: '' };
 const fichas = (x) => x.split(' ').map((w) => (w in ALIAS ? ALIAS[w] : w)).filter((w) => w && !/^\d+$/.test(w));
 const tapa = (a, b) => a === b || (a.length <= 2 && b.startsWith(a)) || (b.length <= 2 && a.startsWith(b)) || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a)));
 // Parecido por palabras: todas las palabras de un nombre están en el otro (admite iniciales «U.», «Sf.») y comparten
@@ -54,7 +54,7 @@ export function buscarEquipo(B, nombre, pais) {
       if (!sc && soloPais) { const t = parecido(q, nn); if (t) sc = 3 + t / 10; }   // «Bayern München» = «Bayern Munich», «Sepsi OSK Sfântu Gheorghe» = «Sepsi Sf. Gheorghe»
       if (!sc) return;
       if (Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) sc += 1.5;   // ligas con datos de 1ª parte
-      if (internacional(Lg)) sc -= 7.5;   // copas e internacionales nunca por delante de su liga («Go Ahead Eagles» de copa → «G.A. Eagles» de Eredivisie)
+      if (internacional(Lg)) sc = Math.max(1, sc - 7.5);   // copas e internacionales nunca por delante de su liga («Go Ahead Eagles» de copa → «G.A. Eagles» de Eredivisie)
       if (sc > bs || (sc === bs && (B.idx.get(i) || []).length > (B.idx.get(best) || []).length)) { bs = sc; best = i; }
     });
     return bs >= 1 ? best : null;
