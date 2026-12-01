@@ -100,7 +100,11 @@ export function mensaje(c, remates) {
     `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.50</b>. Por debajo de 1.50 no entres: a la larga no deja beneficio.`;
 }
 async function main() {
-  const key = process.env.API_FOOTBALL_KEY, tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  const key = (process.env.API_FOOTBALL_KEY || '').trim();
+  // Tolera claves pegadas con espacios, saltos de línea o texto delante («TOKEN = ...», «Id: ...»)
+  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
+  const chat = ((process.env.TELEGRAM_CHAT_ID || '').match(/-?\d{5,}/) || [''])[0];
+  console.log(`claves: API ${key ? 'sí' : 'NO'} · token ${tok ? 'con formato válido' : (process.env.TELEGRAM_BOT_TOKEN ? 'SIN formato válido (debe ser números:letras)' : 'NO')} · chat id ${chat ? 'sí' : (process.env.TELEGRAM_CHAT_ID ? 'SIN formato válido (solo números)' : 'NO')}`);
   if (!key) { console.log('Falta API_FOOTBALL_KEY'); process.exitCode = 1; return; }
   const fileSent = process.argv[2] || 'enviados.json';
   let enviados = {}; try { enviados = JSON.parse(fs.readFileSync(fileSent, 'utf8')); } catch {}
