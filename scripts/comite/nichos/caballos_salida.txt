@@ -1,0 +1,47 @@
+Carreras con dividendos: 150647  corredores: 1823218  años 2014 2026
+train: apostar a todos -> ganador ROI -25.4%  placé ROI -23.2%
+elige: apostar a todos -> ganador ROI -23.1%  placé ROI -22.4%
+test: apostar a todos -> ganador ROI -23.2%  placé ROI -23.0%
+
+Gradiente favorito->longshot (proxy: ranking ganancias/carrera, todas disciplinas):
+per        elige  test  train
+bet     k                    
+ret_plc 1  -17.8 -14.6  -16.8
+        2  -17.1 -16.4  -17.9
+        3  -19.5 -15.1  -18.9
+        4  -22.3 -19.8  -20.1
+        5  -23.9 -20.5  -22.0
+ret_win 1  -19.3 -16.8  -19.1
+        2  -19.1 -15.7  -19.6
+        3  -19.6 -13.0  -20.8
+        4  -19.5 -18.5  -22.7
+        5  -27.7 -18.4  -23.7
+per        elige  test  train
+bet     k                    
+ret_plc 1  -17.6 -15.5  -16.9
+        2  -19.3 -16.8  -18.4
+        3  -20.8 -17.2  -19.1
+        4  -21.9 -21.3  -21.6
+        5  -24.4 -21.8  -22.6
+ret_win 1  -20.7 -17.8  -21.5
+        2  -21.4 -17.9  -19.3
+        3  -21.8 -17.0  -21.3
+        4  -21.5 -18.0  -22.4
+        5  -23.4 -23.1  -24.8
+
+Candidatos (ROI>0 en train y en elige, z_elige>1.5):
+ninguno
+
+Top 10 por ROI en elige (para ver que queda en test):
+                                n_train  roi_train  n_elige  roi_elige  se_elige  n_test  roi_test  se_test
+rank    k disc         bet                                                                                 
+rk_wr   1 HAIE         ret_win   4910.0      -17.5   1040.0        1.5      10.9   685.0       0.7     15.2
+        5 STEEPLECHASE ret_win   3651.0       -9.5    735.0        0.9      15.7   506.0     -34.8     11.7
+        3 MONTE        ret_win   9468.0      -15.5   2086.0       -1.5      17.9  1344.0      -9.6     14.6
+        5 HAIE         ret_win   3076.0      -27.7    658.0       -6.1      16.1   434.0     -11.1     18.1
+rk_comb 4 STEEPLECHASE ret_win   4135.0      -18.0    812.0       -8.4      11.6   620.0      -3.7     13.8
+        3 STEEPLECHASE ret_win   4140.0      -13.8    812.0       -8.9       9.6   621.0     -25.3      9.1
+rk_wr   2 PLAT         ret_win  29816.0      -15.4   6718.0       -9.1       4.7  4474.0     -12.8      5.1
+rk_comb 5 MONTE        ret_win   8887.0      -25.4   1877.0       -9.3       9.5  1345.0     -30.3      9.9
+rk_gpr  2 HAIE         ret_win   6417.0      -17.7   1416.0       -9.7       6.9  1009.0     -30.0      7.3
+rk_wr   1 STEEPLECHASE ret_plc   4541.0      -14.3    951.0       -9.9       4.3   645.0     -19.8      4.5

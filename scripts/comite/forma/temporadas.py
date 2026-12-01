@@ -22,7 +22,7 @@ G["toda_forma"] = sorted(set(G["actual"] + G["anterior"] + G["reciente"] + [c fo
 def mkt(df, y):
     return {"yH": logit(df.pH.values), "yD": logit(df.pD.values), "yA": logit(df.pA.values), "yO": logit(df.pO.values), "y1": np.log(df.lamT.values)}[y]
 def xb(d, y): z = mkt(d, y); return np.c_[z] if y != "y1" else np.c_[z, np.exp(z)]
-res = {}
+res = {}; PREDS = []
 for S in (2021, 2022, 2023, 2024, 2025):
     a, b = f"{S}-07-01", f"{S+1}-07-01" if S < 2025 else "2026-12-01"
     rs = {}
@@ -31,6 +31,7 @@ for S in (2021, 2022, 2023, 2024, 2025):
         trall = d[d.fecha < a]; te = d[(d.fecha >= a) & (d.fecha < b)]
         cut = pd.Timestamp(a) - pd.Timedelta(days=365)
         tr, ca = trall[trall.fecha < cut], trall[trall.fecha >= cut]
+        if len(tr) < 3000: continue
         lr = LogisticRegression(C=1e6, max_iter=1000).fit(xb(trall, y), trall[y])
         pb = lr.predict_proba(xb(te, y))[:, 1]
         lr2 = LogisticRegression(C=1e6, max_iter=1000).fit(xb(tr, y), tr[y])
@@ -49,9 +50,16 @@ for S in (2021, 2022, 2023, 2024, 2025):
                         inicio_x1000=round(1000 * dd[early].mean(), 3), resto_x1000=round(1000 * dd[~early].mean(), 3), arboles=m.best_iteration_)
             if g == "toda_forma":
                 te = te.assign(pf=p, pb=pb)
+                PREDS.append(te[["fecha", "div"]].assign(y=y, S=S, pf=p, pb=pb, real=te[y].values))
                 # apuestas con reglas fijas
                 o, fcol, yy, sg = {"yH": ("oH", "fH", "yH", 1), "yD": ("oD", "fD", "yD", 1), "yA": ("oA", "fA", "yA", 1), "yO": ("oO", "fO", "yO", 1), "y1": (None, None, None, 0)}[y]
                 if o:
+                    # ¿la forma explica lo que el cierre justo (Pinnacle/Betfair sin margen) no explica?
+                    ok = te[fcol].notna()
+                    resid = (te[yy] - te[fcol])[ok]; dd_ = (te.pf - te.pb)[ok]
+                    up = resid[dd_ > 0]; dn = resid[dd_ <= 0]
+                    r["resid_vs_justo"] = dict(n=int(ok.sum()), exceso_apoya_pp=round(100 * up.mean(), 2), exceso_contradice_pp=round(100 * dn.mean(), 2),
+                                               dif_pp=round(100 * (up.mean() - dn.mean()), 2), ee_pp=round(100 * np.sqrt(up.var() / len(up) + dn.var() / len(dn)), 2))
                     v = te[(te[o] * te[fcol] - 1 >= 0)]
                     r["valor"] = roi_tab(v, yy, o); r["valor&forma_apoya"] = roi_tab(v[v.pf > v.pb], yy, o)
                     r["valor&forma_contradice"] = roi_tab(v[v.pf <= v.pb], yy, o)
@@ -64,3 +72,4 @@ for S in (2021, 2022, 2023, 2024, 2025):
         print(S, y, json.dumps(r, ensure_ascii=False), flush=True)
     res[f"{S}-{S+1}"] = rs
     json.dump(res, open(OUT, "w"), ensure_ascii=False, indent=1, default=str)
+    pd.concat(PREDS).to_pickle(OUT.replace(".json", "_pred.pkl"))
