@@ -1,0 +1,27 @@
+name: Prueba cuotas prepartido (API-Football)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY }}
+    steps:
+      - name: Casas disponibles y cuotas 1X2 de hoy
+        run: |
+          set -u
+          d=$(date -u +%F)
+          for b in 8 4 3; do
+            curl -s -m 30 -D h.txt -H "x-apisports-key: $(echo "$KEY" | tr -d '[:space:]')" "https://v3.football.api-sports.io/odds?date=$d&bookmaker=$b&bet=1" -o o$b.json
+            grep -i "x-ratelimit-requests-remaining" h.txt || true
+            node -e '
+              const j=JSON.parse(require("fs").readFileSync("o'$b'.json","utf8"));
+              console.log("casa '$b': errores", JSON.stringify(j.errors), "partidos", j.results, "páginas", JSON.stringify(j.paging));
+              for (const r of (j.response||[]).slice(0,3)) { const bk=r.bookmakers?.[0]; console.log("  ", r.fixture?.id, r.league?.name, bk?.name, JSON.stringify(bk?.bets?.[0]?.values), r.update); }'
+          done
