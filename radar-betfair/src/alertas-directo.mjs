@@ -49,7 +49,7 @@ export function buscarEquipo(B, nombre, pais) {
   if (conocido && !/world|europe|international/.test(P)) { const r = elegir(true); if (r != null) return r; }
   const r = elegir(false);
   if (r == null) return null;
-  if (P && !conocido) return B.nombres[r] === q ? r : null;   // país que no reconoce: solo nombre exacto
+  if (P && !/world|europe|international/.test(P)) return B.nombres[r] === q ? r : null;   // fuera de su país (o país desconocido): solo nombre exacto
   return B.nombres[r] === q || B.nombres[r].startsWith(q) || q.startsWith(B.nombres[r]) ? r : null;
 }
 const conHT = (p) => p[4] != null, g1 = (p) => p[4] + p[5];

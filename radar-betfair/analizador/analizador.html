@@ -797,7 +797,7 @@ td.r,th.r{text-align:right}
     };
     const conocido = P && FC.ligas.some((L) => fcNorm(L.pais) === P);
     let r = conocido && !/world|europe|international/.test(P) ? elegir(true) : null;
-    if (!r) { r = elegir(false); if (r && r.base < (P && !conocido ? 10 : 5)) r = null; }   // país que no reconoce: solo nombre exacto
+    if (!r) { r = elegir(false); if (r && r.base < (P && !/world|europe|international/.test(P) ? 10 : 5)) r = null; }   // fuera de su país (o país desconocido): solo nombre exacto
     if (!r) return null;
     if (r.base < 10) fcBuscar.aprox = (fcBuscar.aprox || new Set()).add(r.best);
     return r.best;
