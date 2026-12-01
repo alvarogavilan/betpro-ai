@@ -106,6 +106,13 @@ async function main() {
   const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
   // Diagnóstico sin mostrar valores: solo la forma de cada secreto
   const forma = (v) => v == null || v === '' ? 'vacío' : `${v.length} caracteres, ${v.includes(':') ? 'con' : 'sin'} «:», ${(v.match(/\d/g) || []).length} cifras, ${/\s/.test(v) ? 'con espacios' : 'sin espacios'}, ${/^https?:|t\.me/i.test(v) ? 'parece un enlace' : /^@/.test(v) ? 'parece un @usuario' : /^-?\d+$/.test(v.trim()) ? 'solo números' : 'texto'}`;
+  if (process.env.PRUEBA === '1') {
+    const v = process.env.DIAG_TOKEN_NUEVO || '', sinEsp = v.replace(/\s+/g, '');
+    const raros = [...sinEsp].map((ch, i) => /[A-Za-z0-9_:-]/.test(ch) ? null : `posición ${i}: U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).filter(Boolean);
+    const espacios = [...v].map((ch, i) => /\s/.test(ch) ? `${i}(U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')})` : null).filter(Boolean);
+    const m = sinEsp.match(/\d{6,}:[A-Za-z0-9_-]{20,}/);
+    console.log(`token: ${v.length} caracteres, sin espacios ${sinEsp.length}; espacios en ${espacios.join(', ') || 'ninguno'}; caracteres raros: ${raros.join(', ') || 'ninguno'}; parte usada ${m ? m[0].length : 0} caracteres; parte numérica ${(sinEsp.split(':')[0] || '').length} cifras y parte de letras ${(sinEsp.split(':')[1] || '').length}`);
+  }
   if (process.env.PRUEBA === '1') console.log(`BETPRO_ALERT_BOT_TOKEN: ${forma(process.env.DIAG_TOKEN_NUEVO)} · TELEGRAM_BOT_TOKEN (antiguo): ${forma(process.env.DIAG_TOKEN_VIEJO)}`);
   console.log(`claves: API ${key ? 'sí' : 'NO'} · token ${tok ? 'con formato válido' : (process.env.TELEGRAM_BOT_TOKEN ? 'SIN formato válido (debe ser números:letras)' : 'NO')} · chat id ${chat ? 'sí' : (process.env.TELEGRAM_CHAT_ID ? 'SIN formato válido (solo números)' : 'NO')}`);
   if (!key) { console.log('Falta API_FOOTBALL_KEY'); process.exitCode = 1; return; }
