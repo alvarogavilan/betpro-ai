@@ -5,7 +5,13 @@ on:
   # BETPRO_ALERT_BOT_TOKEN y BETPRO_ALERT_CHAT_ID (puestas por el usuario el 01/12/2026; se limpian espacios).
   schedule:
     - cron: '7,22,37,52 9-22 * * *'
+  # También lo lanza cada 15 minutos un servicio externo (cron-job.org), porque GitHub no ejecuta los horarios de este repositorio
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Mandar un Telegram de prueba (si/no)'
+        required: false
+        default: 'no'
   push:
     branches: [main]
     paths: ['.github/workflows/alertas-gol-1t.yml']
@@ -25,10 +31,10 @@ jobs:
       API_FOOTBALL_KEY: ${{ secrets.BETPRO_API_FOOTBALL_KEY || secrets.API_SPORTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-      # Al lanzarlo a mano o al cambiar este archivo se manda un Telegram de prueba
+      # Telegram de prueba solo si se lanza a mano con prueba = si
       DIAG_TOKEN_NUEVO: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
       DIAG_TOKEN_VIEJO: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      PRUEBA: ${{ github.event_name != 'schedule' && '1' || '0' }}
+      PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
