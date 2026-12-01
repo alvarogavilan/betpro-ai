@@ -6,8 +6,9 @@
 // Uso: API_FOOTBALL_KEY=… TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=… node src/empates.mjs [empates.json]
 import fs from 'node:fs';
 
-export const MIN_CUOTA = 2.0, MAX_CUOTA = 4.5, MAX_AVISOS_DIA = 6, APUESTA = 20;
+export const MIN_CUOTA = 2.0, MAX_CUOTA = 4.5, MAX_AVISOS_DIA = 10, APUESTA = 20;
 // Ligas preferidas primero (más probadas o que le gustan al usuario); el resto después.
+const AMERICA = /usa|united states|canada|mexico|brazil|argentina|chile|colombia|peru|uruguay|paraguay|ecuador|bolivia|venezuela|costa|guatemala|honduras|salvador|panama|jamaica|australia|new.zealand/i;
 const PRIORIDAD = /argentina|brazil|chile|colombia|uruguay|paraguay|peru|ecuador|bolivia|mexico|australia|new-zealand|new zealand|england|spain|italy|germany|france|portugal|netherlands|belgium|scotland|turkey|greece|romania|poland|austria|switzerland|denmark|sweden|norway|japan|china|usa/i;
 
 export function cuotas1x2(bookmakers, id) {
@@ -79,28 +80,44 @@ async function main() {
   };
   const ahora = Date.now(), hoy = new Date().toISOString().slice(0, 10);
   // 1) partidos del día (1 consulta al día)
-  if (st.dia !== hoy) {
+  if (st.dia !== hoy || st.version !== 2) {
     const j = await get(`/fixtures?date=${hoy}`);
     st.partidos = (j.response || []).filter((f) => f.fixture?.status?.short === 'NS' && !/women|u1\d|u2\d|youth|reserve/i.test(`${f.league?.name} ${f.teams?.home?.name} ${f.teams?.away?.name}`))
-      .map((f) => ({ id: f.fixture.id, ko: f.fixture.date, liga: `${f.league.country} - ${f.league.name}`, local: f.teams.home.name, visit: f.teams.away.name }));
-    st.dia = hoy; st.avisosHoy = 0;
+      .map((f) => ({ id: f.fixture.id, ko: f.fixture.date, liga: `${f.league.country} - ${f.league.name}`, lid: f.league.id, temp: f.league.season, local: f.teams.home.name, visit: f.teams.away.name }));
+    if (st.dia !== hoy) st.avisosHoy = 0;
+    st.dia = hoy; st.version = 2;
     for (const k of Object.keys(st.revisados)) if (ahora - st.revisados[k] > 3 * 86400_000) delete st.revisados[k];
     console.log(`partidos de hoy: ${st.partidos.length}`);
   }
   // 2) los que empiezan en 40-80 minutos: cuotas de Bet365 y Pinnacle (1 consulta por partido; reserva consultas para el directo)
-  const ventana = (st.partidos || []).filter((f) => { const m = (Date.parse(f.ko) - ahora) / 60000; return m >= 40 && m <= 80 && !st.revisados[f.id]; })
-    .sort((a, b) => (PRIORIDAD.test(b.liga) - PRIORIDAD.test(a.liga)));
-  const maxRev = quedan > 45 ? 4 : quedan > 30 ? 2 : 0;
-  console.log(`en la ventana: ${ventana.length} · se revisan ${Math.min(maxRev, ventana.length)} · quedan ${quedan} consultas`);
-  for (const f of ventana.slice(0, maxRev)) {
-    st.revisados[f.id] = ahora;
-    let v = null;
-    try { const j = await get(`/odds?fixture=${f.id}`); v = valor1x2(j.response?.[0]?.bookmakers); } catch (e) { console.log('sin cuotas', e.message); }
-    const ver = v?.ninguna ? v.mejor : v;
-    console.log(`${f.liga} · ${f.local} – ${f.visit}: ${ver ? `${ver.k} Bet365 ${ver.cuota} · justa ${ver.justa} · valor ${(ver.valor * 100).toFixed(1)} %${v.ninguna ? ' (no llega)' : ' → AVISO'}` : 'sin Bet365 o sin Pinnacle'}`);
-    if (v && !v.ninguna && (st.avisosHoy || 0) < MAX_AVISOS_DIA) {
-      await enviar(mensaje1x2(f, v)); st.avisosHoy = (st.avisosHoy || 0) + 1;
-      st.hist.push({ id: f.id, ko: f.ko, liga: f.liga, partido: `${f.local} – ${f.visit}`, k: v.k, b365D: v.cuota, justa: v.justa, valor: v.valor, res: null });
+  const ventana = (st.partidos || []).filter((f) => { const m = (Date.parse(f.ko) - ahora) / 60000; return m >= 40 && m <= 80 && !st.revisados[f.id]; });
+  // Una consulta trae las cuotas de TODOS los partidos de esa liga ese día: se agrupa por liga (América y Oceanía primero)
+  const grupos = new Map();
+  for (const f of ventana) { const k = `${f.lid}|${f.temp}`; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(f); }
+  const peso = (fs) => (AMERICA.test(fs[0].liga) ? 2 : 0) + (PRIORIDAD.test(fs[0].liga) ? 1 : 0) + fs.length / 100;
+  const orden = [...grupos.values()].sort((a, b) => peso(b) - peso(a));
+  const noche = new Date().getUTCHours() >= 22 || new Date().getUTCHours() < 4;
+  const maxCons = quedan > 45 ? (noche ? 8 : 5) : quedan > 30 ? 3 : quedan > 22 ? 1 : 0;
+  console.log(`en la ventana: ${ventana.length} partidos en ${grupos.size} ligas · consultas para cuotas: ${maxCons} · quedan ${quedan}`);
+  let usadas = 0;
+  for (const fs of orden) {
+    if (usadas >= maxCons) break;
+    const porId = new Map();
+    for (let page = 1; page <= 2 && usadas < maxCons; page++) {
+      let j = null;
+      try { j = await get(`/odds?league=${fs[0].lid}&season=${fs[0].temp}&date=${hoy}&page=${page}`); usadas++; } catch (e) { console.log('sin cuotas', e.message); break; }
+      for (const r of j.response || []) porId.set(r.fixture?.id, r.bookmakers);
+      if (fs.every((f) => porId.has(f.id)) || (j.paging?.total || 1) <= page) break;
+    }
+    for (const f of fs) {
+      st.revisados[f.id] = ahora;
+      const v = valor1x2(porId.get(f.id));
+      const ver = v?.ninguna ? v.mejor : v;
+      console.log(`${f.liga} · ${f.local} – ${f.visit}: ${ver ? `${ver.k} Bet365 ${ver.cuota} · justa ${ver.justa} · valor ${(ver.valor * 100).toFixed(1)} %${v.ninguna ? ' (no llega)' : ' → AVISO'}` : 'sin Bet365 o sin Pinnacle'}`);
+      if (v && !v.ninguna && (st.avisosHoy || 0) < MAX_AVISOS_DIA) {
+        await enviar(mensaje1x2(f, v)); st.avisosHoy = (st.avisosHoy || 0) + 1;
+        st.hist.push({ id: f.id, ko: f.ko, liga: f.liga, partido: `${f.local} – ${f.visit}`, k: v.k, b365D: v.cuota, justa: v.justa, valor: v.valor, res: null });
+      }
     }
   }
   // 3) resultados de los avisados (1 consulta para hasta 20 partidos acabados)
