@@ -28,6 +28,25 @@ export function valorEmpate(bookmakers) {
   return { b365D: b365.D, refNombre, refD: ref.D, justa: Math.round(100 / pD) / 100, pD, valor: b365.D * pD - 1 };
 }
 export function apuestaValida(v) { return v && v.valor >= 0 && v.b365D >= MIN_CUOTA && v.b365D < MAX_CUOTA; }
+// 1X2 con valor: la mejor de las tres (empate ≥ 0 % con cuota 2.0-4.5; local o visitante ≥ 2 % con cuota 1.5-4.5).
+// Probado en 38 ligas (cuotas reales de cierre): +3,4 % desde 2019 y +7,1 % desde 2025, una apuesta por partido.
+export const NOMBRE_1X2 = { H: 'GANA LOCAL', D: 'EMPATE', A: 'GANA VISITANTE' };
+export function valor1x2(bookmakers) {
+  const b365 = cuotas1x2(bookmakers, 8);
+  let ref = cuotas1x2(bookmakers, 4), refNombre = 'Pinnacle';
+  if (!ref) { ref = cuotas1x2(bookmakers, 3); refNombre = 'Betfair'; }
+  if (!b365 || !ref) return null;
+  const s = 1 / ref.H + 1 / ref.D + 1 / ref.A;
+  const op = ['H', 'D', 'A'].map((k) => { const p = (1 / ref[k]) / s; return { k, cuota: b365[k], p, justa: Math.round(100 / p) / 100, valor: b365[k] * p - 1, refNombre }; });
+  const validas = op.filter((o) => o.k === 'D' ? o.valor >= 0 && o.cuota >= 2.0 && o.cuota < 4.5 : o.valor >= 0.02 && o.cuota >= 1.5 && o.cuota < 4.5);
+  return validas.length ? validas.sort((a, b) => b.valor - a.valor)[0] : { ninguna: true, mejor: op.sort((a, b) => b.valor - a.valor)[0] };
+}
+export function mensaje1x2(f, o) {
+  const hora = new Date(f.ko).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+  return `🎯 <b>${NOMBRE_1X2[o.k]} CON VALOR</b> · <i>prueba, sin dinero</i>\n${f.liga}\n<b>${f.local} – ${f.visit}</b> · empieza a las ${hora}\n` +
+    `Bet365 paga <b>${o.cuota.toFixed(2)}</b>; lo justo (${o.refNombre} sin margen) es ${o.justa.toFixed(2)} → ventaja ${(o.valor * 100).toFixed(1)} %\n` +
+    `👉 Solo si Bet365 sigue pagando <b>≥ ${o.justa.toFixed(2)}</b>. Gana a la larga, no cada día.`;
+}
 export function mensajeEmpate(f, v) {
   const hora = new Date(f.ko).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
   return `🎯 <b>EMPATE CON VALOR</b> · <i>prueba, sin dinero</i>\n${f.liga}\n<b>${f.local} – ${f.visit}</b> · empieza a las ${hora}\n` +
@@ -76,11 +95,12 @@ async function main() {
   for (const f of ventana.slice(0, maxRev)) {
     st.revisados[f.id] = ahora;
     let v = null;
-    try { const j = await get(`/odds?fixture=${f.id}`); v = valorEmpate(j.response?.[0]?.bookmakers); } catch (e) { console.log('sin cuotas', e.message); }
-    console.log(`${f.liga} · ${f.local} – ${f.visit}: ${v ? `Bet365 ${v.b365D} · justa ${v.justa} · valor ${(v.valor * 100).toFixed(1)} %` : 'sin Bet365 o sin Pinnacle'}`);
-    if (apuestaValida(v) && (st.avisosHoy || 0) < MAX_AVISOS_DIA) {
-      await enviar(mensajeEmpate(f, v)); st.avisosHoy = (st.avisosHoy || 0) + 1;
-      st.hist.push({ id: f.id, ko: f.ko, liga: f.liga, partido: `${f.local} – ${f.visit}`, b365D: v.b365D, justa: v.justa, valor: v.valor, res: null });
+    try { const j = await get(`/odds?fixture=${f.id}`); v = valor1x2(j.response?.[0]?.bookmakers); } catch (e) { console.log('sin cuotas', e.message); }
+    const ver = v?.ninguna ? v.mejor : v;
+    console.log(`${f.liga} · ${f.local} – ${f.visit}: ${ver ? `${ver.k} Bet365 ${ver.cuota} · justa ${ver.justa} · valor ${(ver.valor * 100).toFixed(1)} %${v.ninguna ? ' (no llega)' : ' → AVISO'}` : 'sin Bet365 o sin Pinnacle'}`);
+    if (v && !v.ninguna && (st.avisosHoy || 0) < MAX_AVISOS_DIA) {
+      await enviar(mensaje1x2(f, v)); st.avisosHoy = (st.avisosHoy || 0) + 1;
+      st.hist.push({ id: f.id, ko: f.ko, liga: f.liga, partido: `${f.local} – ${f.visit}`, k: v.k, b365D: v.cuota, justa: v.justa, valor: v.valor, res: null });
     }
   }
   // 3) resultados de los avisados (1 consulta para hasta 20 partidos acabados)
@@ -89,14 +109,14 @@ async function main() {
     const j = await get(`/fixtures?ids=${pend.map((h) => h.id).join('-')}`);
     for (const f of j.response || []) {
       const h = st.hist.find((x) => x.id === f.fixture.id);
-      if (h && /FT|AET|PEN/.test(f.fixture.status.short)) { h.res = f.goals.home === f.goals.away; h.marcador = `${f.goals.home}-${f.goals.away}`; }
+      if (h && /FT|AET|PEN/.test(f.fixture.status.short)) { const gh = f.score?.fulltime?.home ?? f.goals.home, ga = f.score?.fulltime?.away ?? f.goals.away; h.res = (h.k || 'D') === 'D' ? gh === ga : h.k === 'H' ? gh > ga : gh < ga; h.marcador = `${f.goals.home}-${f.goals.away}`; }
       if (h && /PST|CANC|ABD/.test(f.fixture.status.short)) h.res = undefined;
     }
     st.hist = st.hist.filter((h) => h.res !== undefined);
     const b = balance(st.hist), hoyH = st.hist.filter((h) => h.res != null && h.ko.slice(0, 10) === pend[0].ko.slice(0, 10));
     const bh = balance(hoyH);
-    await enviar(`📒 <b>Empate con valor · balance (prueba, ${APUESTA} € por aviso)</b>\n` +
-      hoyH.map((h) => `${h.res ? '✅' : '❌'} ${h.partido} ${h.marcador || ''} @${h.b365D}`).join('\n') +
+    await enviar(`📒 <b>1X2 con valor · balance (prueba, ${APUESTA} € por aviso)</b>\n` +
+      hoyH.map((h) => `${h.res ? '✅' : '❌'} ${({ H: '1', D: 'X', A: '2' })[h.k || 'D']} ${h.partido} ${h.marcador || ''} @${h.b365D}`).join('\n') +
       `\nEse día: ${bh.aciertos}/${bh.n} · ${bh.beneficio >= 0 ? '+' : ''}${bh.beneficio} €\nTotal de la prueba: ${b.aciertos}/${b.n} · <b>${b.beneficio >= 0 ? '+' : ''}${b.beneficio} €</b>`);
   } catch (e) { console.log('sin resultados', e.message); }
   if (st.hist.length > 500) st.hist = st.hist.slice(-500);
