@@ -1,0 +1,97 @@
+{
+ "gol 1ª parte": {
+  "solo Bet365": {
+   "error": 0.59407
+  },
+  "Bet365 + forma": {
+   "error": 0.59487
+  },
+  "top10% donde la forma más sube": {
+   "n": 1033,
+   "real": 68.6,
+   "bet365": 68.3
+  },
+  "top5% donde la forma más sube": {
+   "n": 517,
+   "real": 66.5,
+   "bet365": 67.4
+  },
+  "top2% donde la forma más sube": {
+   "n": 207,
+   "real": 66.2,
+   "bet365": 66.3
+  }
+ },
+ "empate": {
+  "solo Bet365": {
+   "error": 0.56373
+  },
+  "Bet365 + forma": {
+   "error": 0.56341
+  },
+  "top10% donde la forma más sube": {
+   "n": 1033,
+   "real": 28.3,
+   "bet365": 26.4
+  },
+  "top5% donde la forma más sube": {
+   "n": 517,
+   "real": 30.2,
+   "bet365": 26.6
+  },
+  "top2% donde la forma más sube": {
+   "n": 207,
+   "real": 28.0,
+   "bet365": 26.8
+  },
+  "empate con valor (todos)": {
+   "n": 338,
+   "acierto": 29.9,
+   "roi": 3.7
+  },
+  "empate con valor + la forma lo apoya": {
+   "n": 220,
+   "acierto": 30.9,
+   "roi": 6.3
+  },
+  "empate con valor + la forma lo contradice": {
+   "n": 118,
+   "acierto": 28.0,
+   "roi": -1.1
+  }
+ },
+ "empate_forma_apuesta": {
+  "top20": {
+   "n": 2066,
+   "acierto": 27.7,
+   "cuota": 3.61,
+   "roi": -3.2,
+   "por_dia": 7.3,
+   "meses_verdes": "7/14"
+  },
+  "top10": {
+   "n": 1033,
+   "acierto": 28.3,
+   "cuota": 3.53,
+   "roi": -2.0,
+   "por_dia": 4.4,
+   "meses_verdes": "8/14"
+  },
+  "top5": {
+   "n": 517,
+   "acierto": 30.2,
+   "cuota": 3.49,
+   "roi": 3.2,
+   "por_dia": 2.7,
+   "meses_verdes": "8/14"
+  },
+  "top2": {
+   "n": 207,
+   "acierto": 28.0,
+   "cuota": 3.41,
+   "roi": -3.7,
+   "por_dia": 1.8,
+   "meses_verdes": "5/14"
+  }
+ }
+}
