@@ -13,3 +13,10 @@ test('valor del empate: Bet365 frente a Pinnacle sin margen', () => {
   assert.match(txt, /EMPATE CON VALOR/); assert.match(txt, /prueba/);
   assert.deepEqual(balance([{ res: true, b365D: 3.5 }, { res: false, b365D: 3.2 }, { res: null, b365D: 3 }]), { n: 2, aciertos: 1, beneficio: 30 });
 });
+test('1X2 con valor: elige la mejor de las tres y exige 2 % en local/visitante', async () => {
+  const { valor1x2, mensaje1x2 } = await import('../src/empates.mjs');
+  const v = valor1x2([bk(8, 2.30, 3.30, 3.40), bk(4, 2.15, 3.45, 3.60)]);
+  assert.equal(v.k, 'H'); assert.ok(v.valor >= 0.02);
+  assert.ok(valor1x2([bk(8, 2.10, 3.30, 3.40), bk(4, 2.15, 3.45, 3.60)]).ninguna);
+  assert.match(mensaje1x2({ ko: '2026-12-02T19:00:00Z', liga: 'L', local: 'A', visit: 'B' }, v), /GANA LOCAL CON VALOR/);
+});

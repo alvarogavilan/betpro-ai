@@ -2,6 +2,12 @@
 import json
 R = json.load(open("resultados_definitivo.json", encoding="utf-8"))
 AF = json.load(open("resultados_afinado.json", encoding="utf-8"))
+SIT = json.load(open("../busqueda/resultados_situaciones.json", encoding="utf-8"))["general"]
+def celda(m, g):
+    x = SIT.get(f"{m}|{g}")
+    if not x or x["n"] < 300: return "<td>—</td>"
+    return f'<td>{x["pct"]:.0f} %<br><small class="sub">≥ {x["cuota_justa"]*1.05:.2f}</small></td>'
+filas_sit = "".join(f"<tr><td>min {m}</td>" + "".join(celda(m, g) for g in range(4)) + "</tr>" for m in (10, 12, 14, 16, 18, 20, 22, 25, 28, 30, 33, 35))
 def _c(x): return "pos" if (x or 0) >= 0 else "neg"
 filas_af = "".join(f'<tr><td>{f["nombre"]}</td><td>{f["h2"]["apuestas"]}</td><td>{f["h2"]["acierto"]} %</td><td class="{_c(f["h2"]["roi"])}">{f["h2"]["roi"]:+} %</td><td>{f["t"]["apuestas"]}</td><td>{f["t"]["acierto"]} %</td><td class="{_c(f["t"]["roi"])}">{f["t"]["roi"]:+} %</td></tr>' for f in AF["filas"])
 base = open("calendario_ficticias.html", encoding="utf-8").read()
@@ -31,6 +37,7 @@ body = f"""<div class="w">
 <div class="curva"><div class="mh"><h2>Beneficio acumulado</h2><small class="sub" id="fin"></small></div><div id="svg"></div></div>
 <div class="ley"><span><em style="background:var(--win)"></em>día muy bueno</span><span><em style="background:var(--win2)"></em>día ganado</span><span><em style="background:var(--loss2)"></em>día perdido</span><span><em style="background:var(--loss)"></em>día muy malo</span><span><em style="background:var(--zero)"></em>sin apuestas</span></div>
 <div class="meses" id="meses"></div>
+<div class="tabla"><div class="mh"><h2>En directo: ¿habrá otro gol antes del descanso?</h2></div><p class="sub" style="margin:6px 0 10px">207.000 partidos de 244 ligas. Arriba, cuántas veces hubo otro gol antes del descanso; abajo, la cuota mínima para entrar (5 % por encima de la justa). Si Bet365 paga menos, no hay valor. Ejemplo: 2 goles en el minuto 14 → 62 % → solo si paga 1.68 o más.</p><table><thead><tr><th>Minuto</th><th>0 goles</th><th>1 gol</th><th>2 goles</th><th>3 goles</th></tr></thead><tbody>{filas_sit}</tbody></table><p class="sub" style="margin-top:10px">Un 2-1 temprano sube la probabilidad de otro gol solo unos 5 puntos, y la cuota de antes del partido ya lo tenía casi todo en cuenta. Donde más se nota es con 2 goles hacia el minuto 20-25: 2,5-3,6 puntos más de lo que decía esa cuota.</p></div>
 <div class="tabla"><div class="mh"><h2>Búsqueda exhaustiva: qué funciona y qué no</h2></div><p class="sub" style="margin:6px 0 10px">55.968 partidos de 22 ligas europeas (2019-2026) con las cuotas reales de Bet365. Todo se elige con datos anteriores y se comprueba a ciegas en 2026. Rentab. = ganancia por cada 100 € apostados.</p><table><thead><tr><th>Idea</th><th>Apuestas</th><th>Rentab. total</th><th>2026</th><th>¿Sirve?</th></tr></thead><tbody>
 <tr><td>Gol 1ª parte, entrar a 1.50 (regla de los avisos)</td><td>2.837</td><td class="neg">−0,3 %</td><td class="neg">−1,5 %</td><td>No: empata con la casa</td></tr>
 <tr><td>Gol 1ª parte solo cuando el método ve más que Bet365</td><td>3.329</td><td class="neg">−10,8 %</td><td class="neg">−10,9 %</td><td>No: cuando discrepan acierta Bet365</td></tr>
@@ -41,6 +48,7 @@ body = f"""<div class="w">
 <tr><td>Empate con valor + la forma lo apoya (filtro)</td><td>220</td><td>—</td><td class="pos">+6,3 % (frente a +3,7 % sin filtro)</td><td>Sí, como filtro del empate</td></tr>
 <tr><td>Empate con valor fuera de Europa (Argentina, Brasil, México, EE. UU., China, Rumanía, Austria, Polonia…)</td><td>167</td><td class="pos">+16,5 %</td><td>—</td><td>Prometedor, aún pocas apuestas</td></tr>
 <tr><td>¿Hay años buenos y malos que se puedan prever? (8 años, 38 ligas)</td><td>4.086</td><td>—</td><td>—</td><td>No: la diferencia entre años es la que da el azar (38 %)</td></tr>
+<tr><td>1X2 con valor (local o visitante ≥ 2 %, empate ≥ 0 %), una por partido, 38 ligas</td><td>4.686</td><td class="pos">+3,4 %</td><td class="pos">+7,1 % (desde 2025)</td><td>Sí: más apuestas al día</td></tr>
 <tr><td><b>Empate cuando Bet365 paga más que lo justo de Pinnacle/Betfair justo antes del partido</b></td><td>3.465</td><td class="pos">+6,2 %</td><td class="pos">+9,7 %</td><td><b>Sí: 6 de 8 temporadas en verde</b></td></tr>
 </tbody></table><p class="sub" style="margin-top:10px">El único filón que aguanta todas las pruebas es el del empate. Bet365 tarda en ajustar el precio del empate en la última hora antes del partido. Con cuotas de horas antes ya no funciona, así que hay que comparar las dos casas cerca del inicio.</p></div>
 <div class="tabla"><div class="mh"><h2>Afinado con cuotas reales de Bet365</h2></div><p class="sub" style="margin:6px 0 10px">{AF["cruzados"]:,} partidos de la prueba cruzados con la cuota real de Bet365 antes del partido (22 ligas europeas). Con ella se calcula la cuota en directo minuto a minuto y se entra al llegar a 1.50. Columna «Rentab.» = ganancia por cada 100 € apostados. Los filtros se eligen con jul-dic 2025 y se comprueban a ciegas en 2026.</p><table><thead><tr><th>Filtro</th><th>Ap. 2025</th><th>Acierto</th><th>Rentab.</th><th>Ap. 2026</th><th>Acierto</th><th>Rentab.</th></tr></thead><tbody>{filas_af}</tbody></table><p class="sub" style="margin-top:10px">Cuanto más «ve» el método por encima de Bet365, peor le va: cuando discrepan, acierta Bet365. Las únicas filas en verde tienen menos de 30 apuestas y cambian de signo de un periodo a otro, así que son suerte, no un filón.</p></div>
