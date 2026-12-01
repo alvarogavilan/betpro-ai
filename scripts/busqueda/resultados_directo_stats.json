@@ -1,0 +1,244 @@
+{
+ "12": {
+  "casos": 905,
+  "real": 59.4,
+  "esperado_bet365": 60.6,
+  "logloss_bet365": 0.6699,
+  "logloss_con_directo": 0.6798,
+  "top5": {
+   "n": 45,
+   "acierto": 64.4,
+   "modelo": 74.2,
+   "bet365_prepartido": 69.8
+  },
+  "top10": {
+   "n": 90,
+   "acierto": 62.2,
+   "modelo": 71.6,
+   "bet365_prepartido": 68.1
+  },
+  "top20": {
+   "n": 181,
+   "acierto": 61.9,
+   "modelo": 68.7,
+   "bet365_prepartido": 66.1
+  },
+  "top33": {
+   "n": 298,
+   "acierto": 63.1,
+   "modelo": 66.5,
+   "bet365_prepartido": 64.5
+  },
+  "reglas": {
+   "≥ 3 remates, ≥ 1 a puerta": {
+    "n": 267,
+    "acierto": 62.5,
+    "bet365": 61.3
+   },
+   "xG ≥ 0.4": {
+    "n": 87,
+    "acierto": 63.2,
+    "bet365": 62.3
+   },
+   "xG ≥ 0.6": {
+    "n": 36,
+    "acierto": 63.9,
+    "bet365": 62.5
+   },
+   "≥ 5 remates": {
+    "n": 91,
+    "acierto": 63.7,
+    "bet365": 62.7
+   },
+   "0 remates": {
+    "n": 82,
+    "acierto": 57.3,
+    "bet365": 59.6
+   },
+   "Bet365 ≥ 70 % y xG ≥ 0.4": {
+    "n": 8,
+    "acierto": 87.5,
+    "bet365": 73.9
+   }
+  }
+ },
+ "15": {
+  "casos": 839,
+  "real": 56.3,
+  "esperado_bet365": 57.3,
+  "logloss_bet365": 0.6801,
+  "logloss_con_directo": 0.6929,
+  "top5": {
+   "n": 41,
+   "acierto": 58.5,
+   "modelo": 70.8,
+   "bet365_prepartido": 67.1
+  },
+  "top10": {
+   "n": 83,
+   "acierto": 61.4,
+   "modelo": 68.1,
+   "bet365_prepartido": 64.7
+  },
+  "top20": {
+   "n": 167,
+   "acierto": 58.7,
+   "modelo": 65.1,
+   "bet365_prepartido": 62.4
+  },
+  "top33": {
+   "n": 276,
+   "acierto": 58.7,
+   "modelo": 62.8,
+   "bet365_prepartido": 61.1
+  },
+  "reglas": {
+   "≥ 3 remates, ≥ 1 a puerta": {
+    "n": 354,
+    "acierto": 56.2,
+    "bet365": 57.9
+   },
+   "xG ≥ 0.4": {
+    "n": 120,
+    "acierto": 62.5,
+    "bet365": 58.7
+   },
+   "xG ≥ 0.6": {
+    "n": 46,
+    "acierto": 63.0,
+    "bet365": 58.9
+   },
+   "≥ 5 remates": {
+    "n": 182,
+    "acierto": 62.1,
+    "bet365": 58.2
+   },
+   "0 remates": {
+    "n": 47,
+    "acierto": 61.7,
+    "bet365": 56.3
+   },
+   "Bet365 ≥ 70 % y xG ≥ 0.4": {
+    "n": 7,
+    "acierto": 100.0,
+    "bet365": 72.8
+   }
+  }
+ },
+ "20": {
+  "casos": 736,
+  "real": 50.1,
+  "esperado_bet365": 51.6,
+  "logloss_bet365": 0.6877,
+  "logloss_con_directo": 0.7055,
+  "top5": {
+   "n": 36,
+   "acierto": 52.8,
+   "modelo": 67.0,
+   "bet365_prepartido": 61.6
+  },
+  "top10": {
+   "n": 73,
+   "acierto": 52.1,
+   "modelo": 63.7,
+   "bet365_prepartido": 58.7
+  },
+  "top20": {
+   "n": 147,
+   "acierto": 49.7,
+   "modelo": 60.3,
+   "bet365_prepartido": 56.2
+  },
+  "top33": {
+   "n": 242,
+   "acierto": 52.9,
+   "modelo": 57.8,
+   "bet365_prepartido": 55.1
+  },
+  "reglas": {
+   "≥ 3 remates, ≥ 1 a puerta": {
+    "n": 429,
+    "acierto": 49.7,
+    "bet365": 51.9
+   },
+   "xG ≥ 0.4": {
+    "n": 187,
+    "acierto": 58.3,
+    "bet365": 52.4
+   },
+   "xG ≥ 0.6": {
+    "n": 75,
+    "acierto": 52.0,
+    "bet365": 52.4
+   },
+   "≥ 5 remates": {
+    "n": 303,
+    "acierto": 53.1,
+    "bet365": 52.4
+   },
+   "0 remates": {
+    "n": 9,
+    "acierto": 77.8,
+    "bet365": 49.7
+   }
+  }
+ },
+ "25": {
+  "casos": 638,
+  "real": 42.5,
+  "esperado_bet365": 45.0,
+  "logloss_bet365": 0.6786,
+  "logloss_con_directo": 0.6897,
+  "top5": {
+   "n": 31,
+   "acierto": 38.7,
+   "modelo": 56.8,
+   "bet365_prepartido": 53.3
+  },
+  "top10": {
+   "n": 63,
+   "acierto": 34.9,
+   "modelo": 53.4,
+   "bet365_prepartido": 51.8
+  },
+  "top20": {
+   "n": 127,
+   "acierto": 42.5,
+   "modelo": 50.6,
+   "bet365_prepartido": 49.5
+  },
+  "top33": {
+   "n": 210,
+   "acierto": 43.3,
+   "modelo": 48.5,
+   "bet365_prepartido": 48.3
+  },
+  "reglas": {
+   "≥ 3 remates, ≥ 1 a puerta": {
+    "n": 453,
+    "acierto": 41.3,
+    "bet365": 45.2
+   },
+   "xG ≥ 0.4": {
+    "n": 230,
+    "acierto": 43.5,
+    "bet365": 45.8
+   },
+   "xG ≥ 0.6": {
+    "n": 115,
+    "acierto": 40.9,
+    "bet365": 46.2
+   },
+   "≥ 5 remates": {
+    "n": 394,
+    "acierto": 41.6,
+    "bet365": 45.4
+   },
+   "0 remates": {
+    "n": 3,
+    "acierto": 66.7,
+    "bet365": 44.7
+   }
+  }
+ }
+}
