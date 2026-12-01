@@ -1435,6 +1435,13 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
   function renderPicks(d) {
     const out = $('picksOut'); out.textContent = '';
     if (!d || !Array.isArray(d.picks) || !d.picks.length) { out.append(el('p', { className: 'note', textContent: 'Todavía no hay picks para hoy. Se generan solos cada mañana.' })); return; }
+    // Solo los partidos de HOY (hora de España), ordenados por hora de inicio
+    const diaMad = (x) => new Date(x).toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' });
+    const hoyMad = diaMad(Date.now());
+    const deHoy = d.picks.filter((p) => diaMad(p.inicio) === hoyMad).sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
+    const otros = d.picks.length - deHoy.length;
+    if (!deHoy.length) { out.append(el('p', { className: 'note', textContent: `Hoy no hay partidos que cumplan el método.${otros ? ` Hay ${otros} para mañana: aparecerán aquí mañana.` : ''}` })); return; }
+    d = { ...d, picks: deHoy };
     const t = el('table');
     t.append(el('tr', {}, el('th', { textContent: 'Hora · partido' }), el('th', { className: 'r', textContent: 'Gol 1ª' }), el('th', { className: 'r', textContent: 'Prepartido' }), el('th', { className: 'r', textContent: 'Entrar (si 0-0)' })));
     for (const p of d.picks) {
@@ -1445,7 +1452,7 @@ En tenis las cuotas son de ganar el partido. Si un dato no se ve, null.`, { imag
         el('td', { className: 'r num', textContent: p.apta === false ? 'No apta (<75 %)' : (p.minutoCuota150 != null ? `${p.apta ? '✅ ' : ''}1.50 ≈ min ${p.minutoCuota150}\n1.60 ≈ min ${p.minutoCuota160 ?? '—'}` : '—') })));
     }
     out.append(el('div', { className: 'scroll' }, t));
-    out.append(el('p', { className: 'note', textContent: `Actualizado ${new Date(d.generado).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}. Las cuotas son aproximadas: comprueba siempre la de Bet365 antes de entrar.` }));
+    out.append(el('p', { className: 'note', textContent: `Solo partidos de hoy${otros ? ` (${otros} más para mañana, saldrán mañana)` : ''}. Actualizado ${new Date(d.generado).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}. Las cuotas son aproximadas: comprueba siempre la de Bet365 antes de entrar.` }));
   }
   function renderSeguras(d) {
     const out = $('segurasOut'); out.textContent = '';
