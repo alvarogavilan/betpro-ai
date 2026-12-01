@@ -4,7 +4,7 @@ on:
   # Cada 15 minutos de 09:00 a 22:45 UTC (10:00-23:45 en España). Claves: BETPRO_API_FOOTBALL_KEY,
   # BETPRO_ALERT_BOT_TOKEN y BETPRO_ALERT_CHAT_ID (puestas por el usuario el 01/12/2026; se limpian espacios).
   schedule:
-    - cron: '*/15 9-22 * * *'
+    - cron: '7,22,37,52 9-22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
