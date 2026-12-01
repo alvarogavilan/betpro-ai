@@ -15,8 +15,13 @@ test('valor del empate: Bet365 frente a Pinnacle sin margen', () => {
 });
 test('1X2 con valor: elige la mejor de las tres y exige 2 % en local/visitante', async () => {
   const { valor1x2, mensaje1x2 } = await import('../src/empates.mjs');
-  const v = valor1x2([bk(8, 2.30, 3.30, 3.40), bk(4, 2.15, 3.45, 3.60)]);
-  assert.equal(v.k, 'H'); assert.ok(v.valor >= 0.02);
+  const v = valor1x2([bk(8, 2.40, 3.30, 3.40), bk(4, 2.15, 3.45, 3.60)]);
+  assert.equal(v.k, 'H'); assert.ok(v.valor >= 0.04);
   assert.ok(valor1x2([bk(8, 2.10, 3.30, 3.40), bk(4, 2.15, 3.45, 3.60)]).ninguna);
+  assert.ok(valor1x2([bk(8, 2.00, 3.30, 4.20), bk(4, 2.15, 3.45, 3.60)]).ninguna);          // visitante con valor: no se usa
+  // sin Pinnacle ni Betfair: media de 4 casas; empate necesita ≥ 2 %
+  const media = [bk(8, 2.4, 3.7, 2.9), bk(11, 2.45, 3.3, 3.0), bk(16, 2.5, 3.25, 2.95), bk(6, 2.4, 3.35, 3.05), bk(1, 2.5, 3.3, 2.9)];
+  const vm = valor1x2(media); assert.equal(vm.k, 'D'); assert.match(vm.refNombre, /media de 4 casas/);
+  assert.equal(valor1x2(media.slice(0, 4)), null);                                           // con 3 casas no basta
   assert.match(mensaje1x2({ ko: '2026-12-02T19:00:00Z', liga: 'L', local: 'A', visit: 'B' }, v), /GANA LOCAL CON VALOR/);
 });
