@@ -29,17 +29,25 @@ export function valorEmpate(bookmakers) {
   return { b365D: b365.D, refNombre, refD: ref.D, justa: Math.round(100 / pD) / 100, pD, valor: b365.D * pD - 1 };
 }
 export function apuestaValida(v) { return v && v.valor >= 0 && v.b365D >= MIN_CUOTA && v.b365D < MAX_CUOTA; }
-// 1X2 con valor: la mejor de las tres (empate ≥ 0 % con cuota 2.0-4.5; local o visitante ≥ 2 % con cuota 1.5-4.5).
-// Probado en 38 ligas (cuotas reales de cierre): +3,4 % desde 2019 y +7,1 % desde 2025, una apuesta por partido.
 export const NOMBRE_1X2 = { H: 'GANA LOCAL', D: 'EMPATE', A: 'GANA VISITANTE' };
+// Referencia justa: Pinnacle (4); si no, Betfair (3); si no, la MEDIA de todas las demás casas (mín. 4) sin margen.
+// Reglas (probadas con cuotas reales de cierre, 38 ligas): empate ≥ 0 % con Pinnacle/Betfair o ≥ 2 % con la media
+// (cuota 2.0-4.5); local ≥ 4 % solo con Pinnacle/Betfair (cuota 1.5-4.5). El visitante no aguanta: no se usa.
+export function referencia(bookmakers) {
+  for (const [id, n] of [[4, 'Pinnacle'], [3, 'Betfair']]) { const r = cuotas1x2(bookmakers, id); if (r) return { ...r, nombre: n, fuerte: true }; }
+  const otras = (bookmakers || []).filter((b) => b.id !== 8).map((b) => cuotas1x2(bookmakers, b.id)).filter(Boolean);
+  if (otras.length < 4) return null;
+  const p = { H: 0, D: 0, A: 0 };
+  for (const o of otras) { const s = 1 / o.H + 1 / o.D + 1 / o.A; for (const k of 'HDA') p[k] += (1 / o[k]) / s / otras.length; }
+  return { H: 1 / p.H, D: 1 / p.D, A: 1 / p.A, nombre: `media de ${otras.length} casas`, fuerte: false };
+}
 export function valor1x2(bookmakers) {
-  const b365 = cuotas1x2(bookmakers, 8);
-  let ref = cuotas1x2(bookmakers, 4), refNombre = 'Pinnacle';
-  if (!ref) { ref = cuotas1x2(bookmakers, 3); refNombre = 'Betfair'; }
+  const b365 = cuotas1x2(bookmakers, 8), ref = referencia(bookmakers);
   if (!b365 || !ref) return null;
   const s = 1 / ref.H + 1 / ref.D + 1 / ref.A;
-  const op = ['H', 'D', 'A'].map((k) => { const p = (1 / ref[k]) / s; return { k, cuota: b365[k], p, justa: Math.round(100 / p) / 100, valor: b365[k] * p - 1, refNombre }; });
-  const validas = op.filter((o) => o.k === 'D' ? o.valor >= 0 && o.cuota >= 2.0 && o.cuota < 4.5 : o.valor >= 0.02 && o.cuota >= 1.5 && o.cuota < 4.5);
+  const op = ['H', 'D', 'A'].map((k) => { const p = (1 / ref[k]) / s; return { k, cuota: b365[k], p, justa: Math.round(100 / p) / 100, valor: b365[k] * p - 1, refNombre: ref.nombre, fuerte: ref.fuerte }; });
+  const validas = op.filter((o) => o.k === 'D' ? o.valor >= (o.fuerte ? 0 : 0.02) && o.cuota >= 2.0 && o.cuota < 4.5
+    : o.k === 'H' ? o.fuerte && o.valor >= 0.04 && o.cuota >= 1.5 && o.cuota < 4.5 : false);
   return validas.length ? validas.sort((a, b) => b.valor - a.valor)[0] : { ninguna: true, mejor: op.sort((a, b) => b.valor - a.valor)[0] };
 }
 export function mensaje1x2(f, o) {

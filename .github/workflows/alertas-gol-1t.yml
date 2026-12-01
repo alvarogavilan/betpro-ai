@@ -16,6 +16,10 @@ on:
         description: 'Explicar partido a partido por qué entra o no (si/no)'
         required: false
         default: 'no'
+      solo_valor:
+        description: 'Solo el piloto 1X2 con valor, sin revisar el directo (si/no; de noche)'
+        required: false
+        default: 'no'
   push:
     branches: [main]
     paths: ['.github/workflows/alertas-gol-1t.yml']
@@ -56,8 +60,9 @@ jobs:
           key: alertas-gol-1t-${{ github.run_id }}
           restore-keys: alertas-gol-1t-
       - name: Revisar el directo y avisar
+        if: inputs.solo_valor != 'si'
         run: node radar-betfair/src/alertas-directo.mjs enviados.json
-      - name: Empate con valor (piloto en prueba)
+      - name: 1X2 con valor (piloto en prueba)
         if: always()
         continue-on-error: true
         run: node radar-betfair/src/empates.mjs empates.json
