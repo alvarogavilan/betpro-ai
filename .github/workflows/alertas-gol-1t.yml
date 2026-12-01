@@ -50,14 +50,22 @@ jobs:
       - name: Recuperar avisos ya enviados
         uses: actions/cache/restore@v4
         with:
-          path: enviados.json
+          path: |
+            enviados.json
+            empates.json
           key: alertas-gol-1t-${{ github.run_id }}
           restore-keys: alertas-gol-1t-
       - name: Revisar el directo y avisar
         run: node radar-betfair/src/alertas-directo.mjs enviados.json
+      - name: Empate con valor (piloto en prueba)
+        if: always()
+        continue-on-error: true
+        run: node radar-betfair/src/empates.mjs empates.json
       - name: Guardar avisos enviados
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: enviados.json
+          path: |
+            enviados.json
+            empates.json
           key: alertas-gol-1t-${{ github.run_id }}

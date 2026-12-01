@@ -1,0 +1,178 @@
+{
+ "europa": {
+  "n": 3919,
+  "acierto": 30.0,
+  "cuota": 3.47,
+  "roi": 2.7
+ },
+ "mundo": {
+  "n": 167,
+  "acierto": 32.9,
+  "cuota": 3.57,
+  "roi": 16.5
+ },
+ "ligas_mundo": {
+  "USA - MLS": {
+   "n": 29,
+   "acierto": 24.1,
+   "cuota": 3.95,
+   "roi": -4.0
+  },
+  "Argentina - Liga Profesional": {
+   "n": 26,
+   "acierto": 50.0,
+   "cuota": 3.13,
+   "roi": 60.4
+  },
+  "Romania - Superliga": {
+   "n": 21,
+   "acierto": 42.9,
+   "cuota": 3.28,
+   "roi": 44.8
+  },
+  "Mexico - Liga MX": {
+   "n": 19,
+   "acierto": 31.6,
+   "cuota": 3.81,
+   "roi": 18.9
+  },
+  "Austria - Bundesliga": {
+   "n": 16,
+   "acierto": 31.2,
+   "cuota": 3.51,
+   "roi": 9.9
+  },
+  "Brazil - Serie A": {
+   "n": 13,
+   "acierto": 30.8,
+   "cuota": 3.6,
+   "roi": 12.7
+  },
+  "Poland - Ekstraklasa": {
+   "n": 10,
+   "acierto": 30.0,
+   "cuota": 3.49,
+   "roi": 5.5
+  },
+  "China - Super League": {
+   "n": 8,
+   "acierto": 37.5,
+   "cuota": 3.64,
+   "roi": 26.2
+  },
+  "Sweden - Allsvenskan": {
+   "n": 5,
+   "acierto": 20.0,
+   "cuota": 3.68,
+   "roi": -22.0
+  },
+  "Japan - J1 League": {
+   "n": 5,
+   "acierto": 20.0,
+   "cuota": 3.45,
+   "roi": -22.0
+  },
+  "Switzerland - Super League": {
+   "n": 4,
+   "acierto": 25.0,
+   "cuota": 3.95,
+   "roi": -7.5
+  },
+  "Denmark - Superliga": {
+   "n": 4,
+   "acierto": 25.0,
+   "cuota": 3.89,
+   "roi": 2.5
+  },
+  "Ireland - Premier Division": {
+   "n": 4,
+   "acierto": 0.0,
+   "cuota": 3.33,
+   "roi": -100.0
+  },
+  "Norway - Eliteserien": {
+   "n": 2,
+   "acierto": 0.0,
+   "cuota": 4.33,
+   "roi": -100.0
+  },
+  "Finland - Veikkausliiga": {
+   "n": 1,
+   "acierto": 100.0,
+   "cuota": 3.6,
+   "roi": 260.0
+  }
+ },
+ "anios": {
+  "2019": {
+   "n": 432,
+   "acierto": 29.2,
+   "cuota": 3.51,
+   "roi": 1.8
+  },
+  "2020": {
+   "n": 595,
+   "acierto": 27.7,
+   "cuota": 3.46,
+   "roi": -5.4
+  },
+  "2021": {
+   "n": 722,
+   "acierto": 27.6,
+   "cuota": 3.48,
+   "roi": -6.0
+  },
+  "2022": {
+   "n": 544,
+   "acierto": 30.9,
+   "cuota": 3.44,
+   "roi": 5.0
+  },
+  "2023": {
+   "n": 479,
+   "acierto": 31.3,
+   "cuota": 3.4,
+   "roi": 5.9
+  },
+  "2024": {
+   "n": 585,
+   "acierto": 33.2,
+   "cuota": 3.48,
+   "roi": 14.2
+  },
+  "2025": {
+   "n": 479,
+   "acierto": 30.5,
+   "cuota": 3.51,
+   "roi": 5.8
+  },
+  "2026": {
+   "n": 250,
+   "acierto": 32.4,
+   "cuota": 3.53,
+   "roi": 13.2
+  }
+ },
+ "dispersion_anios": {
+  "real": 7.0,
+  "azar_mediana": 6.4,
+  "prob_azar": 0.38
+ },
+ "dias": {
+  "dias_con_apuesta": 245,
+  "dias_totales": 699,
+  "media_por_dia_con_apuesta": 3.0
+ },
+ "valor_local": {
+  "n": 256,
+  "acierto": 32.8,
+  "cuota": 3.44,
+  "roi": 8.4
+ },
+ "valor_visitante": {
+  "n": 377,
+  "acierto": 30.5,
+  "cuota": 3.61,
+  "roi": 4.6
+ }
+}
