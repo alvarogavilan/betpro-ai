@@ -102,8 +102,8 @@ export function mensaje(c, remates) {
 async function main() {
   const key = (process.env.API_FOOTBALL_KEY || '').trim();
   // Tolera claves pegadas con espacios, saltos de línea o texto delante («TOKEN = ...», «Id: ...»)
-  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
-  const chat = ((process.env.TELEGRAM_CHAT_ID || '').match(/-?\d{5,}/) || [''])[0];
+  const tok = ((process.env.TELEGRAM_BOT_TOKEN || '').replace(/\s+/g, '').match(/\d{6,}:[A-Za-z0-9_-]{20,}/) || [''])[0];
+  const chat = ((process.env.TELEGRAM_CHAT_ID || '').replace(/\s+/g, '').match(/-?\d{5,}/) || [''])[0];
   // Diagnóstico sin mostrar valores: solo la forma de cada secreto
   const forma = (v) => v == null || v === '' ? 'vacío' : `${v.length} caracteres, ${v.includes(':') ? 'con' : 'sin'} «:», ${(v.match(/\d/g) || []).length} cifras, ${/\s/.test(v) ? 'con espacios' : 'sin espacios'}, ${/^https?:|t\.me/i.test(v) ? 'parece un enlace' : /^@/.test(v) ? 'parece un @usuario' : /^-?\d+$/.test(v.trim()) ? 'solo números' : 'texto'}`;
   if (process.env.PRUEBA === '1') console.log(`BETPRO_ALERT_BOT_TOKEN: ${forma(process.env.DIAG_TOKEN_NUEVO)} · TELEGRAM_BOT_TOKEN (antiguo): ${forma(process.env.DIAG_TOKEN_VIEJO)}`);
