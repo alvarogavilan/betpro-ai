@@ -1,0 +1,186 @@
+{
+ "K": 0.4499416890279917,
+ "cruzados": 6248,
+ "filas": [
+  {
+   "nombre": "Todos (solo cuota 1.50, sin método)",
+   "h2": {
+    "apuestas": 2186,
+    "acierto": 60.8,
+    "beneficio": -3820,
+    "roi": -8.7
+   },
+   "t": {
+    "apuestas": 3799,
+    "acierto": 60.8,
+    "beneficio": -6740,
+    "roi": -8.9
+   }
+  },
+  {
+   "nombre": "Regla actual: método ≥ 66 % y liga apta",
+   "h2": {
+    "apuestas": 150,
+    "acierto": 68.0,
+    "beneficio": 60,
+    "roi": 2.0
+   },
+   "t": {
+    "apuestas": 244,
+    "acierto": 65.6,
+    "beneficio": -80,
+    "roi": -1.6
+   }
+  },
+  {
+   "nombre": "Método ≥ 66 % (cualquier liga)",
+   "h2": {
+    "apuestas": 440,
+    "acierto": 61.6,
+    "beneficio": -670,
+    "roi": -7.6
+   },
+   "t": {
+    "apuestas": 724,
+    "acierto": 62.6,
+    "beneficio": -890,
+    "roi": -6.1
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 0 puntos (min 12)",
+   "h2": {
+    "apuestas": 1386,
+    "acierto": 59.5,
+    "beneficio": -2970,
+    "roi": -10.7
+   },
+   "t": {
+    "apuestas": 1943,
+    "acierto": 59.4,
+    "beneficio": -4240,
+    "roi": -10.9
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 3 puntos (min 12)",
+   "h2": {
+    "apuestas": 747,
+    "acierto": 58.5,
+    "beneficio": -1830,
+    "roi": -12.2
+   },
+   "t": {
+    "apuestas": 909,
+    "acierto": 58.4,
+    "beneficio": -2250,
+    "roi": -12.4
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 5 puntos (min 12)",
+   "h2": {
+    "apuestas": 448,
+    "acierto": 55.8,
+    "beneficio": -1460,
+    "roi": -16.3
+   },
+   "t": {
+    "apuestas": 471,
+    "acierto": 55.6,
+    "beneficio": -1560,
+    "roi": -16.6
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 8 puntos (min 12)",
+   "h2": {
+    "apuestas": 137,
+    "acierto": 57.7,
+    "beneficio": -370,
+    "roi": -13.5
+   },
+   "t": {
+    "apuestas": 144,
+    "acierto": 56.9,
+    "beneficio": -420,
+    "roi": -14.6
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 10 puntos (min 12)",
+   "h2": {
+    "apuestas": 57,
+    "acierto": 63.2,
+    "beneficio": -60,
+    "roi": -5.3
+   },
+   "t": {
+    "apuestas": 50,
+    "acierto": 56.0,
+    "beneficio": -160,
+    "roi": -16.0
+   }
+  },
+  {
+   "nombre": "Método supera a Bet365 en ≥ 12 puntos (min 12)",
+   "h2": {
+    "apuestas": 26,
+    "acierto": 65.4,
+    "beneficio": -10,
+    "roi": -1.9
+   },
+   "t": {
+    "apuestas": 18,
+    "acierto": 50.0,
+    "beneficio": -90,
+    "roi": -25.0
+   }
+  },
+  {
+   "nombre": "… y además liga apta",
+   "h2": {
+    "apuestas": 65,
+    "acierto": 58.5,
+    "beneficio": -160,
+    "roi": -12.3
+   },
+   "t": {
+    "apuestas": 85,
+    "acierto": 68.2,
+    "beneficio": 40,
+    "roi": 2.4
+   }
+  },
+  {
+   "nombre": "… y además liga apta",
+   "h2": {
+    "apuestas": 22,
+    "acierto": 72.7,
+    "beneficio": 40,
+    "roi": 9.1
+   },
+   "t": {
+    "apuestas": 25,
+    "acierto": 64.0,
+    "beneficio": -20,
+    "roi": -4.0
+   }
+  },
+  {
+   "nombre": "… y además liga apta",
+   "h2": {
+    "apuestas": 8,
+    "acierto": 75.0,
+    "beneficio": 20,
+    "roi": 12.5
+   },
+   "t": {
+    "apuestas": 5,
+    "acierto": 100.0,
+    "beneficio": 50,
+    "roi": 50.0
+   }
+  }
+ ]
+}

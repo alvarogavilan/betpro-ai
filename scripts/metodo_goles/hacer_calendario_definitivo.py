@@ -1,6 +1,9 @@
 """Genera calendario_definitivo.html (calendario verde/rojo) a partir de resultados_definitivo.json."""
 import json
 R = json.load(open("resultados_definitivo.json", encoding="utf-8"))
+AF = json.load(open("resultados_afinado.json", encoding="utf-8"))
+def _c(x): return "pos" if (x or 0) >= 0 else "neg"
+filas_af = "".join(f'<tr><td>{f["nombre"]}</td><td>{f["h2"]["apuestas"]}</td><td>{f["h2"]["acierto"]} %</td><td class="{_c(f["h2"]["roi"])}">{f["h2"]["roi"]:+} %</td><td>{f["t"]["apuestas"]}</td><td>{f["t"]["acierto"]} %</td><td class="{_c(f["t"]["roi"])}">{f["t"]["roi"]:+} %</td></tr>' for f in AF["filas"])
 base = open("calendario_ficticias.html", encoding="utf-8").read()
 css = base[:base.index('<div class="w">')].replace("<title>Ficticias gol 1ª parte</title>", "<title>Ficticias gol 1ª parte</title>")
 css = css.replace("</style>", """.tabla{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
@@ -17,6 +20,7 @@ body = f"""<div class="w">
 <p>Prueba definitiva de la regla de los avisos, a ciegas, del 1 de julio de 2025 al 30 de noviembre de 2026, con las 244 ligas de la biblioteca. Cada partido se juzga solo con lo que se sabía antes de jugarse. Regla: 0-0 en el minuto 12, probabilidad del método ≥ 66 % y liga apta (≥ 74 % de partidos con gol antes del descanso). Se espera a que la cuota llegue a 1.50 y se apuesta solo si sigue 0-0. {S} € por apuesta, cobrando 1.50 exactos.</p>
 </div>
 <div class="nota ver"><h2>Veredicto</h2><p id="veredicto"></p></div>
+<div class="tabla"><div class="mh"><h2>Afinado con cuotas reales de Bet365</h2></div><p class="sub" style="margin:6px 0 10px">{AF["cruzados"]:,} partidos de la prueba cruzados con la cuota real de Bet365 antes del partido (22 ligas europeas). Con ella se calcula la cuota en directo minuto a minuto y se entra al llegar a 1.50. Columna «Rentab.» = ganancia por cada 100 € apostados. Los filtros se eligen con jul-dic 2025 y se comprueban a ciegas en 2026.</p><table><thead><tr><th>Filtro</th><th>Ap. 2025</th><th>Acierto</th><th>Rentab.</th><th>Ap. 2026</th><th>Acierto</th><th>Rentab.</th></tr></thead><tbody>{filas_af}</tbody></table><p class="sub" style="margin-top:10px">Cuanto más «ve» el método por encima de Bet365, peor le va: cuando discrepan, acierta Bet365. Las únicas filas en verde tienen menos de 30 apuestas y cambian de signo de un periodo a otro, así que son suerte, no un filón.</p></div>
 <div class="tabs" id="tabs" role="group" aria-label="Supuesto de cuota"></div>
 <div class="nota" id="nota"></div>
 <div class="kpis" id="kpis"></div>
