@@ -1,0 +1,32 @@
+name: Prueba cuotas de exchange gratis (Smarkets)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Partidos de fútbol próximos y precios del 1X2
+        run: |
+          set -u
+          ev=$(curl -s -m 20 -w '\n%{http_code}' "https://api.smarkets.com/v3/events/?type=football_match&state=upcoming&limit=20&sort=start_datetime,id")
+          echo "eventos http: $(echo "$ev" | tail -1)"; echo "$ev" | head -n -1 > ev.json
+          node -e '
+            const ev=JSON.parse(require("fs").readFileSync("ev.json","utf8")).events||[];
+            console.log("eventos:",ev.length); for(const e of ev.slice(0,8)) console.log(e.id, e.start_datetime, e.name);
+            require("fs").writeFileSync("ids.txt", ev.slice(0,3).map(e=>e.id).join(","));'
+          ids=$(cat ids.txt); [ -n "$ids" ] || exit 0
+          mk=$(curl -s -m 20 "https://api.smarkets.com/v3/events/$ids/markets/"); echo "$mk" > mk.json
+          node -e '
+            const m=JSON.parse(require("fs").readFileSync("mk.json","utf8")).markets||[];
+            const sel=m.filter(x=>/full.?time.?result|winner|match odds/i.test(x.name)||x.slug==="full-time-result").slice(0,3);
+            console.log("mercados:",m.length, m.slice(0,6).map(x=>x.name).join(" | "));
+            require("fs").writeFileSync("mids.txt", sel.map(x=>x.id).join(","));'
+          mids=$(cat mids.txt); [ -n "$mids" ] || exit 0
+          curl -s -m 20 "https://api.smarkets.com/v3/markets/$mids/quotes/" | head -c 1500; echo
+          curl -s -m 20 "https://api.smarkets.com/v3/markets/$mids/contracts/" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s).contracts||[];console.log(c.map(x=>x.id+" "+x.name).join(" | "))})'

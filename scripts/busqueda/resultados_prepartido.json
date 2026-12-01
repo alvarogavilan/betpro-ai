@@ -1,0 +1,3352 @@
+{
+ "O": {
+  "nombre": "Más de 2.5",
+  "logloss_modelo": 0.6753,
+  "logloss_mercado": 0.6728,
+  "elegido": {
+   "ventaja": 0.0,
+   "cuotas": [
+    2.2,
+    3.5
+   ],
+   "val": {
+    "n": 114,
+    "acierto": 44.7,
+    "roi": 11.4,
+    "cuota": 2.46
+   },
+   "test": {
+    "n": 92,
+    "acierto": 41.3,
+    "roi": 2.2,
+    "cuota": 2.59
+   }
+  },
+  "todas": [
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 124,
+     "acierto": 63.7,
+     "roi": -5.5,
+     "cuota": 1.49
+    },
+    "test": {
+     "n": 302,
+     "acierto": 71.2,
+     "roi": 5.4,
+     "cuota": 1.48
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 620,
+     "acierto": 52.6,
+     "roi": -0.5,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 767,
+     "acierto": 49.4,
+     "roi": -9.3,
+     "cuota": 1.85
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 114,
+     "acierto": 44.7,
+     "roi": 11.4,
+     "cuota": 2.46
+    },
+    "test": {
+     "n": 92,
+     "acierto": 41.3,
+     "roi": 2.2,
+     "cuota": 2.59
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 4,
+     "acierto": 25.0,
+     "roi": -6.2,
+     "cuota": 3.62
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 861,
+     "acierto": 53.1,
+     "roi": 0.5,
+     "cuota": 1.92
+    },
+    "test": {
+     "n": 1165,
+     "acierto": 54.3,
+     "roi": -4.6,
+     "cuota": 1.82
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 69,
+     "acierto": 59.4,
+     "roi": -11.8,
+     "cuota": 1.49
+    },
+    "test": {
+     "n": 154,
+     "acierto": 71.4,
+     "roi": 5.3,
+     "cuota": 1.48
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 346,
+     "acierto": 50.3,
+     "roi": -4.0,
+     "cuota": 1.92
+    },
+    "test": {
+     "n": 406,
+     "acierto": 48.8,
+     "roi": -10.1,
+     "cuota": 1.86
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 71,
+     "acierto": 43.7,
+     "roi": 10.3,
+     "cuota": 2.52
+    },
+    "test": {
+     "n": 58,
+     "acierto": 36.2,
+     "roi": -8.7,
+     "cuota": 2.67
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 4,
+     "acierto": 25.0,
+     "roi": -6.2,
+     "cuota": 3.62
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 489,
+     "acierto": 50.5,
+     "roi": -2.8,
+     "cuota": 1.96
+    },
+    "test": {
+     "n": 622,
+     "acierto": 53.1,
+     "roi": -6.1,
+     "cuota": 1.85
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 28,
+     "acierto": 64.3,
+     "roi": -5.6,
+     "cuota": 1.48
+    },
+    "test": {
+     "n": 66,
+     "acierto": 68.2,
+     "roi": 0.2,
+     "cuota": 1.47
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 188,
+     "acierto": 52.7,
+     "roi": 0.9,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 186,
+     "acierto": 44.1,
+     "roi": -18.5,
+     "cuota": 1.86
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 44,
+     "acierto": 43.2,
+     "roi": 10.4,
+     "cuota": 2.56
+    },
+    "test": {
+     "n": 38,
+     "acierto": 31.6,
+     "roi": -16.7,
+     "cuota": 2.78
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 25.0,
+     "cuota": 3.67
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 263,
+     "acierto": 52.1,
+     "roi": 2.1,
+     "cuota": 1.99
+    },
+    "test": {
+     "n": 293,
+     "acierto": 47.8,
+     "roi": -13.6,
+     "cuota": 1.91
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 8,
+     "acierto": 62.5,
+     "roi": -8.0,
+     "cuota": 1.48
+    },
+    "test": {
+     "n": 24,
+     "acierto": 70.8,
+     "roi": 5.9,
+     "cuota": 1.49
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 96,
+     "acierto": 54.2,
+     "roi": 5.1,
+     "cuota": 1.93
+    },
+    "test": {
+     "n": 83,
+     "acierto": 48.2,
+     "roi": -9.2,
+     "cuota": 1.88
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 32,
+     "acierto": 37.5,
+     "roi": -2.1,
+     "cuota": 2.62
+    },
+    "test": {
+     "n": 26,
+     "acierto": 30.8,
+     "roi": -19.1,
+     "cuota": 2.77
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 25.0,
+     "cuota": 3.67
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 139,
+     "acierto": 50.4,
+     "roi": 3.3,
+     "cuota": 2.1
+    },
+    "test": {
+     "n": 136,
+     "acierto": 48.5,
+     "roi": -7.7,
+     "cuota": 2.02
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 4,
+     "acierto": 50.0,
+     "roi": -25.8,
+     "cuota": 1.48
+    },
+    "test": {
+     "n": 11,
+     "acierto": 81.8,
+     "roi": 22.5,
+     "cuota": 1.49
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 46,
+     "acierto": 56.5,
+     "roi": 8.5,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 40,
+     "acierto": 55.0,
+     "roi": 4.4,
+     "cuota": 1.89
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 16,
+     "acierto": 50.0,
+     "roi": 31.3,
+     "cuota": 2.64
+    },
+    "test": {
+     "n": 18,
+     "acierto": 33.3,
+     "roi": -15.6,
+     "cuota": 2.76
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 25.0,
+     "cuota": 3.67
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 69,
+     "acierto": 53.6,
+     "roi": 12.9,
+     "cuota": 2.14
+    },
+    "test": {
+     "n": 72,
+     "acierto": 52.8,
+     "roi": 3.0,
+     "cuota": 2.12
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 1,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 1.44
+    },
+    "test": {
+     "n": 5,
+     "acierto": 80.0,
+     "roi": 20.4,
+     "cuota": 1.52
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 25,
+     "acierto": 48.0,
+     "roi": -7.2,
+     "cuota": 1.9
+    },
+    "test": {
+     "n": 23,
+     "acierto": 56.5,
+     "roi": 5.4,
+     "cuota": 1.88
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 7,
+     "acierto": 57.1,
+     "roi": 52.9,
+     "cuota": 2.73
+    },
+    "test": {
+     "n": 10,
+     "acierto": 20.0,
+     "roi": -55.5,
+     "cuota": 2.82
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 25.0,
+     "cuota": 3.67
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 36,
+     "acierto": 47.2,
+     "roi": 5.2,
+     "cuota": 2.21
+    },
+    "test": {
+     "n": 41,
+     "acierto": 48.8,
+     "roi": -6.2,
+     "cuota": 2.2
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 66.7,
+     "roi": 27.7,
+     "cuota": 1.96
+    },
+    "test": {
+     "n": 7,
+     "acierto": 42.9,
+     "roi": -22.9,
+     "cuota": 1.84
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 2,
+     "acierto": 50.0,
+     "roi": 40.0,
+     "cuota": 2.6
+    },
+    "test": {
+     "n": 4,
+     "acierto": 25.0,
+     "roi": -45.0,
+     "cuota": 2.8
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": 33.3,
+     "cuota": 3.75
+    },
+    "test": {
+     "n": 2,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 3.62
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 8,
+     "acierto": 50.0,
+     "roi": 32.9,
+     "cuota": 2.79
+    },
+    "test": {
+     "n": 13,
+     "acierto": 30.8,
+     "roi": -41.5,
+     "cuota": 2.41
+    }
+   }
+  ],
+  "todas_las_apuestas_test": {
+   "n": 6597,
+   "acierto": 54.6,
+   "roi": -2.4,
+   "cuota": 1.84
+  }
+ },
+ "U": {
+  "nombre": "Menos de 2.5",
+  "logloss_modelo": 0.6753,
+  "logloss_mercado": 0.6728,
+  "elegido": {
+   "ventaja": 0.02,
+   "cuotas": [
+    1.6,
+    2.2
+   ],
+   "val": {
+    "n": 134,
+    "acierto": 51.5,
+    "roi": -1.4,
+    "cuota": 1.91
+   },
+   "test": {
+    "n": 399,
+    "acierto": 46.1,
+    "roi": -12.3,
+    "cuota": 1.91
+   }
+  },
+  "todas": [
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 19,
+     "acierto": 63.2,
+     "roi": -2.5,
+     "cuota": 1.54
+    },
+    "test": {
+     "n": 43,
+     "acierto": 58.1,
+     "roi": -10.8,
+     "cuota": 1.54
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 276,
+     "acierto": 50.0,
+     "roi": -5.4,
+     "cuota": 1.9
+    },
+    "test": {
+     "n": 740,
+     "acierto": 48.8,
+     "roi": -8.4,
+     "cuota": 1.89
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 104,
+     "acierto": 35.6,
+     "roi": -13.2,
+     "cuota": 2.51
+    },
+    "test": {
+     "n": 270,
+     "acierto": 33.3,
+     "roi": -15.7,
+     "cuota": 2.56
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 21,
+     "acierto": 14.3,
+     "roi": -46.0,
+     "cuota": 4.12
+    },
+    "test": {
+     "n": 59,
+     "acierto": 18.6,
+     "roi": -24.4,
+     "cuota": 4.39
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 420,
+     "acierto": 45.2,
+     "roi": -9.2,
+     "cuota": 2.14
+    },
+    "test": {
+     "n": 1112,
+     "acierto": 43.8,
+     "roi": -11.1,
+     "cuota": 2.17
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 1,
+     "acierto": 100.0,
+     "roi": 53.0,
+     "cuota": 1.53
+    },
+    "test": {
+     "n": 14,
+     "acierto": 57.1,
+     "roi": -10.6,
+     "cuota": 1.56
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 134,
+     "acierto": 51.5,
+     "roi": -1.4,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 399,
+     "acierto": 46.1,
+     "roi": -12.3,
+     "cuota": 1.91
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 73,
+     "acierto": 35.6,
+     "roi": -14.2,
+     "cuota": 2.53
+    },
+    "test": {
+     "n": 192,
+     "acierto": 33.3,
+     "roi": -15.1,
+     "cuota": 2.6
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 18,
+     "acierto": 16.7,
+     "roi": -37.1,
+     "cuota": 4.18
+    },
+    "test": {
+     "n": 53,
+     "acierto": 18.9,
+     "roi": -24.0,
+     "cuota": 4.44
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 226,
+     "acierto": 43.8,
+     "roi": -8.1,
+     "cuota": 2.29
+    },
+    "test": {
+     "n": 658,
+     "acierto": 40.4,
+     "roi": -14.0,
+     "cuota": 2.31
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 1,
+     "acierto": 100.0,
+     "roi": 53.0,
+     "cuota": 1.53
+    },
+    "test": {
+     "n": 6,
+     "acierto": 66.7,
+     "roi": 4.7,
+     "cuota": 1.57
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 63,
+     "acierto": 55.6,
+     "roi": 7.0,
+     "cuota": 1.94
+    },
+    "test": {
+     "n": 241,
+     "acierto": 46.9,
+     "roi": -9.7,
+     "cuota": 1.92
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 49,
+     "acierto": 36.7,
+     "roi": -12.0,
+     "cuota": 2.56
+    },
+    "test": {
+     "n": 141,
+     "acierto": 32.6,
+     "roi": -16.7,
+     "cuota": 2.63
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 16,
+     "acierto": 18.8,
+     "roi": -29.2,
+     "cuota": 4.27
+    },
+    "test": {
+     "n": 47,
+     "acierto": 21.3,
+     "roi": -14.3,
+     "cuota": 4.52
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 129,
+     "acierto": 44.2,
+     "roi": -4.3,
+     "cuota": 2.46
+    },
+    "test": {
+     "n": 435,
+     "acierto": 39.8,
+     "roi": -12.3,
+     "cuota": 2.42
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": -47.7,
+     "cuota": 1.57
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 31,
+     "acierto": 58.1,
+     "roi": 12.6,
+     "cuota": 1.96
+    },
+    "test": {
+     "n": 114,
+     "acierto": 48.2,
+     "roi": -6.1,
+     "cuota": 1.95
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 29,
+     "acierto": 41.4,
+     "roi": -5.0,
+     "cuota": 2.55
+    },
+    "test": {
+     "n": 90,
+     "acierto": 27.8,
+     "roi": -29.7,
+     "cuota": 2.65
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 13,
+     "acierto": 15.4,
+     "roi": -39.8,
+     "cuota": 4.36
+    },
+    "test": {
+     "n": 41,
+     "acierto": 19.5,
+     "roi": -19.1,
+     "cuota": 4.59
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 73,
+     "acierto": 43.8,
+     "roi": -3.7,
+     "cuota": 2.62
+    },
+    "test": {
+     "n": 248,
+     "acierto": 35.9,
+     "roi": -17.3,
+     "cuota": 2.63
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 1,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 1.57
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 15,
+     "acierto": 73.3,
+     "roi": 43.3,
+     "cuota": 1.99
+    },
+    "test": {
+     "n": 58,
+     "acierto": 46.6,
+     "roi": -8.3,
+     "cuota": 1.98
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 21,
+     "acierto": 42.9,
+     "roi": -1.9,
+     "cuota": 2.53
+    },
+    "test": {
+     "n": 64,
+     "acierto": 28.1,
+     "roi": -30.2,
+     "cuota": 2.62
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 12,
+     "acierto": 16.7,
+     "roi": -34.8,
+     "cuota": 4.39
+    },
+    "test": {
+     "n": 38,
+     "acierto": 15.8,
+     "roi": -33.8,
+     "cuota": 4.62
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 48,
+     "acierto": 45.8,
+     "roi": 4.0,
+     "cuota": 2.83
+    },
+    "test": {
+     "n": 161,
+     "acierto": 31.7,
+     "roi": -23.6,
+     "cuota": 2.85
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 9,
+     "acierto": 55.6,
+     "roi": 9.4,
+     "cuota": 2.01
+    },
+    "test": {
+     "n": 30,
+     "acierto": 50.0,
+     "roi": -3.5,
+     "cuota": 1.95
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 12,
+     "acierto": 50.0,
+     "roi": 12.5,
+     "cuota": 2.52
+    },
+    "test": {
+     "n": 53,
+     "acierto": 30.2,
+     "roi": -25.2,
+     "cuota": 2.59
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 12,
+     "acierto": 16.7,
+     "roi": -34.8,
+     "cuota": 4.39
+    },
+    "test": {
+     "n": 32,
+     "acierto": 12.5,
+     "roi": -45.8,
+     "cuota": 4.74
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 33,
+     "acierto": 39.4,
+     "roi": -5.5,
+     "cuota": 3.06
+    },
+    "test": {
+     "n": 115,
+     "acierto": 30.4,
+     "roi": -25.3,
+     "cuota": 3.02
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 1,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 2.15
+    },
+    "test": {
+     "n": 3,
+     "acierto": 66.7,
+     "roi": 41.7,
+     "cuota": 2.0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 6,
+     "acierto": 50.0,
+     "roi": 13.3,
+     "cuota": 2.58
+    },
+    "test": {
+     "n": 19,
+     "acierto": 21.1,
+     "roi": -46.3,
+     "cuota": 2.63
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 8,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 4.57
+    },
+    "test": {
+     "n": 26,
+     "acierto": 11.5,
+     "roi": -46.8,
+     "cuota": 4.88
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 15,
+     "acierto": 20.0,
+     "roi": -54.7,
+     "cuota": 3.61
+    },
+    "test": {
+     "n": 48,
+     "acierto": 18.8,
+     "roi": -41.1,
+     "cuota": 3.81
+    }
+   }
+  ],
+  "todas_las_apuestas_test": {
+   "n": 6597,
+   "acierto": 45.4,
+   "roi": -8.9,
+   "cuota": 2.09
+  }
+ },
+ "H": {
+  "nombre": "Gana local",
+  "logloss_modelo": 0.6197,
+  "logloss_mercado": 0.62,
+  "elegido": {
+   "ventaja": 0.06,
+   "cuotas": [
+    1.0,
+    20
+   ],
+   "val": {
+    "n": 100,
+    "acierto": 44.0,
+    "roi": 19.5,
+    "cuota": 3.47
+   },
+   "test": {
+    "n": 161,
+    "acierto": 34.8,
+    "roi": 7.7,
+    "cuota": 4.24
+   }
+  },
+  "todas": [
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 120,
+     "acierto": 78.3,
+     "roi": 7.9,
+     "cuota": 1.39
+    },
+    "test": {
+     "n": 221,
+     "acierto": 68.8,
+     "roi": -4.3,
+     "cuota": 1.4
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 130,
+     "acierto": 50.0,
+     "roi": -8.5,
+     "cuota": 1.82
+    },
+    "test": {
+     "n": 179,
+     "acierto": 57.0,
+     "roi": 0.3,
+     "cuota": 1.78
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 180,
+     "acierto": 33.3,
+     "roi": -12.6,
+     "cuota": 2.67
+    },
+    "test": {
+     "n": 254,
+     "acierto": 37.8,
+     "roi": -0.9,
+     "cuota": 2.69
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 75,
+     "acierto": 16.0,
+     "roi": -32.3,
+     "cuota": 4.95
+    },
+    "test": {
+     "n": 149,
+     "acierto": 19.5,
+     "roi": -16.7,
+     "cuota": 5.33
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 505,
+     "acierto": 45.7,
+     "roi": -9.6,
+     "cuota": 2.49
+    },
+    "test": {
+     "n": 803,
+     "acierto": 47.2,
+     "roi": -4.5,
+     "cuota": 2.62
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 47,
+     "acierto": 70.2,
+     "roi": -2.1,
+     "cuota": 1.4
+    },
+    "test": {
+     "n": 101,
+     "acierto": 63.4,
+     "roi": -9.9,
+     "cuota": 1.43
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 67,
+     "acierto": 49.3,
+     "roi": -9.9,
+     "cuota": 1.83
+    },
+    "test": {
+     "n": 89,
+     "acierto": 61.8,
+     "roi": 9.6,
+     "cuota": 1.8
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 114,
+     "acierto": 38.6,
+     "roi": 2.5,
+     "cuota": 2.71
+    },
+    "test": {
+     "n": 160,
+     "acierto": 35.0,
+     "roi": -7.2,
+     "cuota": 2.72
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 59,
+     "acierto": 15.3,
+     "roi": -36.2,
+     "cuota": 4.89
+    },
+    "test": {
+     "n": 122,
+     "acierto": 19.7,
+     "roi": -16.0,
+     "cuota": 5.49
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 287,
+     "acierto": 41.5,
+     "roi": -9.1,
+     "cuota": 2.74
+    },
+    "test": {
+     "n": 472,
+     "acierto": 42.2,
+     "roi": -6.9,
+     "cuota": 2.99
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 17,
+     "acierto": 64.7,
+     "roi": -8.4,
+     "cuota": 1.43
+    },
+    "test": {
+     "n": 31,
+     "acierto": 71.0,
+     "roi": 3.3,
+     "cuota": 1.45
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 30,
+     "acierto": 36.7,
+     "roi": -32.1,
+     "cuota": 1.85
+    },
+    "test": {
+     "n": 39,
+     "acierto": 64.1,
+     "roi": 14.2,
+     "cuota": 1.8
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 78,
+     "acierto": 42.3,
+     "roi": 14.7,
+     "cuota": 2.72
+    },
+    "test": {
+     "n": 92,
+     "acierto": 37.0,
+     "roi": -2.0,
+     "cuota": 2.7
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 47,
+     "acierto": 19.1,
+     "roi": -19.9,
+     "cuota": 5.07
+    },
+    "test": {
+     "n": 104,
+     "acierto": 23.1,
+     "roi": -1.5,
+     "cuota": 5.6
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 172,
+     "acierto": 37.2,
+     "roi": -5.2,
+     "cuota": 3.08
+    },
+    "test": {
+     "n": 266,
+     "acierto": 39.5,
+     "roi": 1.2,
+     "cuota": 3.56
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 100.0,
+     "roi": 42.3,
+     "cuota": 1.42
+    },
+    "test": {
+     "n": 7,
+     "acierto": 57.1,
+     "roi": -15.4,
+     "cuota": 1.48
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 17,
+     "acierto": 47.1,
+     "roi": -10.4,
+     "cuota": 1.88
+    },
+    "test": {
+     "n": 17,
+     "acierto": 58.8,
+     "roi": 4.3,
+     "cuota": 1.83
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 46,
+     "acierto": 54.3,
+     "roi": 46.4,
+     "cuota": 2.76
+    },
+    "test": {
+     "n": 49,
+     "acierto": 38.8,
+     "roi": 6.3,
+     "cuota": 2.72
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 34,
+     "acierto": 23.5,
+     "roi": -4.0,
+     "cuota": 5.4
+    },
+    "test": {
+     "n": 88,
+     "acierto": 26.1,
+     "roi": 11.0,
+     "cuota": 5.77
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 100,
+     "acierto": 44.0,
+     "roi": 19.5,
+     "cuota": 3.47
+    },
+    "test": {
+     "n": 161,
+     "acierto": 34.8,
+     "roi": 7.7,
+     "cuota": 4.24
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 3,
+     "acierto": 66.7,
+     "roi": -4.7,
+     "cuota": 1.41
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 8,
+     "acierto": 50.0,
+     "roi": -5.9,
+     "cuota": 1.86
+    },
+    "test": {
+     "n": 8,
+     "acierto": 62.5,
+     "roi": 13.5,
+     "cuota": 1.85
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 31,
+     "acierto": 58.1,
+     "roi": 57.5,
+     "cuota": 2.75
+    },
+    "test": {
+     "n": 32,
+     "acierto": 37.5,
+     "roi": -1.7,
+     "cuota": 2.72
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 29,
+     "acierto": 20.7,
+     "roi": -18.3,
+     "cuota": 5.3
+    },
+    "test": {
+     "n": 64,
+     "acierto": 18.8,
+     "roi": -17.7,
+     "cuota": 6.3
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 68,
+     "acierto": 41.2,
+     "roi": 17.7,
+     "cuota": 3.73
+    },
+    "test": {
+     "n": 107,
+     "acierto": 29.0,
+     "roi": -10.2,
+     "cuota": 4.76
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 66.7,
+     "roi": 14.0,
+     "cuota": 1.84
+    },
+    "test": {
+     "n": 1,
+     "acierto": 0.0,
+     "roi": -100.0,
+     "cuota": 2.15
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 19,
+     "acierto": 68.4,
+     "roi": 90.2,
+     "cuota": 2.83
+    },
+    "test": {
+     "n": 20,
+     "acierto": 55.0,
+     "roi": 46.2,
+     "cuota": 2.74
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 21,
+     "acierto": 14.3,
+     "roi": -43.3,
+     "cuota": 5.8
+    },
+    "test": {
+     "n": 55,
+     "acierto": 20.0,
+     "roi": -11.7,
+     "cuota": 6.21
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 43,
+     "acierto": 41.9,
+     "roi": 19.7,
+     "cuota": 4.21
+    },
+    "test": {
+     "n": 76,
+     "acierto": 28.9,
+     "roi": 2.4,
+     "cuota": 5.24
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 6,
+     "acierto": 66.7,
+     "roi": 81.3,
+     "cuota": 2.79
+    },
+    "test": {
+     "n": 8,
+     "acierto": 62.5,
+     "roi": 65.0,
+     "cuota": 2.72
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 14,
+     "acierto": 7.1,
+     "roi": -70.0,
+     "cuota": 6.2
+    },
+    "test": {
+     "n": 34,
+     "acierto": 17.6,
+     "roi": -21.2,
+     "cuota": 6.97
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 20,
+     "acierto": 25.0,
+     "roi": -24.6,
+     "cuota": 5.18
+    },
+    "test": {
+     "n": 42,
+     "acierto": 26.2,
+     "roi": -4.8,
+     "cuota": 6.16
+    }
+   }
+  ],
+  "todas_las_apuestas_test": {
+   "n": 6597,
+   "acierto": 44.1,
+   "roi": -7.9,
+   "cuota": 2.55
+  }
+ },
+ "D": {
+  "nombre": "Empate",
+  "logloss_modelo": 0.5609,
+  "logloss_mercado": 0.5594,
+  "elegido": {
+   "ventaja": 0.06,
+   "cuotas": [
+    3.5,
+    20
+   ],
+   "val": {
+    "n": 152,
+    "acierto": 28.3,
+    "roi": 13.6,
+    "cuota": 4.4
+   },
+   "test": {
+    "n": 345,
+    "acierto": 24.1,
+    "roi": 0.3,
+    "cuota": 4.43
+   }
+  },
+  "todas": [
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 506,
+     "acierto": 31.8,
+     "roi": 0.9,
+     "cuota": 3.18
+    },
+    "test": {
+     "n": 802,
+     "acierto": 31.3,
+     "roi": 0.7,
+     "cuota": 3.21
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 373,
+     "acierto": 26.8,
+     "roi": 7.5,
+     "cuota": 4.22
+    },
+    "test": {
+     "n": 700,
+     "acierto": 24.6,
+     "roi": -0.6,
+     "cuota": 4.19
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 879,
+     "acierto": 29.7,
+     "roi": 3.7,
+     "cuota": 3.62
+    },
+    "test": {
+     "n": 1502,
+     "acierto": 28.2,
+     "roi": 0.1,
+     "cuota": 3.67
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 381,
+     "acierto": 31.2,
+     "roi": -0.9,
+     "cuota": 3.17
+    },
+    "test": {
+     "n": 605,
+     "acierto": 33.2,
+     "roi": 7.1,
+     "cuota": 3.21
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 286,
+     "acierto": 28.0,
+     "roi": 12.9,
+     "cuota": 4.25
+    },
+    "test": {
+     "n": 546,
+     "acierto": 24.2,
+     "roi": -1.1,
+     "cuota": 4.27
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 667,
+     "acierto": 29.8,
+     "roi": 5.1,
+     "cuota": 3.64
+    },
+    "test": {
+     "n": 1151,
+     "acierto": 28.9,
+     "roi": 3.2,
+     "cuota": 3.71
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 291,
+     "acierto": 30.9,
+     "roi": -2.3,
+     "cuota": 3.16
+    },
+    "test": {
+     "n": 452,
+     "acierto": 31.0,
+     "roi": 0.1,
+     "cuota": 3.21
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 214,
+     "acierto": 27.6,
+     "roi": 12.7,
+     "cuota": 4.32
+    },
+    "test": {
+     "n": 442,
+     "acierto": 23.3,
+     "roi": -4.8,
+     "cuota": 4.32
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 505,
+     "acierto": 29.5,
+     "roi": 4.1,
+     "cuota": 3.66
+    },
+    "test": {
+     "n": 894,
+     "acierto": 27.2,
+     "roi": -2.3,
+     "cuota": 3.76
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 223,
+     "acierto": 30.9,
+     "roi": -2.0,
+     "cuota": 3.17
+    },
+    "test": {
+     "n": 326,
+     "acierto": 31.0,
+     "roi": -0.3,
+     "cuota": 3.2
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 152,
+     "acierto": 28.3,
+     "roi": 13.6,
+     "cuota": 4.4
+    },
+    "test": {
+     "n": 345,
+     "acierto": 24.1,
+     "roi": 0.3,
+     "cuota": 4.43
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 375,
+     "acierto": 29.9,
+     "roi": 4.3,
+     "cuota": 3.67
+    },
+    "test": {
+     "n": 671,
+     "acierto": 27.4,
+     "roi": 0.0,
+     "cuota": 3.84
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 152,
+     "acierto": 30.9,
+     "roi": -1.6,
+     "cuota": 3.19
+    },
+    "test": {
+     "n": 219,
+     "acierto": 27.4,
+     "roi": -12.5,
+     "cuota": 3.2
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 110,
+     "acierto": 26.4,
+     "roi": 4.1,
+     "cuota": 4.59
+    },
+    "test": {
+     "n": 280,
+     "acierto": 24.3,
+     "roi": 3.1,
+     "cuota": 4.52
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 262,
+     "acierto": 29.0,
+     "roi": 0.8,
+     "cuota": 3.77
+    },
+    "test": {
+     "n": 499,
+     "acierto": 25.7,
+     "roi": -3.8,
+     "cuota": 3.94
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 108,
+     "acierto": 29.6,
+     "roi": -5.2,
+     "cuota": 3.19
+    },
+    "test": {
+     "n": 147,
+     "acierto": 26.5,
+     "roi": -15.1,
+     "cuota": 3.2
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 70,
+     "acierto": 25.7,
+     "roi": 1.5,
+     "cuota": 4.66
+    },
+    "test": {
+     "n": 229,
+     "acierto": 24.0,
+     "roi": 5.1,
+     "cuota": 4.61
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 178,
+     "acierto": 28.1,
+     "roi": -2.6,
+     "cuota": 3.77
+    },
+    "test": {
+     "n": 376,
+     "acierto": 25.0,
+     "roi": -2.8,
+     "cuota": 4.06
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 35,
+     "acierto": 31.4,
+     "roi": 1.3,
+     "cuota": 3.18
+    },
+    "test": {
+     "n": 52,
+     "acierto": 32.7,
+     "roi": 4.1,
+     "cuota": 3.21
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 29,
+     "acierto": 20.7,
+     "roi": -18.6,
+     "cuota": 4.93
+    },
+    "test": {
+     "n": 116,
+     "acierto": 25.9,
+     "roi": 17.3,
+     "cuota": 4.83
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 64,
+     "acierto": 26.6,
+     "roi": -7.7,
+     "cuota": 3.97
+    },
+    "test": {
+     "n": 168,
+     "acierto": 28.0,
+     "roi": 13.2,
+     "cuota": 4.33
+    }
+   }
+  ],
+  "todas_las_apuestas_test": {
+   "n": 6597,
+   "acierto": 25.3,
+   "roi": -7.6,
+   "cuota": 3.81
+  }
+ },
+ "A": {
+  "nombre": "Gana visitante",
+  "logloss_modelo": 0.5574,
+  "logloss_mercado": 0.5574,
+  "elegido": {
+   "ventaja": 0.0,
+   "cuotas": [
+    2.2,
+    3.5
+   ],
+   "val": {
+    "n": 185,
+    "acierto": 37.3,
+    "roi": -4.1,
+    "cuota": 2.6
+   },
+   "test": {
+    "n": 365,
+    "acierto": 39.2,
+    "roi": 1.2,
+    "cuota": 2.66
+   }
+  },
+  "todas": [
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 55,
+     "acierto": 78.2,
+     "roi": 9.7,
+     "cuota": 1.41
+    },
+    "test": {
+     "n": 132,
+     "acierto": 75.8,
+     "roi": 7.4,
+     "cuota": 1.43
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 123,
+     "acierto": 51.2,
+     "roi": -4.5,
+     "cuota": 1.89
+    },
+    "test": {
+     "n": 324,
+     "acierto": 50.6,
+     "roi": -3.9,
+     "cuota": 1.9
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 185,
+     "acierto": 37.3,
+     "roi": -4.1,
+     "cuota": 2.6
+    },
+    "test": {
+     "n": 365,
+     "acierto": 39.2,
+     "roi": 1.2,
+     "cuota": 2.66
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 199,
+     "acierto": 17.1,
+     "roi": -21.0,
+     "cuota": 4.67
+    },
+    "test": {
+     "n": 337,
+     "acierto": 19.3,
+     "roi": -12.1,
+     "cuota": 4.78
+    }
+   },
+   {
+    "ventaja": 0.0,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 562,
+     "acierto": 37.2,
+     "roi": -8.8,
+     "cuota": 3.06
+    },
+    "test": {
+     "n": 1158,
+     "acierto": 40.8,
+     "roi": -3.4,
+     "cuota": 2.92
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 34,
+     "acierto": 82.4,
+     "roi": 17.0,
+     "cuota": 1.43
+    },
+    "test": {
+     "n": 90,
+     "acierto": 77.8,
+     "roi": 10.8,
+     "cuota": 1.44
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 90,
+     "acierto": 50.0,
+     "roi": -6.5,
+     "cuota": 1.89
+    },
+    "test": {
+     "n": 223,
+     "acierto": 51.1,
+     "roi": -2.9,
+     "cuota": 1.9
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 133,
+     "acierto": 33.1,
+     "roi": -16.6,
+     "cuota": 2.6
+    },
+    "test": {
+     "n": 238,
+     "acierto": 41.6,
+     "roi": 5.5,
+     "cuota": 2.62
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 152,
+     "acierto": 16.4,
+     "roi": -21.2,
+     "cuota": 4.74
+    },
+    "test": {
+     "n": 242,
+     "acierto": 19.4,
+     "roi": -12.5,
+     "cuota": 4.83
+    }
+   },
+   {
+    "ventaja": 0.02,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 409,
+     "acierto": 34.7,
+     "roi": -13.3,
+     "cuota": 3.14
+    },
+    "test": {
+     "n": 793,
+     "acierto": 41.6,
+     "roi": -1.8,
+     "cuota": 2.96
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 13,
+     "acierto": 84.6,
+     "roi": 21.8,
+     "cuota": 1.44
+    },
+    "test": {
+     "n": 50,
+     "acierto": 78.0,
+     "roi": 12.0,
+     "cuota": 1.45
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 61,
+     "acierto": 52.5,
+     "roi": -1.1,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 152,
+     "acierto": 50.0,
+     "roi": -3.8,
+     "cuota": 1.91
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 85,
+     "acierto": 35.3,
+     "roi": -14.3,
+     "cuota": 2.52
+    },
+    "test": {
+     "n": 157,
+     "acierto": 38.2,
+     "roi": -2.6,
+     "cuota": 2.6
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 112,
+     "acierto": 15.2,
+     "roi": -28.0,
+     "cuota": 4.78
+    },
+    "test": {
+     "n": 174,
+     "acierto": 16.1,
+     "roi": -25.8,
+     "cuota": 4.82
+    }
+   },
+   {
+    "ventaja": 0.04,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 271,
+     "acierto": 33.2,
+     "roi": -15.3,
+     "cuota": 3.26
+    },
+    "test": {
+     "n": 533,
+     "acierto": 38.1,
+     "roi": -9.1,
+     "cuota": 3.02
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 7,
+     "acierto": 100.0,
+     "roi": 42.9,
+     "cuota": 1.43
+    },
+    "test": {
+     "n": 23,
+     "acierto": 65.2,
+     "roi": -4.3,
+     "cuota": 1.48
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 44,
+     "acierto": 54.5,
+     "roi": 3.6,
+     "cuota": 1.91
+    },
+    "test": {
+     "n": 103,
+     "acierto": 48.5,
+     "roi": -5.2,
+     "cuota": 1.94
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 54,
+     "acierto": 33.3,
+     "roi": -21.9,
+     "cuota": 2.48
+    },
+    "test": {
+     "n": 106,
+     "acierto": 34.9,
+     "roi": -12.3,
+     "cuota": 2.59
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 82,
+     "acierto": 17.1,
+     "roi": -21.5,
+     "cuota": 4.77
+    },
+    "test": {
+     "n": 117,
+     "acierto": 17.9,
+     "roi": -18.1,
+     "cuota": 4.95
+    }
+   },
+   {
+    "ventaja": 0.06,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 187,
+     "acierto": 33.7,
+     "roi": -13.3,
+     "cuota": 3.31
+    },
+    "test": {
+     "n": 349,
+     "acierto": 35.2,
+     "roi": -11.6,
+     "cuota": 3.12
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 4,
+     "acierto": 100.0,
+     "roi": 48.0,
+     "cuota": 1.48
+    },
+    "test": {
+     "n": 8,
+     "acierto": 50.0,
+     "roi": -22.2,
+     "cuota": 1.55
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 28,
+     "acierto": 57.1,
+     "roi": 12.0,
+     "cuota": 1.94
+    },
+    "test": {
+     "n": 78,
+     "acierto": 50.0,
+     "roi": -1.6,
+     "cuota": 1.95
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 31,
+     "acierto": 38.7,
+     "roi": -8.8,
+     "cuota": 2.47
+    },
+    "test": {
+     "n": 65,
+     "acierto": 35.4,
+     "roi": -11.0,
+     "cuota": 2.6
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 58,
+     "acierto": 12.1,
+     "roi": -39.3,
+     "cuota": 4.79
+    },
+    "test": {
+     "n": 76,
+     "acierto": 18.4,
+     "roi": -11.7,
+     "cuota": 5.09
+    }
+   },
+   {
+    "ventaja": 0.08,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 121,
+     "acierto": 32.2,
+     "roi": -16.7,
+     "cuota": 3.43
+    },
+    "test": {
+     "n": 227,
+     "acierto": 35.2,
+     "roi": -8.4,
+     "cuota": 3.17
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 1,
+     "acierto": 100.0,
+     "roi": 48.0,
+     "cuota": 1.48
+    },
+    "test": {
+     "n": 1,
+     "acierto": 100.0,
+     "roi": 55.0,
+     "cuota": 1.55
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 19,
+     "acierto": 63.2,
+     "roi": 25.1,
+     "cuota": 1.98
+    },
+    "test": {
+     "n": 44,
+     "acierto": 47.7,
+     "roi": -5.5,
+     "cuota": 1.97
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 18,
+     "acierto": 50.0,
+     "roi": 19.5,
+     "cuota": 2.46
+    },
+    "test": {
+     "n": 44,
+     "acierto": 38.6,
+     "roi": -3.5,
+     "cuota": 2.62
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 41,
+     "acierto": 14.6,
+     "roi": -22.9,
+     "cuota": 4.83
+    },
+    "test": {
+     "n": 52,
+     "acierto": 23.1,
+     "roi": 3.6,
+     "cuota": 5.1
+    }
+   },
+   {
+    "ventaja": 0.1,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 79,
+     "acierto": 35.4,
+     "roi": -0.8,
+     "cuota": 3.56
+    },
+    "test": {
+     "n": 141,
+     "acierto": 36.2,
+     "roi": -1.1,
+     "cuota": 3.32
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     1.6
+    ],
+    "val": {
+     "n": 0
+    },
+    "test": {
+     "n": 0
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.6,
+     2.2
+    ],
+    "val": {
+     "n": 5,
+     "acierto": 60.0,
+     "roi": 27.0,
+     "cuota": 2.08
+    },
+    "test": {
+     "n": 16,
+     "acierto": 37.5,
+     "roi": -26.3,
+     "cuota": 1.99
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     2.2,
+     3.5
+    ],
+    "val": {
+     "n": 3,
+     "acierto": 33.3,
+     "roi": -21.7,
+     "cuota": 2.29
+    },
+    "test": {
+     "n": 10,
+     "acierto": 30.0,
+     "roi": -30.0,
+     "cuota": 2.69
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     3.5,
+     20
+    ],
+    "val": {
+     "n": 12,
+     "acierto": 16.7,
+     "roi": -10.4,
+     "cuota": 5.18
+    },
+    "test": {
+     "n": 18,
+     "acierto": 22.2,
+     "roi": 0.0,
+     "cuota": 4.71
+    }
+   },
+   {
+    "ventaja": 0.15,
+    "cuotas": [
+     1.0,
+     20
+    ],
+    "val": {
+     "n": 20,
+     "acierto": 30.0,
+     "roi": -2.8,
+     "cuota": 3.97
+    },
+    "test": {
+     "n": 44,
+     "acierto": 29.5,
+     "roi": -16.4,
+     "cuota": 3.26
+    }
+   }
+  ],
+  "todas_las_apuestas_test": {
+   "n": 6597,
+   "acierto": 30.6,
+   "roi": -12.7,
+   "cuota": 3.82
+  }
+ }
+}
