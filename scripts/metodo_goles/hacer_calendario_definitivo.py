@@ -1,0 +1,73 @@
+"""Genera calendario_definitivo.html (calendario verde/rojo) a partir de resultados_definitivo.json."""
+import json
+R = json.load(open("resultados_definitivo.json", encoding="utf-8"))
+base = open("calendario_ficticias.html", encoding="utf-8").read()
+css = base[:base.index('<div class="w">')].replace("<title>Ficticias gol 1ª parte</title>", "<title>Ficticias gol 1ª parte</title>")
+css = css.replace("</style>", """.tabla{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.tabla table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.tabla th:first-child,.tabla td:first-child{text-align:left}
+.tabla th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ver{border-left:4px solid var(--loss)}
+</style>""")
+S = int(R["apuesta"])
+D = {k: R[k] for k in ("prudente", "liga")}
+body = f"""<div class="w">
+<div style="display:grid;gap:8px">
+<h1>Apuestas ficticias · gol en la 1ª parte</h1>
+<p>Prueba definitiva de la regla de los avisos, a ciegas, del 1 de julio de 2025 al 30 de noviembre de 2026, con las 244 ligas de la biblioteca. Cada partido se juzga solo con lo que se sabía antes de jugarse. Regla: 0-0 en el minuto 12, probabilidad del método ≥ 66 % y liga apta (≥ 74 % de partidos con gol antes del descanso). Se espera a que la cuota llegue a 1.50 y se apuesta solo si sigue 0-0. {S} € por apuesta, cobrando 1.50 exactos.</p>
+</div>
+<div class="nota ver"><h2>Veredicto</h2><p id="veredicto"></p></div>
+<div class="tabs" id="tabs" role="group" aria-label="Supuesto de cuota"></div>
+<div class="nota" id="nota"></div>
+<div class="kpis" id="kpis"></div>
+<div class="curva"><div class="mh"><h2>Beneficio acumulado</h2><small class="sub" id="fin"></small></div><div id="svg"></div></div>
+<div class="ley"><span><em style="background:var(--win)"></em>día ganado ≥ +{S} €</span><span><em style="background:var(--win2)"></em>día ganado</span><span><em style="background:var(--loss2)"></em>día perdido</span><span><em style="background:var(--loss)"></em>día perdido ≤ −{S} €</span><span><em style="background:var(--zero)"></em>sin apuestas</span></div>
+<div class="meses" id="meses"></div>
+<div class="tabla"><div class="mh"><h2>Ligas con más apuestas</h2><small class="sub">mismo supuesto de cuota</small></div><div id="ligas"></div></div>
+</div>
+<script>
+const S={S};
+const D={json.dumps(D, ensure_ascii=False, separators=(',', ':'))};
+const V=[
+ {{k:"prudente",n:"Supuesto prudente (el más realista)",t:"La casa sabe casi tanto como el método: su probabilidad es la nuestra menos 3 puntos. Así la cuota llega a 1.50 hacia el minuto 16 de media. Entre el minuto 12 y ese momento, unos cuantos partidos marcan y no se llega a apostar."}},
+ {{k:"liga",n:"Si la casa solo mirara la liga",t:"La casa pone la cuota solo con la media de la liga, sin mirar a los equipos. Es el supuesto más favorable al método y aun así no sale positivo."}}];
+const eur=x=>(x>0?"+":"")+x.toLocaleString("es-ES")+" €";
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const P=D.prudente;
+document.getElementById("veredicto").textContent=`Con la regla de entrar solo a 1.50, el método acierta el ${{P.acierto}} % y a 1.50 hace falta acertar el 66,7 % para no perder. Resultado: ${{eur(P.beneficio)}} en ${{P.apuestas.toLocaleString("es-ES")}} apuestas (${{P.roi}} %), y en 2026 ${{eur(P.anio2026.beneficio)}}. Es prácticamente empatar con la casa: no hay ventaja suficiente para ganar dinero de forma fiable. Subir el listón al 70 % o al 74 % no lo arregla: acierta incluso menos.`;
+let sel=0;try{{sel=+localStorage.getItem("vdef")||0}}catch(e){{}}
+function tabs(){{const t=document.getElementById("tabs");t.innerHTML="";V.forEach((v,i)=>{{const b=document.createElement("button");b.textContent=v.n;b.setAttribute("aria-pressed",i===sel);b.onclick=()=>{{sel=i;try{{localStorage.setItem("vdef",i)}}catch(e){{}}tabs();pinta()}};t.appendChild(b)}})}}
+function pinta(){{
+ const v=V[sel],R=D[v.k];
+ document.getElementById("nota").innerHTML=`<h2>${{v.n}}</h2><p>${{v.t}}</p>`;
+ const a=R.anio2026;
+ const k=[["Beneficio total",`<b class="${{R.beneficio>=0?"pos":"neg"}}">${{eur(R.beneficio)}}</b>`],["Rentabilidad",`<b class="${{R.roi>=0?"pos":"neg"}}">${{R.roi>0?"+":""}}${{R.roi}} %</b>`],["Año 2026",`<b class="${{a.beneficio>=0?"pos":"neg"}}">${{eur(a.beneficio)}}</b>`],["Apuestas",`<b>${{R.apuestas.toLocaleString("es-ES")}}</b>`],["Acierto",`<b>${{R.acierto}} % <small class="sub">necesario 66,7</small></b>`],["Minuto de entrada",`<b>${{R.minutoMedio}}</b>`],["Vigilados sin apostar",`<b>${{R.golAntes}} <small class="sub">gol antes de 1.50</small></b>`],["Días verdes",`<b>${{R.diasPositivos}} <small class="sub">de ${{R.dias}}</small></b>`],["Meses verdes",`<b>${{R.mesesPositivos}} <small class="sub">de ${{R.mesesTotales}}</small></b>`]];
+ document.getElementById("kpis").innerHTML=k.map(([a,b])=>`<div class="k"><span>${{a}}</span>${{b}}</div>`).join("");
+ const dias=Object.keys(R.d).sort();let ac=0;const pts=dias.map(d=>ac+=R.d[d][2]);
+ const W=1000,H=220,PL=48,mn=Math.min(0,...pts),mx=Math.max(0,...pts);
+ const x=i=>PL+i*(W-PL-10)/Math.max(1,pts.length-1),y=val=>10+(H-30)*(mx-val)/((mx-mn)||1);
+ const line=pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p).toFixed(1)).join("");
+ const col=ac>=0?"var(--win)":"var(--loss)";
+ let ticks="";const rg=(mx-mn)||1,paso=Math.pow(10,Math.floor(Math.log10(rg)));const st=rg/paso>5?paso*2:rg/paso<2?paso/2:paso;
+ for(let t=Math.ceil(mn/st)*st;t<=mx;t+=st){{ticks+=`<line x1="${{PL}}" x2="${{W-10}}" y1="${{y(t)}}" y2="${{y(t)}}" stroke="var(--line)"/><text x="${{PL-6}}" y="${{y(t)+4}}" text-anchor="end" font-size="12" fill="var(--mut)">${{Math.round(t).toLocaleString("es-ES")}}</text>`}}
+ let ml="",prev="";dias.forEach((d,i)=>{{const m=d.slice(0,7);if(m!==prev){{prev=m;ml+=`<text x="${{x(i)}}" y="${{H-4}}" font-size="11" fill="var(--mut)">${{MES[+d.slice(5,7)-1].slice(0,3)}}</text>`}}}});
+ document.getElementById("svg").innerHTML=`<svg viewBox="0 0 ${{W}} ${{H}}" role="img" aria-label="Beneficio acumulado">${{ticks}}<line x1="${{PL}}" x2="${{W-10}}" y1="${{y(0)}}" y2="${{y(0)}}" stroke="var(--mut)" stroke-dasharray="4 4"/><path d="${{line}} L${{x(pts.length-1)}} ${{y(0)}} L${{x(0)}} ${{y(0)}}Z" fill="${{col}}" fill-opacity=".12"/><path d="${{line}}" fill="none" stroke="${{col}}" stroke-width="2.2"/><circle cx="${{x(pts.length-1)}}" cy="${{y(ac)}}" r="4.5" fill="${{col}}"/>${{ml}}</svg>`;
+ document.getElementById("fin").textContent="Final: "+eur(ac);
+ const meses=Object.keys(R.meses).sort().reverse();
+ document.getElementById("meses").innerHTML=meses.map(m=>{{
+  const [Y,M]=m.split("-").map(Number);const n=new Date(Y,M,0).getDate();const off=(new Date(Y,M-1,1).getDay()+6)%7;
+  let c=["L","M","X","J","V","S","D"].map(z=>`<div class="dw">${{z}}</div>`).join("")+'<div class="c vac"></div>'.repeat(off);
+  let ver=0,roj=0;
+  for(let d=1;d<=n;d++){{const key=`${{m}}-${{String(d).padStart(2,"0")}}`;const o=R.d[key];
+   if(!o){{c+=`<div class="c" title="${{d}}: sin apuestas">${{d}}</div>`;continue}}
+   const b=o[2];const cl=b>0?"v":b<0?"r":"";if(b>0)ver++;if(b<0)roj++;
+   c+=`<div class="c ${{cl}} ${{Math.abs(b)>=S?"f":""}}" title="${{d}} ${{MES[M-1]}}: ${{o[0]}} apuestas, ${{o[1]}} aciertos, ${{eur(b)}}">${{d}}<i>${{b>0?"+":""}}${{b}}</i></div>`}}
+  const t=R.meses[m];
+  return `<div class="mes"><div class="mh"><h3>${{MES[M-1]}} ${{Y}}</h3><small class="${{t>=0?"pos":"neg"}}">${{eur(t)}}</small></div><div class="g">${{c}}</div><div class="sub">${{R.apuestasMes[m]}} apuestas · ${{ver}} días verdes · ${{roj}} rojos</div></div>`}}).join("");
+ const L=Object.entries(R.ligas).slice(0,15);
+ document.getElementById("ligas").innerHTML=`<table><thead><tr><th>Liga</th><th>Apuestas</th><th>Beneficio</th></tr></thead><tbody>${{L.map(([n,[a,b]])=>`<tr><td>${{n}}</td><td>${{a}}</td><td class="${{b>=0?"pos":"neg"}}">${{eur(b)}}</td></tr>`).join("")}}</tbody></table>`;
+}}
+tabs();pinta();
+</script>
+"""
+open("calendario_definitivo.html", "w", encoding="utf-8").write(css + body)
