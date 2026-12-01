@@ -6,3 +6,13 @@ local anterior {'logloss': 0.62476, 'mejora_vs_mercado_x1000': -0.002, 'ee_x1000
 local reciente {'logloss': 0.62501, 'mejora_vs_mercado_x1000': -0.252, 'ee_x1000': 0.174, 'arboles': 75}
 local calendario {'logloss': 0.6248, 'mejora_vs_mercado_x1000': -0.035, 'ee_x1000': 0.06, 'arboles': 21}
 local h2h {'logloss': 0.62479, 'mejora_vs_mercado_x1000': -0.033, 'ee_x1000': 0.03, 'arboles': 16}
+local toda_forma {'logloss': 0.6249, 'mejora_vs_mercado_x1000': -0.142, 'ee_x1000': 0.157, 'arboles': 59}
+local toda_forma+liga {'logloss': 0.62485, 'mejora_vs_mercado_x1000': -0.091, 'ee_x1000': 0.138, 'arboles': 46}
+empate solo_mercado {'logloss': 0.56451, 'mejora_vs_mercado_x1000': -0.0, 'ee_x1000': 0.0, 'arboles': None}
+empate mercado+liga {'logloss': 0.56445, 'mejora_vs_mercado_x1000': 0.051, 'ee_x1000': 0.033, 'arboles': 7}
+empate actual {'logloss': 0.56452, 'mejora_vs_mercado_x1000': -0.012, 'ee_x1000': 0.009, 'arboles': 1}
+empate anterior {'logloss': 0.5645, 'mejora_vs_mercado_x1000': 0.002, 'ee_x1000': 0.011, 'arboles': 2}
+empate reciente {'logloss': 0.56474, 'mejora_vs_mercado_x1000': -0.236, 'ee_x1000': 0.124, 'arboles': 54}
+empate calendario {'logloss': 0.56467, 'mejora_vs_mercado_x1000': -0.16, 'ee_x1000': 0.088, 'arboles': 46}
+empate h2h {'logloss': 0.56451, 'mejora_vs_mercado_x1000': -0.001, 'ee_x1000': 0.006, 'arboles': 2}
+empate toda_forma {'logloss': 0.56461, 'mejora_vs_mercado_x1000': -0.105, 'ee_x1000': 0.097, 'arboles': 37}

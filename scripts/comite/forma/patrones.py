@@ -47,11 +47,18 @@ H.append(("local infra-rinde (ppg actual <= anterior-0.5) -> H", ov & (D.l_tem_p
 ovv = (D.v_mj >= 8) & (D.v_prev_pts.notna())
 H.append(("visitante sobre-rinde -> contra (H)", ovv & (D.v_tem_pts - D.v_prev_pts >= 0.5), "yH", "oH"))
 H.append(("visitante infra-rinde -> A", ovv & (D.v_tem_pts - D.v_prev_pts <= -0.5), "yA", "oA"))
+# espejos añadidos a posteriori (tras ver que apostar CONTRA el sobre-rendimiento pierde mucho) -> marcados como post-hoc
+H.append(("[post-hoc] local sobre-rinde -> H", ov & (D.l_tem_pts - D.l_prev_pts >= 0.5), "yH", "oH"))
+H.append(("[post-hoc] visitante sobre-rinde -> A", ovv & (D.v_tem_pts - D.v_prev_pts >= 0.5), "yA", "oA"))
+H.append(("[post-hoc] local infra-rinde -> contra (A)", ov & (D.l_tem_pts - D.l_prev_pts <= -0.5), "yA", "oA"))
+H.append(("[post-hoc] visitante infra-rinde -> contra (H)", ovv & (D.v_tem_pts - D.v_prev_pts <= -0.5), "yH", "oH"))
 H.append(("h2h >=60% empates (>=3 duelos) -> D", (D.h2h_n >= 3) & (D.h2h_dr >= 0.6), "yD", "oD"))
 H.append(("h2h media >=3.5 goles (>=3 duelos) -> O", (D.h2h_n >= 3) & (D.h2h_tg >= 3.5), "yO", "oO"))
 H.append(("local roja en último partido -> contra (A)", D.l_rojas_ult >= 1, "yA", "oA"))
 H.append(("tiros a puerta: local ew >= visitante ew + 2 y cuota H>=2 -> H", (D.l_ew_stf - D.v_ew_stf >= 2) & (D.oH >= 2), "yH", "oH"))
 H.append(("goles 1T: ambos >=4 seguidos con gol 1T -> O", (D.l_st_g1 >= 4) & (D.v_st_g1 >= 4), "yO", "oO"))
+# referencia: ROI de apostar a TODO ese mercado (margen de Bet365)
+for k, (y, o) in out_cols.items(): H.append((f"[referencia] todos -> {k}", pd.Series(True, index=D.index), y, o))
 res = {"n_hipotesis": len(H), "hipotesis": []}
 disc = D[D.fecha < "2025-07-01"]; blind = D[D.fecha >= "2025-07-01"]
 for nom, m, y, o in H:
