@@ -824,5 +824,659 @@
     "arboles": 15
    }
   }
+ },
+ "2024-2025": {
+  "yH": {
+   "n": 12404,
+   "actual": {
+    "mejora_x1000": 0.092,
+    "ee": 0.19,
+    "inicio_x1000": -0.323,
+    "resto_x1000": 0.258,
+    "arboles": 38
+   },
+   "anterior": {
+    "mejora_x1000": 0.009,
+    "ee": 0.037,
+    "inicio_x1000": 0.026,
+    "resto_x1000": 0.002,
+    "arboles": 1
+   },
+   "reciente": {
+    "mejora_x1000": -0.008,
+    "ee": 0.248,
+    "inicio_x1000": 0.484,
+    "resto_x1000": -0.206,
+    "arboles": 58
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.01,
+    "ee": 0.176,
+    "inicio_x1000": -0.014,
+    "resto_x1000": -0.009,
+    "arboles": 31
+   },
+   "resid_vs_justo": {
+    "n": 12404,
+    "exceso_apoya_pp": 0.42,
+    "exceso_contradice_pp": 0.63,
+    "dif_pp": -0.21,
+    "ee_pp": 0.85
+   },
+   "valor": {
+    "n": 61,
+    "acierto": 24.6,
+    "cuota": 5.36,
+    "roi": 19.6,
+    "z": 0.63,
+    "meses_verdes": "5/10"
+   },
+   "valor&forma_apoya": {
+    "n": 42,
+    "acierto": 21.4,
+    "cuota": 5.36,
+    "roi": 16.8,
+    "z": 0.42,
+    "meses_verdes": "5/10"
+   },
+   "valor&forma_contradice": {
+    "n": 19,
+    "acierto": 31.6,
+    "cuota": 5.37,
+    "roi": 25.8,
+    "z": 0.54,
+    "meses_verdes": "5/9"
+   },
+   "autonoma_EV>=5%": {
+    "n": 0
+   }
+  },
+  "yD": {
+   "n": 12404,
+   "actual": {
+    "mejora_x1000": -0.322,
+    "ee": 0.25,
+    "inicio_x1000": 0.025,
+    "resto_x1000": -0.462,
+    "arboles": 78
+   },
+   "anterior": {
+    "mejora_x1000": -0.07,
+    "ee": 0.045,
+    "inicio_x1000": -0.095,
+    "resto_x1000": -0.06,
+    "arboles": 4
+   },
+   "reciente": {
+    "mejora_x1000": -0.023,
+    "ee": 0.149,
+    "inicio_x1000": -0.238,
+    "resto_x1000": 0.063,
+    "arboles": 33
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.272,
+    "ee": 0.268,
+    "inicio_x1000": 0.014,
+    "resto_x1000": -0.387,
+    "arboles": 87
+   },
+   "resid_vs_justo": {
+    "n": 12404,
+    "exceso_apoya_pp": 0.15,
+    "exceso_contradice_pp": -0.06,
+    "dif_pp": 0.21,
+    "ee_pp": 0.79
+   },
+   "valor": {
+    "n": 610,
+    "acierto": 27.9,
+    "cuota": 3.71,
+    "roi": 0.2,
+    "z": 0.03,
+    "meses_verdes": "4/11"
+   },
+   "valor&forma_apoya": {
+    "n": 335,
+    "acierto": 26.3,
+    "cuota": 3.75,
+    "roi": -6.2,
+    "z": -0.7,
+    "meses_verdes": "4/10"
+   },
+   "valor&forma_contradice": {
+    "n": 275,
+    "acierto": 29.8,
+    "cuota": 3.67,
+    "roi": 8.0,
+    "z": 0.77,
+    "meses_verdes": "6/11"
+   },
+   "autonoma_EV>=5%": {
+    "n": 130,
+    "acierto": 33.1,
+    "cuota": 3.27,
+    "roi": 8.8,
+    "z": 0.64,
+    "meses_verdes": "3/10"
+   }
+  },
+  "yA": {
+   "n": 12404,
+   "actual": {
+    "mejora_x1000": -0.097,
+    "ee": 0.254,
+    "inicio_x1000": -0.272,
+    "resto_x1000": -0.027,
+    "arboles": 81
+   },
+   "anterior": {
+    "mejora_x1000": 0.0,
+    "ee": 0.015,
+    "inicio_x1000": -0.02,
+    "resto_x1000": 0.008,
+    "arboles": 1
+   },
+   "reciente": {
+    "mejora_x1000": 0.244,
+    "ee": 0.159,
+    "inicio_x1000": 0.478,
+    "resto_x1000": 0.15,
+    "arboles": 35
+   },
+   "toda_forma": {
+    "mejora_x1000": 0.211,
+    "ee": 0.267,
+    "inicio_x1000": 0.676,
+    "resto_x1000": 0.023,
+    "arboles": 90
+   },
+   "resid_vs_justo": {
+    "n": 12404,
+    "exceso_apoya_pp": -0.16,
+    "exceso_contradice_pp": -1.01,
+    "dif_pp": 0.85,
+    "ee_pp": 0.78
+   },
+   "valor": {
+    "n": 120,
+    "acierto": 17.5,
+    "cuota": 7.55,
+    "roi": 13.0,
+    "z": 0.46,
+    "meses_verdes": "3/11"
+   },
+   "valor&forma_apoya": {
+    "n": 75,
+    "acierto": 20.0,
+    "cuota": 6.63,
+    "roi": 18.7,
+    "z": 0.52,
+    "meses_verdes": "3/10"
+   },
+   "valor&forma_contradice": {
+    "n": 45,
+    "acierto": 13.3,
+    "cuota": 9.08,
+    "roi": 3.6,
+    "z": 0.08,
+    "meses_verdes": "2/11"
+   },
+   "autonoma_EV>=5%": {
+    "n": 50,
+    "acierto": 44.0,
+    "cuota": 2.81,
+    "roi": 11.8,
+    "z": 0.62,
+    "meses_verdes": "6/9"
+   }
+  },
+  "yO": {
+   "n": 7678,
+   "actual": {
+    "mejora_x1000": 0.072,
+    "ee": 0.141,
+    "inicio_x1000": 0.333,
+    "resto_x1000": -0.022,
+    "arboles": 2
+   },
+   "anterior": {
+    "mejora_x1000": -0.04,
+    "ee": 0.135,
+    "inicio_x1000": 0.169,
+    "resto_x1000": -0.115,
+    "arboles": 2
+   },
+   "reciente": {
+    "mejora_x1000": 0.581,
+    "ee": 0.299,
+    "inicio_x1000": 1.189,
+    "resto_x1000": 0.361,
+    "arboles": 31
+   },
+   "toda_forma": {
+    "mejora_x1000": 0.486,
+    "ee": 0.241,
+    "inicio_x1000": 0.704,
+    "resto_x1000": 0.407,
+    "arboles": 22
+   },
+   "resid_vs_justo": {
+    "n": 7676,
+    "exceso_apoya_pp": 1.54,
+    "exceso_contradice_pp": -0.34,
+    "dif_pp": 1.88,
+    "ee_pp": 1.21
+   },
+   "valor": {
+    "n": 30,
+    "acierto": 46.7,
+    "cuota": 2.31,
+    "roi": 4.3,
+    "z": 0.19,
+    "meses_verdes": "5/10"
+   },
+   "valor&forma_apoya": {
+    "n": 13,
+    "acierto": 30.8,
+    "cuota": 2.53,
+    "roi": -18.4,
+    "z": -0.5,
+    "meses_verdes": "3/8"
+   },
+   "valor&forma_contradice": {
+    "n": 17,
+    "acierto": 58.8,
+    "cuota": 2.14,
+    "roi": 21.6,
+    "z": 0.79,
+    "meses_verdes": "4/8"
+   },
+   "autonoma_EV>=5%": {
+    "n": 0
+   },
+   "U_valor": {
+    "n": 57,
+    "acierto": 35.1,
+    "cuota": 3.3,
+    "roi": 9.7,
+    "z": 0.46,
+    "meses_verdes": "8/11"
+   },
+   "U_valor&forma_apoya": {
+    "n": 51,
+    "acierto": 35.3,
+    "cuota": 3.32,
+    "roi": 9.4,
+    "z": 0.43,
+    "meses_verdes": "8/11"
+   },
+   "U_autonoma_EV>=5%": {
+    "n": 0
+   }
+  },
+  "y1": {
+   "n": 7678,
+   "actual": {
+    "mejora_x1000": 0.028,
+    "ee": 0.091,
+    "inicio_x1000": -0.025,
+    "resto_x1000": 0.047,
+    "arboles": 5
+   },
+   "anterior": {
+    "mejora_x1000": 0.075,
+    "ee": 0.147,
+    "inicio_x1000": 0.127,
+    "resto_x1000": 0.056,
+    "arboles": 13
+   },
+   "reciente": {
+    "mejora_x1000": 0.014,
+    "ee": 0.048,
+    "inicio_x1000": -0.014,
+    "resto_x1000": 0.025,
+    "arboles": 2
+   },
+   "toda_forma": {
+    "mejora_x1000": 0.038,
+    "ee": 0.134,
+    "inicio_x1000": -0.302,
+    "resto_x1000": 0.161,
+    "arboles": 9
+   }
+  }
+ },
+ "2025-2026": {
+  "yH": {
+   "n": 16825,
+   "actual": {
+    "mejora_x1000": -0.122,
+    "ee": 0.17,
+    "inicio_x1000": 0.239,
+    "resto_x1000": -0.312,
+    "arboles": 43
+   },
+   "anterior": {
+    "mejora_x1000": -0.014,
+    "ee": 0.025,
+    "inicio_x1000": -0.032,
+    "resto_x1000": -0.004,
+    "arboles": 4
+   },
+   "reciente": {
+    "mejora_x1000": -0.17,
+    "ee": 0.155,
+    "inicio_x1000": 0.178,
+    "resto_x1000": -0.353,
+    "arboles": 38
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.248,
+    "ee": 0.203,
+    "inicio_x1000": 0.104,
+    "resto_x1000": -0.434,
+    "arboles": 56
+   },
+   "resid_vs_justo": {
+    "n": 15823,
+    "exceso_apoya_pp": 0.69,
+    "exceso_contradice_pp": -0.23,
+    "dif_pp": 0.92,
+    "ee_pp": 0.75
+   },
+   "valor": {
+    "n": 491,
+    "acierto": 35.6,
+    "cuota": 3.3,
+    "roi": -3.2,
+    "z": -0.48,
+    "meses_verdes": "6/15"
+   },
+   "valor&forma_apoya": {
+    "n": 242,
+    "acierto": 36.4,
+    "cuota": 3.39,
+    "roi": 3.1,
+    "z": 0.32,
+    "meses_verdes": "8/15"
+   },
+   "valor&forma_contradice": {
+    "n": 249,
+    "acierto": 34.9,
+    "cuota": 3.21,
+    "roi": -9.3,
+    "z": -1.03,
+    "meses_verdes": "6/15"
+   },
+   "autonoma_EV>=5%": {
+    "n": 6,
+    "acierto": 33.3,
+    "cuota": 2.23,
+    "roi": -35.5,
+    "z": -0.86,
+    "meses_verdes": "1/4"
+   }
+  },
+  "yD": {
+   "n": 16825,
+   "actual": {
+    "mejora_x1000": -0.026,
+    "ee": 0.025,
+    "inicio_x1000": -0.009,
+    "resto_x1000": -0.035,
+    "arboles": 1
+   },
+   "anterior": {
+    "mejora_x1000": -0.022,
+    "ee": 0.022,
+    "inicio_x1000": 0.011,
+    "resto_x1000": -0.04,
+    "arboles": 1
+   },
+   "reciente": {
+    "mejora_x1000": -0.063,
+    "ee": 0.05,
+    "inicio_x1000": -0.002,
+    "resto_x1000": -0.094,
+    "arboles": 9
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.143,
+    "ee": 0.098,
+    "inicio_x1000": -0.211,
+    "resto_x1000": -0.107,
+    "arboles": 24
+   },
+   "resid_vs_justo": {
+    "n": 15823,
+    "exceso_apoya_pp": -0.43,
+    "exceso_contradice_pp": 0.34,
+    "dif_pp": -0.78,
+    "ee_pp": 0.69
+   },
+   "valor": {
+    "n": 686,
+    "acierto": 28.7,
+    "cuota": 3.95,
+    "roi": 7.2,
+    "z": 1.09,
+    "meses_verdes": "8/15"
+   },
+   "valor&forma_apoya": {
+    "n": 338,
+    "acierto": 29.9,
+    "cuota": 3.81,
+    "roi": 8.6,
+    "z": 0.94,
+    "meses_verdes": "11/15"
+   },
+   "valor&forma_contradice": {
+    "n": 348,
+    "acierto": 27.6,
+    "cuota": 4.08,
+    "roi": 5.9,
+    "z": 0.62,
+    "meses_verdes": "9/15"
+   },
+   "autonoma_EV>=5%": {
+    "n": 0
+   }
+  },
+  "yA": {
+   "n": 16825,
+   "actual": {
+    "mejora_x1000": 0.011,
+    "ee": 0.095,
+    "inicio_x1000": -0.069,
+    "resto_x1000": 0.053,
+    "arboles": 21
+   },
+   "anterior": {
+    "mejora_x1000": 0.011,
+    "ee": 0.03,
+    "inicio_x1000": 0.065,
+    "resto_x1000": -0.017,
+    "arboles": 6
+   },
+   "reciente": {
+    "mejora_x1000": -0.083,
+    "ee": 0.144,
+    "inicio_x1000": -0.12,
+    "resto_x1000": -0.063,
+    "arboles": 43
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.112,
+    "ee": 0.188,
+    "inicio_x1000": -0.404,
+    "resto_x1000": 0.043,
+    "arboles": 67
+   },
+   "resid_vs_justo": {
+    "n": 15823,
+    "exceso_apoya_pp": -0.05,
+    "exceso_contradice_pp": -0.24,
+    "dif_pp": 0.19,
+    "ee_pp": 0.7
+   },
+   "valor": {
+    "n": 649,
+    "acierto": 23.4,
+    "cuota": 4.98,
+    "roi": -9.3,
+    "z": -1.25,
+    "meses_verdes": "10/16"
+   },
+   "valor&forma_apoya": {
+    "n": 391,
+    "acierto": 23.3,
+    "cuota": 5.08,
+    "roi": -4.1,
+    "z": -0.41,
+    "meses_verdes": "9/16"
+   },
+   "valor&forma_contradice": {
+    "n": 258,
+    "acierto": 23.6,
+    "cuota": 4.83,
+    "roi": -17.1,
+    "z": -1.54,
+    "meses_verdes": "4/15"
+   },
+   "autonoma_EV>=5%": {
+    "n": 17,
+    "acierto": 17.6,
+    "cuota": 2.58,
+    "roi": -57.9,
+    "z": -2.49,
+    "meses_verdes": "1/9"
+   }
+  },
+  "yO": {
+   "n": 10326,
+   "actual": {
+    "mejora_x1000": -0.357,
+    "ee": 0.37,
+    "inicio_x1000": -0.235,
+    "resto_x1000": -0.437,
+    "arboles": 81
+   },
+   "anterior": {
+    "mejora_x1000": 0.034,
+    "ee": 0.054,
+    "inicio_x1000": 0.069,
+    "resto_x1000": 0.011,
+    "arboles": 5
+   },
+   "reciente": {
+    "mejora_x1000": 0.073,
+    "ee": 0.322,
+    "inicio_x1000": -0.174,
+    "resto_x1000": 0.235,
+    "arboles": 63
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.311,
+    "ee": 0.421,
+    "inicio_x1000": -0.529,
+    "resto_x1000": -0.168,
+    "arboles": 95
+   },
+   "resid_vs_justo": {
+    "n": 9883,
+    "exceso_apoya_pp": 1.57,
+    "exceso_contradice_pp": 0.13,
+    "dif_pp": 1.45,
+    "ee_pp": 0.99
+   },
+   "valor": {
+    "n": 282,
+    "acierto": 51.4,
+    "cuota": 2.14,
+    "roi": 7.2,
+    "z": 1.11,
+    "meses_verdes": "10/14"
+   },
+   "valor&forma_apoya": {
+    "n": 126,
+    "acierto": 57.9,
+    "cuota": 2.09,
+    "roi": 20.2,
+    "z": 2.1,
+    "meses_verdes": "10/14"
+   },
+   "valor&forma_contradice": {
+    "n": 156,
+    "acierto": 46.2,
+    "cuota": 2.17,
+    "roi": -3.3,
+    "z": -0.37,
+    "meses_verdes": "5/11"
+   },
+   "autonoma_EV>=5%": {
+    "n": 122,
+    "acierto": 48.4,
+    "cuota": 2.0,
+    "roi": -3.7,
+    "z": -0.4,
+    "meses_verdes": "8/14"
+   },
+   "U_valor": {
+    "n": 252,
+    "acierto": 44.8,
+    "cuota": 2.26,
+    "roi": -7.8,
+    "z": -1.17,
+    "meses_verdes": "6/15"
+   },
+   "U_valor&forma_apoya": {
+    "n": 117,
+    "acierto": 42.7,
+    "cuota": 2.27,
+    "roi": -13.6,
+    "z": -1.44,
+    "meses_verdes": "4/13"
+   },
+   "U_autonoma_EV>=5%": {
+    "n": 37,
+    "acierto": 37.8,
+    "cuota": 2.25,
+    "roi": -22.2,
+    "z": -1.31,
+    "meses_verdes": "6/11"
+   }
+  },
+  "y1": {
+   "n": 10326,
+   "actual": {
+    "mejora_x1000": 0.079,
+    "ee": 0.062,
+    "inicio_x1000": 0.104,
+    "resto_x1000": 0.062,
+    "arboles": 4
+   },
+   "anterior": {
+    "mejora_x1000": -0.561,
+    "ee": 0.262,
+    "inicio_x1000": -0.679,
+    "resto_x1000": -0.483,
+    "arboles": 47
+   },
+   "reciente": {
+    "mejora_x1000": 0.023,
+    "ee": 0.039,
+    "inicio_x1000": -0.026,
+    "resto_x1000": 0.055,
+    "arboles": 1
+   },
+   "toda_forma": {
+    "mejora_x1000": -0.245,
+    "ee": 0.346,
+    "inicio_x1000": 0.136,
+    "resto_x1000": -0.495,
+    "arboles": 52
+   }
+  }
  }
 }
