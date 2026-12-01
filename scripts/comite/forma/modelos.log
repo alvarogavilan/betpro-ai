@@ -1,0 +1,8 @@
+{'actual': 80, 'anterior': 27, 'reciente': 122, 'calendario': 14, 'h2h': 5, 'toda_forma': 244}
+local solo_mercado {'logloss': 0.62476, 'mejora_vs_mercado_x1000': -0.0, 'ee_x1000': 0.0, 'arboles': None}
+local mercado+liga {'logloss': 0.62476, 'mejora_vs_mercado_x1000': -0.001, 'ee_x1000': 0.029, 'arboles': 7}
+local actual {'logloss': 0.62483, 'mejora_vs_mercado_x1000': -0.072, 'ee_x1000': 0.094, 'arboles': 28}
+local anterior {'logloss': 0.62476, 'mejora_vs_mercado_x1000': -0.002, 'ee_x1000': 0.019, 'arboles': 4}
+local reciente {'logloss': 0.62501, 'mejora_vs_mercado_x1000': -0.252, 'ee_x1000': 0.174, 'arboles': 75}
+local calendario {'logloss': 0.6248, 'mejora_vs_mercado_x1000': -0.035, 'ee_x1000': 0.06, 'arboles': 21}
+local h2h {'logloss': 0.62479, 'mejora_vs_mercado_x1000': -0.033, 'ee_x1000': 0.03, 'arboles': 16}

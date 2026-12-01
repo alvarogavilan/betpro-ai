@@ -1,0 +1,1769 @@
+{
+ "n_hipotesis": 63,
+ "hipotesis": [
+  {
+   "regla": "J1-3 -> H",
+   "descubrimiento": {
+    "n": 2944,
+    "acierto": 42.2,
+    "cuota": 2.63,
+    "roi": -8.5,
+    "z": -3.76,
+    "meses_verdes": "2/16"
+   },
+   "por_temporada": {
+    "2020": -10.3,
+    "2021": -13.8,
+    "2022": -3.1,
+    "2023": -7.1,
+    "2024": -8.1
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1554,
+    "acierto": 45.4,
+    "cuota": 2.54,
+    "roi": -5.7,
+    "z": -1.92,
+    "meses_verdes": "4/11"
+   }
+  },
+  {
+   "regla": "J1-3 -> D",
+   "descubrimiento": {
+    "n": 2944,
+    "acierto": 26.5,
+    "cuota": 3.76,
+    "roi": -4.6,
+    "z": -1.53,
+    "meses_verdes": "5/16"
+   },
+   "por_temporada": {
+    "2020": -10.2,
+    "2021": 0.4,
+    "2022": -2.7,
+    "2023": -11.8,
+    "2024": 1.0
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1554,
+    "acierto": 24.2,
+    "cuota": 3.75,
+    "roi": -13.5,
+    "z": -3.38,
+    "meses_verdes": "4/11"
+   }
+  },
+  {
+   "regla": "J1-3 -> A",
+   "descubrimiento": {
+    "n": 2944,
+    "acierto": 31.2,
+    "cuota": 3.9,
+    "roi": -10.2,
+    "z": -3.6,
+    "meses_verdes": "4/16"
+   },
+   "por_temporada": {
+    "2020": 0.4,
+    "2021": -6.1,
+    "2022": -18.9,
+    "2023": -6.2,
+    "2024": -20.0
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1554,
+    "acierto": 30.4,
+    "cuota": 3.88,
+    "roi": -11.5,
+    "z": -2.99,
+    "meses_verdes": "2/11"
+   }
+  },
+  {
+   "regla": "J1-3 -> O",
+   "descubrimiento": {
+    "n": 2944,
+    "acierto": 48.4,
+    "cuota": 1.96,
+    "roi": -8.0,
+    "z": -4.43,
+    "meses_verdes": "4/16"
+   },
+   "por_temporada": {
+    "2020": -15.8,
+    "2021": -4.8,
+    "2022": -7.4,
+    "2023": -1.7,
+    "2024": -10.3
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1165,
+    "acierto": 53.0,
+    "cuota": 1.9,
+    "roi": -2.7,
+    "z": -0.96,
+    "meses_verdes": "2/6"
+   }
+  },
+  {
+   "regla": "J1-3 -> U",
+   "descubrimiento": {
+    "n": 2944,
+    "acierto": 51.6,
+    "cuota": 1.96,
+    "roi": -2.6,
+    "z": -1.47,
+    "meses_verdes": "8/16"
+   },
+   "por_temporada": {
+    "2020": 3.5,
+    "2021": -7.0,
+    "2022": -3.3,
+    "2023": -8.8,
+    "2024": 2.7
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1165,
+    "acierto": 47.0,
+    "cuota": 2.02,
+    "roi": -9.5,
+    "z": -3.26,
+    "meses_verdes": "1/6"
+   }
+  },
+  {
+   "regla": "fase<15% -> H",
+   "descubrimiento": {
+    "n": 4857,
+    "acierto": 42.2,
+    "cuota": 2.59,
+    "roi": -8.6,
+    "z": -4.94,
+    "meses_verdes": "3/16"
+   },
+   "por_temporada": {
+    "2020": -10.7,
+    "2021": -12.6,
+    "2022": -4.4,
+    "2023": -6.8,
+    "2024": -8.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2586,
+    "acierto": 43.6,
+    "cuota": 2.54,
+    "roi": -8.7,
+    "z": -3.8,
+    "meses_verdes": "4/12"
+   }
+  },
+  {
+   "regla": "fase<15% -> D",
+   "descubrimiento": {
+    "n": 4857,
+    "acierto": 26.9,
+    "cuota": 3.74,
+    "roi": -3.9,
+    "z": -1.66,
+    "meses_verdes": "6/16"
+   },
+   "por_temporada": {
+    "2020": -2.6,
+    "2021": 0.6,
+    "2022": -9.0,
+    "2023": -5.2,
+    "2024": -3.2
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2586,
+    "acierto": 25.5,
+    "cuota": 3.74,
+    "roi": -8.8,
+    "z": -2.8,
+    "meses_verdes": "5/12"
+   }
+  },
+  {
+   "regla": "fase<15% -> A",
+   "descubrimiento": {
+    "n": 4857,
+    "acierto": 30.9,
+    "cuota": 3.88,
+    "roi": -9.7,
+    "z": -4.33,
+    "meses_verdes": "3/16"
+   },
+   "por_temporada": {
+    "2020": -3.5,
+    "2021": -7.1,
+    "2022": -11.8,
+    "2023": -10.9,
+    "2024": -15.1
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2586,
+    "acierto": 30.9,
+    "cuota": 3.83,
+    "roi": -9.2,
+    "z": -3.02,
+    "meses_verdes": "3/12"
+   }
+  },
+  {
+   "regla": "fase<15% -> O",
+   "descubrimiento": {
+    "n": 4856,
+    "acierto": 49.1,
+    "cuota": 1.96,
+    "roi": -6.8,
+    "z": -4.83,
+    "meses_verdes": "3/16"
+   },
+   "por_temporada": {
+    "2020": -15.5,
+    "2021": -2.8,
+    "2022": -6.6,
+    "2023": -2.8,
+    "2024": -6.3
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1929,
+    "acierto": 52.9,
+    "cuota": 1.89,
+    "roi": -3.5,
+    "z": -1.62,
+    "meses_verdes": "3/7"
+   }
+  },
+  {
+   "regla": "fase<15% -> U",
+   "descubrimiento": {
+    "n": 4856,
+    "acierto": 50.9,
+    "cuota": 1.96,
+    "roi": -4.0,
+    "z": -2.88,
+    "meses_verdes": "7/16"
+   },
+   "por_temporada": {
+    "2020": 3.0,
+    "2021": -8.5,
+    "2022": -3.5,
+    "2023": -9.0,
+    "2024": -2.1
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1929,
+    "acierto": 47.1,
+    "cuota": 2.04,
+    "roi": -8.6,
+    "z": -3.78,
+    "meses_verdes": "2/7"
+   }
+  },
+  {
+   "regla": "fase 15-50% -> H",
+   "descubrimiento": {
+    "n": 12356,
+    "acierto": 43.5,
+    "cuota": 2.61,
+    "roi": -5.7,
+    "z": -5.13,
+    "meses_verdes": "7/31"
+   },
+   "por_temporada": {
+    "2020": -6.7,
+    "2021": -5.4,
+    "2022": -4.4,
+    "2023": -7.4,
+    "2024": -4.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 6053,
+    "acierto": 44.2,
+    "cuota": 2.48,
+    "roi": -7.6,
+    "z": -5.08,
+    "meses_verdes": "1/16"
+   }
+  },
+  {
+   "regla": "fase 15-50% -> D",
+   "descubrimiento": {
+    "n": 12356,
+    "acierto": 26.2,
+    "cuota": 3.75,
+    "roi": -5.8,
+    "z": -3.96,
+    "meses_verdes": "8/31"
+   },
+   "por_temporada": {
+    "2020": -8.0,
+    "2021": -6.7,
+    "2022": -6.7,
+    "2023": -6.2,
+    "2024": -1.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 6053,
+    "acierto": 25.5,
+    "cuota": 3.75,
+    "roi": -8.4,
+    "z": -4.06,
+    "meses_verdes": "5/16"
+   }
+  },
+  {
+   "regla": "fase 15-50% -> A",
+   "descubrimiento": {
+    "n": 12356,
+    "acierto": 30.3,
+    "cuota": 3.87,
+    "roi": -11.0,
+    "z": -7.84,
+    "meses_verdes": "4/31"
+   },
+   "por_temporada": {
+    "2020": -5.1,
+    "2021": -10.2,
+    "2022": -8.8,
+    "2023": -12.7,
+    "2024": -18.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 6053,
+    "acierto": 30.4,
+    "cuota": 3.77,
+    "roi": -11.4,
+    "z": -5.77,
+    "meses_verdes": "1/16"
+   }
+  },
+  {
+   "regla": "fase 15-50% -> O",
+   "descubrimiento": {
+    "n": 12353,
+    "acierto": 50.7,
+    "cuota": 1.95,
+    "roi": -4.0,
+    "z": -4.54,
+    "meses_verdes": "7/31"
+   },
+   "por_temporada": {
+    "2020": -4.4,
+    "2021": -2.1,
+    "2022": -6.4,
+    "2023": -1.5,
+    "2024": -5.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 3972,
+    "acierto": 53.2,
+    "cuota": 1.85,
+    "roi": -4.1,
+    "z": -2.78,
+    "meses_verdes": "2/10"
+   }
+  },
+  {
+   "regla": "fase 15-50% -> U",
+   "descubrimiento": {
+    "n": 12353,
+    "acierto": 49.3,
+    "cuota": 1.96,
+    "roi": -6.9,
+    "z": -7.85,
+    "meses_verdes": "7/31"
+   },
+   "por_temporada": {
+    "2020": -6.6,
+    "2021": -8.7,
+    "2022": -4.0,
+    "2023": -9.9,
+    "2024": -5.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 3972,
+    "acierto": 46.8,
+    "cuota": 2.08,
+    "roi": -6.6,
+    "z": -4.01,
+    "meses_verdes": "1/10"
+   }
+  },
+  {
+   "regla": "fase 50-85% -> H",
+   "descubrimiento": {
+    "n": 13374,
+    "acierto": 42.4,
+    "cuota": 2.66,
+    "roi": -7.9,
+    "z": -7.36,
+    "meses_verdes": "3/37"
+   },
+   "por_temporada": {
+    "2020": -9.0,
+    "2021": -9.4,
+    "2022": -3.4,
+    "2023": -8.9,
+    "2024": -8.5
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 4569,
+    "acierto": 44.1,
+    "cuota": 2.5,
+    "roi": -7.3,
+    "z": -4.13,
+    "meses_verdes": "2/16"
+   }
+  },
+  {
+   "regla": "fase 50-85% -> D",
+   "descubrimiento": {
+    "n": 13374,
+    "acierto": 26.4,
+    "cuota": 3.72,
+    "roi": -6.6,
+    "z": -4.73,
+    "meses_verdes": "8/37"
+   },
+   "por_temporada": {
+    "2020": -6.5,
+    "2021": -9.2,
+    "2022": -9.3,
+    "2023": -2.4,
+    "2024": -5.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 4569,
+    "acierto": 25.3,
+    "cuota": 3.76,
+    "roi": -8.2,
+    "z": -3.45,
+    "meses_verdes": "7/16"
+   }
+  },
+  {
+   "regla": "fase 50-85% -> A",
+   "descubrimiento": {
+    "n": 13374,
+    "acierto": 31.2,
+    "cuota": 3.93,
+    "roi": -8.0,
+    "z": -5.76,
+    "meses_verdes": "9/37"
+   },
+   "por_temporada": {
+    "2020": -5.0,
+    "2021": -6.7,
+    "2022": -13.3,
+    "2023": -8.1,
+    "2024": -7.1
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 4569,
+    "acierto": 30.6,
+    "cuota": 3.87,
+    "roi": -9.6,
+    "z": -4.1,
+    "meses_verdes": "3/16"
+   }
+  },
+  {
+   "regla": "fase 50-85% -> O",
+   "descubrimiento": {
+    "n": 13373,
+    "acierto": 47.9,
+    "cuota": 2.02,
+    "roi": -6.6,
+    "z": -7.56,
+    "meses_verdes": "7/37"
+   },
+   "por_temporada": {
+    "2020": -9.5,
+    "2021": -9.1,
+    "2022": -5.2,
+    "2023": -3.5,
+    "2024": -5.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2734,
+    "acierto": 53.5,
+    "cuota": 1.91,
+    "roi": 0.1,
+    "z": 0.06,
+    "meses_verdes": "4/9"
+   }
+  },
+  {
+   "regla": "fase 50-85% -> U",
+   "descubrimiento": {
+    "n": 13373,
+    "acierto": 52.1,
+    "cuota": 1.9,
+    "roi": -4.4,
+    "z": -5.38,
+    "meses_verdes": "9/37"
+   },
+   "por_temporada": {
+    "2020": -2.2,
+    "2021": -1.5,
+    "2022": -6.3,
+    "2023": -7.4,
+    "2024": -4.9
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2734,
+    "acierto": 46.5,
+    "cuota": 1.99,
+    "roi": -10.7,
+    "z": -5.65,
+    "meses_verdes": "1/9"
+   }
+  },
+  {
+   "regla": "fase>=85% -> H",
+   "descubrimiento": {
+    "n": 8137,
+    "acierto": 43.1,
+    "cuota": 2.7,
+    "roi": -8.1,
+    "z": -5.82,
+    "meses_verdes": "7/34"
+   },
+   "por_temporada": {
+    "2020": -5.6,
+    "2021": -12.1,
+    "2022": -6.7,
+    "2023": -11.8,
+    "2024": -4.1
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2856,
+    "acierto": 43.3,
+    "cuota": 2.52,
+    "roi": -10.4,
+    "z": -4.72,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "fase>=85% -> D",
+   "descubrimiento": {
+    "n": 8137,
+    "acierto": 25.2,
+    "cuota": 3.91,
+    "roi": -7.5,
+    "z": -4.07,
+    "meses_verdes": "7/34"
+   },
+   "por_temporada": {
+    "2020": -7.7,
+    "2021": -5.5,
+    "2022": -9.0,
+    "2023": -2.5,
+    "2024": -12.8
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2856,
+    "acierto": 27.1,
+    "cuota": 3.85,
+    "roi": 0.8,
+    "z": 0.24,
+    "meses_verdes": "9/16"
+   }
+  },
+  {
+   "regla": "fase>=85% -> A",
+   "descubrimiento": {
+    "n": 8137,
+    "acierto": 31.7,
+    "cuota": 4.05,
+    "roi": -8.2,
+    "z": -4.52,
+    "meses_verdes": "8/34"
+   },
+   "por_temporada": {
+    "2020": -8.4,
+    "2021": -5.9,
+    "2022": -14.2,
+    "2023": -8.4,
+    "2024": -4.3
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 2856,
+    "acierto": 29.6,
+    "cuota": 3.81,
+    "roi": -14.2,
+    "z": -4.94,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "fase>=85% -> O",
+   "descubrimiento": {
+    "n": 8137,
+    "acierto": 52.9,
+    "cuota": 1.9,
+    "roi": -3.2,
+    "z": -3.06,
+    "meses_verdes": "11/34"
+   },
+   "por_temporada": {
+    "2020": -4.0,
+    "2021": -6.2,
+    "2022": -4.0,
+    "2023": -0.5,
+    "2024": -1.5
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1691,
+    "acierto": 53.1,
+    "cuota": 1.81,
+    "roi": -6.4,
+    "z": -2.93,
+    "meses_verdes": "1/8"
+   }
+  },
+  {
+   "regla": "fase>=85% -> U",
+   "descubrimiento": {
+    "n": 8137,
+    "acierto": 47.1,
+    "cuota": 2.05,
+    "roi": -8.4,
+    "z": -7.48,
+    "meses_verdes": "9/34"
+   },
+   "por_temporada": {
+    "2020": -7.9,
+    "2021": -5.4,
+    "2022": -7.3,
+    "2023": -11.8,
+    "2024": -9.5
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1691,
+    "acierto": 46.9,
+    "cuota": 2.11,
+    "roi": -4.9,
+    "z": -1.94,
+    "meses_verdes": "3/8"
+   }
+  },
+  {
+   "regla": "fase>=95% (últimas jornadas) -> H",
+   "descubrimiento": {
+    "n": 4374,
+    "acierto": 42.3,
+    "cuota": 2.7,
+    "roi": -11.0,
+    "z": -5.87,
+    "meses_verdes": "8/33"
+   },
+   "por_temporada": {
+    "2020": -9.6,
+    "2021": -15.9,
+    "2022": -10.4,
+    "2023": -14.3,
+    "2024": -4.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1676,
+    "acierto": 43.1,
+    "cuota": 2.51,
+    "roi": -10.5,
+    "z": -3.65,
+    "meses_verdes": "3/16"
+   }
+  },
+  {
+   "regla": "fase>=95% (últimas jornadas) -> D",
+   "descubrimiento": {
+    "n": 4374,
+    "acierto": 25.2,
+    "cuota": 3.94,
+    "roi": -6.6,
+    "z": -2.6,
+    "meses_verdes": "9/33"
+   },
+   "por_temporada": {
+    "2020": -4.3,
+    "2021": -4.7,
+    "2022": -7.8,
+    "2023": 2.1,
+    "2024": -17.9
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1676,
+    "acierto": 26.6,
+    "cuota": 3.85,
+    "roi": -1.5,
+    "z": -0.36,
+    "meses_verdes": "6/16"
+   }
+  },
+  {
+   "regla": "fase>=95% (últimas jornadas) -> A",
+   "descubrimiento": {
+    "n": 4374,
+    "acierto": 32.5,
+    "cuota": 4.08,
+    "roi": -4.9,
+    "z": -1.92,
+    "meses_verdes": "10/33"
+   },
+   "por_temporada": {
+    "2020": -4.4,
+    "2021": -5.7,
+    "2022": -5.8,
+    "2023": -9.6,
+    "2024": 1.1
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1676,
+    "acierto": 30.3,
+    "cuota": 3.76,
+    "roi": -13.0,
+    "z": -3.47,
+    "meses_verdes": "3/16"
+   }
+  },
+  {
+   "regla": "fase>=95% (últimas jornadas) -> O",
+   "descubrimiento": {
+    "n": 4374,
+    "acierto": 53.5,
+    "cuota": 1.87,
+    "roi": -3.2,
+    "z": -2.28,
+    "meses_verdes": "13/33"
+   },
+   "por_temporada": {
+    "2020": -6.5,
+    "2021": -7.2,
+    "2022": -4.0,
+    "2023": -0.0,
+    "2024": 0.4
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 945,
+    "acierto": 53.9,
+    "cuota": 1.8,
+    "roi": -5.9,
+    "z": -2.02,
+    "meses_verdes": "1/6"
+   }
+  },
+  {
+   "regla": "fase>=95% (últimas jornadas) -> U",
+   "descubrimiento": {
+    "n": 4374,
+    "acierto": 46.5,
+    "cuota": 2.09,
+    "roi": -7.9,
+    "z": -5.1,
+    "meses_verdes": "9/33"
+   },
+   "por_temporada": {
+    "2020": -6.1,
+    "2021": -4.6,
+    "2022": -7.0,
+    "2023": -11.6,
+    "2024": -9.5
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 945,
+    "acierto": 46.1,
+    "cuota": 2.13,
+    "roi": -6.3,
+    "z": -1.85,
+    "meses_verdes": "1/6"
+   }
+  },
+  {
+   "regla": "final: local sin objetivo vs visitante en lucha (desc/título) -> A",
+   "descubrimiento": {
+    "n": 933,
+    "acierto": 33.4,
+    "cuota": 3.67,
+    "roi": 0.3,
+    "z": 0.06,
+    "meses_verdes": "15/31"
+   },
+   "por_temporada": {
+    "2020": 9.1,
+    "2021": 15.3,
+    "2022": -2.4,
+    "2023": -12.8,
+    "2024": -5.0
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 352,
+    "acierto": 34.4,
+    "cuota": 3.75,
+    "roi": 9.0,
+    "z": 0.98,
+    "meses_verdes": "9/16"
+   }
+  },
+  {
+   "regla": "final: visitante sin objetivo vs local en lucha -> H",
+   "descubrimiento": {
+    "n": 926,
+    "acierto": 41.1,
+    "cuota": 2.54,
+    "roi": -12.5,
+    "z": -3.27,
+    "meses_verdes": "11/31"
+   },
+   "por_temporada": {
+    "2020": -15.1,
+    "2021": -24.4,
+    "2022": 3.1,
+    "2023": -17.2,
+    "2024": -8.9
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 355,
+    "acierto": 47.0,
+    "cuota": 2.42,
+    "roi": -3.8,
+    "z": -0.64,
+    "meses_verdes": "5/16"
+   }
+  },
+  {
+   "regla": "final: ambos sin objetivo -> O",
+   "descubrimiento": {
+    "n": 810,
+    "acierto": 54.1,
+    "cuota": 1.9,
+    "roi": 0.5,
+    "z": 0.16,
+    "meses_verdes": "19/32"
+   },
+   "por_temporada": {
+    "2020": 10.4,
+    "2021": -21.5,
+    "2022": 3.5,
+    "2023": 1.8,
+    "2024": 7.9
+   },
+   "verdes": "4/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 183,
+    "acierto": 55.2,
+    "cuota": 1.83,
+    "roi": -0.6,
+    "z": -0.09,
+    "meses_verdes": "3/6"
+   }
+  },
+  {
+   "regla": "final: ambos sin objetivo -> D",
+   "descubrimiento": {
+    "n": 810,
+    "acierto": 31.0,
+    "cuota": 3.56,
+    "roi": 8.2,
+    "z": 1.43,
+    "meses_verdes": "17/32"
+   },
+   "por_temporada": {
+    "2020": 3.4,
+    "2021": 9.8,
+    "2022": 3.8,
+    "2023": 18.1,
+    "2024": 4.5
+   },
+   "verdes": "5/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 327,
+    "acierto": 25.4,
+    "cuota": 3.6,
+    "roi": -12.5,
+    "z": -1.49,
+    "meses_verdes": "7/16"
+   }
+  },
+  {
+   "regla": "final: ambos en lucha por descenso -> D",
+   "descubrimiento": {
+    "n": 1417,
+    "acierto": 29.6,
+    "cuota": 3.45,
+    "roi": -0.2,
+    "z": -0.04,
+    "meses_verdes": "17/36"
+   },
+   "por_temporada": {
+    "2020": 1.1,
+    "2021": -6.1,
+    "2022": 4.8,
+    "2023": 9.7,
+    "2024": -10.2
+   },
+   "verdes": "3/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 570,
+    "acierto": 28.1,
+    "cuota": 3.54,
+    "roi": -2.2,
+    "z": -0.32,
+    "meses_verdes": "6/16"
+   }
+  },
+  {
+   "regla": "final: ambos en lucha por descenso -> U",
+   "descubrimiento": {
+    "n": 1417,
+    "acierto": 54.5,
+    "cuota": 1.83,
+    "roi": -2.2,
+    "z": -0.92,
+    "meses_verdes": "15/36"
+   },
+   "por_temporada": {
+    "2020": 0.8,
+    "2021": -3.9,
+    "2022": 2.1,
+    "2023": -6.5,
+    "2024": -2.1
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 331,
+    "acierto": 50.8,
+    "cuota": 1.88,
+    "roi": -6.3,
+    "z": -1.21,
+    "meses_verdes": "2/8"
+   }
+  },
+  {
+   "regla": "local racha >=5 victorias -> H",
+   "descubrimiento": {
+    "n": 628,
+    "acierto": 62.6,
+    "cuota": 1.62,
+    "roi": -9.4,
+    "z": -3.01,
+    "meses_verdes": "16/55"
+   },
+   "por_temporada": {
+    "2020": -16.5,
+    "2021": -11.2,
+    "2022": -5.0,
+    "2023": -8.0,
+    "2024": -7.4
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 236,
+    "acierto": 65.3,
+    "cuota": 1.7,
+    "roi": 1.6,
+    "z": 0.29,
+    "meses_verdes": "8/15"
+   }
+  },
+  {
+   "regla": "local racha >=5 victorias -> contra (A)",
+   "descubrimiento": {
+    "n": 628,
+    "acierto": 15.9,
+    "cuota": 8.46,
+    "roi": -14.4,
+    "z": -1.47,
+    "meses_verdes": "17/55"
+   },
+   "por_temporada": {
+    "2020": -5.8,
+    "2021": 23.4,
+    "2022": -35.8,
+    "2023": -19.5,
+    "2024": -27.8
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 236,
+    "acierto": 14.0,
+    "cuota": 7.05,
+    "roi": -39.4,
+    "z": -3.35,
+    "meses_verdes": "2/15"
+   }
+  },
+  {
+   "regla": "visitante racha >=5 victorias -> A",
+   "descubrimiento": {
+    "n": 669,
+    "acierto": 49.5,
+    "cuota": 2.22,
+    "roi": -11.1,
+    "z": -2.83,
+    "meses_verdes": "18/51"
+   },
+   "por_temporada": {
+    "2020": -18.6,
+    "2021": -12.7,
+    "2022": -11.9,
+    "2023": -5.0,
+    "2024": -7.8
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 277,
+    "acierto": 47.3,
+    "cuota": 2.33,
+    "roi": -9.1,
+    "z": -1.42,
+    "meses_verdes": "4/15"
+   }
+  },
+  {
+   "regla": "visitante racha >=5 victorias -> contra (H)",
+   "descubrimiento": {
+    "n": 669,
+    "acierto": 24.1,
+    "cuota": 5.18,
+    "roi": -10.5,
+    "z": -1.39,
+    "meses_verdes": "21/51"
+   },
+   "por_temporada": {
+    "2020": 14.6,
+    "2021": -24.0,
+    "2022": 2.3,
+    "2023": -23.1,
+    "2024": -25.4
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 277,
+    "acierto": 30.0,
+    "cuota": 4.09,
+    "roi": -10.2,
+    "z": -1.03,
+    "meses_verdes": "5/15"
+   }
+  },
+  {
+   "regla": "local racha >=5 derrotas -> H",
+   "descubrimiento": {
+    "n": 538,
+    "acierto": 28.8,
+    "cuota": 3.77,
+    "roi": -16.0,
+    "z": -2.47,
+    "meses_verdes": "19/52"
+   },
+   "por_temporada": {
+    "2020": -17.6,
+    "2021": 0.3,
+    "2022": -30.8,
+    "2023": -16.9,
+    "2024": -20.4
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 229,
+    "acierto": 33.2,
+    "cuota": 3.43,
+    "roi": -8.6,
+    "z": -0.9,
+    "meses_verdes": "6/16"
+   }
+  },
+  {
+   "regla": "visitante racha >=5 derrotas -> A",
+   "descubrimiento": {
+    "n": 490,
+    "acierto": 17.8,
+    "cuota": 6.29,
+    "roi": -25.3,
+    "z": -2.97,
+    "meses_verdes": "15/52"
+   },
+   "por_temporada": {
+    "2020": -0.4,
+    "2021": -27.3,
+    "2022": -24.0,
+    "2023": -37.2,
+    "2024": -38.8
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 196,
+    "acierto": 18.9,
+    "cuota": 6.04,
+    "roi": -13.9,
+    "z": -0.98,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "local >=8 sin ganar -> H",
+   "descubrimiento": {
+    "n": 1799,
+    "acierto": 33.7,
+    "cuota": 3.57,
+    "roi": -2.1,
+    "z": -0.56,
+    "meses_verdes": "26/55"
+   },
+   "por_temporada": {
+    "2020": 3.0,
+    "2021": -1.0,
+    "2022": 9.3,
+    "2023": -9.3,
+    "2024": -11.7
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 760,
+    "acierto": 34.2,
+    "cuota": 3.31,
+    "roi": -7.2,
+    "z": -1.32,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "visitante invicto >=10 -> H (contra)",
+   "descubrimiento": {
+    "n": 1444,
+    "acierto": 23.3,
+    "cuota": 4.87,
+    "roi": -24.7,
+    "z": -5.86,
+    "meses_verdes": "9/53"
+   },
+   "por_temporada": {
+    "2020": -30.4,
+    "2021": -19.5,
+    "2022": -19.2,
+    "2023": -32.4,
+    "2024": -22.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 530,
+    "acierto": 27.5,
+    "cuota": 4.31,
+    "roi": -10.5,
+    "z": -1.38,
+    "meses_verdes": "6/16"
+   }
+  },
+  {
+   "regla": "ambos >=4 seguidos con over -> O",
+   "descubrimiento": {
+    "n": 218,
+    "acierto": 56.4,
+    "cuota": 1.61,
+    "roi": -10.9,
+    "z": -2.0,
+    "meses_verdes": "22/49"
+   },
+   "por_temporada": {
+    "2020": -7.9,
+    "2021": -31.3,
+    "2022": 4.3,
+    "2023": -18.5,
+    "2024": 1.1
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 92,
+    "acierto": 55.4,
+    "cuota": 1.62,
+    "roi": -13.7,
+    "z": -1.64,
+    "meses_verdes": "7/15"
+   }
+  },
+  {
+   "regla": "ambos >=4 seguidos con over -> U",
+   "descubrimiento": {
+    "n": 218,
+    "acierto": 43.6,
+    "cuota": 2.51,
+    "roi": 4.3,
+    "z": 0.5,
+    "meses_verdes": "21/49"
+   },
+   "por_temporada": {
+    "2020": -2.6,
+    "2021": 34.0,
+    "2022": -18.4,
+    "2023": 10.6,
+    "2024": -2.9
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 92,
+    "acierto": 44.6,
+    "cuota": 2.54,
+    "roi": 4.1,
+    "z": 0.32,
+    "meses_verdes": "8/15"
+   }
+  },
+  {
+   "regla": "ambos >=4 seguidos con under -> O",
+   "descubrimiento": {
+    "n": 233,
+    "acierto": 45.5,
+    "cuota": 2.35,
+    "roi": 4.6,
+    "z": 0.6,
+    "meses_verdes": "23/44"
+   },
+   "por_temporada": {
+    "2020": 2.6,
+    "2021": 22.3,
+    "2022": 8.2,
+    "2023": -30.0,
+    "2024": -2.1
+   },
+   "verdes": "3/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 26,
+    "acierto": 53.8,
+    "cuota": 2.04,
+    "roi": 9.3,
+    "z": 0.45,
+    "meses_verdes": "8/14"
+   }
+  },
+  {
+   "regla": "ambos >=2 empates seguidos -> D",
+   "descubrimiento": {
+    "n": 179,
+    "acierto": 31.3,
+    "cuota": 3.56,
+    "roi": 5.9,
+    "z": 0.49,
+    "meses_verdes": "23/49"
+   },
+   "por_temporada": {
+    "2020": 30.1,
+    "2021": -1.7,
+    "2022": 35.4,
+    "2023": -15.6,
+    "2024": -25.5
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 80,
+    "acierto": 26.2,
+    "cuota": 3.75,
+    "roi": -11.8,
+    "z": -0.7,
+    "meses_verdes": "5/15"
+   }
+  },
+  {
+   "regla": "ascendido local inicio (fase<25%) -> H",
+   "descubrimiento": {
+    "n": 1215,
+    "acierto": 33.8,
+    "cuota": 3.06,
+    "roi": -13.4,
+    "z": -3.52,
+    "meses_verdes": "4/21"
+   },
+   "por_temporada": {
+    "2020": -13.5,
+    "2021": -2.2,
+    "2022": -17.9,
+    "2023": -18.5,
+    "2024": -13.9
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 712,
+    "acierto": 39.9,
+    "cuota": 2.99,
+    "roi": -1.7,
+    "z": -0.33,
+    "meses_verdes": "4/14"
+   }
+  },
+  {
+   "regla": "ascendido visitante inicio (fase<25%) -> A",
+   "descubrimiento": {
+    "n": 1230,
+    "acierto": 22.7,
+    "cuota": 4.81,
+    "roi": -18.9,
+    "z": -3.89,
+    "meses_verdes": "5/20"
+   },
+   "por_temporada": {
+    "2020": 0.3,
+    "2021": -16.0,
+    "2022": -7.2,
+    "2023": -29.1,
+    "2024": -38.3
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 717,
+    "acierto": 25.2,
+    "cuota": 4.52,
+    "roi": -7.8,
+    "z": -1.13,
+    "meses_verdes": "4/12"
+   }
+  },
+  {
+   "regla": "descendido (de categoría superior) local inicio -> H",
+   "descubrimiento": {
+    "n": 556,
+    "acierto": 44.8,
+    "cuota": 2.15,
+    "roi": -11.7,
+    "z": -2.66,
+    "meses_verdes": "6/18"
+   },
+   "por_temporada": {
+    "2020": 3.9,
+    "2021": -19.7,
+    "2022": 7.6,
+    "2023": -17.9,
+    "2024": -30.8
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 220,
+    "acierto": 44.1,
+    "cuota": 1.98,
+    "roi": -17.8,
+    "z": -2.76,
+    "meses_verdes": "0/6"
+   }
+  },
+  {
+   "regla": "local +3 días de descanso y visitante <=4 -> H",
+   "descubrimiento": {
+    "n": 1196,
+    "acierto": 41.3,
+    "cuota": 2.76,
+    "roi": -6.3,
+    "z": -1.65,
+    "meses_verdes": "17/50"
+   },
+   "por_temporada": {
+    "2020": -1.1,
+    "2021": -2.9,
+    "2022": -9.3,
+    "2023": -10.8,
+    "2024": -12.0
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 369,
+    "acierto": 45.0,
+    "cuota": 2.47,
+    "roi": -7.5,
+    "z": -1.26,
+    "meses_verdes": "5/15"
+   }
+  },
+  {
+   "regla": "visitante +3 días de descanso y local <=4 -> A",
+   "descubrimiento": {
+    "n": 1277,
+    "acierto": 30.9,
+    "cuota": 3.96,
+    "roi": -8.2,
+    "z": -1.88,
+    "meses_verdes": "19/52"
+   },
+   "por_temporada": {
+    "2020": 2.9,
+    "2021": -13.8,
+    "2022": -5.8,
+    "2023": -9.4,
+    "2024": -18.8
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 340,
+    "acierto": 26.2,
+    "cuota": 4.03,
+    "roi": -19.8,
+    "z": -2.32,
+    "meses_verdes": "3/15"
+   }
+  },
+  {
+   "regla": "local congestionado (>=4 en 14 días) -> contra (A)",
+   "descubrimiento": {
+    "n": 1022,
+    "acierto": 33.0,
+    "cuota": 3.6,
+    "roi": -1.8,
+    "z": -0.35,
+    "meses_verdes": "20/40"
+   },
+   "por_temporada": {
+    "2020": -5.2,
+    "2021": -19.9,
+    "2022": 5.7,
+    "2023": 17.2,
+    "2024": 7.3
+   },
+   "verdes": "3/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 156,
+    "acierto": 28.8,
+    "cuota": 3.6,
+    "roi": -24.8,
+    "z": -2.36,
+    "meses_verdes": "5/12"
+   }
+  },
+  {
+   "regla": "local sobre-rinde (ppg actual >= anterior+0.5, >=8 PJ) -> contra (A)",
+   "descubrimiento": {
+    "n": 3423,
+    "acierto": 22.5,
+    "cuota": 4.95,
+    "roi": -15.1,
+    "z": -4.97,
+    "meses_verdes": "10/47"
+   },
+   "por_temporada": {
+    "2020": -2.5,
+    "2021": -14.2,
+    "2022": -20.8,
+    "2023": -16.8,
+    "2024": -21.3
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1186,
+    "acierto": 22.3,
+    "cuota": 4.75,
+    "roi": -19.4,
+    "z": -3.94,
+    "meses_verdes": "2/16"
+   }
+  },
+  {
+   "regla": "local infra-rinde (ppg actual <= anterior-0.5) -> H",
+   "descubrimiento": {
+    "n": 3840,
+    "acierto": 36.7,
+    "cuota": 3.27,
+    "roi": -5.3,
+    "z": -2.27,
+    "meses_verdes": "18/48"
+   },
+   "por_temporada": {
+    "2020": -4.2,
+    "2021": -7.4,
+    "2022": 0.6,
+    "2023": -10.9,
+    "2024": -4.6
+   },
+   "verdes": "1/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1395,
+    "acierto": 39.9,
+    "cuota": 2.92,
+    "roi": -6.2,
+    "z": -1.74,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "visitante sobre-rinde -> contra (H)",
+   "descubrimiento": {
+    "n": 3565,
+    "acierto": 34.0,
+    "cuota": 3.24,
+    "roi": -9.2,
+    "z": -3.86,
+    "meses_verdes": "15/48"
+   },
+   "por_temporada": {
+    "2020": -14.6,
+    "2021": -9.0,
+    "2022": -17.8,
+    "2023": -2.4,
+    "2024": -0.5
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1237,
+    "acierto": 32.0,
+    "cuota": 3.1,
+    "roi": -15.5,
+    "z": -3.9,
+    "meses_verdes": "4/16"
+   }
+  },
+  {
+   "regla": "visitante infra-rinde -> A",
+   "descubrimiento": {
+    "n": 3797,
+    "acierto": 24.0,
+    "cuota": 5.14,
+    "roi": -12.5,
+    "z": -4.18,
+    "meses_verdes": "12/46"
+   },
+   "por_temporada": {
+    "2020": -15.7,
+    "2021": -6.0,
+    "2022": -13.6,
+    "2023": -16.5,
+    "2024": -11.2
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1305,
+    "acierto": 25.8,
+    "cuota": 4.53,
+    "roi": -14.2,
+    "z": -3.14,
+    "meses_verdes": "2/16"
+   }
+  },
+  {
+   "regla": "h2h >=60% empates (>=3 duelos) -> D",
+   "descubrimiento": {
+    "n": 2936,
+    "acierto": 27.8,
+    "cuota": 3.57,
+    "roi": -3.1,
+    "z": -1.07,
+    "meses_verdes": "26/54"
+   },
+   "por_temporada": {
+    "2020": 2.2,
+    "2021": -10.2,
+    "2022": -6.5,
+    "2023": 5.8,
+    "2024": -5.2
+   },
+   "verdes": "2/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1515,
+    "acierto": 26.9,
+    "cuota": 3.59,
+    "roi": -6.9,
+    "z": -1.71,
+    "meses_verdes": "6/16"
+   }
+  },
+  {
+   "regla": "h2h media >=3.5 goles (>=3 duelos) -> O",
+   "descubrimiento": {
+    "n": 3822,
+    "acierto": 56.7,
+    "cuota": 1.76,
+    "roi": -3.4,
+    "z": -2.43,
+    "meses_verdes": "20/56"
+   },
+   "por_temporada": {
+    "2020": 0.0,
+    "2021": -3.4,
+    "2022": -4.0,
+    "2023": -6.7,
+    "2024": -1.7
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 1364,
+    "acierto": 57.8,
+    "cuota": 1.7,
+    "roi": -3.7,
+    "z": -1.62,
+    "meses_verdes": "5/16"
+   }
+  },
+  {
+   "regla": "local roja en último partido -> contra (A)",
+   "descubrimiento": {
+    "n": 3766,
+    "acierto": 32.1,
+    "cuota": 3.77,
+    "roi": -7.2,
+    "z": -2.7,
+    "meses_verdes": "18/55"
+   },
+   "por_temporada": {
+    "2020": -17.8,
+    "2021": -1.4,
+    "2022": -6.5,
+    "2023": -8.5,
+    "2024": -1.9
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 951,
+    "acierto": 32.3,
+    "cuota": 3.63,
+    "roi": -10.2,
+    "z": -2.16,
+    "meses_verdes": "3/14"
+   }
+  },
+  {
+   "regla": "tiros a puerta: local ew >= visitante ew + 2 y cuota H>=2 -> H",
+   "descubrimiento": {
+    "n": 414,
+    "acierto": 42.3,
+    "cuota": 2.38,
+    "roi": -1.6,
+    "z": -0.26,
+    "meses_verdes": "26/53"
+   },
+   "por_temporada": {
+    "2020": -18.0,
+    "2021": 5.5,
+    "2022": -2.8,
+    "2023": 0.9,
+    "2024": 11.6
+   },
+   "verdes": "3/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 90,
+    "acierto": 41.1,
+    "cuota": 2.44,
+    "roi": -3.2,
+    "z": -0.26,
+    "meses_verdes": "7/15"
+   }
+  },
+  {
+   "regla": "goles 1T: ambos >=4 seguidos con gol 1T -> O",
+   "descubrimiento": {
+    "n": 2368,
+    "acierto": 52.3,
+    "cuota": 1.81,
+    "roi": -8.2,
+    "z": -4.4,
+    "meses_verdes": "14/54"
+   },
+   "por_temporada": {
+    "2020": -8.4,
+    "2021": -14.5,
+    "2022": -6.8,
+    "2023": -6.5,
+    "2024": -5.6
+   },
+   "verdes": "0/5",
+   "pasa_filtro": false,
+   "ciego": {
+    "n": 757,
+    "acierto": 57.5,
+    "cuota": 1.75,
+    "roi": -2.5,
+    "z": -0.79,
+    "meses_verdes": "7/15"
+   }
+  }
+ ]
+}

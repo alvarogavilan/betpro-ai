@@ -1,0 +1,225 @@
+{
+ "umbral_puntos": 3.382,
+ "2025-26": {
+  "n": 94,
+  "hit": 64.9,
+  "roi": 23.95,
+  "se_roi": 9.45,
+  "z_vs_0": 2.53,
+  "units": 22.5,
+  "clv_pct": 62.8,
+  "clv_nonneg": 73.4,
+  "clv_pts": 2.01,
+  "days": 62,
+  "max_gap_days": 21,
+  "months_green": "4/7",
+  "pct_game_days_with_bet": 29.8,
+  "roi_implicito_por_clv": 4.29,
+  "over_pct": 85.1,
+  "por_mes": {
+   "2025-10": {
+    "n": 11,
+    "unidades": -1.45,
+    "acierto": 45.5,
+    "clv_pct": 63.6
+   },
+   "2025-11": {
+    "n": 6,
+    "unidades": -2.18,
+    "acierto": 33.3,
+    "clv_pct": 66.7
+   },
+   "2025-12": {
+    "n": 14,
+    "unidades": 5.1,
+    "acierto": 71.4,
+    "clv_pct": 64.3
+   },
+   "2026-01": {
+    "n": 23,
+    "unidades": 5.65,
+    "acierto": 65.2,
+    "clv_pct": 52.2
+   },
+   "2026-02": {
+    "n": 26,
+    "unidades": 12.2,
+    "acierto": 76.9,
+    "clv_pct": 61.5
+   },
+   "2026-03": {
+    "n": 13,
+    "unidades": 4.19,
+    "acierto": 69.2,
+    "clv_pct": 84.6
+   },
+   "2026-04": {
+    "n": 1,
+    "unidades": -1.0,
+    "acierto": 0.0,
+    "clv_pct": 0.0
+   }
+  },
+  "sin_mov_extremo": {
+   "n": 84,
+   "hit": 63.1,
+   "roi": 20.51,
+   "se_roi": 10.12,
+   "z_vs_0": 2.03,
+   "units": 17.2,
+   "clv_pct": 60.7,
+   "clv_nonneg": 72.6,
+   "clv_pts": 1.42,
+   "days": 57,
+   "max_gap_days": 23,
+   "months_green": "4/7"
+  },
+  "semillas_0_9": {
+   "n_medio": 103.8,
+   "roi_min": 10.78,
+   "roi_med": 18.92,
+   "roi_max": 23.95,
+   "clv_min": 60.6,
+   "clv_max": 65.5
+  },
+  "volumen_q0.5": {
+   "n": 488,
+   "hit": 52.0,
+   "roi": -0.59,
+   "se_roi": 4.32,
+   "z_vs_0": -0.14,
+   "units": -2.9,
+   "clv_pct": 60.7,
+   "clv_nonneg": 72.5,
+   "clv_pts": 1.28,
+   "days": 172,
+   "max_gap_days": 8,
+   "months_green": "3/9",
+   "pct_game_days_with_bet": 82.7
+  },
+  "volumen_q0.7": {
+   "n": 177,
+   "hit": 57.6,
+   "roi": 10.07,
+   "se_roi": 7.11,
+   "z_vs_0": 1.42,
+   "units": 17.8,
+   "clv_pct": 60.5,
+   "clv_nonneg": 74.6,
+   "clv_pts": 1.58,
+   "days": 99,
+   "max_gap_days": 19,
+   "months_green": "4/7",
+   "pct_game_days_with_bet": 47.6
+  }
+ },
+ "2026-27 (20-oct a 22-nov)": {
+  "n": 31,
+  "hit": 64.5,
+  "roi": 23.23,
+  "se_roi": 16.68,
+  "z_vs_0": 1.39,
+  "units": 7.2,
+  "clv_pct": 64.5,
+  "clv_nonneg": 77.4,
+  "clv_pts": 1.84,
+  "days": 17,
+  "max_gap_days": 7,
+  "months_green": "2/2",
+  "pct_game_days_with_bet": 51.5,
+  "roi_implicito_por_clv": 3.88,
+  "over_pct": 9.7,
+  "por_mes": {
+   "2026-10": {
+    "n": 24,
+    "unidades": 6.56,
+    "acierto": 66.7,
+    "clv_pct": 62.5
+   },
+   "2026-11": {
+    "n": 7,
+    "unidades": 0.64,
+    "acierto": 57.1,
+    "clv_pct": 71.4
+   }
+  },
+  "sin_mov_extremo": {
+   "n": 31,
+   "hit": 64.5,
+   "roi": 23.23,
+   "se_roi": 16.68,
+   "z_vs_0": 1.39,
+   "units": 7.2,
+   "clv_pct": 64.5,
+   "clv_nonneg": 77.4,
+   "clv_pts": 1.84,
+   "days": 17,
+   "max_gap_days": 7,
+   "months_green": "2/2"
+  },
+  "semillas_0_9": {
+   "n_medio": 31.8,
+   "roi_min": 13.41,
+   "roi_med": 20.52,
+   "roi_max": 27.33,
+   "clv_min": 60.6,
+   "clv_max": 72.4
+  },
+  "volumen_q0.5": {
+   "n": 86,
+   "hit": 52.3,
+   "roi": -0.06,
+   "se_roi": 10.35,
+   "z_vs_0": -0.01,
+   "units": -0.1,
+   "clv_pct": 60.5,
+   "clv_nonneg": 72.1,
+   "clv_pts": 1.45,
+   "days": 31,
+   "max_gap_days": 2,
+   "months_green": "1/2",
+   "pct_game_days_with_bet": 93.9
+  },
+  "volumen_q0.7": {
+   "n": 46,
+   "hit": 60.9,
+   "roi": 16.26,
+   "se_roi": 13.9,
+   "z_vs_0": 1.17,
+   "units": 7.5,
+   "clv_pct": 65.2,
+   "clv_nonneg": 78.3,
+   "clv_pts": 1.89,
+   "days": 19,
+   "max_gap_days": 5,
+   "months_green": "1/2",
+   "pct_game_days_with_bet": 57.6
+  }
+ },
+ "importancia": {
+  "day_of_season": 266,
+  "tgap_pf": 187,
+  "tgap_mk": 180,
+  "mvt_r10_s": 178,
+  "totm_r10_s": 133,
+  "tgap_r10": 114,
+  "open_total": 109,
+  "a_travel": 99,
+  "h_travel": 57,
+  "b2b_any": 30,
+  "a_rest": 26,
+  "h_rest": 12,
+  "three_in_four_d": 9
+ },
+ "tweet": {
+  "roi_edge0_cuota191": {
+   "media": -4.5,
+   "se": 6.87,
+   "z": 3.33,
+   "p_sim": 0.000425
+  },
+  "cuota_media_implicita": 1.741,
+  "acierto68_si_cuota174_z": 3.63,
+  "p_clv90_si_clv_base_50": 6.85717081870269e-32
+ }
+}
