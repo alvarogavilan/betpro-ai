@@ -15,6 +15,34 @@ warnings.filterwarnings("ignore")
 OUT = os.path.dirname(os.path.abspath(__file__))
 M = 1.045
 OPEN_TOT_ODDS = 1.91
+M_ALT, OPEN_TOT_ALT = 1.025, 1.95  # sensibilidad: casa de margen bajo (~2.5%)
+NB_R = {"nhl": None, "mlb": 6.9}  # NHL ~Poisson (var~media); MLB binomial negativa (var resid ~20 con media 8.9)
+from scipy import stats
+
+
+def _cdf(k, mu, sport):
+    r = NB_R[sport]
+    return stats.poisson.cdf(k, mu) if r is None else stats.nbinom.cdf(k, r, r / (r + mu))
+
+
+def tot_mu(line, p_over, sport):
+    """media implícita del total tal que P(over|no push) = p_over (prob. sin vig del cierre)."""
+    lo, hi = np.full(len(line), 0.5), np.full(len(line), 25.0)
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        pu = _cdf(np.ceil(line) - 1, mid, sport); po = 1 - _cdf(np.floor(line), mid, sport)
+        po_np = po / (po + pu)
+        lo = np.where(po_np < p_over, mid, lo); hi = np.where(po_np < p_over, hi, mid)
+    return (lo + hi) / 2
+
+
+def ev_tot_open(t, side, odds):
+    """EV esperado de apostar a la línea de APERTURA si el cierre (línea+prob) es el precio justo."""
+    mu = tot_mu(t.close_total.values, t.close_over_prob.values, t.sport.iloc[0])
+    L = t.open_total.values
+    p_over = 1 - _cdf(np.floor(L), mu, t.sport.iloc[0]); p_under = _cdf(np.ceil(L) - 1, mu, t.sport.iloc[0])
+    pw = np.where(side > 0, p_over, p_under); pl = np.where(side > 0, p_under, p_over)
+    return pw * (odds - 1) - pl
 
 
 def split(F):
@@ -32,7 +60,8 @@ def bets_ml_open(t, side):  # side +1 local, -1 visitante
     win = np.where(side > 0, t.home_win, 1 - t.home_win)
     return pd.DataFrame(dict(date=t.date.values, game_id=t.game_id.values, match=(t.away_team + " @ " + t.home_team).values,
                              market="ML apertura", pick=np.where(side > 0, t.home_team, t.away_team), line=np.nan, odds=odds, win=win,
-                             push=0, pnl=np.where(win == 1, odds - 1, -1.0), clv=p_close / p_open - 1))
+                             push=0, pnl=np.where(win == 1, odds - 1, -1.0), clv=p_close / p_open - 1,
+                             ev_imp=p_close * odds - 1, pnl_alt=np.where(win == 1, 1 / (p_open * M_ALT) - 1, -1.0)))
 
 
 def bets_tot_open(t, side):  # side +1 over, -1 under (línea de apertura, 1.91)
@@ -41,7 +70,9 @@ def bets_tot_open(t, side):  # side +1 over, -1 under (línea de apertura, 1.91)
     pnl = np.where(push == 1, 0.0, np.where(win == 1, OPEN_TOT_ODDS - 1, -1.0))
     return pd.DataFrame(dict(date=t.date.values, game_id=t.game_id.values, match=(t.away_team + " @ " + t.home_team).values,
                              market="Total apertura", pick=np.where(side > 0, "Over", "Under"), line=t.open_total.values, odds=OPEN_TOT_ODDS,
-                             win=win, push=push, pnl=pnl, clv=(t.close_total - t.open_total).values * side))
+                             win=win, push=push, pnl=pnl, clv=(t.close_total - t.open_total).values * side,
+                             ev_imp=ev_tot_open(t, side, OPEN_TOT_ODDS) if len(t) else [],
+                             pnl_alt=np.where(push == 1, 0.0, np.where(win == 1, OPEN_TOT_ALT - 1, -1.0))))
 
 
 def bets_ml_close(t, side):
@@ -49,7 +80,8 @@ def bets_ml_close(t, side):
     win = np.where(side > 0, t.home_win, 1 - t.home_win)
     return pd.DataFrame(dict(date=t.date.values, game_id=t.game_id.values, match=(t.away_team + " @ " + t.home_team).values,
                              market="ML cierre", pick=np.where(side > 0, t.home_team, t.away_team), line=np.nan, odds=odds, win=win, push=0,
-                             pnl=np.where(win == 1, odds - 1, -1.0), clv=0.0))
+                             pnl=np.where(win == 1, odds - 1, -1.0), clv=0.0, ev_imp=1 / M - 1,
+                             pnl_alt=np.where(win == 1, odds * M / M_ALT - 1, -1.0)))
 
 
 def bets_tot_close(t, side):
@@ -58,7 +90,8 @@ def bets_tot_close(t, side):
     win = (diff > 0).astype(int); push = (diff == 0).astype(int)
     return pd.DataFrame(dict(date=t.date.values, game_id=t.game_id.values, match=(t.away_team + " @ " + t.home_team).values,
                              market="Total cierre", pick=np.where(side > 0, "Over", "Under"), line=t.close_total.values, odds=odds, win=win,
-                             push=push, pnl=np.where(push == 1, 0.0, np.where(win == 1, odds - 1, -1.0)), clv=0.0))
+                             push=push, pnl=np.where(push == 1, 0.0, np.where(win == 1, odds - 1, -1.0)), clv=0.0, ev_imp=1 / M - 1,
+                             pnl_alt=np.where(push == 1, 0.0, np.where(win == 1, odds * M / M_ALT - 1, -1.0))))
 
 
 def bets_spr_close(t, side):  # hándicap (puck line / run line) del lado elegido a línea de cierre
@@ -68,7 +101,8 @@ def bets_spr_close(t, side):  # hándicap (puck line / run line) del lado elegid
     line = np.where(side > 0, t.close_spread_home, -t.close_spread_home)
     return pd.DataFrame(dict(date=t.date.values, game_id=t.game_id.values, match=(t.away_team + " @ " + t.home_team).values,
                              market="Hándicap cierre", pick=np.where(side > 0, t.home_team, t.away_team), line=line, odds=odds, win=win,
-                             push=push, pnl=np.where(push == 1, 0.0, np.where(win == 1, odds - 1, -1.0)), clv=0.0))
+                             push=push, pnl=np.where(push == 1, 0.0, np.where(win == 1, odds - 1, -1.0)), clv=0.0, ev_imp=1 / M - 1,
+                             pnl_alt=np.where(push == 1, 0.0, np.where(win == 1, odds * M / M_ALT - 1, -1.0))))
 
 
 def summ(b, all_dates=None):
@@ -79,7 +113,8 @@ def summ(b, all_dates=None):
     s = dict(n=n, hit=round(100 * b.win[b.push == 0].mean(), 1), odds=round(b.odds.mean(), 3), roi=round(100 * roi, 2),
              se=round(100 * se, 2), z=round(roi / se, 2) if se and se > 0 else np.nan, units=round(pnl.sum(), 2),
              clv_mean=round(float(b.clv.mean()) * (100 if b.market.iloc[0].startswith("ML") else 1), 3),
-             clv_pos=round(100 * (b.clv > 0).mean(), 1))
+             clv_pos=round(100 * (b.clv > 0).mean(), 1), roi_imp=round(100 * float(b.ev_imp.mean()), 2),
+             roi_margen25=round(100 * float(b.pnl_alt.mean()), 2))
     if all_dates is not None:
         bd = sorted(pd.to_datetime(b.date).unique()); ad = sorted(pd.to_datetime(all_dates).unique())
         s["dias_con_partidos"] = len(ad); s["dias_con_apuesta"] = len(bd)
@@ -94,7 +129,7 @@ def summ(b, all_dates=None):
 
 
 def flat(s, pre):
-    return {f"{pre}_{k}": v for k, v in s.items() if k in ("n", "roi", "se", "z", "hit", "clv_mean", "clv_pos", "odds")}
+    return {f"{pre}_{k}": v for k, v in s.items() if k in ("n", "roi", "se", "z", "hit", "clv_mean", "clv_pos", "odds", "roi_imp", "roi_margen25")}
 
 
 # ---------- features ----------
@@ -108,12 +143,12 @@ TOT_FEATS = ["open_total", "exp_tot_minus_open10", "exp_tot_minus_open20", "sum_
 
 def lgbm_reg(seed=0):
     return lgb.LGBMRegressor(n_estimators=200, learning_rate=0.03, num_leaves=8, min_child_samples=40, subsample=0.8, subsample_freq=1,
-                             colsample_bytree=0.8, verbose=-1, random_state=seed)
+                             colsample_bytree=0.8, verbose=-1, random_state=seed, n_jobs=1)
 
 
 def lgbm_clf(seed=0):
     return lgb.LGBMClassifier(n_estimators=200, learning_rate=0.03, num_leaves=8, min_child_samples=40, subsample=0.8, subsample_freq=1,
-                              colsample_bytree=0.8, verbose=-1, random_state=seed)
+                              colsample_bytree=0.8, verbose=-1, random_state=seed, n_jobs=1)
 
 
 def fill(X):
@@ -242,26 +277,26 @@ if __name__ == "__main__":
     for s in ("nhl", "mlb"):
         F, R, B, info = run_sport(s); allR.append(R); allB.update(B); infos[s] = info; Fs[s] = F
     R = pd.concat(allR, ignore_index=True)
-    # ----- regla de supervivencia decidida SOLO con train+elección -----
-    # A/B (modelos): ROI>0 en elección con n>=30 y CLV medio >0 en elección. C/D: ROI>0 en train y en elección y z(train+elección)>=1.5
-    def pooled_z(r):
-        return r
+    # ----- selección decidida SOLO con train+elección (el test no interviene) -----
+    # A/B (apertura): por deporte y familia, la config con mayor ROI implícito por CLV en ELECCIÓN (n_elección>=40);
+    #   se exige además ROI implícito en elección > 0 (si no, la familia no tiene candidata).
+    # C/D (sesgos a cierre): ROI>0 en train y en elección, n_train>=30, n_elección>=15 y z conjunto (train+elección) >= 1.5.
     R["sel"] = False
-    for i, r in R.iterrows():
-        if r.family in ("A", "B1", "B2"):
-            R.at[i, "sel"] = (r.get("ch_n", 0) or 0) >= 30 and r.ch_roi > 0 and r.ch_clv_mean > 0
-        else:
-            ok = (r.get("tr_n", 0) or 0) >= 30 and (r.get("ch_n", 0) or 0) >= 15 and r.tr_roi > 0 and r.ch_roi > 0
-            if ok:
-                # z conjunto aproximado train+elección
-                n = r.tr_n + r.ch_n; roi = (r.tr_roi * r.tr_n + r.ch_roi * r.ch_n) / n
-                se = np.sqrt((r.tr_se ** 2 * r.tr_n ** 2 + r.ch_se ** 2 * r.ch_n ** 2)) / n
-                ok = roi / se >= 1.5
-            R.at[i, "sel"] = ok
+    for (sp, fam), g in R[R.family.isin(["A", "B1", "B2"])].groupby(["sport", "family"]):
+        g = g[(g.ch_n >= 40) & (g.ch_roi_imp > 0)]
+        if len(g):
+            R.loc[g.ch_roi_imp.idxmax(), "sel"] = True
+    for i, r in R[~R.family.isin(["A", "B1", "B2"])].iterrows():
+        ok = (r.get("tr_n", 0) or 0) >= 30 and (r.get("ch_n", 0) or 0) >= 15 and r.tr_roi > 0 and r.ch_roi > 0
+        if ok:
+            n = r.tr_n + r.ch_n; roi = (r.tr_roi * r.tr_n + r.ch_roi * r.ch_n) / n
+            se = np.sqrt((r.tr_se ** 2 * r.tr_n ** 2 + r.ch_se ** 2 * r.ch_n ** 2)) / n
+            ok = roi / se >= 1.5
+        R.at[i, "sel"] = ok
     R.to_csv(f"{OUT}/configs_todas.csv", index=False)
     print(json.dumps(infos, indent=1))
     pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 30)
-    print(R[["sport", "config", "tr_n", "tr_roi", "ch_n", "ch_roi", "ch_clv_mean", "te_n", "te_roi", "te_se", "te_z", "te_clv_mean", "te_clv_pos", "sel"]].to_string())
+    print(R[["sport", "config", "tr_n", "tr_roi", "ch_n", "ch_roi", "ch_roi_imp", "te_n", "te_roi", "te_se", "te_z", "te_clv_mean", "te_clv_pos", "te_roi_imp", "te_roi_margen25", "sel"]].to_string())
     out = dict(periodos=infos, n_configs=int(len(R)), seleccionadas={})
     sel_bets = []
     for _, r in R[R.sel].iterrows():

@@ -71,12 +71,19 @@ models["lgb_close+fund"] = (fit_lgb, ["Lc"] + fund); models["lr_open+fund"] = (f
 P = {}
 res["logloss"] = {"mercado_close": {s: ll(F.pA_close[m], y[m]) for s, m in (("valid", va), ("test", te))},
                   "mercado_open": {s: ll(F.pA_open[m], y[m]) for s, m in (("valid", va), ("test", te))}}
+import os, pickle
+CACHE = "/tmp/claude-0/-home-user/38a4373c-1e6e-580e-b798-10ea0fb1552a/scratchpad/preds.pkl"
+cache = pickle.load(open(CACHE, "rb")) if os.path.exists(CACHE) else {}
 for name, (fn, cols) in models.items():
-    m = fn(tr, cols); pv = pred(m, va, cols)
-    m2 = fn(trva, cols); pt = pred(m2, te, cols)
+    if name in cache: pv, pt, coef = cache[name]
+    else:
+        m = fn(tr, cols); pv = pred(m, va, cols)
+        m2 = fn(trva, cols); pt = pred(m2, te, cols)
+        coef = m2.coef_[0] if fn is fit_lr else None
+        cache[name] = (pv, pt, coef); pickle.dump(cache, open(CACHE, "wb"))
     P[name] = (pv, pt)
     res["logloss"][name] = {"valid": ll(pv, y[va]), "test": ll(pt, y[te])}
-    if fn is fit_lr: res.setdefault("coef", {})[name] = dict(zip(cols, np.round(m2.coef_[0], 3).tolist()))
+    if coef is not None: res.setdefault("coef", {})[name] = dict(zip(cols, np.round(coef, 3).tolist()))
 print(json.dumps(res["logloss"], indent=1))
 
 # ============ utilidades de apuestas ============
@@ -113,7 +120,7 @@ def bets_from_side(mask, side, odds_kind):
     elif odds_kind == "fair100": odds = np.where(isA, X.fairA, X.fairB)
     win = np.where(isA, X.y == 1, X.y == 0)
     pc = np.where(isA, X.pA_close, 1 - X.pA_close)
-    return pd.DataFrame(dict(t=X.t.values, win=win, odds=odds, clv=pc * odds - 1, p=np.where(isA, X.pA_close, 1 - X.pA_close)))
+    return pd.DataFrame(dict(t=X.t.reset_index(drop=True), win=win, odds=odds, clv=pc * odds - 1, p=np.where(isA, X.pA_close, 1 - X.pA_close)))
 
 n_configs = 0
 # ============ 2a. VALOR: modelo vs cuota de cierre ============
@@ -135,7 +142,7 @@ for name in ("lr_close+fund", "lgb_close+fund", "lr_fund"):
                     elif orange == "2.0-4.0": side = np.where((o_s >= 2) & (o_s < 4), side, 0)
                     elif orange == ">=1.3<3": side = np.where((o_s >= 1.3) & (o_s < 3), side, 0)
                     out[sp] = stats(bets_from_side(msk, side, kind))
-                A_rows.append(dict(modelo=name, cuota=kind, umbral=thr, rango=orange, **{f"{k}_{m}": v for k in out for m, v in out[k].items() if m in ("n", "roi", "z", "clv_medio")}))
+                A_rows.append(dict(modelo=name, cuota=kind, umbral=thr, rango=orange, **{f"{m}_{k}": v for k in out for m, v in out[k].items() if m in ("n", "roi", "z", "clv_medio")}))
 A = pd.DataFrame(A_rows)
 res["valor_top_valid"] = A[A.n_valid >= 150].sort_values("roi_valid", ascending=False).head(10).to_dict("records")
 print("VALOR top valid\n", A[A.n_valid >= 150].sort_values("roi_valid", ascending=False).head(10).to_string())
@@ -165,7 +172,7 @@ for kind in ("open95",):
                 if orange == "<2.0": side = np.where(o_s < 2, side, 0)
                 elif orange == "2.0-4.0": side = np.where((o_s >= 2) & (o_s < 4), side, 0)
                 out[sp] = stats(bets_from_side(msk, side, kind))
-            B_rows.append(dict(cuota=kind, umbral=thr, rango=orange, **{f"{k}_{m}": v for k in out for m, v in out[k].items() if m in ("n", "roi", "z", "clv_medio", "clv_pos_pct")}))
+            B_rows.append(dict(cuota=kind, umbral=thr, rango=orange, **{f"{m}_{k}": v for k in out for m, v in out[k].items() if m in ("n", "roi", "z", "clv_medio", "clv_pos_pct")}))
 B = pd.DataFrame(B_rows); print("CLV\n", B.to_string())
 res["clv_tabla"] = B.to_dict("records")
 
@@ -210,13 +217,13 @@ for ref, lado, banda, sup, tour, nivel, cond in itertools.product(
          "rival_descanso>20d", "mov_a_favor_3pp", "mov_en_contra_3pp"]):
     rules.append(dict(ref=ref, lado=lado, banda=banda, sup=sup, tour=tour, nivel=nivel, cond=cond))
 C_rows = []
-dev = trva
+FS = {sp: F.loc[m] for sp, m in (("train", tr), ("valid", va), ("test", te))}
 for r in rules:
     for kind in ("best97", "fair95"):
         n_configs += 1
         out = {}
         for sp, msk in (("train", tr), ("valid", va), ("test", te)):
-            side = rule_side(F.loc[msk], r)
+            side = rule_side(FS[sp], r)
             b = bets_from_side(msk, side, kind)
             if len(b) == 0: out[sp] = (0, np.nan, np.nan); continue
             pnl = np.where(b.win, b.odds - 1, -1.0)

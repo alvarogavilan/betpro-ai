@@ -1,0 +1,73 @@
+{
+ "nhl": {
+  "elegida": {
+   "N": 10,
+   "modo": "solo_over",
+   "u": 0.75,
+   "ch_roi_imp": 3.39,
+   "ch_n": 50
+  },
+  "test": {
+   "n": 86,
+   "hit": 53.8,
+   "odds": 1.91,
+   "roi": 2.58,
+   "se": 9.84,
+   "z": 0.26,
+   "units": 2.22,
+   "clv_mean": 0.174,
+   "clv_pos": 34.9,
+   "roi_imp": 2.71,
+   "roi_margen25": 4.53,
+   "dias_con_partidos": 104,
+   "dias_con_apuesta": 50,
+   "apuestas_por_dia": 0.83,
+   "pct_dias_con_apuesta": 48.1,
+   "max_hueco_dias": 41,
+   "meses_verdes": "2/5",
+   "por_mes": {
+    "2026-01": -2.09,
+    "2026-02": -2.45,
+    "2026-03": 5.2,
+    "2026-04": 2.56,
+    "2026-05": -1.0
+   },
+   "max_drawdown_u": 7.81
+  }
+ },
+ "mlb": {
+  "elegida": {
+   "N": 20,
+   "modo": "solo_under",
+   "u": 0.5,
+   "ch_roi_imp": -2.6,
+   "ch_n": 126
+  },
+  "test": {
+   "n": 119,
+   "hit": 58.8,
+   "odds": 1.91,
+   "roi": 11.74,
+   "se": 8.47,
+   "z": 1.39,
+   "units": 13.97,
+   "clv_mean": 0.147,
+   "clv_pos": 36.1,
+   "roi_imp": -2.32,
+   "roi_margen25": 13.99,
+   "dias_con_partidos": 97,
+   "dias_con_apuesta": 57,
+   "apuestas_por_dia": 1.23,
+   "pct_dias_con_apuesta": 58.8,
+   "max_hueco_dias": 15,
+   "meses_verdes": "2/4",
+   "por_mes": {
+    "2025-07": 12.93,
+    "2025-08": -5.25,
+    "2025-09": 6.38,
+    "2025-10": -0.09
+   },
+   "max_drawdown_u": 10.99
+  }
+ }
+}

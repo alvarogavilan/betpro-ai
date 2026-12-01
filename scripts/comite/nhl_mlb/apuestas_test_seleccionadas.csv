@@ -1,0 +1,639 @@
+date,game_id,match,market,pick,line,odds,win,push,pnl,clv,ev_imp,pnl_alt,sport,config
+2026-01-27,jm0swJKc,Utah Mammoth @ Florida Panthers,ML apertura,Utah Mammoth,,2.4505449399310173,1,0,1.4505449399310173,0.05838668373879652,0.012810223673489496,1.498360450954062,nhl,B1ev_ridge_ev>0.01
+2026-01-27,KSibZzKM,Chicago Blackhawks @ Minnesota Wild,ML apertura,Chicago Blackhawks,,2.9764783796051706,0,0,-1.0,0.12348367029548979,0.07510399071338747,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-01-29,88E7j7OO,San Jose Sharks @ Edmonton Oilers,ML apertura,San Jose Sharks,,2.880607462501692,0,0,-1.0,0.13937387116195032,0.09030992455689035,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-01-31,2VZt56wI,San Jose Sharks @ Calgary Flames,ML apertura,San Jose Sharks,,2.0027999142801636,0,0,-1.0,0.061950606948514064,0.016220676505755094,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-01-31,63tY6S85,Winnipeg Jets @ Florida Panthers,ML apertura,Winnipeg Jets,,2.4013495584518503,1,0,1.4013495584518503,0.09836888331242166,0.05107070173437478,1.4482051595923742,nhl,B1ev_ridge_ev>0.01
+2026-01-31,GvgAk8RH,Seattle Kraken @ Vegas Golden Knights,ML apertura,Seattle Kraken,,2.737236267285647,1,0,1.7372362672856472,0.03375286041189951,-0.010762813002966998,1.7906457554278061,nhl,B1ev_ridge_ev>0.01
+2026-02-02,CKRi2oBN,New York Islanders @ Washington Capitals,ML apertura,New York Islanders,,2.0985478049189963,0,0,-1.0,0.0048245614035089535,-0.03844539578611583,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-02,GhYr47tB,Buffalo Sabres @ Florida Panthers,ML apertura,Buffalo Sabres,,2.1115132370764833,1,0,1.1115132370764833,0.08009708737864085,0.03358572954893857,1.1527134953609024,nhl,B1ev_ridge_ev>0.01
+2026-02-02,fsffCNpo,Montreal Canadiens @ Minnesota Wild,ML apertura,Montreal Canadiens,,2.2141087437368396,0,0,-1.0,0.05830633965756604,0.012733339385230469,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-02,nZH2KSQi,San Jose Sharks @ Chicago Blackhawks,ML apertura,San Jose Sharks,,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-02,nystzRxh,Winnipeg Jets @ Dallas Stars,ML apertura,Winnipeg Jets,,2.436196026077042,0,0,-1.0,0.08452138492871697,0.037819507108820094,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-03,MDyibxAk,Columbus Blue Jackets @ New Jersey Devils,ML apertura,Columbus Blue Jackets,,2.04124957133759,1,0,1.0412495713375902,0.06655290102389078,0.02062478566879511,1.0810788312661286,nhl,B1ev_ridge_ev>0.01
+2026-02-03,GCUadGv2,Pittsburgh Penguins @ New York Islanders,ML apertura,Pittsburgh Penguins,,2.083923778403881,0,0,-1.0,0.1350174216027873,0.08614107330410281,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-04,zH1QCyPr,Boston Bruins @ Florida Panthers,ML apertura,Boston Bruins,,2.2044178738610047,0,0,-1.0,-0.05482607694079711,-0.09552734635482973,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-04,p6oTWdGE,San Jose Sharks @ Colorado Avalanche,ML apertura,San Jose Sharks,,3.403050494463237,0,0,-1.0,0.005334281650070993,-0.03795762521524304,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-04,x4Q7PE8l,St. Louis Blues @ Dallas Stars,ML apertura,St. Louis Blues,,2.943518299117387,0,0,-1.0,0.052291602583820485,0.006977610128057865,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-05,rN4jzWM6,Nashville Predators @ Washington Capitals,ML apertura,Nashville Predators,,2.467606495727339,0,0,-1.0,0.028107271789582278,-0.01616529015350976,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-25,2RyHji7m,Philadelphia Flyers @ Washington Capitals,ML apertura,Philadelphia Flyers,,2.359314100204789,0,0,-1.0,0.05941814595660744,0.013797268857997702,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-25,WroodDqQ,Buffalo Sabres @ New Jersey Devils,ML apertura,Buffalo Sabres,,1.9446002825504212,1,0,0.9446002825504212,0.01605364763259498,-0.027699858724789417,0.9825437026977464,nhl,B1ev_ridge_ev>0.01
+2026-02-25,rypPlVy0,Seattle Kraken @ Dallas Stars,ML apertura,Seattle Kraken,,2.5057287222913387,0,0,-1.0,0.04346687614558764,-0.001467104166901656,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-26,0biumUN9,Minnesota Wild @ Colorado Avalanche,ML apertura,Minnesota Wild,,2.311443959041213,1,0,1.3114439590412128,0.010144927536231751,-0.03335413632896478,1.3565453045834808,nhl,B1ev_ridge_ev>0.01
+2026-02-27,MDulo8hM,Buffalo Sabres @ Florida Panthers,ML apertura,Buffalo Sabres,,2.0469257733541437,1,0,1.0469257733541437,0.03786096256684468,-0.006831614768569527,1.0868657884439807,nhl,B1ev_ridge_ev>0.01
+2026-02-28,tICE1Tx3,Pittsburgh Penguins @ New York Rangers,ML apertura,Pittsburgh Penguins,,1.9138755980861246,0,0,-1.0,0.06240000000000001,0.01665071770334947,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-28,nVsFa77F,Boston Bruins @ Philadelphia Flyers,ML apertura,Boston Bruins,,2.0499952850108447,0,0,-1.0,0.045844044558697394,0.0008076981422944218,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-28,vTMghPak,Chicago Blackhawks @ Colorado Avalanche,ML apertura,Chicago Blackhawks,,3.8695422524992416,0,0,-1.0,0.03396684189243859,-0.010558046035943791,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-02-28,4fWSXGUI,Ottawa Senators @ Toronto Maple Leafs,ML apertura,Ottawa Senators,,1.9138755980861246,1,0,0.9138755980861246,0.08519999999999994,0.03846889952153121,0.9512195121951221,nhl,B1ev_ridge_ev>0.01
+2026-02-28,hWnT6OEr,Nashville Predators @ Dallas Stars,ML apertura,Nashville Predators,,2.390551583919716,0,0,-1.0,0.06420184861354006,0.01837497474979921,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-03,fyNpLEZh,Pittsburgh Penguins @ Boston Bruins,ML apertura,Pittsburgh Penguins,,2.0057384176127906,0,0,-1.0,0.0014671976524838204,-0.04165818406460864,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-03,rJU2FA3U,Utah Mammoth @ Washington Capitals,ML apertura,Utah Mammoth,,2.067266794217028,1,0,1.0672667942170282,0.038669259019226576,-0.006058125340452802,1.1076037072749214,nhl,B1ev_ridge_ev>0.01
+2026-03-03,QqmHtoDj,Ottawa Senators @ Edmonton Oilers,ML apertura,Ottawa Senators,,2.186286952348783,0,0,-1.0,0.10737948366461048,0.05969328580345512,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-04,E5TB2SZ9,Toronto Maple Leafs @ New Jersey Devils,ML apertura,Toronto Maple Leafs,,1.9549291093831709,0,0,-1.0,-0.0449438202247191,-0.0860706413633675,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-05,GQR2pV24,Utah Mammoth @ Philadelphia Flyers,ML apertura,Utah Mammoth,,1.8325120625106517,1,0,0.8325120625106517,0.0045959402527766535,-0.03866417200691219,0.8682683954376889,nhl,B1ev_ridge_ev>0.01
+2026-03-05,S8goHRl3,Ottawa Senators @ Calgary Flames,ML apertura,Ottawa Senators,,1.679132828641976,1,0,0.679132828641976,0.07352167046850311,0.02729346456316084,0.7118963960301121,nhl,B1ev_ridge_ev>0.01
+2026-03-06,ra6Qxv1e,Minnesota Wild @ Vegas Golden Knights,ML apertura,Minnesota Wild,,1.960134778867395,1,0,0.9601347788673951,0.04588283490372791,0.0008448180896918345,0.9983813111379787,nhl,B1ev_ridge_ev>0.01
+2026-03-07,vojTdahR,New York Rangers @ New Jersey Devils,ML apertura,New York Rangers,,2.47975589282991,0,0,-1.0,0.024876911116869405,-0.019256544385770735,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-08,lnh64L7s,Minnesota Wild @ Colorado Avalanche,ML apertura,Minnesota Wild,,2.3971387751579716,0,0,-1.0,-0.04133266533066127,-0.08261499074704415,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-08,CQxWbHyJ,Chicago Blackhawks @ Dallas Stars,ML apertura,Chicago Blackhawks,,3.1201102022923455,0,0,-1.0,-0.08575154874470159,-0.12512109927722637,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-08,x6gs6Yrn,Detroit Red Wings @ New Jersey Devils,ML apertura,Detroit Red Wings,,1.9549291093831709,1,0,0.9549291093831709,0.04576098059244127,0.000728211093245168,0.9930740676150376,nhl,B1ev_ridge_ev>0.01
+2026-03-09,zTifjvJs,Calgary Flames @ Washington Capitals,ML apertura,Calgary Flames,,2.55934153261049,0,0,-1.0,0.0029419630917357775,-0.040246925271066325,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-09,Qm1a0UCN,Utah Mammoth @ Chicago Blackhawks,ML apertura,Utah Mammoth,,1.5407145371809086,0,0,-1.0,0.069554017066495,0.023496667049277553,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-09,Wfo3lImf,Ottawa Senators @ Vancouver Canucks,ML apertura,Ottawa Senators,,1.4594140598491112,1,0,0.4594140598491112,0.02379136800366033,-0.020295341623291607,0.48789043174860636,nhl,B1ev_ridge_ev>0.01
+2026-03-10,Q1tYETRG,Detroit Red Wings @ Florida Panthers,ML apertura,Detroit Red Wings,,2.185787572049023,0,0,-1.0,0.16194609410689798,0.11191013790133786,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-10,bFvtD7dT,Pittsburgh Penguins @ Carolina Hurricanes,ML apertura,Pittsburgh Penguins,,2.8437973225648205,0,0,-1.0,0.06270430906389302,0.01694192254917981,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-10,xSUHIBSi,San Jose Sharks @ Buffalo Sabres,ML apertura,San Jose Sharks,,2.697118937550908,0,0,-1.0,0.018602029312288826,-0.02526121596910169,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-12,6uQlt6QF,Detroit Red Wings @ Tampa Bay Lightning,ML apertura,Detroit Red Wings,,2.8070923996569737,0,0,-1.0,0.0008800234672923235,-0.04222007323704069,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-12,SfEcvpeS,Columbus Blue Jackets @ Florida Panthers,ML apertura,Columbus Blue Jackets,,2.059259305020577,0,0,-1.0,0.1459005810200129,0.0965555799234572,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-12,bw5TYNIk,St. Louis Blues @ Carolina Hurricanes,ML apertura,St. Louis Blues,,3.3134965340826263,1,0,2.3134965340826263,0.0027700831024930483,-0.04041140372967156,2.378150124991556,nhl,B1ev_ridge_ev>0.01
+2026-03-12,fcbgaZ1C,Anaheim Ducks @ Toronto Maple Leafs,ML apertura,Anaheim Ducks,,1.9426264698397528,0,0,-1.0,-0.0062931384490458875,-0.04908434301344089,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-12,pzufKO3d,San Jose Sharks @ Boston Bruins,ML apertura,San Jose Sharks,,2.436196026077042,1,0,1.436196026077042,0.05218940936863525,0.006879817577641445,1.4837315582931798,nhl,B1ev_ridge_ev>0.01
+2026-03-12,joulxcPs,Pittsburgh Penguins @ Vegas Golden Knights,ML apertura,Pittsburgh Penguins,,2.2463328616034324,0,0,-1.0,-0.08333333333333348,-0.1228070175438597,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-14,SjzDWhgJ,Boston Bruins @ Washington Capitals,ML apertura,Boston Bruins,,2.133164955512845,1,0,1.1331649555128451,0.015381185911725437,-0.028343362763899038,1.1747876863521198,nhl,B1ev_ridge_ev>0.01
+2026-03-14,tWHafdoQ,New York Rangers @ Minnesota Wild,ML apertura,New York Rangers,,2.8901775869618316,1,0,1.8901775869618316,0.09996979764421643,0.05260267717149891,1.9465712959757209,nhl,B1ev_ridge_ev>0.01
+2026-03-14,tn03DPMM,San Jose Sharks @ Montreal Canadiens,ML apertura,San Jose Sharks,,2.520247034614333,1,0,1.520247034614333,0.08770081643402694,0.040862025295719695,1.5694225865092468,nhl,B1ev_ridge_ev>0.01
+2026-03-14,tf0noh8C,Columbus Blue Jackets @ Philadelphia Flyers,ML apertura,Columbus Blue Jackets,,1.8346200135028032,1,0,0.8346200135028032,0.06365030674846595,0.017847183491355167,0.8704174771809068,nhl,B1ev_ridge_ev>0.01
+2026-03-14,SjID1Dhg,Chicago Blackhawks @ Vegas Golden Knights,ML apertura,Chicago Blackhawks,,3.0225451643811194,0,0,-1.0,0.06411876184459886,0.018295465879998973,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-15,lh9SDgY2,St. Louis Blues @ Winnipeg Jets,ML apertura,St. Louis Blues,,2.0948725898490856,0,0,-1.0,0.11755691768826604,0.06943245711795809,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-15,OYuO2TP1,Nashville Predators @ Edmonton Oilers,ML apertura,Nashville Predators,,2.520247034614333,0,0,-1.0,0.00026336581511721135,-0.04281017625347627,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-16,2orhba3b,Pittsburgh Penguins @ Colorado Avalanche,ML apertura,Pittsburgh Penguins,,2.8919244455819353,1,0,1.8919244455819353,0.01813236627379866,-0.0257106542834461,1.9483522396420705,nhl,B1ev_ridge_ev>0.01
+2026-03-17,CfMIOAnL,New York Islanders @ Toronto Maple Leafs,ML apertura,New York Islanders,,1.7740782333019323,1,0,0.7740782333019323,0.07582499073044136,0.02949759878511138,0.8086943939517262,nhl,B1ev_ridge_ev>0.01
+2026-03-17,d0J4F697,San Jose Sharks @ Edmonton Oilers,ML apertura,San Jose Sharks,,2.520247034614333,0,0,-1.0,0.07637608638398707,0.03002496304687785,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-17,EowYleQp,Buffalo Sabres @ Vegas Golden Knights,ML apertura,Buffalo Sabres,,2.0771386998981165,1,0,1.0771386998981165,-0.014977208595615354,-0.05739445798623477,1.1176682355058847,nhl,B1ev_ridge_ev>0.01
+2026-03-18,AXMz9GHG,Pittsburgh Penguins @ Carolina Hurricanes,ML apertura,Pittsburgh Penguins,,2.4134622926685054,0,0,-1.0,0.1281210592686004,0.07954168351062263,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-18,pMaaylWQ,Ottawa Senators @ Washington Capitals,ML apertura,Ottawa Senators,,1.8745108698199067,0,0,-1.0,0.07835455435847227,0.03191823383585857,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-18,25v9j81k,Dallas Stars @ Colorado Avalanche,ML apertura,Dallas Stars,,2.285497489952382,1,0,1.285497489952382,0.0628134702651062,0.017046383028809897,1.3300925629270628,nhl,B1ev_ridge_ev>0.01
+2026-03-18,St3OVRgl,St. Louis Blues @ Calgary Flames,ML apertura,St. Louis Blues,,1.8646488679716724,0,0,-1.0,0.06430241621200317,0.01847121168612742,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-19,rPar57Gr,Chicago Blackhawks @ Minnesota Wild,ML apertura,Chicago Blackhawks,,3.0073469485954187,1,0,2.0073469485954187,0.17850408548082952,0.12775510572328197,2.066026889055817,nhl,B1ev_ridge_ev>0.01
+2026-03-19,GjDk3ooe,Utah Mammoth @ Vegas Golden Knights,ML apertura,Utah Mammoth,,2.172390009178348,1,0,1.172390009178348,0.016118047673098657,-0.027638231891771503,1.2147781069184131,nhl,B1ev_ridge_ev>0.01
+2026-03-20,0vmgN6xR,New Jersey Devils @ Washington Capitals,ML apertura,New Jersey Devils,,2.1054737052652635,0,0,-1.0,0.025522552255225373,-0.018638705975860814,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-21,ADbbWqFs,Buffalo Sabres @ Los Angeles Kings,ML apertura,Buffalo Sabres,,1.8509435184585343,1,0,0.8509435184585343,0.041972920696324856,-0.002896726606387623,0.8870594895504083,nhl,B1ev_ridge_ev>0.01
+2026-03-21,EsDSy6iK,Dallas Stars @ Minnesota Wild,ML apertura,Dallas Stars,,1.9138755980861246,0,0,-1.0,0.10179999999999989,0.05435406698564593,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-21,UowtpIEb,New York Islanders @ Montreal Canadiens,ML apertura,New York Islanders,,2.1842907990026528,0,0,-1.0,0.07874914403104305,0.03229583160865368,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-21,bRUdtzEN,St. Louis Blues @ Vancouver Canucks,ML apertura,St. Louis Blues,,1.7597237937533325,1,0,0.7597237937533325,0.05553512320706133,0.010081457614413036,0.7940598677777879,nhl,B1ev_ridge_ev>0.01
+2026-03-22,b9okuubC,Columbus Blue Jackets @ New York Islanders,ML apertura,Columbus Blue Jackets,,1.9138755980861246,0,0,-1.0,0.058599999999999985,0.013014354066985812,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-23,CUfWfZSG,Ottawa Senators @ New York Rangers,ML apertura,Ottawa Senators,,1.542701594459233,1,0,0.542701594459233,0.007576978881186358,-0.035811503462979344,0.5728030889852669,nhl,B1ev_ridge_ev>0.01
+2026-03-24,00tYvW3T,Chicago Blackhawks @ New York Islanders,ML apertura,Chicago Blackhawks,,2.6485961778108567,1,0,1.6485961778108567,0.1090506504290063,0.06129248844881019,1.7002761032315563,nhl,B1ev_ridge_ev>0.01
+2026-03-24,KpN4Z9Rj,Columbus Blue Jackets @ Philadelphia Flyers,ML apertura,Columbus Blue Jackets,,1.79672887540943,1,0,0.7967288754094299,0.03604956815621496,-0.008565006549076437,0.8317869998076626,nhl,B1ev_ridge_ev>0.01
+2026-03-24,SnrQthZG,Seattle Kraken @ Florida Panthers,ML apertura,Seattle Kraken,,2.1494559726933113,0,0,-1.0,0.027403414195867004,-0.016838838090079356,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-24,Ymmvl9tp,San Jose Sharks @ Nashville Predators,ML apertura,San Jose Sharks,,2.1953149783048,0,0,-1.0,0.016288139481532404,-0.02747546461097372,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-25,GxIWNXd3,New York Rangers @ Toronto Maple Leafs,ML apertura,New York Rangers,,1.8745108698199067,0,0,-1.0,0.06797257590597461,0.021983326225813116,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-26,C4BuMBRF,Columbus Blue Jackets @ Montreal Canadiens,ML apertura,Columbus Blue Jackets,,2.0469257733541437,0,0,-1.0,0.04128342245989303,-0.003556533531202777,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-26,QHtMbQf2,Chicago Blackhawks @ Philadelphia Flyers,ML apertura,Chicago Blackhawks,,2.396538439877441,0,0,-1.0,0.06686701728024058,0.020925375387790046,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-26,vL8Y7UXF,Seattle Kraken @ Tampa Bay Lightning,ML apertura,Seattle Kraken,,3.209046945147761,1,0,2.209046945147761,-0.036887994634473564,-0.07836171735356312,2.2716624952969853,nhl,B1ev_ridge_ev>0.01
+2026-03-28,YumeGtef,Ottawa Senators @ Tampa Bay Lightning,ML apertura,Ottawa Senators,,2.4013495584518503,0,0,-1.0,0.11518193224592244,0.06715974377600231,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-28,OhEmkewC,New Jersey Devils @ Carolina Hurricanes,ML apertura,New Jersey Devils,,2.7577458185679027,0,0,-1.0,0.0412103746397694,-0.0036264357514168566,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-28,nqDUUuAm,Winnipeg Jets @ Colorado Avalanche,ML apertura,Winnipeg Jets,,3.172870686482302,1,0,2.172870686482302,-0.011273209549071517,-0.05384996129097741,2.234780358413664,nhl,B1ev_ridge_ev>0.01
+2026-03-28,IiweBb7K,Utah Mammoth @ Los Angeles Kings,ML apertura,Utah Mammoth,,1.9657719783136036,1,0,0.9657719783136036,0.00534100246507796,-0.03795119381332246,1.0041285047197226,nhl,B1ev_ridge_ev>0.01
+2026-03-29,tlgz8pIP,Chicago Blackhawks @ New Jersey Devils,ML apertura,Chicago Blackhawks,,2.4013495584518503,0,0,-1.0,0.010288582183186845,-0.03321666776728516,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-30,K0VFIvQ7,Calgary Flames @ Colorado Avalanche,ML apertura,Calgary Flames,,3.7973722184248504,0,0,-1.0,-0.04960317460317443,-0.09052935368724813,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-30,K2WMbtuC,St. Louis Blues @ San Jose Sharks,ML apertura,St. Louis Blues,,1.9734745288576245,0,0,-1.0,0.031140441328108892,-0.013262735571187734,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-31,ERMjKi1C,Ottawa Senators @ Florida Panthers,ML apertura,Ottawa Senators,,1.6216536164091886,0,0,-1.0,0.04931367564819511,0.0041279192805694365,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-31,Y5ddDuf5,Detroit Red Wings @ Pittsburgh Penguins,ML apertura,Detroit Red Wings,,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-03-31,p0A8xZGt,Seattle Kraken @ Edmonton Oilers,ML apertura,Seattle Kraken,,2.5050727723640374,0,0,-1.0,-0.005759162303664911,-0.04857336105613852,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-01,QDWGGE0c,St. Louis Blues @ Los Angeles Kings,ML apertura,St. Louis Blues,,2.2008689030429216,0,0,-1.0,0.0025298988040478587,-0.04064124516359058,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-02,8dl7RVEF,Columbus Blue Jackets @ Carolina Hurricanes,ML apertura,Columbus Blue Jackets,,2.5004907213040557,0,0,-1.0,-0.03135615364515287,-0.07306808961258648,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-02,CUfbTip3,Detroit Red Wings @ Philadelphia Flyers,ML apertura,Detroit Red Wings,,1.9549291093831709,1,0,0.9549291093831709,0.03227783452502564,-0.012174321028683543,0.9930740676150376,nhl,B1ev_ridge_ev>0.01
+2026-04-02,QyF37ANq,Boston Bruins @ Florida Panthers,ML apertura,Boston Bruins,,1.7223502502574914,0,0,-1.0,0.07289416846652275,0.026692984178490864,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-02,hnkimjVb,Chicago Blackhawks @ Edmonton Oilers,ML apertura,Chicago Blackhawks,,3.0007456853027983,0,0,-1.0,0.05644402634054568,0.010951221378512566,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-02,E1w0oUaB,Calgary Flames @ Vegas Golden Knights,ML apertura,Calgary Flames,,3.0073469485954187,0,0,-1.0,0.02325581395348819,-0.02080783353733162,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-02,0fToKm7k,Nashville Predators @ Los Angeles Kings,ML apertura,Nashville Predators,,2.0469257733541437,1,0,1.0469257733541437,0.0038502673796791953,-0.039377734564900235,1.0868657884439807,nhl,B1ev_ridge_ev>0.01
+2026-04-03,2J9ttVT8,St. Louis Blues @ Anaheim Ducks,ML apertura,St. Louis Blues,,2.1480085275938547,1,0,1.1480085275938547,-0.0060606060606061,-0.04886182398144123,1.189920889107881,nhl,B1ev_ridge_ev>0.01
+2026-04-04,WCtWjnrR,New York Islanders @ Carolina Hurricanes,ML apertura,New York Islanders,,2.877143111975533,0,0,-1.0,-0.04810583283223091,-0.0890964907485462,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-04,zV6sb7qH,Utah Mammoth @ Vancouver Canucks,ML apertura,Utah Mammoth,,1.4815572055164303,1,0,0.48155720551643033,0.02724880012385822,-0.016986794139848493,0.5104656387947997,nhl,B1ev_ridge_ev>0.01
+2026-04-04,zomNh8DE,Buffalo Sabres @ Washington Capitals,ML apertura,Buffalo Sabres,,1.8715779367163354,0,0,-1.0,0.003716017993350418,-0.039506202877176655,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-04,A5Q5byec,Calgary Flames @ Anaheim Ducks,ML apertura,Calgary Flames,,2.280595326604057,1,0,1.280595326604057,0.015252621544328049,-0.028466390866671576,1.3250947476109656,nhl,B1ev_ridge_ev>0.01
+2026-04-04,nor3q4z1,Chicago Blackhawks @ Seattle Kraken,ML apertura,Chicago Blackhawks,,2.4201765276759293,1,0,1.4201765276759293,0.005816894284269347,-0.03749579494328281,1.4673994843135079,nhl,B1ev_ridge_ev>0.01
+2026-04-05,xKtnv79r,New Jersey Devils @ Montreal Canadiens,ML apertura,New Jersey Devils,,2.264941536196597,1,0,1.2649415361965972,0.024852071005917242,-0.019280314826873313,1.309135517390677,nhl,B1ev_ridge_ev>0.01
+2026-04-05,8IsnqetI,St. Louis Blues @ Colorado Avalanche,ML apertura,St. Louis Blues,,2.834531395269734,1,0,1.834531395269734,0.0699052132701421,0.023832739971427763,1.8898393249335341,nhl,B1ev_ridge_ev>0.01
+2026-04-06,rHqfxove,Seattle Kraken @ Winnipeg Jets,ML apertura,Seattle Kraken,,2.44803734725777,0,0,-1.0,0.021233051931440095,-0.0227434909746983,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-07,ljIKcfeB,Columbus Blue Jackets @ Detroit Red Wings,ML apertura,Columbus Blue Jackets,,2.0027999142801636,1,0,1.0027999142801636,0.0378819589786521,-0.0068115225084668385,1.0418789369978256,nhl,B1ev_ridge_ev>0.01
+2026-04-07,tlcajCmo,Boston Bruins @ Carolina Hurricanes,ML apertura,Boston Bruins,,2.5004907213040557,0,0,-1.0,-0.009668147373922187,-0.05231401662576285,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-08,j3Oxm2hD,Washington Capitals @ Toronto Maple Leafs,ML apertura,Washington Capitals,,1.7245229753884705,1,0,0.7245229753884705,0.049558479005226364,0.004362180866245291,0.7581722041765384,nhl,B1ev_ridge_ev>0.01
+2026-04-09,jJGs3kXj,Columbus Blue Jackets @ Buffalo Sabres,ML apertura,Columbus Blue Jackets,,2.1054737052652635,0,0,-1.0,0.10297029702970306,0.05547396844947672,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-09,vwp6NrUP,Calgary Flames @ Colorado Avalanche,ML apertura,Calgary Flames,,3.6070026349154256,0,0,-1.0,-0.024123633622314178,-0.06614701782039623,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-09,4do1Nvz3,San Jose Sharks @ Anaheim Ducks,ML apertura,San Jose Sharks,,2.4013495584518503,0,0,-1.0,0.016060225846926235,-0.02769356378284571,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-11,ARJpG0Ma,Ottawa Senators @ New York Islanders,ML apertura,Ottawa Senators,,1.8534530293299678,1,0,0.8534530293299678,0.0565562657369747,0.011058627499497486,0.8896179664876256,nhl,B1ev_ridge_ev>0.01
+2026-04-11,6mtpNVuK,St. Louis Blues @ Chicago Blackhawks,ML apertura,St. Louis Blues,,1.8072479679755658,1,0,0.8072479679755658,0.08290840415486289,0.03627598483718941,0.8425113429604552,nhl,B1ev_ridge_ev>0.01
+2026-04-11,boLOFmYg,New York Rangers @ Dallas Stars,ML apertura,New York Rangers,,2.6648226094209475,0,0,-1.0,0.07017543859649122,0.024091328800470047,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-11,ppYSSw65,Calgary Flames @ Seattle Kraken,ML apertura,Calgary Flames,,2.2463328616034324,0,0,-1.0,0.0908450704225352,0.043870880787115096,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-12,v5teWCCc,Ottawa Senators @ New Jersey Devils,ML apertura,Ottawa Senators,,1.7069885819533754,0,0,-1.0,-0.14769889404209768,-0.18440085554267716,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-13,8Gv7SQHa,Detroit Red Wings @ Tampa Bay Lightning,ML apertura,Detroit Red Wings,,2.52157522804496,0,0,-1.0,-0.025032938076416267,-0.0670171656233648,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-13,tUxFQ4nC,New York Rangers @ Florida Panthers,ML apertura,New York Rangers,,1.9138755980861246,0,0,-1.0,0.16080000000000005,0.1108133971291867,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-13,xGjzN8Zq,Dallas Stars @ Toronto Maple Leafs,ML apertura,Dallas Stars,,1.5909190341530548,1,0,0.5909190341530548,0.05419783873649231,0.008801759556452016,0.6219613567706754,nhl,B1ev_ridge_ev>0.01
+2026-04-13,bLyYtQWh,San Jose Sharks @ Nashville Predators,ML apertura,San Jose Sharks,,2.2762554687037637,1,0,1.2762554687037637,0.013320647002854624,-0.03031517033219655,1.32067020955652,nhl,B1ev_ridge_ev>0.01
+2026-04-13,ptfrLn4d,Colorado Avalanche @ Edmonton Oilers,ML apertura,Colorado Avalanche,,1.8566895596489368,1,0,0.8566895596489368,0.03317811408614646,-0.011312809486941244,0.8929176486176968,nhl,B1ev_ridge_ev>0.01
+2026-04-13,bLyVrjd3,Winnipeg Jets @ Vegas Golden Knights,ML apertura,Winnipeg Jets,,2.4442855658826628,0,0,-1.0,-0.0063856960408683605,-0.0491729148716441,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-14,YcWdyM0U,New Jersey Devils @ Boston Bruins,ML apertura,New Jersey Devils,,2.1054737052652635,0,0,-1.0,-0.06270627062706269,-0.1030682015569977,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-14,t4gOisoB,Anaheim Ducks @ Minnesota Wild,ML apertura,Anaheim Ducks,,1.9657719783136036,0,0,-1.0,0.24178307313064917,0.18830916089057337,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-15,AsjagfMF,Detroit Red Wings @ Florida Panthers,ML apertura,Detroit Red Wings,,1.7800182273866483,0,0,-1.0,0.10491071428571397,0.05733082706766912,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-15,EFdjeGi3,New York Rangers @ Tampa Bay Lightning,ML apertura,New York Rangers,,2.5996680223935407,1,0,1.5996680223935407,0.18418907905460458,0.1331952909613443,1.6503932520987807,nhl,B1ev_ridge_ev>0.01
+2026-04-16,AeVX7gy9,St. Louis Blues @ Utah Mammoth,ML apertura,St. Louis Blues,,2.0469257733541437,1,0,1.0469257733541437,0.020106951871657675,-0.023821098687408893,1.0868657884439807,nhl,B1ev_ridge_ev>0.01
+2026-04-16,ELTanP2e,Vancouver Canucks @ Edmonton Oilers,ML apertura,Vancouver Canucks,,3.3134965340826263,0,0,-1.0,-0.11461218836565068,-0.1527389362350723,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-18,Y9FOG6Xg,Ottawa Senators @ Carolina Hurricanes,ML apertura,Ottawa Senators,,2.2860434759748265,0,0,-1.0,0.025561395126612707,-0.018601535764006916,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-18,thtvNRYp,Philadelphia Flyers @ Pittsburgh Penguins,ML apertura,Philadelphia Flyers,,2.2463328616034324,1,0,1.2463328616034324,0.023239436619718168,-0.02082350562706392,1.29016374670789,nhl,B1ev_ridge_ev>0.01
+2026-04-19,tSntPCH7,Los Angeles Kings @ Colorado Avalanche,ML apertura,Los Angeles Kings,,2.898055115212181,0,0,-1.0,-0.1299212598425198,-0.1673887653995404,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-19,AgXr4Tml,Montreal Canadiens @ Tampa Bay Lightning,ML apertura,Montreal Canadiens,,2.5518341307814993,1,0,1.5518341307814993,0.03279999999999994,-0.011674641148325393,1.601626016260163,nhl,B1ev_ridge_ev>0.01
+2026-04-19,UgUBI7op,Boston Bruins @ Buffalo Sabres,ML apertura,Boston Bruins,,2.3391293058984655,0,0,-1.0,-0.016132974822781865,-0.058500454375867705,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-20,8bYPpVQi,Philadelphia Flyers @ Pittsburgh Penguins,ML apertura,Philadelphia Flyers,,2.1953149783048,1,0,1.1953149783048,-0.022711631108052077,-0.06479581924215505,1.2381503925156254,nhl,B1ev_ridge_ev>0.01
+2026-04-20,6NDWEp26,Ottawa Senators @ Carolina Hurricanes,ML apertura,Ottawa Senators,,2.1842907990026528,0,0,-1.0,-0.027619265007989058,-0.06949211962486979,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-20,xbxmzwQ8,Anaheim Ducks @ Edmonton Oilers,ML apertura,Anaheim Ducks,,2.328315812756842,0,0,-1.0,-0.08759124087591252,-0.12688157021618418,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-21,dAVj27I0,Montreal Canadiens @ Tampa Bay Lightning,ML apertura,Montreal Canadiens,,2.545724392240123,0,0,-1.0,-0.002394253790901857,-0.0453533529099539,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-21,27SJGoGd,Boston Bruins @ Buffalo Sabres,ML apertura,Boston Bruins,,2.3639767762921498,1,0,1.3639767762921498,-0.005681818181818343,-0.04849934754240981,1.4101031524149232,nhl,B1ev_ridge_ev>0.01
+2026-04-21,8YvSnG9E,Los Angeles Kings @ Colorado Avalanche,ML apertura,Los Angeles Kings,,3.2438569459086852,0,0,-1.0,0.010847457627118473,-0.032681858730030044,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-22,Cf17k3f4,Dallas Stars @ Minnesota Wild,ML apertura,Dallas Stars,,2.079395478146593,1,0,1.0793954781465929,-0.011299435028248817,-0.053875057443300345,1.1199690484518925,nhl,B1ev_ridge_ev>0.01
+2026-04-22,pOueYGfL,Anaheim Ducks @ Edmonton Oilers,ML apertura,Anaheim Ducks,,2.5518341307814993,1,0,1.5518341307814993,0.0,-0.04306220095693769,1.601626016260163,nhl,B1ev_ridge_ev>0.01
+2026-04-25,p8aFmsPG,Dallas Stars @ Minnesota Wild,ML apertura,Dallas Stars,,2.0976277927292024,0,0,-1.0,0.02476983779044284,-0.019359006899097864,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-27,b9pAVyQM,Philadelphia Flyers @ Pittsburgh Penguins,ML apertura,Philadelphia Flyers,,2.1842907990026528,0,0,-1.0,0.044053868979684996,-0.0009053885361866021,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-28,xrbKFUeC,Boston Bruins @ Buffalo Sabres,ML apertura,Boston Bruins,,2.4499175602740975,1,0,1.4499175602740975,0.0202252944188428,-0.02370785223077221,1.4977208297428604,nhl,B1ev_ridge_ev>0.01
+2026-04-28,bgSiaxNh,Anaheim Ducks @ Edmonton Oilers,ML apertura,Anaheim Ducks,,2.4952745737759123,0,0,-1.0,0.06988265971316832,0.023811157620256873,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-29,Y3txYBBt,Montreal Canadiens @ Tampa Bay Lightning,ML apertura,Montreal Canadiens,,2.4816851634934185,1,0,1.4816851634934185,0.06146265560165953,0.01575373741785624,1.5301082886347532,nhl,B1ev_ridge_ev>0.01
+2026-04-29,WGZfT2r2,Utah Mammoth @ Vegas Golden Knights,ML apertura,Utah Mammoth,,2.365730034717089,0,0,-1.0,0.013349814585908781,-0.030287258769465142,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-04-30,2LDSbwko,Dallas Stars @ Minnesota Wild,ML apertura,Dallas Stars,,1.981237679178183,0,0,-1.0,-0.03209109730848858,-0.07377138498419944,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-02,KpfJ3pqg,Philadelphia Flyers @ Carolina Hurricanes,ML apertura,Philadelphia Flyers,,2.6478633067046546,0,0,-1.0,-0.10736026563364709,-0.1457992972570784,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-03,2Dc8POw9,Montreal Canadiens @ Tampa Bay Lightning,ML apertura,Montreal Canadiens,,2.3881652084927936,1,0,1.3881652084927936,0.02171200399301232,-0.022285163643050332,1.4347635540243604,nhl,B1ev_ridge_ev>0.01
+2026-05-04,AXFhBZpI,Philadelphia Flyers @ Carolina Hurricanes,ML apertura,Philadelphia Flyers,,2.993236781492219,0,0,-1.0,-0.05911792305286212,-0.09963437612714066,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-04,CzZ40IWa,Anaheim Ducks @ Vegas Golden Knights,ML apertura,Anaheim Ducks,,2.36222611464592,0,0,-1.0,-0.016292273512713007,-0.05865289331360091,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-06,bkp31XDG,Montreal Canadiens @ Buffalo Sabres,ML apertura,Montreal Canadiens,,2.0469257733541437,0,0,-1.0,-0.05668449197860981,-0.09730573395082276,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-06,K0xDbd1C,Anaheim Ducks @ Vegas Golden Knights,ML apertura,Anaheim Ducks,,2.349466729789006,1,0,1.3494667297890062,0.014731156395777045,-0.028965400578203737,1.395309983053182,nhl,B1ev_ridge_ev>0.01
+2026-05-08,W2rBaBrT,Montreal Canadiens @ Buffalo Sabres,ML apertura,Montreal Canadiens,,2.1293675991167382,1,0,1.1293675991167382,0.017801513128615998,-0.026027260164003918,1.170916235197065,nhl,B1ev_ridge_ev>0.01
+2026-05-09,UgExFHog,Colorado Avalanche @ Minnesota Wild,ML apertura,Colorado Avalanche,,1.8182363652727764,0,0,-1.0,0.03553106593197786,-0.009061180926337009,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-11,xKHpDeG5,Colorado Avalanche @ Minnesota Wild,ML apertura,Colorado Avalanche,,1.8325120625106517,1,0,0.8325120625106517,0.09919571045576414,0.051861923881114214,0.8682683954376889,nhl,B1ev_ridge_ev>0.01
+2026-05-12,C0OvoRvo,Anaheim Ducks @ Vegas Golden Knights,ML apertura,Anaheim Ducks,,2.1953149783048,0,0,-1.0,-0.06377609543473262,-0.10409195735381105,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-14,GQdytwDj,Montreal Canadiens @ Buffalo Sabres,ML apertura,Montreal Canadiens,,2.018856116124604,1,0,1.0188561161246041,0.03270042194092837,-0.011769931157006197,1.058248430585572,nhl,B1ev_ridge_ev>0.01
+2026-05-18,xEQHU1vA,Montreal Canadiens @ Buffalo Sabres,ML apertura,Montreal Canadiens,,2.0027999142801636,1,0,1.0027999142801636,0.015487651737128516,-0.028241481591264717,1.0418789369978256,nhl,B1ev_ridge_ev>0.01
+2026-05-21,KfDI1Dvo,Montreal Canadiens @ Carolina Hurricanes,ML apertura,Montreal Canadiens,,2.5835253753862375,1,0,1.5835253753862375,-0.024298056155507286,-0.06631392933541358,1.6339356266132858,nhl,B1ev_ridge_ev>0.01
+2026-05-23,WrK3PGWi,Montreal Canadiens @ Carolina Hurricanes,ML apertura,Montreal Canadiens,,2.6347406361317796,0,0,-1.0,-0.017621145374449254,-0.05992454102818101,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-24,MgdwvYxK,Colorado Avalanche @ Vegas Golden Knights,ML apertura,Colorado Avalanche,,1.6703400227667347,0,0,-1.0,0.0069820212951650085,-0.03638084086587079,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-26,hxm9YB0s,Colorado Avalanche @ Vegas Golden Knights,ML apertura,Colorado Avalanche,,1.8325120625106517,0,0,-1.0,-0.029682114132516424,-0.07146613792585288,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-05-29,GtVNHKBs,Montreal Canadiens @ Carolina Hurricanes,ML apertura,Montreal Canadiens,,2.8711005071799045,0,0,-1.0,-0.05520552055205541,-0.09589045028904819,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-06-06,MuXlJtHP,Carolina Hurricanes @ Vegas Golden Knights,ML apertura,Carolina Hurricanes,,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-06-09,hONKDKvm,Carolina Hurricanes @ Vegas Golden Knights,ML apertura,Carolina Hurricanes,,1.8635594918073266,1,0,0.8635594918073266,-0.0058422590068162306,-0.04865287943235985,0.8999216282328353,nhl,B1ev_ridge_ev>0.01
+2026-06-11,80ixZjYp,Vegas Golden Knights @ Carolina Hurricanes,ML apertura,Vegas Golden Knights,,2.2463328616034324,0,0,-1.0,-0.01948356807511753,-0.06170676370824635,-1.0,nhl,B1ev_ridge_ev>0.01
+2026-06-14,jcEgjWTb,Carolina Hurricanes @ Vegas Golden Knights,ML apertura,Carolina Hurricanes,,1.9138755980861246,1,0,0.9138755980861246,0.023600000000000065,-0.020478468899521318,0.9512195121951221,nhl,B1ev_ridge_ev>0.01
+2026-01-27,QPdHujA6,Winnipeg Jets @ New Jersey Devils,Total apertura,Under,6.0,1.91,0,0,-1.0,0.5,0.13354167909769787,-1.0,nhl,B2_lgbm_q0.8
+2026-01-27,KSibZzKM,Chicago Blackhawks @ Minnesota Wild,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-01-29,KnGunE3S,Los Angeles Kings @ Buffalo Sabres,Total apertura,Over,6.0,1.91,0,0,-1.0,-0.5,-0.17021817057121674,-1.0,nhl,B2_lgbm_q0.8
+2026-01-29,ULP4nrF8,New York Islanders @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-01-30,271unZKP,Columbus Blue Jackets @ Chicago Blackhawks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-01-31,KOsCtDrm,Los Angeles Kings @ Philadelphia Flyers,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.024945000000003326,-1.0,nhl,B2_lgbm_q0.8
+2026-01-31,dUxyy9CO,Carolina Hurricanes @ Washington Capitals,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.14847837842360778,0.95,nhl,B2_lgbm_q0.8
+2026-01-31,GvgAk8RH,Seattle Kraken @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-02-02,8jDNdPYp,St. Louis Blues @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.07336566712077869,0.95,nhl,B2_lgbm_q0.8
+2026-02-02,6wcsY474,Vancouver Canucks @ Utah Mammoth,Total apertura,Under,6.5,1.91,0,0,-1.0,-0.0,-0.02494500000000055,-1.0,nhl,B2_lgbm_q0.8
+2026-02-02,E30kWrxH,Toronto Maple Leafs @ Calgary Flames,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.07177922026259542,0.95,nhl,B2_lgbm_q0.8
+2026-02-03,86HoKJW8,Washington Capitals @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06973994167976444,0.0,nhl,B2_lgbm_q0.8
+2026-02-04,Uc3t9gO7,Minnesota Wild @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1684882664543505,0.95,nhl,B2_lgbm_q0.8
+2026-02-05,OKlkxhhf,Carolina Hurricanes @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-02-05,fLt5QD5e,Ottawa Senators @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-02-05,WM9Aqz0K,Florida Panthers @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,-0.5,-0.14828306889613785,0.95,nhl,B2_lgbm_q0.8
+2026-02-25,2RyHji7m,Philadelphia Flyers @ Washington Capitals,Total apertura,Over,6.0,1.91,0,0,-1.0,-0.5,-0.1773156034213504,-1.0,nhl,B2_lgbm_q0.8
+2026-02-26,258fyVJD,Toronto Maple Leafs @ Florida Panthers,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06168281152799038,0.0,nhl,B2_lgbm_q0.8
+2026-02-26,bBt0jrD4,New Jersey Devils @ Pittsburgh Penguins,Total apertura,Over,5.5,1.91,0,0,-1.0,0.5,0.0810702932624866,-1.0,nhl,B2_lgbm_q0.8
+2026-02-26,f1lXljgc,Chicago Blackhawks @ Nashville Predators,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06973994167976444,0.0,nhl,B2_lgbm_q0.8
+2026-02-26,tfYGn0CT,Philadelphia Flyers @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-02-26,pUXvqswK,Calgary Flames @ San Jose Sharks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-02-26,GCOAwL0s,Edmonton Oilers @ Los Angeles Kings,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1684882664543505,0.95,nhl,B2_lgbm_q0.8
+2026-02-27,MDulo8hM,Buffalo Sabres @ Florida Panthers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-02-27,hdWJunGq,Vegas Golden Knights @ Washington Capitals,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.054615590819654,-1.0,nhl,B2_lgbm_q0.8
+2026-02-27,lOPSwQpd,Minnesota Wild @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0861665154915125,0.95,nhl,B2_lgbm_q0.8
+2026-02-28,tICE1Tx3,Pittsburgh Penguins @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-02-28,nVsFa77F,Boston Bruins @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-02-28,Yo6dCpiL,New Jersey Devils @ St. Louis Blues,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.01252999999999832,-1.0,nhl,B2_lgbm_q0.8
+2026-02-28,vTMghPak,Chicago Blackhawks @ Colorado Avalanche,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-02-28,hWnT6OEr,Nashville Predators @ Dallas Stars,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-03-01,S8RVQq6E,Chicago Blackhawks @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.07923964553483331,-1.0,nhl,B2_lgbm_q0.8
+2026-03-01,M9q48yjm,St. Louis Blues @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.1101294102524969,-1.0,nhl,B2_lgbm_q0.8
+2026-03-03,OGE1HWYH,Florida Panthers @ New Jersey Devils,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,0.017074999999997564,0.95,nhl,B2_lgbm_q0.8
+2026-03-03,rJU2FA3U,Utah Mammoth @ Washington Capitals,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-03-03,fcbLXiJb,Tampa Bay Lightning @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2_lgbm_q0.8
+2026-03-05,4z8jepSq,Toronto Maple Leafs @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.037787664811478716,0.95,nhl,B2_lgbm_q0.8
+2026-03-05,C0BbgOdd,Tampa Bay Lightning @ Winnipeg Jets,Total apertura,Over,5.5,1.91,0,0,-1.0,0.5,0.07277587334844138,-1.0,nhl,B2_lgbm_q0.8
+2026-03-05,UiAkyRPj,Boston Bruins @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0910804702233976,0.95,nhl,B2_lgbm_q0.8
+2026-03-06,0MigF5JF,Vancouver Canucks @ Chicago Blackhawks,Total apertura,Under,6.5,1.91,0,0,-1.0,0.5,0.09095168422620203,-1.0,nhl,B2_lgbm_q0.8
+2026-03-06,jP9YzIV7,St. Louis Blues @ San Jose Sharks,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.07923964553483331,-1.0,nhl,B2_lgbm_q0.8
+2026-03-06,ra6Qxv1e,Minnesota Wild @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2_lgbm_q0.8
+2026-03-07,6XiLbLNE,Washington Capitals @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.010527871852773152,-1.0,nhl,B2_lgbm_q0.8
+2026-03-07,KxmTRr3L,Montreal Canadiens @ Los Angeles Kings,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.037787664811478716,0.95,nhl,B2_lgbm_q0.8
+2026-03-07,QwfKT4Y8,Vancouver Canucks @ Winnipeg Jets,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.054615590819654,-1.0,nhl,B2_lgbm_q0.8
+2026-03-08,CQxWbHyJ,Chicago Blackhawks @ Dallas Stars,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.054615590819654,0.95,nhl,B2_lgbm_q0.8
+2026-03-09,6oob2jrB,New York Rangers @ Philadelphia Flyers,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.06505499999999953,0.95,nhl,B2_lgbm_q0.8
+2026-03-10,dWiVf8zo,Los Angeles Kings @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-03-10,IaLC7oKj,New York Islanders @ St. Louis Blues,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.04499999999999643,0.95,nhl,B2_lgbm_q0.8
+2026-03-10,6L17TStA,Utah Mammoth @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-03-10,6XP58wuQ,Anaheim Ducks @ Winnipeg Jets,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,0.010580999999997232,0.95,nhl,B2_lgbm_q0.8
+2026-03-10,hx0FR6BM,Nashville Predators @ Seattle Kraken,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.010527871852773152,0.0,nhl,B2_lgbm_q0.8
+2026-03-12,CYUJFfng,New York Rangers @ Winnipeg Jets,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.04499999999999643,0.95,nhl,B2_lgbm_q0.8
+2026-03-12,f5bxX1m2,Philadelphia Flyers @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.06503203578939754,-1.0,nhl,B2_lgbm_q0.8
+2026-03-12,80OSDYG5,Nashville Predators @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-03-12,joulxcPs,Pittsburgh Penguins @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-03-13,KQW4YEO6,Los Angeles Kings @ New York Islanders,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.04499999999999643,-1.0,nhl,B2_lgbm_q0.8
+2026-03-14,tWHafdoQ,New York Rangers @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2_lgbm_q0.8
+2026-03-14,YTdvmEw0,Los Angeles Kings @ New Jersey Devils,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.01252999999999832,0.95,nhl,B2_lgbm_q0.8
+2026-03-16,lvSyd9MU,Los Angeles Kings @ New York Rangers,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.024945000000003326,-1.0,nhl,B2_lgbm_q0.8
+2026-03-16,fLvp0LYo,Utah Mammoth @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,0.010580999999996565,0.95,nhl,B2_lgbm_q0.8
+2026-03-17,thVJCbIi,Tampa Bay Lightning @ Seattle Kraken,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-03-18,zJxHlnW1,Philadelphia Flyers @ Anaheim Ducks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.02494500000000055,0.95,nhl,B2_lgbm_q0.8
+2026-03-19,M1BjZ00t,Montreal Canadiens @ Detroit Red Wings,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-03-19,jRK3CkO8,New York Rangers @ Columbus Blue Jackets,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-03-19,biOBAThL,Seattle Kraken @ Nashville Predators,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-03-19,lE27VIa5,Tampa Bay Lightning @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-03-20,ptdGTdUH,Carolina Hurricanes @ Toronto Maple Leafs,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0910804702233976,0.95,nhl,B2_lgbm_q0.8
+2026-03-20,UgwPHp0l,Colorado Avalanche @ Chicago Blackhawks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-03-21,QDWlrdqB,Toronto Maple Leafs @ Ottawa Senators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-03-22,rk3FbHTi,Winnipeg Jets @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.010527871852773152,-1.0,nhl,B2_lgbm_q0.8
+2026-03-22,Q1b2lqyQ,Colorado Avalanche @ Washington Capitals,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.07177922026259542,0.95,nhl,B2_lgbm_q0.8
+2026-03-22,WKlHrE44,Los Angeles Kings @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,-0.5,-0.14056679227136198,0.95,nhl,B2_lgbm_q0.8
+2026-03-24,8dlugDcT,Toronto Maple Leafs @ Boston Bruins,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.07923964553483331,0.0,nhl,B2_lgbm_q0.8
+2026-03-24,61onnmBd,New Jersey Devils @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,0.036365999999999454,0.95,nhl,B2_lgbm_q0.8
+2026-03-24,jyrb9YsA,Vegas Golden Knights @ Winnipeg Jets,Total apertura,Under,6.0,1.91,1,0,0.9099999999999999,-0.0,-0.020942063069656347,0.95,nhl,B2_lgbm_q0.8
+2026-03-25,GxIWNXd3,New York Rangers @ Toronto Maple Leafs,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-03-26,I3wD33Bl,Pittsburgh Penguins @ Ottawa Senators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-03-26,vL8Y7UXF,Seattle Kraken @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-03-26,EwNGK7HL,New Jersey Devils @ Nashville Predators,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2_lgbm_q0.8
+2026-03-26,IBT7MTn9,San Jose Sharks @ St. Louis Blues,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.12508610316065105,0.95,nhl,B2_lgbm_q0.8
+2026-03-27,hh03B3v8,Chicago Blackhawks @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-03-28,YumeGtef,Ottawa Senators @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.010527871852773152,0.0,nhl,B2_lgbm_q0.8
+2026-03-28,WpdtiH8a,Dallas Stars @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,0.0048804134292685375,0.95,nhl,B2_lgbm_q0.8
+2026-03-28,WbyF5GNh,Philadelphia Flyers @ Detroit Red Wings,Total apertura,Under,6.0,1.91,0,0,-1.0,0.5,0.05330291159662298,-1.0,nhl,B2_lgbm_q0.8
+2026-03-28,MJYQ5xVs,Washington Capitals @ Vegas Golden Knights,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.05464634116297723,-1.0,nhl,B2_lgbm_q0.8
+2026-03-30,nkYE02Aa,Pittsburgh Penguins @ New York Islanders,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-03-30,0d82trIE,Vancouver Canucks @ Vegas Golden Knights,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.044999999999997264,0.95,nhl,B2_lgbm_q0.8
+2026-04-01,6FbHzDog,Vancouver Canucks @ Colorado Avalanche,Total apertura,Under,6.5,1.91,0,0,-1.0,-0.0,-0.06505500000000186,-1.0,nhl,B2_lgbm_q0.8
+2026-04-02,Eu2PYjG5,Buffalo Sabres @ Ottawa Senators,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-04-02,GMiFP9qS,Utah Mammoth @ Seattle Kraken,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-04-04,nP6SWQje,Boston Bruins @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-04-04,WCtWjnrR,New York Islanders @ Carolina Hurricanes,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-04-04,zV6sb7qH,Utah Mammoth @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1101294102524969,0.95,nhl,B2_lgbm_q0.8
+2026-04-05,YumNlaCt,Florida Panthers @ Pittsburgh Penguins,Total apertura,Over,6.5,1.91,1,0,0.9099999999999999,0.0,0.05565700000000279,0.95,nhl,B2_lgbm_q0.8
+2026-04-05,rJODdFP9,Carolina Hurricanes @ Ottawa Senators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2_lgbm_q0.8
+2026-04-05,z5qvoHB5,Washington Capitals @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.010527871852773152,0.95,nhl,B2_lgbm_q0.8
+2026-04-05,8IsnqetI,St. Louis Blues @ Colorado Avalanche,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.10806178011195033,0.95,nhl,B2_lgbm_q0.8
+2026-04-06,rHqfxove,Seattle Kraken @ Winnipeg Jets,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.024945000000003326,0.95,nhl,B2_lgbm_q0.8
+2026-04-06,f9G41xdn,Chicago Blackhawks @ San Jose Sharks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2_lgbm_q0.8
+2026-04-07,pIBTeYPN,Philadelphia Flyers @ New Jersey Devils,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.5,0.0914125754106534,0.95,nhl,B2_lgbm_q0.8
+2026-04-07,tlcajCmo,Boston Bruins @ Carolina Hurricanes,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.05764770590761831,0.95,nhl,B2_lgbm_q0.8
+2026-04-07,2grfCgA4,Seattle Kraken @ Minnesota Wild,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2_lgbm_q0.8
+2026-04-07,ddunEFuh,Colorado Avalanche @ St. Louis Blues,Total apertura,Under,6.0,1.91,1,0,0.9099999999999999,-0.0,-0.05464634116297723,0.95,nhl,B2_lgbm_q0.8
+2026-04-09,rD3TQhPc,Philadelphia Flyers @ Detroit Red Wings,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.05464634116297723,-1.0,nhl,B2_lgbm_q0.8
+2026-04-09,ri033Nxf,Florida Panthers @ Ottawa Senators,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.07449281130292523,0.0,nhl,B2_lgbm_q0.8
+2026-04-09,fDb9Hlnp,Carolina Hurricanes @ Chicago Blackhawks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-04-09,2w2HFSGd,Nashville Predators @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.06973994167976444,-1.0,nhl,B2_lgbm_q0.8
+2026-04-09,OALxIMim,Vancouver Canucks @ Los Angeles Kings,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-04-11,WA1s3All,Tampa Bay Lightning @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-04-11,ARJpG0Ma,Ottawa Senators @ New York Islanders,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-04-11,6mtpNVuK,St. Louis Blues @ Chicago Blackhawks,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.03778766481147894,-1.0,nhl,B2_lgbm_q0.8
+2026-04-11,ppYSSw65,Calgary Flames @ Seattle Kraken,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.0910804702233976,-1.0,nhl,B2_lgbm_q0.8
+2026-04-12,t6fSZ8PP,Pittsburgh Penguins @ Washington Capitals,Total apertura,Over,6.5,1.91,0,0,-1.0,0.5,0.04446621200778733,-1.0,nhl,B2_lgbm_q0.8
+2026-04-12,ClobUnmm,Boston Bruins @ Columbus Blue Jackets,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.018259999999999166,0.95,nhl,B2_lgbm_q0.8
+2026-04-12,v5teWCCc,Ottawa Senators @ New Jersey Devils,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-04-12,hrF3SUBM,Utah Mammoth @ Calgary Flames,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-04-13,tUxFQ4nC,New York Rangers @ Florida Panthers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-04-13,6outu415,Buffalo Sabres @ Chicago Blackhawks,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.08998903652850593,0.0,nhl,B2_lgbm_q0.8
+2026-04-14,YcWdyM0U,New Jersey Devils @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.06973994167976444,-1.0,nhl,B2_lgbm_q0.8
+2026-04-14,S0Tou8eS,Winnipeg Jets @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-04-14,QgGeZYUq,Pittsburgh Penguins @ St. Louis Blues,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.08998903652850593,0.95,nhl,B2_lgbm_q0.8
+2026-04-14,Kb8QXPm2,Los Angeles Kings @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-04-15,AsjagfMF,Detroit Red Wings @ Florida Panthers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,0.0048804134292685375,0.95,nhl,B2_lgbm_q0.8
+2026-04-16,AeVX7gy9,St. Louis Blues @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2_lgbm_q0.8
+2026-04-16,MNlLg7AL,San Jose Sharks @ Winnipeg Jets,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0910804702233976,0.95,nhl,B2_lgbm_q0.8
+2026-04-16,r9Tu6X5L,Seattle Kraken @ Colorado Avalanche,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.07923964553483331,-1.0,nhl,B2_lgbm_q0.8
+2026-04-18,Y9FOG6Xg,Ottawa Senators @ Carolina Hurricanes,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-04-18,bXADTLXp,Minnesota Wild @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.5,0.0810702932624866,0.95,nhl,B2_lgbm_q0.8
+2026-04-18,thtvNRYp,Philadelphia Flyers @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2026-04-19,pG7dzMU6,Utah Mammoth @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.054615590819654,0.0,nhl,B2_lgbm_q0.8
+2026-04-20,8bYPpVQi,Philadelphia Flyers @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2_lgbm_q0.8
+2026-04-20,6NDWEp26,Ottawa Senators @ Carolina Hurricanes,Total apertura,Over,5.5,1.91,0,0,-1.0,0.5,0.07277587334844138,-1.0,nhl,B2_lgbm_q0.8
+2026-04-21,WW54YaaJ,Utah Mammoth @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2_lgbm_q0.8
+2026-04-24,bu9DPPXo,Vegas Golden Knights @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,1,0.0,-0.5,-0.1469667476525397,0.0,nhl,B2_lgbm_q0.8
+2026-04-28,GK1c7XTs,Minnesota Wild @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.0025980000000008774,0.95,nhl,B2_lgbm_q0.8
+2026-04-30,2LDSbwko,Dallas Stars @ Minnesota Wild,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.0025980000000008774,0.95,nhl,B2_lgbm_q0.8
+2026-05-04,CzZ40IWa,Anaheim Ducks @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.12908248432706387,-1.0,nhl,B2_lgbm_q0.8
+2026-05-08,SQuLdzWO,Vegas Golden Knights @ Anaheim Ducks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0737619939850796,0.95,nhl,B2_lgbm_q0.8
+2026-05-10,Snqtfk6j,Buffalo Sabres @ Montreal Canadiens,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.020942063069656347,-1.0,nhl,B2_lgbm_q0.8
+2026-05-12,fgySHhbc,Buffalo Sabres @ Montreal Canadiens,Total apertura,Under,6.0,1.91,1,0,0.9099999999999999,-0.5,-0.14559716692858582,0.95,nhl,B2_lgbm_q0.8
+2026-05-14,0YpC7hbt,Vegas Golden Knights @ Anaheim Ducks,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.057097125253266046,0.0,nhl,B2_lgbm_q0.8
+2026-05-18,xEQHU1vA,Montreal Canadiens @ Buffalo Sabres,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.0046989999999985654,-1.0,nhl,B2_lgbm_q0.8
+2026-05-22,SWMgWLJD,Vegas Golden Knights @ Colorado Avalanche,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2_lgbm_q0.8
+2025-07-20,6BQBC9Yp,Los Angeles Angels @ Philadelphia Phillies,Total cierre,Under,9.0,1.9289211833159894,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-20,6osLwnXq,Milwaukee Brewers @ Los Angeles Dodgers,Total cierre,Under,9.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-20,MD5lq89M,St.Louis Cardinals @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8509435184585343,1,0,0.8509435184585343,0.0,-0.04306220095693769,0.887059489550408,mlb,C_TOT_under_9.0
+2025-07-21,SjSFaTg3,Cincinnati Reds @ Washington Nationals,Total cierre,Under,9.0,1.981237679178183,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-21,tx1dC6w9,Chicago White Sox @ Tampa Bay Rays,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-21,jBjtCcqQ,Houston Astros @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8697495096581913,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-21,MgsC6y7m,Minnesota Twins @ Los Angeles Dodgers,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-07-22,AykU0XzP,Cincinnati Reds @ Washington Nationals,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-07-22,IN5gJw2D,New York Yankees @ Toronto Blue Jays,Total cierre,Under,9.0,1.9549291093831709,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-22,00UwLzMt,Los Angeles Angels @ New York Mets,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-07-22,WMmRF01b,Kansas City Royals @ Chicago Cubs,Total cierre,Under,9.0,1.8509435184585343,1,0,0.8509435184585343,0.0,-0.04306220095693769,0.887059489550408,mlb,C_TOT_under_9.0
+2025-07-23,zJbpUjM8,Detroit Tigers @ Pittsburgh Pirates,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-07-23,KAGc6mU1,Los Angeles Angels @ New York Mets,Total cierre,Under,9.0,1.9138755980861246,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-23,SAzFV3cD,Minnesota Twins @ Los Angeles Dodgers,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-07-23,pSIOKnqe,Chicago White Sox @ Tampa Bay Rays,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-24,E7htnPsf,Athletics @ Houston Astros,Total cierre,Under,9.0,1.8509435184585343,1,0,0.8509435184585343,0.0,-0.04306220095693769,0.887059489550408,mlb,C_TOT_under_9.0
+2025-07-24,rmpcrssJ,Seattle Mariners @ Los Angeles Angels,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-07-25,nZVMb2Ra,Arizona Diamondbacks @ Pittsburgh Pirates,Total cierre,Under,9.0,1.8548900931247572,1,0,0.8548900931247572,0.0,-0.04306220095693769,0.8910830705515818,mlb,C_TOT_under_9.0
+2025-07-25,fyir6pZP,Colorado Rockies @ Baltimore Orioles,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-25,xSxKZbnf,Toronto Blue Jays @ Detroit Tigers,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-07-25,0dfj0F24,Athletics @ Houston Astros,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-26,zcF2GRh2,Philadelphia Phillies @ New York Yankees,Total cierre,Under,9.0,1.8697495096581913,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-26,EsRgImOk,Tampa Bay Rays @ Cincinnati Reds,Total cierre,Under,9.0,1.960134778867395,1,0,0.9601347788673951,0.0,-0.04306220095693769,0.9983813111379787,mlb,C_TOT_under_9.0
+2025-07-26,4hVMzHeE,Chicago Cubs @ Chicago White Sox,Total cierre,Under,9.0,1.8990629074083394,1,0,0.8990629074083394,0.0,-0.04306220095693769,0.936117793406551,mlb,C_TOT_under_9.0
+2025-07-26,E32UUQ7e,Washington Nationals @ Minnesota Twins,Total cierre,Under,9.0,1.822391542645329,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-26,f1nTWnwq,San Diego Padres @ St.Louis Cardinals,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-07-26,pSzON90S,Arizona Diamondbacks @ Pittsburgh Pirates,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-07-27,0Ktzvs8N,Atlanta Braves @ Texas Rangers,Total cierre,Under,9.0,1.9089124257790988,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-28,WE5S817c,Los Angeles Dodgers @ Cincinnati Reds,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-07-28,6gPGnBje,Boston Red Sox @ Minnesota Twins,Total cierre,Under,9.0,1.9549291093831709,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-29,EaStA5lJ,Los Angeles Dodgers @ Cincinnati Reds,Total cierre,Under,9.0,1.9138755980861246,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-29,0GjOMrYO,Philadelphia Phillies @ Chicago White Sox,Total cierre,Under,9.0,1.8509435184585343,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-29,SrWGtwPc,Texas Rangers @ Los Angeles Angels,Total cierre,Under,9.0,1.8509435184585343,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-30,U7SXxeOM,Arizona Diamondbacks @ Detroit Tigers,Total cierre,Under,9.0,1.960134778867395,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-30,2usxUKdk,Philadelphia Phillies @ Chicago White Sox,Total cierre,Under,9.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-07-30,M57CVCGd,Tampa Bay Rays @ New York Yankees,Total cierre,Under,9.0,1.9549291093831709,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-07-31,v3Vyel15,Atlanta Braves @ Cincinnati Reds,Total cierre,Under,9.0,1.8841067120359565,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-01,6D5SY3qA,Atlanta Braves @ Cincinnati Reds,Total cierre,Under,9.0,1.9865845942351301,1,0,0.9865845942351301,0.0,-0.04306220095693769,1.0253472204641083,mlb,C_TOT_under_9.0
+2025-08-01,nBN9iFfD,Los Angeles Dodgers @ Tampa Bay Rays,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-08-01,rBhxOnVi,Chicago White Sox @ Los Angeles Angels,Total cierre,Under,9.0,1.8325120625106517,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-02,08KjPjCD,Chicago White Sox @ Los Angeles Angels,Total cierre,Under,9.0,1.893801304260958,1,0,0.893801304260958,0.0,-0.04306220095693769,0.9307535248319037,mlb,C_TOT_under_9.0
+2025-08-03,Cnl9sYRs,San Francisco Giants @ New York Mets,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-04,2wKnq6Kq,Baltimore Orioles @ Philadelphia Phillies,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-04,AH2Teq4k,San Diego Padres @ Arizona Diamondbacks,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-08-05,4zYjgpqp,St.Louis Cardinals @ Los Angeles Dodgers,Total cierre,Under,9.0,1.9767357964120271,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-06,UsFRBDG8,Minnesota Twins @ Detroit Tigers,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-06,MXeGILTh,Tampa Bay Rays @ Los Angeles Angels,Total cierre,Under,9.0,1.879296541718504,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-08,WlhULot2,Colorado Rockies @ Arizona Diamondbacks,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-08-09,vkCoo29D,Kansas City Royals @ Minnesota Twins,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-08-09,rNIxmOv1,Chicago Cubs @ St.Louis Cardinals,Total cierre,Under,9.0,1.8602989872532316,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-09,YBXKa1O6,Colorado Rockies @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9573282860361265,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-10,CzWMFDE4,Houston Astros @ New York Yankees,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-08-10,S6rfELfc,Cleveland Guardians @ Chicago White Sox,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-10,dnzBAwfM,Colorado Rockies @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9339890845656067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-11,GYD5UXpe,Pittsburgh Pirates @ Milwaukee Brewers,Total cierre,Under,9.0,1.8964284562882727,1,0,0.8964284562882727,0.0,-0.04306220095693769,0.9334319383621903,mlb,C_TOT_under_9.0
+2025-08-11,rLFcWgGr,Detroit Tigers @ Chicago White Sox,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-08-12,UexZVpMa,Seattle Mariners @ Baltimore Orioles,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-12,U9H7ppyg,Minnesota Twins @ New York Yankees,Total cierre,Under,9.0,1.960134778867395,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-12,rVY5eVxJ,Chicago Cubs @ Toronto Blue Jays,Total cierre,Under,9.0,1.92659109934178,1,0,0.9265910993417801,0.0,-0.04306220095693769,0.9641831207923515,mlb,C_TOT_under_9.0
+2025-08-12,xt4Ot2zI,Washington Nationals @ Kansas City Royals,Total cierre,Under,9.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-12,jP5GrO55,Boston Red Sox @ Houston Astros,Total cierre,Under,9.0,1.8602989872532316,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-13,M57v4VXr,Washington Nationals @ Kansas City Royals,Total cierre,Under,9.0,1.8438107881369212,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-13,ptOu6I3T,Atlanta Braves @ New York Mets,Total cierre,Under,9.0,1.8509435184585343,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-13,CfMMG8Hl,Los Angeles Dodgers @ Los Angeles Angels,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-13,tzEwDQGD,Tampa Bay Rays @ Athletics,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-14,pMa3To1f,Atlanta Braves @ New York Mets,Total cierre,Under,9.0,1.8438107881369212,1,0,0.8438107881369212,0.0,-0.04306220095693769,0.8797875840030076,mlb,C_TOT_under_9.0
+2025-08-15,0fHbItAj,Chicago White Sox @ Kansas City Royals,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-15,G2aotp2c,New York Yankees @ St.Louis Cardinals,Total cierre,Under,9.0,1.8144440634111911,1,0,0.8144440634111911,0.0,-0.04306220095693769,0.8498478500143365,mlb,C_TOT_under_9.0
+2025-08-15,EcsYWuPq,San Diego Padres @ Los Angeles Dodgers,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-16,EJI8qJ8k,Miami Marlins @ Boston Red Sox,Total cierre,Under,9.0,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-17,URIaC8rg,Atlanta Braves @ Cleveland Guardians,Total cierre,Under,9.0,1.8325120625106517,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-17,b7AG8QsI,Milwaukee Brewers @ Cincinnati Reds,Total cierre,Under,9.0,1.8844777452600674,1,0,0.8844777452600674,0.0,-0.04306220095693769,0.9212480427285565,mlb,C_TOT_under_9.0
+2025-08-17,pv1jL3RN,New York Yankees @ St.Louis Cardinals,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-18,p2RwsKmp,Texas Rangers @ Kansas City Royals,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-08-18,G2uOKBnl,Cleveland Guardians @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8697495096581913,1,0,0.8697495096581913,0.0,-0.04306220095693769,0.9062324269198145,mlb,C_TOT_under_9.0
+2025-08-19,KdNkZA1s,New York Mets @ Washington Nationals,Total cierre,Under,9.0,1.9573282860361265,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-20,OOhK1is2,Cleveland Guardians @ Arizona Diamondbacks,Total cierre,Under,9.0,1.981237679178183,1,0,0.9812376791781829,0.0,-0.04306220095693769,1.0198959753572692,mlb,C_TOT_under_9.0
+2025-08-20,IkAwgNbU,New York Mets @ Washington Nationals,Total cierre,Under,9.0,1.8723103092214093,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-20,UTwdB4Eb,Chicago White Sox @ Atlanta Braves,Total cierre,Under,9.0,1.9783704755903704,1,0,0.9783704755903704,0.0,-0.04306220095693769,1.016972826333597,mlb,C_TOT_under_9.0
+2025-08-20,ri2PCHk3,Athletics @ Minnesota Twins,Total cierre,Under,9.0,1.9706297344379369,1,0,0.9706297344379369,0.0,-0.04306220095693769,1.0090810463294089,mlb,C_TOT_under_9.0
+2025-08-20,GbkC3DCk,Cincinnati Reds @ Los Angeles Angels,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-08-21,v122EUQ7,Texas Rangers @ Kansas City Royals,Total cierre,Under,9.0,1.9573282860361265,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-22,jZSAu7P6,Washington Nationals @ Philadelphia Phillies,Total cierre,Under,9.0,1.981237679178183,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-22,QHQqR7AD,Houston Astros @ Baltimore Orioles,Total cierre,Under,9.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-22,r9P2sTff,St.Louis Cardinals @ Tampa Bay Rays,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-22,08IfubVN,San Francisco Giants @ Milwaukee Brewers,Total cierre,Under,9.0,1.8346200135028032,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-22,SIYAslCi,Cincinnati Reds @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-23,l6rZyptT,Houston Astros @ Baltimore Orioles,Total cierre,Under,9.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-23,Cp7XpNIq,New York Mets @ Atlanta Braves,Total cierre,Under,9.0,1.9837019051473097,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-23,SSNXvkin,Cincinnati Reds @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8964284562882727,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-24,jVzOk654,St.Louis Cardinals @ Tampa Bay Rays,Total cierre,Under,9.0,1.8325120625106517,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-08-24,4YIdZpLN,Houston Astros @ Baltimore Orioles,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-08-24,C2z7kcBL,Minnesota Twins @ Chicago White Sox,Total cierre,Under,9.0,1.9289211833159894,1,0,0.9289211833159894,0.0,-0.04306220095693769,0.9665586698197159,mlb,C_TOT_under_9.0
+2025-08-24,ADpntgY7,Cincinnati Reds @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-08-25,UHHCdEIl,Boston Red Sox @ Baltimore Orioles,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-25,plUqeMbs,Washington Nationals @ New York Yankees,Total cierre,Under,9.0,2.0057384176127906,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-25,hYeZ5wDa,Detroit Tigers @ Athletics,Total cierre,Under,9.0,1.92659109934178,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-27,ncn6PO9k,Boston Red Sox @ Baltimore Orioles,Total cierre,Under,9.0,1.8455888120406216,1,0,0.8455888120406216,0.0,-0.04306220095693769,0.8816003010560485,mlb,C_TOT_under_9.0
+2025-08-27,bi4A1sYQ,Minnesota Twins @ Toronto Blue Jays,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-28,4jKl19SN,Arizona Diamondbacks @ Milwaukee Brewers,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-28,bgHt3VcB,New York Yankees @ Chicago White Sox,Total cierre,Under,9.0,1.9573282860361265,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-29,pAuOF8sH,St.Louis Cardinals @ Cincinnati Reds,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-29,M51f8QZj,Atlanta Braves @ Philadelphia Phillies,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-29,jNAODnCT,Tampa Bay Rays @ Washington Nationals,Total cierre,Under,9.0,1.9734745288576245,1,0,0.9734745288576245,0.0,-0.04306220095693769,1.011981348932895,mlb,C_TOT_under_9.0
+2025-08-29,Y7wxhQ67,New York Yankees @ Chicago White Sox,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-29,4SoLe87r,Detroit Tigers @ Kansas City Royals,Total cierre,Under,9.0,1.9681978589943692,1,0,0.9681978589943692,0.0,-0.04306220095693769,1.0066017196576738,mlb,C_TOT_under_9.0
+2025-08-29,CfUnEGN9,Los Angeles Angels @ Houston Astros,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-08-30,0rcJ43jD,Pittsburgh Pirates @ Boston Red Sox,Total cierre,Under,9.0,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-08-30,WxMBZNkm,Detroit Tigers @ Kansas City Royals,Total cierre,Under,9.0,1.911199918200644,1,0,0.911199918200644,0.0,-0.04306220095693769,0.9484916239216323,mlb,C_TOT_under_9.0
+2025-09-01,G0USP7NE,Miami Marlins @ Washington Nationals,Total cierre,Under,9.0,1.9165587803786546,1,0,0.9165587803786546,0.0,-0.04306220095693769,0.9539550492640918,mlb,C_TOT_under_9.0
+2025-09-01,js1OEsFD,Chicago White Sox @ Minnesota Twins,Total cierre,Under,9.0,1.9841132055630568,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-01,4lcaGfjI,Texas Rangers @ Arizona Diamondbacks,Total cierre,Under,9.0,1.931646748169282,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-02,dS5GAKAs,Toronto Blue Jays @ Cincinnati Reds,Total cierre,Under,9.0,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-02,vakWCt1N,Miami Marlins @ Washington Nationals,Total cierre,Under,9.0,1.8650122764433097,1,0,0.8650122764433097,0.0,-0.04306220095693769,0.9014027598861059,mlb,C_TOT_under_9.0
+2025-09-02,OWQ27KOp,Los Angeles Angels @ Kansas City Royals,Total cierre,Under,9.0,1.8650122764433097,1,0,0.8650122764433097,0.0,-0.04306220095693769,0.9014027598861059,mlb,C_TOT_under_9.0
+2025-09-03,YuaMhIEF,Miami Marlins @ Washington Nationals,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-03,4AAJYdNq,New York Mets @ Detroit Tigers,Total cierre,Under,9.0,1.9573282860361265,1,0,0.9573282860361265,0.0,-0.04306220095693769,0.9955200574709779,mlb,C_TOT_under_9.0
+2025-09-03,YJoX68ZP,Texas Rangers @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-09-03,4h9O8buf,Toronto Blue Jays @ Cincinnati Reds,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-03,v12Unmrf,Philadelphia Phillies @ Milwaukee Brewers,Total cierre,Under,9.0,1.8745108698199067,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-03,vuRgzAbl,Los Angeles Angels @ Kansas City Royals,Total cierre,Under,9.0,1.901326840935947,1,0,0.901326840935947,0.0,-0.04306220095693769,0.9384259012468923,mlb,C_TOT_under_9.0
+2025-09-03,IoELl9Ds,New York Yankees @ Houston Astros,Total cierre,Under,9.0,1.981237679178183,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-04,MqKKc4dC,Los Angeles Angels @ Kansas City Royals,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-04,Yy3xGoCt,New York Yankees @ Houston Astros,Total cierre,Under,9.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-05,2HfgC3B5,Los Angeles Dodgers @ Baltimore Orioles,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-05,Q7cX6xA6,Toronto Blue Jays @ New York Yankees,Total cierre,Under,9.0,1.92659109934178,1,0,0.9265910993417801,0.0,-0.04306220095693769,0.9641831207923515,mlb,C_TOT_under_9.0
+2025-09-05,29Mxugo9,Athletics @ Los Angeles Angels,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-05,z3UjHkg2,Boston Red Sox @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8671957054498776,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-06,YcdHXAwq,New York Mets @ Cincinnati Reds,Total cierre,Under,9.0,1.9759194694261046,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-06,2wlYTSx8,Seattle Mariners @ Atlanta Braves,Total cierre,Under,9.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-06,4tiuuE26,Boston Red Sox @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9215618454679966,1,0,0.9215618454679966,0.0,-0.04306220095693769,0.9590557351356648,mlb,C_TOT_under_9.0
+2025-09-06,C6fmwhXI,Athletics @ Los Angeles Angels,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-07,jeKtcnOi,Philadelphia Phillies @ Miami Marlins,Total cierre,Under,9.0,1.960134778867395,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-07,pbXfZrWp,Chicago White Sox @ Detroit Tigers,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-08,YDhtZuy9,Boston Red Sox @ Athletics,Total cierre,Under,9.0,1.8915552461811864,1,0,0.8915552461811864,0.0,-0.04306220095693769,0.9284636412286242,mlb,C_TOT_under_9.0
+2025-09-08,I5AgBxq2,Colorado Rockies @ Los Angeles Dodgers,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-09-09,GxvKN6YO,Washington Nationals @ Miami Marlins,Total cierre,Under,9.0,1.962949331370384,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-09,GCfTlqXN,Minnesota Twins @ Los Angeles Angels,Total cierre,Under,9.0,1.901326840935947,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-09,fqRox6mI,Colorado Rockies @ Los Angeles Dodgers,Total cierre,Under,9.0,1.8745108698199067,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-10,bXuYOAVi,Arizona Diamondbacks @ San Francisco Giants,Total cierre,Under,9.0,1.830058900445711,1,0,0.8300589004457111,0.0,-0.04306220095693769,0.8657673667958714,mlb,C_TOT_under_9.0
+2025-09-10,SCXlLSUG,Minnesota Twins @ Los Angeles Angels,Total cierre,Under,9.0,2.0057384176127906,1,0,1.0057384176127906,0.0,-0.04306220095693769,1.044874776980845,mlb,C_TOT_under_9.0
+2025-09-12,YmTxuNLk,Kansas City Royals @ Philadelphia Phillies,Total cierre,Under,9.0,1.981237679178183,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-13,SrvCgsht,Pittsburgh Pirates @ Washington Nationals,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-13,UyCyJcLi,Cincinnati Reds @ Athletics,Total cierre,Under,9.0,1.8723103092214093,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-14,UXXjB6Jr,Houston Astros @ Atlanta Braves,Total cierre,Under,9.0,1.8154767578126771,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-14,dpP77OI7,Detroit Tigers @ Miami Marlins,Total cierre,Under,9.0,1.9521374929479036,1,0,0.9521374929479036,0.0,-0.04306220095693769,0.9902279806151799,mlb,C_TOT_under_9.0
+2025-09-15,K0HWWvnJ,Atlanta Braves @ Washington Nationals,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-15,b74bov1C,New York Yankees @ Minnesota Twins,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-15,KMh7qIVO,San Francisco Giants @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9706297344379369,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-16,6k1sGk63,New York Yankees @ Minnesota Twins,Total cierre,Under,9.0,1.8941761659601393,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-16,fFZU6oTk,San Francisco Giants @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9759194694261046,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-17,b9XKHNb5,San Francisco Giants @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-17,G4SNAFoL,Athletics @ Boston Red Sox,Total cierre,Under,9.0,1.9706297344379369,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-17,GnZiElhD,New York Yankees @ Minnesota Twins,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-18,pQe2U0rB,San Diego Padres @ New York Mets,Total cierre,Under,9.0,1.981237679178183,1,0,0.9812376791781829,0.0,-0.04306220095693769,1.0198959753572692,mlb,C_TOT_under_9.0
+2025-09-18,CCcfWMDb,Athletics @ Boston Red Sox,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-18,MLHYMIzo,Seattle Mariners @ Kansas City Royals,Total cierre,Under,9.0,1.981237679178183,1,0,0.9812376791781829,0.0,-0.04306220095693769,1.0198959753572692,mlb,C_TOT_under_9.0
+2025-09-18,jwR2SvDN,New York Yankees @ Baltimore Orioles,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-09-19,WGAJgHBM,Atlanta Braves @ Detroit Tigers,Total cierre,Under,9.0,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-19,j1ijleZq,New York Yankees @ Baltimore Orioles,Total cierre,Under,9.0,1.8697495096581913,1,0,0.8697495096581913,0.0,-0.04306220095693769,0.9062324269198145,mlb,C_TOT_under_9.0
+2025-09-19,OUkg9wAr,Toronto Blue Jays @ Kansas City Royals,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-19,n5nT9T1K,San Francisco Giants @ Los Angeles Dodgers,Total cierre,Under,9.0,1.9138755980861246,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-20,xjg02off,Chicago Cubs @ Cincinnati Reds,Total cierre,Under,9.0,1.9549291093831709,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-20,C87rFOw0,New York Yankees @ Baltimore Orioles,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-20,YaklSVYo,Philadelphia Phillies @ Arizona Diamondbacks,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-09-21,fVNgVeoe,San Francisco Giants @ Los Angeles Dodgers,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-23,2VsBfCE6,Chicago White Sox @ New York Yankees,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-09-23,lh92bfFs,Washington Nationals @ Atlanta Braves,Total cierre,Under,9.0,1.8325120625106517,1,0,0.8325120625106517,0.0,-0.04306220095693769,0.8682683954376889,mlb,C_TOT_under_9.0
+2025-09-23,rPuvboLb,Kansas City Royals @ Los Angeles Angels,Total cierre,Under,9.0,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-23,GxvndPkB,Los Angeles Dodgers @ Arizona Diamondbacks,Total cierre,Under,9.0,1.8325120625106517,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,C_TOT_under_9.0
+2025-09-24,ADvfPNJc,Washington Nationals @ Atlanta Braves,Total cierre,Under,9.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,C_TOT_under_9.0
+2025-09-24,vF7oYI2S,Houston Astros @ Athletics,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-25,K2xgupwC,Kansas City Royals @ Los Angeles Angels,Total cierre,Under,9.0,1.9865845942351301,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-26,CzYtavUp,St.Louis Cardinals @ Chicago Cubs,Total cierre,Under,9.0,1.8325120625106517,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-26,0McSgqh5,Detroit Tigers @ Boston Red Sox,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-26,0dEyLLj4,Houston Astros @ Los Angeles Angels,Total cierre,Under,9.0,1.8745108698199067,1,0,0.8745108698199067,0.0,-0.04306220095693769,0.9110866916700513,mlb,C_TOT_under_9.0
+2025-09-27,hneQRT3l,Baltimore Orioles @ New York Yankees,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-09-27,z7UTokeK,Houston Astros @ Los Angeles Angels,Total cierre,Under,9.0,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,C_TOT_under_9.0
+2025-09-28,2slBbSvQ,Detroit Tigers @ Boston Red Sox,Total cierre,Under,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,C_TOT_under_9.0
+2025-09-28,8GWi7dNc,Kansas City Royals @ Athletics,Total cierre,Under,9.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,C_TOT_under_9.0
+2025-09-28,tAv6qgVj,Houston Astros @ Los Angeles Angels,Total cierre,Under,9.0,1.9089124257790988,1,0,0.9089124257790988,0.0,-0.04306220095693769,0.9461594975016179,mlb,C_TOT_under_9.0
+2025-07-20,zsFEWUPG,New York Yankees @ Atlanta Braves,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-1.0,-0.21689279187520755,0.95,mlb,C_TOTopen_under_9.5
+2025-07-22,IN5gJw2D,New York Yankees @ Toronto Blue Jays,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,C_TOTopen_under_9.5
+2025-07-22,00UwLzMt,Los Angeles Angels @ New York Mets,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,-0.0028519041148921676,0.95,mlb,C_TOTopen_under_9.5
+2025-07-22,AkU2FWkI,San Francisco Giants @ Atlanta Braves,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,0.003896000000001343,0.95,mlb,C_TOTopen_under_9.5
+2025-07-25,r1PVdtdC,Tampa Bay Rays @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.02742800000000073,0.95,mlb,C_TOTopen_under_9.5
+2025-07-26,zcF2GRh2,Philadelphia Phillies @ New York Yankees,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.05748173889976982,-1.0,mlb,C_TOTopen_under_9.5
+2025-07-26,0v1K3l9d,Colorado Rockies @ Baltimore Orioles,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.011383999999999506,-1.0,mlb,C_TOTopen_under_9.5
+2025-07-27,IyPqTPg5,Tampa Bay Rays @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.02379899999999896,0.95,mlb,C_TOTopen_under_9.5
+2025-07-27,hfwSu3wB,Washington Nationals @ Minnesota Twins,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.055122999999999756,0.95,mlb,C_TOTopen_under_9.5
+2025-07-28,ILzmwYhn,Toronto Blue Jays @ Baltimore Orioles,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.041180000000001105,-1.0,mlb,C_TOTopen_under_9.5
+2025-07-28,WE5S817c,Los Angeles Dodgers @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,C_TOTopen_under_9.5
+2025-07-28,6gPGnBje,Boston Red Sox @ Minnesota Twins,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,C_TOTopen_under_9.5
+2025-07-28,S8DPpkL7,Atlanta Braves @ Kansas City Royals,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.053785999999997725,-1.0,mlb,C_TOTopen_under_9.5
+2025-07-28,Ewi6cS4D,Seattle Mariners @ Athletics,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-1.0,-0.1903058001218922,0.95,mlb,C_TOTopen_under_9.5
+2025-07-29,QoveyCNb,Toronto Blue Jays @ Baltimore Orioles,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.052449000000001744,0.95,mlb,C_TOTopen_under_9.5
+2025-07-29,EaStA5lJ,Los Angeles Dodgers @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.03661271677089584,0.95,mlb,C_TOTopen_under_9.5
+2025-07-29,S2hGO43C,Atlanta Braves @ Kansas City Royals,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.02494499999999994,-1.0,mlb,C_TOTopen_under_9.5
+2025-07-30,Wdj6ZtZR,Atlanta Braves @ Kansas City Royals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.000879000000001906,0.95,mlb,C_TOTopen_under_9.5
+2025-07-30,Eu44XYop,Los Angeles Dodgers @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.018259999999999388,0.95,mlb,C_TOTopen_under_9.5
+2025-07-30,StHArKBr,Seattle Mariners @ Athletics,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.052640000000000076,0.95,mlb,C_TOTopen_under_9.5
+2025-07-31,v3Vyel15,Atlanta Braves @ Cincinnati Reds,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.050592245324977414,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-01,6D5SY3qA,Atlanta Braves @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.004101096048298614,0.95,mlb,C_TOTopen_under_9.5
+2025-08-01,rBhxOnVi,Chicago White Sox @ Los Angeles Angels,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.07581692101563864,0.95,mlb,C_TOTopen_under_9.5
+2025-08-01,QZLB7RpB,Arizona Diamondbacks @ Athletics,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.5,-0.11563451666051316,0.95,mlb,C_TOTopen_under_9.5
+2025-08-02,vwnoMQa4,Houston Astros @ Boston Red Sox,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,0.012681999999996807,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-03,4rKnmFLH,Chicago White Sox @ Los Angeles Angels,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.041180000000001105,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-04,0ADeogjU,Kansas City Royals @ Boston Red Sox,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.00469899999999579,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-04,AH2Teq4k,San Diego Padres @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,-0.0028519041148921676,0.95,mlb,C_TOTopen_under_9.5
+2025-08-05,YV5pnTyH,Baltimore Orioles @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.08778400000000164,0.95,mlb,C_TOTopen_under_9.5
+2025-08-06,z15t6rpm,San Diego Padres @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.016922999999999966,0.95,mlb,C_TOTopen_under_9.5
+2025-08-08,nZVlXKrn,Athletics @ Baltimore Orioles,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.08281799999999928,0.95,mlb,C_TOTopen_under_9.5
+2025-08-09,YBXKa1O6,Colorado Rockies @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.016914615073123307,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-10,tGNwCVDT,Kansas City Royals @ Minnesota Twins,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,0.010007999999997519,0.95,mlb,C_TOTopen_under_9.5
+2025-08-10,AHzbci86,Toronto Blue Jays @ Los Angeles Dodgers,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.08100290047213887,0.95,mlb,C_TOTopen_under_9.5
+2025-08-11,xKAqPx9F,Philadelphia Phillies @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.06505499999999848,0.95,mlb,C_TOTopen_under_9.5
+2025-08-11,AX8iNGwS,Minnesota Twins @ New York Yankees,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.08100290047213887,0.95,mlb,C_TOTopen_under_9.5
+2025-08-11,GAVIwxO8,Colorado Rockies @ St.Louis Cardinals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.14218417964113406,0.95,mlb,C_TOTopen_under_9.5
+2025-08-11,MVYQX6im,Tampa Bay Rays @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.08319999999999944,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-12,CbI6guKN,Los Angeles Dodgers @ Los Angeles Angels,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.08319999999999944,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-13,CfMMG8Hl,Los Angeles Dodgers @ Los Angeles Angels,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,-0.0028519041148921676,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-13,tzEwDQGD,Tampa Bay Rays @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,-0.0028519041148921676,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-14,hOKOzU8K,Seattle Mariners @ Baltimore Orioles,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.04500000000000176,0.95,mlb,C_TOTopen_under_9.5
+2025-08-15,8viJxBe5,Pittsburgh Pirates @ Chicago Cubs,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.11960757095847685,0.95,mlb,C_TOTopen_under_9.5
+2025-08-15,UguSzkQH,Detroit Tigers @ Minnesota Twins,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.070212,0.95,mlb,C_TOTopen_under_9.5
+2025-08-15,EcsYWuPq,San Diego Padres @ Los Angeles Dodgers,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,C_TOTopen_under_9.5
+2025-08-16,A52B3v0L,Pittsburgh Pirates @ Chicago Cubs,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.09939328719956997,0.95,mlb,C_TOTopen_under_9.5
+2025-08-16,boHyi1GF,Philadelphia Phillies @ Washington Nationals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.09045799999999865,0.95,mlb,C_TOTopen_under_9.5
+2025-08-16,EJI8qJ8k,Miami Marlins @ Boston Red Sox,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.03661271677089584,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-16,nodkddhe,Chicago White Sox @ Kansas City Royals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.0073730000000001295,0.95,mlb,C_TOTopen_under_9.5
+2025-08-17,OUFiEUDt,Philadelphia Phillies @ Washington Nationals,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.09523299999999962,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-17,b7AG8QsI,Milwaukee Brewers @ Cincinnati Reds,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.050415490385740225,0.95,mlb,C_TOTopen_under_9.5
+2025-08-17,OOCsNPdB,Chicago White Sox @ Kansas City Royals,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.06505499999999848,0.95,mlb,C_TOTopen_under_9.5
+2025-08-17,pv1jL3RN,New York Yankees @ St.Louis Cardinals,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.07581692101563864,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-17,U1Z8wosh,Los Angeles Angels @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.08491899999999714,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-19,8IgXGToD,Baltimore Orioles @ Boston Red Sox,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000015435,0.95,mlb,C_TOTopen_under_9.5
+2025-08-21,4vflxYIE,Athletics @ Minnesota Twins,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.027236999999997347,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-22,jZSAu7P6,Washington Nationals @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.006416818713572747,0.95,mlb,C_TOTopen_under_9.5
+2025-08-22,As4QZygo,Chicago Cubs @ Los Angeles Angels,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.06753800000000032,0.95,mlb,C_TOTopen_under_9.5
+2025-08-23,UP38jqeM,Washington Nationals @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,0,0,-1.0,-1.0,-0.1903058001218922,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-23,b1VEc02k,Chicago Cubs @ Los Angeles Angels,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.07746999999999943,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-24,OrZVmpzH,Washington Nationals @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.06257200000000063,0.95,mlb,C_TOTopen_under_9.5
+2025-08-24,40ForF3e,Chicago Cubs @ Los Angeles Angels,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.070212,0.95,mlb,C_TOTopen_under_9.5
+2025-08-25,UHHCdEIl,Boston Red Sox @ Baltimore Orioles,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.017981096374414363,0.95,mlb,C_TOTopen_under_9.5
+2025-08-25,plUqeMbs,Washington Nationals @ New York Yankees,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,-0.004100812397015485,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-27,8O8ybqGE,Los Angeles Angels @ Texas Rangers,Total apertura,Under,9.5,1.91,0,0,-1.0,1.0,0.07673035882360357,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-28,4We7lWrI,Atlanta Braves @ Philadelphia Phillies,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.5,-0.10989878490784694,-1.0,mlb,C_TOTopen_under_9.5
+2025-08-30,ptnolN4t,Arizona Diamondbacks @ Los Angeles Dodgers,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,1.0,0.0864332213632234,0.95,mlb,C_TOTopen_under_9.5
+2025-09-01,4lcaGfjI,Texas Rangers @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.028457626543536174,-1.0,mlb,C_TOTopen_under_9.5
+2025-09-07,CnWA0LUq,Athletics @ Los Angeles Angels,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,-0.0,-0.015967999999999205,0.95,mlb,C_TOTopen_under_9.5
+2025-09-14,dpP77OI7,Detroit Tigers @ Miami Marlins,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.019225072625696282,0.95,mlb,C_TOTopen_under_9.5
+2025-09-14,nZwjK12D,Cincinnati Reds @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.009855999999999698,-1.0,mlb,C_TOTopen_under_9.5
+2025-09-18,CCcfWMDb,Athletics @ Boston Red Sox,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.055186093048022244,0.95,mlb,C_TOTopen_under_9.5
+2025-09-19,UPkh47Ps,Philadelphia Phillies @ Arizona Diamondbacks,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.0025980000000015435,-1.0,mlb,C_TOTopen_under_9.5
+2025-09-25,Wt6BcRht,Houston Astros @ Athletics,Total apertura,Under,9.5,1.91,0,0,-1.0,-0.0,-0.04500000000000176,-1.0,mlb,C_TOTopen_under_9.5
+2025-09-25,K2xgupwC,Kansas City Royals @ Los Angeles Angels,Total apertura,Under,9.5,1.91,0,0,-1.0,0.5,0.004101096048298614,-1.0,mlb,C_TOTopen_under_9.5
+2025-09-28,tAv6qgVj,Houston Astros @ Los Angeles Angels,Total apertura,Under,9.5,1.91,1,0,0.9099999999999999,0.5,0.03891538011194906,0.95,mlb,C_TOTopen_under_9.5
+2025-07-20,MJ8bzDQi,Chicago White Sox @ Pittsburgh Pirates,Total cierre,Over,9.5,2.019708313725332,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-20,zsFEWUPG,New York Yankees @ Atlanta Braves,Total cierre,Over,10.5,1.864285601096946,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-20,SdmPLDBb,Athletics @ Cleveland Guardians,Total cierre,Under,7.5,1.8509435184585343,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-20,r7IMU8fT,Boston Red Sox @ Chicago Cubs,Total cierre,Under,6.5,1.9062505957033111,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-23,x2FGM8Er,San Francisco Giants @ Atlanta Braves,Total cierre,Under,7.5,1.9497510167951555,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-23,YmaJtU5E,Kansas City Royals @ Chicago Cubs,Total cierre,Under,9.5,1.9581293207347295,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-24,nLjlp3C6,San Diego Padres @ St.Louis Cardinals,Total cierre,Under,7.5,1.987822598759996,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-24,E7htnPsf,Athletics @ Houston Astros,Total cierre,Over,9.0,1.981237679178183,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-28,Q3uj1A5l,Chicago Cubs @ Milwaukee Brewers,Total cierre,Under,7.5,1.911199918200644,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-28,Ewi6cS4D,Seattle Mariners @ Athletics,Total cierre,Over,10.5,1.9188646461661567,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-07-29,6g7cT4et,Toronto Blue Jays @ Baltimore Orioles,Total cierre,Over,10.0,1.960134778867395,1,0,0.9601347788673951,0.0,-0.04306220095693769,0.9983813111379787,mlb,D_TOT_sigue_mov>=1.0
+2025-08-02,2uayXsEM,New York Yankees @ Miami Marlins,Total cierre,Under,7.5,1.9977824614677708,1,0,0.9977824614677708,0.0,-0.04306220095693769,1.0367635826671417,mlb,D_TOT_sigue_mov>=1.0
+2025-08-02,2gvAosTF,Arizona Diamondbacks @ Athletics,Total cierre,Under,9.5,1.9637549744368197,1,0,0.9637549744368197,0.0,-0.04306220095693769,1.0020721446697332,mlb,D_TOT_sigue_mov>=1.0
+2025-08-03,z3SVjcMh,St.Louis Cardinals @ San Diego Padres,Total cierre,Under,7.5,1.9981996221404519,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-04,r7Il3RBF,Cincinnati Reds @ Chicago Cubs,Total cierre,Under,7.0,2.0469257733541437,1,0,1.0469257733541437,0.0,-0.04306220095693769,1.0868657884439807,mlb,D_TOT_sigue_mov>=1.0
+2025-08-06,0ribg50s,Baltimore Orioles @ Philadelphia Phillies,Total cierre,Under,7.5,1.8964284562882727,1,0,0.8964284562882727,0.0,-0.04306220095693769,0.9334319383621903,mlb,D_TOT_sigue_mov>=1.0
+2025-08-06,UsFRBDG8,Minnesota Twins @ Detroit Tigers,Total cierre,Over,9.0,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,D_TOT_sigue_mov>=1.0
+2025-08-07,E7h8Ksat,Cincinnati Reds @ Pittsburgh Pirates,Total cierre,Under,6.5,2.0201346823792745,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-08,CtHERGCN,Houston Astros @ New York Yankees,Total cierre,Under,7.5,1.9657719783136036,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-09,pdr0k0Lc,Miami Marlins @ Atlanta Braves,Total cierre,Over,8.5,1.8438107881369212,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-09,xpvC1Ngf,New York Mets @ Milwaukee Brewers,Total cierre,Over,9.5,2.036037870304388,1,0,1.036037870304388,0.0,-0.04306220095693769,1.0757654385054494,mlb,D_TOT_sigue_mov>=1.0
+2025-08-10,AHzbci86,Toronto Blue Jays @ Los Angeles Dodgers,Total cierre,Under,8.5,1.9936204146730465,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-11,AX8iNGwS,Minnesota Twins @ New York Yankees,Total cierre,Under,8.5,1.9936204146730465,1,0,0.9936204146730465,0.0,-0.04306220095693769,1.0325203252032522,mlb,D_TOT_sigue_mov>=1.0
+2025-08-11,GYD5UXpe,Pittsburgh Pirates @ Milwaukee Brewers,Total cierre,Over,9.0,1.931646748169282,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-11,GAVIwxO8,Colorado Rockies @ St.Louis Cardinals,Total cierre,Under,8.5,1.8697495096581913,1,0,0.8697495096581913,0.0,-0.04306220095693769,0.9062324269198145,mlb,D_TOT_sigue_mov>=1.0
+2025-08-13,IX0m292e,Colorado Rockies @ St.Louis Cardinals,Total cierre,Under,8.0,1.9706297344379369,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-14,Sh7ODChm,Chicago Cubs @ Toronto Blue Jays,Total cierre,Under,7.5,1.9657719783136036,1,0,0.9657719783136036,0.0,-0.04306220095693769,1.0041285047197226,mlb,D_TOT_sigue_mov>=1.0
+2025-08-14,fDrcXFJP,Arizona Diamondbacks @ Colorado Rockies,Total cierre,Over,13.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-15,8viJxBe5,Pittsburgh Pirates @ Chicago Cubs,Total cierre,Under,8.5,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,D_TOT_sigue_mov>=1.0
+2025-08-16,A52B3v0L,Pittsburgh Pirates @ Chicago Cubs,Total cierre,Under,8.5,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,D_TOT_sigue_mov>=1.0
+2025-08-16,t8HOAe7l,San Diego Padres @ Los Angeles Dodgers,Total cierre,Under,7.5,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,D_TOT_sigue_mov>=1.0
+2025-08-17,h0hl88MO,Texas Rangers @ Toronto Blue Jays,Total cierre,Under,7.5,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-17,Gb9ZOoSb,Detroit Tigers @ Minnesota Twins,Total cierre,Over,9.5,2.023124310873282,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-17,AovZQ7cn,Pittsburgh Pirates @ Chicago Cubs,Total cierre,Under,7.0,1.960134778867395,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-18,EyKsutY2,Los Angeles Dodgers @ Colorado Rockies,Total cierre,Over,11.5,1.9669841706948867,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-19,xAqoubId,Milwaukee Brewers @ Chicago Cubs,Total cierre,Under,6.5,2.023124310873282,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-19,zPoJvXwK,Houston Astros @ Detroit Tigers,Total cierre,Over,7.5,2.023124310873282,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-20,GpAwkEcd,Texas Rangers @ Kansas City Royals,Total cierre,Over,8.5,1.9398698541314865,1,0,0.9398698541314865,0.0,-0.04306220095693769,0.9777209732364911,mlb,D_TOT_sigue_mov>=1.0
+2025-08-23,UP38jqeM,Washington Nationals @ Philadelphia Phillies,Total cierre,Over,10.5,1.9188646461661567,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-24,f3sFiSzh,Colorado Rockies @ Pittsburgh Pirates,Total cierre,Under,7.5,1.9138755980861246,1,0,0.9138755980861246,0.0,-0.04306220095693769,0.9512195121951221,mlb,D_TOT_sigue_mov>=1.0
+2025-08-24,WnHwpyZr,San Francisco Giants @ Milwaukee Brewers,Total cierre,Under,8.0,1.9549291093831709,1,0,0.9549291093831709,0.0,-0.04306220095693769,0.9930740676150378,mlb,D_TOT_sigue_mov>=1.0
+2025-08-25,63Ihg0Tg,Pittsburgh Pirates @ St.Louis Cardinals,Total cierre,Under,7.5,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-26,zyCJ38mT,Washington Nationals @ New York Yankees,Total cierre,Over,9.5,1.9816479582585675,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-27,rPuFN2v2,Tampa Bay Rays @ Cleveland Guardians,Total cierre,Under,7.0,1.9549291093831709,0,1,0.0,0.0,-0.04306220095693769,0.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-27,8O8ybqGE,Los Angeles Angels @ Texas Rangers,Total cierre,Under,8.5,2.0027999142801636,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-27,r3SPygaC,Cincinnati Reds @ Los Angeles Dodgers,Total cierre,Under,7.5,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,D_TOT_sigue_mov>=1.0
+2025-08-30,ptnolN4t,Arizona Diamondbacks @ Los Angeles Dodgers,Total cierre,Under,8.5,1.9820584072971466,1,0,0.9820584072971466,0.0,-0.04306220095693769,1.020732717683432,mlb,D_TOT_sigue_mov>=1.0
+2025-08-31,U9kxnhuA,Tampa Bay Rays @ Washington Nationals,Total cierre,Under,8.0,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-08-31,plxbhweD,Milwaukee Brewers @ Toronto Blue Jays,Total cierre,Under,7.5,1.9138755980861246,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-05,UToA8LAU,Cleveland Guardians @ Tampa Bay Rays,Total cierre,Under,7.5,1.8241284770168937,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-06,COeu5GvJ,Toronto Blue Jays @ New York Yankees,Total cierre,Over,10.0,1.981237679178183,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-06,OOAowXFL,Los Angeles Dodgers @ Baltimore Orioles,Total cierre,Under,7.5,1.9690078169610337,1,0,0.9690078169610337,0.0,-0.04306220095693769,1.0074274816822246,mlb,D_TOT_sigue_mov>=1.0
+2025-09-07,KzCcg4NG,Washington Nationals @ Chicago Cubs,Total cierre,Under,7.5,1.859575979485158,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-09,t0qeTA4m,Pittsburgh Pirates @ Baltimore Orioles,Total cierre,Under,7.5,2.0129108099349224,1,0,1.0129108099349224,0.0,-0.04306220095693769,1.0521871184214575,mlb,D_TOT_sigue_mov>=1.0
+2025-09-10,bXuYOAVi,Arizona Diamondbacks @ San Francisco Giants,Total cierre,Over,9.0,2.00573841761279,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-11,dlaeSqxp,Tampa Bay Rays @ Chicago White Sox,Total cierre,Under,7.5,1.9977824614677708,1,0,0.9977824614677708,0.0,-0.04306220095693769,1.0367635826671417,mlb,D_TOT_sigue_mov>=1.0
+2025-09-11,6JKGZRqA,Washington Nationals @ Miami Marlins,Total cierre,Under,7.5,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,D_TOT_sigue_mov>=1.0
+2025-09-18,fFaNEanL,Toronto Blue Jays @ Tampa Bay Rays,Total cierre,Under,7.5,1.888941569370435,1,0,0.888941569370435,0.0,-0.04306220095693769,0.9257989658459556,mlb,D_TOT_sigue_mov>=1.0
+2025-09-19,p0CBewsA,Boston Red Sox @ Tampa Bay Rays,Total cierre,Under,6.5,1.8745108698199067,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-24,WSS2N1lA,Miami Marlins @ Philadelphia Phillies,Total cierre,Under,7.5,1.9188646461661563,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-09-28,QywZjywH,St.Louis Cardinals @ Chicago Cubs,Total cierre,Under,7.0,1.981237679178183,1,0,0.9812376791781829,0.0,-0.04306220095693769,1.0198959753572692,mlb,D_TOT_sigue_mov>=1.0
+2025-10-05,MFYGbMdC,Detroit Tigers @ Seattle Mariners,Total cierre,Under,5.5,2.0027999142801636,1,0,1.0027999142801636,0.0,-0.04306220095693769,1.0418789369978252,mlb,D_TOT_sigue_mov>=1.0
+2025-10-06,Ox0doRvn,Chicago Cubs @ Milwaukee Brewers,Total cierre,Under,7.5,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-10-13,CtgUZMs2,Seattle Mariners @ Toronto Blue Jays,Total cierre,Under,7.0,1.9549291093831709,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0
+2025-10-29,trho9PB6,Toronto Blue Jays @ Los Angeles Dodgers,Total cierre,Over,8.5,1.9936204146730465,0,0,-1.0,0.0,-0.04306220095693769,-1.0,mlb,D_TOT_sigue_mov>=1.0

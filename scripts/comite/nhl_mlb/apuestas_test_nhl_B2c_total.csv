@@ -1,0 +1,109 @@
+date,game_id,match,market,pick,line,odds,win,push,pnl,clv,ev_imp,pnl_alt,sport,config
+2026-01-27,QPdHujA6,Winnipeg Jets @ New Jersey Devils,Total apertura,Under,6.0,1.91,0,0,-1.0,0.5,0.13354167909769787,-1.0,nhl,B2c_total
+2026-01-27,KSibZzKM,Chicago Blackhawks @ Minnesota Wild,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-01-27,U1wUTEsp,Washington Capitals @ Seattle Kraken,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.020953854128202887,0.0,nhl,B2c_total
+2026-01-30,271unZKP,Columbus Blue Jackets @ Chicago Blackhawks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2c_total
+2026-01-31,dUxyy9CO,Carolina Hurricanes @ Washington Capitals,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.14847837842360778,0.95,nhl,B2c_total
+2026-01-31,GvgAk8RH,Seattle Kraken @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-02-02,GhYr47tB,Buffalo Sabres @ Florida Panthers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.010527871852773152,0.95,nhl,B2c_total
+2026-02-02,8jDNdPYp,St. Louis Blues @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.07336566712077869,0.95,nhl,B2c_total
+2026-02-02,nZH2KSQi,San Jose Sharks @ Chicago Blackhawks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.07923964553483331,0.95,nhl,B2c_total
+2026-02-03,86HoKJW8,Washington Capitals @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06973994167976444,0.0,nhl,B2c_total
+2026-02-04,zH1QCyPr,Boston Bruins @ Florida Panthers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1101294102524969,0.95,nhl,B2c_total
+2026-02-04,Uc3t9gO7,Minnesota Wild @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1684882664543505,0.95,nhl,B2c_total
+2026-02-05,OKlkxhhf,Carolina Hurricanes @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-02-05,fLt5QD5e,Ottawa Senators @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-02-05,WM9Aqz0K,Florida Panthers @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,-0.5,-0.14828306889613785,0.95,nhl,B2c_total
+2026-02-25,2RyHji7m,Philadelphia Flyers @ Washington Capitals,Total apertura,Over,6.0,1.91,0,0,-1.0,-0.5,-0.1773156034213504,-1.0,nhl,B2c_total
+2026-02-26,258fyVJD,Toronto Maple Leafs @ Florida Panthers,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06168281152799038,0.0,nhl,B2c_total
+2026-02-26,bBt0jrD4,New Jersey Devils @ Pittsburgh Penguins,Total apertura,Over,5.5,1.91,0,0,-1.0,0.5,0.0810702932624866,-1.0,nhl,B2c_total
+2026-02-26,f1lXljgc,Chicago Blackhawks @ Nashville Predators,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.06973994167976444,0.0,nhl,B2c_total
+2026-02-26,tfYGn0CT,Philadelphia Flyers @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2c_total
+2026-02-26,xQJnsvzi,Seattle Kraken @ St. Louis Blues,Total apertura,Over,6.0,1.91,0,1,0.0,-0.5,-0.1352882611201106,0.0,nhl,B2c_total
+2026-02-26,pUXvqswK,Calgary Flames @ San Jose Sharks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2c_total
+2026-02-26,GCOAwL0s,Edmonton Oilers @ Los Angeles Kings,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1684882664543505,0.95,nhl,B2c_total
+2026-02-27,MDulo8hM,Buffalo Sabres @ Florida Panthers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-02-27,hdWJunGq,Vegas Golden Knights @ Washington Capitals,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.054615590819654,-1.0,nhl,B2c_total
+2026-02-27,lOPSwQpd,Minnesota Wild @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0861665154915125,0.95,nhl,B2c_total
+2026-02-28,tICE1Tx3,Pittsburgh Penguins @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2c_total
+2026-02-28,nVsFa77F,Boston Bruins @ Philadelphia Flyers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-02-28,hWnT6OEr,Nashville Predators @ Dallas Stars,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-03-01,S8RVQq6E,Chicago Blackhawks @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.07923964553483331,-1.0,nhl,B2c_total
+2026-03-01,M9q48yjm,St. Louis Blues @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.1101294102524969,-1.0,nhl,B2c_total
+2026-03-03,fcbLXiJb,Tampa Bay Lightning @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2c_total
+2026-03-05,4z8jepSq,Toronto Maple Leafs @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.037787664811478716,0.95,nhl,B2c_total
+2026-03-05,UiAkyRPj,Boston Bruins @ Nashville Predators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0910804702233976,0.95,nhl,B2c_total
+2026-03-06,jP9YzIV7,St. Louis Blues @ San Jose Sharks,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.07923964553483331,-1.0,nhl,B2c_total
+2026-03-06,ra6Qxv1e,Minnesota Wild @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2c_total
+2026-03-07,6XiLbLNE,Washington Capitals @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.010527871852773152,-1.0,nhl,B2c_total
+2026-03-07,KxmTRr3L,Montreal Canadiens @ Los Angeles Kings,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.037787664811478716,0.95,nhl,B2c_total
+2026-03-08,CQxWbHyJ,Chicago Blackhawks @ Dallas Stars,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.054615590819654,0.95,nhl,B2c_total
+2026-03-08,x6gs6Yrn,Detroit Red Wings @ New Jersey Devils,Total apertura,Under,6.0,1.91,1,0,0.9099999999999999,0.5,0.09458584678155646,0.95,nhl,B2c_total
+2026-03-10,dWiVf8zo,Los Angeles Kings @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2c_total
+2026-03-10,IaLC7oKj,New York Islanders @ St. Louis Blues,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.04499999999999643,0.95,nhl,B2c_total
+2026-03-10,hx0FR6BM,Nashville Predators @ Seattle Kraken,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.010527871852773152,0.0,nhl,B2c_total
+2026-03-12,80OSDYG5,Nashville Predators @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-03-12,joulxcPs,Pittsburgh Penguins @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2c_total
+2026-03-14,tWHafdoQ,New York Rangers @ Minnesota Wild,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2c_total
+2026-03-16,GSS9QWH8,Calgary Flames @ Detroit Red Wings,Total apertura,Under,6.0,1.91,0,0,-1.0,0.5,0.060280091603110264,-1.0,nhl,B2c_total
+2026-03-16,lvSyd9MU,Los Angeles Kings @ New York Rangers,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.024945000000003326,-1.0,nhl,B2c_total
+2026-03-18,pMaaylWQ,Ottawa Senators @ Washington Capitals,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.10806178011195033,0.95,nhl,B2c_total
+2026-03-18,zJxHlnW1,Philadelphia Flyers @ Anaheim Ducks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.02494500000000055,0.95,nhl,B2c_total
+2026-03-19,M1BjZ00t,Montreal Canadiens @ Detroit Red Wings,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-03-19,jRK3CkO8,New York Rangers @ Columbus Blue Jackets,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-03-19,biOBAThL,Seattle Kraken @ Nashville Predators,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-03-19,lE27VIa5,Tampa Bay Lightning @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2c_total
+2026-03-20,ptdGTdUH,Carolina Hurricanes @ Toronto Maple Leafs,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0910804702233976,0.95,nhl,B2c_total
+2026-03-20,UgwPHp0l,Colorado Avalanche @ Chicago Blackhawks,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.0025980000000010994,0.95,nhl,B2c_total
+2026-03-21,dKPYovpn,Winnipeg Jets @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1101294102524969,0.95,nhl,B2c_total
+2026-03-22,rk3FbHTi,Winnipeg Jets @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.010527871852773152,-1.0,nhl,B2c_total
+2026-03-22,Q1b2lqyQ,Colorado Avalanche @ Washington Capitals,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.07177922026259542,0.95,nhl,B2c_total
+2026-03-24,8dlugDcT,Toronto Maple Leafs @ Boston Bruins,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.07923964553483331,0.0,nhl,B2c_total
+2026-03-25,GxIWNXd3,New York Rangers @ Toronto Maple Leafs,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2c_total
+2026-03-26,I3wD33Bl,Pittsburgh Penguins @ Ottawa Senators,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2c_total
+2026-03-26,vL8Y7UXF,Seattle Kraken @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.06973994167976444,0.95,nhl,B2c_total
+2026-03-26,EwNGK7HL,New Jersey Devils @ Nashville Predators,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.0021833699809683527,0.0,nhl,B2c_total
+2026-03-26,IBT7MTn9,San Jose Sharks @ St. Louis Blues,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,0.5,0.12508610316065105,0.95,nhl,B2c_total
+2026-03-27,hh03B3v8,Chicago Blackhawks @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2c_total
+2026-03-28,WpdtiH8a,Dallas Stars @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,0.0048804134292685375,0.95,nhl,B2c_total
+2026-03-28,WbyF5GNh,Philadelphia Flyers @ Detroit Red Wings,Total apertura,Under,6.0,1.91,0,0,-1.0,0.5,0.05330291159662298,-1.0,nhl,B2c_total
+2026-03-28,MJYQ5xVs,Washington Capitals @ Vegas Golden Knights,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.05464634116297723,-1.0,nhl,B2c_total
+2026-03-29,fXWY3Gaf,Florida Panthers @ New York Rangers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2c_total
+2026-03-30,0d82trIE,Vancouver Canucks @ Vegas Golden Knights,Total apertura,Under,6.5,1.91,1,0,0.9099999999999999,-0.0,-0.044999999999997264,0.95,nhl,B2c_total
+2026-03-31,4Q4uHNft,New York Islanders @ Buffalo Sabres,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.037787664811478716,0.95,nhl,B2c_total
+2026-03-31,Y5ddDuf5,Detroit Red Wings @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.0910804702233976,0.0,nhl,B2c_total
+2026-03-31,0KCxgB8j,Carolina Hurricanes @ Columbus Blue Jackets,Total apertura,Under,6.5,1.91,0,0,-1.0,-0.0,-0.01978799999999814,-1.0,nhl,B2c_total
+2026-04-02,GMiFP9qS,Utah Mammoth @ Seattle Kraken,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2c_total
+2026-04-04,nP6SWQje,Boston Bruins @ Tampa Bay Lightning,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-04-04,zV6sb7qH,Utah Mammoth @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.1101294102524969,0.95,nhl,B2c_total
+2026-04-07,tlcajCmo,Boston Bruins @ Carolina Hurricanes,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.05764770590761831,0.95,nhl,B2c_total
+2026-04-07,2grfCgA4,Seattle Kraken @ Minnesota Wild,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.0021833699809683527,0.95,nhl,B2c_total
+2026-04-08,WYZA8B9T,Buffalo Sabres @ New York Rangers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.07923964553483331,0.95,nhl,B2c_total
+2026-04-09,ri033Nxf,Florida Panthers @ Ottawa Senators,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.07449281130292523,0.0,nhl,B2c_total
+2026-04-09,fDb9Hlnp,Carolina Hurricanes @ Chicago Blackhawks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-04-09,2w2HFSGd,Nashville Predators @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.06973994167976444,-1.0,nhl,B2c_total
+2026-04-11,WA1s3All,Tampa Bay Lightning @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-04-11,6mtpNVuK,St. Louis Blues @ Chicago Blackhawks,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.03778766481147894,-1.0,nhl,B2c_total
+2026-04-12,v5teWCCc,Ottawa Senators @ New Jersey Devils,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-04-12,hrF3SUBM,Utah Mammoth @ Calgary Flames,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-04-13,tUxFQ4nC,New York Rangers @ Florida Panthers,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-04-14,YcWdyM0U,New Jersey Devils @ Boston Bruins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.06973994167976444,-1.0,nhl,B2c_total
+2026-04-14,S0Tou8eS,Winnipeg Jets @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-04-14,QgGeZYUq,Pittsburgh Penguins @ St. Louis Blues,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.08998903652850593,0.95,nhl,B2c_total
+2026-04-14,Kb8QXPm2,Los Angeles Kings @ Vancouver Canucks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-04-15,AsjagfMF,Detroit Red Wings @ Florida Panthers,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,0.0048804134292685375,0.95,nhl,B2c_total
+2026-04-16,AeVX7gy9,St. Louis Blues @ Utah Mammoth,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.0,-0.020953854128202887,0.95,nhl,B2c_total
+2026-04-18,bXADTLXp,Minnesota Wild @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.5,0.0810702932624866,0.95,nhl,B2c_total
+2026-04-18,thtvNRYp,Philadelphia Flyers @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.0021833699809683527,-1.0,nhl,B2c_total
+2026-04-19,pG7dzMU6,Utah Mammoth @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,1,0.0,0.0,-0.054615590819654,0.0,nhl,B2c_total
+2026-04-20,8bYPpVQi,Philadelphia Flyers @ Pittsburgh Penguins,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.020953854128202887,-1.0,nhl,B2c_total
+2026-04-20,6NDWEp26,Ottawa Senators @ Carolina Hurricanes,Total apertura,Over,5.5,1.91,0,0,-1.0,0.5,0.07277587334844138,-1.0,nhl,B2c_total
+2026-04-21,WW54YaaJ,Utah Mammoth @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.0,-0.037787664811478716,-1.0,nhl,B2c_total
+2026-04-24,bu9DPPXo,Vegas Golden Knights @ Utah Mammoth,Total apertura,Over,6.0,1.91,0,1,0.0,-0.5,-0.1469667476525397,0.0,nhl,B2c_total
+2026-04-28,GK1c7XTs,Minnesota Wild @ Dallas Stars,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.0025980000000008774,0.95,nhl,B2c_total
+2026-04-30,2LDSbwko,Dallas Stars @ Minnesota Wild,Total apertura,Over,5.5,1.91,1,0,0.9099999999999999,0.0,-0.0025980000000008774,0.95,nhl,B2c_total
+2026-05-04,CzZ40IWa,Anaheim Ducks @ Vegas Golden Knights,Total apertura,Over,6.0,1.91,0,0,-1.0,0.5,0.12908248432706387,-1.0,nhl,B2c_total
+2026-05-08,SQuLdzWO,Vegas Golden Knights @ Anaheim Ducks,Total apertura,Over,6.0,1.91,1,0,0.9099999999999999,0.5,0.0737619939850796,0.95,nhl,B2c_total
+2026-05-10,Snqtfk6j,Buffalo Sabres @ Montreal Canadiens,Total apertura,Under,6.0,1.91,0,0,-1.0,-0.0,-0.020942063069656347,-1.0,nhl,B2c_total
+2026-05-14,0YpC7hbt,Vegas Golden Knights @ Anaheim Ducks,Total apertura,Over,6.0,1.91,0,1,0.0,0.5,0.057097125253266046,0.0,nhl,B2c_total
+2026-05-18,xEQHU1vA,Montreal Canadiens @ Buffalo Sabres,Total apertura,Over,5.5,1.91,0,0,-1.0,0.0,-0.0046989999999985654,-1.0,nhl,B2c_total

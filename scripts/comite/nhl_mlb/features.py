@@ -7,14 +7,16 @@ from collections import defaultdict, deque
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 SRC = {"nhl": "/tmp/claude-0/hf/nhl-closing-odds-2025-26/nhl_2025_26_closing_odds.csv",
-       "mlb": "/tmp/claude-0/hf/mlb-closing-odds-2025/mlb_2025_closing_odds.csv"}
+       "mlb": "/tmp/claude-0/hf/mlb-closing-odds-2025/mlb_2025_closing_odds.csv",
+       # validación extra fuera de muestra (temporada siguiente, oct-nov 2026), solo para aplicar reglas congeladas
+       "nhl2627": "/tmp/claude-0/hf/nhl-odds-2026-27/nhl_2026_27_odds.csv"}
 logit = lambda p: np.log(p / (1 - p))
 
 
 def build(sport):
     d = pd.read_csv(SRC[sport]).sort_values(["start_time_utc", "game_id"]).reset_index(drop=True)
     d["date"] = pd.to_datetime(d.date_et)
-    K, HFA, MOVK = (8.0, 30.0, 1.0) if sport == "nhl" else (4.0, 20.0, 0.5)
+    K, HFA, MOVK = (8.0, 30.0, 1.0) if sport.startswith("nhl") else (4.0, 20.0, 0.5)
     elo = defaultdict(lambda: 1500.0)
     hist = defaultdict(list)  # team -> list of dicts (past games, team perspective)
     rows = []
@@ -80,13 +82,13 @@ def build(sport):
             elo[r.home_team] += delta; elo[r.away_team] -= delta
             pc, po = r.close_home_win_prob, r.open_home_win_prob
             tot, ctot = hs + as_, r.close_total
-            exp_m = (pc - 0.5) * (2.5 if sport == "nhl" else 3.0)
+            exp_m = (pc - 0.5) * (2.5 if sport.startswith("nhl") else 3.0)
             hist[r.home_team].append(dict(date=day, opp=r.away_team, venue=r.home_team, home=True, gf=hs, ga=as_, win=hw, pclose=pc,
                                           mv=pc - po, tot=tot, ctot=ctot, tmv=r.close_total - r.open_total, exp_m=exp_m))
             hist[r.away_team].append(dict(date=day, opp=r.home_team, venue=r.home_team, home=False, gf=as_, ga=hs, win=1 - hw, pclose=1 - pc,
                                           mv=po - pc, tot=tot, ctot=ctot, tmv=r.close_total - r.open_total, exp_m=-exp_m))
     F = pd.DataFrame(rows)
-    F["sport"] = sport
+    F["sport"] = "nhl" if sport.startswith("nhl") else sport
     F["doubleheader"] = F.groupby(["date", "home_team"]).game_id.transform("size").gt(1).astype(int)
     F["hour_utc"] = pd.to_datetime(F.start_time_utc).dt.hour
     F["season_frac"] = (F.date - F.date.min()).dt.days / (F.date.max() - F.date.min()).days
@@ -116,6 +118,6 @@ def build(sport):
 
 
 if __name__ == "__main__":
-    for s in ("nhl", "mlb"):
+    for s in ("nhl", "mlb", "nhl2627"):
         F = build(s)
         print(s, F.shape)
