@@ -92,6 +92,26 @@ export function candidatos(B, fixtures) {
   }
   return out.sort((x, y) => y.prob - x.prob);
 }
+// Diagnóstico: por qué entra o no entra cada partido en directo
+export function diagnostico(B, fixtures) {
+  return fixtures.map((f) => {
+    const m = f.fixture?.status?.elapsed, st = f.fixture?.status?.short, gh = f.goals?.home, ga = f.goals?.away;
+    const pais = f.league?.country, intl = /world|europe|international/i.test(pais || '');
+    const tag = `${pais} - ${f.league?.name} · ${f.teams?.home?.name} - ${f.teams?.away?.name} · ${st} ${m}' ${gh}-${ga}`;
+    const a = buscarEquipo(B, f.teams?.home?.name, intl ? null : pais), b = buscarEquipo(B, f.teams?.away?.name, intl ? null : pais);
+    const nom = (i) => i == null ? 'NO ENCONTRADO' : `${B.FC.equipos[i][0]} (${B.FC.ligas[B.ligaActual.get(i)]?.nombre ?? ''})`;
+    const base = `${tag} | biblioteca: ${nom(a)} / ${nom(b)}`;
+    if (a == null || b == null) return `${base} → fuera: equipo no está en la biblioteca`;
+    const r = probabilidad(B, a, b, Math.max(10, Math.min(20, m || 12)));
+    const pr = r ? ` · prob ${Math.round(r.prob * 100)} % · liga ${Math.round((r.ligaP || 0) * 100)} %${r.ligaApta ? ' (apta)' : ' (no apta)'}` : ' · sin datos';
+    if (st !== '1H') return `${base}${pr} → fuera: no está en la 1ª parte`;
+    if (gh !== 0 || ga !== 0) return `${base}${pr} → fuera: ya hay gol`;
+    if (!(m >= 6 && m <= 20)) return `${base}${pr} → fuera: minuto ${m} (el método es del 6 al 20)`;
+    if (!r || r.prob < 0.66) return `${base}${pr} → fuera: probabilidad menor del 66 %`;
+    if (!r.ligaApta) return `${base}${pr} → fuera: liga no apta`;
+    return `${base}${pr} → CANDIDATO`;
+  });
+}
 const pct = (x) => `${Math.round(x * 100)} %`;
 export function mensaje(c, remates) {
   return `⚽ <b>GOL 1ª PARTE · método probado</b>\n${c.liga}\n<b>${c.local} – ${c.visitante}</b> · min ${c.minuto} · 0-0\n` +
@@ -130,6 +150,7 @@ async function main() {
   const live = await get('/fixtures?live=all');
   const cs = candidatos(B, live).filter((c) => !enviados[c.id]);
   console.log(`en directo ${live.length} · candidatos ${cs.length}`);
+  if (process.env.DIAG === '1') for (const l of diagnostico(B, live)) console.log('· ' + l);
   if (process.env.PRUEBA === '1') {
     const ok = await enviar(`✅ <b>Avisos BetPro conectados</b>\nAPI-Football responde: ${live.length} partidos en directo ahora mismo, ${cs.length} cumplen el método.\nDesde ahora se revisa el directo cada 15 minutos (10:00-23:45) y te escribo cuando haya que entrar.`);
     if (!ok) process.exitCode = 1;

@@ -31,3 +31,18 @@ test('amistosos de clubes: valora equipos de ligas distintas con la media de sus
   assert.equal(liga.length, 0);
   assert.ok(Array.isArray(amistoso));
 });
+
+test('los picks de la app marcan «avisará» con el mismo criterio que el aviso de Telegram', async () => {
+  const A = await import('../src/alertas-directo.mjs');
+  const { marcarMetodo } = await import('../src/picks.mjs');
+  const B = A.cargarBiblioteca(new URL('../analizador/fc.json', import.meta.url));
+  const fx = [{ Div: 'SC0', HomeTeam: 'Rangers', AwayTeam: 'Dundee United' }, { Div: 'E2', HomeTeam: 'Barnsley', AwayTeam: 'Wycombe' }];
+  const picks = await marcarMetodo(fx.map((f) => ({ partido: `${f.HomeTeam} - ${f.AwayTeam}`, prob1T: 0.8 })), fx);
+  const live = (h, a, c, l) => ({ fixture: { id: 1, status: { elapsed: 12, short: '1H' } }, league: { country: c, name: l }, teams: { home: { name: h }, away: { name: a } }, goals: { home: 0, away: 0 } });
+  for (const p of picks) {
+    const f = fx.find((x) => p.partido === `${x.HomeTeam} - ${x.AwayTeam}`);
+    const c = f.Div === 'SC0' ? ['Scotland', 'Premiership'] : ['England', 'League One'];
+    const avisa = A.candidatos(B, [live(f.HomeTeam, f.AwayTeam, ...c)]).length > 0;
+    assert.equal(p.avisara, avisa, p.partido);
+  }
+});

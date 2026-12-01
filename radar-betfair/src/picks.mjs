@@ -87,6 +87,23 @@ export function buildPicks(fixtures, lib, { now = new Date(), horas = 36, max = 
   return out.sort((x, y) => y.prob1T - x.prob1T).slice(0, max);
 }
 
+// ---------- Mismo criterio que los avisos de Telegram (método probado con la biblioteca fc.json) ----------
+const PAIS_DIV = { E: 'England', SC: 'Scotland', D: 'Germany', I: 'Italy', SP: 'Spain', F: 'France', N: 'Netherlands', B: 'Belgium', P: 'Portugal', T: 'Turkey', G: 'Greece' };
+export async function marcarMetodo(picks, fixtures, { max = 15, fcFile = new URL('../analizador/fc.json', import.meta.url) } = {}) {
+  const A = await import('./alertas-directo.mjs');
+  const B = A.cargarBiblioteca(fcFile);
+  const porPartido = new Map(fixtures.map((f) => [`${f.HomeTeam} - ${f.AwayTeam}`, f]));
+  for (const p of picks) {
+    const f = porPartido.get(p.partido); const pais = f ? PAIS_DIV[(f.Div || '').replace(/\d+$/, '')] : null;
+    const a = f && A.buscarEquipo(B, f.HomeTeam, pais), b = f && A.buscarEquipo(B, f.AwayTeam, pais);
+    const r = a != null && b != null ? A.probabilidad(B, a, b, 12) : null;
+    p.metodo = r ? { prob: Math.round(r.prob * 1000) / 1000, liga: Math.round((r.ligaP || 0) * 1000) / 1000, ligaApta: !!r.ligaApta, n: r.n0 } : null;
+    // Avisará si, con 0-0 entre el minuto 6 y el 20, el método da 66 %+ en liga apta (exactamente lo que comprueba el aviso de Telegram)
+    p.avisara = !!(r && r.prob >= 0.66 && r.ligaApta);
+  }
+  return picks.sort((x, y) => (y.avisara - x.avisara) || ((y.metodo?.prob ?? 0) - (x.metodo?.prob ?? 0)) || (y.prob1T - x.prob1T)).slice(0, max);
+}
+
 // ---------- «Casi nunca falla»: reglas validadas a ciegas con 7,9 millones de apuestas ficticias (scripts/casi-nunca) ----------
 export const REGLAS_SEGURAS = JSON.parse(fs.readFileSync(new URL('./seguras.json', import.meta.url), 'utf8'));
 const banda = (x, cortes, nombres) => { for (let i = 0; i < cortes.length; i++) if (x < cortes[i]) return nombres[i]; return nombres[nombres.length - 1]; };
@@ -154,9 +171,10 @@ if (process.argv[1] && process.argv[1].endsWith('picks.mjs') && process.argv[2] 
 } else if (process.argv[1] && process.argv[1].endsWith('picks.mjs')) {
   const lib = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
   const horas = Number(process.argv[4] || 36);
-  fetch(FIXTURES_URL).then((r) => r.text()).then((t) => {
-    const picks = buildPicks(parseCsv(t), lib, { horas });
+  fetch(FIXTURES_URL).then((r) => r.text()).then(async (t) => {
+    const todos = buildPicks(parseCsv(t), lib, { horas, max: 1000 });
     const fx = parseCsv(t);
+    const picks = await marcarMetodo(todos, fx);
     const seguras = buildSeguras(fx, { horas });
     const valor = buildValor(fx, { horas });
     const res = { generado: new Date().toISOString(), horas, fuente: 'football-data.co.uk (cuotas prepartido) + biblioteca BetPro', picks, seguras, valor };

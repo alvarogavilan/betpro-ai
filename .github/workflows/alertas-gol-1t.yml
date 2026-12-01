@@ -12,6 +12,10 @@ on:
         description: 'Mandar un Telegram de prueba (si/no)'
         required: false
         default: 'no'
+      diagnostico:
+        description: 'Explicar partido a partido por qué entra o no (si/no)'
+        required: false
+        default: 'no'
   push:
     branches: [main]
     paths: ['.github/workflows/alertas-gol-1t.yml']
@@ -34,6 +38,7 @@ jobs:
       # Telegram de prueba solo si se lanza a mano con prueba = si
       DIAG_TOKEN_NUEVO: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
       DIAG_TOKEN_VIEJO: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      DIAG: ${{ inputs.diagnostico == 'si' && '1' || '0' }}
       PRUEBA: ${{ inputs.prueba == 'si' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
