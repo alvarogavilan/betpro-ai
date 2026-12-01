@@ -746,7 +746,7 @@ td.r,th.r{text-align:right}
   // Temporada actual: la tarea diaria deja en la base de datos (colección «fc_actual») los partidos nuevos de cada liga.
   let FCACT = null;
   // Mismo criterio que radar-betfair/src/alertas-directo.mjs (auditado: 99,91 % de 4.318 equipos bien encontrados).
-  const fcIntl = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(L.nombre);
+  const fcIntl = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super ?cup|supercopa|supercoppa|supertaca|friendl|champions(?!hip)|europa|conference|libertadores|sudamericana/i.test(L.nombre);
   let FCnom = [], FCliga = new Map();
   function fcIndexar() {
     const idx0 = new Map();

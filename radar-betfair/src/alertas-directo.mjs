@@ -9,9 +9,23 @@ import fs from 'node:fs';
 const RESTO1T = [1, .9912, .9781, .9613, .9439, .9235, .9024, .8814, .8611, .8414, .8202, .8004, .7808, .7583, .7349, .7139, .6936, .6721, .6516, .6298, .6084, .5871,
   .5658, .5448, .5236, .5019, .4824, .4601, .4387, .415, .3928, .3713, .347, .3259, .3017, .2799, .259, .2368, .2141, .1915, .1685, .1467, .1238, .1, .0749, .03, .01, .01];
 export const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-  .replace(/\b(fc|cf|sc|ac|afc|club|cd|ud|sd|se|fk|sk|nk|sv|vv|bk|if|ik|cs|cfr|fsv|tsv|vfb|vfl|sg|tsg)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-export const internacional = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super|friendl|champions|europa|conference|libertadores|sudamericana/i.test(L.nombre);
-const filial = (x) => /\b(ii|iii|b|u19|u21|u23|reserves?|youth|women|w)\b/.test(x);
+  .replace(/\b(fc|cf|sc|ac|afc|club|cd|ud|sd|se|fk|sk|nk|sv|vv|bk|if|ik|cs|cfr|fsv|tsv|vfb|vfl|sg|tsg|bsc|osk)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+export const internacional = (L) => /world|europe|international/i.test(L.pais) || /cup|copa|pokal|puchar|coupe|beker|coppa|taca|super ?cup|supercopa|supercoppa|supertaca|friendl|champions(?!hip)|europa|conference|libertadores|sudamericana/i.test(L.nombre);
+// Palabras que no distinguen a un club (no bastan para dar por bueno un parecido)
+const GENERICAS = new Set('hapoel maccabi beitar bnei ironi real atletico athletic sporting dinamo dynamo union united city town rovers wanderers olympique olympic racing deportivo inter red star sport sports academy saint san santa sao'.split(' '));
+const ALIAS = { munchen: 'munich', muenchen: 'munich', koln: 'cologne', bsc: '', osk: '', of: '', the: '', de: '', del: '', la: '', 1: '', calcio: '', spor: '', kulubu: '' };
+const fichas = (x) => x.split(' ').map((w) => (w in ALIAS ? ALIAS[w] : w)).filter((w) => w && !/^\d+$/.test(w));
+const tapa = (a, b) => a === b || (a.length <= 2 && b.startsWith(a)) || (b.length <= 2 && a.startsWith(b)) || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a)));
+// Parecido por palabras: todas las palabras de un nombre están en el otro (admite iniciales «U.», «Sf.») y comparten
+// al menos una palabra distintiva de 4+ letras. Devuelve cuántas palabras coinciden (0 = no se parecen).
+export function parecido(q, nn) {
+  const A = fichas(q), Bn = fichas(nn); if (!A.length || !Bn.length) return 0;
+  const cubre = (X, Y) => X.every((x) => Y.some((y) => tapa(x, y)));
+  if (!cubre(Bn, A)) return 0;   // todas las palabras del nombre de la biblioteca deben estar en el del directo
+  const comunes = A.filter((x) => Bn.some((y) => tapa(x, y)));
+  return comunes.some((w) => w.length >= 4 && !GENERICAS.has(w)) ? comunes.length : 0;
+}
+const filial = (x) => /\b(ii|iii|u19|u21|u23|reserves?|youth|women|w)\b| b$/.test(x);   // «Betis B» es filial; «B. Mönchengladbach» no
 
 export function cargarBiblioteca(file) {
   const FC = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -37,9 +51,10 @@ export function buscarEquipo(B, nombre, pais) {
       const Lg = B.FC.ligas[l];
       if (soloPais && norm(Lg.pais) !== P) return;
       let sc = nn === q ? 10 : nn.startsWith(q) || q.startsWith(nn) ? 5 : (nn.length >= 4 && q.includes(nn)) || nn.includes(q) ? 2 : 0;   // el nombre exacto manda siempre
+      if (!sc && soloPais) { const t = parecido(q, nn); if (t) sc = 3 + t / 10; }   // «Bayern München» = «Bayern Munich», «Sepsi OSK Sfântu Gheorghe» = «Sepsi Sf. Gheorghe»
       if (!sc) return;
       if (Lg.pctGol1T != null || Object.keys(Lg.curva || {}).length) sc += 1.5;   // ligas con datos de 1ª parte
-      if (internacional(Lg)) sc -= 3;                                              // copas e internacionales nunca por delante de una liga
+      if (internacional(Lg)) sc -= 7.5;   // copas e internacionales nunca por delante de su liga («Go Ahead Eagles» de copa → «G.A. Eagles» de Eredivisie)
       if (sc > bs || (sc === bs && (B.idx.get(i) || []).length > (B.idx.get(best) || []).length)) { bs = sc; best = i; }
     });
     return bs >= 1 ? best : null;
@@ -113,11 +128,33 @@ export function diagnostico(B, fixtures) {
   });
 }
 const pct = (x) => `${Math.round(x * 100)} %`;
-export function mensaje(c, remates) {
-  return `⚽ <b>GOL 1ª PARTE · método probado</b>\n${c.liga}\n<b>${c.local} – ${c.visitante}</b> · min ${c.minuto} · 0-0\n` +
+export function mensaje(c, remates, cuota) {
+  const linea = cuota?.real ? `💰 Cuota en directo <b>${cuota.valor.toFixed(2)}</b> (≥ 1.50) → <b>ENTRA YA</b>`
+    : cuota ? `💰 Cuota estimada ≈ <b>${cuota.valor.toFixed(2)}</b> a este minuto → <b>ENTRA</b> si Bet365 paga ≥ 1.50`
+    : null;
+  return `⚽ <b>GOL 1ª PARTE · ${cuota ? 'ENTRA YA' : 'método probado'}</b>\n${c.liga}\n<b>${c.local} – ${c.visitante}</b> · min ${c.minuto} · 0-0\n` +
     `Probabilidad ${pct(c.prob)} (liga ${pct(c.ligaP)} · estos equipos ${pct(c.eq)} en ${c.n0} partidos · racha ${pct(c.racha)})\n` +
-    (remates ? `Remates ${remates.total} (${remates.puerta} a puerta)${remates.total >= 5 ? ' ✅' : ' — espera a 5+'}\n` : '') +
-    `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.50</b>. Por debajo de 1.50 no entres: a la larga no deja beneficio.`;
+    (remates ? `Remates ${remates.total} (${remates.puerta} a puerta)${remates.total >= 5 ? ' ✅' : ''}\n` : '') +
+    (linea ? `${linea}\n👉 Bet365 «1ª mitad – Más de 0.5». Si ya no va 0-0 o paga menos de 1.50, no entres.`
+      : `👉 Entra en Bet365 «1ª mitad – Más de 0.5» si paga <b>≥ 1.50</b>. Por debajo de 1.50 no entres: a la larga no deja beneficio.`);
+}
+// Cuota estimada (con 0-0) en el minuto m, partiendo de la probabilidad del método calculada en el minuto m0.
+// El mercado va ~3 puntos por debajo del método y Bet365 cobra ~6 % de margen.
+export function cuotaEstimada(prob, m0, m) {
+  const r0 = RESTO1T[Math.min(46, m0)] || 0.01, r = RESTO1T[Math.min(46, m)] || 0.01;
+  const lam = -Math.log(1 - Math.min(0.97, Math.max(0.05, prob - 0.03))) * r / r0;
+  return 1 / ((1 - Math.exp(-lam)) * 1.06);
+}
+// Busca en /odds/live la cuota de «Más de 0.5 goles en la 1ª parte» de un partido.
+export function cuotaMas05Primera(item) {
+  for (const mk of item?.odds || []) {
+    if (!/1st half|first half|1st-half|\(1st\)/i.test(mk.name || '') || !/over|under|goals|total/i.test(mk.name || '')) continue;
+    for (const v of mk.values || []) {
+      const h = String(v.handicap ?? '').trim(), val = String(v.value || '');
+      if (/^over/i.test(val) && (h === '0.5' || /0\.5/.test(val)) && !v.suspended) { const o = Number(v.odd); if (o > 1) return o; }
+    }
+  }
+  return null;
 }
 async function main() {
   const key = (process.env.API_FOOTBALL_KEY || '').trim();
@@ -138,7 +175,11 @@ async function main() {
   if (!key) { console.log('Falta API_FOOTBALL_KEY'); process.exitCode = 1; return; }
   const fileSent = process.argv[2] || 'enviados.json';
   let enviados = {}; try { enviados = JSON.parse(fs.readFileSync(fileSent, 'utf8')); } catch {}
-  const get = async (path) => { const r = await fetch(`https://v3.football.api-sports.io${path}`, { headers: { 'x-apisports-key': key } }); const j = await r.json(); if (j.errors && Object.keys(j.errors).length) throw new Error(JSON.stringify(j.errors)); return j.response || []; };
+  const get = async (path) => {
+    const r = await fetch(`https://v3.football.api-sports.io${path}`, { headers: { 'x-apisports-key': key } });
+    const rest = r.headers.get('x-ratelimit-requests-remaining'); if (rest != null) console.log(`API-Football: quedan ${rest} consultas hoy (${path.split('?')[0]})`);
+    const j = await r.json(); if (j.errors && Object.keys(j.errors).length) throw new Error(JSON.stringify(j.errors)); return j.response || [];
+  };
   const B = cargarBiblioteca(new URL('../analizador/fc.json', import.meta.url));
   const enviar = async (txt) => {
     if (!tok || !chat) { console.log('Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID: no se envía'); return false; }
@@ -148,21 +189,49 @@ async function main() {
     return !!j.ok;
   };
   const live = await get('/fixtures?live=all');
-  const cs = candidatos(B, live).filter((c) => !enviados[c.id]);
+  const cs = candidatos(B, live).filter((c) => !enviados[c.id] && !enviados._vigila?.[c.id]);
   console.log(`en directo ${live.length} · candidatos ${cs.length}`);
   if (process.env.DIAG === '1') for (const l of diagnostico(B, live)) console.log('· ' + l);
   if (process.env.PRUEBA === '1') {
-    const ok = await enviar(`✅ <b>Avisos BetPro conectados</b>\nAPI-Football responde: ${live.length} partidos en directo ahora mismo, ${cs.length} cumplen el método.\nDesde ahora se revisa el directo cada 15 minutos (10:00-23:45) y te escribo cuando haya que entrar.`);
+    const ok = await enviar(`✅ <b>Avisos BetPro conectados</b>\nAPI-Football responde: ${live.length} partidos en directo ahora mismo, ${cs.length} cumplen el método.\nSe revisa el directo cada 10 minutos (10:00-23:45). Cuando un partido cumple el método lo vigilo y te escribo «ENTRA YA» en cuanto la cuota llega a 1.50.`);
     if (!ok) process.exitCode = 1;
   }
-  for (const [i, c] of cs.slice(0, 3).entries()) {
-    let rem = null;
-    if (i === 0) try { const st = await get(`/fixtures/statistics?fixture=${c.id}`); const v = (n) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === n)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
-    const txt = mensaje(c, rem); console.log(txt.replace(/<[^>]+>/g, ''));
-    await enviar(txt);
-    enviados[c.id] = Date.now();
+  // Vigilancia: el partido que cumple el método NO se avisa todavía; se espera a que la cuota llegue a 1.50.
+  // La cuota de «más de 0.5 en la 1ª parte» solo sube mientras sigue 0-0, así que cualquier revisión posterior la pilla.
+  const vig = enviados._vigila || (enviados._vigila = {});
+  for (const c of cs) if (!vig[c.id]) { vig[c.id] = { ...c, m0: Math.max(10, Math.min(20, c.minuto)), desde: Date.now() }; console.log(`VIGILANDO ${c.local} – ${c.visitante} (min ${c.minuto}, ${pct(c.prob)}): espero a la cuota 1.50`); }
+  const porId = new Map(live.map((f) => [f.fixture?.id, f]));
+  const activos = [];
+  for (const [id, v] of Object.entries(vig)) {
+    const f = porId.get(Number(id)) || porId.get(id);
+    const m = f?.fixture?.status?.elapsed, st = f?.fixture?.status?.short;
+    if (!f || st !== '1H' || f.goals?.home !== 0 || f.goals?.away !== 0 || m > 40 || enviados[id]) {
+      console.log(`fin vigilancia ${v.local} – ${v.visitante}: ${!f ? 'ya no está en directo' : st !== '1H' ? st : m > 40 ? 'minuto ' + m : enviados[id] ? 'ya avisado' : 'gol ' + f.goals?.home + '-' + f.goals?.away}`);
+      delete vig[id]; continue;
+    }
+    activos.push({ ...v, minuto: m });
   }
-  const limite = Date.now() - 6 * 3600_000; for (const k of Object.keys(enviados)) if (enviados[k] < limite) delete enviados[k];
+  let cuotas = null;
+  if (activos.length) try {
+    cuotas = new Map((await get('/odds/live')).map((o) => [o.fixture?.id, o]));
+  } catch (e) { console.log('sin cuotas en directo:', e.message); }
+  let n = 0;
+  for (const a of activos) {
+    const item = cuotas?.get(Number(a.id)) || cuotas?.get(a.id);
+    const real = cuotaMas05Primera(item);
+    if (item && real == null && (process.env.DIAG === '1' || !enviados._mercados)) { console.log(`mercados en directo de ${a.local}: ${(item.odds || []).map((o) => o.name).join(' | ')}`); enviados._mercados = 1; }
+    const est = cuotaEstimada(a.prob, a.m0, a.minuto);
+    const cuota = real != null ? { real: true, valor: real } : { real: false, valor: est };
+    console.log(`${a.local} – ${a.visitante} min ${a.minuto}: cuota ${real != null ? 'real ' + real : 'estimada ' + est.toFixed(2)}`);
+    if (cuota.valor < 1.5) continue;
+    let rem = null;
+    if (n++ === 0) try { const st = await get(`/fixtures/statistics?fixture=${a.id}`); const v = (k) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === k)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
+    const txt = mensaje(a, rem, cuota); console.log(txt.replace(/<[^>]+>/g, ''));
+    await enviar(txt);
+    enviados[a.id] = Date.now(); delete vig[a.id];
+  }
+  const limite = Date.now() - 6 * 3600_000; for (const k of Object.keys(enviados)) if (typeof enviados[k] === 'number' && k !== '_mercados' && enviados[k] < limite) delete enviados[k];
+  for (const [k, v] of Object.entries(vig)) if (v.desde < limite) delete vig[k];
   fs.writeFileSync(fileSent, JSON.stringify(enviados));
 }
 if (process.argv[1] && process.argv[1].endsWith('alertas-directo.mjs')) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
