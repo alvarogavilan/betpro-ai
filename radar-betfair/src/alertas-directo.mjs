@@ -101,19 +101,30 @@ export function mensaje(c, remates) {
 }
 async function main() {
   const key = process.env.API_FOOTBALL_KEY, tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
-  if (!key) { console.log('Falta API_FOOTBALL_KEY'); return; }
+  if (!key) { console.log('Falta API_FOOTBALL_KEY'); process.exitCode = 1; return; }
   const fileSent = process.argv[2] || 'enviados.json';
   let enviados = {}; try { enviados = JSON.parse(fs.readFileSync(fileSent, 'utf8')); } catch {}
   const get = async (path) => { const r = await fetch(`https://v3.football.api-sports.io${path}`, { headers: { 'x-apisports-key': key } }); const j = await r.json(); if (j.errors && Object.keys(j.errors).length) throw new Error(JSON.stringify(j.errors)); return j.response || []; };
   const B = cargarBiblioteca(new URL('../analizador/fc.json', import.meta.url));
+  const enviar = async (txt) => {
+    if (!tok || !chat) { console.log('Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID: no se envía'); return false; }
+    const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML', disable_web_page_preview: true }) });
+    const j = await r.json().catch(() => ({}));
+    console.log(j.ok ? 'Telegram: enviado' : `Telegram: ERROR ${j.error_code || r.status} ${j.description || ''}`);
+    return !!j.ok;
+  };
   const live = await get('/fixtures?live=all');
   const cs = candidatos(B, live).filter((c) => !enviados[c.id]);
   console.log(`en directo ${live.length} · candidatos ${cs.length}`);
-  for (const c of cs.slice(0, 3)) {
+  if (process.env.PRUEBA === '1') {
+    const ok = await enviar(`✅ <b>Avisos BetPro conectados</b>\nAPI-Football responde: ${live.length} partidos en directo ahora mismo, ${cs.length} cumplen el método.\nDesde ahora se revisa el directo cada 15 minutos (10:00-23:45) y te escribo cuando haya que entrar.`);
+    if (!ok) process.exitCode = 1;
+  }
+  for (const [i, c] of cs.slice(0, 3).entries()) {
     let rem = null;
-    try { const st = await get(`/fixtures/statistics?fixture=${c.id}`); const v = (n) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === n)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
+    if (i === 0) try { const st = await get(`/fixtures/statistics?fixture=${c.id}`); const v = (n) => st.reduce((s, t) => s + (Number((t.statistics || []).find((x) => x.type === n)?.value) || 0), 0); rem = { total: v('Total Shots'), puerta: v('Shots on Goal') }; } catch (e) { console.log('sin estadísticas', e.message); }
     const txt = mensaje(c, rem); console.log(txt.replace(/<[^>]+>/g, ''));
-    if (tok && chat) await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML', disable_web_page_preview: true }) });
+    await enviar(txt);
     enviados[c.id] = Date.now();
   }
   const limite = Date.now() - 6 * 3600_000; for (const k of Object.keys(enviados)) if (enviados[k] < limite) delete enviados[k];
