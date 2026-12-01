@@ -4,7 +4,7 @@ Referencias justas (sin margen, normalizadas):
   sharp = Betfair Exchange cierre (BFEC*) si existe y su margen es razonable; si no Pinnacle cierre (PSC*/PC*/PCAH*)
   avg   = media de mercado al cierre (AvgC*)
 valor = cuota_B365 x prob_justa - 1 ; ganancia por unidad apostada en 'pl'.
-Uso: python3 construir_tabla.py <carpeta_fd> <salida.parquet|csv>"""
+Uso: python3 construir_tabla.py <carpeta_fd> <salida.pkl>"""
 import glob, os, sys
 import numpy as np, pandas as pd
 
@@ -26,9 +26,8 @@ def ah_pl(margin, line, odds):
     def single(m, l, o):
         x = m + l
         return np.where(x > 0, o - 1, np.where(x < 0, -1.0, 0.0))
-    frac = np.abs(np.mod(line * 4, 2))  # líneas de cuarto: x.25 / x.75
     q = np.isclose(np.mod(line * 4, 2), 1)
-    a = single(margin, line - 0.25, odds); b = single(margin, line + 0.25, odds)
+    a = single(margin, line - 0.25, odds); b = single(margin, line + 0.25, odds)  # línea de cuarto = media de las dos medias líneas
     whole = single(margin, line, odds)
     return np.where(q, (a + b) / 2, whole)
 

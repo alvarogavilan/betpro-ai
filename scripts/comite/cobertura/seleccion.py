@@ -14,7 +14,9 @@ T = pd.read_pickle(TAB)
 T["temporada"] = np.where(T.fecha.dt.month >= 7, T.fecha.dt.year, T.fecha.dt.year - 1)
 T["dia"] = T.fecha.dt.normalize()
 TR_END, VA_END, TE_END = pd.Timestamp("2024-06-30"), pd.Timestamp("2025-06-30"), pd.Timestamp("2026-11-30")
-PER = {"train": ("2019-07-01", "2024-06-30"), "val": ("2024-07-01", "2025-06-30"), "test": ("2025-07-01", "2026-11-30")}
+PER = {"train": ("2019-07-01", "2024-06-30"), "val": ("2024-07-01", "2025-06-30"), "test": ("2025-07-01", "2026-11-30"),
+       # ventana con datos de las 38 ligas (las 16 «new» tienen cuota B365 desde 15-08-2025; los datos acaban el 27-11-2026)
+       "test_operativo": ("2025-08-15", "2026-11-27")}
 VMAX = 0.30  # fijado a priori: valores > 30 % se tratan como error de datos
 MERC = {"H": "1X2", "D": "1X2", "A": "1X2", "O": "OU25", "U": "OU25", "AHH": "AH", "AHA": "AH"}
 
@@ -112,6 +114,12 @@ res = dict(candidatos=dict(familia_A=len(GRID_A), familia_B=len(GRID_B), evaluab
            supervivientes=pas2)
 res["elegida"], Pte = evaluar(elegida)
 res["alternativa_max_z"], _ = evaluar(alt)
+# Poda fijada con train+val: quitar de la elegida los lados con ROI<0 en entrenamiento Y en validación
+el = res["elegida"]
+quitar = [l for l in el["train"]["por_lado"] if el["train"]["por_lado"][l]["roi"] < 0 and el["val"]["por_lado"].get(l, {"roi": 0})["roi"] < 0]
+ref_c = dict(elegida); ref_c["lados"] = "+".join(l for l in elegida["lados"].split("+") if l not in quitar)
+res["refinada"], Pref = evaluar(ref_c); res["refinada"]["lados_quitados"] = quitar
+print("Lados quitados en la poda:", quitar)
 if elegida_avg: res["elegida_solo_media"], Pavg_te = evaluar(elegida_avg)
 # test ciego de TODOS los supervivientes (transparencia: ¿la elegida es representativa?)
 res["test_todos_supervivientes"] = []
@@ -128,7 +136,7 @@ M = pd.Series(0, index=dias); M.loc[part_dia.index] = part_dia.values
 res["test_dias_con_algun_partido"] = int((M > 0).sum())
 def tasa(P, base): return P.partido.nunique() / max(1, base.partido.nunique())
 est = {}
-for nombre, P, base in (("sharp_BFE_o_Pinnacle", Pte, m1), ("solo_media_mercado", Pavg_te if elegida_avg else None, m1)):
+for nombre, P, base in (("sharp_BFE_o_Pinnacle", Pte, m1), ("refinada_sharp", periodo(Pref, "test"), m1), ("solo_media_mercado", Pavg_te if elegida_avg else None, m1)):
     if P is None: continue
     r = tasa(P, base)
     pred_actual = float(((1 - r) ** M).sum())
@@ -148,7 +156,7 @@ def show(k):
     for s, v in r["por_temporada"].items(): print("  temp", s, v)
     for p in PER: print(" ", p, {a: b for a, b in r[p].items() if a not in ("dias_vacios_por_mes", "roi_por_mes", "apuestas_por_mes")})
     print("  tope test", r["tope_diario_test"]); print("  tope val", r["tope_diario_val"])
-for k in ("elegida", "alternativa_max_z", "elegida_solo_media"):
+for k in ("elegida", "refinada", "alternativa_max_z", "elegida_solo_media"):
     if k in res: show(k)
 print("\nTest de todos los supervivientes:")
 for x in sorted(res["test_todos_supervivientes"], key=lambda x: -x["cobertura"]): print(" ", x)

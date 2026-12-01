@@ -30,7 +30,7 @@ for fn in sorted(glob.glob(os.path.join(FD, "*.csv"))):
                 d, m, y = r["Date"].split("/"); y = int(y) + (2000 if len(y) == 2 else 0)
                 f = pd.Timestamp(y, int(m), int(d))
                 se = r["Season"].strip()
-                tem = se[:4] if "/" in se and lg != "new_JPN" else (se[:4] if lg != "new_JPN" else str(y))
+                tem = (se[5:9] if lg == "new_JPN" else se[:4]) if "/" in se else se[:4]
                 if "Copa" in r.get("League", ""): continue
                 rows.append(dict(div=lg, tem=tem, fecha=f, l=r["Home"].strip(), v=r["Away"].strip(), fh=int(float(r["HG"])), fa=int(float(r["AG"])),
                                  hh=np.nan, ha=np.nan, hs=np.nan, as_=np.nan, hst=np.nan, ast=np.nan, hc=np.nan, ac=np.nan, hy=np.nan, ay=np.nan, hr=np.nan, ar=np.nan,
@@ -40,7 +40,7 @@ for fn in sorted(glob.glob(os.path.join(FD, "*.csv"))):
                                  b2H=fl(r, "BFECH"), b2D=fl(r, "BFECD"), b2A=fl(r, "BFECA")))
             except Exception: pass
         continue
-    div, tem = b.split("_")[0], b.split("_")[1][:4]
+    div, tem = b.split("_")[0], str(2000 + int(b.split("_")[1][:2]))
     for r in csv.DictReader(open(fn, encoding="utf-8-sig", errors="ignore")):
         try:
             d, m, y = r["Date"].split("/"); y = int(y) + (2000 if len(y) == 2 else 0)
