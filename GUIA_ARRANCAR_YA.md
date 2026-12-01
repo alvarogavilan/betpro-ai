@@ -20,7 +20,7 @@ Tiempo total: unos 20 minutos, desde el iPhone. Todo es **gratis**.
 
 ## Parte 1 · La app en tu iPhone (2 minutos)
 
-1. Abre en **Safari**: **https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w**
+1. Abre en **Safari**: [https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w](https://claude.ai/artifact/JZaTQXBkEjFDxYc4B84a6w)
    (entra con tu cuenta de Claude si te lo pide).
 2. Pulsa **•••** (abajo a la derecha) → **Compartir** → **Añadir a pantalla de inicio** → **Añadir**.
 3. Ya tienes el icono **Analizador BetPro**. Sirve para:
@@ -54,10 +54,10 @@ Tiempo total: unos 20 minutos, desde el iPhone. Todo es **gratis**.
 
 ## Parte 3 · Clave gratuita de API-Football (3 minutos)
 
-1. En **Safari** abre: **https://dashboard.api-football.com/register**
+1. En **Safari** abre: [https://dashboard.api-football.com/register](https://dashboard.api-football.com/register)
 2. Escribe tu **correo** y una **contraseña** y pulsa **Register** (o **Sign up**).
 3. Ve a tu **correo**, abre el mensaje de API-Football y pulsa el enlace para **confirmar la cuenta**.
-4. Vuelve a **https://dashboard.api-football.com** y entra con tu correo y contraseña.
+4. Vuelve a [https://dashboard.api-football.com](https://dashboard.api-football.com) y entra con tu correo y contraseña.
 5. Abre el menú (☰ arriba a la izquierda si estás en el móvil) → **Account** → **My Access**.
 6. Verás **API-KEY** con una cadena de letras y números.
    👉 Cópiala en la nota como:
@@ -71,26 +71,26 @@ Tiempo total: unos 20 minutos, desde el iPhone. Todo es **gratis**.
 Se hace 3 veces lo mismo, una por clave.
 
 ### Clave 1 de 3
-1. En Safari abre: **https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new**
+1. En Safari abre: [https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new](https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new)
    - Si te pide iniciar sesión, entra con tu cuenta de GitHub (alvarogavilan).
 2. En **Name** escribe exactamente: `BETPRO_API_FOOTBALL_KEY`
 3. En **Secret** pega tu **clave de API-Football** (Parte 3).
 4. Pulsa **Add secret** (botón verde).
 
 ### Clave 2 de 3
-1. Vuelve a abrir: **https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new**
+1. Vuelve a abrir: [https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new](https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new)
 2. **Name:** `BETPRO_ALERT_BOT_TOKEN`
 3. **Secret:** pega el **TOKEN** del bot (Parte 2, paso 7). Es el que tiene `:` en medio.
 4. **Add secret**.
 
 ### Clave 3 de 3
-1. Vuelve a abrir: **https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new**
+1. Vuelve a abrir: [https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new](https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions/new)
 2. **Name:** `BETPRO_ALERT_CHAT_ID`
 3. **Secret:** pega tu **CHAT ID** (Parte 2, paso 11). Solo números.
 4. **Add secret**.
 
 ### Comprobación
-Abre **https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions**. En **Repository secrets** deben aparecer estos 3 nombres (los valores no se ven, es normal):
+Abre [https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions](https://github.com/alvarogavilan/betpro-ai/settings/secrets/actions). En **Repository secrets** deben aparecer estos 3 nombres (los valores no se ven, es normal):
 
 - `BETPRO_API_FOOTBALL_KEY`
 - `BETPRO_ALERT_BOT_TOKEN`
