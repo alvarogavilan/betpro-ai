@@ -80,14 +80,20 @@ async function main() {
   };
   const ahora = Date.now(), hoy = new Date().toISOString().slice(0, 10);
   // 1) partidos del día (1 consulta al día)
+  const lista = (r) => (r || []).filter((f) => f.fixture?.status?.short === 'NS' && !/women|u1\d|u2\d|youth|reserve/i.test(`${f.league?.name} ${f.teams?.home?.name} ${f.teams?.away?.name}`))
+    .map((f) => ({ id: f.fixture.id, ko: f.fixture.date, liga: `${f.league.country} - ${f.league.name}`, lid: f.league.id, temp: f.league.season, local: f.teams.home.name, visit: f.teams.away.name }));
   if (st.dia !== hoy || st.version !== 2) {
-    const j = await get(`/fixtures?date=${hoy}`);
-    st.partidos = (j.response || []).filter((f) => f.fixture?.status?.short === 'NS' && !/women|u1\d|u2\d|youth|reserve/i.test(`${f.league?.name} ${f.teams?.home?.name} ${f.teams?.away?.name}`))
-      .map((f) => ({ id: f.fixture.id, ko: f.fixture.date, liga: `${f.league.country} - ${f.league.name}`, lid: f.league.id, temp: f.league.season, local: f.teams.home.name, visit: f.teams.away.name }));
-    if (st.dia !== hoy) st.avisosHoy = 0;
+    st.partidos = lista((await get(`/fixtures?date=${hoy}`)).response);
+    if (st.dia !== hoy) { st.avisosHoy = 0; st.manana = false; }
     st.dia = hoy; st.version = 2;
     for (const k of Object.keys(st.revisados)) if (ahora - st.revisados[k] > 3 * 86400_000) delete st.revisados[k];
     console.log(`partidos de hoy: ${st.partidos.length}`);
+  }
+  // A partir de las 21:00 UTC se añaden los de mañana (en UTC): son los de la noche americana
+  if (new Date().getUTCHours() >= 21 && !st.manana) {
+    const man = new Date(ahora + 86400_000).toISOString().slice(0, 10);
+    const extra = lista((await get(`/fixtures?date=${man}`)).response).filter((f) => Date.parse(f.ko) - ahora < 8 * 3600_000);
+    st.partidos.push(...extra); st.manana = true; console.log(`partidos de esta noche (fecha UTC de mañana): ${extra.length}`);
   }
   // 2) los que empiezan en 40-80 minutos: cuotas de Bet365 y Pinnacle (1 consulta por partido; reserva consultas para el directo)
   const ventana = (st.partidos || []).filter((f) => { const m = (Date.parse(f.ko) - ahora) / 60000; return m >= 40 && m <= 80 && !st.revisados[f.id]; });
@@ -105,7 +111,7 @@ async function main() {
     const porId = new Map();
     for (let page = 1; page <= 2 && usadas < maxCons; page++) {
       let j = null;
-      try { j = await get(`/odds?league=${fs[0].lid}&season=${fs[0].temp}&date=${hoy}&page=${page}`); usadas++; } catch (e) { console.log('sin cuotas', e.message); break; }
+      try { j = await get(`/odds?league=${fs[0].lid}&season=${fs[0].temp}&date=${fs[0].ko.slice(0, 10)}&page=${page}`); usadas++; } catch (e) { console.log('sin cuotas', e.message); break; }
       for (const r of j.response || []) porId.set(r.fixture?.id, r.bookmakers);
       if (fs.every((f) => porId.has(f.id)) || (j.paging?.total || 1) <= page) break;
     }
