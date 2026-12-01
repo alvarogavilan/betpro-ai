@@ -48,3 +48,16 @@ var = sum(((c["o"] - 1) ** 2 * c["pj"] + (1 - c["pj"])) for c in sel) / len(sel)
 z = g / math.sqrt(var / len(sel))
 print(f"\nROI real {100*g:+.1f} % · ROI esperado por precio justo {100*ev:+.1f} % · z = {z:.2f} (≥2 = poco probable que sea suerte)")
 print("Apuestas por temporada:", {s: sum(1 for c in sel if (c['f'] // 10000 if c['f'] % 10000 >= 701 else c['f'] // 10000 - 1) == s) for s in range(2019, 2027)})
+print("\nEMPATES (X) · Bet365 cierre ≥ 2 % sobre lo justo, cuotas 2.0-4.0, por temporada:")
+tem = lambda x: x // 10000 if x % 10000 >= 701 else x // 10000 - 1
+for s in range(2019, 2027):
+    sel = [c for c in C if c["k"] == "D" and base(c) and tem(c["f"]) == s]
+    if sel: print(f"  {s}-{str(s+1)[2:]}", r_(sel))
+for e in (0.0, 0.01, 0.02, 0.03, 0.04):
+    sel = [c for c in C if c["k"] == "D" and base(c, e)]
+    print(f"  empates ventaja ≥{int(e*100)} %:", r_(sel), "| 2026:", r_([c for c in sel if c["f"] >= 20260101]))
+print("  por liga (empates ≥2 %):")
+por = defaultdict(list)
+for c in C:
+    if c["k"] == "D" and base(c): por[c["div"]].append(c)
+for d, v in sorted(por.items(), key=lambda kv: -len(kv[1])): print("   ", d, r_(v))
