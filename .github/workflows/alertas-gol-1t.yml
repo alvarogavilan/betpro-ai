@@ -26,6 +26,8 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
       # Al lanzarlo a mano o al cambiar este archivo se manda un Telegram de prueba
+      DIAG_TOKEN_NUEVO: ${{ secrets.BETPRO_ALERT_BOT_TOKEN }}
+      DIAG_TOKEN_VIEJO: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PRUEBA: ${{ github.event_name != 'schedule' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
