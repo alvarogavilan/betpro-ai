@@ -1,0 +1,2533 @@
+{
+ "limitacion": "StatsBomb open-data 2015-16, sólo Premier/LaLiga/Serie A/Ligue 1; cuota prepartido = media mercado/Bet365 O/U 2.5 convertida a 'gol 1T'; NO hay histórico de cuotas en directo",
+ "encogimiento": {
+  "5": 0.6112,
+  "10": 0.6108,
+  "20": 0.6106,
+  "40": 0.6106
+ },
+ "K_fraccion_goles_1T": 0.461,
+ "min0": {
+  "casos": 1219,
+  "real": 69.9,
+  "mercado_esperaba": 69.9,
+  "modelos": {
+   "biblioteca": {
+    "logloss": 0.6121,
+    "auc": 0.531
+   },
+   "mercado": {
+    "logloss": 0.6055,
+    "auc": 0.56
+   },
+   "biblioteca+mercado": {
+    "logloss": 0.6089,
+    "auc": 0.556
+   },
+   "P: mercado+bib1": {
+    "logloss": 0.6049,
+    "auc": 0.569
+   },
+   "mercado_crudo": {
+    "logloss": 0.6045,
+    "auc": 0.569
+   }
+  },
+  "incremental": {
+   "biblioteca sobre la cuota": {
+    "mejora_logloss": -0.0035,
+    "ic90": [
+     -0.0071,
+     0.0005
+    ]
+   },
+   "P: biblioteca(1 número) sobre cuota cruda": {
+    "mejora_logloss": -0.0004,
+    "ic90": [
+     -0.0023,
+     0.0013
+    ]
+   }
+  },
+  "selecciones": {
+   "mercado_crudo top5%": {
+    "n": 60,
+    "acierto": 85.0,
+    "ic90": [
+     77.4,
+     92.6
+    ],
+    "modelo": 82.6,
+    "mercado": 82.6,
+    "cuota_justa": 1.18
+   },
+   "mercado_crudo top10%": {
+    "n": 121,
+    "acierto": 81.0,
+    "ic90": [
+     75.1,
+     86.9
+    ],
+    "modelo": 79.8,
+    "mercado": 79.8,
+    "cuota_justa": 1.23
+   },
+   "mercado_crudo top20%": {
+    "n": 243,
+    "acierto": 78.6,
+    "ic90": [
+     74.3,
+     82.9
+    ],
+    "modelo": 77.1,
+    "mercado": 77.1,
+    "cuota_justa": 1.27
+   },
+   "biblioteca top5%": {
+    "n": 60,
+    "acierto": 80.0,
+    "ic90": [
+     71.5,
+     88.5
+    ],
+    "modelo": 79.8,
+    "mercado": 74.8,
+    "cuota_justa": 1.25
+   },
+   "biblioteca top10%": {
+    "n": 121,
+    "acierto": 75.2,
+    "ic90": [
+     68.7,
+     81.7
+    ],
+    "modelo": 78.5,
+    "mercado": 73.9,
+    "cuota_justa": 1.33
+   },
+   "biblioteca top20%": {
+    "n": 243,
+    "acierto": 70.8,
+    "ic90": [
+     66.0,
+     75.6
+    ],
+    "modelo": 76.9,
+    "mercado": 72.9,
+    "cuota_justa": 1.41
+   },
+   "mercado top5%": {
+    "n": 60,
+    "acierto": 85.0,
+    "ic90": [
+     77.4,
+     92.6
+    ],
+    "modelo": 84.1,
+    "mercado": 82.5,
+    "cuota_justa": 1.18
+   },
+   "mercado top10%": {
+    "n": 121,
+    "acierto": 79.3,
+    "ic90": [
+     73.3,
+     85.4
+    ],
+    "modelo": 81.2,
+    "mercado": 79.6,
+    "cuota_justa": 1.26
+   },
+   "mercado top20%": {
+    "n": 243,
+    "acierto": 79.0,
+    "ic90": [
+     74.7,
+     83.3
+    ],
+    "modelo": 78.3,
+    "mercado": 76.9,
+    "cuota_justa": 1.27
+   },
+   "biblioteca+mercado top5%": {
+    "n": 60,
+    "acierto": 83.3,
+    "ic90": [
+     75.4,
+     91.2
+    ],
+    "modelo": 84.7,
+    "mercado": 81.9,
+    "cuota_justa": 1.2
+   },
+   "biblioteca+mercado top10%": {
+    "n": 121,
+    "acierto": 75.2,
+    "ic90": [
+     68.7,
+     81.7
+    ],
+    "modelo": 82.2,
+    "mercado": 78.9,
+    "cuota_justa": 1.33
+   },
+   "biblioteca+mercado top20%": {
+    "n": 243,
+    "acierto": 74.9,
+    "ic90": [
+     70.3,
+     79.5
+    ],
+    "modelo": 79.5,
+    "mercado": 76.1,
+    "cuota_justa": 1.34
+   },
+   "P: mercado+bib1 top5%": {
+    "n": 60,
+    "acierto": 86.7,
+    "ic90": [
+     79.4,
+     93.9
+    ],
+    "modelo": 84.2,
+    "mercado": 82.5,
+    "cuota_justa": 1.15
+   },
+   "P: mercado+bib1 top10%": {
+    "n": 121,
+    "acierto": 80.2,
+    "ic90": [
+     74.2,
+     86.1
+    ],
+    "modelo": 81.2,
+    "mercado": 79.7,
+    "cuota_justa": 1.25
+   },
+   "P: mercado+bib1 top20%": {
+    "n": 243,
+    "acierto": 79.0,
+    "ic90": [
+     74.7,
+     83.3
+    ],
+    "modelo": 78.4,
+    "mercado": 76.9,
+    "cuota_justa": 1.27
+   }
+  },
+  "reglas": {
+   "biblioteca tercio alto": {
+    "n": 407,
+    "acierto": 73.2,
+    "ic90": [
+     69.6,
+     76.8
+    ],
+    "mercado": 72.1,
+    "cuota_justa": 1.37
+   },
+   "biblioteca 10 % alto": {
+    "n": 122,
+    "acierto": 77.0,
+    "ic90": [
+     70.8,
+     83.3
+    ],
+    "mercado": 74.8,
+    "cuota_justa": 1.3
+   },
+   "mercado ≥ 70 %": {
+    "n": 500,
+    "acierto": 74.4,
+    "ic90": [
+     71.2,
+     77.6
+    ],
+    "mercado": 74.3,
+    "cuota_justa": 1.34
+   }
+  },
+  "calibracion_biblioteca+mercado": [
+   {
+    "rango": "49-64",
+    "n": 244,
+    "predicho": 60.8,
+    "real": 65.6
+   },
+   {
+    "rango": "64-68",
+    "n": 244,
+    "predicho": 66.0,
+    "real": 64.8
+   },
+   {
+    "rango": "68-72",
+    "n": 243,
+    "predicho": 69.7,
+    "real": 71.2
+   },
+   {
+    "rango": "72-75",
+    "n": 244,
+    "predicho": 73.5,
+    "real": 73.0
+   },
+   {
+    "rango": "75-90",
+    "n": 244,
+    "predicho": 79.5,
+    "real": 75.0
+   }
+  ],
+  "max_prob_real_observada_top5": 86.7
+ },
+ "min10": {
+  "casos": 959,
+  "real": 61.7,
+  "mercado_esperaba": 62.5,
+  "modelos": {
+   "biblioteca": {
+    "logloss": 0.6665,
+    "auc": 0.527
+   },
+   "mercado": {
+    "logloss": 0.6598,
+    "auc": 0.553
+   },
+   "biblioteca+mercado": {
+    "logloss": 0.6626,
+    "auc": 0.553
+   },
+   "biblioteca+directo": {
+    "logloss": 0.6731,
+    "auc": 0.509
+   },
+   "mercado+directo": {
+    "logloss": 0.6664,
+    "auc": 0.532
+   },
+   "biblioteca+mercado+directo": {
+    "logloss": 0.6686,
+    "auc": 0.539
+   },
+   "P: mercado+bib1": {
+    "logloss": 0.6592,
+    "auc": 0.561
+   },
+   "P: mercado+bib1+directo3": {
+    "logloss": 0.6617,
+    "auc": 0.549
+   },
+   "P: bib1+directo3": {
+    "logloss": 0.6669,
+    "auc": 0.518
+   },
+   "mercado_crudo": {
+    "logloss": 0.6589,
+    "auc": 0.562
+   }
+  },
+  "incremental": {
+   "directo sobre biblioteca (lo que hace el usuario)": {
+    "mejora_logloss": -0.0066,
+    "ic90": [
+     -0.0112,
+     -0.0018
+    ]
+   },
+   "biblioteca sobre la cuota": {
+    "mejora_logloss": -0.0029,
+    "ic90": [
+     -0.0076,
+     0.0019
+    ]
+   },
+   "directo sobre biblioteca+cuota": {
+    "mejora_logloss": -0.006,
+    "ic90": [
+     -0.0101,
+     -0.0015
+    ]
+   },
+   "directo sobre la cuota": {
+    "mejora_logloss": -0.0067,
+    "ic90": [
+     -0.011,
+     -0.0024
+    ]
+   },
+   "P: biblioteca(1 número) sobre cuota cruda": {
+    "mejora_logloss": -0.0003,
+    "ic90": [
+     -0.0024,
+     0.0017
+    ]
+   },
+   "P: directo(3 números) sobre cuota+biblioteca": {
+    "mejora_logloss": -0.0025,
+    "ic90": [
+     -0.0055,
+     0.0004
+    ]
+   }
+  },
+  "selecciones": {
+   "mercado_crudo top5%": {
+    "n": 47,
+    "acierto": 78.7,
+    "ic90": [
+     68.9,
+     88.5
+    ],
+    "modelo": 75.2,
+    "mercado": 75.2,
+    "cuota_justa": 1.27
+   },
+   "mercado_crudo top10%": {
+    "n": 95,
+    "acierto": 74.7,
+    "ic90": [
+     67.4,
+     82.1
+    ],
+    "modelo": 72.4,
+    "mercado": 72.4,
+    "cuota_justa": 1.34
+   },
+   "mercado_crudo top20%": {
+    "n": 191,
+    "acierto": 71.7,
+    "ic90": [
+     66.4,
+     77.1
+    ],
+    "modelo": 69.8,
+    "mercado": 69.8,
+    "cuota_justa": 1.39
+   },
+   "biblioteca top5%": {
+    "n": 47,
+    "acierto": 68.1,
+    "ic90": [
+     56.9,
+     79.3
+    ],
+    "modelo": 71.8,
+    "mercado": 65.2,
+    "cuota_justa": 1.47
+   },
+   "biblioteca top10%": {
+    "n": 95,
+    "acierto": 67.4,
+    "ic90": [
+     59.5,
+     75.3
+    ],
+    "modelo": 70.3,
+    "mercado": 65.0,
+    "cuota_justa": 1.48
+   },
+   "biblioteca top20%": {
+    "n": 191,
+    "acierto": 64.9,
+    "ic90": [
+     59.2,
+     70.6
+    ],
+    "modelo": 68.5,
+    "mercado": 65.0,
+    "cuota_justa": 1.54
+   },
+   "mercado top5%": {
+    "n": 47,
+    "acierto": 74.5,
+    "ic90": [
+     64.0,
+     84.9
+    ],
+    "modelo": 76.4,
+    "mercado": 74.9,
+    "cuota_justa": 1.34
+   },
+   "mercado top10%": {
+    "n": 95,
+    "acierto": 72.6,
+    "ic90": [
+     65.1,
+     80.2
+    ],
+    "modelo": 73.3,
+    "mercado": 72.1,
+    "cuota_justa": 1.38
+   },
+   "mercado top20%": {
+    "n": 191,
+    "acierto": 69.6,
+    "ic90": [
+     64.2,
+     75.1
+    ],
+    "modelo": 70.3,
+    "mercado": 69.5,
+    "cuota_justa": 1.44
+   },
+   "biblioteca+mercado top5%": {
+    "n": 47,
+    "acierto": 76.6,
+    "ic90": [
+     66.4,
+     86.8
+    ],
+    "modelo": 77.7,
+    "mercado": 74.0,
+    "cuota_justa": 1.31
+   },
+   "biblioteca+mercado top10%": {
+    "n": 95,
+    "acierto": 68.4,
+    "ic90": [
+     60.6,
+     76.3
+    ],
+    "modelo": 75.3,
+    "mercado": 71.2,
+    "cuota_justa": 1.46
+   },
+   "biblioteca+mercado top20%": {
+    "n": 191,
+    "acierto": 69.6,
+    "ic90": [
+     64.2,
+     75.1
+    ],
+    "modelo": 72.1,
+    "mercado": 68.6,
+    "cuota_justa": 1.44
+   },
+   "biblioteca+directo top5%": {
+    "n": 47,
+    "acierto": 57.4,
+    "ic90": [
+     45.6,
+     69.3
+    ],
+    "modelo": 75.5,
+    "mercado": 65.0,
+    "cuota_justa": 1.74
+   },
+   "biblioteca+directo top10%": {
+    "n": 95,
+    "acierto": 62.1,
+    "ic90": [
+     53.9,
+     70.3
+    ],
+    "modelo": 73.2,
+    "mercado": 64.9,
+    "cuota_justa": 1.61
+   },
+   "biblioteca+directo top20%": {
+    "n": 191,
+    "acierto": 63.9,
+    "ic90": [
+     58.2,
+     69.6
+    ],
+    "modelo": 70.6,
+    "mercado": 64.1,
+    "cuota_justa": 1.57
+   },
+   "mercado+directo top5%": {
+    "n": 47,
+    "acierto": 70.2,
+    "ic90": [
+     59.2,
+     81.2
+    ],
+    "modelo": 78.0,
+    "mercado": 73.3,
+    "cuota_justa": 1.42
+   },
+   "mercado+directo top10%": {
+    "n": 95,
+    "acierto": 66.3,
+    "ic90": [
+     58.3,
+     74.3
+    ],
+    "modelo": 74.8,
+    "mercado": 70.7,
+    "cuota_justa": 1.51
+   },
+   "mercado+directo top20%": {
+    "n": 191,
+    "acierto": 66.0,
+    "ic90": [
+     60.3,
+     71.6
+    ],
+    "modelo": 71.6,
+    "mercado": 68.4,
+    "cuota_justa": 1.52
+   },
+   "biblioteca+mercado+directo top5%": {
+    "n": 47,
+    "acierto": 68.1,
+    "ic90": [
+     56.9,
+     79.3
+    ],
+    "modelo": 79.4,
+    "mercado": 72.3,
+    "cuota_justa": 1.47
+   },
+   "biblioteca+mercado+directo top10%": {
+    "n": 95,
+    "acierto": 67.4,
+    "ic90": [
+     59.5,
+     75.3
+    ],
+    "modelo": 76.4,
+    "mercado": 69.9,
+    "cuota_justa": 1.48
+   },
+   "biblioteca+mercado+directo top20%": {
+    "n": 191,
+    "acierto": 70.7,
+    "ic90": [
+     65.3,
+     76.1
+    ],
+    "modelo": 73.1,
+    "mercado": 67.9,
+    "cuota_justa": 1.41
+   },
+   "P: mercado+bib1 top5%": {
+    "n": 47,
+    "acierto": 74.5,
+    "ic90": [
+     64.0,
+     84.9
+    ],
+    "modelo": 76.4,
+    "mercado": 75.0,
+    "cuota_justa": 1.34
+   },
+   "P: mercado+bib1 top10%": {
+    "n": 95,
+    "acierto": 71.6,
+    "ic90": [
+     64.0,
+     79.2
+    ],
+    "modelo": 73.3,
+    "mercado": 72.2,
+    "cuota_justa": 1.4
+   },
+   "P: mercado+bib1 top20%": {
+    "n": 191,
+    "acierto": 72.3,
+    "ic90": [
+     66.9,
+     77.6
+    ],
+    "modelo": 70.5,
+    "mercado": 69.6,
+    "cuota_justa": 1.38
+   },
+   "P: mercado+bib1+directo3 top5%": {
+    "n": 47,
+    "acierto": 76.6,
+    "ic90": [
+     66.4,
+     86.8
+    ],
+    "modelo": 76.8,
+    "mercado": 74.1,
+    "cuota_justa": 1.31
+   },
+   "P: mercado+bib1+directo3 top10%": {
+    "n": 95,
+    "acierto": 73.7,
+    "ic90": [
+     66.3,
+     81.1
+    ],
+    "modelo": 74.3,
+    "mercado": 71.4,
+    "cuota_justa": 1.36
+   },
+   "P: mercado+bib1+directo3 top20%": {
+    "n": 191,
+    "acierto": 69.1,
+    "ic90": [
+     63.6,
+     74.6
+    ],
+    "modelo": 71.4,
+    "mercado": 69.0,
+    "cuota_justa": 1.45
+   },
+   "P: bib1+directo3 top5%": {
+    "n": 47,
+    "acierto": 61.7,
+    "ic90": [
+     50.0,
+     73.4
+    ],
+    "modelo": 70.7,
+    "mercado": 64.8,
+    "cuota_justa": 1.62
+   },
+   "P: bib1+directo3 top10%": {
+    "n": 95,
+    "acierto": 69.5,
+    "ic90": [
+     61.7,
+     77.2
+    ],
+    "modelo": 69.2,
+    "mercado": 64.3,
+    "cuota_justa": 1.44
+   },
+   "P: bib1+directo3 top20%": {
+    "n": 191,
+    "acierto": 64.9,
+    "ic90": [
+     59.2,
+     70.6
+    ],
+    "modelo": 67.5,
+    "mercado": 63.8,
+    "cuota_justa": 1.54
+   }
+  },
+  "reglas": {
+   "biblioteca tercio alto": {
+    "n": 320,
+    "acierto": 64.7,
+    "ic90": [
+     60.3,
+     69.1
+    ],
+    "mercado": 64.7,
+    "cuota_justa": 1.55
+   },
+   "biblioteca 10 % alto": {
+    "n": 96,
+    "acierto": 65.6,
+    "ic90": [
+     57.7,
+     73.6
+    ],
+    "mercado": 66.5,
+    "cuota_justa": 1.52
+   },
+   "biblioteca tercio alto + ≥3 remates (≥1 a puerta)": {
+    "n": 62,
+    "acierto": 74.2,
+    "ic90": [
+     65.1,
+     83.3
+    ],
+    "mercado": 66.6,
+    "cuota_justa": 1.35
+   },
+   "biblioteca tercio alto + ≥5 remates": {
+    "n": 12,
+    "acierto": 75.0,
+    "ic90": [
+     54.4,
+     95.6
+    ],
+    "mercado": 69.0,
+    "cuota_justa": 1.33
+   },
+   "biblioteca tercio alto + ≥2 córners + ≥3 remates": {
+    "n": 36,
+    "acierto": 72.2,
+    "ic90": [
+     59.9,
+     84.5
+    ],
+    "mercado": 66.1,
+    "cuota_justa": 1.38
+   },
+   "biblioteca 10 % alto + ≥3 remates": {
+    "n": 36,
+    "acierto": 69.4,
+    "ic90": [
+     56.8,
+     82.1
+    ],
+    "mercado": 67.3,
+    "cuota_justa": 1.44
+   },
+   "biblioteca tercio alto + mercado ≥ 65 % + ≥3 remates": {
+    "n": 50,
+    "acierto": 70.0,
+    "ic90": [
+     59.3,
+     80.7
+    ],
+    "mercado": 69.3,
+    "cuota_justa": 1.43
+   },
+   "mercado ≥ 70 %": {
+    "n": 63,
+    "acierto": 74.6,
+    "ic90": [
+     65.6,
+     83.6
+    ],
+    "mercado": 74.0,
+    "cuota_justa": 1.34
+   },
+   "mercado ≥ 70 % + biblioteca tercio alto + ≥3 remates": {
+    "n": 15,
+    "acierto": 86.7,
+    "ic90": [
+     72.2,
+     100
+    ],
+    "mercado": 74.4,
+    "cuota_justa": 1.15
+   },
+   "0 remates (control)": {
+    "n": 138,
+    "acierto": 63.0,
+    "ic90": [
+     56.3,
+     69.8
+    ],
+    "mercado": 61.7,
+    "cuota_justa": 1.59
+   }
+  },
+  "test_subgrupo_mercado70": {
+   "con_filtro": [
+    15,
+    86.7
+   ],
+   "resto": [
+    48,
+    70.8
+   ],
+   "p_valor_fisher": 0.189,
+   "nota": "10 reglas x 4 minutos probadas: con Bonferroni haría falta p < 0.00125"
+  },
+  "calibracion_biblioteca+mercado+directo": [
+   {
+    "rango": "38-55",
+    "n": 192,
+    "predicho": 51.2,
+    "real": 58.9
+   },
+   {
+    "rango": "55-59",
+    "n": 192,
+    "predicho": 57.4,
+    "real": 58.3
+   },
+   {
+    "rango": "59-64",
+    "n": 191,
+    "predicho": 61.6,
+    "real": 61.3
+   },
+   {
+    "rango": "64-68",
+    "n": 192,
+    "predicho": 65.7,
+    "real": 59.4
+   },
+   {
+    "rango": "68-88",
+    "n": 192,
+    "predicho": 73.1,
+    "real": 70.8
+   }
+  ],
+  "max_prob_real_observada_top5": 78.7
+ },
+ "min12": {
+  "casos": 905,
+  "real": 59.4,
+  "mercado_esperaba": 60.6,
+  "modelos": {
+   "biblioteca": {
+    "logloss": 0.6776,
+    "auc": 0.521
+   },
+   "mercado": {
+    "logloss": 0.671,
+    "auc": 0.545
+   },
+   "biblioteca+mercado": {
+    "logloss": 0.6756,
+    "auc": 0.538
+   },
+   "biblioteca+directo": {
+    "logloss": 0.6857,
+    "auc": 0.502
+   },
+   "mercado+directo": {
+    "logloss": 0.6791,
+    "auc": 0.515
+   },
+   "biblioteca+mercado+directo": {
+    "logloss": 0.6834,
+    "auc": 0.518
+   },
+   "P: mercado+bib1": {
+    "logloss": 0.6702,
+    "auc": 0.558
+   },
+   "P: mercado+bib1+directo3": {
+    "logloss": 0.6734,
+    "auc": 0.542
+   },
+   "P: bib1+directo3": {
+    "logloss": 0.677,
+    "auc": 0.517
+   },
+   "mercado_crudo": {
+    "logloss": 0.6699,
+    "auc": 0.557
+   }
+  },
+  "incremental": {
+   "directo sobre biblioteca (lo que hace el usuario)": {
+    "mejora_logloss": -0.0081,
+    "ic90": [
+     -0.0129,
+     -0.0034
+    ]
+   },
+   "biblioteca sobre la cuota": {
+    "mejora_logloss": -0.0047,
+    "ic90": [
+     -0.0094,
+     0.0003
+    ]
+   },
+   "directo sobre biblioteca+cuota": {
+    "mejora_logloss": -0.0078,
+    "ic90": [
+     -0.0121,
+     -0.0032
+    ]
+   },
+   "directo sobre la cuota": {
+    "mejora_logloss": -0.0081,
+    "ic90": [
+     -0.0123,
+     -0.0039
+    ]
+   },
+   "P: biblioteca(1 número) sobre cuota cruda": {
+    "mejora_logloss": -0.0002,
+    "ic90": [
+     -0.0027,
+     0.0021
+    ]
+   },
+   "P: directo(3 números) sobre cuota+biblioteca": {
+    "mejora_logloss": -0.0032,
+    "ic90": [
+     -0.0063,
+     -0.0003
+    ]
+   }
+  },
+  "selecciones": {
+   "mercado_crudo top5%": {
+    "n": 45,
+    "acierto": 75.6,
+    "ic90": [
+     65.0,
+     86.1
+    ],
+    "modelo": 73.2,
+    "mercado": 73.2,
+    "cuota_justa": 1.32
+   },
+   "mercado_crudo top10%": {
+    "n": 90,
+    "acierto": 68.9,
+    "ic90": [
+     60.9,
+     76.9
+    ],
+    "modelo": 70.3,
+    "mercado": 70.3,
+    "cuota_justa": 1.45
+   },
+   "mercado_crudo top20%": {
+    "n": 181,
+    "acierto": 68.0,
+    "ic90": [
+     62.3,
+     73.7
+    ],
+    "modelo": 67.7,
+    "mercado": 67.7,
+    "cuota_justa": 1.47
+   },
+   "biblioteca top5%": {
+    "n": 45,
+    "acierto": 62.2,
+    "ic90": [
+     50.3,
+     74.1
+    ],
+    "modelo": 69.8,
+    "mercado": 62.9,
+    "cuota_justa": 1.61
+   },
+   "biblioteca top10%": {
+    "n": 90,
+    "acierto": 62.2,
+    "ic90": [
+     53.8,
+     70.6
+    ],
+    "modelo": 68.3,
+    "mercado": 63.2,
+    "cuota_justa": 1.61
+   },
+   "biblioteca top20%": {
+    "n": 181,
+    "acierto": 62.4,
+    "ic90": [
+     56.5,
+     68.4
+    ],
+    "modelo": 66.5,
+    "mercado": 63.3,
+    "cuota_justa": 1.6
+   },
+   "mercado top5%": {
+    "n": 45,
+    "acierto": 73.3,
+    "ic90": [
+     62.5,
+     84.2
+    ],
+    "modelo": 73.1,
+    "mercado": 73.0,
+    "cuota_justa": 1.36
+   },
+   "mercado top10%": {
+    "n": 90,
+    "acierto": 67.8,
+    "ic90": [
+     59.7,
+     75.9
+    ],
+    "modelo": 70.1,
+    "mercado": 70.0,
+    "cuota_justa": 1.48
+   },
+   "mercado top20%": {
+    "n": 181,
+    "acierto": 66.9,
+    "ic90": [
+     61.1,
+     72.6
+    ],
+    "modelo": 67.3,
+    "mercado": 67.5,
+    "cuota_justa": 1.5
+   },
+   "biblioteca+mercado top5%": {
+    "n": 45,
+    "acierto": 73.3,
+    "ic90": [
+     62.5,
+     84.2
+    ],
+    "modelo": 74.5,
+    "mercado": 71.5,
+    "cuota_justa": 1.36
+   },
+   "biblioteca+mercado top10%": {
+    "n": 90,
+    "acierto": 65.6,
+    "ic90": [
+     57.3,
+     73.8
+    ],
+    "modelo": 72.0,
+    "mercado": 69.0,
+    "cuota_justa": 1.53
+   },
+   "biblioteca+mercado top20%": {
+    "n": 181,
+    "acierto": 64.6,
+    "ic90": [
+     58.8,
+     70.5
+    ],
+    "modelo": 69.2,
+    "mercado": 66.1,
+    "cuota_justa": 1.55
+   },
+   "biblioteca+directo top5%": {
+    "n": 45,
+    "acierto": 51.1,
+    "ic90": [
+     38.9,
+     63.4
+    ],
+    "modelo": 72.9,
+    "mercado": 62.8,
+    "cuota_justa": 1.96
+   },
+   "biblioteca+directo top10%": {
+    "n": 90,
+    "acierto": 57.8,
+    "ic90": [
+     49.2,
+     66.3
+    ],
+    "modelo": 70.8,
+    "mercado": 63.0,
+    "cuota_justa": 1.73
+   },
+   "biblioteca+directo top20%": {
+    "n": 181,
+    "acierto": 61.3,
+    "ic90": [
+     55.4,
+     67.3
+    ],
+    "modelo": 68.6,
+    "mercado": 62.7,
+    "cuota_justa": 1.63
+   },
+   "mercado+directo top5%": {
+    "n": 45,
+    "acierto": 66.7,
+    "ic90": [
+     55.1,
+     78.2
+    ],
+    "modelo": 74.3,
+    "mercado": 71.4,
+    "cuota_justa": 1.5
+   },
+   "mercado+directo top10%": {
+    "n": 90,
+    "acierto": 62.2,
+    "ic90": [
+     53.8,
+     70.6
+    ],
+    "modelo": 71.9,
+    "mercado": 68.6,
+    "cuota_justa": 1.61
+   },
+   "mercado+directo top20%": {
+    "n": 181,
+    "acierto": 63.5,
+    "ic90": [
+     57.7,
+     69.4
+    ],
+    "modelo": 69.0,
+    "mercado": 66.4,
+    "cuota_justa": 1.57
+   },
+   "biblioteca+mercado+directo top5%": {
+    "n": 45,
+    "acierto": 60.0,
+    "ic90": [
+     48.0,
+     72.0
+    ],
+    "modelo": 75.6,
+    "mercado": 69.3,
+    "cuota_justa": 1.67
+   },
+   "biblioteca+mercado+directo top10%": {
+    "n": 90,
+    "acierto": 65.6,
+    "ic90": [
+     57.3,
+     73.8
+    ],
+    "modelo": 73.5,
+    "mercado": 67.4,
+    "cuota_justa": 1.53
+   },
+   "biblioteca+mercado+directo top20%": {
+    "n": 181,
+    "acierto": 65.2,
+    "ic90": [
+     59.4,
+     71.0
+    ],
+    "modelo": 70.5,
+    "mercado": 65.7,
+    "cuota_justa": 1.53
+   },
+   "P: mercado+bib1 top5%": {
+    "n": 45,
+    "acierto": 71.1,
+    "ic90": [
+     60.0,
+     82.2
+    ],
+    "modelo": 73.3,
+    "mercado": 72.9,
+    "cuota_justa": 1.41
+   },
+   "P: mercado+bib1 top10%": {
+    "n": 90,
+    "acierto": 65.6,
+    "ic90": [
+     57.3,
+     73.8
+    ],
+    "modelo": 70.3,
+    "mercado": 69.9,
+    "cuota_justa": 1.53
+   },
+   "P: mercado+bib1 top20%": {
+    "n": 181,
+    "acierto": 67.4,
+    "ic90": [
+     61.7,
+     73.1
+    ],
+    "modelo": 67.6,
+    "mercado": 67.4,
+    "cuota_justa": 1.48
+   },
+   "P: mercado+bib1+directo3 top5%": {
+    "n": 45,
+    "acierto": 71.1,
+    "ic90": [
+     60.0,
+     82.2
+    ],
+    "modelo": 73.7,
+    "mercado": 72.3,
+    "cuota_justa": 1.41
+   },
+   "P: mercado+bib1+directo3 top10%": {
+    "n": 90,
+    "acierto": 66.7,
+    "ic90": [
+     58.5,
+     74.8
+    ],
+    "modelo": 71.4,
+    "mercado": 69.1,
+    "cuota_justa": 1.5
+   },
+   "P: mercado+bib1+directo3 top20%": {
+    "n": 181,
+    "acierto": 66.3,
+    "ic90": [
+     60.5,
+     72.1
+    ],
+    "modelo": 68.6,
+    "mercado": 66.8,
+    "cuota_justa": 1.51
+   },
+   "P: bib1+directo3 top5%": {
+    "n": 45,
+    "acierto": 66.7,
+    "ic90": [
+     55.1,
+     78.2
+    ],
+    "modelo": 68.4,
+    "mercado": 63.9,
+    "cuota_justa": 1.5
+   },
+   "P: bib1+directo3 top10%": {
+    "n": 90,
+    "acierto": 62.2,
+    "ic90": [
+     53.8,
+     70.6
+    ],
+    "modelo": 67.1,
+    "mercado": 63.0,
+    "cuota_justa": 1.61
+   },
+   "P: bib1+directo3 top20%": {
+    "n": 181,
+    "acierto": 63.0,
+    "ic90": [
+     57.1,
+     68.9
+    ],
+    "modelo": 65.6,
+    "mercado": 62.6,
+    "cuota_justa": 1.59
+   }
+  },
+  "reglas": {
+   "biblioteca tercio alto": {
+    "n": 302,
+    "acierto": 62.6,
+    "ic90": [
+     58.0,
+     67.2
+    ],
+    "mercado": 62.7,
+    "cuota_justa": 1.6
+   },
+   "biblioteca 10 % alto": {
+    "n": 91,
+    "acierto": 62.6,
+    "ic90": [
+     54.3,
+     71.0
+    ],
+    "mercado": 64.4,
+    "cuota_justa": 1.6
+   },
+   "biblioteca tercio alto + ≥3 remates (≥1 a puerta)": {
+    "n": 86,
+    "acierto": 67.4,
+    "ic90": [
+     59.1,
+     75.8
+    ],
+    "mercado": 64.2,
+    "cuota_justa": 1.48
+   },
+   "biblioteca tercio alto + ≥5 remates": {
+    "n": 36,
+    "acierto": 58.3,
+    "ic90": [
+     44.8,
+     71.8
+    ],
+    "mercado": 66.2,
+    "cuota_justa": 1.71
+   },
+   "biblioteca tercio alto + ≥2 córners + ≥3 remates": {
+    "n": 55,
+    "acierto": 67.3,
+    "ic90": [
+     56.9,
+     77.7
+    ],
+    "mercado": 63.8,
+    "cuota_justa": 1.49
+   },
+   "biblioteca 10 % alto + ≥3 remates": {
+    "n": 42,
+    "acierto": 64.3,
+    "ic90": [
+     52.1,
+     76.4
+    ],
+    "mercado": 64.8,
+    "cuota_justa": 1.56
+   },
+   "biblioteca tercio alto + mercado ≥ 65 % + ≥3 remates": {
+    "n": 35,
+    "acierto": 65.7,
+    "ic90": [
+     52.5,
+     78.9
+    ],
+    "mercado": 69.4,
+    "cuota_justa": 1.52
+   },
+   "mercado ≥ 70 %": {
+    "n": 34,
+    "acierto": 76.5,
+    "ic90": [
+     64.5,
+     88.4
+    ],
+    "mercado": 74.4,
+    "cuota_justa": 1.31
+   },
+   "mercado ≥ 70 % + biblioteca tercio alto + ≥3 remates": {
+    "n": 12,
+    "acierto": 91.7,
+    "ic90": [
+     78.5,
+     100
+    ],
+    "mercado": 74.3,
+    "cuota_justa": 1.09
+   },
+   "0 remates (control)": {
+    "n": 82,
+    "acierto": 57.3,
+    "ic90": [
+     48.3,
+     66.3
+    ],
+    "mercado": 59.6,
+    "cuota_justa": 1.74
+   }
+  },
+  "test_subgrupo_mercado70": {
+   "con_filtro": [
+    12,
+    91.7
+   ],
+   "resto": [
+    22,
+    68.2
+   ],
+   "p_valor_fisher": 0.13,
+   "nota": "10 reglas x 4 minutos probadas: con Bonferroni haría falta p < 0.00125"
+  },
+  "calibracion_biblioteca+mercado+directo": [
+   {
+    "rango": "36-53",
+    "n": 181,
+    "predicho": 49.1,
+    "real": 59.1
+   },
+   {
+    "rango": "53-57",
+    "n": 181,
+    "predicho": 55.2,
+    "real": 56.4
+   },
+   {
+    "rango": "57-61",
+    "n": 181,
+    "predicho": 59.3,
+    "real": 59.1
+   },
+   {
+    "rango": "61-66",
+    "n": 181,
+    "predicho": 63.6,
+    "real": 57.5
+   },
+   {
+    "rango": "66-82",
+    "n": 181,
+    "predicho": 70.5,
+    "real": 65.2
+   }
+  ],
+  "max_prob_real_observada_top5": 75.6
+ },
+ "min15": {
+  "casos": 839,
+  "real": 56.3,
+  "mercado_esperaba": 57.3,
+  "modelos": {
+   "biblioteca": {
+    "logloss": 0.6898,
+    "auc": 0.511
+   },
+   "mercado": {
+    "logloss": 0.6814,
+    "auc": 0.542
+   },
+   "biblioteca+mercado": {
+    "logloss": 0.6877,
+    "auc": 0.531
+   },
+   "biblioteca+directo": {
+    "logloss": 0.6983,
+    "auc": 0.49
+   },
+   "mercado+directo": {
+    "logloss": 0.6902,
+    "auc": 0.506
+   },
+   "biblioteca+mercado+directo": {
+    "logloss": 0.6963,
+    "auc": 0.505
+   },
+   "P: mercado+bib1": {
+    "logloss": 0.6808,
+    "auc": 0.552
+   },
+   "P: mercado+bib1+directo3": {
+    "logloss": 0.6837,
+    "auc": 0.539
+   },
+   "P: bib1+directo3": {
+    "logloss": 0.6873,
+    "auc": 0.52
+   },
+   "mercado_crudo": {
+    "logloss": 0.6801,
+    "auc": 0.554
+   }
+  },
+  "incremental": {
+   "directo sobre biblioteca (lo que hace el usuario)": {
+    "mejora_logloss": -0.0085,
+    "ic90": [
+     -0.0137,
+     -0.0033
+    ]
+   },
+   "biblioteca sobre la cuota": {
+    "mejora_logloss": -0.0063,
+    "ic90": [
+     -0.0114,
+     -0.0014
+    ]
+   },
+   "directo sobre biblioteca+cuota": {
+    "mejora_logloss": -0.0086,
+    "ic90": [
+     -0.0135,
+     -0.004
+    ]
+   },
+   "directo sobre la cuota": {
+    "mejora_logloss": -0.0088,
+    "ic90": [
+     -0.0133,
+     -0.0043
+    ]
+   },
+   "P: biblioteca(1 número) sobre cuota cruda": {
+    "mejora_logloss": -0.0006,
+    "ic90": [
+     -0.0029,
+     0.0016
+    ]
+   },
+   "P: directo(3 números) sobre cuota+biblioteca": {
+    "mejora_logloss": -0.0029,
+    "ic90": [
+     -0.0062,
+     0.0004
+    ]
+   }
+  },
+  "selecciones": {
+   "mercado_crudo top5%": {
+    "n": 41,
+    "acierto": 73.2,
+    "ic90": [
+     61.8,
+     84.6
+    ],
+    "modelo": 70.1,
+    "mercado": 70.1,
+    "cuota_justa": 1.37
+   },
+   "mercado_crudo top10%": {
+    "n": 83,
+    "acierto": 67.5,
+    "ic90": [
+     59.0,
+     75.9
+    ],
+    "modelo": 67.1,
+    "mercado": 67.1,
+    "cuota_justa": 1.48
+   },
+   "mercado_crudo top20%": {
+    "n": 167,
+    "acierto": 65.3,
+    "ic90": [
+     59.2,
+     71.3
+    ],
+    "modelo": 64.4,
+    "mercado": 64.4,
+    "cuota_justa": 1.53
+   },
+   "biblioteca top5%": {
+    "n": 41,
+    "acierto": 51.2,
+    "ic90": [
+     38.4,
+     64.1
+    ],
+    "modelo": 66.6,
+    "mercado": 60.3,
+    "cuota_justa": 1.95
+   },
+   "biblioteca top10%": {
+    "n": 83,
+    "acierto": 54.2,
+    "ic90": [
+     45.2,
+     63.2
+    ],
+    "modelo": 65.0,
+    "mercado": 60.1,
+    "cuota_justa": 1.84
+   },
+   "biblioteca top20%": {
+    "n": 167,
+    "acierto": 58.7,
+    "ic90": [
+     52.4,
+     65.0
+    ],
+    "modelo": 63.2,
+    "mercado": 60.0,
+    "cuota_justa": 1.7
+   },
+   "mercado top5%": {
+    "n": 41,
+    "acierto": 73.2,
+    "ic90": [
+     61.8,
+     84.6
+    ],
+    "modelo": 70.2,
+    "mercado": 69.8,
+    "cuota_justa": 1.37
+   },
+   "mercado top10%": {
+    "n": 83,
+    "acierto": 62.7,
+    "ic90": [
+     53.9,
+     71.4
+    ],
+    "modelo": 67.1,
+    "mercado": 66.8,
+    "cuota_justa": 1.6
+   },
+   "mercado top20%": {
+    "n": 167,
+    "acierto": 64.1,
+    "ic90": [
+     58.0,
+     70.2
+    ],
+    "modelo": 64.1,
+    "mercado": 64.3,
+    "cuota_justa": 1.56
+   },
+   "biblioteca+mercado top5%": {
+    "n": 41,
+    "acierto": 65.9,
+    "ic90": [
+     53.7,
+     78.0
+    ],
+    "modelo": 71.6,
+    "mercado": 68.6,
+    "cuota_justa": 1.52
+   },
+   "biblioteca+mercado top10%": {
+    "n": 83,
+    "acierto": 59.0,
+    "ic90": [
+     50.2,
+     67.9
+    ],
+    "modelo": 68.9,
+    "mercado": 65.4,
+    "cuota_justa": 1.69
+   },
+   "biblioteca+mercado top20%": {
+    "n": 167,
+    "acierto": 59.3,
+    "ic90": [
+     53.0,
+     65.5
+    ],
+    "modelo": 66.0,
+    "mercado": 63.0,
+    "cuota_justa": 1.69
+   },
+   "biblioteca+directo top5%": {
+    "n": 41,
+    "acierto": 48.8,
+    "ic90": [
+     35.9,
+     61.6
+    ],
+    "modelo": 70.4,
+    "mercado": 59.7,
+    "cuota_justa": 2.05
+   },
+   "biblioteca+directo top10%": {
+    "n": 83,
+    "acierto": 56.6,
+    "ic90": [
+     47.7,
+     65.6
+    ],
+    "modelo": 67.9,
+    "mercado": 59.8,
+    "cuota_justa": 1.77
+   },
+   "biblioteca+directo top20%": {
+    "n": 167,
+    "acierto": 55.7,
+    "ic90": [
+     49.4,
+     62.0
+    ],
+    "modelo": 65.3,
+    "mercado": 59.3,
+    "cuota_justa": 1.8
+   },
+   "mercado+directo top5%": {
+    "n": 41,
+    "acierto": 65.9,
+    "ic90": [
+     53.7,
+     78.0
+    ],
+    "modelo": 71.6,
+    "mercado": 68.3,
+    "cuota_justa": 1.52
+   },
+   "mercado+directo top10%": {
+    "n": 83,
+    "acierto": 65.1,
+    "ic90": [
+     56.5,
+     73.7
+    ],
+    "modelo": 68.8,
+    "mercado": 65.2,
+    "cuota_justa": 1.54
+   },
+   "mercado+directo top20%": {
+    "n": 167,
+    "acierto": 58.7,
+    "ic90": [
+     52.4,
+     65.0
+    ],
+    "modelo": 65.7,
+    "mercado": 63.1,
+    "cuota_justa": 1.7
+   },
+   "biblioteca+mercado+directo top5%": {
+    "n": 41,
+    "acierto": 61.0,
+    "ic90": [
+     48.4,
+     73.5
+    ],
+    "modelo": 73.2,
+    "mercado": 65.8,
+    "cuota_justa": 1.64
+   },
+   "biblioteca+mercado+directo top10%": {
+    "n": 83,
+    "acierto": 57.8,
+    "ic90": [
+     48.9,
+     66.7
+    ],
+    "modelo": 70.4,
+    "mercado": 64.3,
+    "cuota_justa": 1.73
+   },
+   "biblioteca+mercado+directo top20%": {
+    "n": 167,
+    "acierto": 59.9,
+    "ic90": [
+     53.6,
+     66.1
+    ],
+    "modelo": 67.2,
+    "mercado": 62.3,
+    "cuota_justa": 1.67
+   },
+   "P: mercado+bib1 top5%": {
+    "n": 41,
+    "acierto": 68.3,
+    "ic90": [
+     56.3,
+     80.2
+    ],
+    "modelo": 70.3,
+    "mercado": 69.9,
+    "cuota_justa": 1.46
+   },
+   "P: mercado+bib1 top10%": {
+    "n": 83,
+    "acierto": 61.4,
+    "ic90": [
+     52.7,
+     70.2
+    ],
+    "modelo": 67.1,
+    "mercado": 66.7,
+    "cuota_justa": 1.63
+   },
+   "P: mercado+bib1 top20%": {
+    "n": 167,
+    "acierto": 64.1,
+    "ic90": [
+     58.0,
+     70.2
+    ],
+    "modelo": 64.4,
+    "mercado": 64.2,
+    "cuota_justa": 1.56
+   },
+   "P: mercado+bib1+directo3 top5%": {
+    "n": 41,
+    "acierto": 73.2,
+    "ic90": [
+     61.8,
+     84.6
+    ],
+    "modelo": 70.6,
+    "mercado": 68.6,
+    "cuota_justa": 1.37
+   },
+   "P: mercado+bib1+directo3 top10%": {
+    "n": 83,
+    "acierto": 66.3,
+    "ic90": [
+     57.7,
+     74.8
+    ],
+    "modelo": 68.1,
+    "mercado": 65.7,
+    "cuota_justa": 1.51
+   },
+   "P: mercado+bib1+directo3 top20%": {
+    "n": 167,
+    "acierto": 62.3,
+    "ic90": [
+     56.1,
+     68.4
+    ],
+    "modelo": 65.4,
+    "mercado": 63.6,
+    "cuota_justa": 1.61
+   },
+   "P: bib1+directo3 top5%": {
+    "n": 41,
+    "acierto": 58.5,
+    "ic90": [
+     45.9,
+     71.2
+    ],
+    "modelo": 65.4,
+    "mercado": 59.7,
+    "cuota_justa": 1.71
+   },
+   "P: bib1+directo3 top10%": {
+    "n": 83,
+    "acierto": 61.4,
+    "ic90": [
+     52.7,
+     70.2
+    ],
+    "modelo": 63.8,
+    "mercado": 60.0,
+    "cuota_justa": 1.63
+   },
+   "P: bib1+directo3 top20%": {
+    "n": 167,
+    "acierto": 61.1,
+    "ic90": [
+     54.9,
+     67.3
+    ],
+    "modelo": 62.1,
+    "mercado": 59.2,
+    "cuota_justa": 1.64
+   }
+  },
+  "reglas": {
+   "biblioteca tercio alto": {
+    "n": 280,
+    "acierto": 59.3,
+    "ic90": [
+     54.5,
+     64.1
+    ],
+    "mercado": 59.3,
+    "cuota_justa": 1.69
+   },
+   "biblioteca 10 % alto": {
+    "n": 84,
+    "acierto": 58.3,
+    "ic90": [
+     49.5,
+     67.2
+    ],
+    "mercado": 61.3,
+    "cuota_justa": 1.71
+   },
+   "biblioteca tercio alto + ≥3 remates (≥1 a puerta)": {
+    "n": 117,
+    "acierto": 59.8,
+    "ic90": [
+     52.4,
+     67.3
+    ],
+    "mercado": 60.5,
+    "cuota_justa": 1.67
+   },
+   "biblioteca tercio alto + ≥5 remates": {
+    "n": 56,
+    "acierto": 62.5,
+    "ic90": [
+     51.9,
+     73.1
+    ],
+    "mercado": 61.6,
+    "cuota_justa": 1.6
+   },
+   "biblioteca tercio alto + ≥2 córners + ≥3 remates": {
+    "n": 86,
+    "acierto": 60.5,
+    "ic90": [
+     51.8,
+     69.1
+    ],
+    "mercado": 59.9,
+    "cuota_justa": 1.65
+   },
+   "biblioteca 10 % alto + ≥3 remates": {
+    "n": 53,
+    "acierto": 60.4,
+    "ic90": [
+     49.3,
+     71.4
+    ],
+    "mercado": 61.9,
+    "cuota_justa": 1.66
+   },
+   "biblioteca tercio alto + mercado ≥ 65 % + ≥3 remates": {
+    "n": 24,
+    "acierto": 70.8,
+    "ic90": [
+     55.6,
+     86.1
+    ],
+    "mercado": 69.9,
+    "cuota_justa": 1.41
+   },
+   "mercado ≥ 70 %": {
+    "n": 19,
+    "acierto": 78.9,
+    "ic90": [
+     63.6,
+     94.3
+    ],
+    "mercado": 73.1,
+    "cuota_justa": 1.27
+   },
+   "mercado ≥ 70 % + biblioteca tercio alto + ≥3 remates": {
+    "n": 10,
+    "acierto": 90.0,
+    "ic90": [
+     74.4,
+     100
+    ],
+    "mercado": 73.1,
+    "cuota_justa": 1.11
+   },
+   "0 remates (control)": {
+    "n": 47,
+    "acierto": 61.7,
+    "ic90": [
+     50.0,
+     73.4
+    ],
+    "mercado": 56.3,
+    "cuota_justa": 1.62
+   }
+  },
+  "test_subgrupo_mercado70": {
+   "con_filtro": [
+    10,
+    90.0
+   ],
+   "resto": [
+    9,
+    66.7
+   ],
+   "p_valor_fisher": 0.249,
+   "nota": "10 reglas x 4 minutos probadas: con Bonferroni haría falta p < 0.00125"
+  },
+  "calibracion_biblioteca+mercado+directo": [
+   {
+    "rango": "32-50",
+    "n": 168,
+    "predicho": 45.7,
+    "real": 59.5
+   },
+   {
+    "rango": "50-54",
+    "n": 168,
+    "predicho": 52.1,
+    "real": 52.4
+   },
+   {
+    "rango": "54-58",
+    "n": 167,
+    "predicho": 56.2,
+    "real": 54.5
+   },
+   {
+    "rango": "58-63",
+    "n": 168,
+    "predicho": 60.0,
+    "real": 54.8
+   },
+   {
+    "rango": "63-84",
+    "n": 168,
+    "predicho": 67.2,
+    "real": 60.1
+   }
+  ],
+  "max_prob_real_observada_top5": 73.2
+ },
+ "min20": {
+  "casos": 736,
+  "real": 50.1,
+  "mercado_esperaba": 51.6,
+  "modelos": {
+   "biblioteca": {
+    "logloss": 0.6983,
+    "auc": 0.509
+   },
+   "mercado": {
+    "logloss": 0.6884,
+    "auc": 0.548
+   },
+   "biblioteca+mercado": {
+    "logloss": 0.6958,
+    "auc": 0.533
+   },
+   "biblioteca+directo": {
+    "logloss": 0.7105,
+    "auc": 0.479
+   },
+   "mercado+directo": {
+    "logloss": 0.699,
+    "auc": 0.516
+   },
+   "biblioteca+mercado+directo": {
+    "logloss": 0.7069,
+    "auc": 0.512
+   },
+   "P: mercado+bib1": {
+    "logloss": 0.6884,
+    "auc": 0.55
+   },
+   "P: mercado+bib1+directo3": {
+    "logloss": 0.6898,
+    "auc": 0.554
+   },
+   "P: bib1+directo3": {
+    "logloss": 0.694,
+    "auc": 0.524
+   },
+   "mercado_crudo": {
+    "logloss": 0.6877,
+    "auc": 0.554
+   }
+  },
+  "incremental": {
+   "directo sobre biblioteca (lo que hace el usuario)": {
+    "mejora_logloss": -0.0122,
+    "ic90": [
+     -0.018,
+     -0.0067
+    ]
+   },
+   "biblioteca sobre la cuota": {
+    "mejora_logloss": -0.0074,
+    "ic90": [
+     -0.0129,
+     -0.0022
+    ]
+   },
+   "directo sobre biblioteca+cuota": {
+    "mejora_logloss": -0.0111,
+    "ic90": [
+     -0.017,
+     -0.0053
+    ]
+   },
+   "directo sobre la cuota": {
+    "mejora_logloss": -0.0107,
+    "ic90": [
+     -0.016,
+     -0.0053
+    ]
+   },
+   "P: biblioteca(1 número) sobre cuota cruda": {
+    "mejora_logloss": -0.0008,
+    "ic90": [
+     -0.0036,
+     0.0022
+    ]
+   },
+   "P: directo(3 números) sobre cuota+biblioteca": {
+    "mejora_logloss": -0.0014,
+    "ic90": [
+     -0.0052,
+     0.0024
+    ]
+   }
+  },
+  "selecciones": {
+   "mercado_crudo top5%": {
+    "n": 36,
+    "acierto": 69.4,
+    "ic90": [
+     56.8,
+     82.1
+    ],
+    "modelo": 64.4,
+    "mercado": 64.4,
+    "cuota_justa": 1.44
+   },
+   "mercado_crudo top10%": {
+    "n": 73,
+    "acierto": 63.0,
+    "ic90": [
+     53.7,
+     72.3
+    ],
+    "modelo": 61.3,
+    "mercado": 61.3,
+    "cuota_justa": 1.59
+   },
+   "mercado_crudo top20%": {
+    "n": 147,
+    "acierto": 60.5,
+    "ic90": [
+     53.9,
+     67.2
+    ],
+    "modelo": 58.6,
+    "mercado": 58.6,
+    "cuota_justa": 1.65
+   },
+   "biblioteca top5%": {
+    "n": 36,
+    "acierto": 47.2,
+    "ic90": [
+     33.5,
+     60.9
+    ],
+    "modelo": 61.7,
+    "mercado": 55.3,
+    "cuota_justa": 2.12
+   },
+   "biblioteca top10%": {
+    "n": 73,
+    "acierto": 58.9,
+    "ic90": [
+     49.4,
+     68.4
+    ],
+    "modelo": 59.8,
+    "mercado": 54.5,
+    "cuota_justa": 1.7
+   },
+   "biblioteca top20%": {
+    "n": 147,
+    "acierto": 50.3,
+    "ic90": [
+     43.6,
+     57.1
+    ],
+    "modelo": 57.7,
+    "mercado": 54.3,
+    "cuota_justa": 1.99
+   },
+   "mercado top5%": {
+    "n": 36,
+    "acierto": 69.4,
+    "ic90": [
+     56.8,
+     82.1
+    ],
+    "modelo": 65.4,
+    "mercado": 63.4,
+    "cuota_justa": 1.44
+   },
+   "mercado top10%": {
+    "n": 73,
+    "acierto": 60.3,
+    "ic90": [
+     50.9,
+     69.7
+    ],
+    "modelo": 62.1,
+    "mercado": 60.6,
+    "cuota_justa": 1.66
+   },
+   "mercado top20%": {
+    "n": 147,
+    "acierto": 55.8,
+    "ic90": [
+     49.0,
+     62.5
+    ],
+    "modelo": 58.8,
+    "mercado": 58.1,
+    "cuota_justa": 1.79
+   },
+   "biblioteca+mercado top5%": {
+    "n": 36,
+    "acierto": 55.6,
+    "ic90": [
+     41.9,
+     69.2
+    ],
+    "modelo": 67.2,
+    "mercado": 61.8,
+    "cuota_justa": 1.8
+   },
+   "biblioteca+mercado top10%": {
+    "n": 73,
+    "acierto": 53.4,
+    "ic90": [
+     43.8,
+     63.0
+    ],
+    "modelo": 64.3,
+    "mercado": 59.3,
+    "cuota_justa": 1.87
+   },
+   "biblioteca+mercado top20%": {
+    "n": 147,
+    "acierto": 54.4,
+    "ic90": [
+     47.7,
+     61.2
+    ],
+    "modelo": 60.8,
+    "mercado": 56.9,
+    "cuota_justa": 1.84
+   },
+   "biblioteca+directo top5%": {
+    "n": 36,
+    "acierto": 47.2,
+    "ic90": [
+     33.5,
+     60.9
+    ],
+    "modelo": 65.7,
+    "mercado": 53.8,
+    "cuota_justa": 2.12
+   },
+   "biblioteca+directo top10%": {
+    "n": 73,
+    "acierto": 46.6,
+    "ic90": [
+     37.0,
+     56.2
+    ],
+    "modelo": 63.1,
+    "mercado": 53.6,
+    "cuota_justa": 2.15
+   },
+   "biblioteca+directo top20%": {
+    "n": 147,
+    "acierto": 48.3,
+    "ic90": [
+     41.5,
+     55.1
+    ],
+    "modelo": 60.3,
+    "mercado": 53.4,
+    "cuota_justa": 2.07
+   },
+   "mercado+directo top5%": {
+    "n": 36,
+    "acierto": 58.3,
+    "ic90": [
+     44.8,
+     71.8
+    ],
+    "modelo": 66.1,
+    "mercado": 61.3,
+    "cuota_justa": 1.71
+   },
+   "mercado+directo top10%": {
+    "n": 73,
+    "acierto": 52.1,
+    "ic90": [
+     42.4,
+     61.7
+    ],
+    "modelo": 63.6,
+    "mercado": 59.4,
+    "cuota_justa": 1.92
+   },
+   "mercado+directo top20%": {
+    "n": 147,
+    "acierto": 51.0,
+    "ic90": [
+     44.2,
+     57.8
+    ],
+    "modelo": 60.3,
+    "mercado": 56.7,
+    "cuota_justa": 1.96
+   },
+   "biblioteca+mercado+directo top5%": {
+    "n": 36,
+    "acierto": 44.4,
+    "ic90": [
+     30.8,
+     58.1
+    ],
+    "modelo": 68.9,
+    "mercado": 59.4,
+    "cuota_justa": 2.25
+   },
+   "biblioteca+mercado+directo top10%": {
+    "n": 73,
+    "acierto": 45.2,
+    "ic90": [
+     35.6,
+     54.8
+    ],
+    "modelo": 66.1,
+    "mercado": 57.8,
+    "cuota_justa": 2.21
+   },
+   "biblioteca+mercado+directo top20%": {
+    "n": 147,
+    "acierto": 52.4,
+    "ic90": [
+     45.6,
+     59.2
+    ],
+    "modelo": 62.6,
+    "mercado": 56.2,
+    "cuota_justa": 1.91
+   },
+   "P: mercado+bib1 top5%": {
+    "n": 36,
+    "acierto": 63.9,
+    "ic90": [
+     50.7,
+     77.1
+    ],
+    "modelo": 65.5,
+    "mercado": 64.2,
+    "cuota_justa": 1.57
+   },
+   "P: mercado+bib1 top10%": {
+    "n": 73,
+    "acierto": 54.8,
+    "ic90": [
+     45.2,
+     64.4
+    ],
+    "modelo": 61.8,
+    "mercado": 60.9,
+    "cuota_justa": 1.83
+   },
+   "P: mercado+bib1 top20%": {
+    "n": 147,
+    "acierto": 59.2,
+    "ic90": [
+     52.5,
+     65.9
+    ],
+    "modelo": 58.7,
+    "mercado": 58.5,
+    "cuota_justa": 1.69
+   },
+   "P: mercado+bib1+directo3 top5%": {
+    "n": 36,
+    "acierto": 55.6,
+    "ic90": [
+     41.9,
+     69.2
+    ],
+    "modelo": 66.4,
+    "mercado": 62.7,
+    "cuota_justa": 1.8
+   },
+   "P: mercado+bib1+directo3 top10%": {
+    "n": 73,
+    "acierto": 57.5,
+    "ic90": [
+     48.0,
+     67.1
+    ],
+    "modelo": 63.2,
+    "mercado": 60.2,
+    "cuota_justa": 1.74
+   },
+   "P: mercado+bib1+directo3 top20%": {
+    "n": 147,
+    "acierto": 59.2,
+    "ic90": [
+     52.5,
+     65.9
+    ],
+    "modelo": 59.9,
+    "mercado": 57.6,
+    "cuota_justa": 1.69
+   },
+   "P: bib1+directo3 top5%": {
+    "n": 36,
+    "acierto": 47.2,
+    "ic90": [
+     33.5,
+     60.9
+    ],
+    "modelo": 59.6,
+    "mercado": 53.8,
+    "cuota_justa": 2.12
+   },
+   "P: bib1+directo3 top10%": {
+    "n": 73,
+    "acierto": 58.9,
+    "ic90": [
+     49.4,
+     68.4
+    ],
+    "modelo": 57.9,
+    "mercado": 53.7,
+    "cuota_justa": 1.7
+   },
+   "P: bib1+directo3 top20%": {
+    "n": 147,
+    "acierto": 55.8,
+    "ic90": [
+     49.0,
+     62.5
+    ],
+    "modelo": 56.2,
+    "mercado": 53.1,
+    "cuota_justa": 1.79
+   }
+  },
+  "reglas": {
+   "biblioteca tercio alto": {
+    "n": 246,
+    "acierto": 53.3,
+    "ic90": [
+     48.0,
+     58.5
+    ],
+    "mercado": 53.6,
+    "cuota_justa": 1.88
+   },
+   "biblioteca 10 % alto": {
+    "n": 74,
+    "acierto": 54.1,
+    "ic90": [
+     44.5,
+     63.6
+    ],
+    "mercado": 55.5,
+    "cuota_justa": 1.85
+   },
+   "biblioteca tercio alto + ≥3 remates (≥1 a puerta)": {
+    "n": 144,
+    "acierto": 53.5,
+    "ic90": [
+     46.6,
+     60.3
+    ],
+    "mercado": 53.8,
+    "cuota_justa": 1.87
+   },
+   "biblioteca tercio alto + ≥5 remates": {
+    "n": 98,
+    "acierto": 56.1,
+    "ic90": [
+     47.9,
+     64.4
+    ],
+    "mercado": 54.9,
+    "cuota_justa": 1.78
+   },
+   "biblioteca tercio alto + ≥2 córners + ≥3 remates": {
+    "n": 128,
+    "acierto": 55.5,
+    "ic90": [
+     48.2,
+     62.7
+    ],
+    "mercado": 53.6,
+    "cuota_justa": 1.8
+   },
+   "biblioteca 10 % alto + ≥3 remates": {
+    "n": 59,
+    "acierto": 54.2,
+    "ic90": [
+     43.6,
+     64.9
+    ],
+    "mercado": 55.7,
+    "cuota_justa": 1.84
+   },
+   "biblioteca tercio alto + mercado ≥ 65 % + ≥3 remates": {
+    "n": 10,
+    "acierto": 90.0,
+    "ic90": [
+     74.4,
+     100
+    ],
+    "mercado": 67.5,
+    "cuota_justa": 1.11
+   },
+   "0 remates (control)": {
+    "n": 9,
+    "acierto": 77.8,
+    "ic90": [
+     55.0,
+     100
+    ],
+    "mercado": 49.7,
+    "cuota_justa": 1.29
+   }
+  },
+  "calibracion_biblioteca+mercado+directo": [
+   {
+    "rango": "24-42",
+    "n": 148,
+    "predicho": 38.4,
+    "real": 49.3
+   },
+   {
+    "rango": "42-47",
+    "n": 148,
+    "predicho": 45.0,
+    "real": 49.3
+   },
+   {
+    "rango": "47-51",
+    "n": 148,
+    "predicho": 49.2,
+    "real": 52.0
+   },
+   {
+    "rango": "51-57",
+    "n": 148,
+    "predicho": 53.8,
+    "real": 48.6
+   },
+   {
+    "rango": "57-80",
+    "n": 148,
+    "predicho": 62.5,
+    "real": 52.7
+   }
+  ],
+  "max_prob_real_observada_top5": 69.4
+ }
+}
