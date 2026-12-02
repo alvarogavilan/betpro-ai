@@ -39,6 +39,11 @@ def calc(estr, fase=("ciego",)):
                 meses_eur={str(k): [round(v.eur), round(v.esp), int(v.n)] for k, v in M_.iterrows()},
                 d={str(k.date()): [int(v.n), int(v.g), round(v.eur)] for k, v in D.iterrows()})
 R = {k: calc(v) for k, v in CART.items()}
+G = pd.read_csv("../sin_api/libro_ciego_empates_lgb.csv", parse_dates=["fecha"])
+G = pd.DataFrame(dict(fecha=G.fecha, estrategia="GRATIS_EMPATE", cuota=G.cuota_b365_apertura, gano=(G.resultado == "ganada").astype(int), pnl=G.pnl_eur / 100, ev=G.valor, clave=G.partido + G.fecha.astype(str), fase="ciego"))
+edge["GRATIS_EMPATE"] = 0.012   # mitad del CLV medido a ciegas (+2,46 %), por prudencia
+L = pd.concat([L, G], ignore_index=True)
+R["Picks gratis sin API (empates a la apertura)"] = calc(["GRATIS_EMPATE"])
 R["Empates 2019-2026 (histórico largo)"] = calc(["F_EMPATE"], ("pre", "ciego"))
 for k, r in R.items():
     print(f"{k:40s} {r['apuestas']:5d} ap · real {r['real']:+7d} € ({r['roi_real']:+.1f} %) · esperado {r['esperado']:+6d} € ({r['roi_esperado']:+.2f} %) · "
