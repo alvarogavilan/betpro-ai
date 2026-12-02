@@ -32,10 +32,31 @@ export function liquidarPicks(activos, hist, hoyIso, stake = stakeEur('GRATIS_EM
     const r = idx.get(`${p.fecha}|${p.local}|${p.visitante}`);
     if (r && r.FTHG !== '' && r.FTAG !== '' && r.FTHG != null) {
       const gano = Number(r.FTHG) === Number(r.FTAG);
-      cerrados.push({ ...p, gano, goles: `${r.FTHG}-${r.FTAG}`, pnl: gano ? Math.round(stake * (p.cuota - 1) * 100) / 100 : -stake });
+      cerrados.push({ ...p, gano, goles: `${r.FTHG}-${r.FTAG}`, pnl: p.papel ? 0 : (gano ? Math.round(stake * (p.cuota - 1) * 100) / 100 : -stake), clv: clvCierre(p.cuota, r) });
     } else if (p.fecha >= addDias(hoyIso, -10)) quedan.push(p);
   }
   return { quedan, cerrados };
+}
+/** Valor frente al precio justo de cierre (Pinnacle, si no Betfair, si no la media): cuota × p_justa(empate) − 1. */
+export function clvCierre(cuota, r) {
+  for (const [h, d, a] of [['PSCH', 'PSCD', 'PSCA'], ['BFECH', 'BFECD', 'BFECA'], ['AvgCH', 'AvgCD', 'AvgCA']]) {
+    const H = Number(r[h]), Dd = Number(r[d]), A = Number(r[a]);
+    if (H > 1 && Dd > 1 && A > 1) { const q = 1 / H + 1 / Dd + 1 / A; return Math.round((cuota * (1 / Dd) / q - 1) * 10000) / 10000; }
+  }
+  return null;
+}
+/** Aprende de los fallos: pausa el método si deja de ganar a la cuota de cierre y saca las ligas donde pierde. */
+export function aprender(historial) {
+  const con = historial.filter((x) => x.clv != null);
+  const ult = con.slice(-60), n = ult.length;
+  const media = n ? ult.reduce((a, x) => a + x.clv, 0) / n : 0;
+  const sd = n > 1 ? Math.sqrt(ult.reduce((a, x) => a + (x.clv - media) ** 2, 0) / (n - 1)) : 0;
+  const se = n ? sd / Math.sqrt(n) : 0;
+  const pausa = n >= 30 && media + se < 0;                       // claramente por debajo del cierre
+  const porLiga = {};
+  for (const x of con) (porLiga[x.liga] ||= []).push(x.clv);
+  const ligasFuera = Object.entries(porLiga).filter(([, v]) => v.length >= 12 && v.reduce((a, b) => a + b, 0) / v.length < -0.01).map(([k]) => k).sort();
+  return { n, media: Math.round(media * 10000) / 10000, pausa, ligasFuera };
 }
 export function addDias(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
 export function hoyMadrid(d = new Date()) {
@@ -67,21 +88,30 @@ async function main() {
     const t = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, parse_mode: 'HTML' }) });
     console.log((await t.json().catch(() => ({}))).ok ? 'Telegram: enviado' : 'Telegram: ERROR');
   };
-  st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 };
+  st.activos ||= []; st.balance ||= { n: 0, ganadas: 0, eur: 0 }; st.historial ||= [];
+  const ap = aprender(st.historial);
   for (const p of nv) {
-    await enviar(mensajePick(p));
+    // si el método está en pausa o la liga está fuera, se sigue en papel (sin mandar) para poder volver cuando mejore
+    const papel = ap.pausa || ap.ligasFuera.includes(p.liga);
+    if (!papel) await enviar(mensajePick(p)); else console.log(`(papel) ${p.local} – ${p.visitante}`);
     st.enviados[`${p.fecha}|${p.local}|${p.visitante}`] = Date.now();
-    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima });
+    st.activos.push({ fecha: p.fecha, hora: p.hora, liga: p.liga, local: p.local, visitante: p.visitante, cuota: p.cuota, cuotaMinima: p.cuotaMinima, ...(papel ? { papel: true } : {}) });
   }
   // liquidar los ya jugados y mandar el parte del día (una vez al día, desde las 9:00 de España)
   const { iso: hoy, hora } = hoyMadrid();
   const { quedan, cerrados } = liquidarPicks(st.activos, hist, hoy);
   st.activos = quedan;
-  for (const c of cerrados) { st.balance.n += 1; st.balance.ganadas += c.gano ? 1 : 0; st.balance.eur += c.pnl; }
-  st.porLiquidar = [...(st.porLiquidar || []), ...cerrados];
+  for (const c of cerrados) {
+    st.historial.push({ fecha: c.fecha, liga: c.liga, cuota: c.cuota, gano: c.gano, clv: c.clv, papel: !!c.papel });
+    if (c.papel) continue;
+    st.balance.n += 1; st.balance.ganadas += c.gano ? 1 : 0; st.balance.eur += c.pnl;
+  }
+  st.historial = st.historial.slice(-400);
+  st.porLiquidar = [...(st.porLiquidar || []), ...cerrados.filter((c) => !c.papel)];
+  const apr = aprender(st.historial);
   if ((hora >= 9 && st.parte !== hoy) || process.env.PARTE === '1') {
-    const activosHoy = st.activos.filter((p) => p.fecha >= hoy);
-    await enviar(textoParte({ fecha: hoy.split('-').reverse().join('/'), activos: activosHoy, bal: { ayer: st.porLiquidar, ...st.balance } }));
+    const activosHoy = st.activos.filter((p) => p.fecha >= hoy && !p.papel);
+    await enviar(textoParte({ fecha: hoy.split('-').reverse().join('/'), activos: activosHoy, bal: { ayer: st.porLiquidar, ...st.balance }, aprendizaje: apr }));
     st.parte = hoy; st.porLiquidar = [];
   }
   for (const [k, v] of Object.entries(st.enviados)) if (Date.now() - v > 20 * 86400_000) delete st.enviados[k];

@@ -124,13 +124,36 @@ select{font:500 14px var(--f-body);padding:6px 10px;border-radius:8px;border:1px
 </section>
 
 <section class="sec">
-  <span class="eyebrow">6 · Conclusiones del comité</span>
+  <span class="eyebrow">6 · Comité ampliado</span>
+  <h2>Lo que se probó para superar a la fiera y se descartó</h2>
+  <div class="panel scroll"><table><tr><th>Idea</th><th>Entrenamiento / validación</th><th>A ciegas</th><th>Veredicto</th></tr>
+  <tr><td>Familia de 22 reglas de 1ª parte (todos los minutos y marcadores, la mejor de cada situación)</td><td class="n">+4,9 % / +4,7 % en 14.461 apuestas</td><td class="n neg">−1,0 % en 6.248</td><td><span class="pill no">descartada</span> Más reglas es más ruido. Solo aguanta lo de 2 goles hacia el minuto 20-25.</td></tr>
+  <tr><td>2 goles en el minuto 20-25 (tu idea)</td><td class="n">+8,4 % / +13,5 %</td><td class="n pos">+6,8 % en 533</td><td><span class="pill ok">dentro</span> Falta confirmarla con cuotas reales de Bet365.</td></tr>
+  <tr><td>1 gol en el minuto 10-12</td><td class="n">+12,7 % / +27,8 %</td><td class="n neg">−4,4 %</td><td><span class="pill no">descartada</span> Sobreajuste: brilló en el pasado y falló a ciegas.</td></tr>
+  <tr><td>MLB (totales y moneyline)</td><td class="n">elegida en 2025</td><td class="n">+3,2 % ± 6,6</td><td><span class="pill no">descartada</span> Indistinguible de cero.</td></tr>
+  <tr><td>NHL con modelo de valor</td><td class="n">—</td><td class="n neg">−12 %</td><td><span class="pill no">descartada</span></td></tr>
+  <tr><td>Favoritos a cuota 1,30</td><td class="n">—</td><td class="n">69 % días verdes, −0,1 % de ventaja</td><td><span class="pill no">descartada</span> Compra días verdes perdiendo dinero.</td></tr>
+  <tr><td>Cargar todo al doble (máximo esperado)</td><td class="n">—</td><td class="n">+3.200 € esperado</td><td><span class="pill mid">no compensa</span> Baja la probabilidad de ganar al 60 % y el bache se va a 11.000 €.</td></tr>
+  </table></div>
+</section>
+
+<section class="sec">
+  <span class="eyebrow">7 · Conclusiones del comité</span>
   <h2>Lo que sale de la segunda vuelta</h2>
   <div class="grid2" id="voces"></div>
 </section>
 
 <section class="sec">
-  <span class="eyebrow">7 · Qué hacer</span>
+  <span class="eyebrow">8 · Qué hacer</span>
+  <h2>Cómo te llega cada día</h2>
+  <div class="panel scroll"><table><tr><th>Hora (España)</th><th>Qué llega por Telegram</th><th>Estado</th></tr>
+  <tr><td>08:20</td><td>NBA: picks del día con su importe (2 €) y el balance de anoche</td><td class="n"><span class="pill mid">falta tu clave gratis</span></td></tr>
+  <tr><td>10:07</td><td><b>Parte del día</b>: empates gratis activos con importe, recordatorio de NBA, tabla de directo de 1ª parte y balance liquidado</td><td class="n"><span class="pill ok">funcionando</span></td></tr>
+  <tr><td>10:07 y 18:07</td><td>Cada empate gratis nuevo, en cuanto sale (1 €)</td><td class="n"><span class="pill ok">funcionando</span></td></tr>
+  <tr><td>En directo</td><td>Partidos con 2 goles hacia el minuto 20: de momento con tu ojo y la tabla del parte (3 €)</td><td class="n"><span class="pill no">aviso automático parado hasta que vuelva API-Football</span></td></tr>
+  <tr><td>00:41</td><td>Foto de cierre de NBA para medir si ganamos a la cuota de cierre</td><td class="n"><span class="pill mid">falta tu clave gratis</span></td></tr>
+  </table></div>
+  <p class="note">Los horarios los lanzan tareas programadas en tu cuenta de Claude, porque GitHub no está ejecutando los horarios de este repositorio. Si algo falla, la propia tarea lo corrige y te avisa.</p>
   <h2>Para tu banca de 400 €</h2>
   <ol class="steps" id="pasos"></ol>
 </section>
@@ -151,7 +174,7 @@ document.getElementById("fiab").innerHTML=`<table><tr><th>Estrategia</th><th>Apu
 // pesos
 const W=Object.entries(f.pesos).sort((a,b)=>b[1]-a[1]);
 document.getElementById("pesosTxt").textContent="La base es 100 € por apuesta. La fiera apuesta 150 € en lo más seguro y 50 € en lo que tiene ventaja dudosa. El resto de estrategias se quedan fuera porque no suben la probabilidad de ganar.";
-document.getElementById("pesos").innerHTML=`<h3>Apuesta por estrategia (base 100 €)</h3>`+W.map(([e,k])=>`<div class="peso"><span>${NOM[e]||e}</span><div class="bar" style="width:${k/2*100}%"></div><b class="num" style="text-align:right">${miles(k*100)} €</b></div>`).join("")+`<p class="note">Con tu banca de 400 € divide todo entre 25: de 2 a 6 € por apuesta.</p>`;
+document.getElementById("pesos").innerHTML=`<h3>Apuesta por estrategia (base 100 €)</h3>`+W.map(([e,k])=>`<div class="peso"><span>${NOM[e]||e}</span><div class="bar" style="width:${k/2*100}%"></div><b class="num" style="text-align:right">${miles(k*100)} €</b></div>`).join("")+`<p class="note">Con tu banca de 400 € divide todo entre 50: 3 € en lo más seguro, 2 € en NBA y 1 € en el resto. Cada aviso de Telegram ya trae el importe.</p>`;
 const fuera=["F_EMPATE","F_AH","ESPORTS_ELO","NHL_R2","NHL_R3","NBA2_K1","NBA2_K3"].filter(e=>!(e in f.pesos));
 document.getElementById("porque").innerHTML=`<h3>Por qué este reparto</h3><ul><li><b>NBA modelo 1 y NBA 2 diarias</b> llevan más dinero: es donde la ventaja es más alta y más estable (+1,2 % a +1,6 %).</li><li><b>1ª parte con 2 goles hacia el minuto 20</b> entra fuerte porque ganó en las tres épocas (entrenamiento, validación y prueba a ciegas) y no depende del resto: añade días verdes que los otros deportes no dan.</li><li><b>Empates gratis, fútbol 1X2 resto, tenis y NHL</b> a 50 €: rellenan días vacíos con poco riesgo, pero su ventaja es demasiado pequeña o dudosa para cargarlos más.</li><li><b>Quedan fuera:</b> ${fuera.map(e=>NOM[e]).join(", ")}. Con ellos dentro, la probabilidad de acabar ganando bajaba.</li></ul>`;
 // finalistas
@@ -195,7 +218,7 @@ TT.sort().forEach((t,i)=>{const b=document.createElement("button");b.className="
 const V=[["Matemáticos","probabilidad y estadística",["Meter la duda sobre cada método en el Monte Carlo cambia la foto: con apuestas planas a 100 € la probabilidad de acabar ganando en 16 meses es del 59 %. Repartiendo lo justo sube al 64 % y el bache típico baja de 6.800 € a 4.700 €.","El techo no se mueve: alrededor del 53 % de meses verdes y del 50 % de días verdes, con cualquiera de los "+miles(D.n_repartos)+" repartos. Es la ley de los grandes números con ventajas del 1 %.","La ventaja más fiable sigue siendo la NBA (+1,6 %, 84 % de probabilidad de ser real) y los empates gratis (+1,2 %, 93 %)."]],
  ["Físicos","señal y ruido",["En la 1ª parte la señal existe: tras 2 goles tempranos el ritmo del partido sube y el siguiente gol llega antes. Se ve igual en 2022-24 y en 2025-26, en 725.000 situaciones.","Que eso sea dinero depende de un dato que nos falta: la cuota real de Bet365 en ese momento. Con una casa simple da +6,8 %; con una casa lista, −1,8 %. La verdad está en medio y solo se sabe apuntando cuotas reales.","Mezclar 7 estrategias poco relacionadas reduce la varianza diaria. Por eso la fiera tiene menos baches que poner todo a 100 €."]],
  ["Resultadistas","lo que pasó",["La fiera ganó +16.754 € en la prueba real, con 12 de 16 meses en verde y el 54 % de los días en verde.","Repartir por días verdes da más días verdes reales (57 %), pero menos probabilidad de ganar a la larga, porque usa reglas con ventaja dudosa.","El tenis y el fútbol 1X2 resto ganaron mucho en la prueba, pero el 94-99 % fue suerte: se quedan a 50 €."]],
- ["Gestores de riesgo","dinero y banca",["A 100 € por apuesta, la fiera mueve unos 16.000 € al mes y su bache típico es de 4.700 €. Pide una banca de unos 20.000 €.","Con 400 € la escala correcta es dividir entre 25: de 2 a 6 € por apuesta, y subir un escalón solo cuando la banca crezca un 25 %.","El mayor riesgo no es la suerte: es que Bet365 limite la cuenta. Apuestas pequeñas y variadas ayudan a durar."]]];
+ ["Gestores de riesgo","dinero y banca",["A 100 € por apuesta, la fiera mueve unos 16.000 € al mes y su bache típico es de 4.700 €. Pide una banca de unos 20.000 €.","Con 400 € la escala correcta es dividir entre 50: de 1 a 3 € por apuesta. Así el bache malo (unos 170 €) no rompe la banca. Se sube un escalón solo cuando la banca crezca un 25 %.","El mayor riesgo no es la suerte: es que Bet365 limite la cuenta. Apuestas pequeñas y variadas ayudan a durar."]]];
 document.getElementById("voces").innerHTML=V.map(([t,s,l])=>`<div class="panel voz"><h3>${t} <small>${s}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
-document.getElementById("pasos").innerHTML=["<b>Ya funcionando:</b> los empates gratis llegan solos por Telegram. Apuesta 2 € cada uno.","<b>Pon la clave de NBA</b> (gratis). Es la pieza con más peso de la fiera: de 4 a 6 € por apuesta.","<b>1ª parte en directo:</b> cuando API-Football vuelva, cambio los avisos en directo a esta regla (2 goles hacia el minuto 20). Mientras tanto, con tu ojo: si ves un partido así, entra solo si Bet365 paga al menos la cuota mínima de la tabla, con 4-6 €, y apunta la cuota. Con 100 apuntes sabremos si el +6,8 % es real.","<b>Fútbol, tenis y NHL</b> a 2 € cuando lleguen sus avisos.","<b>Revisión mensual:</b> el comité recalibra los pesos con los resultados reales y la cuota de cierre."].map(x=>`<li><span>${x}</span></li>`).join("");
+document.getElementById("pasos").innerHTML=["<b>Ya funcionando:</b> los empates gratis y el parte del día llegan solos por Telegram con el importe exacto (1 € por empate).","<b>Pon la clave de NBA</b> (gratis). Es la pieza con más peso de la fiera: 2 € por apuesta.","<b>1ª parte en directo:</b> cuando API-Football vuelva, cambio los avisos en directo a esta regla (2 goles hacia el minuto 20). Mientras tanto, con tu ojo: si ves un partido así, entra solo si Bet365 paga al menos la cuota mínima de la tabla, con 3 €, y apunta la cuota. Con 100 apuntes sabremos si el +6,8 % es real.","<b>Fútbol 1X2, tenis y NHL</b> a 1 €: sus avisos automáticos aún no están montados (necesitan cuotas de pago o de API-Football). Por ahora no los apuestes.","<b>Revisión mensual:</b> el comité recalibra los pesos con los resultados reales y la cuota de cierre."].map(x=>`<li><span>${x}</span></li>`).join("");
 </script>
