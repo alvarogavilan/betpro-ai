@@ -517,7 +517,12 @@ async function main() {
   console.log(`claves: The Odds API ${key ? 'sí' : 'NO'} · token Telegram ${tok ? 'sí' : 'NO'} · chat id ${chat ? 'sí' : 'NO'}`);
   const fichero = process.argv[3] || 'estado-nba.json';
   const estado = { ...estadoVacio(), ...cargarJSON(fichero, {}) };
+  const buzon = process.env.BUZON;
   const enviar = async (txt) => {
+    if (buzon) {   // modo «resumen del día»: se apunta y lo manda resumen.mjs en un solo mensaje
+      let b = []; try { b = JSON.parse(fs.readFileSync(buzon, 'utf8')); } catch {}
+      b.push({ tipo: 'nba-texto', texto: txt }); fs.writeFileSync(buzon, JSON.stringify(b)); return true;
+    }
     if (!tok || !chat) { console.log('Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID: no se envía'); return false; }
     const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, disable_web_page_preview: true }) });
     const j = await r.json().catch(() => ({}));

@@ -1,0 +1,74 @@
+name: Resumen del día (todas las apuestas de hoy en un mensaje)
+
+# Un solo Telegram por la mañana con TODAS las apuestas antes del partido (NBA + empates), pasos exactos en Bet365,
+# cuota mínima e importe, más la tabla del directo, el balance y el aprendizaje. Lo lanza una tarea programada (~08:30 España).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resumen-del-dia
+  cancel-in-progress: false
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      THE_ODDS_API_KEY: ${{ secrets.BETPRO_ODDS_API_KEY }}
+      SIN_CLAVE_NBA: ${{ secrets.BETPRO_ODDS_API_KEY == '' && '1' || '0' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BETPRO_ALERT_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.BETPRO_ALERT_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+      BANCA: ${{ vars.BANCA || '400' }}
+      BUZON: buzon.json
+      PARTE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar-betfair
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar estado NBA
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-nba.json
+          key: avisos-nba-${{ github.run_id }}
+          restore-keys: avisos-nba-
+      - name: Recuperar estado empates
+        uses: actions/cache/restore@v4
+        with:
+          path: estado-gratis.json
+          key: picks-gratis-${{ github.run_id }}
+          restore-keys: picks-gratis-
+      - name: Descargar resultados (football-data, gratis)
+        run: |
+          mkdir -p hist
+          for s in 2122 2223 2324 2425 2526 2627; do
+            for d in B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1; do
+              curl -sfL -m 30 -o "hist/${s}_${d}.csv" "https://www.football-data.co.uk/mmz4281/${s}/${d}.csv" || rm -f "hist/${s}_${d}.csv"
+            done
+          done
+          echo "INICIO=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" >> "$GITHUB_ENV"
+      - name: NBA (resultados de anoche + picks de hoy)
+        continue-on-error: true
+        run: node radar-betfair/src/nba-avisos.mjs ambos estado-nba.json
+      - name: Empates
+        continue-on-error: true
+        run: node radar-betfair/src/picks-gratis.mjs hist estado-gratis.json
+      - name: Mandar el resumen único
+        run: node radar-betfair/src/resumen.mjs buzon.json estado-nba.json "$INICIO"
+      - name: Guardar estado NBA
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado-nba.json
+          key: avisos-nba-${{ github.run_id }}
+      - name: Guardar estado empates
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado-gratis.json
+          key: picks-gratis-${{ github.run_id }}
